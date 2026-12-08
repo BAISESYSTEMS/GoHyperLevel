@@ -6,6 +6,10 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
 
 ## [Unreleased]
 
+### Changed
+- **API-Schlüssel schreiben „zuletzt benutzt“ höchstens einmal pro Minute:** vorher bei jeder Anfrage – und jede Schreibung
+  leerte den Ergebnis-Cache (Dashboards, Übersichten) aller Sub-Accounts.
+
 ## [1.0.77] – 2026-11-25
 
 ### Added

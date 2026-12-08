@@ -1,5 +1,5 @@
 import type { App, Module } from '../core/app.js';
-import { isRelay } from '../core/app.js';
+import { isRelay, KEY_USE_RESOLUTION_MS } from '../core/app.js';
 import { HttpError, notFound, str, type Ctx, type User } from '../core/http.js';
 import { createHash } from 'node:crypto';
 import { id, now, sha256, token } from '../core/util.js';
@@ -629,7 +629,9 @@ export const mcpModule: Module = {
       const k = db.get('SELECT * FROM agency_api_keys WHERE key_hash = ?', sha256(tokenValue));
       if (!k) throw new HttpError(401, 'Ungültiger Agentur-Schlüssel');
       if (k.scope === 'read' && ctx.method !== 'GET' && !isReadOnlyToolRelay(ctx)) throw new HttpError(403, 'Dieser Schlüssel darf nur lesen');
-      db.run('UPDATE agency_api_keys SET last_used_at = ? WHERE id = ?', now(), k.id);
+      // At most once a minute (see KEY_USE_RESOLUTION_MS in core/app.ts): every write empties the result cache.
+      const usedAt = Date.now();
+      db.run('UPDATE agency_api_keys SET last_used_at = ? WHERE id = ? AND (last_used_at IS NULL OR last_used_at < ?)', new Date(usedAt).toISOString(), k.id, new Date(usedAt - KEY_USE_RESOLUTION_MS).toISOString());
       ctx.user = keyUser(app, k);
       ctx.viaApiKey = true;
       ctx.scope = k.scope;

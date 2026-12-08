@@ -307,6 +307,8 @@ async function sendBody(res: ServerResponse, status: number, headers: Record<str
 
 /** Simple per-IP limiters (loopback, i.e. the MCP relay, is exempt); one bucket per purpose. */
 const buckets = new Map<string, Map<string, { n: number; at: number }>>();
+/** How precise "last used" on API keys is; finer would mean a database write on every API request. */
+export const KEY_USE_RESOLUTION_MS = 60_000;
 function overLimit(ip: string, max: number, bucket = 'api'): boolean {
   if (ip === '127.0.0.1' || ip === '::1' || ip === '::ffff:127.0.0.1') return false;
   let hits = buckets.get(bucket);
@@ -571,7 +573,9 @@ function authenticate(app: App, ctx: Ctx, auth: string) {
       keyUser = { id: u.id, email: u.email, name: u.name, role: u.role, locations: JSON.parse(u.locations || '[]'), permissions: u.permissions ? JSON.parse(u.permissions) : null };
       if (keyUser.role !== 'admin' && !keyUser.locations.includes(key.location_id)) throw new HttpError(403, 'Der Nutzer dieses API-Schlüssels hat keinen Zugriff mehr auf den Sub-Account');
     }
-    app.db.run('UPDATE api_keys SET last_used_at = ? WHERE id = ?', new Date().toISOString(), key.id);
+    // At most once a minute: a write on every request would also throw away every cached result (db.memo).
+    const usedAt = new Date();
+    app.db.run('UPDATE api_keys SET last_used_at = ? WHERE id = ? AND (last_used_at IS NULL OR last_used_at < ?)', usedAt.toISOString(), key.id, new Date(usedAt.getTime() - KEY_USE_RESOLUTION_MS).toISOString());
     ctx.locationId = key.location_id;
     ctx.viaApiKey = true;
     ctx.via = isRelay(ctx) ? 'mcp' : 'api_key';
