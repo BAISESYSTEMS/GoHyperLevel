@@ -8,7 +8,7 @@ import { contentMatches, extFor } from '../core/files.js';
 import { HttpError, bad, notFound, str, text, type Ctx } from '../core/http.js';
 import { cleanPermissions, visibleLocations } from '../core/permissions.js';
 import { isValidTz } from '../core/time.js';
-import { hashPassword, hashPasswordAsync, id, needsRehash, now, sha256, token, verifyPasswordAsync } from '../core/util.js';
+import { hashPasswordAsync, id, needsRehash, now, sha256, token, verifyPasswordAsync } from '../core/util.js';
 import { openIfSealed, sealSecret, sealSettings } from '../core/secrets.js';
 import { snapshotInto } from './backups.js';
 import { eraseLocations } from '../services/cloud-export.js';
@@ -182,11 +182,14 @@ export const coreModule: Module = {
       needsSetup: !db.get('SELECT id FROM users LIMIT 1'),
     }));
 
-    router.post('/api/auth/setup', 'public', (ctx) => {
+    router.post('/api/auth/setup', 'public', async (ctx) => {
       if (db.get('SELECT id FROM users LIMIT 1')) throw new HttpError(409, 'Schon eingerichtet');
       const email = str(ctx.body.email, 'E-Mail', { required: true }).toLowerCase();
       const password = checkPassword(ctx.body.password, 'Passwort');
-      const user = { id: id(), email, name: str(ctx.body.name, 'Name') || email, password_hash: hashPassword(password), role: 'admin', locations: [], created_at: now() };
+      const passwordHash = await hashPasswordAsync(password);
+      // Checked again after the await: two setup requests at once must not both create an admin.
+      if (db.get('SELECT id FROM users LIMIT 1')) throw new HttpError(409, 'Schon eingerichtet');
+      const user = { id: id(), email, name: str(ctx.body.name, 'Name') || email, password_hash: passwordHash, role: 'admin', locations: [], created_at: now() };
       db.insert('users', user);
       createLocation(db, str(ctx.body.locationName, 'Firma') || 'Meine Firma', str(ctx.body.timezone, 'Zeitzone') || 'Europe/Berlin');
       startSession(ctx, app, user.id);

@@ -6,6 +6,11 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
 
 ## [Unreleased]
 
+### Changed
+- **Passwörter blockieren den Server nicht mehr:** Einrichtung, Kunden-Login der Agentur, SSO-Verknüpfung und „Passwort setzen“
+  rechnen scrypt im Hintergrund statt im Request (vorher 100–300 ms Stillstand für alle). Konten aus SSO, Magic Link oder Einladung
+  bekommen ein Kennzeichen ohne Passwort statt eines Hashes von einem Zufallswert.
+
 ## [1.0.77] – 2026-11-25
 
 ### Added

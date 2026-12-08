@@ -44,6 +44,12 @@ export function verifyPassword(pw: string, stored: string): boolean {
   return timingSafeEqual(h.hash, actual);
 }
 
+/**
+ * Password hash for accounts that have no password yet (created by SSO, magic link or invite): no password ever
+ * matches it, and it costs no scrypt run to make – unlike hashing a random throwaway token.
+ */
+export const NO_PASSWORD = '!';
+
 /** True when a stored hash uses weaker parameters than today's (rehash after a successful login). */
 export function needsRehash(stored: string): boolean {
   const h = parseHash(stored);
