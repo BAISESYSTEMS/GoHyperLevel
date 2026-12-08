@@ -299,11 +299,16 @@ export const contactsModule: Module = {
     });
 
     // --- tags ---------------------------------------------------------------
+    // One pass over the contacts (grouped), not one per tag; cached until the next write (db.memo).
     router.get('/api/tags', 'location', (ctx) =>
-      db.all(
-        `SELECT t.id, t.name, (SELECT COUNT(*) FROM contacts c, json_each(c.tags) j WHERE c.location_id = t.location_id AND j.value = t.name) AS count
-         FROM tags t WHERE t.location_id = ? ORDER BY t.name`,
-        ctx.locationId,
+      db.memo(`tags:${ctx.locationId}`, 15_000, () =>
+        db.all(
+          `SELECT t.id, t.name, COALESCE(n.c, 0) AS count
+           FROM tags t LEFT JOIN (SELECT j.value AS name, COUNT(*) AS c FROM contacts c, json_each(c.tags) j WHERE c.location_id = ? GROUP BY j.value) n ON n.name = t.name
+           WHERE t.location_id = ? ORDER BY t.name`,
+          ctx.locationId,
+          ctx.locationId,
+        ),
       ),
     );
     router.post('/api/tags', 'location', (ctx) => {

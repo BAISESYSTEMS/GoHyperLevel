@@ -6,6 +6,10 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
 
 ## [Unreleased]
 
+### Changed
+- **Tag-Liste schneller:** `GET /api/tags` zählt die Kontakte je Tag in einem Durchlauf (statt einem je Tag) und merkt sich das
+  Ergebnis bis zur nächsten Änderung.
+
 ## [1.0.77] – 2026-11-25
 
 ### Added
