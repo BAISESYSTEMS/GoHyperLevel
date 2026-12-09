@@ -1,4 +1,4 @@
-[English](app.md) · **Deutsch**
+[English](app.md) · **Deutsch** · [Español](app.es.md)
 
 # App installieren & Push-Benachrichtigungen
 

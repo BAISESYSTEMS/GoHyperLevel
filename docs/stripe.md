@@ -1,4 +1,4 @@
-**English** · [Deutsch](stripe.de.md)
+**English** · [Deutsch](stripe.de.md) · [Español](stripe.es.md)
 
 # Stripe payments
 

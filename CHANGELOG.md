@@ -10,8 +10,7 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
 - **Spanisch als dritte Sprache der Oberfläche:** Neben Deutsch und Englisch gibt es Spanisch – im Sprachmenü, auf der
   Anmeldeseite und unter *Mein Konto → Sprache*; ohne eigene Wahl folgt die App dem Browser (`es`, `es-MX` …). Übersetzt
   ist alles, was es schon auf Englisch gab, dazu die Fehlermeldungen des
-  Servers (`server/i18n/errors-es.ts`); Zahlen und Daten folgen der Sprache. Die Anleitungen aus `docs/` zeigen auf
-  Spanisch vorerst die englische Fassung. Die Liste der Katalog-Chunks (`web/src/i18n/catalogs.ts`) lädt erst mit dem
+  Servers (`server/i18n/errors-es.ts`); Zahlen und Daten folgen der Sprache. Die Liste der Katalog-Chunks (`web/src/i18n/catalogs.ts`) lädt erst mit dem
   ersten Katalog – auf Deutsch lädt die App weiterhin keinen.
 - **Texte vom Server in der Sprache der Oberfläche:** Was der Server der Web-App schickt, kommt auf Englisch und
   Spanisch – der Workflow-Katalog (Namen, Beschreibungen, Felder und Hilfetexte aller Auslöser und Aktionen), Namen und
@@ -25,6 +24,10 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
   (Sprechblasen, *?*-Hilfe, Kapitel und alle Schritte) und das Handbuch (`docs/handbook.es.md`) gibt es in allen drei
   Sprachen. Seiten, die selbst `fetch` aufrufen (Uploads, Streams), schicken die Sprache mit. Was bewusst Deutsch
   bleibt (Texte an Kunden, gespeicherte Vorgaben, Demo-Daten), steht in `docs/translating.md`.
+- **Anleitungen auf Spanisch:** Die Anleitungen, die die App öffnet (*Akademie → Anleitungen*), gibt es auf Spanisch
+  (`docs/*.es.md`) – Akademie, KI-Assistent, App, Backoffice, Canvas, E-Mail-Builder, E-Mail-Marketing, KI-Medien,
+  Wachstum, Helpdesk, Integrationen, iOS-Web-App, Postfach-Sync, Meta-Kanäle, Objekte, Berichte, Stripe, Team-Chat,
+  Werkstatt und Wiki. Jede Anleitung verlinkt oben ihre anderen Sprachen.
 
 ## [1.0.77] – 2026-11-25
 

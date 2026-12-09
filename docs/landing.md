@@ -64,7 +64,7 @@ The home page leads with the agentic side, in this order:
 6. **What makes it different** (`#warum`) – nine cards: €0 per seat, one source of truth, an agentic assistant with your name, your own Claude or ChatGPT
    plan (personal chats only – Claude through Claude Code on your computer via the bridge, ChatGPT with "Sign in with
    ChatGPT" on self-hosted installs; automations use API keys), XR, designs (live counts of themes and icon packs), the
-   Academy, open & customizable, German & English/GDPR/e-invoices. Each title links to its section or docs page.
+   Academy, open & customizable, German, English & Spanish/GDPR/e-invoices. Each title links to its section or docs page.
 7. **Built for AI agents** (`#ki-agenten`) – the live MCP tool count, the Codex/Claude Code snippet from
    [ai-tools.md](ai-tools.md) and eight cards (the agent on every page, custom agents, MCP, AI workflow steps, the voice
    agent, drafts, BYOK with fallback chain, your own subscription).
@@ -84,7 +84,7 @@ The home page leads with the agentic side, in this order:
    renders the result (and puts it into `og:title`), so a shared link shows the same number. A small inline script makes
    it live and keeps the share links (plain X, LinkedIn and Reddit intent URLs) in step.
 11. Features (sixteen cards from the README, the automation card with the live trigger and action counts), DACH strengths
-   (GDPR, GoBD-minded invoicing, XRechnung/ZUGFeRD, SEPA, DATEV, hosting in Frankfurt, German & English), the HighLevel
+   (GDPR, GoBD-minded invoicing, XRechnung/ZUGFeRD, SEPA, DATEV, hosting in Frankfurt, German, English & Spanish), the HighLevel
    importer in three steps, HighLevel side by side, the comparison matrix, **Cloud or self-hosted?**, pricing,
    **white-label on the Agency plan**, apps, **Open source – and open for contributions** (links to CONTRIBUTING.md, the
    good first issues and the repository, the CLA note), the one-command install with a copy button, FAQ (with the AI assistant, who

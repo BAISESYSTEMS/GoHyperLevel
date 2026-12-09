@@ -1,3 +1,5 @@
+**English** · [Español](backoffice.es.md)
+
 # Back-Office: bookkeeping (light), stock and HR
 
 Three areas in the same system as the CRM, for German small businesses: **Buchhaltung** (bookkeeping light, preparation for the tax advisor), **Lager & Einkauf** (stock and purchasing) and **Personal** (HR basics). Menu group **Back-Office**; each area has its own permission (`accounting`, `inventory`, `personal`) and, in SaaS mode, has to be part of the plan.

@@ -1,3 +1,5 @@
+**English** · [Español](genmedia.es.md)
+
 # AI media generation (KI-Studio)
 
 Create **images, videos, music, text-to-speech and transcripts** with your own AI provider – any model it offers. HyperLevel never resells AI: you connect your own key (BYOK, *bring your own key*) and pay the provider directly. Results are downloaded and kept in HyperLevel, so provider links may expire without breaking your e-mails, funnels or posts.

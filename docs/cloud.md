@@ -390,7 +390,7 @@ before the switch still completes (webhook or `/start/done`). The agency's SaaS 
 `POST /api/saas/locations/:id/checkout`, the MCP tool on top) answer **409** when they would put a cloud plan on a sub-account
 that is not already a cloud customer.
 
-**What the pages show.** `/start` is the waitlist page (German; English with `?lang=en` or an English browser). `/cloud`
+**What the pages show.** `/start` is the waitlist page (German; English with `?lang=en` or an English browser, Spanish with `?lang=es` or a Spanish browser). `/cloud`
 keeps the plans and prices but marks them *Bald verfügbar* and *voraussichtlich*, every button reads *Auf die Warteliste*
 (with the plan preselected), and trial, card and payment wording, the "Beliebt" tag and the payment FAQ are gone. The landing
 page leads with *Kostenlos selbst hosten* ([landing.md](landing.md#cloud-waitlist-mode)). `GET /api/version` says
@@ -411,8 +411,8 @@ export and delete (access and erasure under the GDPR; export and delete land in 
 without cloud mode there is no console tab – use the admin routes below (e.g. the CSV export). When the cloud opens, send
 the launch notice yourself, once – the entries were collected without Double-Opt-in.
 
-API: `GET /api/public/cloud-waitlist[?lang=en]` → `{enabled, via: forms|builtin, token, plans, consent, privacy_url, need_name, doi}`;
-`POST /api/public/cloud-waitlist` with JSON `{email, name?, plan?: solo|team|agency, consent: true, lang?: de|en, wt}` (`wt` = the
+API: `GET /api/public/cloud-waitlist[?lang=en|es]` → `{enabled, via: forms|builtin, token, plans, consent, privacy_url, need_name, doi}`;
+`POST /api/public/cloud-waitlist` with JSON `{email, name?, plan?: solo|team|agency, consent: true, lang?: de|en|es, wt}` (`wt` = the
 token) → `{ok, state: ok|doi, message}`, or `{error, state}` with 400 (`email`, `consent`, `name`, `stale`), 429 (`rate`) or 404
 (`closed`, mode off). A plain form post (the same fields plus `back`: `/`, `/de`, `/cloud` or `/start`) gets a 303 back to that
 page with `?wl=<state>#warteliste`. Operator (admin): `GET /api/cloud/waitlist[?q=]`, `GET /api/cloud/waitlist.csv`,

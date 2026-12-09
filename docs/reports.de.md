@@ -1,4 +1,4 @@
-[English](reports.md) · **Deutsch**
+[English](reports.md) · **Deutsch** · [Español](reports.es.md)
 
 # Berichte & Dashboards
 

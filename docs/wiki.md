@@ -1,3 +1,5 @@
+**English** · [Español](wiki.es.md)
+
 # Wiki – team knowledge next to the CRM
 
 The Wiki is HyperLevel's internal knowledge base: **spaces** with a **nested page tree**, pages written in
