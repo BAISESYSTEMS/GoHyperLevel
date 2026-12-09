@@ -22,6 +22,10 @@ import { EFFORT_LABELS, type EffortPlan } from '../services/ai-effort.js';
 import { probeSandbox } from '../services/werkstatt/sandbox.js';
 import { canManage, createPlugin, getPlugin, getVersion, nextVersion, setVersionMeta, versionsOf } from '../services/werkstatt/store.js';
 import { diffVersions } from '../services/werkstatt/diff.js';
+import { dataLang, dataText, type DataLang } from '../i18n/data.js';
+import { AI_SETTINGS_TEXTS } from '../i18n/data/ai-settings.js';
+import { AI_PROBLEM_TEXTS } from '../i18n/data/status.js';
+import { sandboxReason, werkstattEffort, werkstattScopes, werkstattText } from '../i18n/data/werkstatt.js';
 
 /**
  * Werkstatt: a wish becomes a build. The AI analyses it and proposes a plan in one of two stages –
@@ -41,6 +45,53 @@ const jsonOr = <T>(s: unknown, fallback: T): T => {
 };
 const LOG_MAX = 200;
 const STATUS_LABELS: Record<string, string> = { planning: 'Wird analysiert', planned: 'Plan liegt vor', awaiting_approval: 'Wartet auf Freigabe', building: 'Wird gebaut', done: 'Fertig', failed: 'Fehlgeschlagen', cancelled: 'Abgebrochen', rejected: 'Abgelehnt', undone: 'Rückgängig gemacht' };
+
+// --- the answers in the web app's language (header x-pghl-lang; server/i18n/data/werkstatt.ts) -----------------------------
+// Only texts the server wrote are translated: labels, progress, log lines, errors, notes, check results. The wish, the
+// plan's title/summary/rationale, plugin names and everything the AI wrote stay as they are; keys, ids and statuses too.
+const wt = (s: unknown, lang: DataLang | null) => (typeof s === 'string' ? werkstattText(s, lang) : s);
+/** Model and Denkstufe of a build ({ model, label, note, calls }). */
+const localizeAi = (ai: Row | null | undefined, lang: DataLang | null) =>
+  !lang || !ai || typeof ai !== 'object' ? ai : { ...werkstattEffort(ai, lang), ...(Array.isArray(ai.calls) ? { calls: ai.calls.map((c: Row) => werkstattEffort(c, lang)) } : {}) };
+/** The model gate (gateStatus or a stored { ok, message }). */
+const localizeGate = (g: Row | null | undefined, lang: DataLang | null) =>
+  !lang || !g || typeof g !== 'object'
+    ? g
+    : { ...g, ...(typeof g.message === 'string' ? { message: wt(g.message, lang) } : {}), ...(typeof g.matched === 'string' ? { matched: wt(g.matched, lang) } : {}), ...(typeof g.via === 'string' ? { via: dataText(g.via, lang, AI_SETTINGS_TEXTS) } : {}), ...(g.effort ? { effort: werkstattEffort(g.effort, lang) } : {}) };
+/** The Pro features of the license info. */
+const localizeLicense = <T extends { features: { id: string; label: string }[] }>(l: T, lang: DataLang | null): T => (lang ? { ...l, features: werkstattScopes(l.features, lang) } : l);
+/** Why the AI cannot work: the Werkstatt's own texts first, then those of app.services.aiReady. */
+const aiText = (s: string | null, lang: DataLang | null) => (s && lang ? dataText(werkstattText(s, lang), lang, AI_PROBLEM_TEXTS) : s);
+/** A build as `out` returns it, in the app's language. */
+function localizeBuild<T extends Row>(b: T, lang: DataLang | null): T {
+  if (!lang) return b;
+  const w = (s: unknown) => wt(s, lang);
+  const plan: Row | undefined = b.plan;
+  return {
+    ...b,
+    status_label: w(b.status_label),
+    stage_label: w(b.stage_label),
+    user: b.user === 'API-Schlüssel' ? w(b.user) : b.user,
+    error: w(b.error),
+    ai: localizeAi(b.ai, lang),
+    progress: b.progress && typeof b.progress.label === 'string' ? { ...b.progress, label: w(b.progress.label) } : b.progress,
+    ...(plan
+      ? {
+          plan: {
+            ...plan,
+            steps: (plan.steps ?? []).map((s: Row) => ({ ...s, title: w(s.title) })),
+            notes: (plan.notes ?? []).map(w),
+            scopes: werkstattScopes(plan.scopes ?? [], lang),
+            draft_issues: (plan.draft_issues ?? []).map(w),
+            model_gate: localizeGate(plan.model_gate, lang),
+            ai: plan.ai?.effort ? { ...plan.ai, effort: werkstattEffort(plan.ai.effort, lang) } : plan.ai,
+            diff: plan.diff && Array.isArray(plan.diff.summary) ? { ...plan.diff, summary: plan.diff.summary.map(w) } : plan.diff,
+          },
+        }
+      : {}),
+    ...(Array.isArray(b.log) ? { log: b.log.map((l: Row) => ({ ...l, text: w(l.text) })) } : {}),
+  };
+}
 
 export const werkstattModule: Module = {
   name: 'werkstatt',
@@ -208,6 +259,8 @@ export const werkstattModule: Module = {
         undoable: b.stage === 1 && b.status === 'done' && jsonOr<Created[]>(b.created, []).some((c) => !c.undone),
       };
     };
+    /** `out` for a route: in the language of the web app that asked. */
+    const outFor = (ctx: Ctx, b: Row, full = false) => localizeBuild(out(b, full), dataLang(ctx.req));
     const mine = (ctx: Ctx, b: Row | undefined): Row => {
       const u = user(ctx);
       if (!b || b.location_id !== ctx.locationId || !(isAdmin(u) || (u && b.user_id === u.id) || (!u && !b.user_id))) throw notFound('Auftrag nicht gefunden');
@@ -436,14 +489,14 @@ export const werkstattModule: Module = {
       const id = create(ctx, { kind: 'new', text: wishId && !ctx.body?.text ? text : [title, text].filter((x, i, a) => x && a.indexOf(x) === i).join('\n'), title, wishId });
       log(id, 'Auftrag angelegt.');
       detach(analyze(id));
-      return out(get(id)!, true);
+      return outFor(ctx, get(id)!, true);
     });
     router.get('/api/werkstatt/builds', 'location', (ctx) => {
       const u = user(ctx);
       const rows = db.all(`SELECT * FROM werkstatt_builds WHERE location_id = ? ${isAdmin(u) ? '' : 'AND user_id IS ?'} ORDER BY created_at DESC LIMIT 100`, ctx.locationId, ...(isAdmin(u) ? [] : [u?.id ?? null]));
-      return rows.map((b) => out(b));
+      return rows.map((b) => outFor(ctx, b));
     });
-    router.get('/api/werkstatt/builds/:id', 'location', (ctx) => out(mine(ctx, get(ctx.params.id)), true));
+    router.get('/api/werkstatt/builds/:id', 'location', (ctx) => outFor(ctx, mine(ctx, get(ctx.params.id)), true));
 
     const start = (id: string, runner: User) => {
       set(id, { status: 'building' });
@@ -491,7 +544,7 @@ export const werkstattModule: Module = {
         if (!runner) throw new HttpError(403, 'Bauen braucht eine Anmeldung (nicht einen API-Schlüssel).');
         start(b.id, runner);
       }
-      return out(get(b.id)!, true);
+      return outFor(ctx, get(b.id)!, true);
     };
     router.post('/api/werkstatt/builds/:id/confirm', 'location', (ctx) => {
       const b = mine(ctx, get(ctx.params.id));
@@ -512,14 +565,14 @@ export const werkstattModule: Module = {
       const id = create(ctx, { kind: 'new', text: b.text, title: b.title, wishId: b.wish_id });
       log(id, 'Auftrag angelegt (neuer Plan).');
       detach(analyze(id));
-      return out(get(id)!, true);
+      return outFor(ctx, get(id)!, true);
     });
     router.post('/api/werkstatt/builds/:id/cancel', 'location', (ctx) => {
       const b = mine(ctx, get(ctx.params.id));
       if (!['planning', 'planned', 'awaiting_approval'].includes(b.status)) throw bad('Dieser Auftrag läuft schon oder ist beendet.');
       set(b.id, { status: 'cancelled', finished_at: now() });
       log(b.id, 'Abgebrochen.');
-      return out(get(b.id)!, true);
+      return outFor(ctx, get(b.id)!, true);
     });
 
     // --- approval (admins) -----------------------------------------------------------------------------------------------
@@ -540,7 +593,7 @@ export const werkstattModule: Module = {
       log(b.id, `Freigegeben von ${ctx.user!.name}.`);
       notify({ userIds: [b.user_id], kind: 'decision', title: `${NAMES.werkstatt}: Freigegeben – „${b.title || b.text.slice(0, 60)}“ wird gebaut`, body: `${ctx.user!.name} hat den Auftrag freigegeben.`, path: `/app/werkstatt/${b.id}`, buildId: b.id, locationId: b.location_id, email: true });
       start(b.id, runner);
-      return out(get(b.id)!, true);
+      return outFor(ctx, get(b.id)!, true);
     });
     router.post('/api/werkstatt/builds/:id/reject', 'admin', (ctx) => {
       const b = pending(ctx.params.id);
@@ -548,7 +601,7 @@ export const werkstattModule: Module = {
       set(b.id, { status: 'rejected', approval_by: ctx.user!.id, approval_at: now(), approval_note: note, finished_at: now(), error: note ? `Abgelehnt: ${note}` : 'Abgelehnt.' });
       log(b.id, `Abgelehnt von ${ctx.user!.name}${note ? `: ${note}` : ''}.`);
       notify({ userIds: [b.user_id], kind: 'decision', title: `${NAMES.werkstatt}: Abgelehnt – „${b.title || b.text.slice(0, 60)}“`, body: note || `${ctx.user!.name} hat den Auftrag abgelehnt.`, path: `/app/werkstatt/${b.id}`, buildId: b.id, locationId: b.location_id, email: true });
-      return out(get(b.id)!, true);
+      return outFor(ctx, get(b.id)!, true);
     });
 
     // --- undo (stage 1) ---------------------------------------------------------------------------------------------------
@@ -561,7 +614,7 @@ export const werkstattModule: Module = {
       const r = await undoCreated(app, { user: u, locationId: b.location_id, baseCtx: ctx, created: jsonOr<Created[]>(b.created, []), label: NAMES.werkstatt });
       set(b.id, { created: r.created, ...(r.created.every((c) => c.undone) ? { status: 'undone' } : {}) });
       log(b.id, `Rückgängig gemacht: ${r.removed} entfernt${r.failed ? `, ${r.failed} konnten nicht entfernt werden` : ''}.`);
-      return { ...out(get(b.id)!, true), removed: r.removed, failed: r.failed };
+      return { ...outFor(ctx, get(b.id)!, true), removed: r.removed, failed: r.failed };
     });
 
     // --- change (Ändern lassen) ------------------------------------------------------------------------------------------
@@ -597,16 +650,18 @@ export const werkstattModule: Module = {
       const policy = loadPolicy(app);
       const can = mayBuild(policy, u, ctx.locationId);
       const sandbox = await probeSandbox();
+      const lang = dataLang(ctx.req);
+      const ai = describeAi(app, ctx.locationId);
       return {
         names: NAMES,
         can_build: can.ok,
-        reason: can.ok ? '' : can.reason,
+        reason: can.ok ? '' : wt(can.reason, lang),
         ai_problem: aiProblem(ctx.locationId),
-        ai_hint: aiProblem(ctx.locationId) ? AI_HINT : '',
-        ai: describeAi(app, ctx.locationId),
-        model_gate: gateStatus(app, ctx.locationId, u),
-        license: licenseInfo(app),
-        budget_problem: budgetProblem(app, policy, ctx.locationId, 0),
+        ai_hint: aiProblem(ctx.locationId) ? wt(AI_HINT, lang) : '',
+        ai: lang ? { ...ai, label: dataText(ai.label, lang, AI_SETTINGS_TEXTS) } : ai,
+        model_gate: localizeGate(gateStatus(app, ctx.locationId, u), lang),
+        license: localizeLicense(licenseInfo(app), lang),
+        budget_problem: wt(budgetProblem(app, policy, ctx.locationId, 0), lang),
         who: policy.who,
         approval: policy.approval,
         needs_approval: needsApproval(policy, u),
@@ -618,10 +673,14 @@ export const werkstattModule: Module = {
     });
 
     // --- notes in the app (strip on the page, badge in the menu) --------------------------------------------------------
-    router.get('/api/werkstatt/notices', 'user', (ctx) => ({
-      unread: db.get<{ n: number }>('SELECT COUNT(*) AS n FROM werkstatt_notices WHERE user_id = ? AND read_at IS NULL', ctx.user!.id)!.n,
-      notices: db.all('SELECT id, build_id, kind, title, body, url, read_at, created_at FROM werkstatt_notices WHERE user_id = ? ORDER BY created_at DESC LIMIT 20', ctx.user!.id),
-    }));
+    router.get('/api/werkstatt/notices', 'user', (ctx) => {
+      const lang = dataLang(ctx.req);
+      const notices = db.all<Row>('SELECT id, build_id, kind, title, body, url, read_at, created_at FROM werkstatt_notices WHERE user_id = ? ORDER BY created_at DESC LIMIT 20', ctx.user!.id);
+      return {
+        unread: db.get<{ n: number }>('SELECT COUNT(*) AS n FROM werkstatt_notices WHERE user_id = ? AND read_at IS NULL', ctx.user!.id)!.n,
+        notices: lang ? notices.map((n) => ({ ...n, title: wt(n.title, lang), body: wt(n.body, lang) })) : notices,
+      };
+    });
     router.post('/api/werkstatt/notices/read', 'user', (ctx) => {
       const ids = Array.isArray(ctx.body?.ids) ? ctx.body.ids.slice(0, 100).map(String) : [];
       if (ids.length) for (const nid of ids) db.run('UPDATE werkstatt_notices SET read_at = ? WHERE id = ? AND user_id = ? AND read_at IS NULL', now(), nid, ctx.user!.id);
@@ -651,44 +710,46 @@ export const werkstattModule: Module = {
         const x = estimate(ctx.locationId, k);
         return { typical_usd: x.typical_micros / 1e6, max_usd: x.max_micros / 1e6 };
       };
+      const lang = dataLang(ctx.req);
+      const described = describeAi(app, ctx.locationId);
       return {
         ok: problems.length === 0,
-        problems,
-        user: u ? { name: u.name, role: u.role } : { name: 'API-Schlüssel', role: 'api' },
+        problems: lang ? problems.map((p) => aiText(p, lang)) : problems,
+        user: u ? { name: u.name, role: u.role } : { name: wt('API-Schlüssel', lang), role: 'api' },
         location: { id: ctx.locationId, name: loc?.name ?? '' },
         policy: { who: policy.who, allowed: can.ok, approval: policy.approval, needs_approval: needsApproval(policy, u), repair_rounds: policy.repair_rounds, server_logic: policy.server_logic },
-        budget: { limit_usd: budgetUsd(policy, ctx.locationId), used_usd: Math.round(spentMicros(app, ctx.locationId)) / 1e6, problem: budget },
-        ai: { ...describeAi(app, ctx.locationId), ready: !ai, problem: ai },
-        model_gate: status,
+        budget: { limit_usd: budgetUsd(policy, ctx.locationId), used_usd: Math.round(spentMicros(app, ctx.locationId)) / 1e6, problem: wt(budget, lang) },
+        ai: { ...described, ...(lang ? { label: dataText(described.label, lang, AI_SETTINGS_TEXTS) } : {}), ready: !ai, problem: aiText(ai, lang) },
+        model_gate: localizeGate(status, lang),
         // Not blocking planning (Stufe 1 may use the everyday model) but a Mini-App cannot be built with it.
-        warnings: status.ok ? [] : [status.message],
+        warnings: status.ok ? [] : [wt(status.message, lang)],
         estimate: { plan: e('plan'), build: e('build'), change: e('change') },
         prompt: { system_chars: sys.length, user_chars: usr.length, approx_tokens: Math.round((sys.length + usr.length) / 3.5), schema_bytes: JSON.stringify(PLAN_SCHEMA).length },
-        sandbox: { ok: sandbox.ok, network: sandbox.network ?? null, reason: sandbox.reason ?? null },
+        sandbox: { ok: sandbox.ok, network: sandbox.network ?? null, reason: sandbox.reason ? sandboxReason(sandbox.reason, lang) : (sandbox.reason ?? null) },
         github: { token: !!gh?.hasToken?.(ctx.locationId), default_repo: gh?.defaultRepo?.(ctx.locationId) ?? '', core_repo: policy.core.repo },
-        note: 'Trockenlauf: Es wurde keine KI angefragt, nichts gespeichert und nichts verbraucht.',
+        note: wt('Trockenlauf: Es wurde keine KI angefragt, nichts gespeichert und nichts verbraucht.', lang),
       };
     };
     router.post('/api/werkstatt/dry-run', 'location', (ctx) => dryRun(ctx, String(ctx.body?.text ?? '')));
     router.get('/api/werkstatt/dry-run', 'location', (ctx) => dryRun(ctx, String(ctx.query.get('text') ?? '')));
 
     // --- policy and the agency view (admins) ----------------------------------------------------------------------------------
-    router.get('/api/werkstatt/policy', 'admin', async () => ({
+    router.get('/api/werkstatt/policy', 'admin', async (ctx) => ({
       policy: loadPolicy(app),
       defaults: DEFAULT_POLICY,
       gate_families: GATE_FAMILIES.map((f) => ({ id: f.id, label: f.label, patterns: f.patterns })),
-      license: licenseInfo(app),
+      license: localizeLicense(licenseInfo(app), dataLang(ctx.req)),
       locations: db.all<{ id: string; name: string }>('SELECT id, name FROM locations ORDER BY name').map((l) => ({ ...l, spent_usd: Math.round(spentMicros(app, l.id)) / 1e6 })),
       users: db.all<{ id: string; name: string; email: string; role: string; locations: string }>('SELECT id, name, email, role, locations FROM users ORDER BY name LIMIT 500').map((u) => ({ id: u.id, name: u.name, email: u.email, role: u.role, locations: (JSON.parse(u.locations || '[]') as string[]).map((l) => app.location(l)?.name ?? '').filter(Boolean) })),
-      sandbox: await probeSandbox(),
+      sandbox: await probeSandbox().then((s) => (s.reason ? { ...s, reason: sandboxReason(s.reason, dataLang(ctx.req)) } : s)),
     }));
     router.put('/api/werkstatt/policy', 'admin', (ctx) => {
       const next = cleanPolicy(app, loadPolicy(app), ctx.body ?? {});
       savePolicy(app, next);
       return { policy: next };
     });
-    router.get('/api/werkstatt/agency', 'admin', () => ({
-      builds: db.all('SELECT * FROM werkstatt_builds ORDER BY CASE status WHEN \'awaiting_approval\' THEN 0 ELSE 1 END, created_at DESC LIMIT 200').map((b) => out(b)),
+    router.get('/api/werkstatt/agency', 'admin', (ctx) => ({
+      builds: db.all('SELECT * FROM werkstatt_builds ORDER BY CASE status WHEN \'awaiting_approval\' THEN 0 ELSE 1 END, created_at DESC LIMIT 200').map((b) => outFor(ctx, b)),
       spent: db.all<{ id: string; name: string }>('SELECT id, name FROM locations ORDER BY name').map((l) => ({ location_id: l.id, location: l.name, spent_usd: Math.round(spentMicros(app, l.id)) / 1e6, limit_usd: budgetUsd(loadPolicy(app), l.id) })),
     }));
 
@@ -696,7 +757,7 @@ export const werkstattModule: Module = {
     router.get('/api/werkstatt/wishes/:id', 'location', (ctx) => {
       const u = user(ctx);
       const rows = db.all(`SELECT * FROM werkstatt_builds WHERE wish_id = ? AND location_id = ? ${isAdmin(u) ? '' : 'AND user_id IS ?'} ORDER BY created_at DESC LIMIT 10`, ctx.params.id, ctx.locationId, ...(isAdmin(u) ? [] : [u?.id ?? null]));
-      return rows.map((b) => out(b));
+      return rows.map((b) => outFor(ctx, b));
     });
 
     // Stale work after a restart: a build that was running cannot continue, say so instead of hanging.

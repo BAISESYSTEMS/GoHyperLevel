@@ -3,6 +3,8 @@ import { join } from 'node:path';
 import type { App, Module } from '../core/app.js';
 import { normalizeDomain } from '../core/domains.js';
 import { HttpError, bad, notFound, str, type Ctx } from '../core/http.js';
+import { dataLang, dataText, type DataLang } from '../i18n/data.js';
+import { APPEARANCE_TEXTS } from '../i18n/data/appearance.js';
 import { id, now } from '../core/util.js';
 import { LOCK_LABELS, LOCK_OF, cleanLocks, cleanPrefs, effectivePrefs, type Locks, type Prefs } from '../services/appearance-model.js';
 import { checkLogoDataUrl } from '../services/svg-safe.js';
@@ -158,9 +160,11 @@ function applyChanges(target: Record<string, unknown>, changes: Record<string, u
   }
 }
 
-const lockMessage = (keys: string[]) => {
-  const groups = [...new Set(keys.map((k) => LOCK_OF[k as keyof Prefs]).filter(Boolean))].map((l) => LOCK_LABELS[l!]);
-  return `Von deiner Agentur festgelegt: ${groups.join(', ')}`;
+const LOCKED_BY_AGENCY = 'Von deiner Agentur festgelegt: {v0}';
+/** German for every client; in the web app's language for the web app (server/i18n/data/appearance.ts). */
+const lockMessage = (keys: string[], lang: DataLang | null) => {
+  const groups = [...new Set(keys.map((k) => LOCK_OF[k as keyof Prefs]).filter(Boolean))].map((l) => dataText(LOCK_LABELS[l!], lang, APPEARANCE_TEXTS));
+  return dataText(LOCKED_BY_AGENCY, lang, APPEARANCE_TEXTS).replace('{v0}', groups.join(', '));
 };
 
 export const appearanceModule: Module = {
@@ -200,7 +204,7 @@ export const appearanceModule: Module = {
           const v = (changes as any)[k];
           return v === null || JSON.stringify(v) !== JSON.stringify((before.effective as any)[k]);
         });
-        if (refused.length) throw new HttpError(403, lockMessage(refused));
+        if (refused.length) throw new HttpError(403, lockMessage(refused, dataLang(ctx.req)));
         for (const k of keys) {
           const lock = LOCK_OF[k as keyof Prefs];
           if (lock && locks[lock]) delete (changes as any)[k];

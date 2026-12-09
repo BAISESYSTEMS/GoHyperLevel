@@ -2,14 +2,14 @@ import { escapeHtml as h } from '../core/template.js';
 import { PERMISSIONS } from '../core/permissions.js';
 import { FAIR_USE_LABEL, METRICS, PLAN_KEYS, type FairUse, type PlanKey } from './cloud.js';
 import { LEGAL_TITLE, type LegalDoc } from './cloud-legal.js';
-import { WAITLIST_ANCHOR, waitlistFormHtml, wlText, type WaitlistView, type WlClasses } from './cloud-waitlist.js';
+import { WAITLIST_ANCHOR, WL_LANGS, waitlistFormHtml, wlText, type WaitlistView, type WlClasses, type WlLang } from './cloud-waitlist.js';
 
 /**
  * The public pages of the hosted service, server-rendered without any script, cookie, font or tracker:
  * pricing (/cloud), signup (/start) and the small message and legal pages. Light and dark follow the visitor's
  * system; the interval switch is CSS only. Everything the operator can set (brand, colour, links) arrives as data.
  * In waitlist mode (`PricingData.waitlist`, services/cloud-waitlist.ts) the plans are marked as planned, every buy or trial
- * button becomes "Auf die Warteliste", and /start is the waitlist page (`waitlistPage`, German or English).
+ * button becomes "Auf die Warteliste", and /start is the waitlist page (`waitlistPage`, German, English or Spanish).
  */
 
 export interface PageBrand {
@@ -171,13 +171,23 @@ details.coupon summary{cursor:pointer;color:var(--brand);font-weight:600;padding
 @media(min-width:1700px){.wrap{max-width:1500px}.plans{gap:26px}}
 `;
 
-function shell(c: PageCtx, o: { title: string; body: string; description?: string; nav?: boolean; lang?: 'de' | 'en' }): string {
-  const en = o.lang === 'en';
+/** The frame's own words (skip link, menu, footer) in the page's language; the pages bring their own texts. */
+const SHELL_TEXT: Record<WlLang, { skip: string; menu: string; pricing: string; selfHost: string; signIn: string; abuse: string }> = {
+  de: { skip: 'Zum Inhalt springen', menu: 'Hauptmenü', pricing: 'Preise', selfHost: 'Selbst hosten', signIn: 'Anmelden', abuse: 'Missbrauch melden' },
+  en: { skip: 'Skip to content', menu: 'Main menu', pricing: 'Pricing', selfHost: 'Self-host', signIn: 'Sign in', abuse: 'Report abuse' },
+  es: { skip: 'Saltar al contenido', menu: 'Menú principal', pricing: 'Precios', selfHost: 'Autoalojar', signIn: 'Iniciar sesión', abuse: 'Denunciar abuso' },
+};
+/** Each language's name in itself (the language links of the waitlist page). */
+const LANG_NAME: Record<WlLang, string> = { de: 'Deutsch', en: 'English', es: 'Español' };
+
+function shell(c: PageCtx, o: { title: string; body: string; description?: string; nav?: boolean; lang?: WlLang }): string {
+  const lang = o.lang ?? 'de';
+  const s = SHELL_TEXT[lang];
   const color = /^#[0-9a-f]{6}$/i.test(c.brand.color) ? c.brand.color : '#2563eb';
   const mark = c.brand.logo_url ? `<img src="${h(c.brand.logo_url)}" alt="${h(c.brand.name)}">` : `<span class="dot" aria-hidden="true">${h(c.brand.name.slice(0, 1).toUpperCase())}</span><span>${h(c.brand.name)}</span>`;
   const legal = c.legal.map((l) => `<a href="/cloud/legal/${l.doc}">${h(LEGAL_TITLE[l.doc].replace(/ \(.*$/, ''))}</a>`);
   return `<!doctype html>
-<html lang="${en ? 'en' : 'de'}">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -188,15 +198,15 @@ ${o.description ? `<meta name="description" content="${h(o.description)}">` : ''
 <style>:root{--brand:${color}}${CSS}</style>
 </head>
 <body>
-<a class="skip" href="#inhalt">${en ? 'Skip to content' : 'Zum Inhalt springen'}</a>
+<a class="skip" href="#inhalt">${s.skip}</a>
 <div class="wrap">
 <header class="top"><a class="brand" href="/cloud">${mark}</a>${
     o.nav === false
       ? ''
-      : `<nav class="nav" aria-label="${en ? 'Main menu' : 'Hauptmenü'}"><a href="/cloud">${en ? 'Pricing' : 'Preise'}</a>${c.docs_url ? `<a href="${h(c.docs_url)}" rel="noopener">${en ? 'Self-host' : 'Selbst hosten'}</a>` : ''}<a href="/app">${en ? 'Sign in' : 'Anmelden'}</a></nav>`
+      : `<nav class="nav" aria-label="${s.menu}"><a href="/cloud">${s.pricing}</a>${c.docs_url ? `<a href="${h(c.docs_url)}" rel="noopener">${s.selfHost}</a>` : ''}<a href="/app">${s.signIn}</a></nav>`
   }</header>
 ${o.body.replace('<main', '<main id="inhalt"')}
-<footer class="foot"><span>© ${new Date().getFullYear()} ${h(c.brand.name)}</span>${legal.join('')}<a href="/abuse">${en ? 'Report abuse' : 'Missbrauch melden'}</a>${c.status_url ? `<a href="${h(c.status_url)}" rel="noopener">Status</a>` : ''}${c.support_email ? `<a href="mailto:${h(c.support_email)}">${h(c.support_email)}</a>` : ''}</footer>
+<footer class="foot"><span>© ${new Date().getFullYear()} ${h(c.brand.name)}</span>${legal.join('')}<a href="/abuse">${s.abuse}</a>${c.status_url ? `<a href="${h(c.status_url)}" rel="noopener">Status</a>` : ''}${c.support_email ? `<a href="mailto:${h(c.support_email)}">${h(c.support_email)}</a>` : ''}</footer>
 </div>
 </body>
 </html>`;
@@ -378,12 +388,15 @@ ${faq}</main>`,
   });
 }
 
-/** /start while the cloud is not open: the waitlist form instead of the signup (German or English). */
+/** /start while the cloud is not open: the waitlist form instead of the signup (German, English or Spanish). */
 export function waitlistPage(c: PageCtx, o: { view: WaitlistView; notice?: string }): string {
   const v = o.view;
   const t = wlText(v.lang, c.brand.name);
-  const en = v.lang === 'en';
   const docs = c.docs_url ? h(c.docs_url) : '';
+  // Links to the page in the other languages.
+  const langs = WL_LANGS.filter((l) => l !== v.lang)
+    .map((l) => `<a href="/start?lang=${l}" hreflang="${l}" lang="${l}">${LANG_NAME[l]}</a>`)
+    .join(' · ');
   return shell(c, {
     title: t.page.title,
     lang: v.lang,
@@ -393,7 +406,7 @@ ${o.notice ? `<div class="alert" role="alert">${h(o.notice)}</div>` : ''}
 <div class="signup" id="${WAITLIST_ANCHOR}"><div class="card"><h2>${h(t.h2)}</h2>${waitlistFormHtml(v, WL_CLASSES, 'swl')}</div>
 <aside class="card side"><h3>${h(t.page.sideH)}</h3><p style="color:var(--muted)">${h(t.page.side)}</p>${docs ? `<p><a class="btn" href="${docs}" rel="noopener">${h(t.selfCta)}</a></p>` : ''}
 <p style="color:var(--muted);margin:18px 0 0">${h(t.page.login)} <a href="/app">${h(t.page.account)}</a></p>
-<p style="margin:10px 0 0"><a href="/start?lang=${en ? 'de' : 'en'}" hreflang="${en ? 'de' : 'en'}" lang="${en ? 'de' : 'en'}">${en ? 'Deutsch' : 'English'}</a></p></aside></div></main>`,
+<p style="margin:10px 0 0">${langs}</p></aside></div></main>`,
   });
 }
 

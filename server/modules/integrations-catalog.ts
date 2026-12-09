@@ -2,7 +2,12 @@ import type { App, Module } from '../core/app.js';
 import type { Ctx } from '../core/http.js';
 import { CATALOG, CATEGORIES, aggregate, type CatalogEntry, type ProbeResult } from '../services/integrations-catalog.js';
 import { callRoute } from '../services/route-call.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { INTEGRATIONS_TEXTS } from '../i18n/data/integrations.js';
 import { postizConfig } from './social.js';
+
+/** The display fields of a catalogue answer; key, scope, setup, docs and status stay as they are. */
+const DISPLAY_FIELDS = ['categories', 'category', 'name', 'description', 'credentials', 'guide', 'detail'] as const;
 
 /**
  * Integrations catalogue with live status. Every probe reads an existing status endpoint
@@ -184,7 +189,7 @@ export const integrationsCatalogModule: Module = {
         const r = (await run(p.location[e.key], ctx, ctx.locationId)) ?? (isAdmin ? await run(p.agency[e.key], ctx, ctx.locationId) : undefined) ?? info('Wird von der Agentur eingerichtet');
         items.push(out(e, r));
       }
-      return { scope: 'location', categories: CATEGORIES, items };
+      return localizeData({ scope: 'location', categories: CATEGORIES, items }, dataLang(ctx.req), INTEGRATIONS_TEXTS, DISPLAY_FIELDS);
     });
 
     app.router.get('/api/agency/integrations/catalog', 'admin', async (ctx) => {
@@ -202,7 +207,7 @@ export const integrationsCatalogModule: Module = {
         const r = own && agg ? { status: own.status === 'ok' || agg.status === 'ok' ? 'ok' : own.status, detail: `${own.detail} · ${agg.detail}` } : (own ?? agg ?? info('Bereit'));
         items.push(out(e, r as ProbeResult));
       }
-      return { scope: 'agency', categories: CATEGORIES, locations: locs.length, items };
+      return localizeData({ scope: 'agency', categories: CATEGORIES, locations: locs.length, items }, dataLang(ctx.req), INTEGRATIONS_TEXTS, DISPLAY_FIELDS);
     });
   },
 };

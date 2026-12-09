@@ -6,9 +6,9 @@
  *  - done lines for background tasks ("Erledigt: …").
  */
 
-type Lang = 'de' | 'en';
+type Lang = 'de' | 'en' | 'es';
 
-const ABBREV = /(?:\b(?:z|u|d|o|s|v|i|bzw|ca|nr|dr|prof|inkl|ggf|evtl|usw|etc|mio|mrd|tel|str|vgl|bspw|mr|mrs|ms|vs|approx|no|e\.g|i\.e)|\b[A-Za-zÄÖÜäöü])\.$/i;
+const ABBREV = /(?:\b(?:z|u|d|o|s|v|i|bzw|ca|nr|dr|prof|inkl|ggf|evtl|usw|etc|mio|mrd|tel|str|vgl|bspw|mr|mrs|ms|vs|approx|no|e\.g|i\.e|sr|sra|srta|ej|aprox|uds?)|\b[A-Za-zÄÖÜäöü])\.$/i;
 
 export class SentenceSplitter {
   private buf = '';
@@ -60,8 +60,9 @@ export class SentenceSplitter {
 }
 
 const FILLERS: Record<Lang, string[]> = {
-  de: ['Moment, ich schau nach …', 'Einen Augenblick, ich kümmere mich darum.', 'Alles klar, ich bin dran.', 'Gib mir einen Moment …', 'Mach ich – kurz Geduld.', 'Ich seh mir das gleich an.'],
-  en: ['One moment, let me check …', 'Right away – give me a second.', 'On it.', 'Let me look into that …', 'Certainly, just a moment.', 'I’m on it – one moment.'],
+  de: ['Moment, ich schau nach …', 'Einen Augenblick, ich kümmere mich darum.', 'Alles klar, ich bin dran.', 'Gib mir einen Moment …', 'Mach ich – kurz Geduld.', 'Ich seh mir das gleich an.'], // i18n-ignore (spoken in German on purpose; the voice language is de/en/es)
+  en: ['One moment, let me check …', 'Right away – give me a second.', 'On it.', 'Let me look into that …', 'Certainly, just a moment.', 'I’m on it – one moment.'], // i18n-ignore (spoken English filler)
+  es: ['Un momento, lo reviso …', 'Enseguida – dame un segundo.', 'Me pongo con ello.', 'Déjame echarle un vistazo …', 'Claro, un momento.', 'Ya me encargo – un momento.'], // i18n-ignore (spoken Spanish filler)
 };
 let lastFiller = -1;
 
@@ -76,10 +77,10 @@ export function filler(lang: Lang, pick: (n: number) => number = (n) => Math.flo
 
 /** "Erledigt: Rechnung an Anna" / "Das hat nicht geklappt: …" / "Ich brauche deine Bestätigung: …". Pure. */
 export function taskLine(status: 'done' | 'failed' | 'confirm' | 'stopped', label: string, lang: Lang, detail = ''): string {
-  const L = (de: string, en: string) => (lang === 'en' ? en : de);
+  const L = (de: string, en: string, es: string) => (lang === 'en' ? en : lang === 'es' ? es : de);
   const what = label.length > 80 ? `${label.slice(0, 79)}…` : label;
-  if (status === 'done') return L(`Erledigt: ${what}.`, `Done: ${what}.`) + (detail ? ` ${detail}` : '');
-  if (status === 'confirm') return L(`Für „${what}“ brauche ich deine Bestätigung – bitte tippe auf „Ausführen“.`, `“${what}” needs your confirmation – please tap “Run”.`);
-  if (status === 'stopped') return L(`Angehalten: ${what}.`, `Stopped: ${what}.`);
-  return L(`Das hat nicht geklappt: ${what}.`, `That did not work: ${what}.`) + (detail ? ` ${detail}` : '');
+  if (status === 'done') return L(`Erledigt: ${what}.`, `Done: ${what}.`, `Hecho: ${what}.`) + (detail ? ` ${detail}` : '');
+  if (status === 'confirm') return L(`Für „${what}“ brauche ich deine Bestätigung – bitte tippe auf „Ausführen“.`, `“${what}” needs your confirmation – please tap “Run”.`, `Para “${what}” necesito tu confirmación – toca “Ejecutar”.`); // i18n-ignore (spoken line, German, English or Spanish by voice language)
+  if (status === 'stopped') return L(`Angehalten: ${what}.`, `Stopped: ${what}.`, `Detenido: ${what}.`);
+  return L(`Das hat nicht geklappt: ${what}.`, `That did not work: ${what}.`, `No ha funcionado: ${what}.`) + (detail ? ` ${detail}` : ''); // i18n-ignore (spoken line, German, English or Spanish by voice language)
 }

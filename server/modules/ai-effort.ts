@@ -1,5 +1,5 @@
 import type { Module } from '../core/app.js';
-import { HttpError, bad } from '../core/http.js';
+import { HttpError, bad, type Ctx } from '../core/http.js';
 import { now } from '../core/util.js';
 import {
   DEFAULT_EFFORT,
@@ -16,6 +16,8 @@ import {
   type Effort,
   type EffortCap,
 } from '../services/ai-effort.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { AI_SETTINGS_TEXTS } from '../i18n/data/ai-settings.js';
 
 /**
  * "Denkstufe (Standard)" in the KI-Anbieter registry: how hard the models think. One default for everything
@@ -109,7 +111,9 @@ export const aiEffortModule: Module = {
       };
     };
 
-    router.get('/api/ai-effort', 'location', (ctx) => view(ctx.locationId));
+    // Labels and the cost note in the web app's language (server/i18n/data/ai-settings.ts).
+    const viewFor = (ctx: Ctx) => localizeData(view(ctx.locationId), dataLang(ctx.req), AI_SETTINGS_TEXTS, ['label', 'note']);
+    router.get('/api/ai-effort', 'location', (ctx) => viewFor(ctx));
     router.put('/api/ai-effort', 'location', (ctx) => {
       if (!ctx.user) throw new HttpError(403, 'Nur mit Anmeldung');
       const b = ctx.body ?? {};
@@ -138,7 +142,7 @@ export const aiEffortModule: Module = {
         }
       }
       save(scope, next);
-      return view(ctx.locationId);
+      return viewFor(ctx);
     });
   },
 };

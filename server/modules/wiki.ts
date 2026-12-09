@@ -12,6 +12,8 @@ import { registerCardKind, resolveEmbeds, type EmbedCard } from '../services/col
 import { createFts } from '../services/collab-fts.js';
 import { CARD_KINDS, extractRefs, firstHeading, htmlToMarkdown, lineDiff, markdownToText, portableMarkdown, renderMarkdown, renderChat, taskCount, toggleTask } from '../services/wiki-markdown.js';
 import { WIKI_TEMPLATES, fillTemplate, templateByKey } from '../services/wiki-templates.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { WIKI_TEMPLATE_TEXTS } from '../i18n/data/templates-wiki.js';
 import {
   LIMITS,
   accessibleSpaces,
@@ -261,7 +263,8 @@ export const wikiModule: Module = {
         pages: pages.map((p) => ({ id: p.id, space_id: p.space_id, parent_id: p.parent_id, position: p.position, title: p.title, icon: p.icon, updated_at: p.updated_at, updated_by_name: p.updated_by_name, favorite: fav.has(p.id), published: !!p.kb_article_id })),
       };
     });
-    router.get('/api/wiki/templates', 'location', () => WIKI_TEMPLATES.map((t) => ({ key: t.key, name: t.name, description: t.description, icon: t.icon, title: t.title, pages: 1 + (t.children?.length ?? 0) })));
+    // Name and description in the web app's language; the page a template creates (title, body) stays German.
+    router.get('/api/wiki/templates', 'location', (ctx) => localizeData(WIKI_TEMPLATES.map((t) => ({ key: t.key, name: t.name, description: t.description, icon: t.icon, title: t.title, pages: 1 + (t.children?.length ?? 0) })), dataLang(ctx.req), WIKI_TEMPLATE_TEXTS, ['name', 'description']));
     router.get('/api/wiki/people', 'location', (ctx) => teamUsers(app, ctx.locationId, 'wiki').map((u) => ({ id: u.id, name: u.name, admin: u.role === 'admin' })));
 
     router.post('/api/wiki/render', 'location', (ctx) => {

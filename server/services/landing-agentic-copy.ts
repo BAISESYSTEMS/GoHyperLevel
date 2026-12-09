@@ -95,7 +95,7 @@ const de: AgenticCopy = {
       ['palette', 'Dein Design, bis zu den Icons', `${n.themes} Themes, jedes hell und dunkel, jede Akzentfarbe, ${n.iconPacks} Icon-Pakete, deine Logos und deine Login-Domain – volles White-Label für Agenturen.`],
       ['cap', 'Eine Akademie direkt in der App', `${A.chapters} Kapitel und über ${A.tours} Modul-Touren, die mit dir durch die echte Oberfläche klicken, eine Übungs-Firma und ein Handbuch zum Drucken.`],
       ['code', '100 % offen, 100 % anpassbar', 'Jede Funktion liegt unter AGPL-3.0 im Repository – keine Enterprise-Edition. Eigene Module einbauen, alles anbinden über REST-API, Webhooks und MCP.'],
-      ['flag', 'Deutsch & Englisch, DSGVO, E-Rechnung', 'Einwilligungs-Nachweis, Double-Opt-in, DSGVO-Auskunft und -Löschung, XRechnung und ZUGFeRD, SEPA und DATEV-Export – gebaut für Firmen in Deutschland, Österreich und der Schweiz.'],
+      ['flag', 'Deutsch, Englisch & Spanisch, DSGVO, E-Rechnung', 'Einwilligungs-Nachweis, Double-Opt-in, DSGVO-Auskunft und -Löschung, XRechnung und ZUGFeRD, SEPA und DATEV-Export – gebaut für Firmen in Deutschland, Österreich und der Schweiz.'],
     ],
   },
   academy: {
@@ -220,7 +220,7 @@ const en: AgenticCopy = {
       ['palette', 'Your design, down to the icons', `${n.themes} themes, each light and dark, any accent colour, ${n.iconPacks} icon packs, your logos and your login domain – full white-label for agencies.`],
       ['cap', 'An academy built into the app', `${A.chapters} chapters and more than ${A.tours} module tours that click through the real interface with you, a practice company and a handbook to print.`],
       ['code', '100 % open, 100 % customizable', 'Every feature is in the repository under AGPL-3.0 – no enterprise edition. Add your own modules; connect anything through the REST API, webhooks and MCP.'],
-      ['flag', 'German & English, GDPR, e-invoices', 'Consent records, double opt-in, GDPR access and erasure, XRechnung and ZUGFeRD, SEPA and DATEV export – built for businesses in Germany, Austria and Switzerland.'],
+      ['flag', 'German, English & Spanish, GDPR, e-invoices', 'Consent records, double opt-in, GDPR access and erasure, XRechnung and ZUGFeRD, SEPA and DATEV export – built for businesses in Germany, Austria and Switzerland.'],
     ],
   },
   academy: {

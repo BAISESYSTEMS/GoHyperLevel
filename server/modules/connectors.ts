@@ -2,7 +2,12 @@ import type { Module } from '../core/app.js';
 import { HttpError, bad, notFound } from '../core/http.js';
 import { now } from '../core/util.js';
 import type { ConnectorConfig, ConnectorDef } from '../services/connectors.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { INTEGRATIONS_TEXTS } from '../i18n/data/integrations.js';
 import { openSecret, sealSecret } from './mail-sync.js';
+
+/** The display fields of the connector list (Apps → Direkt-Verbindungen); keys, values and states stay as they are. */
+const DISPLAY_FIELDS = ['name', 'category', 'description', 'credentials', 'guide', 'steps', 'label', 'help', 'placeholder', 'last_result'] as const;
 
 /**
  * The native connector framework (Apps → Direkt-Verbindungen): values per sub-account and
@@ -90,7 +95,7 @@ export const connectorsModule: Module = {
         };
       });
 
-    router.get('/api/connectors', 'location', (ctx) => view(ctx.locationId));
+    router.get('/api/connectors', 'location', (ctx) => localizeData(view(ctx.locationId), dataLang(ctx.req), INTEGRATIONS_TEXTS, DISPLAY_FIELDS));
     router.put('/api/connectors/:key', 'location', (ctx) => {
       const d = defOf(ctx.params.key);
       const input = ctx.body?.values ?? ctx.body ?? {};

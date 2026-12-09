@@ -44,12 +44,16 @@ export const fold = (s: string): string =>
     .replace(/[̀-ͯ]/g, '');
 const loose = (s: string) => fold(s).replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u');
 
-/** Templates matching all words of `q` (in name, description, search words, category, subject), best matches first; optionally one category. */
-export function searchTemplates(q = '', category = ''): GalleryTemplate[] {
+/**
+ * Templates matching all words of `q` (in name, description, search words, category, subject), best matches first; optionally one
+ * category. `also` adds texts a template is found by as well – the web app's language passes the translated name and description.
+ */
+export function searchTemplates(q = '', category = '', also?: (t: GalleryTemplate) => { name: string; rest: string }): GalleryTemplate[] {
   const words = loose(q).split(/\s+/).filter(Boolean);
   const scored = TEMPLATES.filter((t) => !category || t.category === category).map((t) => {
-    const name = loose(t.name);
-    const rest = loose(`${t.description} ${t.tags} ${categoryLabel(t.category)} ${t.subject}`);
+    const extra = also?.(t);
+    const name = loose(extra ? `${t.name} ${extra.name}` : t.name);
+    const rest = loose(`${t.description} ${t.tags} ${categoryLabel(t.category)} ${t.subject}${extra ? ` ${extra.rest}` : ''}`);
     let score = 0;
     for (const w of words) {
       if (name.includes(w)) score += 3;

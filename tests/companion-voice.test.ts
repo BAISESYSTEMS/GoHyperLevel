@@ -163,6 +163,7 @@ describe('companion voice preference', () => {
     expect(DEFAULT_TTS_VOICE).toBe('auto');
     expect(resolveTtsVoice('auto', 'de')).toBe('de-DE-Chirp3-HD-Iapetus');
     expect(resolveTtsVoice('auto', 'en')).toBe('en-US-Chirp3-HD-Iapetus');
+    expect(resolveTtsVoice('auto', 'es')).toBe('es-ES-Chirp3-HD-Iapetus');
     // the 1.0.53 default (British, read German with an accent) is read as automatic; a voice picked on purpose stays
     expect(resolveTtsVoice('en-GB-Neural2-B', 'de')).toBe('de-DE-Chirp3-HD-Iapetus');
     expect(resolveTtsVoice('de-DE-Neural2-F', 'de')).toBe('de-DE-Neural2-F');

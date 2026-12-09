@@ -29,6 +29,8 @@ import {
 } from '../services/chatgpt-oauth.js';
 import type { Tool } from './mcp.js';
 import type { Usage } from '../services/anthropic.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { AI_SETTINGS_TEXTS } from '../i18n/data/ai-settings.js';
 
 /**
  * Abo-Anmeldung: "Mit ChatGPT anmelden" – a ChatGPT Plus/Pro/Team plan as a PERSONAL model connection.
@@ -380,10 +382,13 @@ export const aiSubscriptionsModule: Module = {
       };
     };
 
+    // Reasons, hints and status lines in the web app's language (server/i18n/data/ai-settings.ts); ids and states stay.
+    const SUB_TEXTS = ['reason', 'status_message', 'label', 'hint', 'notes', 'message', 'note'];
+    const localized = <T>(ctx: Ctx, v: T) => localizeData(v, dataLang(ctx.req), AI_SETTINGS_TEXTS, SUB_TEXTS);
     router.get('/api/ai-subscriptions', 'user', (ctx) => {
       const u = person(ctx);
       const a = settings();
-      return {
+      return localized(ctx, {
         features: features(),
         chatgpt: mine(u.id),
         uses: USES,
@@ -394,11 +399,11 @@ export const aiSubscriptionsModule: Module = {
         ],
         can_admin: u.role === 'admin',
         admin: u.role === 'admin' ? { chatgpt: a.chatgpt } : undefined,
-      };
+      });
     });
 
     /** Overview for the MCP tool and the settings page – no personal data unless it is the signed-in person's own session. */
-    router.get('/api/ai-subscriptions/overview', 'location', (ctx) => ({ features: features(), mine: ctx.user && ctx.via === 'session' ? mine(ctx.user.id) : null }));
+    router.get('/api/ai-subscriptions/overview', 'location', (ctx) => localized(ctx, { features: features(), mine: ctx.user && ctx.via === 'session' ? mine(ctx.user.id) : null }));
 
     router.post('/api/ai-subscriptions/chatgpt/start', 'user', async (ctx) => {
       const u = person(ctx);
@@ -506,7 +511,7 @@ export const aiSubscriptionsModule: Module = {
       }
       if (Object.keys(patch).length) patchRow(row.id, patch);
       ctx.skipAfterWrite = true;
-      return mine(u.id);
+      return localized(ctx, mine(u.id));
     });
 
     let modelCache = new Map<string, { at: number; models: { slug: string; name: string }[] }>();
@@ -547,7 +552,7 @@ export const aiSubscriptionsModule: Module = {
         out.ms = Date.now() - started;
         patchRow(row.id, { status_message: '' });
         ctx.skipAfterWrite = true;
-        return out;
+        return localized(ctx, out);
       } catch (e) {
         if (e instanceof OAuthError || e instanceof HttpError) return wrap(e);
         throw new HttpError(502, (e as Error).message);
@@ -567,13 +572,13 @@ export const aiSubscriptionsModule: Module = {
       db.run('DELETE FROM ai_subscription_pending WHERE user_id = ? AND kind = ?', u.id, KIND);
       audit(ctx, u, 'ai.subscription.disconnect', `ChatGPT-Abo getrennt (Widerruf bei OpenAI ${confirmed ? 'bestätigt' : 'nicht bestätigt'})`);
       ctx.skipAfterWrite = true;
-      return { ok: true, revoked: confirmed, note: confirmed ? '' : 'Lokal getrennt. Die Freigabe bei OpenAI konnte nicht bestätigt werden – du kannst die App unter chatgpt.com → Einstellungen → Nutzung entfernen.' };
+      return localized(ctx, { ok: true, revoked: confirmed, note: confirmed ? '' : 'Lokal getrennt. Die Freigabe bei OpenAI konnte nicht bestätigt werden – du kannst die App unter chatgpt.com → Einstellungen → Nutzung entfernen.' });
     });
 
     // --- agency: the off switch -----------------------------------------------------------------------------------------------
-    router.get('/api/ai-subscriptions/admin', 'admin', () => {
+    router.get('/api/ai-subscriptions/admin', 'admin', (ctx) => {
       const connected = db.get<{ n: number }>(`SELECT COUNT(*) AS n FROM ai_subscriptions WHERE kind = ? AND status = 'connected'`, KIND)?.n ?? 0;
-      return { chatgpt: settings().chatgpt ?? true, features: features(), connected_users: connected };
+      return localized(ctx, { chatgpt: settings().chatgpt ?? true, features: features(), connected_users: connected });
     });
     router.put('/api/ai-subscriptions/admin', 'admin', (ctx) => {
       const b = ctx.body ?? {};
@@ -584,7 +589,7 @@ export const aiSubscriptionsModule: Module = {
         audit(ctx, ctx.user ?? null, 'ai.subscription.admin', `„Mit ChatGPT anmelden“ ${s.chatgpt ? 'eingeschaltet' : 'ausgeschaltet'}`);
       }
       ctx.skipAfterWrite = true;
-      return { chatgpt: s.chatgpt ?? true, features: features() };
+      return localized(ctx, { chatgpt: s.chatgpt ?? true, features: features() });
     });
   },
 };

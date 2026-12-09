@@ -305,7 +305,7 @@ export function roundTo(n: number, digits = 0, mode: 'half_up' | 'half_even' = '
 
 /** Number format like Intl but with a fixed set of locales, so the output is the same on every machine. */
 export function formatNumber(n: number, digits: number | undefined, locale = 'de-DE', opts: { min?: number } = {}): string {
-  const loc = ['de-DE', 'en-US', 'en-GB', 'fr-FR', 'de-CH', 'de-AT'].includes(locale) ? locale : 'de-DE';
+  const loc = ['de-DE', 'en-US', 'en-GB', 'es-ES', 'fr-FR', 'de-CH', 'de-AT'].includes(locale) ? locale : 'de-DE';
   const max = digits === undefined ? 20 : Math.min(20, Math.max(0, Math.floor(digits)));
   const min = digits === undefined ? (opts.min ?? 0) : max;
   return new Intl.NumberFormat(loc, { minimumFractionDigits: min, maximumFractionDigits: max }).format(n);
@@ -331,7 +331,7 @@ export function numberOp(op: NumberOp | string, input: unknown, o: NumberOpts = 
       return formatNumber(roundTo(n, o.digits ?? 2), o.digits ?? 2, o.locale ?? 'de-DE');
     case 'currency': {
       const cur = /^[A-Za-z]{3}$/.test(o.currency ?? '') ? o.currency!.toUpperCase() : 'EUR';
-      const loc = ['de-DE', 'en-US', 'en-GB', 'fr-FR', 'de-CH', 'de-AT'].includes(o.locale ?? '') ? o.locale! : 'de-DE';
+      const loc = ['de-DE', 'en-US', 'en-GB', 'es-ES', 'fr-FR', 'de-CH', 'de-AT'].includes(o.locale ?? '') ? o.locale! : 'de-DE';
       return new Intl.NumberFormat(loc, { style: 'currency', currency: cur }).format(roundTo(n, 2));
     }
     case 'percent':
@@ -536,6 +536,9 @@ const MONTHS_DE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli',
 const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const DAYS_DE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 const DAYS_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+// Spanish month and weekday names are written in lower case
+const MONTHS_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const DAYS_ES = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 
 /** ISO weekday 1 (Mon) … 7 (Sun). */
 export const isoWeekday = (ymd: string) => ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'].indexOf(weekdayKey(ymd)) || 7;
@@ -543,18 +546,19 @@ export const isoWeekday = (ymd: string) => ['sun', 'mon', 'tue', 'wed', 'thu', '
 /**
  * Formats an instant in a zone. Patterns: YYYY YY MM M DD D HH H mm ss, MMMM (month name), MMM, dddd (weekday name),
  * ddd, Z (+02:00), plus the shortcuts "iso" (UTC), "date" (31.12.2026), "datetime" (31.12.2026 14:30), "time" (14:30),
- * "long" (Donnerstag, 31. Dezember 2026) and "unix". `lang` is de or en for names. Text in [brackets] is kept as it is.
+ * "long" (Donnerstag, 31. Dezember 2026) and "unix". `lang` is de, en or es for names. Text in [brackets] is kept as it is.
  */
-export function formatDate(at: Date, pattern: string, tz: string = DEFAULT_TZ, lang: 'de' | 'en' = 'de'): string {
+export function formatDate(at: Date, pattern: string, tz: string = DEFAULT_TZ, lang: 'de' | 'en' | 'es' = 'de'): string {
   const p = pattern || 'datetime';
   if (p === 'iso') return at.toISOString();
   if (p === 'unix') return String(Math.floor(at.getTime() / 1000));
   if (p === 'iso_local') return formatDate(at, 'YYYY-MM-DD[T]HH:mm:ssZ', tz, lang);
   const w = wallClock(at, tz);
   const ymd = ymdOf(w);
-  const names = lang === 'en' ? { m: MONTHS_EN, d: DAYS_EN } : { m: MONTHS_DE, d: DAYS_DE };
+  const names = lang === 'en' ? { m: MONTHS_EN, d: DAYS_EN } : lang === 'es' ? { m: MONTHS_ES, d: DAYS_ES } : { m: MONTHS_DE, d: DAYS_DE };
   const dow = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'].indexOf(weekdayKey(ymd));
-  const preset: Record<string, string> = { date: 'DD.MM.YYYY', datetime: 'DD.MM.YYYY HH:mm', time: 'HH:mm', long: lang === 'en' ? 'dddd, MMMM D, YYYY' : 'dddd, D. MMMM YYYY' };
+  const long = lang === 'en' ? 'dddd, MMMM D, YYYY' : lang === 'es' ? 'dddd, D [de] MMMM [de] YYYY' : 'dddd, D. MMMM YYYY';
+  const preset: Record<string, string> = { date: 'DD.MM.YYYY', datetime: 'DD.MM.YYYY HH:mm', time: 'HH:mm', long };
   const off = tzOffsetMinutes(at, tz);
   const offStr = `${off < 0 ? '-' : '+'}${pad2(Math.floor(Math.abs(off) / 60))}:${pad2(Math.abs(off) % 60)}`;
   const tokens: Record<string, string> = {
@@ -604,7 +608,7 @@ export interface DateOpts {
   tz?: string;
   to_tz?: string;
   other?: unknown;
-  lang?: 'de' | 'en';
+  lang?: 'de' | 'en' | 'es';
   time?: string;
   holidays?: string[];
   from?: Date;

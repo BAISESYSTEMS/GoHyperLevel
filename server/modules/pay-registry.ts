@@ -4,6 +4,8 @@ import { HttpError, bad, clampLimit, html, notFound, redirect, str, type Ctx, ty
 import { publicPage } from '../core/page.js';
 import { escapeHtml } from '../core/template.js';
 import { centsToMoney, normalizeEmail, now } from '../core/util.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { STATUS_TEXTS } from '../i18n/data/status.js';
 import { getContact } from '../services/contacts.js';
 import { openCents } from '../services/invoice-model.js';
 import { MOLLIE_METHODS, isMollieKey, mollieApi, mollieProvider, paymentState, testMollie } from '../services/pay-mollie.js';
@@ -145,7 +147,9 @@ export const payRegistryModule: Module = {
           checked_at: acc?.checked_at ?? null,
         };
       });
-    router.get('/api/pay/providers', 'location', (ctx) => ({ providers: status(ctx.locationId), mollie_methods: MOLLIE_METHODS.map(([id, label]) => ({ id, label })) }));
+    /** Payment method names in the web app's language (server/i18n/data/status.ts); ids stay. */
+    const shown = <T>(ctx: Ctx, body: T): T => localizeData(body, dataLang(ctx.req), STATUS_TEXTS, ['methods', 'label']);
+    router.get('/api/pay/providers', 'location', (ctx) => shown(ctx, { providers: status(ctx.locationId), mollie_methods: MOLLIE_METHODS.map(([id, label]) => ({ id, label })) }));
 
     /** The credentials of a PUT/test body merged over the stored ones ("••••••" or empty keeps a secret). */
     const merged = (loc: string, provider: string, b: any): Account => {
@@ -186,7 +190,7 @@ export const payRegistryModule: Module = {
         throw failHttp(e);
       });
       saveAccount(app, ctx.locationId, provider, { ...acc, checked_at: now() });
-      return { providers: status(ctx.locationId) };
+      return shown(ctx, { providers: status(ctx.locationId) });
     });
     router.post('/api/pay/providers/:id/test', 'location', async (ctx) => {
       const provider = known(ctx.params.id);
@@ -200,7 +204,7 @@ export const payRegistryModule: Module = {
     });
     router.delete('/api/pay/providers/:id', 'location', (ctx) => {
       db.run('DELETE FROM pay_accounts WHERE location_id = ? AND provider = ?', ctx.locationId, known(ctx.params.id));
-      return { providers: status(ctx.locationId) };
+      return shown(ctx, { providers: status(ctx.locationId) });
     });
 
     // --- sessions (read, refund) ---------------------------------------------------------------------------------------------

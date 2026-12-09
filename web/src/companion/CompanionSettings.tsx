@@ -30,7 +30,7 @@ interface Defaults {
   name: string;
   avatar: string;
   agency: { name: string; avatar: string };
-  builtin: { de: string; en: string };
+  builtin: { de: string; en: string; es?: string };
   may_edit: boolean;
   may_edit_agency: boolean;
 }
@@ -52,7 +52,7 @@ function AccountDefaults() {
       .catch(() => setD(null));
   }, []);
   if (!d || (!d.may_edit && !d.may_edit_agency)) return null;
-  const builtin = locale === 'en' ? d.builtin.en : d.builtin.de;
+  const builtin = locale === 'en' ? d.builtin.en : locale === 'es' ? (d.builtin.es ?? d.builtin.de) : d.builtin.de;
   const saveLoc = async (patch: { name?: string; avatar?: string }) => {
     const r = await act(() => api.put<Defaults>('/api/companion/defaults', patch));
     if (r) (setD(r), void loadCompanion(true));
@@ -95,7 +95,7 @@ const browserTz = () => {
 export function CompanionSettings({ onClose, initialTab = 'companion' }: { onClose: () => void; initialTab?: 'companion' | 'voice' | 'checkins' | 'proactive' }) {
   const t = useT('companion');
   const locale = useLocale();
-  const lang = locale === 'en' ? 'en' : 'de';
+  const lang: 'de' | 'en' | 'es' = locale === 'en' || locale === 'es' ? locale : 'de';
   const c = useCompanion();
   const bus = useBus();
   const p = c.prefs;
@@ -188,7 +188,7 @@ export function CompanionSettings({ onClose, initialTab = 'companion' }: { onClo
   const hasGoogle = conns.some((x) => x.provider === DEFAULT_TTS_PROVIDER);
   // a provider with its own default voice (Google, kie.ai) is connected – then the "add Google" hint is noise
   const hasJarvisVoice = conns.some((x) => !!JARVIS_PROVIDER_VOICES[x.provider]);
-  const jarvisLabel = JARVIS_VOICE_LABELS[p.tts_provider]?.[lang === 'en' ? 'en' : 'de'] ?? '';
+  const jarvisLabel = JARVIS_VOICE_LABELS[p.tts_provider]?.[lang] ?? '';
   const who = p.tts_provider === BROWSER_TTS || p.tts_provider === ACCOUNT_TTS ? p.tts_provider : conn ? `c:${conn.id}` : `p:${p.tts_provider}`;
   const whoOptions: [string, string][] = [
     ...conns.map((x): [string, string] => [`c:${x.id}`, `${x.label || x.provider} (${x.provider})`]),
@@ -212,8 +212,8 @@ export function CompanionSettings({ onClose, initialTab = 'companion' }: { onClo
       return setHearing(false);
     }
     setHearing(true);
-    const plan = speechPlan(p, info ?? (await loadVoiceInfo()), lang === 'en' ? 'en' : 'de');
-    await readAloud(lang === 'en' ? `Good day. I am ${c.name}. How can I help?` : `Guten Tag, ich bin ${c.name}. Wie kann ich helfen?`, { ...plan, lang }); // i18n-ignore (spoken sample, chosen by language)
+    const plan = speechPlan(p, info ?? (await loadVoiceInfo()), lang);
+    await readAloud(lang === 'en' ? `Good day. I am ${c.name}. How can I help?` : lang === 'es' ? `Hola, soy ${c.name}. ¿En qué puedo ayudarte?` : `Guten Tag, ich bin ${c.name}. Wie kann ich helfen?`, { ...plan, lang }); // i18n-ignore (spoken sample, chosen by language)
     setHearing(false);
   };
   const serverChosen = p.tts_provider !== BROWSER_TTS && p.tts_provider !== ACCOUNT_TTS;

@@ -5,7 +5,7 @@ import { renderMarkdown } from '../services/markdown.js';
 import { entitlements, priceFor, PLAN_KEYS, formTimeOk } from '../services/cloud.js';
 import { LEGAL_DOCS, isLegalDoc } from '../services/cloud-legal.js';
 import { CSP, legalPage, pricingPage, signupPage, waitlistPage, type PageCtx, type PricingData, type SignupData } from '../services/cloud-pages.js';
-import type { WaitlistView, WlLang } from '../services/cloud-waitlist.js';
+import { isWlLang, wlLang, type WaitlistView, type WlLang } from '../services/cloud-waitlist.js';
 import { getBranding } from './agency.js';
 import { cloudBrand, cloudEnabled, cloudSettings, cloudSupport, fmtDay, legalCurrent, legalText } from './cloud.js';
 
@@ -71,11 +71,11 @@ export const formTokenOk = (app: App, tok: string, minMs: number = app.services.
     minMs,
   );
 
-/** The visitor's language for the waitlist page: ?lang=, else the browser's first choice (German unless it is English). */
+/** The visitor's language for the waitlist page: ?lang=, else the browser's first choice (German unless it is English or Spanish). */
 const langOf = (ctx: Ctx): WlLang => {
   const q = ctx.query.get('lang');
-  if (q === 'en' || q === 'de') return q;
-  return /^\s*en\b/i.test(String(ctx.req.headers['accept-language'] ?? '')) ? 'en' : 'de';
+  if (isWlLang(q)) return q;
+  return wlLang(/^\s*([a-z]{2})\b/i.exec(String(ctx.req.headers['accept-language'] ?? ''))?.[1].toLowerCase());
 };
 
 export const cloudPagesModule: Module = {

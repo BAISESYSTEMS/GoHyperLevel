@@ -2,6 +2,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import type { Module, App } from '../core/app.js';
 import { HttpError, bad, notFound, str, type RawResult } from '../core/http.js';
 import { sealSettings } from '../core/secrets.js';
+import { dataLang, dataText, type DataLang } from '../i18n/data.js';
+import { STATUS_TEXTS } from '../i18n/data/status.js';
 import {
   RANGE_KEYS,
   RANGE_LABELS,
@@ -360,13 +362,14 @@ export const invoicingModule: Module = {
     });
 
     // --- settings: seller data, tax defaults and the number ranges ------------------------------------------------------------------------
-    const settingsOut = (loc: string) => ({
+    // Labels of the ranges and tax treatments in the web app's language (server/i18n/data/status.ts); `note` goes onto the invoice and stays German.
+    const settingsOut = (loc: string, lang: DataLang | null) => ({
       settings: billingSettings(app, loc),
-      ranges: Object.fromEntries(RANGE_KEYS.map((k) => [k, { label: RANGE_LABELS[k], ...rangeStatus(app, loc, k) }])),
-      tax_modes: Object.entries(TAX_MODES).map(([key, m]) => ({ key, label: m.label, note: m.note, needs_buyer_vat: !!m.needsBuyerVat, needs_seller_vat: !!m.needsSellerVat })),
+      ranges: Object.fromEntries(RANGE_KEYS.map((k) => [k, { label: dataText(RANGE_LABELS[k], lang, STATUS_TEXTS), ...rangeStatus(app, loc, k) }])),
+      tax_modes: Object.entries(TAX_MODES).map(([key, m]) => ({ key, label: dataText(m.label, lang, STATUS_TEXTS), note: m.note, needs_buyer_vat: !!m.needsBuyerVat, needs_seller_vat: !!m.needsSellerVat })),
       units: Object.entries(UNITS).map(([code, label]) => ({ code, label })),
     });
-    router.get('/api/invoice-settings', 'location', (ctx) => settingsOut(ctx.locationId));
+    router.get('/api/invoice-settings', 'location', (ctx) => settingsOut(ctx.locationId, dataLang(ctx.req)));
     router.put('/api/invoice-settings', 'location', (ctx) => {
       const b = ctx.body ?? {};
       const patch = cleanInvoiceSettings(app, ctx.locationId, b);
@@ -378,7 +381,7 @@ export const invoicingModule: Module = {
           db.update('locations', ctx.locationId, { settings: sealSettings(app, mergeSettings(cur.settings, { invoices: patch })).value });
         }
       });
-      return settingsOut(ctx.locationId);
+      return settingsOut(ctx.locationId, dataLang(ctx.req));
     });
   },
 };

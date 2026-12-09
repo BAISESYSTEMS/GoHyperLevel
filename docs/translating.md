@@ -44,16 +44,24 @@ language. The [roadmap](roadmap.md) lists what comes next.
 of record pages, the opened/clicked note of e-mails, the *Konto anlegen ↗* links next to provider key fields, and the
 uploads browser, image picker and Markdown editor of the blog and course editors.
 
+**What the server sends (English and Spanish):**
+
+| Part | Files | Applied |
+| --- | --- | --- |
+| The workflow catalogue: names, summaries, docs, fields, hints and options of every trigger and action, the categories | `server/i18n/workflow-catalog-en.ts`, `workflow-catalog-es.ts` | `GET /api/workflow-catalog` (`server/i18n/workflow-catalog.ts`) |
+| Texts the server sends as data: names and descriptions of the template galleries (boards, sites, emails, canvas, forms, agents, wiki, projects), the integration and connector catalogue, AI providers, models and effort levels, status and AI notices, calculators, the move assistant (*Umzug*), the workshop (*Werkstatt*), the built-in agent | `server/i18n/data/*.ts` | per route with `localizeData()` / `dataText()` (`server/i18n/data.ts`) |
+| The companion's voice and the questions Focus understands, the cloud waitlist `/start`, the bank login, call summaries, spoken replies, the AI page builder | `server/services/companion-*.ts`, `server/services/focus-rules.ts`, `server/services/cloud-waitlist.ts`, `server/modules/voice.ts`, `server/services/site-ai.ts` … | pick Spanish like English |
+
 **Still German** (they fall back cleanly – a missing translation shows the German text, never a raw key): every other
 page – among them the community, calls and the phone system, accounting, inventory, HR, the AI and video studios,
 SaaS/agency and the integrations pages –, the panels other areas render inside the translated pages (e.g. mailbox
 and channel settings, the legal panels of an invoice), the guided tours themselves (the tour bubble, the *?* help menu, the handover status and the steps of the module tours),
 server-rendered public pages (booking pages, forms, funnels, invoice, portal and course member pages), e-mails the
 server sends, and the server's messages to other clients (API keys, MCP, scripts). Texts that come from the server as
-data stay German as well: the line "Anna hat zugewiesen …" in the inbox timeline, the undo journal's labels, the
-names and descriptions in the workflow trigger/action catalogue, the starter templates of the email, form and site
-galleries, and default names and starter content the server stores with new records (a new course's first module
-and lesson, a report widget's title).
+data and are in no dictionary yet stay German as well: the line "Anna hat zugewiesen …" in the inbox timeline, the
+undo journal's labels, the content of the gallery templates (their names and descriptions are translated), and
+default names and starter content the server stores with new records (a new course's first module and lesson, a
+report widget's title).
 
 ## Choosing the language
 
@@ -122,11 +130,16 @@ export default {
   everything at once.
 - `<html lang>` follows the language.
 - The web app sends its language with every request (header `x-pghl-lang`). For `en` and `es`, the server translates
-  the text of every error answer (`{ error: … }`) with `server/i18n/errors-en.ts` / `errors-es.ts` before sending it;
-  other clients (API keys, MCP, scripts) keep the German text. Keys are the German messages; `{v0}`, `{v1}` … stand for the values of a template
+  the text of every error answer (`{ error: … }`) with `server/i18n/errors-en.ts` / `errors-es.ts` before sending it,
+  and `GET /api/workflow-catalog` sends the catalogue's texts in that language; other clients (API keys, MCP, scripts)
+  keep the German text. Keys are the German messages; `{v0}`, `{v1}` … stand for the values of a template
   literal and are translated too when they are known texts such as field names. A message whose values stay German
   is left entirely German rather than mixed. `serverText()` still maps the common generic ones with the `errors`
   catalog, so nothing changes for messages the dictionary does not know.
+- Texts the server sends as data (not as errors) are translated the same way, per route: `dataLang(ctx.req)` reads
+  the header, and `localizeData(value, lang, dict, fields)` translates the named fields of an answer with a
+  dictionary of `server/i18n/data/` (`{ en, es }`, keyed by the German text; `tests/data-i18n.test.ts` checks that
+  both languages have the same keys and placeholders). A text a dictionary does not know stays German.
 
 Labels kept in constants (menu entries in `main.tsx`, status maps, tab lists) stay German in the code and are
 translated where they are shown, e.g. `t(STATUS_LABEL[s])`. Their German text must then be in the catalog – the

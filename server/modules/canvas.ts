@@ -19,6 +19,8 @@ import type { LayoutKind } from '../services/canvas-layout.js';
 import { hiddenUser } from '../core/permissions.js';
 import { userById } from '../services/collab-actor.js';
 import { loginOf, sweepOnLoginChange } from '../services/stream-login.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { CANVAS_TEMPLATE_TEXTS } from '../i18n/data/templates-canvas.js';
 
 /** New elements from a request: an element the scene cannot use (unknown type, a card without data …) is the caller's mistake – 400, not 500. */
 const planAdd: typeof planAddRaw = (...args) => {
@@ -336,7 +338,7 @@ export const canvasModule: Module = {
       return { boards, mentions };
     });
 
-    router.get('/api/canvas/templates', 'location', () => TEMPLATES);
+    router.get('/api/canvas/templates', 'location', (ctx) => localizeData(TEMPLATES, dataLang(ctx.req), CANVAS_TEMPLATE_TEXTS, ['name', 'description', 'category']));
 
     router.post('/api/canvas', 'location', (ctx) => {
       const b = ctx.body ?? {};

@@ -25,6 +25,8 @@ import { serveStatic } from './static.js';
 import { sha256 } from './util.js';
 import { errorText } from '../i18n/errors-en.js';
 import { errorTextEs } from '../i18n/errors-es.js';
+import { dataText, type DataLang } from '../i18n/data.js';
+import { AI_PROBLEM_TEXTS } from '../i18n/data/status.js';
 
 export interface Config {
   port: number;
@@ -272,6 +274,10 @@ function send(res: ServerResponse, status: number, body: unknown, headers: Recor
   const translate = lang === 'en' ? errorText : lang === 'es' ? errorTextEs : undefined;
   if (translate && body && typeof body === 'object' && typeof (body as { error?: unknown }).error === 'string') {
     body = { ...(body as object), error: translate((body as { error: string }).error) };
+  }
+  // Why the AI cannot work (app.services.aiReady), which several screens show as `ai_problem`: translated once here (server/i18n/data/status.ts).
+  if (translate && body && typeof body === 'object' && typeof (body as { ai_problem?: unknown }).ai_problem === 'string') {
+    body = { ...(body as object), ai_problem: dataText((body as { ai_problem: string }).ai_problem, lang as DataLang, AI_PROBLEM_TEXTS) };
   }
   const json = JSON.stringify(body ?? null);
   void sendBody(res, status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers }, json);

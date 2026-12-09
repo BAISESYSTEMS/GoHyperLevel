@@ -55,6 +55,8 @@ function earcon() {
 export function CompanionLayer() {
   const t = useT('companion');
   const locale = useLocale();
+  /** the language the companion speaks and listens in */
+  const spokenLang: 'de' | 'en' | 'es' = locale === 'en' || locale === 'es' ? locale : 'de';
   const route = useRoute();
   const inFocus = route[0] === 'focus';
   const c = useCompanion();
@@ -74,7 +76,7 @@ export function CompanionLayer() {
   useEffect(() => {
     if (!c.loaded || !wakeWanted) return;
     const l = new WakeListener({
-      lang: () => (live.current.lang === 'en' ? 'en-GB' : 'de-DE'),
+      lang: () => (live.current.lang === 'en' ? 'en-GB' : live.current.lang === 'es' ? 'es-ES' : 'de-DE'),
       phrase: () => live.current.phrase,
       onWake: () => {
         interruptSpeaking();
@@ -170,7 +172,7 @@ export function CompanionLayer() {
       setCheckin({ id: top.id, title: first ? t('{name}: {n} Brennpunkte', { name: c.name, n: top.hotspots.length }) : t('{name}: alles ruhig', { name: c.name }), body: first ? `${first.title} – ${first.detail}` : top.say });
       if (c.prefs.checkin.speak) {
         const [{ readAloud }, { companionSpeech }] = await Promise.all([import('../focus/speech'), import('./voice')]);
-        void readAloud(top.say, { ...(await companionSpeech(c.prefs, locale === 'en' ? 'en' : 'de')), lang: locale === 'en' ? 'en' : 'de' });
+        void readAloud(top.say, { ...(await companionSpeech(c.prefs, spokenLang)), lang: spokenLang });
       }
     };
     void poll();
@@ -188,7 +190,7 @@ export function CompanionLayer() {
   const speakRef = useRef<(text: string) => void>(() => undefined);
   speakRef.current = (text: string) => {
     if (!c.prefs.voice_reply || document.hidden) return;
-    void Promise.all([import('../focus/speech'), import('./voice')]).then(async ([{ readAloud }, { companionSpeech }]) => readAloud(text, { ...(await companionSpeech(c.prefs, locale === 'en' ? 'en' : 'de')), lang: locale === 'en' ? 'en' : 'de' }));
+    void Promise.all([import('../focus/speech'), import('./voice')]).then(async ([{ readAloud }, { companionSpeech }]) => readAloud(text, { ...(await companionSpeech(c.prefs, spokenLang)), lang: spokenLang }));
   };
   useEffect(() => {
     if (!c.loaded) return;
@@ -210,8 +212,7 @@ export function CompanionLayer() {
     () =>
       taskBus.onSettled((task, watched) => {
         if (watched) return;
-        const lang = locale === 'en' ? 'en' : 'de';
-        const line = taskLine(task.status === 'confirm' ? 'confirm' : task.status === 'done' ? 'done' : task.status === 'stopped' ? 'stopped' : 'failed', task.confirmTitle || task.label, lang);
+        const line = taskLine(task.status === 'confirm' ? 'confirm' : task.status === 'done' ? 'done' : task.status === 'stopped' ? 'stopped' : 'failed', task.confirmTitle || task.label, spokenLang);
         if (task.status === 'failed') toastError(line);
         else toast(line);
         if (task.status !== 'stopped') speakRef.current(line);

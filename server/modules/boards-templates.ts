@@ -6,6 +6,8 @@ import { createBoard, stateOf, type BoardRow } from '../services/boards-store.js
 import { STARTERS, TEMPLATE_CATEGORIES, cleanTemplateInput, integrityOf, reviewTemplate, stateFromTemplate, templateFromState, type TemplateReview, type TemplateWidget } from '../services/boards-templates.js';
 import { requirePro } from '../services/werkstatt/license.js';
 import { NAMES } from '../services/werkstatt/names.js';
+import { dataLang, dataText } from '../i18n/data.js';
+import { BOARD_TEMPLATE_TEXTS } from '../i18n/data/templates-boards.js';
 
 /**
  * Living Boards, templates: starter boards, the sub-account's own templates and the Marktplatz. A template is config only
@@ -64,6 +66,16 @@ export const boardsTemplatesModule: Module = {
     const reviewOf = (locationId: string, widgets: TemplateWidget[]): TemplateReview => reviewTemplate({ widgets }, { reg: reg(), env: { app, locationId }, hostOf });
     const preview = (widgets: { type: string; x: number; y: number; w: number; h: number }[]) => widgets.slice(0, 40).map(({ type, x, y, w, h }) => ({ type, x, y, w, h }));
     const isAdmin = (ctx: Ctx) => ctx.user?.role === 'admin';
+    // Built-in texts (starters, categories, widget names, the review) in the web app's language; names and descriptions
+    // people gave their own templates stay as they are, and so do keys (the consent compares `needs[].key`).
+    const tx = (ctx: Ctx, s: string) => dataText(s, dataLang(ctx.req), BOARD_TEMPLATE_TEXTS);
+    const reviewText = (ctx: Ctx, r: TemplateReview): TemplateReview =>
+      dataLang(ctx.req) ? { ...r, checks: r.checks.map((c) => ({ ...c, text: tx(ctx, c.text) })), needs: r.needs.map((n) => ({ ...n, label: tx(ctx, n.label) })) } : r;
+    /** "Widget: field" of a setting that is not taken along. */
+    const strippedText = (ctx: Ctx, s: string) => {
+      const i = s.lastIndexOf(': ');
+      return i < 0 ? tx(ctx, s) : `${tx(ctx, s.slice(0, i))}: ${tx(ctx, s.slice(i + 2))}`;
+    };
 
     /** May the caller see this template? Own sub-account's, or one published in the Marktplatz. */
     const visible = (ctx: Ctx, r: TemplateRow | undefined): r is TemplateRow => !!r && (r.location_id === ctx.locationId || r.scope === 'marketplace');
@@ -81,7 +93,7 @@ export const boardsTemplatesModule: Module = {
         name: r.name,
         description: r.description,
         category: r.category,
-        category_label: TEMPLATE_CATEGORIES.find(([k]) => k === r.category)?.[1] ?? r.category,
+        category_label: tx(ctx, TEMPLATE_CATEGORIES.find(([k]) => k === r.category)?.[1] ?? r.category),
         icon: r.icon,
         accent: r.accent,
         scope: r.scope,
@@ -94,7 +106,7 @@ export const boardsTemplatesModule: Module = {
         can_manage: canManage(ctx, r),
         published_at: r.published_at,
         updated_at: r.updated_at,
-        ...(detail ? { items: widgets.map((w) => ({ type: w.type, title: w.title || reg().get(w.type)?.label || w.type })), review: reviewOf(ctx.locationId, widgets) } : {}),
+        ...(detail ? { items: widgets.map((w) => ({ type: w.type, title: w.title || tx(ctx, reg().get(w.type)?.label || w.type) })), review: reviewText(ctx, reviewOf(ctx.locationId, widgets)) } : {}),
       };
     };
 
@@ -105,11 +117,13 @@ export const boardsTemplatesModule: Module = {
       const match = (name: string, description: string) => !q || `${name} ${description}`.toLowerCase().includes(q);
       const mine = db.all<TemplateRow>('SELECT * FROM board_templates WHERE location_id = ? ORDER BY updated_at DESC LIMIT 200', ctx.locationId).filter((r) => match(r.name, r.description) && (!cat || r.category === cat));
       const market = db.all<TemplateRow>("SELECT * FROM board_templates WHERE scope = 'marketplace' AND location_id <> ? ORDER BY installs DESC, published_at DESC LIMIT 200", ctx.locationId).filter((r) => match(r.name, r.description) && (!cat || r.category === cat));
+      // A starter is shown (and found) in the web app's language; installed without a new name it keeps its German one.
+      const shown = (s: (typeof STARTERS)[number]) => ({ name: tx(ctx, s.name), description: tx(ctx, s.description) });
       return {
-        starters: STARTERS.filter((s) => match(s.name, s.description)).map((s) => ({ key: s.key, name: s.name, description: s.description, icon: s.icon, accent: cleanAccent(s.accent) ?? '', widgets: s.widgets.length, preview: preview(s.widgets) })),
+        starters: STARTERS.filter((s) => match(s.name, s.description) || match(shown(s).name, shown(s).description)).map((s) => ({ key: s.key, ...shown(s), icon: s.icon, accent: cleanAccent(s.accent) ?? '', widgets: s.widgets.length, preview: preview(s.widgets) })),
         mine: mine.map((r) => out(ctx, r)),
         marketplace: market.map((r) => out(ctx, r)),
-        categories: TEMPLATE_CATEGORIES.map(([key, label]) => ({ key, label })),
+        categories: TEMPLATE_CATEGORIES.map(([key, label]) => ({ key, label: tx(ctx, label) })),
         names: NAMES,
         can_publish: isAdmin(ctx),
       };
@@ -119,7 +133,7 @@ export const boardsTemplatesModule: Module = {
     router.get('/api/board-templates/check', 'location', (ctx) => {
       const { board } = B().load(ctx, String(ctx.query.get('board_id') ?? '')) as { board: BoardRow };
       const t = templateFromState(stateOf(board), reg());
-      return { review: reviewOf(ctx.locationId, t.widgets), stripped: t.stripped, widgets: t.widgets.length, name: board.name, icon: board.icon };
+      return { review: reviewText(ctx, reviewOf(ctx.locationId, t.widgets)), stripped: dataLang(ctx.req) ? t.stripped.map((s) => strippedText(ctx, s)) : t.stripped, widgets: t.widgets.length, name: board.name, icon: board.icon };
     });
 
     // --- save a board as a template, publish ------------------------------------------------------------------------------------------------
@@ -152,7 +166,7 @@ export const boardsTemplatesModule: Module = {
         row = { id: newId(), location_id: ctx.locationId, owner_id: ctx.user?.id ?? null, owner_name: ctx.user?.name ?? 'API-Schlüssel', ...row0, scope, version: 1, installs: 0, source_board_id: board.id, created_at: t0, updated_at: t0, published_at: scope === 'marketplace' ? t0 : null, published_by: scope === 'marketplace' ? (ctx.user?.id ?? null) : null };
         db.insert('board_templates', row);
       }
-      return { ...out(ctx, row, true), stripped: t.stripped };
+      return { ...out(ctx, row, true), stripped: dataLang(ctx.req) ? t.stripped.map((s) => strippedText(ctx, s)) : t.stripped };
     });
 
     router.post('/api/board-templates/import', 'location', (ctx) => {

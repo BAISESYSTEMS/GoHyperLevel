@@ -33,6 +33,6 @@ export function loadVoiceInfo(force = false): Promise<VoiceInfo> {
 }
 
 /** The companion's plan for the current sub-account (cached connections). */
-export async function companionSpeech(p: CompanionPrefs, lang: 'de' | 'en' = 'de'): Promise<SpeechPlan> {
+export async function companionSpeech(p: CompanionPrefs, lang: 'de' | 'en' | 'es' = 'de'): Promise<SpeechPlan> {
   return speechPlan(p, await loadVoiceInfo(), lang);
 }

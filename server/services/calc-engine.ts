@@ -24,8 +24,12 @@ export { estGrundtarif };
 const pos = (v: number) => (Number.isFinite(v) && v > 0 ? v : 0);
 const sum = (a: number[]) => a.reduce((s, v) => s + v, 0);
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v));
+/** Numbers in texts and labels are German (API, MCP, CSV); the web app passes its own locale for what it shows. */
+const DE = 'de-DE';
+/** Euros in another locale's own format ("€49", "€12.50"). */
+const eurIn = (locale: string, v: number, min: number, max: number) => new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR', minimumFractionDigits: min, maximumFractionDigits: max }).format(v);
 /** 49 → "49 €", 12.5 → "12,50 €" */
-export const eur = (v: number) => `${new Intl.NumberFormat('de-DE', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }).format(v)} €`;
+export const eur = (v: number, locale = DE) => (locale === DE ? `${new Intl.NumberFormat('de-DE', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }).format(v)} €` : eurIn(locale, v, Number.isInteger(v) ? 0 : 2, 2));
 
 /** Weights from percentages: scaled to 1; all zero → equal weights. */
 function weights(shares: number[]): number[] {
@@ -300,7 +304,7 @@ function scalePlan(p: CalcPlan, f: number): CalcPlan {
 }
 
 /** The columns of the matrix and the input each one calculates with. `current` is the input as configured. */
-export function columnsOf(input: CalcInput): { columns: Column[]; inputs: CalcInput[] } {
+export function columnsOf(input: CalcInput, locale = DE): { columns: Column[]; inputs: CalcInput[] } {
   const m = input.matrix;
   const plans = input.pricing.plans;
   const ref = Math.min(m.plan_index, plans.length - 1);
@@ -312,24 +316,25 @@ export function columnsOf(input: CalcInput): { columns: Column[]; inputs: CalcIn
   if (m.columns === 'factor') {
     const r = plans[ref];
     // Besides the percentage, show what it means for the reference plan: base price, else step price, else setup fee.
-    const hint = (f: number) => (r.base_price > 0 ? eur(r.base_price * f) : r.unit_price > 0 ? `${eur(r.unit_price * f)}/Einheit` : r.setup_fee > 0 ? `${eur(r.setup_fee * f)} einmalig` : '');
+    const hint = (f: number) => (r.base_price > 0 ? eur(r.base_price * f, locale) : r.unit_price > 0 ? `${eur(r.unit_price * f, locale)}/Einheit` : r.setup_fee > 0 ? `${eur(r.setup_fee * f, locale)} einmalig` : '');
+    const comma = locale === DE ? ',' : new Intl.NumberFormat(locale).format(1.5).charAt(1);
     const columns = m.factors.map((f, i): Column => {
-      const pct = `${Math.round(f * 1000) / 10}`.replace('.', ',');
+      const pct = `${Math.round(f * 1000) / 10}`.replace('.', comma);
       const label = plans.length === 1 && hint(f) ? `${pct} % (${hint(f)})` : f === 1 ? '100 % (aktuell)' : `${pct} %`;
       return { key: `factor-${i}`, label, price: r.base_price * f, factor: f };
     });
     return { columns, inputs: m.factors.map((f) => withPlans(plans.map((p) => scalePlan(p, f)), f)) };
   }
-  const columns = m.prices.map((p, i): Column => ({ key: `price-${i}`, label: eur(p), price: p }));
+  const columns = m.prices.map((p, i): Column => ({ key: `price-${i}`, label: eur(p, locale), price: p }));
   return { columns, inputs: m.prices.map((p) => withPlans(plans.map((pl, i) => (i === ref ? { ...pl, base_price: p } : pl)))) };
 }
 
 /** The input as configured (the column "Aktuell"). */
-export function currentColumn(input: CalcInput): Column {
+export function currentColumn(input: CalcInput, locale = DE): Column {
   const ref = Math.min(input.matrix.plan_index, input.pricing.plans.length - 1);
   const plans = input.pricing.plans;
   const single = plans.length === 1;
-  return { key: 'current', label: single ? eur(plans[ref].base_price) : 'Aktuelle Preise', price: plans[ref].base_price };
+  return { key: 'current', label: single ? eur(plans[ref].base_price, locale) : 'Aktuelle Preise', price: plans[ref].base_price };
 }
 
 // --- unit economics, break-even ---------------------------------------------------------------------------------------
@@ -692,6 +697,8 @@ export interface RunOptions {
   column?: number;
   /** Add the tornado analysis to the focus. */
   sensitivity?: boolean;
+  /** Number format of the price columns' labels (default German; the web app passes its own). */
+  locale?: string;
 }
 
 function warningsOf(input: CalcInput, focus: Cell): string[] {
@@ -712,15 +719,15 @@ function warningsOf(input: CalcInput, focus: Cell): string[] {
 }
 
 /** Everything for one cell: unit economics, waterfall, projection and optionally the tornado. */
-export function detailOf(input: CalcInput, customers: number, column: number | -1 = -1, withSensitivity = false): Detail {
-  const { columns, inputs } = columnsOf(input);
+export function detailOf(input: CalcInput, customers: number, column: number | -1 = -1, withSensitivity = false, locale = DE): Detail {
+  const { columns, inputs } = columnsOf(input, locale);
   const idx = column >= 0 && column < columns.length ? column : -1;
   const vi = idx === -1 ? input : inputs[idx];
   const e = econ(vi);
   const cell = cellOf(vi, customers, e);
   return {
     customers: pos(customers),
-    column: idx === -1 ? currentColumn(input) : columns[idx],
+    column: idx === -1 ? currentColumn(input, locale) : columns[idx],
     cell,
     unit: unitEcon(vi, e),
     waterfall: waterfall(cell),
@@ -733,12 +740,12 @@ export function detailOf(input: CalcInput, customers: number, column: number | -
 /** The whole answer: matrix (customers × price variants), unit economics and break-even per column, and the focus cell. */
 export function run(raw: CalcInput, opts: RunOptions = {}): RunResult {
   const input = raw;
-  const { columns, inputs } = columnsOf(input);
+  const { columns, inputs } = columnsOf(input, opts.locale);
   const econs = inputs.map((i) => econ(i));
   const rows = input.matrix.customers;
   const matrix = rows.map((n) => econs.map((e, ci) => cellOf(inputs[ci], n, e)));
   const unit = econs.map((e, ci) => unitEcon(inputs[ci], e));
-  const focus = detailOf(input, opts.customers ?? input.customers.count, opts.column ?? -1, !!opts.sensitivity);
+  const focus = detailOf(input, opts.customers ?? input.customers.count, opts.column ?? -1, !!opts.sensitivity, opts.locale);
   return { version: 1, disclaimer: DISCLAIMER, warnings: warningsOf(input, focus.cell), rows, columns, matrix, unit, focus };
 }
 
@@ -750,8 +757,8 @@ export function resolveInput(partial: unknown, base?: CalcInput): CalcInput {
 
 // --- text and tables --------------------------------------------------------------------------------------------------
 
-const de = (v: number, digits = 0) => new Intl.NumberFormat('de-DE', { maximumFractionDigits: digits, minimumFractionDigits: 0 }).format(v);
-export const money = (v: number | null | undefined, digits = 0) => (v === null || v === undefined || !Number.isFinite(v) ? '–' : `${de(v, digits)} €`);
+const de = (v: number, digits = 0, locale = DE) => new Intl.NumberFormat(locale, { maximumFractionDigits: digits, minimumFractionDigits: 0 }).format(v);
+export const money = (v: number | null | undefined, digits = 0, locale = DE) => (v === null || v === undefined || !Number.isFinite(v) ? '–' : locale === DE ? `${de(v, digits)} €` : eurIn(locale, v, 0, digits));
 
 export type MetricKey = 'revenue_gross' | 'revenue_net' | 'contribution' | 'ebit' | 'net_profit' | 'margin';
 export const METRICS: { key: MetricKey; label: string; unit: 'eur' | 'pct' }[] = [
@@ -769,12 +776,14 @@ export function metricValue(cell: Cell, metric: MetricKey, period: 'month' | 'ye
   return (period === 'year' ? cell.y : cell.m)[metric];
 }
 
-/** One sentence answer, e.g. "Bei 300 Kunden zu 49 €: …". */
-export function headline(input: CalcInput, d: Detail): string {
+/** One sentence answer, e.g. "Bei 300 Kunden zu 49 €: …" (German words; `locale` only formats the numbers). */
+export function headline(input: CalcInput, d: Detail, locale = DE): string {
   const c = d.cell;
-  const price = input.pricing.plans.length === 1 && d.column.price > 0 ? ` zu ${eur(d.column.price)}` : '';
+  const n = (v: number, digits = 0) => de(v, digits, locale);
+  const m = (v: number) => money(v, 0, locale);
+  const price = input.pricing.plans.length === 1 && d.column.price > 0 ? ` zu ${eur(d.column.price, locale)}` : '';
   const be = d.unit.breakeven.customers;
-  return `Bei ${de(d.customers)} Kunden${price}: Umsatz netto ${money(c.m.revenue_net)}/Monat (${money(c.y.revenue_net)}/Jahr), nach variablen Kosten ${money(c.m.contribution)}, EBIT ${money(c.m.ebit)}/Monat, Nettogewinn ${money(c.m.net_profit)}/Monat (${money(c.y.net_profit)}/Jahr${c.margin === null ? '' : `, Marge ${de(c.margin, 1)} %`}). Break-even ${be === null ? 'nie bei diesen Preisen' : `ab ${de(be)} ${be === 1 ? 'Kunde' : 'Kunden'}`}. ${DISCLAIMER}.`;
+  return `Bei ${n(d.customers)} Kunden${price}: Umsatz netto ${m(c.m.revenue_net)}/Monat (${m(c.y.revenue_net)}/Jahr), nach variablen Kosten ${m(c.m.contribution)}, EBIT ${m(c.m.ebit)}/Monat, Nettogewinn ${m(c.m.net_profit)}/Monat (${m(c.y.net_profit)}/Jahr${c.margin === null ? '' : `, Marge ${n(c.margin, 1)} %`}). Break-even ${be === null ? 'nie bei diesen Preisen' : `ab ${n(be)} ${be === 1 ? 'Kunde' : 'Kunden'}`}. ${DISCLAIMER}.`;
 }
 
 /** The matrix as a flat table for CSV export: one row per customers × price variant, values per month and year. */

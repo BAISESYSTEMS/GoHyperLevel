@@ -7,6 +7,8 @@ import { isOpenAt, transcript, withDefaults } from '../services/ai-context.js';
 import { MODEL_RE } from '../services/ai-presets.js';
 import { MODES, wrapToolOutput, type Mode } from '../services/agent-safety.js';
 import { TEMPLATES, templateByKey } from '../services/agent-templates.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { AGENT_TEMPLATE_TEXTS } from '../i18n/data/templates-agents.js';
 import type { AgentConfig } from '../services/agent-runtime.js';
 import { callRoute } from '../services/mobile.js';
 import { getContact } from '../services/contacts.js';
@@ -309,7 +311,8 @@ export const agentCustomModule: Module = {
       const list = ctx.query.get('usable') === 'automation' ? rows.filter((a) => a.visibility !== 'private' || a.owner_id === u.id) : rows;
       return list.map((a) => out(a, u));
     });
-    router.get('/api/agents/templates', 'location', () => TEMPLATES);
+    // The gallery's name, description and suggestion in the web app's language; the agent a template creates stays German.
+    router.get('/api/agents/templates', 'location', (ctx) => localizeData(TEMPLATES, dataLang(ctx.req), AGENT_TEMPLATE_TEXTS, ['name', 'description', 'suggestion']));
     router.post('/api/agents', 'location', (ctx) => {
       const u = needUser(ctx);
       const b = ctx.body ?? {};

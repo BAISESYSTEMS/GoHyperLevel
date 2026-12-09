@@ -3,6 +3,9 @@ import { HttpError, bad, notFound, str } from '../core/http.js';
 import { id, now } from '../core/util.js';
 import { designPatch } from '../services/email-design.js';
 import { CATEGORIES, TEMPLATES, categoryLabel, metaOf, preview, searchTemplates, templateByKey } from '../services/mk-gallery.js';
+import type { GalleryTemplate } from '../services/mk-gallery-kit.js';
+import { dataLang, dataText, localizeData } from '../i18n/data.js';
+import { EMAIL_TEMPLATE_TEXTS } from '../i18n/data/templates-email.js';
 import type { Tool } from './mcp.js';
 
 /**
@@ -47,14 +50,24 @@ export const mkGalleryModule: Module = {
     router.get('/api/email-gallery', 'location', (ctx) => {
       const q = (ctx.query.get('q') ?? '').slice(0, 100);
       const category = ctx.query.get('category') ?? '';
-      const found = searchTemplates(q, category);
+      // In the web app's language a template is also found by its translated name, description and category.
+      const lang = dataLang(ctx.req);
+      const tr = (s: string) => dataText(s, lang, EMAIL_TEMPLATE_TEXTS);
+      const also = lang ? (t: GalleryTemplate) => ({ name: tr(t.name), rest: `${tr(t.description)} ${tr(categoryLabel(t.category))}` }) : undefined;
+      const found = searchTemplates(q, category, also);
       // The counts per category belong to the search (without the category filter), so the chips show what a click would give.
-      const all = searchTemplates(q, '');
-      return {
-        total: TEMPLATES.length,
-        categories: CATEGORIES.map((c) => ({ ...c, count: all.filter((t) => t.category === c.key).length })),
-        templates: found.map(metaOf),
-      };
+      const all = searchTemplates(q, '', also);
+      // Shown: chip labels and hints, names, descriptions, category badges. Keys, subjects and preheaders stay as they are.
+      return localizeData(
+        {
+          total: TEMPLATES.length,
+          categories: CATEGORIES.map((c) => ({ ...c, count: all.filter((t) => t.category === c.key).length })),
+          templates: found.map(metaOf),
+        },
+        lang,
+        EMAIL_TEMPLATE_TEXTS,
+        ['label', 'name', 'description', 'category_label'],
+      );
     });
 
     /** One template with its design (for the editor and the API) and a finished preview with sample data. */
@@ -63,7 +76,11 @@ export const mkGalleryModule: Module = {
       if (!t) throw notFound('Vorlage nicht gefunden');
       const design = t.build();
       const loc = app.location(ctx.locationId);
-      return { ...metaOf(t), design, ...preview(design, { name: loc?.name, address: loc?.address }, t.subject) };
+      // The name stays German here: the web app names a new campaign after it (the list sends it translated for display).
+      const meta = metaOf(t);
+      const lang = dataLang(ctx.req);
+      const shown = lang ? { category_label: dataText(meta.category_label, lang, EMAIL_TEMPLATE_TEXTS), description: dataText(meta.description, lang, EMAIL_TEMPLATE_TEXTS) } : {};
+      return { ...meta, ...shown, design, ...preview(design, { name: loc?.name, address: loc?.address }, t.subject) };
     });
 
     /**

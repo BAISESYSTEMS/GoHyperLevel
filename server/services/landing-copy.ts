@@ -191,7 +191,7 @@ const de: Copy = {
       ['SEPA', 'Lastschrift-Mandate und Überweisungsdateien – auch ohne Stripe.'],
       ['DATEV', 'Buchungsstapel und Belege für deine Steuerberatung.'],
       ['Server in der EU', 'Selbst gehostet auf deinem Server, die Cloud läuft in Frankfurt am Main.'],
-      ['Deutsch & Englisch', 'Die Oberfläche auf Deutsch und Englisch, je Person wählbar; die meistgenutzten Bereiche sind übersetzt, weitere folgen.'],
+      ['Deutsch, Englisch & Spanisch', 'Die ganze Oberfläche auf Deutsch, Englisch und Spanisch, je Person wählbar – samt Touren, Handbuch und Workflow-Katalog.'],
     ],
   },
   move: {
@@ -516,7 +516,7 @@ const en: Copy = {
       ['SEPA', 'Direct debit mandates and transfer files – without Stripe, too.'],
       ['DATEV', 'Booking batches and receipts for your tax advisor.'],
       ['Servers in the EU', 'Self-hosted on your server; the cloud runs in Frankfurt am Main.'],
-      ['German & English', 'The interface in German and English, chosen per person; the most used areas are translated, more follow.'],
+      ['German, English & Spanish', 'The whole interface in German, English and Spanish, chosen per person – tours, handbook and workflow catalogue included.'],
     ],
   },
   move: {

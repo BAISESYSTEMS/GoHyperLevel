@@ -4,16 +4,38 @@ import { now } from '../core/util.js';
 import { cleanAccent, cleanIcon, cleanLine, emptySpec, LIMITS, normalizeSpec, parseSpec, type BoardState } from '../services/boards-model.js';
 import { DEFAULT_EMBED_HOSTS, cleanHost } from '../services/boards-embed.js';
 import { boardData, denial } from '../services/boards-data.js';
+import { boardWord, localizeBoardData } from '../services/boards-data-i18n.js';
 import { BoardsHub, type BoardSub } from '../services/boards-hub.js';
 import { applyPatch, type PatchResult } from '../services/boards-patch.js';
 import { boardOut, canRedo, canUndo, createBoard, deleteBoard, listVersions, loadBoard, redoBoard, restoreVersion, saveState, stateOf, undoBoard, versionOut, versionRow, visibleBoards, actorOf, type Access, type BoardRow, type VersionKind } from '../services/boards-store.js';
 import { starterByKey, stateFromTemplate } from '../services/boards-templates.js';
-import { CATEGORIES, boardWidgets } from '../services/boards-widgets.js';
+import { CATEGORIES, boardWidgets, type ConfigField, type Described } from '../services/boards-widgets.js';
 import { registerCoreWidgets } from '../services/boards-widgets-core.js';
 import { callRoute } from '../services/route-call.js';
 import { loginOf, sweepOnLoginChange } from '../services/stream-login.js';
 import { accessibleSpaces } from '../services/wiki-store.js';
+import { dataLang, dataText, type DataLang } from '../i18n/data.js';
+import { BOARD_TEMPLATE_TEXTS } from '../i18n/data/templates-boards.js';
 import { PURPOSES } from './ai-assistant.js';
+
+/** A settings field of the widget picker in the web app's language: label, hint, placeholder, the labels of its choices. */
+function localizeField(f: ConfigField, lang: DataLang): ConfigField {
+  const tx = (s: string) => dataText(s, lang, BOARD_TEMPLATE_TEXTS);
+  return {
+    ...f,
+    label: tx(f.label),
+    ...(f.hint !== undefined ? { hint: tx(f.hint) } : {}),
+    ...(f.placeholder !== undefined ? { placeholder: tx(f.placeholder) } : {}),
+    ...(f.options ? { options: f.options.map(([value, label]): [string, string] => [value, tx(label)]) } : {}),
+    ...(f.item ? { item: f.item.map((x) => localizeField(x, lang)) } : {}),
+  };
+}
+
+/** A widget type of the picker in the web app's language; type, category key, values and defaults stay as they are. */
+function localizeWidget(d: Described, lang: DataLang): Described {
+  const tx = (s: string) => dataText(s, lang, BOARD_TEMPLATE_TEXTS);
+  return { ...d, label: tx(d.label), description: tx(d.description), category_label: tx(d.category_label), keywords: d.keywords.map(tx), access_label: tx(d.access_label), fields: d.fields.map((f) => localizeField(f, lang)) };
+}
 
 /**
  * Living Boards: workspaces a person composes from widgets – by dragging, or by saying what they want to see (the
@@ -181,11 +203,15 @@ export const boardsModule: Module = {
     };
 
     // --- catalogue, options, preferences (static paths first: they must win over /api/boards/:id) -----------------------------
-    router.get('/api/boards/widgets', 'location', () => ({
-      widgets: reg.catalogue(),
-      categories: CATEGORIES.map(([key, label]) => ({ key, label })),
-      limits: { widgets: LIMITS.widgets, ops: LIMITS.ops },
-    }));
+    router.get('/api/boards/widgets', 'location', (ctx) => {
+      const lang = dataLang(ctx.req);
+      const widgets = reg.catalogue();
+      return {
+        widgets: lang ? widgets.map((d) => localizeWidget(d, lang)) : widgets,
+        categories: CATEGORIES.map(([key, label]) => ({ key, label: dataText(label, lang, BOARD_TEMPLATE_TEXTS) })),
+        limits: { widgets: LIMITS.widgets, ops: LIMITS.ops },
+      };
+    });
 
     /** Choices for the id fields of the settings panel, from the viewer's own data (guards apply). */
     router.get('/api/boards/options/:source', 'location', async (ctx) => {
@@ -208,7 +234,7 @@ export const boardsModule: Module = {
           return { options: list(r?.reports ?? r, (x) => x.id, (x) => x.name, (x) => String(x.config?.viz ?? '')) };
         }
         case 'workflows':
-          return { options: list(await call('/api/workflows'), (r) => r.id, (r) => r.name, (r) => (r.status === 'active' ? 'aktiv' : 'Entwurf')) };
+          return { options: list(await call('/api/workflows'), (r) => r.id, (r) => r.name, (r) => boardWord(r.status === 'active' ? 'aktiv' : 'Entwurf', dataLang(ctx.req))) };
         case 'forms':
           return { options: list(await call('/api/forms'), (r) => r.id, (r) => r.name) };
         case 'smart_lists':
@@ -511,7 +537,8 @@ export const boardsModule: Module = {
       const { board } = loadBoard(app, ctx, ctx.params.id);
       const ids = String(ctx.query.get('ids') ?? '').split(',').filter(Boolean).slice(0, LIMITS.widgets);
       ctx.skipAfterWrite = true;
-      return { data: await boardData(app, ctx, parseSpec(board.spec), reg, ids.length ? ids : undefined), version: board.head, at: now() };
+      const spec = parseSpec(board.spec);
+      return { data: localizeBoardData(await boardData(app, ctx, spec, reg, ids.length ? ids : undefined), spec, dataLang(ctx.req)), version: board.head, at: now() };
     });
 
     // --- live: Server-Sent Events, like the Team-Chat ------------------------------------------------------------------------------

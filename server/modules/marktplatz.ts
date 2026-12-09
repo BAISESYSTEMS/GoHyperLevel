@@ -18,6 +18,9 @@ import { autoChecks, mergeReview } from '../services/werkstatt/review.js';
 import { probeSandbox } from '../services/werkstatt/sandbox.js';
 import { captureScreenshot, screenshotsEnabled } from '../services/werkstatt/screenshot.js';
 import { canManage, getPlugin, getVersion, versionsOf, type InstallRow, type PluginRow } from '../services/werkstatt/store.js';
+import { dataLang, type DataLang } from '../i18n/data.js';
+import { werkstattEffort, werkstattScopes, werkstattText } from '../i18n/data/werkstatt.js';
+import { localBrief, localHealth } from './plugins.js';
 
 /**
  * Marktplatz: where plugins are discovered and installed. Listing with categories, search, screenshots, ratings,
@@ -33,6 +36,23 @@ const jsonOr = <T>(s: unknown, fallback: T): T => {
     return fallback;
   }
 };
+
+// --- answers in the web app's language (header x-pghl-lang; server/i18n/data/werkstatt.ts) ------------------------------------
+// Category names, permission labels, review checks, the Denkstufe and the reasons the server gives. Plugin names,
+// descriptions, changelogs, the AI's review summary and what people wrote stay as they are; keys and ids too.
+type Obj = Record<string, any>;
+const wt = (s: unknown, lang: DataLang | null) => (typeof s === 'string' ? werkstattText(s, lang) : s);
+/** A card: category, permissions and (admins) the last error. */
+const localCard = <T extends Obj>(c: T, lang: DataLang | null): T =>
+  !lang ? c : { ...c, category_label: wt(c.category_label, lang), scopes: werkstattScopes(c.scopes ?? [], lang), ...(c.health ? { health: localHealth(c.health, lang) } : {}) };
+/** A security review: the labels and notes of the checklist and the Denkstufe (the AI's summary stays). */
+const localReview = <T extends Obj | null>(r: T, lang: DataLang | null): T =>
+  !lang || !r ? r : { ...r, checks: (r.checks ?? []).map((c: Obj) => ({ ...c, label: wt(c.label, lang), note: wt(c.note, lang) })), effort: r.effort ? werkstattEffort(r.effort, lang) : r.effort };
+/** The Pro features of the license info. */
+const localLicense = <T extends { features: { id: string; label: string }[] }>(l: T, lang: DataLang | null): T => (lang ? { ...l, features: werkstattScopes(l.features, lang) } : l);
+/** The publish dialog: both reviews, why a second opinion is not possible, the Pro features. */
+const localCheck = <T extends Obj>(s: T, lang: DataLang | null): T =>
+  !lang ? s : { ...s, review: localReview(s.review, lang), second_opinion: localReview(s.second_opinion, lang), second_state: s.second_state ? { ...s.second_state, reason: wt(s.second_state.reason, lang) } : s.second_state, license: localLicense(s.license, lang) };
 
 export const marktplatzModule: Module = {
   name: 'marktplatz',
@@ -125,15 +145,18 @@ export const marktplatzModule: Module = {
       const q = String(ctx.query.get('q') ?? '').trim().toLowerCase().slice(0, 80);
       const cat = String(ctx.query.get('category') ?? '');
       const sort = String(ctx.query.get('sort') ?? 'popular');
+      const lang = dataLang(ctx.req);
       let rows = listed().filter((p) => p.status !== 'killed' || u.role === 'admin');
       if (cat) rows = rows.filter((p) => p.category === cat);
-      if (q) rows = rows.filter((p) => `${p.name} ${p.description} ${CATEGORIES.find(([k]) => k === p.category)?.[1] ?? ''}`.toLowerCase().includes(q));
-      const cards = rows.map((p) => card(p, u, ctx.locationId));
+      // The search also finds the category name the app shows in English or Spanish.
+      const shown = (p: PluginRow) => (lang ? ` ${wt(CATEGORIES.find(([k]) => k === p.category)?.[1] ?? '', lang)}` : '');
+      if (q) rows = rows.filter((p) => `${p.name} ${p.description} ${CATEGORIES.find(([k]) => k === p.category)?.[1] ?? ''}${shown(p)}`.toLowerCase().includes(q));
+      const cards = rows.map((p) => localCard(card(p, u, ctx.locationId), lang));
       if (sort === 'rating') cards.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0) || b.reviews - a.reviews);
       else if (sort === 'new') cards.sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)));
       else cards.sort((a, b) => b.installs - a.installs || (b.rating ?? 0) - (a.rating ?? 0));
       const counts = Object.fromEntries(CATEGORIES.map(([k]) => [k, listed().filter((p) => p.category === k && p.status !== 'killed').length]));
-      return { plugins: cards, categories: CATEGORIES.map(([key, label]) => ({ key, label, count: counts[key] })), names: NAMES, can_install: isTeam(u), license: licenseInfo(app) };
+      return { plugins: cards, categories: CATEGORIES.map(([key, label]) => ({ key, label: wt(label, lang), count: counts[key] })), names: NAMES, can_install: isTeam(u), license: localLicense(licenseInfo(app), lang) };
     });
     router.get('/api/marktplatz/:id', 'location', (ctx) => {
       const u = actor(ctx);
@@ -148,12 +171,15 @@ export const marktplatzModule: Module = {
       const installedV = own?.version_id ? getVersion(app, own.version_id) : undefined;
       const newer = installedV ? changelog.filter((c) => c.at > installedV.created_at) : [];
       const added = installedV ? newScopes(installedV.manifest.scopes, mv.manifest.scopes) : [];
+      const lang = dataLang(ctx.req);
+      // Default changelogs ("Erste Version", "Importiert" …) in the app's language; written ones stay.
+      const logIn = (rows: typeof changelog) => (lang ? rows.map((c) => ({ ...c, changelog: wt(c.changelog, lang) as string })) : rows);
       return {
-        ...card(p, u, ctx.locationId),
+        ...localCard(card(p, u, ctx.locationId), lang),
         long_description: p.description,
         entries: { page: mv.manifest.entries.page ?? null, panels: mv.manifest.entries.panels ?? [], widgets: mv.manifest.entries.widgets ?? [], actions: mv.manifest.entries.actions ?? [], jobs: mv.manifest.entries.jobs ?? [] },
-        changelog,
-        update: own && own.version_id && own.version_id !== p.market_version_id ? { from: installedV?.version ?? '', to: mv.version, changelog: newer, new_scopes: added.map((k) => ({ key: k, label: SCOPES[k]?.label ?? k, risk: SCOPES[k]?.risk ?? 'medium' })) } : null,
+        changelog: logIn(changelog),
+        update: own && own.version_id && own.version_id !== p.market_version_id ? { from: installedV?.version ?? '', to: mv.version, changelog: logIn(newer), new_scopes: werkstattScopes(added.map((k) => ({ key: k, label: SCOPES[k]?.label ?? k, risk: SCOPES[k]?.risk ?? 'medium' })), lang) } : null,
         my_review: db.get('SELECT rating, body FROM plugin_reviews WHERE plugin_id = ? AND user_id = ?', p.id, u.id) ?? null,
         can_review: !!own,
       };
@@ -178,7 +204,7 @@ export const marktplatzModule: Module = {
       const hosts = m.externalHosts ?? [];
       if (hosts.some((h) => !policy.allowed_hosts.includes(h))) throw new HttpError(409, `Das Plugin nutzt externe Hosts, die ein Admin noch nicht freigegeben hat: ${hosts.filter((h) => !policy.allowed_hosts.includes(h)).join(', ')}.`);
       upsertInstall(app, { pluginId: p.id, locationId: ctx.locationId, userId: scope === 'private' ? u.id : null, versionId: v.id, consent: v.manifest.scopes, by: u.id });
-      return card(p, u, ctx.locationId);
+      return localCard(card(p, u, ctx.locationId), dataLang(ctx.req));
     });
     router.post('/api/marktplatz/:id/update', 'location', (ctx) => {
       requirePro(app, 'marktplatz');
@@ -194,7 +220,7 @@ export const marktplatzModule: Module = {
         if (added.length && !consentMatches(ctx.body?.consent, v.manifest.scopes)) throw bad('Die neue Version fragt zusätzliche Berechtigungen an – bitte bestätigen.');
         upsertInstall(app, { pluginId: p.id, locationId: ctx.locationId, userId: i.user_id, versionId: v.id, enabled: i.enabled === 1, consent: v.manifest.scopes, by: u.id });
       }
-      return card(p, u, ctx.locationId);
+      return localCard(card(p, u, ctx.locationId), dataLang(ctx.req));
     });
 
     // --- ratings and reviews ---------------------------------------------------------------------------------------------------
@@ -211,7 +237,7 @@ export const marktplatzModule: Module = {
       const p = reviewable(u, ctx.locationId, ctx.params.id);
       const rows = db.all<any>('SELECT r.*, u.name AS user_name FROM plugin_reviews r LEFT JOIN users u ON u.id = r.user_id WHERE r.plugin_id = ? ORDER BY r.updated_at DESC LIMIT 100', p.id);
       // Like the wish list: names and sub-accounts only for the agency.
-      return rows.map((r) => ({ id: r.id, rating: r.rating, body: r.body, mine: r.user_id === u.id, author: u.role === 'admin' ? `${r.user_name ?? ''} (${loc(r.location_id)?.name ?? ''})` : r.user_id === u.id ? 'Du' : '', created_at: r.created_at, updated_at: r.updated_at }));
+      return rows.map((r) => ({ id: r.id, rating: r.rating, body: r.body, mine: r.user_id === u.id, author: u.role === 'admin' ? `${r.user_name ?? ''} (${loc(r.location_id)?.name ?? ''})` : r.user_id === u.id ? wt('Du', dataLang(ctx.req)) : '', created_at: r.created_at, updated_at: r.updated_at }));
     });
     router.put('/api/marktplatz/:id/reviews', 'location', (ctx) => {
       const u = user(ctx);
@@ -221,7 +247,7 @@ export const marktplatzModule: Module = {
       if (!(rating >= 1 && rating <= 5)) throw bad('Bewertung: 1 bis 5 Sterne.');
       const body = str(ctx.body?.body, 'Text', { max: 1000 });
       db.run('INSERT INTO plugin_reviews (id, plugin_id, location_id, user_id, rating, body, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(plugin_id, user_id) DO UPDATE SET rating = excluded.rating, body = excluded.body, location_id = excluded.location_id, updated_at = excluded.updated_at', newId(), p.id, ctx.locationId, u.id, rating, body, now(), now());
-      return { ok: true, health: healthOf(app, p.id) };
+      return { ok: true, health: localHealth(healthOf(app, p.id), dataLang(ctx.req)) };
     });
     router.delete('/api/marktplatz/:id/reviews', 'location', (ctx) => {
       const u = user(ctx);
@@ -317,7 +343,7 @@ export const marktplatzModule: Module = {
       // Only a top model judges code – the same gate as for writing it.
       const refused = gateProblem(app, ctx.locationId, 'werkstatt_review', ctx.user);
       if (refused) throw new HttpError(409, refused);
-      return reviewOnce(ctx, p, v, 'werkstatt_review', 'review');
+      return localReview(await reviewOnce(ctx, p, v, 'werkstatt_review', 'review'), dataLang(ctx.req));
     });
     /** The publish dialog: both verdicts, and what is still missing (a second opinion, Pro). */
     const checkState = (p: PluginRow, locationId: string, user: User, versionId?: string) => {
@@ -331,7 +357,7 @@ export const marktplatzModule: Module = {
       adminOnly(ctx);
       const p = getPlugin(app, ctx.params.id);
       if (!p) throw notFound('Plugin nicht gefunden');
-      return checkState(p, ctx.locationId, ctx.user!, String(ctx.query.get('version_id') ?? ''));
+      return localCheck(checkState(p, ctx.locationId, ctx.user!, String(ctx.query.get('version_id') ?? '')), dataLang(ctx.req));
     });
     /** Pro: the same checklist answered independently by a different top model. */
     router.post('/api/marktplatz/:id/second-opinion', 'location', async (ctx) => {
@@ -345,9 +371,9 @@ export const marktplatzModule: Module = {
       if (!st.available) throw new HttpError(409, st.reason);
       aiProblem(ctx.locationId, 'Die Zweitmeinung');
       await reviewOnce(ctx, p, v, 'werkstatt_review2', 'second_opinion');
-      return checkState(p, ctx.locationId, ctx.user!, v.id);
+      return localCheck(checkState(p, ctx.locationId, ctx.user!, v.id), dataLang(ctx.req));
     });
-    router.get('/api/marktplatz/:id/security-reviews', 'admin', (ctx) => db.all('SELECT * FROM plugin_security_reviews WHERE plugin_id = ? ORDER BY created_at DESC LIMIT 20', ctx.params.id).map(reviewRow));
+    router.get('/api/marktplatz/:id/security-reviews', 'admin', (ctx) => db.all('SELECT * FROM plugin_security_reviews WHERE plugin_id = ? ORDER BY created_at DESC LIMIT 20', ctx.params.id).map((r) => localReview(reviewRow(r), dataLang(ctx.req))));
     router.post('/api/marktplatz/:id/publish', 'location', async (ctx) => {
       adminOnly(ctx);
       requirePro(app, 'marktplatz');
@@ -372,7 +398,7 @@ export const marktplatzModule: Module = {
       // People who run an older version hear that an update is there.
       const people = db.all<{ installed_by: string }>(`SELECT DISTINCT installed_by FROM plugin_installs WHERE plugin_id = ? AND version_id IS NOT NULL AND version_id <> ? AND installed_by IS NOT NULL`, p.id, v.id).map((r) => r.installed_by);
       if (people.length) void Promise.resolve(app.services.pushNotify?.({ userIds: people, kind: 'plugin', title: `Update für „${v.manifest.name}“`, body: v.changelog || `Version ${v.version}`, url: `/app/marktplatz/${p.id}`, tag: `plugin-update-${p.id}` })).catch(() => {});
-      return card(getPlugin(app, p.id)!, ctx.user!, ctx.locationId);
+      return localCard(card(getPlugin(app, p.id)!, ctx.user!, ctx.locationId), dataLang(ctx.req));
     });
     router.post('/api/marktplatz/:id/unpublish', 'admin', (ctx) => {
       const p = getPlugin(app, ctx.params.id);
@@ -388,7 +414,7 @@ export const marktplatzModule: Module = {
       return {
         plugins: db.all<PluginRow>('SELECT * FROM plugins ORDER BY updated_at DESC LIMIT 300').map((p) => {
           const last = db.get<any>('SELECT * FROM plugin_security_reviews WHERE plugin_id = ? ORDER BY created_at DESC LIMIT 1', p.id);
-          return { ...P().pluginBrief(p, ctx.user!, ctx.locationId), health: healthOf(app, p.id), review: last ? reviewRow(last) : null, market_version: getVersion(app, p.market_version_id)?.version ?? '' };
+          return { ...localBrief(P().pluginBrief(p, ctx.user!, ctx.locationId), dataLang(ctx.req)), health: localHealth(healthOf(app, p.id), dataLang(ctx.req)), review: last ? localReview(reviewRow(last), dataLang(ctx.req)) : null, market_version: getVersion(app, p.market_version_id)?.version ?? '' };
         }),
       };
     });

@@ -10,7 +10,7 @@
  */
 
 export type TriggerPriority = 'interrupt' | 'digest';
-export type Lang = 'de' | 'en';
+export type Lang = 'de' | 'en' | 'es';
 
 export interface TriggerDef {
   id: string;
@@ -111,7 +111,7 @@ const clip = (s: unknown, n: number) => {
 const personOf = (c: any) => clip([c?.first_name, c?.last_name].filter(Boolean).join(' ') || c?.name || c?.company || c?.email || c?.phone || '', 60);
 const euro = (cents: number, lang: Lang, cur = 'EUR') => {
   try {
-    return new Intl.NumberFormat(lang === 'en' ? 'en-GB' : 'de-DE', { style: 'currency', currency: cur || 'EUR', maximumFractionDigits: 0 }).format((Number(cents) || 0) / 100);
+    return new Intl.NumberFormat(lang === 'en' ? 'en-GB' : lang === 'es' ? 'es-ES' : 'de-DE', { style: 'currency', currency: cur || 'EUR', maximumFractionDigits: 0 }).format((Number(cents) || 0) / 100);
   } catch {
     return `${Math.round((Number(cents) || 0) / 100)} ${cur}`;
   }
@@ -122,58 +122,58 @@ const euro = (cents: number, lang: Lang, cur = 'EUR') => {
  * not qualify (e.g. a review with three stars). Pure.
  */
 export function triggerMessage(trigger: string, data: Record<string, any>, lang: Lang): TriggerMessage | null {
-  const L = (de: string, en: string) => (lang === 'en' ? en : de);
+  const L = (de: string, en: string, es: string) => (lang === 'en' ? en : lang === 'es' ? es : de);
   switch (trigger) {
     case 'lead_new': {
       const c = data.contact ?? {};
-      const who = personOf(c) || L('Ein neuer Kontakt', 'A new contact');
+      const who = personOf(c) || L('Ein neuer Kontakt', 'A new contact', 'Un contacto nuevo');
       const src = clip(c.source, 40);
       return {
-        title: L(`Neuer Lead: ${who}`, `New lead: ${who}`),
-        say: L(`Neuer Lead: ${who}${src ? ` über ${src}` : ''}. Soll ich eine kurze Begrüßung entwerfen?`, `New lead: ${who}${src ? ` via ${src}` : ''}. Shall I draft a short welcome?`),
-        action: { label: L('Begrüßung entwerfen', 'Draft a welcome'), prompt: L('Entwirf eine kurze, persönliche Begrüßung für den ausgewählten neuen Kontakt – noch nicht senden, erst zeigen.', 'Draft a short, personal welcome for the selected new contact – do not send it yet, show it first.'), entity: { type: 'contact', id: String(data.contactId ?? c.id ?? ''), label: who } },
+        title: L(`Neuer Lead: ${who}`, `New lead: ${who}`, `Nuevo lead: ${who}`),
+        say: L(`Neuer Lead: ${who}${src ? ` über ${src}` : ''}. Soll ich eine kurze Begrüßung entwerfen?`, `New lead: ${who}${src ? ` via ${src}` : ''}. Shall I draft a short welcome?`, `Nuevo lead: ${who}${src ? ` a través de ${src}` : ''}. ¿Redacto un breve mensaje de bienvenida?`),
+        action: { label: L('Begrüßung entwerfen', 'Draft a welcome', 'Redactar bienvenida'), prompt: L('Entwirf eine kurze, persönliche Begrüßung für den ausgewählten neuen Kontakt – noch nicht senden, erst zeigen.', 'Draft a short, personal welcome for the selected new contact – do not send it yet, show it first.', 'Redacta una bienvenida breve y personal para el nuevo contacto seleccionado – no la envíes todavía, muéstramela primero.'), entity: { type: 'contact', id: String(data.contactId ?? c.id ?? ''), label: who } },
       };
     }
     case 'message_unanswered': {
-      const who = personOf(data.contact ?? data) || L('Ein Kontakt', 'A contact');
+      const who = personOf(data.contact ?? data) || L('Ein Kontakt', 'A contact', 'Un contacto');
       const mins = Math.max(1, Math.round(Number(data.minutes) || 0));
-      const wait = mins >= 120 ? L(`${Math.floor(mins / 60)} Stunden`, `${Math.floor(mins / 60)} hours`) : L(`${mins} Minuten`, `${mins} minutes`);
+      const wait = mins >= 120 ? L(`${Math.floor(mins / 60)} Stunden`, `${Math.floor(mins / 60)} hours`, `${Math.floor(mins / 60)} horas`) : L(`${mins} Minuten`, `${mins} minutes`, `${mins} minutos`);
       return {
-        title: L(`${who} wartet seit ${wait}`, `${who} has been waiting ${wait}`),
-        say: L(`${who} wartet seit ${wait} auf eine Antwort. Soll ich antworten?`, `${who} has been waiting ${wait} for an answer. Shall I reply?`),
-        action: { label: L('Antwort entwerfen', 'Draft a reply'), prompt: L('Entwirf eine Antwort auf die letzte Nachricht der ausgewählten Konversation – noch nicht senden, erst zeigen.', 'Draft a reply to the last message of the selected conversation – do not send it yet, show it first.'), entity: { type: 'conversation', id: String(data.conversationId ?? ''), label: who } },
+        title: L(`${who} wartet seit ${wait}`, `${who} has been waiting ${wait}`, `${who} espera desde hace ${wait}`),
+        say: L(`${who} wartet seit ${wait} auf eine Antwort. Soll ich antworten?`, `${who} has been waiting ${wait} for an answer. Shall I reply?`, `${who} lleva ${wait} esperando una respuesta. ¿Respondo?`),
+        action: { label: L('Antwort entwerfen', 'Draft a reply', 'Redactar respuesta'), prompt: L('Entwirf eine Antwort auf die letzte Nachricht der ausgewählten Konversation – noch nicht senden, erst zeigen.', 'Draft a reply to the last message of the selected conversation – do not send it yet, show it first.', 'Redacta una respuesta al último mensaje de la conversación seleccionada – no la envíes todavía, muéstramela primero.'), entity: { type: 'conversation', id: String(data.conversationId ?? ''), label: who } },
       };
     }
     case 'invoice_overdue': {
       const i = data.invoice ?? {};
-      const who = personOf(data.contact ?? i) || L('dem Kunden', 'the customer');
-      const num = clip(i.number, 30) || L('ohne Nummer', 'without number');
+      const who = personOf(data.contact ?? i) || L('dem Kunden', 'the customer', 'el cliente');
+      const num = clip(i.number, 30) || L('ohne Nummer', 'without number', 'sin número');
       const open = euro(Number(i.total_cents ?? 0) - Number(i.paid_cents ?? 0) - Number(i.credited_cents ?? 0) - Number(i.deducted_cents ?? 0), lang, i.currency);
       return {
-        title: L(`Rechnung ${num} ist überfällig`, `Invoice ${num} is overdue`),
-        say: L(`Die Rechnung ${num} von ${who} ist jetzt überfällig, ${open} offen. Soll ich eine freundliche Erinnerung vorbereiten?`, `Invoice ${num} from ${who} is now overdue, ${open} open. Shall I prepare a friendly reminder?`),
-        action: { label: L('Erinnerung vorbereiten', 'Prepare a reminder'), prompt: L(`Bereite für die ausgewählte überfällige Rechnung ${num} eine freundliche Zahlungserinnerung vor – erst zeigen, nicht senden.`, `Prepare a friendly payment reminder for the selected overdue invoice ${num} – show it first, do not send.`), entity: { type: 'invoice', id: String(i.id ?? data.invoiceId ?? ''), label: num } },
+        title: L(`Rechnung ${num} ist überfällig`, `Invoice ${num} is overdue`, `La factura ${num} está vencida`),
+        say: L(`Die Rechnung ${num} von ${who} ist jetzt überfällig, ${open} offen. Soll ich eine freundliche Erinnerung vorbereiten?`, `Invoice ${num} from ${who} is now overdue, ${open} open. Shall I prepare a friendly reminder?`, `La factura ${num} de ${who} acaba de vencer, ${open} pendiente. ¿Preparo un recordatorio amable?`),
+        action: { label: L('Erinnerung vorbereiten', 'Prepare a reminder', 'Preparar recordatorio'), prompt: L(`Bereite für die ausgewählte überfällige Rechnung ${num} eine freundliche Zahlungserinnerung vor – erst zeigen, nicht senden.`, `Prepare a friendly payment reminder for the selected overdue invoice ${num} – show it first, do not send.`, `Prepara un recordatorio de pago amable para la factura vencida seleccionada ${num} – muéstramelo primero, no lo envíes.`), entity: { type: 'invoice', id: String(i.id ?? data.invoiceId ?? ''), label: num } },
       };
     }
     case 'appointment_soon': {
       const a = data.appointment ?? {};
       const mins = Math.max(0, Math.round(Number(data.minutesToStart) || 0));
-      const title = clip(a.title, 60) || L('Termin', 'appointment');
+      const title = clip(a.title, 60) || L('Termin', 'appointment', 'cita');
       return {
-        title: L(`In ${mins} Minuten: ${title}`, `In ${mins} minutes: ${title}`),
-        say: L(`In ${mins} Minuten beginnt „${title}“. Soll ich dich kurz vorbereiten?`, `“${title}” starts in ${mins} minutes. Shall I brief you?`),
-        action: { label: L('Kurz vorbereiten', 'Brief me'), prompt: L('Bereite mich in drei Sätzen auf den ausgewählten Termin vor: wer, worum es geht, worauf ich achten sollte.', 'Brief me in three sentences on the selected appointment: who, what it is about, what to watch out for.'), entity: { type: 'appointment', id: String(a.id ?? ''), label: title } },
+        title: L(`In ${mins} Minuten: ${title}`, `In ${mins} minutes: ${title}`, `En ${mins} minutos: ${title}`),
+        say: L(`In ${mins} Minuten beginnt „${title}“. Soll ich dich kurz vorbereiten?`, `“${title}” starts in ${mins} minutes. Shall I brief you?`, `“${title}” empieza en ${mins} minutos. ¿Te preparo brevemente?`),
+        action: { label: L('Kurz vorbereiten', 'Brief me', 'Prepárame'), prompt: L('Bereite mich in drei Sätzen auf den ausgewählten Termin vor: wer, worum es geht, worauf ich achten sollte.', 'Brief me in three sentences on the selected appointment: who, what it is about, what to watch out for.', 'Prepárame en tres frases para la cita seleccionada: quién, de qué trata, a qué debo prestar atención.'), entity: { type: 'appointment', id: String(a.id ?? ''), label: title } },
       };
     }
     case 'review_negative': {
       const rating = Number(data.rating);
       if (!Number.isFinite(rating) || rating <= 0 || rating > 2) return null;
-      const who = clip(data.author, 40) || L('Jemand', 'Someone');
+      const who = clip(data.author, 40) || L('Jemand', 'Someone', 'Alguien');
       const where = clip(data.platform ?? data.source, 30);
       return {
-        title: L(`${rating}-Sterne-Bewertung${where ? ` auf ${where}` : ''}`, `${rating}-star review${where ? ` on ${where}` : ''}`),
-        say: L(`${who} hat ${rating === 1 ? 'einen Stern' : 'zwei Sterne'} gegeben${where ? ` auf ${where}` : ''}. Soll ich eine ruhige, freundliche Antwort entwerfen?`, `${who} left ${rating === 1 ? 'one star' : 'two stars'}${where ? ` on ${where}` : ''}. Shall I draft a calm, friendly reply?`),
-        action: { label: L('Antwort entwerfen', 'Draft a reply'), prompt: L('Entwirf eine ruhige, freundliche Antwort auf die ausgewählte negative Bewertung – noch nicht veröffentlichen, erst zeigen.', 'Draft a calm, friendly reply to the selected negative review – do not publish it yet, show it first.'), entity: { type: 'review', id: String(data.reviewId ?? ''), label: who } },
+        title: L(`${rating}-Sterne-Bewertung${where ? ` auf ${where}` : ''}`, `${rating}-star review${where ? ` on ${where}` : ''}`, `Reseña de ${rating} ${rating === 1 ? 'estrella' : 'estrellas'}${where ? ` en ${where}` : ''}`),
+        say: L(`${who} hat ${rating === 1 ? 'einen Stern' : 'zwei Sterne'} gegeben${where ? ` auf ${where}` : ''}. Soll ich eine ruhige, freundliche Antwort entwerfen?`, `${who} left ${rating === 1 ? 'one star' : 'two stars'}${where ? ` on ${where}` : ''}. Shall I draft a calm, friendly reply?`, `${who} ha dado ${rating === 1 ? 'una estrella' : 'dos estrellas'}${where ? ` en ${where}` : ''}. ¿Redacto una respuesta tranquila y amable?`),
+        action: { label: L('Antwort entwerfen', 'Draft a reply', 'Redactar respuesta'), prompt: L('Entwirf eine ruhige, freundliche Antwort auf die ausgewählte negative Bewertung – noch nicht veröffentlichen, erst zeigen.', 'Draft a calm, friendly reply to the selected negative review – do not publish it yet, show it first.', 'Redacta una respuesta tranquila y amable a la reseña negativa seleccionada – no la publiques todavía, muéstramela primero.'), entity: { type: 'review', id: String(data.reviewId ?? ''), label: who } },
       };
     }
     case 'deal_won':
@@ -181,37 +181,37 @@ export function triggerMessage(trigger: string, data: Record<string, any>, lang:
       const o = data.opportunity ?? {};
       const status = String(data.status ?? o.status ?? '');
       if ((trigger === 'deal_won') !== (status === 'won') || (trigger === 'deal_lost' && status !== 'lost')) return null;
-      const name = clip(o.name, 60) || L('Ein Deal', 'A deal');
+      const name = clip(o.name, 60) || L('Ein Deal', 'A deal', 'Una oportunidad');
       const value = euro(Number(o.value ?? 0) * 100, lang, o.currency);
       const entity = { type: 'opportunity', id: String(o.id ?? ''), label: name };
       return trigger === 'deal_won'
         ? {
-            title: L(`Gewonnen: ${name}`, `Won: ${name}`),
-            say: L(`Glückwunsch – „${name}“ ist gewonnen, ${value}. Soll ich die Rechnung vorbereiten?`, `Congratulations – “${name}” is won, ${value}. Shall I prepare the invoice?`),
-            action: { label: L('Rechnung vorbereiten', 'Prepare the invoice'), prompt: L('Bereite für den ausgewählten gewonnenen Deal einen Rechnungsentwurf vor – nicht versenden, erst zeigen.', 'Prepare a draft invoice for the selected won deal – do not send it, show it first.'), entity },
+            title: L(`Gewonnen: ${name}`, `Won: ${name}`, `Ganada: ${name}`),
+            say: L(`Glückwunsch – „${name}“ ist gewonnen, ${value}. Soll ich die Rechnung vorbereiten?`, `Congratulations – “${name}” is won, ${value}. Shall I prepare the invoice?`, `Enhorabuena – “${name}” está ganada, ${value}. ¿Preparo la factura?`),
+            action: { label: L('Rechnung vorbereiten', 'Prepare the invoice', 'Preparar la factura'), prompt: L('Bereite für den ausgewählten gewonnenen Deal einen Rechnungsentwurf vor – nicht versenden, erst zeigen.', 'Prepare a draft invoice for the selected won deal – do not send it, show it first.', 'Prepara un borrador de factura para la oportunidad ganada seleccionada – no la envíes, muéstramela primero.'), entity },
           }
         : {
-            title: L(`Verloren: ${name}`, `Lost: ${name}`),
-            say: L(`„${name}“ ist leider verloren, ${value}. Soll ich eine kurze Nachbetrachtung mit dem nächsten Schritt vorschlagen?`, `“${name}” was lost, ${value}. Shall I suggest a short review with a next step?`),
-            action: { label: L('Nachbetrachtung', 'Review'), prompt: L('Fasse den ausgewählten verlorenen Deal zusammen und schlag einen sinnvollen nächsten Schritt vor (z. B. Wiedervorlage in drei Monaten) – nichts ändern.', 'Summarise the selected lost deal and suggest a sensible next step (e.g. a follow-up in three months) – change nothing.'), entity },
+            title: L(`Verloren: ${name}`, `Lost: ${name}`, `Perdida: ${name}`),
+            say: L(`„${name}“ ist leider verloren, ${value}. Soll ich eine kurze Nachbetrachtung mit dem nächsten Schritt vorschlagen?`, `“${name}” was lost, ${value}. Shall I suggest a short review with a next step?`, `“${name}” se ha perdido, ${value}. ¿Te propongo un breve análisis con un siguiente paso?`),
+            action: { label: L('Nachbetrachtung', 'Review', 'Análisis'), prompt: L('Fasse den ausgewählten verlorenen Deal zusammen und schlag einen sinnvollen nächsten Schritt vor (z. B. Wiedervorlage in drei Monaten) – nichts ändern.', 'Summarise the selected lost deal and suggest a sensible next step (e.g. a follow-up in three months) – change nothing.', 'Resume la oportunidad perdida seleccionada y sugiere un siguiente paso sensato (p. ej. un seguimiento dentro de tres meses) – no cambies nada.'), entity },
           };
     }
     case 'payment_failed': {
       const amount = euro(Number(data.amount_cents ?? 0), lang, data.currency);
-      const who = personOf(data.contact ?? {}) || L('eines Kunden', 'from a customer');
+      const who = personOf(data.contact ?? {}) || L('eines Kunden', 'from a customer', 'un cliente');
       return {
-        title: L(`Zahlung fehlgeschlagen: ${amount}`, `Payment failed: ${amount}`),
-        say: L(`Eine Zahlung über ${amount} von ${who} ist fehlgeschlagen. Soll ich eine freundliche Nachricht mit neuem Zahlungslink vorbereiten?`, `A payment of ${amount} from ${who} failed. Shall I prepare a friendly message with a new payment link?`),
-        action: data.contactId ? { label: L('Nachricht vorbereiten', 'Prepare a message'), prompt: L('Die letzte Zahlung des ausgewählten Kontakts ist fehlgeschlagen. Entwirf eine freundliche Nachricht mit der Bitte, die Zahlung zu wiederholen – noch nicht senden.', 'The last payment of the selected contact failed. Draft a friendly message asking to retry the payment – do not send it yet.'), entity: { type: 'contact', id: String(data.contactId), label: who } } : { label: L('Mahnwesen öffnen', 'Open dunning'), url: 'dunning' },
+        title: L(`Zahlung fehlgeschlagen: ${amount}`, `Payment failed: ${amount}`, `Pago fallido: ${amount}`),
+        say: L(`Eine Zahlung über ${amount} von ${who} ist fehlgeschlagen. Soll ich eine freundliche Nachricht mit neuem Zahlungslink vorbereiten?`, `A payment of ${amount} from ${who} failed. Shall I prepare a friendly message with a new payment link?`, `Ha fallado un pago de ${amount} de ${who}. ¿Preparo un mensaje amable con un nuevo enlace de pago?`),
+        action: data.contactId ? { label: L('Nachricht vorbereiten', 'Prepare a message', 'Preparar mensaje'), prompt: L('Die letzte Zahlung des ausgewählten Kontakts ist fehlgeschlagen. Entwirf eine freundliche Nachricht mit der Bitte, die Zahlung zu wiederholen – noch nicht senden.', 'The last payment of the selected contact failed. Draft a friendly message asking to retry the payment – do not send it yet.', 'El último pago del contacto seleccionado ha fallado. Redacta un mensaje amable pidiéndole que repita el pago – no lo envíes todavía.'), entity: { type: 'contact', id: String(data.contactId), label: who } } : { label: L('Mahnwesen öffnen', 'Open dunning', 'Abrir gestión de cobros'), url: 'dunning' },
       };
     }
     case 'workflow_failed': {
       const n = Math.max(1, Number(data.count) || 1);
-      const name = clip(data.name, 60) || L('eine Automation', 'an automation');
+      const name = clip(data.name, 60) || L('eine Automation', 'an automation', 'una automatización');
       return {
-        title: L(`Automation „${name}“ fehlgeschlagen`, `Automation “${name}” failed`),
-        say: L(`Die Automation „${name}“ ist ${n === 1 ? 'einmal' : `${n}-mal`} fehlgeschlagen. Soll ich sie öffnen?`, `The automation “${name}” failed ${n === 1 ? 'once' : `${n} times`}. Shall I open it?`),
-        action: { label: L('Automation öffnen', 'Open the automation'), url: `workflows/${clip(data.workflowId, 64)}` },
+        title: L(`Automation „${name}“ fehlgeschlagen`, `Automation “${name}” failed`, `La automatización “${name}” ha fallado`),
+        say: L(`Die Automation „${name}“ ist ${n === 1 ? 'einmal' : `${n}-mal`} fehlgeschlagen. Soll ich sie öffnen?`, `The automation “${name}” failed ${n === 1 ? 'once' : `${n} times`}. Shall I open it?`, `La automatización “${name}” ha fallado ${n === 1 ? 'una vez' : `${n} veces`}. ¿La abro?`),
+        action: { label: L('Automation öffnen', 'Open the automation', 'Abrir la automatización'), url: `workflows/${clip(data.workflowId, 64)}` },
       };
     }
   }
@@ -222,6 +222,6 @@ export function triggerMessage(trigger: string, data: Record<string, any>, lang:
 export function digestSay(titles: string[], lang: Lang): string {
   if (!titles.length) return '';
   const top = titles.slice(0, 3).join(lang === 'en' ? '; ' : '; ');
-  const more = titles.length > 3 ? (lang === 'en' ? ` and ${titles.length - 3} more` : ` und ${titles.length - 3} weitere`) : '';
-  return lang === 'en' ? `Since the last check-in: ${top}${more}.` : `Seit dem letzten Check-in: ${top}${more}.`;
+  const more = titles.length > 3 ? (lang === 'en' ? ` and ${titles.length - 3} more` : lang === 'es' ? ` y ${titles.length - 3} más` : ` und ${titles.length - 3} weitere`) : '';
+  return lang === 'en' ? `Since the last check-in: ${top}${more}.` : lang === 'es' ? `Desde el último check-in: ${top}${more}.` : `Seit dem letzten Check-in: ${top}${more}.`;
 }

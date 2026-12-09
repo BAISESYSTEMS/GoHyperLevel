@@ -39,6 +39,10 @@ describe('waitlist mode: when it is on', () => {
     expect(safeBack('//evil.example')).toBe('/');
     expect(backUrl('/de', 'ok', 'de')).toBe('/de?wl=ok#warteliste');
     expect(backUrl('/start', 'consent', 'en')).toBe('/start?wl=consent&lang=en#warteliste');
+    // Spanish is the third language; anything unknown falls back to German
+    expect(parseWaitlist({ email: 'ana@example.es', consent: '1', lang: 'es' })).toMatchObject({ ok: true, entry: { lang: 'es' } });
+    expect(parseWaitlist({ email: 'ana@example.es', consent: '1', lang: 'fr' })).toMatchObject({ ok: true, entry: { lang: 'de' } });
+    expect(backUrl('/start', 'ok', 'es')).toBe('/start?wl=ok&lang=es#warteliste');
   });
 
   it('replaces only texts that still exist in the landing copy', () => {
@@ -136,7 +140,7 @@ describe('cloud mode without Stripe (waitlist on by itself)', () => {
   });
 
   it('passes the accessibility check with the form on it', async () => {
-    for (const p of ['/', '/de', '/de?wl=consent', '/cloud', '/start', '/start?lang=en']) {
+    for (const p of ['/', '/de', '/de?wl=consent', '/cloud', '/start', '/start?lang=en', '/start?lang=es']) {
       const body = (await page(p)).body;
       const issues = [...checkDocument(body), ...checkFragment({ html: body })].filter((i) => i.level !== 'info');
       expect(issues, p).toEqual([]);
@@ -159,6 +163,16 @@ describe('cloud mode without Stripe (waitlist on by itself)', () => {
     expect(en.body).toContain('<html lang="en">');
     expect(en.body).toContain('Join the waitlist');
     expect((await page('/start?lang=de', { 'accept-language': 'en' })).body).toContain('<html lang="de">');
+    // Spanish: by the browser's first choice or ?lang=es, with links to the other two languages
+    const es = await page('/start', { 'accept-language': 'es-ES,es;q=0.9,en;q=0.5' });
+    expect(es.body).toContain('<html lang="es">');
+    expect(es.body).toContain('La nube llega pronto');
+    expect(es.body).toContain('Unirme a la lista de espera');
+    expect(es.body).toContain('<input type="hidden" name="lang" value="es">');
+    expect(es.body).toContain('<a href="/start?lang=de" hreflang="de" lang="de">Deutsch</a> · <a href="/start?lang=en" hreflang="en" lang="en">English</a>');
+    expect((await page('/start?lang=es', { 'accept-language': 'en' })).body).toContain('<html lang="es">');
+    expect((await page('/start?lang=es&wl=ok')).body).toContain('¡Gracias! Te avisaremos en cuanto se lance la nube.');
+    expect((await page('/start')).body).toContain('<a href="/start?lang=es" hreflang="es" lang="es">Español</a>');
   });
 
   it('refuses every signup route – no signup row, no account, no mail, no Checkout', async () => {
@@ -243,6 +257,7 @@ describe('cloud mode without Stripe (waitlist on by itself)', () => {
     const noConsent = await post({ email: 'ohne@example.com', wt: tok });
     expect(noConsent.status).toBe(400);
     expect(noConsent.data).toMatchObject({ state: 'consent', error: expect.stringContaining('Einwilligung') });
+    expect((await post({ email: 'sin@example.com', lang: 'es', wt: tok })).data).toMatchObject({ state: 'consent', error: expect.stringContaining('casilla de consentimiento') });
     expect((await post({ email: 'nope', consent: true, wt: tok })).data.state).toBe('email');
     expect((await post({ email: 'alt@example.com', consent: true, wt: '123.abc' })).data.state).toBe('stale');
     expect((await post({ email: 'alt@example.com', consent: true })).data.state).toBe('stale');

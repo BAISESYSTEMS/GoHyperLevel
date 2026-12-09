@@ -115,6 +115,7 @@ describe('counting a conversation (pure)', () => {
     expect(f.by['halt']).toBe(1); // "Haltung" is not "halt"
     expect(f.total).toBe(8);
     expect(countFillers('um, you know, it is like basically fine', FILLERS.en).total).toBe(4);
+    expect(countFillers('Eh, o sea, el presupuesto es, digamos, ehm, justo. Emma lo revisa.', FILLERS.es)).toMatchObject({ total: 4, by: { eh: 1, 'o sea': 1, digamos: 1, ehm: 1 } }); // "Emma" is not "em"
     expect(countFillers('Das war Spitze', ['spitze']).total).toBe(1);
   });
 
@@ -132,6 +133,9 @@ describe('counting a conversation (pure)', () => {
     expect(sentimentOf('Das war nicht schlecht, wirklich nicht schlecht').score).toBeGreaterThan(0);
     expect(sentimentOf('Ich rufe wegen einem Termin an.').label).toBe('neutral');
     expect(sentimentOf('Super Service, toll, aber leider ein Problem und ärgerlich und schlimm und gut und perfekt.').label).toBe('gemischt');
+    expect(sentimentOf('Perfecto, muchas gracias, estoy muy contento.').label).toBe('positiv');
+    expect(sentimentOf('Es un desastre, estoy enfadado y quiero cancelar.').label).toBe('negativ');
+    expect(sentimentOf('No está bien, nunca bien').score).toBeLessThan(0);
   });
 });
 
@@ -191,6 +195,12 @@ describe('the AI answers (pure)', () => {
     expect(p).not.toContain('geheimgeheim');
     expect(p).toContain('Daten');
     expect(p).toContain('„Kunde:“ und „Mitarbeiter:“');
+    expect(p).toContain('3 bis 6 Sätze auf Deutsch');
+    const inLanguage = (language: string) => analysisPrompt({ transcript: 'Hola', separated: false, today: 'lunes', contact: '', kind: 'meeting', language });
+    expect(inLanguage('en')).toContain('3 bis 6 Sätze auf Englisch');
+    expect(inLanguage('es')).toContain('3 bis 6 Sätze auf Spanisch');
+    expect(inLanguage('es-mx')).toContain('3 bis 6 Sätze auf Spanisch');
+    expect(inLanguage('fr')).toContain('3 bis 6 Sätze auf Deutsch');
     const long = promptTranscript('wort '.repeat(30_000));
     expect(long.length).toBeLessThan(62_000);
     expect(long).toContain('ausgelassen');

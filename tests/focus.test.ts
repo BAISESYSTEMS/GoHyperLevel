@@ -49,6 +49,18 @@ describe('rules without AI: each intent → its widgets', () => {
     expect(types(planRules('unread messages', 'en'))).toEqual(['kpi:unread_conversations', 'inbox']);
   });
 
+  it('understands Spanish and answers in Spanish', () => {
+    expect(types(planRules('oportunidades abiertas', 'es'))).toEqual(['kpi:open_pipeline_value', 'kpi:open_deals', 'list:deals', 'pipeline']);
+    expect(planRules('oportunidades abiertas', 'es').tiles[0].title).toBe('Valor del pipeline abierto');
+    expect(planRules('ingresos de este mes', 'es').say).toBe('Así van tus ingresos este mes.');
+    expect(types(planRules('¿qué está vencido?', 'es'))[0]).toBe('kpi:overdue_tasks');
+    expect(types(planRules('citas de hoy', 'es'))).toEqual(['kpi:appointments', 'agenda']);
+    expect(planRules('contactos nuevos esta semana', 'es').tiles[0].config.range).toBe('this_week');
+    expect(types(planRules('mensajes sin leer', 'es'))).toEqual(['kpi:unread_conversations', 'inbox']);
+    expect(planRules('envía un correo a Anna', 'es').tiles).toHaveLength(0);
+    expect(planRules('hola', 'es').say).toMatch(/^No he encontrado una vista adecuada/);
+  });
+
   it('gives an overview for anything else, combines two subjects, and follows up on the last question', () => {
     const other = planRules('Wie wird das Wetter morgen?');
     expect(other.fallback).toBe(true);

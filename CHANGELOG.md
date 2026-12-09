@@ -13,6 +13,13 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
   Servers (`server/i18n/errors-es.ts`); Zahlen und Daten folgen der Sprache. Touren, Handbuch und Anleitungen zeigen auf
   Spanisch vorerst die englische Fassung. Die Liste der Katalog-Chunks (`web/src/i18n/catalogs.ts`) lädt erst mit dem
   ersten Katalog – auf Deutsch lädt die App weiterhin keinen.
+- **Texte vom Server in der Sprache der Oberfläche:** Was der Server der Web-App schickt, kommt auf Englisch und
+  Spanisch – der Workflow-Katalog (Namen, Beschreibungen, Felder und Hilfetexte aller Auslöser und Aktionen), Namen und
+  Beschreibungen der Vorlagen-Galerien, der Integrations- und Connector-Katalog, KI-Anbieter, -Modelle und -Stufen,
+  Status- und KI-Hinweise, Rechner, Umzug, Werkstatt und der eingebaute Agent (`server/i18n/data/`). Der Begleiter
+  spricht Spanisch, Focus versteht spanische Fragen, und die Warteliste `/start`, die Bank-Anmeldung,
+  Anruf-Zusammenfassungen, Sprachausgabe und der KI-Seitenbau können Spanisch. Andere Clients (API-Schlüssel, MCP,
+  Skripte) bekommen weiter Deutsch.
 
 ## [1.0.77] – 2026-11-25
 

@@ -17,7 +17,7 @@ export type PageType = (typeof PAGE_TYPES)[number];
 export const GOALS = ['leads', 'booking', 'sale', 'info'] as const;
 export type Goal = (typeof GOALS)[number];
 export const TONES = ['freundlich', 'professionell', 'locker', 'premium', 'mutig'] as const;
-export const LANGS = ['de', 'en'] as const;
+export const LANGS = ['de', 'en', 'es'] as const;
 export type Lang = (typeof LANGS)[number];
 export const LIMITS = { business: 300, offer: 600, audience: 300, extra: 2000, command: 600, pages: { landing: [1, 2], funnel: [2, 6], website: [2, 8] } as Record<PageType, [number, number]> };
 const LEGAL = ['impressum', 'datenschutz', 'widerruf', 'agb', 'barrierefreiheit'];
@@ -66,7 +66,11 @@ export function cleanBrief(b: any): Brief {
 }
 export const briefProblem = (b: Brief) => (b.business.length + b.offer.length + b.extra.length < 12 ? 'Bitte beschreibe kurz dein Unternehmen und dein Angebot (oder schreibe, was die Seite tun soll).' : null);
 
-const LANG_RULE: Record<Lang, string> = { de: 'Alle Texte auf Deutsch.', en: 'All page texts in English (British spelling is fine).' };
+const LANG_RULE: Record<Lang, string> = {
+  de: 'Alle Texte auf Deutsch.',
+  en: 'All page texts in English (British spelling is fine).',
+  es: 'Todos los textos en español neutro internacional („du“ = tú, „Sie“ = usted).',
+};
 const ADDRESS_RULE = { du: 'Sprich Besucher mit „du“ an (klein geschrieben).', sie: 'Sprich Besucher mit „Sie“ an.' };
 const TYPE_RULE: Record<PageType, string> = {
   landing: 'Eine Landingpage: eine Seite (optional eine Danke-Seite „danke“) mit genau einem Ziel.',

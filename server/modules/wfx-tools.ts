@@ -10,6 +10,7 @@ import { BUILTIN_ACTION_META, BUILTIN_TRIGGER_META } from '../services/wfx-catal
 import { CATEGORIES, TRIGGER_CATEGORIES, type ActionMeta, type TriggerMeta } from '../services/wfx-kit.js';
 import { stripHttpSecrets } from '../services/wfx-http.js';
 import { APP_VERSION } from '../version.js';
+import { catalogLang, catalogText, localizeCatalog } from '../i18n/workflow-catalog.js';
 import type { Tool } from './mcp.js';
 import { cleanSteps } from './workflows.js';
 
@@ -204,18 +205,24 @@ export const wfxToolsModule: Module = {
       const cat = ctx.query.get('category') ?? '';
       const kind = ctx.query.get('kind') ?? 'all';
       const compact = ctx.query.get('compact') === '1';
+      // The web app in English or Spanish gets the texts in its language; the search finds a step by either.
+      const lang = catalogLang(ctx.req);
+      const local = (s: string | undefined) => (s && lang ? catalogText(s, lang) : undefined);
       const slimA = (m: ActionMeta) => (compact ? { type: m.type, label: m.label, category: m.category, summary: m.summary, app: m.app } : m);
       const slimT = (m: TriggerMeta) => (compact ? { type: m.type, label: m.label, category: m.category, summary: m.summary } : m);
-      const actions = kind === 'triggers' ? [] : actionMetas().filter((m) => (!cat || m.category === cat) && (!q || matches(q, m.type, m.label, m.summary, m.keywords, m.app))).map(slimA);
-      const triggers = kind === 'actions' ? [] : triggerMetas().filter((m) => (!cat || m.category === cat) && (!q || matches(q, m.type, m.label, m.summary, m.keywords))).map(slimT);
-      return {
-        categories: CATEGORIES.map(([key, label]) => ({ key, label })),
-        trigger_categories: TRIGGER_CATEGORIES.map(([key, label]) => ({ key, label })),
-        actions,
-        triggers,
-        counts: { actions: actionMetas().length, triggers: triggerTypes().length },
-        ...(compact ? {} : { functions: functionDocs() }),
-      };
+      const actions = kind === 'triggers' ? [] : actionMetas().filter((m) => (!cat || m.category === cat) && (!q || matches(q, m.type, m.label, m.summary, m.keywords, m.app, local(m.label), local(m.summary)))).map(slimA);
+      const triggers = kind === 'actions' ? [] : triggerMetas().filter((m) => (!cat || m.category === cat) && (!q || matches(q, m.type, m.label, m.summary, m.keywords, local(m.label), local(m.summary)))).map(slimT);
+      return localizeCatalog(
+        {
+          categories: CATEGORIES.map(([key, label]) => ({ key, label })),
+          trigger_categories: TRIGGER_CATEGORIES.map(([key, label]) => ({ key, label })),
+          actions,
+          triggers,
+          counts: { actions: actionMetas().length, triggers: triggerTypes().length },
+          ...(compact ? {} : { functions: functionDocs() }),
+        },
+        lang,
+      );
     });
 
     // --- run log ------------------------------------------------------------------------------------

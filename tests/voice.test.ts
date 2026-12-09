@@ -329,6 +329,16 @@ describe('spoken replies of the agent', () => {
     expect((await t.api.post('/api/voice/speak', { text: 'x'.repeat(4001) })).status).toBe(400);
     await t.api.put('/api/voice/prefs', { voice: '' });
   });
+
+  it('tells the provider the language the companion speaks – German, English or Spanish, nothing else', async () => {
+    const speak = (lang: string) => t.api.post('/api/voice/speak?format=json', { text: 'Hola, ¿en qué te ayudo?', connection_id: elevenId, voice: 'v-de', lang });
+    expect((await speak('es')).status).toBe(200);
+    expect(last('text-to-speech/v-de')!.body).toMatchObject({ language_code: 'es' });
+    expect((await speak('en')).status).toBe(200);
+    expect(last('text-to-speech/v-de')!.body).toMatchObject({ language_code: 'en' });
+    expect((await speak('fr')).status).toBe(200);
+    expect(last('text-to-speech/v-de')!.body.language_code).not.toBe('fr');
+  });
 });
 
 describe('personal preferences', () => {

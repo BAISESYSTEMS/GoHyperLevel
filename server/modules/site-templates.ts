@@ -5,7 +5,12 @@ import { cleanBlocks } from '../services/site-layout.js';
 import { pageUrl, renderPage } from '../services/site-render.js';
 import { CATEGORIES, TEMPLATES, formSpec, settingsOf, templateMeta, templateOf, wireBlocks, type Wiring } from '../services/site-templates.js';
 import { callRoute } from '../services/route-call.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { SITE_TEMPLATE_TEXTS } from '../i18n/data/templates-sites.js';
 import type { Tool } from './mcp.js';
+
+/** What the gallery shows of a template (categories, names, descriptions, search tags, page names) in the web app's language. */
+const SHOWN = ['categories', 'category', 'name', 'description', 'tags'];
 
 /**
  * Template gallery: 23 German templates for websites and funnels (coach, craftsman, agency, SaaS, restaurant, practice, real estate,
@@ -31,9 +36,9 @@ export const siteTemplatesModule: Module = {
 
     router.get('/api/site-templates', 'location', (ctx) => {
       const kind = ctx.query.get('kind');
-      return { categories: CATEGORIES, templates: TEMPLATES.filter((t) => !kind || t.kind === kind).map(templateMeta) };
+      return localizeData({ categories: CATEGORIES, templates: TEMPLATES.filter((t) => !kind || t.kind === kind).map(templateMeta) }, dataLang(ctx.req), SITE_TEMPLATE_TEXTS, SHOWN);
     });
-    router.get('/api/site-templates/:id', 'location', (ctx) => templateMeta(tplOr404(ctx.params.id)));
+    router.get('/api/site-templates/:id', 'location', (ctx) => localizeData(templateMeta(tplOr404(ctx.params.id)), dataLang(ctx.req), SITE_TEMPLATE_TEXTS, SHOWN));
 
     /** The template as a visitor would see it (no site is created): with example content, mock form and calendar. */
     router.get('/api/site-templates/:id/preview', 'location', (ctx) => {
@@ -144,7 +149,7 @@ export const siteTemplatesModule: Module = {
           pages: db.all('SELECT id, name, slug, position FROM funnel_pages WHERE funnel_id = ? ORDER BY position', fid),
           wiring: { form_id: wiring.form_id, form_created: createdForm, calendar_slug: wiring.calendar_slug, product_id: wiring.product_id, collections: [...wiring.collections.values()] },
           legal,
-          notes,
+          notes: localizeData({ notes }, dataLang(ctx.req), SITE_TEMPLATE_TEXTS, ['notes']).notes,
         };
       } catch (e) {
         // A half-built site is worse than none: take everything back (pages and collections go with the site).
