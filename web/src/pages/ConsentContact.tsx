@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { api, currentLocation, dt } from '../api';
 import { Badge, Check, Copy, Empty, Field, Input, Modal, Select, Spinner, Textarea, act, toast, useLoad } from '../ui';
+import { useT } from '../i18n';
 
 /** The consent tab of a contact: status per channel and purpose, the history with its proof, and the actions (record, withdraw, ask again, export). */
 
@@ -23,6 +24,7 @@ export function StatusBadge({ status }: { status: string }) {
 }
 
 function RecordDialog({ contact, onClose, onDone, mode }: { contact: any; onClose: () => void; onDone: () => void; mode: 'granted' | 'revoked' }) {
+  const t = useT('consent');
   const [channel, setChannel] = useState('email');
   const [purposes, setPurposes] = useState<string[]>([]);
   const [note, setNote] = useState('');
@@ -32,29 +34,29 @@ function RecordDialog({ contact, onClose, onDone, mode }: { contact: any; onClos
   const options = CHANNEL_PURPOSES[channel];
   const give = mode === 'granted';
   const submit = async () => {
-    const r = await act(() => api.post(`/api/contacts/${contact.id}/consent`, { action: mode, channel, purposes, note, text: text || undefined, proof_url: proof || undefined, doi: give ? doi : undefined }), give ? (doi ? 'Bestätigungs-Mail wird gesendet' : 'Einwilligung gespeichert') : 'Widerruf gespeichert');
+    const r = await act(() => api.post(`/api/contacts/${contact.id}/consent`, { action: mode, channel, purposes, note, text: text || undefined, proof_url: proof || undefined, doi: give ? doi : undefined }), give ? (doi ? t('Bestätigungs-Mail wird gesendet') : t('Einwilligung gespeichert')) : t('Widerruf gespeichert'));
     if (r) onDone();
   };
   return (
     <Modal
-      title={give ? 'Einwilligung erfassen' : 'Widerruf erfassen'}
+      title={give ? t('Einwilligung erfassen') : t('Widerruf erfassen')}
       onClose={onClose}
       footer={
         <>
           <button className="btn secondary" onClick={onClose}>
-            Abbrechen
+            {t('Abbrechen')}
           </button>
           <button className="btn" onClick={submit} disabled={give ? !doi && !note.trim() && !text.trim() : false} data-tour="consent-record-save">
-            {give ? (doi ? 'Bestätigungs-Mail senden' : 'Speichern') : 'Widerruf speichern'}
+            {give ? (doi ? t('Bestätigungs-Mail senden') : t('Speichern')) : t('Widerruf speichern')}
           </button>
         </>
       }
     >
       <div className="grid2">
-        <Field label="Kanal">
+        <Field label={t('Kanal')}>
           <Select value={channel} onChange={(v) => (setChannel(v), setPurposes([]))} options={give ? CHANNELS.map(([k, l]) => [k, l]) : [['all', 'Alle Kanäle'], ...CHANNELS]} />
         </Field>
-        <Field label="Zweck" hint={give ? undefined : 'Nichts angehakt = alle Zwecke'}>
+        <Field label={t('Zweck')} hint={give ? undefined : t('Nichts angehakt = alle Zwecke')}>
           <div>
             {(channel === 'all' ? [] : options).map((p) => (
               <Check key={p} checked={purposes.includes(p)} onChange={(v) => setPurposes(v ? [...purposes, p] : purposes.filter((x) => x !== p))} label={PURPOSE[p]} />
@@ -64,24 +66,25 @@ function RecordDialog({ contact, onClose, onDone, mode }: { contact: any; onClos
       </div>
       {give && (
         <>
-          <Field label="Nachweis" hint="Wie und wann hat die Person zugestimmt? Ohne Nachweis ist eine Einwilligung vor Gericht wertlos.">
-            <Textarea value={note} onChange={setNote} placeholder="z. B. Am 12.03.2026 am Telefon ausdrücklich zugestimmt, Gespräch notiert von …" />
+          <Field label={t('Nachweis')} hint={t('Wie und wann hat die Person zugestimmt? Ohne Nachweis ist eine Einwilligung vor Gericht wertlos.')}>
+            <Textarea value={note} onChange={setNote} placeholder={t('z. B. Am 12.03.2026 am Telefon ausdrücklich zugestimmt, Gespräch notiert von …')} />
           </Field>
-          <Field label="Wortlaut der Einwilligung (optional)">
-            <Textarea value={text} onChange={setText} placeholder="Ich möchte den Newsletter per E-Mail erhalten." />
+          <Field label={t('Wortlaut der Einwilligung (optional)')}>
+            <Textarea value={text} onChange={setText} placeholder={t('Ich möchte den Newsletter per E-Mail erhalten.')} />
           </Field>
-          <Field label="Nachweis-Link (optional)">
+          <Field label={t('Nachweis-Link (optional)')}>
             <Input value={proof} onChange={setProof} placeholder="https://…" />
           </Field>
-          {channel === 'email' && <Check checked={doi} onChange={setDoi} label="Stattdessen per Double-Opt-in anfragen (die Person bekommt eine Bestätigungs-Mail; erst ihr Klick zählt)" />}
+          {channel === 'email' && <Check checked={doi} onChange={setDoi} label={t('Stattdessen per Double-Opt-in anfragen (die Person bekommt eine Bestätigungs-Mail; erst ihr Klick zählt)')} />}
         </>
       )}
-      {!give && <Field label="Notiz (optional)"><Textarea value={note} onChange={setNote} placeholder="z. B. Per E-Mail widerrufen am …" /></Field>}
+      {!give && <Field label={t('Notiz (optional)')}><Textarea value={note} onChange={setNote} placeholder={t('z. B. Per E-Mail widerrufen am …')} /></Field>}
     </Modal>
   );
 }
 
 export function ContactConsent({ contactId }: { contactId: string }) {
+  const t = useT('consent');
   const { data, reload } = useLoad(() => api.get(`/api/contacts/${contactId}/consent`), [contactId]);
   const [modal, setModal] = useState<'granted' | 'revoked' | null>(null);
   if (!data) return <Spinner />;
@@ -92,15 +95,15 @@ export function ContactConsent({ contactId }: { contactId: string }) {
     <div data-tour="contact-consent">
       <div className="row" style={{ marginBottom: 10 }}>
         <div className="grow muted small">
-          Versandregel: {data.policy === 'confirmed' ? 'nur bestätigte Einwilligungen' : 'Bestätigte und Altbestand ohne Nachweis'}.
-          {email.status === 'unknown' && email.legacy && <> Zu diesem Kontakt gibt es keinen Nachweis (Quelle: {data.contact.source || 'unbekannt'}).</>}
+          {t('Versandregel:')} {data.policy === 'confirmed' ? t('nur bestätigte Einwilligungen') : t('Bestätigte und Altbestand ohne Nachweis')}.
+          {email.status === 'unknown' && email.legacy && <> {t('Zu diesem Kontakt gibt es keinen Nachweis (Quelle:')} {data.contact.source || 'unbekannt'}).</>}
         </div>
         <div className="actions">
           <button className="btn small" onClick={() => setModal('granted')} data-tour="consent-record">
-            Einwilligung erfassen
+            {t('Einwilligung erfassen')}
           </button>
           <button className="btn small secondary" onClick={() => setModal('revoked')}>
-            Widerruf erfassen
+            {t('Widerruf erfassen')}
           </button>
         </div>
       </div>
@@ -115,7 +118,7 @@ export function ContactConsent({ contactId }: { contactId: string }) {
             {(s.reason || s.since) && (
               <div className="muted small">
                 {s.reason}
-                {s.since ? `${s.reason ? ' · ' : ''}seit ${dt(s.since)}` : ''}
+                {s.since ? t('{v0}seit {v1}', { v0: s.reason ? ' · ' : '', v1: dt(s.since) }) : ''}
               </div>
             )}
             <div className="small" style={{ marginTop: 6 }}>
@@ -133,9 +136,9 @@ export function ContactConsent({ contactId }: { contactId: string }) {
 
       {data.contact.dnd && (
         <p className="muted small" style={{ marginTop: 8 }}>
-          „Nicht stören“ ist aktiv – das gilt als Widerruf für alle Kanäle.{' '}
-          <a href="#" onClick={async (e) => (e.preventDefault(), (await act(() => api.post(base, { action: 'reset', note: 'Sperre vom Team aufgehoben' }), 'Sperre aufgehoben')) && reload())}>
-            Sperre aufheben (Status: unbekannt)
+          {t('„Nicht stören“ ist aktiv – das gilt als Widerruf für alle Kanäle.')}{' '}
+          <a href="#" onClick={async (e) => (e.preventDefault(), (await act(() => api.post(base, { action: 'reset', note: 'Sperre vom Team aufgehoben' }), t('Sperre aufgehoben'))) && reload())}>
+            {t('Sperre aufheben (Status: unbekannt)')}
           </a>
         </p>
       )}
@@ -144,43 +147,43 @@ export function ContactConsent({ contactId }: { contactId: string }) {
         <div key={x.id} className="card" style={{ marginTop: 10, padding: 12 }}>
           <div className="row" style={{ justifyContent: 'space-between' }}>
             <span>
-              Bestätigung per E-Mail offen seit {dt(x.requested_at)} <span className="muted small">(läuft ab {dt(x.expires_at)})</span>
+              {t('Bestätigung per E-Mail offen seit {v0}', { v0: dt(x.requested_at) })} <span className="muted small">{t('(läuft ab {v0})', { v0: dt(x.expires_at) })}</span>
             </span>
-            <button className="btn small secondary" onClick={async () => (await act(() => api.post(`${base}/doi`, { doi_id: x.id }), 'Mail erneut gesendet')) && reload()}>
-              Mail erneut senden
+            <button className="btn small secondary" onClick={async () => (await act(() => api.post(`${base}/doi`, { doi_id: x.id }), t('Mail erneut gesendet'))) && reload()}>
+              {t('Mail erneut senden')}
             </button>
           </div>
         </div>
       ))}
       {email.status !== 'confirmed' && email.status !== 'pending' && data.contact.email && (
         <p className="small" style={{ marginTop: 10 }}>
-          <a href="#" onClick={async (e) => (e.preventDefault(), (await act(() => api.post(`${base}/doi`, { purposes: ['newsletter'] }), 'Bestätigungs-Mail wird gesendet')) && reload())}>
-            Per Double-Opt-in um Einwilligung bitten
+          <a href="#" onClick={async (e) => (e.preventDefault(), (await act(() => api.post(`${base}/doi`, { purposes: ['newsletter'] }), t('Bestätigungs-Mail wird gesendet'))) && reload())}>
+            {t('Per Double-Opt-in um Einwilligung bitten')}
           </a>{' '}
-          <span className="muted">– nur sinnvoll, wenn die Person vorher danach gefragt hat oder zugestimmt hat, ihre Zustimmung zu bestätigen.</span>
+          <span className="muted">{t('– nur sinnvoll, wenn die Person vorher danach gefragt hat oder zugestimmt hat, ihre Zustimmung zu bestätigen.')}</span>
         </p>
       )}
 
       <div className="row" style={{ margin: '14px 0 6px', justifyContent: 'space-between' }}>
-        <strong>Verlauf & Nachweis</strong>
+        <strong>{t('Verlauf & Nachweis')}</strong>
         <div className="actions">
           <a className="btn small secondary" href={`${base}/export.pdf?locationId=${loc}`} data-tour="consent-export">
-            Nachweis als PDF
+            {t('Nachweis als PDF')}
           </a>
           <a className="btn small secondary" href={`${base}/export.csv?locationId=${loc}`}>
-            als CSV
+            {t('als CSV')}
           </a>
-          <Copy text={data.preferences_url} label="Link zur Einstellungsseite" />
+          <Copy text={data.preferences_url} label={t('Link zur Einstellungsseite')} />
         </div>
       </div>
       {!data.events.length ? (
-        <Empty>Noch keine Einwilligungsereignisse. Neue Anmeldungen über Formulare, Webinare, die API oder Importe erscheinen hier mit Quelle, Zeitpunkt und Text.</Empty>
+        <Empty>{t('Noch keine Einwilligungsereignisse. Neue Anmeldungen über Formulare, Webinare, die API oder Importe erscheinen hier mit Quelle, Zeitpunkt und Text.')}</Empty>
       ) : (
         <ul style={{ listStyle: 'none', padding: 0, margin: 0 }} data-tour="consent-history">
           {data.events.map((e: any) => (
             <li key={e.id} style={{ padding: '8px 0', borderBottom: '1px solid var(--line)' }}>
               <div className="row" style={{ justifyContent: 'space-between', gap: 8 }}>
-                <Badge tone={e.action === 'revoked' || e.action === 'expired' ? 'red' : e.action === 'granted' && e.doi_required ? 'yellow' : e.action === 'granted' || e.action === 'confirmed' ? 'green' : 'gray'}>{e.action === 'granted' && e.doi_required ? 'Angefragt (Double-Opt-in)' : ACTION[e.action] ?? e.action}</Badge>
+                <Badge tone={e.action === 'revoked' || e.action === 'expired' ? 'red' : e.action === 'granted' && e.doi_required ? 'yellow' : e.action === 'granted' || e.action === 'confirmed' ? 'green' : 'gray'}>{e.action === 'granted' && e.doi_required ? t('Angefragt (Double-Opt-in)') : ACTION[e.action] ?? e.action}</Badge>
                 <span className="muted small">{dt(e.created_at)}</span>
               </div>
               <div className="small" style={{ marginTop: 4 }}>
@@ -190,17 +193,17 @@ export function ContactConsent({ contactId }: { contactId: string }) {
               <div className="small muted">
                 {e.text && (
                   <div title={e.text}>
-                    „{e.text.length > 140 ? `${e.text.slice(0, 140)}…` : e.text}“{e.text_version ? ` (Version ${e.text_version})` : ''}
+                    „{e.text.length > 140 ? `${e.text.slice(0, 140)}…` : e.text}“{e.text_version ? (' ' + t('(Version {text_version})', { text_version: String(e.text_version) })) : ''}
                   </div>
                 )}
                 {e.note && <div>{e.note}</div>}
                 {(e.ip_net || e.proof_url) && (
                   <div>
-                    {e.ip_net ? `IP-Netz ${e.ip_net}` : ''}
+                    {e.ip_net ? t('IP-Netz {ip_net}', { ip_net: String(e.ip_net) }) : ''}
                     {e.ip_net && e.proof_url ? ' · ' : ''}
                     {e.proof_url && (
                       <a href={e.proof_url} target="_blank" rel="noopener noreferrer">
-                        Nachweis-Link
+                        {t('Nachweis-Link')}
                       </a>
                     )}
                   </div>
@@ -210,7 +213,7 @@ export function ContactConsent({ contactId }: { contactId: string }) {
           ))}
         </ul>
       )}
-      {modal && <RecordDialog contact={data.contact} mode={modal} onClose={() => setModal(null)} onDone={() => (setModal(null), reload(), toast('Aktualisiert'))} />}
+      {modal && <RecordDialog contact={data.contact} mode={modal} onClose={() => setModal(null)} onDone={() => (setModal(null), reload(), toast(t('Aktualisiert')))} />}
     </div>
   );
 }

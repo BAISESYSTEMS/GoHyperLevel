@@ -3,6 +3,7 @@ import { api, d } from '../api';
 import { Icon } from '../icons';
 import { Badge, Field, Input, Modal, Select, act, useLoad } from '../ui';
 import type { CloudMe } from './CloudKit';
+import { useT } from '../i18n';
 
 /** Cloud-Konto → Daten & Konto: export, support access, contracts (AVV) and deleting the account. */
 
@@ -15,40 +16,41 @@ const SUPPORT: [string, string][] = [
 ];
 
 function DeleteModal({ me, onClose, onDone }: { me: CloudMe; onClose: () => void; onDone: () => void }) {
+  const tx = useT('cloud');
   const [confirm, setConfirm] = useState('');
   const [password, setPassword] = useState('');
   const t = me.tenant;
   return (
     <Modal
-      title="Konto löschen"
+      title={tx('Konto löschen')}
       onClose={onClose}
       footer={
         <>
           <button className="btn secondary" onClick={onClose}>
-            Abbrechen
+            {tx('Abbrechen')}
           </button>
           <button
             className="btn danger"
             disabled={confirm !== t.name}
             onClick={async () => {
-              if (await act(() => api.post('/api/cloud/delete', { confirm, password }), 'Löschung angefordert')) {
+              if (await act(() => api.post('/api/cloud/delete', { confirm, password }), tx('Löschung angefordert'))) {
                 onDone();
                 onClose();
               }
             }}
           >
-            Konto löschen lassen
+            {tx('Konto löschen lassen')}
           </button>
         </>
       }
     >
       <p>
-        Dein Abo wird sofort beendet und das Konto schreibgeschützt. Nach einer Frist werden <strong>alle Daten endgültig gelöscht</strong> – Kontakte, Nachrichten, Dateien, Nutzer{t.entitlements.client_accounts ? ' und alle Kunden-Accounts' : ''}. Bis dahin kannst du die Löschung zurücknehmen und alles exportieren.
+        {tx('Dein Abo wird sofort beendet und das Konto schreibgeschützt. Nach einer Frist werden')} <strong>{tx('alle Daten endgültig gelöscht')}</strong> {tx('– Kontakte, Nachrichten, Dateien, Nutzer')}{t.entitlements.client_accounts ? (' ' + tx('und alle Kunden-Accounts')) : ''}{tx('. Bis dahin kannst du die Löschung zurücknehmen und alles exportieren.')}
       </p>
-      <Field label={`Zur Bestätigung „${t.name}“ eintippen`}>
+      <Field label={tx('Zur Bestätigung „{name}“ eintippen', { name: t.name })}>
         <Input value={confirm} onChange={setConfirm} autoFocus />
       </Field>
-      <Field label="Passwort" hint="Bei Anmeldung nur mit Google bleibt das Feld leer.">
+      <Field label={tx('Passwort')} hint={tx('Bei Anmeldung nur mit Google bleibt das Feld leer.')}>
         <Input type="password" value={password} onChange={setPassword} autoComplete="current-password" />
       </Field>
     </Modal>
@@ -56,6 +58,7 @@ function DeleteModal({ me, onClose, onDone }: { me: CloudMe; onClose: () => void
 }
 
 export function CloudData({ me, reload }: { me: CloudMe; reload: () => void }) {
+  const tx = useT('cloud');
   const t = me.tenant;
   const legal = useLoad(() => api.get<{ current: { doc: string; version: number }[]; accepted: { doc: string; version: number; at: string }[] }>('/api/cloud/legal'), []);
   const [del, setDel] = useState(false);
@@ -64,75 +67,75 @@ export function CloudData({ me, reload }: { me: CloudMe; reload: () => void }) {
   return (
     <>
       <div className="card" data-tour="cloud-export">
-        <h3 style={{ marginTop: 0 }}>Daten exportieren</h3>
+        <h3 style={{ marginTop: 0 }}>{tx('Daten exportieren')}</h3>
         <p className="muted">
-          Alle deine Daten als ZIP: je Tabelle eine JSON- und eine CSV-Datei (Kontakte, Aufgaben, Nachrichten, Rechnungen …) plus deine hochgeladenen Dateien – ohne Passwörter und Schlüssel. Das geht jederzeit, auch wenn das Konto schreibgeschützt ist.
+          {tx('Alle deine Daten als ZIP: je Tabelle eine JSON- und eine CSV-Datei (Kontakte, Aufgaben, Nachrichten, Rechnungen …) plus deine hochgeladenen Dateien – ohne Passwörter und Schlüssel. Das geht jederzeit, auch wenn das Konto schreibgeschützt ist.')}
         </p>
         <a className="btn" href="/api/cloud/export" download>
-          <Icon name="download" /> Export herunterladen
+          <Icon name="download" /> {tx('Export herunterladen')}
         </a>
       </div>
 
       <div className="card" data-tour="cloud-support">
         <h3 style={{ marginTop: 0 }}>
-          Support-Zugriff {t.support.active ? <Badge tone="yellow">freigegeben bis {d(t.support.until)}</Badge> : <Badge>aus</Badge>}
+          {tx('Support-Zugriff')} {t.support.active ? <Badge tone="yellow">{tx('freigegeben bis {v0}', { v0: d(t.support.until) })}</Badge> : <Badge>aus</Badge>}
         </h3>
         <p className="muted">
-          Standardmäßig kann niemand vom Anbieter dein Konto öffnen. Wenn du Hilfe möchtest, gib den Zugriff für eine Zeit frei. Jeder Zugriff steht in deinem Protokoll (Einstellungen → Protokoll).
+          {tx('Standardmäßig kann niemand vom Anbieter dein Konto öffnen. Wenn du Hilfe möchtest, gib den Zugriff für eine Zeit frei. Jeder Zugriff steht in deinem Protokoll (Einstellungen → Protokoll).')}
         </p>
         <div className="row" style={{ alignItems: 'flex-end' }}>
           <div className="grow">
-            <Field label="Freigabe">
+            <Field label={tx('Freigabe')}>
               <Select value={support} onChange={setSupport} options={SUPPORT} />
             </Field>
           </div>
-          <button className="btn" style={{ marginBottom: 12 }} onClick={async () => (await act(() => api.put('/api/cloud/support', { hours: Number(support) }), Number(support) ? 'Freigegeben' : 'Widerrufen')) && reload()}>
-            Speichern
+          <button className="btn" style={{ marginBottom: 12 }} onClick={async () => (await act(() => api.put('/api/cloud/support', { hours: Number(support) }), Number(support) ? tx('Freigegeben') : tx('Widerrufen'))) && reload()}>
+            {tx('Speichern')}
           </button>
           {t.support.active && (
-            <button className="btn secondary" style={{ marginBottom: 12 }} onClick={async () => (await act(() => api.put('/api/cloud/support', { hours: 0 }), 'Widerrufen')) && reload()}>
-              Jetzt widerrufen
+            <button className="btn secondary" style={{ marginBottom: 12 }} onClick={async () => (await act(() => api.put('/api/cloud/support', { hours: 0 }), tx('Widerrufen'))) && reload()}>
+              {tx('Jetzt widerrufen')}
             </button>
           )}
         </div>
       </div>
 
       <div className="card" data-tour="cloud-contracts">
-        <h3 style={{ marginTop: 0 }}>Verträge</h3>
-        <p className="muted">Der Auftragsverarbeitungsvertrag (AVV) mit deiner Firma, in der Version, der du zugestimmt hast.</p>
+        <h3 style={{ marginTop: 0 }}>{tx('Verträge')}</h3>
+        <p className="muted">{tx('Der Auftragsverarbeitungsvertrag (AVV) mit deiner Firma, in der Version, der du zugestimmt hast.')}</p>
         <div className="actions">
           <a className="btn secondary" href="/api/cloud/avv" download>
-            <Icon name="doc" /> AVV als PDF
+            <Icon name="doc" /> {tx('AVV als PDF')}
           </a>
           <a className="btn secondary" href="/api/cloud/avv?format=html" download>
-            AVV als HTML
+            {tx('AVV als HTML')}
           </a>
           <a className="btn ghost" href="/cloud/legal/agb" target="_blank" rel="noopener noreferrer">
-            AGB lesen
+            {tx('AGB lesen')}
           </a>
           <a className="btn ghost" href="/cloud/legal/datenschutz" target="_blank" rel="noopener noreferrer">
-            Datenschutz lesen
+            {tx('Datenschutz lesen')}
           </a>
         </div>
         <p className="muted small" style={{ marginBottom: 0 }}>
-          Zugestimmt: {(['agb', 'avv', 'datenschutz'] as const).map((k) => (last(k) ? `${k.toUpperCase()} v${last(k)!.version} (${d(last(k)!.at)})` : null)).filter(Boolean).join(' · ') || '–'}
+          {tx('Zugestimmt:')} {(['agb', 'avv', 'datenschutz'] as const).map((k) => (last(k) ? `${k.toUpperCase()} v${last(k)!.version} (${d(last(k)!.at)})` : null)).filter(Boolean).join(' · ') || '–'}
         </p>
       </div>
 
       <div className="card cloud-danger" data-tour="cloud-delete">
-        <h3 style={{ marginTop: 0 }}>Konto löschen</h3>
+        <h3 style={{ marginTop: 0 }}>{tx('Konto löschen')}</h3>
         {t.deletion?.reason === 'self' ? (
           <>
-            <p>Die Löschung ist für den {d(t.deletion.at)} geplant. Bis dahin kannst du sie zurücknehmen.</p>
-            <button className="btn secondary" onClick={async () => (await act(() => api.post('/api/cloud/delete/undo', {}), 'Löschung zurückgenommen')) && reload()}>
-              Löschung zurücknehmen
+            <p>{tx('Die Löschung ist für den {v0} geplant. Bis dahin kannst du sie zurücknehmen.', { v0: d(t.deletion.at) })}</p>
+            <button className="btn secondary" onClick={async () => (await act(() => api.post('/api/cloud/delete/undo', {}), tx('Löschung zurückgenommen'))) && reload()}>
+              {tx('Löschung zurücknehmen')}
             </button>
           </>
         ) : (
           <>
-            <p className="muted">Beendet dein Abo und löscht nach einer Frist alle Daten endgültig. Exportiere vorher, was du behalten möchtest.</p>
+            <p className="muted">{tx('Beendet dein Abo und löscht nach einer Frist alle Daten endgültig. Exportiere vorher, was du behalten möchtest.')}</p>
             <button className="btn danger" onClick={() => setDel(true)}>
-              Konto löschen …
+              {tx('Konto löschen …')}
             </button>
           </>
         )}

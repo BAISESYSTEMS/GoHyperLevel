@@ -3,6 +3,7 @@ import { Icon } from '../icons';
 import { api, d } from '../api';
 import { Badge, Check, Copy, Empty, Field, Input, Modal, Select, Spinner, Textarea, act, confirmAsk, useLoad } from '../ui';
 import { Callout, Item, Panel, StatusBadge, openAuthed, openPdfBase64 } from './CreatorKit';
+import { tr, useT } from '../i18n';
 
 /** Zertifikate: templates per course (issued at course completion, after a quiz, or by hand), the PDF with a verification page, and the list of issued ones. */
 
@@ -12,15 +13,19 @@ const ISSUE_ON: [string, string][] = [
   ['manual', 'Nur von Hand'],
 ];
 const readDataUrl = (f: File) =>
-  new Promise<string>((ok, no) => {
+  {
+  const tx = tr('quizzes');
+  return new Promise<string>((ok, no) => {
     const r = new FileReader();
     r.onload = () => ok(String(r.result));
-    r.onerror = () => no(new Error('Datei konnte nicht gelesen werden'));
+    r.onerror = () => no(new Error(tx('Datei konnte nicht gelesen werden')));
     r.readAsDataURL(f);
   });
+};
 
 /** An image upload field (logo, signature): the file goes to the media library, the template stores its id. */
 function ImageField({ label, value, onChange, hint }: { label: string; value: string; onChange: (id: string) => void; hint?: string }) {
+  const tx = useT('quizzes');
   const [busy, setBusy] = useState(false);
   const pick = async (f?: File) => {
     if (!f) return;
@@ -35,9 +40,9 @@ function ImageField({ label, value, onChange, hint }: { label: string; value: st
         <input type="file" accept="image/png,image/jpeg" onChange={(e) => pick(e.target.files?.[0])} disabled={busy} aria-label={label} />
         {value && (
           <>
-            <Badge tone="green">gewählt ✓</Badge>
+            <Badge tone="green">{tx('gewählt ✓')}</Badge>
             <button type="button" className="btn small ghost" onClick={() => onChange('')}>
-              Entfernen
+              {tx('Entfernen')}
             </button>
           </>
         )}
@@ -47,6 +52,7 @@ function ImageField({ label, value, onChange, hint }: { label: string; value: st
 }
 
 function TemplateDialog({ template, onClose, onSaved }: { template?: any; onClose: () => void; onSaved: () => void }) {
+  const tx = useT('quizzes');
   const courses = useLoad(() => api.get<any[]>('/api/courses'), []);
   const quizzes = useLoad(() => api.get<any[]>('/api/quizzes'), []);
   const [t, setT] = useState({
@@ -65,7 +71,7 @@ function TemplateDialog({ template, onClose, onSaved }: { template?: any; onClos
   const problem = t.issue_on === 'quiz' && !t.quiz_id ? 'Bitte das Quiz wählen.' : '';
   const body = () => ({ ...t, course_id: t.course_id || null, quiz_id: t.issue_on === 'quiz' ? t.quiz_id : null, config: c });
   const save = async () => {
-    if (await act(() => (template ? api.patch(`/api/certificates/templates/${template.id}`, body()) : api.post('/api/certificates/templates', body())), 'Vorlage gespeichert')) {
+    if (await act(() => (template ? api.patch(`/api/certificates/templates/${template.id}`, body()) : api.post('/api/certificates/templates', body())), tx('Vorlage gespeichert'))) {
       onSaved();
       onClose();
     }
@@ -76,90 +82,91 @@ function TemplateDialog({ template, onClose, onSaved }: { template?: any; onClos
   };
   return (
     <Modal
-      title={template ? `Zertifikat: ${template.name}` : 'Neue Zertifikat-Vorlage'}
+      title={template ? tx('Zertifikat: {name}', { name: String(template.name) }) : tx('Neue Zertifikat-Vorlage')}
       wide
       onClose={onClose}
       footer={
         <>
           <button className="btn secondary" onClick={preview} data-tour="cert-preview">
-            <Icon name="doc" /> Vorschau (PDF)
+            <Icon name="doc" /> {tx('Vorschau (PDF)')}
           </button>
           <button className="btn" disabled={!!problem} title={problem} onClick={save} data-tour="cert-save">
-            Speichern
+            {tx('Speichern')}
           </button>
         </>
       }
     >
       <div className="cr-form-row">
-        <Field label="Name der Vorlage">
+        <Field label={tx('Name der Vorlage')}>
           <Input value={t.name} onChange={(v) => set({ name: v })} maxLength={120} />
         </Field>
-        <Field label="Für Kurs" hint="Leer = für jeden Kurs ohne eigene Vorlage.">
-          <Select value={t.course_id} onChange={(v) => set({ course_id: v, quiz_id: '' })} options={(courses.data ?? []).map((x) => [x.id, x.title] as [string, string])} placeholder="Alle Kurse" />
+        <Field label={tx('Für Kurs')} hint={tx('Leer = für jeden Kurs ohne eigene Vorlage.')}>
+          <Select value={t.course_id} onChange={(v) => set({ course_id: v, quiz_id: '' })} options={(courses.data ?? []).map((x) => [x.id, x.title] as [string, string])} placeholder={tx('Alle Kurse')} />
         </Field>
       </div>
       <div className="cr-form-row" data-tour="cert-issue-on">
-        <Field label="Ausstellen">
+        <Field label={tx('Ausstellen')}>
           <Select value={t.issue_on} onChange={(v) => set({ issue_on: v })} options={ISSUE_ON} />
         </Field>
         {t.issue_on === 'quiz' && (
-          <Field label="Quiz">
-            <Select value={t.quiz_id} onChange={(v) => set({ quiz_id: v })} options={courseQuizzes.map((q) => [q.id, `${q.title} (${q.course_title})`] as [string, string])} placeholder="Quiz wählen …" />
+          <Field label={tx('Quiz')}>
+            <Select value={t.quiz_id} onChange={(v) => set({ quiz_id: v })} options={courseQuizzes.map((q) => [q.id, `${q.title} (${q.course_title})`] as [string, string])} placeholder={tx('Quiz wählen …')} />
           </Field>
         )}
       </div>
-      <Check checked={t.enabled} onChange={(v) => set({ enabled: v })} label="Vorlage ist aktiv" />
-      <h4 style={{ margin: '14px 0 8px' }}>Gestaltung</h4>
+      <Check checked={t.enabled} onChange={(v) => set({ enabled: v })} label={tx('Vorlage ist aktiv')} />
+      <h4 style={{ margin: '14px 0 8px' }}>{tx('Gestaltung')}</h4>
       <div className="cr-form-row">
-        <Field label="Überschrift">
+        <Field label={tx('Überschrift')}>
           <Input value={c.title} onChange={(v) => cfg({ title: v })} maxLength={80} />
         </Field>
-        <Field label="Zeile über dem Namen">
+        <Field label={tx('Zeile über dem Namen')}>
           <Input value={c.subtitle} onChange={(v) => cfg({ subtitle: v })} maxLength={120} />
         </Field>
       </div>
-      <Field label="Text unter dem Namen" hint="Platzhalter: {{course}} Kurs, {{name}} Name, {{date}} Datum, {{score}} Ergebnis">
+      <Field label={tx('Text unter dem Namen')} hint={tx('Platzhalter: {{course}} Kurs, {{name}} Name, {{date}} Datum, {{score}} Ergebnis')}>
         <Textarea value={c.body} onChange={(v) => cfg({ body: v })} rows={3} maxLength={600} />
       </Field>
       <div className="cr-form-row">
-        <Field label="Aussteller (Firma)">
+        <Field label={tx('Aussteller (Firma)')}>
           <Input value={c.issuer} onChange={(v) => cfg({ issuer: v })} maxLength={120} />
         </Field>
-        <Field label="Unterschrift: Name">
+        <Field label={tx('Unterschrift: Name')}>
           <Input value={c.signer_name} onChange={(v) => cfg({ signer_name: v })} maxLength={120} />
         </Field>
-        <Field label="Unterschrift: Funktion">
+        <Field label={tx('Unterschrift: Funktion')}>
           <Input value={c.signer_title} onChange={(v) => cfg({ signer_title: v })} maxLength={120} />
         </Field>
       </div>
       <div className="cr-form-row">
-        <Field label="Farbe">
+        <Field label={tx('Farbe')}>
           <Input type="color" value={c.color} onChange={(v) => cfg({ color: v })} />
         </Field>
-        <Field label="Akzentfarbe">
+        <Field label={tx('Akzentfarbe')}>
           <Input type="color" value={c.accent} onChange={(v) => cfg({ accent: v })} />
         </Field>
-        <Field label="Format">
+        <Field label={tx('Format')}>
           <Select value={c.orientation} onChange={(v) => cfg({ orientation: v })} options={[['landscape', 'Querformat'], ['portrait', 'Hochformat']]} />
         </Field>
-        <Field label="Nummernkreis">
+        <Field label={tx('Nummernkreis')}>
           <Input value={c.number_prefix} onChange={(v) => cfg({ number_prefix: v.replace(/[^A-Za-z0-9]/g, '').slice(0, 8).toUpperCase() })} />
         </Field>
       </div>
       <div className="cr-form-row">
-        <ImageField label="Logo (PNG oder JPG)" value={c.logo_upload_id} onChange={(v) => cfg({ logo_upload_id: v })} />
-        <ImageField label="Unterschrift als Bild (PNG oder JPG)" value={c.signature_upload_id} onChange={(v) => cfg({ signature_upload_id: v })} />
+        <ImageField label={tx('Logo (PNG oder JPG)')} value={c.logo_upload_id} onChange={(v) => cfg({ logo_upload_id: v })} />
+        <ImageField label={tx('Unterschrift als Bild (PNG oder JPG)')} value={c.signature_upload_id} onChange={(v) => cfg({ signature_upload_id: v })} />
       </div>
-      <Field label="Fußzeile (optional)">
+      <Field label={tx('Fußzeile (optional)')}>
         <Input value={c.footer} onChange={(v) => cfg({ footer: v })} maxLength={200} />
       </Field>
-      <Check checked={c.show_score} onChange={(v) => cfg({ show_score: v })} label="Quiz-Ergebnis auf dem Zertifikat nennen" />
-      <Check checked={c.send_email} onChange={(v) => cfg({ send_email: v })} label="Beim Ausstellen per E-Mail mit PDF-Link und Prüfseite senden" />
+      <Check checked={c.show_score} onChange={(v) => cfg({ show_score: v })} label={tx('Quiz-Ergebnis auf dem Zertifikat nennen')} />
+      <Check checked={c.send_email} onChange={(v) => cfg({ send_email: v })} label={tx('Beim Ausstellen per E-Mail mit PDF-Link und Prüfseite senden')} />
     </Modal>
   );
 }
 
 function IssueDialog({ onClose, onDone }: { onClose: () => void; onDone: () => void }) {
+  const tx = useT('quizzes');
   const courses = useLoad(() => api.get<any[]>('/api/courses'), []);
   const templates = useLoad(() => api.get<any[]>('/api/certificates/templates'), []);
   const [q, setQ] = useState('');
@@ -181,18 +188,18 @@ function IssueDialog({ onClose, onDone }: { onClose: () => void; onDone: () => v
   };
   return (
     <Modal
-      title="Zertifikat ausstellen"
+      title={tx('Zertifikat ausstellen')}
       onClose={onClose}
       footer={
         <button className="btn" disabled={!pick || !courseId} onClick={issue}>
-          Ausstellen
+          {tx('Ausstellen')}
         </button>
       }
     >
       {!pick ? (
         <>
-          <Field label="Person suchen *">
-            <Input value={q} onChange={setQ} placeholder="Name oder E-Mail" autoFocus />
+          <Field label={tx('Person suchen *')}>
+            <Input value={q} onChange={setQ} placeholder={tx('Name oder E-Mail')} autoFocus />
           </Field>
           <div className="cr-list">
             {found.map((c: any) => (
@@ -204,47 +211,48 @@ function IssueDialog({ onClose, onDone }: { onClose: () => void; onDone: () => v
           </div>
         </>
       ) : (
-        <Item side={<button className="btn small secondary" onClick={() => setPick(null)}>Ändern</button>}>
+        <Item side={<button className="btn small secondary" onClick={() => setPick(null)}>{tx('Ändern')}</button>}>
           <strong>{[pick.first_name, pick.last_name].filter(Boolean).join(' ') || pick.email}</strong>
           <div className="cr-sub">{pick.email}</div>
         </Item>
       )}
-      <Field label="Kurs *">
-        <Select value={courseId} onChange={setCourseId} options={(courses.data ?? []).map((c) => [c.id, c.title] as [string, string])} placeholder="Kurs wählen …" />
+      <Field label={tx('Kurs *')}>
+        <Select value={courseId} onChange={setCourseId} options={(courses.data ?? []).map((c) => [c.id, c.title] as [string, string])} placeholder={tx('Kurs wählen …')} />
       </Field>
-      <Field label="Vorlage" hint="Leer = die Vorlage des Kurses.">
-        <Select value={templateId} onChange={setTemplateId} options={(templates.data ?? []).map((x) => [x.id, x.name] as [string, string])} placeholder="Standard" />
+      <Field label={tx('Vorlage')} hint={tx('Leer = die Vorlage des Kurses.')}>
+        <Select value={templateId} onChange={setTemplateId} options={(templates.data ?? []).map((x) => [x.id, x.name] as [string, string])} placeholder={tx('Standard')} />
       </Field>
     </Modal>
   );
 }
 
 export function CertificatesTab() {
+  const tx = useT('quizzes');
   const templates = useLoad(() => api.get<any[]>('/api/certificates/templates'), []);
   const issued = useLoad(() => api.get<any[]>('/api/certificates?limit=200'), []);
   const [editing, setEditing] = useState<any>(null);
   const [issuing, setIssuing] = useState(false);
   const removeTemplate = async (t: any) => {
-    if (!confirmAsk(`Die Vorlage „${t.name}“ löschen? Bereits ausgestellte Zertifikate bleiben gültig.`)) return;
-    if (await act(() => api.del(`/api/certificates/templates/${t.id}`), 'Vorlage gelöscht')) templates.reload();
+    if (!confirmAsk(tx('Die Vorlage „{name}“ löschen? Bereits ausgestellte Zertifikate bleiben gültig.', { name: String(t.name) }))) return;
+    if (await act(() => api.del(`/api/certificates/templates/${t.id}`), tx('Vorlage gelöscht'))) templates.reload();
   };
   const revoke = async (c: any) => {
-    const reason = window.prompt(`Zertifikat ${c.number} widerrufen? Die Prüfseite zeigt es dann als ungültig. Grund (optional):`, '');
+    const reason = window.prompt(tx('Zertifikat {number} widerrufen? Die Prüfseite zeigt es dann als ungültig. Grund (optional):', { number: String(c.number) }), '');
     if (reason === null) return;
-    if (await act(() => api.post(`/api/certificates/${c.id}/revoke`, { reason }), 'Zertifikat widerrufen')) issued.reload();
+    if (await act(() => api.post(`/api/certificates/${c.id}/revoke`, { reason }), tx('Zertifikat widerrufen'))) issued.reload();
   };
   const resend = async (c: any) => {
-    if (await act(() => api.post(`/api/certificates/${c.id}/resend`), 'E-Mail gesendet')) return;
+    if (await act(() => api.post(`/api/certificates/${c.id}/resend`), tx('E-Mail gesendet'))) return;
   };
   return (
     <div className="cr-panels two">
       <Panel
-        title="Vorlagen"
-        sub="Gestaltung und Zeitpunkt. Ohne Vorlage stellt ein Kurs kein Zertifikat aus."
+        title={tx('Vorlagen')}
+        sub={tx('Gestaltung und Zeitpunkt. Ohne Vorlage stellt ein Kurs kein Zertifikat aus.')}
         tour="cert-templates"
         actions={
           <button className="btn" data-tour="cert-new" onClick={() => setEditing({})}>
-            + Vorlage
+            {tx('+ Vorlage')}
           </button>
         }
       >
@@ -266,29 +274,29 @@ export function CertificatesTab() {
                         void removeTemplate(t);
                       }}
                     >
-                      Löschen
+                      {tx('Löschen')}
                     </button>
                   </>
                 }
               >
                 <strong>{t.name}</strong>
                 <div className="cr-sub">
-                  {t.course_title || 'alle Kurse'} · {ISSUE_ON.find((o) => o[0] === t.issue_on)?.[1]} · {t.issued} ausgestellt
+                  {t.course_title || tx('alle Kurse')} · {ISSUE_ON.find((o) => o[0] === t.issue_on)?.[1]} · {t.issued} ausgestellt
                 </div>
               </Item>
             ))}
           </div>
         ) : (
-          <Empty action={<button className="btn" onClick={() => setEditing({})}>Erste Vorlage anlegen</button>}>Noch keine Vorlage – es werden keine Zertifikate ausgestellt.</Empty>
+          <Empty action={<button className="btn" onClick={() => setEditing({})}>{tx('Erste Vorlage anlegen')}</button>}>{tx('Noch keine Vorlage – es werden keine Zertifikate ausgestellt.')}</Empty>
         )}
       </Panel>
       <Panel
-        title="Ausgestellte Zertifikate"
-        sub="Jedes hat eine Nummer, ein PDF und eine öffentliche Prüfseite."
+        title={tx('Ausgestellte Zertifikate')}
+        sub={tx('Jedes hat eine Nummer, ein PDF und eine öffentliche Prüfseite.')}
         tour="cert-issued"
         actions={
           <button className="btn secondary" onClick={() => setIssuing(true)}>
-            Von Hand ausstellen
+            {tx('Von Hand ausstellen')}
           </button>
         }
       >
@@ -307,16 +315,16 @@ export function CertificatesTab() {
                       PDF
                     </button>
                     <a className="btn small secondary" href={c.url} target="_blank" rel="noreferrer">
-                      Prüfseite
+                      {tx('Prüfseite')}
                     </a>
-                    <Copy text={c.url} label="Link" />
+                    <Copy text={c.url} label={tx('Link')} />
                     {!c.revoked && (
                       <>
                         <button className="btn small secondary" onClick={() => resend(c)}>
-                          Erneut senden
+                          {tx('Erneut senden')}
                         </button>
                         <button className="btn small ghost danger-text" onClick={() => revoke(c)}>
-                          Widerrufen
+                          {tx('Widerrufen')}
                         </button>
                       </>
                     )}
@@ -327,17 +335,17 @@ export function CertificatesTab() {
                 <div className="cr-sub">
                   {c.number} · {d(c.issued_at)}
                   {c.score_percent !== null && c.score_percent !== undefined ? ` · ${c.score_percent} %` : ''}
-                  {c.revoked_reason ? ` · widerrufen: ${c.revoked_reason}` : ''}
+                  {c.revoked_reason ? (' ' + tx('· widerrufen: {revoked_reason}', { revoked_reason: String(c.revoked_reason) })) : ''}
                 </div>
               </Item>
             ))}
           </div>
         ) : (
-          <Empty>Noch kein Zertifikat ausgestellt.</Empty>
+          <Empty>{tx('Noch kein Zertifikat ausgestellt.')}</Empty>
         )}
       </Panel>
       {!templates.data?.length && !templates.loading && (
-        <Callout tone="info">Tipp: Lege eine Vorlage für einen Kurs an, wähle „Wenn der Kurs abgeschlossen ist“ und sieh dir die Vorschau an. Danach stellt der Kurs Zertifikate von selbst aus.</Callout>
+        <Callout tone="info">{tx('Tipp: Lege eine Vorlage für einen Kurs an, wähle „Wenn der Kurs abgeschlossen ist“ und sieh dir die Vorschau an. Danach stellt der Kurs Zertifikate von selbst aus.')}</Callout>
       )}
       {editing && <TemplateDialog template={editing.id ? editing : undefined} onClose={() => setEditing(null)} onSaved={templates.reload} />}
       {issuing && <IssueDialog onClose={() => setIssuing(false)} onDone={() => (issued.reload(), templates.reload())} />}

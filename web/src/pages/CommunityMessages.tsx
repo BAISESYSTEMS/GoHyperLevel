@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ago, api } from '../api';
 import { Badge, Check, Empty, Field, Input, Modal, Select, Spinner, Textarea, act, confirmAsk, useLoad } from '../ui';
 import { CopyField, MemberPick, NumberField, Sec, Sub, run } from './CommunityParts';
+import { useT } from '../i18n';
 
 /**
  * Community → Nachrichten: the team's inbox (members write to the team, the team writes to members), reported messages, admins and
@@ -34,6 +35,7 @@ export function MessagesTab({ group, onChange }: { group: any; onChange: () => v
 
 // --- inbox ---------------------------------------------------------------------------------------------------------------------
 function Inbox({ group }: { group: any }) {
+  const tx = useT('community');
   const threads = useLoad(() => api.get<any[]>('/api/community/messages'), []);
   const [open, setOpen] = useState<any>(null);
   const [pick, setPick] = useState(false);
@@ -41,7 +43,7 @@ function Inbox({ group }: { group: any }) {
   return (
     <>
       <div className="cma-grid">
-        <Sec title="Unterhaltungen mit dem Team" lead="Mitglieder schreiben dem Team über „Team schreiben“ im Mitgliederbereich. Du siehst hier alles, was sie schreiben, und antwortest als „Team“ (oder mit dem Namen, den du wählst). Private Nachrichten zwischen Mitgliedern liest du nicht." right={<button className="btn" onClick={() => setPick(true)}>+ Neue Nachricht</button>}>
+        <Sec title={tx('Unterhaltungen mit dem Team')} lead={tx('Mitglieder schreiben dem Team über „Team schreiben“ im Mitgliederbereich. Du siehst hier alles, was sie schreiben, und antwortest als „Team“ (oder mit dem Namen, den du wählst). Private Nachrichten zwischen Mitgliedern liest du nicht.')} right={<button className="btn" onClick={() => setPick(true)}>{tx('+ Neue Nachricht')}</button>}>
           {threads.data.length ? (
             <ul className="cma-list">
               {threads.data.map((t) => (
@@ -58,19 +60,19 @@ function Inbox({ group }: { group: any }) {
                     </div>
                   </div>
                   <button className="btn small" onClick={() => setOpen(t)}>
-                    Öffnen
+                    {tx('Öffnen')}
                   </button>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="muted">Noch keine Nachrichten.</p>
+            <p className="muted">{tx('Noch keine Nachrichten.')}</p>
           )}
         </Sec>
       </div>
       {open && <Thread contact={open} onClose={() => (setOpen(null), void threads.reload())} />}
       {pick && (
-        <Modal title="Neue Nachricht an ein Mitglied" onClose={() => setPick(false)}>
+        <Modal title={tx('Neue Nachricht an ein Mitglied')} onClose={() => setPick(false)}>
           <MemberPick group={group} onPick={(m) => (setPick(false), setOpen({ contact_id: m.contact_id, name: m.display_name || m.email, email: m.email }))} />
         </Modal>
       )}
@@ -79,23 +81,24 @@ function Inbox({ group }: { group: any }) {
 }
 
 function Thread({ contact, onClose }: { contact: any; onClose: () => void }) {
+  const tx = useT('community');
   const t = useLoad(() => api.get<any>(`/api/community/messages/${contact.contact_id}`), [contact.contact_id]);
   const [body, setBody] = useState('');
   const [from, setFrom] = useState('');
   const send = async () => {
-    if (await act(() => api.post(`/api/community/messages/${contact.contact_id}`, { body, from_name: from || undefined }), 'Gesendet')) {
+    if (await act(() => api.post(`/api/community/messages/${contact.contact_id}`, { body, from_name: from || undefined }), tx('Gesendet'))) {
       setBody('');
       void t.reload();
     }
   };
   return (
     <Modal
-      title={`Nachrichten mit ${contact.name}`}
+      title={tx('Nachrichten mit {name}', { name: String(contact.name) })}
       onClose={onClose}
       wide
       footer={
         <button className="btn" disabled={!body.trim()} onClick={send}>
-          Senden
+          {tx('Senden')}
         </button>
       }
     >
@@ -114,13 +117,13 @@ function Thread({ contact, onClose }: { contact: any; onClose: () => void }) {
                 </div>
               ))
             ) : (
-              <p className="muted">Noch nichts geschrieben.</p>
+              <p className="muted">{tx('Noch nichts geschrieben.')}</p>
             )}
           </div>
-          <Field label="Deine Nachricht">
+          <Field label={tx('Deine Nachricht')}>
             <Textarea rows={3} value={body} onChange={setBody} autoFocus />
           </Field>
-          <Field label="Absendername" hint="Leer = „Team“">
+          <Field label={tx('Absendername')} hint={tx('Leer = „Team“')}>
             <Input value={from} maxLength={60} onChange={setFrom} placeholder="Team" />
           </Field>
         </div>
@@ -131,12 +134,13 @@ function Thread({ contact, onClose }: { contact: any; onClose: () => void }) {
 
 // --- reported messages -----------------------------------------------------------------------------------------------------------------
 function Reports({ list }: { list: ReturnType<typeof useLoad<any[]>> }) {
+  const tx = useT('community');
   if (!list.data) return <Spinner />;
   const settle = (r: any, action: string, ok: string) => run(() => api.patch(`/api/community/dm-reports/${r.id}`, { action }), ok, () => void list.reload());
   return list.data.length ? (
     <div className="cma-grid">
       {list.data.map((r) => (
-        <Sec key={r.id} title={`Gemeldet von ${r.reporter.name}`} lead={`${ago(r.created_at)}${r.reason ? ` · „${r.reason}“` : ''}`}>
+        <Sec key={r.id} title={tx('Gemeldet von {name}', { name: String(r.reporter.name) })} lead={`${ago(r.created_at)}${r.reason ? ` · „${r.reason}“` : ''}`}>
           <div className="cma-thread" style={{ maxHeight: 200 }}>
             {r.context.map((c: any, i: number) => (
               <div key={i} className={`cma-msg${c.body === r.message.text ? ' team' : ''}`}>
@@ -146,36 +150,37 @@ function Reports({ list }: { list: ReturnType<typeof useLoad<any[]>> }) {
             ))}
           </div>
           <p className="small" style={{ marginBottom: 0 }}>
-            Gemeldet wurde die Nachricht von <strong>{r.sender.name}</strong> ({r.sender.email || 'Team'}).
+            {tx('Gemeldet wurde die Nachricht von')} <strong>{r.sender.name}</strong> ({r.sender.email || 'Team'}).
           </p>
           <div className="cma-actions">
             <button className="btn secondary" onClick={() => settle(r, 'dismiss', 'In Ordnung')}>
-              In Ordnung
+              {tx('In Ordnung')}
             </button>
             <button className="btn secondary" onClick={() => settle(r, 'remove', 'Nachricht entfernt')}>
-              Nachricht entfernen
+              {tx('Nachricht entfernen')}
             </button>
-            <button className="btn danger" onClick={async () => (await confirmAsk(`${r.sender.name} sperren und die Nachricht entfernen?`)) && settle(r, 'ban', 'Gesperrt')}>
-              Absender sperren
+            <button className="btn danger" onClick={async () => (await confirmAsk(tx('{name} sperren und die Nachricht entfernen?', { name: String(r.sender.name) }))) && settle(r, 'ban', 'Gesperrt')}>
+              {tx('Absender sperren')}
             </button>
           </div>
         </Sec>
       ))}
     </div>
   ) : (
-    <Empty>Keine gemeldeten Nachrichten. Mitglieder melden eine Nachricht über das Menü (⋯) in der Unterhaltung.</Empty>
+    <Empty>{tx('Keine gemeldeten Nachrichten. Mitglieder melden eine Nachricht über das Menü (⋯) in der Unterhaltung.')}</Empty>
   );
 }
 
 // --- admins & moderators ------------------------------------------------------------------------------------------------------------------
 function Staff({ group, onChange }: { group: any; onChange: () => void }) {
+  const tx = useT('community');
   const list = useLoad(() => api.get<any[]>(`/api/community/groups/${group.id}/staff`), [group.id]);
   const [adding, setAdding] = useState<string | null>(null);
   const [role, setRole] = useState('moderator');
   return (
     <>
       <div className="cma-grid">
-        <Sec title="Admins und Moderatoren" lead="Mitglieder mit Rolle haben im Mitgliederbereich eine eigene Seite „Moderation“: Beiträge und Kommentare ausblenden, löschen oder anheften, Meldungen abarbeiten. Admins entscheiden zusätzlich über Beitrittsanfragen. Sie tragen ein Abzeichen und stehen auf der öffentlichen Seite.">
+        <Sec title={tx('Admins und Moderatoren')} lead={tx('Mitglieder mit Rolle haben im Mitgliederbereich eine eigene Seite „Moderation“: Beiträge und Kommentare ausblenden, löschen oder anheften, Meldungen abarbeiten. Admins entscheiden zusätzlich über Beitrittsanfragen. Sie tragen ein Abzeichen und stehen auf der öffentlichen Seite.')}>
           {!list.data ? (
             <Spinner />
           ) : list.data.length ? (
@@ -183,34 +188,34 @@ function Staff({ group, onChange }: { group: any; onChange: () => void }) {
               {list.data.map((s) => (
                 <li key={s.contact_id}>
                   <div className="grow">
-                    <strong>{s.name}</strong> <Badge tone={s.role === 'admin' ? 'purple' : 'blue'}>{s.role === 'admin' ? 'Admin' : 'Moderator'}</Badge>
+                    <strong>{s.name}</strong> <Badge tone={s.role === 'admin' ? 'purple' : 'blue'}>{s.role === 'admin' ? 'Admin' : tx('Moderator')}</Badge>
                     <div className="muted small">{s.email}</div>
                   </div>
-                  <button className="btn small ghost" onClick={async () => (await confirmAsk(`${s.name} die Rolle nehmen?`)) && run(() => api.del(`/api/community/groups/${group.id}/staff/${s.contact_id}`), 'Rolle entfernt', () => (void list.reload(), onChange()))}>
-                    Rolle entfernen
+                  <button className="btn small ghost" onClick={async () => (await confirmAsk(tx('{name} die Rolle nehmen?', { name: String(s.name) }))) && run(() => api.del(`/api/community/groups/${group.id}/staff/${s.contact_id}`), 'Rolle entfernt', () => (void list.reload(), onChange()))}>
+                    {tx('Rolle entfernen')}
                   </button>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="muted">Noch niemand. Du kannst jedes Mitglied zur Moderation ernennen.</p>
+            <p className="muted">{tx('Noch niemand. Du kannst jedes Mitglied zur Moderation ernennen.')}</p>
           )}
           <div className="cma-actions">
             <button className="btn" onClick={() => setAdding('')}>
-              + Rolle vergeben
+              {tx('+ Rolle vergeben')}
             </button>
           </div>
         </Sec>
       </div>
       {adding !== null && (
-        <Modal title="Rolle vergeben" onClose={() => setAdding(null)}>
-          <Field label="Rolle">
+        <Modal title={tx('Rolle vergeben')} onClose={() => setAdding(null)}>
+          <Field label={tx('Rolle')}>
             <Select value={role} onChange={setRole} options={[['moderator', 'Moderator – Inhalte moderieren'], ['admin', 'Admin – zusätzlich Beitrittsanfragen']]} />
           </Field>
           <MemberPick
             group={group}
             onPick={async (m) => {
-              if (await act(() => api.post(`/api/community/groups/${group.id}/staff`, { contact_id: m.contact_id, role }), 'Rolle vergeben')) {
+              if (await act(() => api.post(`/api/community/groups/${group.id}/staff`, { contact_id: m.contact_id, role }), tx('Rolle vergeben'))) {
                 setAdding(null);
                 void list.reload();
                 onChange();
@@ -225,6 +230,7 @@ function Staff({ group, onChange }: { group: any; onChange: () => void }) {
 
 // --- member features -------------------------------------------------------------------------------------------------------------------------
 function Features({ group }: { group: any }) {
+  const tx = useT('community');
   const ext = useLoad(() => api.get<any>(`/api/community/groups/${group.id}/ext`), [group.id]);
   const [f, setF] = useState<any>(null);
   if (ext.data && !f) setF(structuredClone(ext.data));
@@ -233,43 +239,43 @@ function Features({ group }: { group: any }) {
   const save = () => run(() => api.put(`/api/community/groups/${group.id}/ext`, { dms: f.dms, directory: f.directory, map: f.map, online: f.online, video: f.video, live: f.live }), 'Gespeichert');
   return (
     <div className="cma-grid">
-      <Sec title="Private Nachrichten" lead="Mitglieder einer Gruppe können sich privat schreiben, blockieren und Nachrichten melden. Es gibt Grenzen gegen Spam.">
-        <Check checked={f.dms.enabled} onChange={(v) => set('dms', { enabled: v })} label="Private Nachrichten erlauben" />
+      <Sec title={tx('Private Nachrichten')} lead={tx('Mitglieder einer Gruppe können sich privat schreiben, blockieren und Nachrichten melden. Es gibt Grenzen gegen Spam.')}>
+        <Check checked={f.dms.enabled} onChange={(v) => set('dms', { enabled: v })} label={tx('Private Nachrichten erlauben')} />
         <div className="cma-two">
-          <NumberField label="Höchstens pro Stunde" min={1} max={600} value={f.dms.per_hour} onChange={(v) => set('dms', { per_hour: v ?? 30 })} />
-          <NumberField label="Neue Unterhaltungen pro Tag" min={1} max={500} value={f.dms.new_per_day} onChange={(v) => set('dms', { new_per_day: v ?? 15 })} />
+          <NumberField label={tx('Höchstens pro Stunde')} min={1} max={600} value={f.dms.per_hour} onChange={(v) => set('dms', { per_hour: v ?? 30 })} />
+          <NumberField label={tx('Neue Unterhaltungen pro Tag')} min={1} max={500} value={f.dms.new_per_day} onChange={(v) => set('dms', { new_per_day: v ?? 15 })} />
         </div>
         <div className="cma-actions">
           <button className="btn" onClick={save}>
-            Speichern
+            {tx('Speichern')}
           </button>
         </div>
       </Sec>
-      <Sec title="Mitglieder sichtbar machen" lead="Wer ist da, woher kommen wir? Jedes Mitglied entscheidet selbst, was es von sich zeigt (Online-Punkt, Ort auf der Karte, Aktivität).">
-        <Check checked={f.directory.enabled} onChange={(v) => set('directory', { enabled: v })} label="Mitgliederverzeichnis mit Suche und Level-Filter" />
-        <Check checked={f.online.enabled} onChange={(v) => set('online', { enabled: v })} label="„Online jetzt“ zeigen" />
-        <Check checked={f.map.enabled} onChange={(v) => set('map', { enabled: v })} label="Mitglieder-Karte (nur Stadt, nur wer es erlaubt; ohne externe Kartendienste)" />
+      <Sec title={tx('Mitglieder sichtbar machen')} lead={tx('Wer ist da, woher kommen wir? Jedes Mitglied entscheidet selbst, was es von sich zeigt (Online-Punkt, Ort auf der Karte, Aktivität).')}>
+        <Check checked={f.directory.enabled} onChange={(v) => set('directory', { enabled: v })} label={tx('Mitgliederverzeichnis mit Suche und Level-Filter')} />
+        <Check checked={f.online.enabled} onChange={(v) => set('online', { enabled: v })} label={tx('„Online jetzt“ zeigen')} />
+        <Check checked={f.map.enabled} onChange={(v) => set('map', { enabled: v })} label={tx('Mitglieder-Karte (nur Stadt, nur wer es erlaubt; ohne externe Kartendienste)')} />
         <div className="cma-actions">
           <button className="btn" onClick={save}>
-            Speichern
+            {tx('Speichern')}
           </button>
         </div>
       </Sec>
-      <Sec title="Videos und Live-Calls" lead="Mitglieder dürfen Videos in Beiträgen hochladen (bis zu einer Größe, die auf deinem Server eingestellt ist) oder verlinken. Live-Calls laufen über Jitsi.">
-        <Check checked={f.video.upload} onChange={(v) => set('video', { upload: v })} label="Video-Upload in Beiträgen erlauben (sonst nur Links zu YouTube, Vimeo, Loom)" />
-        <Field label="Eigener Jitsi-Server (freiwillig)" hint="Leer = meet.jit.si bzw. die Einstellung PGHL_JITSI_URL deines Servers. Nur https://adresse – ohne Pfad.">
+      <Sec title={tx('Videos und Live-Calls')} lead={tx('Mitglieder dürfen Videos in Beiträgen hochladen (bis zu einer Größe, die auf deinem Server eingestellt ist) oder verlinken. Live-Calls laufen über Jitsi.')}>
+        <Check checked={f.video.upload} onChange={(v) => set('video', { upload: v })} label={tx('Video-Upload in Beiträgen erlauben (sonst nur Links zu YouTube, Vimeo, Loom)')} />
+        <Field label={tx('Eigener Jitsi-Server (freiwillig)')} hint={tx('Leer = meet.jit.si bzw. die Einstellung PGHL_JITSI_URL deines Servers. Nur https://adresse – ohne Pfad.')}>
           <Input value={f.live.jitsi_url} onChange={(v) => set('live', { jitsi_url: v })} placeholder="https://meet.example.com" />
         </Field>
         <div className="cma-actions">
           <button className="btn" onClick={save}>
-            Speichern
+            {tx('Speichern')}
           </button>
         </div>
       </Sec>
-      <Sec title="Mitglieder-App" lead="Der Mitgliederbereich ist eine installierbare App (PWA) mit dem Namen, der Farbe und dem Logo deines Kunden. Mitglieder tippen im Browser auf „Installieren“ bzw. „Zum Home-Bildschirm“ und bekommen Push-Mitteilungen für Nachrichten, Erwähnungen und Antworten.">
-        <CopyField value={group.url} label="Link zur Gruppe (zum Teilen oder als QR-Code)" />
+      <Sec title={tx('Mitglieder-App')} lead={tx('Der Mitgliederbereich ist eine installierbare App (PWA) mit dem Namen, der Farbe und dem Logo deines Kunden. Mitglieder tippen im Browser auf „Installieren“ bzw. „Zum Home-Bildschirm“ und bekommen Push-Mitteilungen für Nachrichten, Erwähnungen und Antworten.')}>
+        <CopyField value={group.url} label={tx('Link zur Gruppe (zum Teilen oder als QR-Code)')} />
         <p className="muted small" style={{ marginBottom: 0 }}>
-          Name und Logo kommen aus dem Branding des Sub-Accounts (Agentur → Branding). Auf Android öffnet der Link direkt in der App, wenn sie als Verknüpfung installiert ist – Einzelheiten in docs/community.md.
+          {tx('Name und Logo kommen aus dem Branding des Sub-Accounts (Agentur → Branding). Auf Android öffnet der Link direkt in der App, wenn sie als Verknüpfung installiert ist – Einzelheiten in docs/community.md.')}
         </p>
       </Sec>
     </div>

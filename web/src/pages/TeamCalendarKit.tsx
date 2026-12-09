@@ -3,6 +3,7 @@ import './teamtools.css';
 import { Icon } from '../icons';
 import { api, money } from '../api';
 import { Badge, Field, Modal, Spinner, Textarea, act, toast, useLoad } from '../ui';
+import { useT } from '../i18n';
 
 /**
  * Team-Kalender in the appointment list and the calendar cards: who hosts, the video link, what was paid, the answers of the
@@ -26,6 +27,7 @@ export function KindBadge({ t }: { t?: any }) {
 
 /** What the team cares about besides the time: hosts, video, payment, answers. */
 export function ApptDetails({ a }: { a: any }) {
+  const tx = useT('teamcal');
   const hosts: { id: string; name: string }[] = a.hosts ?? [];
   const pay = a.payment;
   const answers: { id: string; label: string; value: string }[] = a.answers ?? [];
@@ -35,7 +37,7 @@ export function ApptDetails({ a }: { a: any }) {
   return (
     <div className="tc-appt">
       {hosts.length > 0 && (
-        <span className="tc-chip" title="Gastgeber">
+        <span className="tc-chip" title={tx('Gastgeber')}>
           <Icon name="contact" size={12} /> {hosts.map((h) => h.name).join(', ')}
         </span>
       )}
@@ -44,7 +46,7 @@ export function ApptDetails({ a }: { a: any }) {
           <Icon name="video" size={12} />
           {isUrl ? (
             <a href={video} target="_blank" rel="noreferrer">
-              Video-Link
+              {tx('Video-Link')}
             </a>
           ) : (
             video
@@ -53,23 +55,23 @@ export function ApptDetails({ a }: { a: any }) {
       )}
       {a.meeting_state === 'pending' && (
         <span className="tc-chip warn">
-          <Icon name="wait" size={12} /> Video-Link wird noch erstellt
+          <Icon name="wait" size={12} /> {tx('Video-Link wird noch erstellt')}
         </span>
       )}
       {a.meeting_state === 'failed' && (
-        <span className="tc-chip late" title="Der Kontakt hat den festen Ort aus dem Kalender bekommen">
-          Video-Link fehlgeschlagen
+        <span className="tc-chip late" title={tx('Der Kontakt hat den festen Ort aus dem Kalender bekommen')}>
+          {tx('Video-Link fehlgeschlagen')}
         </span>
       )}
       {pay && PAY_STATUS[pay.status] && (
         <span className={`tc-chip pay-${PAY_STATUS[pay.status][1]}`}>
           <Icon name="card" size={12} /> {PAY_STATUS[pay.status][0]}
-          {pay.amount_cents ? ` · ${money(pay.mode === 'deposit' ? (pay.due_cents ?? pay.amount_cents) : pay.amount_cents, pay.currency)}${pay.mode === 'deposit' ? ' Anzahlung' : ''}` : ''}
+          {pay.amount_cents ? ` · ${money(pay.mode === 'deposit' ? (pay.due_cents ?? pay.amount_cents) : pay.amount_cents, pay.currency)}${pay.mode === 'deposit' ? (' ' + tx('Anzahlung')) : ''}` : ''}
         </span>
       )}
       {answers.length > 0 && (
         <details className="tc-answers">
-          <summary>Antworten ({answers.length})</summary>
+          <summary>{tx('Antworten ({length})', { length: answers.length })}</summary>
           <dl>
             {answers.map((x) => (
               <div key={x.id}>
@@ -88,6 +90,7 @@ const when = (iso: string) => new Date(iso).toLocaleString('de-DE', { weekday: '
 
 /** Cancel an appointment: reason, and – when it was paid – whether the money goes back. */
 export function CancelModal({ a, onClose, onDone }: { a: any; onClose: () => void; onDone: () => void }) {
+  const tx = useT('teamcal');
   const paid = a.payment?.status === 'paid';
   const [reason, setReason] = useState('');
   const [refund, setRefund] = useState(true);
@@ -98,20 +101,20 @@ export function CancelModal({ a, onClose, onDone }: { a: any; onClose: () => voi
     const r = await act(() => api.post<{ refund: string }>(`/api/team-calendars/appointments/${a.id}/cancel`, { reason, ...(paid ? { refund } : {}) }));
     setBusy(false);
     if (!r) return;
-    toast(r.refund === 'refunded' ? 'Abgesagt – Zahlung erstattet' : r.refund === 'manual' ? 'Abgesagt – die Zahlung musst du noch im Stripe-Dashboard erstatten' : 'Termin abgesagt');
+    toast(r.refund === 'refunded' ? tx('Abgesagt – Zahlung erstattet') : r.refund === 'manual' ? tx('Abgesagt – die Zahlung musst du noch im Stripe-Dashboard erstatten') : tx('Termin abgesagt'));
     onDone();
   };
   return (
     <Modal
-      title="Termin absagen"
+      title={tx('Termin absagen')}
       onClose={onClose}
       footer={
         <>
           <button className="tx-btn" onClick={onClose}>
-            Zurück
+            {tx('Zurück')}
           </button>
           <button className="tx-btn danger" disabled={busy} onClick={go}>
-            Termin absagen
+            {tx('Termin absagen')}
           </button>
         </>
       }
@@ -121,16 +124,16 @@ export function CancelModal({ a, onClose, onDone }: { a: any; onClose: () => voi
         <br />
         <span className="muted">{when(a.start_at)}</span>
       </p>
-      <p className="muted small">Der Kontakt bekommt eine E-Mail, die Zeit wird wieder frei{a.hosts?.length ? ' und die Gastgeber werden informiert' : ''}.</p>
-      <Field label="Grund (steht in der E-Mail, optional)">
+      <p className="muted small">{tx('Der Kontakt bekommt eine E-Mail, die Zeit wird wieder frei')}{a.hosts?.length ? (' ' + tx('und die Gastgeber werden informiert')) : ''}.</p>
+      <Field label={tx('Grund (steht in der E-Mail, optional)')}>
         <Textarea value={reason} onChange={setReason} rows={3} />
       </Field>
       {paid && (
         <label className="tc-refund">
           <input type="checkbox" checked={refund} onChange={(e) => setRefund(e.target.checked)} />
           <span>
-            Zahlung von <strong>{amount}</strong> über Stripe erstatten
-            <small className="muted"> – die Rechnung wird dann storniert.</small>
+            {tx('Zahlung von')} <strong>{amount}</strong> {tx('über Stripe erstatten')}
+            <small className="muted"> {tx('– die Rechnung wird dann storniert.')}</small>
           </span>
         </label>
       )}
@@ -140,29 +143,30 @@ export function CancelModal({ a, onClose, onDone }: { a: any; onClose: () => voi
 
 /** Move an appointment to another free time of its calendar (the host stays when free, otherwise another one takes over). */
 export function MoveModal({ a, onClose, onDone }: { a: any; onClose: () => void; onDone: () => void }) {
+  const tx = useT('teamcal');
   const tomorrow = new Date(Date.now() + 864e5);
   const [day, setDay] = useState(new Date(a.start_at) > new Date() ? a.start_at.slice(0, 10) : tomorrow.toISOString().slice(0, 10));
   const slots = useLoad(() => api.get<any>(`/api/team-calendars/${a.calendar_id}/slots?from=${day}&days=1`), [day]);
   const tz = slots.data?.timezone;
   const list: { start: string; hosts: { name: string }[] }[] = slots.data?.days?.[0]?.slots ?? [];
   const move = async (start: string) => {
-    const r = await act(() => api.post(`/api/team-calendars/appointments/${a.id}/reschedule`, { start }), 'Termin verschoben');
+    const r = await act(() => api.post(`/api/team-calendars/appointments/${a.id}/reschedule`, { start }), tx('Termin verschoben'));
     if (r) onDone();
   };
   return (
-    <Modal title="Termin verschieben" onClose={onClose}>
+    <Modal title={tx('Termin verschieben')} onClose={onClose}>
       <p>
         <strong>{a.title}</strong>
         <br />
-        <span className="muted">Jetzt: {when(a.start_at)}</span>
+        <span className="muted">{tx('Jetzt: {v0}', { v0: when(a.start_at) })}</span>
       </p>
-      <Field label="Tag" hint={tz ? `Zeiten in ${tz}` : undefined}>
+      <Field label="Tag" hint={tz ? tx('Zeiten in {tz}', { tz: String(tz) }) : undefined}>
         <input type="date" value={day} min={new Date().toISOString().slice(0, 10)} onChange={(e) => setDay(e.target.value)} />
       </Field>
       {slots.loading && !slots.data ? (
         <Spinner />
       ) : list.length ? (
-        <div className="tc-slots" role="group" aria-label="Freie Zeiten">
+        <div className="tc-slots" role="group" aria-label={tx('Freie Zeiten')}>
           {list.map((s) => (
             <button key={s.start} type="button" className="tc-slot" onClick={() => move(s.start)}>
               <strong>{new Date(s.start).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: tz })}</strong>
@@ -171,7 +175,7 @@ export function MoveModal({ a, onClose, onDone }: { a: any; onClose: () => void;
           ))}
         </div>
       ) : (
-        <p className="muted">An diesem Tag ist nichts frei – anderen Tag wählen.</p>
+        <p className="muted">{tx('An diesem Tag ist nichts frei – anderen Tag wählen.')}</p>
       )}
     </Modal>
   );

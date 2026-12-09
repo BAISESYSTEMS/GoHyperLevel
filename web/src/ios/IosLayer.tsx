@@ -5,6 +5,7 @@ import { InstallSheet } from './InstallSheet';
 import { HOLD_HINT_MS, matchShortcut, modKey, primaryAction, shortcutRows } from './shortcuts';
 import { keepStorage } from './viewport';
 import './ios-sheet.css';
+import { useT } from '../i18n';
 
 /**
  * The parts of the iPhone/iPad/foldable experience that can wait for the first screen (a chunk of their own): the install sheet,
@@ -14,9 +15,10 @@ import './ios-sheet.css';
 const mod = () => modKey(navigator.platform ?? '', navigator.userAgent);
 
 function ShortcutSheet({ onClose }: { onClose: () => void }) {
+  const tx = useT('misc');
   const m = mod();
   return (
-    <Modal title="Tastaturkürzel" onClose={onClose} className="kb-sheet">
+    <Modal title={tx('Tastaturkürzel')} onClose={onClose} className="kb-sheet">
       <table className="kb-table" data-tour="shortcuts-sheet">
         <tbody>
           {shortcutRows(m).map((g) => (
@@ -115,6 +117,7 @@ function atTop(target: Element | null, main: Element): boolean {
 
 /** The installed app on iOS has no pull-to-refresh of its own: pull the page down and it loads again (the same as after an undo). */
 function PullToRefresh() {
+  const tx = useT('misc');
   const [pull, setPull] = useState(0);
   const [busy, setBusy] = useState(false);
   const state = useRef({ y: 0, on: false, dy: 0 });
@@ -161,7 +164,7 @@ function PullToRefresh() {
   }, []);
   if (!pull && !busy) return null;
   return (
-    <div className={`ptr${busy ? ' spin' : ''}`} style={{ opacity: busy ? 1 : Math.min(1, pull / 40), transform: busy ? undefined : `translateY(${pull - 40}px) rotate(${pull * 4}deg)` }} role="status" aria-label="Aktualisieren">
+    <div className={`ptr${busy ? ' spin' : ''}`} style={{ opacity: busy ? 1 : Math.min(1, pull / 40), transform: busy ? undefined : `translateY(${pull - 40}px) rotate(${pull * 4}deg)` }} role="status" aria-label={tx('Aktualisieren')}>
       <RefreshCw size={18} />
     </div>
   );

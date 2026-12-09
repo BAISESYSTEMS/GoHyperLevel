@@ -3,6 +3,7 @@ import { api, d } from '../api';
 import { Badge, Check, Field, Modal, Select, Spinner, Textarea, act } from '../ui';
 import { Sub, fileHref } from './CommunityParts';
 import { readCsvFile } from '../csv-file';
+import { useT } from '../i18n';
 
 /**
  * Community → Mitglieder → Importieren / Exportieren: move members in from a CSV list (also Skool's export) with a dry run first,
@@ -13,9 +14,10 @@ const FIELD_LABEL: Record<string, string> = { email: 'E-Mail', name: 'Name', fir
 const STATE: Record<string, [string, 'green' | 'blue' | 'red' | 'gray']> = { new: ['Neu', 'green'], contact_exists: ['Kontakt bekannt', 'blue'], member_exists: ['Schon dabei', 'gray'], invalid: ['Ungültig', 'red'], duplicate: ['Doppelt', 'gray'] };
 
 export function ImportModal({ group, onClose, onDone }: { group: any; onClose: () => void; onDone: () => void }) {
+  const tx = useT('community');
   const [tab, setTab] = useState('members');
   return (
-    <Modal title="Importieren und Exportieren" onClose={onClose} wide>
+    <Modal title={tx('Importieren und Exportieren')} onClose={onClose} wide>
       <div className="cma" data-tour="community-import">
         <Sub
           value={tab}
@@ -37,6 +39,7 @@ export function ImportModal({ group, onClose, onDone }: { group: any; onClose: (
 }
 
 function Members({ group, onDone }: { group: any; onDone: () => void }) {
+  const tx = useT('community');
   const [csv, setCsv] = useState('');
   const [mapping, setMapping] = useState<Record<string, string>>({});
   const [tierMap, setTierMap] = useState<Record<string, string>>({});
@@ -64,9 +67,9 @@ function Members({ group, onDone }: { group: any; onDone: () => void }) {
   if (result)
     return (
       <div className="cma-note info" role="status">
-        <strong>Fertig.</strong> {result.created} neu angelegt, {result.updated} bekannte Kontakte aufgenommen, {result.skipped} übersprungen
-        {result.points ? `, ${result.points} Startpunkte vergeben` : ''}
-        {result.mails ? `, ${result.mails} E-Mails gesendet` : ''}. Die Personen können sich ab sofort mit ihrer E-Mail-Adresse anmelden.
+        <strong>{tx('Fertig.')}</strong> {result.created} {tx('neu angelegt,')} {result.updated} {tx('bekannte Kontakte aufgenommen,')} {result.skipped} {tx('übersprungen')}
+        {result.points ? tx(', {points} Startpunkte vergeben', { points: String(result.points) }) : ''}
+        {result.mails ? tx(', {mails} E-Mails gesendet', { mails: String(result.mails) }) : ''}{tx('. Die Personen können sich ab sofort mit ihrer E-Mail-Adresse anmelden.')}
       </div>
     );
   const onFile = async (el: HTMLInputElement) => {
@@ -78,18 +81,18 @@ function Members({ group, onDone }: { group: any; onDone: () => void }) {
     <>
       <div className="cma-drop">
         <p style={{ marginTop: 0 }}>
-          <strong>CSV-Datei mit deinen Mitgliedern</strong>
+          <strong>{tx('CSV-Datei mit deinen Mitgliedern')}</strong>
           <br />
-          <span className="muted small">Spalten wie Name oder Vorname/Nachname, E-Mail, Mitglied seit, Stufe – die Namen erkennen wir selbst (auch englische, auch Skool-Export).</span>
+          <span className="muted small">{tx('Spalten wie Name oder Vorname/Nachname, E-Mail, Mitglied seit, Stufe – die Namen erkennen wir selbst (auch englische, auch Skool-Export).')}</span>
         </p>
-        <input type="file" accept=".csv,text/csv,text/plain" onChange={(e) => onFile(e.target)} aria-label="CSV-Datei wählen" />
+        <input type="file" accept=".csv,text/csv,text/plain" onChange={(e) => onFile(e.target)} aria-label={tx('CSV-Datei wählen')} />
       </div>
-      <Field label="… oder hier einfügen">
-        <Textarea rows={4} value={csv} onChange={(v) => (setCsv(v), setPlan(null))} placeholder={'Name,Email,Joined\nAnna Muster,anna@example.de,2023-03-14'} />
+      <Field label={tx('… oder hier einfügen')}>
+        <Textarea rows={4} value={csv} onChange={(v) => (setCsv(v), setPlan(null))} placeholder={tx('Name,Email,Joined\nAnna Muster,anna@example.de,2023-03-14')} />
       </Field>
       <div className="cma-actions" style={{ marginTop: 0 }}>
         <button className="btn" disabled={!csv.trim() || busy} onClick={check}>
-          {busy ? 'Prüfe …' : 'Prüfen (nichts wird gespeichert)'}
+          {busy ? tx('Prüfe …') : tx('Prüfen (nichts wird gespeichert)')}
         </button>
         {plan && (
           <div style={{ width: 230 }}>
@@ -106,12 +109,12 @@ function Members({ group, onDone }: { group: any; onDone: () => void }) {
           ))}
           <div className="cma-chips">
             <Badge tone="green">{plan.counts.new} neu</Badge>
-            <Badge tone="blue">{plan.counts.contact_exists} Kontakte bekannt</Badge>
-            <Badge>{plan.counts.member_exists} schon dabei</Badge>
-            <Badge tone={plan.counts.invalid ? 'red' : 'gray'}>{plan.counts.invalid} ungültig</Badge>
+            <Badge tone="blue">{plan.counts.contact_exists} {tx('Kontakte bekannt')}</Badge>
+            <Badge>{plan.counts.member_exists} {tx('schon dabei')}</Badge>
+            <Badge tone={plan.counts.invalid ? 'red' : 'gray'}>{plan.counts.invalid} {tx('ungültig')}</Badge>
             <Badge>{plan.counts.duplicate} doppelt</Badge>
           </div>
-          <h4 style={{ margin: '4px 0 0' }}>Zuordnung der Spalten</h4>
+          <h4 style={{ margin: '4px 0 0' }}>{tx('Zuordnung der Spalten')}</h4>
           <div className="cma-two">
             {['email', 'name', 'first_name', 'last_name', 'joined', 'tier', 'points'].map((f) => (
               <Field key={f} label={FIELD_LABEL[f]}>
@@ -121,7 +124,7 @@ function Members({ group, onDone }: { group: any; onDone: () => void }) {
                     setMapping({ ...mapping, [f]: v });
                     setPlan(null);
                   }}
-                  placeholder="nicht vorhanden"
+                  placeholder={tx('nicht vorhanden')}
                   options={headers.map((h) => [h, h])}
                 />
               </Field>
@@ -129,14 +132,14 @@ function Members({ group, onDone }: { group: any; onDone: () => void }) {
           </div>
           {plan.unmatched_tiers.length > 0 && plan.tiers.length > 0 && (
             <>
-              <h4 style={{ margin: '4px 0 0' }}>Stufen zuordnen</h4>
+              <h4 style={{ margin: '4px 0 0' }}>{tx('Stufen zuordnen')}</h4>
               <p className="muted small" style={{ margin: 0 }}>
-                Diese Namen aus der Datei gibt es bei dir nicht als Stufe. Wähle, in welche Stufe sie kommen – sonst landen sie in der ersten kostenlosen Stufe.
+                {tx('Diese Namen aus der Datei gibt es bei dir nicht als Stufe. Wähle, in welche Stufe sie kommen – sonst landen sie in der ersten kostenlosen Stufe.')}
               </p>
               <div className="cma-two">
                 {plan.unmatched_tiers.map((n: string) => (
                   <Field key={n} label={`„${n}“ →`}>
-                    <Select value={tierMap[n] ?? ''} onChange={(v) => (setTierMap({ ...tierMap, [n]: v }), setPlan(null))} placeholder="Standard-Stufe" options={plan.tiers.map((t: any) => [t.id, t.name])} />
+                    <Select value={tierMap[n] ?? ''} onChange={(v) => (setTierMap({ ...tierMap, [n]: v }), setPlan(null))} placeholder={tx('Standard-Stufe')} options={plan.tiers.map((t: any) => [t.id, t.name])} />
                   </Field>
                 ))}
               </div>
@@ -146,11 +149,11 @@ function Members({ group, onDone }: { group: any; onDone: () => void }) {
             <table className="t cma-table">
               <thead>
                 <tr>
-                  <th>Zeile</th>
+                  <th>{tx('Zeile')}</th>
                   <th>Name</th>
                   <th>E-Mail</th>
-                  <th>Seit</th>
-                  <th>Stufe</th>
+                  <th>{tx('Seit')}</th>
+                  <th>{tx('Stufe')}</th>
                   <th>Status</th>
                 </tr>
               </thead>
@@ -171,16 +174,16 @@ function Members({ group, onDone }: { group: any; onDone: () => void }) {
               </tbody>
             </table>
           </div>
-          {plan.truncated || plan.items.length > 60 ? <p className="muted small">Gezeigt werden die ersten 60 von {plan.counts.total} Zeilen – Probleme stehen zuerst.</p> : null}
-          <h4 style={{ margin: '4px 0 0' }}>Optionen</h4>
-          <Check checked={opt.import_points} onChange={(v) => setOpt({ ...opt, import_points: v })} label="Punkte aus der Datei als Startguthaben übernehmen" />
-          <Check checked={opt.grant_tier_access} onChange={(v) => setOpt({ ...opt, grant_tier_access: v })} label="Kurse der Stufe freischalten" />
-          <Check checked={opt.send_mail} onChange={(v) => setOpt({ ...opt, send_mail: v })} label="Jedem eine E-Mail mit dem Link zur Community senden" />
-          <Check checked={opt.trigger_workflows} onChange={(v) => setOpt({ ...opt, trigger_workflows: v })} label="Workflows für neue Kontakte starten (sonst bleibt der Import still)" />
-          <Check checked={opt.confirm_rights} onChange={(v) => setOpt({ ...opt, confirm_rights: v })} label="Ich darf diese Personen kontaktieren und speichern (z. B. weil sie meiner Community selbst beigetreten sind)." />
+          {plan.truncated || plan.items.length > 60 ? <p className="muted small">{tx('Gezeigt werden die ersten 60 von')} {plan.counts.total} {tx('Zeilen – Probleme stehen zuerst.')}</p> : null}
+          <h4 style={{ margin: '4px 0 0' }}>{tx('Optionen')}</h4>
+          <Check checked={opt.import_points} onChange={(v) => setOpt({ ...opt, import_points: v })} label={tx('Punkte aus der Datei als Startguthaben übernehmen')} />
+          <Check checked={opt.grant_tier_access} onChange={(v) => setOpt({ ...opt, grant_tier_access: v })} label={tx('Kurse der Stufe freischalten')} />
+          <Check checked={opt.send_mail} onChange={(v) => setOpt({ ...opt, send_mail: v })} label={tx('Jedem eine E-Mail mit dem Link zur Community senden')} />
+          <Check checked={opt.trigger_workflows} onChange={(v) => setOpt({ ...opt, trigger_workflows: v })} label={tx('Workflows für neue Kontakte starten (sonst bleibt der Import still)')} />
+          <Check checked={opt.confirm_rights} onChange={(v) => setOpt({ ...opt, confirm_rights: v })} label={tx('Ich darf diese Personen kontaktieren und speichern (z. B. weil sie meiner Community selbst beigetreten sind).')} />
           <div className="cma-actions">
             <button className="btn" disabled={!opt.confirm_rights || busy || (plan.counts.new + plan.counts.contact_exists === 0)} onClick={go}>
-              {busy ? 'Importiere …' : `${plan.counts.new + plan.counts.contact_exists} Personen importieren`}
+              {busy ? tx('Importiere …') : tx('{v0} Personen importieren', { v0: String(plan.counts.new + plan.counts.contact_exists) })}
             </button>
           </div>
         </>
@@ -191,6 +194,7 @@ function Members({ group, onDone }: { group: any; onDone: () => void }) {
 }
 
 function Posts({ group, onDone }: { group: any; onDone: () => void }) {
+  const tx = useT('community');
   const [files, setFiles] = useState<{ name: string; content: string }[]>([]);
   const [channel, setChannel] = useState('');
   const [keep, setKeep] = useState(true);
@@ -202,27 +206,27 @@ function Posts({ group, onDone }: { group: any; onDone: () => void }) {
     setFiles(await Promise.all(list.map(async (f) => ({ name: f.name, content: await f.text() }))));
     setPlan(null);
   };
-  if (result) return <div className="cma-note info">Fertig: {result.created} Beiträge übernommen, {result.skipped} übersprungen (doppelt oder mit Problem).</div>;
+  if (result) return <div className="cma-note info">{tx('Fertig:')} {result.created} {tx('Beiträge übernommen,')} {result.skipped} {tx('übersprungen (doppelt oder mit Problem).')}</div>;
   return (
     <>
       <p className="muted" style={{ margin: 0 }}>
-        Jede Markdown-Datei (.md) wird ein Beitrag. Titel und Datum stehen oben zwischen zwei <code>---</code>-Zeilen: <code>title</code>, <code>date</code> (2024-05-01), <code>author</code> (E-Mail eines Mitglieds), <code>channel</code>, <code>pinned</code>. Ohne Titel gilt die erste Überschrift. Beiträge erscheinen mit dem alten Datum, ohne Benachrichtigung und ohne Punkte.
+        {tx('Jede Markdown-Datei (.md) wird ein Beitrag. Titel und Datum stehen oben zwischen zwei')} <code>---</code>{tx('-Zeilen:')} <code>title</code>, <code>date</code> (2024-05-01), <code>author</code> {tx('(E-Mail eines Mitglieds),')} <code>channel</code>, <code>pinned</code>{tx('. Ohne Titel gilt die erste Überschrift. Beiträge erscheinen mit dem alten Datum, ohne Benachrichtigung und ohne Punkte.')}
       </p>
       <div className="cma-drop">
-        <input type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple onChange={(e) => onFiles(e.target)} aria-label="Markdown-Dateien wählen" />
+        <input type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple onChange={(e) => onFiles(e.target)} aria-label={tx('Markdown-Dateien wählen')} />
         <p className="muted small" style={{ marginBottom: 0 }}>
-          {files.length ? `${files.length} Dateien gewählt` : 'Bis zu 500 Dateien, je höchstens 120 KB'}
+          {files.length ? tx('{length} Dateien gewählt', { length: files.length }) : tx('Bis zu 500 Dateien, je höchstens 120 KB')}
         </p>
       </div>
       <div className="cma-two">
-        <Field label="Standard-Kanal">
-          <Select value={channel} onChange={(v) => (setChannel(v), setPlan(null))} placeholder="Erster freier Kanal" options={(group.channels ?? []).map((c: any) => [c.id, c.name])} />
+        <Field label={tx('Standard-Kanal')}>
+          <Select value={channel} onChange={(v) => (setChannel(v), setPlan(null))} placeholder={tx('Erster freier Kanal')} options={(group.channels ?? []).map((c: any) => [c.id, c.name])} />
         </Field>
-        <Check checked={keep} onChange={(v) => (setKeep(v), setPlan(null))} label="Datum aus der Datei übernehmen" />
+        <Check checked={keep} onChange={(v) => (setKeep(v), setPlan(null))} label={tx('Datum aus der Datei übernehmen')} />
       </div>
       <div className="cma-actions" style={{ marginTop: 0 }}>
         <button className="btn" disabled={!files.length} onClick={async () => setPlan(await act(() => api.post<any>(`/api/community/groups/${group.id}/import/posts/preview`, body())))}>
-          Prüfen (nichts wird gespeichert)
+          {tx('Prüfen (nichts wird gespeichert)')}
         </button>
       </div>
       {plan && (
@@ -231,11 +235,11 @@ function Posts({ group, onDone }: { group: any; onDone: () => void }) {
             <table className="t cma-table">
               <thead>
                 <tr>
-                  <th>Datei</th>
-                  <th>Titel</th>
-                  <th>Kanal</th>
-                  <th>Datum</th>
-                  <th>Hinweis</th>
+                  <th>{tx('Datei')}</th>
+                  <th>{tx('Titel')}</th>
+                  <th>{tx('Kanal')}</th>
+                  <th>{tx('Datum')}</th>
+                  <th>{tx('Hinweis')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -260,7 +264,7 @@ function Posts({ group, onDone }: { group: any; onDone: () => void }) {
                 if (r) (setResult(r), onDone());
               }}
             >
-              {plan.ok} Beiträge übernehmen
+              {plan.ok} {tx('Beiträge übernehmen')}
             </button>
           </div>
         </>
@@ -270,20 +274,21 @@ function Posts({ group, onDone }: { group: any; onDone: () => void }) {
 }
 
 function Export({ group }: { group: any }) {
+  const tx = useT('community');
   return (
     <div className="cma-grid">
       <section className="cma-sec">
-        <h3>Mitglieder</h3>
-        <p className="lead">CSV mit Vorname, Nachname, E-Mail, Beitrittsdatum, Stufe, Level, Punkten und Status – zum Sichern oder für einen Umzug.</p>
+        <h3>{tx('Mitglieder')}</h3>
+        <p className="lead">{tx('CSV mit Vorname, Nachname, E-Mail, Beitrittsdatum, Stufe, Level, Punkten und Status – zum Sichern oder für einen Umzug.')}</p>
         <a className="btn" href={fileHref(`/api/community/groups/${group.id}/export/members.csv`)}>
-          Mitglieder als CSV laden
+          {tx('Mitglieder als CSV laden')}
         </a>
       </section>
       <section className="cma-sec">
-        <h3>Beiträge</h3>
-        <p className="lead">JSON mit allen Beiträgen samt Kommentaren, Autor, Kanal und Datum.</p>
+        <h3>{tx('Beiträge')}</h3>
+        <p className="lead">{tx('JSON mit allen Beiträgen samt Kommentaren, Autor, Kanal und Datum.')}</p>
         <a className="btn" href={fileHref(`/api/community/groups/${group.id}/export/posts.json`)}>
-          Beiträge als JSON laden
+          {tx('Beiträge als JSON laden')}
         </a>
       </section>
     </div>
@@ -291,27 +296,28 @@ function Export({ group }: { group: any }) {
 }
 
 function SkoolGuide({ onStart }: { onStart: () => void }) {
+  const tx = useT('community');
   return (
     <div className="prose">
       <p style={{ marginTop: 0 }}>
-        Skool hat keine öffentliche Schnittstelle (API). Der einzige Weg ist die Export-Funktion von Skool für die Mitgliederliste – so geht der Umzug:
+        {tx('Skool hat keine öffentliche Schnittstelle (API). Der einzige Weg ist die Export-Funktion von Skool für die Mitgliederliste – so geht der Umzug:')}
       </p>
       <ol>
         <li>
-          In Skool als Gruppen-Admin: <strong>Einstellungen → Mitglieder</strong> (Admin-Bereich) und dort die Mitgliederliste als <strong>CSV exportieren</strong>. Skool schickt dir die Datei per E-Mail oder lädt sie herunter.
+          {tx('In Skool als Gruppen-Admin:')} <strong>{tx('Einstellungen → Mitglieder')}</strong> {tx('(Admin-Bereich) und dort die Mitgliederliste als')} <strong>{tx('CSV exportieren')}</strong>{tx('. Skool schickt dir die Datei per E-Mail oder lädt sie herunter.')}
         </li>
         <li>
-          Hier unter <strong>Mitglieder importieren</strong> die Datei wählen. Namen, E-Mail-Adressen und das Beitrittsdatum werden erkannt; mit <strong>Prüfen</strong> siehst du vorher genau, was passiert.
+          {tx('Hier unter')} <strong>{tx('Mitglieder importieren')}</strong> {tx('die Datei wählen. Namen, E-Mail-Adressen und das Beitrittsdatum werden erkannt; mit')} <strong>{tx('Prüfen')}</strong> {tx('siehst du vorher genau, was passiert.')}
         </li>
-        <li>Ordne die Skool-Stufen deinen Stufen zu und entscheide, ob die Mitglieder eine E-Mail mit dem Link bekommen.</li>
+        <li>{tx('Ordne die Skool-Stufen deinen Stufen zu und entscheide, ob die Mitglieder eine E-Mail mit dem Link bekommen.')}</li>
         <li>
-          Beiträge, die du behalten willst, kopierst du als Markdown-Dateien (eine pro Beitrag, mit <code>title</code> und <code>date</code> oben) und importierst sie unter <strong>Beiträge importieren</strong>.
+          {tx('Beiträge, die du behalten willst, kopierst du als Markdown-Dateien (eine pro Beitrag, mit')} <code>title</code> und <code>date</code> {tx('oben) und importierst sie unter')} <strong>{tx('Beiträge importieren')}</strong>.
         </li>
-        <li>Zahlende Mitglieder legen ihr Abo bei dir neu an – dafür schickst du ihnen den Einladungs-Link der Beitrittsseite. Zahlungsdaten lassen sich nicht aus Skool mitnehmen.</li>
+        <li>{tx('Zahlende Mitglieder legen ihr Abo bei dir neu an – dafür schickst du ihnen den Einladungs-Link der Beitrittsseite. Zahlungsdaten lassen sich nicht aus Skool mitnehmen.')}</li>
       </ol>
-      <p className="muted small">Die genaue Beschriftung in Skool ändert sich gelegentlich – die Schritte stehen mit Screenshots-Tipps auch in docs/community.md.</p>
+      <p className="muted small">{tx('Die genaue Beschriftung in Skool ändert sich gelegentlich – die Schritte stehen mit Screenshots-Tipps auch in docs/community.md.')}</p>
       <button className="btn" onClick={onStart}>
-        Zum Import
+        {tx('Zum Import')}
       </button>
     </div>
   );

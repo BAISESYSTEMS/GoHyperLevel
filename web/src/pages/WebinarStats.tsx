@@ -5,11 +5,13 @@ import { Link } from '../ui';
 import { euros, fmtDuration, fmtSession, percent } from './WebinarKit';
 import type { TabProps } from './WebinarTabs';
 import { SortableGrid } from '../sortable/Sortable';
+import { useT } from '../i18n';
 
 /** Tab "Auswertung": numbers per webinar and session, the drop-off curve, polls, registrations and questions. */
 
 /** The curve of how many attendees were in the room at each point of the video, as plain SVG (theme colours, no library). */
 export function DropoffChart({ points, duration }: { points: { at_s: number; viewers: number; share: number }[]; duration: number }) {
+  const tx = useT('webinars');
   const W = 640;
   const H = 190;
   const pad = { l: 40, r: 12, t: 12, b: 28 };
@@ -19,7 +21,7 @@ export function DropoffChart({ points, duration }: { points: { at_s: number; vie
   const area = points.length ? `${line} L${x(points[points.length - 1].at_s).toFixed(1)} ${y(0)} L${x(points[0].at_s).toFixed(1)} ${y(0)} Z` : '';
   const ticks = [0, 0.25, 0.5, 0.75, 1];
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="wb-chart" role="img" aria-label="Zuschauer im Raum über die Länge des Videos">
+    <svg viewBox={`0 0 ${W} ${H}`} className="wb-chart" role="img" aria-label={tx('Zuschauer im Raum über die Länge des Videos')}>
       {ticks.map((t) => (
         <g key={t}>
           <line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} className="grid" />
@@ -37,7 +39,7 @@ export function DropoffChart({ points, duration }: { points: { at_s: number; vie
       <path d={line} className="line" />
       {points.map((p) => (
         <circle key={p.at_s} cx={x(p.at_s)} cy={y(p.share)} r={3} className="dot">
-          <title>{`${fmtDuration(p.at_s)}: ${p.viewers} Personen (${Math.round(p.share * 100)} %)`}</title>
+          <title>{tx('{v0}: {viewers} Personen ({v1} %)', { v0: fmtDuration(p.at_s), viewers: p.viewers, v1: Math.round(p.share * 100) })}</title>
         </circle>
       ))}
     </svg>
@@ -45,6 +47,7 @@ export function DropoffChart({ points, duration }: { points: { at_s: number; vie
 }
 
 export function StatsTab({ form, w }: TabProps) {
+  const tx = useT('webinars');
   const stats = useLoad(() => api.get(`/api/webinars/${w.id}/stats`), [w.id]);
   const [session, setSession] = useState('');
   const [filter, setFilter] = useState('');
@@ -55,47 +58,47 @@ export function StatsTab({ form, w }: TabProps) {
   const totals = s?.totals;
   const sessionOptions = useMemo(() => (s?.sessions ?? []).map((x: any) => [x.start, x.start === 'ondemand' ? 'Sofort gestartet (alle)' : fmtSession(x.start, tz)] as [string, string]), [s, tz]);
   if (stats.loading && !s) return <Spinner />;
-  if (!s) return <Empty>Die Auswertung konnte nicht geladen werden.</Empty>;
+  if (!s) return <Empty>{tx('Die Auswertung konnte nicht geladen werden.')}</Empty>;
   return (
     <div data-tour="webinar-stats">
       <SortableGrid id="webinar.stats" className="stats">
-        <Stat label="Anmeldungen" value={totals.registrations} sub={totals.cancelled ? `${totals.cancelled} abgesagt` : undefined} />
-        <Stat label="Teilgenommen" value={totals.attended} sub={`Show-up-Rate ${percent(totals.show_up_rate)}`} />
-        <Stat label="Ø Sehdauer" value={fmtDuration(totals.avg_watch_s)} sub={`${totals.avg_watch_pct} % des Videos`} />
-        <Stat label="Klicks aufs Angebot" value={totals.cta_clicks} sub={`${totals.cta_unique} Personen`} />
-        <Stat label="Käufe" value={totals.purchases} sub={`Abschlussquote ${percent(totals.conversion_rate)}`} />
-        <Stat label="Umsatz" value={euros(totals.revenue_cents)} />
-        <Stat label="Aufzeichnung" value={totals.replay_views} sub="Aufrufe" />
-        <Stat label="Fragen" value={totals.questions} />
+        <Stat label={tx('Anmeldungen')} value={totals.registrations} sub={totals.cancelled ? tx('{cancelled} abgesagt', { cancelled: String(totals.cancelled) }) : undefined} />
+        <Stat label={tx('Teilgenommen')} value={totals.attended} sub={tx('Show-up-Rate {v0}', { v0: percent(totals.show_up_rate) })} />
+        <Stat label={tx('Ø Sehdauer')} value={fmtDuration(totals.avg_watch_s)} sub={tx('{avg_watch_pct} % des Videos', { avg_watch_pct: String(totals.avg_watch_pct) })} />
+        <Stat label={tx('Klicks aufs Angebot')} value={totals.cta_clicks} sub={tx('{cta_unique} Personen', { cta_unique: String(totals.cta_unique) })} />
+        <Stat label={tx('Käufe')} value={totals.purchases} sub={tx('Abschlussquote {v0}', { v0: percent(totals.conversion_rate) })} />
+        <Stat label={tx('Umsatz')} value={euros(totals.revenue_cents)} />
+        <Stat label={tx('Aufzeichnung')} value={totals.replay_views} sub={tx('Aufrufe')} />
+        <Stat label={tx('Fragen')} value={totals.questions} />
       </SortableGrid>
 
       <div className="card" style={{ marginBottom: 14 }}>
-        <h3>Wie lange bleiben die Zuschauer?</h3>
-        <p className="muted small">Anteil der Teilnehmenden, die an dieser Stelle des Videos im Raum waren. Späte Einsteiger zählen ab ihrem Einstieg.</p>
-        {totals.attended ? <DropoffChart points={s.dropoff} duration={form.duration_s || w.duration_s} /> : <p className="muted">Noch niemand war im Raum.</p>}
+        <h3>{tx('Wie lange bleiben die Zuschauer?')}</h3>
+        <p className="muted small">{tx('Anteil der Teilnehmenden, die an dieser Stelle des Videos im Raum waren. Späte Einsteiger zählen ab ihrem Einstieg.')}</p>
+        {totals.attended ? <DropoffChart points={s.dropoff} duration={form.duration_s || w.duration_s} /> : <p className="muted">{tx('Noch niemand war im Raum.')}</p>}
       </div>
 
-      <h3>Termine</h3>
+      <h3>{tx('Termine')}</h3>
       {s.sessions.length ? (
         <div className="table-wrap" style={{ marginBottom: 14 }}>
           <table className="t">
             <thead>
               <tr>
-                <th>Termin</th>
-                <th className="num">Anmeldungen</th>
-                <th className="num">Teilgenommen</th>
-                <th className="num">Show-up</th>
-                <th className="num">Ø Sehdauer</th>
-                <th className="num">Klicks</th>
-                <th className="num">Käufe</th>
-                <th className="num">Umsatz</th>
+                <th>{tx('Termin')}</th>
+                <th className="num">{tx('Anmeldungen')}</th>
+                <th className="num">{tx('Teilgenommen')}</th>
+                <th className="num">{tx('Show-up')}</th>
+                <th className="num">{tx('Ø Sehdauer')}</th>
+                <th className="num">{tx('Klicks')}</th>
+                <th className="num">{tx('Käufe')}</th>
+                <th className="num">{tx('Umsatz')}</th>
               </tr>
             </thead>
             <tbody>
               {s.sessions.map((x: any) => (
                 <tr key={x.start} className="click" {...pressable(() => setSession(x.start === session ? '' : x.start))}>
                   <td>
-                    {x.start === 'ondemand' ? 'Sofort gestartet' : fmtSession(x.start, tz)} {x.kind === 'jit' && <Badge tone="blue">Just in time</Badge>} {x.seats > 0 && x.registrations >= x.seats && <Badge tone="yellow">ausgebucht</Badge>}
+                    {x.start === 'ondemand' ? tx('Sofort gestartet') : fmtSession(x.start, tz)} {x.kind === 'jit' && <Badge tone="blue">{tx('Just in time')}</Badge>} {x.seats > 0 && x.registrations >= x.seats && <Badge tone="yellow">ausgebucht</Badge>}
                   </td>
                   <td className="num">
                     {x.registrations}
@@ -113,15 +116,15 @@ export function StatsTab({ form, w }: TabProps) {
           </table>
         </div>
       ) : (
-        <Empty>Noch keine Anmeldungen.</Empty>
+        <Empty>{tx('Noch keine Anmeldungen.')}</Empty>
       )}
 
       {s.polls.length > 0 && (
         <div className="card" style={{ marginBottom: 14 }}>
-          <h3>Umfragen</h3>
+          <h3>{tx('Umfragen')}</h3>
           {s.polls.map((p: any) => (
             <div key={p.id} className="wb-pollres">
-              <b>{p.question}</b> <span className="muted small">{p.total} Antworten</span>
+              <b>{p.question}</b> <span className="muted small">{p.total} {tx('Antworten')}</span>
               {p.options.map((o: any) => (
                 <div key={o.label} className="wb-bar">
                   <span className="fill" style={{ width: `${p.total ? Math.round((o.count / p.total) * 100) : 0}%` }} />
@@ -135,23 +138,23 @@ export function StatsTab({ form, w }: TabProps) {
         </div>
       )}
 
-      <h3>Angemeldete</h3>
+      <h3>{tx('Angemeldete')}</h3>
       <div className="actions" style={{ marginBottom: 10 }}>
-        <Select value={session} onChange={setSession} placeholder="Alle Termine" options={sessionOptions} />
-        <Select value={filter} onChange={setFilter} placeholder="Alle" options={[['yes', 'Nur Teilnehmende'], ['no', 'Nur Nicht-Erschienene']]} />
-        <span className="muted small">{regs.data ? `${regs.data.total} Einträge` : ''}</span>
+        <Select value={session} onChange={setSession} placeholder={tx('Alle Termine')} options={sessionOptions} />
+        <Select value={filter} onChange={setFilter} placeholder={tx('Alle')} options={[['yes', 'Nur Teilnehmende'], ['no', 'Nur Nicht-Erschienene']]} />
+        <span className="muted small">{regs.data ? tx('{total} Einträge', { total: String(regs.data.total) }) : ''}</span>
       </div>
       {regs.data?.registrations.length ? (
         <div className="table-wrap" style={{ marginBottom: 14 }}>
           <table className="t">
             <thead>
               <tr>
-                <th>Kontakt</th>
-                <th>Termin</th>
+                <th>{tx('Kontakt')}</th>
+                <th>{tx('Termin')}</th>
                 <th>Status</th>
-                <th className="num">Gesehen</th>
-                <th>Angebot</th>
-                <th>Aufzeichnung</th>
+                <th className="num">{tx('Gesehen')}</th>
+                <th>{tx('Angebot')}</th>
+                <th>{tx('Aufzeichnung')}</th>
               </tr>
             </thead>
             <tbody>
@@ -161,8 +164,8 @@ export function StatsTab({ form, w }: TabProps) {
                     <Link to={`contacts/${r.contact_id}`}>{r.name}</Link>
                     <div className="muted small">{r.email}</div>
                   </td>
-                  <td>{r.session_kind === 'ondemand' ? `Sofort, ${dt(r.session_start)}` : fmtSession(r.session_start, tz)}</td>
-                  <td>{r.status === 'cancelled' ? <Badge tone="red">abgesagt</Badge> : r.attended ? <Badge tone="green">dabei</Badge> : new Date(r.session_start) > new Date() ? <Badge>angemeldet</Badge> : <Badge tone="yellow">nicht erschienen</Badge>}</td>
+                  <td>{r.session_kind === 'ondemand' ? tx('Sofort, {v0}', { v0: dt(r.session_start) }) : fmtSession(r.session_start, tz)}</td>
+                  <td>{r.status === 'cancelled' ? <Badge tone="red">abgesagt</Badge> : r.attended ? <Badge tone="green">dabei</Badge> : new Date(r.session_start) > new Date() ? <Badge>angemeldet</Badge> : <Badge tone="yellow">{tx('nicht erschienen')}</Badge>}</td>
                   <td className="num">{r.attended ? `${r.watch_pct} % (${fmtDuration(r.watched_s)})` : '–'}</td>
                   <td>{r.purchased ? <Badge tone="green">gekauft {euros(r.purchase_cents)}</Badge> : r.cta_clicked ? <Badge tone="blue">angeklickt</Badge> : '–'}</td>
                   <td>{r.replay_watched ? '✓' : '–'}</td>
@@ -172,24 +175,24 @@ export function StatsTab({ form, w }: TabProps) {
           </table>
         </div>
       ) : (
-        <p className="muted">Keine Einträge.</p>
+        <p className="muted">{tx('Keine Einträge.')}</p>
       )}
 
-      <h3>Fragen an das Team</h3>
+      <h3>{tx('Fragen an das Team')}</h3>
       {(questions.data ?? []).length ? (
         <div className="card">
           {(questions.data ?? []).map((q: any) => (
             <div key={q.id} className="wb-q">
               <div>
-                <b>{q.name}</b> <span className="muted small">{dt(q.created_at)}{q.offset_s !== null ? ` · bei ${fmtDuration(q.offset_s)}` : ''}</span>
+                <b>{q.name}</b> <span className="muted small">{dt(q.created_at)}{q.offset_s !== null ? (' ' + tx('· bei {v0}', { v0: fmtDuration(q.offset_s) })) : ''}</span>
               </div>
               <div>{q.body}</div>
-              {q.conversation_id && <Link to={`conversations/${q.conversation_id}`}>In Konversationen beantworten →</Link>}
+              {q.conversation_id && <Link to={`conversations/${q.conversation_id}`}>{tx('In Konversationen beantworten →')}</Link>}
             </div>
           ))}
         </div>
       ) : (
-        <p className="muted">Noch keine Fragen. Sie landen auch in Konversationen.</p>
+        <p className="muted">{tx('Noch keine Fragen. Sie landen auch in Konversationen.')}</p>
       )}
     </div>
   );

@@ -3,6 +3,7 @@ import { ago, api } from '../api';
 import { Icon } from '../icons';
 import { Badge, Check, Copy, Empty, Field, Input, Modal, PageHead, Select, Spinner, Tabs, Textarea, act, confirmAsk, navigate, toast, useLoad } from '../ui';
 import { ACTIVE, ByokNotice, ResultPreview, STATUS_LABEL, STATUS_TONE, connsFor, costText, modelsFor, uploadInput, type Capability, type GenJob, type GenMeta } from './GenMediaKit';
+import { useT } from '../i18n';
 
 /**
  * KI-Studio (Marketing): images, videos, music, text-to-speech and transcription with the
@@ -21,6 +22,7 @@ const PLACEHOLDER: Record<Capability, string> = {
 };
 
 export function KiStudio({ tab: initial }: { tab?: string }) {
+  const tx = useT('media');
   const [tab, setTab] = useState<Tab>((['bild', 'video', 'audio', 'sprache', 'anbieter'].includes(initial ?? '') ? initial : 'bild') as Tab);
   const [speech, setSpeech] = useState<'audio_tts' | 'stt'>('audio_tts');
   const meta = useLoad(() => api.get<GenMeta>('/api/genmedia/meta'), []);
@@ -31,7 +33,7 @@ export function KiStudio({ tab: initial }: { tab?: string }) {
   };
   return (
     <div className="gm-page">
-      <PageHead title="KI-Studio" sub="Bilder, Videos, Musik und Sprache – mit deinem eigenen KI-Anbieter und jedem Modell, das er anbietet." />
+      <PageHead title={tx('KI-Studio')} sub={tx('Bilder, Videos, Musik und Sprache – mit deinem eigenen KI-Anbieter und jedem Modell, das er anbietet.')} />
       <Tabs
         value={tab}
         onChange={go}
@@ -52,10 +54,10 @@ export function KiStudio({ tab: initial }: { tab?: string }) {
           {tab === 'sprache' && (
             <div className="actions" style={{ marginBottom: 12 }} data-tour="gm-speech-mode">
               <button type="button" className={`chip${speech === 'audio_tts' ? ' on' : ''}`} onClick={() => setSpeech('audio_tts')}>
-                <Icon name="audio" size={14} /> Text in Sprache
+                <Icon name="audio" size={14} /> {tx('Text in Sprache')}
               </button>
               <button type="button" className={`chip${speech === 'stt' ? ' on' : ''}`} onClick={() => setSpeech('stt')}>
-                <Icon name="text" size={14} /> Sprache in Text
+                <Icon name="text" size={14} /> {tx('Sprache in Text')}
               </button>
             </div>
           )}
@@ -67,6 +69,7 @@ export function KiStudio({ tab: initial }: { tab?: string }) {
 }
 
 function Studio({ cap, meta }: { cap: Capability; meta: GenMeta | undefined }) {
+  const tx = useT('media');
   const jobs = useLoad(() => api.get<GenJob[]>(`/api/genmedia/jobs?capability=${cap}&limit=40`), [cap]);
   const [prefill, setPrefill] = useState<GenJob | null>(null);
   // Refresh while something is running.
@@ -86,7 +89,7 @@ function Studio({ cap, meta }: { cap: Capability; meta: GenMeta | undefined }) {
         {jobs.loading && !jobs.data ? (
           <Spinner />
         ) : !(jobs.data ?? []).length ? (
-          <Empty>Noch nichts erzeugt. Links beschreiben, was du brauchst – das Ergebnis erscheint hier und bleibt gespeichert.</Empty>
+          <Empty>{tx('Noch nichts erzeugt. Links beschreiben, was du brauchst – das Ergebnis erscheint hier und bleibt gespeichert.')}</Empty>
         ) : (
           <div className="gm-grid">
             {(jobs.data ?? []).map((j) => (
@@ -100,6 +103,7 @@ function Studio({ cap, meta }: { cap: Capability; meta: GenMeta | undefined }) {
 }
 
 function Generator({ cap, meta, prefill, onStarted }: { cap: Capability; meta: GenMeta; prefill: GenJob | null; onStarted: (j: GenJob) => void }) {
+  const tx = useT('media');
   const conns = connsFor(meta, cap);
   const [connId, setConnId] = useState(conns[0]?.id ?? '');
   const conn = conns.find((c) => c.id === connId) ?? conns[0];
@@ -122,7 +126,7 @@ function Generator({ cap, meta, prefill, onStarted }: { cap: Capability; meta: G
     const i = prefill.input ?? {};
     if (conns.some((c) => c.id === prefill.connection_id)) setConnId(prefill.connection_id);
     setF({ model: prefill.model, prompt: i.prompt, negative_prompt: i.negative_prompt, aspect_ratio: i.aspect_ratio, duration: i.duration ?? '', seed: i.seed ?? '', voice: i.voice, language: i.language, params: i.params ? JSON.stringify(i.params, null, 2) : '', template_id: i.template_id ?? '' });
-    toast('Einstellungen übernommen – anpassen und neu generieren');
+    toast(tx('Einstellungen übernommen – anpassen und neu generieren'));
   }, [prefill]);
 
   const pick = async (file: File) => {
@@ -137,7 +141,7 @@ function Generator({ cap, meta, prefill, onStarted }: { cap: Capability; meta: G
       try {
         params = JSON.parse(f.params);
       } catch {
-        return void act(() => Promise.reject(new Error('Erweiterte Parameter: kein gültiges JSON')));
+        return void act(() => Promise.reject(new Error(tx('Erweiterte Parameter: kein gültiges JSON'))));
       }
     }
     let kie_task: any;
@@ -145,7 +149,7 @@ function Generator({ cap, meta, prefill, onStarted }: { cap: Capability; meta: G
       try {
         kie_task = { endpoint: f.kie_endpoint, body: f.kie_body ? JSON.parse(f.kie_body) : {}, poll_path: f.kie_poll || undefined };
       } catch {
-        return void act(() => Promise.reject(new Error('Kie-Task: Body ist kein gültiges JSON')));
+        return void act(() => Promise.reject(new Error(tx('Kie-Task: Body ist kein gültiges JSON'))));
       }
     }
     const refKey = cap === 'stt' ? 'audio_file' : 'image_file';
@@ -166,7 +170,7 @@ function Generator({ cap, meta, prefill, onStarted }: { cap: Capability; meta: G
       ...(ref ? { [refKey]: ref.file } : {}),
     };
     setBusy(true);
-    const j = await act(() => api.post<GenJob>('/api/genmedia/jobs', body), 'Auftrag gestartet');
+    const j = await act(() => api.post<GenJob>('/api/genmedia/jobs', body), tx('Auftrag gestartet'));
     setBusy(false);
     if (j) onStarted(j);
   };
@@ -174,11 +178,11 @@ function Generator({ cap, meta, prefill, onStarted }: { cap: Capability; meta: G
   return (
     <>
       <div className="grid2">
-        <Field label="Anbieter" tour="gm-connection">
+        <Field label={tx('Anbieter')} tour="gm-connection">
           <Select value={conn?.id ?? ''} onChange={(v) => (setConnId(v), set({ model: '' }))} options={conns.map((c) => [c.id, `${c.label} (${c.provider})`])} />
         </Field>
-        <Field label="Modell" tour="gm-model" hint="Vorschlag oder jede Modell-ID des Anbieters">
-          <input list={listId} value={f.model ?? ''} onChange={(e) => set({ model: e.target.value })} placeholder={models[0]?.id ?? conn?.model ?? 'Modell-ID'} />
+        <Field label={tx('Modell')} tour="gm-model" hint={tx('Vorschlag oder jede Modell-ID des Anbieters')}>
+          <input list={listId} value={f.model ?? ''} onChange={(e) => set({ model: e.target.value })} placeholder={models[0]?.id ?? conn?.model ?? tx('Modell-ID')} />
           <datalist id={listId}>
             {models.map((m) => (
               <option key={m.id} value={m.id}>
@@ -189,37 +193,37 @@ function Generator({ cap, meta, prefill, onStarted }: { cap: Capability; meta: G
         </Field>
       </div>
       {isCustom && (
-        <Field label="HTTP-Vorlage" tour="gm-template" hint={templates.length ? undefined : 'Noch keine Vorlage – unter „Eigene Anbieter“ anlegen'}>
-          <Select value={f.template_id ?? ''} onChange={(v) => set({ template_id: v })} placeholder="Neueste Vorlage" options={templates.map((x) => [x.id, x.name])} />
+        <Field label={tx('HTTP-Vorlage')} tour="gm-template" hint={templates.length ? undefined : tx('Noch keine Vorlage – unter „Eigene Anbieter“ anlegen')}>
+          <Select value={f.template_id ?? ''} onChange={(v) => set({ template_id: v })} placeholder={tx('Neueste Vorlage')} options={templates.map((x) => [x.id, x.name])} />
         </Field>
       )}
-      {isKie && <Check checked={kieTask} onChange={setKieTask} label="Kie-Task: eigenen Endpunkt mit JSON aufrufen" tour="gm-kie-task" />}
+      {isKie && <Check checked={kieTask} onChange={setKieTask} label={tx('Kie-Task: eigenen Endpunkt mit JSON aufrufen')} tour="gm-kie-task" />}
       {isKie && kieTask && (
         <>
-          <Field label="Endpunkt" hint="z. B. /api/v1/veo/generate oder /api/v1/jobs/createTask">
-            <Input value={f.kie_endpoint} onChange={(v) => set({ kie_endpoint: v })} placeholder="/api/v1/jobs/createTask" />
+          <Field label={tx('Endpunkt')} hint={tx('z. B. /api/v1/veo/generate oder /api/v1/jobs/createTask')}>
+            <Input value={f.kie_endpoint} onChange={(v) => set({ kie_endpoint: v })} placeholder={tx('/api/v1/jobs/createTask')} />
           </Field>
-          <Field label="JSON-Body" hint="callBackUrl setzt HyperLevel selbst">
-            <Textarea className="mono" rows={5} value={f.kie_body} onChange={(v) => set({ kie_body: v })} placeholder={'{\n  "model": "google/nano-banana",\n  "input": { "prompt": "…" }\n}'} />
+          <Field label={tx('JSON-Body')} hint={tx('callBackUrl setzt HyperLevel selbst')}>
+            <Textarea className="mono" rows={5} value={f.kie_body} onChange={(v) => set({ kie_body: v })} placeholder={tx('{\n  "model": "google/nano-banana",\n  "input": { "prompt": "…" }\n}')} />
           </Field>
-          <Field label="Abfrage-Pfad (optional)" hint="Standard: /api/v1/jobs/recordInfo bzw. …/record-info">
+          <Field label={tx('Abfrage-Pfad (optional)')} hint={tx('Standard: /api/v1/jobs/recordInfo bzw. …/record-info')}>
             <Input value={f.kie_poll} onChange={(v) => set({ kie_poll: v })} />
           </Field>
         </>
       )}
       {cap === 'stt' ? (
-        <Field label="Aufnahme (Audio oder Video, max. 25 MB)" tour="gm-audio">
+        <Field label={tx('Aufnahme (Audio oder Video, max. 25 MB)')} tour="gm-audio">
           <div className="gm-ref">
             {ref ? (
               <>
                 <audio src={ref.url} controls preload="none" />
                 <button type="button" className="btn small ghost" onClick={() => setRef(null)}>
-                  Entfernen
+                  {tx('Entfernen')}
                 </button>
               </>
             ) : (
               <label className="btn secondary small">
-                {uploading ? 'Lädt hoch…' : 'Datei wählen'}
+                {uploading ? tx('Lädt hoch…') : tx('Datei wählen')}
                 <input type="file" hidden accept="audio/*,video/mp4,video/webm,video/quicktime" onChange={(e) => e.target.files?.[0] && pick(e.target.files[0])} />
               </label>
             )}
@@ -227,59 +231,59 @@ function Generator({ cap, meta, prefill, onStarted }: { cap: Capability; meta: G
         </Field>
       ) : null}
       {!kieTask && (
-        <Field label={cap === 'audio_tts' ? 'Text' : cap === 'stt' ? 'Hinweis (optional)' : 'Beschreibung (Prompt)'} tour="gm-prompt">
+        <Field label={cap === 'audio_tts' ? tx('Text') : cap === 'stt' ? tx('Hinweis (optional)') : tx('Beschreibung (Prompt)')} tour="gm-prompt">
           <Textarea value={f.prompt} onChange={(v) => set({ prompt: v })} rows={cap === 'audio_tts' ? 6 : 4} placeholder={PLACEHOLDER[cap]} />
         </Field>
       )}
       {(cap === 'image' || cap === 'video') && !kieTask && (
         <>
-          <Field label="Negativ-Prompt (optional)">
-            <Input value={f.negative_prompt} onChange={(v) => set({ negative_prompt: v })} placeholder="z. B. Text, Wasserzeichen, unscharf" />
+          <Field label={tx('Negativ-Prompt (optional)')}>
+            <Input value={f.negative_prompt} onChange={(v) => set({ negative_prompt: v })} placeholder={tx('z. B. Text, Wasserzeichen, unscharf')} />
           </Field>
           <div className="grid3">
-            <Field label="Seitenverhältnis" tour="gm-aspect">
+            <Field label={tx('Seitenverhältnis')} tour="gm-aspect">
               <Select value={f.aspect_ratio ?? ''} onChange={(v) => set({ aspect_ratio: v })} options={[['', 'Standard'], ...meta.aspects.map((a) => [a, a] as [string, string])]} />
             </Field>
             {cap === 'video' ? (
-              <Field label="Dauer (s)" tour="gm-duration">
+              <Field label={tx('Dauer (s)')} tour="gm-duration">
                 <Input type="number" min={1} max={60} value={f.duration} onChange={(v) => set({ duration: v })} placeholder="5" />
               </Field>
             ) : (
               <div />
             )}
-            <Field label="Seed">
-              <Input type="number" min={0} value={f.seed} onChange={(v) => set({ seed: v })} placeholder="zufällig" />
+            <Field label={tx('Seed')}>
+              <Input type="number" min={0} value={f.seed} onChange={(v) => set({ seed: v })} placeholder={tx('zufällig')} />
             </Field>
           </div>
-          <Field label={cap === 'video' ? 'Startbild (Bild zu Video)' : 'Referenzbild (Bild bearbeiten)'} tour="gm-reference">
+          <Field label={cap === 'video' ? tx('Startbild (Bild zu Video)') : tx('Referenzbild (Bild bearbeiten)')} tour="gm-reference">
             <div className="gm-ref">
               {ref ? (
                 <>
                   <img src={ref.url} alt="" />
                   <button type="button" className="btn small ghost" onClick={() => setRef(null)}>
-                    Entfernen
+                    {tx('Entfernen')}
                   </button>
                 </>
               ) : (
                 <label className="btn secondary small">
-                  {uploading ? 'Lädt hoch…' : 'Bild wählen'}
+                  {uploading ? tx('Lädt hoch…') : tx('Bild wählen')}
                   <input type="file" hidden accept="image/png,image/jpeg,image/webp" onChange={(e) => e.target.files?.[0] && pick(e.target.files[0])} />
                 </label>
               )}
-              {models.some((m) => m.ref) && <span className="muted small">Modelle mit Referenz: {models.filter((m) => m.ref).map((m) => m.id).join(', ')}</span>}
+              {models.some((m) => m.ref) && <span className="muted small">{tx('Modelle mit Referenz:')} {models.filter((m) => m.ref).map((m) => m.id).join(', ')}</span>}
             </div>
           </Field>
         </>
       )}
       {cap === 'audio_music' && (
-        <Field label="Dauer (Sekunden, optional)" tour="gm-duration">
+        <Field label={tx('Dauer (Sekunden, optional)')} tour="gm-duration">
           <Input type="number" min={1} max={600} value={f.duration} onChange={(v) => set({ duration: v })} placeholder="30" />
         </Field>
       )}
       {cap === 'audio_tts' && (
         <div className="grid2">
-          <Field label="Stimme" tour="gm-voice" hint="Liste oder eigene Voice-ID">
-            <input list={voiceList} value={f.voice ?? ''} onChange={(e) => set({ voice: e.target.value })} placeholder={voices.data?.voices[0]?.id ?? 'Standardstimme'} />
+          <Field label={tx('Stimme')} tour="gm-voice" hint={tx('Liste oder eigene Voice-ID')}>
+            <input list={voiceList} value={f.voice ?? ''} onChange={(e) => set({ voice: e.target.value })} placeholder={voices.data?.voices[0]?.id ?? tx('Standardstimme')} />
             <datalist id={voiceList}>
               {(voices.data?.voices ?? []).map((v) => (
                 <option key={v.id} value={v.id}>
@@ -288,42 +292,43 @@ function Generator({ cap, meta, prefill, onStarted }: { cap: Capability; meta: G
               ))}
             </datalist>
           </Field>
-          <Field label="Sprache (optional)">
+          <Field label={tx('Sprache (optional)')}>
             <Input value={f.language} onChange={(v) => set({ language: v })} placeholder="de" />
           </Field>
         </div>
       )}
       {cap === 'stt' && (
-        <Field label="Sprache (optional)">
+        <Field label={tx('Sprache (optional)')}>
           <Input value={f.language} onChange={(v) => set({ language: v })} placeholder="de" />
         </Field>
       )}
       <details className="gm-advanced" data-tour="gm-params">
-        <summary>Erweiterte Parameter (JSON)</summary>
-        <Textarea className="mono" rows={5} value={f.params} onChange={(v) => set({ params: v })} placeholder={'{\n  "num_inference_steps": 28,\n  "guidance_scale": 3.5\n}'} />
-        <small className="muted">Werden 1:1 an den Anbieter übergeben und überschreiben die Felder oben – so geht jede Option, die das Modell kennt.</small>
+        <summary>{tx('Erweiterte Parameter (JSON)')}</summary>
+        <Textarea className="mono" rows={5} value={f.params} onChange={(v) => set({ params: v })} placeholder={tx('{\n  "num_inference_steps": 28,\n  "guidance_scale": 3.5\n}')} />
+        <small className="muted">{tx('Werden 1:1 an den Anbieter übergeben und überschreiben die Felder oben – so geht jede Option, die das Modell kennt.')}</small>
       </details>
       <div className="actions" style={{ marginTop: 14 }}>
         <button className="btn" disabled={busy || uploading || (needsPrompt && !String(f.prompt ?? '').trim()) || (cap === 'stt' && !ref)} onClick={submit} data-tour="gm-generate">
-          <Icon name="sparkles" size={15} /> {cap === 'stt' ? 'Transkribieren' : 'Generieren'}
+          <Icon name="sparkles" size={15} /> {cap === 'stt' ? tx('Transkribieren') : tx('Generieren')}
         </button>
-        <span className="muted small">Kosten laufen über dein Konto beim Anbieter.</span>
+        <span className="muted small">{tx('Kosten laufen über dein Konto beim Anbieter.')}</span>
       </div>
     </>
   );
 }
 
 function JobCard({ job: initial, onChange, onPrefill, onAdd }: { job: GenJob; onChange: () => void; onPrefill: () => void; onAdd: (j: GenJob) => void }) {
+  const tx = useT('media');
   const job = initial;
   const [social, setSocial] = useState(false);
   const running = ACTIVE.includes(job.status);
   const media = job.capability === 'image' || job.capability === 'video';
   const rerun = async (variation: boolean) => {
-    const j = await act(() => api.post<GenJob>(`/api/genmedia/jobs/${job.id}/rerun`, { variation }), variation ? 'Variation gestartet' : 'Neu gestartet');
+    const j = await act(() => api.post<GenJob>(`/api/genmedia/jobs/${job.id}/rerun`, { variation }), variation ? tx('Variation gestartet') : tx('Neu gestartet'));
     if (j) onAdd(j);
   };
   const library = async () => {
-    const r = await act(() => api.post<{ uploads: { url: string }[] }>(`/api/genmedia/jobs/${job.id}/library`, {}), 'In der Mediathek gespeichert');
+    const r = await act(() => api.post<{ uploads: { url: string }[] }>(`/api/genmedia/jobs/${job.id}/library`, {}), tx('In der Mediathek gespeichert'));
     if (r) onChange();
     return r;
   };
@@ -332,7 +337,7 @@ function JobCard({ job: initial, onChange, onPrefill, onAdd }: { job: GenJob; on
     const url = r?.uploads[0]?.url;
     if (!url) return;
     await navigator.clipboard?.writeText(url).catch(() => {});
-    toast('Link kopiert – im E-Mail- oder Funnel-Editor unter „Bild“ einfügen oder aus den Uploads wählen');
+    toast(tx('Link kopiert – im E-Mail- oder Funnel-Editor unter „Bild“ einfügen oder aus den Uploads wählen'));
   };
   return (
     <div className={`card gm-card s-${job.status}`} data-tour="gm-card">
@@ -359,53 +364,53 @@ function JobCard({ job: initial, onChange, onPrefill, onAdd }: { job: GenJob; on
           {job.prompt || <span className="muted">{job.capability_label}</span>}
         </p>
         <p className="muted small" style={{ margin: 0 }}>
-          {job.provider_label} · <span className="mono">{job.model || 'Standard'}</span>
+          {job.provider_label} · <span className="mono">{job.model || tx('Standard')}</span>
           {costText(job.cost) ? ` · ${costText(job.cost)}` : ''}
         </p>
         {job.target_result && <p className="muted small" style={{ margin: '4px 0 0' }}>{job.target_result}</p>}
         <div className="actions gm-actions" data-tour="gm-card-actions">
           {job.status === 'succeeded' && job.results[0] && (
-            <a className="btn small secondary" href={job.results[0].download_url} title="Herunterladen">
-              <Icon name="download" size={13} /> Download
+            <a className="btn small secondary" href={job.results[0].download_url} title={tx('Herunterladen')}>
+              <Icon name="download" size={13} /> {tx('Download')}
             </a>
           )}
           {job.status === 'succeeded' && job.results.length > 0 && (
             <button type="button" className="btn small secondary" onClick={library} disabled={job.results.every((r) => r.upload_id)}>
-              <Icon name="library" size={13} /> {job.results.every((r) => r.upload_id) ? 'In Mediathek ✓' : 'In Mediathek'}
+              <Icon name="library" size={13} /> {job.results.every((r) => r.upload_id) ? tx('In Mediathek ✓') : tx('In Mediathek')}
             </button>
           )}
           {job.status === 'succeeded' && media && (
             <button type="button" className="btn small secondary" onClick={() => setSocial(true)}>
-              <Icon name="social" size={13} /> Social-Post
+              <Icon name="social" size={13} /> {tx('Social-Post')}
             </button>
           )}
           {job.status === 'succeeded' && job.capability === 'image' && (
-            <button type="button" className="btn small secondary" onClick={insert} title="In Mediathek speichern und Link kopieren">
-              <Icon name="email" size={13} /> In E-Mail/Funnel
+            <button type="button" className="btn small secondary" onClick={insert} title={tx('In Mediathek speichern und Link kopieren')}>
+              <Icon name="email" size={13} /> {tx('In E-Mail/Funnel')}
             </button>
           )}
-          {job.status === 'succeeded' && job.text !== null && <Copy text={job.text} label="Text kopieren" />}
+          {job.status === 'succeeded' && job.text !== null && <Copy text={job.text} label={tx('Text kopieren')} />}
           {!running && job.capability !== 'stt' && (
-            <button type="button" className="btn small ghost" onClick={() => rerun(false)} title="Mit gleichen Einstellungen neu erzeugen">
-              <Icon name="refresh" size={13} /> Neu
+            <button type="button" className="btn small ghost" onClick={() => rerun(false)} title={tx('Mit gleichen Einstellungen neu erzeugen')}>
+              <Icon name="refresh" size={13} /> {tx('Neu')}
             </button>
           )}
           {!running && media && (
-            <button type="button" className="btn small ghost" onClick={() => rerun(true)} title="Gleicher Prompt, neuer Seed">
-              <Icon name="shapes" size={13} /> Variation
+            <button type="button" className="btn small ghost" onClick={() => rerun(true)} title={tx('Gleicher Prompt, neuer Seed')}>
+              <Icon name="shapes" size={13} /> {tx('Variation')}
             </button>
           )}
           {!running && (
-            <button type="button" className="btn small ghost" onClick={onPrefill} title="Einstellungen ins Formular übernehmen">
+            <button type="button" className="btn small ghost" onClick={onPrefill} title={tx('Einstellungen ins Formular übernehmen')}>
               <Icon name="edit" size={13} />
             </button>
           )}
           {running ? (
-            <button type="button" className="btn small ghost" onClick={async () => (await act(() => api.post(`/api/genmedia/jobs/${job.id}/cancel`, {}), 'Abgebrochen')) && onChange()}>
-              Abbrechen
+            <button type="button" className="btn small ghost" onClick={async () => (await act(() => api.post(`/api/genmedia/jobs/${job.id}/cancel`, {}), tx('Abgebrochen'))) && onChange()}>
+              {tx('Abbrechen')}
             </button>
           ) : (
-            <button type="button" className="btn small ghost" aria-label="Löschen" onClick={async () => confirmAsk('Ergebnis löschen? Kopien in der Mediathek bleiben erhalten.') && (await act(() => api.del(`/api/genmedia/jobs/${job.id}`))) && onChange()}>
+            <button type="button" className="btn small ghost" aria-label={tx('Löschen')} onClick={async () => confirmAsk(tx('Ergebnis löschen? Kopien in der Mediathek bleiben erhalten.')) && (await act(() => api.del(`/api/genmedia/jobs/${job.id}`))) && onChange()}>
               <Icon name="trash" size={13} />
             </button>
           )}
@@ -417,6 +422,7 @@ function JobCard({ job: initial, onChange, onPrefill, onAdd }: { job: GenJob; on
 }
 
 function SocialModal({ job, onClose, onDone }: { job: GenJob; onClose: () => void; onDone: () => void }) {
+  const tx = useT('media');
   const s = useLoad(() => api.get<any>('/api/social'), []);
   const video = job.capability === 'video';
   const channels = (s.data?.channels ?? []).filter((c: any) => (video ? c.video : c.supported) && !c.disabled);
@@ -425,7 +431,7 @@ function SocialModal({ job, onClose, onDone }: { job: GenJob; onClose: () => voi
   const [busy, setBusy] = useState(false);
   const submit = async () => {
     setBusy(true);
-    const r = await act(() => api.post(`/api/genmedia/jobs/${job.id}/social`, { integration_ids: sel, content: text, type: 'draft' }), 'Als Entwurf im Social Planner angelegt');
+    const r = await act(() => api.post(`/api/genmedia/jobs/${job.id}/social`, { integration_ids: sel, content: text, type: 'draft' }), tx('Als Entwurf im Social Planner angelegt'));
     setBusy(false);
     if (r) {
       onDone();
@@ -434,21 +440,21 @@ function SocialModal({ job, onClose, onDone }: { job: GenJob; onClose: () => voi
   };
   return (
     <Modal
-      title="Für Social-Post verwenden"
+      title={tx('Für Social-Post verwenden')}
       onClose={onClose}
       footer={
         <button className="btn" disabled={busy || !sel.length || !text.trim()} onClick={submit}>
-          Als Entwurf anlegen
+          {tx('Als Entwurf anlegen')}
         </button>
       }
     >
       {s.loading && !s.data ? (
         <Spinner />
       ) : !s.data?.configured ? (
-        <p className="muted">Der Social Planner ist noch nicht verbunden (Agentur → Integrationen).</p>
+        <p className="muted">{tx('Der Social Planner ist noch nicht verbunden (Agentur → Integrationen).')}</p>
       ) : (
         <>
-          <Field label="Kanäle">
+          <Field label={tx('Kanäle')}>
             <div className="social-pick">
               {channels.map((c: any) => {
                 const on = sel.includes(c.id);
@@ -458,13 +464,13 @@ function SocialModal({ job, onClose, onDone }: { job: GenJob; onClose: () => voi
                   </button>
                 );
               })}
-              {!channels.length && <span className="muted small">Keine passenden Kanäle verbunden.</span>}
+              {!channels.length && <span className="muted small">{tx('Keine passenden Kanäle verbunden.')}</span>}
             </div>
           </Field>
-          <Field label="Text">
+          <Field label={tx('Text')}>
             <Textarea value={text} onChange={setText} rows={5} />
           </Field>
-          <p className="muted small">Das {video ? 'Video' : 'Bild'} wird in der Mediathek gespeichert und als Entwurf eingeplant – freigeben im Social Planner.</p>
+          <p className="muted small">{tx('Das')} {video ? tx('Video') : tx('Bild')} {tx('wird in der Mediathek gespeichert und als Entwurf eingeplant – freigeben im Social Planner.')}</p>
         </>
       )}
     </Modal>
@@ -487,23 +493,24 @@ const EXAMPLE = {
 };
 
 function Templates({ meta, onChange }: { meta: GenMeta | undefined; onChange: () => void }) {
+  const tx = useT('media');
   const list = useLoad(() => api.get<any[]>('/api/genmedia/templates'), []);
   const [edit, setEdit] = useState<any | null>(null);
   const custom = (meta?.connections ?? []).filter((c) => !meta?.providers.some((p) => p.id === c.provider && p.id !== 'custom_http'));
   return (
     <div className="gm-templates" data-tour="gm-templates">
       <div className="card">
-        <h2>Jeder andere Anbieter – ohne Code</h2>
+        <h2>{tx('Jeder andere Anbieter – ohne Code')}</h2>
         <p className="muted" style={{ marginTop: 0 }}>
-          Eine HTTP-Vorlage beschreibt, wie HyperLevel einen Dienst aufruft: Adresse, Kopfzeilen und ein JSON-Body mit Platzhaltern wie <code>{'{{prompt}}'}</code>, <code>{'{{aspect_ratio}}'}</code>, <code>{'{{image_url}}'}</code> oder <code>{'{{params.x}}'}</code>, wo die Datei-URL in der Antwort steht und – bei asynchronen Diensten – wie der Status abgefragt wird. Den Schlüssel trägst du als Verbindung „Eigener Anbieter (HTTP)“ unter Einstellungen → KI-Anbieter (BYOK) ein.
+          {tx('Eine HTTP-Vorlage beschreibt, wie HyperLevel einen Dienst aufruft: Adresse, Kopfzeilen und ein JSON-Body mit Platzhaltern wie')} <code>{'{{prompt}}'}</code>, <code>{'{{aspect_ratio}}'}</code>, <code>{'{{image_url}}'}</code> oder <code>{'{{params.x}}'}</code>{tx(', wo die Datei-URL in der Antwort steht und – bei asynchronen Diensten – wie der Status abgefragt wird. Den Schlüssel trägst du als Verbindung „Eigener Anbieter (HTTP)“ unter Einstellungen → KI-Anbieter (BYOK) ein.')}
         </p>
-        {!custom.length && <p className="muted small">Noch keine Verbindung vom Typ „Eigener Anbieter“ – Vorlagen kannst du trotzdem schon anlegen.</p>}
+        {!custom.length && <p className="muted small">{tx('Noch keine Verbindung vom Typ „Eigener Anbieter“ – Vorlagen kannst du trotzdem schon anlegen.')}</p>}
         <div className="actions">
           <button className="btn" onClick={() => setEdit({ name: '', capability: 'image', config: { method: 'POST', headers: {} } })} data-tour="gm-template-new">
-            + Vorlage
+            {tx('+ Vorlage')}
           </button>
           <button className="btn secondary" onClick={() => setEdit(JSON.parse(JSON.stringify(EXAMPLE)))}>
-            Beispiel öffnen
+            {tx('Beispiel öffnen')}
           </button>
         </div>
       </div>
@@ -515,8 +522,8 @@ function Templates({ meta, onChange }: { meta: GenMeta | undefined; onChange: ()
             <thead>
               <tr>
                 <th>Name</th>
-                <th>Art</th>
-                <th>Adresse</th>
+                <th>{tx('Art')}</th>
+                <th>{tx('Adresse')}</th>
                 <th />
               </tr>
             </thead>
@@ -528,9 +535,9 @@ function Templates({ meta, onChange }: { meta: GenMeta | undefined; onChange: ()
                   <td className="mono small">{x.config.url}</td>
                   <td style={{ textAlign: 'right' }}>
                     <button className="btn small secondary" onClick={() => setEdit(x)}>
-                      Bearbeiten
+                      {tx('Bearbeiten')}
                     </button>{' '}
-                    <button className="btn small ghost" aria-label="Löschen" onClick={async () => confirmAsk(`Vorlage „${x.name}“ löschen?`) && (await act(() => api.del(`/api/genmedia/templates/${x.id}`))) && (list.reload(), onChange())}>
+                    <button className="btn small ghost" aria-label={tx('Löschen')} onClick={async () => confirmAsk(tx('Vorlage „{name}“ löschen?', { name: String(x.name) })) && (await act(() => api.del(`/api/genmedia/templates/${x.id}`))) && (list.reload(), onChange())}>
                       <Icon name="trash" size={13} />
                     </button>
                   </td>
@@ -556,6 +563,7 @@ function Templates({ meta, onChange }: { meta: GenMeta | undefined; onChange: ()
 }
 
 function TemplateEditor({ tpl, onClose, onSaved }: { tpl: any; onClose: () => void; onSaved: () => void }) {
+  const tx = useT('media');
   const [t, setT] = useState<any>(() => ({ ...tpl, config: { ...tpl.config, headers_text: JSON.stringify(tpl.config.headers ?? {}, null, 2), poll: tpl.config.poll ? { ...tpl.config.poll, done_values: (tpl.config.poll.done_values ?? []).join(', '), fail_values: (tpl.config.poll.fail_values ?? []).join(', ') } : null } }));
   const c = t.config;
   const setC = (p: any) => setT({ ...t, config: { ...c, ...p } });
@@ -566,78 +574,78 @@ function TemplateEditor({ tpl, onClose, onSaved }: { tpl: any; onClose: () => vo
     try {
       headers = c.headers_text?.trim() ? JSON.parse(c.headers_text) : {};
     } catch {
-      return void act(() => Promise.reject(new Error('Kopfzeilen: kein gültiges JSON')));
+      return void act(() => Promise.reject(new Error(tx('Kopfzeilen: kein gültiges JSON'))));
     }
     const { headers_text: _h, ...rest } = c;
     const config = { ...rest, headers, poll: c.poll?.url ? c.poll : undefined };
     const body = { name: t.name, capability: t.capability, config };
-    const r = await act(() => (t.id ? api.put(`/api/genmedia/templates/${t.id}`, body) : api.post('/api/genmedia/templates', body)), 'Vorlage gespeichert');
+    const r = await act(() => (t.id ? api.put(`/api/genmedia/templates/${t.id}`, body) : api.post('/api/genmedia/templates', body)), tx('Vorlage gespeichert'));
     if (r) onSaved();
   };
   const polling = useMemo(() => !!c.poll, [c.poll]);
   return (
-    <Modal title={t.id ? 'Vorlage bearbeiten' : 'Neue HTTP-Vorlage'} onClose={onClose} wide footer={<button className="btn" onClick={save}>Speichern</button>}>
+    <Modal title={t.id ? tx('Vorlage bearbeiten') : tx('Neue HTTP-Vorlage')} onClose={onClose} wide footer={<button className="btn" onClick={save}>{tx('Speichern')}</button>}>
       <div className="grid2">
         <Field label="Name">
-          <Input value={t.name} onChange={(v) => setT({ ...t, name: v })} placeholder="z. B. ComfyUI im Büro" />
+          <Input value={t.name} onChange={(v) => setT({ ...t, name: v })} placeholder={tx('z. B. ComfyUI im Büro')} />
         </Field>
-        <Field label="Art">
+        <Field label={tx('Art')}>
           <Select value={t.capability} onChange={(v) => setT({ ...t, capability: v })} options={caps} />
         </Field>
       </div>
       <div className="grid2">
-        <Field label="Adresse" hint="https://… oder /pfad (ab Basis-Adresse der Verbindung); {{api_key}} erlaubt">
+        <Field label={tx('Adresse')} hint={tx('https://… oder /pfad (ab Basis-Adresse der Verbindung); {{api_key}} erlaubt')}>
           <Input value={c.url} onChange={(v) => setC({ url: v })} placeholder="https://api.example.com/v1/generate" />
         </Field>
-        <Field label="Methode">
+        <Field label={tx('Methode')}>
           <Select value={c.method ?? 'POST'} onChange={(v) => setC({ method: v })} options={['POST', 'GET', 'PUT']} />
         </Field>
       </div>
-      <Field label="Kopfzeilen (JSON)" hint="Der Schlüssel kommt aus der Verbindung; hier nur Zusätzliches">
+      <Field label={tx('Kopfzeilen (JSON)')} hint={tx('Der Schlüssel kommt aus der Verbindung; hier nur Zusätzliches')}>
         <Textarea className="mono" rows={3} value={c.headers_text} onChange={(v) => setC({ headers_text: v })} />
       </Field>
-      <Field label="JSON-Body" hint="Platzhalter: {{prompt}} {{negative_prompt}} {{aspect_ratio}} {{duration}} {{seed}} {{voice}} {{language}} {{model}} {{image_url}} {{audio_url}} {{params.feld}}">
-        <Textarea className="mono" rows={7} value={c.body} onChange={(v) => setC({ body: v })} placeholder={'{ "prompt": "{{prompt}}" }'} />
+      <Field label={tx('JSON-Body')} hint={tx('Platzhalter: {{prompt}} {{negative_prompt}} {{aspect_ratio}} {{duration}} {{seed}} {{voice}} {{language}} {{model}} {{image_url}} {{audio_url}} {{params.feld}}')}>
+        <Textarea className="mono" rows={7} value={c.body} onChange={(v) => setC({ body: v })} placeholder={tx('{ "prompt": "{{prompt}}" }')} />
       </Field>
       <div className="grid3">
-        <Field label="Ergebnis-Pfad" hint="z. B. images[0].url oder output[*]">
+        <Field label={tx('Ergebnis-Pfad')} hint={tx('z. B. images[0].url oder output[*]')}>
           <Input value={c.result_path} onChange={(v) => setC({ result_path: v })} />
         </Field>
-        <Field label="Ergebnis ist">
+        <Field label={tx('Ergebnis ist')}>
           <Select value={c.result_type ?? 'url'} onChange={(v) => setC({ result_type: v })} options={[['url', 'eine URL'], ['base64', 'Base64-Daten']]} />
         </Field>
-        <Field label="Text-Pfad (Transkription)">
+        <Field label={tx('Text-Pfad (Transkription)')}>
           <Input value={c.text_path} onChange={(v) => setC({ text_path: v })} placeholder="text" />
         </Field>
       </div>
-      <Check checked={polling} onChange={(v) => setC({ poll: v ? { method: 'GET', interval_s: 5, done_values: 'succeeded' } : null })} label="Asynchron: Status abfragen, bis das Ergebnis fertig ist" />
+      <Check checked={polling} onChange={(v) => setC({ poll: v ? { method: 'GET', interval_s: 5, done_values: 'succeeded' } : null })} label={tx('Asynchron: Status abfragen, bis das Ergebnis fertig ist')} />
       {c.poll && (
         <div className="gm-poll">
-          <Field label="Abfrage-Adresse" hint="mit Werten aus der ersten Antwort, z. B. https://api.example.com/v1/tasks/{{response.id}}">
+          <Field label={tx('Abfrage-Adresse')} hint={tx('mit Werten aus der ersten Antwort, z. B. https://api.example.com/v1/tasks/{{response.id}}')}>
             <Input value={c.poll.url} onChange={(v) => setP({ url: v })} />
           </Field>
           <div className="grid3">
-            <Field label="Status-Pfad">
+            <Field label={tx('Status-Pfad')}>
               <Input value={c.poll.done_path} onChange={(v) => setP({ done_path: v })} placeholder="status" />
             </Field>
-            <Field label="Fertig, wenn …" hint="Werte mit Komma">
-              <Input value={c.poll.done_values} onChange={(v) => setP({ done_values: v })} placeholder="succeeded, completed" />
+            <Field label={tx('Fertig, wenn …')} hint={tx('Werte mit Komma')}>
+              <Input value={c.poll.done_values} onChange={(v) => setP({ done_values: v })} placeholder={tx('succeeded, completed')} />
             </Field>
-            <Field label="Intervall (s)">
+            <Field label={tx('Intervall (s)')}>
               <Input type="number" min={2} max={120} value={c.poll.interval_s} onChange={(v) => setP({ interval_s: Number(v) })} />
             </Field>
-            <Field label="Fehler-Pfad">
+            <Field label={tx('Fehler-Pfad')}>
               <Input value={c.poll.fail_path} onChange={(v) => setP({ fail_path: v })} placeholder="status" />
             </Field>
-            <Field label="Fehler, wenn …">
+            <Field label={tx('Fehler, wenn …')}>
               <Input value={c.poll.fail_values} onChange={(v) => setP({ fail_values: v })} placeholder="failed" />
             </Field>
-            <Field label="Fehlermeldung-Pfad">
+            <Field label={tx('Fehlermeldung-Pfad')}>
               <Input value={c.poll.error_path} onChange={(v) => setP({ error_path: v })} placeholder="error" />
             </Field>
           </div>
-          <Field label="Ergebnis-Pfad in der Abfrage (optional)">
-            <Input value={c.poll.result_path} onChange={(v) => setP({ result_path: v })} placeholder="wie oben" />
+          <Field label={tx('Ergebnis-Pfad in der Abfrage (optional)')}>
+            <Input value={c.poll.result_path} onChange={(v) => setP({ result_path: v })} placeholder={tx('wie oben')} />
           </Field>
         </div>
       )}
