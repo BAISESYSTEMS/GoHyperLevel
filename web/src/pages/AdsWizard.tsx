@@ -93,7 +93,7 @@ export function AdsWizard({ draftId }: { draftId?: string }) {
         {STEPS.map((s, i) => (
           <li key={s} className={i === step ? 'on' : i < step ? 'done' : ''}>
             <button type="button" onClick={() => setStep(i)}>
-              <span>{i + 1}</span> {s}
+              <span>{i + 1}</span> {tx(s)}
             </button>
           </li>
         ))}
@@ -101,7 +101,7 @@ export function AdsWizard({ draftId }: { draftId?: string }) {
 
       {ov && !ov.connected[spec.platform] && (
         <div className="card ads-warn">
-          {tx('{v0} ist noch nicht verbunden. Du kannst den Entwurf vorbereiten, anlegen geht erst nach dem', { v0: PLATFORM_FULL[spec.platform] })} <Link to="ads/connections">{tx('Verbinden')}</Link>.
+          {tx('{v0} ist noch nicht verbunden. Du kannst den Entwurf vorbereiten, anlegen geht erst nach dem', { v0: tx(PLATFORM_FULL[spec.platform]) })} <Link to="ads/connections">{tx('Verbinden')}</Link>.
         </div>
       )}
 
@@ -143,9 +143,9 @@ function StepGoal({ spec, setSpec, set, ov }: { spec: Spec; setSpec: (f: (s: Spe
   const kinds: [string, string][] =
     spec.platform === 'meta'
       ? spec.goal === 'leads'
-        ? [['lead_form', 'Sofortformular (Lead-Anzeige) – Formular direkt in Facebook/Instagram'], ['website', 'Link zur Website (Pixel nötig)']]
-        : [['website', 'Anzeige mit Link zur Website']]
-      : [['search', 'Suchnetzwerk – Responsive Suchanzeige mit Keywords'], ['pmax', 'Performance Max – Google verteilt auf alle Kanäle']];
+        ? [['lead_form', tx('Sofortformular (Lead-Anzeige) – Formular direkt in Facebook/Instagram')], ['website', tx('Link zur Website (Pixel nötig)')]]
+        : [['website', tx('Anzeige mit Link zur Website')]]
+      : [['search', tx('Suchnetzwerk – Responsive Suchanzeige mit Keywords')], ['pmax', tx('Performance Max – Google verteilt auf alle Kanäle')]];
   return (
     <div className="card" data-tour="ads-step-goal">
       <div className="ads-plat">
@@ -154,7 +154,7 @@ function StepGoal({ spec, setSpec, set, ov }: { spec: Spec; setSpec: (f: (s: Spe
           const acc = ov ? (p === 'meta' ? ov.meta.account : ov.google.account) : null;
           return (
             <button key={p} type="button" className={`ads-opt${spec.platform === p ? ' on' : ''}`} onClick={() => pick(p)}>
-              <strong>{PLATFORM_FULL[p]}</strong>
+              <strong>{tx(PLATFORM_FULL[p])}</strong>
               <small className="muted">{connected ? tx('Verbunden: {v0}', { v0: String(acc?.name || acc?.id) }) : tx('Nicht verbunden')}</small>
             </button>
           );
@@ -168,8 +168,8 @@ function StepGoal({ spec, setSpec, set, ov }: { spec: Spec; setSpec: (f: (s: Spe
           const off = k === 'reach' && spec.platform === 'google';
           return (
             <button key={k} type="button" disabled={off} className={`ads-opt${spec.goal === k ? ' on' : ''}`} onClick={() => set({ goal: k, kind: spec.platform === 'meta' ? (k === 'leads' ? 'lead_form' : 'website') : spec.kind })}>
-              <strong>{label}</strong>
-              <small className="muted">{off ? tx('Nur bei Meta') : hint}</small>
+              <strong>{tx(label)}</strong>
+              <small className="muted">{off ? tx('Nur bei Meta') : tx(hint)}</small>
             </button>
           );
         })}
@@ -179,7 +179,7 @@ function StepGoal({ spec, setSpec, set, ov }: { spec: Spec; setSpec: (f: (s: Spe
       </Field>
       {spec.platform === 'meta' && (spec.goal === 'conversions' || (spec.goal === 'leads' && spec.kind === 'website')) && (
         <Field label={tx('Ereignis, auf das optimiert wird')} hint={ov?.meta.pixel_id ? tx('Pixel {pixel_id}', { pixel_id: ov.meta.pixel_id }) : tx('Dafür braucht es ein Meta-Pixel (Verbindungen).')}>
-          <Select value={spec.conversion_event ?? (spec.goal === 'leads' ? 'LEAD' : 'PURCHASE')} onChange={(v) => set({ conversion_event: v })} options={[['PURCHASE', 'Kauf'], ['LEAD', 'Lead'], ['COMPLETE_REGISTRATION', 'Registrierung'], ['ADD_TO_CART', 'In den Warenkorb'], ['INITIATE_CHECKOUT', 'Kasse gestartet'], ['SCHEDULE', 'Termin'], ['CONTACT', 'Kontakt']]} />
+          <Select value={spec.conversion_event ?? (spec.goal === 'leads' ? 'LEAD' : 'PURCHASE')} onChange={(v) => set({ conversion_event: v })} options={[['PURCHASE', tx('Kauf')], ['LEAD', tx('Lead')], ['COMPLETE_REGISTRATION', tx('Registrierung')], ['ADD_TO_CART', tx('In den Warenkorb')], ['INITIATE_CHECKOUT', tx('Kasse gestartet')], ['SCHEDULE', tx('Termin')], ['CONTACT', tx('Kontakt')]]} />
         </Field>
       )}
     </div>
@@ -197,7 +197,7 @@ function StepBudget({ spec, set, ov, currency }: { spec: Spec; set: (p: Partial<
     <div className="card" data-tour="ads-budget">
       <div className="grid2">
         <Field label={tx('Budget')}>
-          <Select value={spec.budget.type} onChange={(v) => set({ budget: { ...spec.budget, type: v as 'daily' | 'lifetime' } })} options={[['daily', 'Tagesbudget'], ['lifetime', 'Gesamtbudget (mit Enddatum)']]} />
+          <Select value={spec.budget.type} onChange={(v) => set({ budget: { ...spec.budget, type: v as 'daily' | 'lifetime' } })} options={[['daily', tx('Tagesbudget')], ['lifetime', tx('Gesamtbudget (mit Enddatum)')]]} />
         </Field>
         <Field label={tx('Betrag ({currency})', { currency })} hint={limit ? tx('Tageslimit dieses Sub-Accounts: {v0} – änderbar unter Verbindungen.', { v0: money(limit) }) : undefined}>
           <Input inputMode="decimal" value={amount} onChange={(v) => (setAmount(v), set({ budget: { ...spec.budget, amount_cents: toCents(v) } }))} placeholder="20" />
@@ -321,7 +321,7 @@ function StepAudience({ spec, setAud }: { spec: Spec; setAud: (p: Partial<Spec['
             <Select value={String(a.age_max ?? 65)} onChange={(v) => setAud({ age_max: Number(v) })} options={Array.from({ length: 48 }, (_, i) => String(18 + i))} />
           </Field>
           <Field label={tx('Geschlecht')}>
-            <Select value={a.genders?.length === 1 ? a.genders[0] : ''} onChange={(v) => setAud({ genders: v ? [v] : [] })} options={[['', 'Alle'], ['female', 'Frauen'], ['male', 'Männer']]} />
+            <Select value={a.genders?.length === 1 ? a.genders[0] : ''} onChange={(v) => setAud({ genders: v ? [v] : [] })} options={[['', tx('Alle')], ['female', tx('Frauen')], ['male', tx('Männer')]]} />
           </Field>
         </div>
         <MoreFields id="ads-audience-meta" label={tx('Interessen & eigene Zielgruppen')} values={[a.interests, a.audience_ids, a.exclude_audience_ids]}>
@@ -343,7 +343,7 @@ function StepAudience({ spec, setAud }: { spec: Spec; setAud: (p: Partial<Spec['
       <Chips items={(a.locations ?? []).map((l) => ({ key: l.key, label: l.name }))} onRemove={(k) => setAud({ locations: (a.locations ?? []).filter((l) => l.key !== k) })} />
       <div className="ads-langs">
         {LANGS.map(([k, label]) => (
-          <Check key={k} checked={(a.languages ?? []).includes(k)} onChange={(v) => setAud({ languages: v ? [...(a.languages ?? []), k] : (a.languages ?? []).filter((x) => x !== k) })} label={label} />
+          <Check key={k} checked={(a.languages ?? []).includes(k)} onChange={(v) => setAud({ languages: v ? [...(a.languages ?? []), k] : (a.languages ?? []).filter((x) => x !== k) })} label={tx(label)} />
         ))}
       </div>
       {spec.kind === 'search' && (
@@ -502,7 +502,7 @@ function StepCreative({ spec, set, setCre, ov }: { spec: Spec; set: (p: Partial<
                 <Counter value={c.description} max={30} />
               </Field>
               <Field label={tx('Button')}>
-                <Select value={c.cta ?? (spec.kind === 'lead_form' ? 'SIGN_UP' : 'LEARN_MORE')} onChange={(v) => setCre({ cta: v })} options={CTAS} />
+                <Select value={c.cta ?? (spec.kind === 'lead_form' ? 'SIGN_UP' : 'LEARN_MORE')} onChange={(v) => setCre({ cta: v })} options={CTAS.map(([v, l]) => [v, tx(l)] as [string, string])} />
               </Field>
               {spec.kind === 'lead_form' && (
                 <Field label={tx('Sofortformular')}>

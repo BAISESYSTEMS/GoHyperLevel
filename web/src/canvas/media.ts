@@ -41,9 +41,9 @@ export async function uploadImage(boardId: string, file: File): Promise<BoardIma
   if (!IMAGE_TYPES.test(file.type)) throw new Error(t('Nur PNG, JPG, GIF oder WebP'));
   if (file.size > MAX_IMAGE_BYTES) throw new Error(t('Datei größer als 8 MB'));
   const data = await readAsDataUrl(file);
-  const up = await api.post(`/api/canvas/${boardId}/media`, { name: file.name || 'Bild', data });
+  const up = await api.post(`/api/canvas/${boardId}/media`, { name: file.name || t('Bild'), data });
   const size = up.w && up.h ? { w: up.w as number, h: up.h as number } : await imageSize(up.src);
-  return { src: up.src, w: size.w, h: size.h, name: file.name || 'Bild' };
+  return { src: up.src, w: size.w, h: size.h, name: file.name || t('Bild') };
 }
 
 /** An image element centred on (cx, cy), scaled down to at most `max` px on the long side. */

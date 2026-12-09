@@ -4,7 +4,7 @@ import { Icon } from '../icons';
 import { useSession } from '../session';
 import { Badge, Check, Empty, Field, Input, Modal, Spinner, act, toast, useLoad } from '../ui';
 import { MeterBar, type CloudMe } from './CloudKit';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 
 /** Cloud-Konto: the team (members of the account) and – for Agentur – client accounts, white-label and login domains. */
 
@@ -50,7 +50,7 @@ function InviteModal({ me, locations, onClose, onDone }: { me: CloudMe; location
         </>
       }
     >
-      <Field label="E-Mail">
+      <Field label={t('E-Mail')}>
         <Input type="email" value={email} onChange={setEmail} autoFocus />
       </Field>
       <Field label={t('Name (optional)')}>
@@ -81,7 +81,7 @@ export function CloudTeam({ me, owner, reload }: { me: CloudMe; owner: boolean; 
     <div className="card" data-tour="cloud-team">
       <div className="saas-subtabs">
         <div>
-          <h3 style={{ marginTop: 0 }}>Team</h3>
+          <h3 style={{ marginTop: 0 }}>{t('Team')}</h3>
           <p className="muted small" style={{ marginTop: 0 }}>
             {x.limit === null ? t('Unbegrenzt Nutzer – keine Gebühr pro Platz.') : t('Dein Tarif ist für {limit} Nutzer. Für mehr wechsle auf Cloud Team & Company – ohne Gebühr pro Nutzer.', { limit: x.limit })}
           </p>
@@ -96,8 +96,8 @@ export function CloudTeam({ me, owner, reload }: { me: CloudMe; owner: boolean; 
 <table className="t">
         <thead>
           <tr>
-            <th>Name</th>
-            <th>E-Mail</th>
+            <th>{t('Name')}</th>
+            <th>{t('E-Mail')}</th>
             <th>{t('Rolle')}</th>
             <th />
           </tr>
@@ -108,7 +108,7 @@ export function CloudTeam({ me, owner, reload }: { me: CloudMe; owner: boolean; 
               <td>{m.name}</td>
               <td>{m.email}</td>
               <td>
-                {m.role === 'owner' ? <Badge tone="blue">{t('Inhaber:in')}</Badge> : <Badge>{t('Mitglied')}</Badge>} {m.invited && <Badge tone="yellow">eingeladen</Badge>} {m.hr && m.role !== 'owner' && <Badge tone="purple">{t('Personal')}</Badge>}
+                {m.role === 'owner' ? <Badge tone="blue">{t('Inhaber:in')}</Badge> : <Badge>{t('Mitglied')}</Badge>} {m.invited && <Badge tone="yellow">{t('eingeladen')}</Badge>} {m.hr && m.role !== 'owner' && <Badge tone="purple">{t('Personal')}</Badge>}
                 {!m.all_locations && <span className="muted small"> {t('· {length} Sub-Account(s)', { length: m.locations.length })}</span>}
               </td>
               <td className="nowrap" style={{ textAlign: 'right' }}>
@@ -253,8 +253,8 @@ function Branding({ reload }: { reload: () => void }) {
       <p className="muted small" style={{ marginTop: 0 }}>{t('Gilt für dein Konto und alle Kunden-Accounts: Name, Logo und Farbe erscheinen statt der Marke des Anbieters.')}</p>
       <div className="grid2">
         {BRAND_FIELDS.map(([k, label, ph]) => (
-          <Field key={k} label={label}>
-            <Input value={cur[k] ?? ''} placeholder={ph} onChange={(x) => setV({ ...cur, [k]: x })} />
+          <Field key={k} label={t(label)}>
+            <Input value={cur[k] ?? ''} placeholder={ph ? t(ph) : ph} onChange={(x) => setV({ ...cur, [k]: x })} />
           </Field>
         ))}
       </div>
@@ -357,7 +357,7 @@ export function CloudClients({ me, owner, reload }: { me: CloudMe; owner: boolea
                 <td>
                   {c.name} {c.primary && <Badge tone="blue">{t('Haupt-Konto')}</Badge>}
                 </td>
-                <td>{c.contacts.toLocaleString('de-DE')}</td>
+                <td>{c.contacts.toLocaleString(intlLocale())}</td>
                 <td>{c.users}</td>
                 <td style={{ minWidth: 150 }}>
                   <MeterBar label="" m={c.meters.emails} />

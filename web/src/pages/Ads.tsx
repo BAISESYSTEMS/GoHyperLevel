@@ -4,7 +4,7 @@ import { Icon } from '../icons';
 import { Badge, Check, Empty, Field, Input, Link, Select, Spinner, Stat, act, confirmAsk, useLoad } from '../ui';
 import { SignupLink } from '../referrals';
 import { SortableGrid } from '../sortable/Sortable';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 
 /** Ads reporting: spend per campaign from Meta / Google joined with attribution (CPL, ROAS), and the account connections. */
 
@@ -38,9 +38,9 @@ export function RangePicker({ from, to, onChange, children }: { from: string; to
 }
 
 const PLATFORM: Record<string, string> = { meta: 'Meta', google: 'Google' };
-const pct = (v: number | null) => (v === null || v === undefined ? '–' : `${v.toLocaleString('de-DE', { maximumFractionDigits: 2 })} %`);
-const roas = (v: number | null) => (v === null || v === undefined ? '–' : `${v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}×`);
-const int = (v: number) => (v || 0).toLocaleString('de-DE');
+const pct = (v: number | null) => (v === null || v === undefined ? '–' : `${v.toLocaleString(intlLocale(), { maximumFractionDigits: 2 })} %`);
+const roas = (v: number | null) => (v === null || v === undefined ? '–' : `${v.toLocaleString(intlLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}×`);
+const int = (v: number) => (v || 0).toLocaleString(intlLocale());
 
 /** Spend per day: one series, columns from one baseline, value on the tallest, hover title on every day. */
 function SpendChart({ days }: { days: { date: string; spend_cents: number; clicks: number }[] }) {
@@ -63,7 +63,7 @@ function SpendChart({ days }: { days: { date: string; spend_cents: number; click
   const slot = w / days.length;
   const bw = Math.min(24, Math.max(2, slot - 2));
   const peak = days.reduce((a, b) => (b.spend_cents > a.spend_cents ? b : a), days[0]);
-  const day = (s: string) => new Date(`${s}T12:00:00`).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+  const day = (s: string) => new Date(`${s}T12:00:00`).toLocaleDateString(intlLocale(), { day: '2-digit', month: '2-digit' });
   return (
     <div className="card ads-chart">
       <h2 style={{ marginBottom: 2 }}>{t('Ausgaben pro Tag')}</h2>
@@ -119,8 +119,8 @@ export function AdsReport({ range, setRange }: { range: { from: string; to: stri
               value={model}
               onChange={setModel}
               options={[
-                ['last', 'Letztem Kontakt'],
-                ['first', 'Erstem Kontakt'],
+                ['last', t('Letztem Kontakt')],
+                ['first', t('Erstem Kontakt')],
               ]}
             />
           </Field>
@@ -241,7 +241,7 @@ function AccountCard({ a, onChange }: { a: any; onChange: () => void }) {
       </p>
       <div className="grid2">
         {FIELDS[a.platform].map(([k, label, secret, hint]) => (
-          <Field key={k} label={label} hint={hint}>
+          <Field key={k} label={t(label)} hint={hint ? t(hint) : undefined}>
             {secret ? (
               <Input type="password" autoComplete="off" value={f[k] ?? ''} onChange={(v) => set(k, v)} placeholder={a.secrets[k] ? t('•••••• gespeichert') : ''} />
             ) : (

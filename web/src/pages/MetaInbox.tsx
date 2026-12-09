@@ -3,7 +3,7 @@ import { Icon, channelIcon } from '../icons';
 import { api, currentLocation } from '../api';
 import { Input, Link, Select, Spinner, Textarea, act, confirmAsk, toast, useLoad } from '../ui';
 import { ChannelMedia, useMoreChannels } from './ChannelInbox';
-import { useT } from '../i18n';
+import { useT, tr } from '../i18n';
 import { DraftOffer, finishDraft, useDraftFill, type ComposerDraft } from './MsgDrafts';
 
 /**
@@ -16,7 +16,8 @@ export const CHANNEL_LABELS: Record<string, string> = { email: 'E-Mail', sms: 'S
 
 /** Channel icon in the platform's colour. */
 export function ChannelIcon({ channel, size = 14 }: { channel: string; size?: number }) {
-  return <Icon name={channelIcon(channel)} size={size} className={`ico chan-ico chan-${channel}`} aria-label={CHANNEL_LABELS[channel] ?? channel} />;
+  const tx = useT('channels');
+  return <Icon name={channelIcon(channel)} size={size} className={`ico chan-ico chan-${channel}`} aria-label={tx(CHANNEL_LABELS[channel] ?? channel)} />;
 }
 
 const FILTERS: [string, string][] = [['', 'Alle'], ['email', ''], ['sms', ''], ['chat', ''], ['call', ''], ['whatsapp', ''], ['messenger', ''], ['instagram', ''], ['telegram', ''], ['discord', ''], ['comment', '']];
@@ -115,7 +116,8 @@ export function useMetaComposer(contact: any, messages: any[] | undefined) {
 function left(ends: string) {
   const ms = new Date(ends).getTime() - Date.now();
   const h = Math.floor(ms / 3600_000);
-  return h >= 1 ? `noch ${h} Std.` : `noch ${Math.max(1, Math.round(ms / 60_000))} Min.`;
+  const tx = tr('channels');
+  return h >= 1 ? tx('noch {n} Std.', { n: String(h) }) : tx('noch {n} Min.', { n: String(Math.max(1, Math.round(ms / 60_000))) });
 }
 
 /** Shows whether free text is allowed right now. */
@@ -270,7 +272,7 @@ function MetaComposerPanel({ channel, contact, st, onSent, draft }: { channel: s
             value={tpl}
             onChange={(v) => (setTpl(v), setValues({}))}
             placeholder={tx('Vorlage wählen…')}
-            options={templates.data.map((t) => [`${t.name}|${t.language}`, `${t.name} (${t.language}, ${t.category === 'MARKETING' ? 'Marketing' : t.category === 'UTILITY' ? 'Service' : t.category === 'AUTHENTICATION' ? 'Code' : t.category})${t.supported ? '' : ' – nicht unterstützt'}`])}
+            options={templates.data.map((t) => [`${t.name}|${t.language}`, `${t.name} (${t.language}, ${t.category === 'MARKETING' ? tx('Marketing') : t.category === 'UTILITY' ? tx('Service') : t.category === 'AUTHENTICATION' ? tx('Code') : t.category})${t.supported ? '' : ' ' + tx('– nicht unterstützt')}`])}
           />
           {chosen && !chosen.supported && <p className="muted small">{chosen.reason}</p>}
           {chosen?.supported && (

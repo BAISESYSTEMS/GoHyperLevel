@@ -117,7 +117,7 @@ export function UmzugRun({ api, jobId, first, onJob, onImport, onNew }: { api: U
         <div className="um-run-head">
           <div>
             <h3>
-              {dry ? t('Probelauf') : t('Umzug')} aus {job.source_label} <Badge tone={tone}>{undoing ? t('wird rückgängig gemacht') : statusText}</Badge>
+              {dry ? t('Probelauf aus {source_label}', { source_label: job.source_label }) : t('Umzug aus {source_label}', { source_label: job.source_label })} <Badge tone={tone}>{undoing ? t('wird rückgängig gemacht') : t(statusText)}</Badge>
             </h3>
             <div className="muted small">
               {t('Gestartet {v0}', { v0: dt(job.created_at) })}
@@ -172,13 +172,13 @@ export function UmzugRun({ api, jobId, first, onJob, onImport, onNew }: { api: U
               <ul>
                 {Object.entries(job.undo.deleted).map(([k, n]) => (
                   <li key={k}>
-                    {n} {EXISTING_LABELS[k] ?? k} {t('gelöscht')}
+                    {n} {t(EXISTING_LABELS[k] ?? k)} {t('gelöscht')}
                   </li>
                 ))}
                 {job.undo.restored > 0 && <li>{t('{restored} Kontakte auf den alten Stand zurückgesetzt', { restored: job.undo.restored })}</li>}
                 {Object.entries(job.undo.kept).map(([k, n]) => (
                   <li key={k}>
-                    {n} {EXISTING_LABELS[k] ?? k} {t('bleiben stehen (inzwischen verändert oder in Benutzung)')}
+                    {n} {t(EXISTING_LABELS[k] ?? k)} {t('bleiben stehen (inzwischen verändert oder in Benutzung)')}
                   </li>
                 ))}
                 {job.undo.notes.map((n) => (
@@ -259,7 +259,7 @@ export function UmzugHistory({ jobs, onOpen }: { jobs: Job[]; onOpen: (j: Job) =
               <th>{t('Wann')}</th>
               <th>{t('Quelle')}</th>
               <th>{t('Art')}</th>
-              <th>Status</th>
+              <th>{t('Status')}</th>
               <th>{t('Ergebnis')}</th>
               <th />
             </tr>
@@ -274,7 +274,7 @@ export function UmzugHistory({ jobs, onOpen }: { jobs: Job[]; onOpen: (j: Job) =
                   <td>{j.source_label}</td>
                   <td>{j.kind === 'dry_run' ? t('Probelauf') : j.origin === 'file' ? t('Import (Datei)') : t('Import')}</td>
                   <td>
-                    <Badge tone={tone}>{text}</Badge>
+                    <Badge tone={tone}>{t(text)}</Badge>
                   </td>
                   <td className="muted small">{j.report.length ? t('{total} Datensätze', { total }) : j.error ? t('Fehler') : '–'}</td>
                   <td>

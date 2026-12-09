@@ -16,7 +16,7 @@ const mod = () => modKey(navigator.platform ?? '', navigator.userAgent);
 
 function ShortcutSheet({ onClose }: { onClose: () => void }) {
   const tx = useT('misc');
-  const m = mod();
+  const m = tx(mod());
   return (
     <Modal title={tx('Tastaturkürzel')} onClose={onClose} className="kb-sheet">
       <table className="kb-table" data-tour="shortcuts-sheet">
@@ -24,14 +24,14 @@ function ShortcutSheet({ onClose }: { onClose: () => void }) {
           {shortcutRows(m).map((g) => (
             <Fragment key={g.group}>
               <tr>
-                <th colSpan={2}>{g.group}</th>
+                <th colSpan={2}>{tx(g.group)}</th>
               </tr>
               {g.rows.map((r) => (
                 <tr key={g.group + r.keys}>
                   <td>
-                    <kbd>{r.keys}</kbd>
+                    <kbd>{tx(r.keys)}</kbd>
                   </td>
-                  <td>{r.text}</td>
+                  <td>{tx(r.text)}</td>
                 </tr>
               ))}
             </Fragment>
@@ -44,6 +44,7 @@ function ShortcutSheet({ onClose }: { onClose: () => void }) {
 
 /** ⌘N → the page's main action, ⌘/ → the overview; holding ⌘ (or Strg) for about a second shows the short list. */
 function Shortcuts() {
+  const tx = useT('misc');
   const [help, setHelp] = useState(false);
   const [hint, setHint] = useState(false);
   useEffect(() => {
@@ -82,15 +83,15 @@ function Shortcuts() {
       window.removeEventListener('blur', stop);
     };
   }, []);
-  const m = mod();
+  const m = tx(mod());
   return (
     <>
       {hint && !help && (
         <div className="kb-hint" role="status">
           {shortcutRows(m)[0].rows.slice(0, 5).map((r) => (
             <div key={r.keys}>
-              <kbd>{r.keys}</kbd>
-              <span>{r.text}</span>
+              <kbd>{tx(r.keys)}</kbd>
+              <span>{tx(r.text)}</span>
             </div>
           ))}
         </div>

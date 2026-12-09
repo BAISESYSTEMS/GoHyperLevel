@@ -1,5 +1,5 @@
 import { currentLocation } from '../api';
-import { tr } from '../i18n';
+import { getLocale, tr } from '../i18n';
 
 /**
  * Server-sent events over fetch (POST with JSON body, our CSRF and sub-account headers) – EventSource
@@ -15,7 +15,7 @@ export async function streamPost(path: string, body: unknown, onEvent: (e: Agent
   const loc = currentLocation();
   const r = await fetch(path, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-pghl': '1', accept: 'text/event-stream', ...(loc ? { 'x-location-id': loc } : {}) },
+    headers: { 'content-type': 'application/json', 'x-pghl': '1', 'x-pghl-lang': getLocale(), accept: 'text/event-stream', ...(loc ? { 'x-location-id': loc } : {}) },
     body: JSON.stringify(body),
     credentials: 'same-origin',
     signal,

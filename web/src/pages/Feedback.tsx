@@ -53,7 +53,8 @@ export function useFeedbackMe(): FeedbackMe | undefined {
 
 export const KIND: Record<string, [string, IconName]> = { bug: ['Fehler', 'bug'], question: ['Frage', 'faq'], wish: ['Wunsch', 'idea'], auto: ['Automatisch erfasst', 'activity'] };
 export function StatusPill({ s }: { s: { label: string; tone: string } }) {
-  return <Badge tone={(s.tone as Tone) ?? 'gray'}>{s.label}</Badge>;
+  const tx = useT('feedback');
+  return <Badge tone={(s.tone as Tone) ?? 'gray'}>{tx(s.label)}</Badge>;
 }
 
 /** Opens the report modal from anywhere (menu, shortcut, Meine Meldungen, Android deep link). */
@@ -233,8 +234,8 @@ function DiagnosticsView({ d, removed, setRemoved, accountName, role }: { d: Dia
     version: `Build ${d.build}`,
     browser: `${d.browser} · ${d.os}`,
     window: d.viewport,
-    errors: d.errors.length ? `${d.errors.length}` : 'keine',
-    api: d.api_errors.length ? `${d.api_errors.length}` : 'keine',
+    errors: d.errors.length ? `${d.errors.length}` : tx('keine'),
+    api: d.api_errors.length ? `${d.api_errors.length}` : tx('keine'),
   };
   const keys = (Object.keys(DIAG_LABEL) as DiagKey[]).filter((k) => !removed.has(k));
   return (
@@ -264,8 +265,8 @@ function DiagnosticsView({ d, removed, setRemoved, accountName, role }: { d: Dia
         <div className="fb-diag-chips">
           {keys.map((k) => (
             <span key={k} className="fb-chip">
-              <span className="muted">{DIAG_LABEL[k]}:</span> {value[k]}
-              <button type="button" onClick={() => setRemoved(new Set([...removed, k]))} aria-label={tx('{v0} entfernen', { v0: DIAG_LABEL[k] })}>
+              <span className="muted">{tx(DIAG_LABEL[k])}:</span> {value[k]}
+              <button type="button" onClick={() => setRemoved(new Set([...removed, k]))} aria-label={tx('{v0} entfernen', { v0: tx(DIAG_LABEL[k]) })}>
                 ✕
               </button>
             </span>
@@ -286,14 +287,14 @@ export function ReportModal({ initial = 'bug', onClose }: { initial?: 'bug' | 'w
   const session = useSession();
   const me = useFeedbackMe();
   const [category, setCategory] = useState<'bug' | 'wish' | 'question'>(initial);
-  const [f, setF] = useState({ what: '', expected: '', steps: '', severity: 'mittel', title: '', area: 'Sonstiges' });
+  const [f, setF] = useState({ what: '', expected: '', steps: '', severity: 'mittel', title: '', area: 'Sonstiges' }); // i18n-ignore (area id stored on the server)
   const [shot, setShot] = useState('');
   const [diag] = useState(() => collectDiagnostics());
   const [removed, setRemoved] = useState<Set<DiagKey>>(new Set());
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<any>(null);
   const loc = session.locations.find((l) => l.id === currentLocation());
-  const role = session.user.role === 'admin' ? 'Agentur-Admin' : 'Kunden-Login';
+  const role = session.user.role === 'admin' ? tx('Agentur-Admin') : tx('Kunden-Login');
   const set = (k: keyof typeof f) => (v: string) => setF((x) => ({ ...x, [k]: v }));
 
   const send = async () => {
@@ -371,10 +372,11 @@ export function ReportModal({ initial = 'bug', onClose }: { initial?: 'bug' | 'w
             ['bug', 'Fehler'],
             ['wish', 'Verbesserungswunsch'],
             ['question', 'Frage'],
+            // labels are translated where shown (below)
           ]
         ).map(([k, l]) => (
           <button key={k} type="button" role="radio" aria-checked={category === k} className={category === k ? 'on' : ''} onClick={() => setCategory(k as any)}>
-            <Icon name={KIND[k]?.[1] ?? 'bug'} size={14} /> {l}
+            <Icon name={KIND[k]?.[1] ?? 'bug'} size={14} /> {tx(l)}
           </button>
         ))}
       </div>
@@ -387,7 +389,7 @@ export function ReportModal({ initial = 'bug', onClose }: { initial?: 'bug' | 'w
             <Textarea value={f.what} onChange={set('what')} rows={4} />
           </Field>
           <Field label={tx('Bereich')}>
-            <Select value={f.area} onChange={set('area')} options={me?.areas ?? ['Sonstiges']} />
+            <Select value={f.area} onChange={set('area')} options={(me?.areas ?? ['Sonstiges']).map((a): [string, string] => [a, tx(a)])} />
           </Field>
           <p className="muted small fb-hint">
             <Icon name="community" size={13} /> {tx('Wünsche sind für alle Nutzer sichtbar – ohne deinen Namen und ohne Sub-Account. Andere können dafür stimmen.')}
@@ -415,7 +417,7 @@ export function ReportModal({ initial = 'bug', onClose }: { initial?: 'bug' | 'w
                 </Field>
               </div>
               <Field label={tx('Wie schlimm ist es?')} tour="fb-severity">
-                <Select value={f.severity} onChange={set('severity')} options={me?.severities ?? [['mittel', 'Stört bei der Arbeit']]} />
+                <Select value={f.severity} onChange={set('severity')} options={(me?.severities ?? [['mittel', 'Stört bei der Arbeit']]).map(([v, l]): [string, string] => [v, tx(l)])} />
               </Field>
             </>
           )}
@@ -606,7 +608,7 @@ export function MyReports() {
           ] as const
         ).map(([k, l]) => (
           <button key={k} className={`chip${filter === k ? ' on' : ''}`} onClick={() => setFilter(k)}>
-            {l}
+            {tx(l)}
           </button>
         ))}
       </div>
@@ -625,7 +627,7 @@ export function MyReports() {
                   {r.title}
                 </strong>
                 <small className="muted">
-                  {tx('{v0} · aktualisiert {v1}', { v0: KIND[r.kind]?.[0], v1: ago(r.updated_at) })}
+                  {tx('{v0} · aktualisiert {v1}', { v0: tx(KIND[r.kind]?.[0] ?? ''), v1: ago(r.updated_at) })}
                   {r.version ? (' ' + tx('· Version {version}', { version: String(r.version) })) : ''}
                   {r.duplicate_of ? (' ' + tx('· zusammengeführt mit #{number}', { number: String(r.duplicate_of.number) })) : ''}
                 </small>
@@ -661,7 +663,7 @@ export function Thread({ items }: { items: any[] }) {
       {items.map((e) =>
         e.type === 'status' ? (
           <div key={e.id} className="tl-sys">
-            <Icon name="flag" size={13} /> {tx('Status:')} {e.label} · {dt(e.at)}
+            <Icon name="flag" size={13} /> {tx('Status:')} {tx(e.label)} · {dt(e.at)}
           </div>
         ) : (
           <div key={e.id} className={`fb-msg ${e.type === 'team' ? 'team' : e.mine ? 'mine' : 'other'}`}>
@@ -690,14 +692,14 @@ export function Shots({ files }: { files: { id: string; url: string }[] }) {
   );
 }
 
-function ReplyBox({ id, onDone, placeholder = 'Weitere Infos für das Team…' }: { id: string; onDone: (d: any) => void; placeholder?: string }) {
+function ReplyBox({ id, onDone, placeholder }: { id: string; onDone: (d: any) => void; placeholder?: string }) {
   const tx = useT('feedback');
   const [text, setText] = useState('');
   const [shot, setShot] = useState('');
   const [busy, setBusy] = useState(false);
   return (
     <div className="card" data-tour="fb-reply">
-      <Textarea value={text} onChange={setText} rows={3} placeholder={placeholder} />
+      <Textarea value={text} onChange={setText} rows={3} placeholder={placeholder ?? tx('Weitere Infos für das Team…')} />
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', marginTop: 8 }}>
         <ScreenshotPicker value={shot} onChange={setShot} compact />
         <button
@@ -748,7 +750,7 @@ export function ReportDetail({ id }: { id: string }) {
           <span className="row" style={{ gap: 8, alignItems: 'center' }}>
             <StatusPill s={r.status} />{' '}
             <span className="muted small">
-              {tx('{v0} · gemeldet {v1}', { v0: KIND[r.kind]?.[0], v1: dt(r.created_at) })}
+              {tx('{v0} · gemeldet {v1}', { v0: tx(KIND[r.kind]?.[0] ?? ''), v1: dt(r.created_at) })}
               {r.platform === 'android' ? (' ' + tx('· Android-App')) : ''}
             </span>
           </span>

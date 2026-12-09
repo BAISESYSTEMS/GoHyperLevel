@@ -57,7 +57,7 @@ export function WebinarEditor({ id, tab = 'basics' }: { id: string; tab?: string
     setForm(pick(fresh));
     setSaved(pick(fresh));
   };
-  const save = async (extra: Record<string, unknown> = {}, ok = 'Gespeichert') => {
+  const save = async (extra: Record<string, unknown> = {}, ok = tx('Gespeichert')) => {
     setBusy(true);
     const r = await act(() => api.patch(`/api/webinars/${id}`, { ...(extra.status === 'draft' ? {} : form), ...extra }), ok);
     setBusy(false);
@@ -91,11 +91,11 @@ export function WebinarEditor({ id, tab = 'basics' }: { id: string; tab?: string
           {dirty ? tx('Speichern') : tx('Gespeichert ✓')}
         </button>
         {published ? (
-          <button className="btn secondary" disabled={busy} onClick={() => save({ status: 'draft' }, 'Zurück im Entwurf – die Seite ist nicht mehr erreichbar')}>
+          <button className="btn secondary" disabled={busy} onClick={() => save({ status: 'draft' }, tx('Zurück im Entwurf – die Seite ist nicht mehr erreichbar'))}>
             {tx('Zurück zum Entwurf')}
           </button>
         ) : (
-          <button className="btn" data-tour="webinar-publish" disabled={busy} onClick={() => save({ status: 'published' }, 'Veröffentlicht')}>
+          <button className="btn" data-tour="webinar-publish" disabled={busy} onClick={() => save({ status: 'published' }, tx('Veröffentlicht'))}>
             {tx('Veröffentlichen')}
           </button>
         )}
@@ -111,7 +111,7 @@ export function WebinarEditor({ id, tab = 'basics' }: { id: string; tab?: string
           <span className="muted small">{tx('Das Video und die Termine speicherst du in den Tabs „Grunddaten“ und „Termine“.')}</span>
         </div>
       )}
-      <Tabs tabs={TABS} value={tab} onChange={(t) => navigate(`webinars/${id}/${t}`)} />
+      <Tabs tabs={TABS.map(([k, l]) => [k, tx(l)] as [string, string])} value={tab} onChange={(t) => navigate(`webinars/${id}/${t}`)} />
       <div className="wb-tab">
         {tab === 'basics' && <BasicsTab {...props} reload={reloadVideo} />}
         {tab === 'schedule' && <ScheduleTab {...props} />}

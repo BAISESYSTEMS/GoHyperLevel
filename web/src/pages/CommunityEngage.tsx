@@ -12,6 +12,7 @@ import { useT } from '../i18n';
  */
 
 export function EngageTab({ group, onChange }: { group: any; onChange: () => void }) {
+  const tx = useT('community');
   const [sub, setSub] = useState('badges');
   return (
     <div className="cma" data-tour="community-engage">
@@ -19,11 +20,11 @@ export function EngageTab({ group, onChange }: { group: any; onChange: () => voi
         value={sub}
         onChange={setSub}
         tabs={[
-          ['badges', 'Abzeichen'],
-          ['perks', 'Vorteile & Freischaltungen'],
-          ['challenges', 'Challenges'],
-          ['live', 'Live-Calls'],
-          ['points', 'Punkte & Rangliste'],
+          ['badges', tx('Abzeichen')],
+          ['perks', tx('Vorteile & Freischaltungen')],
+          ['challenges', tx('Challenges')],
+          ['live', tx('Live-Calls')],
+          ['points', tx('Punkte & Rangliste')],
         ]}
       />
       {sub === 'badges' && <Badges group={group} />}
@@ -50,7 +51,7 @@ function Badges({ group }: { group: any }) {
             <div className="cma-chips">
               <Badge tone={b.rule.type === 'manual' ? 'gray' : 'blue'}>{b.rule.type === 'manual' ? tx('Von Hand') : `${r.data.rules[b.rule.type]}: ${b.rule.value}`}</Badge>
               {b.points > 0 && <Badge tone="green">+{b.points} {tx('Punkte')}</Badge>}
-              <Badge>{b.awarded} vergeben</Badge>
+              <Badge>{tx('{n} vergeben', { n: String(b.awarded) })}</Badge>
             </div>
             <div className="cma-actions">
               <button className="btn secondary" onClick={() => setEdit(b)}>
@@ -68,7 +69,7 @@ function Badges({ group }: { group: any }) {
           </button>
           {r.data.badges.some((b: any) => b.rule.type !== 'manual') && (
             <div className="cma-actions">
-              <button className="btn secondary" onClick={() => run(() => api.post(`/api/community/groups/${group.id}/badges/evaluate`), 'Geprüft', () => void r.reload())}>
+              <button className="btn secondary" onClick={() => run(() => api.post(`/api/community/groups/${group.id}/badges/evaluate`), tx('Geprüft'), () => void r.reload())}>
                 {tx('Regeln jetzt für alle prüfen')}
               </button>
             </div>
@@ -163,7 +164,7 @@ function AwardModal({ group, badge, onClose, onDone }: { group: any; badge: any;
           <Input value={reason} onChange={setReason} />
         </Field>
         <MemberPick group={group} onPick={give} />
-        <h4 style={{ margin: '8px 0 0' }}>{tx('Haben es schon (')}{awards.data?.length ?? 0})</h4>
+        <h4 style={{ margin: '8px 0 0' }}>{tx('Haben es schon ({n})', { n: String(awards.data?.length ?? 0) })}</h4>
         <ul className="cma-list">
           {(awards.data ?? []).map((a) => (
             <li key={a.contact_id}>
@@ -197,7 +198,7 @@ function Perks({ group }: { group: any }) {
   const [edit, setEdit] = useState<any>(null);
   if (!unlocks.data || !rules.data) return <Spinner />;
   const tiers: any[] = join.data?.tiers ?? [];
-  const saveRule = (c: any, patch: any) => run(() => api.put(`/api/community/channels/${c.channel_id}/rules`, { min_level: c.min_level, tier_ids: c.tier_ids, ...patch }), 'Gespeichert', () => void rules.reload());
+  const saveRule = (c: any, patch: any) => run(() => api.put(`/api/community/channels/${c.channel_id}/rules`, { min_level: c.min_level, tier_ids: c.tier_ids, ...patch }), tx('Gespeichert'), () => void rules.reload());
   return (
     <>
       <div className="cma-grid">
@@ -209,7 +210,7 @@ function Perks({ group }: { group: any }) {
                   <strong>
                     {tx('Level')} {l.level}: {l.name}
                   </strong>{' '}
-                  <span className="muted small">ab {l.points} {tx('Punkten')}</span>
+                  <span className="muted small">{tx('ab {points} Punkten', { points: String(l.points) })}</span>
                   {l.courses.map((c: string) => (
                     <div key={c} className="small">
                       {tx('🎓 Kurs: {c}', { c })}
@@ -256,7 +257,7 @@ function Perks({ group }: { group: any }) {
                     )}
                   </div>
                   <div style={{ width: 150 }}>
-                    <Select value={String(c.min_level)} onChange={(v) => saveRule(c, { min_level: Number(v) })} options={unlocks.data!.map((l) => [String(l.level), l.level === 1 ? 'Von Anfang an' : `Ab Level ${l.level}`])} />
+                    <Select value={String(c.min_level)} onChange={(v) => saveRule(c, { min_level: Number(v) })} options={unlocks.data!.map((l) => [String(l.level), l.level === 1 ? tx('Von Anfang an') : tx('Ab Level {n}', { n: String(l.level) })])} />
                   </div>
                 </li>
               ))}
@@ -315,10 +316,10 @@ function PerkEditor({ group, perk, levels, onClose, onDone }: { group: any; perk
       <div className="cma">
         <div className="cma-two">
           <Field label={tx('Art')}>
-            <Select value={f.kind} onChange={(v) => set({ kind: v })} options={PERK_KINDS} />
+            <Select value={f.kind} onChange={(v) => set({ kind: v })} options={PERK_KINDS.map(([k, l]) => [k, tx(l)] as [string, string])} />
           </Field>
           <Field label={tx('Freigeschaltet ab')}>
-            <Select value={String(f.level)} onChange={(v) => set({ level: Number(v) })} options={levels.map((l) => [String(l.level), `Level ${l.level}: ${l.name}`])} />
+            <Select value={String(f.level)} onChange={(v) => set({ level: Number(v) })} options={levels.map((l) => [String(l.level), tx('Level {n}: {name}', { n: String(l.level), name: String(l.name) })])} />
           </Field>
         </div>
         <Field label={tx('Titel')}>
@@ -368,12 +369,12 @@ function Challenges({ group }: { group: any }) {
     <>
       <div className="cma-grid">
         {list.data.map((c) => (
-          <Sec key={c.id} title={`${c.emoji || '🔥'} ${c.title}`} lead={`${d(c.starts_on)} – ${d(c.ends_on)} · ${c.days} Tage · Ziel: ${c.goal_days} Check-ins`}>
+          <Sec key={c.id} title={`${c.emoji || '🔥'} ${c.title}`} lead={tx('{from} – {to} · {days} Tage · Ziel: {goal} Check-ins', { from: d(c.starts_on), to: d(c.ends_on), days: String(c.days), goal: String(c.goal_days) })}>
             <div className="cma-chips">
               <Badge tone={c.status === 'active' ? 'green' : c.status === 'draft' ? 'gray' : 'blue'}>{c.status === 'active' ? tx('Offen') : c.status === 'draft' ? tx('Entwurf') : tx('Archiviert')}</Badge>
               <Badge tone={c.phase === 'running' ? 'yellow' : 'gray'}>{c.phase === 'running' ? tx('Läuft') : c.phase === 'upcoming' ? tx('Startet bald') : tx('Vorbei')}</Badge>
               <Badge>{c.members} {tx('Teilnehmer')}</Badge>
-              <Badge tone="green">{c.done} geschafft</Badge>
+              <Badge tone="green">{tx('{n} geschafft', { n: String(c.done) })}</Badge>
             </div>
             <div className="cma-actions">
               <button className="btn secondary" onClick={() => open(c)}>
@@ -463,14 +464,14 @@ function ChallengeEditor({ group, challenge, badges, onClose, onDone }: { group:
           </Field>
           <NumberField label={tx('Ziel: so viele Check-ins')} min={1} max={days} value={f.goal_days} onChange={(v) => set({ goal_days: v })} hint={tx('Leer = alle Tage')} />
           <Field label="Status">
-            <Select value={f.status} onChange={(v) => set({ status: v })} options={[['draft', 'Entwurf (Mitglieder sehen nichts)'], ['active', 'Offen'], ['archived', 'Archiviert']]} />
+            <Select value={f.status} onChange={(v) => set({ status: v })} options={[['draft', tx('Entwurf (Mitglieder sehen nichts)')], ['active', tx('Offen')], ['archived', tx('Archiviert')]]} />
           </Field>
         </div>
         <div className="cma-two">
           <NumberField label={tx('Punkte je Check-in')} min={0} max={1000} value={f.points_checkin} onChange={(v) => set({ points_checkin: v })} hint={tx('Leer = Standard der Gruppe')} />
           <NumberField label={tx('Bonus bei Abschluss')} min={0} max={1000} value={f.points_complete} onChange={(v) => set({ points_complete: v })} hint={tx('Leer = Standard der Gruppe')} />
           <Field label={tx('Abzeichen bei Abschluss')}>
-            <Select value={f.badge_id} onChange={(v) => set({ badge_id: v })} placeholder="keins" options={badges.map((b) => [b.id, `${b.emoji} ${b.name}`])} />
+            <Select value={f.badge_id} onChange={(v) => set({ badge_id: v })} placeholder={tx('keins')} options={badges.map((b) => [b.id, `${b.emoji} ${b.name}`])} />
           </Field>
           <NumberField label={tx('Erinnerung um … Uhr')} min={0} max={23} value={f.reminder_hour} onChange={(v) => set({ reminder_hour: v })} hint={tx('Leer = keine Erinnerung')} />
         </div>
@@ -483,7 +484,7 @@ function ChallengeEditor({ group, challenge, badges, onClose, onDone }: { group:
           {Array.from({ length: Math.min(days, 366) }, (_x, i) => i + 1).map((day) => (
             <details key={day} open={!!task(day)?.title && days <= 14}>
               <summary style={{ minHeight: 44, display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
-                Tag {day} {task(day)?.title ? '✓' : ''}
+                {tx('Tag {day}', { day })} {task(day)?.title ? '✓' : ''}
               </summary>
               <Input value={task(day)?.title ?? ''} onChange={(v) => setTask(day, { title: v })} placeholder={tx('Aufgabe')} aria-label={tx('Aufgabe Tag {day}', { day })} />
               <Textarea rows={2} value={task(day)?.body ?? ''} onChange={(v) => setTask(day, { body: v })} placeholder={tx('Hinweis (freiwillig)')} aria-label={tx('Hinweis Tag {day}', { day })} />
@@ -528,7 +529,7 @@ function Participants({ challenge, onClose }: { challenge: any; onClose: () => v
                   <td>{p.streak}</td>
                   <td>{p.best_streak}</td>
                   <td className="muted">{d(p.joined_at)}</td>
-                  <td>{p.completed_at && <Badge tone="green">geschafft</Badge>}</td>
+                  <td>{p.completed_at && <Badge tone="green">{tx('geschafft')}</Badge>}</td>
                 </tr>
               ))}
             </tbody>
@@ -549,7 +550,7 @@ function Live({ group, onChange }: { group: any; onChange: () => void }) {
   const [att, setAtt] = useState<any>(null);
   const [nw, setNw] = useState<any>(null);
   if (!list.data) return <Spinner />;
-  const toggle = (e: any, on: boolean) => run(() => api.put(`/api/community/events/${e.event_id}/live`, { enabled: on }), on ? 'Live-Call eingeschaltet' : 'Ausgeschaltet', () => void list.reload());
+  const toggle = (e: any, on: boolean) => run(() => api.put(`/api/community/events/${e.event_id}/live`, { enabled: on }), on ? tx('Live-Call eingeschaltet') : tx('Ausgeschaltet'), () => void list.reload());
   const server = list.data[0]?.jitsi_server;
   const upcoming = list.data.filter((e) => e.ends_at >= new Date().toISOString());
   const past = list.data.filter((e) => e.ends_at < new Date().toISOString());
@@ -652,7 +653,7 @@ function NewLive({ group, f: init, onClose, onDone }: { group: any; f: any; onCl
 
 function Recording({ group, event, onClose, onDone }: { group: any; event: any; onClose: () => void; onDone: () => void }) {
   const tx = useT('community');
-  const [f, setF] = useState({ video_url: '', title: `Aufzeichnung: ${event.title}`, notify: true, channel_id: '' });
+  const [f, setF] = useState({ video_url: '', title: tx('Aufzeichnung: {title}', { title: String(event.title) }), notify: true, channel_id: '' });
   return (
     <Modal
       title={tx('Aufzeichnung: {title}', { title: String(event.title) })}
@@ -713,7 +714,7 @@ function Points({ group }: { group: any }) {
             <NumberField label={tx('Challenge geschafft')} min={0} max={1000} value={f.points.challenge_complete} onChange={(v) => set('challenge_complete', v)} />
           </div>
           <div className="cma-actions">
-            <button className="btn" onClick={() => run(() => api.put(`/api/community/groups/${group.id}/ext`, f), 'Gespeichert')}>
+            <button className="btn" onClick={() => run(() => api.put(`/api/community/groups/${group.id}/ext`, f), tx('Gespeichert'))}>
               {tx('Speichern')}
             </button>
             <button className="btn secondary" onClick={() => setGive({})}>
@@ -724,7 +725,7 @@ function Points({ group }: { group: any }) {
         <Sec title={tx('Rangliste jeden Monat neu')} lead={tx('Mit dem Monats-Reset zählt „Dieser Monat“ ab dem 1. – so haben auch Neue eine Chance. Die Gesamtpunkte und Level bleiben. Die Top 3 des Vormonats werden benachrichtigt und stehen hier im Archiv.')}>
           <Check checked={f.leaderboard.reset === 'monthly'} onChange={(v) => setF({ ...f, leaderboard: { reset: v ? 'monthly' : 'none' } })} label={tx('Monatliche Rangliste (Kalendermonat)')} />
           <div className="cma-actions">
-            <button className="btn" onClick={() => run(() => api.put(`/api/community/groups/${group.id}/ext`, f), 'Gespeichert', () => void arch.reload())}>
+            <button className="btn" onClick={() => run(() => api.put(`/api/community/groups/${group.id}/ext`, f), tx('Gespeichert'), () => void arch.reload())}>
               {tx('Speichern')}
             </button>
           </div>
@@ -774,7 +775,7 @@ function GivePoints({ group, onClose }: { group: any; onClose: () => void }) {
       ) : (
         <div className="cma">
           <p style={{ marginTop: 0 }}>
-            {tx('An')} <strong>{m.display_name || m.email}</strong> {tx('(aktuell')} {m.points} {tx('Punkte)')}
+            {tx('An')} <strong>{m.display_name || m.email}</strong> {tx('(aktuell {points} Punkte)', { points: String(m.points) })}
           </p>
           <NumberField label={tx('Punkte (negativ zieht ab)')} min={-10000} max={10000} value={pts} onChange={setPts} />
           <Field label={tx('Grund (freiwillig)')}>

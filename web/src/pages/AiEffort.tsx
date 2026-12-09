@@ -30,7 +30,7 @@ export function AiEffort({ agency = false }: { agency?: boolean }) {
         <h2 style={{ margin: 0 }}>{t('Denkstufe')}</h2>
         {admin && !agency && (
           <div style={{ minWidth: 200 }}>
-            <Select value={scope} onChange={(v) => setScope(v as any)} options={[['location', 'Dieser Sub-Account'], ['agency', 'Agentur-Standard']]} />
+            <Select value={scope} onChange={(v) => setScope(v as any)} options={[['location', t('Dieser Sub-Account')], ['agency', t('Agentur-Standard')]]} />
           </div>
         )}
       </div>
@@ -40,7 +40,7 @@ export function AiEffort({ agency = false }: { agency?: boolean }) {
           <strong>{t('Denkstufe (Standard)')}</strong>
         </label>
         <span id="effort-default">
-          <Select value={own.default ?? ''} onChange={(v) => void save({ default: v })} options={[['', `Vorgabe: ${eff(scope === 'location' && d.agency.default ? d.agency.default : d.builtin_default)}`], ...levels]} />
+          <Select value={own.default ?? ''} onChange={(v) => void save({ default: v })} options={[['', t('Vorgabe: {level}', { level: eff(scope === 'location' && d.agency.default ? d.agency.default : d.builtin_default) })], ...levels]} />
         </span>
       </div>
       <table className="aic-routing">
@@ -60,7 +60,7 @@ export function AiEffort({ agency = false }: { agency?: boolean }) {
                   {c.label} {c.strict && <Badge>{t('mind. hoch')}</Badge>}
                 </td>
                 <td>
-                  <Select value={value} onChange={(v) => void save({ caps: { [c.id]: v } })} options={[['', 'Wie Standard'], ...levels.filter(([k]) => !c.strict || k === 'high' || k === 'xhigh')]} />
+                  <Select value={value} onChange={(v) => void save({ caps: { [c.id]: v } })} options={[['', t('Wie Standard')], ...levels.filter(([k]) => !c.strict || k === 'high' || k === 'xhigh')]} />
                 </td>
                 <td className="small">
                   {eff(c.effective)} <span className="muted">· {c.source === 'location' ? t('Sub-Account') : c.source === 'agency' ? t('Agentur') : t('Vorgabe')}</span>

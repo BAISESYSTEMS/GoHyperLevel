@@ -22,10 +22,10 @@ function Csat() {
     <>
       <div className="row" style={{ justifyContent: 'flex-end', marginBottom: 10 }}>
         <div style={{ width: 170 }}>
-          <Select value={score} onChange={setScore} placeholder={t('Alle Bewertungen')} options={[5, 4, 3, 2, 1].map((n) => [String(n), `${FACES[n - 1]} ${n} von 5`])} />
+          <Select value={score} onChange={setScore} placeholder={t('Alle Bewertungen')} options={[5, 4, 3, 2, 1].map((n) => [String(n), `${FACES[n - 1]} ${t('{n} von 5', { n: String(n) })}`])} />
         </div>
         <div style={{ width: 170 }}>
-          <Select value={days} onChange={setDays} aria={t('Zeitraum')} options={[['30', 'Letzte 30 Tage'], ['90', 'Letzte 90 Tage'], ['365', 'Letztes Jahr']]} />
+          <Select value={days} onChange={setDays} aria={t('Zeitraum')} options={[['30', t('Letzte 30 Tage')], ['90', t('Letzte 90 Tage')], ['365', t('Letztes Jahr')]]} />
         </div>
       </div>
       <div className="grid2" style={{ gap: 14, alignItems: 'start' }}>
@@ -88,7 +88,7 @@ function Csat() {
   );
 }
 
-const NPS_QUESTION = 'Wie wahrscheinlich ist es, dass du uns Freunden oder Kollegen empfiehlst?';
+const NPS_QUESTION = 'Wie wahrscheinlich ist es, dass du uns Freunden oder Kollegen empfiehlst?'; // i18n-ignore (default survey text sent to customers, stored)
 
 function CampaignModal({ c, onClose, onSaved }: { c?: any; onClose: () => void; onSaved: () => void }) {
   const t = useT('quizzes');
@@ -100,8 +100,8 @@ function CampaignModal({ c, onClose, onSaved }: { c?: any; onClose: () => void; 
       channel: 'email',
       tags: [],
       question: NPS_QUESTION,
-      subject: 'Kurze Frage: Würdest du uns weiterempfehlen?',
-      body: 'Hallo {{contact.first_name|}},\n\nwie wahrscheinlich ist es, dass du uns weiterempfiehlst? Eine Antwort dauert 10 Sekunden:\n\n{{nps_link}}\n\nDanke!\n{{location.name}}',
+      subject: 'Kurze Frage: Würdest du uns weiterempfehlen?', // i18n-ignore (default text sent to customers)
+      body: 'Hallo {{contact.first_name|}},\n\nwie wahrscheinlich ist es, dass du uns weiterempfiehlst? Eine Antwort dauert 10 Sekunden:\n\n{{nps_link}}\n\nDanke!\n{{location.name}}', // i18n-ignore (default text sent to customers)
     },
   );
   const save = async () => {
@@ -126,7 +126,7 @@ function CampaignModal({ c, onClose, onSaved }: { c?: any; onClose: () => void; 
           <Input value={f.subject} onChange={(v) => setF({ ...f, subject: v })} />
         </Field>
       )}
-      <Field label={t('Nachricht')} hint="{{nps_link}} wird zum persönlichen Umfrage-Link; außerdem {{contact.first_name}}, {{location.name}}. Kontakte mit „Nicht stören“ bekommen nichts.">
+      <Field label={t('Nachricht')} hint={t('{{nps_link}} wird zum persönlichen Umfrage-Link; außerdem {{contact.first_name}}, {{location.name}}. Kontakte mit „Nicht stören“ bekommen nichts.')}>
         <Textarea value={f.body} onChange={(v) => setF({ ...f, body: v })} rows={7} />
       </Field>
       <MoreFields id="nps-campaign" values={[f.question !== NPS_QUESTION && f.question, f.smart_list_id]}>
@@ -204,7 +204,7 @@ function Nps() {
                     {c.channel === 'sms' ? 'SMS' : 'E-Mail'} · {c.tags.length ? t('Tags: {v0}', { v0: String(c.tags.join(', ')) }) : c.smart_list_id ? t('Smart List') : t('keine Zielgruppe')}
                   </div>
                 </div>
-                <Badge tone={c.status === 'sent' ? 'green' : c.status === 'sending' ? 'blue' : 'gray'}>{c.status === 'sent' ? 'gesendet' : c.status === 'sending' ? t('wird gesendet') : t('Entwurf')}</Badge>
+                <Badge tone={c.status === 'sent' ? 'green' : c.status === 'sending' ? 'blue' : 'gray'}>{c.status === 'sent' ? t('gesendet') : c.status === 'sending' ? t('wird gesendet') : t('Entwurf')}</Badge>
               </div>
               <div className="nps-score">
                 <div className="big">{c.stats.score ?? '–'}</div>

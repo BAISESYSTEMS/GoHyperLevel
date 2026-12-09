@@ -38,7 +38,7 @@ export function Accounting({ tab }: { tab?: string }) {
     <>
       <PageHead title={tx('Buchhaltung')} sub={tx('Buchhaltung light, Vorbereitung für den Steuerberater · {v0}{v1}', { v0: String(st.standard.toUpperCase()), v1: st.vat_mode === 'small' ? (' ' + tx('· Kleinunternehmer')) : '' })} />
       <Disclaimer compact={t !== 'overview'} text={st.disclaimer} />
-      <Tabs tabs={TABS.map(([k, l]) => [k, label(k, l)])} value={t} onChange={(v) => navigate(`accounting/${v}`)} />
+      <Tabs tabs={TABS.map(([k, l]) => [k, label(k, tx(l))])} value={t} onChange={(v) => navigate(`accounting/${v}`)} />
       <datalist id="acc-accounts">
         {(accounts.data ?? []).map((a: any) => (
           <option key={a.number} value={a.number}>
@@ -73,10 +73,10 @@ function Setup({ st, onDone }: { st: any; onDone: () => void }) {
         </p>
         <div className="grid2">
           <Field label={tx('Kontenrahmen')} hint={tx('Frag deinen Steuerberater, womit er arbeitet. SKR03 ist in kleinen Betrieben am häufigsten.')}>
-            <Select value={standard} onChange={setStandard} options={[['skr03', 'SKR03 (Prozessgliederung)'], ['skr04', 'SKR04 (Abschlussgliederung)']]} />
+            <Select value={standard} onChange={setStandard} options={[['skr03', tx('SKR03 (Prozessgliederung)')], ['skr04', tx('SKR04 (Abschlussgliederung)')]]} />
           </Field>
           <Field label={tx('Umsatzsteuer')} hint={st.invoice_small_business ? tx('In den Rechnungs-Einstellungen ist Kleinunternehmer eingetragen.') : undefined}>
-            <Select value={vat} onChange={setVat} options={[['regular', 'Regelbesteuerung (19 % / 7 %)'], ['small', 'Kleinunternehmer (§ 19 UStG)']]} />
+            <Select value={vat} onChange={setVat} options={[['regular', tx('Regelbesteuerung (19 % / 7 %)')], ['small', tx('Kleinunternehmer (§ 19 UStG)')]]} />
           </Field>
         </div>
         <button className="btn" onClick={async () => (await act(() => api.post('/api/accounting/setup', { standard, vat_mode: vat }), tx('Buchhaltung eingerichtet'))) && onDone()}>
@@ -206,7 +206,7 @@ function Receipts({ accounts, onChange }: { accounts: any[]; onChange: () => voi
       <div className="row" style={{ marginBottom: 12, alignItems: 'center' }}>
         <FileButton label={tx('Beleg hochladen')} accept="application/pdf,image/*,.xml,text/xml" multiple secondary={false} tour="acc-upload" onFile={async (f) => (await api.post('/api/accounting/receipts', { name: f.name, data: f.data }), void list.reload(), later(), onChange())} />
         <div className="tabs" style={{ margin: 0, border: 0 }} data-tour="acc-receipt-filter">
-          {[['open', 'Offen'], ['booked', 'Gebucht'], ['discarded', 'Verworfen'], ['all', 'Alle']].map(([k, l]) => (
+          {[['open', tx('Offen')], ['booked', tx('Gebucht')], ['discarded', tx('Verworfen')], ['all', tx('Alle')]].map(([k, l]) => (
             <button key={k} className={k === filter ? 'on' : ''} onClick={() => setFilter(k)}>
               {l}
             </button>
@@ -223,7 +223,7 @@ function Receipts({ accounts, onChange }: { accounts: any[]; onChange: () => voi
           <table className="t">
             <thead>
               <tr>
-                <th>Status</th>
+                <th>{tx('Status')}</th>
                 <th>{tx('Lieferant')}</th>
                 <th>{tx('Rechnung')}</th>
                 <th>{tx('Datum')}</th>
@@ -236,7 +236,7 @@ function Receipts({ accounts, onChange }: { accounts: any[]; onChange: () => voi
               {rows.map((r) => (
                 <tr key={r.id} className="click" {...pressable(() => setOpen(r.id))}>
                   <td>
-                    <Badge tone={R_STATUS[r.status]?.[1]}>{R_STATUS[r.status]?.[0] ?? r.status}</Badge>
+                    <Badge tone={R_STATUS[r.status]?.[1]}>{R_STATUS[r.status] ? tx(R_STATUS[r.status][0]) : r.status}</Badge>
                   </td>
                   <td>
                     <strong>{r.supplier || <span className="muted">{r.doc_name}</span>}</strong>
@@ -246,7 +246,7 @@ function Receipts({ accounts, onChange }: { accounts: any[]; onChange: () => voi
                   <td className="num">{r.gross_cents === null ? '–' : money(r.gross_cents)}</td>
                   <td className="mono">{r.account || '–'}</td>
                   <td className="muted small">
-                    {{ upload: 'Upload', mobile: 'Handy', email: 'E-Mail' }[r.source as string] ?? r.source}, {d(r.created_at)}
+                    {{ upload: tx('Upload'), mobile: tx('Handy'), email: tx('E-Mail') }[r.source as string] ?? r.source}, {d(r.created_at)}
                   </td>
                 </tr>
               ))}
@@ -341,8 +341,8 @@ function ReceiptEditor({ id, accounts, onClose }: { id: string; accounts: any[];
       }
     >
       <div className="row" style={{ marginBottom: 10, alignItems: 'center' }}>
-        <Badge tone={R_STATUS[x.status]?.[1]}>{R_STATUS[x.status]?.[0]}</Badge>
-        {ex.method && <Badge tone={ex.method === 'ai' ? 'yellow' : 'green'}>{METHOD[ex.method] ?? ex.method}</Badge>}
+        <Badge tone={R_STATUS[x.status]?.[1]}>{R_STATUS[x.status] ? tx(R_STATUS[x.status][0]) : x.status}</Badge>
+        {ex.method && <Badge tone={ex.method === 'ai' ? 'yellow' : 'green'}>{METHOD[ex.method] ? tx(METHOD[ex.method]) : ex.method}</Badge>}
         {x.document && (
           <a className="btn small secondary" href={dlHref(x.document.url)} target="_blank" rel="noreferrer">
             <Icon name="external" /> {tx('Original ansehen')}
@@ -392,13 +392,13 @@ function ReceiptEditor({ id, accounts, onClose }: { id: string; accounts: any[];
         </div>
         <div className="grid3">
           <Field label={tx('Steuersatz')}>
-            <Select value={f.vat_rate} onChange={set('vat_rate')} options={[['19', '19 %'], ['7', '7 %'], ['0', '0 % / ohne']]} />
+            <Select value={f.vat_rate} onChange={set('vat_rate')} options={[['19', '19 %'], ['7', '7 %'], ['0', tx('0 % / ohne')]]} />
           </Field>
           <Field label={tx('Konto (Aufwand / Anlage)')} hint={accountName}>
             <Input list="acc-accounts" value={f.account} onChange={set('account')} placeholder={tx('z. B. 4980')} />
           </Field>
           <Field label={tx('Bezahlt')}>
-            <Select value={f.payment} onChange={set('payment')} options={[['open', 'Noch offen (Verbindlichkeit)'], ['bank', 'Per Bank'], ['cash', 'Bar (Kasse)'], ['private', 'Privat ausgelegt']]} />
+            <Select value={f.payment} onChange={set('payment')} options={[['open', tx('Noch offen (Verbindlichkeit)')], ['bank', tx('Per Bank')], ['cash', tx('Bar (Kasse)')], ['private', tx('Privat ausgelegt')]]} />
           </Field>
         </div>
         <div className="row">
@@ -450,7 +450,7 @@ function Entries({ accounts, lockedThrough }: { accounts: any[]; lockedThrough: 
         </div>
         <div style={{ width: 150 }}>
           <Field label={tx('Quelle')}>
-            <Select value={source} onChange={setSource} placeholder={tx('Alle')} options={Object.entries(SOURCES).filter(([k]) => k !== 'storno')} />
+            <Select value={source} onChange={setSource} placeholder={tx('Alle')} options={Object.entries(SOURCES).filter(([k]) => k !== 'storno').map(([k, v]) => [k, tx(v)] as [string, string])} />
           </Field>
         </div>
         <div style={{ marginLeft: 'auto', marginBottom: 12, display: 'flex', gap: 8 }}>
@@ -485,7 +485,7 @@ function Entries({ accounts, lockedThrough }: { accounts: any[]; lockedThrough: 
                   <td>
                     <strong>{e.text}</strong>
                     <div className="muted small">
-                      {SOURCES[e.source] ?? e.source}
+                      {SOURCES[e.source] ? tx(SOURCES[e.source]) : e.source}
                       {e.party_name ? ` · ${e.party_name}` : ''} {e.reverses_id && <Badge tone="purple">{tx('Storno')}</Badge>} {e.reversed_by && <Badge tone="red">storniert</Badge>}
                     </div>
                   </td>
@@ -587,7 +587,7 @@ function NewEntry({ accounts, lockedThrough, onClose, onDone }: { accounts: any[
                   <EuroInput value={r.amount} onChange={(v) => upd(i, 'amount', v)} />
                 </td>
                 <td>
-                  <Select value={r.tax_code} onChange={(v) => upd(i, 'tax_code', v)} options={(codes.data ?? [{ code: 'none', label: 'ohne Steuer' }]).map((c: any) => [c.code, c.label] as [string, string])} />
+                  <Select value={r.tax_code} onChange={(v) => upd(i, 'tax_code', v)} options={(codes.data ?? [{ code: 'none', label: tx('ohne Steuer') }]).map((c: any) => [c.code, c.label] as [string, string])} />
                 </td>
                 <td>
                   {rows.length > 1 && (
@@ -620,7 +620,7 @@ function EntryView({ entry, accounts, onClose }: { entry: any; accounts: any[]; 
         <p>
           <strong>{entry.text}</strong>
           <br />
-          <span className="muted">{tx('{v0} · Beleg', { v0: germanDate(entry.date) })} {entry.doc_ref || '–'} · {SOURCES[entry.source] ?? entry.source}</span>
+          <span className="muted">{tx('{v0} · Beleg', { v0: germanDate(entry.date) })} {entry.doc_ref || '–'} · {SOURCES[entry.source] ? tx(SOURCES[entry.source]) : entry.source}</span>
         </p>
         <p className="small muted">
           {entry.reverses_id && <>{tx('Storno zu einer früheren Buchung.')}<br /></>}

@@ -72,8 +72,8 @@ export function InboundWebhookTrigger({ workflowId }: { workflowId: string }) {
   if (!c || !mapping || !tags) return <Spinner />;
   const cap = c.captures[Math.min(capture, c.captures.length - 1)];
   const fields: { path: string; sample: string }[] = cap?.fields ?? [];
-  const targets: [string, string][] = [...TARGETS, ...c.custom_fields.map((f: any) => [`custom.${f.key}`, `Eigenes Feld: ${f.label}`] as [string, string])];
-  const save = async (patch: any, ok = 'Gespeichert') => {
+  const targets: [string, string][] = [...TARGETS.map(([k, l]) => [k, tx(l)] as [string, string]), ...c.custom_fields.map((f: any) => [`custom.${f.key}`, tx('Eigenes Feld: {label}', { label: f.label })] as [string, string])];
+  const save = async (patch: any, ok = tx('Gespeichert')) => {
     const r = await act(() => api.put(`/api/inbound-webhooks/${workflowId}`, patch), ok);
     if (r) cfg.setData(r);
     return r;
@@ -98,7 +98,7 @@ export function InboundWebhookTrigger({ workflowId }: { workflowId: string }) {
         </button>
       </div>
       {!c.active && <p className="inbound-warn small">{tx('Der Workflow ist nicht aktiv: Anfragen werden nur als Test-Daten gespeichert (Antwort 409).')}</p>}
-      <Check checked={c.capture} onChange={(v) => save({ capture: v }, v ? 'Testmodus an' : 'Testmodus aus')} label={tx('Testmodus – nur Test-Daten speichern, Workflow nicht starten')} />
+      <Check checked={c.capture} onChange={(v) => save({ capture: v }, v ? tx('Testmodus an') : tx('Testmodus aus'))} label={tx('Testmodus – nur Test-Daten speichern, Workflow nicht starten')} />
 
       <div className="inbound-box" data-tour="inbound-test">
         <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
@@ -187,7 +187,7 @@ export function InboundWebhookTrigger({ workflowId }: { workflowId: string }) {
           <Field label={tx('HMAC-Signatur')}>
             {c.signature.enabled ? (
               <div>
-                <Badge tone="green">verlangt</Badge> <small className="muted">Secret {c.signature.hint}</small>
+                <Badge tone="green">{tx('verlangt')}</Badge> <small className="muted">Secret {c.signature.hint}</small>
               </div>
             ) : (
               <div className="muted small">{tx('aus – jeder mit der URL darf senden')}</div>
@@ -201,7 +201,7 @@ export function InboundWebhookTrigger({ workflowId }: { workflowId: string }) {
           </>
         )}
         <p className="muted small">
-          {tx('Header')} <code>{tx('X-Signature-256: sha256=<HMAC-SHA256 des Rohtexts als Hex>')}</code> {tx('(auch')} <code>{tx('X-Hub-Signature-256')}</code> oder <code>{tx('X-Pghl-Hmac')}</code>).
+          {tx('Header')} <code>{tx('X-Signature-256: sha256=<HMAC-SHA256 des Rohtexts als Hex>')}</code> {tx('(auch')} <code>{tx('X-Hub-Signature-256')}</code> {tx('oder')} <code>{tx('X-Pghl-Hmac')}</code>).
         </p>
         <div className="row" style={{ gap: 6 }}>
           <button className="btn small secondary" onClick={() => act(() => api.post(`/api/inbound-webhooks/${workflowId}/secret`, {}), tx('Secret erzeugt')).then((r) => r && (setSecret(r.secret), cfg.setData(r)))}>

@@ -76,7 +76,7 @@ export function CallMeta({ c }: { c: any }) {
   if (!c.route_kind && !attr && !c.voicemail_box && !c.wait_seconds && !c.consent_announced) return null;
   return (
     <div className="muted small">
-      {c.route_path ? <div>{c.route_path}</div> : c.route_kind && c.route_kind !== 'default' ? <div>{ROUTE[c.route_kind] ?? c.route_kind}</div> : null}
+      {c.route_path ? <div>{c.route_path}</div> : c.route_kind && c.route_kind !== 'default' ? <div>{ROUTE[c.route_kind] ? t(ROUTE[c.route_kind]) : c.route_kind}</div> : null}
       {c.voicemail_box && <div>{t('Postfach „')}{c.voicemail_box}“</div>}
       {attr && (
         <div title={t('Aus welcher Kampagne der Anrufer kam')}>

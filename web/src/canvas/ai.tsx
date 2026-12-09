@@ -27,7 +27,7 @@ export function AiBar({ api: ed, open, setOpen }: { api: EditorApi; open: boolea
   const sel = ed.selection;
   const run = async (mode: 'draw' | 'explain' | 'tasks' | 'tidy') => {
     if (mode === 'draw' && !prompt.trim()) return;
-    setBusy(mode === 'draw' ? 'KI zeichnet …' : mode === 'explain' ? 'KI liest …' : mode === 'tasks' ? 'KI legt Aufgaben an …' : 'Räumt auf …');
+    setBusy(mode === 'draw' ? t('KI zeichnet …') : mode === 'explain' ? t('KI liest …') : mode === 'tasks' ? t('KI legt Aufgaben an …') : t('Räumt auf …'));
     await ed.store.flush();
     const r = await act(() => api.post(`/api/canvas/${ed.board.id}/ai`, { mode, prompt: prompt.trim() || undefined, kind, ids: sel, clientId: ed.store.clientId, sketch: !!ed.defaults.sketch }));
     setBusy('');
@@ -66,7 +66,7 @@ export function AiBar({ api: ed, open, setOpen }: { api: EditorApi; open: boolea
             <select value={kind} onChange={(e) => setKind(e.target.value)} aria-label={t('Art')} disabled={!!busy}>
               {KINDS.map(([k, l]) => (
                 <option key={k} value={k}>
-                  {l}
+                  {t(l)}
                 </option>
               ))}
             </select>
@@ -94,8 +94,8 @@ export function AiBar({ api: ed, open, setOpen }: { api: EditorApi; open: boolea
             ) : (
               <>
                 {IDEAS.slice(0, 3).map((i) => (
-                  <button key={i} className="cv-chip" onClick={() => setPrompt(i)} disabled={!!busy}>
-                    {i}
+                  <button key={i} className="cv-chip" onClick={() => setPrompt(t(i))} disabled={!!busy}>
+                    {t(i)}
                   </button>
                 ))}
                 <button className="cv-chip" onClick={() => void run('tidy')} disabled={!!busy} title={t('Ordnet verbundene Formen automatisch an')}>

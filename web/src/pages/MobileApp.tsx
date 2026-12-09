@@ -3,7 +3,7 @@ import { api, ApiError, dt } from '../api';
 import { Icon } from '../icons';
 import { useSession } from '../session';
 import { Badge, Field, Input, Spinner, Textarea, act, confirmAsk, toast, toastError, useLoad } from '../ui';
-import { useT } from '../i18n';
+import { getLocale, useT } from '../i18n';
 
 const mb = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(1).replace('.', ',')} MB`;
 
@@ -76,7 +76,7 @@ function ApkUpload({ current, onDone }: { current: any; onDone: () => void }) {
     try {
       const r = await fetch('/api/mobile/app', {
         method: 'PUT',
-        headers: { 'x-pghl': '1', 'content-type': 'application/vnd.android.package-archive', 'x-version-code': f.code, 'x-version-name': f.name, 'x-changelog': encodeURIComponent(f.changelog) },
+        headers: { 'x-pghl': '1', 'x-pghl-lang': getLocale(), 'content-type': 'application/vnd.android.package-archive', 'x-version-code': f.code, 'x-version-name': f.name, 'x-changelog': encodeURIComponent(f.changelog) },
         body: apk,
         credentials: 'same-origin',
       });

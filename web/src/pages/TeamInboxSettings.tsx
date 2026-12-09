@@ -8,7 +8,7 @@ import { Badge, Check, Empty, Field, Input, Modal, Select, Spinner, TagInput, Ta
 import { when } from './TeamInboxKit';
 import { MoreFields } from '../areas/fields';
 import { SortableGrid } from '../sortable/Sortable';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 
 /**
  * Settings of the Team-Posteingang (Einstellungen → Team-Posteingang, and from the conversation page as a dialog):
@@ -35,7 +35,7 @@ const CHANNELS: [string, string][] = [
   ['telegram', 'Telegram'],
   ['discord', 'Discord'],
 ];
-const fmtMin = (v: number | null | undefined) => (v == null ? '–' : v < 60 ? `${Math.round(v)} Min.` : v < 1440 ? `${(v / 60).toLocaleString('de-DE', { maximumFractionDigits: 1 })} Std.` : `${(v / 1440).toLocaleString('de-DE', { maximumFractionDigits: 1 })} T.`);
+const fmtMin = (v: number | null | undefined) => (v == null ? '–' : v < 60 ? `${Math.round(v)} Min.` : v < 1440 ? `${(v / 60).toLocaleString(intlLocale(), { maximumFractionDigits: 1 })} Std.` : `${(v / 1440).toLocaleString(intlLocale(), { maximumFractionDigits: 1 })} T.`);
 const pct = (v: number | null | undefined) => (v == null ? '–' : `${Math.round(v)} %`);
 const localInput = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 
@@ -55,9 +55,9 @@ export function TeamInboxSettings({ tab: initial, embedded }: { tab?: string; em
   const session = useSession();
   const admin = can(session, 'settings');
   const tabs: [string, string][] = [
-    ...(admin ? ([['assign', 'Zuweisung'], ['sla', 'Antwortfristen'], ['hours', 'Zeiten & Aufräumen']] as [string, string][]) : []),
-    ['people', 'Verfügbarkeit'],
-    ...(can(session, 'reports') ? ([['stats', 'Auswertung']] as [string, string][]) : []),
+    ...(admin ? ([['assign', tx('Zuweisung')], ['sla', tx('Antwortfristen')], ['hours', tx('Zeiten & Aufräumen')]] as [string, string][]) : []),
+    ['people', tx('Verfügbarkeit')],
+    ...(can(session, 'reports') ? ([['stats', tx('Auswertung')]] as [string, string][]) : []),
   ];
   const [tab, setTab] = useState(tabs.some(([k]) => k === initial) ? initial! : tabs[0][0]);
   return (
@@ -103,10 +103,10 @@ function Rules({ tab }: { tab: string }) {
         <>
           <div className="grid2">
             <Field label={tx('Neue Konversationen zuweisen')} hint={tx('Von Hand: niemand bekommt sie automatisch. Reihum: der Reihe nach. Geringste Auslastung: wer am wenigsten offene hat.')} tour="inbox-mode">
-              <Select value={a.mode} onChange={(v) => edit((d) => (d.assignment.mode = v))} options={[['manual', 'Von Hand'], ['round_robin', 'Reihum (Round Robin)'], ['least_busy', 'Geringste Auslastung']]} />
+              <Select value={a.mode} onChange={(v) => edit((d) => (d.assignment.mode = v))} options={[['manual', tx('Von Hand')], ['round_robin', tx('Reihum (Round Robin)')], ['least_busy', tx('Geringste Auslastung')]]} />
             </Field>
-            <Field label={tx('Wer ist im Topf?')} hint={loaded.data.pool_preview?.length ? tx('Aktuell {length} Person{v0}', { length: String(loaded.data.pool_preview.length), v0: loaded.data.pool_preview.length === 1 ? '' : 'en' }) : undefined}>
-              <Select value={a.pool} onChange={(v) => edit((d) => (d.assignment.pool = v))} options={[['all', 'Alle mit Zugriff auf Konversationen'], ['team', 'Ein Team'], ['users', 'Bestimmte Personen']]} />
+            <Field label={tx('Wer ist im Topf?')} hint={loaded.data.pool_preview?.length ? tx.plural(loaded.data.pool_preview.length, { one: 'Aktuell {n} Person', other: 'Aktuell {n} Personen' }) : undefined}>
+              <Select value={a.pool} onChange={(v) => edit((d) => (d.assignment.pool = v))} options={[['all', tx('Alle mit Zugriff auf Konversationen')], ['team', tx('Ein Team')], ['users', tx('Bestimmte Personen')]]} />
             </Field>
           </div>
           {a.pool === 'team' && (
@@ -153,7 +153,7 @@ function Rules({ tab }: { tab: string }) {
                   <div className="tx-chips" role="group" aria-label={tx('Kanäle')}>
                     {CHANNELS.map(([k, l]) => (
                       <button key={k} type="button" className={`tx-toggle${r.channels.includes(k) ? ' on' : ''}`} aria-pressed={r.channels.includes(k)} onClick={() => edit((d) => (d.assignment.rules[i].channels = r.channels.includes(k) ? r.channels.filter((x: string) => x !== k) : [...r.channels, k]))}>
-                        {l}
+                        {tx(l)}
                       </button>
                     ))}
                   </div>
@@ -163,7 +163,7 @@ function Rules({ tab }: { tab: string }) {
                 </Field>
                 <div className="grid3">
                   <Field label={tx('Zuweisen an')}>
-                    <Select value={r.target.type} onChange={(v) => edit((d) => (d.assignment.rules[i].target = { type: v, id: '' }))} options={[['user', 'Eine Person'], ['team', 'Ein Team'], ['pool', 'Den Topf (reihum)']]} />
+                    <Select value={r.target.type} onChange={(v) => edit((d) => (d.assignment.rules[i].target = { type: v, id: '' }))} options={[['user', tx('Eine Person')], ['team', tx('Ein Team')], ['pool', tx('Den Topf (reihum)')]]} />
                   </Field>
                   {r.target.type !== 'pool' && (
                     <Field label={r.target.type === 'user' ? tx('Person') : 'Team'}>
@@ -171,7 +171,7 @@ function Rules({ tab }: { tab: string }) {
                     </Field>
                   )}
                   <Field label={tx('Priorität setzen')}>
-                    <Select value={r.priority} onChange={(v) => edit((d) => (d.assignment.rules[i].priority = v))} options={[['', 'Unverändert'], ['low', 'Niedrig'], ['normal', 'Normal'], ['high', 'Hoch'], ['urgent', 'Dringend']]} />
+                    <Select value={r.priority} onChange={(v) => edit((d) => (d.assignment.rules[i].priority = v))} options={[['', tx('Unverändert')], ['low', tx('Niedrig')], ['normal', tx('Normal')], ['high', tx('Hoch')], ['urgent', tx('Dringend')]]} />
                   </Field>
                 </div>
               </div>
@@ -220,7 +220,7 @@ function Rules({ tab }: { tab: string }) {
         <>
           <h3 className="tx-h">{tx('Geschäftszeiten')}</h3>
           <div className="tx-hours">
-            {DAYS.map(([k, l]) => {
+            {DAYS.map(([k, l0]) => { const l = tx(l0);
               const h = draft.business_hours[k];
               return (
                 <div key={k} className="tx-hours-row">
@@ -262,7 +262,7 @@ function Holidays({ list, onChange }: { list: string[]; onChange: (v: string[]) 
       <div className="tx-chips">
         {list.map((d) => (
           <span key={d} className="tx-tag">
-            {new Date(`${d}T12:00:00`).toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' })}
+            {new Date(`${d}T12:00:00`).toLocaleDateString(intlLocale(), { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' })}
             <button type="button" aria-label={tx('{d} entfernen', { d })} onClick={() => onChange(list.filter((x) => x !== d))}>
               ✕
             </button>
@@ -289,7 +289,7 @@ function People() {
   const list = useLoad(() => api.get<any[]>('/api/team-people'), []);
   const [edit, setEdit] = useState('');
   const mayEditOthers = can(session, 'settings');
-  const state = (p: any) => (p.paused ? ['yellow', 'Pausiert'] : p.away_now ? ['red', p.back_on ? `Abwesend bis ${when(p.back_on)}` : 'Abwesend'] : ['green', 'Erreichbar']) as [any, string];
+  const state = (p: any) => (p.paused ? ['yellow', tx('Pausiert')] : p.away_now ? ['red', p.back_on ? tx('Abwesend bis {d}', { d: when(p.back_on) }) : tx('Abwesend')] : ['green', tx('Erreichbar')]) as [any, string];
   return (
     <>
       <p className="muted small">{tx('Pausierte oder abwesende Personen bekommen keine neuen Konversationen und keine Round-Robin-Termine. Genehmigte Urlaube aus dem Personal-Bereich zählen automatisch.')}</p>
@@ -362,7 +362,7 @@ function Availability({ userId, onChanged }: { userId: string; onChanged: () => 
   const hoursOn = !!hours;
   return (
     <div data-tour="inbox-availability-panel">
-      <Check checked={data.paused} onChange={(v) => put({ paused: v }, v ? 'Pausiert – keine neuen Zuweisungen' : 'Wieder erreichbar')} label={tx('Pausiert: keine neuen Konversationen und Termine')} />
+      <Check checked={data.paused} onChange={(v) => put({ paused: v }, v ? tx('Pausiert – keine neuen Zuweisungen') : tx('Wieder erreichbar'))} label={tx('Pausiert: keine neuen Konversationen und Termine')} />
       <div className="tx-label">{tx('Abwesenheit')}</div>
       {data.away.length === 0 && <p className="muted small">{tx('Keine Abwesenheit eingetragen.')}</p>}
       {data.away.map((a: any) => (
@@ -388,13 +388,13 @@ function Availability({ userId, onChanged }: { userId: string; onChanged: () => 
         </div>
       ))}
       <div className="tx-chips">
-        <button type="button" className="tx-toggle" onClick={() => addAway(new Date(), dayAt(0, 23), 'Heute abwesend')}>
+        <button type="button" className="tx-toggle" onClick={() => addAway(new Date(), dayAt(0, 23), tx('Heute abwesend'))}>
           {tx('Heute')}
         </button>
-        <button type="button" className="tx-toggle" onClick={() => addAway(dayAt(1, 0), dayAt(1, 23), 'Morgen abwesend')}>
+        <button type="button" className="tx-toggle" onClick={() => addAway(dayAt(1, 0), dayAt(1, 23), tx('Morgen abwesend'))}>
           {tx('Morgen')}
         </button>
-        <button type="button" className="tx-toggle" onClick={() => addAway(new Date(), dayAt(7, 0), 'Eine Woche abwesend')}>
+        <button type="button" className="tx-toggle" onClick={() => addAway(new Date(), dayAt(7, 0), tx('Eine Woche abwesend'))}>
           {tx('7 Tage')}
         </button>
       </div>
@@ -427,7 +427,7 @@ function Availability({ userId, onChanged }: { userId: string; onChanged: () => 
       {hoursOn && hours && (
         <>
           <div className="tx-hours">
-            {DAYS.map(([k, l]) => {
+            {DAYS.map(([k, l0]) => { const l = tx(l0);
               const w = hours[k]?.[0];
               return (
                 <div key={k} className="tx-hours-row">
@@ -473,7 +473,7 @@ function Stats() {
         <select id="tx-range" value={range} onChange={(e) => setRange(e.target.value)}>
           {[['last_7_days', 'Letzte 7 Tage'], ['last_30_days', 'Letzte 30 Tage'], ['last_90_days', 'Letzte 90 Tage'], ['this_month', 'Dieser Monat'], ['last_month', 'Letzter Monat'], ['all', 'Gesamter Zeitraum']].map(([k, l]) => (
             <option key={k} value={k}>
-              {l}
+              {tx(l)}
             </option>
           ))}
         </select>

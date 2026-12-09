@@ -49,7 +49,7 @@ export function AgencyTab() {
                 {p.status !== 'active' && (
                   <>
                     {' '}
-                    <Badge tone={p.status === 'killed' ? 'red' : 'purple'}>{STATUS_LABEL[p.status] ?? p.status}</Badge>
+                    <Badge tone={p.status === 'killed' ? 'red' : 'purple'}>{t(STATUS_LABEL[p.status] ?? p.status)}</Badge>
                   </>
                 )}
                 <div className="muted small">{p.owner?.user} {p.owner?.location ? `(${p.owner.location})` : ''}</div>
@@ -61,7 +61,7 @@ export function AgencyTab() {
               <td>{p.health.usage_30d}</td>
               <td>{p.health.errors_7d > 0 ? <Badge tone="yellow">{p.health.errors_7d}</Badge> : 0}</td>
               <td>{p.health.votes}</td>
-              <td>{p.review ? <Badge tone={VERDICT[p.review.verdict]?.tone ?? 'gray'}>{VERDICT[p.review.verdict]?.label ?? p.review.verdict}</Badge> : <span className="muted small">–</span>}</td>
+              <td>{p.review ? <Badge tone={VERDICT[p.review.verdict]?.tone ?? 'gray'}>{t(VERDICT[p.review.verdict]?.label ?? p.review.verdict)}</Badge> : <span className="muted small">–</span>}</td>
             </tr>
           ))}
         </tbody>
@@ -154,9 +154,9 @@ export function PolicyTab() {
             value={p.who}
             onChange={(v) => set({ who: v as Policy['who'] })}
             options={[
-              ['admins', 'Nur Admins (Standard)'],
-              ['team', 'Das Team (Personen mit Zugriff auf die Einstellungen)'],
-              ['everyone', 'Alle Personen eines Sub-Accounts'],
+              ['admins', t('Nur Admins (Standard)')],
+              ['team', t('Das Team (Personen mit Zugriff auf die Einstellungen)')],
+              ['everyone', t('Alle Personen eines Sub-Accounts')],
             ]}
           />
         </Field>
@@ -208,9 +208,9 @@ export function PolicyTab() {
         </details>
       </div>
       <div className="card" data-tour="wk-model-policy">
-        <h3>{t('Mindest-Modell für die {werkstatt}', { werkstatt: NAMES.werkstatt })}</h3>
+        <h3>{t('Mindest-Modell für die {werkstatt}', { werkstatt: t(NAMES.werkstatt) })}</h3>
         <p className="muted small">
-          {t('Code schreiben und Code prüfen können nur Spitzenmodelle zuverlässig. Die {werkstatt} arbeitet deshalb nur mit einem der folgenden (auch hinter OpenRouter-Vorsilben wie', { werkstatt: NAMES.werkstatt })} <code>anthropic/</code>{t('). Welches Modell dient, stellst du unter Einstellungen → KI-Anbieter → „Werkstatt“ ein.')}
+          {t('Code schreiben und Code prüfen können nur Spitzenmodelle zuverlässig. Die {werkstatt} arbeitet deshalb nur mit einem der folgenden (auch hinter OpenRouter-Vorsilben wie', { werkstatt: t(NAMES.werkstatt) })} <code>anthropic/</code>{t('). Welches Modell dient, stellst du unter Einstellungen → KI-Anbieter → „Werkstatt“ ein.')}
         </p>
         <Check checked={p.model_gate.enabled} onChange={(v) => set({ model_gate: { ...p.model_gate, enabled: v } })} label={t('Nur Spitzenmodelle zulassen (empfohlen)')} tour="wk-gate-on" />
         {p.model_gate.enabled && (
@@ -237,7 +237,7 @@ export function PolicyTab() {
           </>
         )}
         <p className="muted small">
-          {t('Mehr Rechenzeit, bessere Ergebnisse: Die {werkstatt} fragt nie unter der Denkstufe „hoch“ an (Einstellungen → KI-Anbieter → Denkstufe). Versteht ein Modell die Stufe nicht, steht im Protokoll, was stattdessen gesendet wurde.', { werkstatt: NAMES.werkstatt })}
+          {t('Mehr Rechenzeit, bessere Ergebnisse: Die {werkstatt} fragt nie unter der Denkstufe „hoch“ an (Einstellungen → KI-Anbieter → Denkstufe). Versteht ein Modell die Stufe nicht, steht im Protokoll, was stattdessen gesendet wurde.', { werkstatt: t(NAMES.werkstatt) })}
         </p>
       </div>
       <div className="card">
@@ -247,9 +247,9 @@ export function PolicyTab() {
             value={p.server_logic}
             onChange={(v) => set({ server_logic: v as Policy['server_logic'] })}
             options={[
-              ['script', 'Skripte und deklarative Schritte'],
-              ['declarative', 'Nur deklarative Schritte'],
-              ['off', 'Aus'],
+              ['script', t('Skripte und deklarative Schritte')],
+              ['declarative', t('Nur deklarative Schritte')],
+              ['off', t('Aus')],
             ]}
           />
         </Field>
@@ -547,7 +547,7 @@ export function CoreTab() {
   return (
     <>
       <p className="muted">
-        {t('Beliebte Plugins können als {stage3} vorgeschlagen werden: Die KI schreibt aus Wunsch, Plugin-Code und Nutzungsdaten eine Spezifikation, daraus wird ein GitHub-Issue für', { stage3: NAMES.stage3 })} {d.core.agent === 'claude' ? '@claude' : '@codex'}{t('. Erscheint die Funktion im Kern, gilt das Plugin als „{inCore}“.', { inCore: NAMES.inCore })}
+        {t('Beliebte Plugins können als {stage3} vorgeschlagen werden: Die KI schreibt aus Wunsch, Plugin-Code und Nutzungsdaten eine Spezifikation, daraus wird ein GitHub-Issue für', { stage3: t(NAMES.stage3) })} {d.core.agent === 'claude' ? '@claude' : '@codex'}{t('. Erscheint die Funktion im Kern, gilt das Plugin als „{inCore}“.', { inCore: t(NAMES.inCore) })}
       </p>
       {!d.github && <div className="card notice-card">{t('GitHub ist noch nicht eingerichtet (Einstellungen → KI-Werkzeuge → GitHub für Codex). Vorschläge entstehen trotzdem; das Issue legst du später an.')}</div>}
       {!d.proposals.length ? (
@@ -581,7 +581,7 @@ function CoreCard({ r, onChange }: { r: CoreRow; onChange: () => void }) {
             {t('Plugin')} <Link to={`werkstatt/plugins/${r.plugin_id}`}>{r.plugin}</Link> {t('· {v0} · Flag', { v0: ago(r.created_at) })} <code>{r.flag}</code>
           </div>
         </div>
-        <Badge tone={st.tone}>{st.label}</Badge>
+        <Badge tone={st.tone}>{t(st.label)}</Badge>
       </div>
       {r.issue_url && (
         <p className="small">
@@ -611,7 +611,7 @@ function CoreCard({ r, onChange }: { r: CoreRow; onChange: () => void }) {
             <Input value={target} onChange={setTarget} placeholder="0.0.30" />
           </Field>
           <Field label={t('Wenn ausgeliefert')}>
-            <Select value={action} onChange={setAction} options={[['migrate', 'Plugin ausschalten, Daten behalten'], ['retire', 'Plugin und Installationen entfernen']]} />
+            <Select value={action} onChange={setAction} options={[['migrate', t('Plugin ausschalten, Daten behalten')], ['retire', t('Plugin und Installationen entfernen')]]} />
           </Field>
           <button className="btn secondary small" onClick={() => run(() => api.put(`/api/werkstatt/core/${r.id}`, { target_version: target, core_action: action }), 'Gespeichert')}>
             {t('Speichern')}
@@ -703,7 +703,7 @@ export function CoreProposalModal({ plugin, onClose, onDone }: { plugin: { id: s
   const d = pol.data?.policy.core;
   return (
     <Modal
-      title={t('„{name}“ als {stage3} vorschlagen', { name: plugin.name, stage3: NAMES.stage3 })}
+      title={t('„{name}“ als {stage3} vorschlagen', { name: plugin.name, stage3: t(NAMES.stage3) })}
       onClose={onClose}
       footer={
         <>
@@ -730,7 +730,7 @@ export function CoreProposalModal({ plugin, onClose, onDone }: { plugin: { id: s
           <Input value={target} onChange={setTarget} placeholder="0.0.30" />
         </Field>
         <Field label={t('Wenn ausgeliefert')}>
-          <Select value={action} onChange={setAction} options={[['migrate', 'Plugin ausschalten, Daten behalten'], ['retire', 'Plugin und Installationen entfernen']]} />
+          <Select value={action} onChange={setAction} options={[['migrate', t('Plugin ausschalten, Daten behalten')], ['retire', t('Plugin und Installationen entfernen')]]} />
         </Field>
       </div>
       {gh.data && !gh.data.ready && (

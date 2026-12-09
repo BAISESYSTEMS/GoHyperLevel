@@ -25,8 +25,8 @@ export function UptimeDot({ uptime }: { uptime: any }) {
   return (
     <span className="small" title={t('HTTP {v0} · {ms} ms · {v1}', { v0: String(last.status || '–'), ms: String(last.ms), v1: ago(last.at) })}>
       <span className={`dot ${last.ok ? 'up' : 'down'}`} />
-      {last.ok ? 'online' : 'offline'}
-      {uptime.week_pct !== null ? ` · ${String(uptime.week_pct).replace('.', ',')} % (7 T.)` : ''}
+      {last.ok ? t('online') : t('offline')}
+      {uptime.week_pct !== null ? ` · ${String(uptime.week_pct).replace('.', ',')} % ${t('(7 T.)')}` : ''}
     </span>
   );
 }
@@ -38,7 +38,7 @@ function ListEditor({ items, onChange, fields }: { items: any[]; onChange: (v: a
       {items.map((it, i) => (
         <div key={i} className="list-row" style={{ gridTemplateColumns: `${fields.map(() => 'minmax(0, 1fr)').join(' ')} auto` }}>
           {fields.map(([k, ph]) => (
-            <Input key={k} value={typeof it === 'string' ? it : it[k]} onChange={(v) => onChange(items.map((x, j) => (j === i ? (fields.length === 1 && typeof x === 'string' ? v : { ...x, [k]: v }) : x)))} placeholder={ph} />
+            <Input key={k} value={typeof it === 'string' ? it : it[k]} onChange={(v) => onChange(items.map((x, j) => (j === i ? (fields.length === 1 && typeof x === 'string' ? v : { ...x, [k]: v }) : x)))} placeholder={t(ph)} />
           ))}
           <button className="btn small ghost" aria-label={t('Entfernen')} onClick={() => onChange(items.filter((_, j) => j !== i))}>
             ✕
@@ -66,7 +66,7 @@ export function Project() {
   return (
     <>
       <PageHead title={loc?.name ?? t('Projekt')} sub={v.tagline || t('Projekt-Steckbrief')}>
-        <Badge tone={STATUS[v.status]?.[1]}>{STATUS[v.status]?.[0] ?? v.status}</Badge>
+        <Badge tone={STATUS[v.status]?.[1]}>{STATUS[v.status] ? t(STATUS[v.status][0]) : v.status}</Badge>
         <ClaudeButton sessions={p.data.claude_sessions} />
         <CodexButton sessions={p.data.codex_sessions} />
         {v.website && (
@@ -90,8 +90,8 @@ export function Project() {
       <div className="row" style={{ alignItems: 'flex-start' }}>
         <div className="card" style={{ flex: '2 1 460px' }}>
           <div className="grid2">
-            <Field label="Status" tour="project-status">
-              <Select value={v.status} onChange={(x) => set({ status: x })} options={Object.entries(STATUS).map(([k, [l]]) => [k, l])} />
+            <Field label={t('Status')} tour="project-status">
+              <Select value={v.status} onChange={(x) => set({ status: x })} options={Object.entries(STATUS).map(([k, [l]]) => [k, t(l)])} />
             </Field>
             <Field label={t('Kategorie')}>
               <Input value={v.category} onChange={(x) => set({ category: x })} placeholder={t('z. B. App, Spiel, Marktplatz')} />
@@ -170,7 +170,7 @@ export function ProjectsOverview() {
   return (
     <>
       <div className="row" style={{ marginBottom: 12, maxWidth: 360 }}>
-        <Select value={filter} onChange={setFilter} placeholder={t('Alle Status')} options={Object.entries(STATUS).map(([k, [l]]) => [k, l])} />
+        <Select value={filter} onChange={setFilter} placeholder={t('Alle Status')} options={Object.entries(STATUS).map(([k, [l]]) => [k, t(l)])} />
       </div>
       {/* in the order the person dragged them into (web/src/sortable); new projects join at the end, a status filter keeps the rest's order */}
       <SortableGrid id="agency.projects" className="proj-grid" data-tour="agency-projects">
@@ -185,7 +185,7 @@ export function ProjectsOverview() {
               <span className="actions">
                 <ClaudeButton sessions={l.profile.claude_sessions} compact />
                 <CodexButton sessions={l.profile.codex_sessions} compact />
-                <Badge tone={STATUS[l.profile.status]?.[1]}>{STATUS[l.profile.status]?.[0]}</Badge>
+                <Badge tone={STATUS[l.profile.status]?.[1]}>{STATUS[l.profile.status] ? t(STATUS[l.profile.status][0]) : null}</Badge>
               </span>
             </div>
             {l.profile.tagline && <div className="muted small">{l.profile.tagline}</div>}

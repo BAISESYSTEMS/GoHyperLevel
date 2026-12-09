@@ -7,7 +7,7 @@ import { PHASE_TONE, REASONS } from './CloudKit';
 import { CloudSettingsForm } from './CloudSettings';
 import { Slot } from '../slots';
 import { SortableGrid } from '../sortable/Sortable';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 
 /**
  * Agentur → Cloud: the operator console of the hosted service. Numbers (MRR, churn, trial conversion), the customer list
@@ -83,15 +83,15 @@ function Overview({ go }: { go: (t: string) => void }) {
   if (!x) return <Spinner />;
   const h = x.health;
   const checks: [boolean, string, string?][] = [
-    [h.stripe_connected, 'Stripe ist verbunden', 'Schlüssel unter Agentur → SaaS → Einstellungen'],
-    [h.webhook_set, 'Webhook-Secret ist hinterlegt', 'ohne Webhook entstehen keine Konten nach der Zahlung'],
-    [h.signup_open, 'Anmeldung ist offen', 'Einstellungen → Anmeldung'],
-    [h.mail_ready, 'System-Mails werden wirklich verschickt (Absender mit SMTP oder Mail-Dienst, nicht „nur speichern“)', 'Einstellungen → Domain & Mail'],
-    [!h.legal_open, 'Rechtstexte sind vollständig ausgefüllt', `${h.legal_open} Dokument(e) mit offenen Platzhaltern`],
-    [!!h.cloud_domain, 'Cloud-Domain für <name>.domain gesetzt', 'optional – sonst pfadbasiert'],
-    [!h.saas_signup_open, 'Die SaaS-Anmeldeseite (/signup) ist aus', 'im Cloud-Modus laufen Anmeldungen über /start'],
-    [!!h.sites_domain, 'Eigene Domain für Kunden-Websites gesetzt (PGHL_CLOUD_SITES_DOMAIN)', 'sonst sind Kunden-Websites nur über ihre eigene, bestätigte Domain erreichbar – nie unter der Login-Adresse'],
-    [!!h.offsite_backup, 'Off-site-Backup ist eingerichtet', 'PGHL_BACKUP_S3_* und PGHL_BACKUP_KEY – Status unter Agentur → System'],
+    [h.stripe_connected, tx('Stripe ist verbunden'), tx('Schlüssel unter Agentur → SaaS → Einstellungen')],
+    [h.webhook_set, tx('Webhook-Secret ist hinterlegt'), tx('ohne Webhook entstehen keine Konten nach der Zahlung')],
+    [h.signup_open, tx('Anmeldung ist offen'), tx('Einstellungen → Anmeldung')],
+    [h.mail_ready, tx('System-Mails werden wirklich verschickt (Absender mit SMTP oder Mail-Dienst, nicht „nur speichern“)'), tx('Einstellungen → Domain & Mail')],
+    [!h.legal_open, tx('Rechtstexte sind vollständig ausgefüllt'), tx.plural(h.legal_open, { one: '{n} Dokument mit offenen Platzhaltern', other: '{n} Dokumente mit offenen Platzhaltern' })],
+    [!!h.cloud_domain, tx('Cloud-Domain für <name>.domain gesetzt'), tx('optional – sonst pfadbasiert')],
+    [!h.saas_signup_open, tx('Die SaaS-Anmeldeseite (/signup) ist aus'), tx('im Cloud-Modus laufen Anmeldungen über /start')],
+    [!!h.sites_domain, tx('Eigene Domain für Kunden-Websites gesetzt (PGHL_CLOUD_SITES_DOMAIN)'), tx('sonst sind Kunden-Websites nur über ihre eigene, bestätigte Domain erreichbar – nie unter der Login-Adresse')],
+    [!!h.offsite_backup, tx('Off-site-Backup ist eingerichtet'), tx('PGHL_BACKUP_S3_* und PGHL_BACKUP_KEY – Status unter Agentur → System')],
   ];
   return (
     <>
@@ -166,7 +166,7 @@ function Overview({ go }: { go: (t: string) => void }) {
                 <tr key={e.id}>
                   <td className="nowrap muted">{dt(e.at)}</td>
                   <td>{e.tenant_name || <span className="muted">{tx('gelöschtes Konto')}</span>}</td>
-                  <td>{EVENTS[e.type] ?? e.type}</td>
+                  <td>{EVENTS[e.type] ? tx(EVENTS[e.type]) : e.type}</td>
                   <td className="muted small">{e.detail}</td>
                 </tr>
               ))}
@@ -206,7 +206,7 @@ function TenantModal({ id, onClose, onChange }: { id: string; onClose: () => voi
           <div className="row">
             <div className="grow">
               <p>
-                <Badge tone={PHASE_TONE[x.phase] ?? 'gray'}>{x.phase_label}</Badge> {x.plan.name} · {x.plan.interval === 'year' ? tx('jährlich') : 'monatlich'} · {x.billing === 'stripe' ? 'Stripe' : tx('ohne Stripe')}
+                <Badge tone={PHASE_TONE[x.phase] ?? 'gray'}>{x.phase_label}</Badge> {x.plan.name} · {x.plan.interval === 'year' ? tx('jährlich') : tx('monatlich')} · {x.billing === 'stripe' ? 'Stripe' : tx('ohne Stripe')}
               </p>
               <p className="muted small">
                 {x.email} {tx('· angelegt {v0}', { v0: d(x.created_at) })}
@@ -215,11 +215,11 @@ function TenantModal({ id, onClose, onChange }: { id: string; onClose: () => voi
                 {x.deletion && (' ' + tx('· Löschung {v0}', { v0: d(x.deletion.at) }))}
               </p>
               <p className="muted small">
-                {x.users} {tx('Nutzer')}{x.entitlements.client_accounts ? tx(', {clients} Kunden-Accounts', { clients: String(x.clients) }) : ''} {tx('· E-Mails')} {x.meters.emails.used.toLocaleString('de-DE')} {tx('· Support-Zugriff')} {x.support.active ? tx('bis {v0}', { v0: d(x.support.until) }) : tx('nicht freigegeben')}
+                {x.users} {tx('Nutzer')}{x.entitlements.client_accounts ? tx(', {clients} Kunden-Accounts', { clients: String(x.clients) }) : ''} {tx('· E-Mails')} {x.meters.emails.used.toLocaleString(intlLocale())} {tx('· Support-Zugriff')} {x.support.active ? tx('bis {v0}', { v0: d(x.support.until) }) : tx('nicht freigegeben')}
               </p>
               {x.cancel_reason && (
                 <p className="muted small">
-                  {tx('Kündigungsgrund:')} {REASONS.find(([k]) => k === x.cancel_reason)?.[1] ?? x.cancel_reason}
+                  {tx('Kündigungsgrund:')} {tx(REASONS.find(([k]) => k === x.cancel_reason)?.[1] ?? x.cancel_reason)}
                   {x.cancel_comment ? ` – „${x.cancel_comment}“` : ''}
                 </p>
               )}
@@ -231,7 +231,7 @@ function TenantModal({ id, onClose, onChange }: { id: string; onClose: () => voi
               disabled={!x.support.active}
               title={x.support.active ? tx('Konto im Support öffnen') : tx('Der Kunde hat den Support-Zugriff nicht freigegeben')}
               onClick={async () => {
-                const r = await act(() => api.post<{ location_id: string }>(`/api/cloud/console/tenants/${id}/open`, { reason: 'Support' }));
+                const r = await act(() => api.post<{ location_id: string }>(`/api/cloud/console/tenants/${id}/open`, { reason: 'Support' })); // i18n-ignore (sent to the server as the reason)
                 if (r?.location_id) {
                   onClose();
                   session.switchLocation(r.location_id);
@@ -245,15 +245,15 @@ function TenantModal({ id, onClose, onChange }: { id: string; onClose: () => voi
             <Field label={tx('Testphase verlängern (Tage)')}>
               <div className="row" style={{ flexWrap: 'nowrap' }}>
                 <Input value={days} onChange={setDays} />
-                <button className="btn secondary" onClick={() => run(() => api.post(`/api/cloud/console/tenants/${id}/extend-trial`, { days: Number(days) }), 'Testphase verlängert')}>
+                <button className="btn secondary" onClick={() => run(() => api.post(`/api/cloud/console/tenants/${id}/extend-trial`, { days: Number(days) }), tx('Testphase verlängert'))}>
                   {tx('Verlängern')}
                 </button>
               </div>
             </Field>
             <Field label={tx('Tarif ändern')}>
               <div className="row" style={{ flexWrap: 'nowrap' }}>
-                <Select value={plan} onChange={setPlan} options={PLANS} />
-                <button className="btn secondary" onClick={() => run(() => api.post(`/api/cloud/console/tenants/${id}/plan`, { plan }), 'Tarif geändert')}>
+                <Select value={plan} onChange={setPlan} options={PLANS.map(([k, l]) => [k, tx(l)])} />
+                <button className="btn secondary" onClick={() => run(() => api.post(`/api/cloud/console/tenants/${id}/plan`, { plan }), tx('Tarif geändert'))}>
                   {tx('Ändern')}
                 </button>
               </div>
@@ -261,7 +261,7 @@ function TenantModal({ id, onClose, onChange }: { id: string; onClose: () => voi
             <Field label={tx('Tarif schenken (Monate, leer = unbefristet)')}>
               <div className="row" style={{ flexWrap: 'nowrap' }}>
                 <Input value={months} onChange={setMonths} placeholder={tx('z. B. 3')} />
-                <button className="btn secondary" onClick={() => run(() => api.post(`/api/cloud/console/tenants/${id}/comp`, { plan, ...(months ? { months: Number(months) } : {}) }), 'Tarif geschenkt')}>
+                <button className="btn secondary" onClick={() => run(() => api.post(`/api/cloud/console/tenants/${id}/comp`, { plan, ...(months ? { months: Number(months) } : {}) }), tx('Tarif geschenkt'))}>
                   {tx('Schenken')}
                 </button>
               </div>
@@ -269,7 +269,7 @@ function TenantModal({ id, onClose, onChange }: { id: string; onClose: () => voi
             <Field label={tx('Notiz (nur für dich)')}>
               <div className="row" style={{ flexWrap: 'nowrap' }}>
                 <Input value={notes ?? x.notes} onChange={setNotes} />
-                <button className="btn secondary" disabled={notes === null} onClick={() => run(() => api.patch(`/api/cloud/console/tenants/${id}`, { notes }), 'Gespeichert')}>
+                <button className="btn secondary" disabled={notes === null} onClick={() => run(() => api.patch(`/api/cloud/console/tenants/${id}`, { notes }), tx('Gespeichert'))}>
                   {tx('Speichern')}
                 </button>
               </div>
@@ -283,7 +283,7 @@ function TenantModal({ id, onClose, onChange }: { id: string; onClose: () => voi
                 {x.events.map((e: any) => (
                   <tr key={e.id}>
                     <td className="nowrap muted">{dt(e.at)}</td>
-                    <td>{EVENTS[e.type] ?? e.type}</td>
+                    <td>{EVENTS[e.type] ? tx(EVENTS[e.type]) : e.type}</td>
                     <td className="muted small">{e.detail}</td>
                   </tr>
                 ))}
@@ -335,13 +335,13 @@ function Customers() {
           </Field>
         </div>
         <div>
-          <Field label="Status">
-            <Select value={phase} onChange={setPhase} options={PHASES} />
+          <Field label={tx('Status')}>
+            <Select value={phase} onChange={setPhase} options={PHASES.map(([k, l]) => [k, tx(l)])} />
           </Field>
         </div>
         <div>
           <Field label={tx('Tarif')}>
-            <Select value={plan} onChange={setPlan} options={[['', 'Alle Tarife'], ...PLANS]} />
+            <Select value={plan} onChange={setPlan} options={[['', tx('Alle Tarife')], ...PLANS.map(([k, l]) => [k, tx(l)] as [string, string])]} />
           </Field>
         </div>
         <a className="btn secondary" style={{ marginBottom: 12 }} href="/api/cloud/console/tenants.csv" download>
@@ -357,7 +357,7 @@ function Customers() {
             <tr>
               <th>{tx('Firma')}</th>
               <th>{tx('Tarif')}</th>
-              <th>Status</th>
+              <th>{tx('Status')}</th>
               <th>{tx('MRR')}</th>
               <th>{tx('Testphase / Laufzeit')}</th>
               <th>{tx('Angelegt')}</th>
@@ -372,7 +372,7 @@ function Customers() {
                 </td>
                 <td>
                   {r.plan_name}
-                  <div className="muted small">{r.interval === 'year' ? tx('jährlich') : 'monatlich'}</div>
+                  <div className="muted small">{r.interval === 'year' ? tx('jährlich') : tx('monatlich')}</div>
                 </td>
                 <td>
                   <Badge tone={PHASE_TONE[r.phase] ?? 'gray'}>{r.phase_label}</Badge> {r.cancel_at_period_end && <Badge tone="yellow">{tx('gekündigt')}</Badge>} {r.support && <Badge tone="purple">{tx('Support frei')}</Badge>}
@@ -454,7 +454,7 @@ function Signups() {
               <th>{tx('Wann')}</th>
               <th>{tx('Firma')}</th>
               <th>{tx('Tarif')}</th>
-              <th>Status</th>
+              <th>{tx('Status')}</th>
               <th />
             </tr>
           </thead>
@@ -499,13 +499,13 @@ export function CloudConsole() {
       <div className="saas-subtabs">
         <Tabs
           tabs={[
-            ['overview', 'Übersicht'],
-            ['customers', 'Kunden'],
-            ['settings', 'Einstellungen'],
-            ['legal', 'Rechtliches'],
-            ['signups', 'Anmeldungen'],
-            ['abuse', 'Missbrauch'],
-            ['waitlist', 'Warteliste'],
+            ['overview', tx('Übersicht')],
+            ['customers', tx('Kunden')],
+            ['settings', tx('Einstellungen')],
+            ['legal', tx('Rechtliches')],
+            ['signups', tx('Anmeldungen')],
+            ['abuse', tx('Missbrauch')],
+            ['waitlist', tx('Warteliste')],
           ]}
           value={tab}
           onChange={setTab}

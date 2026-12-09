@@ -51,6 +51,8 @@ function Confirm({ ask, onClose, onDone }: { ask: NonNullable<Ask>; onClose: () 
 
 export function Trash() {
   const t = useT('admin');
+  // the kinds, the actor badges and „dir“ come from undo/shared and are translated in the undo catalog
+  const tu = useT('undo');
   const session = useSession();
   const admin = session.user.role === 'admin';
   const [q, setQ] = useState('');
@@ -88,7 +90,7 @@ export function Trash() {
           <option value="">{t('Alle Arten')}</option>
           {FILTER_TYPES.map(([k, n]) => (
             <option key={k} value={k}>
-              {n}
+              {tu(n)}
             </option>
           ))}
         </select>
@@ -107,8 +109,8 @@ export function Trash() {
                 <div className="undo-row-body">
                   <div className="undo-row-title">{e.label.replace(/ gelöscht$/, '')}</div>
                   <div className="undo-row-meta muted small">
-                    {t('{v0}, {v1} gelöscht von', { v0: dayLabel(e.at), v1: timeLabel(e.at) })} {e.mine ? 'dir' : e.actor}
-                    {badge && <span className="undo-badge">{badge}</span>}
+                    {t('{v0}, {v1} gelöscht von', { v0: dayLabel(e.at), v1: timeLabel(e.at) })} {e.mine ? t('dir') : e.actor}
+                    {badge && <span className="undo-badge">{tu(badge)}</span>}
                     <span className="trash-expiry"> {t('· noch {v0} Tage', { v0: daysLeft(e.expires_at) })}</span>
                   </div>
                   {e.kids_text && <p className="small" style={{ margin: '6px 0 0' }}>{t('Kommt mit zurück: {kids_text}', { kids_text: e.kids_text })}</p>}

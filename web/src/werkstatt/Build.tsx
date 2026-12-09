@@ -5,7 +5,7 @@ import { Badge, Check, Field, Link, Modal, Spinner, Textarea, act, navigate, use
 import { NAMES, STATUS_TONE, openBuild, pendingBuild, refreshPlugins, usd } from './shared';
 import { ScopeList } from './scopes';
 import { AiLine, DiffList, ModelGateNotice, type DiffData, type ModelGateData } from './badges';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 
 /**
  * „Bauen lassen“: the order → the AI's plan (what gets created, which permissions, what it may cost) → confirm →
@@ -111,7 +111,7 @@ export function LogView({ log }: { log: NonNullable<Build['log']> }) {
     <div className="wk-log" data-tour="wk-log" role="log">
       {log.map((l, i) => (
         <div key={i} className={l.level === 'error' ? 'err' : ''}>
-          <span className="muted small">{new Date(l.at).toLocaleTimeString('de-DE')}</span> {l.text}
+          <span className="muted small">{new Date(l.at).toLocaleTimeString(intlLocale())}</span> {l.text}
         </div>
       ))}
       <div ref={end} />
@@ -122,11 +122,11 @@ export function LogView({ log }: { log: NonNullable<Build['log']> }) {
 function ManifestSummary({ m }: { m: any }) {
   const tx = useT('werkstatt');
   const parts: string[] = [];
-  if (m.entries?.page) parts.push(`Seite im Menü: „${m.entries.page.title}“`);
-  for (const p of m.entries?.panels ?? []) parts.push(`Panel auf der ${p.on === 'contact' ? 'Kontakt' : 'Deal'}-Seite: „${p.title}“`);
-  for (const w of m.entries?.widgets ?? []) parts.push(`Dashboard-Widget: „${w.title}“`);
-  for (const a of m.entries?.actions ?? []) parts.push(`Automations-Schritt: „${a.label}“`);
-  for (const j of m.entries?.jobs ?? []) parts.push(`Geplanter Job: „${j.label}“ (${{ hourly: 'stündlich', daily: 'täglich', weekly: 'wöchentlich' }[j.every as 'daily']}${j.at ? ` um ${j.at}` : ''})`);
+  if (m.entries?.page) parts.push(tx('Seite im Menü: „{title}“', { title: m.entries.page.title }));
+  for (const p of m.entries?.panels ?? []) parts.push(p.on === 'contact' ? tx('Panel auf der Kontakt-Seite: „{title}“', { title: p.title }) : tx('Panel auf der Deal-Seite: „{title}“', { title: p.title }));
+  for (const w of m.entries?.widgets ?? []) parts.push(tx('Dashboard-Widget: „{title}“', { title: w.title }));
+  for (const a of m.entries?.actions ?? []) parts.push(tx('Automations-Schritt: „{label}“', { label: a.label }));
+  for (const j of m.entries?.jobs ?? []) parts.push(j.at ? tx('Geplanter Job: „{label}“ ({every} um {at})', { label: j.label, every: tx({ hourly: 'stündlich', daily: 'täglich', weekly: 'wöchentlich' }[j.every as 'daily']), at: j.at }) : tx('Geplanter Job: „{label}“ ({every})', { label: j.label, every: tx({ hourly: 'stündlich', daily: 'täglich', weekly: 'wöchentlich' }[j.every as 'daily']) }));
   return (
     <div className="wk-manifest">
       <strong>{m.name}</strong>
@@ -158,7 +158,7 @@ export function PlanView({ b, me, onChange }: { b: Build; me?: WerkstattMe; onCh
   return (
     <div className="wk-plan" data-tour="wk-plan">
       <div className="row" style={{ alignItems: 'baseline', gap: 8 }}>
-        <Badge tone={b.stage === 2 ? 'purple' : 'blue'}>{b.stage === 2 ? tx('Stufe 2 · {stage2}', { stage2: NAMES.stage2 }) : tx('Stufe 1 · {stage1}', { stage1: NAMES.stage1 })}</Badge>
+        <Badge tone={b.stage === 2 ? 'purple' : 'blue'}>{b.stage === 2 ? tx('Stufe 2 · {stage2}', { stage2: tx(NAMES.stage2) }) : tx('Stufe 1 · {stage1}', { stage1: tx(NAMES.stage1) })}</Badge>
         <h3 style={{ margin: 0 }}>{plan.title ?? b.title}</h3>
       </div>
       <p>{plan.summary}</p>
@@ -253,7 +253,7 @@ export function ResultView({ b, onChange }: { b: Build; onChange: () => void }) 
           <ul className="wk-created">
             {b.created!.map((c, i) => (
               <li key={i} className={c.undone ? 'undone' : ''}>
-                {c.url && !c.undone ? <Link to={c.url}>{c.name}</Link> : c.name} <span className="muted small">· {BLOCK_LABEL[c.block] ?? c.block}{c.undone ? (' ' + tx('· rückgängig gemacht')) : ''}</span>
+                {c.url && !c.undone ? <Link to={c.url}>{c.name}</Link> : c.name} <span className="muted small">· {tx(BLOCK_LABEL[c.block] ?? c.block)}{c.undone ? (' ' + tx('· rückgängig gemacht')) : ''}</span>
               </li>
             ))}
           </ul>
@@ -290,7 +290,7 @@ export function BuildView({ b, me, onChange }: { b: Build; me?: WerkstattMe; onC
             <Spinner /> <strong>{tx('Die KI analysiert deinen Wunsch …')}</strong>
           </div>
         )}
-        <p className="muted small">{tx('Das dauert meist eine halbe Minute. Du kannst das Fenster schließen – der Auftrag steht danach in der {werkstatt}.', { werkstatt: NAMES.werkstatt })}</p>
+        <p className="muted small">{tx('Das dauert meist eine halbe Minute. Du kannst das Fenster schließen – der Auftrag steht danach in der {werkstatt}.', { werkstatt: tx(NAMES.werkstatt) })}</p>
         <LogView log={b.log ?? []} />
       </>
     );
@@ -345,14 +345,14 @@ function BuildModal({ init, onClose }: { init: { wishId?: string; title?: string
   const m = me.data;
   return (
     <Modal
-      title={`${NAMES.build} – ${NAMES.werkstatt}`}
+      title={`${tx(NAMES.build)} – ${tx(NAMES.werkstatt)}`}
       wide
       onClose={onClose}
       footer={
         b ? (
           <>
             <button className="btn secondary" onClick={() => (onClose(), navigate(`werkstatt/${b.id}`))}>
-              {tx('In der {werkstatt} öffnen', { werkstatt: NAMES.werkstatt })}
+              {tx('In der {werkstatt} öffnen', { werkstatt: tx(NAMES.werkstatt) })}
             </button>
             <button className="btn" onClick={onClose}>
               {tx('Schließen')}
@@ -381,7 +381,7 @@ function BuildModal({ init, onClose }: { init: { wishId?: string; title?: string
           {m?.can_build && !m.ai_problem && m.budget_problem && <div className="card notice-card">{m.budget_problem}</div>}
           {m?.can_build && !m.ai_problem && !m.budget_problem && <p className="muted small">{tx('KI: {label} · {model}', { label: m.ai.label, model: m.ai.model })}{m.needs_approval ? (' ' + tx('· Ein Admin gibt den Bau nach deiner Bestätigung frei.')) : ''}</p>}
           <p className="muted small">
-            {tx('Alles gilt nur für diesen Sub-Account. Ein Wunsch wird zuerst ein privates Plugin, das nur du siehst – später kann es für den Sub-Account, die ganze Agentur oder den {marktplatz} freigegeben werden.', { marktplatz: NAMES.marktplatz })}
+            {tx('Alles gilt nur für diesen Sub-Account. Ein Wunsch wird zuerst ein privates Plugin, das nur du siehst – später kann es für den Sub-Account, die ganze Agentur oder den {marktplatz} freigegeben werden.', { marktplatz: tx(NAMES.marktplatz) })}
           </p>
         </>
       ) : (
@@ -410,14 +410,14 @@ export function WishBuilds({ wishId }: { wishId: string }) {
     <div className="card wk-wish" data-tour="wish-build">
       <div className="row" style={{ alignItems: 'center' }}>
         <div className="grow">
-          <h2 style={{ margin: 0 }}>{NAMES.build}</h2>
+          <h2 style={{ margin: 0 }}>{tx(NAMES.build)}</h2>
           <p className="muted small" style={{ margin: '4px 0 0' }}>
             {tx('Die KI schlägt einen Plan vor und baut ihn nach deiner Bestätigung – zuerst nur für dich.')}
           </p>
         </div>
         {me.data.can_build && (
           <button className="btn" onClick={() => openBuild({ wishId })}>
-            <Icon name="hammer" size={14} /> {NAMES.build}
+            <Icon name="hammer" size={14} /> {tx(NAMES.build)}
           </button>
         )}
       </div>
@@ -437,6 +437,7 @@ export function WishBuilds({ wishId }: { wishId: string }) {
 /** Done screen of a new wish: build it right away. */
 export function BuildHint({ wishId, onBefore }: { wishId: string; onBefore: () => void }) {
   const me = useWerkstattMe();
+  const tx = useT('werkstatt');
   if (!me.data?.can_build) return null;
   return (
     <button
@@ -447,7 +448,7 @@ export function BuildHint({ wishId, onBefore }: { wishId: string; onBefore: () =
         openBuild({ wishId });
       }}
     >
-      <Icon name="hammer" size={14} /> {NAMES.build}
+      <Icon name="hammer" size={14} /> {tx(NAMES.build)}
     </button>
   );
 }

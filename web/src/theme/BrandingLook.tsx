@@ -51,6 +51,18 @@ const SLOTS: { key: LogoKey; title: string; hint: string; on: 'light' | 'dark'; 
   { key: 'favicon_url', title: 'Favicon', hint: 'Symbol im Browser-Tab (PNG, SVG, WebP). Ohne Favicon dient das Zeichen.', on: 'light', accept: 'image/png,image/svg+xml,image/webp' },
 ];
 
+/** "Nutzer dürfen … ändern" per lock group (whole sentences, so they translate cleanly). */
+const LOCK_ALLOW: Record<LockKey, string> = {
+  theme: 'Nutzer dürfen Theme und Hell/Dunkel ändern',
+  accent: 'Nutzer dürfen Akzentfarbe ändern',
+  dept: 'Nutzer dürfen Bereichsfarben ändern',
+  sidebar: 'Nutzer dürfen Seitenleiste (voll/schmal) ändern',
+  icons: 'Nutzer dürfen Icon-Pack ändern',
+  density: 'Nutzer dürfen Dichte und Schriftgröße ändern',
+  style: 'Nutzer dürfen Stil & Fenster (Formen, Schrift, Hintergrund) ändern',
+  modules: 'Nutzer dürfen die sichtbaren Bereiche ändern',
+};
+
 const readAsDataUrl = (file: File) =>
   new Promise<string>((resolve, reject) => {
     const fr = new FileReader();
@@ -75,12 +87,12 @@ export function LogoSet({ v, fb, set, client }: { v: Branding; fb: Partial<Brand
           const shown = own || (client ? fb[s.key] : '') || '';
           return (
             <div key={s.key} className="ap-logo-slot">
-              <h3>{s.title}</h3>
+              <h3>{tx(s.title)}</h3>
               <div className={`ap-logo-stage ${s.on}`}>{shown ? <img src={shown} alt="" /> : <span className="small" style={{ opacity: 0.6 }}>{tx('kein Bild')}</span>}</div>
-              <input type="file" accept={s.accept} aria-label={tx('{title} hochladen', { title: s.title })} onChange={(e) => e.target.files?.[0] && upload(e.target.files[0], s.key)} />
-              <Input value={own} onChange={(x) => set({ [s.key]: x })} placeholder={tx('oder Adresse https://…')} aria-label={tx('{title}: Adresse', { title: s.title })} />
+              <input type="file" accept={s.accept} aria-label={tx('{title} hochladen', { title: tx(s.title) })} onChange={(e) => e.target.files?.[0] && upload(e.target.files[0], s.key)} />
+              <Input value={own} onChange={(x) => set({ [s.key]: x })} placeholder={tx('oder Adresse https://…')} aria-label={tx('{title}: Adresse', { title: tx(s.title) })} />
               <div className="muted small">
-                {s.hint}
+                {tx(s.hint)}
                 {client && !own && fb[s.key] ? (' ' + tx('(Agentur-Bild)')) : ''}
               </div>
               {own && (
@@ -97,9 +109,9 @@ export function LogoSet({ v, fb, set, client }: { v: Branding; fb: Partial<Brand
           value={v.show_name ?? ''}
           onChange={(x) => set({ show_name: x })}
           options={[
-            ...(client ? [['', 'Wie die Agentur'] as [string, string]] : []),
-            [client ? 'yes' : '', 'Anzeigen'],
-            ['no', 'Nicht anzeigen (nur das Logo)'],
+            ...(client ? [['', tx('Wie die Agentur')] as [string, string]] : []),
+            [client ? 'yes' : '', tx('Anzeigen')],
+            ['no', tx('Nicht anzeigen (nur das Logo)')],
           ]}
         />
       </Field>
@@ -150,6 +162,7 @@ interface Draft {
 
 export function BrandingLook({ locationId }: { locationId?: string }) {
   const tx = useT('admin');
+  const nav = useT('shell');
   const url = locationId ? `/api/agency/locations/${locationId}/branding/look` : '/api/agency/branding/look';
   const look = useLoad<{ defaults: Defaults; locks: Locks; agency?: Draft }>(() => api.get(url), [url]);
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -160,21 +173,21 @@ export function BrandingLook({ locationId }: { locationId?: string }) {
   const client = !!locationId;
   const inherited = look.data.agency?.defaults ?? {};
   const setD = <K extends keyof Prefs>(k: K, v: Prefs[K] | undefined) => setDraft((d) => (d ? { ...d, defaults: { ...d.defaults, [k]: v } } : d));
-  const unset = client ? 'wie Agentur' : 'nicht vorgegeben';
+  const unset = client ? tx('wie Agentur') : tx('nicht vorgegeben');
   const sel = <K extends 'theme' | 'mode' | 'dept' | 'dept_palette' | 'sidebar' | 'icons' | 'density' | 'font' | (typeof STYLE_KEYS)[number]>(k: K, options: [string, string][]) => (
     <Select value={(draft.defaults[k] as string) ?? ''} onChange={(x) => setD(k, (x || undefined) as Prefs[K] | undefined)} options={[['', `– ${unset}${client && inherited[k] ? `: ${options.find((o) => o[0] === inherited[k])?.[1] ?? ''}` : ''} –`], ...options]} />
   );
   const lockState = (k: LockKey): string => (draft.locks[k] === undefined ? '' : draft.locks[k] ? 'lock' : 'free');
   const lockControl = (k: LockKey) =>
     client ? (
-      <Select value={lockState(k)} onChange={(x) => setDraft((d) => d && { ...d, locks: { ...d.locks, [k]: x === '' ? undefined : x === 'lock' } })} options={[['', 'Wie Agentur'], ['free', 'Nutzer dürfen ändern'], ['lock', 'Festgelegt']]} />
+      <Select value={lockState(k)} onChange={(x) => setDraft((d) => d && { ...d, locks: { ...d.locks, [k]: x === '' ? undefined : x === 'lock' } })} options={[['', tx('Wie Agentur')], ['free', tx('Nutzer dürfen ändern')], ['lock', tx('Festgelegt')]]} />
     ) : (
-      <Check checked={!draft.locks[k]} onChange={(v) => setDraft((d) => d && { ...d, locks: { ...d.locks, [k]: !v } })} label={tx('Nutzer dürfen {v0} ändern', { v0: LOCK_LABELS[k].replace('Sichtbare Bereiche', 'die sichtbaren Bereiche') })} />
+      <Check checked={!draft.locks[k]} onChange={(v) => setDraft((d) => d && { ...d, locks: { ...d.locks, [k]: !v } })} label={tx(LOCK_ALLOW[k])} />
     );
   const row = (k: LockKey, content: ReactNode) => (
     <div className="card" style={{ marginBottom: 10 }} key={k} data-tour={`look-${k}`}>
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
-        <h3>{LOCK_LABELS[k]}</h3>
+        <h3>{tx(LOCK_LABELS[k])}</h3>
         <div style={{ minWidth: 220 }}>{lockControl(k)}</div>
       </div>
       {content}
@@ -197,8 +210,8 @@ export function BrandingLook({ locationId }: { locationId?: string }) {
       {row(
         'theme',
         <div className="grid2">
-          <Field label={tx('Theme')}>{sel('theme', THEME_LIST.map((t) => [t.id, t.name]))}</Field>
-          <Field label={tx('Hell / Dunkel')}>{sel('mode', MODES.map((m) => [m, m === 'light' ? 'Hell' : m === 'dark' ? 'Dunkel' : 'Wie das System']))}</Field>
+          <Field label={tx('Theme')}>{sel('theme', THEME_LIST.map((t) => [t.id, tx(t.name)]))}</Field>
+          <Field label={tx('Hell / Dunkel')}>{sel('mode', MODES.map((m) => [m, m === 'light' ? tx('Hell') : m === 'dark' ? tx('Dunkel') : tx('Wie das System')]))}</Field>
         </div>,
       )}
       {row(
@@ -217,20 +230,20 @@ export function BrandingLook({ locationId }: { locationId?: string }) {
       {row(
         'dept',
         <div className="grid3">
-          <Field label={tx('Intensität')}>{sel('dept', DEPT_LEVELS.map((l) => [l, { off: 'Aus', subtle: 'Dezent', clear: 'Klar', vibrant: 'Vibrant' }[l]!]))}</Field>
-          <Field label={tx('Palette')}>{sel('dept_palette', DEPT_PALETTES.map((p) => [p, { harmonic: 'Harmonisch', rainbow: 'Regenbogen', muted: 'Gedeckt' }[p]!]))}</Field>
+          <Field label={tx('Intensität')}>{sel('dept', DEPT_LEVELS.map((l) => [l, { off: tx('Aus'), subtle: tx('Dezent'), clear: tx('Klar'), vibrant: tx('Vibrant') }[l]!]))}</Field>
+          <Field label={tx('Palette')}>{sel('dept_palette', DEPT_PALETTES.map((p) => [p, { harmonic: tx('Harmonisch'), rainbow: tx('Regenbogen'), muted: tx('Gedeckt') }[p]!]))}</Field>
           <Field label={tx('In Bereichsfarbe tönen')}>
-            <Select value={draft.defaults.dept_tint === undefined ? '' : draft.defaults.dept_tint ? '1' : '0'} onChange={(x) => setD('dept_tint', x === '' ? undefined : x === '1')} options={[['', `– ${unset} –`], ['1', 'Ja'], ['0', 'Nein']]} />
+            <Select value={draft.defaults.dept_tint === undefined ? '' : draft.defaults.dept_tint ? '1' : '0'} onChange={(x) => setD('dept_tint', x === '' ? undefined : x === '1')} options={[['', `– ${unset} –`], ['1', tx('Ja')], ['0', tx('Nein')]]} />
           </Field>
         </div>,
       )}
-      {row('sidebar', <Field label={tx('Seitenleiste')}>{sel('sidebar', SIDEBAR_MODES.map((m) => [m, m === 'full' ? 'Voll' : 'Nur Symbole']))}</Field>)}
-      {row('icons', <Field label={tx('Icon-Pack')}>{sel('icons', ICON_PACKS.map((p) => [p, { line: 'Linien', fine: 'Fein', bold: 'Kräftig', square: 'Eckig', duotone: 'Duotone', solid: 'Gefüllt' }[p]!]))}</Field>)}
+      {row('sidebar', <Field label={tx('Seitenleiste')}>{sel('sidebar', SIDEBAR_MODES.map((m) => [m, m === 'full' ? tx('Voll') : tx('Nur Symbole')]))}</Field>)}
+      {row('icons', <Field label={tx('Icon-Pack')}>{sel('icons', ICON_PACKS.map((p) => [p, { line: tx('Linien'), fine: tx('Fein'), bold: tx('Kräftig'), square: tx('Eckig'), duotone: tx('Duotone'), solid: tx('Gefüllt') }[p]!]))}</Field>)}
       {row(
         'density',
         <div className="grid2">
-          <Field label={tx('Dichte')}>{sel('density', DENSITIES.map((d) => [d, { compact: 'Kompakt', normal: 'Normal', comfortable: 'Komfortabel' }[d]!]))}</Field>
-          <Field label={tx('Schriftgröße')}>{sel('font', FONT_SIZES.map((f) => [f, { small: 'Klein', normal: 'Normal', large: 'Groß', xlarge: 'Sehr groß' }[f]!]))}</Field>
+          <Field label={tx('Dichte')}>{sel('density', DENSITIES.map((d) => [d, { compact: tx('Kompakt'), normal: tx('Normal'), comfortable: tx('Komfortabel') }[d]!]))}</Field>
+          <Field label={tx('Schriftgröße')}>{sel('font', FONT_SIZES.map((f) => [f, { small: tx('Klein'), normal: tx('Normal'), large: tx('Groß'), xlarge: tx('Sehr groß') }[f]!]))}</Field>
         </div>,
       )}
       {row(
@@ -243,7 +256,7 @@ export function BrandingLook({ locationId }: { locationId?: string }) {
                 const pr = LOOK_PRESETS.find((y) => y.id === x);
                 setDraft((d) => d && { ...d, defaults: { ...d.defaults, ...Object.fromEntries(STYLE_KEYS.map((k) => [k, pr ? pr.style[k] : undefined])) } });
               }}
-              options={[['', `– ${unset} / eigene Mischung –`], ...LOOK_PRESETS.map((pr) => [pr.id, pr.name] as [string, string])]}
+              options={[['', `– ${unset} / eigene Mischung –`], ...LOOK_PRESETS.map((pr) => [pr.id, tr('look')(pr.name)] as [string, string])]}
             />
           </Field>
           <div className="grid3">
@@ -288,14 +301,14 @@ export function BrandingLook({ locationId }: { locationId?: string }) {
             <Select
               value={draft.defaults.profile ?? ''}
               onChange={(x) => setDraft((d) => d && { ...d, defaults: { ...d.defaults, profile: x || undefined, hidden: x ? hiddenForProfile(x) : undefined } })}
-              options={[['', `– ${unset} –`], ...PROFILES.map((p) => [p.id, p.label] as [string, string])]}
+              options={[['', `– ${unset} –`], ...PROFILES.map((p) => [p.id, tx(p.label)] as [string, string])]}
             />
           </Field>
           <details>
             <summary>{tx('Einzeln wählen ({size} ausgeblendet)', { size: hidden.size })}</summary>
             {MODULE_SECTIONS.map((s) => (
               <div key={s.id} className="ap-mod-sec">
-                <h3>{s.label}</h3>
+                <h3>{tx(s.label)}</h3>
                 <div className="ap-mods">
                   {s.modules.map(([id, label]) => (
                     <Check
@@ -307,7 +320,7 @@ export function BrandingLook({ locationId }: { locationId?: string }) {
                         else next.add(id);
                         setDraft((d) => d && { ...d, defaults: { ...d.defaults, hidden: [...next], profile: undefined } });
                       }}
-                      label={label}
+                      label={nav(label)}
                     />
                   ))}
                 </div>

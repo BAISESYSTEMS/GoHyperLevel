@@ -91,7 +91,7 @@ function PropRowEditor({ p, onChange, onRemove }: { p: NewProp; onChange: (p: Ne
   return (
     <div className="prop-row-edit">
       <Input value={p.label} onChange={(v) => onChange({ ...p, label: v })} placeholder={tx('Bezeichnung, z. B. Kennzeichen')} />
-      <Select value={p.type} onChange={(v) => onChange({ ...p, type: v })} options={Object.entries(TYPE_LABELS)} />
+      <Select value={p.type} onChange={(v) => onChange({ ...p, type: v })} options={Object.entries(TYPE_LABELS).map(([k, l]): [string, string] => [k, tx(l)])} />
       {(p.type === 'select' || p.type === 'multiselect') && <Input value={p.options} onChange={(v) => onChange({ ...p, options: v })} placeholder={tx('Optionen, mit Komma')} />}
       <Check checked={p.required} onChange={(v) => onChange({ ...p, required: v })} label={tx('Pflicht')} />
       {!['checkbox', 'multiselect', 'textarea', 'file'].includes(p.type) && <Check checked={p.unique} onChange={(v) => onChange({ ...p, unique: v })} label={tx('Eindeutig')} />}
@@ -174,7 +174,7 @@ export function ObjectBuilder({ type, onClose, onSaved }: { type?: any; onClose:
           {!type ? (
             <div className="grid2">
               <Field label={tx('Anzeige-Eigenschaft')} hint={tx('Name eines Datensatzes in Listen und Verknüpfungen')}>
-                <Input value={f.primary_label} onChange={(v) => setF({ ...f, primary_label: v })} placeholder="Name" />
+                <Input value={f.primary_label} onChange={(v) => setF({ ...f, primary_label: v })} placeholder={tx('Name')} />
               </Field>
               <Field label=" ">
                 <Check checked={f.primary_unique} onChange={(v) => setF({ ...f, primary_unique: v })} label={tx('Eindeutig (z. B. Kennzeichen)')} />
@@ -211,9 +211,9 @@ export function ObjectBuilder({ type, onClose, onSaved }: { type?: any; onClose:
                     <strong>{p.label}</strong> {p.key === cur.primary_property && <Badge tone="blue">{tx('Anzeige')}</Badge>}
                   </td>
                   <td className="mono muted">{p.key}</td>
-                  <td>{TYPE_LABELS[p.type] ?? p.type}</td>
+                  <td>{TYPE_LABELS[p.type] ? tx(TYPE_LABELS[p.type]) : p.type}</td>
                   <td>
-                    {p.required && <Badge tone="yellow">{tx('Pflicht')}</Badge>} {p.unique && <Badge tone="purple">eindeutig</Badge>}
+                    {p.required && <Badge tone="yellow">{tx('Pflicht')}</Badge>} {p.unique && <Badge tone="purple">{tx('eindeutig')}</Badge>}
                   </td>
                 </tr>
               ))}
@@ -330,7 +330,7 @@ function NewRecord({ type, onClose, onSaved }: { type: any; onClose: () => void;
         <PropInput def={f} value={v[f.key]} onChange={(x) => setV({ ...v, [f.key]: x })} users={users} />
       </div>
     ) : (
-      <Field key={f.key} label={`${f.label}${f.required ? ' *' : ''}`} hint={f.description || undefined}>
+      <Field key={f.key} label={`${tx(f.label)}${f.required ? ' *' : ''}`} hint={f.description || undefined}>
         <PropInput def={f} value={v[f.key]} onChange={(x) => setV({ ...v, [f.key]: x })} users={users} />
       </Field>
     );
@@ -367,7 +367,7 @@ export function RecordsList({ objectKey }: { objectKey: string }) {
   const types = useLoad(() => api.get<any[]>('/api/objects'), [objectKey]);
   const type = types.data?.find((t) => t.key === objectKey);
   const users = useUsers();
-  const fields = useMemo(() => [...typeFields(type), ...SYSTEM], [type]);
+  const fields = useMemo(() => [...typeFields(type), ...SYSTEM.map((s) => ({ ...s, label: tx(s.label) }))], [type, tx]);
   // Einfach-Modus: the primary property plus three; Profi: plus five and "Geändert" (web/src/areas/easy-core.ts).
   const simple = useSimple();
   const defaults = useMemo(() => (type ? recordColumns(type.primary_property, typeFields(type).filter((f) => f.type !== 'textarea').map((f) => f.key), simple) : []), [type, simple]);
@@ -523,8 +523,8 @@ export function RecordPage({ objectKey, id }: { objectKey: string; id: string })
             <div style={{ padding: '6px 14px 0' }}>
               <Tabs
                 tabs={[
-                  ['activity', 'Aktivität'],
-                  ['notes', `Notizen (${rec.notes.length})`],
+                  ['activity', tx('Aktivität')],
+                  ['notes', tx('Notizen ({n})', { n: rec.notes.length })],
                 ]}
                 value={tab}
                 onChange={setTab}
@@ -563,11 +563,12 @@ function useObjectChoices() {
   return { types, objects, fieldsOf };
 }
 
-function LabelSelect({ object, value, onChange, label = 'Label der Verknüpfung (optional)' }: { object: string; value: string; onChange: (v: string) => void; label?: string }) {
+function LabelSelect({ object, value, onChange, label }: { object: string; value: string; onChange: (v: string) => void; label?: string }) {
+  const tx = useT('objects');
   const labels = useLoad(() => (object ? api.get<any[]>(`/api/association-labels?a_type=contact&b_type=${encodeURIComponent(object)}`) : Promise.resolve([])), [object]);
   if (!(labels.data ?? []).length) return null;
   return (
-    <Field label={label}>
+    <Field label={label ?? tx('Label der Verknüpfung (optional)')}>
       <Select value={value} onChange={onChange} placeholder="–" options={(labels.data ?? []).map((l) => [l.name, l.name] as [string, string])} />
     </Field>
   );
@@ -589,7 +590,7 @@ export function ObjectTriggerFilter({ type, config, set }: { type: string; confi
       )}
       {(type.endsWith('.property_changed') || type.endsWith('.updated')) && object && (
         <Field label={tx('Eigenschaft')}>
-          <Select value={config.property} onChange={(v) => set({ property: v })} placeholder="jede" options={fields.map((f) => [f.key, f.label] as [string, string])} />
+          <Select value={config.property} onChange={(v) => set({ property: v })} placeholder={tx('jede')} options={fields.map((f) => [f.key, tx(f.label)] as [string, string])} />
         </Field>
       )}
       {type.endsWith('.property_changed') && config.property && (
@@ -615,7 +616,7 @@ function ValueMap({ fields, value, onChange }: { fields: FieldDef[]; value: Reco
           <Select
             value={k}
             onChange={(nk) => onChange(Object.fromEntries(entries.map(([a, b]) => (a === k ? [nk, b] : [a, b]))))}
-            options={[fields.find((f) => f.key === k) ?? { key: k, label: k }, ...free].map((f) => [f.key, f.label] as [string, string])}
+            options={[fields.find((f) => f.key === k) ?? { key: k, label: k }, ...free].map((f) => [f.key, tx(f.label)] as [string, string])}
           />
           <Input value={v} onChange={(nv) => onChange({ ...value, [k]: nv })} placeholder={tx('Wert oder {{contact.…}}')} />
           <button type="button" className="icon-btn" onClick={() => onChange(Object.fromEntries(entries.filter(([a]) => a !== k)))} aria-label={tx('Entfernen')}>
@@ -648,7 +649,7 @@ export function ObjectStep({ step, set }: { step: any; set: (p: any) => void }) 
           <Select
             value={step.target ?? 'trigger'}
             onChange={(v) => set({ target: v })}
-            options={[['trigger', 'Der Datensatz aus dem Auslöser'], ['associated', 'Alle mit dem Kontakt verknüpften'], ...(object === 'company' ? ([['primary', 'Die primäre Firma des Kontakts']] as [string, string][]) : [])]}
+            options={[['trigger', tx('Der Datensatz aus dem Auslöser')], ['associated', tx('Alle mit dem Kontakt verknüpften')], ...(object === 'company' ? ([['primary', tx('Die primäre Firma des Kontakts')]] as [string, string][]) : [])]}
           />
         </Field>
       )}
@@ -661,12 +662,12 @@ export function ObjectStep({ step, set }: { step: any; set: (p: any) => void }) 
       {object && step.type === 'associate_records' && (
         <>
           <Field label={tx('Datensatz finden')}>
-            <Select value={step.target ?? 'match'} onChange={(v) => set({ target: v })} options={[['match', 'Über eine Eigenschaft'], ['trigger', 'Der Datensatz aus dem Auslöser']]} />
+            <Select value={step.target ?? 'match'} onChange={(v) => set({ target: v })} options={[['match', tx('Über eine Eigenschaft')], ['trigger', tx('Der Datensatz aus dem Auslöser')]]} />
           </Field>
           {(step.target ?? 'match') === 'match' && (
             <div className="grid2">
               <Field label={tx('Eigenschaft')}>
-                <Select value={step.property ?? (object === 'company' ? 'domain' : '')} onChange={(v) => set({ property: v })} options={fields.map((f) => [f.key, f.label] as [string, string])} />
+                <Select value={step.property ?? (object === 'company' ? 'domain' : '')} onChange={(v) => set({ property: v })} options={fields.map((f) => [f.key, tx(f.label)] as [string, string])} />
               </Field>
               <Field label={tx('ist gleich')} hint={object === 'company' && (step.property ?? 'domain') === 'domain' ? tx('E-Mail-Adressen werden zur Domain') : undefined}>
                 <Input value={step.value} onChange={(v) => set({ value: v })} placeholder="{{contact.email}}" />

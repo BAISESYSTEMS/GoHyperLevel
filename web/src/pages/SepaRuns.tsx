@@ -54,7 +54,7 @@ export function CollectTab({ onCreated }: { onCreated: (runId: string) => void }
     <div className="cr-panels">
       <Panel
         title={tx('Offene Rechnungen mit Mandat')}
-        sub={tx('Festgeschriebene, offene Rechnungen in Euro von Kontakten mit aktivem Mandat. Vorabankündigung {prenotify_days} {v0} vorher.', { prenotify_days: String(data.prenotify_days), v0: data.prenotify_days === 1 ? 'Tag' : tx('Tage') })}
+        sub={tx('Festgeschriebene, offene Rechnungen in Euro von Kontakten mit aktivem Mandat.') + ' ' + tx.plural(data.prenotify_days, { one: 'Vorabankündigung {n} Tag vorher.', other: 'Vorabankündigung {n} Tage vorher.' })}
         tour="sepa-collect"
         actions={
           ok.length > 0 && (
@@ -169,7 +169,7 @@ function ReturnDialog({ item, onClose, onDone }: { item: any; onClose: () => voi
       </Field>
       {effect && <Callout tone="warn">{effect === 'revoke' ? tx('Dieser Grund beendet das Mandat – für weitere Lastschriften braucht es ein neues.') : tx('Dieser Grund sperrt das Mandat, bis du die Daten geprüft und es wieder freigegeben hast.')}</Callout>}
       <div className="row">
-        <Field label={tx('Gebühr der Bank (€)')} hint="optional">
+        <Field label={tx('Gebühr der Bank (€)')} hint={tx('optional')}>
           <Input value={fee} onChange={setFee} placeholder="0,00" inputMode="decimal" />
         </Field>
       </div>
@@ -201,7 +201,7 @@ function RunDialog({ id, onClose, onChanged }: { id: string; onClose: () => void
   // One dialog at a time: Esc or ✕ on the return dialog leads back to the run, not out of both.
   if (ret) return <ReturnDialog item={ret} onClose={() => setRet(null)} onDone={() => (setRet(null), after())} />;
   const submit = async () => {
-    const res = await run(() => api.post(`/api/sepa/runs/${id}/submit`), 'Eingereicht – die Datei steht bereit');
+    const res = await run(() => api.post(`/api/sepa/runs/${id}/submit`), tx('Eingereicht – die Datei steht bereit'));
     if (res) {
       if (res.dropped?.length) window.alert(tx('Nicht in der Datei:\n{v0}', { v0: String(res.dropped.join('\n')) }));
       void download(res);
@@ -209,7 +209,7 @@ function RunDialog({ id, onClose, onChanged }: { id: string; onClose: () => void
   };
   const cancel = () => {
     const reason = window.prompt(r.status === 'draft' ? tx('Lauf verwerfen – Grund (optional):') : tx('Lauf zurückziehen (z. B. „Bank hat die Datei abgelehnt“):'), '');
-    if (reason !== null) void run(() => api.post(`/api/sepa/runs/${id}/cancel`, { reason }), r.status === 'draft' ? 'Lauf verworfen' : 'Lauf zurückgezogen');
+    if (reason !== null) void run(() => api.post(`/api/sepa/runs/${id}/cancel`, { reason }), r.status === 'draft' ? tx('Lauf verworfen') : tx('Lauf zurückgezogen'));
   };
   const failed = r.items.filter((x: any) => x.notify_status === 'failed' && x.status === 'draft').length;
   const open = r.counts?.submitted ?? 0;
@@ -231,12 +231,12 @@ function RunDialog({ id, onClose, onChanged }: { id: string; onClose: () => void
             </button>
           )}
           {r.status === 'submitted' && open > 0 && (
-            <button className="btn secondary" onClick={() => confirmAsk(tx('Alle {open} eingereichten Posten als bezahlt markieren?', { open: String(open) })) && run(() => api.post(`/api/sepa/runs/${id}/paid`), 'Als bezahlt markiert')}>
+            <button className="btn secondary" onClick={() => confirmAsk(tx('Alle {open} eingereichten Posten als bezahlt markieren?', { open: String(open) })) && run(() => api.post(`/api/sepa/runs/${id}/paid`), tx('Als bezahlt markiert'))}>
               {tx('Alle als bezahlt')}
             </button>
           )}
           {r.status === 'draft' && failed > 0 && (
-            <button className="btn secondary" onClick={() => run(() => api.post(`/api/sepa/runs/${id}/notify`), 'Vorabankündigung erneut gesendet')}>
+            <button className="btn secondary" onClick={() => run(() => api.post(`/api/sepa/runs/${id}/notify`), tx('Vorabankündigung erneut gesendet'))}>
               {tx('Vorabankündigung erneut senden')}
             </button>
           )}
@@ -250,13 +250,13 @@ function RunDialog({ id, onClose, onChanged }: { id: string; onClose: () => void
     >
       <Facts
         rows={[
-          ['Status', <Badge key="s" tone={RUN_TONE[r.status] ?? 'gray'}>{r.status_label}</Badge>],
-          [debit ? 'Fälligkeit' : 'Ausführung', ymdDe(r.exec_date)],
-          ['Posten', `${r.tx_count} · ${money(r.total_cents)}`],
-          ['Nachricht (MsgId)', r.msg_id],
-          ['Eingereicht', r.submitted_at ? dt(r.submitted_at) : 'noch nicht'],
-          ['Datei', r.xml_sha256 ? `${debit ? 'pain.008.001.08' : 'pain.001.001.09'} · SHA-256 ${r.xml_sha256.slice(0, 16)}…` : ''],
-          ['Notiz', r.note],
+          [tx('Status'), <Badge key="s" tone={RUN_TONE[r.status] ?? 'gray'}>{r.status_label}</Badge>],
+          [debit ? tx('Fälligkeit') : tx('Ausführung'), ymdDe(r.exec_date)],
+          [tx('Posten'), `${r.tx_count} · ${money(r.total_cents)}`],
+          [tx('Nachricht (MsgId)'), r.msg_id],
+          [tx('Eingereicht'), r.submitted_at ? dt(r.submitted_at) : tx('noch nicht')],
+          [tx('Datei'), r.xml_sha256 ? `${debit ? 'pain.008.001.08' : 'pain.001.001.09'} · SHA-256 ${r.xml_sha256.slice(0, 16)}…` : ''],
+          [tx('Notiz'), r.note],
         ]}
       />
       {r.status === 'draft' && <Callout>{tx('Die Vorabankündigung ist raus. Reiche den Lauf spätestens einen Bankarbeitstag vor der Fälligkeit ein: Dann entsteht die Datei, die du im Online-Banking hochlädst.')}</Callout>}
@@ -267,7 +267,7 @@ function RunDialog({ id, onClose, onChanged }: { id: string; onClose: () => void
               <th>{debit ? tx('Rechnung') : tx('Empfänger')}</th>
               <th className="num">{tx('Betrag')}</th>
               {debit && <th>{tx('Sequenz')}</th>}
-              <th>Status</th>
+              <th>{tx('Status')}</th>
               <th />
             </tr>
           </thead>
@@ -292,7 +292,7 @@ function RunDialog({ id, onClose, onChanged }: { id: string; onClose: () => void
                 <td>
                   <div className="sepa-actions">
                     {x.status === 'submitted' && (
-                      <button className="btn secondary small" onClick={() => run(() => api.post(`/api/sepa/items/${x.id}/paid`), debit ? 'Als bezahlt markiert' : 'Als ausgeführt markiert')}>
+                      <button className="btn secondary small" onClick={() => run(() => api.post(`/api/sepa/items/${x.id}/paid`), debit ? tx('Als bezahlt markiert') : tx('Als ausgeführt markiert'))}>
                         {debit ? tx('Bezahlt') : tx('Ausgeführt')}
                       </button>
                     )}
@@ -317,7 +317,7 @@ export function RunsTab({ open, setOpen, onChanged }: { open: string; setOpen: (
   const [kind, setKind] = useState('');
   const list = useLoad(() => api.get(`/api/sepa/runs${kind ? `?kind=${kind}` : ''}`), [kind]);
   return (
-    <Panel wide title={tx('Läufe')} sub={tx('Jeder Lauf ist eine Datei für die Bank. Bezahlte und zurückgegebene Lastschriften trägst du hier ein – die Rechnung folgt automatisch.')} tour="sepa-runs" actions={<Select value={kind} onChange={setKind} options={[['', 'Alle'], ['debit', 'Lastschriften'], ['transfer', 'Überweisungen']]} />}>
+    <Panel wide title={tx('Läufe')} sub={tx('Jeder Lauf ist eine Datei für die Bank. Bezahlte und zurückgegebene Lastschriften trägst du hier ein – die Rechnung folgt automatisch.')} tour="sepa-runs" actions={<Select value={kind} onChange={setKind} options={[['', tx('Alle')], ['debit', tx('Lastschriften')], ['transfer', tx('Überweisungen')]]} />}>
       {!list.data ? (
         <Spinner />
       ) : !list.data.length ? (
@@ -432,9 +432,9 @@ export function TransfersTab() {
         </Field>
         <Facts
           rows={[
-            ['Belege', `${picked.size} · ${money(fromBills)}`],
-            ['Auszahlungsliste', `${lines.length} · ${money(fromLines)}`],
-            ['Gesamt', <strong key="t">{money(fromBills + fromLines)}</strong>],
+            [tx('Belege'), `${picked.size} · ${money(fromBills)}`],
+            [tx('Auszahlungsliste'), `${lines.length} · ${money(fromLines)}`],
+            [tx('Gesamt'), <strong key="t">{money(fromBills + fromLines)}</strong>],
           ]}
         />
         <button className="btn sepa-wide" disabled={!picked.size && !lines.length} onClick={create} data-tour="sepa-transfer-create">

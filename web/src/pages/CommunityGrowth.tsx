@@ -11,6 +11,7 @@ import { useT } from '../i18n';
  */
 
 export function GrowthTab({ group, onChange }: { group: any; onChange: () => void }) {
+  const tx = useT('community');
   const [sub, setSub] = useState('welcome');
   return (
     <div className="cma" data-tour="community-growth">
@@ -18,9 +19,9 @@ export function GrowthTab({ group, onChange }: { group: any; onChange: () => voi
         value={sub}
         onChange={setSub}
         tabs={[
-          ['welcome', 'Willkommen'],
-          ['broadcast', 'Rundschreiben'],
-          ['partner', 'Partner-Programm'],
+          ['welcome', tx('Willkommen')],
+          ['broadcast', tx('Rundschreiben')],
+          ['partner', tx('Partner-Programm')],
         ]}
       />
       {sub === 'welcome' && <Welcome group={group} />}
@@ -50,7 +51,7 @@ function Welcome({ group }: { group: any }) {
   if (!f) return <Spinner />;
   const w = f.welcome;
   const setW = (path: 'dm' | 'post' | 'checklist', patch: any) => setF({ ...f, welcome: { ...w, [path]: { ...w[path], ...patch } } });
-  const save = () => run(() => api.put(`/api/community/groups/${group.id}/ext`, f), 'Gespeichert');
+  const save = () => run(() => api.put(`/api/community/groups/${group.id}/ext`, f), tx('Gespeichert'));
   const items: any[] = w.checklist.items;
   const setItems = (next: any[]) => setW('checklist', { items: next });
   return (
@@ -108,7 +109,7 @@ function Welcome({ group }: { group: any }) {
               <div className="grow">
                 <Input value={it.label} maxLength={120} onChange={(v) => setItems(items.map((x, n) => (n === i ? { ...x, label: v } : x)))} aria-label={tx('Punkt {v0}', { v0: i + 1 })} />
                 <div style={{ marginTop: 6 }}>
-                  <Select value={it.kind} onChange={(v) => setItems(items.map((x, n) => (n === i ? { ...x, kind: v } : x)))} options={KINDS} />
+                  <Select value={it.kind} onChange={(v) => setItems(items.map((x, n) => (n === i ? { ...x, kind: v } : x)))} options={KINDS.map(([k, l]) => [k, tx(l)] as [string, string])} />
                 </div>
               </div>
               <button className="btn small ghost" aria-label={tx('Punkt {v0} entfernen', { v0: i + 1 })} onClick={() => setItems(items.filter((_, n) => n !== i))}>
@@ -150,8 +151,8 @@ function Broadcast({ group }: { group: any }) {
   const preview = async () => setCount(await act(() => api.post(`/api/community/groups/${group.id}/broadcasts/preview`, { segment: segment() })));
   const send = async () => {
     const n = (await api.post<any>(`/api/community/groups/${group.id}/broadcasts/preview`, { segment: segment() }).catch(() => null)) ?? null;
-    if (!(await confirmAsk(tx('Rundschreiben{v0}?{v1}', { v0: f.scheduled_at ? ' einplanen' : (' ' + tx('jetzt senden')), v1: n ? (' ' + tx('Es erreicht {members} Mitglieder{v0}.', { members: String(n.members), v0: has('email') ? (' ' + tx('({email} per E-Mail)', { email: String(n.email) })) : '' })) : '' })))) return;
-    await run(() => api.post(`/api/community/groups/${group.id}/broadcasts`, { subject: f.subject, body: f.body, channels: f.channels, segment: segment(), scheduled_at: f.scheduled_at ? fromLocalInput(f.scheduled_at) : undefined }), f.scheduled_at ? 'Eingeplant' : 'Gesendet', () => (setF(blank), setCount(null), void hist.reload()));
+    if (!(await confirmAsk(`${f.scheduled_at ? tx('Rundschreiben einplanen?') : tx('Rundschreiben jetzt senden?')}${n ? (' ' + tx('Es erreicht {members} Mitglieder{v0}.', { members: String(n.members), v0: has('email') ? (' ' + tx('({email} per E-Mail)', { email: String(n.email) })) : '' })) : ''}`))) return;
+    await run(() => api.post(`/api/community/groups/${group.id}/broadcasts`, { subject: f.subject, body: f.body, channels: f.channels, segment: segment(), scheduled_at: f.scheduled_at ? fromLocalInput(f.scheduled_at) : undefined }), f.scheduled_at ? tx('Eingeplant') : tx('Gesendet'), () => (setF(blank), setCount(null), void hist.reload()));
   };
   return (
     <div className="cma-grid">
@@ -166,7 +167,7 @@ function Broadcast({ group }: { group: any }) {
           <div className="cma-chips">
             {[['email', 'E-Mail'], ['push', 'Push aufs Handy'], ['bell', 'Glocke in der Community']].map(([k, l]) => (
               <label key={k} className={`cma-chip${has(k) ? ' on' : ''}`}>
-                <input type="checkbox" checked={has(k)} onChange={() => toggle(k)} /> {l}
+                <input type="checkbox" checked={has(k)} onChange={() => toggle(k)} /> {tx(l)}
               </label>
             ))}
           </div>
@@ -225,7 +226,7 @@ function Broadcast({ group }: { group: any }) {
                   </div>
                 </div>
                 {b.status === 'scheduled' && (
-                  <button className="btn small secondary" onClick={() => run(() => api.del(`/api/community/broadcasts/${b.id}`), 'Zurückgenommen', () => void hist.reload())}>
+                  <button className="btn small secondary" onClick={() => run(() => api.del(`/api/community/broadcasts/${b.id}`), tx('Zurückgenommen'), () => void hist.reload())}>
                     {tx('Zurücknehmen')}
                   </button>
                 )}
@@ -257,7 +258,7 @@ function Partner({ group, onChange }: { group: any; onChange: () => void }) {
             </Field>
             <Check checked={point} onChange={setPoint} label={<>{tx('Die Links des Programms zeigen auf die öffentliche Seite')} <span className="muted">({r.data.landing_url})</span></>} />
             <div className="cma-actions">
-              <button className="btn" onClick={() => run(() => api.put(`/api/community/groups/${group.id}/affiliate`, { program_id: cur, point_links: point }), 'Gespeichert', () => (void r.reload(), onChange()))}>
+              <button className="btn" onClick={() => run(() => api.put(`/api/community/groups/${group.id}/affiliate`, { program_id: cur, point_links: point }), tx('Gespeichert'), () => (void r.reload(), onChange()))}>
                 {tx('Speichern')}
               </button>
               <Link to="affiliates" className="btn secondary">

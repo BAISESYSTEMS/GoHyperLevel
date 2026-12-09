@@ -132,7 +132,7 @@ function AudienceModal({ sync, onClose, onDone }: { sync?: any; onClose: () => v
       {!sync && (
         <>
           <Field label={t('Plattform')}>
-            <Select value={platform} onChange={(v) => setPlatform(v as Platform)} options={[['meta', `Meta${conns.data && !conns.data.connected.meta ? ' (nicht verbunden)' : ''}`], ['google', `Google Ads${conns.data && !conns.data.connected.google ? ' (nicht verbunden)' : ''}`]]} />
+            <Select value={platform} onChange={(v) => setPlatform(v as Platform)} options={[['meta', 'Meta' + (conns.data && !conns.data.connected.meta ? ' ' + t('(nicht verbunden)') : '')], ['google', 'Google Ads' + (conns.data && !conns.data.connected.google ? ' ' + t('(nicht verbunden)') : '')]]} />
           </Field>
           <Field label="Name">
             <Input value={name} onChange={setName} placeholder={t('z. B. Bestandskunden')} />
@@ -149,7 +149,7 @@ function AudienceModal({ sync, onClose, onDone }: { sync?: any; onClose: () => v
           {preview.skipped.no_identifier > 0 && (' ' + t('· {no_identifier} ohne E-Mail/Telefon', { no_identifier: String(preview.skipped.no_identifier) }))}.
         </p>
       )}
-      <Check checked={consent} onChange={setConsent} label={CONSENT} />
+      <Check checked={consent} onChange={setConsent} label={t(CONSENT)} />
     </AdsModal>
   );
 }
@@ -202,7 +202,7 @@ const STANDARD: [string, string][] = [['FULL_NAME', 'Vollständiger Name'], ['EM
 
 export function LeadFormModal({ onClose, onCreated }: { onClose: () => void; onCreated: (f: any) => void }) {
   const t = useT('ads');
-  const [f, setF] = useState({ name: '', headline: '', description: '', privacy_url: '', thank_title: 'Danke!', thank_body: 'Wir melden uns bei dir.', thank_url: '' });
+  const [f, setF] = useState({ name: '', headline: '', description: '', privacy_url: '', thank_title: t('Danke!'), thank_body: t('Wir melden uns bei dir.'), thank_url: '' });
   const [std, setStd] = useState<string[]>(['FULL_NAME', 'EMAIL', 'PHONE']);
   const [custom, setCustom] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
@@ -251,7 +251,7 @@ export function LeadFormModal({ onClose, onCreated }: { onClose: () => void; onC
       <h3>{t('Fragen')}</h3>
       <div className="ads-langs">
         {STANDARD.map(([k, label]) => (
-          <Check key={k} checked={std.includes(k)} onChange={(v) => setStd(v ? [...std, k] : std.filter((x) => x !== k))} label={label} />
+          <Check key={k} checked={std.includes(k)} onChange={(v) => setStd(v ? [...std, k] : std.filter((x) => x !== k))} label={t(label)} />
         ))}
       </div>
       {/* Einfach-Modus: headline, short text, own questions and the thank-you page (good defaults) behind one toggle */}
@@ -330,7 +330,7 @@ export function AdsLeads() {
             </Field>
             <div className="actions">
               {!s.enabled ? (
-                <button className="btn" disabled={busy || !s.page_token} onClick={() => run(async () => { const r = await api.post('/api/ads/leads/enable', { tags: tags ?? s.tags }); if (r.warning) await act(() => Promise.reject(new Error(r.warning))); return r; }, 'Lead-Import ist an')}>
+                <button className="btn" disabled={busy || !s.page_token} onClick={() => run(async () => { const r = await api.post('/api/ads/leads/enable', { tags: tags ?? s.tags }); if (r.warning) await act(() => Promise.reject(new Error(r.warning))); return r; }, t('Lead-Import ist an'))}>
                   {t('Lead-Import einschalten')}
                 </button>
               ) : (
@@ -383,7 +383,7 @@ export function AdsLeads() {
                     <td>
                       <strong>{f.name}</strong>
                     </td>
-                    <td className="muted">{(f.spec?.questions ?? []).map((q: any) => (typeof q === 'string' ? QUESTION_LABEL[q] ?? q : q.label)).join(', ')}</td>
+                    <td className="muted">{(f.spec?.questions ?? []).map((q: any) => (typeof q === 'string' ? (QUESTION_LABEL[q] ? t(QUESTION_LABEL[q]) : q) : q.label)).join(', ')}</td>
                     <td className="muted">{dt(f.created_at)}</td>
                     <td className="ads-actions">
                       <button className="btn small ghost" onClick={async () => confirmAsk(t('Formular „{name}“ archivieren?', { name: String(f.name) })) && (await act(() => api.del(`/api/ads/leadforms/${f.id}`), t('Archiviert')), forms.reload())}>

@@ -10,7 +10,7 @@ import { NAMES, PluginIcon, ScopeBadge, refreshPlugins, usd } from './shared';
 import { ConsentModal, ScopeList, scopeInfos, type ScopeInfo } from './scopes';
 import { DiffList, ProMark, SignatureNotice, VersionBadges, type DiffData, type SignatureData, type VersionBadgesData } from './badges';
 import { SortableGrid } from '../sortable/Sortable';
-import { useT } from '../i18n';
+import { tr, useT } from '../i18n';
 
 /** „Meine Plugins“ (list, examples, import) and the page of one plugin (versions, rollout, health, change). */
 
@@ -101,12 +101,13 @@ const SOURCE_LABEL: Record<string, string> = { ai: 'KI', change: 'Änderung', ex
 
 export function entrySummary(e: Entries | null): string[] {
   if (!e) return [];
+  const t = tr('werkstatt');
   const out: string[] = [];
-  if (e.page) out.push(`Seite „${e.page.title}“`);
-  for (const p of e.panels ?? []) out.push(`Panel „${p.title}“ (${p.on === 'contact' ? 'Kontakt' : 'Deal'})`);
-  for (const w of e.widgets ?? []) out.push(`Widget „${w.title}“`);
-  for (const a of e.actions ?? []) out.push(`Automations-Schritt „${a.label}“`);
-  for (const j of e.jobs ?? []) out.push(`Job „${j.label}“`);
+  if (e.page) out.push(t('Seite „{title}“', { title: e.page.title }));
+  for (const p of e.panels ?? []) out.push(p.on === 'contact' ? t('Panel „{title}“ (Kontakt)', { title: p.title }) : t('Panel „{title}“ (Deal)', { title: p.title }));
+  for (const w of e.widgets ?? []) out.push(t('Widget „{title}“', { title: w.title }));
+  for (const a of e.actions ?? []) out.push(t('Automations-Schritt „{label}“', { label: a.label }));
+  for (const j of e.jobs ?? []) out.push(t('Job „{label}“', { label: j.label }));
   return out;
 }
 
@@ -133,7 +134,7 @@ function PluginCard({ p }: { p: PluginBrief }) {
         <div className="muted small">{p.description}</div>
         <div className="wk-badges">
           <ScopeBadge scope={p.scope} />
-          {p.status !== 'active' && <Badge tone={p.status === 'killed' ? 'red' : 'purple'}>{STATUS_LABEL[p.status] ?? p.status}</Badge>}
+          {p.status !== 'active' && <Badge tone={p.status === 'killed' ? 'red' : 'purple'}>{t(STATUS_LABEL[p.status] ?? p.status)}</Badge>}
           {p.active_here && !p.enabled_here && <Badge tone="gray">ausgeschaltet</Badge>}
           {errors > 0 && <Badge tone="yellow">{t('{errors} Fehler (7 Tage)', { errors })}</Badge>}
           {entrySummary(p.entries).slice(0, 2).map((s) => (
@@ -303,7 +304,8 @@ function ImportModal({ onClose, onDone }: { onClose: () => void; onDone: (id: st
           <p className="muted small">{t('Ein Plugin-Paket (.gohigh-plugin.json) von einer anderen Installation. Es wird vor dem Einrichten genauso geprüft wie ein selbst gebautes.')}</p>
           <input type="file" accept=".json,application/json" onChange={(e) => e.target.files?.[0]?.text().then(setText)} />
           <Field label={t('oder hier einfügen')}>
-            <Textarea value={text} onChange={setText} rows={8} placeholder={t('{ "format": "gohigh-plugin", … }')} />
+            {/* i18n-ignore – JSON sample */}
+            <Textarea value={text} onChange={setText} rows={8} placeholder='{ "format": "gohigh-plugin", … }' />
           </Field>
         </>
       ) : (
@@ -353,7 +355,7 @@ export function PluginDetail({ id }: { id: string }) {
   };
   const mf = p.manifest;
   const current = new Set(mf?.scopes ?? []);
-  const activate = (v: VersionBrief, consent?: string[]) => done(() => api.post(`/api/plugins/${p.id}/versions/${v.id}/activate`, { consent: consent ?? v.scopes }), `Version ${v.version} ist aktiv`);
+  const activate = (v: VersionBrief, consent?: string[]) => done(() => api.post(`/api/plugins/${p.id}/versions/${v.id}/activate`, { consent: consent ?? v.scopes }), t('Version {version} ist aktiv', { version: v.version }));
   const rollTo = (v: VersionBrief) => (v.scopes.some((s) => !current.has(s)) ? setRoll(v) : void activate(v));
   const exportIt = async () => {
     const text = await act(() => api.text('GET', `/api/plugins/${p.id}/export`));
@@ -373,7 +375,7 @@ export function PluginDetail({ id }: { id: string }) {
         )}
         {manage && p.status === 'active' && (
           <button className="btn secondary" data-tour="wk-change" onClick={() => setModal('change')}>
-            <Icon name="hammer" size={14} /> {NAMES.change}
+            <Icon name="hammer" size={14} /> {t(NAMES.change)}
           </button>
         )}
         {p.active_here && (
@@ -384,9 +386,9 @@ export function PluginDetail({ id }: { id: string }) {
       </PageHead>
       <div className="wk-badges" style={{ marginBottom: 12 }}>
         <ScopeBadge scope={p.scope} />
-        <Badge tone={p.status === 'active' ? 'green' : p.status === 'killed' ? 'red' : 'purple'}>{STATUS_LABEL[p.status] ?? p.status}</Badge>
+        <Badge tone={p.status === 'active' ? 'green' : p.status === 'killed' ? 'red' : 'purple'}>{t(STATUS_LABEL[p.status] ?? p.status)}</Badge>
         <span className="muted small">{t('Version {version} ·', { version: p.version })} {p.origin === 'ai' ? t('von der KI gebaut') : p.origin === 'example' ? t('Beispiel') : p.origin === 'import' ? 'importiert' : t('von Hand')}</span>
-        {p.core_status && <Badge tone="purple">{t('Kernfeature:')} {p.core_status === 'shipped' ? NAMES.inCore : 'vorgeschlagen'}</Badge>}
+        {p.core_status && <Badge tone="purple">{t('Kernfeature:')} {p.core_status === 'shipped' ? t(NAMES.inCore) : t('vorgeschlagen')}</Badge>}
         {p.owner && <span className="muted small">von {p.owner.user} ({p.owner.location})</span>}
       </div>
       {p.status === 'killed' && (
@@ -408,7 +410,7 @@ export function PluginDetail({ id }: { id: string }) {
           )}
         </div>
       )}
-      {p.status === 'in_core' && <div className="card notice-card">{t('Diese Funktion ist {inCore} (ab Version {core_version}). Das Plugin ist abgelöst.', { inCore: NAMES.inCore, core_version: p.core_version })}</div>}
+      {p.status === 'in_core' && <div className="card notice-card">{t('Diese Funktion ist {inCore} (ab Version {core_version}). Das Plugin ist abgelöst.', { inCore: t(NAMES.inCore), core_version: p.core_version })}</div>}
 
       <div className="grid2">
         <div className="card">
@@ -427,10 +429,10 @@ export function PluginDetail({ id }: { id: string }) {
           <p>
             <ScopeBadge scope={p.scope} />
           </p>
-          <p className="muted small">{t('Privat → Sub-Account → Agentur-weit → {marktplatz}. Jede Stufe macht das Plugin für mehr Menschen verfügbar; es läuft immer mit den Rechten der jeweiligen Person.', { marktplatz: NAMES.marktplatz })}</p>
+          <p className="muted small">{t('Privat → Sub-Account → Agentur-weit → {marktplatz}. Jede Stufe macht das Plugin für mehr Menschen verfügbar; es läuft immer mit den Rechten der jeweiligen Person.', { marktplatz: t(NAMES.marktplatz) })}</p>
           <div className="actions">
             {manage && p.scope === 'private' && p.status === 'active' && (
-              <button className="btn secondary small" onClick={() => confirmAsk(t('„{name}“ für alle Personen dieses Sub-Accounts freigeben?', { name: p.name })) && done(() => api.post(`/api/plugins/${p.id}/scope`, { scope: 'location' }), 'Für den Sub-Account freigegeben')}>
+              <button className="btn secondary small" onClick={() => confirmAsk(t('„{name}“ für alle Personen dieses Sub-Accounts freigeben?', { name: p.name })) && done(() => api.post(`/api/plugins/${p.id}/scope`, { scope: 'location' }), t('Für den Sub-Account freigegeben'))}>
                 {t('Für den Sub-Account freigeben')}
               </button>
             )}
@@ -446,13 +448,13 @@ export function PluginDetail({ id }: { id: string }) {
             )}
             {admin && p.scope !== 'marketplace' && p.status === 'active' && (
               <button className="btn small" data-tour="wk-publish" onClick={() => setModal('publish')}>
-                <Icon name="store" size={14} /> {t('Im {marktplatz} veröffentlichen', { marktplatz: NAMES.marktplatz })}
+                <Icon name="store" size={14} /> {t('Im {marktplatz} veröffentlichen', { marktplatz: t(NAMES.marktplatz) })}
                 {me.data && !me.data.license.pro && <ProMark />}
               </button>
             )}
             {p.scope === 'marketplace' && (
               <Link to={`marktplatz/${p.id}`} className="btn secondary small">
-                {t('Im {marktplatz} ansehen', { marktplatz: NAMES.marktplatz })}
+                {t('Im {marktplatz} ansehen', { marktplatz: t(NAMES.marktplatz) })}
               </Link>
             )}
             {admin && p.status !== 'in_core' && (
@@ -551,7 +553,7 @@ export function PluginDetail({ id }: { id: string }) {
                       {v.status !== 'checked' && v.issues.length > 0 && <div className="muted small">{t('Prüfung fehlgeschlagen: {v0}', { v0: v.issues[0] })}</div>}
                       <VersionBadges b={v.badges} />
                     </td>
-                    <td>{SOURCE_LABEL[v.source] ?? v.source}</td>
+                    <td>{t(SOURCE_LABEL[v.source] ?? v.source)}</td>
                     <td className="muted small">{dt(v.created_at)}</td>
                     <td>
                       {!v.active && v.status === 'checked' && p.status === 'active' && (
@@ -636,7 +638,7 @@ function ChangeModal({ p, onClose }: { p: PluginFull; onClose: () => void }) {
   };
   return (
     <Modal
-      title={`${NAMES.change}: ${p.name}`}
+      title={`${t(NAMES.change)}: ${p.name}`}
       onClose={onClose}
       footer={
         <>
@@ -690,7 +692,7 @@ function UninstallModal({ p, onClose, onDone }: { p: PluginFull; onClose: () => 
         </>
       }
     >
-      <p>{t('Das Plugin verschwindet aus diesem Sub-Account. Der Code bleibt in der {werkstatt}, falls du es wieder brauchst.', { werkstatt: NAMES.werkstatt })}</p>
+      <p>{t('Das Plugin verschwindet aus diesem Sub-Account. Der Code bleibt in der {werkstatt}, falls du es wieder brauchst.', { werkstatt: t(NAMES.werkstatt) })}</p>
       <Check checked={cleanup} onChange={setCleanup} label={t('Auch aufräumen: vom Plugin angelegte Datensätze ({v0}) und gespeicherte Plugin-Daten entfernen', { v0: p.created_count ?? 0 })} />
     </Modal>
   );
@@ -735,7 +737,7 @@ function RollbackModal({ p, onClose, onDone }: { p: PluginFull; onClose: () => v
     const r = await act(() => api.post<{ from: string; to: string; unpublished: boolean; revived: boolean }>(`/api/plugins/${p.id}/rollback`, {}));
     setBusy(false);
     if (r) {
-      toast(t('Zurückgerollt: Version {to} läuft wieder{v0}{v1}', { to: r.to, v0: r.revived ? (' ' + t('(wieder eingeschaltet)')) : '', v1: r.unpublished ? t('; aus dem {marktplatz} genommen (die ältere Version war dort nie geprüft)', { marktplatz: NAMES.marktplatz }) : '' }));
+      toast(t('Zurückgerollt: Version {to} läuft wieder{v0}{v1}', { to: r.to, v0: r.revived ? (' ' + t('(wieder eingeschaltet)')) : '', v1: r.unpublished ? t('; aus dem {marktplatz} genommen (die ältere Version war dort nie geprüft)', { marktplatz: t(NAMES.marktplatz) }) : '' }));
       onDone();
     }
   };
@@ -757,7 +759,7 @@ function RollbackModal({ p, onClose, onDone }: { p: PluginFull; onClose: () => v
       {target ? (
         <>
           <p>
-            {t('Version')} <strong>{p.version}</strong> {t('wird durch die Vorversion')} <strong>{target.version}</strong> {t('ersetzt – für dich, für alle, die das Plugin installiert haben, und im {marktplatz}. Ein abgeschaltetes Plugin läuft danach wieder.', { marktplatz: NAMES.marktplatz })}
+            {t('Version')} <strong>{p.version}</strong> {t('wird durch die Vorversion')} <strong>{target.version}</strong> {t('ersetzt – für dich, für alle, die das Plugin installiert haben, und im {marktplatz}. Ein abgeschaltetes Plugin läuft danach wieder.', { marktplatz: t(NAMES.marktplatz) })}
           </p>
           <VersionBadges b={target.badges} />
           <p className="muted small">{t('Die jetzige Version bleibt in der Versionsliste und lässt sich jederzeit wieder aktivieren. Berechtigungen, die du schon bestätigt hast, werden nicht erneut abgefragt.')}</p>

@@ -56,7 +56,7 @@ export function StatsTab({ form, w }: TabProps) {
   const tz = w.tz || 'Europe/Berlin';
   const s = stats.data;
   const totals = s?.totals;
-  const sessionOptions = useMemo(() => (s?.sessions ?? []).map((x: any) => [x.start, x.start === 'ondemand' ? 'Sofort gestartet (alle)' : fmtSession(x.start, tz)] as [string, string]), [s, tz]);
+  const sessionOptions = useMemo(() => (s?.sessions ?? []).map((x: any) => [x.start, x.start === 'ondemand' ? tx('Sofort gestartet (alle)') : fmtSession(x.start, tz)] as [string, string]), [s, tz, tx]);
   if (stats.loading && !s) return <Spinner />;
   if (!s) return <Empty>{tx('Die Auswertung konnte nicht geladen werden.')}</Empty>;
   return (
@@ -98,7 +98,7 @@ export function StatsTab({ form, w }: TabProps) {
               {s.sessions.map((x: any) => (
                 <tr key={x.start} className="click" {...pressable(() => setSession(x.start === session ? '' : x.start))}>
                   <td>
-                    {x.start === 'ondemand' ? tx('Sofort gestartet') : fmtSession(x.start, tz)} {x.kind === 'jit' && <Badge tone="blue">{tx('Just in time')}</Badge>} {x.seats > 0 && x.registrations >= x.seats && <Badge tone="yellow">ausgebucht</Badge>}
+                    {x.start === 'ondemand' ? tx('Sofort gestartet') : fmtSession(x.start, tz)} {x.kind === 'jit' && <Badge tone="blue">{tx('Just in time')}</Badge>} {x.seats > 0 && x.registrations >= x.seats && <Badge tone="yellow">{tx('ausgebucht')}</Badge>}
                   </td>
                   <td className="num">
                     {x.registrations}
@@ -141,7 +141,7 @@ export function StatsTab({ form, w }: TabProps) {
       <h3>{tx('Angemeldete')}</h3>
       <div className="actions" style={{ marginBottom: 10 }}>
         <Select value={session} onChange={setSession} placeholder={tx('Alle Termine')} options={sessionOptions} />
-        <Select value={filter} onChange={setFilter} placeholder={tx('Alle')} options={[['yes', 'Nur Teilnehmende'], ['no', 'Nur Nicht-Erschienene']]} />
+        <Select value={filter} onChange={setFilter} placeholder={tx('Alle')} options={[['yes', tx('Nur Teilnehmende')], ['no', tx('Nur Nicht-Erschienene')]]} />
         <span className="muted small">{regs.data ? tx('{total} Einträge', { total: String(regs.data.total) }) : ''}</span>
       </div>
       {regs.data?.registrations.length ? (
@@ -165,9 +165,9 @@ export function StatsTab({ form, w }: TabProps) {
                     <div className="muted small">{r.email}</div>
                   </td>
                   <td>{r.session_kind === 'ondemand' ? tx('Sofort, {v0}', { v0: dt(r.session_start) }) : fmtSession(r.session_start, tz)}</td>
-                  <td>{r.status === 'cancelled' ? <Badge tone="red">abgesagt</Badge> : r.attended ? <Badge tone="green">dabei</Badge> : new Date(r.session_start) > new Date() ? <Badge>angemeldet</Badge> : <Badge tone="yellow">{tx('nicht erschienen')}</Badge>}</td>
+                  <td>{r.status === 'cancelled' ? <Badge tone="red">{tx('abgesagt')}</Badge> : r.attended ? <Badge tone="green">{tx('dabei')}</Badge> : new Date(r.session_start) > new Date() ? <Badge>{tx('angemeldet')}</Badge> : <Badge tone="yellow">{tx('nicht erschienen')}</Badge>}</td>
                   <td className="num">{r.attended ? `${r.watch_pct} % (${fmtDuration(r.watched_s)})` : '–'}</td>
-                  <td>{r.purchased ? <Badge tone="green">gekauft {euros(r.purchase_cents)}</Badge> : r.cta_clicked ? <Badge tone="blue">angeklickt</Badge> : '–'}</td>
+                  <td>{r.purchased ? <Badge tone="green">{tx('gekauft {price}', { price: euros(r.purchase_cents) })}</Badge> : r.cta_clicked ? <Badge tone="blue">{tx('angeklickt')}</Badge> : '–'}</td>
                   <td>{r.replay_watched ? '✓' : '–'}</td>
                 </tr>
               ))}

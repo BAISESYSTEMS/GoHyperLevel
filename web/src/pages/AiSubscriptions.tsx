@@ -4,7 +4,7 @@ import { useSession } from '../session';
 import { Badge, Check, Modal, Spinner, act, confirmAsk, toast, useLoad } from '../ui';
 import './AiGallery.css';
 import { SortableGrid } from '../sortable/Sortable';
-import { useT } from '../i18n';
+import { intlLocale, tr, useT } from '../i18n';
 
 /**
  * Einstellungen → KI-Anbieter, top: "Mit deinem Abo". Two big cards:
@@ -20,26 +20,27 @@ const USAGE_URL = 'https://chatgpt.com/settings/usage';
 const POLICY_URL = 'https://code.claude.com/docs/en/legal-and-compliance#authentication-and-credential-use';
 const OPENAI_POLICY_URL = 'https://developers.openai.com/siwc/token-sharing-open-source';
 
-const when = (iso?: string | null) => (iso ? new Date(iso).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' }) : '–');
-const day = (iso?: string | null) => (iso ? new Date(iso).toLocaleDateString('de-DE', { dateStyle: 'medium' }) : '–');
+const when = (iso?: string | null) => (iso ? new Date(iso).toLocaleString(intlLocale(), { dateStyle: 'medium', timeStyle: 'short' }) : '–');
+const day = (iso?: string | null) => (iso ? new Date(iso).toLocaleDateString(intlLocale(), { dateStyle: 'medium' }) : '–');
 export function ago(iso?: string | null, nowMs = Date.now()) {
-  if (!iso) return 'noch nie';
+  const t = tr('ai');
+  if (!iso) return t('noch nie');
   const s = Math.max(0, Math.round((nowMs - Date.parse(iso)) / 1000));
-  if (s < 10) return 'gerade eben';
-  if (s < 90) return `vor ${s} s`;
-  if (s < 5400) return `vor ${Math.round(s / 60)} Min`;
-  if (s < 129_600) return `vor ${Math.round(s / 3600)} Std`;
-  return `vor ${Math.round(s / 86_400)} Tagen`;
+  if (s < 10) return t('gerade eben');
+  if (s < 90) return t('vor {n} s', { n: s });
+  if (s < 5400) return t('vor {n} Min', { n: Math.round(s / 60) });
+  if (s < 129_600) return t('vor {n} Std', { n: Math.round(s / 3600) });
+  return t('vor {n} Tagen', { n: Math.round(s / 86_400) });
 }
 
-function CopyBtn({ text, label = 'Kopieren' }: { text: string; label?: string }) {
+function CopyBtn({ text, label }: { text: string; label?: string }) {
   const tx = useT('ai');
   const [done, setDone] = useState(false);
   return (
     <button
       type="button"
       className="btn secondary aisub-btn"
-      aria-label={`${label}: ${text.slice(0, 40)}`}
+      aria-label={`${label ?? tx('Kopieren')}: ${text.slice(0, 40)}`}
       onClick={async () => {
         try {
           await navigator.clipboard?.writeText(text);
@@ -50,7 +51,7 @@ function CopyBtn({ text, label = 'Kopieren' }: { text: string; label?: string })
         }
       }}
     >
-      {done ? tx('Kopiert ✓') : label}
+      {done ? tx('Kopiert ✓') : (label ?? tx('Kopieren'))}
     </button>
   );
 }
@@ -139,7 +140,7 @@ function ChatGptConnect({ onClose, onDone, again }: { onClose: () => void; onDon
                       {tx('ChatGPT öffnen ↗')}
                     </a>
                     <CopyBtn text={url} label={tx('Link kopieren')} />
-                    <span className="aisub-note">{tx('Gültig bis')} {new Date(expires).toLocaleTimeString('de-DE', { timeStyle: 'short' })} {tx('Uhr.')}</span>
+                    <span className="aisub-note">{tx('Gültig bis')} {new Date(expires).toLocaleTimeString(intlLocale(), { timeStyle: 'short' })} {tx('Uhr.')}</span>
                   </div>
                 )}
               </div>
@@ -268,13 +269,13 @@ function ChatGptCard({ data, reload, onBridge, open, setOpen }: { data: any; rel
             <dd>{tx('erneuert sich selbst · läuft {v0} ab', { v0: when(c.access_expires_at) })}</dd>
             <dt>{tx('Zuletzt genutzt')}</dt>
             <dd>
-              {tx('{v0} · 30 Tage:', { v0: ago(c.last_used_at) })} {c.last30.calls} {tx('Anfragen,')} {(c.last30.input_tokens + c.last30.output_tokens).toLocaleString('de-DE')} {tx('Tokens')}
+              {tx('{v0} · 30 Tage:', { v0: ago(c.last_used_at) })} {c.last30.calls} {tx('Anfragen,')} {(c.last30.input_tokens + c.last30.output_tokens).toLocaleString(intlLocale())} {tx('Tokens')}
             </dd>
           </dl>
           {c.status_message && <div className="aisub-callout warn" style={{ margin: 0 }}>{c.status_message}</div>}
           <div className="aisub-device-fields">
-            {modelSelect('model', 'Modell')}
-            {modelSelect('werkstatt_model', 'Modell für die Werkstatt')}
+            {modelSelect('model', tx('Modell'))}
+            {modelSelect('werkstatt_model', tx('Modell für die Werkstatt'))}
           </div>
           <div className="aisub-uses" role="group" aria-label={tx('Wofür darf dein Abo genutzt werden?')}>
             {data.uses.map((u: any) => (

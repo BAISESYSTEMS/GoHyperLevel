@@ -66,7 +66,7 @@ function QuotaEditor({ data, onClose, onSaved }: { data: any; onClose: () => voi
         </tbody>
       </table>
       <Field label={tx('Wer sieht die Zahlen der anderen?')} hint={tx('Ohne Auswahl: alle – außer Personen, deren Deals durch Datensatz-Zugriff eingeschränkt sind (sie sehen nur sich).')}>
-        <Select value={lb} onChange={setLb} options={[['', 'Standard'], ['all', 'Alle sehen alle'], ['own', 'Jeder sieht nur sich (und sein Team)'], ['off', 'Niemand (nur Admins)']]} />
+        <Select value={lb} onChange={setLb} options={[['', tx('Standard')], ['all', tx('Alle sehen alle')], ['own', tx('Jeder sieht nur sich (und sein Team)')], ['off', tx('Niemand (nur Admins)')]]} />
       </Field>
     </Modal>
   );
@@ -122,7 +122,7 @@ export function SalesQuotas() {
   return (
     <div data-tour="quota-page">
       <div className="sales-bar">
-        <Tabs tabs={[['month', 'Monat'], ['quarter', 'Quartal']]} value={kind} onChange={(v) => (setKind(v), setStart(''))} />
+        <Tabs tabs={[['month', tx('Monat')], ['quarter', tx('Quartal')]]} value={kind} onChange={(v) => (setKind(v), setStart(''))} />
         {data && (
           <>
             <button className="btn secondary" onClick={() => setStart(data.period.prev)} aria-label={tx('Vorige Periode')}>‹</button>
@@ -133,7 +133,7 @@ export function SalesQuotas() {
         )}
         <span className="grow" />
         <div style={{ flex: '1 1 210px', maxWidth: 260 }}>
-          <Select value={metric} onChange={setMetric} options={Object.entries<string>(data?.metric_labels ?? { won_value: 'Gewonnener Umsatz', won_count: 'Gewonnene Deals' })} />
+          <Select value={metric} onChange={setMetric} options={Object.entries<string>(data?.metric_labels ?? { won_value: 'Gewonnener Umsatz', won_count: 'Gewonnene Deals' }).map(([k, l]): [string, string] => [k, tx(l)])} />
         </div>
         {data?.can_edit && (
           <button className="btn" onClick={() => setEdit(true)} data-tour="quota-edit">

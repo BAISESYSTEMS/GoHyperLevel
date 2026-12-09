@@ -8,7 +8,7 @@ import { MoreFields } from '../areas/fields';
 import { AiSubscriptions } from './AiSubscriptions';
 import { Gallery, ModelsModal } from './AiGallery';
 import '../agent/agent.css';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 
 /**
  * KI-Anbieter (BYOK): bring your own key for any model – text (OpenAI, Anthropic, Gemini, OpenRouter,
@@ -64,7 +64,7 @@ export function ModelPicker({ value, onChange, connectionId, suggestions, placeh
     if (r) {
       setLive(r.models);
       // "$0,80 / $3,20 je 1 Mio." next to the model id where the provider's list states prices
-      setPrices(Object.fromEntries((r.details ?? []).filter((d: any) => d.in !== undefined).map((d: any) => [d.id, d.free ? 'kostenlos' : `$${d.in} / $${d.out} je 1 Mio. Tokens`])));
+      setPrices(Object.fromEntries((r.details ?? []).filter((d: any) => d.in !== undefined).map((d: any) => [d.id, d.free ? t('kostenlos') : t('${in} / ${out} je 1 Mio. Tokens', { in: d.in, out: d.out })])));
       if (r.error) toast(t('Modell-Liste nicht verfügbar: {error}', { error: String(r.error) }));
     }
   };
@@ -161,7 +161,7 @@ function ConnectionForm({ preset, conn, meta, agency, onClose, onSaved }: { pres
         </Field>
         {!conn && admin ? (
           <Field label={t('Gilt für')}>
-            <Select value={f.scope} onChange={(v) => set({ scope: v })} options={[['location', 'Diesen Sub-Account'], ['agency', 'Alle Sub-Accounts (Agentur)']]} />
+            <Select value={f.scope} onChange={(v) => set({ scope: v })} options={[['location', t('Diesen Sub-Account')], ['agency', t('Alle Sub-Accounts (Agentur)')]]} />
           </Field>
         ) : (
           <div />
@@ -207,7 +207,7 @@ function ConnectionForm({ preset, conn, meta, agency, onClose, onSaved }: { pres
         <div className="card" style={{ marginTop: 8 }}>
           <div className="grid2">
             <Field label={t('Anmeldung')}>
-              <Select value={f.auth_style} onChange={(v) => set({ auth_style: v })} options={AUTH.filter(([k]) => k !== 'query' || preset.wire === 'http')} />
+              <Select value={f.auth_style} onChange={(v) => set({ auth_style: v })} options={AUTH.filter(([k]) => k !== 'query' || preset.wire === 'http').map(([k, l]) => [k, t(l)] as [string, string])} />
             </Field>
             {(f.auth_style === 'header' || f.auth_style === 'query') && (
               <Field label={f.auth_style === 'query' ? t('Name des URL-Parameters') : t('Header-Name')}>
@@ -281,7 +281,7 @@ function Routing({ data, meta, agency, onChange }: { data: any; meta: any; agenc
     <div className="card" data-tour="aic-routing">
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
         <h2 style={{ margin: 0 }}>{t('Wofür welches Modell?')}</h2>
-        {admin && !agency && <Select value={scope} onChange={(v) => setScope(v as any)} options={[['location', 'Dieser Sub-Account'], ['agency', 'Agentur-Standard']]} />}
+        {admin && !agency && <Select value={scope} onChange={(v) => setScope(v as any)} options={[['location', t('Dieser Sub-Account')], ['agency', t('Agentur-Standard')]]} />}
       </div>
       <p className="muted small">{t('„Automatisch“ nimmt die erste passende Verbindung (Sub-Account vor Agentur). Schnelle KI-Texte und Zusammenfassungen bleiben ohne Zuordnung beim Anbieter des KI-Assistenten.')}</p>
       <table className="aic-routing">
@@ -302,7 +302,7 @@ function Routing({ data, meta, agency, onChange }: { data: any; meta: any; agenc
               <tr key={u.id}>
                 <td>{u.label}</td>
                 <td>
-                  <Select value={r?.connection_id ?? ''} onChange={(v) => void save(u.id, v)} options={[['', 'Automatisch'], ...options.map((c: any) => [c.id, `${c.label}${c.scope === 'agency' && scope === 'location' ? ' (Agentur)' : ''}`] as [string, string])]} />
+                  <Select value={r?.connection_id ?? ''} onChange={(v) => void save(u.id, v)} options={[['', t('Automatisch')], ...options.map((c: any) => [c.id, c.scope === 'agency' && scope === 'location' ? t('{label} (Agentur)', { label: c.label }) : String(c.label)] as [string, string])]} />
                 </td>
                 <td>
                   {r?.connection_id ? <input key={`${r.connection_id}:${r.model ?? ''}`} defaultValue={r.model ?? ''} placeholder={t('Standard der Verbindung')} onBlur={(e) => e.target.value.trim() !== (r.model ?? '') && void save(u.id, r.connection_id, e.target.value.trim())} /> : <span className="muted small">–</span>}
@@ -320,7 +320,7 @@ function Routing({ data, meta, agency, onChange }: { data: any; meta: any; agenc
                     </MoreFields>
                   )}
                 </td>
-                <td className="small">{eff ? `${eff.label} · ${eff.model || '–'}` : <span className="muted">keine</span>}</td>
+                <td className="small">{eff ? `${eff.label} · ${eff.model || '–'}` : <span className="muted">{t('keine')}</span>}</td>
               </tr>
             );
           })}
@@ -346,7 +346,7 @@ export function AiConnections({ agency = false }: { agency?: boolean }) {
   const capLabels = Object.fromEntries(meta.data.capabilities.map((c: any) => [c.id, c.label]));
   const presetOf = (id: string) => meta.data.presets.find((p: any) => p.id === id);
   const conns = data.data.connections.filter((c: any) => (agency ? c.scope === 'agency' : true));
-  const usd = (v: number) => `${(v ?? 0).toLocaleString('de-DE', { maximumFractionDigits: 4 })} $`;
+  const usd = (v: number) => `${(v ?? 0).toLocaleString(intlLocale(), { maximumFractionDigits: 4 })} $`;
   return (
     <>
       <p className="muted">
@@ -369,7 +369,7 @@ export function AiConnections({ agency = false }: { agency?: boolean }) {
                     {c.implicit ? (' ' + t('· aus dem KI-Assistenten')) : ''}
                   </div>
                 </div>
-                {!c.enabled ? <Badge>aus</Badge> : c.status === 'ok' ? <Badge tone="green">{t('geprüft')}</Badge> : c.status === 'error' ? <Badge tone="red">{t('Fehler')}</Badge> : c.status === 'warning' ? <Badge tone="yellow">{t('Hinweis')}</Badge> : null}
+                {!c.enabled ? <Badge>{t('aus')}</Badge> : c.status === 'ok' ? <Badge tone="green">{t('geprüft')}</Badge> : c.status === 'error' ? <Badge tone="red">{t('Fehler')}</Badge> : c.status === 'warning' ? <Badge tone="yellow">{t('Hinweis')}</Badge> : null}
               </div>
               <Caps caps={c.capabilities} labels={capLabels} />
               <div className="small">

@@ -178,7 +178,16 @@ export type RunStep = TourStep & { special?: 'context' | 'outro' };
  * A step without its own route plays on the page of the step before – unless that one was an action
  * that changes the screen (click, navigate, wait); this way jumping back or resuming opens the right page.
  */
-export function composeSteps(tour: Tour, a: Access): RunStep[] {
+export const STEP_WORDS = {
+  practiceTitle: 'Wo möchtest du üben?',
+  practiceText: 'In dieser Tour legst du selbst etwas an. Am besten übst du in der **Übungs-Firma** – dort sind alle Kunden erfunden und nichts wird verschickt.',
+  done: 'Geschafft!',
+  chapterDone: (n: number) => `Kapitel ${n} geschafft!`,
+  learned: 'Das hast du gelernt:',
+};
+
+/** `words`: the texts of the cards the tour adds itself, in the UI language (the tour card passes them translated). */
+export function composeSteps(tour: Tour, a: Access, words: typeof STEP_WORDS = STEP_WORDS): RunStep[] {
   let page: string | undefined;
   const steps: RunStep[] = tour.steps
     .filter((s) => stepVisible(s, a))
@@ -188,8 +197,8 @@ export function composeSteps(tour: Tour, a: Access): RunStep[] {
       if (s.kind === 'click' || s.kind === 'navigate' || s.kind === 'wait') page = undefined;
       return out;
     });
-  const intro: RunStep[] = tour.practice && a.admin ? [{ special: 'context', title: 'Wo möchtest du üben?', text: 'In dieser Tour legst du selbst etwas an. Am besten übst du in der **Übungs-Firma** – dort sind alle Kunden erfunden und nichts wird verschickt.' }] : [];
-  return [...intro, ...steps, { special: 'outro', title: tour.chapter ? `Kapitel ${tour.chapter} geschafft!` : 'Geschafft!', text: 'Das hast du gelernt:' }];
+  const intro: RunStep[] = tour.practice && a.admin ? [{ special: 'context', title: words.practiceTitle, text: words.practiceText }] : [];
+  return [...intro, ...steps, { special: 'outro', title: tour.chapter ? words.chapterDone(tour.chapter) : words.done, text: words.learned }];
 }
 
 /** Where a resumed tour starts: the step itself, or the last one before it that opens its own page. */

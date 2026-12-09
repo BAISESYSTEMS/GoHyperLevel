@@ -57,7 +57,7 @@ export function CogneeAgencySetup() {
         <Input value={f.base_url} onChange={(x) => set({ base_url: x })} placeholder="https://cognee.example.com" autoComplete="off" />
       </Field>
       <Field label={tx('Anmeldung')}>
-        <Select value={f.auth_mode} onChange={(x) => set({ auth_mode: x, secret: '' })} options={[['password', 'E-Mail und Passwort (Cognee-Nutzer für HyperLevel)'], ['api_key', 'API-Schlüssel (Cognee → /api/v1/auth/api-keys)']]} />
+        <Select value={f.auth_mode} onChange={(x) => set({ auth_mode: x, secret: '' })} options={[['password', tx('E-Mail und Passwort (Cognee-Nutzer für HyperLevel)')], ['api_key', tx('API-Schlüssel (Cognee → /api/v1/auth/api-keys)')]]} />
       </Field>
       {password && (
         <Field label={tx('E-Mail des Cognee-Nutzers')}>
@@ -110,7 +110,7 @@ export function CogneeAgencySetup() {
       {test && <TestResult r={test} />}
       {v.configured && !test && v.last_test && (
         <p className="muted small">
-          {tx('Letzter Test {v0}:', { v0: dt(v.last_test.at) })} {v.last_test.ok ? <Badge tone="green">ok</Badge> : <Badge tone="red">fehlgeschlagen</Badge>} <PostureBadge state={v.posture?.state} />
+          {tx('Letzter Test {v0}:', { v0: dt(v.last_test.at) })} {v.last_test.ok ? <Badge tone="green">ok</Badge> : <Badge tone="red">{tx('fehlgeschlagen')}</Badge>} <PostureBadge state={v.posture?.state} />
         </p>
       )}
       {v.configured && <CogneeOverview />}
@@ -125,7 +125,7 @@ function TestResult({ r }: { r: Json }) {
       <ul className="cg-steps">
         {r.steps.map((st: Json) => (
           <li key={st.key}>
-            <Badge tone={st.ok ? (st.warn ? 'yellow' : 'green') : 'red'}>{st.ok ? (st.warn ? 'unklar' : 'ok') : tx('Fehler')}</Badge>
+            <Badge tone={st.ok ? (st.warn ? 'yellow' : 'green') : 'red'}>{st.ok ? (st.warn ? tx('unklar') : 'ok') : tx('Fehler')}</Badge>
             <span className="cg-step-label">{st.label}</span>
             <span className="muted small">{st.detail}</span>
           </li>
@@ -169,7 +169,7 @@ function CogneeOverview() {
               <tr key={r.id}>
                 <td>{r.name}</td>
                 <td>
-                  {r.enabled ? <Badge tone="green">an</Badge> : <Badge>aus</Badge>} {r.enabled && <span className="muted small">{r.types.length} {tx('Datentyp')}{r.types.length === 1 ? '' : 'en'}</span>}
+                  {r.enabled ? <Badge tone="green">{tx('an')}</Badge> : <Badge>{tx('aus')}</Badge>} {r.enabled && <span className="muted small">{tx.plural(r.types.length, { one: '{n} Datentyp', other: '{n} Datentypen' })}</span>}
                   {r.errors > 0 && (
                     <>
                       {' '}
@@ -184,7 +184,7 @@ function CogneeOverview() {
                 <td>{r.last_sync_at ? dt(r.last_sync_at) : '–'}</td>
                 <td>
                   <button className="btn small ghost" onClick={() => setAccount(r)}>
-                    {r.account === 'override' ? <Badge tone="blue">eigener: {r.account_label}</Badge> : tx('Agentur-Zugang')}
+                    {r.account === 'override' ? <Badge tone="blue">{tx('eigener: {label}', { label: r.account_label })}</Badge> : tx('Agentur-Zugang')}
                   </button>
                 </td>
                 <td style={{ whiteSpace: 'nowrap' }}>
@@ -291,7 +291,7 @@ function AccountDialog({ row, onClose }: { row: Json; onClose: () => void }) {
         {tx('Jetzt:')} {own ? <Badge tone="blue">{tx('eigener Zugang (')}{row.account_label})</Badge> : <Badge>{tx('Zugang der Agentur')}</Badge>}
       </p>
       <Field label={tx('Anmeldung')}>
-        <Select value={mode} onChange={setMode} options={[['password', 'E-Mail und Passwort'], ['api_key', 'API-Schlüssel']]} />
+        <Select value={mode} onChange={setMode} options={[['password', tx('E-Mail und Passwort')], ['api_key', tx('API-Schlüssel')]]} />
       </Field>
       {mode === 'password' && (
         <Field label={tx('E-Mail des Cognee-Nutzers')}>

@@ -5,11 +5,11 @@ import { PRESETS, presetInput } from '../../../server/services/calc-presets';
 import { KPI_ROWS, formatKpi, type Comparison, type Kpis } from '../../../server/services/calc-summary';
 import { api, currentLocation, dt } from '../api';
 import { Empty, Field, Input, PageHead, Spinner, Textarea, act, confirmAsk, navigate, toast, toastError, useLoad } from '../ui';
-import { CalcContext, CalcModal, type CalcCtx } from './CalcKit';
+import { CalcContext, CalcModal, useCalcText, type CalcCtx } from './CalcKit';
 import { CalcInputs } from './CalcInputs';
 import { Detail, Headline, Matrix, type Focus, type Period } from './CalcResults';
 import './calc.css';
-import { useT } from '../i18n';
+import { intlLocale, useLocale, useT } from '../i18n';
 
 /**
  * Gewinnrechner: "What do I earn at which price and how many customers – after all costs, fees and taxes?"
@@ -28,7 +28,7 @@ interface ScenarioItem {
   summary: Kpis | null;
 }
 
-const de = (v: number, d = 0) => new Intl.NumberFormat('de-DE', { maximumFractionDigits: d }).format(v);
+const de = (v: number, d = 0) => new Intl.NumberFormat(intlLocale(), { maximumFractionDigits: d }).format(v);
 const slug = (s: string) =>
   s
     .toLowerCase()
@@ -62,7 +62,10 @@ function download(name: string, text: string, type: string) {
 
 export function Calc({ id }: { id?: string }) {
   const tx = useT('calc');
-  const [input, setInput] = useState<CalcInput>(() => (id ? defaultInput() : (readDraft() ?? defaultInput())));
+  // The engine's texts in the UI language; its numbers in the UI locale (German: de-DE, as before).
+  const cx = useCalcText();
+  const locale = intlLocale(useLocale());
+  const [input, setInput] = useState<CalcInput>(() => (id ? defaultInput() : (readDraft() ?? cx.input(defaultInput()))));
   const [scenario, setScenario] = useState<{ id: string; name: string; note: string } | null>(null);
   const [baseline, setBaseline] = useState<string>('');
   const [presetKey, setPresetKey] = useState<string | null>(null);
@@ -126,7 +129,7 @@ export function Calc({ id }: { id?: string }) {
     if (id) openScenario(id);
     else if (preset && presetInput(preset)) {
       loaded.current = want;
-      setInput(presetInput(preset)!);
+      setInput(cx.input(presetInput(preset)!));
       setPresetKey(preset);
       setScenario(null);
       setBaseline('');
@@ -148,28 +151,28 @@ export function Calc({ id }: { id?: string }) {
       const rows = n.matrix.customers;
       const cols = n.matrix.columns === 'plan' ? n.pricing.plans.length : n.matrix.columns === 'factor' ? n.matrix.factors.length : n.matrix.prices.length;
       const cell = focus.cell && focus.cell.row < rows.length && focus.cell.col < cols ? focus.cell : null;
-      const res = run(n, { customers: cell ? rows[cell.row] : n.customers.count, column: cell ? cell.col : -1, sensitivity: true });
+      const res = run(n, { customers: cell ? rows[cell.row] : n.customers.count, column: cell ? cell.col : -1, sensitivity: true, locale });
       last.current = { input: n, res };
       return { ok: true as const, input: n, res, cell, error: '' };
     } catch (e) {
       return { ok: false as const, error: (e as Error).message, input: last.current?.input, res: last.current?.res, cell: null };
     }
-  }, [deferred, focus]);
+  }, [deferred, focus, locale]);
 
   const dirty = scenario ? JSON.stringify(input) !== baseline : false;
 
   const loadPreset = useCallback((key: string) => {
     const p = presetInput(key);
     if (!p) return;
-    setInput(p);
+    setInput(cx.input(p));
     setPresetKey(key);
     setFocus({ cell: null });
-    toast(tx('Vorlage „{v0}“ geladen', { v0: PRESETS.find((x) => x.key === key)?.name ?? key }));
-  }, []);
+    toast(tx('Vorlage „{v0}“ geladen', { v0: cx.t(PRESETS.find((x) => x.key === key)?.name ?? key) }));
+  }, [tx, cx]);
 
   const reset = () => {
     if (!confirmAsk(tx('Alle Eingaben auf die Standardwerte zurücksetzen?'))) return;
-    setInput(defaultInput());
+    setInput(cx.input(defaultInput()));
     setPresetKey(null);
     setScenario(null);
     setBaseline('');
@@ -180,7 +183,8 @@ export function Calc({ id }: { id?: string }) {
 
   const exportCsv = () => {
     if (!calc.res) return;
-    download(`gewinnrechner-${slug(scenario?.name ?? (presetKey ? SHORT[presetKey] : '') ?? '')}.csv`, csvDe(exportRows(calc.res)), 'text/csv;charset=utf-8');
+    // A CSV for German spreadsheets (decimal comma, German column names): its price labels are calculated in German too.
+    download(`gewinnrechner-${slug(scenario?.name ?? (presetKey ? SHORT[presetKey] : '') ?? '')}.csv`, csvDe(exportRows(calc.input ? run(calc.input) : calc.res)), 'text/csv;charset=utf-8');
   };
   const copyJson = async () => {
     try {
@@ -193,7 +197,7 @@ export function Calc({ id }: { id?: string }) {
 
   const res = calc.res;
   const inp = calc.input;
-  const focusLabel = res && inp ? (calc.cell ? `Bei ${de(res.focus.customers)} Kunden zu ${res.focus.column.label}` : `Deine Rechnung: ${de(res.focus.customers)} Kunden${inp.matrix.columns === 'plan' ? '' : ' zu den eingegebenen Preisen'}`) : '';
+  const focusLabel = res && inp ? (calc.cell ? tx('Bei {v0} Kunden zu {v1}', { v0: de(res.focus.customers), v1: cx.t(res.focus.column.label) }) : tx('Deine Rechnung: {v0} Kunden', { v0: de(res.focus.customers) }) + (inp.matrix.columns === 'plan' ? '' : ' ' + tx('zu den eingegebenen Preisen'))) : '';
 
   return (
     <CalcContext.Provider value={ctx}>
@@ -216,14 +220,14 @@ export function Calc({ id }: { id?: string }) {
         </PageHead>
 
         <p className="calc-disclaimer" role="note" data-tour="calc-disclaimer">
-          <strong>{DISCLAIMER}.</strong> {tx('Die Zahlen sind eine Rechenhilfe mit vereinfachten Annahmen; die Steuern ersetzen keine Beratung.')}
+          <strong>{cx.t(DISCLAIMER)}.</strong> {tx('Die Zahlen sind eine Rechenhilfe mit vereinfachten Annahmen; die Steuern ersetzen keine Beratung.')}
         </p>
 
         <div className="calc-presets" data-tour="calc-presets" role="group" aria-label={tx('Vorlagen')}>
           <span className="muted small">{tx('Vorlage:')}</span>
           {PRESETS.map((p) => (
-            <button key={p.key} type="button" className={`chip${presetKey === p.key ? ' on' : ''}`} onClick={() => loadPreset(p.key)} title={p.description} aria-pressed={presetKey === p.key}>
-              {SHORT[p.key] ?? p.name}
+            <button key={p.key} type="button" className={`chip${presetKey === p.key ? ' on' : ''}`} onClick={() => loadPreset(p.key)} title={cx.t(p.description)} aria-pressed={presetKey === p.key}>
+              {SHORT[p.key] ? tx(SHORT[p.key]) : cx.t(p.name)}
             </button>
           ))}
         </div>
@@ -279,8 +283,8 @@ export function Calc({ id }: { id?: string }) {
                   'Welcher Grundpreis bringt bei 200 Kunden 5.000 € Nettogewinn im Monat?',
                   'Vergleiche meine gespeicherten Szenarien im Gewinnrechner.',
                 ].map((q) => (
-                  <button key={q} type="button" className="chip" onClick={() => window.dispatchEvent(new CustomEvent('pghl:agent', { detail: { prompt: q } }))}>
-                    {q}
+                  <button key={q} type="button" className="chip" onClick={() => window.dispatchEvent(new CustomEvent('pghl:agent', { detail: { prompt: tx(q) } }))}>
+                    {tx(q)}
                   </button>
                 ))}
               </div>
@@ -368,12 +372,12 @@ function SaveModal({ input, presetKey, scenario, onClose, onSaved }: { input: Ca
           <button type="button" className={mode === 'update' ? 'on' : ''} onClick={() => (setMode('update'), setName(scenario.name), setNote(scenario.note))}>
             {tx('„{name}“ überschreiben', { name: scenario.name })}
           </button>
-          <button type="button" className={mode === 'new' ? 'on' : ''} onClick={() => (setMode('new'), setName(`${scenario.name} (Kopie)`))}>
+          <button type="button" className={mode === 'new' ? 'on' : ''} onClick={() => (setMode('new'), setName(tx('{v0} (Kopie)', { v0: scenario.name })))}>
             {tx('Als neues Szenario')}
           </button>
         </div>
       )}
-      <Field label="Name">
+      <Field label={tx('Name')}>
         <Input value={name} onChange={setName} maxLength={80} placeholder={tx('z. B. Standort-Modell, 300 Kunden')} autoFocus />
       </Field>
       <Field label={tx('Notiz (optional)')} hint={tx('Wofür ist das Szenario? Wer hat es geprüft?')}>
@@ -418,7 +422,7 @@ function ScenariosModal({ items, loading, currentId, onClose, onChanged, onOpen,
               <thead>
                 <tr>
                   <th aria-label={tx('Zum Vergleich wählen')} />
-                  <th>Name</th>
+                  <th>{tx('Name')}</th>
                   <th className="num">{tx('Kunden')}</th>
                   <th className="num">{tx('Nettogewinn/Monat')}</th>
                   <th className="num">{tx('Break-even')}</th>
@@ -437,8 +441,8 @@ function ScenariosModal({ items, loading, currentId, onClose, onChanged, onOpen,
                       {s.note && <div className="muted small">{s.note}</div>}
                     </td>
                     <td className="num">{s.summary ? de(s.summary.customers) : '–'}</td>
-                    <td className={`num${s.summary && s.summary.net_profit_month < 0 ? ' neg' : ''}`}>{s.summary ? formatKpi(s.summary.net_profit_month, 'eur') : '–'}</td>
-                    <td className="num">{s.summary?.breakeven_customers == null ? 'nie' : tx('ab {v0}', { v0: de(s.summary.breakeven_customers) })}</td>
+                    <td className={`num${s.summary && s.summary.net_profit_month < 0 ? ' neg' : ''}`}>{s.summary ? formatKpi(s.summary.net_profit_month, 'eur', intlLocale()) : '–'}</td>
+                    <td className="num">{s.summary?.breakeven_customers == null ? tx('nie') : tx('ab {v0}', { v0: de(s.summary.breakeven_customers) })}</td>
                     <td className="small muted">
                       {dt(s.updated_at)}
                       {s.created_by ? ` · ${s.created_by}` : ''}
@@ -470,7 +474,10 @@ function ScenariosModal({ items, loading, currentId, onClose, onChanged, onOpen,
 
 function CompareTable({ cmp }: { cmp: Comparison }) {
   const tx = useT('calc');
+  const cx = useCalcText();
   const unit = (k: keyof Kpis) => KPI_ROWS.find((r) => r.key === k)!.unit;
+  // Labels and the disclaimer come from the server in the UI language; the figures are formatted here.
+  const kpi = (v: number | null, k: keyof Kpis) => cx.t(formatKpi(v, unit(k), intlLocale()));
   return (
     <>
       <div className="table-wrap">
@@ -491,11 +498,11 @@ function CompareTable({ cmp }: { cmp: Comparison }) {
                 <td className="strong">{r.label}</td>
                 {r.values.map((v, i) => (
                   <td key={i} className={`num${r.best === i ? ' best' : ''}${v !== null && v < 0 ? ' neg' : ''}`}>
-                    {formatKpi(v, unit(r.key))}
+                    {kpi(v, r.key)}
                     {i > 0 && r.deltas[i] !== null && r.deltas[i] !== 0 && (
                       <div className="muted small">
                         {r.deltas[i]! > 0 ? '+' : '−'}
-                        {formatKpi(Math.abs(r.deltas[i]!), unit(r.key))}
+                        {kpi(Math.abs(r.deltas[i]!), r.key)}
                       </div>
                     )}
                   </td>

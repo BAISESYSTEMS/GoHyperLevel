@@ -21,8 +21,8 @@ export const EMAIL_PROVIDER_OPTIONS: [string, string][] = [
 export const SMS_PROVIDER_OPTIONS: [string, string][] = [
   ['seven', 'seven.io (Deutschland/EU)'],
   ['bird', 'Bird / MessageBird'],
-  ['vonage', 'Vonage'],
-  ['plivo', 'Plivo'],
+  ['vonage', 'Vonage'], // i18n-ignore (brand name)
+  ['plivo', 'Plivo'], // i18n-ignore (brand name)
 ];
 export const isApiProvider = (kind: 'mail' | 'sms', p: string) => (kind === 'mail' ? EMAIL_PROVIDER_OPTIONS : SMS_PROVIDER_OPTIONS).some(([k]) => k === p);
 
@@ -75,7 +75,7 @@ export function ProviderPanel({ kind, provider, onSaved }: { kind: 'mail' | 'sms
         <strong>{d.label}</strong>
         <SignupLink id={provider} />
         {d.configured ? <Badge tone="green">eingerichtet</Badge> : <Badge>{t('unvollständig')}</Badge>}
-        {s.data.active === provider && <Badge tone="blue">aktiv</Badge>}
+        {s.data.active === provider && <Badge tone="blue">{t('aktiv')}</Badge>}
       </div>
       <div className="grid2">
         {d.fields.secrets.map((x: any) => (
@@ -103,7 +103,7 @@ export function ProviderPanel({ kind, provider, onSaved }: { kind: 'mail' | 'sms
         )}
       </div>
       {d.webhook_url ? (
-        <Field label={kind === 'mail' ? (d.inbound ? t('Webhook für Zustell-Meldungen und eingehende Mails') : t('Webhook für Zustell-Meldungen')) : t('Webhook für Zustellberichte und eingehende SMS')} hint={<>{t('{v0} Prüfung:', { v0: WEBHOOK_HINT[provider] })} {d.signed}.</>}>
+        <Field label={kind === 'mail' ? (d.inbound ? t('Webhook für Zustell-Meldungen und eingehende Mails') : t('Webhook für Zustell-Meldungen')) : t('Webhook für Zustellberichte und eingehende SMS')} hint={<>{t('{v0} Prüfung:', { v0: WEBHOOK_HINT[provider] ? t(WEBHOOK_HINT[provider]) : '' })} {d.signed}.</>}>
           <CodeBox text={d.webhook_url} />
         </Field>
       ) : (

@@ -67,7 +67,7 @@ export const resetCallStatus = () => statusCache.clear();
  * Call button: with the browser phone on, the call runs in the browser; otherwise click-to-call
  * (your phone rings first, then Twilio connects the contact). Hidden until telephony is set up.
  */
-export function CallButton({ contactId, phone, label = 'Anrufen', onStarted }: { contactId: string; phone?: string; label?: string; onStarted?: () => void }) {
+export function CallButton({ contactId, phone, label, onStarted }: { contactId: string; phone?: string; label?: string; onStarted?: () => void }) {
   const tx = useT('calls');
   const st = useCallStatus();
   const browser = usePhone().status === 'ready';
@@ -89,7 +89,7 @@ export function CallButton({ contactId, phone, label = 'Anrufen', onStarted }: {
         }
       }}
     >
-      <Icon name="phone" size={14} /> {busy ? tx('Wählt…') : label}
+      <Icon name="phone" size={14} /> {busy ? tx('Wählt…') : (label ?? tx('Anrufen'))}
     </button>
   );
 }
@@ -151,7 +151,7 @@ export function Calls({ tab, item }: { tab?: string; item?: string }) {
         )}
       </PageHead>
       <div style={{ margin: '0 0 12px' }} data-tour="calls-tabs">
-        <Tabs tabs={tops.map(([k, l]) => [k, l])} value={cur} onChange={(k) => navigate(k === 'log' ? 'calls' : `calls/${k}`)} />
+        <Tabs tabs={tops.map(([k, l]): [string, string] => [k, tx(l)])} value={cur} onChange={(k) => navigate(k === 'log' ? 'calls' : `calls/${k}`)} />
       </div>
       {cur === 'log' && <CallLog />}
       {cur === 'ivr' && <CallsFlows />}
@@ -196,7 +196,7 @@ function CallLog() {
         </SortableGrid>
       )}
       <div className="row" style={{ alignItems: 'center', marginBottom: 10 }}>
-        <Tabs tabs={TABS} value={tab} onChange={setTab} />
+        <Tabs tabs={TABS.map(([k, l]): [string, string] => [k, tx(l)])} value={tab} onChange={setTab} />
         <div style={{ width: 260, marginLeft: 'auto' }} data-tour="calls-search">
           <Input value={q} onChange={setQ} placeholder={tx('Nummer, Name, Transkription…')} />
         </div>
@@ -210,7 +210,7 @@ function CallLog() {
               <tr>
                 <th></th>
                 <th>{tx('Kontakt')}</th>
-                <th>Status</th>
+                <th>{tx('Status')}</th>
                 <th>{tx('Dauer')}</th>
                 <th>{tx('Wann')}</th>
                 <th>{tx('Voicemail / Aufnahme')}</th>
@@ -223,7 +223,7 @@ function CallLog() {
                 const number = c.direction === 'in' ? c.from_number : c.to_number;
                 return (
                   <tr key={c.id} className={c.missed ? 'missed' : ''}>
-                    <td title={c.direction === 'in' ? 'eingehend' : 'ausgehend'}>
+                    <td title={c.direction === 'in' ? tx('eingehend') : tx('ausgehend')}>
                       <Icon name={callIcon(c)} />
                     </td>
                     <td>
@@ -232,11 +232,11 @@ function CallLog() {
                       <CallMeta c={c} />
                     </td>
                     <td>
-                      <Badge tone={tone}>{label}</Badge>
+                      <Badge tone={tone}>{tx(label)}</Badge>
                       {String(c.reason).startsWith('ai') && (
                         <>
                           {' '}
-                          <Badge tone="purple">KI</Badge>
+                          <Badge tone="purple">{tx('KI')}</Badge>
                         </>
                       )}
                       {c.missed && c.reason === 'closed' && <div className="muted small">{tx('außerhalb der Zeiten')}</div>}
@@ -418,9 +418,9 @@ export function TelephonySettings() {
             value={s.hours_mode}
             onChange={(v) => set({ hours_mode: v })}
             options={[
-              ['hours', 'Zu Geschäftszeiten weiterleiten, sonst Voicemail'],
-              ['always', 'Immer weiterleiten'],
-              ['never', 'Nie weiterleiten – immer Voicemail'],
+              ['hours', tx('Zu Geschäftszeiten weiterleiten, sonst Voicemail')],
+              ['always', tx('Immer weiterleiten')],
+              ['never', tx('Nie weiterleiten – immer Voicemail')],
             ]}
           />
         </Field>
@@ -431,10 +431,10 @@ export function TelephonySettings() {
             </div>
             {DAYS.map(([k, l]) => (
               <div key={k} className="hours-row">
-                <Check checked={!!s.hours[k]?.open} onChange={(v) => setDay(k, { open: v })} label={l} />
-                <Input type="time" value={s.hours[k]?.from} onChange={(v) => setDay(k, { from: v })} disabled={!s.hours[k]?.open} aria-label={tx('{l} von', { l })} />
-                <span className="muted">bis</span>
-                <Input type="time" value={s.hours[k]?.to} onChange={(v) => setDay(k, { to: v })} disabled={!s.hours[k]?.open} aria-label={tx('{l} bis', { l })} />
+                <Check checked={!!s.hours[k]?.open} onChange={(v) => setDay(k, { open: v })} label={tx(l)} />
+                <Input type="time" value={s.hours[k]?.from} onChange={(v) => setDay(k, { from: v })} disabled={!s.hours[k]?.open} aria-label={tx('{l} von', { l: tx(l) })} />
+                <span className="muted">{tx('bis')}</span>
+                <Input type="time" value={s.hours[k]?.to} onChange={(v) => setDay(k, { to: v })} disabled={!s.hours[k]?.open} aria-label={tx('{l} bis', { l: tx(l) })} />
               </div>
             ))}
           </div>

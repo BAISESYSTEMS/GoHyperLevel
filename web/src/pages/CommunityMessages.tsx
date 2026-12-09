@@ -11,6 +11,7 @@ import { useT } from '../i18n';
  */
 
 export function MessagesTab({ group, onChange }: { group: any; onChange: () => void }) {
+  const tx = useT('community');
   const [sub, setSub] = useState('inbox');
   const reports = useLoad(() => api.get<any[]>('/api/community/dm-reports'), []);
   return (
@@ -19,10 +20,10 @@ export function MessagesTab({ group, onChange }: { group: any; onChange: () => v
         value={sub}
         onChange={setSub}
         tabs={[
-          ['inbox', 'Postfach'],
-          ['reports', `Gemeldete Nachrichten${reports.data?.length ? ` (${reports.data.length})` : ''}`],
-          ['team', 'Admins & Moderatoren'],
-          ['features', 'Mitglieder-Funktionen'],
+          ['inbox', tx('Postfach')],
+          ['reports', `${tx('Gemeldete Nachrichten')}${reports.data?.length ? ` (${reports.data.length})` : ''}`],
+          ['team', tx('Admins & Moderatoren')],
+          ['features', tx('Mitglieder-Funktionen')],
         ]}
       />
       {sub === 'inbox' && <Inbox group={group} />}
@@ -50,7 +51,7 @@ function Inbox({ group }: { group: any }) {
                 <li key={t.thread_id}>
                   <div className="grow">
                     <div>
-                      <strong>{t.name}</strong> {t.unread > 0 && <Badge tone="red">{t.unread} neu</Badge>}
+                      <strong>{t.name}</strong> {t.unread > 0 && <Badge tone="red">{tx('{n} neu', { n: String(t.unread) })}</Badge>}
                     </div>
                     <div className="muted small">
                       {t.email} · {ago(t.last_message_at)}
@@ -153,13 +154,13 @@ function Reports({ list }: { list: ReturnType<typeof useLoad<any[]>> }) {
             {tx('Gemeldet wurde die Nachricht von')} <strong>{r.sender.name}</strong> ({r.sender.email || 'Team'}).
           </p>
           <div className="cma-actions">
-            <button className="btn secondary" onClick={() => settle(r, 'dismiss', 'In Ordnung')}>
+            <button className="btn secondary" onClick={() => settle(r, 'dismiss', tx('In Ordnung'))}>
               {tx('In Ordnung')}
             </button>
-            <button className="btn secondary" onClick={() => settle(r, 'remove', 'Nachricht entfernt')}>
+            <button className="btn secondary" onClick={() => settle(r, 'remove', tx('Nachricht entfernt'))}>
               {tx('Nachricht entfernen')}
             </button>
-            <button className="btn danger" onClick={async () => (await confirmAsk(tx('{name} sperren und die Nachricht entfernen?', { name: String(r.sender.name) }))) && settle(r, 'ban', 'Gesperrt')}>
+            <button className="btn danger" onClick={async () => (await confirmAsk(tx('{name} sperren und die Nachricht entfernen?', { name: String(r.sender.name) }))) && settle(r, 'ban', tx('Gesperrt'))}>
               {tx('Absender sperren')}
             </button>
           </div>
@@ -191,7 +192,7 @@ function Staff({ group, onChange }: { group: any; onChange: () => void }) {
                     <strong>{s.name}</strong> <Badge tone={s.role === 'admin' ? 'purple' : 'blue'}>{s.role === 'admin' ? 'Admin' : tx('Moderator')}</Badge>
                     <div className="muted small">{s.email}</div>
                   </div>
-                  <button className="btn small ghost" onClick={async () => (await confirmAsk(tx('{name} die Rolle nehmen?', { name: String(s.name) }))) && run(() => api.del(`/api/community/groups/${group.id}/staff/${s.contact_id}`), 'Rolle entfernt', () => (void list.reload(), onChange()))}>
+                  <button className="btn small ghost" onClick={async () => (await confirmAsk(tx('{name} die Rolle nehmen?', { name: String(s.name) }))) && run(() => api.del(`/api/community/groups/${group.id}/staff/${s.contact_id}`), tx('Rolle entfernt'), () => (void list.reload(), onChange()))}>
                     {tx('Rolle entfernen')}
                   </button>
                 </li>
@@ -210,7 +211,7 @@ function Staff({ group, onChange }: { group: any; onChange: () => void }) {
       {adding !== null && (
         <Modal title={tx('Rolle vergeben')} onClose={() => setAdding(null)}>
           <Field label={tx('Rolle')}>
-            <Select value={role} onChange={setRole} options={[['moderator', 'Moderator – Inhalte moderieren'], ['admin', 'Admin – zusätzlich Beitrittsanfragen']]} />
+            <Select value={role} onChange={setRole} options={[['moderator', tx('Moderator – Inhalte moderieren')], ['admin', tx('Admin – zusätzlich Beitrittsanfragen')]]} />
           </Field>
           <MemberPick
             group={group}
@@ -236,7 +237,7 @@ function Features({ group }: { group: any }) {
   if (ext.data && !f) setF(structuredClone(ext.data));
   if (!f) return <Spinner />;
   const set = (k: string, patch: any) => setF({ ...f, [k]: { ...f[k], ...patch } });
-  const save = () => run(() => api.put(`/api/community/groups/${group.id}/ext`, { dms: f.dms, directory: f.directory, map: f.map, online: f.online, video: f.video, live: f.live }), 'Gespeichert');
+  const save = () => run(() => api.put(`/api/community/groups/${group.id}/ext`, { dms: f.dms, directory: f.directory, map: f.map, online: f.online, video: f.video, live: f.live }), tx('Gespeichert'));
   return (
     <div className="cma-grid">
       <Sec title={tx('Private Nachrichten')} lead={tx('Mitglieder einer Gruppe können sich privat schreiben, blockieren und Nachrichten melden. Es gibt Grenzen gegen Spam.')}>

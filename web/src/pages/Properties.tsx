@@ -34,7 +34,7 @@ function PropertyModal({ object, prop, groups, contact, onClose, onSaved }: { ob
           <Input value={p.key} onChange={(v) => setP({ ...p, key: v })} disabled={!!prop} placeholder="vertragsende" className="mono" />
         </Field>
         <Field label={tx('Typ')} tour="prop-type">
-          <Select value={p.type} onChange={(v) => setP({ ...p, type: v })} options={types.map((t) => [t, TYPE_LABELS[t]] as [string, string])} />
+          <Select value={p.type} onChange={(v) => setP({ ...p, type: v })} options={types.map((t) => [t, tx(TYPE_LABELS[t])] as [string, string])} />
         </Field>
         <Field label={tx('Gruppe')} tour="prop-group">
           <Select value={p.group_key} onChange={(v) => setP({ ...p, group_key: v })} placeholder={tx('ohne Gruppe')} options={groups.map((g) => [g.key, g.label] as [string, string])} />
@@ -104,7 +104,7 @@ function AssocLabels({ object, objects }: { object: string; objects: any[] }) {
         return (
           <div key={l.id} className="assoc-row">
             <div className="grow">
-              <Badge tone="purple">{l.name}</Badge> <span className="muted small">mit {label(o)}</span>
+              <Badge tone="purple">{l.name}</Badge> <span className="muted small">{tx('mit {type}', { type: label(o) })}</span>
             </div>
             <button className="icon-btn" aria-label={tx('Label {name} löschen', { name: String(l.name) })} onClick={() => confirmAsk(tx('Label „{name}“ löschen? Es verschwindet von allen Verknüpfungen.', { name: String(l.name) })) && act(() => api.del(`/api/association-labels/${l.id}`)).then(all.reload)}>
               ✕
@@ -115,7 +115,7 @@ function AssocLabels({ object, objects }: { object: string; objects: any[] }) {
       {!mine.length && <p className="muted small">{tx('Noch keine Labels.')}</p>}
       <div className="row" style={{ marginTop: 8 }}>
         <div style={{ width: 130 }}>
-          <Select value={other} onChange={setOther} placeholder="mit…" options={types.filter((t) => t.type !== 'task').map((t) => [t.type, t.label] as [string, string])} />
+          <Select value={other} onChange={setOther} placeholder={tx('mit…')} options={types.filter((t) => t.type !== 'task').map((t) => [t.type, t.label] as [string, string])} />
         </div>
         <div className="grow">
           <Input value={name} onChange={setName} placeholder={tx('Label, z. B. Entscheider')} />
@@ -151,7 +151,7 @@ export function Properties({ object: initial }: { object?: string }) {
           <Icon name="objects" /> {tx('Objekte')}
         </Link>
       </PageHead>
-      <Tabs tabs={objects.map((o) => [o.key, o.plural] as [string, string])} value={obj.key} onChange={(k) => (setObject(k), navigate(`properties/${k}`))} />
+      <Tabs tabs={objects.map((o) => [o.key, o.builtin ? tx(o.plural) : o.plural] as [string, string])} value={obj.key} onChange={(k) => (setObject(k), navigate(`properties/${k}`))} />
       <div className="row props-layout">
         <div className="grow" style={{ flex: '3 1 520px' }}>
           <div className="row list-tools" data-tour="props-tools">
@@ -185,7 +185,7 @@ export function Properties({ object: initial }: { object?: string }) {
                 {!props.length && !groups.length && (
                   <tr>
                     <td colSpan={5}>
-                      <Empty>{tx('Noch keine eigenen Eigenschaften für')} {obj.plural}.</Empty>
+                      <Empty>{tx('Noch keine eigenen Eigenschaften für')} {obj.builtin ? tx(obj.plural) : obj.plural}.</Empty>
                     </td>
                   </tr>
                 )}
@@ -199,9 +199,9 @@ export function Properties({ object: initial }: { object?: string }) {
                 {showStd &&
                   standard.map((s) => (
                     <tr key={s.key} className="std-row">
-                      <td>{s.label}</td>
+                      <td>{tx(s.label)}</td>
                       <td className="mono muted">{s.key}</td>
-                      <td>{TYPE_LABELS[s.type] ?? s.type}</td>
+                      <td>{TYPE_LABELS[s.type] ? tx(TYPE_LABELS[s.type]) : s.type}</td>
                       <td>
                         <Badge>{tx('Standard')}</Badge>
                       </td>
@@ -215,7 +215,7 @@ export function Properties({ object: initial }: { object?: string }) {
         <div style={{ flex: '1 1 300px', minWidth: 0 }}>
           <div className="card obj-info" data-tour="props-object">
             <h2>
-              <Icon name={objIcon(obj.icon)} /> {obj.plural}
+              <Icon name={objIcon(obj.icon)} /> {obj.builtin ? tx(obj.plural) : obj.plural}
             </h2>
             <p className="muted small" style={{ marginTop: 0 }}>
               {obj.builtin ? tx('Standard-Objekt') : tx('Eigenes Objekt · interner Name {key}', { key: String(obj.key) })}
@@ -263,7 +263,7 @@ function PropSection({ group, list, contact, onEdit, onEditGroup, reload }: { gr
           </td>
           <td className="mono muted">{p.key}</td>
           <td>
-            {TYPE_LABELS[p.type] ?? p.type}
+            {TYPE_LABELS[p.type] ? tx(TYPE_LABELS[p.type]) : p.type}
             {p.options?.length ? <span className="muted small"> · {p.options.length} {tx('Optionen')}</span> : null}
           </td>
           <td>

@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { api, dt } from '../api';
 import { Check, Field, Input, Spinner, Textarea, act, confirmAsk, useLoad } from '../ui';
 import { LinesEditor, StatusBadge, eur, fromDraft, sumNet, toDraft, type LineDraft } from './SalesKit';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 
 /**
  * What the deal drawer gets for sales: positions (products, quantity, discount, tax → the deal's amount), the quotes made from
@@ -41,7 +41,7 @@ function Positions({ deal, onLock }: { deal: any; onLock: (locked: boolean) => v
             {tx('Netto laut Eingabe:')} <b>{eur(sumNet(rows), cur)}</b>
             {data.locked && (
               <div className="muted small">
-                {tx('Gespeichert: netto {v0} · USt {v1} · brutto {v2} – der Dealwert (', { v0: eur(t.net_cents, cur), v1: eur(t.tax_cents, cur), v2: eur(t.total_cents, cur) })}{new Intl.NumberFormat('de-DE').format(data.amount)}{tx(') ist die Nettosumme in ganzen Einheiten.')}
+                {tx('Gespeichert: netto {v0} · USt {v1} · brutto {v2} – der Dealwert (', { v0: eur(t.net_cents, cur), v1: eur(t.tax_cents, cur), v2: eur(t.total_cents, cur) })}{new Intl.NumberFormat(intlLocale()).format(data.amount)}{tx(') ist die Nettosumme in ganzen Einheiten.')}
               </div>
             )}
           </>

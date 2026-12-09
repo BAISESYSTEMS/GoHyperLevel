@@ -3,7 +3,7 @@ import { api, dt } from '../api';
 import { Badge, Check, Empty, Field, Input, Select, Spinner, act, confirmAsk, useLoad } from '../ui';
 import { AdsModal, PlatformBadge, fromCents, toCents } from './AdsKit';
 import { MoreFields } from '../areas/fields';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 
 /** Regeln: "pause when the cost per lead is above X" – checked every 30 minutes; a rule can only pause or notify. */
 
@@ -53,7 +53,7 @@ export function AdsRules() {
           <ul>
             {test.hits.map((h: any, i: number) => (
               <li key={i}>
-                „{h.rule}{t('“ bei')} <PlatformBadge platform={h.platform} /> {h.campaign} {t('(Wert')} {h.value === null ? '–' : (h.value / 100).toLocaleString('de-DE', { maximumFractionDigits: 2 })}) → {h.action === 'pause' ? 'pausieren' : 'melden'}
+                „{h.rule}{t('“ bei')} <PlatformBadge platform={h.platform} /> {h.campaign} {t('(Wert')} {h.value === null ? '–' : (h.value / 100).toLocaleString(intlLocale(), { maximumFractionDigits: 2 })}) → {h.action === 'pause' ? t('pausieren') : t('melden')}
               </li>
             ))}
           </ul>
@@ -77,7 +77,7 @@ export function AdsRules() {
               {rules.map((r) => (
                 <tr key={r.id}>
                   <td>
-                    <strong>{r.name}</strong> {!r.enabled && <Badge>aus</Badge>}
+                    <strong>{r.name}</strong> {!r.enabled && <Badge>{t('aus')}</Badge>}
                     <div className="muted small">{r.text}</div>
                   </td>
                   <td className="muted">{r.campaign_ref ? t('eine Kampagne') : t('alle aktiven')} · {r.platform === 'all' ? t('Meta & Google') : r.platform === 'meta' ? t('Meta') : 'Google'}</td>
@@ -174,10 +174,10 @@ function RuleModal({ rule, onClose, onDone }: { rule: any; onClose: () => void; 
     >
       <div className="grid3">
         <Field label={t('Wenn')}>
-          <Select value={f.metric} onChange={(v) => set('metric', v)} options={METRICS.map(([k, l]) => [k, l] as [string, string])} />
+          <Select value={f.metric} onChange={(v) => set('metric', v)} options={METRICS.map(([k, l]) => [k, t(l)] as [string, string])} />
         </Field>
-        <Field label="ist">
-          <Select value={f.op} onChange={(v) => set('op', v)} options={[['>', 'größer als'], ['<', 'kleiner als']]} />
+        <Field label={t('ist')}>
+          <Select value={f.op} onChange={(v) => set('op', v)} options={[['>', t('größer als')], ['<', t('kleiner als')]]} />
         </Field>
         <Field label={t('Wert ({unit})', { unit })}>
           <Input inputMode="decimal" value={f.value} onChange={(v) => set('value', v)} />
@@ -185,10 +185,10 @@ function RuleModal({ rule, onClose, onDone }: { rule: any; onClose: () => void; 
       </div>
       <div className="grid2">
         <Field label={t('Dann')}>
-          <Select value={f.action} onChange={(v) => set('action', v)} options={[['pause', 'Kampagne pausieren'], ['notify', 'Nur melden (Protokoll, Ereignis)']]} />
+          <Select value={f.action} onChange={(v) => set('action', v)} options={[['pause', t('Kampagne pausieren')], ['notify', t('Nur melden (Protokoll, Ereignis)')]]} />
         </Field>
         <Field label={t('Für')}>
-          <Select value={f.platform} onChange={(v) => set('platform', v)} options={[['all', 'alle aktiven Kampagnen (Meta & Google)'], ['meta', 'alle aktiven Meta-Kampagnen'], ['google', 'alle aktiven Google-Kampagnen']]} />
+          <Select value={f.platform} onChange={(v) => set('platform', v)} options={[['all', t('alle aktiven Kampagnen (Meta & Google)')], ['meta', t('alle aktiven Meta-Kampagnen')], ['google', t('alle aktiven Google-Kampagnen')]]} />
         </Field>
       </div>
       <Check checked={f.enabled} onChange={(v) => set('enabled', v)} label={t('Regel ist eingeschaltet')} />

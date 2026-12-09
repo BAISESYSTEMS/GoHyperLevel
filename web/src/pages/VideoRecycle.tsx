@@ -173,7 +173,8 @@ export function Recycling({ job }: { job: any }) {
 function RecycleItem({ item, data, focus, onEdit, onChange, onRegenerate }: { item: Item; data: RecycleData; focus: boolean; onEdit: () => void; onChange: () => void; onRegenerate: () => void }) {
   const tx = useT('media');
   const busy = item.status === 'generating';
-  const [label, tone] = STATUS[item.status] ?? [item.status, 'gray'];
+  const [statusText, tone] = STATUS[item.status] ?? [item.status, 'gray'];
+  const label = tx(statusText);
   const regen = () => {
     if ((item.edited || item.status === 'applied') && !confirmAsk(item.status === 'applied' ? tx('Neu erzeugen? Das Übernommene bleibt, wo es ist; hier steht danach der neue Text.') : tx('Neu erzeugen? Deine Änderungen werden ersetzt.'))) return;
     onRegenerate();
@@ -264,7 +265,7 @@ function Apply({ item, data, onDone }: { item: Item; data: RecycleData; onDone: 
   const [busy, setBusy] = useState(false);
   const [more, setMore] = useState(false);
   const go = async (body: Record<string, unknown>, ask?: string) => {
-    if (ask && !confirmAsk(ask)) return;
+    if (ask && !confirmAsk(tx(ask))) return;
     setBusy(true);
     const r = await act(() => api.post<Item>(`/api/video-studio/recycle/${item.id}/apply`, body));
     setBusy(false);
@@ -277,7 +278,7 @@ function Apply({ item, data, onDone }: { item: Item; data: RecycleData; onDone: 
   const again = item.status === 'applied';
   const btn = (text: string, onClick: () => void, disabled = false) => (
     <button className={`btn small${again ? ' secondary' : ''}`} disabled={busy || disabled} onClick={onClick}>
-      <Icon name="ok" /> {again ? tx('{text} (nochmal)', { text }) : text}
+      <Icon name="ok" /> {again ? tx('{text} (nochmal)', { text: tx(text) }) : tx(text)}
     </button>
   );
   let body: React.ReactNode = null;
@@ -286,7 +287,7 @@ function Apply({ item, data, onDone }: { item: Item; data: RecycleData; onDone: 
       body = t.funnels.length ? (
         <div className="vs-inline">
           <Select value={funnel} onChange={setFunnel} options={t.funnels.map((f) => [f.id, f.name] as [string, string])} />
-          <Select value={embed} onChange={setEmbed} options={[['auto', data.youtube ? 'YouTube-Video einbetten' : 'Besten Clip einbetten'], ...(data.youtube ? [['clip', 'Besten Clip einbetten'] as [string, string]] : []), ['none', 'Ohne Video']]} />
+          <Select value={embed} onChange={setEmbed} options={[['auto', data.youtube ? tx('YouTube-Video einbetten') : tx('Besten Clip einbetten')], ...(data.youtube ? [['clip', tx('Besten Clip einbetten')] as [string, string]] : []), ['none', tx('Ohne Video')]]} />
           {btn('Als Blog-Entwurf anlegen', () => go({ funnel_id: funnel, embed }), !funnel)}
         </div>
       ) : (
@@ -316,7 +317,7 @@ function Apply({ item, data, onDone }: { item: Item; data: RecycleData; onDone: 
           {btn('Als Entwurf in den Social Planner', () => go({ integration_ids: sel }), !sel.length || (item.kind === 'instagram' && !data.public_base))}
         </div>
       ) : (
-        <p className="muted small">{tx('Kein passender Kanal (')}{platforms?.join(', ')}{tx(') im Social Planner dieses Sub-Accounts – Text kopieren oder dort verbinden.')}</p>
+        <p className="muted small">{tx('Kein passender Kanal ({platforms}) im Social Planner dieses Sub-Accounts – Text kopieren oder dort verbinden.', { platforms: platforms?.join(', ') ?? '' })}</p>
       );
       break;
     case 'youtube':
@@ -385,7 +386,7 @@ function EditItem({ item, onClose, onSaved }: { item: Item; onClose: () => void;
       {rows ? <Textarea value={c[key]} onChange={(v) => set({ [key]: v })} rows={rows} /> : <Input value={c[key]} onChange={(v) => set({ [key]: v })} />}
     </Field>
   );
-  const listField = (key: string, label: string, rows = 4, hint = 'eine Zeile je Eintrag') => (
+  const listField = (key: string, label: string, rows = 4, hint = tx('eine Zeile je Eintrag')) => (
     <Field label={label} hint={hint}>
       <Textarea value={c[`_${key}`] ?? lines(c[key])} onChange={(v) => set({ [`_${key}`]: v, [key]: toLines(v) })} rows={rows} />
     </Field>
@@ -407,7 +408,7 @@ function EditItem({ item, onClose, onSaved }: { item: Item; onClose: () => void;
         <>
           {text('title', 'Titel')}
           {text('excerpt', 'Kurzbeschreibung', 2)}
-          {text('markdown', 'Text (Markdown, Zwischenüberschriften mit ##)', 16)}
+          {text('markdown', tx('Text (Markdown, Zwischenüberschriften mit ##)'), 16)}
           <div className="grid2">
             {text('seo_title', 'SEO-Titel', 0, `${String(c.seo_title ?? '').length}/60`)}
             {tags('tags', 'Tags')}
@@ -424,7 +425,7 @@ function EditItem({ item, onClose, onSaved }: { item: Item; onClose: () => void;
             {text('preheader', 'Vorschautext')}
           </div>
           {text('headline', 'Überschrift')}
-          {text('intro', 'Einleitung (nach „Hallo Vorname,“)', 4)}
+          {text('intro', tx('Einleitung (nach „Hallo Vorname,“)'), 4)}
           <h3>{tx('Die wichtigsten Punkte')}</h3>
           {(c.takeaways ?? []).map((t: any, i: number) => (
             <div className="vr-takeaway" key={i}>
@@ -474,7 +475,7 @@ function EditItem({ item, onClose, onSaved }: { item: Item; onClose: () => void;
       form = (
         <>
           {listField('titles', 'Titel-Ideen', 10)}
-          {text('intro', 'Einleitung der Beschreibung', 4)}
+          {text('intro', tx('Einleitung der Beschreibung'), 4)}
           {chapters()}
           {tags()}
         </>
@@ -640,7 +641,7 @@ export function Autopilot({ publicBase, layouts, subtitles }: { publicBase: bool
         <h3>{tx('Quellen')}</h3>
         {feeds.map((f, i) => (
           <div className="vr-feed" key={f.id ?? i}>
-            <Select value={f.type} onChange={(v) => setFeed(i, { type: v })} options={[['youtube', 'YouTube-Kanal'], ['podcast', 'Podcast (RSS)']]} />
+            <Select value={f.type} onChange={(v) => setFeed(i, { type: v })} options={[['youtube', tx('YouTube-Kanal')], ['podcast', tx('Podcast (RSS)')]]} />
             <Input value={f.url} onChange={(v) => setFeed(i, { url: v })} placeholder={f.type === 'podcast' ? 'https://…/feed.xml' : tx('Kanal-ID UC… oder https://www.youtube.com/channel/UC…')} />
             <Input value={f.label} onChange={(v) => setFeed(i, { label: v })} placeholder="Name" />
             <button type="button" className="btn small ghost" aria-label={tx('Quelle entfernen')} onClick={() => set({ feeds: feeds.filter((_, j) => j !== i) })}>
@@ -663,7 +664,7 @@ export function Autopilot({ publicBase, layouts, subtitles }: { publicBase: bool
             <input type="radio" name="ap-mode" checked={s.mode !== 'auto'} onChange={() => setMode('approve')} />
             <span>
               <span className="vr-mode-title">
-                <strong>{tx('Entwürfe zur Freigabe')}</strong> <Badge tone="green">empfohlen</Badge>
+                <strong>{tx('Entwürfe zur Freigabe')}</strong> <Badge tone="green">{tx('empfohlen')}</Badge>
               </span>
               <small className="muted">{tx('Alles landet als Entwurf im Social Planner; ihr gebt es in Postiz frei.')}</small>
             </span>
@@ -704,7 +705,7 @@ export function Autopilot({ publicBase, layouts, subtitles }: { publicBase: bool
               const on = (s.days ?? []).includes(k);
               return (
                 <button key={k} type="button" className={`social-chip pick${on ? ' on' : ''}`} onClick={() => toggle('days', k, !on)}>
-                  {l}
+                  {tx(l)}
                 </button>
               );
             })}
@@ -814,7 +815,7 @@ export function RecycleStep({ step, set }: { step: any; set: (patch: any) => voi
             <label key={k} className={`vr-kind${kinds.includes(k) ? ' on' : ''}`}>
               <input type="checkbox" checked={kinds.includes(k)} onChange={(e) => set({ kinds: e.target.checked ? [...kinds, k] : kinds.filter((x) => x !== k) })} />
               <Icon name={icon} />
-              <span>{l}</span>
+              <span>{tx(l)}</span>
             </label>
           ))}
         </div>

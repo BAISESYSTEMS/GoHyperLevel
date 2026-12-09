@@ -42,7 +42,7 @@ function ScoreView({ score, onChanged }: { score: any; onChanged: () => void }) 
       onChanged();
     }
   };
-  const label = (k: any, v: number | null) => (v === null || v === undefined ? 'trifft nicht zu' : k.scale === 'yesno' ? (v ? 'Ja' : 'Nein') : `${v} von 5`);
+  const label = (k: any, v: number | null) => (v === null || v === undefined ? tx('trifft nicht zu') : k.scale === 'yesno' ? (v ? tx('Ja') : tx('Nein')) : tx('{v} von 5', { v }));
   return (
     <div className="tl-score" data-tour="score-card">
       <div className="cr-line" style={{ justifyContent: 'space-between' }}>
@@ -69,7 +69,7 @@ function ScoreView({ score, onChanged }: { score: any; onChanged: () => void }) 
                   value={r.score === null ? '' : String(r.score)}
                   onChange={(v) => setRev({ ...rev, [k.id]: { ...r, score: v === '' ? null : Number(v) } })}
                   placeholder={tx('trifft nicht zu')}
-                  options={k.scale === 'yesno' ? [['1', 'Ja'], ['0', 'Nein']] : [['5', '5 – sehr gut'], ['4', '4'], ['3', '3'], ['2', '2'], ['1', '1 – schwach']]}
+                  options={k.scale === 'yesno' ? [['1', tx('Ja')], ['0', tx('Nein')]] : [['5', tx('5 – sehr gut')], ['4', '4'], ['3', '3'], ['2', '2'], ['1', tx('1 – schwach')]]}
                 />
               ) : (
                 <span>
@@ -205,7 +205,7 @@ function CardDialog({ initial, onClose, onSaved }: { initial: any | null; onClos
         </div>
       )}
       <div className="cr-form-row">
-        <Field label="Name">
+        <Field label={tx('Name')}>
           <Input value={c.name} onChange={(v) => set({ name: v })} maxLength={80} placeholder={tx('z. B. Vertriebsgespräch')} />
         </Field>
         <Field label={tx('Beschreibung (optional)')}>
@@ -221,7 +221,7 @@ function CardDialog({ initial, onClose, onSaved }: { initial: any | null; onClos
               <Input value={k.label} onChange={(v) => setK(i, { label: v })} maxLength={80} placeholder={tx('z. B. Bedarf erfragt')} />
             </Field>
             <Field label={tx('Bewertung')}>
-              <Select value={k.scale} onChange={(v) => setK(i, { scale: v })} options={SCALE} />
+              <Select value={k.scale} onChange={(v) => setK(i, { scale: v })} options={SCALE.map(([k, l]): [string, string] => [k, tx(l)])} />
             </Field>
             <Field label={tx('Gewicht (1 bis 10)')}>
               <Input type="number" min={1} max={10} value={k.weight} onChange={(v) => setK(i, { weight: Number(v) })} />
@@ -252,7 +252,7 @@ function Report({ card, onClose }: { card: any; onClose: () => void }) {
   return (
     <Modal title={tx('Auswertung: {name}', { name: String(card.name) })} wide onClose={onClose}>
       <Field label={tx('Zeitraum')}>
-        <Select value={days} onChange={setDays} options={[['7', '7 Tage'], ['30', '30 Tage'], ['90', '90 Tage'], ['365', '1 Jahr']]} />
+        <Select value={days} onChange={setDays} options={[['7', tx('7 Tage')], ['30', tx('30 Tage')], ['90', tx('90 Tage')], ['365', tx('1 Jahr')]]} />
       </Field>
       {!r ? (
         <Spinner />

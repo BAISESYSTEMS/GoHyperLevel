@@ -59,14 +59,14 @@ export function TemplateSave({ board, admin, onClose, onDone }: { board: BoardFu
       }
     >
       <p className="muted small">{tx('Eine Vorlage enthält nur die Anordnung und die Einstellungen der Widgets – keine Kontakte, Zahlen oder Zugangsdaten. Wer sie benutzt, sieht die Daten des eigenen Sub-Accounts.')}</p>
-      <Field label="Name">
+      <Field label={tx('Name')}>
         <Input value={name} onChange={setName} maxLength={80} />
       </Field>
       <Field label={tx('Beschreibung')}>
         <Textarea value={description} onChange={setDescription} maxLength={600} rows={3} placeholder={tx('Wofür ist das Board gut?')} />
       </Field>
       <Field label={tx('Kategorie')}>
-        <Select value={category} onChange={setCategory} options={CATEGORIES} />
+        <Select value={category} onChange={setCategory} options={CATEGORIES.map(([v, l]) => [v, tx(l)] as [string, string])} />
       </Field>
       <div className="field">
         <span>{tx('Wer darf sie benutzen?')}</span>

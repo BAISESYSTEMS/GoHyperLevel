@@ -36,18 +36,18 @@ function Overview({ policy }: { policy: string }) {
       <div className="muted">{label}</div>
       <div className="row small" style={{ gap: 14 }}>
         <span><Badge tone="green">{n.confirmed}</Badge> {t('bestätigt')}</span>
-        <span><Badge tone="yellow">{n.pending}</Badge> offen</span>
-        <span><Badge tone="red">{n.revoked}</Badge> widerrufen</span>
+        <span><Badge tone="yellow">{n.pending}</Badge> {t('offen')}</span>
+        <span><Badge tone="red">{n.revoked}</Badge> {t('widerrufen')}</span>
         <span><Badge>{n.unknown_legacy}</Badge> {t('Altbestand ohne Nachweis')}</span>
-        <span><Badge>{n.unknown}</Badge> abgelaufen/abgelehnt</span>
+        <span><Badge>{n.unknown}</Badge> {t('abgelaufen/abgelehnt')}</span>
       </div>
     </div>
   );
   return (
     <>
       <div className="grid2" data-tour="consent-overview">
-        {row(`E-Mail (${data.email.total} Kontakte mit Adresse)`, data.email)}
-        {row(`SMS (${data.sms.total} Kontakte mit Nummer)`, data.sms)}
+        {row(t('E-Mail ({n} Kontakte mit Adresse)', { n: data.email.total }), data.email)}
+        {row(t('SMS ({n} Kontakte mit Nummer)', { n: data.sms.total }), data.sms)}
       </div>
       {data.doi_pending > 0 && <p className="muted small">{data.doi_pending} {t('Bestätigungs-Mails warten auf einen Klick.')}</p>}
     </>
@@ -88,8 +88,8 @@ function Basics() {
             value={s.policy}
             onChange={(v) => set({ policy: v })}
             options={[
-              ['legacy', 'Bestätigte Kontakte und Altbestand ohne Nachweis (Standard – nichts ändert sich für bestehende Listen)'],
-              ['confirmed', 'Nur Kontakte mit bestätigter Einwilligung (empfohlen)'],
+              ['legacy', t('Bestätigte Kontakte und Altbestand ohne Nachweis (Standard – nichts ändert sich für bestehende Listen)')],
+              ['confirmed', t('Nur Kontakte mit bestätigter Einwilligung (empfohlen)')],
             ]}
           />
         </Field>
@@ -103,7 +103,7 @@ function Basics() {
         <Field label={t('Double-Opt-in verlangen bei')}>
           <div>
             {SOURCES.map(([k, l, h]) => (
-              <Check key={k} checked={!!doi.sources[k]} onChange={(v) => setDoi({ sources: { ...doi.sources, [k]: v } })} label={<><strong>{l}</strong> <span className="muted small">– {h}</span></>} />
+              <Check key={k} checked={!!doi.sources[k]} onChange={(v) => setDoi({ sources: { ...doi.sources, [k]: v } })} label={<><strong>{t(l)}</strong> <span className="muted small">– {t(h)}</span></>} />
             ))}
           </div>
         </Field>
@@ -150,7 +150,7 @@ function Basics() {
       <div className="card" data-tour="consent-log">
         <div className="row" style={{ justifyContent: 'space-between' }}>
           <h2>{t('Letzte Ereignisse')}</h2>
-          <Select value={action} onChange={setAction} placeholder={t('Alle Ereignisse')} options={Object.entries(ACTION)} />
+          <Select value={action} onChange={setAction} placeholder={t('Alle Ereignisse')} options={Object.entries(ACTION).map(([k, l]) => [k, t(l)] as [string, string])} />
         </div>
         {!rows.length ? (
           <Empty>{t('Noch keine Einwilligungsereignisse.')}</Empty>
@@ -163,8 +163,8 @@ function Basics() {
                   <tr key={e.id}>
                     <td className="small" style={{ whiteSpace: 'nowrap' }}>{dt(e.created_at)}</td>
                     <td><a href={`/app/contacts/${e.contact_id}`}>{[e.first_name, e.last_name].filter(Boolean).join(' ') || e.email || e.contact_id}</a></td>
-                    <td className="small">{CHANNEL[e.channel] ?? e.channel} · {PURPOSE[e.purpose] ?? e.purpose}</td>
-                    <td><Badge tone={e.action === 'revoked' || e.action === 'expired' ? 'red' : e.action === 'granted' && e.doi_required ? 'yellow' : e.action === 'granted' || e.action === 'confirmed' ? 'green' : 'gray'}>{e.action === 'granted' && e.doi_required ? t('Angefragt') : ACTION[e.action] ?? e.action}</Badge></td>
+                    <td className="small">{CHANNEL[e.channel] ? t(CHANNEL[e.channel]) : e.channel} · {PURPOSE[e.purpose] ? t(PURPOSE[e.purpose]) : e.purpose}</td>
+                    <td><Badge tone={e.action === 'revoked' || e.action === 'expired' ? 'red' : e.action === 'granted' && e.doi_required ? 'yellow' : e.action === 'granted' || e.action === 'confirmed' ? 'green' : 'gray'}>{e.action === 'granted' && e.doi_required ? t('Angefragt') : ACTION[e.action] ? t(ACTION[e.action]) : e.action}</Badge></td>
                     <td className="small">{e.source_label || e.source_kind}</td>
                   </tr>
                 ))}
@@ -202,10 +202,11 @@ function Basics() {
 }
 
 export function ConsentSettings() {
+  const t = useT('consent');
   const [tab, setTab] = useState('basics');
   return (
     <div data-tour="settings-consent">
-      <Tabs tabs={[['basics', 'Einwilligung'], ['cmp', 'Cookie-Banner'], ['legal', 'Rechtstexte'], ['checkout', 'Checkout']]} value={tab} onChange={setTab} />
+      <Tabs tabs={[['basics', t('Einwilligung')], ['cmp', t('Cookie-Banner')], ['legal', t('Rechtstexte')], ['checkout', t('Checkout')]]} value={tab} onChange={setTab} />
       {tab === 'basics' && <Basics />}
       <PageSuspense>
         {tab === 'cmp' && <CmpEditor />}

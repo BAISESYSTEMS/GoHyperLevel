@@ -7,7 +7,7 @@ import { SignupLink } from '../referrals';
 import { MoreFields } from '../areas/fields';
 import { lazyPages } from '../lazy';
 import { SortableGrid } from '../sortable/Sortable';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 // "Termin buchen" of the chat bot – a part of the calendar view's chunk (docs/booking.md#ai-books-appointments).
 const { AiBookingSettings } = lazyPages(() => import('./AiBookingSettings'), 'AiBookingSettings');
 
@@ -29,8 +29,8 @@ const MODES: [string, string][] = [
 ];
 const STATUS: Record<string, [string, 'green' | 'red' | 'yellow']> = { ok: ['ok', 'green'], error: ['Fehler', 'red'], blocked: ['Limit', 'yellow'] };
 
-const usd = (v: number) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: v > 0 && v < 0.1 ? 4 : 2 }).format(v || 0);
-const n = (v: number) => new Intl.NumberFormat('de-DE').format(v || 0);
+const usd = (v: number) => new Intl.NumberFormat(intlLocale(), { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: v > 0 && v < 0.1 ? 4 : 2 }).format(v || 0);
+const n = (v: number) => new Intl.NumberFormat(intlLocale()).format(v || 0);
 
 export const isBotMessage = (m: any) => typeof m?.source === 'string' && m.source.startsWith('KI-');
 
@@ -94,7 +94,7 @@ export function AiSettings() {
           <strong>{t('KI-Assistent')} {d.settings.enabled ? <Badge tone="green">an</Badge> : <Badge>aus</Badge>}</strong>
           <div className="muted small">
             {d.settings.enabled
-              ? t('{v0} · Live-Chat-Bot: {v1}{v2}', { v0: String(savedOpenai ? t('OpenAI · {model}', { model: String(d.provider.model) }) : (d.models.find((m: any) => m.id === d.settings.model)?.label ?? d.settings.model)), v1: String(MODES.find(([k]) => k === d.settings.bot_mode)?.[1]), v2: d.settings.bot_mode !== 'off' ? (d.bot_active_now ? (' ' + t('(antwortet gerade)')) : (' ' + t('(schweigt gerade)'))) : '' })
+              ? t('{v0} · Live-Chat-Bot: {v1}{v2}', { v0: String(savedOpenai ? t('OpenAI · {model}', { model: String(d.provider.model) }) : (d.models.find((m: any) => m.id === d.settings.model)?.label ?? d.settings.model)), v1: t(MODES.find(([k]) => k === d.settings.bot_mode)?.[1] ?? ''), v2: d.settings.bot_mode !== 'off' ? (d.bot_active_now ? (' ' + t('(antwortet gerade)')) : (' ' + t('(schweigt gerade)'))) : '' })
               : t('Vorschläge, Zusammenfassungen und Chat-Bot mit {v0} – mit deinem eigenen {v1}-Schlüssel.', { v0: savedOpenai ? t('OpenAI (GPT)') : 'Claude', v1: savedOpenai ? 'OpenAI' : 'Anthropic' })}
           </div>
         </div>
@@ -109,10 +109,10 @@ export function AiSettings() {
       </div>
       <Tabs
         tabs={[
-          ['setup', 'Einrichtung'],
-          ['knowledge', 'Wissen'],
-          ['bot', 'Live-Chat-Bot'],
-          ['usage', 'Nutzung & Limit'],
+          ['setup', t('Einrichtung')],
+          ['knowledge', t('Wissen')],
+          ['bot', t('Live-Chat-Bot')],
+          ['usage', t('Nutzung & Limit')],
         ]}
         value={tab}
         onChange={setTab}
@@ -133,7 +133,7 @@ export function AiSettings() {
           >
             {d.key_set && !editKey ? (
               <div className="row" style={{ alignItems: 'center' }}>
-                <Badge tone="green">hinterlegt {d.key_hint}</Badge>
+                <Badge tone="green">{t('hinterlegt {hint}', { hint: d.key_hint })}</Badge>
                 <button className="btn small secondary" onClick={() => setEditKey(true)}>
                   {t('Ersetzen')}
                 </button>
@@ -226,7 +226,7 @@ function BotSettings({ s, set, d, saveBtn }: { s: any; set: (p: any) => void; d:
   return (
     <div className="card">
       <Field label={t('Website-Chat')} hint={<>{t('Der Bot antwortet im Live-Chat (Einstellungen → Live-Chat). Seine Nachrichten sind im Posteingang lila markiert und beginnen mit 🤖.')}</>}>
-        <Select value={s.bot_mode} onChange={(v) => set({ bot_mode: v })} options={MODES} />
+        <Select value={s.bot_mode} onChange={(v) => set({ bot_mode: v })} options={MODES.map(([v, l]) => [v, t(l)])} />
       </Field>
       {s.bot_mode !== 'off' && (
         <p className="small">
@@ -239,10 +239,10 @@ function BotSettings({ s, set, d, saveBtn }: { s: any; set: (p: any) => void; d:
       <div className="ai-hours">
         {DAYS.map(([k, l]) => (
           <div key={k} className="ai-hours-row">
-            <Check checked={hours[k]?.open} onChange={(v) => setDay(k, { open: v })} label={l} />
-            <input type="time" value={hours[k]?.from ?? '09:00'} disabled={!hours[k]?.open} onChange={(e) => setDay(k, { from: e.target.value })} aria-label={t('{l} von', { l })} />
-            <span className="muted">bis</span>
-            <input type="time" value={hours[k]?.to ?? '17:00'} disabled={!hours[k]?.open} onChange={(e) => setDay(k, { to: e.target.value })} aria-label={t('{l} bis', { l })} />
+            <Check checked={hours[k]?.open} onChange={(v) => setDay(k, { open: v })} label={t(l)} />
+            <input type="time" value={hours[k]?.from ?? '09:00'} disabled={!hours[k]?.open} onChange={(e) => setDay(k, { from: e.target.value })} aria-label={t('{l} von', { l: t(l) })} />
+            <span className="muted">{t('bis')}</span>
+            <input type="time" value={hours[k]?.to ?? '17:00'} disabled={!hours[k]?.open} onChange={(e) => setDay(k, { to: e.target.value })} aria-label={t('{l} bis', { l: t(l) })} />
           </div>
         ))}
       </div>
@@ -300,7 +300,7 @@ function Usage({ s, set, saveBtn }: { s: any; set: (p: any) => void; saveBtn: Re
       <SortableGrid id="ai-assistant.stats" className="stats">
         <Stat label={t('Kosten diesen Monat')} value={usd(m.cost_usd)} sub={<>{t('von {v0} Limit', { v0: usd(m.limit_usd) })}</>} />
         <Stat label={t('Tokens')} value={n(m.tokens)} sub={m.token_limit ? t('von {v0}', { v0: n(m.token_limit) }) : t('kein Token-Limit')} />
-        <Stat label={t('KI-Aufrufe')} value={n(m.calls)} sub={t('seit {v0}', { v0: new Date(m.since).toLocaleDateString('de-DE') })} />
+        <Stat label={t('KI-Aufrufe')} value={n(m.calls)} sub={t('seit {v0}', { v0: new Date(m.since).toLocaleDateString(intlLocale()) })} />
       </SortableGrid>
       <div className="card">
         <div className="bar" style={{ marginBottom: 12 }}>
@@ -375,7 +375,7 @@ function Usage({ s, set, saveBtn }: { s: any; set: (p: any) => void; saveBtn: Re
                   </td>
                   <td className="small mono">{r.model}</td>
                   <td>
-                    <Badge tone={STATUS[r.status]?.[1] ?? 'gray'}>{STATUS[r.status]?.[0] ?? r.status}</Badge>
+                    <Badge tone={STATUS[r.status]?.[1] ?? 'gray'}>{t(STATUS[r.status]?.[0] ?? r.status)}</Badge>
                   </td>
                   <td className="small">
                     {n(r.input_tokens)} / {n(r.output_tokens)} / {n(r.cache_read_tokens + r.cache_write_tokens)}
@@ -550,15 +550,15 @@ export function AiTextStep({ step, set, customFields }: { step: any; set: (p: an
           value={target}
           onChange={(v) => set({ target: v })}
           options={[
-            ['field', 'In ein Feld schreiben'],
-            ['email_draft', 'Als E-Mail-Entwurf ablegen (wird nicht gesendet)'],
-            ['note', 'Als Notiz speichern'],
+            ['field', t('In ein Feld schreiben')],
+            ['email_draft', t('Als E-Mail-Entwurf ablegen (wird nicht gesendet)')],
+            ['note', t('Als Notiz speichern')],
           ]}
         />
       </Field>
       {target === 'field' && (
         <Field label={t('Feld')} hint={t('Danach z. B. in E-Mails mit {{contact.custom.<feld>}} nutzen.')}>
-          <Select value={step.field} onChange={(v) => set({ field: v })} placeholder={t('wählen…')} options={[...customFields.map((f: any) => [`custom.${f.key}`, `Feld: ${f.label}`] as [string, string]), ...TEXT_FIELDS]} />
+          <Select value={step.field} onChange={(v) => set({ field: v })} placeholder={t('wählen…')} options={[...customFields.map((f: any) => [`custom.${f.key}`, t('Feld: {label}', { label: f.label })] as [string, string]), ...TEXT_FIELDS.map(([v, l]) => [v, t(l)] as [string, string])]} />
         </Field>
       )}
       {target === 'email_draft' && (

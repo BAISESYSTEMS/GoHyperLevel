@@ -47,7 +47,7 @@ function Choice({ f, value, onChange, values }: { f: FieldDef; value: string; on
   const query = [dep, searchable && search ? `q=${encodeURIComponent(search)}` : ''].filter(Boolean).join('&');
   const { options, error, loading } = useOptions(f.optionsFrom, query ? `?${query}` : '', !!f.optionsFrom);
   if (!f.optionsFrom) return <Select value={value} onChange={onChange} options={f.options ?? []} />;
-  const list = options.some((o) => o.value === value) || !value ? options : [{ value, label: `${value} (aktuell gewählt)` }, ...options];
+  const list = options.some((o) => o.value === value) || !value ? options : [{ value, label: tx('{value} (aktuell gewählt)', { value }) }, ...options];
   return (
     <>
       {searchable && <Input value={search} onChange={setSearch} placeholder={tx('Seite suchen …')} aria-label={tx('Seite suchen')} />}
@@ -128,6 +128,7 @@ function Control({ f, values, set }: { f: FieldDef; values: Values; set: (v: unk
 }
 
 function JsonControl({ value, set }: { value: unknown; set: (v: unknown) => void }) {
+  const tx = useT('boards');
   const [text, setText] = useState(value === null || value === undefined ? '' : JSON.stringify(value, null, 2));
   const [bad, setBad] = useState('');
   return (
@@ -144,7 +145,7 @@ function JsonControl({ value, set }: { value: unknown; set: (v: unknown) => void
             set(JSON.parse(e.target.value));
             setBad('');
           } catch {
-            setBad('Das ist kein gültiges JSON.');
+            setBad(tx('Das ist kein gültiges JSON.'));
           }
         }}
       />

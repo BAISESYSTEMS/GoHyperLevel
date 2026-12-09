@@ -55,6 +55,9 @@ const COMPUTED: FieldDef[] = [
 ];
 const VIEW_KEY = 'pghl_companies_view';
 
+/** The built-in fields keep their German label as the message id; the shared list components show `label` as it is. */
+const localise = (tx: (s: string) => string, f: FieldDef): FieldDef => ({ ...f, label: tx(f.label), ...(f.optionLabels ? { optionLabels: Object.fromEntries(Object.entries(f.optionLabels).map(([k, v]) => [k, tx(v)])) } : {}) });
+
 function useCompanySchema() {
   const meta = useLoad(() => api.get<any>('/api/properties?object=company'), []);
   const custom: FieldDef[] = (meta.data?.properties ?? []).map((p: any) => ({ ...p, key: p.key, type: p.type }));
@@ -93,7 +96,7 @@ function NewCompany({ onClose, onSaved }: { onClose: () => void; onSaved: (c: an
           <Select value={c.size} onChange={(v) => setC({ ...c, size: v })} placeholder="–" options={SIZES} />
         </Field>
         <Field label={tx('Phase')}>
-          <Select value={c.lifecycle_stage} onChange={(v) => setC({ ...c, lifecycle_stage: v })} placeholder="–" options={Object.entries(LIFECYCLE)} />
+          <Select value={c.lifecycle_stage} onChange={(v) => setC({ ...c, lifecycle_stage: v })} placeholder="–" options={Object.entries(LIFECYCLE).map(([k, l]): [string, string] => [k, tx(l)])} />
         </Field>
         <Field label={tx('Zuständig')}>
           <Select value={c.owner_id} onChange={(v) => setC({ ...c, owner_id: v })} placeholder="–" options={users.map((u) => [u.id, u.name] as [string, string])} />
@@ -174,7 +177,7 @@ export function Companies() {
     const t = setTimeout(() => setDebounced(q), 250);
     return () => clearTimeout(t);
   }, [q]);
-  const fields: FieldDef[] = [...COMPANY_STANDARD, ...COMPUTED, ...schema.custom.map((p) => ({ ...p, key: `custom.${p.key}` }))];
+  const fields: FieldDef[] = [...COMPANY_STANDARD, ...COMPUTED].map((x) => localise(tx, x)).concat(schema.custom.map((p) => ({ ...p, key: `custom.${p.key}` })));
   const active = cleanFilters(filters);
   const qs = `q=${encodeURIComponent(debounced)}&sort=${encodeURIComponent(sort)}${active.length ? `&filters=${encodeURIComponent(JSON.stringify(active))}` : ''}`;
   const list = useLoad(() => api.get<any>(`/api/companies?${qs}&limit=50&offset=${page * 50}`), [qs, page]);
@@ -195,7 +198,7 @@ export function Companies() {
           {r.domain && <div className="muted small">{r.domain}</div>}
         </>
       );
-    if (f.key === 'lifecycle_stage') return r.lifecycle_stage ? <Badge tone={stageTone(r.lifecycle_stage) as any}>{LIFECYCLE[r.lifecycle_stage] ?? r.lifecycle_stage}</Badge> : <span className="muted">–</span>;
+    if (f.key === 'lifecycle_stage') return r.lifecycle_stage ? <Badge tone={stageTone(r.lifecycle_stage) as any}>{LIFECYCLE[r.lifecycle_stage] ? tx(LIFECYCLE[r.lifecycle_stage]) : r.lifecycle_stage}</Badge> : <span className="muted">–</span>;
     if (f.key === 'owner_id') return r.owner_name ?? <span className="muted">–</span>;
     if (f.key === 'updated_at' || f.key === 'created_at') return <span className="muted">{d(r[f.key])}</span>;
     if (f.key.startsWith('custom.')) return <PropValue def={f} value={r.custom?.[f.key.slice(7)]} users={users} />;
@@ -319,7 +322,7 @@ export function CompanyDetail({ id }: { id: string }) {
   if (!c.data) return c.error ? <Empty>{c.error}</Empty> : <Spinner />;
   const co = c.data;
   const values = { ...co, ...Object.fromEntries(Object.entries(co.custom ?? {}).map(([k, v]) => [`custom.${k}`, v])) };
-  const fields: FieldDef[] = [...COMPANY_STANDARD, ...schema.custom.map((p) => ({ ...p, key: `custom.${p.key}` }))];
+  const fields: FieldDef[] = COMPANY_STANDARD.map((x) => localise(tx, x)).concat(schema.custom.map((p) => ({ ...p, key: `custom.${p.key}` })));
   const save = async (v: Record<string, any>) => {
     const body: any = { custom: {} };
     for (const [k, val] of Object.entries(v)) {
@@ -343,7 +346,7 @@ export function CompanyDetail({ id }: { id: string }) {
               </a>
             )}
             {co.domain ? ' · ' : ''}
-            {co.lifecycle_stage && <Badge tone={stageTone(co.lifecycle_stage) as any}>{LIFECYCLE[co.lifecycle_stage]}</Badge>} {tx('Angelegt {v0}', { v0: dt(co.created_at) })}
+            {co.lifecycle_stage && <Badge tone={stageTone(co.lifecycle_stage) as any}>{tx(LIFECYCLE[co.lifecycle_stage] ?? '')}</Badge>} {tx('Angelegt {v0}', { v0: dt(co.created_at) })}
             {co.source ? (' ' + tx('· Quelle: {source}', { source: String(co.source) })) : ''}
           </>
         }
@@ -383,9 +386,9 @@ export function CompanyDetail({ id }: { id: string }) {
             <div style={{ padding: '6px 14px 0' }}>
               <Tabs
                 tabs={[
-                  ['activity', 'Aktivität'],
-                  ['notes', `Notizen (${co.notes.length})`],
-                  ['tasks', `Aufgaben (${openTasks})`],
+                  ['activity', tx('Aktivität')],
+                  ['notes', tx('Notizen ({n})', { n: co.notes.length })],
+                  ['tasks', tx('Aufgaben ({n})', { n: openTasks })],
                 ]}
                 value={tab}
                 onChange={setTab}
@@ -415,7 +418,7 @@ export function CompanyDetail({ id }: { id: string }) {
                     </button>
                   </div>
                   {co.tasks.map((t: any) => (
-                    <Check key={t.id} checked={!!t.done} onChange={(v) => act(() => api.patch(`/api/tasks/${t.id}`, { done: v })).then(c.reload)} label={<span style={{ textDecoration: t.done ? 'line-through' : '' }}>{t.title} {t.due_at && <span className="muted small">bis {d(t.due_at)}</span>}</span>} />
+                    <Check key={t.id} checked={!!t.done} onChange={(v) => act(() => api.patch(`/api/tasks/${t.id}`, { done: v })).then(c.reload)} label={<span style={{ textDecoration: t.done ? 'line-through' : '' }}>{t.title} {t.due_at && <span className="muted small">{tx('bis {date}', { date: d(t.due_at) })}</span>}</span>} />
                   ))}
                   {co.contact_tasks.length > 0 && (
                     <>
@@ -424,7 +427,7 @@ export function CompanyDetail({ id }: { id: string }) {
                       </div>
                       {co.contact_tasks.map((t: any) => (
                         <div key={t.id} className="small" style={{ padding: '4px 0' }}>
-                          {t.title} · <Link to={`contacts/${t.contact_id}`}>{name(t)}</Link> {t.due_at && <span className="muted">bis {d(t.due_at)}</span>}
+                          {t.title} · <Link to={`contacts/${t.contact_id}`}>{name(t)}</Link> {t.due_at && <span className="muted">{tx('bis {date}', { date: d(t.due_at) })}</span>}
                         </div>
                       ))}
                     </>

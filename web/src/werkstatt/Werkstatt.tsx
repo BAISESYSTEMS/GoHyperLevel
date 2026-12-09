@@ -27,18 +27,18 @@ export function WerkstattPage() {
   const admin = !!me.data?.admin;
   const tab = !a ? 'builds' : TABS.includes(a) ? a : 'build';
   const tabs: [string, string][] = [
-    ['builds', 'Aufträge'],
-    ['plugins', 'Meine Plugins'],
-    ...(admin ? ([['approvals', me.data?.pending_approvals ? `Freigaben (${me.data.pending_approvals})` : 'Freigaben'], ['agency', 'Alle Plugins'], ['policy', 'Richtlinien'], ['flags', 'Funktionen'], ['core', 'Kernfeatures']] as [string, string][]) : []),
+    ['builds', tx('Aufträge')],
+    ['plugins', tx('Meine Plugins')],
+    ...(admin ? ([['approvals', me.data?.pending_approvals ? tx('Freigaben ({n})', { n: me.data.pending_approvals }) : tx('Freigaben')], ['agency', tx('Alle Plugins')], ['policy', tx('Richtlinien')], ['flags', tx('Funktionen')], ['core', tx('Kernfeatures')]] as [string, string][]) : []),
   ];
   return (
     <>
-      <PageHead title={NAMES.werkstatt} sub={tx('Hier werden Wünsche gebaut – erst nur für dich, später für alle.')}>
+      <PageHead title={tx(NAMES.werkstatt)} sub={tx('Hier werden Wünsche gebaut – erst nur für dich, später für alle.')}>
         <Link to="marktplatz" className="btn secondary">
-          <Icon name="store" size={14} /> {NAMES.marktplatz}
+          <Icon name="store" size={14} /> {tx(NAMES.marktplatz)}
         </Link>
         <button className="btn" data-tour="wk-new" onClick={() => openBuild()}>
-          <Icon name="hammer" size={14} /> {NAMES.build}
+          <Icon name="hammer" size={14} /> {tx(NAMES.build)}
         </button>
       </PageHead>
       {me.data && <MeBar me={me.data} />}
@@ -69,7 +69,7 @@ function MeBar({ me }: { me: WerkstattMe }) {
           <span style={{ width: `${pct}%` }} className={pct >= 90 ? 'hot' : ''} />
         </div>
         <span className="muted small">
-          {tx('{v0} von {v1} verbraucht · Bauen darf: {v2}', { v0: usd(me.budget.used_usd), v1: usd(me.budget.limit_usd), v2: { admins: 'nur Admins', team: 'das Team', everyone: 'jede Person' }[me.who as 'admins'] })}
+          {tx('{v0} von {v1} verbraucht · Bauen darf: {v2}', { v0: usd(me.budget.used_usd), v1: usd(me.budget.limit_usd), v2: tx({ admins: 'nur Admins', team: 'das Team', everyone: 'jede Person' }[me.who as 'admins']) })}
           {me.approval ? (' ' + tx('· mit Freigabe durch einen Admin')) : ''}
         </span>
       </div>
@@ -181,7 +181,7 @@ function BuildsTab({ me }: { me?: WerkstattMe }) {
   const list = l.data ?? [];
   if (!list.length)
     return (
-      <Empty tour="wk-empty" action={<button className="btn" onClick={() => openBuild()}>{NAMES.build}</button>}>
+      <Empty tour="wk-empty" action={<button className="btn" onClick={() => openBuild()}>{tx(NAMES.build)}</button>}>
         {tx('Noch keine Aufträge. Beschreibe, was du dir wünschst – die KI schlägt einen Plan vor und baut ihn nach deiner Bestätigung.')}
         {me && !me.can_build ? ` (${me.reason})` : ''}
       </Empty>

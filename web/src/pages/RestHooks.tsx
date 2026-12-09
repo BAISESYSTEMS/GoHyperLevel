@@ -90,8 +90,8 @@ function DeliveryDetail({ id, onClose, onChange }: { id: string; onClose: () => 
         <>
           <div className="hook-facts">
             <div>
-              <span className="muted small">Status</span>
-              <Badge tone={DELIVERY[x.status]?.[1] ?? 'gray'}>{DELIVERY[x.status]?.[0] ?? x.status}</Badge>
+              <span className="muted small">{tx('Status')}</span>
+              <Badge tone={DELIVERY[x.status]?.[1] ?? 'gray'}>{tx(DELIVERY[x.status]?.[0] ?? x.status)}</Badge>
             </div>
             <div>
               <span className="muted small">{tx('Auslöser')}</span>
@@ -173,7 +173,7 @@ export function RestHooksPanel() {
                 <tr>
                   <th>{tx('Auslöser')}</th>
                   <th>{tx('Ziel')}</th>
-                  <th>Status</th>
+                  <th>{tx('Status')}</th>
                   <th />
                 </tr>
               </thead>
@@ -195,7 +195,7 @@ export function RestHooksPanel() {
                       <Badge tone="purple">{SOURCE[h.source] ?? h.source}</Badge> <span className="mono small hook-url">{h.target_url}</span>
                     </td>
                     <td>
-                      <Badge tone={HOOK_STATUS[h.status]?.[1] ?? 'gray'}>{HOOK_STATUS[h.status]?.[0] ?? h.status}</Badge>
+                      <Badge tone={HOOK_STATUS[h.status]?.[1] ?? 'gray'}>{tx(HOOK_STATUS[h.status]?.[0] ?? h.status)}</Badge>
                       <div className="muted small">{h.disabled_reason || h.last_status || tx('noch nichts gesendet')}</div>
                     </td>
                     <td className="hook-btns">
@@ -230,10 +230,10 @@ export function RestHooksPanel() {
           <h2 style={{ margin: 0 }}>{tx('Zustell-Protokoll')}</h2>
           <div className="row" style={{ gap: 6, alignItems: 'center' }}>
             <span className="muted small hook-counts">
-              {tx('7 Tage:')} {counts.success ?? 0} {tx('zugestellt ·')} {counts.retrying ?? 0} {tx('in Wiederholung ·')} {(counts.failed ?? 0) + (counts.gone ?? 0)} fehlgeschlagen
+              {tx('7 Tage:')} {counts.success ?? 0} {tx('zugestellt ·')} {counts.retrying ?? 0} {tx('in Wiederholung ·')} {tx('{n} fehlgeschlagen', { n: (counts.failed ?? 0) + (counts.gone ?? 0) })}
             </span>
             <div style={{ width: 180 }}>
-              <Select value={status} onChange={setStatus} placeholder={tx('Alle Status')} options={Object.entries(DELIVERY).map(([k, [l]]) => [k, l])} />
+              <Select value={status} onChange={setStatus} placeholder={tx('Alle Status')} options={Object.entries(DELIVERY).map(([k, [l]]) => [k, tx(l)] as [string, string])} />
             </div>
             <button className="btn small secondary" onClick={() => log.reload()} aria-label={tx('Aktualisieren')}>
               <Icon name="refresh" />
@@ -251,7 +251,7 @@ export function RestHooksPanel() {
                     <th>{tx('Zeit')}</th>
                     <th>{tx('Auslöser')}</th>
                     <th>{tx('Ziel')}</th>
-                    <th>Status</th>
+                    <th>{tx('Status')}</th>
                     <th className="num">{tx('Versuche')}</th>
                     <th className="num">{tx('HTTP')}</th>
                   </tr>
@@ -265,7 +265,7 @@ export function RestHooksPanel() {
                       </td>
                       <td className="mono small hook-url">{d.target_url}</td>
                       <td>
-                        <Badge tone={DELIVERY[d.status]?.[1] ?? 'gray'}>{DELIVERY[d.status]?.[0] ?? d.status}</Badge>
+                        <Badge tone={DELIVERY[d.status]?.[1] ?? 'gray'}>{tx(DELIVERY[d.status]?.[0] ?? d.status)}</Badge>
                         {d.error && <div className="muted small">{d.error}</div>}
                       </td>
                       <td className="num">{d.attempts}</td>
@@ -301,9 +301,10 @@ function ApiQuickRef() {
     <div className="card" data-tour="api-quickref">
       <h2>{tx('Schnellstart')}</h2>
       <p className="muted small" style={{ marginTop: 0 }}>
-        {tx('Fertige Verbindungen liegen im Repo unter')} <code>integrations/zapier</code>, <code>integrations/make</code> und <code>integrations/n8n</code>{tx('. OpenAPI für Postman, Insomnia oder n8n:')}
+        {tx('Fertige Verbindungen liegen im Repo unter')} <code>integrations/zapier</code>, <code>integrations/make</code> {tx('und')} <code>integrations/n8n</code>{tx('. OpenAPI für Postman, Insomnia oder n8n:')}
       </p>
       <CodeBox text={`${origin}/api/openapi.json`} />
+      {/* i18n-ignore (curl example) */}
       <pre className="hook-pre" style={{ marginTop: 10 }}>{`curl -X POST ${origin}/api/hooks \\
   -H "Authorization: Bearer pghl_…" -H 'content-type: application/json' \\
   -d '{"target_url":"https://example.com/hook","event":"opportunity.won"}'`}</pre>

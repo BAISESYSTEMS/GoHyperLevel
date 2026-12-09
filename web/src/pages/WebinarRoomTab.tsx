@@ -204,7 +204,7 @@ export function RemindersTab({ form, set }: TabProps) {
               <div className="wb-line wb-top">
                 <b>{r.offset_min === 0 ? tx('Beim Start') : tx('Vor dem Start')}</b>
                 <input type="number" min={0} value={n} aria-label={tx('Anzahl')} style={{ width: 80 }} onChange={(e) => put({ offset_min: Math.max(0, Number(e.target.value) || 0) * (UNITS.find((u) => u[0] === unit)?.[2] ?? 1) })} />
-                <Select value={unit} onChange={(u) => put({ offset_min: n * (UNITS.find((x) => x[0] === u)?.[2] ?? 1) })} options={UNITS.map(([k, l]) => [k, l] as [string, string])} />
+                <Select value={unit} onChange={(u) => put({ offset_min: n * (UNITS.find((x) => x[0] === u)?.[2] ?? 1) })} options={UNITS.map(([k, l]) => [k, tx(l)] as [string, string])} />
                 <Check checked={r.email} onChange={(v) => put({ email: v })} label="E-Mail" />
                 <Check checked={r.sms} onChange={(v) => put({ sms: v })} label="SMS" />
                 <span className="grow" />

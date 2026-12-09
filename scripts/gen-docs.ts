@@ -107,16 +107,16 @@ export async function loadCatalog(): Promise<Catalog> {
   }
 }
 
-type HandbookLang = 'de' | 'en';
+type HandbookLang = 'de' | 'en' | 'es';
 
-/** The handbook files in both languages: [path, text]. */
+/** The handbook files in every language: [path, text]. */
 async function handbooks(): Promise<[string, string][]> {
   // web code is not part of the server type-check: load it dynamically (tsx compiles it)
   const mod = (await import(pathToFileURL(join(root, 'web/src/tour/handbook.ts')).href)) as {
     HANDBOOK_FILES: Record<HandbookLang, string>;
     handbookDoc: (lang: HandbookLang, brand?: string) => string;
   };
-  return (['en', 'de'] as const).map((lang) => [join(root, mod.HANDBOOK_FILES[lang]), mod.handbookDoc(lang, 'HyperLevel')]);
+  return (['en', 'de', 'es'] as const).map((lang) => [join(root, mod.HANDBOOK_FILES[lang]), mod.handbookDoc(lang, 'HyperLevel')]);
 }
 
 async function main() {

@@ -52,7 +52,7 @@ function NumberDialog({ n, reg, onClose, onSaved }: { n: any; reg: any; onClose:
         <Input value={s.label} onChange={(v) => set({ label: v })} maxLength={80} />
       </Field>
       <Field label={t('Art')} hint={t('Eine Tracking-Nummer gehört fest zu einer Kampagne (Flyer, Anzeige). Pool-Nummern wechselt die Website je Besucher.')}>
-        <Select value={s.kind} onChange={(v) => set({ kind: v })} options={Object.entries(KIND)} />
+        <Select value={s.kind} onChange={(v) => set({ kind: v })} options={Object.entries(KIND).map(([k, l]): [string, string] => [k, t(l)])} />
       </Field>
       {s.kind === 'tracking' && (
         <div className="cr-form-row">
@@ -122,7 +122,8 @@ function BuyDialog({ reg, onClose, onBought }: { reg: any; onClose: () => void; 
   };
   const buy = async () => {
     setBusy(true);
-    const r = await act(() => api.post('/api/telephony/numbers/buy', { phone_number: pick.phone_number, country: pick.country, type: q.type, price: price?.pricing?.prices?.[q.type] ? `${price.pricing.prices[q.type]} ${price.pricing.currency}/Monat` : '', ...f, confirm: true }), t('Nummer gekauft'));
+    const r = await act(() => api.post('/api/telephony/numbers/buy', { phone_number: pick.phone_number, country: pick.country, type: q.type, price: price?.pricing?.prices?.[q.type] ? `${price.pricing.prices[q.type]} ${price.pricing.currency}/Monat` : '', // i18n-ignore (sent to the server)
+    ...f, confirm: true }), t('Nummer gekauft'));
     setBusy(false);
     if (r) {
       onBought();
@@ -139,7 +140,7 @@ function BuyDialog({ reg, onClose, onBought }: { reg: any; onClose: () => void; 
           <Input value={q.country} onChange={(v) => setQ({ ...q, country: v.toUpperCase().slice(0, 2) })} maxLength={2} />
         </Field>
         <Field label={t('Art')}>
-          <Select value={q.type} onChange={(v) => setQ({ ...q, type: v })} options={TYPES} />
+          <Select value={q.type} onChange={(v) => setQ({ ...q, type: v })} options={TYPES.map(([k, l]): [string, string] => [k, t(l)])} />
         </Field>
         <Field label={t('Vorwahl')} hint={t('z. B. 30 für Berlin')}>
           <Input value={q.area_code} onChange={(v) => setQ({ ...q, area_code: v.replace(/\D/g, '') })} inputMode="numeric" />
@@ -186,12 +187,12 @@ function BuyDialog({ reg, onClose, onBought }: { reg: any; onClose: () => void; 
             <>
               {(regu.rule?.address || regu.addresses.length > 0) && (
                 <Field label={t('Adresse')} hint={regu.rule?.address && !regu.addresses.length ? t('In diesem Twilio-Konto gibt es noch keine Adresse für dieses Land.') : t('Die Adresse, die Twilio für diese Nummer nachweist.')}>
-                  <Select value={f.address_sid} onChange={(v) => set({ address_sid: v })} placeholder={t('— keine —')} options={regu.addresses.map((a: any) => [a.sid, `${a.name || a.street}, ${a.postal_code} ${a.city}${a.verified ? '' : ' (nicht bestätigt)'}`])} />
+                  <Select value={f.address_sid} onChange={(v) => set({ address_sid: v })} placeholder={t('— keine —')} options={regu.addresses.map((a: any) => [a.sid, `${a.name || a.street}, ${a.postal_code} ${a.city}${a.verified ? '' : ' ' + t('(nicht bestätigt)')}`])} />
                 </Field>
               )}
               {(regu.rule?.bundle || regu.bundles.length > 0) && (
                 <Field label={t('Regulatory Bundle')} hint={regu.bundles.some((b: any) => b.approved) ? t('Nur genehmigte Bundles können Nummern kaufen.') : t('Es gibt noch kein genehmigtes Bundle – die Prüfung durch Twilio dauert meist einige Werktage.')}>
-                  <Select value={f.bundle_sid} onChange={(v) => set({ bundle_sid: v })} placeholder={t('— keins —')} options={regu.bundles.map((b: any) => [b.sid, `${b.name || b.sid} – ${b.approved ? 'genehmigt' : b.status}`])} />
+                  <Select value={f.bundle_sid} onChange={(v) => set({ bundle_sid: v })} placeholder={t('— keins —')} options={regu.bundles.map((b: any) => [b.sid, `${b.name || b.sid} – ${b.approved ? t('genehmigt') : b.status}`])} />
                 </Field>
               )}
               {regu.rule && !regu.ready && (
@@ -222,7 +223,7 @@ function BuyDialog({ reg, onClose, onBought }: { reg: any; onClose: () => void; 
               <Input value={f.label} onChange={(v) => set({ label: v })} maxLength={80} placeholder={t('z. B. Hauptnummer')} />
             </Field>
             <Field label={t('Verwendung')}>
-              <Select value={f.kind} onChange={(v) => set({ kind: v })} options={Object.entries(KIND)} />
+              <Select value={f.kind} onChange={(v) => set({ kind: v })} options={Object.entries(KIND).map(([k, l]): [string, string] => [k, t(l)])} />
             </Field>
             {f.kind === 'pool' && (
               <Field label={t('Pool')}>
@@ -287,14 +288,14 @@ function PoolDialog({ initial, reg, onClose, onSaved }: { initial: any | null; r
         {t('Ein Pool tauscht auf deiner Website die Telefonnummer je nach Herkunft des Besuchers. Ruft jemand an, wird der Anruf der Kampagne zugeordnet. Mit mehr Nummern im Pool können mehr Besucher gleichzeitig eine eigene Nummer sehen.')}
       </p>
       <div className="cr-form-row">
-        <Field label="Name">
+        <Field label={t('Name')}>
           <Input value={p.name} onChange={(v) => set({ name: v })} maxLength={80} placeholder={t('z. B. Website')} />
         </Field>
         <Field label={t('Nummer, wie sie auf der Website steht')} hint={t('Genau so geschrieben wie im Text der Seite – sie wird ersetzt.')}>
           <Input value={p.default_number} onChange={(v) => set({ default_number: v })} placeholder="030 123456" />
         </Field>
         <Field label={t('Ersatznummer')} hint={t('Wenn kein Pool-Platz frei ist (Anrufe darauf zählen als „ohne Quelle“).')}>
-          <Input value={p.fallback_number} onChange={(v) => set({ fallback_number: v })} placeholder="optional" />
+          <Input value={p.fallback_number} onChange={(v) => set({ fallback_number: v })} placeholder={t('optional')} />
         </Field>
       </div>
       <Field label={t('Nur für diese Quellen tauschen')} hint={t('Leer = für alle Besucher mit Kampagnen- oder Suchmaschinen-Herkunft. Beispiele: google/cpc, facebook, newsletter.')}>
@@ -308,11 +309,11 @@ function PoolDialog({ initial, reg, onClose, onSaved }: { initial: any | null; r
           <Input type="number" min={0} max={1440} value={p.attribution_minutes} onChange={(v) => set({ attribution_minutes: Number(v) })} />
         </Field>
         <Field label={t('Wenn alle Nummern vergeben sind')}>
-          <Select value={p.exhausted} onChange={(v) => set({ exhausted: v })} options={[['fallback', 'Ersatznummer zeigen'], ['oldest', 'Älteste Nummer mitbenutzen']]} />
+          <Select value={p.exhausted} onChange={(v) => set({ exhausted: v })} options={[['fallback', t('Ersatznummer zeigen')], ['oldest', t('Älteste Nummer mitbenutzen')]]} />
         </Field>
       </div>
       <Field label={t('Nur im Bereich (CSS-Selektor, optional)')} hint={t('Zum Beispiel header oder .kontakt – leer: die ganze Seite.')}>
-        <Input value={p.selector} onChange={(v) => set({ selector: v })} placeholder="optional" />
+        <Input value={p.selector} onChange={(v) => set({ selector: v })} placeholder={t('optional')} />
       </Field>
       <Check checked={p.on_funnels} onChange={(v) => set({ on_funnels: v })} label={t('Auf Funnel- und Landingpages dieses Projekts automatisch einbauen')} />
       <Check checked={p.enabled} onChange={(v) => set({ enabled: v })} label={t('Pool ist eingeschaltet')} />
@@ -415,9 +416,9 @@ function Report() {
     >
       <Tabs
         tabs={[
-          ['source', 'Quelle'],
-          ['campaign', 'Kampagne'],
-          ['number', 'Nummer'],
+          ['source', t('Quelle')],
+          ['campaign', t('Kampagne')],
+          ['number', t('Nummer')],
         ]}
         value={group}
         onChange={setGroup}

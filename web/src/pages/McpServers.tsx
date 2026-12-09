@@ -82,8 +82,8 @@ export function McpServers({ agency = false }: { agency?: boolean }) {
                     {s.url_hint} · {s.enabled_count}/{s.tools_count} {tx('Werkzeuge frei')}{s.expose_mcp ? (' ' + tx('· über /mcp')) : ''}
                   </span>
                 </div>
-                <Badge tone={AUTH[s.auth]?.[1] ?? 'gray'}>{AUTH[s.auth]?.[0] ?? s.auth}</Badge>
-                {s.connection.needed && !s.connection.connected ? <Badge tone="yellow">{tx('nicht verbunden')}</Badge> : s.status === 'error' ? <Badge tone="red">{tx('Fehler')}</Badge> : s.changed.length ? <Badge tone="yellow">{tx('geändert')}</Badge> : s.status === 'ok' ? <Badge tone="green">OK</Badge> : <Badge>neu</Badge>}
+                <Badge tone={AUTH[s.auth]?.[1] ?? 'gray'}>{tx(AUTH[s.auth]?.[0] ?? s.auth)}</Badge>
+                {s.connection.needed && !s.connection.connected ? <Badge tone="yellow">{tx('nicht verbunden')}</Badge> : s.status === 'error' ? <Badge tone="red">{tx('Fehler')}</Badge> : s.changed.length ? <Badge tone="yellow">{tx('geändert')}</Badge> : s.status === 'ok' ? <Badge tone="green">OK</Badge> : <Badge>{tx('neu')}</Badge>}
                 <button className="btn small secondary" onClick={() => setOpenId(s.id)}>
                   {tx('Öffnen')}
                 </button>
@@ -105,7 +105,7 @@ export function McpServers({ agency = false }: { agency?: boolean }) {
               <div className="cx-tk-title">
                 <strong>{p.name}</strong>
                 <span className="small">
-                  <Badge tone={AUTH[p.auth][1]}>{AUTH[p.auth][0]}</Badge> {p.alt_auth && <span className="muted">oder {AUTH[p.alt_auth][0]}</span>} {p.license && <Badge>{p.license}</Badge>}
+                  <Badge tone={AUTH[p.auth][1]}>{tx(AUTH[p.auth][0])}</Badge> {p.alt_auth && <span className="muted">{tx('oder')} {tx(AUTH[p.alt_auth][0])}</span>} {p.license && <Badge>{p.license}</Badge>}
                 </span>
               </div>
               <p className="cx-tk-desc small">{clip(p.note, 170)}</p>
@@ -116,6 +116,7 @@ export function McpServers({ agency = false }: { agency?: boolean }) {
                   </a>{' '}
                   {p.signup && <SignupLink id={p.signup} />}
                 </span>
+                {/* i18n-ignore (Authorization is the HTTP header name, a code value) */}
                 <button className="btn small" onClick={() => setForm({ name: p.name.replace(/ \(.*\)$/, ''), url: p.url, auth: p.auth, transport: p.transport, header_name: p.header_name ?? 'Authorization', preset: p.id, token_hint: p.token_hint, expose_agent: true, expose_mcp: false, token_scope: 'server', share: ['*'], allow_private: false, self_hosted: p.self_hosted })}>
                   {tx('Hinzufügen')}
                 </button>
@@ -178,13 +179,13 @@ function ServerForm({ agency, base, initial, canInternal, locations, callbackUrl
   };
   const scopes: [string, string][] = agency
     ? [
-        ['server', 'Ein Zugang für alle (die Agentur verbindet)'],
-        ['location', 'Je Sub-Account (jeder Sub-Account verbindet selbst)'],
-        ['user', 'Je Nutzer (nicht in Workflows)'],
+        ['server', tx('Ein Zugang für alle (die Agentur verbindet)')],
+        ['location', tx('Je Sub-Account (jeder Sub-Account verbindet selbst)')],
+        ['user', tx('Je Nutzer (nicht in Workflows)')],
       ]
     : [
-        ['server', 'Ein Zugang für diesen Sub-Account'],
-        ['user', 'Je Nutzer (nicht in Workflows)'],
+        ['server', tx('Ein Zugang für diesen Sub-Account')],
+        ['user', tx('Je Nutzer (nicht in Workflows)')],
       ];
   return (
     <Modal
@@ -198,7 +199,7 @@ function ServerForm({ agency, base, initial, canInternal, locations, callbackUrl
       }
     >
       <div data-tour="mcp-form">
-        <Field label="Name">
+        <Field label={tx('Name')}>
           <Input value={f.name} onChange={(v) => set({ name: v })} placeholder={tx('z. B. Notion')} />
         </Field>
         <Field label={tx('Server-Adresse')} hint={editing ? tx('Gespeichert: {url_hint} – nur ausfüllen, um sie zu ändern (Verbindungen und Freigaben starten dann neu).', { url_hint: String(f.url_hint) }) : tx('Streamable HTTP (…/mcp) oder älteres SSE (…/sse). Platzhalter wie <zone> ersetzen. Die Adresse wird verschlüsselt gespeichert.')}>
@@ -207,12 +208,12 @@ function ServerForm({ agency, base, initial, canInternal, locations, callbackUrl
         <div className="row">
           <div className="grow">
             <Field label={tx('Anmeldung')}>
-              <Select value={f.auth} onChange={(v) => set({ auth: v })} options={[['none', 'Ohne Anmeldung'], ['bearer', 'Token / API-Schlüssel'], ['oauth', 'OAuth 2.1 („Verbinden“)']]} />
+              <Select value={f.auth} onChange={(v) => set({ auth: v })} options={[['none', tx('Ohne Anmeldung')], ['bearer', tx('Token / API-Schlüssel')], ['oauth', tx('OAuth 2.1 („Verbinden“)')]]} />
             </Field>
           </div>
           <div className="grow">
             <Field label={tx('Transport')}>
-              <Select value={f.transport} onChange={(v) => set({ transport: v })} options={[['auto', 'Automatisch (HTTP, sonst SSE)'], ['http', 'Streamable HTTP'], ['sse', 'SSE (alt)']]} />
+              <Select value={f.transport} onChange={(v) => set({ transport: v })} options={[['auto', tx('Automatisch (HTTP, sonst SSE)')], ['http', tx('Streamable HTTP')], ['sse', tx('SSE (alt)')]]} />
             </Field>
           </div>
         </div>
@@ -304,7 +305,7 @@ function ServerDetail({ agency, base, id, onClose, onEdit }: { agency: boolean; 
     <Modal title={v.name} onClose={onClose} wide>
       <div data-tour="mcp-detail">
         <p className="small">
-          <code>{v.url_hint}</code> · <Badge tone={AUTH[v.auth]?.[1] ?? 'gray'}>{AUTH[v.auth]?.[0]}</Badge> {v.scope === 'agency' && <Badge tone="purple">{tx('Agentur-Server')}</Badge>} {v.allow_private && <Badge tone="yellow">{tx('internes Netz')}</Badge>}
+          <code>{v.url_hint}</code> · <Badge tone={AUTH[v.auth]?.[1] ?? 'gray'}>{tx(AUTH[v.auth]?.[0] ?? '')}</Badge> {v.scope === 'agency' && <Badge tone="purple">{tx('Agentur-Server')}</Badge>} {v.allow_private && <Badge tone="yellow">{tx('internes Netz')}</Badge>}
           {v.server_info?.name ? ` · ${v.server_info.name} ${v.server_info.version ?? ''} (${v.server_info.transport ?? ''}${v.server_info.protocol ? `, ${v.server_info.protocol}` : ''})` : ''}
         </p>
         {v.last_error && <p className="small" style={{ color: 'var(--red)' }}>{v.last_error}</p>}
@@ -392,7 +393,7 @@ function ServerDetail({ agency, base, id, onClose, onEdit }: { agency: boolean; 
             <button className="btn small" disabled={!v.tools.length} onClick={async () => (await act(() => api.put(`${base}/${id}/tools`, { enabled }), tx('Freigaben gespeichert'))) && s.reload()}>
               {tx('Freigaben speichern')}
             </button>
-            <button className="btn small ghost" onClick={async () => (await run('reload', () => api.get(`${base}/${id}/tools?refresh=1`), 'Werkzeuge neu geladen')) && s.reload()}>
+            <button className="btn small ghost" onClick={async () => (await run('reload', () => api.get(`${base}/${id}/tools?refresh=1`), tx('Werkzeuge neu geladen'))) && s.reload()}>
               <Icon name="refresh" size={13} /> {tx('Neu laden')}
             </button>
             <button className="btn small ghost" onClick={() => setEnabled(v.tools.filter((t: Json) => t.annotations?.readOnlyHint).map((t: Json) => t.name))}>
@@ -485,7 +486,7 @@ export function McpToolStep({ step, set, customFields }: { step: Json; set: (p: 
   const tx = useT('ai');
   const data = useLoad(() => api.get<{ servers: Json[] }>('/api/mcp-servers/tools').catch(() => ({ servers: [] as Json[] })), []);
   const map: { from: string; to: string }[] = step.map ?? [];
-  const targets: [string, string][] = [...CONTACT_TARGETS, ...customFields.map((f) => [`custom.${f.key}`, `Feld: ${f.label}`] as [string, string])];
+  const targets: [string, string][] = [...CONTACT_TARGETS.map(([v, l]) => [v, tx(l)] as [string, string]), ...customFields.map((f) => [`custom.${f.key}`, tx('Feld: {label}', { label: f.label })] as [string, string])];
   if (!data.data) return <Spinner />;
   const servers = data.data.servers;
   if (!servers.length && !step.server_id)

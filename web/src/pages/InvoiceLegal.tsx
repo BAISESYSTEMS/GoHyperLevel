@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Icon } from '../icons';
 import { api, currentLocation, d, money } from '../api';
 import { Badge, Check, Field, Input, Link, Modal, Select, Spinner, Textarea, act, confirmAsk, navigate, toast, useLoad } from '../ui';
-import { useT } from '../i18n';
+import { tr, useT } from '../i18n';
 
 /**
  * The invoicing parts of the invoice screen that come with the GoBD rules: the lock banner, finalising, Storno, credit notes,
@@ -47,7 +47,7 @@ export function LockBar({ inv }: { inv: any }) {
     <div className="card notice-card lockbar" data-tour="invoice-lock">
       <Icon name="lock" />
       <div>
-        <strong>{inv.doc_title} {inv.number} festgeschrieben</strong> am {d(inv.finalised_at)}
+        <strong>{tx('{doc} {number} festgeschrieben', { doc: inv.doc_title, number: inv.number })}</strong> {tx('am {date}', { date: d(inv.finalised_at) })}
         {inv.doc_hash && <span className="muted mono"> {tx('· SHA-256 {v0}…', { v0: String(inv.doc_hash).slice(0, 12) })}</span>}
         <div className="muted small">
           {tx('Positionen, Beträge und Kundendaten sind gesperrt. Änderbar bleiben Hinweistext, Fälligkeit und Zahlungslink.')}
@@ -111,7 +111,7 @@ export function FinaliseModal({ inv, onClose, onDone, send, email }: { inv: any;
       ) : (
         <>
           <p style={{ marginTop: 0 }}>
-            {tx('Beim Festschreiben bekommt die')} {inv.kind === 'credit_note' ? tx('Gutschrift') : tx('Rechnung')} {tx('ihre endgültige Nummer')}
+            {inv.kind === 'credit_note' ? tx('Beim Festschreiben bekommt die Gutschrift ihre endgültige Nummer') : tx('Beim Festschreiben bekommt die Rechnung ihre endgültige Nummer')}
             {p.next_number ? (
               <>
                 {' '}
@@ -184,7 +184,7 @@ export function StornoModal({ inv, onClose, onDone }: { inv: any; onClose: () =>
       }
     >
       <p style={{ marginTop: 0 }}>
-        {tx('Es entsteht eine')} <strong>{tx('Stornorechnung')}</strong> {tx('mit eigener Nummer, Verweis auf')} {inv.number} {tx('und den Beträgen mit umgekehrtem Vorzeichen ({v0}). Die Rechnung gilt danach als storniert, die Buchhaltung wird gegengebucht. Das lässt sich nicht rückgängig machen.', { v0: money(-inv.total_cents, inv.currency) })}
+        {tx('Es entsteht eine Stornorechnung mit eigener Nummer, Verweis auf {number} und den Beträgen mit umgekehrtem Vorzeichen ({v0}). Die Rechnung gilt danach als storniert, die Buchhaltung wird gegengebucht. Das lässt sich nicht rückgängig machen.', { number: inv.number, v0: money(-inv.total_cents, inv.currency) })}
       </p>
       <Field label={tx('Grund (steht auf dem Beleg)')}>
         <Textarea value={reason} onChange={setReason} placeholder={tx('z. B. Falscher Empfänger, Leistung nicht erbracht')} />
@@ -262,7 +262,7 @@ export function CreditNoteModal({ inv, onClose }: { inv: any; onClose: () => voi
           {rows.map((r, i) => (
             <tr key={i}>
               <td>
-                <input type="checkbox" checked={r.take} onChange={(e) => set(i, { take: e.target.checked })} aria-label="gutschreiben" />
+                <input type="checkbox" checked={r.take} onChange={(e) => set(i, { take: e.target.checked })} aria-label={tx('gutschreiben')} />
               </td>
               <td>{r.name}</td>
               <td>
@@ -289,11 +289,13 @@ export function CreditNoteModal({ inv, onClose }: { inv: any; onClose: () => voi
 
 // --- payments --------------------------------------------------------------------------------------------------------------------------------
 
+const PAY_METHODS = ['Überweisung', 'Lastschrift', 'Bar', 'PayPal', 'Karte', 'Verrechnung']; // stored as given; translated where shown
+
 export function PaymentModal({ inv, onClose, onDone }: { inv: any; onClose: () => void; onDone: (r: any) => void }) {
   const tx = useT('accounting');
   const [amount, setAmount] = useState(fromCents(inv.open_cents));
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
-  const [method, setMethod] = useState('Überweisung');
+  const [method, setMethod] = useState('Überweisung'); // i18n-ignore (stored payment method value)
   const [note, setNote] = useState('');
   const [skonto, setSkonto] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -330,7 +332,7 @@ export function PaymentModal({ inv, onClose, onDone }: { inv: any; onClose: () =
           <Input type="date" value={date} onChange={setDate} />
         </Field>
         <Field label={tx('Art')}>
-          <Select value={method} onChange={setMethod} options={['Überweisung', 'Lastschrift', 'Bar', 'PayPal', 'Karte', 'Verrechnung']} />
+          <Select value={method} onChange={setMethod} options={PAY_METHODS.map((m) => [m, tx(m)] as [string, string])} />
         </Field>
         <Field label={tx('Notiz')}>
           <Input value={note} onChange={setNote} />
@@ -402,7 +404,7 @@ export function LegalFields({ inv, set, frozen, settings }: { inv: any; set: (pa
       <fieldset disabled={frozen} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
       {isInvoice && (
         <Field label={tx('Art')}>
-          <Select value={inv.inv_type ?? 'standard'} onChange={(v) => set({ inv_type: v, ...(v !== 'final' ? { deduct_ids: [] } : {}) })} options={[['standard', 'Rechnung'], ['partial', 'Abschlagsrechnung'], ['final', 'Schlussrechnung (zieht Abschläge ab)']]} />
+          <Select value={inv.inv_type ?? 'standard'} onChange={(v) => set({ inv_type: v, ...(v !== 'final' ? { deduct_ids: [] } : {}) })} options={[['standard', tx('Rechnung')], ['partial', tx('Abschlagsrechnung')], ['final', tx('Schlussrechnung (zieht Abschläge ab)')]]} />
         </Field>
       )}
       {inv.inv_type === 'final' && !frozen && (
@@ -567,7 +569,7 @@ export function DocsBox({ inv }: { inv: any }) {
         <Modal title={tx('E-Rechnung prüfen')} onClose={() => setCheck(null)}>
           {check.ready ? (
             <p>
-              <Badge tone="green">bereit</Badge> {tx('Alle Pflichtangaben sind da, die Regeln der EN 16931 / XRechnung 3.0 (eigene Prüfung) sind erfüllt.')}
+              <Badge tone="green">{tx('bereit')}</Badge> {tx('Alle Pflichtangaben sind da, die Regeln der EN 16931 / XRechnung 3.0 (eigene Prüfung) sind erfüllt.')}
             </p>
           ) : (
             <p>
@@ -627,7 +629,7 @@ export function AuditBox({ inv }: { inv: any }) {
                   {d(a.at)}
                 </td>
                 <td>
-                  <span className="small">{ACTIONS[a.action] ?? a.action}</span>
+                  <span className="small">{ACTIONS[a.action] ? tx(ACTIONS[a.action]) : a.action}</span>
                   {a.detail && <div className="muted small">{a.detail}</div>}
                 </td>
                 <td className="muted small">{a.actor}</td>
@@ -666,7 +668,7 @@ const ACTIONS: Record<string, string> = {
 
 // --- list helpers ------------------------------------------------------------------------------------------------------------------------------------------
 
-export const numberLabel = (i: any) => (i.number ? i.number : 'Entwurf');
+export const numberLabel = (i: any) => (i.number ? i.number : tr('invoices')('Entwurf'));
 
 export function StateBadge({ i }: { i: any }) {
   // Shown in the invoice list and editor: translated with them (invoices catalog; STATE_LABEL's texts are its message ids).

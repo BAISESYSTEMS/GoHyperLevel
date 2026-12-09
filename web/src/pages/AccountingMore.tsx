@@ -5,7 +5,7 @@ import { act, Badge, Check, CodeBox, confirmAsk, Empty, Field, Input, Modal, pre
 import { FileButton, dlHref, germanDate, signedMoney, ymdLocal } from './boCommon';
 import { SortableGrid } from '../sortable/Sortable';
 import { BankSyncPanel } from './AccountingBankSync';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 
 /** Buchhaltung, second half: bank, reports, export & period lock, chart of accounts, settings. */
 
@@ -40,11 +40,11 @@ export function BankTab({ accounts, onChange }: { accounts: any[]; onChange: () 
             refresh();
           }}
         />
-        <button className="btn secondary" onClick={() => run(() => api.post('/api/accounting/bank/rematch'), 'Neu zugeordnet')}>
+        <button className="btn secondary" onClick={() => run(() => api.post('/api/accounting/bank/rematch'), tx('Neu zugeordnet'))}>
           <Icon name="refresh" /> {tx('Neu zuordnen')}
         </button>
         <div className="tabs" style={{ margin: 0, border: 0 }} data-tour="acc-bank-filter">
-          {[['todo', `Zu erledigen${list.data ? ` (${list.data.todo})` : ''}`], ['booked', 'Gebucht'], ['ignored', 'Ignoriert'], ['all', 'Alle']].map(([k, l]) => (
+          {[['todo', `${tx('Zu erledigen')}${list.data ? ` (${list.data.todo})` : ''}`], ['booked', tx('Gebucht')], ['ignored', tx('Ignoriert')], ['all', tx('Alle')]].map(([k, l]) => (
             <button key={k} className={k === filter ? 'on' : ''} onClick={() => setFilter(k)}>
               {l}
             </button>
@@ -83,7 +83,7 @@ export function BankTab({ accounts, onChange }: { accounts: any[]; onChange: () 
                   </td>
                   <td className="num">{signedMoney(t.amount_cents)}</td>
                   <td>
-                    <Badge tone={T_STATUS[t.status]?.[1]}>{T_STATUS[t.status]?.[0] ?? t.status}</Badge>
+                    <Badge tone={T_STATUS[t.status]?.[1]}>{T_STATUS[t.status] ? tx(T_STATUS[t.status][0]) : t.status}</Badge>
                     {t.match && (
                       <div className="small">
                         {t.match.kind === 'invoice' ? tx('Rechnung') : tx('Beleg')} <strong>{t.match.ref}</strong> {t.match.party ? `· ${t.match.party}` : ''}
@@ -95,7 +95,7 @@ export function BankTab({ accounts, onChange }: { accounts: any[]; onChange: () 
                     {['open', 'matched'].includes(t.status) && (
                       <>
                         {t.match && (
-                          <button className="btn small" onClick={() => run(() => api.post(`/api/accounting/bank/txns/${t.id}/confirm`, {}), 'Gebucht')}>
+                          <button className="btn small" onClick={() => run(() => api.post(`/api/accounting/bank/txns/${t.id}/confirm`, {}), tx('Gebucht'))}>
                             {tx('Bestätigen')}
                           </button>
                         )}{' '}
@@ -164,7 +164,7 @@ function PickModal({ txn, onClose, onDone }: { txn: any; onClose: () => void; on
             </tbody>
           </table>
         ) : (
-          <Empty>{tx('Keine offenen')} {txn.amount_cents > 0 ? tx('Rechnungen') : tx('Belege')}.</Empty>
+          <Empty>{txn.amount_cents > 0 ? tx('Keine offenen Rechnungen.') : tx('Keine offenen Belege.')}</Empty>
         )}
       </div>
     </Modal>
@@ -200,7 +200,7 @@ function BookModal({ txn, accounts, onClose, onDone }: { txn: any; accounts: any
         <Input list="acc-accounts" value={account} onChange={setAccount} placeholder={tx('z. B. 4970 für Bankgebühren')} />
       </Field>
       <Field label={tx('Steuer')} hint={tx('Bei Umsatz-/Vorsteuer-Schlüsseln ist der Bankbetrag brutto; die Steuer wird herausgerechnet.')}>
-        <Select value={tax} onChange={setTax} options={(codes.data ?? [{ code: 'none', label: 'ohne Steuer' }]).map((c: any) => [c.code, c.label] as [string, string])} />
+        <Select value={tax} onChange={setTax} options={(codes.data ?? [{ code: 'none', label: tx('ohne Steuer') }]).map((c: any) => [c.code, c.label] as [string, string])} />
       </Field>
       <Field label={tx('Buchungstext (optional)')}>
         <Input value={text} onChange={setText} />
@@ -226,7 +226,7 @@ export function ReportsTab() {
   const [to, setTo] = useState(`${thisYear()}-12-31`);
   return (
     <>
-      <Tabs tabs={REPORTS} value={rep} onChange={setRep} />
+      <Tabs tabs={REPORTS.map(([k, l]) => [k, tx(l)] as [string, string])} value={rep} onChange={setRep} />
       {['euer', 'susa', 'bwa'].includes(rep) && (
         <div className="row" style={{ alignItems: 'flex-end' }} data-tour="acc-range">
           <div style={{ width: 150 }}>
@@ -266,7 +266,7 @@ function Euer({ from, to }: { from: string; to: string }) {
           ))}
           {extra.filter(([, c]) => c).map(([l, c]) => (
             <tr key={l}>
-              <td colSpan={2}>{l}</td>
+              <td colSpan={2}>{tx(l)}</td>
               <td className="num">{money(c)}</td>
             </tr>
           ))}
@@ -285,8 +285,8 @@ function Euer({ from, to }: { from: string; to: string }) {
   return (
     <div data-tour="acc-euer">
       <p className="muted small">{x.method} · {x.vat_mode === 'small' ? tx('Kleinunternehmer (ohne Umsatzsteuer)') : tx('Regelbesteuerung: Umsatzsteuer und Vorsteuer sind Einnahmen bzw. Ausgaben')}</p>
-      {block('Betriebseinnahmen', x.income, [['Vereinnahmte Umsatzsteuer', x.income.vat_collected_cents], ['Erstattete Umsatzsteuer', x.income.vat_refunded_cents]])}
-      {block('Betriebsausgaben', x.expenses, [['Gezahlte Vorsteuer', x.expenses.vat_paid_cents], ['An das Finanzamt gezahlte Umsatzsteuer', x.expenses.vat_to_tax_office_cents]])}
+      {block(tx('Betriebseinnahmen'), x.income, [['Vereinnahmte Umsatzsteuer', x.income.vat_collected_cents], ['Erstattete Umsatzsteuer', x.income.vat_refunded_cents]])}
+      {block(tx('Betriebsausgaben'), x.expenses, [['Gezahlte Vorsteuer', x.expenses.vat_paid_cents], ['An das Finanzamt gezahlte Umsatzsteuer', x.expenses.vat_to_tax_office_cents]])}
       <SortableGrid id="accounting-more.stats" className="stats">
         <div className="card stat">
           <div className="muted">{tx('Gewinn / Verlust')}</div>
@@ -346,7 +346,7 @@ function Ustva() {
       <div className="row" style={{ alignItems: 'flex-end' }}>
         <div style={{ width: 150 }}>
           <Field label={tx('Zeitraum')}>
-            <Select value={kind} onChange={setKind} options={[['month', 'Monat'], ['quarter', 'Quartal'], ['year', 'Jahr']]} />
+            <Select value={kind} onChange={setKind} options={[['month', tx('Monat')], ['quarter', tx('Quartal')], ['year', tx('Jahr')]]} />
           </Field>
         </div>
         <div style={{ width: 100 }}>
@@ -357,7 +357,7 @@ function Ustva() {
         {kind === 'month' && (
           <div style={{ width: 150 }}>
             <Field label={tx('Monat')}>
-              <Select value={month} onChange={setMonth} options={Array.from({ length: 12 }, (_, i) => [String(i + 1).padStart(2, '0'), new Date(2000, i, 1).toLocaleDateString('de-DE', { month: 'long' })] as [string, string])} />
+              <Select value={month} onChange={setMonth} options={Array.from({ length: 12 }, (_, i) => [String(i + 1).padStart(2, '0'), new Date(2000, i, 1).toLocaleDateString(intlLocale(), { month: 'long' })] as [string, string])} />
             </Field>
           </div>
         )}
@@ -509,7 +509,7 @@ function OpenItems() {
       <div className="row" style={{ alignItems: 'flex-end' }}>
         <div style={{ width: 200 }}>
           <Field label={tx('Art')}>
-            <Select value={type} onChange={setType} options={[['receivable', 'Forderungen (Kunden)'], ['payable', 'Verbindlichkeiten (Lieferanten)']]} />
+            <Select value={type} onChange={setType} options={[['receivable', tx('Forderungen (Kunden)')], ['payable', tx('Verbindlichkeiten (Lieferanten)')]]} />
           </Field>
         </div>
         <div style={{ width: 150 }}>
@@ -633,7 +633,7 @@ export function ExportTab({ st, onChange }: { st: any; onChange: () => void }) {
           <div className="bo-months">
             {periods.data.periods.map((m: any) => (
               <button key={m.period} type="button" className={`bo-month${m.locked ? ' locked' : ''}${through === m.period ? ' picked' : ''}`} disabled={m.locked} onClick={() => setThrough(through === m.period ? '' : m.period)} title={m.locked ? tx('Festgeschrieben von {v0} am {v1}', { v0: String(m.locked_by ?? ''), v1: d(m.locked_at) }) : tx('{entries} Buchungen', { entries: String(m.entries) })}>
-                {new Date(year, Number(m.period.slice(5)) - 1, 1).toLocaleDateString('de-DE', { month: 'short' })}
+                {new Date(year, Number(m.period.slice(5)) - 1, 1).toLocaleDateString(intlLocale(), { month: 'short' })}
                 <small>{m.locked ? <Icon name="lock" size={12} /> : `${m.entries}`}</small>
               </button>
             ))}
@@ -680,7 +680,7 @@ export function AccountsTab({ onChange }: { onChange: () => void }) {
         </div>
         <div style={{ width: 160 }}>
           <Field label={tx('Art')}>
-            <Select value={type} onChange={setType} placeholder={tx('Alle')} options={Object.entries(A_TYPE)} />
+            <Select value={type} onChange={setType} placeholder={tx('Alle')} options={Object.entries(A_TYPE).map(([k, v]) => [k, tx(v)] as [string, string])} />
           </Field>
         </div>
         <div style={{ marginLeft: 'auto', marginBottom: 12 }}>
@@ -697,7 +697,7 @@ export function AccountsTab({ onChange }: { onChange: () => void }) {
             <thead>
               <tr>
                 <th>{tx('Konto')}</th>
-                <th>Name</th>
+                <th>{tx('Name')}</th>
                 <th>{tx('Art')}</th>
                 <th>{tx('Gruppe')}</th>
                 <th className="num">{tx('Buchungen')}</th>
@@ -709,9 +709,9 @@ export function AccountsTab({ onChange }: { onChange: () => void }) {
                 <tr key={a.id} style={a.active ? undefined : { opacity: 0.55 }}>
                   <td className="mono">{a.number}</td>
                   <td>
-                    {a.name} {a.custom ? <Badge tone="blue">eigenes</Badge> : null} {a.kind ? <Badge>{a.kind}</Badge> : null}
+                    {a.name} {a.custom ? <Badge tone="blue">{tx('eigenes')}</Badge> : null} {a.kind ? <Badge>{a.kind}</Badge> : null}
                   </td>
-                  <td>{A_TYPE[a.type] ?? a.type}</td>
+                  <td>{A_TYPE[a.type] ? tx(A_TYPE[a.type]) : a.type}</td>
                   <td className="muted small">{a.grp}</td>
                   <td className="num">{a.lines}</td>
                   <td>
@@ -747,10 +747,10 @@ function AddAccount({ onClose, onDone }: { onClose: () => void; onDone: () => vo
           <Input value={f.number} onChange={(v) => setF({ ...f, number: v })} />
         </Field>
         <Field label={tx('Art')}>
-          <Select value={f.type} onChange={(v) => setF({ ...f, type: v })} options={Object.entries(A_TYPE)} />
+          <Select value={f.type} onChange={(v) => setF({ ...f, type: v })} options={Object.entries(A_TYPE).map(([k, v]) => [k, tx(v)] as [string, string])} />
         </Field>
       </div>
-      <Field label="Name">
+      <Field label={tx('Name')}>
         <Input value={f.name} onChange={(v) => setF({ ...f, name: v })} />
       </Field>
       <Field label={tx('Gruppe in der BWA (optional)')}>
@@ -786,13 +786,13 @@ export function SettingsTab({ onChange }: { onChange: () => void }) {
         <p className="muted small">{tx('Kontenrahmen:')} <strong>{s.data.standard.toUpperCase()}</strong> {tx('(nach der ersten Buchung nicht mehr änderbar).')}</p>
         <div className="grid3">
           <Field label={tx('Umsatzsteuer')}>
-            <Select value={f.vat_mode} onChange={(v) => set('vat_mode', v)} options={[['regular', 'Regelbesteuerung'], ['small', 'Kleinunternehmer (§ 19)']]} />
+            <Select value={f.vat_mode} onChange={(v) => set('vat_mode', v)} options={[['regular', tx('Regelbesteuerung')], ['small', tx('Kleinunternehmer (§ 19)')]]} />
           </Field>
           <Field label={tx('Versteuerung')} hint={tx('Soll: nach Rechnungsdatum. Ist: erst bei Zahlung.')}>
-            <Select value={f.vat_method} onChange={(v) => set('vat_method', v)} options={[['soll', 'Soll-Versteuerung'], ['ist', 'Ist-Versteuerung']]} />
+            <Select value={f.vat_method} onChange={(v) => set('vat_method', v)} options={[['soll', tx('Soll-Versteuerung')], ['ist', tx('Ist-Versteuerung')]]} />
           </Field>
           <Field label={tx('Wirtschaftsjahr beginnt im')}>
-            <Select value={f.fy_start_month} onChange={(v) => set('fy_start_month', v)} options={Array.from({ length: 12 }, (_, i) => [String(i + 1), new Date(2000, i, 1).toLocaleDateString('de-DE', { month: 'long' })] as [string, string])} />
+            <Select value={f.fy_start_month} onChange={(v) => set('fy_start_month', v)} options={Array.from({ length: 12 }, (_, i) => [String(i + 1), new Date(2000, i, 1).toLocaleDateString(intlLocale(), { month: 'long' })] as [string, string])} />
           </Field>
         </div>
       </div>

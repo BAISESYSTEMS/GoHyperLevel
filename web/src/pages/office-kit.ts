@@ -1,4 +1,5 @@
 import { ApiError, currentLocation } from '../api';
+import { getLocale } from '../i18n';
 
 /**
  * Shared pieces of the Office area (pages/Office.tsx, OfficeFile.tsx, OfficeEditor.tsx): types of the server's answers and the raw
@@ -83,7 +84,7 @@ export async function postBytes<T = any>(path: string, bytes: ArrayBuffer | Blob
   const qs = new URLSearchParams(query).toString();
   const r = await fetch(`${path}${qs ? `?${qs}` : ''}`, {
     method: 'POST',
-    headers: { 'x-pghl': '1', 'content-type': 'application/octet-stream', ...(currentLocation() ? { 'x-location-id': currentLocation() } : {}) },
+    headers: { 'x-pghl': '1', 'x-pghl-lang': getLocale(), 'content-type': 'application/octet-stream', ...(currentLocation() ? { 'x-location-id': currentLocation() } : {}) },
     body: bytes,
     credentials: 'same-origin',
   });

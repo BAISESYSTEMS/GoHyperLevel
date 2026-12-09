@@ -38,11 +38,11 @@ export function KiStudio({ tab: initial }: { tab?: string }) {
         value={tab}
         onChange={go}
         tabs={[
-          ['bild', 'Bild'],
-          ['video', 'Video'],
-          ['audio', 'Audio'],
-          ['sprache', 'Sprache'],
-          ['anbieter', 'Eigene Anbieter'],
+          ['bild', tx('Bild')],
+          ['video', tx('Video')],
+          ['audio', tx('Audio')],
+          ['sprache', tx('Sprache')],
+          ['anbieter', tx('Eigene Anbieter')],
         ]}
       />
       {meta.loading && !meta.data ? (
@@ -232,7 +232,7 @@ function Generator({ cap, meta, prefill, onStarted }: { cap: Capability; meta: G
       ) : null}
       {!kieTask && (
         <Field label={cap === 'audio_tts' ? tx('Text') : cap === 'stt' ? tx('Hinweis (optional)') : tx('Beschreibung (Prompt)')} tour="gm-prompt">
-          <Textarea value={f.prompt} onChange={(v) => set({ prompt: v })} rows={cap === 'audio_tts' ? 6 : 4} placeholder={PLACEHOLDER[cap]} />
+          <Textarea value={f.prompt} onChange={(v) => set({ prompt: v })} rows={cap === 'audio_tts' ? 6 : 4} placeholder={tx(PLACEHOLDER[cap])} />
         </Field>
       )}
       {(cap === 'image' || cap === 'video') && !kieTask && (
@@ -242,7 +242,7 @@ function Generator({ cap, meta, prefill, onStarted }: { cap: Capability; meta: G
           </Field>
           <div className="grid3">
             <Field label={tx('Seitenverhältnis')} tour="gm-aspect">
-              <Select value={f.aspect_ratio ?? ''} onChange={(v) => set({ aspect_ratio: v })} options={[['', 'Standard'], ...meta.aspects.map((a) => [a, a] as [string, string])]} />
+              <Select value={f.aspect_ratio ?? ''} onChange={(v) => set({ aspect_ratio: v })} options={[['', tx('Standard')], ...meta.aspects.map((a) => [a, a] as [string, string])]} />
             </Field>
             {cap === 'video' ? (
               <Field label={tx('Dauer (s)')} tour="gm-duration">
@@ -348,16 +348,16 @@ function JobCard({ job: initial, onChange, onPrefill, onAdd }: { job: GenJob; on
           <div className="gm-text">{job.text}</div>
         ) : running ? (
           <div className="gm-wait">
-            <span className="gm-dot" /> {STATUS_LABEL[job.status]}
+            <span className="gm-dot" /> {tx(STATUS_LABEL[job.status])}
             {job.progress ? ` · ${job.progress} %` : ''}
           </div>
         ) : (
-          <div className="gm-wait err">{job.error || STATUS_LABEL[job.status]}</div>
+          <div className="gm-wait err">{job.error || tx(STATUS_LABEL[job.status])}</div>
         )}
       </div>
       <div className="gm-meta">
         <div className="actions" style={{ justifyContent: 'space-between' }}>
-          <Badge tone={STATUS_TONE[job.status]}>{STATUS_LABEL[job.status]}</Badge>
+          <Badge tone={STATUS_TONE[job.status]}>{tx(STATUS_LABEL[job.status])}</Badge>
           <span className="muted small">{ago(job.created_at)}</span>
         </div>
         <p className="gm-prompt" title={job.prompt}>
@@ -470,7 +470,7 @@ function SocialModal({ job, onClose, onDone }: { job: GenJob; onClose: () => voi
           <Field label={tx('Text')}>
             <Textarea value={text} onChange={setText} rows={5} />
           </Field>
-          <p className="muted small">{tx('Das')} {video ? tx('Video') : tx('Bild')} {tx('wird in der Mediathek gespeichert und als Entwurf eingeplant – freigeben im Social Planner.')}</p>
+          <p className="muted small">{video ? tx('Das Video wird in der Mediathek gespeichert und als Entwurf eingeplant – freigeben im Social Planner.') : tx('Das Bild wird in der Mediathek gespeichert und als Entwurf eingeplant – freigeben im Social Planner.')}</p>
         </>
       )}
     </Modal>
@@ -480,7 +480,7 @@ function SocialModal({ job, onClose, onDone }: { job: GenJob; onClose: () => voi
 // --- custom HTTP templates ------------------------------------------------------------------------
 
 const EXAMPLE = {
-  name: 'Beispiel: Bild-API mit Auftrag + Abfrage',
+  name: 'Beispiel: Bild-API mit Auftrag + Abfrage', // i18n-ignore (default name of the sample template, stored with it)
   capability: 'image',
   config: {
     url: 'https://api.example.com/v1/generate',
@@ -502,7 +502,7 @@ function Templates({ meta, onChange }: { meta: GenMeta | undefined; onChange: ()
       <div className="card">
         <h2>{tx('Jeder andere Anbieter – ohne Code')}</h2>
         <p className="muted" style={{ marginTop: 0 }}>
-          {tx('Eine HTTP-Vorlage beschreibt, wie HyperLevel einen Dienst aufruft: Adresse, Kopfzeilen und ein JSON-Body mit Platzhaltern wie')} <code>{'{{prompt}}'}</code>, <code>{'{{aspect_ratio}}'}</code>, <code>{'{{image_url}}'}</code> oder <code>{'{{params.x}}'}</code>{tx(', wo die Datei-URL in der Antwort steht und – bei asynchronen Diensten – wie der Status abgefragt wird. Den Schlüssel trägst du als Verbindung „Eigener Anbieter (HTTP)“ unter Einstellungen → KI-Anbieter (BYOK) ein.')}
+          {tx('Eine HTTP-Vorlage beschreibt, wie HyperLevel einen Dienst aufruft: Adresse, Kopfzeilen und ein JSON-Body mit Platzhaltern wie')} <code>{'{{prompt}}'}</code>, <code>{'{{aspect_ratio}}'}</code>, <code>{'{{image_url}}'}</code> {tx('oder')} <code>{'{{params.x}}'}</code>{tx(', wo die Datei-URL in der Antwort steht und – bei asynchronen Diensten – wie der Status abgefragt wird. Den Schlüssel trägst du als Verbindung „Eigener Anbieter (HTTP)“ unter Einstellungen → KI-Anbieter (BYOK) ein.')}
         </p>
         {!custom.length && <p className="muted small">{tx('Noch keine Verbindung vom Typ „Eigener Anbieter“ – Vorlagen kannst du trotzdem schon anlegen.')}</p>}
         <div className="actions">
@@ -568,7 +568,7 @@ function TemplateEditor({ tpl, onClose, onSaved }: { tpl: any; onClose: () => vo
   const c = t.config;
   const setC = (p: any) => setT({ ...t, config: { ...c, ...p } });
   const setP = (p: any) => setC({ poll: { ...(c.poll ?? {}), ...p } });
-  const caps: [string, string][] = [['image', 'Bild'], ['video', 'Video'], ['audio_tts', 'Text in Sprache'], ['audio_music', 'Musik & Sound'], ['stt', 'Sprache in Text']];
+  const caps: [string, string][] = [['image', tx('Bild')], ['video', tx('Video')], ['audio_tts', tx('Text in Sprache')], ['audio_music', tx('Musik & Sound')], ['stt', tx('Sprache in Text')]];
   const save = async () => {
     let headers: any = {};
     try {
@@ -612,7 +612,7 @@ function TemplateEditor({ tpl, onClose, onSaved }: { tpl: any; onClose: () => vo
           <Input value={c.result_path} onChange={(v) => setC({ result_path: v })} />
         </Field>
         <Field label={tx('Ergebnis ist')}>
-          <Select value={c.result_type ?? 'url'} onChange={(v) => setC({ result_type: v })} options={[['url', 'eine URL'], ['base64', 'Base64-Daten']]} />
+          <Select value={c.result_type ?? 'url'} onChange={(v) => setC({ result_type: v })} options={[['url', tx('eine URL')], ['base64', tx('Base64-Daten')]]} />
         </Field>
         <Field label={tx('Text-Pfad (Transkription)')}>
           <Input value={c.text_path} onChange={(v) => setC({ text_path: v })} placeholder="text" />

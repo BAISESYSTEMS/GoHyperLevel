@@ -66,11 +66,12 @@ export function PromptBar({ board, catalogue, call, onUndo, canEdit, wish }: { b
     try {
       const r = await call<ComposeResult>('compose', { prompt: p, voice });
       setText('');
-      if (r.applied) setApplied({ summary: r.proposal?.summary || r.message || 'Übernommen', id: Date.now() });
+      if (r.applied) setApplied({ summary: r.proposal?.summary || r.message || tx('Übernommen'), id: Date.now() });
       else setCard(r);
     } catch (e) {
       const m = (e as Error).message;
-      setError({ text: m, setup: /KI-Assistent/.test(m) });
+      // The server's message comes in the UI language (server/i18n/errors-*.ts).
+      setError({ text: m, setup: /KI-Assistent|AI assistant|asistente de IA/i.test(m) });
     } finally {
       setBusy(false);
     }
@@ -83,7 +84,7 @@ export function PromptBar({ board, catalogue, call, onUndo, canEdit, wish }: { b
     try {
       if (apply) {
         const r = await call<{ summary: string; board: BoardFull }>(`proposals/${id}/apply`);
-        setApplied({ summary: r.summary || 'Übernommen', id: Date.now() });
+        setApplied({ summary: r.summary || tx('Übernommen'), id: Date.now() });
       } else await call(`proposals/${id}/reject`);
       setCard(null);
     } catch (e) {
@@ -122,7 +123,7 @@ export function PromptBar({ board, catalogue, call, onUndo, canEdit, wish }: { b
       const blob = await h.stop();
       if (!blob) return;
       const said = (await transcribe(blob)).text.trim();
-      if (!said) return setError({ text: 'Ich habe nichts verstanden – bitte noch einmal sprechen.', setup: false });
+      if (!said) return setError({ text: tx('Ich habe nichts verstanden – bitte noch einmal sprechen.'), setup: false });
       if (autoSend) void send(said, true);
       else {
         setText(said);
@@ -194,7 +195,7 @@ export function PromptBar({ board, catalogue, call, onUndo, canEdit, wish }: { b
           ref={input}
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder={rec === 'recording' ? tx('Ich höre zu … {v0} s', { v0: Math.floor(recMs / 1000) }) : rec === 'working' ? tx('Ich schreibe mit …') : (typeof matchMedia !== 'undefined' && matchMedia('(max-width: 720px)').matches ? tx('Sag dem Board, was du willst …') : tx('Sag dem Board, was du sehen willst – z. B. „{v0}“', { v0: EXAMPLES[ex % EXAMPLES.length] }))}
+          placeholder={rec === 'recording' ? tx('Ich höre zu … {v0} s', { v0: Math.floor(recMs / 1000) }) : rec === 'working' ? tx('Ich schreibe mit …') : (typeof matchMedia !== 'undefined' && matchMedia('(max-width: 720px)').matches ? tx('Sag dem Board, was du willst …') : tx('Sag dem Board, was du sehen willst – z. B. „{v0}“', { v0: tx(EXAMPLES[ex % EXAMPLES.length]) }))}
           aria-label={tx('Wunsch an das Board')}
           maxLength={1000}
           disabled={busy || rec !== 'idle'}

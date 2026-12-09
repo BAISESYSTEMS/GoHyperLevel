@@ -246,6 +246,7 @@ export default {
   'keine Mitglieder': 'sin miembros',
   'Round Robin': 'Round robin',
   manuell: 'manual',
+  Import: 'Importación',
   'Noch keine Teams. Teams verteilen Tickets reihum (Round Robin) und dienen als Queue.': 'Aún no hay equipos. Los equipos reparten los tickets por turnos (round robin) y sirven como cola.',
   'Team bearbeiten': 'Editar equipo',
   'Neues Team': 'Nuevo equipo',

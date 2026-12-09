@@ -101,10 +101,10 @@ export function ExportDialog({ api: ed, data, onClose }: DialogProps) {
             <Select
               value={scope}
               onChange={(v) => setScope(v as Scope)}
-              options={[['board', 'Ganzes Board'], ...(hasSel ? ([['selection', `Auswahl (${ed.selection.length})`]] as [string, string][]) : []), ...(frames.length ? ([['frame', 'Ein Rahmen / Artboard']] as [string, string][]) : [])]}
+              options={[['board', t('Ganzes Board')], ...(hasSel ? ([['selection', t('Auswahl ({n})', { n: ed.selection.length })]] as [string, string][]) : []), ...(frames.length ? ([['frame', t('Ein Rahmen / Artboard')]] as [string, string][]) : [])]}
             />
           </Field>
-          {scope === 'frame' && <Select value={frameId} onChange={setFrameId} options={frames.map((f) => [f.id, `${f.name ?? 'Rahmen'} (${Math.round(f.w)}×${Math.round(f.h)})`] as [string, string])} />}
+          {scope === 'frame' && <Select value={frameId} onChange={setFrameId} options={frames.map((f) => [f.id, `${f.name ?? t('Rahmen')} (${Math.round(f.w)}×${Math.round(f.h)})`] as [string, string])} />}
           {format === 'png' && (
             <Field label={t('Größe')}>
               <div className="cv-seg">
@@ -127,7 +127,7 @@ export function ExportDialog({ api: ed, data, onClose }: DialogProps) {
           )}
           <p className="muted small">{t('CRM-Karten erscheinen mit dem aktuellen Stand der Daten.')}</p>
         </div>
-        <div className={`cv-preview wide${transparent ? ' checker' : ''}${dark ? ' dark' : ''}`} dangerouslySetInnerHTML={{ __html: preview || '<p class="muted" style="padding:20px">Nichts zu exportieren.</p>' }} />
+        <div className={`cv-preview wide${transparent ? ' checker' : ''}${dark ? ' dark' : ''}`} dangerouslySetInnerHTML={{ __html: preview || `<p class="muted" style="padding:20px">${t('Nichts zu exportieren.')}</p>` }} />
       </div>
     </Modal>
   );
@@ -148,10 +148,10 @@ function UseDialog({ ed, media, onClose, onBack }: { ed: EditorApi; media: { id:
       </div>
       <Tabs
         tabs={[
-          ['link', 'Link'],
-          ['social', 'Social-Post'],
-          ['email', 'E-Mail'],
-          ['funnel', 'Funnel-Seite'],
+          ['link', t('Link')],
+          ['social', t('Social-Post')],
+          ['email', t('E-Mail')],
+          ['funnel', t('Funnel-Seite')],
         ]}
         value={tab}
         onChange={setTab}
@@ -272,7 +272,7 @@ function UseFunnel({ media, board, onDone }: { media: { url: string; name: strin
           />
         </Field>
         <Field label={t('Seite')}>
-          <Select value={page} onChange={setPage} options={[['new', 'Neue Seite'], ...pages.map((p) => [p.id, `Unten an „${p.name}“`] as [string, string])]} />
+          <Select value={page} onChange={setPage} options={[['new', t('Neue Seite')], ...pages.map((p) => [p.id, t('Unten an „{name}“', { name: p.name })] as [string, string])]} />
         </Field>
       </div>
       <button
@@ -321,8 +321,8 @@ export function ShareDialog({ api: ed, onClose }: DialogProps) {
     <Modal title={t('Teilen')} onClose={onClose} wide>
       <Tabs
         tabs={[
-          ['team', 'Team'],
-          ['link', 'Öffentlicher Link'],
+          ['team', t('Team')],
+          ['link', t('Öffentlicher Link')],
         ]}
         value={tab}
         onChange={setTab}
@@ -334,9 +334,9 @@ export function ShareDialog({ api: ed, onClose }: DialogProps) {
               value={team}
               onChange={(v) => void ed.saveBoard({ team_access: v as 'edit' | 'view' | 'none' })}
               options={[
-                ['edit', 'dürfen bearbeiten'],
-                ['view', 'dürfen ansehen und kommentieren'],
-                ['none', 'haben keinen Zugriff (privat)'],
+                ['edit', t('dürfen bearbeiten')],
+                ['view', t('dürfen ansehen und kommentieren')],
+                ['none', t('haben keinen Zugriff (privat)')],
               ]}
             />
           </Field>
@@ -363,12 +363,12 @@ export function ShareDialog({ api: ed, onClose }: DialogProps) {
                     }}
                     aria-label={t('Rolle von {name}', { name: p.name })}
                   >
-                    <option value="default">{t('wie Team (')}{team === 'edit' ? 'bearbeiten' : team === 'view' ? 'ansehen' : t('kein Zugriff')})</option>
-                    <option value="edit">bearbeiten</option>
+                    <option value="default">{t('wie Team ({role})', { role: team === 'edit' ? t('bearbeiten') : team === 'view' ? t('ansehen') : t('kein Zugriff') })}</option>
+                    <option value="edit">{t('bearbeiten')}</option>
                     <option value="view">{t('nur ansehen')}</option>
                   </select>
                 ) : (
-                  <span className="muted small">{p.owner ? t('Besitz') : (p.member ?? 'Team')}</span>
+                  <span className="muted small">{p.owner ? t('Besitz') : (p.member ?? t('Team'))}</span>
                 )}
               </div>
             ))}
@@ -402,14 +402,14 @@ export function ShareDialog({ api: ed, onClose }: DialogProps) {
             {(shares.data ?? []).map((s) => (
               <div key={s.id} className={`cv-share${s.revoked_at ? ' revoked' : ''}`}>
                 <div>
-                  <b>{s.label || t('Link')}</b> <small className="muted">von {s.created_by} · {ago(s.created_at)} · {s.views} {t('Aufrufe')}{s.last_used_at ? (' ' + t('· zuletzt {v0}', { v0: ago(s.last_used_at) })) : ''}</small>
+                  <b>{s.label || t('Link')}</b> <small className="muted">{t('von {name}', { name: s.created_by })} · {ago(s.created_at)} · {s.views} {t('Aufrufe')}{s.last_used_at ? (' ' + t('· zuletzt {v0}', { v0: ago(s.last_used_at) })) : ''}</small>
                   {s.url ? (
                     <div className="codebox">
                       <code>{s.url}</code>
                       <Copy text={s.url} />
                     </div>
                   ) : (
-                    <div className="muted small">widerrufen {dt(s.revoked_at)}</div>
+                    <div className="muted small">{t('widerrufen {when}', { when: dt(s.revoked_at) })}</div>
                   )}
                 </div>
                 {s.url && isOwner && (
@@ -469,7 +469,7 @@ export function HistoryDialog({ api: ed, onClose }: DialogProps) {
             <img src={withLocation(`/api/canvas/${ed.board.id}/snapshots/${s.id}/svg`)} alt="" loading="lazy" />
             <b>{s.name || t('Version')}</b>
             <span className="muted small">
-              {dt(s.created_at)} · {s.element_count} {t('Elemente')} {s.auto ? <Badge>automatisch</Badge> : null}
+              {dt(s.created_at)} · {s.element_count} {t('Elemente')} {s.auto ? <Badge>{t('automatisch')}</Badge> : null}
             </span>
             {canEdit && (
               <div className="cv-actions">
@@ -559,7 +559,7 @@ export function SettingsDialog({ api: ed, onClose }: DialogProps) {
         </>
       }
     >
-      <Field label="Name">
+      <Field label={t('Name')}>
         <Input value={name} onChange={setName} maxLength={200} />
       </Field>
       <Field label={t('Beschreibung')}>
@@ -571,9 +571,9 @@ export function SettingsDialog({ api: ed, onClose }: DialogProps) {
             value={grid}
             onChange={(v) => setGrid(v as typeof grid)}
             options={[
-              ['dots', 'Punkte'],
-              ['lines', 'Linien'],
-              ['none', 'Kein Raster'],
+              ['dots', t('Punkte')],
+              ['lines', t('Linien')],
+              ['none', t('Kein Raster')],
             ]}
           />
         </Field>

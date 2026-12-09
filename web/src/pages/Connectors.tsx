@@ -22,7 +22,7 @@ export function DirectConnectors() {
     const st = q.get('sheets');
     if (!st) return;
     if (st === 'ok') toast(t('Google Sheets verbunden'));
-    else toastError(q.get('msg') || 'Verbinden fehlgeschlagen');
+    else toastError(q.get('msg') || t('Verbinden fehlgeschlagen'));
     history.replaceState(null, '', location.pathname);
   }, []);
   if (list.error) return <Empty>{list.error}</Empty>;
@@ -44,7 +44,7 @@ function ConnectorCard({ def, onChange }: { def: Json; onChange: () => void }) {
   useEffect(() => setValues(def.values), [def]);
   const dirty = JSON.stringify(values) !== JSON.stringify(def.values);
   const tone = !def.configured ? 'gray' : def.last_ok === false ? 'red' : def.last_ok ? 'green' : 'blue';
-  const label = !def.configured ? 'nicht eingerichtet' : def.last_ok === false ? 'Test fehlgeschlagen' : def.last_ok ? 'verbunden' : 'gespeichert';
+  const label = !def.configured ? t('nicht eingerichtet') : def.last_ok === false ? t('Test fehlgeschlagen') : def.last_ok ? t('verbunden') : t('gespeichert');
   return (
     <div className="card cx-conn-card" data-tour={`connector-${def.key}`}>
       <div className="cx-tk-head">
@@ -132,7 +132,7 @@ function SheetsPanel({ def }: { def: Json }) {
           <strong>{def.name}</strong>
           <span className="muted small">{def.category} <SignupLink id="google_workspace" /></span>
         </div>
-        {v.connected ? <Badge tone="green">verbunden</Badge> : v.oauth_ready ? <Badge tone="blue">bereit</Badge> : <Badge>{t('OAuth-App fehlt')}</Badge>}
+        {v.connected ? <Badge tone="green">{t('verbunden')}</Badge> : v.oauth_ready ? <Badge tone="blue">{t('bereit')}</Badge> : <Badge>{t('OAuth-App fehlt')}</Badge>}
       </div>
       <p className="small">{def.description}</p>
       {!v.oauth_ready ? (
@@ -172,7 +172,7 @@ function SheetsPanel({ def }: { def: Json }) {
               <Input value={target} onChange={setTarget} placeholder="https://docs.google.com/spreadsheets/d/…" />
             </Field>
           </div>
-          <button className="btn small" disabled={!!busy} onClick={async () => (await run('export', () => api.post('/api/sheets/export', { tag, spreadsheet: target }), 'Exportiert')) && s.reload()}>
+          <button className="btn small" disabled={!!busy} onClick={async () => (await run('export', () => api.post('/api/sheets/export', { tag, spreadsheet: target }), t('Exportiert'))) && s.reload()}>
             {busy === 'export' ? t('Exportiert …') : t('Kontakte exportieren')}
           </button>
           {v.last_export?.url && (
@@ -200,7 +200,7 @@ function SheetsPanel({ def }: { def: Json }) {
             <button className="btn small secondary" disabled={!src || !!busy} onClick={async () => setDry((await run('dry', () => api.post('/api/sheets/import', { spreadsheet: src, sheet, dry_run: true }))) ?? null)}>
               {t('Probelauf')}
             </button>
-            <button className="btn small" disabled={!src || !!busy} onClick={async () => (await run('import', () => api.post('/api/sheets/import', { spreadsheet: src, sheet, tag: importTag, trigger_workflows: runWf }), 'Importiert')) && (setDry(null), s.reload())}>
+            <button className="btn small" disabled={!src || !!busy} onClick={async () => (await run('import', () => api.post('/api/sheets/import', { spreadsheet: src, sheet, tag: importTag, trigger_workflows: runWf }), t('Importiert'))) && (setDry(null), s.reload())}>
               {t('Importieren')}
             </button>
           </div>
@@ -211,7 +211,7 @@ function SheetsPanel({ def }: { def: Json }) {
           )}
           {v.last_import?.at && (
             <p className="muted small">
-              {t('Zuletzt importiert {v0}:', { v0: dt(v.last_import.at) })} {v.last_import.created} {t('neu,')} {v.last_import.updated} aktualisiert{v.last_import.skipped ? t(', {skipped} übersprungen', { skipped: String(v.last_import.skipped) }) : ''}.
+              {t('Zuletzt importiert {v0}:', { v0: dt(v.last_import.at) })} {v.last_import.created} {t('neu,')} {v.last_import.updated} {t('aktualisiert')}{v.last_import.skipped ? t(', {skipped} übersprungen', { skipped: String(v.last_import.skipped) }) : ''}.
             </p>
           )}
         </>
@@ -242,7 +242,7 @@ export function ChatNotifyStep({ step, set }: { step: Json; set: (p: Json) => vo
         <Input value={step.title} onChange={(v) => set({ title: v })} placeholder={t('Neuer Lead')} />
       </Field>
       <Field label={t('Text')}>
-        <Textarea value={step.text} onChange={(v) => set({ text: v })} rows={4} placeholder="{{contact.name}} ({{contact.email}}) hat das Formular ausgefüllt." />
+        <Textarea value={step.text} onChange={(v) => set({ text: v })} rows={4} placeholder={t('{{contact.name}} ({{contact.email}}) hat das Formular ausgefüllt.')} />
       </Field>
       <MergeHint />
       <Field label={t('Anderer Kanal (optional)')} hint={t('Eine weitere Webhook-URL desselben Dienstes – sie steht dann im Workflow.')}>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api, dt } from '../api';
 import { Badge, Check, Field, Input, Link, Modal, Spinner, act, useLoad } from '../ui';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 
 /**
  * Attribution → Tracking & Werbekonten: Google Ads offline conversions – the Google counterpart of the Meta Conversions API card.
@@ -77,7 +77,7 @@ export function GoogleConversions() {
                   <Input value={ev.action} onChange={(v) => setEvent(e.key, { action: v })} placeholder={t('z. B. 987654321')} />
                 </Field>
                 {(e.key === 'form_submitted' || e.key === 'booking') && (
-                  <Field label={t('Wert (optional)')} hint={HINT[e.key]}>
+                  <Field label={t('Wert (optional)')} hint={t(HINT[e.key])}>
                     <Input value={ev.value || ''} onChange={(v) => setEvent(e.key, { value: v })} inputMode="decimal" placeholder="0" />
                   </Field>
                 )}
@@ -87,7 +87,7 @@ export function GoogleConversions() {
                   </Field>
                 )}
               </div>
-              {(e.key === 'deal_won' || e.key === 'invoice_paid') && <p className="muted small">{HINT[e.key]}</p>}
+              {(e.key === 'deal_won' || e.key === 'invoice_paid') && <p className="muted small">{t(HINT[e.key])}</p>}
             </div>
           );
         })}
@@ -137,16 +137,16 @@ export function GoogleConversions() {
                     <td className="muted">{dt(l.created_at)}</td>
                     <td>
                       {(s.events as Json[]).find((e) => e.key === l.event)?.label ?? l.event}
-                      {l.value ? <span className="muted small"> · {Number(l.value).toLocaleString('de-DE')} {l.currency}</span> : null}
+                      {l.value ? <span className="muted small"> · {Number(l.value).toLocaleString(intlLocale())} {l.currency}</span> : null}
                       {l.click_kind ? <span className="muted small"> · {l.click_kind}</span> : null}
                     </td>
                     <td>{l.contact_name || '–'}</td>
                     <td>
-                      <Badge tone={STATUS[l.status]?.[1] ?? 'gray'}>{STATUS[l.status]?.[0] ?? l.status}</Badge> <span className="muted small">{l.error}</span>
+                      <Badge tone={STATUS[l.status]?.[1] ?? 'gray'}>{STATUS[l.status] ? t(STATUS[l.status][0]) : l.status}</Badge> <span className="muted small">{l.error}</span>
                     </td>
                     <td>
                       {['failed', 'retry', 'blocked', 'skipped'].includes(l.status) && (
-                        <button className="btn secondary" disabled={!!busy} onClick={async () => (await run(`r${l.id}`, () => api.post(`/api/ads/conversions/${l.id}/retry`), 'Neuer Versuch')) && log.reload()}>
+                        <button className="btn secondary" disabled={!!busy} onClick={async () => (await run(`r${l.id}`, () => api.post(`/api/ads/conversions/${l.id}/retry`), t('Neuer Versuch'))) && log.reload()}>
                           {t('Erneut')}
                         </button>
                       )}

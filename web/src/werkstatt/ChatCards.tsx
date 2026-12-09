@@ -105,7 +105,7 @@ function BuildCard({ buildId, cardId, onNavigate }: { buildId: string; cardId: s
       </div>
     );
   return (
-    <div className="wk-chat" data-tour="agent-wk-card" aria-label={`${NAMES.werkstatt}: ${b.title}`}>
+    <div className="wk-chat" data-tour="agent-wk-card" aria-label={`${tx(NAMES.werkstatt)}: ${b.title}`}>
       <CardBody b={b} me={me.data} reload={() => void build.reload()} onNavigate={onNavigate} onNested={setNested} />
       {nested && <BuildCard buildId={nested} cardId={`${cardId}:nested`} onNavigate={onNavigate} />}
     </div>
@@ -118,9 +118,9 @@ function CardBody({ b, me, reload, onNavigate, onNested }: { b: Build; me?: Werk
     return (
       <>
         <div className="head">
-          <Icon name="hammer" size={15} /> <strong>{tx('{werkstatt}: Plan wird erstellt', { werkstatt: NAMES.werkstatt })}</strong>
+          <Icon name="hammer" size={15} /> <strong>{tx('{werkstatt}: Plan wird erstellt', { werkstatt: tx(NAMES.werkstatt) })}</strong>
         </div>
-        {b.progress?.label ? <Progress b={b} /> : <Progress b={{ ...b, progress: { label: 'Die KI analysiert den Wunsch …' } }} />}
+        {b.progress?.label ? <Progress b={b} /> : <Progress b={{ ...b, progress: { label: tx('Die KI analysiert den Wunsch …') } }} />}
         <Steps b={b} />
       </>
     );
@@ -306,7 +306,7 @@ function PluginPreview({ pluginId, onNavigate, onNested, onChanged, showBadges }
         </div>
       ) : (
         <p className="muted small">
-          {entry ? tx('Das Plugin ist gerade nicht aktiv.') : tx('Dieses Plugin hat keine Oberfläche – es läuft als {v0}.', { v0: [...(e?.actions ?? []).map((a) => `Automations-Schritt „${a.label}“`), ...(e?.jobs ?? []).map((j) => `Job „${j.label}“`)].join(', ') || tx('Hintergrund-Logik') })}
+          {entry ? tx('Das Plugin ist gerade nicht aktiv.') : tx('Dieses Plugin hat keine Oberfläche – es läuft als {v0}.', { v0: [...(e?.actions ?? []).map((a) => tx('Automations-Schritt „{label}“', { label: a.label })), ...(e?.jobs ?? []).map((j) => tx('Job „{label}“', { label: j.label }))].join(', ') || tx('Hintergrund-Logik') })}
         </p>
       )}
       <div className="actions" data-tour="agent-wk-actions">
@@ -315,7 +315,7 @@ function PluginPreview({ pluginId, onNavigate, onNested, onChanged, showBadges }
         </button>
         {p.can_manage && p.status === 'active' && (
           <button className="btn secondary small" aria-expanded={change} onClick={() => setChange(!change)}>
-            <Icon name="hammer" size={14} /> {NAMES.change}
+            <Icon name="hammer" size={14} /> {tx(NAMES.change)}
           </button>
         )}
         {p.can_manage && p.versions.filter((v) => v.status === 'checked').length > 1 && (

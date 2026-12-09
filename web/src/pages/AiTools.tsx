@@ -5,7 +5,7 @@ import { useSession } from '../session';
 import { Badge, Copy, Empty, Field, Input, MergeHint, Modal, Select, Spinner, Tabs, Textarea, act, confirmAsk, toast, useLoad } from '../ui';
 import { AgencyAiProvider } from './AiProvider';
 import { SignupLink } from '../referrals';
-import { useT } from '../i18n';
+import { tr, useT } from '../i18n';
 
 /**
  * „KI-Werkzeuge verbinden“: Codex, Claude Code, Cursor (key + copy-paste setup), ChatGPT and Claude.ai
@@ -20,7 +20,6 @@ const TOOLS: [string, string][] = [
   ['other', 'Anderes KI-Werkzeug'],
 ];
 const TOOL_LABEL: Record<string, string> = { codex: 'Codex', 'claude-code': 'Claude Code', cursor: 'Cursor', other: 'Sonstiges' };
-const KEY_PLACEHOLDER = '<DEIN-SCHLÜSSEL>';
 
 /** A copyable multi-line snippet. */
 function Snippet({ text, label }: { text: string; label?: string }) {
@@ -42,22 +41,14 @@ export function codexToml(mcpUrl: string) {
 }
 
 function agentsMd(o: { brand: string; mcpUrl: string; agency: boolean; locName?: string; locId?: string }) {
+  const t = tr('ai');
   const scope = o.agency
-    ? `Die Verbindung gilt für die ganze Agentur: jedes Projekt ist ein Sub-Account – die location_id kommt aus \`ghl_list_projects\`.`
-    : `Die Verbindung gilt nur für den Sub-Account „${o.locName ?? ''}“ (location_id \`${o.locId ?? ''}\`); andere Sub-Accounts sind nicht erreichbar.`;
-  return `## ${o.brand} (CRM) über MCP
-
-Das CRM zu diesem Projekt läuft in ${o.brand}. Der MCP-Server \`gohigh\` (${o.mcpUrl}) ist verbunden.
-${scope}
-
-- Projekt-Steckbrief zuerst lesen: \`ghl_list_projects\`, \`ghl_get_project\` (Ziele, Links, Repos, Kennzahlen).
-- Kontakte & Deals: \`ghl_search_contacts\`, \`ghl_get_contact\`, \`ghl_upsert_contact\`, \`ghl_list_opportunities\`, \`ghl_create_opportunity\`, \`ghl_update_opportunity\`.
-- Aufgaben: \`ghl_list_tasks\`, \`ghl_create_task\`, \`ghl_complete_task\`.
-- Posteingang: \`ghl_list_conversations\`, \`ghl_get_conversation\`; \`ghl_send_message\` verschickt echt – vorher fragen.
-- Inhalte: \`ghl_create_social_post\` und \`ghl_create_blog_post\` legen Entwürfe an.
-- Arbeit verknüpfen: diese Codex-Aufgabe bzw. Claude-Sitzung mit \`ghl_update_project\` (\`codex_sessions\` / \`claude_sessions\`) am Projekt eintragen.
-
-Regeln: Schreibende Werkzeuge wirken sofort und stehen im Protokoll. Den Schlüssel nie ins Repository schreiben – er liegt in der Umgebungsvariable \`GOHIGH_API_KEY\` (oder die Verbindung läuft per OAuth).`;
+    ? t('Die Verbindung gilt für die ganze Agentur: jedes Projekt ist ein Sub-Account – die location_id kommt aus `ghl_list_projects`.')
+    : t('Die Verbindung gilt nur für den Sub-Account „{locName}“ (location_id `{locId}`); andere Sub-Accounts sind nicht erreichbar.', { locName: o.locName ?? '', locId: o.locId ?? '' });
+  return t(
+    '## {brand} (CRM) über MCP\n\nDas CRM zu diesem Projekt läuft in {brand}. Der MCP-Server `gohigh` ({mcpUrl}) ist verbunden.\n{scope}\n\n- Projekt-Steckbrief zuerst lesen: `ghl_list_projects`, `ghl_get_project` (Ziele, Links, Repos, Kennzahlen).\n- Kontakte & Deals: `ghl_search_contacts`, `ghl_get_contact`, `ghl_upsert_contact`, `ghl_list_opportunities`, `ghl_create_opportunity`, `ghl_update_opportunity`.\n- Aufgaben: `ghl_list_tasks`, `ghl_create_task`, `ghl_complete_task`.\n- Posteingang: `ghl_list_conversations`, `ghl_get_conversation`; `ghl_send_message` verschickt echt – vorher fragen.\n- Inhalte: `ghl_create_social_post` und `ghl_create_blog_post` legen Entwürfe an.\n- Arbeit verknüpfen: diese Codex-Aufgabe bzw. Claude-Sitzung mit `ghl_update_project` (`codex_sessions` / `claude_sessions`) am Projekt eintragen.\n\nRegeln: Schreibende Werkzeuge wirken sofort und stehen im Protokoll. Den Schlüssel nie ins Repository schreiben – er liegt in der Umgebungsvariable `GOHIGH_API_KEY` (oder die Verbindung läuft per OAuth).',
+    { brand: o.brand, mcpUrl: o.mcpUrl, scope },
+  );
 }
 
 /** Copy-paste setup for every tool; with a fresh key it is filled in. */
@@ -65,7 +56,7 @@ function SetupGuide({ mcpUrl, apiKey, agency, tour }: { mcpUrl: string; apiKey?:
   const t = useT('ai');
   const session = useSession();
   const [tab, setTab] = useState('codex');
-  const key = apiKey || KEY_PLACEHOLDER;
+  const key = apiKey || t('<DEIN-SCHLÜSSEL>');
   const loc = session.locations.find((l) => l.id === session.locationId);
   const brand = session.branding.name || 'HyperLevel';
   return (
@@ -73,8 +64,8 @@ function SetupGuide({ mcpUrl, apiKey, agency, tour }: { mcpUrl: string; apiKey?:
       <Tabs
         tabs={[
           ['codex', 'Codex'],
-          ['claude-code', 'Claude Code'],
-          ['cursor', 'Cursor'],
+          ['claude-code', t('Claude Code')],
+          ['cursor', t('Cursor')],
           ['chatgpt', 'ChatGPT'],
           ['claude-ai', 'Claude.ai'],
           ['agents-md', 'AGENTS.md'],
@@ -85,20 +76,26 @@ function SetupGuide({ mcpUrl, apiKey, agency, tour }: { mcpUrl: string; apiKey?:
       {tab === 'codex' && (
         <>
           <p className="small">
-            {t('Gilt für die')} <strong>{t('Codex CLI')}</strong> {t('und die')} <strong>{t('Codex-Erweiterung')}</strong> {t('in VS Code, Cursor & Co. – beide lesen')} <code>~/.codex/config.toml</code>.
+            {t('Gilt für die')} <strong>Codex CLI</strong> {t('und die')} <strong>{t('Codex-Erweiterung')}</strong> {t('in VS Code, Cursor & Co. – beide lesen')} <code>~/.codex/config.toml</code>.
           </p>
           <Snippet label={t('1. In ~/.codex/config.toml eintragen')} text={codexToml(mcpUrl)} />
-          <Snippet label={t('2. Schlüssel als Umgebungsvariable setzen (z. B. in ~/.zshrc oder ~/.bashrc)')} text={t('export GOHIGH_API_KEY="{key}"', { key })} />
-          <Snippet label={t('Oder alles per Befehl')} text={t('codex mcp add gohigh --url {mcpUrl} --bearer-token-env-var GOHIGH_API_KEY', { mcpUrl })} />
-          <Snippet label={t('Ohne Schlüssel (Anmeldung im Browser per OAuth)')} text={t('codex mcp add gohigh --url {mcpUrl}\ncodex mcp login gohigh', { mcpUrl })} />
-          <p className="muted small">{t('Prüfen:')} <code>{t('codex mcp list')}</code> {t('– in Codex fragt z. B. „Welche Aufgaben sind in {brand} offen?“.', { brand })}</p>
+          {/* i18n-ignore (shell command, not translatable) */}
+          <Snippet label={t('2. Schlüssel als Umgebungsvariable setzen (z. B. in ~/.zshrc oder ~/.bashrc)')} text={`export GOHIGH_API_KEY="${key}"`} />
+          {/* i18n-ignore (shell command, not translatable) */}
+          <Snippet label={t('Oder alles per Befehl')} text={`codex mcp add gohigh --url ${mcpUrl} --bearer-token-env-var GOHIGH_API_KEY`} />
+          {/* i18n-ignore (shell command, not translatable) */}
+          <Snippet label={t('Ohne Schlüssel (Anmeldung im Browser per OAuth)')} text={`codex mcp add gohigh --url ${mcpUrl}\ncodex mcp login gohigh`} />
+          {/* i18n-ignore (command / code, not translatable) */}
+          <p className="muted small">{t('Prüfen:')} <code>codex mcp list</code> {t('– in Codex fragt z. B. „Welche Aufgaben sind in {brand} offen?“.', { brand })}</p>
         </>
       )}
       {tab === 'claude-code' && (
         <>
-          <Snippet label={t('Im Terminal')} text={t('claude mcp add --transport http gohigh {mcpUrl} --header "Authorization: Bearer {key}"', { mcpUrl, key })} />
+          {/* i18n-ignore (shell command, not translatable) */}
+          <Snippet label={t('Im Terminal')} text={`claude mcp add --transport http gohigh ${mcpUrl} --header "Authorization: Bearer ${key}"`} />
           <p className="muted small">
-            {t('Mit')} <code>{t('--scope project')}</code> {t('landet die Verbindung in')} <code>.mcp.json</code> {t('des Repos – dann den Schlüssel nicht einchecken. Ohne')} <code>--header</code> {t('meldet sich Claude Code per OAuth an (')}<code>/mcp</code> {t('→ „Authenticate“).')}
+            {/* i18n-ignore (command / code, not translatable) */}
+            {t('Mit')} <code>--scope project</code> {t('landet die Verbindung in')} <code>.mcp.json</code> {t('des Repos – dann den Schlüssel nicht einchecken. Ohne')} <code>--header</code> {t('meldet sich Claude Code per OAuth an (')}<code>/mcp</code> {t('→ „Authenticate“).')}
           </p>
         </>
       )}
@@ -112,7 +109,7 @@ function SetupGuide({ mcpUrl, apiKey, agency, tour }: { mcpUrl: string; apiKey?:
         <ol className="steps small">
           <li>{t('ChatGPT → Einstellungen →')} <strong>{t('Apps & Konnektoren')}</strong> {t('→ Erweitert →')} <strong>{t('Entwicklermodus')}</strong> einschalten.</li>
           <li>
-            {t('„Erstellen“ (Konnektor/App): Name')} <strong>{brand}</strong>{t(', MCP-Server-URL')} <code>{mcpUrl}</code>{t(', Authentifizierung')} <strong>{t('OAuth')}</strong>.
+            {t('„Erstellen“ (Konnektor/App): Name')} <strong>{brand}</strong>{t(', MCP-Server-URL')} <code>{mcpUrl}</code>{t(', Authentifizierung')} <strong>OAuth</strong>.
           </li>
           <li>{t('ChatGPT öffnet die {brand}-Anmeldung: einloggen,', { brand })} {agency ? t('Agentur oder Sub-Account') : t('Sub-Account')} {t('wählen, „Zulassen“.')}</li>
           <li>{t('Im Chat über „+“ → Entwicklermodus den Konnektor auswählen. Getrennt wird hier unter „Verbundene Apps“.')}</li>
@@ -130,7 +127,7 @@ function SetupGuide({ mcpUrl, apiKey, agency, tour }: { mcpUrl: string; apiKey?:
       )}
       {tab === 'agents-md' && (
         <>
-          <p className="small">{t('In die')} <code>{t('AGENTS.md')}</code> {t('(Codex) oder')} <code>{t('CLAUDE.md')}</code> {t('(Claude Code) deiner Repos – damit der Agent weiß, was die {brand}-Werkzeuge können:', { brand })}</p>
+          <p className="small">{t('In die')} <code>AGENTS.md</code> {t('(Codex) oder')} <code>CLAUDE.md</code> {t('(Claude Code) deiner Repos – damit der Agent weiß, was die {brand}-Werkzeuge können:', { brand })}</p>
           <Snippet text={agentsMd({ brand, mcpUrl, agency, locName: loc?.name, locId: loc?.id })} />
         </>
       )}
@@ -243,7 +240,7 @@ export function AiTools({ agency = false }: { agency?: boolean }) {
           <p className="muted small">{t('Ein Klick erzeugt einen eigenen Schlüssel je Werkzeug und Gerät – so siehst du, was wann benutzt wurde, und kannst einzeln widerrufen.')}</p>
           <div className="grid2">
             <Field label={t('Werkzeug')}>
-              <Select value={tool} onChange={setTool} options={TOOLS} />
+              <Select value={tool} onChange={setTool} options={TOOLS.map(([v, l]) => [v, t(l)])} />
             </Field>
             <Field label={t('Gerät / Zweck')}>
               <Input value={label} onChange={setLabel} placeholder={t('z. B. Laptop')} maxLength={60} />
@@ -251,14 +248,14 @@ export function AiTools({ agency = false }: { agency?: boolean }) {
           </div>
           {agency && (
             <Field label={t('Rechte')} hint={t('Agentur-Schlüssel gelten für alle Sub-Accounts.')}>
-              <Select value={scope} onChange={setScope} options={[['write', 'Lesen & schreiben'], ['read', 'Nur lesen']]} />
+              <Select value={scope} onChange={setScope} options={[['write', t('Lesen & schreiben')], ['read', t('Nur lesen')]]} />
             </Field>
           )}
           <button
             className="btn"
             data-tour="ai-tools-create"
             onClick={async () => {
-              const r = await act(() => api.post(`${base}/keys`, { tool, label: label.trim() || 'Laptop', ...(agency ? { scope } : {}) }));
+              const r = await act(() => api.post(`${base}/keys`, { tool, label: label.trim() || 'Laptop', ...(agency ? { scope } : {}) })); // i18n-ignore (stored default key label)
               if (r) {
                 setCreated(r);
                 setLabel('');
@@ -275,7 +272,8 @@ export function AiTools({ agency = false }: { agency?: boolean }) {
             <Icon name="consent" size={18} /> {t('Ohne Schlüssel: ChatGPT & Claude.ai')}
           </h2>
           <p className="muted small">
-            {t('ChatGPT (Konnektoren im Entwicklermodus), Claude.ai-Konnektoren und')} <code>{t('codex mcp login')}</code> {t('melden sich per')} <strong>{t('OAuth')}</strong> {t('an: einfach die MCP-Adresse eintragen, dann öffnet sich die {brand}-Anmeldung. Dort wählst du', { brand })}
+            {/* i18n-ignore (command / code, not translatable) */}
+            {t('ChatGPT (Konnektoren im Entwicklermodus), Claude.ai-Konnektoren und')} <code>codex mcp login</code> {t('melden sich per')} <strong>OAuth</strong> {t('an: einfach die MCP-Adresse eintragen, dann öffnet sich die {brand}-Anmeldung. Dort wählst du', { brand })}
             {agency ? t('den Sub-Account oder die ganze Agentur') : t('den Sub-Account')} {t('und ob die App nur lesen darf.')}
           </p>
           <p className="muted small">{t('Zugänge laufen nach einer Stunde ab und werden von der App erneuert; trennen kannst du jederzeit unten unter „Verbundene Apps“.')}</p>
@@ -297,7 +295,7 @@ export function AiTools({ agency = false }: { agency?: boolean }) {
                   {d.keys.map((k: any) => (
                     <tr key={k.id}>
                       <td>
-                        <strong>{k.name}</strong> {k.tool && <Badge tone="blue">{TOOL_LABEL[k.tool] ?? k.tool}</Badge>} {agency && <Badge tone={k.scope === 'read' ? 'gray' : 'purple'}>{k.scope === 'read' ? 'lesen' : 'schreiben'}</Badge>}
+                        <strong>{k.name}</strong> {k.tool && <Badge tone="blue">{t(TOOL_LABEL[k.tool] ?? k.tool)}</Badge>} {agency && <Badge tone={k.scope === 'read' ? 'gray' : 'purple'}>{k.scope === 'read' ? t('lesen') : t('schreiben')}</Badge>}
                         <div className="muted small">
                           <span className="mono">{k.prefix}…</span> {t('· angelegt {v0} · zuletzt benutzt', { v0: dt(k.created_at) })} {k.last_used_at ? ago(k.last_used_at) : 'nie'}
                         </div>
@@ -375,7 +373,8 @@ export function GithubCodex() {
         <Icon name="github" size={18} /> {t('GitHub für Codex')} <SignupLink id="github" />
       </h2>
       <p className="muted small">
-        {t('Für die Workflow-Aktion „GitHub-Issue für Codex anlegen“: Sie legt ein Issue mit dem Kontext des Kontakts und einer Zeile')} <code>{t('@codex …')}</code> {t('an – Codex übernimmt es als Aufgabe. Im Repository muss die Codex-GitHub-Integration eingeschaltet sein.')}
+        {/* i18n-ignore (command / code, not translatable) */}
+        {t('Für die Workflow-Aktion „GitHub-Issue für Codex anlegen“: Sie legt ein Issue mit dem Kontext des Kontakts und einer Zeile')} <code>@codex …</code> {t('an – Codex übernimmt es als Aufgabe. Im Repository muss die Codex-GitHub-Integration eingeschaltet sein.')}
       </p>
       <Field label={t('GitHub-Token')} hint={t('Fein granularer Token mit „Issues: lesen & schreiben“ für die gewünschten Repositories. Wird verschlüsselt gespeichert und nie wieder angezeigt.')}>
         {s.data.token_set && !token ? (

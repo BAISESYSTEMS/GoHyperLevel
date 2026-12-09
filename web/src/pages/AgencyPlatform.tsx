@@ -4,9 +4,11 @@ import { useSession } from '../session';
 import { Badge, CodeBox, Empty, Field, Input, Modal, Select, Spinner, act, confirmAsk, navigate, useLoad } from '../ui';
 import { MoreFields } from '../areas/fields';
 import { SignupLink } from '../referrals';
-import { useT } from '../i18n';
+import { getLocale, useT } from '../i18n';
 
 const VIA: Record<string, [string, any]> = { session: ['Anmeldung', 'gray'], api_key: ['API-Schlüssel', 'blue'], agency_key: ['Agentur-Schlüssel', 'purple'], mcp: ['MCP / KI', 'purple'], app: ['App', 'green'], public: ['öffentlich', 'gray'], system: ['System', 'gray'] };
+
+const mcpCommand = (url: string, key: string) => `claude mcp add --transport http ghl ${url} --header "Authorization: Bearer ${key}"`; // i18n-ignore (shell command)
 
 export function ApiAndMcp() {
   const tx = useT('agency');
@@ -25,7 +27,7 @@ export function ApiAndMcp() {
             <Input value={name} onChange={setName} />
           </Field>
           <Field label={tx('Rechte')}>
-            <Select value={scope} onChange={setScope} options={[['write', 'Lesen & schreiben'], ['read', 'Nur lesen']]} />
+            <Select value={scope} onChange={setScope} options={[['write', tx('Lesen & schreiben')], ['read', tx('Nur lesen')]]} />
           </Field>
         </div>
         <button
@@ -47,7 +49,7 @@ export function ApiAndMcp() {
                   <td>
                     <strong>{k.name}</strong> <Badge tone={k.scope === 'read' ? 'gray' : 'purple'}>{k.scope === 'read' ? 'lesen' : 'schreiben'}</Badge>
                     <div className="muted small">
-                      {k.prefix}{tx('… · zuletzt')} {k.last_used_at ? dt(k.last_used_at) : 'nie'}
+                      {k.prefix}{tx('… · zuletzt')} {k.last_used_at ? dt(k.last_used_at) : tx('nie')}
                     </div>
                   </td>
                   <td className="actions">
@@ -70,7 +72,7 @@ export function ApiAndMcp() {
           <CodeBox text={`${base}/mcp`} />
         </Field>
         <Field label={tx('Claude Code (Terminal)')}>
-          <CodeBox text={tx('claude mcp add --transport http ghl {base}/mcp --header "Authorization: Bearer pghla_…"', { base })} />
+          <CodeBox text={mcpCommand(`${base}/mcp`, 'pghla_…')} />
         </Field>
         <MoreFields id="agency-mcp-clients" label={tx('Claude Desktop (JSON) und REST-API')}>
           <Field label={tx('Claude Desktop / andere (claude_desktop_config.json)')}>
@@ -86,7 +88,7 @@ export function ApiAndMcp() {
           <p>{tx('Der Schlüssel wird nur dieses eine Mal angezeigt.')}</p>
           <CodeBox text={created.key} />
           <Field label={tx('Claude Code')}>
-            <CodeBox text={tx('claude mcp add --transport http ghl {mcp_url} --header "Authorization: Bearer {key}"', { mcp_url: String(created.mcp_url), key: String(created.key) })} />
+            <CodeBox text={mcpCommand(String(created.mcp_url), String(created.key))} />
           </Field>
         </Modal>
       )}
@@ -103,7 +105,7 @@ export function AuditLog() {
     <>
       <div className="row" style={{ marginBottom: 12, maxWidth: 640 }} data-tour="audit-filter">
         <Input value={q} onChange={setQ} placeholder={tx('Suchen (Aktion, Person, Text)…')} />
-        <Select value={via} onChange={setVia} placeholder={tx('Alle Wege')} options={Object.entries(VIA).map(([k, [l]]) => [k, l])} />
+        <Select value={via} onChange={setVia} placeholder={tx('Alle Wege')} options={Object.entries(VIA).map(([k, [l]]) => [k, tx(l)])} />
       </div>
       {!log.data ? (
         <Spinner />
@@ -135,7 +137,7 @@ export function AuditLog() {
                   </td>
                   <td className="small">{e.location ?? '–'}</td>
                   <td>
-                    <Badge tone={VIA[e.via]?.[1]}>{VIA[e.via]?.[0] ?? e.via}</Badge>
+                    <Badge tone={VIA[e.via]?.[1]}>{VIA[e.via] ? tx(VIA[e.via][0]) : e.via}</Badge>
                   </td>
                 </tr>
               ))}
@@ -157,7 +159,7 @@ export function AllTasks() {
   const shown = tasks.data.filter((t) => !project || t.location_id === project);
   const now = new Date().toISOString();
   const toggle = async (t: any) => {
-    const r = await fetch(`/api/tasks/${t.id}`, { method: 'PATCH', headers: { 'content-type': 'application/json', 'x-pghl': '1', 'x-location-id': t.location_id }, body: JSON.stringify({ done: true }) });
+    const r = await fetch(`/api/tasks/${t.id}`, { method: 'PATCH', headers: { 'content-type': 'application/json', 'x-pghl': '1', 'x-pghl-lang': getLocale(), 'x-location-id': t.location_id }, body: JSON.stringify({ done: true }) });
     if (r.ok) tasks.reload();
   };
   return (
@@ -292,7 +294,7 @@ export function MailAccounts() {
           <Field label={tx('Regeln (erste passende gewinnt)')}>
             {edit.rules.map((r: any, i: number) => (
               <div key={i} className="list-row" style={{ gridTemplateColumns: '160px minmax(0,1fr) minmax(0,1fr) auto' }}>
-                <Select value={r.field} onChange={(v) => setEdit({ ...edit, rules: edit.rules.map((x: any, j: number) => (j === i ? { ...x, field: v } : x)) })} options={RULE_FIELDS} />
+                <Select value={r.field} onChange={(v) => setEdit({ ...edit, rules: edit.rules.map((x: any, j: number) => (j === i ? { ...x, field: v } : x)) })} options={RULE_FIELDS.map(([v, l]) => [v, tx(l)])} />
                 <Input value={r.value} onChange={(v) => setEdit({ ...edit, rules: edit.rules.map((x: any, j: number) => (j === i ? { ...x, value: v } : x)) })} placeholder={tx('z. B. partner-firma.de')} />
                 <Select value={r.location_id} onChange={(v) => setEdit({ ...edit, rules: edit.rules.map((x: any, j: number) => (j === i ? { ...x, location_id: v } : x)) })} placeholder={tx('→ Projekt')} options={options} />
                 <button className="btn small ghost" aria-label={tx('Regel entfernen')} onClick={() => setEdit({ ...edit, rules: edit.rules.filter((_: any, j: number) => j !== i) })}>

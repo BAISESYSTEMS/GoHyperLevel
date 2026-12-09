@@ -37,7 +37,7 @@ export function Toolbar({ api }: { api: EditorApi }) {
   const [fly, setFly] = useState<'' | 'shapes' | 'frames' | 'more'>('');
   const [shape, setShape] = useState<'rect' | 'ellipse' | 'diamond'>('rect');
   const T = (t: Tool, icon: IconName | ReactNode, label: string, key?: string, tour?: string) => (
-    <button key={t} className={`cv-tool${api.tool === t ? ' on' : ''}`} onClick={() => api.setTool(t)} title={key ? `${label} (${key})` : label} aria-label={label} data-tour={tour}>
+    <button key={t} className={`cv-tool${api.tool === t ? ' on' : ''}`} onClick={() => api.setTool(t)} title={key ? `${tx(label)} (${tx(key)})` : tx(label)} aria-label={tx(label)} data-tour={tour}>
       {typeof icon === 'string' ? <Icon name={icon as IconName} size={18} /> : icon}
     </button>
   );
@@ -67,7 +67,7 @@ export function Toolbar({ api }: { api: EditorApi }) {
                   api.setTool(s);
                   setFly('');
                 }}
-                title={{ rect: 'Rechteck (R)', ellipse: 'Ellipse (O)', diamond: 'Raute (D)' }[s]}
+                title={{ rect: tx('Rechteck (R)'), ellipse: tx('Ellipse (O)'), diamond: tx('Raute (D)') }[s]}
               >
                 {shapeIcon(s)}
               </button>
@@ -93,13 +93,13 @@ export function Toolbar({ api }: { api: EditorApi }) {
                   key={p.key}
                   onClick={() => {
                     const [cx, cy] = at();
-                    api.insert([createElement({ type: 'frame', x: cx - p.w / 2, y: cy - p.h / 2, w: p.w, h: p.h, name: p.label, preset: p.key }, newId)]);
+                    api.insert([createElement({ type: 'frame', x: cx - p.w / 2, y: cy - p.h / 2, w: p.w, h: p.h, name: tx(p.label), preset: p.key }, newId)]);
                     setTimeout(() => api.zoomTo(api.store.ordered.slice(-1).map((e) => e.id)), 30);
                     setFly('');
                   }}
                 >
-                  <span>{p.label}</span>
-                  <small>{p.group}</small>
+                  <span>{tx(p.label)}</span>
+                  <small>{tx(p.group)}</small>
                 </button>
               ))}
             </div>
@@ -190,11 +190,12 @@ function Swatches({ colors, value, onPick, label }: { colors: string[]; value: s
 }
 
 function Seg<T extends string | number>({ value, options, onPick, label }: { value: T | undefined; options: [T, ReactNode, string?][]; onPick: (v: T) => void; label: string }) {
+  const tx = useT('canvas');
   return (
     <div className="cv-seg" role="group" aria-label={label}>
       {options.map(([v, l, title]) => (
-        <button key={String(v)} className={value === v ? 'on' : ''} onClick={() => onPick(v)} title={title}>
-          {l}
+        <button key={String(v)} className={value === v ? 'on' : ''} onClick={() => onPick(v)} title={title ? tx(title) : undefined}>
+          {typeof l === 'string' ? tx(l) : l}
         </button>
       ))}
     </div>
@@ -240,7 +241,7 @@ export function Inspector({ api }: { api: EditorApi }) {
   const texty = has(els, 'text', 'rect', 'ellipse', 'diamond', 'sticky', 'arrow', 'line', 'table');
   const one = els.length === 1 ? els[0] : null;
   const locked = els.some((e) => e.locked);
-  const title = one ? (one.type === 'card' ? `${CARD_LABELS[one.card!.kind]}-Karte` : typeLabel(one.type)) : `${els.length} Elemente`;
+  const title = one ? (one.type === 'card' ? tx('{kind}-Karte', { kind: tx(CARD_LABELS[one.card!.kind]) }) : tx(typeLabel(one.type))) : tx.plural(els.length, { one: '{n} Element', other: '{n} Elemente' });
   return (
     <aside className={`cv-inspector cv-panel${collapsed ? ' collapsed' : ''}`} data-tour="canvas-inspector">
       <div className="cv-insp-head">
@@ -269,7 +270,7 @@ export function Inspector({ api }: { api: EditorApi }) {
                     <option value="">{tx('Eigene ({v0}×{v1})', { v0: Math.round(one.w), v1: Math.round(one.h) })}</option>
                     {FRAME_PRESETS.map((p) => (
                       <option key={p.key} value={p.key}>
-                        {p.label}
+                        {tx(p.label)}
                       </option>
                     ))}
                   </select>
@@ -463,11 +464,11 @@ export function LayersPanel({ api, onClose }: { api: EditorApi; onClose: () => v
   const tx = useT('canvas');
   const els = [...api.store.ordered].reverse();
   const top = els.filter((e) => !e.frameId || !api.store.els.has(e.frameId));
-  const label = (e: CanvasElement) => (e.type === 'frame' ? e.name : e.type === 'card' ? `${CARD_LABELS[e.card!.kind]} · ${api.store.cards[cardKey(e.card!.kind, e.card!.id)]?.title ?? ''}` : e.name || e.text?.split('\n')[0] || (e.type === 'icon' ? e.icon : '')) || typeLabel(e.type);
+  const label = (e: CanvasElement) => (e.type === 'frame' ? e.name : e.type === 'card' ? `${tx(CARD_LABELS[e.card!.kind])} · ${api.store.cards[cardKey(e.card!.kind, e.card!.id)]?.title ?? ''}` : e.name || e.text?.split('\n')[0] || (e.type === 'icon' ? e.icon : '')) || tx(typeLabel(e.type));
   const row = (e: CanvasElement, depth: number): ReactNode => (
     <div key={e.id}>
       <div className={`cv-layer${api.selection.includes(e.id) ? ' on' : ''}${e.hidden ? ' hidden' : ''}`} style={{ paddingLeft: 8 + depth * 14 }} {...pressable((ev) => api.select(ev.shiftKey ? [...api.selection, e.id] : [e.id]))} onDoubleClick={() => api.zoomTo([e.id])}>
-        <span className="cv-layer-type">{typeLabel(e.type)}</span>
+        <span className="cv-layer-type">{tx(typeLabel(e.type))}</span>
         <span className="cv-layer-name">{label(e)}</span>
         {!api.readOnly && (
           <>

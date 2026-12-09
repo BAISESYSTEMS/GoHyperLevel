@@ -752,7 +752,7 @@ function Templates({ project }: { project: ProjectDetail }) {
       {(tpls.data?.projects ?? []).map((p) => (
         <div key={p.id} className="pm-set-row">
           <div className="grow">
-            <strong>{p.name}</strong> {p.builtin && <span className="badge blue">{t('mitgeliefert')}</span>}
+            <strong>{p.builtin ? t(p.name) : p.name}</strong> {p.builtin && <span className="badge blue">{t('mitgeliefert')}</span>}
             <div className="muted small">{p.description || t.plural(p.tasks, { other: '{n} Aufgaben' })}</div>
           </div>
           <span className="muted small">{p.tasks} {t('Aufgaben')}</span>

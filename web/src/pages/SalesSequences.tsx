@@ -5,7 +5,7 @@ import { Choice, Section } from './SalesKit';
 import { MoreFields } from '../areas/fields';
 import { sequenceMoreValues } from '../areas/marketing-fields';
 import { SortableGrid } from '../sortable/Sortable';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 
 /**
  * Sequenzen: mehrstufige Ansprache aus dem eigenen Postfach (E-Mail, Aufgabe, Anruf, LinkedIn) mit Wartezeiten innerhalb der
@@ -21,7 +21,7 @@ const ENROLL_LABEL: Record<string, string> = { active: 'Läuft', waiting: 'Warte
 const blankStep = (type = 'email', first = false): any => ({ type, delay_days: first ? 0 : 2, delay_hours: 0, subject: '', body: '', reply_in_thread: false, variants: [], title: '', note: '', wait: type !== 'email', max_wait_days: 7 });
 const blankSeq = () => ({ name: '', description: '', mode: 'marketing', legal_ack: false, steps: [blankStep('email', true), { ...blankStep('email'), delay_days: 3, reply_in_thread: true }], settings: { window: { enabled: true, days: ['mon', 'tue', 'wed', 'thu', 'fri'], from: '09:00', to: '17:00', tz: '' }, stop_on: { reply: true, meeting: true, stage_change: false, deal_closed: true }, footer: true, shared_mailbox: false } });
 
-const rate = (n: number) => `${n.toLocaleString('de-DE', { maximumFractionDigits: 1 })} %`;
+const rate = (n: number) => `${n.toLocaleString(intlLocale(), { maximumFractionDigits: 1 })} %`;
 
 /** The message fields with the personalisation buttons: clicking one puts the placeholder where the cursor was. */
 function useTokenInsert() {
@@ -65,7 +65,7 @@ function StepEditor({ step, index, count, onChange, onRemove, onMove }: { step: 
       <div className="step-head">
         <span className="num">{index + 1}</span>
         <div style={{ width: 170 }}>
-          <Select value={step.type} onChange={(v) => set({ type: v, wait: v !== 'email' })} options={STEP_TYPES} />
+          <Select value={step.type} onChange={(v) => set({ type: v, wait: v !== 'email' })} options={STEP_TYPES.map(([k, l]): [string, string] => [k, tx(l)])} />
         </div>
         <label className="row" style={{ alignItems: 'center', gap: 6, margin: 0 }}>
           <span className="muted small">{index === 0 ? tx('Start nach') : tx('Warten')}</span>
@@ -215,7 +215,7 @@ function SequenceEditor({ seq, tokens, onClose, onSaved }: { seq?: any; tokens: 
             <div className="sales-bar" style={{ marginTop: 10 }}>
               {STEP_TYPES.map(([k, l]) => (
                 <button type="button" key={k} className="btn secondary" onClick={() => setS({ ...s, steps: [...s.steps, blankStep(k)] })}>
-                  + {l}
+                  + {tx(l)}
                 </button>
               ))}
             </div>
@@ -235,7 +235,7 @@ function SequenceEditor({ seq, tokens, onClose, onSaved }: { seq?: any; tokens: 
                   {DAYS.map(([k, l]) => (
                     <label key={k} className={win.days.includes(k) ? 'on' : ''}>
                       <input type="checkbox" checked={win.days.includes(k)} onChange={(e) => setWin({ days: e.target.checked ? [...win.days, k] : win.days.filter((x: string) => x !== k) })} />
-                      {l}
+                      {tx(l)}
                     </label>
                   ))}
                 </div>
@@ -294,7 +294,7 @@ function EnrollDialog({ seq, onClose, onDone }: { seq: any; onClose: () => void;
       {!res ? (
         <>
           <p className="muted">{tx('Die Mails gehen aus deinem Postfach, in deinen Sendezeiten. Kontakte ohne E-Mail-Adresse, mit „Nicht stören“ oder (bei Werbung) ohne Einwilligung werden übersprungen und genannt.')}</p>
-          <Select value={by} onChange={(v) => setBy(v as 'tag' | 'list')} options={[['tag', 'Kontakte mit einem Tag'], ['list', 'Gespeicherte Liste']]} />
+          <Select value={by} onChange={(v) => setBy(v as 'tag' | 'list')} options={[['tag', tx('Kontakte mit einem Tag')], ['list', tx('Gespeicherte Liste')]]} />
           {by === 'tag' ? <Select value={tag} onChange={setTag} placeholder={tx('Tag wählen…')} options={(tags.data ?? []).map((t: any) => t.name)} /> : <Select value={list} onChange={setList} placeholder={tx('Liste wählen…')} options={(lists.data ?? []).map((l: any) => [l.id, l.name] as [string, string])} />}
         </>
       ) : (
@@ -333,7 +333,7 @@ function StepStats({ seq }: { seq: any }) {
               <Fragment key={st.id}>
                 <tr>
                   <td>
-                    {i + 1}. {STEP_TYPES.find(([k]) => k === st.type)?.[1]}
+                    {i + 1}. {tx(STEP_TYPES.find(([k]) => k === st.type)?.[1] ?? '')}
                     <div className="muted small">{def?.subject || def?.title || tx('(Antwort im Gespräch)')}</div>
                   </td>
                   <td className="r">{st.type === 'email' ? st.sent : tx('{tasks} Aufgaben', { tasks: String(st.tasks) })}</td>
@@ -408,7 +408,7 @@ function SequenceDetail({ id, tokens, onClose, onChanged }: { id: string; tokens
       }
     >
       <div className="sales-bar">
-        <Badge tone={tone}>{label}</Badge>
+        <Badge tone={tone}>{tx(label)}</Badge>
         <Badge tone={s.mode === 'individual' ? 'purple' : 'blue'}>{s.mode === 'individual' ? tx('Einzelkorrespondenz') : tx('Werbung')}</Badge>
         {s.mode === 'individual' && s.legal_ack_at && <span className="muted small">{tx('bestätigt am {v0}', { v0: d(s.legal_ack_at) })}</span>}
       </div>
@@ -432,7 +432,7 @@ function SequenceDetail({ id, tokens, onClose, onChanged }: { id: string; tokens
         title={tx('Aufnahmen')}
         actions={
           <div style={{ width: 200 }}>
-            <Select value={status} onChange={setStatus} placeholder={tx('Alle')} options={Object.entries(ENROLL_LABEL)} />
+            <Select value={status} onChange={setStatus} placeholder={tx('Alle')} options={Object.entries(ENROLL_LABEL).map(([k, l]): [string, string] => [k, tx(l)])} />
           </div>
         }
       >
@@ -460,7 +460,7 @@ function SequenceDetail({ id, tokens, onClose, onChanged }: { id: string; tokens
                       <div className="muted small">{e.email}</div>
                     </td>
                     <td data-label="Status">
-                      <Badge tone={ENROLL_TONE[e.status]}>{ENROLL_LABEL[e.status]}</Badge>
+                      <Badge tone={ENROLL_TONE[e.status]}>{tx(ENROLL_LABEL[e.status])}</Badge>
                       {e.stop_label && <div className="muted small">{e.stop_label}</div>}
                     </td>
                     <td data-label="Nächster Schritt">{e.status === 'active' ? tx('Schritt {v0} von {step_total} · {v1}', { v0: String(e.step_index + 1), step_total: String(e.step_total), v1: dt(e.next_at) }) : e.status === 'waiting' ? e.note : '–'}</td>
@@ -550,7 +550,7 @@ export function SalesSequences() {
                     {s.mode === 'individual' && <span className="muted small"> {tx('· Einzelkorrespondenz')}</span>}
                   </td>
                   <td data-label="Status">
-                    <Badge tone={STATUS[s.status]?.[1] ?? 'gray'}>{STATUS[s.status]?.[0]}</Badge>
+                    <Badge tone={STATUS[s.status]?.[1] ?? 'gray'}>{tx(STATUS[s.status]?.[0] ?? '')}</Badge>
                   </td>
                   <td className="r" data-label="Schritte">{s.steps}</td>
                   <td className="r" data-label="Aufgenommen">
@@ -578,7 +578,7 @@ export function EnrollContact({ contactId, onClose, onDone }: { contactId: strin
   const [sid, setSid] = useState('');
   const active = (list.data ?? []).filter((s) => s.status === 'active');
   const go = async () => {
-    const r = await act(() => api.post(`/api/sequences/${sid}/enroll`, { contact_ids: [contactId], source: 'Kontaktseite' }));
+    const r = await act(() => api.post(`/api/sequences/${sid}/enroll`, { contact_ids: [contactId], source: 'Kontaktseite' /* i18n-ignore (stored value) */ }));
     if (!r) return;
     if (r.enrolled) toast(tx('In die Sequenz aufgenommen'));
     else toast(tx('Nicht aufgenommen: {v0}', { v0: String(r.skipped?.[0]?.reason ?? 'unbekannt') }));

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { api } from '../api';
 import { Check, Field, Input, Link, Select, Textarea, useLoad } from '../ui';
 import './quickwins.css';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 
 /** Calendar editor parts for Calendly-style booking rules: limits, date-specific hours, several reminders, follow-up and no-show messages. All of it lives in the calendar's settings. */
 
@@ -44,8 +44,8 @@ export function OverridesEditor({ s, setS }: { s: any; setS: SetS }) {
         const closed = w.length === 0;
         return (
           <div className="override-row" key={d}>
-            <strong>{new Date(`${d}T12:00:00`).toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' })}</strong>
-            <Select value={closed ? 'closed' : 'hours'} onChange={(v) => set({ ...ov, [d]: v === 'closed' ? [] : [['09:00', '17:00']] })} options={[['closed', 'Geschlossen (z. B. Feiertag)'], ['hours', 'Andere Zeiten']]} />
+            <strong>{new Date(`${d}T12:00:00`).toLocaleDateString(intlLocale(), { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' })}</strong>
+            <Select value={closed ? 'closed' : 'hours'} onChange={(v) => set({ ...ov, [d]: v === 'closed' ? [] : [['09:00', '17:00']] })} options={[['closed', t('Geschlossen (z. B. Feiertag)')], ['hours', t('Andere Zeiten')]]} />
             {!closed && (
               <span className="override-windows">
                 {w.map((win, i) => (
@@ -138,16 +138,16 @@ const AFTER = {
   followup: {
     title: 'Nachfassen nach dem Termin',
     hint: 'Eine Danke-Nachricht einige Stunden nach dem Ende – für bestätigte und als „erschienen“ markierte Termine, nicht für abgesagte oder verpasste. Gilt erst für Termine, die nach dem Einschalten enden. „Nicht stören“ wird beachtet.',
-    subject: 'Danke für den Termin: {{calendar.name}}',
-    body: 'Hallo {{contact.first_name|du}},\n\nvielen Dank für unseren Termin „{{calendar.name}}“ am {{appointment.start_text}}. Wenn du Fragen hast, antworte einfach auf diese Nachricht.\n\n{{location.name}}',
-    sms: 'Danke für den Termin „{{calendar.name}}“ am {{appointment.start_text}}. Bei Fragen melde dich gern. {{location.name}}',
+    subject: 'Danke für den Termin: {{calendar.name}}', // i18n-ignore (mirrors the server default message shown as placeholder)
+    body: 'Hallo {{contact.first_name|du}},\n\nvielen Dank für unseren Termin „{{calendar.name}}“ am {{appointment.start_text}}. Wenn du Fragen hast, antworte einfach auf diese Nachricht.\n\n{{location.name}}', // i18n-ignore (mirrors the server default message shown as placeholder)
+    sms: 'Danke für den Termin „{{calendar.name}}“ am {{appointment.start_text}}. Bei Fragen melde dich gern. {{location.name}}', // i18n-ignore (mirrors the server default message shown as placeholder)
   },
   noshow: {
     title: 'Nicht erschienen',
     hint: 'Geht sofort raus, wenn du einen Termin auf „nicht erschienen“ setzt – einmal je Termin, mit dem Link für eine neue Buchung ({{appointment.booking_url}}). „Nicht stören“ wird beachtet.',
-    subject: 'Schade, wir haben dich vermisst',
-    body: 'Hallo {{contact.first_name|du}},\n\nbei deinem Termin „{{calendar.name}}“ am {{appointment.start_text}} haben wir dich leider nicht erreicht. Hier kannst du einen neuen Termin buchen: {{appointment.booking_url}}\n\n{{location.name}}',
-    sms: 'Wir haben dich beim Termin am {{appointment.start_text}} vermisst. Neuen Termin buchen: {{appointment.booking_url}} – {{location.name}}',
+    subject: 'Schade, wir haben dich vermisst', // i18n-ignore (mirrors the server default message shown as placeholder)
+    body: 'Hallo {{contact.first_name|du}},\n\nbei deinem Termin „{{calendar.name}}“ am {{appointment.start_text}} haben wir dich leider nicht erreicht. Hier kannst du einen neuen Termin buchen: {{appointment.booking_url}}\n\n{{location.name}}', // i18n-ignore (mirrors the server default message shown as placeholder)
+    sms: 'Wir haben dich beim Termin am {{appointment.start_text}} vermisst. Neuen Termin buchen: {{appointment.booking_url}} – {{location.name}}', // i18n-ignore (mirrors the server default message shown as placeholder)
   },
 } as const;
 
@@ -159,8 +159,8 @@ export function AfterEditor({ kind, s, setS }: { kind: 'followup' | 'noshow'; s:
   const set = (patch: Record<string, any>) => setS({ [kind]: { ...v, ...patch } });
   return (
     <div className="qw-box" data-tour={`calendar-${kind}`}>
-      <h3>{d.title}</h3>
-      <p className="muted small">{d.hint}</p>
+      <h3>{t(d.title)}</h3>
+      <p className="muted small">{t(d.hint)}</p>
       <Check checked={!!v.enabled} onChange={(x) => set({ enabled: x })} label={kind === 'followup' ? t('Nachfass-Nachricht senden') : t('Nachricht an Kontakte senden, die nicht erschienen sind')} />
       {v.enabled && (
         <>

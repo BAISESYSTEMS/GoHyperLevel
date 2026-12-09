@@ -34,7 +34,7 @@ function NewBoard({ onClose }: { onClose: () => void }) {
   const create = async () => {
     setBusy(true);
     const t = TEMPLATES.find((x) => x.key === template);
-    const r = await act(() => api.post('/api/canvas', { name: name.trim() || t?.name || 'Neues Board', template: template || undefined, team_access: team }));
+    const r = await act(() => api.post('/api/canvas', { name: name.trim() || (t ? tx(t.name) : tx('Neues Board')), template: template || undefined, team_access: team }));
     setBusy(false);
     if (r) {
       onClose();
@@ -58,7 +58,7 @@ function NewBoard({ onClose }: { onClose: () => void }) {
       }
     >
       <div className="grid2">
-        <Field label="Name">
+        <Field label={tx('Name')}>
           <Input value={name} onChange={setName} placeholder={tx('z. B. Kampagne Herbst')} autoFocus maxLength={200} data-tour="canvas-new-name" />
         </Field>
         <Field label={tx('Wer im Projekt darf es sehen?')}>
@@ -66,9 +66,9 @@ function NewBoard({ onClose }: { onClose: () => void }) {
             value={team}
             onChange={(v) => setTeam(v as typeof team)}
             options={[
-              ['edit', 'Alle dürfen bearbeiten'],
-              ['view', 'Alle dürfen ansehen'],
-              ['none', 'Nur ich (privat)'],
+              ['edit', tx('Alle dürfen bearbeiten')],
+              ['view', tx('Alle dürfen ansehen')],
+              ['none', tx('Nur ich (privat)')],
             ]}
           />
         </Field>
@@ -82,8 +82,8 @@ function NewBoard({ onClose }: { onClose: () => void }) {
         {TEMPLATES.map((t) => (
           <button key={t.key} className={`cv-tpl${template === t.key ? ' on' : ''}`} onClick={() => setTemplate(t.key)}>
             <Preview els={previews[t.key]} max={260} prefix={`n${t.key}`} />
-            <b>{t.name}</b>
-            <span className="muted small">{t.description}</span>
+            <b>{tx(t.name)}</b>
+            <span className="muted small">{tx(t.description)}</span>
           </button>
         ))}
       </div>
@@ -137,7 +137,7 @@ function BoardList() {
       </div>
       {!!list.data?.mentions && (
         <p className="cv-mention-note" data-tour="canvas-mentions">
-          <Icon name="chat" /> {tx('Du wurdest in {mentions} offenen Kommentar', { mentions: list.data.mentions })}{list.data.mentions === 1 ? '' : 'en'} {tx('erwähnt.')}
+          <Icon name="chat" /> {tx.plural(list.data.mentions, { one: 'Du wurdest in {n} offenen Kommentar erwähnt.', other: 'Du wurdest in {n} offenen Kommentaren erwähnt.' })}
         </p>
       )}
       {list.loading && !list.data ? (
@@ -172,11 +172,11 @@ function BoardList() {
               <div className="cv-board-meta">
                 <b title={b.name}>{b.name}</b>
                 <span className="muted small">
-                  {tx('{element_count} Elemente · {v0}', { element_count: b.element_count, v0: ago(b.updated_at) })}
+                  {tx.plural(b.element_count, { one: '{n} Element · {when}', other: '{n} Elemente · {when}' }, { when: ago(b.updated_at) })}
                   {b.updated_by ? ` · ${b.updated_by}` : ''}
                 </span>
                 <span className="cv-board-tags">
-                  <Badge tone={b.access === 'owner' ? 'blue' : b.access === 'edit' ? 'green' : 'gray'}>{ACCESS_LABEL[b.access]}</Badge>
+                  <Badge tone={b.access === 'owner' ? 'blue' : b.access === 'edit' ? 'green' : 'gray'}>{tx(ACCESS_LABEL[b.access])}</Badge>
                   {b.team_access === 'none' && <Badge tone="purple">{tx('Privat')}</Badge>}
                   {b.watching > 0 && <Badge tone="green">{b.watching} live</Badge>}
                 </span>

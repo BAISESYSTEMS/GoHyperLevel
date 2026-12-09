@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { api, currentLocation, money, name as contactName } from '../api';
 import { Icon } from '../icons';
 import { Input, toastError } from '../ui';
-import { useT, tr } from '../i18n';
+import { intlLocale, tr, useT } from '../i18n';
 
 /** Small pieces shared by the Back-Office pages (Buchhaltung, Lager, Personal). */
 
@@ -14,7 +14,7 @@ export function Disclaimer({ text, compact }: { text?: string; compact?: boolean
   return (
     <div className={`bo-note${compact ? ' compact' : ''}`} role="note" data-tour="acc-disclaimer">
       <Icon name="shield" size={16} />
-      <span>{compact ? tx('Buchhaltung light – Vorbereitung für den Steuerberater. Keine zertifizierte Software, keine GoBD-Zertifizierung, kein ELSTER.') : text || DISCLAIMER}</span>
+      <span>{compact ? tx('Buchhaltung light – Vorbereitung für den Steuerberater. Keine zertifizierte Software, keine GoBD-Zertifizierung, kein ELSTER.') : tx(text || DISCLAIMER)}</span>
     </div>
   );
 }
@@ -94,7 +94,7 @@ export const ymdLocal = (d = new Date()) => `${d.getFullYear()}-${String(d.getMo
 export const germanDate = (ymd?: string | null) => (ymd ? `${ymd.slice(8, 10)}.${ymd.slice(5, 7)}.${ymd.slice(0, 4)}` : '–');
 
 /** Cents of a stock quantity with up to three decimals ("1,5"). */
-export const qty = (n: number | null | undefined) => (n === null || n === undefined ? '–' : new Intl.NumberFormat('de-DE', { maximumFractionDigits: 3 }).format(n));
+export const qty = (n: number | null | undefined) => (n === null || n === undefined ? '–' : new Intl.NumberFormat(intlLocale(), { maximumFractionDigits: 3 }).format(n));
 
 /** Picks a CRM contact (supplier, linked person): type two letters, choose from the hits. */
 export function ContactPick({ value, onChange, placeholder }: { value: { id: string; name: string } | null; onChange: (v: { id: string; name: string } | null) => void; placeholder?: string }) {

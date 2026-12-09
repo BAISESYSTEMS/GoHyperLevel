@@ -69,7 +69,7 @@ export function MetaSettings() {
           <Icon name="webhook" size={18} /> {tx('Webhook in der Meta-App')}
         </h2>
         <p className="muted small">
-          {tx('In der App auf developers.facebook.com unter')} <b>{tx('WhatsApp → Konfiguration')}</b> bzw. <b>{tx('Messenger/Instagram → Webhooks')}</b> {tx('eintragen und das Feld')} <code>messages</code> {tx('abonnieren. Eine Schritt-für-Schritt-Anleitung steht in')} <code>docs/meta-channels.md</code>. <SignupLink id="meta" />
+          {tx('In der App auf developers.facebook.com unter')} <b>{tx('WhatsApp → Konfiguration')}</b> {tx('bzw.')} <b>{tx('Messenger/Instagram → Webhooks')}</b> {tx('eintragen und das Feld')} <code>messages</code> {tx('abonnieren. Eine Schritt-für-Schritt-Anleitung steht in')} <code>docs/meta-channels.md</code>. <SignupLink id="meta" />
         </p>
         <MoreFields id="meta-webhook" label={tx('Webhook-Angaben')} values={[!d.last_webhook_at || !d.app_secret_set || !!d.last_error]}>
         <div className="grid2">
@@ -87,7 +87,7 @@ export function MetaSettings() {
           <div className="meta-hook-state">
             {d.last_webhook_at ? <Badge tone="green">{tx('Letzter Eingang {v0}', { v0: dt(d.last_webhook_at) })}</Badge> : <Badge>{tx('Noch nichts empfangen')}</Badge>}
             {d.last_error && <div className="meta-result err">{d.last_error}</div>}
-            <button className="btn small secondary" onClick={() => confirmAsk(tx('Neuen Verify-Token erzeugen? Danach muss er in der Meta-App neu eingetragen werden.')) && save({ regenerate_verify_token: true }, 'Neuer Verify-Token')}>
+            <button className="btn small secondary" onClick={() => confirmAsk(tx('Neuen Verify-Token erzeugen? Danach muss er in der Meta-App neu eingetragen werden.')) && save({ regenerate_verify_token: true }, tx('Neuer Verify-Token'))}>
               {tx('Neuen Verify-Token erzeugen')}
             </button>
           </div>
@@ -193,9 +193,9 @@ export function WhatsAppStep({ step, set }: { step: any; set: (p: any) => void }
           value={mode}
           onChange={(v) => set({ mode: v })}
           options={[
-            ['auto', 'Text im 24-h-Fenster, sonst Vorlage'],
-            ['text', 'Nur Text (klappt nur im 24-h-Fenster)'],
-            ['template', 'Immer Vorlage'],
+            ['auto', tx('Text im 24-h-Fenster, sonst Vorlage')],
+            ['text', tx('Nur Text (klappt nur im 24-h-Fenster)')],
+            ['template', tx('Immer Vorlage')],
           ]}
         />
       </Field>

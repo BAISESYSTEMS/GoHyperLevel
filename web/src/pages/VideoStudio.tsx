@@ -34,6 +34,8 @@ const SUBTITLES: [string, string][] = [
   ['clean', 'Dezent'],
   ['off', 'Keine'],
 ];
+/** Labels kept in German in the constants, translated where they are shown. */
+const labelled = (t: (s: string) => string, pairs: [string, string][]) => pairs.map(([k, l]) => [k, t(l)] as [string, string]);
 const FRAMINGS: [string, string][] = [
   ['full', 'Ganzes Bild (unscharfer Hintergrund)'],
   ['track', 'Person verfolgen (Zuschnitt)'],
@@ -128,7 +130,7 @@ function DropZone({ file, onFile, maxMb }: { file: File | null; onFile: (f: File
   const [over, setOver] = useState(false);
   const take = (f?: File | null) => {
     if (!f) return;
-    if (f.size > maxMb * 1024 * 1024) return toastError(`Datei größer als ${maxMb} MB`);
+    if (f.size > maxMb * 1024 * 1024) return toastError(tx('Datei größer als {maxMb} MB', { maxMb }));
     onFile(f);
   };
   return (
@@ -202,8 +204,8 @@ export function VideoStudio({ path = [] }: { path?: string[] }) {
   const tab = sub === 'youtube' || sub === 'ugc' || sub === 'autopilot' ? sub : 'jobs';
   const jobId = sub && tab === 'jobs' ? sub : undefined;
   // YouTube-Studio also shows the descriptions taken over from Content-Recycling.
-  const tabs: [string, string][] = [['jobs', 'Shorts aus Videos'], ['autopilot', 'Autopilot'], ['youtube', 'YouTube-Studio']];
-  if (s.features.ai_shorts) tabs.push(['ugc', 'KI-Shorts']);
+  const tabs: [string, string][] = [['jobs', tx('Shorts aus Videos')], ['autopilot', tx('Autopilot')], ['youtube', tx('YouTube-Studio')]];
+  if (s.features.ai_shorts) tabs.push(['ugc', tx('KI-Shorts')]);
   return (
     <>
       {head}
@@ -216,7 +218,7 @@ export function VideoStudio({ path = [] }: { path?: string[] }) {
           {tab === 'jobs' && <Jobs studio={s} />}
           {tab === 'youtube' && <YoutubeStudio studio={s} />}
           {tab === 'ugc' && <UgcStudio studio={s} />}
-          {tab === 'autopilot' && <Autopilot publicBase={s.public_base} layouts={LAYOUTS} subtitles={SUBTITLES} />}
+          {tab === 'autopilot' && <Autopilot publicBase={s.public_base} layouts={labelled(tx, LAYOUTS)} subtitles={labelled(tx, SUBTITLES)} />}
         </>
       )}
     </>
@@ -367,7 +369,7 @@ function NewJob({ studio, onCreated }: { studio: Studio; onCreated: () => void }
           <Check checked={o.hook} onChange={(v) => set({ hook: v })} label={tx('Hook-Text in den ersten Sekunden einblenden')} />
           {studio.dubbing ? (
             <Field label={tx('KI-Vertonung (ElevenLabs)')} hint={tx('Die Sprache des Videos erkennt OpenShorts selbst; vertont wird danach in die gewählte Sprache.')}>
-              <Select value={o.dub_language} onChange={(v) => set({ dub_language: v })} options={[['', 'Keine – Originalton'], ...Object.entries(studio.languages).map(([k, l]) => [k, l] as [string, string])]} />
+              <Select value={o.dub_language} onChange={(v) => set({ dub_language: v })} options={[['', tx('Keine – Originalton')], ...Object.entries(studio.languages).map(([k, l]) => [k, l] as [string, string])]} />
             </Field>
           ) : (
             <p className="muted small">{tx('Sprache: erkennt OpenShorts automatisch. KI-Vertonung gibt es mit einem ElevenLabs-Schlüssel (Agentur → Integrationen).')}</p>
@@ -442,7 +444,7 @@ function JobDetail({ id, studio }: { id: string; studio: Studio }) {
               )}
               {' · '}
               {ago(j.created_at)}
-              {j.kind === 'clips' && (' ' + tx('· {v0} · Untertitel: {v1}', { v0: LAYOUTS.find((l) => l[0] === opts.layout)?.[1] ?? tx('Automatisch'), v1: SUBTITLES.find((l) => l[0] === opts.subtitles)?.[1] ?? tx('Standard') }))}
+              {j.kind === 'clips' && (' ' + tx('· {v0} · Untertitel: {v1}', { v0: tx(LAYOUTS.find((l) => l[0] === opts.layout)?.[1] ?? 'Automatisch'), v1: tx(SUBTITLES.find((l) => l[0] === opts.subtitles)?.[1] ?? 'Standard') }))}
               {opts.dub_language ? (' ' + tx('· vertont: {dub_language}', { dub_language: String(opts.dub_language) })) : ''}
             </div>
           </div>
@@ -469,7 +471,7 @@ function JobDetail({ id, studio }: { id: string; studio: Studio }) {
           </button>
         </div>
       </div>
-      {j.kind === 'clips' && j.status === 'completed' && <Tabs tabs={[['clips', `Clips (${j.clips?.length ?? 0})`], ['recycling', 'Recycling']]} value={view} onChange={switchView} />}
+      {j.kind === 'clips' && j.status === 'completed' && <Tabs tabs={[['clips', `${tx('Clips')} (${j.clips?.length ?? 0})`], ['recycling', tx('Recycling')]]} value={view} onChange={switchView} />}
       {view === 'recycling' && j.kind === 'clips' && j.status === 'completed' ? (
         <Recycling job={j} />
       ) : j.clips?.length ? (
@@ -598,8 +600,8 @@ function EditClip({ clip, job, studio, onClose, onSaved }: { clip: any; job: any
               {studio.features.subtitles && (
                 <div className="vs-op">
                   <Icon name="captions" />
-                  <Select value={preset} onChange={setPreset} options={SUBTITLES.filter((s) => s[0] !== 'off')} />
-                  <button className="btn small secondary" onClick={() => op({ op: 'subtitles', preset }, 'Untertitel werden neu gesetzt')}>
+                  <Select value={preset} onChange={setPreset} options={labelled(tx, SUBTITLES.filter((s) => s[0] !== 'off'))} />
+                  <button className="btn small secondary" onClick={() => op({ op: 'subtitles', preset }, tx('Untertitel werden neu gesetzt'))}>
                     {tx('Untertitel setzen')}
                   </button>
                 </div>
@@ -608,7 +610,7 @@ function EditClip({ clip, job, studio, onClose, onSaved }: { clip: any; job: any
                 <div className="vs-op">
                   <Icon name="languages" />
                   <Select value={lang} onChange={setLang} placeholder={tx('Sprache wählen')} options={Object.entries(studio.languages).map(([k, l]) => [k, l] as [string, string])} />
-                  <button className="btn small secondary" disabled={!lang} onClick={() => op({ op: 'dub', language: lang, subtitles: preset }, 'Wird vertont')}>
+                  <button className="btn small secondary" disabled={!lang} onClick={() => op({ op: 'dub', language: lang, subtitles: preset }, tx('Wird vertont'))}>
                     {tx('Vertonen')}
                   </button>
                 </div>
@@ -616,8 +618,8 @@ function EditClip({ clip, job, studio, onClose, onSaved }: { clip: any; job: any
               {studio.features.rerender && (
                 <div className="vs-op">
                   <Icon name="crop" />
-                  <Select value={framing} onChange={setFraming} options={FRAMINGS} />
-                  <button className="btn small secondary" onClick={() => op({ op: 'framing', framing }, 'Bildausschnitt wird geändert')}>
+                  <Select value={framing} onChange={setFraming} options={labelled(tx, FRAMINGS)} />
+                  <button className="btn small secondary" onClick={() => op({ op: 'framing', framing }, tx('Bildausschnitt wird geändert'))}>
                     {tx('Ausschnitt ändern')}
                   </button>
                 </div>
@@ -702,7 +704,7 @@ function PlanClip({ clip, studio, onClose, onDone }: { clip: any; studio: Studio
           </Field>
           <div className="grid2">
             <Field label={tx('Wann')}>
-              <Select value={mode} onChange={(v) => setMode(v as any)} options={[['schedule', 'Planen'], ['now', 'Sofort veröffentlichen'], ['draft', 'Als Entwurf (in Postiz freigeben)']]} />
+              <Select value={mode} onChange={(v) => setMode(v as any)} options={[['schedule', tx('Planen')], ['now', tx('Sofort veröffentlichen')], ['draft', tx('Als Entwurf (in Postiz freigeben)')]]} />
             </Field>
             {mode === 'schedule' && (
               <Field label={tx('Zeitpunkt')}>
@@ -855,7 +857,7 @@ function YoutubeTask({ t, studio, reload }: { t: any; studio: Studio; reload: ()
         </p>
       )}
       {t.error && <p className="vs-error-text">{t.error}</p>}
-      {t.busy && <Progress value={60} label={{ titles: 'Neue Titel …', description: 'Beschreibung wird geschrieben …', thumbnails: 'Thumbnails werden gemalt …' }[t.busy as string] ?? tx('Arbeitet …')} />}
+      {t.busy && <Progress value={60} label={{ titles: tx('Neue Titel …'), description: tx('Beschreibung wird geschrieben …'), thumbnails: tx('Thumbnails werden gemalt …') }[t.busy as string] ?? tx('Arbeitet …')} />}
       <h3>{tx('Titel')}</h3>
       <div className="vs-titles">
         {(r.titles ?? []).map((x: string) => (
@@ -869,7 +871,7 @@ function YoutubeTask({ t, studio, reload }: { t: any; studio: Studio; reload: ()
       {refinable && (
         <div className="vs-inline">
           <Input value={msg} onChange={setMsg} placeholder={tx('Wunsch, z. B. „kürzer und mit Zahl“')} />
-          <button className="btn small secondary" disabled={!msg.trim() || !!t.busy} onClick={() => (run('titles', { message: msg }, 'Neue Titel kommen'), setMsg(''))}>
+          <button className="btn small secondary" disabled={!msg.trim() || !!t.busy} onClick={() => (run('titles', { message: msg }, tx('Neue Titel kommen')), setMsg(''))}>
             {tx('Neue Titel')}
           </button>
         </div>
@@ -884,14 +886,14 @@ function YoutubeTask({ t, studio, reload }: { t: any; studio: Studio; reload: ()
           <div className="vs-inline">
             <Copy text={r.description} label={tx('Beschreibung kopieren')} />
             {refinable && (
-              <button className="btn small secondary" disabled={!title || !!t.busy} onClick={() => run('description', { title }, 'Wird neu geschrieben')}>
+              <button className="btn small secondary" disabled={!title || !!t.busy} onClick={() => run('description', { title }, tx('Wird neu geschrieben'))}>
                 {tx('Neu schreiben')}
               </button>
             )}
           </div>
         </>
       ) : refinable ? (
-        <button className="btn small secondary" disabled={!title || !!t.busy} onClick={() => run('description', { title }, 'Wird geschrieben')}>
+        <button className="btn small secondary" disabled={!title || !!t.busy} onClick={() => run('description', { title }, tx('Wird geschrieben'))}>
           {tx('Beschreibung erzeugen')}
         </button>
       ) : null}
@@ -901,7 +903,7 @@ function YoutubeTask({ t, studio, reload }: { t: any; studio: Studio; reload: ()
           <div className="vs-inline">
             <Input value={prompt} onChange={setPrompt} placeholder={tx('Optional: Stil, Farben, Motiv …')} />
             <Select value={count} onChange={setCount} options={['1', '2', '3', '4']} />
-            <button className="btn small secondary" disabled={!title || !!t.busy} onClick={() => run('thumbnails', { title, prompt, count: Number(count) }, 'Thumbnails werden gemalt')}>
+            <button className="btn small secondary" disabled={!title || !!t.busy} onClick={() => run('thumbnails', { title, prompt, count: Number(count) }, tx('Thumbnails werden gemalt'))}>
               {tx('Erzeugen')}
             </button>
           </div>
@@ -956,13 +958,13 @@ function UgcStudio({ studio }: { studio: Studio }) {
         </Field>
         <div className="grid2">
           <Field label={tx('Sprache')}>
-            <Select value={f.language} onChange={(v) => setF({ ...f, language: v })} options={[['en', 'Englisch'], ['es', 'Spanisch']]} />
+            <Select value={f.language} onChange={(v) => setF({ ...f, language: v })} options={[['en', tx('Englisch')], ['es', tx('Spanisch')]]} />
           </Field>
           <Field label={tx('Stil')}>
-            <Select value={f.style} onChange={(v) => setF({ ...f, style: v })} options={[['ugc', 'Echt (UGC)'], ['educational', 'Erklärend'], ['shock', 'Überraschung'], ['story', 'Geschichte'], ['comparison', 'Vorher/Nachher']]} />
+            <Select value={f.style} onChange={(v) => setF({ ...f, style: v })} options={[['ugc', tx('Echt (UGC)')], ['educational', tx('Erklärend')], ['shock', tx('Überraschung')], ['story', tx('Geschichte')], ['comparison', tx('Vorher/Nachher')]]} />
           </Field>
           <Field label={tx('Darsteller')}>
-            <Select value={f.actor_gender} onChange={(v) => setF({ ...f, actor_gender: v })} options={[['female', 'Frau'], ['male', 'Mann']]} />
+            <Select value={f.actor_gender} onChange={(v) => setF({ ...f, actor_gender: v })} options={[['female', tx('Frau')], ['male', tx('Mann')]]} />
           </Field>
           <Field label={tx('Skripte')}>
             <Select value={f.num_scripts} onChange={(v) => setF({ ...f, num_scripts: v })} options={['1', '2', '3']} />
@@ -1010,7 +1012,7 @@ function UgcTask({ t, studio, reload }: { t: any; studio: Studio; reload: () => 
             </div>
           )}
           <div className="vs-inline">
-            <Select value={modeOf[i] ?? 'lowcost'} onChange={(v) => setModeOf({ ...modeOf, [i]: v })} options={[['lowcost', 'Günstig (ca. 0,65 $)'], ['premium', 'Premium (ca. 2 $)']]} />
+            <Select value={modeOf[i] ?? 'lowcost'} onChange={(v) => setModeOf({ ...modeOf, [i]: v })} options={[['lowcost', tx('Günstig (ca. 0,65 $)')], ['premium', tx('Premium (ca. 2 $)')]]} />
             <button className="btn small" disabled={!studio.ai_shorts} onClick={() => generate(i)}>
               <Icon name="sparkles" /> {tx('Video erzeugen')}
             </button>
@@ -1158,12 +1160,12 @@ export function OpenShortsSetup() {
           ) : i ? (
             <>
               <p>
-                <Badge tone="green">verbunden</Badge> <span className="small">{i.mode === 'hosted' ? `openshorts.app${i.plan ? (' ' + tx('· Tarif {plan}', { plan: String(i.plan) })) : ''}${i.minutes_remaining !== null && i.minutes_remaining !== undefined ? (' ' + tx('· {minutes_remaining} Minuten übrig', { minutes_remaining: String(i.minutes_remaining) })) : ''}` : tx('Selbst gehostet{v0}', { v0: i.local_llm ? (' ' + tx('· eigenes LLM {local_llm}', { local_llm: String(i.local_llm) })) : '' })}</span>
+                <Badge tone="green">{tx('verbunden')}</Badge> <span className="small">{i.mode === 'hosted' ? `openshorts.app${i.plan ? (' ' + tx('· Tarif {plan}', { plan: String(i.plan) })) : ''}${i.minutes_remaining !== null && i.minutes_remaining !== undefined ? (' ' + tx('· {minutes_remaining} Minuten übrig', { minutes_remaining: String(i.minutes_remaining) })) : ''}` : tx('Selbst gehostet{v0}', { v0: i.local_llm ? (' ' + tx('· eigenes LLM {local_llm}', { local_llm: String(i.local_llm) })) : '' })}</span>
               </p>
               <div className="vs-feats">
                 {FEATURE_LABELS.map(([k, l]) => (
                   <span key={k} className={i.features?.[k] ? 'on' : ''}>
-                    {i.features?.[k] ? '✓' : '–'} {l}
+                    {i.features?.[k] ? '✓' : '–'} {tx(l)}
                   </span>
                 ))}
               </div>
@@ -1199,13 +1201,13 @@ export function ShortsStep({ step, set }: { step: any; set: (patch: any) => void
           <Select value={String(step.clips ?? '')} onChange={(v) => set({ clips: v ? Number(v) : undefined })} options={[['', 'KI entscheidet'], ...Array.from({ length: 10 }, (_, i) => [String(i + 1), String(i + 1)] as [string, string])]} />
         </Field>
         <Field label={tx('Layout')}>
-          <Select value={step.layout ?? 'auto'} onChange={(v) => set({ layout: v })} options={LAYOUTS} />
+          <Select value={step.layout ?? 'auto'} onChange={(v) => set({ layout: v })} options={labelled(tx, LAYOUTS)} />
         </Field>
         <Field label={tx('Untertitel')}>
-          <Select value={step.subtitles ?? 'default'} onChange={(v) => set({ subtitles: v })} options={SUBTITLES} />
+          <Select value={step.subtitles ?? 'default'} onChange={(v) => set({ subtitles: v })} options={labelled(tx, SUBTITLES)} />
         </Field>
         <div className="field">
-          <span>{tx(' ')}</span>
+          <span>{' '}</span>
           <Check checked={step.hook !== false} onChange={(v) => set({ hook: v })} label={tx('Hook-Text einblenden')} />
         </div>
       </div>

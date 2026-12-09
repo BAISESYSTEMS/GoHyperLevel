@@ -38,7 +38,7 @@ export function CogneeSettings() {
       <div className="card" data-tour="cognee-intro">
         <h2>{tx('Wissensgedächtnis (Cognee)')}</h2>
         <p className="muted small">
-          {tx('Ein Wissensgraph aus dem, was dieser Sub-Account freigibt – zum Fragen („Wie läuft unser Onboarding ab?“), für den KI-Agenten und für MCP-Clients wie Claude. Es wird nur geteilt, was du unten ausdrücklich einschaltest; Standard ist')} <strong>aus</strong>{tx('. Die Daten liegen auf dem Cognee-Server der Agentur, getrennt in eigenen Datasets dieses Sub-Accounts. Alles, was gesendet, durchsucht oder gelöscht wird, steht im Protokoll (nur Anzahlen, nie Inhalte).')}
+          {tx('Ein Wissensgraph aus dem, was dieser Sub-Account freigibt – zum Fragen („Wie läuft unser Onboarding ab?“), für den KI-Agenten und für MCP-Clients wie Claude. Es wird nur geteilt, was du unten ausdrücklich einschaltest; Standard ist')} <strong>{tx('aus')}</strong>{tx('. Die Daten liegen auf dem Cognee-Server der Agentur, getrennt in eigenen Datasets dieses Sub-Accounts. Alles, was gesendet, durchsucht oder gelöscht wird, steht im Protokoll (nur Anzahlen, nie Inhalte).')}
         </p>
         {!cfg.data.connection.configured && (
           <Note level="warning">
@@ -149,7 +149,7 @@ function Opt({ cfg, status, onSaved }: { cfg: Json; status: Json; onSaved: (r: J
           <div key={c.key} className={`cg-type${d.enabled && d.types[c.key] ? ' on' : ''}`}>
             <div className="cg-type-head">
               <Check checked={!!d.types[c.key]} onChange={(x) => setD({ ...d, types: { ...d.types, [c.key]: x } })} label={c.label} />
-              {c.personal && <Badge tone="yellow">personenbezogen</Badge>}
+              {c.personal && <Badge tone="yellow">{tx('personenbezogen')}</Badge>}
               {items[c.key] > 0 && <span className="muted small">{tx('{v0} in Cognee', { v0: items[c.key] })}</span>}
             </div>
             <p className="muted small" style={{ margin: '2px 0 0 26px' }}>
@@ -186,11 +186,11 @@ function Opt({ cfg, status, onSaved }: { cfg: Json; status: Json; onSaved: (r: J
 
 function phaseBadge(t: Json) {
   const tx = tr('ai');
-  if (!t.active) return t.has_data ? <Badge tone="yellow">{tx('aus – Daten liegen noch in Cognee')}</Badge> : <Badge>aus</Badge>;
+  if (!t.active) return t.has_data ? <Badge tone="yellow">{tx('aus – Daten liegen noch in Cognee')}</Badge> : <Badge>{tx('aus')}</Badge>;
   if (t.last_error) return <Badge tone="red">{tx('Fehler')}</Badge>;
   if (t.phase === 'cognify') return <Badge tone="blue">{tx('Wissensgraph wird gebaut')}</Badge>;
-  if (t.retry_at) return <Badge tone="yellow">wartet</Badge>;
-  return t.last_sync_at ? <Badge tone="green">aktuell</Badge> : <Badge tone="blue">{tx('wartet auf den ersten Abgleich')}</Badge>;
+  if (t.retry_at) return <Badge tone="yellow">{tx('wartet')}</Badge>;
+  return t.last_sync_at ? <Badge tone="green">{tx('aktuell')}</Badge> : <Badge tone="blue">{tx('wartet auf den ersten Abgleich')}</Badge>;
 }
 
 const ACTIONS: Record<string, string> = {
@@ -293,7 +293,7 @@ function Status({ status, labels, onChange, onPurge }: { status: Json; labels: R
             <li key={i}>
               <time>{dt(a.at)}</time>
               <span>
-                <strong>{ACTIONS[a.action] ?? a.action}:</strong> {a.summary}
+                <strong>{tx(ACTIONS[a.action] ?? a.action)}:</strong> {a.summary}
               </span>
             </li>
           ))}

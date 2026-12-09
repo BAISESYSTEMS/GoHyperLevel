@@ -9,7 +9,8 @@ import { useT } from '../i18n';
 const CATS: [string, string][] = [['statistics', 'Statistik'], ['marketing', 'Marketing'], ['external_media', 'Externe Medien']];
 const CHOICE: Record<string, string> = { accept_all: 'Alle akzeptiert', reject_all: 'Nur notwendige', custom: 'Eigene Auswahl' };
 
-const SNIPPET = `<!-- Statistik: wird erst nach Zustimmung geladen -->
+const SNIPPET = `<!-- Statistik: wird erst nach Zustimmung geladen -->` + // i18n-ignore (code sample the user copies)
+`
 <script type="text/plain" data-category="statistics" src="https://stats.example.com/script.js"></script>
 
 <!-- Marketing: Inline-Code geht genauso -->
@@ -109,8 +110,8 @@ export function CmpEditor() {
             <Field label={tx('Notwendig – Beschreibung')}><Textarea rows={2} value={s.categories.necessary.description} onChange={(v) => cat('necessary', { description: v })} /></Field>
             {CATS.map(([k, l]) => (
               <div key={k} className="grid2">
-                <Field label={tx('{l} – Name', { l })}><Input value={s.categories[k].label} onChange={(v) => cat(k, { label: v })} /></Field>
-                <Field label={tx('{l} – Beschreibung', { l })}><Textarea rows={2} value={s.categories[k].description} onChange={(v) => cat(k, { description: v })} /></Field>
+                <Field label={tx('{l} – Name', { l: tx(l) })}><Input value={s.categories[k].label} onChange={(v) => cat(k, { label: v })} /></Field>
+                <Field label={tx('{l} – Beschreibung', { l: tx(l) })}><Textarea rows={2} value={s.categories[k].description} onChange={(v) => cat(k, { description: v })} /></Field>
               </div>
             ))}
           </div>
@@ -118,14 +119,14 @@ export function CmpEditor() {
           <div className="card" data-tour="cmp-look">
             <h3>{tx('Aussehen')}</h3>
             <div className="grid2">
-              <Field label={tx('Form')}><Select value={s.layout} onChange={(v) => set({ layout: v })} options={[['box', 'Karte'], ['bar', 'Leiste unten'], ['center', 'Mitte (Dialog)']]} /></Field>
-              <Field label={tx('Position (bei Karte)')}><Select value={s.position} onChange={(v) => set({ position: v })} options={[['left', 'Unten links'], ['right', 'Unten rechts'], ['middle', 'Unten mittig']]} /></Field>
+              <Field label={tx('Form')}><Select value={s.layout} onChange={(v) => set({ layout: v })} options={[['box', tx('Karte')], ['bar', tx('Leiste unten')], ['center', tx('Mitte (Dialog)')]]} /></Field>
+              <Field label={tx('Position (bei Karte)')}><Select value={s.position} onChange={(v) => set({ position: v })} options={[['left', tx('Unten links')], ['right', tx('Unten rechts')], ['middle', tx('Unten mittig')]]} /></Field>
             </div>
             <div className="grid2">
               {([['bg', 'Hintergrund'], ['text', 'Text'], ['accent', 'Akzent (Buttons)'], ['accent_text', 'Text auf Akzent']] as [string, string][]).map(([k, l]) => (
-                <Field key={k} label={l}>
+                <Field key={k} label={tx(l)}>
                   <span className="row" style={{ gap: 8 }}>
-                    <input type="color" value={s.colors[k]} onChange={(e) => color(k, e.target.value)} aria-label={l} />
+                    <input type="color" value={s.colors[k]} onChange={(e) => color(k, e.target.value)} aria-label={tx(l)} />
                     <Input value={s.colors[k]} onChange={(v) => color(k, v)} />
                   </span>
                 </Field>
@@ -139,7 +140,7 @@ export function CmpEditor() {
             <h3>{tx('Technik')}</h3>
             <Check checked={s.consent_mode} onChange={(v) => set({ consent_mode: v })} label={tx('Google Consent Mode v2 – alles startet auf „denied“ und wird nach der Auswahl aktualisiert')} />
             <Field label={tx('Skripte ohne Kategorie')} hint={tx('Unbekannte Skripte von Dritten, die nicht mit data-category markiert sind.')}>
-              <Select value={s.unknown_scripts} onChange={(v) => set({ unknown_scripts: v })} options={[['block', 'Blockieren, bis „Marketing“ erlaubt ist (empfohlen)'], ['allow', 'Nicht eingreifen (nur markierte Skripte werden gesteuert)']]} />
+              <Select value={s.unknown_scripts} onChange={(v) => set({ unknown_scripts: v })} options={[['block', tx('Blockieren, bis „Marketing“ erlaubt ist (empfohlen)')], ['allow', tx('Nicht eingreifen (nur markierte Skripte werden gesteuert)')]]} />
             </Field>
             <Field label={tx('Auswahl gilt für … Tage')}><Input type="number" value={s.expiry_days} onChange={(v) => set({ expiry_days: Number(v) })} /></Field>
           </div>
@@ -164,7 +165,7 @@ export function CmpEditor() {
         <h3>{tx('Nachweis der Auswahlen')}</h3>
         <p className="muted small">{tx('Jede Entscheidung wird pseudonym mit Version, Auswahl, Seite und gekürzter IP protokolliert und 3 Jahre aufbewahrt.')}</p>
         <p className="row small" style={{ gap: 14 }}>
-          {Object.keys(stats).length ? Object.entries(stats).map(([k, n]) => <span key={k}><Badge>{String(n)}</Badge> {CHOICE[k] ?? k}</span>) : <span className="muted">{tx('Letzte 30 Tage: noch keine Auswahlen')}</span>}
+          {Object.keys(stats).length ? Object.entries(stats).map(([k, n]) => <span key={k}><Badge>{String(n)}</Badge> {CHOICE[k] ? tx(CHOICE[k]) : k}</span>) : <span className="muted">{tx('Letzte 30 Tage: noch keine Auswahlen')}</span>}
         </p>
         {!log.data?.rows?.length ? (
           <Empty>{tx('Noch keine Auswahlen protokolliert.')}</Empty>
@@ -176,10 +177,10 @@ export function CmpEditor() {
                 {log.data.rows.map((r: any) => (
                   <tr key={r.id}>
                     <td className="small" style={{ whiteSpace: 'nowrap' }}>{dt(r.created_at)}</td>
-                    <td>{CHOICE[r.choice] ?? r.choice}</td>
-                    <td>{r.statistics ? 'ja' : 'nein'}</td>
-                    <td>{r.marketing ? 'ja' : 'nein'}</td>
-                    <td>{r.external_media ? 'ja' : 'nein'}</td>
+                    <td>{CHOICE[r.choice] ? tx(CHOICE[r.choice]) : r.choice}</td>
+                    <td>{r.statistics ? tx('ja') : tx('nein')}</td>
+                    <td>{r.marketing ? tx('ja') : tx('nein')}</td>
+                    <td>{r.external_media ? tx('ja') : tx('nein')}</td>
                     <td className="small muted">{r.page}</td>
                     <td className="small">{r.version}</td>
                   </tr>

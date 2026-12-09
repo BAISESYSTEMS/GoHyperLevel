@@ -97,7 +97,7 @@ function TelegramCard() {
         {t('Bot bei')} <b>{t('@BotFather')}</b> {t('anlegen (')}<code>/newbot</code>{t('), Token hier eintragen, speichern, dann')} <b>{t('„Webhook setzen“')}</b>{t('. Kostenlos. Private Chats landen in den Konversationen.')}
       </p>
       <Field label={t('Bot-Token')} tour="telegram-token">
-        <Input type="password" autoComplete="new-password" value={f.bot_token} onChange={(v) => setF({ ...f, bot_token: v })} placeholder={d.token_set ? KEEP : t('123456789:AA…')} />
+        <Input type="password" autoComplete="new-password" value={f.bot_token} onChange={(v) => setF({ ...f, bot_token: v })} placeholder={d.token_set ? t(KEEP) : t('123456789:AA…')} />
       </Field>
       {d.bot && (
         <div className="grid2" data-tour="telegram-deeplink">
@@ -124,7 +124,7 @@ function TelegramCard() {
         <button className="btn" onClick={save}>
           {t('Speichern')}
         </button>
-        <button className="btn secondary" disabled={!d.configured} onClick={async () => (await attempt(() => api.post('/api/settings/channels/telegram/webhook'), setRes, () => 'Webhook gesetzt – Nachrichten kommen jetzt an')) && s.reload()}>
+        <button className="btn secondary" disabled={!d.configured} onClick={async () => (await attempt(() => api.post('/api/settings/channels/telegram/webhook'), setRes, () => t('Webhook gesetzt – Nachrichten kommen jetzt an'))) && s.reload()}>
           {t('Webhook setzen')}
         </button>
         <button className="btn secondary" disabled={!d.configured} onClick={() => attempt(() => api.post('/api/settings/channels/telegram/test'), setRes, (r) => r.info)}>
@@ -168,7 +168,7 @@ function DiscordCard() {
       </p>
       <div className="grid2">
         <Field label={t('Bot-Token')} tour="discord-token">
-          <Input type="password" autoComplete="new-password" value={f.bot_token} onChange={(v) => setF({ ...f, bot_token: v })} placeholder={d.token_set ? KEEP : t('MTIz…')} />
+          <Input type="password" autoComplete="new-password" value={f.bot_token} onChange={(v) => setF({ ...f, bot_token: v })} placeholder={d.token_set ? t(KEEP) : t('MTIz…')} />
         </Field>
         <Field label={t('Kanal-IDs, die mitgelesen werden (Komma)')} hint={t('Rechtsklick auf den Kanal → ID kopieren (Entwicklermodus). Leer = nur Direktnachrichten.')}>
           <Input value={f.channel_ids} onChange={(v) => setF({ ...f, channel_ids: v })} placeholder="1234567890123456789" />
@@ -197,7 +197,7 @@ function DiscordCard() {
         <button className="btn secondary" disabled={!d.configured} onClick={() => attempt(() => api.post('/api/settings/channels/discord/test'), setRes, (r) => r.info).then(() => s.reload())}>
           {t('Verbindung testen')}
         </button>
-        <button className="btn secondary" disabled={!d.configured} onClick={() => attempt(() => api.post('/api/settings/channels/discord/commands'), setRes, () => 'Befehl /support registriert (erscheint nach einigen Minuten)')}>
+        <button className="btn secondary" disabled={!d.configured} onClick={() => attempt(() => api.post('/api/settings/channels/discord/commands'), setRes, () => t('Befehl /support registriert (erscheint nach einigen Minuten)'))}>
           {t('/support registrieren')}
         </button>
         {d.token_set && (
@@ -248,7 +248,7 @@ function SlackCard() {
         <>
           <div className="grid2">
             <Field label={t('Bot User OAuth Token')} tour="slack-token">
-              <Input type="password" autoComplete="new-password" value={f.bot_token} onChange={(v) => setF({ ...f, bot_token: v })} placeholder={d.bot_token_set ? KEEP : 'xoxb-…'} />
+              <Input type="password" autoComplete="new-password" value={f.bot_token} onChange={(v) => setF({ ...f, bot_token: v })} placeholder={d.bot_token_set ? t(KEEP) : 'xoxb-…'} />
             </Field>
             <Field label={t('Kanal-ID')} hint={t('Kanal → Details → ganz unten; Bot mit /invite in den Kanal holen')}>
               <Input value={f.channel} onChange={(v) => setF({ ...f, channel: v })} placeholder={t('C0123ABCD')} />
@@ -256,7 +256,7 @@ function SlackCard() {
           </div>
           <MoreFields id="channels-slack-replies" label={t('Antworten aus Slack')} values={[d.signing_secret_set]}>
             <Field label={t('Signing Secret (für Antworten aus Slack)')}>
-              <Input type="password" autoComplete="new-password" value={f.signing_secret} onChange={(v) => setF({ ...f, signing_secret: v })} placeholder={d.signing_secret_set ? KEEP : t('Basic Information → App Credentials')} />
+              <Input type="password" autoComplete="new-password" value={f.signing_secret} onChange={(v) => setF({ ...f, signing_secret: v })} placeholder={d.signing_secret_set ? t(KEEP) : t('Basic Information → App Credentials')} />
             </Field>
             <Field label={t('Request URL für Event Subscriptions (Bot-Events message.channels, message.groups)')}>
               <CodeBox text={d.events_url} />
@@ -265,7 +265,7 @@ function SlackCard() {
         </>
       ) : (
         <Field label={t('Incoming-Webhook-Adresse')}>
-          <Input type="password" autoComplete="new-password" value={f.webhook_url} onChange={(v) => setF({ ...f, webhook_url: v })} placeholder={d.webhook_url_set ? KEEP : 'https://hooks.slack.com/services/…'} />
+          <Input type="password" autoComplete="new-password" value={f.webhook_url} onChange={(v) => setF({ ...f, webhook_url: v })} placeholder={d.webhook_url_set ? t(KEEP) : 'https://hooks.slack.com/services/…'} />
         </Field>
       )}
       <MoreFields id="channels-slack-filter" values={[d.channels]}>
@@ -273,7 +273,7 @@ function SlackCard() {
           <span>{t('Welche Kanäle weiterleiten? (nichts gewählt = alle)')}</span>
           <div className="chan-checks">
             {INBOX_CHANNELS.map(([k, l]) => (
-              <Check key={k} checked={f.channels.includes(k)} onChange={(v) => toggle(k, v)} label={l} />
+              <Check key={k} checked={f.channels.includes(k)} onChange={(v) => toggle(k, v)} label={t(l)} />
             ))}
           </div>
         </div>

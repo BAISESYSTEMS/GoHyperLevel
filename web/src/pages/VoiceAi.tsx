@@ -76,7 +76,7 @@ export function VoiceAiSettings() {
 
       <div className="grid2">
         <Field label={t('Wann nimmt der Agent ab?')} tour="voice-mode">
-          <Select value={s.mode} onChange={(v) => set({ mode: v })} options={MODES} />
+          <Select value={s.mode} onChange={(v) => set({ mode: v })} options={MODES.map(([k, l]): [string, string] => [k, t(l)])} />
         </Field>
         <Field label={t('Stimme')} hint={
             <>
@@ -166,7 +166,7 @@ export function VoiceAiSettings() {
           <span className="muted small">{t('Letzte 30 Tage:')}</span>
           {stats.map(([k, v]) => (
             <Badge key={k} tone={OUTCOME_TONE[k] ?? 'gray'}>
-              {d.outcomes[k] ?? k}: {v}
+              {t(d.outcomes[k] ?? k)}: {v}
             </Badge>
           ))}
         </div>
@@ -205,7 +205,7 @@ function AiCallModal({ callId, onClose }: { callId: string; onClose: () => void 
       ) : (
         <div className="voice-call">
           <div className="row" style={{ alignItems: 'center', gap: 8 }}>
-            {v.outcome ? <Badge tone={OUTCOME_TONE[v.outcome] ?? 'gray'}>{v.outcome_label}</Badge> : <Badge tone="blue">{t('läuft')}</Badge>}
+            {v.outcome ? <Badge tone={OUTCOME_TONE[v.outcome] ?? 'gray'}>{t(v.outcome_label)}</Badge> : <Badge tone="blue">{t('läuft')}</Badge>}
             <span className="muted small">
               {dt(v.started_at)} · {v.from_number || t('Nummer unterdrückt')} · {v.turns} {t('Runden')}
             </span>
@@ -248,7 +248,7 @@ export function VoiceOutcomeFilter({ value, onChange }: { value: string; onChang
   const t = useT('calls');
   return (
     <Field label={t('Ergebnis')}>
-      <Select value={value} onChange={onChange} placeholder="jedes" options={VOICE_OUTCOMES} />
+      <Select value={value} onChange={onChange} placeholder={t('jedes')} options={VOICE_OUTCOMES.map(([k, l]): [string, string] => [k, t(l)])} />
     </Field>
   );
 }

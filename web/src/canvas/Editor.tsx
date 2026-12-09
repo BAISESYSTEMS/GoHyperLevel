@@ -408,7 +408,7 @@ export function Editor({ store, board: initial, onBack }: { store: BoardStore; b
     setEditing(null);
     const e = byId.get(ed.id);
     if (!e) return;
-    if (e.type === 'frame') return void store.update({ [e.id]: { name: ed.value.trim() || 'Rahmen' } });
+    if (e.type === 'frame') return void store.update({ [e.id]: { name: ed.value.trim() || tx('Rahmen') } });
     if (ed.isNew) {
       // a new text/note was added without history: an empty text is dropped, otherwise creation + text are one undo step
       if (e.type === 'text' && !ed.value.trim()) return void store.remove([e.id], { history: false });
@@ -1302,7 +1302,7 @@ export function Editor({ store, board: initial, onBack }: { store: BoardStore; b
     const ids = selected.filter((x) => (x.text ?? '').trim() && x.type !== 'card').map((x) => x.id);
     if (!ids.length) return;
     await store.flush();
-    const r = await act(() => api.post(`/api/canvas/${board.id}/convert`, { element_ids: ids, to, clientId: store.clientId }), tx('{v0} angelegt – als Live-Karte auf dem Board', { v0: ids.length === 1 ? tx('Aufgabe') : tx('{length} Aufgaben', { length: ids.length }) }));
+    const r = await act(() => api.post(`/api/canvas/${board.id}/convert`, { element_ids: ids, to, clientId: store.clientId }), tx.plural(ids.length, { one: 'Aufgabe angelegt – als Live-Karte auf dem Board', other: '{n} Aufgaben angelegt – als Live-Karte auf dem Board' }));
     if (r) await catchUpCreated();
   };
 
@@ -1454,8 +1454,8 @@ export function Editor({ store, board: initial, onBack }: { store: BoardStore; b
                   it[1]();
                 }}
               >
-                <span>{it[0]}</span>
-                {it[2] && <kbd>{it[2]}</kbd>}
+                <span>{tx(it[0])}</span>
+                {it[2] && <kbd>{tx(it[2])}</kbd>}
               </button>
             ) : (
               <hr key={i} />

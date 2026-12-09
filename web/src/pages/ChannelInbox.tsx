@@ -10,7 +10,7 @@ import { useT } from '../i18n';
  * and the files of inbound messages. Hooked into the inbox through useMetaComposer/MessageMedia.
  */
 
-export const MORE_LABELS: Record<string, string> = { telegram: 'Telegram', discord: 'Discord', push: 'Push' };
+export const MORE_LABELS: Record<string, string> = { telegram: 'Telegram', discord: 'Discord', push: 'Push' }; // i18n-ignore (channel name, same in every language)
 const ORDER = ['telegram', 'discord', 'push'] as const;
 
 export function useMoreChannels(contact: any, messages: any[] | undefined) {

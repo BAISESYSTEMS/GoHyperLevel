@@ -3,7 +3,7 @@ import { api, currentLocation, d as day, money } from '../api';
 import { Icon } from '../icons';
 import { act, Badge, Check, CodeBox, confirmAsk, Copy, Empty, Field, Input, Modal, navigate, PageHead, pressable, Select, Spinner, Stat, Tabs, Textarea, toast, useLoad } from '../ui';
 import { SortableGrid } from '../sortable/Sortable';
-import { useT } from '../i18n';
+import { intlLocale, tr, useT } from '../i18n';
 
 /** Affiliate manager: programs, affiliates, commissions (pending → approved → paid) and payouts. */
 
@@ -22,8 +22,10 @@ const C_STATUS: Record<string, [string, 'green' | 'yellow' | 'red' | 'gray' | 'b
 const KIND: Record<string, string> = { sale: 'Verkauf', recurring: 'Abo-Verlängerung', clawback: 'Rückbuchung', manual: 'Gutschrift' };
 const euroIn = (cents: number) => String((cents || 0) / 100).replace('.', ',');
 const toCents = (v: string) => Math.round(Number(String(v).replace(/\./g, '').replace(',', '.')) * 100) || 0;
-const terms = (p: any) =>
-  `${p.commission_type === 'fixed' ? money(p.commission_value) : `${String(p.commission_value).replace('.', ',')} %`} · ${p.attribution === 'first' ? 'erster' : 'letzter'} Klick · ${p.cookie_days} Tage${p.recurring ? ' · auch Abo-Verlängerungen' : ''} · Auszahlung ab ${money(p.payout_threshold_cents)}`;
+const terms = (p: any) => {
+  const t = tr('agency');
+  return `${p.commission_type === 'fixed' ? money(p.commission_value) : `${String(p.commission_value).replace('.', ',')} %`} · ${p.attribution === 'first' ? t('erster Klick') : t('letzter Klick')} · ${t('{n} Tage', { n: p.cookie_days })}${p.recurring ? ' · ' + t('auch Abo-Verlängerungen') : ''} · ${t('Auszahlung ab {amount}', { amount: money(p.payout_threshold_cents) })}`;
+};
 
 export function Affiliates({ tab }: { tab?: string }) {
   const tx = useT('agency');
@@ -36,9 +38,9 @@ export function Affiliates({ tab }: { tab?: string }) {
       <Tabs
         tabs={[
           ['affiliates', 'Affiliates'],
-          ['programs', `Programme (${programs.data.length})`],
-          ['commissions', 'Provisionen'],
-          ['payouts', 'Auszahlungen'],
+          ['programs', tx('Programme ({n})', { n: programs.data.length })],
+          ['commissions', tx('Provisionen')],
+          ['payouts', tx('Auszahlungen')],
         ]}
         value={t}
         onChange={(v) => navigate(`affiliates/${v}`)}
@@ -70,7 +72,7 @@ function AffiliateList({ programs }: { programs: any[] }) {
       {o && (
         <SortableGrid id="affiliates.stats" className="stats">
           <Stat label={tx('Aktive Affiliates')} value={o.affiliates} sub={o.pending_affiliates ? tx('{pending_affiliates} warten auf Freigabe', { pending_affiliates: String(o.pending_affiliates) }) : tx('alle freigeschaltet')} />
-          <Stat label={tx('Klicks')} value={o.clicks.toLocaleString('de-DE')} sub={tx('{leads} Leads', { leads: String(o.leads) })} />
+          <Stat label={tx('Klicks')} value={o.clicks.toLocaleString(intlLocale())} sub={tx('{leads} Leads', { leads: String(o.leads) })} />
           <Stat label={tx('Verkäufe')} value={o.sales} sub={tx('Umsatz {v0} netto', { v0: money(o.revenue_cents) })} />
           <Stat label={tx('Provision offen')} value={money(o.pending_cents)} sub={tx('freigegeben {v0}', { v0: money(o.approved_cents) })} />
           <Stat label={tx('Ausgezahlt')} value={money(o.paid_cents)} />
@@ -114,7 +116,7 @@ function AffiliateList({ programs }: { programs: any[] }) {
                     </div>
                   </td>
                   <td>
-                    <Badge tone={STATUS[a.status]?.[1]}>{STATUS[a.status]?.[0] ?? a.status}</Badge>
+                    <Badge tone={STATUS[a.status]?.[1]}>{STATUS[a.status] ? tx(STATUS[a.status][0]) : a.status}</Badge>
                   </td>
                   <td className="num">{a.clicks}</td>
                   <td className="num">{a.leads}</td>
@@ -215,15 +217,15 @@ function AffiliateModal({ programs, affiliate, onClose, onSaved }: { programs: a
           <Input value={f.code} onChange={(v) => set('code', v.toLowerCase())} />
         </Field>
         <Field label="Status">
-          <Select value={f.status} onChange={(v) => set('status', v)} options={Object.entries(STATUS).map(([k, [l]]) => [k, l] as [string, string])} />
+          <Select value={f.status} onChange={(v) => set('status', v)} options={Object.entries(STATUS).map(([k, [l]]) => [k, tx(l)] as [string, string])} />
         </Field>
         <Field label={tx('Auszahlung per')}>
           <Select
             value={f.payout_method}
             onChange={(v) => set('payout_method', v)}
             options={[
-              ['sepa', 'Überweisung (SEPA)'],
-              ['paypal', 'PayPal'],
+              ['sepa', tx('Überweisung (SEPA)')],
+              ['paypal', 'PayPal'], // i18n-ignore (brand)
             ]}
           />
         </Field>
@@ -265,7 +267,7 @@ function Programs({ list, reload }: { list: any[]; reload: () => void }) {
             <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
                 <h2 style={{ marginBottom: 2 }}>
-                  {p.name} {!p.active && <Badge>pausiert</Badge>}
+                  {p.name} {!p.active && <Badge>{tx('pausiert')}</Badge>}
                 </h2>
                 <div className="muted small">
                   {terms(p)} · {p.affiliates} Affiliates
@@ -364,8 +366,8 @@ function ProgramModal({ p, onClose, onSaved }: { p: any; onClose: () => void; on
             value={f.commission_type}
             onChange={(v) => set('commission_type', v)}
             options={[
-              ['percent', 'Prozent vom Nettoumsatz'],
-              ['fixed', 'Festbetrag je Verkauf'],
+              ['percent', tx('Prozent vom Nettoumsatz')],
+              ['fixed', tx('Festbetrag je Verkauf')],
             ]}
           />
         </Field>
@@ -377,8 +379,8 @@ function ProgramModal({ p, onClose, onSaved }: { p: any; onClose: () => void; on
             value={f.attribution}
             onChange={(v) => set('attribution', v)}
             options={[
-              ['last', 'letzte Klick'],
-              ['first', 'erste Klick'],
+              ['last', tx('letzte Klick')],
+              ['first', tx('erste Klick')],
             ]}
           />
         </Field>
@@ -423,11 +425,11 @@ function Commissions() {
             value={status}
             onChange={(v) => (setStatus(v), setSel([]))}
             options={[
-              ['pending', 'Offen'],
-              ['approved', 'Freigegeben'],
-              ['paid', 'Ausgezahlt'],
-              ['reversed', 'Storniert'],
-              ['', 'Alle'],
+              ['pending', tx('Offen')],
+              ['approved', tx('Freigegeben')],
+              ['paid', tx('Ausgezahlt')],
+              ['reversed', tx('Storniert')],
+              ['', tx('Alle')],
             ]}
           />
         </div>
@@ -472,13 +474,13 @@ function Commissions() {
                     {[c.first_name, c.last_name].filter(Boolean).join(' ') || c.customer_email || '–'}
                     <div className="muted small">{c.note}</div>
                   </td>
-                  <td>{KIND[c.kind] ?? c.kind}</td>
+                  <td>{KIND[c.kind] ? tx(KIND[c.kind]) : c.kind}</td>
                   <td className="num">{c.base_cents ? money(c.base_cents, c.currency) : '–'}</td>
                   <td className="num">
                     <strong>{money(c.amount_cents, c.currency)}</strong>
                   </td>
                   <td>
-                    <Badge tone={C_STATUS[c.status]?.[1]}>{C_STATUS[c.status]?.[0] ?? c.status}</Badge>
+                    <Badge tone={C_STATUS[c.status]?.[1]}>{C_STATUS[c.status] ? tx(C_STATUS[c.status][0]) : c.status}</Badge>
                     {c.payout_id && c.status === 'approved' ? <span className="muted small"> {tx('in Auszahlung')}</span> : null}
                   </td>
                   <td>
@@ -602,7 +604,7 @@ function Payouts() {
                     <strong>{money(o.amount_cents, o.currency)}</strong>
                   </td>
                   <td>
-                    <Badge tone={C_STATUS[o.status]?.[1]}>{o.status === 'paid' ? tx('ausgezahlt {v0}', { v0: day(o.paid_at) }) : 'offen'}</Badge>
+                    <Badge tone={C_STATUS[o.status]?.[1]}>{o.status === 'paid' ? tx('ausgezahlt {v0}', { v0: day(o.paid_at) }) : tx('offen')}</Badge>
                   </td>
                   <td>
                     {o.status === 'open' && (

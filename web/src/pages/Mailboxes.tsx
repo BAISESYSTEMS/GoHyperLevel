@@ -61,11 +61,11 @@ const size = (n: number) => (n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `$
 
 function StatusBadge({ mb }: { mb: any }) {
   const tx = useT('channels');
-  if (!mb.enabled) return <Badge>aus</Badge>;
+  if (!mb.enabled) return <Badge>{tx('aus')}</Badge>;
   if (mb.status === 'reconnect') return <Badge tone="red">{tx('neu verbinden')}</Badge>;
   if (mb.status === 'error') return <Badge tone="red">{tx('Fehler')}</Badge>;
   if (mb.status === 'importing' || mb.status === 'new') return <Badge tone="yellow">{tx('wird importiert')}</Badge>;
-  return <Badge tone="green">verbunden</Badge>;
+  return <Badge tone="green">{tx('verbunden')}</Badge>;
 }
 
 // --- Einstellungen → E-Mail & SMS -----------------------------------------------------------------------------------
@@ -127,13 +127,13 @@ export function MailboxSettings() {
           </div>
         </Field>
         <Field label={tx('Für wen?')} hint={tx('Sub-Account: fürs ganze Team. Persönlich: nur für dich – Regeln bestimmen, was ins CRM kommt.')}>
-          <Select value={f.scope} onChange={(v) => setF({ ...f, scope: v })} options={[['location', s.data.can_manage_location ? 'Dieser Sub-Account' : 'Dieser Sub-Account (Einstellungs-Recht fehlt)'], ['user', 'Nur für mich (persönlich)']]} />
+          <Select value={f.scope} onChange={(v) => setF({ ...f, scope: v })} options={[['location', s.data.can_manage_location ? tx('Dieser Sub-Account') : tx('Dieser Sub-Account (Einstellungs-Recht fehlt)')], ['user', tx('Nur für mich (persönlich)')]]} />
         </Field>
       </div>
       <MoreFields id="mailbox-connect" values={[f.name, f.shared]}>
         <div className="grid2">
           <Field label={tx('Zugriff')}>
-            <Select value={f.access} onChange={(v) => setF({ ...f, access: v })} options={ACCESS} />
+            <Select value={f.access} onChange={(v) => setF({ ...f, access: v })} options={ACCESS.map(([v, l]) => [v, tx(l)] as [string, string])} />
           </Field>
           <Field label={tx('Name (optional)')}>
             <Input value={f.name} onChange={(v) => setF({ ...f, name: v })} placeholder={tx('z. B. Info-Postfach')} />
@@ -274,7 +274,7 @@ function MailboxEditor({ mb, locations, push, onClose, onChanged }: { mb: any; l
         </Field>
         <Field label={tx('Abgleich-Zeitraum')} hint={tx('So weit zurück wird beim ersten Mal gelesen (und nach einer Änderung neu).')}>
           <div data-tour="mailbox-window">
-            <Select value={f.window_days} onChange={(v) => setF({ ...f, window_days: v })} options={[['30', '30 Tage'], ['90', '90 Tage'], ['180', '180 Tage'], ['365', '1 Jahr']]} />
+            <Select value={f.window_days} onChange={(v) => setF({ ...f, window_days: v })} options={[['30', '30 Tage'], ['90', '90 Tage'], ['180', '180 Tage'], ['365', tx('1 Jahr')]]} />
           </div>
         </Field>
       </div>
@@ -307,7 +307,7 @@ function MailboxEditor({ mb, locations, push, onClose, onChanged }: { mb: any; l
           <p className="muted small">{tx('Spam und Papierkorb werden nie importiert. Ohne Auswahl: Posteingang, Gesendet und Entwürfe')}{mb.provider === 'microsoft' ? (' ' + tx('(und Archiv)')) : ''}.</p>
           <div className="grid2">
             <Field label={tx('Absender')}>
-              <Select value={f.contact_policy} onChange={(v) => setF({ ...f, contact_policy: v })} options={[['all', 'Alle Absender (neue Kontakte werden angelegt)'], ['known', 'Nur Kontakte, die es schon gibt']]} />
+              <Select value={f.contact_policy} onChange={(v) => setF({ ...f, contact_policy: v })} options={[['all', tx('Alle Absender (neue Kontakte werden angelegt)')], ['known', tx('Nur Kontakte, die es schon gibt')]]} />
             </Field>
             <div>
               {mb.provider === 'google' && <Check checked={!!f.skip_promotions} onChange={(v) => setF({ ...f, skip_promotions: v })} label={tx('Werbung und soziale Benachrichtigungen (Gmail-Kategorien) überspringen')} />}
@@ -324,7 +324,7 @@ function MailboxEditor({ mb, locations, push, onClose, onChanged }: { mb: any; l
           <p className="muted small">{tx('Persönliche Postfächer importieren nur, was eine Regel trifft (die erste passende gewinnt) – oder alles Übrige in den Standard-Sub-Account. So landet nichts Privates im CRM.')}</p>
           {rules.map((r, i) => (
             <div key={i} className="mbx-rule">
-              <Select value={r.field} onChange={(v) => setRules(rules.map((x, j) => (j === i ? { ...x, field: v } : x)))} options={[['address', 'Adresse ist'], ['domain', 'Domain ist'], ['subject', 'Betreff enthält'], ['any', 'Text enthält']]} />
+              <Select value={r.field} onChange={(v) => setRules(rules.map((x, j) => (j === i ? { ...x, field: v } : x)))} options={[['address', tx('Adresse ist')], ['domain', tx('Domain ist')], ['subject', tx('Betreff enthält')], ['any', tx('Text enthält')]]} />
               <Input value={r.value} onChange={(v) => setRules(rules.map((x, j) => (j === i ? { ...x, value: v } : x)))} placeholder={tx('z. B. kunde.de')} />
               <Select value={r.location_id} onChange={(v) => setRules(rules.map((x, j) => (j === i ? { ...x, location_id: v } : x)))} options={locations.map((l) => [l.id, l.name] as [string, string])} />
               <button className="icon-btn" aria-label={tx('Regel entfernen')} onClick={() => setRules(rules.filter((_, j) => j !== i))}>
@@ -407,7 +407,7 @@ export function MailboxAgencyCard() {
       <div className="grid2">
         <div>
           <h3>
-            {tx('Gmail → Pub/Sub')} {d.gmail.ready ? <Badge tone="green">{tx('Thema eingetragen')}</Badge> : <Badge>aus</Badge>} {d.active.gmail ? <Badge tone="blue">{d.active.gmail} aktiv</Badge> : null}
+            {tx('Gmail → Pub/Sub')} {d.gmail.ready ? <Badge tone="green">{tx('Thema eingetragen')}</Badge> : <Badge>{tx('aus')}</Badge>} {d.active.gmail ? <Badge tone="blue">{d.active.gmail} {tx('aktiv')}</Badge> : null}
           </h3>
           <Field label={tx('Pub/Sub-Thema')} hint={tx('projects/<projekt>/topics/<name> – Google-Konto gmail-api-push@system.gserviceaccount.com braucht dort die Rolle „Pub/Sub-Publisher“.')}>
             <Input value={f.gmail_topic} onChange={(v) => setF({ ...f, gmail_topic: v })} placeholder="projects/mein-projekt/topics/gmail-push" />
@@ -458,6 +458,7 @@ export function MailboxAgencyCard() {
 
 /** Mailbox filter and folder tabs above the conversation list; nothing is shown while no mailbox is connected. */
 export function MailboxBar({ mailbox, folder, onChange }: { mailbox: string; folder: string; onChange: (mailbox: string, folder: string) => void }) {
+  const tx = useT('channels');
   const boxes = useLoad(() => api.get<any[]>('/api/mail/mailboxes').catch(() => []), []);
   const list = (boxes.data ?? []).filter((m) => m.can_read && m.enabled);
   if (!list.length) return null;
@@ -467,13 +468,13 @@ export function MailboxBar({ mailbox, folder, onChange }: { mailbox: string; fol
       <Select
         value={mailbox}
         onChange={(v) => onChange(v, v && v !== 'any' ? folder || 'inbox' : '')}
-        options={[['', 'Alle Konversationen'], ['any', 'Nur Postfach-Mails'], ...list.map((m) => [m.id, `${PROVIDER[m.provider]}: ${m.name}`] as [string, string])]}
+        options={[['', tx('Alle Konversationen')], ['any', tx('Nur Postfach-Mails')], ...list.map((m) => [m.id, `${PROVIDER[m.provider]}: ${m.name}`] as [string, string])]}
       />
       {one && (
         <div className="chips mbx-folders">
           {['inbox', 'archive', 'sent', 'drafts', 'all'].map((k) => (
             <button key={k} className={`chip${folder === k ? ' on' : ''}`} onClick={() => onChange(mailbox, k)}>
-              {FOLDER[k]}
+              {tx(FOLDER[k])}
             </button>
           ))}
         </div>
@@ -484,12 +485,13 @@ export function MailboxBar({ mailbox, folder, onChange }: { mailbox: string; fol
 
 /** Folder and label badges of a conversation in the list. */
 export function MailBadges({ row }: { row: any }) {
+  const tx = useT('channels');
   const m = row?.mail;
   if (!m) return null;
   const names = (m.labels ?? []).slice(0, 3).map((id: string) => m.label_names?.[id] ?? id);
   return (
     <span className="mbx-badges">
-      {m.folder !== 'inbox' && <Badge tone={m.folder === 'archive' ? 'gray' : 'purple'}>{FOLDER[m.folder] ?? m.folder}</Badge>}
+      {m.folder !== 'inbox' && <Badge tone={m.folder === 'archive' ? 'gray' : 'purple'}>{FOLDER[m.folder] ? tx(FOLDER[m.folder]) : m.folder}</Badge>}
       {names.map((n: string) => (
         <Badge key={n} tone="blue">
           {n}
@@ -619,7 +621,7 @@ export function MailThreadPanel({ conversationId, contact, messages, onChanged }
             ))}
             {modifiable.length > 0 && (
               <>
-                <button className="btn small secondary" data-tour="mail-archive" onClick={() => run(() => api.post(`/api/mail/conversations/${conversationId}/archive`, { archive: !data.archived }), data.archived ? 'Zurück im Posteingang' : 'Archiviert')}>
+                <button className="btn small secondary" data-tour="mail-archive" onClick={() => run(() => api.post(`/api/mail/conversations/${conversationId}/archive`, { archive: !data.archived }), data.archived ? tx('Zurück im Posteingang') : tx('Archiviert'))}>
                   <Icon name="archive" size={14} /> {data.archived ? tx('Zurück in den Posteingang') : tx('Archivieren')}
                 </button>
                 <details className="mbx-labels" data-tour="mail-labels">
@@ -629,10 +631,10 @@ export function MailThreadPanel({ conversationId, contact, messages, onChanged }
                   <div className="mbx-pop">
                     <div className="check-list">
                       {(labels.data ?? []).map((l: any) => (
-                        <Check key={l.id} checked={mine.has(l.id)} onChange={(on) => run(() => api.post(`/api/mail/conversations/${conversationId}/labels`, on ? { add: [l.id] } : { remove: [l.id] }), 'Label geändert')} label={l.name} />
+                        <Check key={l.id} checked={mine.has(l.id)} onChange={(on) => run(() => api.post(`/api/mail/conversations/${conversationId}/labels`, on ? { add: [l.id] } : { remove: [l.id] }), tx('Label geändert'))} label={l.name} />
                       ))}
                       {[...mine].filter((id) => !(labels.data ?? []).some((l: any) => l.id === id)).map((id) => (
-                        <Check key={id} checked onChange={() => run(() => api.post(`/api/mail/conversations/${conversationId}/labels`, { remove: [id] }), 'Label entfernt')} label={names[id] ?? id} />
+                        <Check key={id} checked onChange={() => run(() => api.post(`/api/mail/conversations/${conversationId}/labels`, { remove: [id] }), tx('Label entfernt'))} label={names[id] ?? id} />
                       ))}
                     </div>
                     <div className="row">
@@ -644,7 +646,7 @@ export function MailThreadPanel({ conversationId, contact, messages, onChanged }
                           const made = await act(() => api.post<any>(`/api/mail/mailboxes/${labelBox}/labels`, { name: newLabel.trim() }));
                           if (made) {
                             setNewLabel('');
-                            await run(() => api.post(`/api/mail/conversations/${conversationId}/labels`, { add: [made.id] }), 'Label gesetzt');
+                            await run(() => api.post(`/api/mail/conversations/${conversationId}/labels`, { add: [made.id] }), tx('Label gesetzt'));
                             void labels.reload();
                           }
                         }}

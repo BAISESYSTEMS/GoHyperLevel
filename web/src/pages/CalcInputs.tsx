@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { defaultInput } from '../../../server/services/calc-engine';
 import { EST_YEARS, SOLI_FREIGRENZE } from '../../../server/services/calc-tax';
 import { Chk, N, NumList, Sec, Sel, T, useCalc } from './CalcKit';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 
 /**
  * The input panel of the Gewinnrechner: seven groups that edit the engine's JSON input field by field. Every number
@@ -40,7 +40,7 @@ function Plans() {
     });
     setOpen([i + d]);
   };
-  const price = (v: number) => `${new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 }).format(v)} €`;
+  const price = (v: number) => `${new Intl.NumberFormat(intlLocale(), { maximumFractionDigits: 2 }).format(v)} €`;
   return (
     <>
       {plans.map((pl, i) => (
@@ -92,7 +92,7 @@ function Plans() {
               <N p={`pricing.plans.${i}.unit_price`} label={t('Je weitere Einheit')} />
               <N p={`pricing.plans.${i}.cap`} label={t('Deckel (0 = keiner)')} />
               <N p={`pricing.plans.${i}.setup_fee`} label={t('Einrichtung einmalig')} />
-              <N p={`pricing.plans.${i}.users`} label={t('Nutzer je Kunde')} unit="Nutzer" />
+              <N p={`pricing.plans.${i}.users`} label={t('Nutzer je Kunde')} unit={t('Nutzer')} />
               <N p={`pricing.plans.${i}.avg_units`} label={t('Ø Einheiten (0 = Vorgabe)')} unit={t('Stück')} />
               <N p={`pricing.plans.${i}.extra_cost`} label={t('Zusatzkosten')} />
               <T p={`pricing.plans.${i}.note`} label={t('Hinweis')} wide />
@@ -109,7 +109,7 @@ function Plans() {
           onClick={() => {
             update((x) => {
               const base = defaultInput().pricing.plans[0];
-              x.pricing.plans.push({ ...base, name: `Tarif ${x.pricing.plans.length + 1}`, mix: 10 });
+              x.pricing.plans.push({ ...base, name: t('Tarif {v0}', { v0: x.pricing.plans.length + 1 }), mix: 10 });
             });
             setOpen((o) => [...o, plans.length]);
           }}
@@ -137,7 +137,7 @@ function Addons() {
           <Remove label={t('Add-on {name} entfernen', { name: a.name })} onClick={() => update((x) => void x.pricing.addons.splice(i, 1))} />
         </div>
       ))}
-      <button type="button" className="btn secondary small" disabled={list.length >= 12} onClick={() => update((x) => void x.pricing.addons.push({ name: `Add-on ${x.pricing.addons.length + 1}`, price: 19, take_rate: 10, per_unit: false }))}>
+      <button type="button" className="btn secondary small" disabled={list.length >= 12} onClick={() => update((x) => void x.pricing.addons.push({ name: `${t('Add-on')} ${x.pricing.addons.length + 1}`, price: 19, take_rate: 10, per_unit: false }))}>
         {t('+ Add-on')}
       </button>
     </>
@@ -152,8 +152,8 @@ function PricingSection() {
         p="pricing.price_basis"
         label={t('Preise sind')}
         options={[
-          ['net', 'Netto (ohne USt)'],
-          ['gross', 'Brutto (inkl. USt)'],
+          ['net', t('Netto (ohne USt)')],
+          ['gross', t('Brutto (inkl. USt)')],
         ]}
       />
       <p className="muted small calc-note">{t('Pro Tarif: Grundpreis plus Stufenpreis je Einheit über den inklusiven hinaus, begrenzt durch den Deckel. Einheiten sind Standorte, Plätze oder Kunden-Accounts.')}</p>
@@ -200,7 +200,7 @@ function CustomersSection() {
   return (
     <Sec title={t('Kunden')} tour="calc-customers" open hint={t('Anzahl, Kündigungen, Wachstum')}>
       <div className="calc-grid-f">
-        <N p="customers.count" label={t('Zahlende Kunden')} unit="Kunden" />
+        <N p="customers.count" label={t('Zahlende Kunden')} unit={t('Kunden')} />
         <N p="customers.avg_units" label={t('Ø Einheiten je Kunde')} unit={t('Stück')} />
         <N p="customers.churn" label={t('Kündigungen')} />
         <N p="customers.max_lifetime_months" label={t('Höchste Laufzeit')} />
@@ -212,8 +212,8 @@ function CustomersSection() {
       <UnitMix />
       <h4>{t('Wachstum (für die Prognose)')}</h4>
       <div className="calc-grid-f">
-        <N p="customers.growth.start" label={t('Kunden zu Beginn')} unit="Kunden" />
-        <N p="customers.growth.monthly_new" label={t('Neukunden pro Monat')} unit="Kunden" />
+        <N p="customers.growth.start" label={t('Kunden zu Beginn')} unit={t('Kunden')} />
+        <N p="customers.growth.monthly_new" label={t('Neukunden pro Monat')} unit={t('Kunden')} />
         <N p="customers.growth.monthly_new_growth" label={t('Wachstum der Neukunden')} />
         <N p="customers.growth.months" label={t('Länge der Prognose')} />
       </div>
@@ -269,7 +269,7 @@ function Methods() {
         </div>
       ))}
       <div className="calc-list-foot">
-        <button type="button" className="btn secondary small" disabled={list.length >= 8} onClick={() => update((x) => void x.costs.variable.payment.methods.push({ label: 'PayPal', share: 0, pct: 2.99, fixed: 0.39, cap: 0 }))}>
+        <button type="button" className="btn secondary small" disabled={list.length >= 8} onClick={() => update((x) => void x.costs.variable.payment.methods.push({ label: PAYPAL_LABEL, share: 0, pct: 2.99, fixed: 0.39, cap: 0 }))}>
           {t('+ Zahlungsart')}
         </button>
         {list.length > 0 && <span className={`small ${Math.abs(total - 100) > 0.5 ? 'calc-warn' : 'muted'}`}>{t('Summe: {v0} %', { v0: pct(total) })}</span>}
@@ -345,6 +345,8 @@ function FixedSection() {
 
 // --- Steuern ----------------------------------------------------------------------------------------------------------------
 
+const PAYPAL_LABEL = 'PayPal'; // i18n-ignore (default name of a payment method, brand)
+
 const EST_FIELDS: [string, string][] = [
   ['grundfreibetrag', 'Grundfreibetrag'],
   ['zone2_end', 'Ende Zone 2'],
@@ -374,9 +376,9 @@ function TaxSection() {
         p="tax.legal_form"
         label={t('Rechtsform')}
         options={[
-          ['einzelunternehmen', 'Einzelunternehmen / Freiberufler (Einkommensteuer)'],
-          ['kapitalgesellschaft', 'GmbH / UG (Körperschaftsteuer)'],
-          ['keine', 'Keine Steuern (Ergebnis vor Steuern)'],
+          ['einzelunternehmen', t('Einzelunternehmen / Freiberufler (Einkommensteuer)')],
+          ['kapitalgesellschaft', t('GmbH / UG (Körperschaftsteuer)')],
+          ['keine', t('Keine Steuern (Ergebnis vor Steuern)')],
         ]}
       />
       {form === 'einzelunternehmen' && (
@@ -420,7 +422,7 @@ function TaxSection() {
             <summary>{t('Tarifwerte § 32a EStG bearbeiten')}</summary>
             <div className="calc-grid-f">
               {EST_FIELDS.map(([k, l]) => (
-                <N key={k} p={`tax.est.${k}`} label={l} />
+                <N key={k} p={`tax.est.${k}`} label={t(l)} />
               ))}
             </div>
             <button type="button" className="btn ghost small" onClick={() => set('tax.est', { ...EST_YEARS[2026] })}>
@@ -469,15 +471,15 @@ function MatrixSection() {
         p="matrix.columns"
         label={t('Spalten')}
         options={[
-          ['price', 'Grundpreise'],
-          ['factor', 'Preisfaktoren'],
-          ['plan', 'Ein Tarif je Spalte'],
+          ['price', t('Grundpreise')],
+          ['factor', t('Preisfaktoren')],
+          ['plan', t('Ein Tarif je Spalte')],
         ]}
       />
       {cols === 'price' && <NumList p="matrix.prices" label={t('Grundpreise je Monat')} max={12} />}
       {cols === 'factor' && <NumList p="matrix.factors" label={t('Faktoren (1 = aktuelle Preise)')} max={12} />}
       {cols !== 'plan' && input.pricing.plans.length > 1 && (
-        <Sel p="matrix.plan_index" label={t('Tarif, dessen Preis sich ändert')} options={input.pricing.plans.map((p, i): [string, string] => [String(i), p.name || `Tarif ${i + 1}`])} />
+        <Sel p="matrix.plan_index" label={t('Tarif, dessen Preis sich ändert')} options={input.pricing.plans.map((p, i): [string, string] => [String(i), p.name || t('Tarif {v0}', { v0: i + 1 })])} />
       )}
       <N p="matrix.sensitivity_pct" label={t('Schwankung für die Hebel-Analyse')} />
     </Sec>

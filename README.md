@@ -66,7 +66,7 @@ the tools solopreneurs, agencies and small businesses rent for hundreds a month,
         <li><b>One app instead of ten subscriptions</b> – CRM, funnels, e-mail, booking, courses, invoices.</li>
         <li><b>An AI business developer</b> (your assistant – you give it a name) that reads your numbers every morning, spots the deal you forgot and drafts the follow-up.</li>
         <li><b>Runs on a 5 € server</b> – one Node.js process, one SQLite file, backups with <code>cp</code>.</li>
-        <li><b>German & English UI</b>, GDPR-friendly, e-invoices (ZUGFeRD / XRechnung), SEPA.</li>
+        <li><b>German, English & Spanish UI</b>, GDPR-friendly, e-invoices (ZUGFeRD / XRechnung), SEPA.</li>
       </ul>
     </td>
     <td width="33%" valign="top">
@@ -102,17 +102,15 @@ is the full product, not a demo.
 | <img src="docs/assets/readme/icons/plug.svg" width="20" height="20" alt="" align="top"> **Connect anything** | REST API with OpenAPI, webhooks, 340+ MCP tools, 250+ app connectors, Zapier / Make / n8n, external MCP servers ([API](docs/api.md)). |
 | <img src="docs/assets/readme/icons/cpu.svg" width="20" height="20" alt="" align="top"> **Bring your own AI** | Claude, OpenAI, Gemini, kie.ai or any OpenAI-compatible model – your keys, or your own Claude / ChatGPT subscription for your personal chats ([AI providers](docs/ai-providers.md)). |
 | <img src="docs/assets/readme/icons/database.svg" width="20" height="20" alt="" align="top"> **Own your data** | One SQLite file on your server, export everything, no telemetry, no vendor lock-in. |
-| <img src="docs/assets/readme/icons/languages.svg" width="20" height="20" alt="" align="top"> **Translate it** | The UI is German and English – adding a language is a set of plain files ([translating](docs/translating.md)). |
+| <img src="docs/assets/readme/icons/languages.svg" width="20" height="20" alt="" align="top"> **Translate it** | The UI is German, English and Spanish – adding a language is a set of plain files ([translating](docs/translating.md)). |
 
 <details>
 <summary><b>Status & languages</b></summary>
 
 > **Status:** HyperLevel is in daily production use, ships often (`0.0.N`, one step per deploy) and is now open source.
-> The UI is **German and English**: the English UI covers the app shell, sign-in, dashboard, contacts,
-> opportunities, inbox, calendar, settings (company, team, your account) and invoices (phase 1), and workflows, email
-> marketing and the email designer, funnels/websites, forms, tasks and projects with time tracking, reports, the
-> helpdesk, the social planner, wiki and team chat, and courses (phase 2) – everything else still shows German
-> ([what is translated, how to add a language](docs/translating.md)). Each person picks the language in
+> The UI is **German, English and Spanish**: every page of the app, the guided tours and the handbook, the workflow
+> catalogue and the server's error messages – what stays German (texts the app sends to your customers, data from the
+> server that is not translated yet) is listed in [translating](docs/translating.md), with how to add a language. Each person picks the language in
 > *Einstellungen → Mein Konto* or the sidebar; the login page follows the browser. The docs for self-hosters are in
 > English.
 

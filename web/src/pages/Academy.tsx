@@ -29,14 +29,11 @@ function Progress({ value, label }: { value: number; label?: string }) {
   );
 }
 
-/**
- * A tour's title or summary in the UI language (the English lines of the handbook), with the brand filled in.
- * The tours have no Spanish lines yet: Spanish shows the English ones.
- */
+/** A tour's title or summary in the UI language (handbook.en.ts / handbook.es.ts), with the brand filled in. */
 function useTourText() {
   const locale = useLocale();
   const brand = useSession().branding.name || 'HyperLevel';
-  return (s: string) => tourText(s, locale === 'es' ? 'en' : locale).replace(/\{brand\}/g, brand);
+  return (s: string) => tourText(s, locale).replace(/\{brand\}/g, brand);
 }
 
 function TourCard({ tour, p }: { tour: Tour; p?: TourProgress }) {
@@ -148,8 +145,8 @@ function Overview() {
   const tours = useMemo(() => {
     const all = visibleTours(access, MODULE_TOURS);
     const hits = searchTours(all, q);
-    if (locale !== 'en' || !q.trim()) return hits;
-    // in English the English titles and summaries match too (the keywords are German)
+    if (locale === 'de' || !q.trim()) return hits;
+    // in English and Spanish the translated titles and summaries match too (the keywords are German)
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     return all.filter((x) => hits.includes(x) || words.every((w) => `${tx(x.title)} ${tx(x.summary)}`.toLowerCase().includes(w)));
   }, [q, session.user, locale]);

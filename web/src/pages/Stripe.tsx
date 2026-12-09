@@ -71,7 +71,7 @@ export function StripeSettings() {
   return (
     <div className="card stripe-card" style={{ maxWidth: 760 }} data-tour="stripe-settings">
       <h2>
-        <Icon name="card" /> Stripe {s.connected ? <Badge tone="green">verbunden</Badge> : <Badge>{tx('nicht verbunden')}</Badge>}{' '}
+        <Icon name="card" /> Stripe {s.connected ? <Badge tone="green">{tx('verbunden')}</Badge> : <Badge>{tx('nicht verbunden')}</Badge>}{' '}
         {s.connected && <Badge tone={s.live ? 'blue' : 'yellow'}>{s.live ? tx('Live') : tx('Testmodus')}</Badge>}
       </h2>
       <p className="muted" style={{ marginTop: 0 }}>
@@ -90,7 +90,7 @@ export function StripeSettings() {
         <Input type="password" value={f.secret_key} onChange={(v) => setF({ ...f, secret_key: v.trim() })} placeholder={s.key_set ? tx('gespeichert ({key_hint}) – leer lassen zum Behalten', { key_hint: String(s.key_hint) }) : tx('sk_live_… oder sk_test_…')} autoComplete="off" />
       </Field>
 
-      <h3 style={{ marginTop: 18 }} data-tour="stripe-webhook">Webhook {s.webhook_set ? <Badge tone="green">eingerichtet</Badge> : <Badge tone="yellow">fehlt</Badge>}</h3>
+      <h3 style={{ marginTop: 18 }} data-tour="stripe-webhook">Webhook {s.webhook_set ? <Badge tone="green">{tx('eingerichtet')}</Badge> : <Badge tone="yellow">{tx('fehlt')}</Badge>}</h3>
       <MoreFields id="stripe-webhook" label={tx('Webhook einrichten')} values={[s.key_set && !s.webhook_set]}>
       <ol className="steps small">
         <li>{tx('Stripe-Dashboard → Entwickler → Webhooks → „Endpunkt hinzufügen“.')}</li>
@@ -98,7 +98,7 @@ export function StripeSettings() {
           {tx('Endpunkt-URL:')} <CodeBox text={s.webhook_url} />
         </li>
         <li>
-          {tx('Ereignisse:')} <CodeList list={EVENTS} />{tx('. Für Abo-Produkte zusätzlich')} <CodeList list={SUB_EVENTS} last=" und " />{tx('. Optional')} <code>charge.refunded</code>{tx(': Erstattungen stornieren Affiliate-Provisionen.')}
+          {tx('Ereignisse:')} <CodeList list={EVENTS} />{tx('. Für Abo-Produkte zusätzlich')} <CodeList list={SUB_EVENTS} last={` ${tx('und')} `} />{tx('. Optional')} <code>charge.refunded</code>{tx(': Erstattungen stornieren Affiliate-Provisionen.')}
         </li>
         <li>{tx('Das „Signing Secret“ (whsec_…) des Endpunkts unten eintragen.')}</li>
       </ol>
@@ -252,7 +252,7 @@ export function ProductBuyLink({ product, links }: { product: any; links: Return
             <Input value={edit.redirect_url} onChange={(v) => setEdit({ ...edit, redirect_url: v })} placeholder="https://…" />
           </Field>
           <Check checked={edit.enabled !== false} onChange={(v) => setEdit({ ...edit, enabled: v })} label={tx('Kauf-Link aktiv')} />
-          {product.recurring && <p className="small muted">{tx('Abo-Produkt: Stripe bucht')} {product.recurring === 'month' ? 'monatlich' : tx('jährlich')} {tx('ab; jede Verlängerung erzeugt eine bezahlte Rechnung, bei Kündigung wird der Tag wieder entfernt.')}</p>}
+          {product.recurring && <p className="small muted">{tx('Abo-Produkt: Stripe bucht {interval} ab; jede Verlängerung erzeugt eine bezahlte Rechnung, bei Kündigung wird der Tag wieder entfernt.', { interval: product.recurring === 'month' ? tx('monatlich') : tx('jährlich') })}</p>}
           {offers.ui}
         </Modal>
       )}

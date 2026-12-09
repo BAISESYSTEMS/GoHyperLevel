@@ -41,6 +41,7 @@ const { UmzugAssistent } = lazyPages(() => import('./UmzugAssistent'), 'UmzugAss
 
 
 export function DomainBadge({ status }: { status?: { status: string; message?: string } }) {
+  const tx = useT('agency');
   if (!status) return null;
   const map: Record<string, [string, any]> = {
     active: ['HTTPS aktiv', 'green'],
@@ -52,7 +53,7 @@ export function DomainBadge({ status }: { status?: { status: string; message?: s
   const [label, tone] = map[status.status] ?? [status.status, 'gray'];
   return (
     <span title={status.message}>
-      <Badge tone={tone}>{label}</Badge>
+      <Badge tone={tone}>{tx(label)}</Badge>
     </span>
   );
 }
@@ -373,7 +374,7 @@ function Snapshots() {
               onClick={async () => {
                 const r = await act(() => api.post(`/api/snapshots/${apply.id}/apply`, { location_id: target, activate_workflows: activate, translate_to: lang }));
                 if (r) {
-                  const k = hasKnowledge(apply) ? `, ${r.knowledge_agents ?? 0} KI-Agenten, ${r.knowledge_wiki ?? 0} Wiki-Seiten${r.translated ? `, ${r.translated} Texte übersetzt` : ''}` : '';
+                  const k = hasKnowledge(apply) ? `, ${tx('{n} KI-Agenten', { n: String(r.knowledge_agents ?? 0) })}, ${tx('{n} Wiki-Seiten', { n: String(r.knowledge_wiki ?? 0) })}${r.translated ? `, ${tx('{n} Texte übersetzt', { n: String(r.translated) })}` : ''}` : '';
                   toast(tx('Kopiert: {length} Websites/Funnels, {length2} Formulare, {length3} Workflows{k}', { length: String(r.funnels.length), length2: String(r.forms.length), length3: String(r.workflows.length), k }));
                   setApply(null);
                 }
@@ -390,7 +391,7 @@ function Snapshots() {
           <Check checked={activate} onChange={setActivate} label={tx('Workflows gleich aktivieren')} />
           {hasKnowledge(apply) && (
             <Field label={tx('Wissen übersetzen in')} hint={tx('Agenten-Anweisungen, Notizen, Wiki, Hilfe-Artikel und Learnings – mit dem KI-Assistenten des Ziel-Sub-Accounts (kostet KI-Guthaben). Leer: unverändert übernehmen.')}>
-              <Select value={lang} onChange={setLang} options={[['', '– nicht übersetzen –'], ['Englisch', 'Englisch'], ['Französisch', 'Französisch'], ['Spanisch', 'Spanisch'], ['Italienisch', 'Italienisch'], ['Niederländisch', 'Niederländisch'], ['Polnisch', 'Polnisch'], ['Deutsch', 'Deutsch']]} />
+              <Select value={lang} onChange={setLang} options={[['', tx('– nicht übersetzen –')], ['Englisch', tx('Englisch')], ['Französisch', tx('Französisch')], ['Spanisch', tx('Spanisch')], ['Italienisch', tx('Italienisch')], ['Niederländisch', tx('Niederländisch')], ['Polnisch', tx('Polnisch')], ['Deutsch', tx('Deutsch')]]} />
             </Field>
           )}
         </Modal>
@@ -411,7 +412,7 @@ function Domains() {
         <ol>
           <li>{tx('Beim Kunden unter Funnels & Websites → Einstellungen & Domain die Domain eintragen (z. B.')} <code>malerbetrieb-meier.de</code>).</li>
           <li>
-            {tx('Beim Domain-Anbieter einen')} <strong>{tx('A-Record')}</strong> auf <code>{server_ip || tx('die Server-IP')}</code> {tx('setzen – für')} <code>@</code> und <code>www</code>.
+            {tx('Beim Domain-Anbieter einen')} <strong>{tx('A-Record')}</strong> {tx('auf')} <code>{server_ip || tx('die Server-IP')}</code> {tx('setzen – für')} <code>@</code> {tx('und')} <code>www</code>.
           </li>
           <li>{tx('Fertig: Innerhalb weniger Minuten richtet der Domain-Agent nginx und das SSL-Zertifikat ein. Der Status steht unten.')}</li>
         </ol>
@@ -577,7 +578,7 @@ function Integrations() {
           >
             {tx('Speichern & testen')}
           </button>{' '}
-          {v.key_set && (v.connected ? <Badge tone="green">verbunden</Badge> : <Badge tone="red">{v.error || tx('nicht erreichbar')}</Badge>)}
+          {v.key_set && (v.connected ? <Badge tone="green">{tx('verbunden')}</Badge> : <Badge tone="red">{v.error || tx('nicht erreichbar')}</Badge>)}
         </p>
       </div>
       {v.connected && (
@@ -642,28 +643,28 @@ export function Agency({ tab = 'projects' }: { tab?: string }) {
       {tab === 'projects' && <AcademyWelcome />}
       <AgencyTabs
         tabs={[
-          ['projects', 'Projekte'],
-          ['contacts', 'Kontakte'],
-          ['deals', 'Deals'],
-          ['tasks', 'Aufgaben'],
-          ['docs', 'Dokumente'],
-          ['clients', 'Kunden'],
-          ['saas', 'SaaS'],
-          ...(cloud ? ([['cloud', 'Cloud']] as [string, string][]) : []),
-          ['snapshots', 'Snapshots'],
-          ['umzug', 'Umzug'],
-          ['domains', 'Domains'],
-          ['branding', 'White-Label'],
-          ['login', 'Anmeldung'],
-          ['integrations', 'Integrationen'],
-          ['partner-links', 'Partner-Links'],
-          ['api', 'API & MCP'],
-          ['mcp-servers', 'MCP-Server'],
-          ['ai-tools', 'KI-Werkzeuge'],
-          ['ai-providers', 'KI-Anbieter (BYOK)'],
-          ['feedback', 'Fehler & Wünsche'],
-          ['audit', 'Protokoll'],
-          ['system', 'System'],
+          ['projects', tx('Projekte')],
+          ['contacts', tx('Kontakte')],
+          ['deals', tx('Deals')],
+          ['tasks', tx('Aufgaben')],
+          ['docs', tx('Dokumente')],
+          ['clients', tx('Kunden')],
+          ['saas', tx('SaaS')],
+          ...(cloud ? ([['cloud', tx('Cloud')]] as [string, string][]) : []),
+          ['snapshots', tx('Snapshots')],
+          ['umzug', tx('Umzug')],
+          ['domains', tx('Domains')],
+          ['branding', tx('White-Label')],
+          ['login', tx('Anmeldung')],
+          ['integrations', tx('Integrationen')],
+          ['partner-links', tx('Partner-Links')],
+          ['api', tx('API & MCP')],
+          ['mcp-servers', tx('MCP-Server')],
+          ['ai-tools', tx('KI-Werkzeuge')],
+          ['ai-providers', tx('KI-Anbieter (BYOK)')],
+          ['feedback', tx('Fehler & Wünsche')],
+          ['audit', tx('Protokoll')],
+          ['system', tx('System')],
         ]}
         value={tab}
         onChange={(t) => navigate(`agency/${t}`)}

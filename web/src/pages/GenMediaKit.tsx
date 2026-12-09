@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { api, currentLocation } from '../api';
 import { Icon } from '../icons';
 import { Field, Input, Link, MergeHint, Modal, Select, Spinner, Textarea, act, useLoad } from '../ui';
-import { tr, useT } from '../i18n';
+import { getLocale, tr, useT } from '../i18n';
 
 /**
  * Shared pieces of the KI-Studio (AI media generation with the sub-account's own provider keys):
@@ -65,7 +65,7 @@ export const modelsFor = (meta: GenMeta | undefined, conn: GenConn | undefined, 
   const list = [...(p?.models[cap] ?? [])];
   // The connection's default model first – when it belongs to this kind of media (or nothing is suggested).
   const def = conn?.model;
-  if (def && !list.length) return [{ id: def, label: 'Standard der Verbindung' }];
+  if (def && !list.length) return [{ id: def, label: tr('media')('Standard der Verbindung') }];
   const i = def ? list.findIndex((m) => m.id === def) : -1;
   if (i > 0) list.unshift(...list.splice(i, 1));
   return list;
@@ -79,7 +79,7 @@ export async function uploadInput(file: File): Promise<{ file: string; name: str
     return undefined;
   }
   return act(async () => {
-    const r = await fetch(`/api/genmedia/inputs?name=${encodeURIComponent(file.name)}`, { method: 'POST', headers: { 'x-pghl': '1', 'x-location-id': currentLocation(), 'content-type': file.type || 'application/octet-stream' }, body: file, credentials: 'same-origin' });
+    const r = await fetch(`/api/genmedia/inputs?name=${encodeURIComponent(file.name)}`, { method: 'POST', headers: { 'x-pghl': '1', 'x-pghl-lang': getLocale(), 'x-location-id': currentLocation(), 'content-type': file.type || 'application/octet-stream' }, body: file, credentials: 'same-origin' });
     const data = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(data.error || tx('Fehler {status}', { status: r.status }));
     return data;
@@ -107,7 +107,7 @@ export function ByokNotice({ message }: { message?: string | null }) {
     <div className="gm-byok" data-tour="gm-byok">
       <Icon name="key" size={18} />
       <div>
-        <strong>{message || BYOK_TEXT}</strong>
+        <strong>{message || tx(BYOK_TEXT)}</strong>
         <p className="muted small" style={{ margin: '4px 0 0' }}>
           {tx('Mit eigenem Schlüssel (BYOK) nutzt du fal.ai, kie.ai, Replicate, OpenAI, Google Gemini, Stability, ElevenLabs, Runway, Luma oder jeden anderen Dienst per HTTP-Vorlage. Abgerechnet wird direkt bei deinem Anbieter.')} <Link to="settings">{tx('Zu den Einstellungen')}</Link>
         </p>
@@ -263,7 +263,7 @@ export function GenMediaStep({ type, step, set, customFields }: { type: string; 
       {meta.data && !conns.length && <ByokNotice message={meta.data.message} />}
       <div className="grid2">
         <Field label={tx('KI-Verbindung')}>
-          <Select value={step.connection_id ?? ''} onChange={(v) => set({ connection_id: v || undefined })} options={[['', 'Standard des Sub-Accounts'], ...conns.map((c) => [c.id, `${c.label} (${c.provider})`] as [string, string])]} />
+          <Select value={step.connection_id ?? ''} onChange={(v) => set({ connection_id: v || undefined })} options={[['', tx('Standard des Sub-Accounts')], ...conns.map((c) => [c.id, `${c.label} (${c.provider})`] as [string, string])]} />
         </Field>
         <Field label={tx('Modell (optional)')}>
           <input list={listId} value={step.model ?? ''} onChange={(e) => set({ model: e.target.value })} placeholder={models[0]?.id ?? tx('Standard')} />
@@ -292,7 +292,7 @@ export function GenMediaStep({ type, step, set, customFields }: { type: string; 
           </Field>
           <div className="grid2">
             <Field label={tx('Seitenverhältnis')}>
-              <Select value={step.aspect_ratio ?? ''} onChange={(v) => set({ aspect_ratio: v || undefined })} options={[['', 'Standard'], ...(cap === 'video' ? ['16:9', '9:16', '1:1'] : ['1:1', '16:9', '9:16', '4:3', '3:4']).map((a) => [a, a] as [string, string])]} />
+              <Select value={step.aspect_ratio ?? ''} onChange={(v) => set({ aspect_ratio: v || undefined })} options={[['', tx('Standard')], ...(cap === 'video' ? ['16:9', '9:16', '1:1'] : ['1:1', '16:9', '9:16', '4:3', '3:4']).map((a) => [a, a] as [string, string])]} />
             </Field>
             {cap === 'video' && (
               <Field label={tx('Dauer (Sekunden)')}>
@@ -303,7 +303,7 @@ export function GenMediaStep({ type, step, set, customFields }: { type: string; 
         </>
       )}
       <Field label={tx('Ergebnis')}>
-        <Select value={step.target ?? 'none'} onChange={(v) => set({ target: v })} options={[['none', 'Nur im KI-Studio'], ['field', 'In ein eigenes Feld des Kontakts (Link)'], ['note', 'Als Notiz mit Anhang am Kontakt'], ...(cap !== 'audio_tts' ? [['social_draft', 'Als Social-Post-Entwurf'] as [string, string]] : [])]} />
+        <Select value={step.target ?? 'none'} onChange={(v) => set({ target: v })} options={[['none', tx('Nur im KI-Studio')], ['field', tx('In ein eigenes Feld des Kontakts (Link)')], ['note', tx('Als Notiz mit Anhang am Kontakt')], ...(cap !== 'audio_tts' ? [['social_draft', tx('Als Social-Post-Entwurf')] as [string, string]] : [])]} />
       </Field>
       {step.target === 'field' && (
         <Field label={tx('Feld')}>

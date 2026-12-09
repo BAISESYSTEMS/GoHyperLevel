@@ -75,11 +75,11 @@ function ProviderModal({ initial, locations, base, onClose, onSaved }: { initial
           <Select
             value={p.preset}
             onChange={(v) => setP({ ...p, preset: v, scopes: PRESETS[v].scopes, config: { ...c, claims: { ...c.claims, groups: PRESETS[v].groups }, trust_email: !!PRESETS[v].trust } })}
-            options={Object.entries(PRESETS).map(([k, x]) => [k, x.label])}
+            options={Object.entries(PRESETS).map(([k, x]) => [k, t(x.label)])}
           />
         </Field>
         <Field label={t('Für')}>
-          <Select value={p.location_id} onChange={(v) => setP({ ...p, location_id: v, config: { ...c, default_role: v ? 'member' : c.default_role } })} options={[['', 'Agentur (alle Logins)'], ...locations.map((l) => [l.id, `Kunde: ${l.name}`] as [string, string])]} />
+          <Select value={p.location_id} onChange={(v) => setP({ ...p, location_id: v, config: { ...c, default_role: v ? 'member' : c.default_role } })} options={[['', t('Agentur (alle Logins)')], ...locations.map((l) => [l.id, `Kunde: ${l.name}`] as [string, string])]} />
         </Field>
         <Field label={t('Name auf dem Button')}>
           <Input value={p.name} onChange={(v) => set({ name: v, slug: p.id ? p.slug : v.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) })} placeholder={t('Firmen-Login')} />
@@ -88,7 +88,7 @@ function ProviderModal({ initial, locations, base, onClose, onSaved }: { initial
           <Input value={p.slug} onChange={(v) => set({ slug: v })} />
         </Field>
       </div>
-      <p className="muted small">{preset.hint}</p>
+      <p className="muted small">{t(preset.hint)}</p>
       <Field label={t('Issuer- oder Discovery-URL')}>
         <Input value={p.issuer} onChange={(v) => set({ issuer: v })} placeholder={preset.issuer} />
       </Field>
@@ -133,7 +133,7 @@ function ProviderModal({ initial, locations, base, onClose, onSaved }: { initial
       <h3>{t('Neue Konten')}</h3>
       <div className="grid2">
         <Field label={t('Rolle')}>
-          <Select value={client ? 'member' : c.default_role} onChange={(v) => setC({ default_role: v })} options={client ? [['member', 'Kunden-Login']] : [['member', 'Mitglied (Rechte unten)'], ['admin', 'Agentur-Admin']]} />
+          <Select value={client ? 'member' : c.default_role} onChange={(v) => setC({ default_role: v })} options={client ? [['member', t('Kunden-Login')]] : [['member', t('Mitglied (Rechte unten)')], ['admin', t('Agentur-Admin')]]} />
         </Field>
         <div />
         {!client && (
@@ -155,7 +155,7 @@ function ProviderModal({ initial, locations, base, onClose, onSaved }: { initial
                 <Input value={r.group} onChange={(v) => upd({ group: v })} placeholder="crm-admins" />
               </Field>
               <Field label={t('Rolle')}>
-                <Select value={r.role ?? ''} onChange={(v) => upd({ role: v || undefined })} options={[['', '–'], ['member', 'Mitglied'], ...(client ? [] : [['admin', 'Agentur-Admin'] as [string, string]])]} />
+                <Select value={r.role ?? ''} onChange={(v) => upd({ role: v || undefined })} options={[['', '–'], ['member', t('Mitglied')], ...(client ? [] : [['admin', t('Agentur-Admin')] as [string, string]])]} />
               </Field>
               <button className="btn small ghost" style={{ marginBottom: 12 }} aria-label={t('Regel entfernen')} onClick={() => setC({ group_rules: c.group_rules.filter((_: any, j: number) => j !== i) })}>
                 ✕
@@ -303,7 +303,7 @@ export function LoginSettings() {
                     </Field>
                   </div>
                   <Field label={t('Schlüssel (.p8-Datei)')}>
-                    <Textarea value={p.social.apple.private_key} onChange={(v) => setSocial('apple', { private_key: v })} rows={3} placeholder={data.data.social.apple.private_key ? t('•••••• gespeichert – zum Ersetzen neuen Schlüssel einfügen') : t('-----BEGIN PRIVATE KEY-----')} /> {/* oss-check: allow */}
+                    <Textarea value={p.social.apple.private_key} onChange={(v) => setSocial('apple', { private_key: v })} rows={3} placeholder={data.data.social.apple.private_key ? t('•••••• gespeichert – zum Ersetzen neuen Schlüssel einfügen') : '-----BEGIN PRIVATE KEY-----'} /> {/* oss-check: allow */} {/* i18n-ignore (PEM header example) */}
                   </Field>
                 </>
               )}
@@ -376,7 +376,7 @@ export function LoginSettings() {
           <h2>{t('Neue Konten beim ersten Login')}</h2>
           <p className="muted small">{t('Gilt für Google & Co. und E-Mail-Links. SSO-Anbieter haben ihre eigene Einstellung (JIT).')}</p>
           <Field label={t('Registrierung')}>
-            <Select value={p.signup.mode} onChange={(v) => set({ signup: { ...p.signup, mode: v } })} options={[['closed', 'Geschlossen – nur bestehende Logins'], ['invite', 'Nur mit Einladung'], ['domains', 'Erlaubte E-Mail-Domains']]} />
+            <Select value={p.signup.mode} onChange={(v) => set({ signup: { ...p.signup, mode: v } })} options={[['closed', t('Geschlossen – nur bestehende Logins')], ['invite', t('Nur mit Einladung')], ['domains', t('Erlaubte E-Mail-Domains')]]} />
           </Field>
           {p.signup.mode === 'domains' && (
             <Field label={t('Domains')} hint={t('Bestätigte Adressen dieser Domains bekommen ein Kunden-Login.')}>

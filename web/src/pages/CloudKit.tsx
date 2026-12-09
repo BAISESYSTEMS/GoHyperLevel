@@ -1,4 +1,4 @@
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 /** Shared by the customer's account area (Cloud*.tsx): the shapes the API returns and the fair-use meter. */
 
 export interface Meter {
@@ -64,9 +64,9 @@ export function MeterBar({ label, m, unit = '' }: { label: string; m: Meter; uni
       <div className="saas-meter-head">
         <span>{label}</span>
         <strong>
-          {m.used.toLocaleString('de-DE')}
+          {m.used.toLocaleString(intlLocale())}
           {unit}
-          <span className="muted"> / {unlimited ? 'unbegrenzt' : passThrough ? t('zum Selbstkostenpreis') : `${m.limit!.toLocaleString('de-DE')}${unit}`}</span>
+          <span className="muted"> / {unlimited ? t('unbegrenzt') : passThrough ? t('zum Selbstkostenpreis') : `${m.limit!.toLocaleString(intlLocale())}${unit}`}</span>
         </strong>
       </div>
       {!unlimited && !passThrough && (

@@ -1,8 +1,9 @@
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, use, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { SPEC } from '../../../server/services/calc-spec';
 import type { CalcInput } from '../../../server/services/calc-engine';
+import { makeTranslator } from '../../../server/i18n/translate';
 import { Modal } from '../ui';
-import { useT } from '../i18n';
+import { useLocale, useT, type Locale } from '../i18n';
 
 /**
  * Shared pieces of the Gewinnrechner page: the editable input (path-based setters, so one tiny component edits any
@@ -52,6 +53,58 @@ export function parseNum(s: string): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
+// --- the engine's texts in the UI language -------------------------------------------------------------------------------
+
+/**
+ * The engine runs here in the browser and builds its texts in German (labels, units, the headline, warnings, preset
+ * names). They come in the UI language from the same dictionary the API uses (server/i18n/data/calc.ts), loaded only
+ * for English and Spanish.
+ */
+export interface CalcText {
+  /** A text of the engine or the spec in the UI language; unknown texts (names people typed) stay as they are. */
+  t: (de: string) => string;
+  /** A copy of an input with the presets' example data (plan names and notes, add-ons, payment methods) in the UI language. */
+  input: (input: CalcInput) => CalcInput;
+}
+type LoadedText = Promise<CalcText> & { status?: 'fulfilled'; value?: CalcText };
+const GERMAN: CalcText = { t: (s) => s, input: (i) => i };
+const AS_IS: LoadedText = Object.assign(Promise.resolve(GERMAN), { status: 'fulfilled' as const, value: GERMAN });
+const calcTexts = new Map<Locale, LoadedText>();
+
+/** Only exact example texts change, so a preset loaded in English starts with English plan names. */
+function localInput(i: CalcInput, t: (s: string) => string): CalcInput {
+  const v = i.costs.variable;
+  return {
+    ...i,
+    pricing: { ...i.pricing, plans: i.pricing.plans.map((p) => ({ ...p, name: t(p.name), note: t(p.note) })), addons: i.pricing.addons.map((a) => ({ ...a, name: t(a.name) })) },
+    costs: { ...i.costs, variable: { ...v, payment: { ...v.payment, methods: v.payment.methods.map((m) => ({ ...m, label: t(m.label) })) } } },
+  };
+}
+
+/** Typed as a plain promise for use(); React still reads the `status`/`value` set on it. */
+function calcTextOf(l: Locale): Promise<CalcText> {
+  if (l !== 'en' && l !== 'es') return AS_IS;
+  let p = calcTexts.get(l);
+  if (!p) {
+    // use() reads `status`/`value` synchronously once the dictionary is there (the same pattern as useT's catalogs).
+    const done = (v: CalcText) => (Object.assign(p!, { status: 'fulfilled', value: v }), v);
+    p = import('../../../server/i18n/data/calc').then(
+      (m) => {
+        const t = makeTranslator({ ...m.CALC_TEXTS[l] });
+        const data = makeTranslator({ ...m.CALC_PRESET_TEXTS[l] });
+        return done({ t, input: (i) => localInput(i, data) });
+      },
+      // the dictionary did not load: the texts stay German
+      () => done(GERMAN),
+    ) as LoadedText;
+    calcTexts.set(l, p);
+  }
+  return p;
+}
+
+/** In a component: the engine's texts in the UI language (waits for the dictionary inside the page's Suspense boundary). */
+export const useCalcText = (): CalcText => use(calcTextOf(useLocale()));
+
 // --- the input as context ----------------------------------------------------------------------------------------------
 
 export interface CalcCtx {
@@ -69,10 +122,21 @@ export const useCalc = () => {
 
 // --- fields ---------------------------------------------------------------------------------------------------------------
 
+/** A field's tooltip: the hint, else the spec's description in the UI language. */
+function useTip(path: string, hint?: string): string | undefined {
+  const cx = useCalcText();
+  const desc = leafOf(path)?.desc;
+  return hint ?? (desc ? cx.t(desc) : desc);
+}
+
 /** A number field bound to an input path. Typing keeps your text; valid numbers apply at once, clamped to the spec's limits. */
 export function N({ p, label, unit, hint, compact }: { p: string; label: string; unit?: string; hint?: string; compact?: boolean }) {
+  const tx = useT('calc');
+  const cx = useCalcText();
   const { input, set } = useCalc();
   const leaf = leafOf(p);
+  const tip = useTip(p, hint);
+  const shownUnit = unit ?? (leaf?.unit ? cx.t(leaf.unit) : undefined);
   const value = getAt(input, p) as number;
   const [text, setText] = useState(fmtNum(value));
   const focused = useRef(false);
@@ -86,7 +150,7 @@ export function N({ p, label, unit, hint, compact }: { p: string; label: string;
     return leaf?.kind === 'integer' ? Math.round(x) : x;
   };
   return (
-    <label className={`calc-f${compact ? ' compact' : ''}`} title={hint ?? leaf?.desc}>
+    <label className={`calc-f${compact ? ' compact' : ''}`} title={tip}>
       <span>{label}</span>
       <span className="calc-in">
         <input
@@ -104,7 +168,7 @@ export function N({ p, label, unit, hint, compact }: { p: string; label: string;
             setText(fmtNum(getAt(input, p)));
           }}
         />
-        {(unit ?? leaf?.unit) && <i>{unit ?? leaf?.unit}</i>}
+        {shownUnit && <i>{tx(shownUnit)}</i>}
       </span>
     </label>
   );
@@ -113,8 +177,9 @@ export function N({ p, label, unit, hint, compact }: { p: string; label: string;
 export function T({ p, label, hint, wide }: { p: string; label: string; hint?: string; wide?: boolean }) {
   const { input, set } = useCalc();
   const leaf = leafOf(p);
+  const tip = useTip(p, hint);
   return (
-    <label className={`calc-f${wide ? ' wide' : ''}`} title={hint ?? leaf?.desc}>
+    <label className={`calc-f${wide ? ' wide' : ''}`} title={tip}>
       <span>{label}</span>
       <span className="calc-in">
         <input value={getAt(input, p) ?? ''} maxLength={leaf?.maxLen ?? 80} aria-label={label} onChange={(e) => set(p, e.target.value)} />
@@ -125,8 +190,9 @@ export function T({ p, label, hint, wide }: { p: string; label: string; hint?: s
 
 export function Sel({ p, label, options, hint }: { p: string; label: string; options: [string, string][]; hint?: string }) {
   const { input, set } = useCalc();
+  const tip = useTip(p, hint);
   return (
-    <label className="calc-f" title={hint ?? leafOf(p)?.desc}>
+    <label className="calc-f" title={tip}>
       <span>{label}</span>
       <span className="calc-in">
         <select value={String(getAt(input, p))} aria-label={label} onChange={(e) => set(p, typeof getAt(input, p) === 'number' ? Number(e.target.value) : e.target.value)}>
@@ -143,8 +209,9 @@ export function Sel({ p, label, options, hint }: { p: string; label: string; opt
 
 export function Chk({ p, label, hint }: { p: string; label: string; hint?: string }) {
   const { input, set } = useCalc();
+  const tip = useTip(p, hint);
   return (
-    <label className="check calc-check" title={hint ?? leafOf(p)?.desc}>
+    <label className="check calc-check" title={tip}>
       <input type="checkbox" checked={!!getAt(input, p)} onChange={(e) => set(p, e.target.checked)} /> {label}
     </label>
   );
@@ -153,6 +220,7 @@ export function Chk({ p, label, hint }: { p: string; label: string; hint?: strin
 /** A list of numbers in one text field ("10, 25, 50"); applies when it parses, sorted, within the spec's list limits. */
 export function NumList({ p, label, hint, max = 16 }: { p: string; label: string; hint?: string; max?: number }) {
   const { input, set } = useCalc();
+  const tip = useTip(p, hint);
   const value = (getAt(input, p) as number[]) ?? [];
   const show = (v: number[]) => v.map(fmtNum).join('; ');
   const [text, setText] = useState(show(value));
@@ -170,7 +238,7 @@ export function NumList({ p, label, hint, max = 16 }: { p: string; label: string
     return (nums as number[]).map((n) => Math.min(item?.max ?? n, Math.max(item?.min ?? n, n)));
   };
   return (
-    <label className="calc-f wide" title={hint ?? leafOf(p)?.desc}>
+    <label className="calc-f wide" title={tip}>
       <span>{label}</span>
       <span className="calc-in">
         <input

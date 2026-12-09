@@ -30,7 +30,7 @@ export function BoardShelf() {
               <Icon name={(t.icon || 'boards') as IconName} size={14} /> {t.name}
             </b>
             <span className="muted small">
-              {tx('{widgets} Widgets · von', { widgets: t.widgets })} {t.author || 'unbekannt'} {tx('· {installs}× installiert', { installs: t.installs })}
+              {tx('{widgets} Widgets · von {author} · {installs}× installiert', { widgets: t.widgets, author: t.author || tx('unbekannt'), installs: t.installs })}
             </span>
           </Link>
         ))}

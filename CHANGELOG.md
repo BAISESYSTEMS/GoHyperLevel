@@ -9,8 +9,8 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
 ### Added
 - **Spanisch als dritte Sprache der Oberfläche:** Neben Deutsch und Englisch gibt es Spanisch – im Sprachmenü, auf der
   Anmeldeseite und unter *Mein Konto → Sprache*; ohne eigene Wahl folgt die App dem Browser (`es`, `es-MX` …). Übersetzt
-  ist alles, was es schon auf Englisch gab (Phase 1 und 2 in `docs/translating.md`), dazu die Fehlermeldungen des
-  Servers (`server/i18n/errors-es.ts`); Zahlen und Daten folgen der Sprache. Touren, Handbuch und Anleitungen zeigen auf
+  ist alles, was es schon auf Englisch gab, dazu die Fehlermeldungen des
+  Servers (`server/i18n/errors-es.ts`); Zahlen und Daten folgen der Sprache. Die Anleitungen aus `docs/` zeigen auf
   Spanisch vorerst die englische Fassung. Die Liste der Katalog-Chunks (`web/src/i18n/catalogs.ts`) lädt erst mit dem
   ersten Katalog – auf Deutsch lädt die App weiterhin keinen.
 - **Texte vom Server in der Sprache der Oberfläche:** Was der Server der Web-App schickt, kommt auf Englisch und
@@ -20,6 +20,11 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
   spricht Spanisch, Focus versteht spanische Fragen, und die Warteliste `/start`, die Bank-Anmeldung,
   Anruf-Zusammenfassungen, Sprachausgabe und der KI-Seitenbau können Spanisch. Andere Clients (API-Schlüssel, MCP,
   Skripte) bekommen weiter Deutsch.
+- **Die ganze App auf Englisch und Spanisch:** Jede Seite ist übersetzt – auch Community, Telefonie, Buchhaltung, Lager,
+  Personal, KI- und Video-Studio, SaaS/Agentur, Integrationen, Canvas, Boards, Werkstatt und XR. Die Touren
+  (Sprechblasen, *?*-Hilfe, Kapitel und alle Schritte) und das Handbuch (`docs/handbook.es.md`) gibt es in allen drei
+  Sprachen. Seiten, die selbst `fetch` aufrufen (Uploads, Streams), schicken die Sprache mit. Was bewusst Deutsch
+  bleibt (Texte an Kunden, gespeicherte Vorgaben, Demo-Daten), steht in `docs/translating.md`.
 
 ## [1.0.77] – 2026-11-25
 

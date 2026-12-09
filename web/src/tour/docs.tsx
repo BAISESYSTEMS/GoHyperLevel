@@ -18,15 +18,13 @@ function useAnchor(ready: boolean) {
   }, [ready]);
 }
 
-/**
- * A page from docs/ (or the README), read inside the app – in English and Spanish the English twin of a German page
- * (`growth.de` → `growth`); the guides have no Spanish pages yet.
- */
+/** A page from docs/ (or the README), read inside the app – in English the English twin of a German page (`growth.de` → `growth`), in Spanish its Spanish twin when there is one. */
 export function DocViewer({ name }: { name: string }) {
   const t = useT('academy');
   const locale = useLocale();
-  const page = locale === 'de' ? name : name.replace(/\.de$/, '');
-  const doc = useLoad(() => api.get<{ name: string; title: string; markdown: string }>(`/api/academy/docs/${encodeURIComponent(page)}`), [page]);
+  const page = locale !== 'de' ? name.replace(/\.de$/, '') : name;
+  // Spanish: the server sends the Spanish twin (docs/<page>.es.md) where there is one, else the English page
+  const doc = useLoad(() => api.get<{ name: string; title: string; markdown: string }>(`/api/academy/docs/${encodeURIComponent(page)}${locale === 'es' ? '?lang=es' : ''}`), [page, locale]);
   useAnchor(!!doc.data);
   return (
     <div className="doc-view">
@@ -40,7 +38,7 @@ export function DocViewer({ name }: { name: string }) {
   );
 }
 
-/** The whole journey as a printable handbook (Drucken → „Als PDF speichern“) – in English when the app is in English or Spanish. */
+/** The whole journey as a printable handbook (Drucken → „Als PDF speichern“) – in English when the app is in English. */
 export function Handbook() {
   const t = useT('academy');
   const session = useSession();
@@ -55,7 +53,7 @@ export function Handbook() {
       </PageHead>
       <p className="muted no-print">{t('Tipp: Im Druckdialog „Als PDF speichern“ wählen – dann hast du das Handbuch als Datei. Die Markdown-Fassung liegt im Code unter docs/handbook.de.md (Englisch: docs/handbook.md).')}</p>
       <div className="card doc-card">
-        <Markdown text={handbookMarkdown(session.branding.name || 'HyperLevel', locale === 'es' ? 'en' : locale)} />
+        <Markdown text={handbookMarkdown(session.branding.name || 'HyperLevel', locale)} />
       </div>
     </div>
   );

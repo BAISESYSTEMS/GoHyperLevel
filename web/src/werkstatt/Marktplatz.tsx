@@ -8,7 +8,7 @@ import { NAMES, PluginIcon, refreshPlugins } from './shared';
 import { ConsentModal, RISK, ScopeList, type ScopeInfo } from './scopes';
 import { ProMark } from './badges';
 import { BoardShelf } from '../boards/Shelf';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 
 /** The Marktplatz: discover plugins (categories, search), look at them live with sample data, install per sub-account with a consent screen. */
 
@@ -73,7 +73,7 @@ export function Stars({ value, count }: { value: number | null; count?: number }
   if (value === null) return <span className="muted small">{tx('noch keine Bewertung')}</span>;
   return (
     <span className="wk-stars" aria-label={tx('{value} von 5 Sternen', { value })}>
-      <span aria-hidden>{'★'.repeat(Math.round(value))}{'☆'.repeat(5 - Math.round(value))}</span> <span className="muted small">{value.toLocaleString('de-DE')}{count !== undefined ? ` (${count})` : ''}</span>
+      <span aria-hidden>{'★'.repeat(Math.round(value))}{'☆'.repeat(5 - Math.round(value))}</span> <span className="muted small">{value.toLocaleString(intlLocale())}{count !== undefined ? ` (${count})` : ''}</span>
     </span>
   );
 }
@@ -97,9 +97,9 @@ function MarktList() {
   const d = l.data;
   return (
     <>
-      <PageHead title={NAMES.marktplatz} sub={tx('Plugins aus der Agentur und der Community – prüfe sie live mit Beispieldaten und installiere sie für deinen Sub-Account.')}>
+      <PageHead title={tx(NAMES.marktplatz)} sub={tx('Plugins aus der Agentur und der Community – prüfe sie live mit Beispieldaten und installiere sie für deinen Sub-Account.')}>
         <Link to="werkstatt" className="btn secondary">
-          <Icon name="hammer" size={14} /> {NAMES.werkstatt}
+          <Icon name="hammer" size={14} /> {tx(NAMES.werkstatt)}
         </Link>
       </PageHead>
       <div className="mk-bar" data-tour="mk-search">
@@ -108,9 +108,9 @@ function MarktList() {
           value={sort}
           onChange={setSort}
           options={[
-            ['popular', 'Beliebteste'],
-            ['rating', 'Beste Bewertung'],
-            ['new', 'Neueste'],
+            ['popular', tx('Beliebteste')],
+            ['rating', tx('Beste Bewertung')],
+            ['new', tx('Neueste')],
           ]}
         />
       </div>
@@ -128,7 +128,7 @@ function MarktList() {
       {l.loading && !d ? (
         <Spinner />
       ) : !d?.plugins.length ? (
-        <Empty tour="mk-empty">{query || cat ? tx('Nichts gefunden.') : tx('Im {marktplatz} ist noch nichts veröffentlicht. Admins veröffentlichen Plugins aus der {werkstatt}, sobald sie geprüft sind.', { marktplatz: NAMES.marktplatz, werkstatt: NAMES.werkstatt })}</Empty>
+        <Empty tour="mk-empty">{query || cat ? tx('Nichts gefunden.') : tx('Im {marktplatz} ist noch nichts veröffentlicht. Admins veröffentlichen Plugins aus der {werkstatt}, sobald sie geprüft sind.', { marktplatz: tx(NAMES.marktplatz), werkstatt: tx(NAMES.werkstatt) })}</Empty>
       ) : (
         <div className="mk-grid" data-tour="mk-grid">
           {d.plugins.map((p) => (
@@ -157,14 +157,14 @@ function MarktCard({ p }: { p: Card }) {
       <p className="mk-desc">{p.description}</p>
       <div className="mk-meta">
         <Stars value={p.rating} count={p.reviews} />
-        <span className="muted small">{tx('{installs} Installation', { installs: p.installs })}{p.installs === 1 ? '' : 'en'}</span>
+        <span className="muted small">{tx.plural(p.installs, { one: '{n} Installation', other: '{n} Installationen' })}</span>
       </div>
       <div className="wk-badges">
         {p.installed && <Badge tone="green">installiert</Badge>}
         {p.update_available && <Badge tone="yellow">{tx('Update')}</Badge>}
-        {p.in_core && <Badge tone="purple">{NAMES.inCore}</Badge>}
+        {p.in_core && <Badge tone="purple">{tx(NAMES.inCore)}</Badge>}
         {p.killed && <Badge tone="red">abgeschaltet</Badge>}
-        <Badge tone={RISK[p.risk]?.tone ?? 'gray'}>{tx('Risiko')} {RISK[p.risk]?.label ?? p.risk}</Badge>
+        <Badge tone={RISK[p.risk]?.tone ?? 'gray'}>{tx('Risiko')} {tx(RISK[p.risk]?.label ?? p.risk)}</Badge>
       </div>
     </Link>
   );
@@ -183,7 +183,7 @@ function MarktDetail({ id }: { id: string }) {
   const [tab, setTab] = useState('');
   const p = r.data;
   if (r.loading && !p) return <Spinner />;
-  if (!p) return <Empty action={<Link to="marktplatz">{tx('Zum {marktplatz}', { marktplatz: NAMES.marktplatz })}</Link>}>{r.error || tx('Plugin nicht gefunden.')}</Empty>;
+  if (!p) return <Empty action={<Link to="marktplatz">{tx('Zum {marktplatz}', { marktplatz: tx(NAMES.marktplatz) })}</Link>}>{r.error || tx('Plugin nicht gefunden.')}</Empty>;
   const admin = !!me.data?.admin;
   const manage = !!mgmt.data?.can_manage || admin;
   const entries = [
@@ -200,7 +200,7 @@ function MarktDetail({ id }: { id: string }) {
   return (
     <div className="mk-detail">
       <p>
-        <Link to="marktplatz">← {NAMES.marktplatz}</Link>
+        <Link to="marktplatz">← {tx(NAMES.marktplatz)}</Link>
       </p>
       <div className="mk-head">
         <span className="wk-ico big">
@@ -214,13 +214,13 @@ function MarktDetail({ id }: { id: string }) {
           </div>
           <div className="mk-meta">
             <Stars value={p.rating} count={p.reviews} />
-            <span className="muted small">{tx('{installs} Installation', { installs: p.installs })}{p.installs === 1 ? '' : 'en'}</span>
+            <span className="muted small">{tx.plural(p.installs, { one: '{n} Installation', other: '{n} Installationen' })}</span>
             {p.votes > 0 && <span className="muted small">{tx('{votes} Stimmen aus der Wunschliste', { votes: p.votes })}</span>}
           </div>
         </div>
         <div className="actions" data-tour="mk-install">
           {p.in_core ? (
-            <Badge tone="purple">{tx('{inCore} (ab {core_version})', { inCore: NAMES.inCore, core_version: p.core_version })}</Badge>
+            <Badge tone="purple">{tx('{inCore} (ab {core_version})', { inCore: tx(NAMES.inCore), core_version: p.core_version })}</Badge>
           ) : p.installed ? (
             <>
               <Badge tone="green">{p.installed_scope === 'private' ? tx('nur für dich installiert') : tx('im Sub-Account installiert')}</Badge>
@@ -296,7 +296,7 @@ function MarktDetail({ id }: { id: string }) {
             {p.entries.page && <li>{tx('Seite im Menü: {title}', { title: p.entries.page.title })}</li>}
             {p.entries.panels.map((x) => (
               <li key={x.id}>
-                {tx('Panel auf der')} {x.on === 'contact' ? tx('Kontakt') : tx('Deal')}{tx('-Seite: {title}', { title: x.title })}
+                {x.on === 'contact' ? tx('Panel auf der Kontakt-Seite: {title}', { title: x.title }) : tx('Panel auf der Deal-Seite: {title}', { title: x.title })}
               </li>
             ))}
             {p.entries.widgets.map((x) => (
@@ -351,8 +351,8 @@ function InstallModal({ p, canLocation, onClose, onDone }: { p: Detail; canLocat
           value={scope}
           onChange={setScope}
           options={[
-            ...(canLocation ? ([['location', 'den ganzen Sub-Account'] as [string, string]] as [string, string][]) : []),
-            ['private', 'nur mich'],
+            ...(canLocation ? ([['location', tx('den ganzen Sub-Account')] as [string, string]] as [string, string][]) : []),
+            ['private', tx('nur mich')],
           ]}
         />
       </Field>
@@ -463,7 +463,7 @@ export function RatingCard({ pluginId }: { pluginId: string }) {
       </div>
       {(l.data ?? []).length > 0 && (
         <p className="muted small">
-          {tx('{length} Bewertung', { length: (l.data ?? []).length })}{(l.data ?? []).length === 1 ? '' : 'en'}{tx(', Durchschnitt')} <Stars value={Math.round(((l.data ?? []).reduce((a, r) => a + r.rating, 0) / (l.data ?? []).length) * 10) / 10} />
+          {tx.plural((l.data ?? []).length, { one: '{n} Bewertung', other: '{n} Bewertungen' })}{tx(', Durchschnitt')} <Stars value={Math.round(((l.data ?? []).reduce((a, r) => a + r.rating, 0) / (l.data ?? []).length) * 10) / 10} />
         </p>
       )}
     </div>
@@ -475,7 +475,7 @@ function PickStars({ value, onChange }: { value: number; onChange: (n: number) =
   return (
     <span className="wk-stars pick" role="radiogroup" aria-label={tx('Bewertung')}>
       {[1, 2, 3, 4, 5].map((n) => (
-        <button key={n} type="button" role="radio" aria-checked={value === n} className={n <= value ? 'on' : ''} onClick={() => onChange(n)} aria-label={tx('{n} Stern{v0}', { n, v0: n === 1 ? '' : 'e' })}>
+        <button key={n} type="button" role="radio" aria-checked={value === n} className={n <= value ? 'on' : ''} onClick={() => onChange(n)} aria-label={tx.plural(n, { one: '{n} Stern', other: '{n} Sterne' })}>
           ★
         </button>
       ))}
@@ -566,7 +566,7 @@ export function ReviewView({ r, compact }: { r: ReviewRow; compact?: boolean }) 
     return (
       <div className="mk-secreview" data-tour="mk-checklist">
         <p>
-          <Badge tone={VERDICT[r.verdict].tone}>{VERDICT[r.verdict].label}</Badge> <span className="muted small">{r.model}{r.effort?.label ? (' ' + tx('· Denkstufe {label}', { label: r.effort.label })) : ''}</span>
+          <Badge tone={VERDICT[r.verdict].tone}>{tx(VERDICT[r.verdict].label)}</Badge> <span className="muted small">{r.model}{r.effort?.label ? (' ' + tx('· Denkstufe {label}', { label: r.effort.label })) : ''}</span>
         </p>
         <p className="small">{r.summary}</p>
         {r.checks.some((c) => !c.ok) && list(r.checks.filter((c) => !c.ok))}
@@ -579,7 +579,7 @@ export function ReviewView({ r, compact }: { r: ReviewRow; compact?: boolean }) 
   return (
     <div className="mk-secreview" data-tour="mk-checklist">
       <p>
-        <Badge tone={VERDICT[r.verdict].tone}>{VERDICT[r.verdict].label}</Badge> <span className="muted small">{tx('Version {version} · {v0}', { version: r.version, v0: ago(r.created_at) })}{r.model ? ` · ${r.model}` : ''}{r.effort?.label ? (' ' + tx('· Denkstufe {label}', { label: r.effort.label })) : ''}</span>
+        <Badge tone={VERDICT[r.verdict].tone}>{tx(VERDICT[r.verdict].label)}</Badge> <span className="muted small">{tx('Version {version} · {v0}', { version: r.version, v0: ago(r.created_at) })}{r.model ? ` · ${r.model}` : ''}{r.effort?.label ? (' ' + tx('· Denkstufe {label}', { label: r.effort.label })) : ''}</span>
       </p>
       <p>{r.summary}</p>
       <ul className="mk-checks">
@@ -611,8 +611,8 @@ function AdminCard({ p, onChange }: { p: Detail; onChange: () => void }) {
       )}
       {l.data?.[0] ? <ReviewView r={l.data[0]} /> : <p className="muted">{tx('Keine Sicherheitsprüfung gespeichert.')}</p>}
       <div className="actions">
-        <button className="btn danger small" onClick={() => confirmAsk(tx('„{name}“ aus dem {marktplatz} nehmen? Bestehende Installationen laufen weiter.', { name: p.name, marktplatz: NAMES.marktplatz })) && act(() => api.post(`/api/marktplatz/${p.id}/unpublish`), tx('Aus dem Marktplatz genommen')).then((x) => x && (onChange(), navigate('marktplatz')))}>
-          {tx('Aus dem {marktplatz} nehmen', { marktplatz: NAMES.marktplatz })}
+        <button className="btn danger small" onClick={() => confirmAsk(tx('„{name}“ aus dem {marktplatz} nehmen? Bestehende Installationen laufen weiter.', { name: p.name, marktplatz: tx(NAMES.marktplatz) })) && act(() => api.post(`/api/marktplatz/${p.id}/unpublish`), tx('Aus dem Marktplatz genommen')).then((x) => x && (onChange(), navigate('marktplatz')))}>
+          {tx('Aus dem {marktplatz} nehmen', { marktplatz: tx(NAMES.marktplatz) })}
         </button>
       </div>
     </div>
@@ -669,13 +669,13 @@ export function PublishModal({ plugin, onClose, onDone }: { plugin: { id: string
   const publish = async () => {
     if (!review) return;
     setBusy(true);
-    const r = await act(() => api.post(`/api/marktplatz/${plugin.id}/publish`, { review_id: review.id, approve: true, accept_warnings: worst === 'warn' ? warned : undefined }), tx('„{name}“ ist im {marktplatz}', { name: plugin.name, marktplatz: NAMES.marktplatz }));
+    const r = await act(() => api.post(`/api/marktplatz/${plugin.id}/publish`, { review_id: review.id, approve: true, accept_warnings: worst === 'warn' ? warned : undefined }), tx('„{name}“ ist im {marktplatz}', { name: plugin.name, marktplatz: tx(NAMES.marktplatz) }));
     setBusy(false);
     if (r) onDone();
   };
   return (
     <Modal
-      title={tx('„{name}“ im {marktplatz} veröffentlichen', { name: plugin.name, marktplatz: NAMES.marktplatz })}
+      title={tx('„{name}“ im {marktplatz} veröffentlichen', { name: plugin.name, marktplatz: tx(NAMES.marktplatz) })}
       wide
       onClose={onClose}
       footer={
@@ -747,7 +747,7 @@ export function PublishModal({ plugin, onClose, onDone }: { plugin: { id: string
           ) : (
             <>
               {worst === 'warn' && <Check checked={warned} onChange={setWarned} label={tx('Ich habe die Hinweise gelesen und nehme sie in Kauf.')} />}
-              <Check checked={approve} onChange={setApprove} label={tx('Ich gebe das Plugin für den {marktplatz} frei. Es ist danach für alle Sub-Accounts sichtbar und installierbar.', { marktplatz: NAMES.marktplatz })} />
+              <Check checked={approve} onChange={setApprove} label={tx('Ich gebe das Plugin für den {marktplatz} frei. Es ist danach für alle Sub-Accounts sichtbar und installierbar.', { marktplatz: tx(NAMES.marktplatz) })} />
             </>
           )}
         </>

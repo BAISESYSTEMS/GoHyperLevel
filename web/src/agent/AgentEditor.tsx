@@ -123,11 +123,11 @@ export function AgentEditor({ agent, onClose, onSaved }: { agent: any; onClose: 
     >
       <Tabs
         tabs={[
-          ['basics', 'Grundlagen'],
-          ['tools', 'Modell & Werkzeuge'],
-          ['safety', 'Sicherheit'],
-          ['knowledge', 'Wissen'],
-          ['auto', 'Automatisch'],
+          ['basics', tx('Grundlagen')],
+          ['tools', tx('Modell & Werkzeuge')],
+          ['safety', tx('Sicherheit')],
+          ['knowledge', tx('Wissen')],
+          ['auto', tx('Automatisch')],
         ]}
         value={tab}
         onChange={setTab}
@@ -135,7 +135,7 @@ export function AgentEditor({ agent, onClose, onSaved }: { agent: any; onClose: 
       {tab === 'basics' && (
         <>
           <div className="row">
-            <Field label="Name" tour="agent-name">
+            <Field label={tx('Name')} tour="agent-name">
               <Input value={a.name} onChange={(v) => set({ name: v })} placeholder={tx('z. B. Vertriebs-Assistent')} autoFocus />
             </Field>
             <Field label={tx('Emoji')}>
@@ -158,7 +158,7 @@ export function AgentEditor({ agent, onClose, onSaved }: { agent: any; onClose: 
             <Select
               value={a.visibility}
               onChange={(v) => set({ visibility: v })}
-              options={[['private', 'Nur ich'], ...(admin ? [['team', 'Agentur-Team (alle Admins)'] as [string, string]] : []), ['location', 'Alle im Sub-Account (auch Kunden-Logins)']]}
+              options={[['private', tx('Nur ich')], ...(admin ? [['team', tx('Agentur-Team (alle Admins)')] as [string, string]] : []), ['location', tx('Alle im Sub-Account (auch Kunden-Logins)')]]}
             />
           </Field>
         </>
@@ -170,7 +170,7 @@ export function AgentEditor({ agent, onClose, onSaved }: { agent: any; onClose: 
               <Select
                 value={a.connection_id}
                 onChange={(v) => set({ connection_id: v, model: '' })}
-                options={[['', 'Standard'], ...(conns.data?.models ?? []).map((m: any) => [m.id, `${m.label}${m.model ? ` · ${m.model}` : ''}`] as [string, string]), ['bridge', 'Mein Abo über die Bridge (nur Chat, nur für mich)']]}
+                options={[['', tx('Standard')], ...(conns.data?.models ?? []).map((m: any) => [m.id, `${m.label}${m.model ? ` · ${m.model}` : ''}`] as [string, string]), ['bridge', tx('Mein Abo über die Bridge (nur Chat, nur für mich)')]]}
               />
             </Field>
             <Field label={tx('Modell (optional)')} hint={tx('Leer = Standard der Verbindung. Jede Modell-ID ist erlaubt.')}>
@@ -202,7 +202,7 @@ export function AgentEditor({ agent, onClose, onSaved }: { agent: any; onClose: 
                         <span title={t.description}>
                           {t.title}
                           {t.klass === 'write' && <span className="agent-klass k-write">{tx('ändert')}</span>}
-                          {t.klass === 'sensitive' && <span className="agent-klass k-sensitive">versendet</span>}
+                          {t.klass === 'sensitive' && <span className="agent-klass k-sensitive">{tx('versendet')}</span>}
                         </span>
                       }
                     />
@@ -220,9 +220,9 @@ export function AgentEditor({ agent, onClose, onSaved }: { agent: any; onClose: 
               <label key={m} className={a.mode === m ? 'on' : ''}>
                 <input type="radio" name="mode" checked={a.mode === m} onChange={() => set({ mode: m })} />
                 <span>
-                  <strong>{MODE_LABEL[m]}</strong>
+                  <strong>{tx(MODE_LABEL[m])}</strong>
                   <br />
-                  <span className="muted small">{MODE_TEXT[m]}</span>
+                  <span className="muted small">{tx(MODE_TEXT[m])}</span>
                 </span>
               </label>
             ))}
@@ -243,7 +243,7 @@ export function AgentEditor({ agent, onClose, onSaved }: { agent: any; onClose: 
         <>
           <div className="row">
             {KNOWLEDGE.map(([k, l]) => (
-              <Check key={k} checked={(a.knowledge.sources as string[]).includes(k)} onChange={(v) => set({ knowledge: { ...a.knowledge, sources: v ? [...a.knowledge.sources, k] : a.knowledge.sources.filter((x: string) => x !== k) } })} label={l} />
+              <Check key={k} checked={(a.knowledge.sources as string[]).includes(k)} onChange={(v) => set({ knowledge: { ...a.knowledge, sources: v ? [...a.knowledge.sources, k] : a.knowledge.sources.filter((x: string) => x !== k) } })} label={tx(l)} />
             ))}
           </div>
           <Field label={tx('Eigenes Wissen')} hint={tx('Fakten, Preise, Abläufe – der Agent nutzt sie als Daten. Keine Passwörter.')}>
@@ -277,14 +277,14 @@ export function AgentEditor({ agent, onClose, onSaved }: { agent: any; onClose: 
                   <Input value={s.prompt} onChange={(v) => up({ prompt: v })} placeholder={tx('Was ist heute wichtig?')} />
                 </Field>
                 <Field label={tx('Wann')}>
-                  <Select value={s.cadence} onChange={(v) => up({ cadence: v })} options={CADENCE} />
+                  <Select value={s.cadence} onChange={(v) => up({ cadence: v })} options={CADENCE.map(([k, l]) => [k, tx(l)])} />
                 </Field>
                 <Field label={tx('Uhrzeit')}>
                   <Input type="time" value={s.time} onChange={(v) => up({ time: v })} />
                 </Field>
                 {s.cadence === 'weekly' ? (
-                  <Field label="Tag">
-                    <Select value={String(s.weekday ?? 0)} onChange={(v) => up({ weekday: Number(v) })} options={WEEKDAYS} />
+                  <Field label={tx('Tag')}>
+                    <Select value={String(s.weekday ?? 0)} onChange={(v) => up({ weekday: Number(v) })} options={WEEKDAYS.map(([k, l]) => [k, tx(l)])} />
                   </Field>
                 ) : s.cadence === 'monthly' ? (
                   <Field label={tx('Tag im Monat')}>
@@ -292,7 +292,7 @@ export function AgentEditor({ agent, onClose, onSaved }: { agent: any; onClose: 
                   </Field>
                 ) : (
                   <Field label={tx('Ergebnis als')}>
-                    <Select value={s.deliver} onChange={(v) => up({ deliver: v })} options={DELIVER} />
+                    <Select value={s.deliver} onChange={(v) => up({ deliver: v })} options={DELIVER.map(([k, l]) => [k, tx(l)])} />
                   </Field>
                 )}
                 <button className="icon-btn" aria-label={tx('Zeitplan entfernen')} onClick={() => set({ schedules: a.schedules.filter((_: any, j: number) => j !== i) })}>
@@ -300,7 +300,7 @@ export function AgentEditor({ agent, onClose, onSaved }: { agent: any; onClose: 
                 </button>
                 {(s.cadence === 'weekly' || s.cadence === 'monthly') && (
                   <Field label={tx('Ergebnis als')}>
-                    <Select value={s.deliver} onChange={(v) => up({ deliver: v })} options={DELIVER} />
+                    <Select value={s.deliver} onChange={(v) => up({ deliver: v })} options={DELIVER.map(([k, l]) => [k, tx(l)])} />
                   </Field>
                 )}
               </div>
@@ -319,11 +319,11 @@ export function AgentEditor({ agent, onClose, onSaved }: { agent: any; onClose: 
             <>
               <div className="row">
                 {CHANNELS.map(([k, l]) => (
-                  <Check key={k} checked={a.responder.channels.includes(k)} onChange={(v) => set({ responder: { ...a.responder, channels: v ? [...a.responder.channels, k] : a.responder.channels.filter((x: string) => x !== k) } })} label={l} />
+                  <Check key={k} checked={a.responder.channels.includes(k)} onChange={(v) => set({ responder: { ...a.responder, channels: v ? [...a.responder.channels, k] : a.responder.channels.filter((x: string) => x !== k) } })} label={tx(l)} />
                 ))}
               </div>
               <Field label={tx('Antworten als')}>
-                <Select value={a.responder.mode} onChange={(v) => set({ responder: { ...a.responder, mode: v } })} options={[['draft', 'Entwurf (das Team schickt ab)'], ['send', a.mode === 'auto' ? 'Direkt senden' : 'Direkt senden (nur im Modus „Autonom“)']]} />
+                <Select value={a.responder.mode} onChange={(v) => set({ responder: { ...a.responder, mode: v } })} options={[['draft', tx('Entwurf (das Team schickt ab)')], ['send', a.mode === 'auto' ? tx('Direkt senden') : tx('Direkt senden (nur im Modus „Autonom“)')]]} />
               </Field>
               <Check checked={!!a.responder.outside_hours} onChange={(v) => set({ responder: { ...a.responder, outside_hours: v } })} label={tx('Nur außerhalb der Geschäftszeiten (aus dem KI-Assistenten)')} />
             </>

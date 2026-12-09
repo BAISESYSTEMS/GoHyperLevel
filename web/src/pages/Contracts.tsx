@@ -13,6 +13,7 @@ const STATUS: Record<string, [string, any]> = {
   void: ['storniert', 'red'],
 };
 
+// i18n-ignore (starter contract: stored content, German by design)
 const STARTER = `# Dienstleistungsvertrag
 
 zwischen **{{location.name}}** (Auftragnehmer) und **{{contact.full_name}}**{{contact.company| }} (Auftraggeber).
@@ -43,7 +44,7 @@ export function Contracts() {
           data-tour="contracts-new"
           onClick={async () => {
             if (kind === 'template') {
-              const r = await act(() => api.post('/api/contracts', { kind: 'template', title: 'Neue Vorlage', content: STARTER }));
+              const r = await act(() => api.post('/api/contracts', { kind: 'template', title: 'Neue Vorlage', content: STARTER })); // i18n-ignore (stored default name)
               if (r) navigate(`contracts/${r.id}`);
             } else setModal(true);
           }}
@@ -51,7 +52,7 @@ export function Contracts() {
           + {kind === 'template' ? tx('Vorlage') : tx('Vertrag')}
         </button>
       </PageHead>
-      <Tabs tabs={[['contract', 'Verträge'], ['template', 'Vorlagen']]} value={kind} onChange={setKind} />
+      <Tabs tabs={[['contract', tx('Verträge')], ['template', tx('Vorlagen')]]} value={kind} onChange={setKind} />
       {!list.data ? (
         <Spinner />
       ) : list.data.length ? (
@@ -74,7 +75,7 @@ export function Contracts() {
                   {kind === 'contract' && <td>{c.contact_id ? name(c) : <span className="muted">–</span>}</td>}
                   {kind === 'contract' && (
                     <td>
-                      <Badge tone={STATUS[c.status]?.[1]}>{STATUS[c.status]?.[0] ?? c.status}</Badge>
+                      <Badge tone={STATUS[c.status]?.[1]}>{STATUS[c.status]?.[0] ? tx(STATUS[c.status][0]) : c.status}</Badge>
                     </td>
                   )}
                   <td className="muted">{d(c.updated_at)}</td>
@@ -102,7 +103,7 @@ function NewContract({ templates, onClose }: { templates: any[]; onClose: () => 
         <button
           className="btn"
           onClick={async () => {
-            const r = await act(() => api.post('/api/contracts', tpl ? { template_id: tpl } : { title: 'Vertrag', content: STARTER }));
+            const r = await act(() => api.post('/api/contracts', tpl ? { template_id: tpl } : { title: 'Vertrag', content: STARTER })); // i18n-ignore (stored default name)
             if (r) navigate(`contracts/${r.id}`);
           }}
         >
@@ -167,7 +168,7 @@ export function ContractEditor({ id }: { id: string }) {
   return (
     <>
       <PageHead title={v.title} sub={<Link to="contracts">← {template ? tx('Vorlagen') : tx('Verträge')}</Link>}>
-        {!template && <Badge tone={STATUS[v.status]?.[1]}>{STATUS[v.status]?.[0]}</Badge>}
+        {!template && <Badge tone={STATUS[v.status]?.[1]}>{tx(STATUS[v.status]?.[0] ?? '')}</Badge>}
         {!locked && (
           <button className="btn secondary" onClick={save}>
             {tx('Speichern')}
@@ -252,7 +253,8 @@ export function ContractEditor({ id }: { id: string }) {
 function SendContract({ contract, onClose, onSent }: { contract: any; onClose: () => void; onSent: () => void }) {
   const tx = useT('sales');
   const [channel, setChannel] = useState('email');
-  const [subject, setSubject] = useState('Bitte unterschreiben: {{contract.title}}');
+  const [subject, setSubject] = useState('Bitte unterschreiben: {{contract.title}}'); // i18n-ignore (default mail subject sent to the customer, German by design)
+  // i18n-ignore (default mail text sent to the customer, German by design)
   const [body, setBody] = useState('Hallo {{contact.first_name|}},\n\nhier ist der Vertrag „{{contract.title}}“ zum Lesen und Unterschreiben:\n{{contract.url}}\n\nViele Grüße\n{{location.name}}');
   return (
     <Modal

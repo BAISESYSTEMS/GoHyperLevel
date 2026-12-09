@@ -3,7 +3,7 @@ import { api, money } from '../api';
 import { Icon } from '../icons';
 import { act, Badge, Check, CodeBox, confirmAsk, Field, Input, Modal, Select, Spinner, Textarea, toast, toastError, useLoad } from '../ui';
 import { germanDate } from './boCommon';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 
 const PEM_HINT = '-----BEGIN PRIVATE KEY-----\n…\n-----END PRIVATE KEY-----'; // oss-check: allow (placeholder, no key)
 
@@ -32,7 +32,7 @@ const COUNTRIES: [string, string][] = [
 ];
 
 const ibanShort = (iban: string) => (iban ? `${iban.slice(0, 4)} ··· ${iban.slice(-4)}` : '');
-const when = (iso?: string | null) => (iso ? new Date(iso).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) : '–');
+const when = (iso?: string | null) => (iso ? new Date(iso).toLocaleString(intlLocale(), { dateStyle: 'short', timeStyle: 'short' }) : '–');
 
 export function BankSyncPanel({ onSynced }: { onSynced: () => void }) {
   const t = useT('accounting');
@@ -203,7 +203,7 @@ function ConnectDialog({ preset, onClose }: { preset: { bank?: string; country?:
       <div className="row" style={{ gap: 10 }}>
         <div style={{ width: 180 }}>
           <Field label={t('Land')}>
-            <Select value={country} onChange={(v) => (setCountry(v), setBank(''))} options={COUNTRIES} />
+            <Select value={country} onChange={(v) => (setCountry(v), setBank(''))} options={COUNTRIES.map(([c, n]) => [c, t(n)] as [string, string])} />
           </Field>
         </div>
         <div style={{ flex: 1 }}>
@@ -240,7 +240,7 @@ function ConnectDialog({ preset, onClose }: { preset: { bank?: string; country?:
       )}
       <div style={{ marginTop: 10 }}>
         <Field label={t('Kontoart')}>
-          <Select value={psuType} onChange={setPsuType} options={[['business', 'Geschäftskonto'], ['personal', 'Privatkonto']]} />
+          <Select value={psuType} onChange={setPsuType} options={[['business', t('Geschäftskonto')], ['personal', t('Privatkonto')]]} />
         </Field>
       </div>
       <p className="muted small">

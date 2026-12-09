@@ -23,7 +23,7 @@ export function PluginActionStep({ step, set }: { step: any; set: (p: any) => vo
     <>
       {l.data && !actions.length && (
         <p className="muted small">
-          {t('Noch kein Plugin mit Automations-Schritt ist für den ganzen Sub-Account aktiv. In der')} <Link to="werkstatt">{NAMES.werkstatt}</Link> {t('oder im')} <Link to="marktplatz">{NAMES.marktplatz}</Link> {t('findest du welche.')}
+          {t('Noch kein Plugin mit Automations-Schritt ist für den ganzen Sub-Account aktiv. In der')} <Link to="werkstatt">{t(NAMES.werkstatt)}</Link> {t('oder im')} <Link to="marktplatz">{t(NAMES.marktplatz)}</Link> {t('findest du welche.')}
         </p>
       )}
       <Field label={t('Plugin-Aktion')} hint={t('Es laufen nur Plugins, die für den ganzen Sub-Account eingerichtet sind – nie private.')}>

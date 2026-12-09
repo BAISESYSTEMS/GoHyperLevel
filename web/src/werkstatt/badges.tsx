@@ -75,17 +75,17 @@ export function VersionBadges({ b }: { b?: VersionBadgesData }) {
   return (
     <div className="wk-vbadges" data-tour="wk-version-badges">
       <Chip kind={b.static ? 'ok' : 'bad'} title={t('Statische Prüfung: verbotene Zugriffe, externe Adressen, Berechtigungen')}>
-        {b.static ? '✓' : '✗'} statisch
+        {b.static ? '✓' : '✗'} {t('statisch')}
       </Chip>
       <Chip kind={b.tests === null ? 'muted' : b.tests ? 'ok' : 'bad'} title={b.tests_detail || t('Automatischer Selbsttest in der Sandbox')}>
         {b.tests === null ? '–' : b.tests ? '✓' : '✗'} {t('Tests')}
       </Chip>
       <Chip kind={b.review ? tone(b.review.verdict) : 'muted'} title={b.review ? t('Sicherheitsprüfung durch {model}', { model: b.review.model }) : t('Noch nicht geprüft (nur nötig vor dem Veröffentlichen)')}>
-        {b.review ? (b.review.verdict === 'pass' ? '✓' : b.review.verdict === 'warn' ? '!' : '✗') : '–'} {t('Prüfung')}{b.review ? ` ${VERDICT[b.review.verdict]}` : ''}
+        {b.review ? (b.review.verdict === 'pass' ? '✓' : b.review.verdict === 'warn' ? '!' : '✗') : '–'} {t('Prüfung')}{b.review ? ` ${t(VERDICT[b.review.verdict])}` : ''}
       </Chip>
       {b.second_opinion && (
         <Chip kind={tone(b.second_opinion.verdict)} title={t('Zweitmeinung von {model}', { model: b.second_opinion.model })}>
-          {b.second_opinion.verdict === 'pass' ? '✓' : b.second_opinion.verdict === 'warn' ? '!' : '✗'} {t('Zweitmeinung {v0}', { v0: VERDICT[b.second_opinion.verdict] })}
+          {b.second_opinion.verdict === 'pass' ? '✓' : b.second_opinion.verdict === 'warn' ? '!' : '✗'} {t('Zweitmeinung {v0}', { v0: t(VERDICT[b.second_opinion.verdict]) })}
         </Chip>
       )}
       {b.signature && (

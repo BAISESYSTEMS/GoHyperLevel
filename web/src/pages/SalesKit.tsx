@@ -193,13 +193,14 @@ export function Section({ title, children, actions, tour }: { title: string; chi
 
 /** A choice of two or three with a short explanation under each (modes, levels). */
 export function Choice<T extends string>({ value, onChange, options, name }: { value: T; onChange: (v: T) => void; options: { value: T; label: string; text: string }[]; name: string }) {
+  const t = useT('sales');
   return (
     <div className="choice" role="radiogroup">
       {options.map((o) => (
         <label key={o.value} className={value === o.value ? 'on' : ''}>
           <input type="radio" name={name} checked={value === o.value} onChange={() => onChange(o.value)} />
-          <b>{o.label}</b>
-          <span className="muted small">{o.text}</span>
+          <b>{t(o.label)}</b>
+          <span className="muted small">{t(o.text)}</span>
         </label>
       ))}
     </div>

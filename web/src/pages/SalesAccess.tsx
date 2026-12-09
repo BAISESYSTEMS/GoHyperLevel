@@ -119,7 +119,7 @@ function TeamEditor({ team, people, onClose, onSaved }: { team?: any; people: an
             <Check checked={!!has(p.id)} onChange={(v) => setMembers(v ? [...members, { user_id: p.id, role: 'member' }] : members.filter((m) => m.user_id !== p.id))} label={`${p.name}`} />
             {has(p.id) && (
               <div style={{ width: 150 }}>
-                <Select value={has(p.id)!.role} onChange={(role) => setMembers(members.map((m) => (m.user_id === p.id ? { ...m, role } : m)))} options={[['member', 'Mitglied'], ['lead', 'Teamleitung']]} />
+                <Select value={has(p.id)!.role} onChange={(role) => setMembers(members.map((m) => (m.user_id === p.id ? { ...m, role } : m)))} options={[['member', tx('Mitglied')], ['lead', tx('Teamleitung')]]} />
               </div>
             )}
           </div>

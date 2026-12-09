@@ -4,7 +4,7 @@ import { ICONS, Icon, type IconName } from '../icons';
 import { api, currentLocation } from '../api';
 import { Badge, Check, Field, Input, Modal, Select, Spinner, TagInput, Textarea } from '../ui';
 import { WebinarPicker } from './WebinarKit';
-import { tr, useT, type TFn } from '../i18n';
+import { getLocale, tr, useT, type TFn } from '../i18n';
 import { splitCatalogFields } from '../areas/marketing-fields';
 
 /**
@@ -78,7 +78,8 @@ export interface ToolCtx {
 
 const cache: { loc: string; promise?: Promise<Catalog> } = { loc: '' };
 export function loadCatalog(): Promise<Catalog> {
-  const loc = currentLocation();
+  // The server sends the catalogue's texts in the UI language, so a language switch loads it again.
+  const loc = `${currentLocation()}|${getLocale()}`;
   if (!cache.promise || cache.loc !== loc) {
     cache.loc = loc;
     cache.promise = api.get<Catalog>('/api/workflow-catalog').catch((e) => {

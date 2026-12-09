@@ -416,7 +416,7 @@ type Analytics = {
 
 export async function downloadFile(path: string, filename: string) {
   try {
-    const r = await fetch(path, { headers: { 'x-pghl': '1', 'x-location-id': currentLocation() }, credentials: 'same-origin' });
+    const r = await fetch(path, { headers: { 'x-pghl': '1', 'x-pghl-lang': getLocale(), 'x-location-id': currentLocation() }, credentials: 'same-origin' });
     const tf = tr('courses');
     if (!r.ok) throw new Error(((await r.json().catch(() => ({}))) as any).error || tf('Fehler {status}', { status: r.status }));
     const url = URL.createObjectURL(await r.blob());

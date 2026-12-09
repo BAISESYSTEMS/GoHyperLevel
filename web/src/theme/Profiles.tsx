@@ -15,20 +15,21 @@ import { useT } from '../i18n';
 /** Which modules a profile keeps (highlighted) and which it hides (struck through). */
 export function ProfilePreview({ profile }: { profile: Profile }) {
   const t = useT('admin');
+  const nav = useT('shell');
   const hidden = new Set(hiddenForProfile(profile.id));
   const kept = MODULE_SECTIONS.reduce((n, s) => n + s.modules.filter(([id]) => !hidden.has(id)).length, 0);
   return (
     <div data-tour="profile-preview">
       <p className="muted small" style={{ margin: '4px 0' }}>
-        <b>{profile.label}</b>{t(': {kept} Bereiche bleiben sichtbar, {size} werden ausgeblendet. Dashboard und Einstellungen bleiben immer.', { kept, size: hidden.size })}
+        <b>{t(profile.label)}</b>{t(': {kept} Bereiche bleiben sichtbar, {size} werden ausgeblendet. Dashboard und Einstellungen bleiben immer.', { kept, size: hidden.size })}
       </p>
       {MODULE_SECTIONS.map((s) => (
         <div key={s.id} className="ap-mod-sec">
-          <h3>{s.label}</h3>
+          <h3>{t(s.label)}</h3>
           <div className="ap-keep">
             {s.modules.map(([id, label]) => (
               <span key={id} className={hidden.has(id) ? 'off' : ''}>
-                {label}
+                {nav(label)}
               </span>
             ))}
           </div>
@@ -44,8 +45,8 @@ export function ProfileGrid({ value, onPick, disabled }: { value: string; onPick
     <div className="ap-profiles" role="radiogroup" aria-label={t('Starter-Profil')}>
       {PROFILES.map((p) => (
         <button key={p.id} className={`ap-profile${value === p.id ? ' on' : ''}`} onClick={() => onPick(p)} disabled={disabled} role="radio" aria-checked={value === p.id} data-tour={`profile-${p.id}`}>
-          <b>{p.label}</b>
-          <span className="muted small">{p.text}</span>
+          <b>{t(p.label)}</b>
+          <span className="muted small">{t(p.text)}</span>
         </button>
       ))}
     </div>
@@ -121,7 +122,7 @@ export function ProfilesCard() {
         <Icon name="eyeOff" size={18} /> {t('Menü zuschneiden')}
       </h2>
       <p className="muted small" style={{ marginTop: 0 }}>
-        {t('Du brauchst nicht alles? Wähle ein Starter-Profil (Agentur, Coach & Kurse, Handwerk, E-Commerce, Vertrieb) und blende ungenutzte Bereiche aus.')} {current ? t('Aktuell: {label}.', { label: current.label }) : ''}
+        {t('Du brauchst nicht alles? Wähle ein Starter-Profil (Agentur, Coach & Kurse, Handwerk, E-Commerce, Vertrieb) und blende ungenutzte Bereiche aus.')} {current ? t('Aktuell: {label}.', { label: t(current.label) }) : ''}
       </p>
       <button className="btn small" onClick={() => setOpen(true)}>
         {t('Profil wählen')}

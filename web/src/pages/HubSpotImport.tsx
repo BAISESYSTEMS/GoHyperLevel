@@ -85,12 +85,12 @@ export function HubSpotImport() {
 
       {s.connection.connected ? (
         <div className="row hs-conn">
-          <Badge tone="green">verbunden</Badge>
+          <Badge tone="green">{t('verbunden')}</Badge>
           <span>
             {t('HubSpot-Portal')} <strong>{s.connection.portal_id}</strong> {t('· Token')} {s.connection.token_hint}
             {s.connection.time_zone ? ` · ${s.connection.time_zone}` : ''}
           </span>
-          <button className="btn small ghost" disabled={job?.status === 'running'} onClick={() => confirmAsk(t('HubSpot-Token entfernen? Importierte Daten bleiben.')) && run('disconnect', () => api.del('/api/import/hubspot/connection'), 'Getrennt').then(st.reload)}>
+          <button className="btn small ghost" disabled={job?.status === 'running'} onClick={() => confirmAsk(t('HubSpot-Token entfernen? Importierte Daten bleiben.')) && run('disconnect', () => api.del('/api/import/hubspot/connection'), t('Getrennt')).then(st.reload)}>
             {t('Trennen')}
           </button>
         </div>
@@ -101,7 +101,7 @@ export function HubSpotImport() {
               <Input type="password" value={token} onChange={setToken} placeholder="pat-eu1-…" autoComplete="off" />
             </Field>
           </div>
-          <button className="btn" style={{ marginBottom: 12 }} disabled={!token || !!busy} onClick={() => run('connect', () => api.put('/api/import/hubspot/connection', { token }), 'Verbunden').then((r) => r && (setToken(''), st.reload()))}>
+          <button className="btn" style={{ marginBottom: 12 }} disabled={!token || !!busy} onClick={() => run('connect', () => api.put('/api/import/hubspot/connection', { token }), t('Verbunden')).then((r) => r && (setToken(''), st.reload()))}>
             {t('Verbinden')}
           </button>
         </div>
@@ -110,7 +110,7 @@ export function HubSpotImport() {
       <h3 className="integ-h">{t('Was soll mit?')}</h3>
       <div className="hs-parts" data-tour="hs-parts">
         {s.parts.map((p: any) => (
-          <Check key={p.key} checked={parts.includes(p.key)} onChange={(on) => setParts(on ? [...parts, p.key] : parts.filter((x) => x !== p.key))} label={p.label} />
+          <Check key={p.key} checked={parts.includes(p.key)} onChange={(on) => setParts(on ? [...parts, p.key] : parts.filter((x) => x !== p.key))} label={t(p.label)} />
         ))}
       </div>
       <p className="muted small">
@@ -121,7 +121,7 @@ export function HubSpotImport() {
         <button className="btn secondary" disabled={!s.connection.connected || !parts.length || !!busy || job?.status === 'running'} onClick={() => run('dry', () => api.post('/api/import/hubspot/dry-run', { parts })).then((r) => r && st.setData({ ...s, dry_run: r }))}>
           {busy === 'dry' ? t('Zählt …') : t('Probelauf')}
         </button>
-        <button className="btn" disabled={!s.connection.connected || !parts.length || !!busy || job?.status === 'running'} onClick={() => run('start', () => api.post('/api/import/hubspot/start', { parts }), 'Import gestartet').then((r) => r && setJob(r))}>
+        <button className="btn" disabled={!s.connection.connected || !parts.length || !!busy || job?.status === 'running'} onClick={() => run('start', () => api.post('/api/import/hubspot/start', { parts }), t('Import gestartet')).then((r) => r && setJob(r))}>
           {t('Import starten')}
         </button>
       </div>
@@ -143,7 +143,7 @@ export function HubSpotImport() {
                 {dry.result.map((r: any) => (
                   <tr key={r.object}>
                     <td>
-                      {r.label}
+                      {t(r.label)}
                       {r.error && <div className="small hs-err">{r.error}</div>}
                     </td>
                     <td className="num">{r.hubspot ?? '–'}</td>
@@ -163,7 +163,7 @@ export function HubSpotImport() {
         <div className="hs-job" data-tour="hs-job">
           <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
             <strong>
-              {t('Import')} <Badge tone={JOB_STATUS[job.status]?.[1] ?? 'blue'}>{JOB_STATUS[job.status]?.[0] ?? job.status}</Badge>
+              {t('Import')} <Badge tone={JOB_STATUS[job.status]?.[1] ?? 'blue'}>{t(JOB_STATUS[job.status]?.[0] ?? job.status)}</Badge>
             </strong>
             <div className="row" style={{ gap: 6 }}>
               {job.status === 'running' && (
@@ -193,7 +193,7 @@ export function HubSpotImport() {
               const n = job.progress?.counts?.[x === 'properties' ? 'custom_fields' : x];
               return (
                 <span key={x} className={`hs-step${isDone ? ' done' : ''}${current ? ' now' : ''}`}>
-                  {isDone ? '✓' : current ? '…' : '·'} {STEP_LABELS[x] ?? x}
+                  {isDone ? '✓' : current ? '…' : '·'} {t(STEP_LABELS[x] ?? x)}
                   {n !== undefined ? ` ${n}` : current && job.progress?.processed ? ` ${job.progress.processed}${totals[x] ? `/${totals[x]}` : ''}` : ''}
                 </span>
               );

@@ -83,7 +83,7 @@ export function QuoteApprovalPanel({ quoteId, version, onChanged }: { quoteId: s
       <div className="row">
         <Icon name={st.approved ? 'shieldOk' : 'shield'} size={16} />
         <b className="grow">{st.approved ? tx('Intern genehmigt – kann gesendet werden') : st.required ? tx('Interne Genehmigung nötig, bevor das Angebot rausgeht') : tx('Interne Genehmigung')}</b>
-        {cur && <Badge tone={STATUS[cur.status][1]}>{cur.stale ? tx('Veraltet – Angebot geändert') : STATUS[cur.status][0]}</Badge>}
+        {cur && <Badge tone={STATUS[cur.status][1]}>{cur.stale ? tx('Veraltet – Angebot geändert') : tx(STATUS[cur.status][0])}</Badge>}
       </div>
       {st.reasons.length > 0 && (
         <ul>
@@ -274,7 +274,7 @@ export function QuoteApprovalInbox({ onOpen }: { onOpen: (quoteId: string) => vo
     <div className="jc jc-inbox" data-tour="quote-approval-inbox">
       <div className="sales-bar" style={{ marginBottom: 4 }}>
         <b className="grow">
-          {mine.length ? tx('{length} Angebot{v0} warten auf deine Genehmigung', { length: mine.length, v0: mine.length === 1 ? '' : 'e' }) : s.data.rule.enabled ? tx('Interne Genehmigung ist an') : tx('Interne Genehmigung')}
+          {mine.length ? tx.plural(mine.length, { one: '{n} Angebot wartet auf deine Genehmigung', other: '{n} Angebote warten auf deine Genehmigung' }) : s.data.rule.enabled ? tx('Interne Genehmigung ist an') : tx('Interne Genehmigung')}
         </b>
         {s.data.rule.enabled && (
           <span className="muted small">

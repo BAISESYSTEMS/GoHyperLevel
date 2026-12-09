@@ -115,14 +115,14 @@ function Themes({ p, lock }: { p: Prefs; lock: boolean }) {
         return (
           <button key={t.id} className={`ap-theme${p.theme === t.id ? ' on' : ''}`} onClick={() => void update({ theme: t.id })} disabled={lock} role="radio" aria-checked={p.theme === t.id} data-tour={`theme-${t.id}`}>
             <div className="ap-theme-head">
-              <span className="ap-theme-name">{t.name}</span>
+              <span className="ap-theme-name">{tx(t.name)}</span>
               {p.theme === t.id && <Icon name="ok" size={16} />}
             </div>
             <div className="ap-pair">
               <Frame k={t.light} accent={accent(false)} />
               <Frame k={t.dark} accent={accent(true)} />
             </div>
-            <span className="ap-theme-blurb">{t.blurb}</span>
+            <span className="ap-theme-blurb">{tx(t.blurb)}</span>
           </button>
         );
       })}
@@ -179,20 +179,20 @@ function DeptSection({ p, lock }: { p: Prefs; lock: boolean }) {
   const dark = resolveDark(p.mode);
   return (
     <Section title={tx('Bereichsfarben')} tour="appearance-dept" lock={lock} hint={tx('Jeder Bereich hat seine eigene Farbe, damit du dich auf einen Blick zurechtfindest.')}>
-      <Seg label={tx('Intensität')} value={p.dept} options={DEPT_LEVELS.map((l) => [l, DEPT_LEVEL_LABEL[l]] as [DeptLevel, string])} onChange={(v) => void update({ dept: v })} disabled={lock} />
-      <p className="muted small">{DEPT_LEVEL_HINT[p.dept]}</p>
+      <Seg label={tx('Intensität')} value={p.dept} options={DEPT_LEVELS.map((l) => [l, tx(DEPT_LEVEL_LABEL[l])] as [DeptLevel, string])} onChange={(v) => void update({ dept: v })} disabled={lock} />
+      <p className="muted small">{tx(DEPT_LEVEL_HINT[p.dept])}</p>
       <div className="ap-pal" role="radiogroup" aria-label={tx('Palette')}>
         {DEPT_PALETTES.map((id) => {
           const vars = buildVars({ theme: p.theme, accent: p.accent, palette: id, brandColor: look.brandColor }, dark);
           return (
             <button key={id} className={p.dept_palette === id ? 'on' : ''} onClick={() => void update({ dept_palette: id })} disabled={lock} role="radio" aria-checked={p.dept_palette === id} data-tour={`palette-${id}`}>
-              <b>{PALETTE_LABEL[id][0]}</b>
+              <b>{tx(PALETTE_LABEL[id][0])}</b>
               <span className="ap-pal-strip">
                 {DEPTS.map((d) => (
                   <i key={d.id} style={{ background: `linear-gradient(120deg, ${vars[`--d-${d.id}`]}, ${vars[`--d-${d.id}-2`]})` }} />
                 ))}
               </span>
-              <span className="muted small">{PALETTE_LABEL[id][1]}</span>
+              <span className="muted small">{tx(PALETTE_LABEL[id][1])}</span>
             </button>
           );
         })}
@@ -201,7 +201,7 @@ function DeptSection({ p, lock }: { p: Prefs; lock: boolean }) {
       <div className="ap-dept-row">
         {DEPTS.map((d) => (
           <span key={d.id} className="ap-dept-chip" data-dept={d.id}>
-            {d.label}
+            {tx(d.label)}
           </span>
         ))}
       </div>
@@ -227,6 +227,7 @@ function PackIcons({ id }: { id: IconPackId }) {
 
 function Modules({ p, lock }: { p: Prefs; lock: boolean }) {
   const tx = useT('admin');
+  const nav = useT('shell');
   const look = useLook();
   const [pick, setPick] = useState<Profile | null>(null);
   const hidden = new Set(p.hidden);
@@ -254,7 +255,7 @@ function Modules({ p, lock }: { p: Prefs; lock: boolean }) {
           <ProfilePreview profile={pick} />
           <div className="actions" style={{ marginTop: 8 }}>
             <button className="btn" disabled={lock} onClick={async () => (await update({ hidden: hiddenForProfile(pick.id), profile: pick.id, asked: true }), setPick(null))} data-tour="profile-apply">
-              {tx('„{label}“ übernehmen', { label: pick.label })}
+              {tx('„{label}“ übernehmen', { label: tx(pick.label) })}
             </button>
             <button className="btn secondary" onClick={() => setPick(null)}>
               {tx('Abbrechen')}
@@ -265,10 +266,10 @@ function Modules({ p, lock }: { p: Prefs; lock: boolean }) {
       <h3 style={{ margin: '16px 0 4px' }}>{tx('Einzeln')}</h3>
       {MODULE_SECTIONS.map((s) => (
         <div key={s.id} className="ap-mod-sec">
-          <h3>{s.label}</h3>
+          <h3>{tx(s.label)}</h3>
           <div className="ap-mods">
             {s.modules.map(([id, label]) => (
-              <Check key={id} checked={!hidden.has(id)} onChange={(v) => !lock && toggle(id, v)} label={label} />
+              <Check key={id} checked={!hidden.has(id)} onChange={(v) => !lock && toggle(id, v)} label={nav(label)} />
             ))}
           </div>
         </div>
@@ -298,7 +299,7 @@ export function Appearance() {
 
       <Section title={tx('Theme')} tour="appearance-theme" lock={L.theme} hint={tx('Jedes Theme gibt es hell und dunkel; links die helle, rechts die dunkle Ansicht.')}>
         <div data-tour="appearance-mode" style={{ marginBottom: 12 }}>
-          <Seg label={tx('Modus')} value={p.mode} options={MODE_LABEL} onChange={(v) => void update({ mode: v })} disabled={L.theme} />
+          <Seg label={tx('Modus')} value={p.mode} options={MODE_LABEL.map(([k, l]) => [k, tx(l)] as [Mode, string])} onChange={(v) => void update({ mode: v })} disabled={L.theme} />
         </div>
         <Themes p={p} lock={!!L.theme} />
       </Section>
@@ -318,8 +319,8 @@ export function Appearance() {
           label={tx('Seitenleiste')}
           value={p.sidebar}
           options={[
-            ['full', 'Voll'],
-            ['rail', 'Nur Symbole'],
+            ['full', tx('Voll')],
+            ['rail', tx('Nur Symbole')],
           ]}
           onChange={(v) => void update({ sidebar: v })}
           disabled={L.sidebar}
@@ -330,9 +331,9 @@ export function Appearance() {
         <div className="ap-packs" role="radiogroup" aria-label={tx('Icon-Pack')}>
           {ICON_PACKS.map((id) => (
             <button key={id} className={`ap-pack${p.icons === id ? ' on' : ''}`} onClick={() => void update({ icons: id })} disabled={!!L.icons} role="radio" aria-checked={p.icons === id} data-tour={`pack-${id}`}>
-              <b>{PACKS[id][0]}</b>
+              <b>{tx(PACKS[id][0])}</b>
               <PackIcons id={id} />
-              <span className="muted small">{PACKS[id][1]}</span>
+              <span className="muted small">{tx(PACKS[id][1])}</span>
             </button>
           ))}
         </div>
@@ -348,9 +349,9 @@ export function Appearance() {
               label={tx('Dichte')}
               value={p.density}
               options={[
-                ['compact', 'Kompakt'],
-                ['normal', 'Normal'],
-                ['comfortable', 'Komfortabel'],
+                ['compact', tx('Kompakt')],
+                ['normal', tx('Normal')],
+                ['comfortable', tx('Komfortabel')],
               ]}
               onChange={(v) => void update({ density: v })}
               disabled={L.density}
@@ -364,10 +365,10 @@ export function Appearance() {
               label={tx('Schriftgröße')}
               value={p.font}
               options={[
-                ['small', 'Klein'],
-                ['normal', 'Normal'],
-                ['large', 'Groß'],
-                ['xlarge', 'Sehr groß'],
+                ['small', tx('Klein')],
+                ['normal', tx('Normal')],
+                ['large', tx('Groß')],
+                ['xlarge', tx('Sehr groß')],
               ]}
               onChange={(v) => void update({ font: v })}
               disabled={L.density}

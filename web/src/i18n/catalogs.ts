@@ -101,6 +101,7 @@ export const CATALOGS: { [L in Exclude<Locale, typeof SOURCE_LOCALE>]: Partial<R
     webinars: () => import('./en/webinars'),
     werkstatt: () => import('./en/werkstatt'),
     xr: () => import('./en/xr'),
+    tours: () => import('./en/tours'),
   },
   es: {
     core: () => import('./es/core'),
@@ -193,5 +194,6 @@ export const CATALOGS: { [L in Exclude<Locale, typeof SOURCE_LOCALE>]: Partial<R
     webinars: () => import('./es/webinars'),
     werkstatt: () => import('./es/werkstatt'),
     xr: () => import('./es/xr'),
+    tours: () => import('./es/tours'),
   },
 };

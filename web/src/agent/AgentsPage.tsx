@@ -11,7 +11,7 @@ import { AiConnections } from '../pages/AiConnections';
 import { lazyPages } from '../lazy';
 import './agent.css';
 import { SortableGrid } from '../sortable/Sortable';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 
 // "Mit KI erstellen" (docs/agent.md#build-with-ai) – a chunk of its own.
 const { AgentAiCreate } = lazyPages(() => import('./AgentAiCreate'), 'AgentAiCreate');
@@ -72,7 +72,7 @@ function AgentList() {
               <span className="agent-card-avatar">{d.emoji}</span>
               <div>
                 <h3>{d.name}</h3>
-                <span className="muted small">{tx('Eingebaut · {v0}', { v0: MODE_LABEL[d.mode] })}</span>
+                <span className="muted small">{tx('Eingebaut · {v0}', { v0: tx(MODE_LABEL[d.mode]) })}</span>
               </div>
             </div>
             <div className="agent-card-desc">{d.description}</div>
@@ -92,7 +92,7 @@ function AgentList() {
               <div style={{ minWidth: 0 }}>
                 <h3>{a.name}</h3>
                 <span className="muted small">
-                  {MODE_LABEL[a.mode]} · {VIS[a.visibility]}
+                  {tx(MODE_LABEL[a.mode])} · {tx(VIS[a.visibility])}
                   {a.owner_id !== undefined && !a.can_edit ? (' ' + tx('· von {owner}', { owner: String(a.owner) })) : ''}
                 </span>
               </div>
@@ -211,7 +211,7 @@ function Templates() {
               <span className="agent-card-avatar">{t.emoji}</span>
               <div>
                 <h3>{t.name}</h3>
-                <span className="muted small">{MODE_LABEL[t.mode]}</span>
+                <span className="muted small">{tx(MODE_LABEL[t.mode])}</span>
               </div>
             </div>
             <div className="agent-card-desc">{t.description}</div>
@@ -332,7 +332,7 @@ function ConnectInfo() {
           <table className="agent-table-plain" style={{ marginTop: 10 }}>
             <thead>
               <tr>
-                <th>Name</th>
+                <th>{tx('Name')}</th>
                 <th>{tx('Werkzeuge')}</th>
                 <th>{tx('Rechte')}</th>
                 <th>{tx('Zuletzt')}</th>
@@ -380,7 +380,7 @@ function ConnectInfo() {
               </button>
             }
           >
-            <Field label="Name">
+            <Field label={tx('Name')}>
               <Input value={name} onChange={setName} />
             </Field>
             <Check checked={allowWrite} onChange={setAllowWrite} label={tx('Darf ändern (Kontakte, Aufgaben, Deals …) – sonst nur lesen')} />
@@ -392,7 +392,7 @@ function ConnectInfo() {
                 <div key={g} className="agent-tool-group">
                   <div className="agent-tool-group-head">{g}</div>
                   {(list as any[]).map((t) => (
-                    <Check key={t.name} checked={chosen.includes(t.name)} onChange={(v) => setSel(v ? [...chosen, t.name].slice(0, i.gpt_actions.max_operations) : chosen.filter((x) => x !== t.name))} label={<span>{t.title}{t.klass !== 'read' && <span className={`agent-klass k-${t.klass}`}>{t.klass === 'sensitive' ? 'versendet' : tx('ändert')}</span>}</span>} />
+                    <Check key={t.name} checked={chosen.includes(t.name)} onChange={(v) => setSel(v ? [...chosen, t.name].slice(0, i.gpt_actions.max_operations) : chosen.filter((x) => x !== t.name))} label={<span>{t.title}{t.klass !== 'read' && <span className={`agent-klass k-${t.klass}`}>{t.klass === 'sensitive' ? tx('versendet') : tx('ändert')}</span>}</span>} />
                   ))}
                 </div>
               ))}
@@ -406,7 +406,7 @@ function ConnectInfo() {
           {tx('Experimentell: Die')} <a href="/app/agents/bridge" onClick={(e) => (e.preventDefault(), navigate('agents/bridge'))}>{tx('lokale Bridge')}</a> {tx('startet Codex CLI (ChatGPT-Abo) oder Claude Code (Claude-Abo) auf deinem Rechner und streamt die Antwort in diesen Chat.')}
         </p>
       </div>
-      <p className="agent-legal">{LEGAL}</p>
+      <p className="agent-legal">{tx(LEGAL)}</p>
       {session.user.role === 'admin' && <AgencySwitches />}
     </>
   );
@@ -486,10 +486,10 @@ function Bridge() {
             {!st.data.devices.length && <p className="muted small">{tx('Noch kein Gerät gekoppelt.')}</p>}
             {st.data.devices.map((d: any) => (
               <div key={d.id} className="row" style={{ alignItems: 'center', marginBottom: 6 }}>
-                <Badge tone={d.online ? 'green' : 'gray'}>{d.online ? 'verbunden' : 'offline'}</Badge>
+                <Badge tone={d.online ? 'green' : 'gray'}>{d.online ? tx('verbunden') : tx('offline')}</Badge>
                 <strong>{d.name}</strong>
                 <span className="muted small">zuletzt {d.last_seen_at ? ago(d.last_seen_at) : '–'}</span>
-                <Select value={d.cli} onChange={async (v) => (await act(() => api.patch(`/api/agent/bridge/devices/${d.id}`, { cli: v }))) && st.reload()} options={[['claude', 'Claude Code'], ['codex', 'Codex CLI']]} />
+                <Select value={d.cli} onChange={async (v) => (await act(() => api.patch(`/api/agent/bridge/devices/${d.id}`, { cli: v }))) && st.reload()} options={[['claude', 'Claude Code'], ['codex', 'Codex CLI']]} /* i18n-ignore (product names) */ />
                 <button className="btn small ghost" onClick={async () => confirmAsk(tx('Gerät entfernen?')) && (await act(() => api.del(`/api/agent/bridge/devices/${d.id}`))) && st.reload()}>
                   {tx('Entfernen')}
                 </button>
@@ -498,7 +498,7 @@ function Bridge() {
           </>
         )}
       </div>
-      <p className="agent-legal">{LEGAL}</p>
+      <p className="agent-legal">{tx(LEGAL)}</p>
     </>
   );
 }
@@ -510,7 +510,7 @@ function Usage() {
   const s = useLoad(() => api.get('/api/agent/settings'), []);
   if (!u.data) return <Spinner />;
   const d = u.data;
-  const usd = (v: number) => `${(v ?? 0).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 4 })} $`;
+  const usd = (v: number) => `${(v ?? 0).toLocaleString(intlLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 4 })} $`;
   const saveSettings = async (patch: any) => {
     const r = await act(() => api.put('/api/agent/settings', patch), tx('Gespeichert'));
     if (r) s.setData({ ...s.data, ...r });
@@ -518,7 +518,7 @@ function Usage() {
   return (
     <>
       <SortableGrid id="agents.kpis" className="agent-kpis">
-        <Stat label={tx('KI-Agent diesen Monat')} value={usd(d.agent.cost_usd)} sub={tx('{calls} Modell-Aufrufe · {v0} Tokens', { calls: String(d.agent.calls), v0: String(d.agent.tokens.toLocaleString('de-DE')) })} tour="agent-usage" />
+        <Stat label={tx('KI-Agent diesen Monat')} value={usd(d.agent.cost_usd)} sub={tx('{calls} Modell-Aufrufe · {v0} Tokens', { calls: String(d.agent.calls), v0: String(d.agent.tokens.toLocaleString(intlLocale())) })} tour="agent-usage" />
         <Stat label={tx('Alle KI-Aufrufe')} value={usd(d.total.cost_usd)} sub={tx('Monatslimit {v0}', { v0: usd(d.limit_usd) })} />
       </SortableGrid>
       <p className="muted small">{tx('Agent-Aufrufe zählen auf das Monatslimit des KI-Assistenten (Einstellungen → KI-Assistent). Kosten je Verbindung siehst du unter KI-Anbieter.')}</p>
@@ -557,7 +557,7 @@ function Usage() {
           <h3>{tx('Einstellungen für diesen Sub-Account')}</h3>
           <Check checked={s.data.enabled !== false} onChange={(v) => void saveSettings({ enabled: v })} label={tx('KI-Agent im Sub-Account einschalten')} />
           <Field label={tx('Modus des eingebauten HyperLevel Agent')}>
-            <Select value={s.data.default_mode} onChange={(v) => void saveSettings({ default_mode: v })} options={Object.entries(MODE_LABEL)} />
+            <Select value={s.data.default_mode} onChange={(v) => void saveSettings({ default_mode: v })} options={Object.entries(MODE_LABEL).map(([k, l]) => [k, tx(l)])} />
           </Field>
           <Check checked={!!s.data.web_fetch} onChange={(v) => void saveSettings({ web_fetch: v })} label={tx('HyperLevel Agent darf öffentliche Webseiten lesen')} />
         </div>
@@ -570,7 +570,7 @@ function Usage() {
               <th>{tx('Wann')}</th>
               <th>{tx('Agent')}</th>
               <th>{tx('Weg')}</th>
-              <th>Status</th>
+              <th>{tx('Status')}</th>
               <th>{tx('Schritte')}</th>
               <th>{tx('Kosten')}</th>
             </tr>
@@ -612,7 +612,7 @@ export function AgentsPage({ tab = 'agents' }: { tab?: string }) {
           <Bot size={15} /> {tx('Chat öffnen')}
         </button>
       </PageHead>
-      <Tabs tabs={tabs} value={tab} onChange={(t) => navigate(t === 'agents' ? 'agents' : `agents/${t}`)} />
+      <Tabs tabs={tabs.map(([k, l]) => [k, tx(l)])} value={tab} onChange={(t) => navigate(t === 'agents' ? 'agents' : `agents/${t}`)} />
       {tab === 'agents' && <AgentList />}
       {tab === 'templates' && <Templates />}
       {tab === 'approvals' && <Approvals />}

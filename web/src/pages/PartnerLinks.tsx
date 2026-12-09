@@ -64,7 +64,7 @@ function Fallback({ r }: { r: Row }) {
   if (r.env_url !== null)
     return r.env_url ? (
       <>
-        <Ext url={r.env_url} /> <span className="muted small">{t('PGHL_REFERRALS')}</span>
+        <Ext url={r.env_url} /> <span className="muted small">PGHL_REFERRALS</span> {/* i18n-ignore (environment variable) */}
       </>
     ) : (
       <span className="muted small">{t('Anmelde-Seite (PGHL_REFERRALS)')}</span>
@@ -131,7 +131,7 @@ export function PartnerLinks() {
           {t('Voreingestellt sind die Partner-Links des HyperLevel-Maintainers; die Kennzeichnung erklärt: „{PARTNER_HINT}“ Du kannst jeden durch einen eigenen Link ersetzen, einzeln oder ganz abschalten – dann erscheint die normale Anmelde-Seite. Gezählt werden nur Klicks je Anbieter über', { PARTNER_HINT })} <code>/go/…</code>{t(', keine Personen, IP-Adressen oder Browser-Daten. Server-weit abschalten:')} <code>{t('PGHL_REFERRALS_DISABLED=1')}</code>{t('; eigene Links per Umgebung:')} <code>{t('PGHL_REFERRALS')}</code> {t('(JSON). Anleitung:')} <code>docs/referrals.md</code>.
         </p>
         <div className="pl-global" data-tour="partner-links-toggle">
-          <Check checked={v.enabled} onChange={(enabled) => put({ enabled }, enabled ? 'Partner-Links an' : 'Nur noch normale Anmelde-Links')} label={<b>{t('Partner-Links verwenden')}</b>} />
+          <Check checked={v.enabled} onChange={(enabled) => put({ enabled }, enabled ? t('Partner-Links an') : t('Nur noch normale Anmelde-Links'))} label={<b>{t('Partner-Links verwenden')}</b>} />
           <span className="muted small">
             {active ? t('{partners} von {length} Anbietern mit Partner-Link', { partners, length: v.providers.length }) : t('Aus – überall die normale Anmelde-Seite')} {t('· {total_clicks} Klicks gesamt', { total_clicks: v.total_clicks })}
           </span>
@@ -175,14 +175,14 @@ export function PartnerLinks() {
                 const offered = !!own || (r.env_url === null ? !!r.default_url : !!r.env_url);
                 return (
                   <tr key={r.id}>
-                    <td data-label="Anbieter">
+                    <td data-label={t('Anbieter')}>
                       <b>{r.name}</b>
                       <div className="muted small">{r.category}</div>
                     </td>
-                    <td data-label="Standard" className="pl-default">
+                    <td data-label={t('Standard')} className="pl-default">
                       <Fallback r={r} />
                     </td>
-                    <td data-label="Eigener Link">
+                    <td data-label={t('Eigener Link')}>
                       <input
                         type="url"
                         inputMode="url"
@@ -192,20 +192,20 @@ export function PartnerLinks() {
                         aria-label={t('Eigener Link für {name}', { name: r.name })}
                       />
                     </td>
-                    <td data-label="Partner-Link">
-                      <Check checked={!plain} onChange={(on) => setLink(r.id, on ? null : '')} label={plain ? 'aus' : offered ? 'an' : 'erlaubt'} />
+                    <td data-label={t('Partner-Link')}>
+                      <Check checked={!plain} onChange={(on) => setLink(r.id, on ? null : '')} label={plain ? t('aus') : offered ? t('an') : t('erlaubt')} />
                     </td>
-                    <td data-label="Ziel jetzt" className="pl-target">
+                    <td data-label={t('Ziel jetzt')} className="pl-target">
                       {r.url ? (
                         <>
-                          {r.is_referral ? <span className="partner-chip">{t('Partner-Link')}</span> : <Badge>{SOURCE[r.source ?? 'signup']}</Badge>}
-                          {r.is_referral && <span className="muted small"> {BY[r.source!]}</span>}
+                          {r.is_referral ? <span className="partner-chip">{t('Partner-Link')}</span> : <Badge>{t(SOURCE[r.source ?? 'signup'])}</Badge>}
+                          {r.is_referral && <span className="muted small"> {t(BY[r.source!])}</span>}
                         </>
                       ) : (
                         <span className="muted small">{t('kein Link')}</span>
                       )}
                     </td>
-                    <td data-label="Klicks" className="num">
+                    <td data-label={t('Klicks')} className="num">
                       <b>{r.clicks}</b>
                       {r.partner_clicks > 0 && <div className="muted small">{t('{partner_clicks} als Partner-Link', { partner_clicks: r.partner_clicks })}</div>}
                       {r.last_click_on && <div className="muted small">zuletzt {d(r.last_click_on)}</div>}
@@ -221,7 +221,7 @@ export function PartnerLinks() {
       )}
 
       <div className="row pl-actions" data-tour="partner-links-save">
-        <button className="btn" disabled={!dirty || busy} onClick={() => put({ links }, 'Partner-Links gespeichert')}>
+        <button className="btn" disabled={!dirty || busy} onClick={() => put({ links }, t('Partner-Links gespeichert'))}>
           {t('Speichern')}
         </button>
         {dirty && (

@@ -38,7 +38,7 @@ export function BoardSettings({ board, admin, home, autoApply, onPatch, onReload
           </button>
         }
       >
-        <Field label="Name">
+        <Field label={tx('Name')}>
           <Input value={name} onChange={setName} maxLength={80} disabled={!canEdit} onBlur={saveName} />
         </Field>
         <div className="field">
@@ -83,7 +83,7 @@ export function BoardSettings({ board, admin, home, autoApply, onPatch, onReload
                   if (await act(() => api.patch(`/api/boards/${board.id}`, { scope: v }))) await onReload();
                 }}
               >
-                {l}
+                {tx(l)}
               </button>
             ))}
           </div>
@@ -94,11 +94,11 @@ export function BoardSettings({ board, admin, home, autoApply, onPatch, onReload
                 onChange={async (v) => {
                   if (await act(() => api.patch(`/api/boards/${board.id}`, { team_access: v }))) await onReload();
                 }}
-                options={[['view', 'nur ansehen'], ['edit', 'ansehen und ändern']]}
+                options={[['view', tx('nur ansehen')], ['edit', tx('ansehen und ändern')]]}
               />
             </Field>
           )}
-          {!owner && <small className="muted">{tx('Nur')} {board.owner_name || tx('die Besitzerin bzw. der Besitzer')} {tx('oder die Agentur ändern das.')}</small>}
+          {!owner && <small className="muted">{tx('Nur {owner} oder die Agentur ändern das.', { owner: board.owner_name || tx('die Besitzerin bzw. der Besitzer') })}</small>}
           <small className="muted">{tx('Jede Person sieht in den Widgets nur, was sie auch auf der eigenen Seite sehen dürfte – egal, wer das Board geteilt hat.')}</small>
         </div>
 

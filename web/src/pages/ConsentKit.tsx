@@ -4,9 +4,10 @@ import { useT } from '../i18n';
 export const LEGAL_NOTE = 'Keine Rechtsberatung – bitte prüfen. Alle Texte und Voreinstellungen hier sind Vorlagen nach deutschem Recht (DSGVO, UWG, TDDDG, BGB). Lass sie von einer Anwältin oder einem Anwalt bzw. deinem Datenschutzbeauftragten prüfen.';
 
 export function LegalNotice() {
+  const t = useT('consent');
   return (
     <p className="card legal-note" data-tour="consent-notice">
-      <strong>{LEGAL_NOTE}</strong>
+      <strong>{t(LEGAL_NOTE)}</strong>
     </p>
   );
 }

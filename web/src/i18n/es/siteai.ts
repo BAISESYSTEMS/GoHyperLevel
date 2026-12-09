@@ -22,6 +22,7 @@ export default {
   Sprache: 'Idioma',
   Deutsch: 'Alemán',
   Englisch: 'Inglés',
+  Spanisch: 'Español',
   Ton: 'Tono',
   Freundlich: 'Amable',
   Professionell: 'Profesional',

@@ -73,8 +73,8 @@ function RuleRow({ r, fields, events, tags, onChange, onRemove }: { r: any; fiel
         {pts}
         <span className="muted small">{tx('je Mal, höchstens')}</span>
         <Input type="number" value={r.max_points ?? ''} onChange={(v) => onChange({ ...r, max_points: v })} placeholder="∞" aria-label={tx('Höchstpunkte')} className="ls-small" />
-        <span className="muted small">in</span>
-        <Input type="number" value={r.within_days ?? ''} onChange={(v) => onChange({ ...r, within_days: v })} placeholder="allen" aria-label={tx('Zeitraum in Tagen')} className="ls-small" />
+        <span className="muted small">{tx('in')}</span>
+        <Input type="number" value={r.within_days ?? ''} onChange={(v) => onChange({ ...r, within_days: v })} placeholder={tx('allen')} aria-label={tx('Zeitraum in Tagen')} className="ls-small" />
         <span className="muted small">{tx('Tagen')}</span>
         {del}
       </div>
@@ -82,8 +82,8 @@ function RuleRow({ r, fields, events, tags, onChange, onRemove }: { r: any; fiel
   const needsValue = !['empty', 'not_empty'].includes(r.op);
   return (
     <div className="ls-rule">
-      <Select value={r.field} aria={tx('Feld')} onChange={(v) => onChange({ ...r, field: v, op: v === 'tag' ? 'has' : r.op === 'has' || r.op === 'not_has' ? 'equals' : r.op })} options={fields} />
-      <Select value={r.op} onChange={(v) => onChange({ ...r, op: v })} aria={tx('Bedingung')} options={r.field === 'tag' ? OPS.filter(([k]) => k === 'has' || k === 'not_has') : OPS.filter(([k]) => k !== 'has' && k !== 'not_has')} />
+      <Select value={r.field} aria={tx('Feld')} onChange={(v) => onChange({ ...r, field: v, op: v === 'tag' ? 'has' : r.op === 'has' || r.op === 'not_has' ? 'equals' : r.op })} options={fields.map(([k, l]) => [k, tx(l)] as [string, string])} />
+      <Select value={r.op} onChange={(v) => onChange({ ...r, op: v })} aria={tx('Bedingung')} options={r.field === 'tag' ? OPS.filter(([k]) => k === 'has' || k === 'not_has').map(([k, l]) => [k, tx(l)] as [string, string]) : OPS.filter(([k]) => k !== 'has' && k !== 'not_has').map(([k, l]) => [k, tx(l)] as [string, string])} />
       {needsValue &&
         (r.field === 'tag' ? (
           <Select value={r.value} onChange={(v) => onChange({ ...r, value: v })} placeholder={tx('Tag wählen…')} options={tags} />
@@ -102,10 +102,10 @@ function ModelEditor({ model, meta, onSaved, onDeleted }: { model: any; meta: an
   useEffect(() => setM(model), [model.id, model.updated_at]);
   const fields: [string, string][] = [
     ...CONTACT_FIELDS,
-    ...meta.custom_fields.map((f: any) => [`custom.${f.key}`, `Feld: ${f.label}`] as [string, string]),
+    ...meta.custom_fields.map((f: any) => [`custom.${f.key}`, tx('Feld: {label}', { label: String(f.label) })] as [string, string]),
     ['tag', 'Tag'],
     ...COMPANY_FIELDS,
-    ...meta.company_properties.map((p: any) => [`company.custom.${p.key}`, `Firma: ${p.label}`] as [string, string]),
+    ...meta.company_properties.map((p: any) => [`company.custom.${p.key}`, tx('Firma: {label}', { label: String(p.label) })] as [string, string]),
     ...ATTR_FIELDS,
   ];
   const rules: any[] = m.rules ?? [];
@@ -168,7 +168,7 @@ function ModelEditor({ model, meta, onSaved, onDeleted }: { model: any; meta: an
           {(m.thresholds ?? []).map((th: any, i: number) => (
             <div key={i} className="ls-th">
               <Input value={th.label} onChange={(v) => setM({ ...m, thresholds: m.thresholds.map((x: any, j: number) => (j === i ? { ...x, label: v } : x)) })} aria-label={tx('Name der Schwelle')} />
-              <span className="muted">ab</span>
+              <span className="muted">{tx('ab')}</span>
               <Input type="number" value={th.min} onChange={(v) => setM({ ...m, thresholds: m.thresholds.map((x: any, j: number) => (j === i ? { ...x, min: Number(v) } : x)) })} aria-label={tx('Mindestpunkte')} className="ls-small" />
               <button className="icon-btn" onClick={() => setM({ ...m, thresholds: m.thresholds.filter((_: any, j: number) => j !== i) })} aria-label={tx('Schwelle entfernen')}>
                 ✕
@@ -245,7 +245,7 @@ export function LeadScoring() {
     const m = await act(
       () =>
         api.post('/api/lead-scoring/models', {
-          name: models.length ? `Modell ${models.length + 1}` : 'Lead-Score',
+          name: models.length ? `Modell ${models.length + 1}` : 'Lead-Score', // i18n-ignore (default model name stored German)
           rules: [
             { kind: 'event', event: 'form.submitted', points: 10, max_points: 30 },
             { kind: 'event', event: 'email.clicked', points: 5, max_points: 25 },
@@ -417,17 +417,17 @@ export function LeadScoreTriggerFilter({ type, config, set }: { type: string; co
   return (
     <>
       <Field label={tx('Modell')}>
-        <Select value={config.model_id} onChange={(v) => set({ model_id: v, threshold: '' })} placeholder="jedes" options={(models.data ?? []).map((m) => [m.id, m.name] as [string, string])} />
+        <Select value={config.model_id} onChange={(v) => set({ model_id: v, threshold: '' })} placeholder={tx('jedes')} options={(models.data ?? []).map((m) => [m.id, m.name] as [string, string])} />
       </Field>
       {type === 'lead_score.threshold_reached' && (
         <Field label={tx('Schwelle')}>
-          <Select value={config.threshold} onChange={(v) => set({ threshold: v })} placeholder="jede" options={(model?.thresholds ?? []).map((t: any) => [t.label, `${t.label} (ab ${t.min})`] as [string, string])} />
+          <Select value={config.threshold} onChange={(v) => set({ threshold: v })} placeholder={tx('jede')} options={(model?.thresholds ?? []).map((t: any) => [t.label, tx('{label} (ab {min})', { label: t.label, min: t.min })] as [string, string])} />
         </Field>
       )}
       {type === 'lead_score.changed' && (
         <div className="grid2">
           <Field label={tx('Richtung')}>
-            <Select value={config.direction} onChange={(v) => set({ direction: v })} placeholder="beide" options={[['up', 'gestiegen'], ['down', 'gefallen']]} />
+            <Select value={config.direction} onChange={(v) => set({ direction: v })} placeholder={tx('beide')} options={[['up', tx('gestiegen')], ['down', tx('gefallen')]]} />
           </Field>
           <Field label={tx('Neuer Score mindestens')}>
             <Input type="number" value={config.min} onChange={(v) => set({ min: v })} placeholder="–" />

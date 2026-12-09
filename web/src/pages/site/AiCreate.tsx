@@ -175,7 +175,7 @@ export function SiteAiCreate({ onClose, onCreated }: { onClose(): void; onCreate
           <RadioCards name="ai-tone" label={t('Ton')} small value={brief.tone} onChange={(v) => set({ tone: v })} options={TONES.map(([value, title]) => ({ value, title }))} />
           <div className="grid2">
             <RadioCards name="ai-address" label={t('Anrede')} small value={brief.address} onChange={(v) => set({ address: v })} options={[{ value: 'du', title: t('Du') }, { value: 'sie', title: t('Sie') }]} />
-            <RadioCards name="ai-lang" label={t('Sprache')} small value={brief.language} onChange={(v) => set({ language: v })} options={[{ value: 'de', title: t('Deutsch') }, { value: 'en', title: t('Englisch') }]} />
+            <RadioCards name="ai-lang" label={t('Sprache')} small value={brief.language} onChange={(v) => set({ language: v })} options={[{ value: 'de', title: t('Deutsch') }, { value: 'en', title: t('Englisch') }, { value: 'es', title: t('Spanisch') }]} />
           </div>
           <CostLine estimate={est} status={status.data} />
         </>

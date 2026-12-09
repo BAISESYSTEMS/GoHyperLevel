@@ -63,9 +63,9 @@ export function BooksSync() {
                   <Icon name="invoices" size={18} />
                 </span>
                 <strong>{p.name}</strong>
-                {on ? <Badge tone={!s.enabled ? 'gray' : s.last_test_ok === false || counts.failed ? 'red' : 'green'}>{!s.enabled ? 'pausiert' : s.last_test_ok === false ? t('Test fehlgeschlagen') : counts.failed ? t('{failed} Fehler', { failed: String(counts.failed) }) : 'verbunden'}</Badge> : <Badge>{t('nicht verbunden')}</Badge>}
+                {on ? <Badge tone={!s.enabled ? 'gray' : s.last_test_ok === false || counts.failed ? 'red' : 'green'}>{!s.enabled ? t('pausiert') : s.last_test_ok === false ? t('Test fehlgeschlagen') : counts.failed ? t('{failed} Fehler', { failed: String(counts.failed) }) : t('verbunden')}</Badge> : <Badge>{t('nicht verbunden')}</Badge>}
               </div>
-              <p className="small">{BLURB[p.key as Provider]}</p>
+              <p className="small">{t(BLURB[p.key as Provider])}</p>
               {on && s.last_test_at && (
                 <p className="muted small">
                   {t('Letzter Test {v0}:', { v0: dt(s.last_test_at) })} {s.last_test_result}
@@ -78,16 +78,16 @@ export function BooksSync() {
                 </button>
                 {on && (
                   <>
-                    <button className="btn secondary" disabled={!!busy} onClick={() => run('test', () => api.post('/api/books-sync/test'), 'Verbindung klappt')}>
+                    <button className="btn secondary" disabled={!!busy} onClick={() => run('test', () => api.post('/api/books-sync/test'), t('Verbindung klappt'))}>
                       {t('Verbindung testen')}
                     </button>
-                    <button className="btn secondary" disabled={!!busy || !s.options.pull_payments} onClick={() => run('pull', () => api.post('/api/books-sync/pull'), 'Zahlungen abgeglichen')}>
+                    <button className="btn secondary" disabled={!!busy || !s.options.pull_payments} onClick={() => run('pull', () => api.post('/api/books-sync/pull'), t('Zahlungen abgeglichen'))}>
                       <Icon name="refresh" /> {t('Zahlungen abgleichen')}
                     </button>
                     <button className="btn secondary" disabled={!!busy} onClick={() => setBackfill(true)}>
                       {t('Ältere Rechnungen übertragen')}
                     </button>
-                    <button className="btn ghost" disabled={!!busy} onClick={() => confirmAsk(t('{name} trennen? Bereits übertragene Belege bleiben dort, neue gehen nicht mehr rüber.', { name: String(p.name) })) && run('del', () => api.del('/api/books-sync'), 'Getrennt')}>
+                    <button className="btn ghost" disabled={!!busy} onClick={() => confirmAsk(t('{name} trennen? Bereits übertragene Belege bleiben dort, neue gehen nicht mehr rüber.', { name: String(p.name) })) && run('del', () => api.del('/api/books-sync'), t('Getrennt'))}>
                       {t('Trennen')}
                     </button>
                   </>
@@ -123,7 +123,7 @@ export function BooksSync() {
                   <tr>
                     <th>{t('Beleg')}</th>
                     <th>{t('Betrag')}</th>
-                    <th>Status</th>
+                    <th>{t('Status')}</th>
                     <th>{t('Hinweis')}</th>
                     <th />
                   </tr>
@@ -137,13 +137,13 @@ export function BooksSync() {
                       </td>
                       <td>{money(j.total_cents, j.currency)}</td>
                       <td>
-                        <Badge tone={STATUS[j.status]?.[1] ?? 'gray'}>{STATUS[j.status]?.[0] ?? j.status}</Badge>
+                        <Badge tone={STATUS[j.status]?.[1] ?? 'gray'}>{t(STATUS[j.status]?.[0] ?? j.status)}</Badge>
                         {j.status === 'retry' && <div className="muted small">{t('nächster Versuch {v0}', { v0: dt(j.next_at) })}</div>}
                       </td>
                       <td className="small">{j.last_error || (j.remote_id ? t('ID {remote_id}', { remote_id: String(j.remote_id) }) : '')}</td>
                       <td>
                         {['failed', 'retry', 'skipped'].includes(j.status) && (
-                          <button className="btn secondary" disabled={!!busy} onClick={() => run(`retry-${j.id}`, () => api.post(`/api/books-sync/jobs/${j.id}/retry`), 'Neuer Versuch gestartet')}>
+                          <button className="btn secondary" disabled={!!busy} onClick={() => run(`retry-${j.id}`, () => api.post(`/api/books-sync/jobs/${j.id}/retry`), t('Neuer Versuch gestartet'))}>
                             {t('Erneut versuchen')}
                           </button>
                         )}
@@ -225,7 +225,7 @@ function ConnectModal({ provider, state, onClose, onSaved }: { provider: Provide
         <h4>{t('Zuordnung')}</h4>
         <div className="grid2">
           <Field label={t('Kunde in der Buchhaltung')} hint={t('Erst die gespeicherte Verknüpfung, dann Kundennummer, dann E-Mail – sonst wird der Kunde angelegt.')}>
-            <Select value={o.contact_match} onChange={(v) => set('contact_match', v)} options={provider === 'lexware' ? [['auto', 'Kunden abgleichen oder anlegen'], ['collective', 'Sammelkunde (ohne Kundendaten)']] : [['auto', 'Kunden abgleichen oder anlegen']]} />
+            <Select value={o.contact_match} onChange={(v) => set('contact_match', v)} options={provider === 'lexware' ? [['auto', t('Kunden abgleichen oder anlegen')], ['collective', t('Sammelkunde (ohne Kundendaten)')]] : [['auto', t('Kunden abgleichen oder anlegen')]]} />
           </Field>
           <Field label={t('Eigenes Feld mit der Kundennummer')} hint={t('Schlüssel des eigenen Kontaktfelds (der Umzug füllt customer_number)')}>
             <Input value={o.customer_number_field} onChange={(v) => set('customer_number_field', v)} placeholder="customer_number" />

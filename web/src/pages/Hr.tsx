@@ -5,7 +5,7 @@ import { Badge, Check, Empty, Field, Input, Modal, PageHead, Select, Spinner, St
 import { dlHref, germanDate, qty, ymdLocal } from './boCommon';
 import { HrAbsences, HrChecklists, HrEmployees, HrWorkingTime } from './HrAdmin';
 import { SortableGrid } from '../sortable/Sortable';
-import { useT } from '../i18n';
+import { fmtDate, tr, useT } from '../i18n';
 
 /**
  * Personal (HR basics): employees, absences with approval, team calendar, vacation accounts, checklists, working-time overview.
@@ -14,10 +14,13 @@ import { useT } from '../i18n';
  */
 
 export const ABS_TYPES: [string, string][] = [['vacation', 'Urlaub'], ['sick', 'Krankmeldung'], ['other', 'Sonstiges']];
-export const absLabel = (a: { type: string; label?: string }) => (a.type === 'other' && a.label ? a.label : ABS_TYPES.find(([k]) => k === a.type)?.[1] ?? a.type);
+export const absLabel = (a: { type: string; label?: string }) => {
+  const label = ABS_TYPES.find(([k]) => k === a.type)?.[1];
+  return a.type === 'other' && a.label ? a.label : label ? tr('hr')(label) : a.type;
+};
 export const ABS_STATUS: Record<string, [string, 'gray' | 'green' | 'red' | 'blue' | 'yellow']> = { requested: ['Beantragt', 'yellow'], approved: ['Genehmigt', 'green'], rejected: ['Abgelehnt', 'red'], cancelled: ['Zurückgezogen', 'gray'] };
 export const period = (a: { start_date: string; end_date: string }) => (a.start_date === a.end_date ? germanDate(a.start_date) : `${germanDate(a.start_date)} – ${germanDate(a.end_date)}`);
-export const days = (n: number) => `${qty(n)} ${n === 1 ? 'Tag' : 'Tage'}`;
+export const days = (n: number) => tr('hr')(n === 1 ? '{v0} Tag' : '{v0} Tage', { v0: qty(n) });
 
 const HR_TABS: [string, string][] = [
   ['overview', 'Übersicht'],
@@ -47,7 +50,7 @@ export function Hr({ tab }: { tab?: string }) {
           <span>{tx('Gehalt, Bankdaten, Steuer-ID und andere sensible Felder sind für dich gesperrt – sie sehen nur Administratoren und die in den Einstellungen freigegebenen Personen.')}</span>
         </div>
       )}
-      {tabs.length > 1 && <Tabs tabs={tabs as [string, string][]} value={t} onChange={(v) => navigate(`personal/${v}`)} />}
+      {tabs.length > 1 && <Tabs tabs={(tabs as [string, string][]).map(([k, l]): [string, string] => [k, tx(l)])} value={t} onChange={(v) => navigate(`personal/${v}`)} />}
       {t === 'overview' && <Overview />}
       {t === 'employees' && <HrEmployees canSensitive={m.can_sensitive} defaultState={m.default_state} states={m.states} />}
       {t === 'absences' && <HrAbsences />}
@@ -179,7 +182,7 @@ function MyArea({ me, onChange }: { me: any; onChange: () => void }) {
             <table className="t">
               <tbody>
                 <tr><td className="muted">{tx('Eintritt')}</td><td>{germanDate(e.start_date)}</td></tr>
-                <tr><td className="muted">{tx('Wochenstunden')}</td><td>{qty(e.weekly_hours)} ({e.work_days.map((x: number) => ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'][x - 1]).join(', ')})</td></tr>
+                <tr><td className="muted">{tx('Wochenstunden')}</td><td>{qty(e.weekly_hours)} ({e.work_days.map((x: number) => tx(['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'][x - 1])).join(', ')})</td></tr>
                 <tr><td className="muted">{tx('Vorgesetzte/r')}</td><td>{e.manager || '–'}</td></tr>
                 <tr><td className="muted">{tx('Feiertage in')}</td><td>{me.states[e.state] ?? e.state}</td></tr>
               </tbody>
@@ -213,7 +216,7 @@ function MyArea({ me, onChange }: { me: any; onChange: () => void }) {
                     <td>{period(a)}</td>
                     <td className="num">{days(a.days)}</td>
                     <td>
-                      <Badge tone={ABS_STATUS[a.status]?.[1]}>{ABS_STATUS[a.status]?.[0]}</Badge>
+                      <Badge tone={ABS_STATUS[a.status]?.[1]}>{tx(ABS_STATUS[a.status]?.[0] ?? '')}</Badge>
                       {a.decision_note && <div className="muted small">{a.decision_note}</div>}
                     </td>
                     <td style={{ textAlign: 'right' }}>
@@ -344,7 +347,7 @@ function MyChecklist({ c, onChange }: { c: any; onChange: () => void }) {
   const tx = useT('hr');
   return (
     <div style={{ marginBottom: 10 }}>
-      <strong>{c.name}</strong> {c.status === 'done' && <Badge tone="green">erledigt</Badge>}
+      <strong>{c.name}</strong> {c.status === 'done' && <Badge tone="green">{tx('erledigt')}</Badge>}
       {c.items.map((i: any) => (
         <label key={i.id} className="check" style={{ opacity: i.assignee === 'employee' ? 1 : 0.65 }}>
           <input type="checkbox" checked={i.done} disabled={i.assignee !== 'employee'} onChange={async (ev) => (await act(() => api.post(`/api/me/hr/checklists/${c.id}/items/${i.id}`, { done: ev.target.checked }))) && onChange()} /> {i.title}
@@ -390,7 +393,7 @@ export function AbsenceModal({ mode, employees, employeeId, onClose, onDone }: {
       )}
       <div className="grid2">
         <Field label={tx('Art')}>
-          <Select value={f.type} onChange={set('type')} options={ABS_TYPES} />
+          <Select value={f.type} onChange={set('type')} options={ABS_TYPES.map(([k, l]): [string, string] => [k, tx(l)])} />
         </Field>
         {f.type === 'other' && (
           <Field label={tx('Bezeichnung')}>
@@ -450,7 +453,7 @@ export function TeamCalendar({ compact }: { compact?: boolean }) {
     return x?.items.find((i: any) => i.employee_id === empId && i.start_date <= date && i.end_date >= date);
   };
   const dow = (day: number) => new Date(ym.y, ym.m, day).getDay();
-  const title = new Date(ym.y, ym.m, 1).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+  const title = fmtDate(new Date(ym.y, ym.m, 1), { month: 'long', year: 'numeric' });
   return (
     <div className="card" data-tour="hr-calendar">
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
@@ -486,7 +489,7 @@ export function TeamCalendar({ compact }: { compact?: boolean }) {
                     const a = cell(id, day);
                     const date = `${ym.y}-${pad(ym.m + 1)}-${pad(day)}`;
                     return (
-                      <td key={day} className={`${[0, 6].includes(dow(day)) ? 'we' : ''}${hol.has(date) ? ' hol' : ''}${a ? ` abs ${a.type}${a.status === 'requested' ? ' req' : ''}` : ''}`} title={a ? `${name}: ${a.label || { vacation: 'Urlaub', sick: 'Krank', other: 'Sonstiges', away: 'Abwesend' }[a.type as string]}${a.status === 'requested' ? (' ' + tx('(beantragt)')) : ''}` : undefined} />
+                      <td key={day} className={`${[0, 6].includes(dow(day)) ? 'we' : ''}${hol.has(date) ? ' hol' : ''}${a ? ` abs ${a.type}${a.status === 'requested' ? ' req' : ''}` : ''}`} title={a ? `${name}: ${a.label || tx(({ vacation: 'Urlaub', sick: 'Krank', other: 'Sonstiges', away: 'Abwesend' } as Record<string, string>)[a.type as string] ?? '')}${a.status === 'requested' ? (' ' + tx('(beantragt)')) : ''}` : undefined} />
                     );
                   })}
                 </tr>
@@ -496,7 +499,7 @@ export function TeamCalendar({ compact }: { compact?: boolean }) {
         </div>
       )}
       <p className="muted small">
-        <span className="bo-key vacation" /> {tx('Urlaub')} <span className="bo-key sick" /> krank <span className="bo-key other" /> sonstiges <span className="bo-key away" /> abwesend <span className="bo-key hol" /> {tx('Feiertag · schraffiert = beantragt')}
+        <span className="bo-key vacation" /> {tx('Urlaub')} <span className="bo-key sick" /> {tx('krank')} <span className="bo-key other" /> {tx('sonstiges')} <span className="bo-key away" /> {tx('abwesend')} <span className="bo-key hol" /> {tx('Feiertag · schraffiert = beantragt')}
         {!x?.holidays ? '' : (' ' + tx('· Feiertage nach {state}', { state: String(x.state) }))}
       </p>
     </div>
@@ -531,7 +534,7 @@ function Holidays({ states, defaultState }: { states: Record<string, string>; de
               {r.data.holidays.map((h: any) => (
                 <tr key={h.date}>
                   <td>{germanDate(h.date)}</td>
-                  <td className="muted">{new Date(`${h.date}T12:00:00`).toLocaleDateString('de-DE', { weekday: 'long' })}</td>
+                  <td className="muted">{fmtDate(`${h.date}T12:00:00`, { weekday: 'long' })}</td>
                   <td>{h.name}</td>
                 </tr>
               ))}

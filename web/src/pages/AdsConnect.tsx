@@ -3,7 +3,7 @@ import { api, money } from '../api';
 import { Badge, Check, CodeBox, Field, Input, Link, Select, Spinner, act, confirmAsk, toast, toastError, useLoad } from '../ui';
 import { useSession } from '../session';
 import { fromCents, toCents } from './AdsKit';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 
 /** Verbindungen: Meta and Google Ads per login, choice of the ad account, the daily budget limit, and the agency's apps. */
 
@@ -38,10 +38,10 @@ export function AdsConnections() {
   );
 }
 
-const expires = (iso: string | null) => {
+const expires = (iso: string | null, t: (s: string, v?: Record<string, string>) => string) => {
   if (!iso) return null;
   const days = Math.round((Date.parse(iso) - Date.now()) / 864e5);
-  return days < 0 ? 'abgelaufen' : days <= 14 ? `läuft in ${days} Tagen ab (wird automatisch verlängert)` : `gültig bis ${new Date(iso).toLocaleDateString('de-DE')}`;
+  return days < 0 ? t('abgelaufen') : days <= 14 ? t('läuft in {days} Tagen ab (wird automatisch verlängert)', { days: String(days) }) : t('gültig bis {date}', { date: new Date(iso).toLocaleDateString(intlLocale()) });
 };
 
 function StatusLine({ c }: { c: any }) {
@@ -80,7 +80,7 @@ function MetaCard({ c, reload }: { c: any; reload: () => void }) {
             <span className="muted">
               {' '}
               · {c.via === 'oauth' ? t('angemeldet als {v0}', { v0: String(c.account_email || t('Meta-Login')) }) : t('Token von Hand')}
-              {expires(c.token_expires_at) ? ` · ${expires(c.token_expires_at)}` : ''}
+              {expires(c.token_expires_at, t) ? ` · ${expires(c.token_expires_at, t)}` : ''}
             </span>
           </p>
           {c.last_error && <p style={{ color: 'var(--red)' }}>{c.last_error}</p>}

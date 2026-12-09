@@ -50,7 +50,7 @@ export function GoogleBusinessSettings() {
   return (
     <div className="card" style={{ maxWidth: 720 }} data-tour="google-business">
       <h2>
-        <Icon name="place" size={18} /> {tx('Google-Unternehmensprofil')} {v.ready ? <Badge tone="green">verbunden</Badge> : v.connected ? <Badge tone="yellow">{tx('Standort wählen')}</Badge> : null}
+        <Icon name="place" size={18} /> {tx('Google-Unternehmensprofil')} {v.ready ? <Badge tone="green">{tx('verbunden')}</Badge> : v.connected ? <Badge tone="yellow">{tx('Standort wählen')}</Badge> : null}
       </h2>
       <p className="muted small">
         {tx('Mit dem Google-Konto, das dein Unternehmensprofil verwaltet: alle Bewertungen samt Antworten abrufen, direkt hier antworten (auch ändern und löschen) und Beiträge veröffentlichen – auch per Workflow. Ohne Verbindung nutzt die App den API-Schlüssel unten (Places API).')}
@@ -254,7 +254,7 @@ export function GooglePostsPanel() {
           <Input value={f.image_url} onChange={(v) => setF({ ...f, image_url: v })} placeholder="https://…/bild.jpg" />
         </Field>
         <Field label={tx('Button')}>
-          <Select value={f.cta_type} onChange={(v) => setF({ ...f, cta_type: v })} placeholder={tx('kein Button')} options={CTA} />
+          <Select value={f.cta_type} onChange={(v) => setF({ ...f, cta_type: v })} placeholder={tx('kein Button')} options={CTA.map(([k, l]) => [k, tx(l)] as [string, string])} />
         </Field>
         {f.cta_type && f.cta_type !== 'CALL' && (
           <Field label={tx('Button-Link')}>
@@ -277,7 +277,7 @@ export function GooglePostsPanel() {
                   {p.summary.length > 140 ? `${p.summary.slice(0, 140)}…` : p.summary}
                   <div className="muted small">
                     {p.source}
-                    {p.cta_type ? (' ' + tx('· Button: {v0}', { v0: String(CTA.find(([k]) => k === p.cta_type)?.[1] ?? p.cta_type) })) : ''}
+                    {p.cta_type ? (' ' + tx('· Button: {v0}', { v0: tx(String(CTA.find(([k]) => k === p.cta_type)?.[1] ?? p.cta_type)) })) : ''}
                     {p.image_url ? (' ' + tx('· mit Bild')) : ''}
                   </div>
                 </td>
@@ -316,7 +316,7 @@ export function GooglePostStep({ step, set }: { step: any; set: (patch: any) => 
       </Field>
       <div className="grid2">
         <Field label={tx('Button')}>
-          <Select value={step.cta_type ?? ''} onChange={(v) => set({ cta_type: v })} placeholder={tx('kein Button')} options={CTA} />
+          <Select value={step.cta_type ?? ''} onChange={(v) => set({ cta_type: v })} placeholder={tx('kein Button')} options={CTA.map(([k, l]) => [k, tx(l)] as [string, string])} />
         </Field>
         {step.cta_type && step.cta_type !== 'CALL' && (
           <Field label={tx('Button-Link (Platzhalter erlaubt)')}>

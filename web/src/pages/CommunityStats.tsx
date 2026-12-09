@@ -36,7 +36,7 @@ export function StatsTab({ group }: { group: any }) {
           {tx('Zeitraum:')} {a ? `${dayLabel(a.range.from)} – ${dayLabel(a.range.to)}` : '…'}
         </p>
         <div style={{ width: 200 }}>
-          <Select value={days} onChange={setDays} options={[['7', 'Letzte 7 Tage'], ['30', 'Letzte 30 Tage'], ['90', 'Letzte 90 Tage'], ['365', 'Letztes Jahr']]} />
+          <Select value={days} onChange={setDays} options={[['7', tx('Letzte 7 Tage')], ['30', tx('Letzte 30 Tage')], ['90', tx('Letzte 90 Tage')], ['365', tx('Letztes Jahr')]]} />
         </div>
       </div>
       {r.error ? (
@@ -47,13 +47,13 @@ export function StatsTab({ group }: { group: any }) {
         <>
           <SortableGrid id="community-stats" className="cma-kpis" data-tour="community-stats">
             <Kpi label={tx('Mitglieder')} value={a.totals.members} note={tx('{new_in_range} neu · {left_in_range} gegangen', { new_in_range: String(a.totals.new_in_range), left_in_range: String(a.totals.left_in_range) })} />
-            <Kpi label={tx('Aktiv heute')} value={a.totals.dau_today} note={`Ø ${String(a.totals.dau_avg).replace('.', ',')} pro Tag`} />
+            <Kpi label={tx('Aktiv heute')} value={a.totals.dau_today} note={tx('Ø {n} pro Tag', { n: String(a.totals.dau_avg).replace('.', ',') })} />
             <Kpi label={tx('Engagement')} value={pct(a.totals.engagement_rate)} note={tx('{mau} von {members} in 30 Tagen aktiv', { mau: String(a.totals.mau), members: String(a.totals.members) })} />
             <Kpi label={tx('MRR (netto)')} value={euro(a.revenue.mrr_cents, a.revenue.currency)} note={tx('{v0} im Jahr', { v0: euro(a.revenue.arr_cents, a.revenue.currency) })} />
-            <Kpi label={tx('Zahlende')} value={a.revenue.paying} note={tx('{trialing} in der Testphase{v0}', { trialing: String(a.revenue.trialing), v0: a.revenue.past_due ? ` · ${a.revenue.past_due} Zahlung offen` : '' })} />
+            <Kpi label={tx('Zahlende')} value={a.revenue.paying} note={tx('{trialing} in der Testphase{v0}', { trialing: String(a.revenue.trialing), v0: a.revenue.past_due ? ` · ${tx('{n} Zahlung offen', { n: String(a.revenue.past_due) })}` : '' })} />
             <Kpi label={tx('Abwanderung')} value={pct(a.churn.paying_rate)} note={tx('Zahlende · alle Mitglieder {v0}', { v0: pct(a.churn.members_rate) })} tone={a.churn.paying_rate > 10 ? 'red' : undefined} />
-            <Kpi label={tx('Testphase → Abo')} value={pct(a.trials.conversion_rate)} note={`${a.trials.started} gestartet · ${a.trials.converted} umgewandelt · ${a.trials.lost} verloren`} />
-            <Kpi label={tx('Beiträge pro Tag')} value={String(a.totals.posts_per_day).replace('.', ',')} note={`${a.totals.comments_per_day.toString().replace('.', ',')} Kommentare pro Tag`} />
+            <Kpi label={tx('Testphase → Abo')} value={pct(a.trials.conversion_rate)} note={tx('{started} gestartet · {converted} umgewandelt · {lost} verloren', { started: String(a.trials.started), converted: String(a.trials.converted), lost: String(a.trials.lost) })} />
+            <Kpi label={tx('Beiträge pro Tag')} value={String(a.totals.posts_per_day).replace('.', ',')} note={tx('{n} Kommentare pro Tag', { n: a.totals.comments_per_day.toString().replace('.', ',') })} />
           </SortableGrid>
           {a.requests.pending > 0 && (
             <div className="cma-note">
@@ -62,16 +62,16 @@ export function StatsTab({ group }: { group: any }) {
           )}
           <SortableGrid id="community.stats" className="cma-grid">
             <Sec title={tx('Mitglieder')} lead={tx('Alle, die zum Ende des Tages dabei waren.')}>
-              <LineChart area height={240} data={shaped(a.members, [{ key: 'total', label: 'Mitglieder', values: a.members.map((x: any) => x.total) }])} />
+              <LineChart area height={240} data={shaped(a.members, [{ key: 'total', label: tx('Mitglieder'), values: a.members.map((x: any) => x.total) }])} />
             </Sec>
             <Sec title={tx('Neu und gegangen')} lead={tx('Wer pro Tag dazukam und wer ging (Kündigung, Zahlung fehlgeschlagen, Entfernung).')}>
-              <ColumnChart stacked height={240} data={shaped(a.members, [{ key: 'joined', label: 'Neu', values: a.members.map((x: any) => x.joined) }, { key: 'left', label: 'Gegangen', values: a.members.map((x: any) => x.left) }])} />
+              <ColumnChart stacked height={240} data={shaped(a.members, [{ key: 'joined', label: tx('Neu'), values: a.members.map((x: any) => x.joined) }, { key: 'left', label: tx('Gegangen'), values: a.members.map((x: any) => x.left) }])} />
             </Sec>
             <Sec title={tx('Aktive Mitglieder pro Tag')} lead={tx('Wer an dem Tag die Community geöffnet hat.')}>
-              <LineChart height={240} data={shaped(a.dau, [{ key: 'dau', label: 'Aktiv', values: a.dau.map((x: any) => x.n) }])} />
+              <LineChart height={240} data={shaped(a.dau, [{ key: 'dau', label: tx('Aktiv'), values: a.dau.map((x: any) => x.n) }])} />
             </Sec>
             <Sec title={tx('Beiträge und Kommentare pro Tag')}>
-              <ColumnChart stacked height={240} data={shaped(a.activity, [{ key: 'posts', label: 'Beiträge', values: a.activity.map((x: any) => x.posts) }, { key: 'comments', label: 'Kommentare', values: a.activity.map((x: any) => x.comments) }])} />
+              <ColumnChart stacked height={240} data={shaped(a.activity, [{ key: 'posts', label: tx('Beiträge'), values: a.activity.map((x: any) => x.posts) }, { key: 'comments', label: tx('Kommentare'), values: a.activity.map((x: any) => x.comments) }])} />
             </Sec>
             <Sec title={tx('Umsatz nach Stufe')} lead={tx('Monatlich wiederkehrend, netto (Jahresbeiträge geteilt durch 12, ohne Testphasen und Einmalzahlungen).')}>
               {a.revenue.by_tier.length ? (

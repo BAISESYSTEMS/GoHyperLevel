@@ -23,10 +23,10 @@ export function ImportModal({ group, onClose, onDone }: { group: any; onClose: (
           value={tab}
           onChange={setTab}
           tabs={[
-            ['members', 'Mitglieder importieren'],
-            ['posts', 'Beiträge importieren'],
-            ['export', 'Exportieren'],
-            ['skool', 'Umzug von Skool'],
+            ['members', tx('Mitglieder importieren')],
+            ['posts', tx('Beiträge importieren')],
+            ['export', tx('Exportieren')],
+            ['skool', tx('Umzug von Skool')],
           ]}
         />
         {tab === 'members' && <Members group={group} onDone={onDone} />}
@@ -96,7 +96,7 @@ function Members({ group, onDone }: { group: any; onDone: () => void }) {
         </button>
         {plan && (
           <div style={{ width: 230 }}>
-            <Select value={dateOrder} onChange={(v) => (setDateOrder(v), setPlan(null))} options={[['auto', 'Datum: automatisch erkennen'], ['dmy', 'Datum: Tag/Monat/Jahr'], ['mdy', 'Datum: Monat/Tag/Jahr']]} />
+            <Select value={dateOrder} onChange={(v) => (setDateOrder(v), setPlan(null))} options={[['auto', tx('Datum: automatisch erkennen')], ['dmy', tx('Datum: Tag/Monat/Jahr')], ['mdy', tx('Datum: Monat/Tag/Jahr')]]} />
           </div>
         )}
       </div>
@@ -108,16 +108,16 @@ function Members({ group, onDone }: { group: any; onDone: () => void }) {
             </div>
           ))}
           <div className="cma-chips">
-            <Badge tone="green">{plan.counts.new} neu</Badge>
+            <Badge tone="green">{tx('{n} neu', { n: String(plan.counts.new) })}</Badge>
             <Badge tone="blue">{plan.counts.contact_exists} {tx('Kontakte bekannt')}</Badge>
             <Badge>{plan.counts.member_exists} {tx('schon dabei')}</Badge>
             <Badge tone={plan.counts.invalid ? 'red' : 'gray'}>{plan.counts.invalid} {tx('ungültig')}</Badge>
-            <Badge>{plan.counts.duplicate} doppelt</Badge>
+            <Badge>{tx('{n} doppelt', { n: String(plan.counts.duplicate) })}</Badge>
           </div>
           <h4 style={{ margin: '4px 0 0' }}>{tx('Zuordnung der Spalten')}</h4>
           <div className="cma-two">
             {['email', 'name', 'first_name', 'last_name', 'joined', 'tier', 'points'].map((f) => (
-              <Field key={f} label={FIELD_LABEL[f]}>
+              <Field key={f} label={tx(FIELD_LABEL[f])}>
                 <Select
                   value={mapping[f] ?? plan.columns[f] ?? ''}
                   onChange={(v) => {
@@ -166,7 +166,7 @@ function Members({ group, onDone }: { group: any; onDone: () => void }) {
                     <td>{i.joined_at ? d(i.joined_at) : '–'}</td>
                     <td>{plan.tiers.find((t: any) => t.id === i.tier_id)?.name ?? '–'}</td>
                     <td>
-                      <Badge tone={STATE[i.state][1]}>{STATE[i.state][0]}</Badge>
+                      <Badge tone={STATE[i.state][1]}>{tx(STATE[i.state][0])}</Badge>
                       {i.reason && <div className="muted small">{i.reason}</div>}
                     </td>
                   </tr>
@@ -311,7 +311,7 @@ function SkoolGuide({ onStart }: { onStart: () => void }) {
         </li>
         <li>{tx('Ordne die Skool-Stufen deinen Stufen zu und entscheide, ob die Mitglieder eine E-Mail mit dem Link bekommen.')}</li>
         <li>
-          {tx('Beiträge, die du behalten willst, kopierst du als Markdown-Dateien (eine pro Beitrag, mit')} <code>title</code> und <code>date</code> {tx('oben) und importierst sie unter')} <strong>{tx('Beiträge importieren')}</strong>.
+          {tx('Beiträge, die du behalten willst, kopierst du als Markdown-Dateien (eine pro Beitrag, mit')} <code>title</code> {tx('und')} <code>date</code> {tx('oben) und importierst sie unter')} <strong>{tx('Beiträge importieren')}</strong>.
         </li>
         <li>{tx('Zahlende Mitglieder legen ihr Abo bei dir neu an – dafür schickst du ihnen den Einladungs-Link der Beitrittsseite. Zahlungsdaten lassen sich nicht aus Skool mitnehmen.')}</li>
       </ol>

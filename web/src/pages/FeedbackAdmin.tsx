@@ -24,13 +24,14 @@ function Section({ title, children, open }: { title: ReactNode; children: ReactN
 }
 
 function KV({ rows }: { rows: [string, ReactNode][] }) {
+  const t = useT('feedback');
   const shown = rows.filter(([, v]) => v !== undefined && v !== null && v !== '');
   if (!shown.length) return null;
   return (
     <dl className="fb-kv">
       {shown.map(([k, v]) => (
         <div key={k}>
-          <dt>{k}</dt>
+          <dt>{t(k)}</dt>
           <dd>{v}</dd>
         </div>
       ))}
@@ -52,10 +53,10 @@ function Diagnostics({ d, kind }: { d: any; kind: string }) {
           ['Sub-Account', d.location_name],
           ['Rolle', d.role],
           ['Version', [d.app_version ? `App ${d.app_version}` : '', d.build ? `Web-Build ${d.build}` : '', d.server_version ? `Server ${d.server_version}` : ''].filter(Boolean).join(' · ')],
-          ['Achtung', stale ? 'Der Browser lief mit einer älteren Web-Version (Seite nicht neu geladen).' : ''],
+          ['Achtung', stale ? t('Der Browser lief mit einer älteren Web-Version (Seite nicht neu geladen).') : ''],
           ['Browser', [d.browser, d.os].filter(Boolean).join(' · ')],
           ['Gerät', dv.model ? `${dv.manufacturer ? `${dv.manufacturer} ` : ''}${dv.model} · Android ${dv.android ?? '?'}${dv.sdk ? ` (API ${dv.sdk})` : ''}` : ''],
-          ['Fenster', [d.viewport, d.screen].filter(Boolean).join(' · Bildschirm ')],
+          ['Fenster', [d.viewport, d.screen].filter(Boolean).join(` · ${t('Bildschirm')} `)],
           ['Sprache / Zone', [d.language, d.timezone].filter(Boolean).join(' · ')],
           ['Request-ID', d.request_id ? <span className="mono">{d.request_id}</span> : ''],
           ['User-Agent', d.user_agent ? <span className="mono small">{d.user_agent}</span> : ''],
@@ -168,7 +169,7 @@ export function BugTriagePanel({ ticketId, onChanged }: { ticketId: string; onCh
             )}
             {f.kind === 'auto' && (
               <span>
-                <strong>{f.occurrences}×</strong> aufgetreten
+                <strong>{f.occurrences}×</strong> {t('aufgetreten')}
               </span>
             )}
             <span>
@@ -180,11 +181,11 @@ export function BugTriagePanel({ ticketId, onChanged }: { ticketId: string; onCh
           </div>
           <KV
             rows={[
-              ['Art', `${KIND[f.kind]?.[0] ?? f.kind}${f.platform === 'android' ? ' · Android-App' : f.platform === 'server' ? ' · Server' : ''}`],
-              ['Schweregrad', SEVERITY[f.severity] ?? f.severity],
+              ['Art', `${t(KIND[f.kind]?.[0] ?? f.kind)}${f.platform === 'android' ? ' ' + t('· Android-App') : f.platform === 'server' ? ' · Server' : ''}`],
+              ['Schweregrad', SEVERITY[f.severity] ? t(SEVERITY[f.severity]) : f.severity],
               ['Bereich', f.area],
               ['Erstes / letztes Mal', f.kind === 'auto' ? `${dt(f.first_seen_at)} / ${ago(f.last_seen_at)}` : ''],
-              ['Version', f.version ? `${f.kind === 'wish' ? 'umgesetzt' : 'behoben'} in ${f.version}${f.public_note ? ` – ${f.public_note}` : ''}` : ''],
+              ['Version', f.version ? `${f.kind === 'wish' ? t('umgesetzt in {version}', { version: f.version }) : t('behoben in {version}', { version: f.version })}${f.public_note ? ` – ${f.public_note}` : ''}` : ''],
               ['Begründung', f.status.key === 'abgelehnt' ? f.public_note : ''],
             ]}
           />
@@ -226,7 +227,7 @@ export function BugTriagePanel({ ticketId, onChanged }: { ticketId: string; onCh
               </button>
             )}
             {f.kind === 'wish' && (
-              <button className="btn small ghost" onClick={() => patch({ hidden: !f.hidden }, f.hidden ? 'Wieder sichtbar' : 'Ausgeblendet')}>
+              <button className="btn small ghost" onClick={() => patch({ hidden: !f.hidden }, f.hidden ? t('Wieder sichtbar') : t('Ausgeblendet'))}>
                 {f.hidden ? t('In Wunschliste zeigen') : t('In Wunschliste ausblenden')}
               </button>
             )}
@@ -235,7 +236,7 @@ export function BugTriagePanel({ ticketId, onChanged }: { ticketId: string; onCh
             <Section title={`${f.kind === 'auto' ? t('Betroffene Nutzer') : t('Melder')} (${f.reporters.length})`} open={f.kind !== 'auto'}>
               {f.reporters.map((r: any) => (
                 <div key={r.user_id} className="fb-person">
-                  <strong>{r.name}</strong> <span className="muted small">{[r.role, r.location_name, r.link === 'reporter' ? '' : 'betroffen'].filter(Boolean).join(' · ')}</span>
+                  <strong>{r.name}</strong> <span className="muted small">{[r.role, r.location_name, r.link === 'reporter' ? '' : t('betroffen')].filter(Boolean).join(' · ')}</span>
                   <div className="muted small">{r.email}</div>
                 </div>
               ))}
@@ -303,7 +304,7 @@ export function BugTriagePanel({ ticketId, onChanged }: { ticketId: string; onCh
                     #{c.number} {c.title}
                     <small className="muted">
                       {' '}
-                      · {KIND[c.kind]?.[0]} · {c.status.label}
+                      · {t(KIND[c.kind]?.[0] ?? '')} · {t(c.status.label)}
                     </small>
                   </span>
                 </label>
@@ -349,7 +350,7 @@ export function BugTriagePanel({ ticketId, onChanged }: { ticketId: string; onCh
           title={t('Öffentlich antworten')}
           onClose={() => setDialog(null)}
           footer={
-            <button className="btn" disabled={!form.reply.trim()} onClick={() => patch({ reply: form.reply }, 'Antwort gesendet')}>
+            <button className="btn" disabled={!form.reply.trim()} onClick={() => patch({ reply: form.reply }, t('Antwort gesendet'))}>
               {t('Senden')}
             </button>
           }
@@ -367,7 +368,7 @@ export function BugTriagePanel({ ticketId, onChanged }: { ticketId: string; onCh
           title={t('Ablehnen')}
           onClose={() => setDialog(null)}
           footer={
-            <button className="btn danger" onClick={() => patch({ status: 'abgelehnt', reason: form.reason }, 'Abgelehnt')}>
+            <button className="btn danger" onClick={() => patch({ status: 'abgelehnt', reason: form.reason }, t('Abgelehnt'))}>
               {t('Ablehnen')}
             </button>
           }
@@ -395,7 +396,7 @@ function TriageTable({ params, empty }: { params: string; empty: string }) {
           <tr>
             <th>#</th>
             <th>{t('Titel')}</th>
-            <th>Status</th>
+            <th>{t('Status')}</th>
             <th>{t('Stimmen / Vorkommen')}</th>
             <th>{t('Von')}</th>
             <th>{t('Zuletzt')}</th>
@@ -412,9 +413,9 @@ function TriageTable({ params, empty }: { params: string; empty: string }) {
               <td>
                 <StatusPill s={r.status} />
               </td>
-              <td>{r.kind === 'wish' ? t('{votes} Stimmen', { votes: String(r.votes) }) : r.kind === 'auto' ? `${r.occurrences}×` : SEVERITY[r.severity] || '–'}</td>
+              <td>{r.kind === 'wish' ? t('{votes} Stimmen', { votes: String(r.votes) }) : r.kind === 'auto' ? `${r.occurrences}×` : (SEVERITY[r.severity] ? t(SEVERITY[r.severity]) : '–')}</td>
               <td className="small">
-                {r.reporter || (r.kind === 'auto' ? 'automatisch' : '–')}
+                {r.reporter || (r.kind === 'auto' ? t('automatisch') : '–')}
                 {r.origin ? <span className="muted"> · {r.origin}</span> : null}
               </td>
               <td className="small muted">{ago(r.last_seen_at || r.created_at)}</td>
@@ -481,7 +482,7 @@ export function AgencyFeedback() {
           ['reports', 'Offene Meldungen'],
           ['wishes', 'Top-Wünsche'],
           ['auto', 'Häufigste Fehler'],
-        ]}
+        ].map(([k, l]): [string, string] => [k, t(l)])}
         value={tab}
         onChange={setTab}
       />

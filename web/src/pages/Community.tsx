@@ -8,7 +8,7 @@ import { lazyPages } from '../lazy';
 import { MoreFields } from '../areas/fields';
 import { communityMoreValues } from '../areas/marketing-fields';
 import { SortableGrid } from '../sortable/Sortable';
-import { useT } from '../i18n';
+import { fmtTime, useT } from '../i18n';
 
 const { JoinTab } = lazyPages(() => import('./CommunityJoin'), 'JoinTab');
 const { StatsTab } = lazyPages(() => import('./CommunityStats'), 'StatsTab');
@@ -35,12 +35,12 @@ const toLocalInput = (iso?: string) => {
 };
 const fromLocalInput = (v: string) => (v ? new Date(v).toISOString() : '');
 
-function accessText(g: any, courses: any[]) {
+function accessText(g: any, courses: any[], tx: ReturnType<typeof useT>) {
   const a = g.access ?? {};
-  if (a.mode === 'courses') return `Kurse: ${(a.course_ids ?? []).map((id: string) => courses.find((c) => c.id === id)?.title ?? '?').join(', ') || '–'}`;
-  if (a.mode === 'tags') return `Tags: ${(a.tags ?? []).join(', ') || '–'}`;
-  if (a.mode === 'join') return MODE_LABEL.join;
-  return MODE_LABEL.all;
+  if (a.mode === 'courses') return tx('Kurse: {list}', { list: (a.course_ids ?? []).map((id: string) => courses.find((c) => c.id === id)?.title ?? '?').join(', ') || '–' });
+  if (a.mode === 'tags') return tx('Tags: {list}', { list: (a.tags ?? []).join(', ') || '–' });
+  if (a.mode === 'join') return tx(MODE_LABEL.join);
+  return tx(MODE_LABEL.all);
 }
 
 // --- list page ------------------------------------------------------------------------------
@@ -92,7 +92,7 @@ function DigestSettings() {
         <h2>{tx('Tägliche Zusammenfassung')}</h2>
         <Check checked={v.digest_enabled} onChange={(x) => setV({ ...v, digest_enabled: x })} label={tx('Mitgliedern einmal am Tag ihre ungelesenen Benachrichtigungen mailen')} />
         <Field label={tx('Ab Uhrzeit')} hint={tx('In der Zeitzone des Sub-Accounts. Versand über Einstellungen → E-Mail & SMS (SMTP); Mitglieder können sie im Profil abbestellen.')}>
-          <Select value={String(v.digest_hour)} onChange={(x) => setV({ ...v, digest_hour: Number(x) })} options={Array.from({ length: 24 }, (_, h) => [String(h), `${String(h).padStart(2, '0')}:00 Uhr`] as [string, string])} />
+          <Select value={String(v.digest_hour)} onChange={(x) => setV({ ...v, digest_hour: Number(x) })} options={Array.from({ length: 24 }, (_, h) => [String(h), tx('{h}:00 Uhr', { h: String(h).padStart(2, '0') })] as [string, string])} />
         </Field>
         <button className="btn" onClick={() => act(() => api.put('/api/community/settings', { digest_enabled: v.digest_enabled, digest_hour: v.digest_hour }), tx('Gespeichert'))}>
           {tx('Speichern')}
@@ -116,7 +116,7 @@ export function Community({ tab: initial }: { tab?: string }) {
           {tx('+ Neue Gruppe')}
         </button>
       </PageHead>
-      <Tabs tabs={[['groups', 'Gruppen'], ['reports', `Meldungen${open ? ` (${open})` : ''}`], ['settings', 'Einstellungen']]} value={tab} onChange={setTab} />
+      <Tabs tabs={[['groups', tx('Gruppen')], ['reports', `${tx('Meldungen')}${open ? ` (${open})` : ''}`], ['settings', tx('Einstellungen')]]} value={tab} onChange={setTab} />
       {tab === 'reports' ? (
         <Reports onChange={groups.reload} />
       ) : tab === 'settings' ? (
@@ -133,7 +133,7 @@ export function Community({ tab: initial }: { tab?: string }) {
               </div>
               <div className="course-body">
                 <h3>{g.name}</h3>
-                <div className="muted small">{accessText(g, courses.data ?? [])}</div>
+                <div className="muted small">{accessText(g, courses.data ?? [], tx)}</div>
                 <div className="small">
                   <Icon name="contacts" size={14} /> {g.members} {tx('Mitglieder ·')} {g.posts} {tx('Beiträge')}
                   {g.upcoming_events ? (' ' + tx('· {upcoming_events} Termine', { upcoming_events: String(g.upcoming_events) })) : ''}
@@ -170,7 +170,7 @@ function Reports({ groupId, onChange }: { groupId?: string; onChange?: () => voi
     <>
       <div className="row" style={{ marginBottom: 12, alignItems: 'center' }}>
         <div style={{ width: 200 }}>
-          <Select value={status} onChange={setStatus} options={[['open', 'Offen'], ['resolved', 'Erledigt'], ['dismissed', 'Verworfen'], ['all', 'Alle']]} />
+          <Select value={status} onChange={setStatus} options={[['open', tx('Offen')], ['resolved', tx('Erledigt')], ['dismissed', tx('Verworfen')], ['all', tx('Alle')]]} />
         </div>
         <span className="muted small">{tx('Mitglieder melden Beiträge und Kommentare im Mitgliederbereich. Ab der eingestellten Zahl an Meldungen wird automatisch ausgeblendet, bis du entscheidest.')}</span>
       </div>
@@ -182,10 +182,10 @@ function Reports({ groupId, onChange }: { groupId?: string; onChange?: () => voi
             <div className="row" style={{ alignItems: 'center' }}>
               <Icon name="shield" />
               <strong className="grow">
-                {r.kind === 'post' ? tx('Beitrag') : tx('Kommentar')} {tx('in „')}{r.group_name}“
+                {tx('{kind} in „{group}“', { kind: r.kind === 'post' ? tx('Beitrag') : tx('Kommentar'), group: String(r.group_name) })}
               </strong>
-              <Badge tone={r.status === 'open' ? 'red' : 'gray'}>{r.status === 'open' ? 'offen' : r.status === 'resolved' ? 'erledigt' : 'verworfen'}</Badge>
-              {r.target?.status === 'hidden' && <Badge tone="yellow">ausgeblendet</Badge>}
+              <Badge tone={r.status === 'open' ? 'red' : 'gray'}>{r.status === 'open' ? tx('offen') : r.status === 'resolved' ? tx('erledigt') : tx('verworfen')}</Badge>
+              {r.target?.status === 'hidden' && <Badge tone="yellow">{tx('ausgeblendet')}</Badge>}
             </div>
             <p className="muted small" style={{ margin: '6px 0' }}>
               {tx('Gemeldet von')} {r.contact_id ? <Link to={`contacts/${r.contact_id}`}>{name(r)}</Link> : tx('gelöschtem Kontakt')} · {ago(r.created_at)}
@@ -282,7 +282,7 @@ function PostModal({ postId, onClose, onChanged }: { postId: string; onClose: ()
       <div className="row" style={{ alignItems: 'center', gap: 6 }}>
         <strong>{c.author_name}</strong>
         {!c.contact_id && <Badge tone="blue">Team</Badge>}
-        {c.status === 'hidden' && <Badge tone="yellow">ausgeblendet</Badge>}
+        {c.status === 'hidden' && <Badge tone="yellow">{tx('ausgeblendet')}</Badge>}
         <span className="muted small grow">{dt(c.created_at)}{c.like_count ? ` · ♥ ${c.like_count}` : ''}</span>
         {!c.parent_id && (
           <button className="btn small ghost" onClick={() => setParent(c.id)}>
@@ -361,7 +361,7 @@ function Posts({ group, onChange }: { group: any; onChange: () => void }) {
           <Select value={f.channel_id} onChange={(v) => setF({ ...f, channel_id: v })} placeholder={tx('Alle Kanäle')} options={group.channels.map((c: any) => [c.id, c.name])} />
         </div>
         <div style={{ width: 160 }}>
-          <Select value={f.status} onChange={(v) => setF({ ...f, status: v })} placeholder={tx('Alle')} options={[['visible', 'Sichtbar'], ['hidden', 'Ausgeblendet']]} />
+          <Select value={f.status} onChange={(v) => setF({ ...f, status: v })} placeholder={tx('Alle')} options={[['visible', tx('Sichtbar')], ['hidden', tx('Ausgeblendet')]]} />
         </div>
         <div className="grow" style={{ maxWidth: 280 }}>
           <Input value={f.q} onChange={(v) => setF({ ...f, q: v })} placeholder={tx('Suchen…')} />
@@ -393,10 +393,10 @@ function Posts({ group, onChange }: { group: any; onChange: () => void }) {
               <button className="btn small secondary" onClick={() => setView(p.id)}>
                 {tx('Öffnen')}
               </button>
-              <button className="btn small ghost" onClick={() => patch(p, { pinned: !p.pinned }, p.pinned ? 'Gelöst' : 'Angeheftet')}>
+              <button className="btn small ghost" onClick={() => patch(p, { pinned: !p.pinned }, p.pinned ? tx('Gelöst') : tx('Angeheftet'))}>
                 {p.pinned ? tx('Lösen') : tx('Anheften')}
               </button>
-              <button className="btn small ghost" onClick={() => patch(p, { status: p.status === 'hidden' ? 'visible' : 'hidden' }, p.status === 'hidden' ? 'Wieder sichtbar' : 'Ausgeblendet')}>
+              <button className="btn small ghost" onClick={() => patch(p, { status: p.status === 'hidden' ? 'visible' : 'hidden' }, p.status === 'hidden' ? tx('Wieder sichtbar') : tx('Ausgeblendet'))}>
                 {p.status === 'hidden' ? tx('Einblenden') : tx('Ausblenden')}
               </button>
               <button className="btn small ghost" onClick={() => del(p)}>
@@ -469,16 +469,16 @@ function Channels({ group, reload }: { group: any; reload: () => void }) {
                   <Input value={c.category} onChange={(v) => set(i, { category: v })} placeholder="–" aria-label={tx('Kategorie Kanal {v0}', { v0: i + 1 })} />
                 </td>
                 <td>
-                  <Input value={c.description} onChange={(v) => set(i, { description: v })} placeholder="optional" aria-label={tx('Beschreibung Kanal {v0}', { v0: i + 1 })} />
+                  <Input value={c.description} onChange={(v) => set(i, { description: v })} placeholder={tx('optional')} aria-label={tx('Beschreibung Kanal {v0}', { v0: i + 1 })} />
                 </td>
                 <td>
                   <input type="checkbox" checked={!!c.admin_only} onChange={(e) => set(i, { admin_only: e.target.checked ? 1 : 0 })} aria-label={tx('Nur Team schreibt in Kanal {v0}', { v0: i + 1 })} />
                 </td>
                 <td style={{ whiteSpace: 'nowrap', textAlign: 'right' }}>
-                  <button className="icon-btn" disabled={!i} onClick={() => move(i, -1)} aria-label="hoch">
+                  <button className="icon-btn" disabled={!i} onClick={() => move(i, -1)} aria-label={tx('hoch')}>
                     ↑
                   </button>
-                  <button className="icon-btn" disabled={i === rows.length - 1} onClick={() => move(i, 1)} aria-label="runter">
+                  <button className="icon-btn" disabled={i === rows.length - 1} onClick={() => move(i, 1)} aria-label={tx('runter')}>
                     ↓
                   </button>
                   <button className="btn small" disabled={!c.dirty} onClick={() => save(c)}>
@@ -506,7 +506,7 @@ function Channels({ group, reload }: { group: any; reload: () => void }) {
         </div>
         <div style={{ width: 180 }}>
           <Field label={tx('Kategorie')}>
-            <Input value={add.category} onChange={(v) => setAdd({ ...add, category: v })} placeholder="optional" />
+            <Input value={add.category} onChange={(v) => setAdd({ ...add, category: v })} placeholder={tx('optional')} />
           </Field>
         </div>
         <div className="field">
@@ -584,7 +584,7 @@ function Members({ group, onChange }: { group: any; onChange: () => void }) {
                   <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
                     {m.banned_at ? (
                       <>
-                        <Badge tone="red">gesperrt{m.ban_reason ? `: ${m.ban_reason}` : ''}</Badge>{' '}
+                        <Badge tone="red">{tx('gesperrt')}{m.ban_reason ? `: ${m.ban_reason}` : ''}</Badge>{' '}
                         <button className="btn small secondary" onClick={() => unban(m)}>
                           {tx('Entsperren')}
                         </button>
@@ -634,9 +634,9 @@ function Leaderboard({ group }: { group: any }) {
     <div className="card">
       <div className="seg" style={{ marginBottom: 12 }}>
         {[
-          ['week', '7 Tage'],
-          ['month', '30 Tage'],
-          ['all', 'Gesamt'],
+          ['week', tx('7 Tage')],
+          ['month', tx('30 Tage')],
+          ['all', tx('Gesamt')],
         ].map(([k, l]) => (
           <button key={k} className={period === k ? 'on' : ''} onClick={() => setPeriod(k)}>
             {l}
@@ -751,7 +751,7 @@ function Events({ group, onChange }: { group: any; onChange: () => void }) {
             <div className="grow">
               <strong>{e.title}</strong>
               <div className="muted small">
-                {dt(e.starts_at)} – {new Date(e.ends_at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}
+                {dt(e.starts_at)} – {fmtTime(e.ends_at)}
                 {e.link ? ` · ${e.link}` : ''}
               </div>
             </div>
@@ -804,13 +804,13 @@ function GroupSettings({ group, onSaved }: { group: any; onSaved: () => void }) 
           <ImagePicker value={g.cover_image} onChange={(v) => setG({ ...g, cover_image: v })} />
         </Field>
         <Field label="Status">
-          <Select value={g.status} onChange={(v) => setG({ ...g, status: v })} options={[['active', 'Aktiv'], ['archived', 'Archiviert (für Mitglieder unsichtbar)']]} />
+          <Select value={g.status} onChange={(v) => setG({ ...g, status: v })} options={[['active', tx('Aktiv')], ['archived', tx('Archiviert (für Mitglieder unsichtbar)')]]} />
         </Field>
       </div>
       <div className="card">
         <h2>{tx('Zugang')}</h2>
         <Field label={tx('Wer sieht die Gruppe?')}>
-          <Select value={a.mode} onChange={(v) => setA({ mode: v })} options={Object.entries(MODE_LABEL)} />
+          <Select value={a.mode} onChange={(v) => setA({ mode: v })} options={Object.entries(MODE_LABEL).map(([k, l]) => [k, tx(l)] as [string, string])} />
         </Field>
         {a.mode === 'join' && <p className="muted small">{tx('Mitglieder kommen über die öffentliche Seite herein. Stufen, Preise, Fragen und Freigabe stellst du im Tab „Beitritt“ ein.')}</p>}
         {a.mode === 'courses' && (
@@ -838,7 +838,7 @@ function GroupSettings({ group, onSaved }: { group: any; onSaved: () => void }) 
             <TagInput value={s.word_filter} onChange={(v) => setS({ word_filter: v })} placeholder={tx('Wort + Enter')} />
           </Field>
           <Field label={tx('Treffer')}>
-            <Select value={s.filter_mode} onChange={(v) => setS({ filter_mode: v })} options={[['mask', 'Mit *** ersetzen'], ['block', 'Beitrag ablehnen']]} />
+            <Select value={s.filter_mode} onChange={(v) => setS({ filter_mode: v })} options={[['mask', tx('Mit *** ersetzen')], ['block', tx('Beitrag ablehnen')]]} />
           </Field>
           <div className="grid3">
             <Field label={tx('Beiträge / Stunde')} hint={tx('je Mitglied, 0 = frei')}>
@@ -881,7 +881,7 @@ function GroupSettings({ group, onSaved }: { group: any; onSaved: () => void }) 
             {s.level_unlocks.map((u: any, i: number) => (
               <div key={i} className="row" style={{ alignItems: 'center', marginBottom: 6 }}>
                 <div style={{ width: 160 }}>
-                  <Select value={String(u.level)} onChange={(v) => setS({ level_unlocks: s.level_unlocks.map((x: any, j: number) => (j === i ? { ...x, level: Number(v) } : x)) })} options={s.levels.map((l: any, j: number) => [String(j + 1), `ab ${l.name}`] as [string, string])} />
+                  <Select value={String(u.level)} onChange={(v) => setS({ level_unlocks: s.level_unlocks.map((x: any, j: number) => (j === i ? { ...x, level: Number(v) } : x)) })} options={s.levels.map((l: any, j: number) => [String(j + 1), tx('ab {name}', { name: String(l.name) })] as [string, string])} />
                 </div>
                 <div className="grow">
                   <Select value={u.course_id} onChange={(v) => setS({ level_unlocks: s.level_unlocks.map((x: any, j: number) => (j === i ? { ...x, course_id: v } : x)) })} placeholder={tx('Kurs wählen…')} options={(courses.data ?? []).map((c) => [c.id, c.title])} />
@@ -937,18 +937,18 @@ export function CommunityGroup({ id }: { id: string }) {
       </PageHead>
       <Tabs
         tabs={[
-          ['posts', 'Beiträge'],
-          ['reports', `Meldungen${group.open_reports ? ` (${group.open_reports})` : ''}`],
-          ['channels', 'Kanäle'],
-          ['members', `Mitglieder (${group.members})`],
-          ['events', 'Termine'],
-          ['leaderboard', 'Rangliste'],
-          ['join', 'Beitritt'],
-          ['stats', 'Zahlen'],
-          ['growth', 'Wachstum'],
-          ['engage', 'Aktivierung'],
-          ['messages', 'Nachrichten'],
-          ['settings', 'Einstellungen'],
+          ['posts', tx('Beiträge')],
+          ['reports', `${tx('Meldungen')}${group.open_reports ? ` (${group.open_reports})` : ''}`],
+          ['channels', tx('Kanäle')],
+          ['members', tx('Mitglieder ({n})', { n: String(group.members) })],
+          ['events', tx('Termine')],
+          ['leaderboard', tx('Rangliste')],
+          ['join', tx('Beitritt')],
+          ['stats', tx('Zahlen')],
+          ['growth', tx('Wachstum')],
+          ['engage', tx('Aktivierung')],
+          ['messages', tx('Nachrichten')],
+          ['settings', tx('Einstellungen')],
         ]}
         value={tab}
         onChange={setTab}

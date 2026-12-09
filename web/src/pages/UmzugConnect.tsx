@@ -86,8 +86,8 @@ export function UmzugConnect({
     <div className="um-connect" data-tour="um-connect">
       <Tabs
         tabs={[
-          ['api', 'Mit Schlüssel verbinden'],
-          ['file', 'Export-Datei hochladen'],
+          ['api', t('Mit Schlüssel verbinden')],
+          ['file', t('Export-Datei hochladen')],
         ]}
         value={mode}
         onChange={(m) => onMode(m as 'api' | 'file')}
@@ -95,11 +95,11 @@ export function UmzugConnect({
       {mode === 'api' ? (
         <div className="um-two">
           <div className="card">
-            <h3>{src.label} verbinden</h3>
+            <h3>{t('{label} verbinden', { label: src.label })}</h3>
             {connected ? (
               <>
                 <p>
-                  <Badge tone="green">verbunden</Badge> <strong>{conn?.label || conn?.account}</strong>
+                  <Badge tone="green">{t('verbunden')}</Badge> <strong>{conn?.label || conn?.account}</strong>
                   {conn?.hint && <span className="muted small"> {t('· Schlüssel {hint}', { hint: conn.hint })}</span>}
                 </p>
                 <p className="muted small">{t('Der Schlüssel liegt verschlüsselt auf deinem Server und wird nur für den Umzug gelesen.')}</p>

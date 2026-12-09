@@ -54,12 +54,12 @@ export function CloudWaitlist() {
     <>
       <div className="card">
         <h3 style={{ marginTop: 0 }}>
-          {t('Warteliste')} {x.enabled ? <Badge tone="green">aktiv</Badge> : <Badge tone="gray">aus</Badge>}
+          {t('Warteliste')} {x.enabled ? <Badge tone="green">{t('aktiv')}</Badge> : <Badge tone="gray">{t('aus')}</Badge>}
         </h3>
         {x.enabled ? (
           <p style={{ margin: 0 }}>
             {t('Neue Anmeldungen, Zahlungen und Testphasen sind gesperrt; Preis- und Startseite zeigen die geplanten Tarife und das Wartelisten-Formular. Bestehende Kunden arbeiten normal weiter.')}{' '}
-            <span className="muted">{x.reason ? REASON[x.reason] : ''}</span>
+            <span className="muted">{x.reason ? t(REASON[x.reason]) : ''}</span>
           </p>
         ) : (
           <p style={{ margin: 0 }}>{t('Die Cloud ist offen: Kunden melden sich unter /start an. Das Formular nimmt keine Einträge an; die Liste unten bleibt erhalten.')}</p>
@@ -93,7 +93,7 @@ export function CloudWaitlist() {
               <thead>
                 <tr>
                   <th>{t('Eingetragen')}</th>
-                  <th>E-Mail</th>
+                  <th>{t('E-Mail')}</th>
                   <th>{t('Tarif')}</th>
                   <th>{t('Sprache')}</th>
                   <th>{t('Einwilligung')}</th>
@@ -108,8 +108,8 @@ export function CloudWaitlist() {
                       {it.email}
                       {it.name && <div className="muted small">{it.name}</div>}
                     </td>
-                    <td>{PLAN[it.plan] ?? '–'}</td>
-                    <td>{it.lang === 'en' ? t('Englisch') : t('Deutsch')}</td>
+                    <td>{PLAN[it.plan] ? t(PLAN[it.plan]) : '–'}</td>
+                    <td>{it.lang === 'en' ? t('Englisch') : it.lang === 'es' ? t('Spanisch') : t('Deutsch')}</td>
                     <td className="nowrap" title={it.consent_text}>
                       {dt(it.consent_at)}
                     </td>

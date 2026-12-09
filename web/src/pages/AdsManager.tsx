@@ -9,7 +9,7 @@ import { AdsModal, PlatformBadge, StatusBadge, fromCents, toCents } from './AdsK
 import { AdsRules } from './AdsRules';
 import { AdsWizard } from './AdsWizard';
 import { SortableGrid } from '../sortable/Sortable';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 
 /**
  * Anzeigen: create and manage Meta (Facebook/Instagram) and Google Ads campaigns. Everything is created paused;
@@ -39,7 +39,7 @@ export function AdsManager({ path }: { path: string[] }) {
           </button>
         )}
       </PageHead>
-      <Tabs tabs={TABS} value={tab} onChange={(v) => navigate(`ads/${v}`)} />
+      <Tabs tabs={TABS.map(([k, l]) => [k, t(l)] as [string, string])} value={tab} onChange={(v) => navigate(`ads/${v}`)} />
       {tab === 'campaigns' && <Campaigns />}
       {tab === 'audiences' && <AdsAudiences />}
       {tab === 'leads' && <AdsLeads />}
@@ -50,8 +50,8 @@ export function AdsManager({ path }: { path: string[] }) {
 }
 
 const VIA: Record<string, string> = { mcp: 'MCP-Client', agent: 'KI-Agent', api_key: 'API-Schlüssel', agency_key: 'Agentur-Schlüssel' };
-const int = (v: number | null | undefined) => (v ?? 0).toLocaleString('de-DE');
-const pct = (v: number | null | undefined) => (v === null || v === undefined ? '–' : `${v.toLocaleString('de-DE', { maximumFractionDigits: 2 })} %`);
+const int = (v: number | null | undefined) => (v ?? 0).toLocaleString(intlLocale());
+const pct = (v: number | null | undefined) => (v === null || v === undefined ? '–' : `${v.toLocaleString(intlLocale(), { maximumFractionDigits: 2 })} %`);
 
 type Row = {
   key: string;
@@ -107,7 +107,7 @@ function Campaigns() {
               <div>
                 <strong>{a.summary}</strong>
                 <div className="muted small">
-                  {t('Angefragt über')} {VIA[a.requested_via] ?? a.requested_via ?? 'API'}{a.requested_by_name && a.requested_by_name !== VIA[a.requested_via] ? ` (${a.requested_by_name})` : ''} {t('· {v0} · gültig bis {v1}', { v0: dt(a.created_at), v1: dt(a.expires_at) })}
+                  {t('Angefragt über')} {VIA[a.requested_via] ? t(VIA[a.requested_via]) : a.requested_via ?? 'API'}{a.requested_by_name && a.requested_by_name !== VIA[a.requested_via] ? ` (${a.requested_by_name})` : ''} {t('· {v0} · gültig bis {v1}', { v0: dt(a.created_at), v1: dt(a.expires_at) })}
                 </div>
               </div>
               <div className="actions">
@@ -148,7 +148,7 @@ function Campaigns() {
               <Stat label={t('Ausgaben')} value={money(tot.spend_cents)} sub={t('{v0} Impressionen · {v1} Klicks', { v0: int(tot.impressions), v1: int(tot.clicks) })} />
               <Stat label={t('Leads im CRM')} value={tot.crm_leads} sub={t('laut Werbeplattform: {v0}', { v0: int(tot.platform_leads) })} />
               <Stat label={t('Kosten pro Lead')} value={tot.cpl_cents === null ? '–' : money(tot.cpl_cents)} sub={t('Ausgaben ÷ Leads im CRM')} />
-              <Stat label={t('ROAS')} value={tot.roas === null ? '–' : `${tot.roas.toLocaleString('de-DE', { minimumFractionDigits: 2 })}×`} sub={t('Umsatz ÷ Ausgaben')} />
+              <Stat label={t('ROAS')} value={tot.roas === null ? '–' : `${tot.roas.toLocaleString(intlLocale(), { minimumFractionDigits: 2 })}×`} sub={t('Umsatz ÷ Ausgaben')} />
             </SortableGrid>
           )}
           {data && anyConnected && data.campaigns.length === 0 && (
@@ -215,7 +215,7 @@ function Campaigns() {
                                 {t('Budget')}
                               </button>
                               {r.managed && r.id && (
-                                <button className="btn small ghost" title={t('Als neuen Entwurf kopieren')} onClick={async () => { const c = await run(() => api.post(`/api/ads/campaigns/${r.id}/duplicate`, {}), 'Kopie als Entwurf angelegt'); if (c?.id) navigate(`ads/edit/${c.id}`); }}>
+                                <button className="btn small ghost" title={t('Als neuen Entwurf kopieren')} onClick={async () => { const c = await run(() => api.post(`/api/ads/campaigns/${r.id}/duplicate`, {}), t('Kopie als Entwurf angelegt')); if (c?.id) navigate(`ads/edit/${c.id}`); }}>
                                   {t('Duplizieren')}
                                 </button>
                               )}
@@ -251,7 +251,7 @@ function Campaigns() {
           onDone={async (cents) => {
             const r = dialog.row!;
             setDialog(null);
-            await run(() => api.post(`/api/ads/campaigns/${encodeURIComponent(r.id ?? `${r.platform}:${r.remote_id}`)}/budget`, { amount_cents: cents, type: r.budget_type ?? undefined, confirm: true }), 'Budget geändert');
+            await run(() => api.post(`/api/ads/campaigns/${encodeURIComponent(r.id ?? `${r.platform}:${r.remote_id}`)}/budget`, { amount_cents: cents, type: r.budget_type ?? undefined, confirm: true }), t('Budget geändert'));
           }}
         />
       )}
@@ -270,7 +270,7 @@ function Campaigns() {
                 onClick={async () => {
                   const a = dialog.approval;
                   setDialog(null);
-                  await run(() => api.post(`/api/ads/approvals/${a.id}/approve`, {}), 'Freigegeben und ausgeführt');
+                  await run(() => api.post(`/api/ads/approvals/${a.id}/approve`, {}), t('Freigegeben und ausgeführt'));
                 }}
               >
                 {t('Freigeben und ausführen')}
@@ -282,7 +282,7 @@ function Campaigns() {
             <strong>{dialog.approval.summary}</strong>
           </p>
           <p className="muted">
-            {t('Angefragt über')} {VIA[dialog.approval.requested_via] ?? 'API'}{dialog.approval.requested_by_name && dialog.approval.requested_by_name !== VIA[dialog.approval.requested_via] ? ` (${dialog.approval.requested_by_name})` : ''}{t('. Mit „Freigeben“ wird es sofort bei')} {dialog.approval.platform === 'meta' ? t('Meta') : 'Google'} {t('ausgeführt und im Protokoll festgehalten.')}
+            {t('Angefragt über')} {VIA[dialog.approval.requested_via] ? t(VIA[dialog.approval.requested_via]) : 'API'}{dialog.approval.requested_by_name && dialog.approval.requested_by_name !== VIA[dialog.approval.requested_via] ? ` (${dialog.approval.requested_by_name})` : ''}{t('. Mit „Freigeben“ wird es sofort bei')} {dialog.approval.platform === 'meta' ? t('Meta') : 'Google'} {t('ausgeführt und im Protokoll festgehalten.')}
           </p>
         </AdsModal>
       )}
@@ -292,7 +292,7 @@ function Campaigns() {
 
 function ActivateDialog({ row, onClose, onDone }: { row: Row; onClose: () => void; onDone: () => void }) {
   const t = useT('ads');
-  const budget = row.budget_cents ? `${money(row.budget_cents, row.currency)} ${row.budget_type === 'lifetime' ? 'insgesamt' : 'pro Tag'}` : 'dem eingestellten Budget';
+  const budget = row.budget_cents ? `${money(row.budget_cents, row.currency)} ${row.budget_type === 'lifetime' ? t('insgesamt') : t('pro Tag')}` : t('dem eingestellten Budget');
   return (
     <AdsModal
       title={t('Kampagne aktivieren?')}
@@ -309,7 +309,7 @@ function ActivateDialog({ row, onClose, onDone }: { row: Row; onClose: () => voi
       }
     >
       <p>
-        <strong>„{row.name}“</strong> bei {row.platform === 'meta' ? t('Meta (Facebook & Instagram)') : t('Google Ads')} {t('wird aktiviert.')}
+        <strong>„{row.name}“</strong> {t('bei')} {row.platform === 'meta' ? t('Meta (Facebook & Instagram)') : t('Google Ads')} {t('wird aktiviert.')}
       </p>
       <p>
         {t('Ab sofort wird')} <strong>{t('Geld ausgegeben')}</strong> {t('– bis zu {budget}. Du kannst die Kampagne jederzeit pausieren.', { budget })}

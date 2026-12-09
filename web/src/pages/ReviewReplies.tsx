@@ -25,7 +25,7 @@ export function useReplyCfg() {
 export const isAiDraft = (review: any, text: string) => (review.reply_draft_source === 'ai' || review.reply_draft_source === 'auto') && !!review.reply_draft && text === review.reply_draft;
 
 /** Tone choice and the suggest button. `onText` gets the draft and the updated review. */
-export function SuggestBar({ review, cfg, hasText, onText, label = 'KI-Antwort vorschlagen' }: { review: any; cfg: ReplyCfg | null | undefined; hasText: boolean; onText: (text: string, review: any) => void; label?: string }) {
+export function SuggestBar({ review, cfg, hasText, onText, label }: { review: any; cfg: ReplyCfg | null | undefined; hasText: boolean; onText: (text: string, review: any) => void; label?: string }) {
   const tx = useT('reviews');
   const [tone, setTone] = useState('');
   const [busy, setBusy] = useState(false);
@@ -41,7 +41,7 @@ export function SuggestBar({ review, cfg, hasText, onText, label = 'KI-Antwort v
   return (
     <span className="suggest-bar" data-tour="review-suggest">
       <button className="btn small secondary" disabled={busy || !!off} onClick={run} title={off ?? tx('Die KI schreibt einen Entwurf im Ton deines Unternehmens – du prüfst und veröffentlichst selbst.')}>
-        {busy ? tx('Schreibt …') : label}
+        {busy ? tx('Schreibt …') : (label ?? tx('KI-Antwort vorschlagen'))}
       </button>
       <select value={tone || cfg.tone} onChange={(e) => setTone(e.target.value)} aria-label={tx('Tonfall des Vorschlags')} title={tx('Tonfall dieses Vorschlags')}>
         {cfg.tones.map((t) => (
@@ -138,7 +138,7 @@ export function ReplySettingsPanel({ cfg, onSaved }: { cfg: ReplyCfg | null | un
           <Select value={v.tone} onChange={(x) => set({ tone: x })} options={cfg.tones.map((t) => [t.id, `${t.label} – ${t.hint}`] as [string, string])} />
         </Field>
         <Field label={tx('Anrede')}>
-          <Select value={v.formality} onChange={(x) => set({ formality: x as 'sie' | 'du' })} options={[['sie', 'Sie (förmlich)'], ['du', 'du (persönlich)']]} />
+          <Select value={v.formality} onChange={(x) => set({ formality: x as 'sie' | 'du' })} options={[['sie', tx('Sie (förmlich)')], ['du', tx('du (persönlich)')]]} />
         </Field>
       </div>
       <Field label={tx('Eigene Hinweise (optional)')} hint={tx('z. B. „Nenne nie Preise.“ oder „Bei Kritik immer den Rückruf anbieten.“')}>

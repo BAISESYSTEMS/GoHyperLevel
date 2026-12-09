@@ -49,7 +49,7 @@ function NewFieldModal({ field, initial, onSave, onClose }: { field: SourceField
         <Input value={label} onChange={setLabel} maxLength={100} autoFocus />
       </Field>
       <Field label={tx('Art des Feldes')}>
-        <Select value={type} onChange={setType} options={FIELD_TYPE_LABELS} />
+        <Select value={type} onChange={setType} options={FIELD_TYPE_LABELS.map(([k, l]) => [k, tx(l)] as [string, string])} />
       </Field>
     </Modal>
   );
@@ -101,7 +101,7 @@ export function UmzugMapping({ fields, mapping, custom, onChange, disabled }: { 
                       <optgroup label={tx('Standardfelder')}>
                         {STD_FIELDS.map(([k, l]) => (
                           <option key={k} value={k}>
-                            {l}
+                            {tx(l)}
                           </option>
                         ))}
                       </optgroup>

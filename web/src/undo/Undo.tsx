@@ -178,7 +178,7 @@ function Row({ e, onDone }: { e: UndoEntry; onDone: () => void }) {
   const tx = useT('undo');
   const [busy, setBusy] = useState(false);
   const badge = ACTOR_BADGE[e.actor_kind];
-  const verb = e.is_redo ? 'Wiederholen' : 'Wiederherstellen';
+  const verb = e.is_redo ? tx('Wiederholen') : tx('Wiederherstellen');
   return (
     <li className={`undo-row${e.undone_at ? ' undone' : ''}`} data-tour="history-entry">
       <span className="undo-ico">
@@ -187,8 +187,8 @@ function Row({ e, onDone }: { e: UndoEntry; onDone: () => void }) {
       <div className="undo-row-body">
         <div className="undo-row-title">{e.label}</div>
         <div className="undo-row-meta muted small">
-          {timeLabel(e.at)} · {e.mine ? 'du' : e.actor}
-          {badge && <span className="undo-badge">{badge}</span>}
+          {timeLabel(e.at)} · {e.mine ? tx('du') : e.actor}
+          {badge && <span className="undo-badge">{tx(badge)}</span>}
           {e.count > 1 && <span className="undo-badge">{tx('{count} Einträge', { count: e.count })}</span>}
           {e.undone_at && <span className="undo-badge gray">{tx('rückgängig gemacht')}</span>}
         </div>
@@ -291,7 +291,7 @@ function HistoryPanel({ onClose }: { onClose: () => void }) {
           <option value="">{tx('Alle Arten')}</option>
           {FILTER_TYPES.map(([k, n]) => (
             <option key={k} value={k}>
-              {n}
+              {tx(n)}
             </option>
           ))}
         </select>
@@ -353,6 +353,9 @@ export function HistoryButton() {
 }
 
 export function UndoLayer(): ReactNode {
+  const tu = useT('undo');
+  const tuRef = useRef(tu); // the handlers below run outside render and must see the current language
+  tuRef.current = tu;
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [conflict, setConflict] = useState<UndoConflict | null>(null);
   const [panel, setPanel] = useState(false);
@@ -369,12 +372,12 @@ export function UndoLayer(): ReactNode {
     const onEntry = (e: Event) => {
       const d = (e as CustomEvent<{ id: string; label: string; notice?: string }>).detail;
       push({ entryId: d.id, text: d.label, notice: d.notice || undefined, tone: 'change' });
-      setLive(`${d.label}. ${MOD}+Z macht das rückgängig.${d.notice ? ` ${d.notice}` : ''}`);
+      setLive(`${tuRef.current('{label}. {key}+Z macht das rückgängig.', { label: d.label, key: tuRef.current(MOD) })}${d.notice ? ` ${d.notice}` : ''}`);
     };
     const onUndone = (e: Event) => {
       const d = (e as CustomEvent<UndoneInfo>).detail;
       push({ entryId: d.redo_id ?? undefined, text: d.label, notice: d.notices?.[0], tone: 'undone' });
-      setLive(`Rückgängig gemacht: ${d.label}.${d.notices?.[0] ? ` ${d.notices[0]}` : ''}`);
+      setLive(`${tuRef.current('Rückgängig gemacht: {label}.', { label: d.label })}${d.notices?.[0] ? ` ${d.notices[0]}` : ''}`);
     };
     const onConflict = (e: Event) => setConflict((e as CustomEvent<UndoConflict>).detail);
     const onSay = (e: Event) => setLive(String((e as CustomEvent<string>).detail));
@@ -413,7 +416,7 @@ export function UndoLayer(): ReactNode {
         const last = await api.get<{ undo: UndoEntry | null; redo: UndoEntry | null }>('/api/undo/last');
         const entry = redo ? last.redo : last.undo;
         if (!entry) {
-          const msg = redo ? 'Nichts zu wiederholen.' : 'Nichts zum Rückgängigmachen.';
+          const msg = redo ? tuRef.current('Nichts zu wiederholen.') : tuRef.current('Nichts zum Rückgängigmachen.');
           push({ text: msg, tone: 'undone' });
           say(msg);
         } else await requestUndo(entry);

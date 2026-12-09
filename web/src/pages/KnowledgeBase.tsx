@@ -96,7 +96,7 @@ function ArticleEditor({ id, cats, onClose, onSaved }: { id?: string; cats: any[
           <TagInput value={a.tags ?? []} onChange={(v) => setA({ ...a, tags: v })} />
         </Field>
       </div>
-      <Tabs tabs={[['text', 'Text (Markdown)'], ['preview', 'Vorschau'], ['seo', 'SEO & Adresse']]} value={tab} onChange={setTab} />
+      <Tabs tabs={[['text', t('Text (Markdown)')], ['preview', t('Vorschau')], ['seo', t('SEO & Adresse')]]} value={tab} onChange={setTab} />
       {tab === 'text' && (
         <Field tour="kb-body" label={t('Text')} hint={t('## Überschrift, **fett**, *kursiv*, - Liste, 1. Liste, [Link](https://…), ![Bild](https://…), > Hinweis, ``` Code; ein YouTube-/Vimeo-Link allein in einer Zeile wird zum Video.')}>
           <Textarea value={a.body} onChange={(v) => setA({ ...a, body: v })} rows={16} className="mono" />
@@ -181,7 +181,7 @@ export function KnowledgeBase() {
               <Input value={q} onChange={setQ} placeholder={t('Artikel suchen…')} />
             </div>
             <div style={{ width: 170 }}>
-              <Select value={status} onChange={setStatus} placeholder={t('Alle Status')} options={[['published', 'Veröffentlicht'], ['draft', 'Entwurf']]} />
+              <Select value={status} onChange={setStatus} placeholder={t('Alle Status')} options={[['published', t('Veröffentlicht')], ['draft', t('Entwurf')]]} />
             </div>
           </div>
           {arts.loading && !arts.data ? (

@@ -85,7 +85,7 @@ function WishCard({ w, onVote, compact }: { w: Wish; onVote: (votes: number, min
               {w.origin ? ` · ${w.origin}` : ''}
             </span>
           )}
-          {w.hidden && <Badge tone="red">ausgeblendet</Badge>}
+          {w.hidden && <Badge tone="red">{tx('ausgeblendet')}</Badge>}
           {w.version && <span className="muted small">{tx('Version {version}', { version: w.version })}</span>}
         </span>
         {w.reason && <span className="muted small wish-reason">{tx('Begründung: {reason}', { reason: w.reason })}</span>}
@@ -119,8 +119,8 @@ function WishList() {
     <>
       <div className="wish-filters" data-tour="wish-filters">
         <Input value={q} onChange={setQ} placeholder={tx('Wünsche durchsuchen…')} aria-label={tx('Suchen')} />
-        <Select value={area} onChange={setArea} placeholder={tx('Alle Bereiche')} options={me?.areas ?? []} />
-        <Select value={status} onChange={setStatus} placeholder={tx('Jeder Status')} options={me?.board ?? []} />
+        <Select value={area} onChange={setArea} placeholder={tx('Alle Bereiche')} options={(me?.areas ?? []).map((a): [string, string] => [a, tx(a)])} />
+        <Select value={status} onChange={setStatus} placeholder={tx('Jeder Status')} options={(me?.board ?? []).map(([k, l]): [string, string] => [k, tx(l)])} />
         <Select
           value={sort}
           onChange={setSort}
@@ -128,7 +128,7 @@ function WishList() {
             ['votes', 'Meiste Stimmen'],
             ['new', 'Neueste'],
             ['status', 'Nach Status'],
-          ]}
+          ].map(([k, l]): [string, string] => [k, tx(l)])}
         />
         <Check checked={mine} onChange={setMine} label={tx('Nur meine & abgestimmte')} />
       </div>
@@ -171,7 +171,7 @@ function Roadmap() {
           return (
             <div key={k} className={`roadmap-col c-${k}`}>
               <h3>
-                {l} <span className="muted">{items.length}</span>
+                {tx(l)} <span className="muted">{items.length}</span>
               </h3>
               {items.length ? items.map((w) => <WishCard key={w.id} w={w} onVote={vote(w.id)} compact />) : <p className="muted small">{tx('Noch nichts.')}</p>}
             </div>
@@ -240,7 +240,7 @@ function Changelog() {
                   {lines.map((e) => (
                     <li key={e.id}>{e.title}</li>
                   ))}
-                  {silent > 0 && <li className="muted">{lines.length ? tx('und {silent} weitere Fehlerbehebung{v0}', { silent, v0: silent > 1 ? 'en' : '' }) : tx('{silent} Fehlerbehebung{v0}', { silent, v0: silent > 1 ? 'en' : '' })}</li>}
+                  {silent > 0 && <li className="muted">{lines.length ? tx.plural(silent, { one: 'und {n} weitere Fehlerbehebung', other: 'und {n} weitere Fehlerbehebungen' }) : tx.plural(silent, { one: '{n} Fehlerbehebung', other: '{n} Fehlerbehebungen' })}</li>}
                 </ul>
               </>
             )}
@@ -273,7 +273,7 @@ export function WishDetail({ id }: { id: string }) {
           <div className="wish-meta">
             <StatusPill s={w.status} /> <Badge>{w.area}</Badge>
             <span className="muted small">
-              eingereicht {dt(w.created_at)}
+              {tx('eingereicht {date}', { date: dt(w.created_at) })}
               {w.mine ? (' ' + tx('· dein Wunsch')) : w.author ? ` · ${w.author}${w.origin ? ` (${w.origin})` : ''}` : ''}
             </span>
             {data.wish.ticket && (
@@ -356,8 +356,8 @@ export function WishesPage() {
         tabs={[
           ['list', 'Alle Wünsche'],
           ['roadmap', 'Roadmap'],
-          ['changelog', me?.changelog_new ? `Was ist neu (${me.changelog_new})` : 'Was ist neu'],
-        ]}
+          ['changelog', me?.changelog_new ? `${tx('Was ist neu')} (${me.changelog_new})` : tx('Was ist neu')],
+        ].map(([k, l]): [string, string] => [k, k === 'changelog' ? l : tx(l)])}
         value={sub}
         onChange={(t) => navigate(t === 'list' ? 'wishes' : `wishes/${t}`)}
       />

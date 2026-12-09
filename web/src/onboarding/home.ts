@@ -5,7 +5,7 @@
  * not a company of your own and does not count.
  */
 
-const PRACTICE = 'Übungs-Firma (Akademie)';
+const PRACTICE = 'Übungs-Firma (Akademie)'; // i18n-ignore (compared with the name the server stores)
 
 export function adminHome(locations: readonly { name?: string | null }[]): 'agency' | 'dashboard' {
   return locations.filter((l) => l.name !== PRACTICE).length === 1 ? 'dashboard' : 'agency';

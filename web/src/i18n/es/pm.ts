@@ -871,4 +871,7 @@ export default {
   'Reststunden verfallen': 'Las horas restantes caducan',
   'Übertrag bis zu N Stunden': 'Traspaso de hasta N horas',
   'Unbegrenzter Übertrag': 'Traspaso ilimitado',
+  // names of the built-in project templates (server/services/pm-templates.ts), shown through t()
+  'Kunden-Onboarding': 'Onboarding de clientes',
+  'Website-Projekt': 'Proyecto de sitio web',
 } satisfies Catalog;

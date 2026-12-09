@@ -26,7 +26,7 @@ export function Inventory({ tab }: { tab?: string }) {
   const articles = useLoad(() => api.get('/api/inventory/articles?all=1&limit=2000'), []);
   const st = status.data;
   const refresh = () => (void status.reload(), void articles.reload(), void places.reload());
-  const label = (k: string, l: string) => (k === 'stock' && st?.low ? `${l} (${st.low} knapp)` : k === 'orders' && st?.open_orders ? `${l} (${st.open_orders})` : l);
+  const label = (k: string, l: string) => (k === 'stock' && st?.low ? tx('{name} ({n} knapp)', { name: tx(l), n: String(st.low) }) : k === 'orders' && st?.open_orders ? `${tx(l)} (${st.open_orders})` : tx(l));
   return (
     <>
       <PageHead title={tx('Lager & Einkauf')} sub={tx('Artikel, Bestände, Bestellungen und Inventur – verknüpft mit Produkten und Rechnungen.')} />
@@ -108,7 +108,7 @@ function Stock({ articles, places, loading, onChange }: { articles: any[]; place
                     </div>
                   </td>
                   <td className="num">
-                    {qty(a.qty)} {a.unit} {a.low && <Badge tone="red">knapp</Badge>}
+                    {qty(a.qty)} {a.unit} {a.low && <Badge tone="red">{tx('knapp')}</Badge>}
                   </td>
                   <td className="num">{a.min_stock ? qty(a.min_stock) : '–'}</td>
                   <td className="small">
@@ -152,11 +152,11 @@ function ArticleModal({ article, articles, places, onClose, onDone }: { article?
       name: a.name ?? '',
       variant: a.variant ?? '',
       parent_id: a.parent_id ?? '',
-      unit: a.unit ?? 'Stk',
+      unit: a.unit ?? 'Stk', // i18n-ignore (stored default unit)
       ean: a.ean ?? '',
       min_stock: a.min_stock ? String(a.min_stock) : '',
       reorder_qty: a.reorder_qty ? String(a.reorder_qty) : '',
-      supplier: a.supplier_contact_id ? { id: a.supplier_contact_id, name: a.supplier_name || 'Kontakt' } : null,
+      supplier: a.supplier_contact_id ? { id: a.supplier_contact_id, name: a.supplier_name || tx('Kontakt') } : null,
       supplier_name: a.supplier_name ?? '',
       supplier_sku: a.supplier_sku ?? '',
       product_id: a.product_id ?? '',
@@ -295,7 +295,7 @@ function ArticleModal({ article, articles, places, onClose, onDone }: { article?
                 {x.movements.slice(0, 12).map((m: any) => (
                   <tr key={m.id}>
                     <td className="muted small">{dt(m.created_at)}</td>
-                    <td>{MOVE_LABEL[m.type] ?? m.type}</td>
+                    <td>{tx(MOVE_LABEL[m.type] ?? m.type)}</td>
                     <td className="num">{m.qty > 0 ? '+' : ''}{qty(m.qty)}</td>
                     <td>{m.place}</td>
                     <td className="muted small">{m.note}</td>
@@ -334,7 +334,7 @@ function Movements({ articles, places, onChange }: { articles: any[]; places: an
         </div>
         <div style={{ width: 170 }}>
           <Field label={tx('Art')}>
-            <Select value={type} onChange={setType} placeholder={tx('Alle')} options={Object.entries(MOVE_LABEL)} />
+            <Select value={type} onChange={setType} placeholder={tx('Alle')} options={Object.entries(MOVE_LABEL).map(([v, l]) => [v, tx(l)] as [string, string])} />
           </Field>
         </div>
         <div style={{ width: 140 }}>
@@ -432,7 +432,7 @@ function MovementModal({ articles, places, initial, onClose, onDone }: { article
       </Field>
       <div className="grid2">
         <Field label={tx('Art')}>
-          <Select value={f.type} onChange={set('type')} options={[['receipt', 'Wareneingang'], ['issue', 'Warenausgang'], ['correction', 'Korrektur (+/−)'], ['transfer', 'Umlagerung']]} />
+          <Select value={f.type} onChange={set('type')} options={[['receipt', tx('Wareneingang')], ['issue', tx('Warenausgang')], ['correction', tx('Korrektur (+/−)')], ['transfer', tx('Umlagerung')]]} />
         </Field>
         <Field label={tx('Menge{v0}', { v0: art ? ` (${art.unit})` : '' })}>
           <Input value={f.qty} onChange={set('qty')} inputMode="decimal" />
@@ -480,7 +480,7 @@ function Orders({ articles, places, onChange }: { articles: any[]; places: any[]
           {tx('Neue Bestellung')}
         </button>
         <div className="tabs" style={{ margin: 0, border: 0 }}>
-          {[['open', 'Offen'], ['received', 'Geliefert'], ['cancelled', 'Storniert'], ['all', 'Alle']].map(([k, l]) => (
+          {[['open', tx('Offen')], ['received', tx('Geliefert')], ['cancelled', tx('Storniert')], ['all', tx('Alle')]].map(([k, l]) => (
             <button key={k} className={k === filter ? 'on' : ''} onClick={() => setFilter(k)}>
               {l}
             </button>
@@ -496,7 +496,7 @@ function Orders({ articles, places, onChange }: { articles: any[]; places: any[]
               <tr>
                 <th>{tx('Nummer')}</th>
                 <th>{tx('Lieferant')}</th>
-                <th>Status</th>
+                <th>{tx('Status')}</th>
                 <th className="num">{tx('Positionen')}</th>
                 <th className="num">{tx('Summe')}</th>
                 <th>{tx('Erwartet')}</th>
@@ -508,7 +508,7 @@ function Orders({ articles, places, onChange }: { articles: any[]; places: any[]
                   <td className="mono">{o.number}</td>
                   <td>{o.supplier_name || '–'}</td>
                   <td>
-                    <Badge tone={O_STATUS[o.status]?.[1]}>{O_STATUS[o.status]?.[0] ?? o.status}</Badge>
+                    <Badge tone={O_STATUS[o.status]?.[1]}>{tx(O_STATUS[o.status]?.[0] ?? o.status)}</Badge>
                   </td>
                   <td className="num">{o.lines}</td>
                   <td className="num">{money(o.total_cents)}</td>
@@ -634,17 +634,17 @@ function OrderView({ id, places, onClose, onEdit, onDone }: { id: string; places
         <>
           {o.status === 'draft' && <button className="btn secondary" onClick={() => onEdit(o)}>{tx('Bearbeiten')}</button>}
           {['draft', 'ordered'].includes(o.status) && !o.lines.some((l: any) => l.received > 0) && (
-            <button className="btn ghost danger-text" onClick={async () => confirmAsk(tx('Bestellung stornieren?')) && (await act2(() => api.post(`/api/inventory/orders/${id}/cancel`, {}), 'Storniert'))}>
+            <button className="btn ghost danger-text" onClick={async () => confirmAsk(tx('Bestellung stornieren?')) && (await act2(() => api.post(`/api/inventory/orders/${id}/cancel`, {}), tx('Storniert')))}>
               {tx('Stornieren')}
             </button>
           )}
           <span style={{ flex: 1 }} />
           {o.status === 'draft' && (
             <>
-              <button className="btn secondary" onClick={() => act2(() => api.post(`/api/inventory/orders/${id}/place`, {}), 'Als bestellt markiert')}>
+              <button className="btn secondary" onClick={() => act2(() => api.post(`/api/inventory/orders/${id}/place`, {}), tx('Als bestellt markiert'))}>
                 {tx('Als bestellt markieren')}
               </button>
-              <button className="btn" disabled={!o.contact_email} title={o.contact_email ? undefined : tx('Der Lieferant braucht einen Kontakt mit E-Mail-Adresse')} onClick={() => act2(() => api.post(`/api/inventory/orders/${id}/send`, {}), 'Gesendet')}>
+              <button className="btn" disabled={!o.contact_email} title={o.contact_email ? undefined : tx('Der Lieferant braucht einen Kontakt mit E-Mail-Adresse')} onClick={() => act2(() => api.post(`/api/inventory/orders/${id}/send`, {}), tx('Gesendet'))}>
                 <Icon name="send" /> {tx('Per E-Mail senden')}
               </button>
             </>
@@ -659,7 +659,7 @@ function OrderView({ id, places, onClose, onEdit, onDone }: { id: string; places
                     api.post(`/api/inventory/orders/${id}/receive`, {
                       lines: o.lines.map((l: any) => ({ line_id: l.id, qty: Number((recv[l.id] ?? String(Math.max(0, l.qty - l.received))).replace(',', '.')), place_id: place || undefined })).filter((l: any) => l.qty > 0),
                     }),
-                  'Wareneingang gebucht',
+                  tx('Wareneingang gebucht'),
                 )
               }
             >
@@ -670,7 +670,7 @@ function OrderView({ id, places, onClose, onEdit, onDone }: { id: string; places
       }
     >
       <p>
-        <Badge tone={O_STATUS[o.status]?.[1]}>{O_STATUS[o.status]?.[0]}</Badge> {o.contact_name || o.supplier_name} {o.contact_email && <span className="muted">· {o.contact_email}</span>}
+        <Badge tone={O_STATUS[o.status]?.[1]}>{tx(O_STATUS[o.status]?.[0] ?? o.status)}</Badge> {o.contact_name || o.supplier_name} {o.contact_email && <span className="muted">· {o.contact_email}</span>}
         {o.expected_at && <span className="muted"> {tx('· erwartet {v0}', { v0: germanDate(o.expected_at) })}</span>}
       </p>
       {o.notes && <p className="muted">{o.notes}</p>}
@@ -746,7 +746,7 @@ function Counts({ places, onChange }: { places: any[]; onChange: () => void }) {
               <tr>
                 <th>{tx('Inventur')}</th>
                 <th>{tx('Lagerort')}</th>
-                <th>Status</th>
+                <th>{tx('Status')}</th>
                 <th className="num">{tx('Gezählt')}</th>
                 <th>{tx('Gestartet')}</th>
               </tr>
@@ -757,9 +757,9 @@ function Counts({ places, onChange }: { places: any[]; onChange: () => void }) {
                   <td>
                     <strong>{c.name}</strong>
                   </td>
-                  <td>{c.place || 'alle'}</td>
+                  <td>{c.place || tx('alle')}</td>
                   <td>
-                    <Badge tone={c.status === 'open' ? 'blue' : c.status === 'closed' ? 'green' : 'gray'}>{{ open: 'läuft', closed: 'abgeschlossen', cancelled: 'verworfen' }[c.status as string] ?? c.status}</Badge>
+                    <Badge tone={c.status === 'open' ? 'blue' : c.status === 'closed' ? 'green' : 'gray'}>{{ open: tx('läuft'), closed: tx('abgeschlossen'), cancelled: tx('verworfen') }[c.status as string] ?? c.status}</Badge>
                   </td>
                   <td className="num">
                     {c.counted} / {c.lines}
@@ -796,7 +796,7 @@ function CountCreate({ places, onClose, onDone }: { places: any[]; onClose: () =
         </>
       }
     >
-      <Field label="Name">
+      <Field label={tx('Name')}>
         <Input value={name} onChange={setName} />
       </Field>
       <Field label={tx('Lagerort')} hint={tx('Leer = alle Lagerorte')}>
@@ -852,7 +852,7 @@ function CountView({ id, onClose }: { id: string; onClose: () => void }) {
       }
     >
       <p className="muted">
-        {c.place_id ? tx('Ein Lagerort') : tx('Alle Lagerorte')} · {c.summary.counted} von {c.summary.lines} {tx('gezählt ·')} {c.summary.differences} {tx('Differenzen')}
+        {c.place_id ? tx('Ein Lagerort') : tx('Alle Lagerorte')} · {tx('{counted} von {lines} gezählt · {differences} Differenzen', { counted: String(c.summary.counted), lines: String(c.summary.lines), differences: String(c.summary.differences) })}
         {c.summary.differences ? (' ' + tx('(Überschuss {v0}, Fehlbestand {v1})', { v0: money(c.summary.surplus_value_cents), v1: money(c.summary.shortage_value_cents) })) : ''}
       </p>
       <div className="table-wrap" style={{ maxHeight: 420, overflowY: 'auto' }}>
@@ -1022,7 +1022,7 @@ function PlaceModal({ place, onClose, onDone }: { place?: any; onClose: () => vo
       }
     >
       <div className="grid2">
-        <Field label="Name">
+        <Field label={tx('Name')}>
           <Input value={name} onChange={setName} placeholder={tx('z. B. Regal A, Transporter')} />
         </Field>
         <Field label={tx('Kürzel')}>
@@ -1048,7 +1048,7 @@ function InvSettings() {
         {tx('Wenn eine Rechnung bezahlt (oder versendet) wird, bucht HyperLevel die Positionen aus dem Lager aus. Eine Position wird einem Artikel zugeordnet über die Artikelnummer im Text (z. B. „[KAFFEE-500]“), das verknüpfte Produkt oder den Artikelnamen. Bei Zweifeln wird nichts geraten – die Position bleibt unberührt. Jede Rechnung wird nur einmal ausgebucht.')}
       </p>
       <Field label={tx('Ausbuchen, wenn die Rechnung …')}>
-        <Select value={f.auto_issue_on} onChange={(v) => setF({ ...f, auto_issue_on: v })} options={[['paid', 'bezahlt ist'], ['sent', 'versendet wird'], ['off', 'nie (nur von Hand)']]} />
+        <Select value={f.auto_issue_on} onChange={(v) => setF({ ...f, auto_issue_on: v })} options={[['paid', tx('bezahlt ist')], ['sent', tx('versendet wird')], ['off', tx('nie (nur von Hand)')]]} />
       </Field>
       <Check checked={f.allow_negative} onChange={(v) => setF({ ...f, allow_negative: v })} label={tx('Negativen Bestand erlauben (sonst wird ein zu großer Warenausgang abgelehnt)')} />
       <div style={{ marginTop: 12 }}>

@@ -33,7 +33,7 @@ function Card({ b, catalogue, first }: { b: BoardItem; catalogue: ReturnType<typ
           {b.viewers.length > 0 && <span className="bd-badge tone-purple">{b.viewers.length} live</span>}
         </span>
         <span className="muted small">
-          {t('{widgets} Widgets ·', { widgets: b.widgets })} {b.mine ? t('von dir') : t('von {v0}', { v0: b.owner_name || 'unbekannt' })} · {ago(b.updated_at)}
+          {b.mine ? t('{widgets} Widgets · von dir', { widgets: b.widgets }) : t('{widgets} Widgets · von {owner}', { widgets: b.widgets, owner: b.owner_name || t('unbekannt') })} · {ago(b.updated_at)}
         </span>
       </span>
     </Link>
@@ -69,8 +69,8 @@ export function BoardList({ tab }: { tab: 'boards' | 'vorlagen' }) {
       </PageHead>
       <Tabs
         tabs={[
-          ['boards', 'Meine Boards'],
-          ['vorlagen', 'Vorlagen'],
+          ['boards', t('Meine Boards')],
+          ['vorlagen', t('Vorlagen')],
         ]}
         value={tab}
         onChange={(v) => navigate(v === 'boards' ? 'boards' : `boards/${v}`)}

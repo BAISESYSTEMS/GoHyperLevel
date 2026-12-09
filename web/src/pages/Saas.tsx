@@ -5,7 +5,7 @@ import { Badge, Check, CodeBox, Copy, Empty, Field, Input, Modal, Select, Spinne
 import { MoreFields } from '../areas/fields';
 import { SAAS_STATUS } from './SaasBilling';
 import { SortableGrid } from '../sortable/Sortable';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 
 /**
  * Agentur → SaaS: sell sub-accounts to your own customers. Overview (MRR, statuses, churn,
@@ -52,7 +52,7 @@ export function StatusBadge({ status }: { status?: string | null }) {
   const t = useT('agency');
   if (!status) return <Badge>{t('kein Tarif')}</Badge>;
   const [label, tone] = SAAS_STATUS[status] ?? [status, 'gray'];
-  return <Badge tone={tone}>{label}</Badge>;
+  return <Badge tone={tone}>{t(label)}</Badge>;
 }
 
 const euros = (cents: number) => (cents ? String(cents / 100).replace('.', ',') : '');
@@ -130,11 +130,11 @@ function Overview({ goSettings }: { goSettings: () => void }) {
                     <td>
                       {r.name}
                       <div className="muted small">
-                        {r.plan} · {r.interval === 'year' ? t('jährlich') : 'monatlich'}
+                        {r.plan} · {r.interval === 'year' ? t('jährlich') : t('monatlich')}
                       </div>
                     </td>
                     <td className="nowrap">{money(r.amount_cents, r.currency)}</td>
-                    <td>{r.ends ? <Badge tone="yellow">endet</Badge> : <StatusBadge status={r.status} />}</td>
+                    <td>{r.ends ? <Badge tone="yellow">{t('endet')}</Badge> : <StatusBadge status={r.status} />}</td>
                   </tr>
                 ))}
               </tbody>
@@ -151,7 +151,7 @@ function Overview({ goSettings }: { goSettings: () => void }) {
             {x.events.map((e: any) => (
               <li key={e.id}>
                 <span className="muted small nowrap">{ago(e.at)}</span>
-                <strong>{EVENT_LABEL[e.type] ?? e.type}</strong>
+                <strong>{EVENT_LABEL[e.type] ? t(EVENT_LABEL[e.type]) : e.type}</strong>
                 <span>{e.location_name ?? '–'}</span>
                 <span className="muted small">{e.detail}</span>
               </li>
@@ -253,8 +253,8 @@ function PlanEditor({ plan, settings, onClose, onSaved }: { plan?: any; settings
       </p>
       <div className="grid3">
         {LIMIT_LABELS.map(([k, label]) => (
-          <Field key={k} label={label}>
-            <Input type="number" min={0} value={f.limits[k]} onChange={(v) => setF({ ...f, limits: { ...f.limits, [k]: v } })} placeholder="unbegrenzt" />
+          <Field key={k} label={t(label)}>
+            <Input type="number" min={0} value={f.limits[k]} onChange={(v) => setF({ ...f, limits: { ...f.limits, [k]: v } })} placeholder={t('unbegrenzt')} />
           </Field>
         ))}
       </div>
@@ -262,8 +262,8 @@ function PlanEditor({ plan, settings, onClose, onSaved }: { plan?: any; settings
       <h4>{t('Mehrverbrauch (E-Mails, SMS, KI)')}</h4>
       <div className="grid3">
         {USAGE.map(([k, label]) => (
-          <Field key={k} label={t('{label} über dem Limit', { label })} hint={f.overage[k] === 'bill' ? t('Kunde zahlt {v0} je Stück', { v0: resale(k) }) : undefined}>
-            <Select value={f.overage[k]} onChange={(v) => setF({ ...f, overage: { ...f.overage, [k]: v } })} options={[['block', 'sperren'], ['bill', 'weiterberechnen (Stripe)']]} />
+          <Field key={k} label={t('{label} über dem Limit', { label: t(label) })} hint={f.overage[k] === 'bill' ? t('Kunde zahlt {v0} je Stück', { v0: resale(k) }) : undefined}>
+            <Select value={f.overage[k]} onChange={(v) => setF({ ...f, overage: { ...f.overage, [k]: v } })} options={[['block', t('sperren')], ['bill', t('weiterberechnen (Stripe)')]]} />
           </Field>
         ))}
       </div>
@@ -297,7 +297,7 @@ function Plans({ settings }: { settings: any }) {
               <div className="saas-plan-top">
                 <h3>{p.name}</h3>
                 <span>
-                  {!p.active && <Badge>inaktiv</Badge>} {!p.public && <Badge tone="purple">versteckt</Badge>}
+                  {!p.active && <Badge>{t('inaktiv')}</Badge>} {!p.public && <Badge tone="purple">{t('versteckt')}</Badge>}
                 </span>
               </div>
               <div className="saas-price">
@@ -311,7 +311,7 @@ function Plans({ settings }: { settings: any }) {
               <ul className="saas-limits">
                 {LIMIT_LABELS.filter(([k]) => p.limits?.[k] !== undefined && p.limits?.[k] !== null).map(([k, label]) => (
                   <li key={k}>
-                    {Number(p.limits[k]).toLocaleString('de-DE')} {label}
+                    {Number(p.limits[k]).toLocaleString(intlLocale())} {t(label)}
                     {USAGE.some(([u]) => u === k) && p.overage?.[k] === 'bill' ? (' ' + t('(+ Mehrverbrauch)')) : ''}
                   </li>
                 ))}
@@ -393,7 +393,7 @@ function AccountEditor({ row, plans, onClose, onSaved }: { row: any; plans: any[
       {sub && (
         <p>
           {t('Jetzt:')} <strong>{row.plan?.name}</strong> <StatusBadge status={sub.status} /> {sub.billing === 'stripe' ? <Badge tone="blue">Stripe</Badge> : <Badge>{t('ohne Stripe')}</Badge>}
-          {sub.cancel_at_period_end ? <Badge tone="yellow">endet {d(sub.current_period_end)}</Badge> : null}
+          {sub.cancel_at_period_end ? <Badge tone="yellow">{t('endet {date}', { date: d(sub.current_period_end) })}</Badge> : null}
         </p>
       )}
       <div className="grid2">
@@ -401,26 +401,26 @@ function AccountEditor({ row, plans, onClose, onSaved }: { row: any; plans: any[
           <Select value={f.plan_id} onChange={(v) => setF({ ...f, plan_id: v })} options={plans.map((p) => [p.id, p.name] as [string, string])} />
         </Field>
         <Field label={t('Abrechnung')}>
-          <Select value={iv} onChange={(v) => setF({ ...f, interval: v })} options={intervals.map((i) => [i, i === 'year' ? 'jährlich' : 'monatlich'] as [string, string])} />
+          <Select value={iv} onChange={(v) => setF({ ...f, interval: v })} options={intervals.map((i) => [i, i === 'year' ? t('jährlich') : t('monatlich')] as [string, string])} />
         </Field>
       </div>
       {stripeLive ? (
         <>
           <p className="muted small">{t('Läuft über Stripe: eine Tarif-Änderung stellt das Abo bei Stripe um (anteilige Verrechnung). Der Status kommt von Stripe.')}</p>
           <div className="actions">
-            <button className="btn" disabled={busy} onClick={() => run(() => api.put(`/api/saas/locations/${row.location_id}`, { plan_id: f.plan_id, interval: iv }), 'Tarif geändert')}>
+            <button className="btn" disabled={busy} onClick={() => run(() => api.put(`/api/saas/locations/${row.location_id}`, { plan_id: f.plan_id, interval: iv }), t('Tarif geändert'))}>
               {t('Tarif ändern')}
             </button>
             {sub.cancel_at_period_end ? (
-              <button className="btn secondary" disabled={busy} onClick={() => run(() => api.post(`/api/saas/locations/${row.location_id}/cancel`, { undo: true }), 'Kündigung zurückgenommen')}>
+              <button className="btn secondary" disabled={busy} onClick={() => run(() => api.post(`/api/saas/locations/${row.location_id}/cancel`, { undo: true }), t('Kündigung zurückgenommen'))}>
                 {t('Kündigung zurücknehmen')}
               </button>
             ) : (
-              <button className="btn secondary" disabled={busy} onClick={() => confirmAsk(t('Zum Ende des Zeitraums kündigen?')) && run(() => api.post(`/api/saas/locations/${row.location_id}/cancel`, {}), 'Gekündigt')}>
+              <button className="btn secondary" disabled={busy} onClick={() => confirmAsk(t('Zum Ende des Zeitraums kündigen?')) && run(() => api.post(`/api/saas/locations/${row.location_id}/cancel`, {}), t('Gekündigt'))}>
                 {t('Zum Laufzeitende kündigen')}
               </button>
             )}
-            <button className="btn ghost" disabled={busy} onClick={() => confirmAsk(t('Abo sofort beenden? Das Konto wird nur noch lesbar.')) && run(() => api.post(`/api/saas/locations/${row.location_id}/cancel`, { now: true }), 'Beendet')}>
+            <button className="btn ghost" disabled={busy} onClick={() => confirmAsk(t('Abo sofort beenden? Das Konto wird nur noch lesbar.')) && run(() => api.post(`/api/saas/locations/${row.location_id}/cancel`, { now: true }), t('Beendet'))}>
               {t('Sofort beenden')}
             </button>
           </div>
@@ -438,10 +438,10 @@ function AccountEditor({ row, plans, onClose, onSaved }: { row: any; plans: any[
           {f.mode === 'manual' ? (
             <>
               <Field label="Status" hint={t('z. B. „pausiert“ sperrt das Konto auf nur lesen')}>
-                <Select value={f.status} onChange={(v) => setF({ ...f, status: v })} options={Object.entries(SAAS_STATUS).map(([k, [l]]) => [k, l] as [string, string])} />
+                <Select value={f.status} onChange={(v) => setF({ ...f, status: v })} options={Object.entries(SAAS_STATUS).map(([k, [l]]) => [k, t(l)] as [string, string])} />
               </Field>
               <div className="actions">
-                <button className="btn" disabled={busy || !f.plan_id} onClick={() => run(() => api.put(`/api/saas/locations/${row.location_id}`, { plan_id: f.plan_id, interval: iv, status: f.status }), 'Tarif gespeichert')}>
+                <button className="btn" disabled={busy || !f.plan_id} onClick={() => run(() => api.put(`/api/saas/locations/${row.location_id}`, { plan_id: f.plan_id, interval: iv, status: f.status }), t('Tarif gespeichert'))}>
                   {t('Speichern')}
                 </button>
                 {sub && (
@@ -512,13 +512,13 @@ function Accounts() {
           </thead>
           <tbody>
             {list.map((r) => {
-              const lim = (k: string) => (r.limits?.[k] === null || r.limits?.[k] === undefined ? '' : ` / ${Number(r.limits[k]).toLocaleString('de-DE')}`);
+              const lim = (k: string) => (r.limits?.[k] === null || r.limits?.[k] === undefined ? '' : ` / ${Number(r.limits[k]).toLocaleString(intlLocale())}`);
               return (
                 <tr key={r.location_id}>
                   <td>{r.name}</td>
                   <td>
                     {r.plan?.name ?? <span className="muted">–</span>}
-                    {r.subscription && <div className="muted small">{r.subscription.billing === 'stripe' ? 'Stripe' : t('ohne Stripe')} · {r.subscription.interval === 'year' ? t('jährlich') : 'monatlich'}</div>}
+                    {r.subscription && <div className="muted small">{r.subscription.billing === 'stripe' ? 'Stripe' : t('ohne Stripe')} · {r.subscription.interval === 'year' ? t('jährlich') : t('monatlich')}</div>}
                   </td>
                   <td>
                     {r.subscription ? <StatusBadge status={r.subscription.status} /> : <span className="muted">–</span>} {r.subscription?.cancel_at_period_end ? <Badge tone="yellow">{t('gekündigt')}</Badge> : null}
@@ -526,7 +526,7 @@ function Accounts() {
                   <td className="nowrap">{r.subscription?.current_period_end ? d(r.subscription.current_period_end) : '–'}</td>
                   {['emails', 'sms', 'ai'].map((k) => (
                     <td key={k} className="nowrap small">
-                      {(r.usage?.[k] ?? 0).toLocaleString('de-DE')}
+                      {(r.usage?.[k] ?? 0).toLocaleString(intlLocale())}
                       <span className="muted">{lim(k)}</span>
                     </td>
                   ))}
@@ -605,9 +605,9 @@ function Settings({ data, onChange }: { data: any; onChange: (s: any) => void })
   const [f, setF] = useState<any>(() => ({ ...data, unit_cost: { ...data.unit_cost } }));
   const [busy, setBusy] = useState(false);
   const [check, setCheck] = useState<any>(null);
-  const save = async (body: any, ok = 'Gespeichert') => {
+  const save = async (body: any, ok?: string) => {
     setBusy(true);
-    const r = await act(() => api.put('/api/saas/settings', body), ok);
+    const r = await act(() => api.put('/api/saas/settings', body), ok ?? t('Gespeichert'));
     setBusy(false);
     if (r) {
       onChange(r);
@@ -619,7 +619,7 @@ function Settings({ data, onChange }: { data: any; onChange: (s: any) => void })
     <>
       <div className="card" style={{ maxWidth: 820 }}>
         <h2 style={{ marginTop: 0 }}>
-          <Icon name="card" /> {t('Agentur-Stripe')} {data.connected ? <Badge tone="green">verbunden</Badge> : <Badge>{t('nicht verbunden')}</Badge>} {data.connected && <Badge tone={data.live ? 'blue' : 'yellow'}>{data.live ? t('Live') : t('Testmodus')}</Badge>}
+          <Icon name="card" /> {t('Agentur-Stripe')} {data.connected ? <Badge tone="green">{t('verbunden')}</Badge> : <Badge>{t('nicht verbunden')}</Badge>} {data.connected && <Badge tone={data.live ? 'blue' : 'yellow'}>{data.live ? t('Live') : t('Testmodus')}</Badge>}
         </h2>
         <p className="muted" style={{ marginTop: 0 }}>
           {t('Dein eigenes Stripe-Konto für die Abos deiner Kunden – getrennt vom Stripe, das ein Sub-Account für seine eigenen Rechnungen nutzt.')}
@@ -632,7 +632,7 @@ function Settings({ data, onChange }: { data: any; onChange: (s: any) => void })
         <Field label={t('Secret Key')} hint={t('Stripe-Dashboard → Entwickler → API-Schlüssel (zum Ausprobieren sk_test_…)')}>
           <Input type="password" value={keys.secret_key} onChange={(v) => setKeys({ ...keys, secret_key: v.trim() })} placeholder={data.key_set ? t('gespeichert ({key_hint}) – leer lassen zum Behalten', { key_hint: String(data.key_hint) }) : t('sk_live_… oder sk_test_…')} autoComplete="off" />
         </Field>
-        <h3>Webhook {data.webhook_set ? <Badge tone="green">eingerichtet</Badge> : <Badge tone="yellow">fehlt</Badge>}</h3>
+        <h3>Webhook {data.webhook_set ? <Badge tone="green">{t('eingerichtet')}</Badge> : <Badge tone="yellow">{t('fehlt')}</Badge>}</h3>
         <MoreFields id="saas-webhook" label={t('Webhook einrichten')} values={[data.key_set && !data.webhook_set]}>
         <ol className="steps small">
           <li>{t('Stripe → Entwickler → Webhooks → „Endpunkt hinzufügen“')}</li>
@@ -722,7 +722,7 @@ function Settings({ data, onChange }: { data: any; onChange: (s: any) => void })
         </div>
         <div className="grid3">
           {USAGE.map(([k, label]) => (
-            <Field key={k} label={t('Deine Kosten je {v0} (Cent)', { v0: label === 'E-Mails' ? 'E-Mail' : label === 'KI-Aufrufe' ? t('KI-Aufruf') : 'SMS' })}>
+            <Field key={k} label={t('Deine Kosten je {v0} (Cent)', { v0: label === 'E-Mails' ? t('E-Mail') : label === 'KI-Aufrufe' ? t('KI-Aufruf') : 'SMS' })}>
               <Input value={String(f.unit_cost?.[k] ?? '').replace('.', ',')} onChange={(v) => setF({ ...f, unit_cost: { ...f.unit_cost, [k]: v } })} inputMode="decimal" />
             </Field>
           ))}
@@ -764,10 +764,10 @@ export function SaasAdmin() {
       <div className="saas-subtabs" data-tour="saas-tabs">
         <Tabs
           tabs={[
-            ['overview', 'Übersicht'],
-            ['plans', 'Tarife'],
-            ['accounts', 'Kunden-Abos'],
-            ['settings', 'Einstellungen'],
+            ['overview', t('Übersicht')],
+            ['plans', t('Tarife')],
+            ['accounts', t('Kunden-Abos')],
+            ['settings', t('Einstellungen')],
           ]}
           value={tab}
           onChange={setTab}

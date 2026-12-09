@@ -78,7 +78,7 @@ export function NewBoard({ catalogue, onClose, initial }: { catalogue: Catalogue
   const [scope, setScope] = useState<'personal' | 'shared'>('personal');
   const [busy, setBusy] = useState(false);
   const install = useInstall();
-  const blank: Pick = { key: '', starter: true, name: 'Leeres Board', description: 'Du fügst die Widgets selbst hinzu – oder sagst dem Board, was du sehen willst.', icon: 'boards', accent: '', widgets: 0, preview: [] };
+  const blank: Pick = { key: '', starter: true, name: tx('Leeres Board'), description: tx('Du fügst die Widgets selbst hinzu – oder sagst dem Board, was du sehen willst.'), icon: 'boards', accent: '', widgets: 0, preview: [] };
   const picks = [blank, ...(data?.starters ?? []).map(fromStarter), ...(data?.mine ?? []).map(fromTemplate)];
   const cur = picks.find((p) => p.key === key) ?? blank;
   return (
@@ -111,7 +111,7 @@ export function NewBoard({ catalogue, onClose, initial }: { catalogue: Catalogue
       }
     >
       <div className="grid2">
-        <Field label="Name">
+        <Field label={tx('Name')}>
           <Input value={name} onChange={setName} placeholder={cur.name} maxLength={80} autoFocus />
         </Field>
         <div className="field">
@@ -226,7 +226,7 @@ function Detail({ p, catalogue, onClose, onChanged }: { p: Pick; catalogue: Cata
           {p.description && <p>{p.description}</p>}
           {t && (
             <p className="muted small">
-              {tx('{category_label} · Version {version} · von', { category_label: t.category_label, version: t.version })} {t.author || 'unbekannt'}
+              {tx('{category_label} · Version {version} · von {author}', { category_label: t.category_label, version: t.version, author: t.author || tx('unbekannt') })}
               {t.scope === 'marketplace' ? (' ' + tx('· {installs}× installiert', { installs: t.installs })) : ''}
             </p>
           )}
@@ -292,8 +292,8 @@ export function Gallery({ catalogue }: { catalogue: Catalogue | null }) {
   const section = (title: string, list: Pick[], note?: string) =>
     list.length > 0 && (
       <section className="bd-section">
-        <h3>{title}</h3>
-        {note && <p className="muted small">{note}</p>}
+        <h3>{tx(title)}</h3>
+        {note && <p className="muted small">{tx(note)}</p>}
         <div className="bd-tiles">
           {list.map((p) => (
             <Tile key={p.key} p={p} catalogue={catalogue} onOpen={() => setOpen(p)} />
@@ -347,7 +347,7 @@ export function Gallery({ catalogue }: { catalogue: Catalogue | null }) {
         <>
           {section('Zum Starten', data.starters.map(fromStarter))}
           {section('Meine Vorlagen', data.mine.map(fromTemplate), 'Nur in diesem Sub-Account sichtbar – oder im Marktplatz veröffentlicht.')}
-          {section(`Aus dem ${data.names.marktplatz}`, data.marketplace.map(fromTemplate), 'Von anderen Sub-Accounts dieser Installation veröffentlicht. Vor dem Installieren siehst du, was eine Vorlage liest und zeigt.')}
+          {section(tx('Aus dem {name}', { name: data.names.marktplatz }), data.marketplace.map(fromTemplate), 'Von anderen Sub-Accounts dieser Installation veröffentlicht. Vor dem Installieren siehst du, was eine Vorlage liest und zeigt.')}
           {none && <Empty>{tx('Keine Vorlage passt zu deiner Suche.')}</Empty>}
         </>
       )}

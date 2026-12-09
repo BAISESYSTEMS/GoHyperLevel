@@ -78,7 +78,7 @@ export function CloudData({ me, reload }: { me: CloudMe; reload: () => void }) {
 
       <div className="card" data-tour="cloud-support">
         <h3 style={{ marginTop: 0 }}>
-          {tx('Support-Zugriff')} {t.support.active ? <Badge tone="yellow">{tx('freigegeben bis {v0}', { v0: d(t.support.until) })}</Badge> : <Badge>aus</Badge>}
+          {tx('Support-Zugriff')} {t.support.active ? <Badge tone="yellow">{tx('freigegeben bis {v0}', { v0: d(t.support.until) })}</Badge> : <Badge>{tx('aus')}</Badge>}
         </h3>
         <p className="muted">
           {tx('Standardmäßig kann niemand vom Anbieter dein Konto öffnen. Wenn du Hilfe möchtest, gib den Zugriff für eine Zeit frei. Jeder Zugriff steht in deinem Protokoll (Einstellungen → Protokoll).')}
@@ -86,7 +86,7 @@ export function CloudData({ me, reload }: { me: CloudMe; reload: () => void }) {
         <div className="row" style={{ alignItems: 'flex-end' }}>
           <div className="grow">
             <Field label={tx('Freigabe')}>
-              <Select value={support} onChange={setSupport} options={SUPPORT} />
+              <Select value={support} onChange={setSupport} options={SUPPORT.map(([k, l]) => [k, tx(l)])} />
             </Field>
           </div>
           <button className="btn" style={{ marginBottom: 12 }} onClick={async () => (await act(() => api.put('/api/cloud/support', { hours: Number(support) }), Number(support) ? tx('Freigegeben') : tx('Widerrufen'))) && reload()}>

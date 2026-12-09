@@ -49,7 +49,7 @@ export default function XrViewer({ kind, id, name, onClose }: { kind: 'board' | 
   const tx = useT('xr');
   const canvas = useRef<HTMLCanvasElement>(null);
   const runtime = useRef<Runtime | null>(null);
-  const [status, setStatus] = useState('Lädt …');
+  const [status, setStatus] = useState('');
   const [error, setError] = useState('');
   const [support, setSupport] = useState<XrSupport>({ vr: false, ar: false });
   const [inSession, setInSession] = useState(false);
@@ -125,7 +125,7 @@ export default function XrViewer({ kind, id, name, onClose }: { kind: 'board' | 
           <Icon name="glasses" size={20} />
           <div>
             <b>{name}</b>
-            <span className="xr-status" role="status">{error || status}</span>
+            <span className="xr-status" role="status">{error || status || tx('Lädt …')}</span>
           </div>
         </div>
         <div className="xr-actions">
@@ -140,7 +140,7 @@ export default function XrViewer({ kind, id, name, onClose }: { kind: 'board' | 
             </button>
           )}
           {kind === 'board' && canRecord() && (
-            <button type="button" className="btn secondary" onClick={async () => setMic((await warmUpMicrophone()) ?? 'Mikrofon ist erlaubt.')} title={tx('Für die Sprachsteuerung im Headset: den Browser jetzt fragen, nicht erst im Raum')}>
+            <button type="button" className="btn secondary" onClick={async () => setMic((await warmUpMicrophone()) ?? tx('Mikrofon ist erlaubt.'))} title={tx('Für die Sprachsteuerung im Headset: den Browser jetzt fragen, nicht erst im Raum')}>
               <Icon name="mic" size={16} /> {tx('Mikrofon erlauben')}
             </button>
           )}

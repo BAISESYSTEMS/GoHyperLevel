@@ -2,7 +2,7 @@ import { api, d, money } from '../api';
 import { Icon } from '../icons';
 import { useSession } from '../session';
 import { Badge, Link, Spinner, act, confirmAsk, useLoad } from '../ui';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 
 /**
  * SaaS mode, sub-account side: the plan state the shell needs (hidden areas, billing banner)
@@ -109,8 +109,8 @@ function Meter({ label, used, limit, billed }: { label: string; used: number; li
       <div className="saas-meter-head">
         <span>{label}</span>
         <strong>
-          {used.toLocaleString('de-DE')}
-          <span className="muted"> / {unlimited ? 'unbegrenzt' : limit!.toLocaleString('de-DE')}</span>
+          {used.toLocaleString(intlLocale())}
+          <span className="muted"> / {unlimited ? 'unbegrenzt' : limit!.toLocaleString(intlLocale())}</span>
         </strong>
       </div>
       {!unlimited && (
@@ -136,7 +136,7 @@ export function SubscriptionSettings() {
     await session.reload();
   };
   const [label, tone] = SAAS_STATUS[a.status ?? 'active'];
-  const every = a.plan.interval === 'year' ? 'Jahr' : 'Monat';
+  const every = a.plan.interval === 'year' ? t('Jahr') : t('Monat');
   const cancel = async () => {
     if (!confirmAsk(t('Abo „{name}“ zum Ende des Zeitraums{v0} kündigen? Bis dahin läuft alles weiter.', { name: a.plan!.name, v0: a.current_period_end ? ` (${d(a.current_period_end)})` : '' }))) return;
     if (await act(() => api.post('/api/saas/account/cancel'), t('Gekündigt'))) await refresh();
@@ -148,7 +148,7 @@ export function SubscriptionSettings() {
           <div>
             <div className="muted small">{t('Dein Tarif')}</div>
             <h2>
-              {a.plan.name} <Badge tone={tone}>{label}</Badge> {a.cancel_at_period_end && <Badge tone="yellow">{t('gekündigt')}</Badge>}
+              {a.plan.name} <Badge tone={tone}>{t(label)}</Badge> {a.cancel_at_period_end && <Badge tone="yellow">{t('gekündigt')}</Badge>}
             </h2>
             {a.plan.description && <p className="muted">{a.plan.description}</p>}
           </div>
@@ -201,7 +201,7 @@ export function SubscriptionSettings() {
         <h3 style={{ marginTop: 0 }}>{t('Verbrauch & Limits')}</h3>
         <div className="saas-meters">
           {METERS.filter(([k]) => (k === 'funnels' || k === 'courses' ? a.plan!.features.includes(k) : true)).map(([k, l, monthly]) => (
-            <Meter key={k} label={l} used={(monthly ? a.usage?.[k] : a.counts?.[k]) ?? 0} limit={a.plan!.limits[k]} billed={a.plan!.overage[k] === 'bill'} />
+            <Meter key={k} label={t(l)} used={(monthly ? a.usage?.[k] : a.counts?.[k]) ?? 0} limit={a.plan!.limits[k]} billed={a.plan!.overage[k] === 'bill'} />
           ))}
         </div>
       </div>

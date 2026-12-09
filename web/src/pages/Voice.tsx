@@ -5,7 +5,7 @@ import { canRecord, micError, playDataUrl, startRecording, transcribe, type Reco
 import { Badge, Check, Empty, Field, Input, Select, Spinner, Textarea, act, navigate, toast, useLoad } from '../ui';
 import { MoreFields } from '../areas/fields';
 import { SortableGrid } from '../sortable/Sortable';
-import { useT } from '../i18n';
+import { fmtNumber, intlLocale, useT } from '../i18n';
 
 /**
  * Einstellungen → Stimme: the voice layer on top of KI-Anbieter (BYOK). Which provider speaks and listens, the voice
@@ -26,7 +26,10 @@ const LANGS: [string, string][] = [
   ['tr', 'Türkisch'],
 ];
 /** The language list plus a stored value it does not know (e.g. de-DE). */
-const langOptions = (v: string): [string, string][] => (LANGS.some(([k]) => k === v) ? LANGS : [[v, v], ...LANGS]);
+const langOptions = (v: string, tx: (s: string) => string): [string, string][] => {
+  const list = LANGS.map(([k, l]): [string, string] => [k, tx(l)]);
+  return LANGS.some(([k]) => k === v) ? list : [[v, v], ...list];
+};
 const TRANSPORTS: [string, string][] = [
   ['auto', 'Automatisch (Live-Stream, wenn der Anbieter es kann)'],
   ['stream', 'Live-Stream (schnell, Anrufer können unterbrechen)'],
@@ -37,7 +40,8 @@ const TRANSPORT_NAME: Record<string, string> = { twilio: 'Twilio-Stimme', stream
 type Conn = { id: string; provider: string; label: string; model: string; live: boolean; stream: string | null };
 
 function ConnSelect({ value, onChange, list, routed }: { value: string; onChange: (v: string) => void; list: Conn[]; routed?: { label: string } | null }) {
-  return <Select value={value} onChange={onChange} options={[['', `Automatisch${routed ? ` (${routed.label})` : ' – keine Verbindung'}`], ...list.map((c) => [c.id, `${c.label}${c.live ? ' · Live' : ''}`] as [string, string])]} />;
+  const tx = useT('calls');
+  return <Select value={value} onChange={onChange} options={[['', `${tx('Automatisch')}${routed ? ` (${routed.label})` : ' ' + tx('– keine Verbindung')}`], ...list.map((c) => [c.id, `${c.label}${c.live ? ' · Live' : ''}`] as [string, string])]} />;
 }
 
 /** Voice: free text with the provider's own list as suggestions. */
@@ -85,7 +89,7 @@ function VoiceField({ value, onChange, connectionId, language, tour, hint }: { v
 
 function TtsTest({ s, d }: { s: any; d: any }) {
   const tx = useT('calls');
-  const [text, setText] = useState('Guten Tag, hier spricht Ihr digitaler Assistent. Wie kann ich Ihnen helfen?');
+  const [text, setText] = useState('Guten Tag, hier spricht Ihr digitaler Assistent. Wie kann ich Ihnen helfen?'); // i18n-ignore (sample text, spoken in the chosen voice language)
   const [busy, setBusy] = useState(false);
   const [last, setLast] = useState<any>(null);
   const run = async () => {
@@ -136,9 +140,9 @@ function MicTest({ s }: { s: any }) {
     setState('working');
     try {
       const blob = await h.stop();
-      if (!blob) return setResult({ error: 'Es wurde nichts aufgenommen.' });
+      if (!blob) return setResult({ error: tx('Es wurde nichts aufgenommen.') });
       const r = await transcribe(blob, { language: lang.current });
-      setResult({ text: r.text || '(nichts erkannt)', ms: r.ms, provider: r.provider });
+      setResult({ text: r.text || tx('(nichts erkannt)'), ms: r.ms, provider: r.provider });
     } catch (e) {
       setResult({ error: (e as Error).message });
     } finally {
@@ -178,7 +182,7 @@ function Latency({ l }: { l: any }) {
   const tx = useT('calls');
   const data = useLoad(() => api.get<any>('/api/voice/latency?limit=12'), []);
   if (!l?.turns) return <p className="muted small">{tx('Noch keine Telefonate mit eigener Stimme – hier erscheinen die Antwortzeiten.')}</p>;
-  const ms = (v: number | null | undefined) => (v === null || v === undefined ? '–' : `${(v / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 })} s`);
+  const ms = (v: number | null | undefined) => (v === null || v === undefined ? '–' : `${fmtNumber(v / 1000, { maximumFractionDigits: 1 })} s`);
   return (
     <div data-tour="voice-latency">
       <SortableGrid id="voice.latency" className="voice-stats">
@@ -214,7 +218,7 @@ function Latency({ l }: { l: any }) {
               <th>{tx('Wann')}</th>
               <th>{tx('Weg')}</th>
               <th>{tx('Erkennen')}</th>
-              <th>KI</th>
+              <th>{tx('KI')}</th>
               <th>{tx('Stimme')}</th>
               <th>{tx('Gesamt')}</th>
             </tr>
@@ -222,7 +226,7 @@ function Latency({ l }: { l: any }) {
           <tbody>
             {data.data.turns.map((t: any, i: number) => (
               <tr key={i}>
-                <td>{new Date(t.at).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</td>
+                <td>{new Date(t.at).toLocaleString(intlLocale(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</td>
                 <td>{t.transport === 'stream' ? tx('Live') : tx('Runden')}{t.interrupted ? (' ' + tx('· unterbrochen')) : ''}</td>
                 <td>{ms(t.stt_ms)}</td>
                 <td>{ms(t.llm_ms)}</td>
@@ -282,7 +286,7 @@ export function VoiceSettingsPage() {
             <ConnSelect value={s.tts.connection_id} onChange={(v) => set('tts', { connection_id: v })} list={tts} routed={d.routed.tts} />
           </Field>
           <Field label={tx('Sprache')}>
-            <Select value={s.tts.language} onChange={(v) => set('tts', { language: v })} options={langOptions(s.tts.language)} />
+            <Select value={s.tts.language} onChange={(v) => set('tts', { language: v })} options={langOptions(s.tts.language, tx)} />
           </Field>
         </div>
         <VoiceField value={s.tts.voice} onChange={(v) => set('tts', { voice: v })} connectionId={s.tts.connection_id} language={s.tts.language} tour="voice-voice" />
@@ -291,7 +295,7 @@ export function VoiceSettingsPage() {
             <Field label={tx('Modell (optional)')} hint={tx('Leer = Standard der Verbindung.')}>
               <Input value={s.tts.model} onChange={(v) => set('tts', { model: v })} placeholder={tx('z. B. gpt-4o-mini-tts')} />
             </Field>
-            <Field label={tx('Tempo: {v0}×', { v0: Number(s.tts.speed).toLocaleString('de-DE') })} hint={tx('Nicht jeder Anbieter kann das Tempo ändern.')}>
+            <Field label={tx('Tempo: {v0}×', { v0: fmtNumber(Number(s.tts.speed)) })} hint={tx('Nicht jeder Anbieter kann das Tempo ändern.')}>
               <input type="range" min={0.5} max={2} step={0.05} value={s.tts.speed} onChange={(e) => set('tts', { speed: Number(e.target.value) })} aria-label={tx('Sprechtempo')} />
             </Field>
           </div>
@@ -314,7 +318,7 @@ export function VoiceSettingsPage() {
             <ConnSelect value={s.stt.connection_id} onChange={(v) => set('stt', { connection_id: v })} list={stt} routed={d.routed.stt} />
           </Field>
           <Field label={tx('Sprache')}>
-            <Select value={s.stt.language} onChange={(v) => set('stt', { language: v })} options={langOptions(s.stt.language)} />
+            <Select value={s.stt.language} onChange={(v) => set('stt', { language: v })} options={langOptions(s.stt.language, tx)} />
           </Field>
         </div>
         <MoreFields id="voice-stt" values={[s.stt.model]}>
@@ -330,15 +334,15 @@ export function VoiceSettingsPage() {
           <h2>
             <Icon name="phone" size={18} /> {tx('Telefon (KI-Telefonagent)')}
           </h2>
-          <Badge tone={plan.engine === 'own' && plan.transport !== 'twilio' ? 'green' : 'gray'}>{TRANSPORT_NAME[plan.transport]}</Badge>
+          <Badge tone={plan.engine === 'own' && plan.transport !== 'twilio' ? 'green' : 'gray'}>{tx(TRANSPORT_NAME[plan.transport])}</Badge>
         </div>
         <Field label={tx('Stimme und Zuhören am Telefon')} tour="voice-phone-engine">
-          <Select value={s.phone.engine} onChange={(v) => set('phone', { engine: v })} options={[['twilio', 'Twilio (Standard) – deutsche Stimmen von Amazon Polly und Google'], ['own', 'Eigener Anbieter – deine Stimme und Spracherkennung']]} />
+          <Select value={s.phone.engine} onChange={(v) => set('phone', { engine: v })} options={[['twilio', tx('Twilio (Standard) – deutsche Stimmen von Amazon Polly und Google')], ['own', tx('Eigener Anbieter – deine Stimme und Spracherkennung')]]} />
         </Field>
         {own && (
           <>
             <Field label={tx('Übertragung')} hint={tx('Live-Stream: Twilio öffnet eine WebSocket-Verbindung zu deinem Server (öffentliche https-Adresse nötig). Aufnahme-Runden: nach jedem Satz wird aufgenommen, erkannt und die Antwort abgespielt – ohne Unterbrechen.')}>
-              <Select value={s.phone.transport} onChange={(v) => set('phone', { transport: v })} options={TRANSPORTS} />
+              <Select value={s.phone.transport} onChange={(v) => set('phone', { transport: v })} options={TRANSPORTS.map(([k, l]): [string, string] => [k, tx(l)])} />
             </Field>
             <details className="voice-more">
               <summary>{tx('Am Telefon andere Anbieter oder Stimme als oben')}</summary>
@@ -377,7 +381,7 @@ export function VoiceSettingsPage() {
               tx('Twilio-Stimme (Standard).')
             ) : (
               <>
-                {TRANSPORT_NAME[plan.transport]}
+                {tx(TRANSPORT_NAME[plan.transport])}
                 {plan.tts && <> {tx('· Stimme:')} {plan.tts.label}</>}
                 {plan.stt && <> {tx('· Erkennung:')} {plan.stt.label}{plan.stt.live ? (' ' + tx('(live)')) : (' ' + tx('(pro Satz)'))}</>}
               </>
@@ -421,7 +425,7 @@ export function VoiceSettingsPage() {
       <div className="card">
         <h2>{tx('Nutzung der letzten')} {d.usage.days} {tx('Tage')}</h2>
         <p className="small">
-          {d.usage.tts_chars.toLocaleString('de-DE')} {tx('Zeichen gesprochen (')}{d.usage.tts_calls} {tx('Aufrufe) ·')} {d.usage.stt_calls} {tx('Aufnahmen erkannt ·')} {d.usage.phone_calls} {tx('Telefonate mit eigener Stimme ({v0} Min.)', { v0: Math.round(d.usage.phone_seconds / 60) })}
+          {fmtNumber(d.usage.tts_chars)} {tx('Zeichen gesprochen (')}{d.usage.tts_calls} {tx('Aufrufe) ·')} {d.usage.stt_calls} {tx('Aufnahmen erkannt ·')} {d.usage.phone_calls} {tx('Telefonate mit eigener Stimme ({v0} Min.)', { v0: Math.round(d.usage.phone_seconds / 60) })}
         </p>
         <p className="muted small">{tx('Abgerechnet wird beim Anbieter; hier siehst du nur, wie viel HyperLevel angefragt hat.')}</p>
       </div>

@@ -236,7 +236,7 @@ export function BoardView({ id }: { id: string }) {
           </span>
           <h1>{board.name}</h1>
           <span className={`bd-badge${board.scope === 'shared' ? ' tone-blue' : ''}`} title={board.scope === 'shared' ? tx('Das Team sieht dieses Board') : tx('Nur du siehst dieses Board')}>
-            {board.scope === 'shared' ? 'Team' : tx('Persönlich')}
+            {board.scope === 'shared' ? tx('Team') : tx('Persönlich')}
           </span>
           {board.home && (
             <span className="bd-badge tone-green" title={tx('Deine Startseite')}>
@@ -251,7 +251,7 @@ export function BoardView({ id }: { id: string }) {
         </div>
         <div className="bd-tools">
           {others.length > 0 && (
-            <span className="bd-viewers" title={tx('{v0} {v1} gerade zu', { v0: others.map((v) => v.name).join(', '), v1: others.length === 1 ? 'sieht' : 'sehen' })}>
+            <span className="bd-viewers" title={tx.plural(others.length, { one: '{names} sieht gerade zu', other: '{names} sehen gerade zu' }, { names: others.map((v) => v.name).join(', ') })}>
               {others.slice(0, 4).map((v, i) => (
                 <i key={`${v.user_id}${i}`}>{initials(v.name)}</i>
               ))}
@@ -299,7 +299,7 @@ export function BoardView({ id }: { id: string }) {
             <Icon name="plus" size={14} /> {tx('Widget hinzufügen')}
           </button>
           <span className="muted small bd-editbar-tip">
-            {bp === 'sm' ? tx('Mit den Pfeilen sortierst du die Widgets.') : tx('Am Griff ziehen, an der Ecke unten rechts die Größe ändern. Tastatur: Griff wählen, Leertaste, Pfeile (Umschalt = Größe), Leertaste.')} {tx('Du bearbeitest die Ansicht „{v0}“.', { v0: BP_NAME[bp] })}
+            {bp === 'sm' ? tx('Mit den Pfeilen sortierst du die Widgets.') : tx('Am Griff ziehen, an der Ecke unten rechts die Größe ändern. Tastatur: Griff wählen, Leertaste, Pfeile (Umschalt = Größe), Leertaste.')} {tx('Du bearbeitest die Ansicht „{v0}“.', { v0: tx(BP_NAME[bp]) })}
           </span>
           {custom && (
             <button
@@ -314,7 +314,7 @@ export function BoardView({ id }: { id: string }) {
               }}
               title={tx('Die Anordnung wieder aus der Desktop-Ansicht ableiten')}
             >
-              <Icon name="reset" size={14} /> {tx('{v0}-Anordnung zurücksetzen', { v0: BP_NAME[bp] })}
+              <Icon name="reset" size={14} /> {tx('{v0}-Anordnung zurücksetzen', { v0: tx(BP_NAME[bp]) })}
             </button>
           )}
         </div>
@@ -340,8 +340,8 @@ export function BoardView({ id }: { id: string }) {
             {canEdit && (
               <div className="chips bd-wishes">
                 {WISHES.map((w) => (
-                  <button key={w} type="button" className="chip" onClick={() => setWish({ text: w, n: Date.now() })}>
-                    „{w}“
+                  <button key={w} type="button" className="chip" onClick={() => setWish({ text: tx(w), n: Date.now() })}>
+                    „{tx(w)}“
                   </button>
                 ))}
               </div>
@@ -356,7 +356,7 @@ export function BoardView({ id }: { id: string }) {
             limits={limits}
             titleOf={titleOf}
             onCommit={commit}
-            render={(w, part) => <WidgetCard w={w} type={types.get(w.type)} data={data[w.id]} loading={loading} part={part} edit={edit} selected={settings === w.id} fresh={fresh === w.id} onSettings={() => setSettings(w.id)} onRemove={() => void remove(w)} onRefresh={() => void refresh([w.id])} moveMenu={bp !== 'sm' ? <MoveMenu what={`Widget „${titleOf(w)}“`} title={tx('Widget verschieben oder anpassen')} targets={WIDGET_MOVES} onMove={(a) => nudge(w, a)} /> : undefined} />}
+            render={(w, part) => <WidgetCard w={w} type={types.get(w.type)} data={data[w.id]} loading={loading} part={part} edit={edit} selected={settings === w.id} fresh={fresh === w.id} onSettings={() => setSettings(w.id)} onRemove={() => void remove(w)} onRefresh={() => void refresh([w.id])} moveMenu={bp !== 'sm' ? <MoveMenu what={tx('Widget „{title}“', { title: titleOf(w) })} title={tx('Widget verschieben oder anpassen')} targets={WIDGET_MOVES.map((m) => ({ ...m, label: tx(m.label), hint: m.hint ? tx(m.hint) : undefined }))} onMove={(a) => nudge(w, a)} /> : undefined} />}
           />
         )}
       </div>

@@ -28,11 +28,11 @@ export function ScopeList({ scopes }: { scopes: ScopeInfo[] }) {
       {scopes.map((s) => (
         <li key={s.key}>
           <span>
-            <strong>{s.label}</strong>
+            <strong>{t(s.label)}</strong>
             <br />
-            <span className="muted small">{s.hint}</span>
+            <span className="muted small">{t(s.hint)}</span>
           </span>
-          <Badge tone={RISK[s.risk]?.tone ?? 'gray'}>{s.write ? (t('ändert ·') + ' ') : (t('liest ·') + ' ')}{t('Risiko')} {RISK[s.risk]?.label ?? s.risk}</Badge>
+          <Badge tone={RISK[s.risk]?.tone ?? 'gray'}>{s.write ? (t('ändert ·') + ' ') : (t('liest ·') + ' ')}{t('Risiko')} {t(RISK[s.risk]?.label ?? s.risk)}</Badge>
         </li>
       ))}
     </ul>

@@ -4,7 +4,7 @@ import { Badge, Modal, Spinner, act } from '../ui';
 import { SignupLink } from '../referrals';
 import { FILTERS, PINNED, SUB_PRESETS, filterPresets } from './ai-gallery-filter';
 import './AiGallery.css';
-import { useT } from '../i18n';
+import { intlLocale, tr, useT } from '../i18n';
 
 /**
  * The provider gallery of Einstellungen → KI-Anbieter: search, filters (EU-Hosting, günstig, schnell, lokal, Abo-Anmeldung) and the
@@ -20,8 +20,9 @@ const KINDS: [string, string][] = [
   ['voice', 'Sprache'],
   ['custom', 'Eigene'],
 ];
-const usd = (v?: number) => (v === undefined || v === null ? '–' : `$${v.toLocaleString('de-DE', { minimumFractionDigits: v < 1 ? 2 : 2, maximumFractionDigits: 4 })}`);
-const tokens = (n?: number) => (n ? (n >= 1_000_000 ? `${(n / 1_000_000).toLocaleString('de-DE', { maximumFractionDigits: 1 })} Mio.` : `${Math.round(n / 1000).toLocaleString('de-DE')} Tsd.`) : '–');
+const usd = (v?: number) => (v === undefined || v === null ? '–' : `$${v.toLocaleString(intlLocale(), { minimumFractionDigits: v < 1 ? 2 : 2, maximumFractionDigits: 4 })}`);
+const tm = tr('media');
+const tokens = (n?: number) => (n ? (n >= 1_000_000 ? tm('{n} Mio.', { n: (n / 1_000_000).toLocaleString(intlLocale(), { maximumFractionDigits: 1 }) }) : tm('{n} Tsd.', { n: Math.round(n / 1000).toLocaleString(intlLocale()) })) : '–');
 
 export function Gallery({ presets, capLabels, onPick, onSubscription }: { presets: any[]; capLabels: Record<string, string>; onPick: (p: any) => void; onSubscription: (kind: 'chatgpt' | 'claude') => void }) {
   const tx = useT('media');
@@ -40,7 +41,7 @@ export function Gallery({ presets, capLabels, onPick, onSubscription }: { preset
         <span className="lbl">{tx('Filter')}</span>
         {FILTERS.map(([k, l]) => (
           <button key={k} type="button" className={`aig-chip${k === 'eu' ? ' eu' : ''}`} aria-pressed={tags.includes(k)} onClick={() => toggle(k)} data-tour={k === 'eu' ? 'aig-eu' : undefined}>
-            {l}
+            {tx(l)}
           </button>
         ))}
       </div>
@@ -48,7 +49,7 @@ export function Gallery({ presets, capLabels, onPick, onSubscription }: { preset
         <span className="lbl">{tx('Art')}</span>
         {KINDS.map(([k, l]) => (
           <button key={k} type="button" className="aig-chip" aria-pressed={kind === k} onClick={() => setKind(k)}>
-            {l}
+            {tx(l)}
           </button>
         ))}
       </div>
@@ -95,9 +96,9 @@ export function Gallery({ presets, capLabels, onPick, onSubscription }: { preset
                     </span>
                   )}
                   {SUB_PRESETS.has(p.id) && <span className="aig-badge sub">{tx('Abo möglich')}</span>}
-                  {p.local && <span className="aig-badge">lokal</span>}
+                  {p.local && <span className="aig-badge">{tx('lokal')}</span>}
                   {(p.tags ?? []).includes('cheap') && <span className="aig-badge">{tx('günstig')}</span>}
-                  {(p.tags ?? []).includes('fast') && <span className="aig-badge">schnell</span>}
+                  {(p.tags ?? []).includes('fast') && <span className="aig-badge">{tx('schnell')}</span>}
                   {(p.tags ?? []).includes('gateway') && <span className="aig-badge">{tx('Gateway')}</span>}
                   {(p.realtime?.audio_tts || p.realtime?.stt) && <span className="aig-badge">{tx('Live')}</span>}
                 </span>
@@ -192,8 +193,8 @@ export function ModelsModal({ conn, preset, onClose, onChanged }: { conn: any; p
                       {m.name && m.name !== m.id && <div className="aisub-note">{m.name}</div>}
                     </td>
                     <td className="num">{tokens(m.context)}</td>
-                    <td className="num">{m.free ? 'kostenlos' : usd(m.in)}</td>
-                    <td className="num">{m.free ? 'kostenlos' : usd(m.out)}</td>
+                    <td className="num">{m.free ? tx('kostenlos') : usd(m.in)}</td>
+                    <td className="num">{m.free ? tx('kostenlos') : usd(m.out)}</td>
                     <td>
                       {m.vision && <Badge tone="blue">{tx('Bilder')}</Badge>} {m.tools && <Badge tone="green">{tx('Werkzeuge')}</Badge>}
                     </td>

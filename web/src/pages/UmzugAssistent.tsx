@@ -164,7 +164,7 @@ function Wizard({ target, targetName }: { target: string; targetName: string }) 
         {STEPS.map(([k, l], i) => (
           <li key={k} className={k === step ? 'on' : reachable[k] && STEPS.findIndex(([s]) => s === step) > i ? 'done' : ''}>
             <button disabled={!reachable[k] || k === step} onClick={() => setStep(k)}>
-              <span className="um-n">{i + 1}</span> {l}
+              <span className="um-n">{i + 1}</span> {t(l)}
             </button>
           </li>
         ))}
@@ -181,8 +181,8 @@ function Wizard({ target, targetName }: { target: string; targetName: string }) 
                   <strong>{s.label}</strong>
                   <span className="muted small">{s.tagline}</span>
                   <span className="um-source-meta">
-                    {c?.connected && <Badge tone="green">verbunden</Badge>}
-                    {n > 0 && <Badge tone="blue">{t('{n} Datei', { n })}{n === 1 ? '' : 'en'}</Badge>}
+                    {c?.connected && <Badge tone="green">{t('verbunden')}</Badge>}
+                    {n > 0 && <Badge tone="blue">{t.plural(n, { one: '{n} Datei', other: '{n} Dateien' })}</Badge>}
                   </span>
                 </button>
               );
@@ -228,7 +228,7 @@ function Wizard({ target, targetName }: { target: string; targetName: string }) 
             <h3>{t('Was soll mitkommen?')}</h3>
             {partDefs.map((p) => (
               <div key={p.key} className="um-part">
-                <Check checked={parts.includes(p.key)} onChange={(on) => setParts(on ? [...parts, p.key] : parts.filter((x) => x !== p.key))} label={p.label} />
+                <Check checked={parts.includes(p.key)} onChange={(on) => setParts(on ? [...parts, p.key] : parts.filter((x) => x !== p.key))} label={t(p.label)} />
                 {p.note && <div className="muted small um-note">{p.note}</div>}
               </div>
             ))}
@@ -266,7 +266,7 @@ function Wizard({ target, targetName }: { target: string; targetName: string }) 
             </div>
             {existing.length > 0 && (
               <p className="muted small um-existing">
-                {t('Aus früheren Umzügen kennt HyperLevel schon:')} {existing.map(([k, n]) => `${n} ${EXISTING_LABELS[k] ?? k}`).join(', ')}{t('. Die werden aktualisiert – nichts wird doppelt angelegt.')}
+                {t('Aus früheren Umzügen kennt HyperLevel schon:')} {existing.map(([k, n]) => `${n} ${t(EXISTING_LABELS[k] ?? k)}`).join(', ')}{t('. Die werden aktualisiert – nichts wird doppelt angelegt.')}
               </p>
             )}
           </div>
@@ -308,8 +308,8 @@ function Wizard({ target, targetName }: { target: string; targetName: string }) 
                 value={options.merge}
                 onChange={(merge) => setOptions({ ...options, merge })}
                 options={[
-                  ['fill', 'Nur leere Felder auffüllen (empfohlen)'],
-                  ['overwrite', 'Vorhandene Werte überschreiben'],
+                  ['fill', t('Nur leere Felder auffüllen (empfohlen)')],
+                  ['overwrite', t('Vorhandene Werte überschreiben')],
                 ]}
               />
             </Field>
@@ -368,7 +368,7 @@ function Wizard({ target, targetName }: { target: string; targetName: string }) 
           <p>
             <strong>{preview.label}</strong> {t('→ Sub-Account')} <strong>{targetName}</strong>
           </p>
-          <p>{t('Es kommt mit:')} {parts.map((p) => PART_NAMES[p] ?? p).join(', ')}.</p>
+          <p>{t('Es kommt mit:')} {parts.map((p) => t(PART_NAMES[p] ?? p)).join(', ')}.</p>
           <p className="muted small">
             {t('Der Umzug läuft im Hintergrund, du kannst ihn pausieren und später fortsetzen. Schon vorhandene Kontakte werden')} {options.merge === 'fill' ? t('nur ergänzt') : t('überschrieben')}{t('. Automationen kommen immer als Entwurf. Du kannst den ganzen Umzug danach rückgängig machen.')}
           </p>

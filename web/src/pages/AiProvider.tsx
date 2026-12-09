@@ -25,7 +25,7 @@ function ModelPicker({ value, onChange, models, fallback }: { value: string; onC
           setForced(v === CUSTOM);
           if (v !== CUSTOM) onChange(v);
         }}
-        options={[['', `Standard (${fallback})`], ...models.map((m) => [m.id, m.label] as [string, string]), [CUSTOM, 'Anderes Modell (Freitext) …']]}
+        options={[['', t('Standard ({model})', { model: fallback })], ...models.map((m) => [m.id, m.label] as [string, string]), [CUSTOM, t('Anderes Modell (Freitext) …')]]}
       />
       {custom && <Input value={value} onChange={onChange} placeholder={t('Modell-ID, z. B. gpt-5')} style={{ marginTop: 6 }} />}
     </>
@@ -35,7 +35,7 @@ function ModelPicker({ value, onChange, models, fallback }: { value: string; onC
 function OpenAiKeyField({ info, keyValue, setKey, onClear }: { info: any; keyValue: string; setKey: (v: string) => void; onClear: () => void }) {
   const t = useT('ai');
   const [edit, setEdit] = useState(false);
-  const source: Record<string, string> = { agency: 'Schlüssel der Agentur', server: 'Schlüssel des Servers (PGHL_OPENAI_API_KEY)' };
+  const source: Record<string, string> = { agency: t('Schlüssel der Agentur'), server: t('Schlüssel des Servers (PGHL_OPENAI_API_KEY)') };
   return (
     <Field
       label={t('OpenAI-API-Schlüssel')}
@@ -48,7 +48,7 @@ function OpenAiKeyField({ info, keyValue, setKey, onClear }: { info: any; keyVal
     >
       {info.key_set && !edit ? (
         <div className="row" style={{ alignItems: 'center' }}>
-          <Badge tone="green">hinterlegt {info.key_hint}</Badge>
+          <Badge tone="green">{t('hinterlegt {hint}', { hint: info.key_hint })}</Badge>
           <button className="btn small secondary" onClick={() => setEdit(true)}>
             {t('Ersetzen')}
           </button>
@@ -101,7 +101,7 @@ export function AiProviderCard({ onChange, onPick, onDraft, version = 0 }: { onC
         </p>
       )}
       <Field label={t('KI-Anbieter')} hint={t('„Wie die Agentur“ folgt dem Standard der Agentur (gerade: {v0}). Vorschläge, Chat-Bot, Workflows, Telefonagent, Video-Recycling und App-Diktat nutzen alle diesen Anbieter.', { v0: String(label(d.agency_default)) })}>
-        <Select value={provider} onChange={setProvider} options={[['', `Wie die Agentur (${label(d.agency_default)})`], ['anthropic', 'Anthropic (Claude)'], ['openai', 'OpenAI (GPT)']]} />
+        <Select value={provider} onChange={setProvider} options={[['', t('Wie die Agentur ({label})', { label: String(label(d.agency_default)) })], ['anthropic', 'Anthropic (Claude)'], ['openai', 'OpenAI (GPT)']]} />
       </Field>
       {effective === 'openai' && (
         <div className="grid2">

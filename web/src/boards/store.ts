@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { api, currentLocation } from '../api';
 import { toastError } from '../ui';
 import type { BoardFull, BoardState, Catalogue, Spec, Viewer, WidgetData } from './types';
-import { useT } from '../i18n';
+import { getLocale, useT } from '../i18n';
 
 /**
  * The state of one open board: the board itself, kept current by the server's event stream (so changes by other people,
@@ -235,9 +235,9 @@ export function useWidgetData(boardId: string, spec: Spec | undefined) {
 
 let catalogue: Promise<Catalogue> | null = null;
 let catalogueLoc = '';
-/** The widget catalogue (types, fields) – loaded once per sub-account. */
+/** The widget catalogue (types, fields) – loaded once per sub-account and language (the server sends its texts in it). */
 export function loadCatalogue(): Promise<Catalogue> {
-  const loc = currentLocation();
+  const loc = `${currentLocation()}|${getLocale()}`;
   if (!catalogue || catalogueLoc !== loc) {
     catalogueLoc = loc;
     catalogue = api.get<Catalogue>('/api/boards/widgets').catch((e) => {

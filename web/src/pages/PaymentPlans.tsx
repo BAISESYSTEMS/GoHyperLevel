@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { Icon } from '../icons';
 import { api, d, dt, money } from '../api';
 import { Check, Empty, Field, Input, Link, Modal, PageHead, Select, Spinner, Stat, Tabs, act, confirmAsk, useLoad } from '../ui';
-import { ACCESS_LABEL, Callout, Facts, Item, Panel, Progress, StatusBadge, euroText, parseEuro } from './CreatorKit';
+import { Callout, Facts, Item, Panel, Progress, StatusBadge, euroText, parseEuro } from './CreatorKit';
 import { SortableGrid } from '../sortable/Sortable';
-import { useT } from '../i18n';
+import { useT, type TFn } from '../i18n';
 
 /**
  * Ratenzahlung: payment plans on one-time products (the buyer picks "3 × 99 €" on the buy page; Stripe collects the instalments
@@ -24,7 +24,10 @@ const FILTERS: [string, string][] = [
   ['canceled', 'Beendet'],
 ];
 
-const every = (interval: string, n: number) => (interval === 'week' ? (n === 1 ? 'wöchentlich' : `alle ${n} Wochen`) : n === 1 ? 'monatlich' : n === 12 ? 'jährlich' : `alle ${n} Monate`);
+const every = (interval: string, n: number, t: TFn) =>
+  interval === 'week' ? (n === 1 ? t('wöchentlich') : t('alle {n} Wochen', { n })) : n === 1 ? t('monatlich') : n === 12 ? t('jährlich') : t('alle {n} Monate', { n });
+
+const accessLabel = (access: string, t: TFn) => (access === 'active' ? t('Zugang aktiv') : access === 'paused' ? t('Zugang pausiert') : access === 'revoked' ? t('Zugang entzogen') : access);
 
 function PlanDialog({ plan, products, productId, onClose, onSaved }: { plan?: any; products: any[]; productId?: string; onClose: () => void; onSaved: () => void }) {
   const t = useT('billing');
@@ -46,15 +49,15 @@ function PlanDialog({ plan, products, productId, onClose, onSaved }: { plan?: an
   const count = Math.round(Number(f.interval_count));
   const prod = products.find((p) => p.id === f.product_id);
   const problem = !prod
-    ? 'Bitte ein Produkt wählen.'
+    ? t('Bitte ein Produkt wählen.')
     : !(n >= 2 && n <= 60)
-      ? 'Raten: 2 bis 60.'
+      ? t('Raten: 2 bis 60.')
       : !(count >= 1 && count <= (f.interval === 'week' ? 52 : 12))
-        ? f.interval === 'week' ? 'Abstand: 1 bis 52 Wochen.' : 'Abstand: 1 bis 12 Monate.'
+        ? f.interval === 'week' ? t('Abstand: 1 bis 52 Wochen.') : t('Abstand: 1 bis 12 Monate.')
         : amount === null || amount < 50
-          ? 'Rate: mindestens 0,50 €.'
+          ? t('Rate: mindestens 0,50 €.')
           : f.first.trim() && (first === null || first < 50)
-            ? 'Erste Rate: mindestens 0,50 € – oder leer lassen.'
+            ? t('Erste Rate: mindestens 0,50 € – oder leer lassen.')
             : '';
   const total = amount === null || !(n >= 2) ? null : (first ?? amount) + (n - 1) * amount;
   const price = prod ? Math.round(prod.price_cents * (1 + (Number(prod.tax_rate) || 0) / 100)) : null;
@@ -101,14 +104,14 @@ function PlanDialog({ plan, products, productId, onClose, onSaved }: { plan?: an
           <Input type="number" min={1} max={f.interval === 'week' ? 52 : 12} value={f.interval_count} onChange={(v) => set({ interval_count: v })} />
         </Field>
         <Field label={t('Einheit')}>
-          <Select value={f.interval} onChange={(v) => set({ interval: v })} options={[['month', 'Monat(e)'], ['week', 'Woche(n)']]} />
+          <Select value={f.interval} onChange={(v) => set({ interval: v })} options={[['month', t('Monat(e)')], ['week', t('Woche(n)')]]} />
         </Field>
       </div>
       <Field label={t('Erste Rate abweichend (optional)')} hint={t('Zum Beispiel eine höhere Anzahlung. Leer = alle Raten gleich.')}>
         <Input inputMode="decimal" value={f.first} onChange={(v) => set({ first: v })} placeholder="150,00" />
       </Field>
       <Field label={t('Wenn eine Rate nicht eingezogen werden kann')}>
-        <Select value={f.on_default} onChange={(v) => set({ on_default: v })} options={ON_DEFAULT} />
+        <Select value={f.on_default} onChange={(v) => set({ on_default: v })} options={ON_DEFAULT.map(([v, l]) => [v, t(l)] as [string, string])} />
       </Field>
       <Check checked={f.active} onChange={(v) => set({ active: v })} label={t('Auf der Kaufseite anbieten')} />
       {problem ? (
@@ -116,7 +119,7 @@ function PlanDialog({ plan, products, productId, onClose, onSaved }: { plan?: an
       ) : (
         <Callout tone="info">
           <strong>
-            {first && first !== amount ? `${money(first)} + ${n - 1} × ${money(amount!)}` : `${n} × ${money(amount!)}`} {every(f.interval, count)}
+            {first && first !== amount ? `${money(first)} + ${n - 1} × ${money(amount!)}` : `${n} × ${money(amount!)}`} {every(f.interval, count, t)}
           </strong>{t('· insgesamt {v0}', { v0: money(total!) })}
           {price !== null && total !== null && total < price && <p className="small">{t('Achtung: Die Summe liegt unter dem Preis des Produkts ({v0}).', { v0: money(price) })}</p>}
           {price !== null && total !== null && total > price && <p className="small">{t('Die Summe liegt über dem Einmalpreis ({v0}) – ein Ratenaufschlag. Das ist erlaubt, muss aber auf der Kaufseite klar erkennbar sein.', { v0: money(price) })}</p>}
@@ -177,17 +180,17 @@ function PurchaseDialog({ id, onClose, onChanged }: { id: string; onClose: () =>
     >
       <Facts
         rows={[
-          ['Kontakt', s.contact_id ? <Link to={`contacts/${s.contact_id}`}>{s.contact?.name || t('Kontakt öffnen')}</Link> : 'noch nicht zugeordnet'],
-          ['Produkt', s.product_name],
-          ['Plan', s.label],
-          ['Status', <StatusBadge key="s" status={s.status} />],
-          ['Zugang', ACCESS_LABEL[s.access] ?? s.access],
-          ['Bezahlt', `${s.paid_count} von ${s.installments} Raten · ${money(s.paid_cents, s.currency)} von ${money(s.total_cents, s.currency)}`],
-          ['Offen', money(s.open_cents, s.currency)],
-          ['Gestartet', d(s.started_at)],
-          ['Abgeschlossen', s.completed_at ? d(s.completed_at) : ''],
-          ['Fehlversuche', s.failed_count ? `${s.failed_count} (zuletzt ${dt(s.last_failed_at)})` : ''],
-          ['Grund', s.default_reason],
+          [t('Kontakt'), s.contact_id ? <Link to={`contacts/${s.contact_id}`}>{s.contact?.name || t('Kontakt öffnen')}</Link> : t('noch nicht zugeordnet')],
+          [t('Produkt'), s.product_name],
+          [t('Plan'), s.label],
+          [t('Status'), <StatusBadge key="s" status={s.status} />],
+          [t('Zugang'), accessLabel(s.access, t)],
+          [t('Bezahlt'), t('{paid} von {total} Raten · {v0} von {v1}', { paid: String(s.paid_count), total: String(s.installments), v0: money(s.paid_cents, s.currency), v1: money(s.total_cents, s.currency) })],
+          [t('Offen'), money(s.open_cents, s.currency)],
+          [t('Gestartet'), d(s.started_at)],
+          [t('Abgeschlossen'), s.completed_at ? d(s.completed_at) : ''],
+          [t('Fehlversuche'), s.failed_count ? t('{n} (zuletzt {date})', { n: String(s.failed_count), date: dt(s.last_failed_at) }) : ''],
+          [t('Grund'), s.default_reason],
         ]}
       />
       <Progress value={s.paid_count} max={s.installments} label={t('Bezahlte Raten')} />
@@ -282,14 +285,14 @@ export function PaymentPlans({ tab: tabParam }: { tab?: string }) {
       </SortableGrid>
       <Tabs
         tabs={[
-          ['purchases', `Käufe${all.data ? ` (${all.data.length})` : ''}`],
-          ['plans', 'Pläne'],
+          ['purchases', `${t('Käufe')}${all.data ? ` (${all.data.length})` : ''}`],
+          ['plans', t('Pläne')],
         ]}
         value={tab}
         onChange={setTab}
       />
       {tab === 'purchases' && (
-        <Panel title={t('Ratenkäufe')} sub={t('Wer zahlt wie weit? Ein Klick zeigt die bezahlten Raten.')} wide tour="plans-purchases" actions={<Select value={status} onChange={setStatus} aria="Status" options={FILTERS} />}>
+        <Panel title={t('Ratenkäufe')} sub={t('Wer zahlt wie weit? Ein Klick zeigt die bezahlten Raten.')} wide tour="plans-purchases" actions={<Select value={status} onChange={setStatus} aria={t('Status')} options={FILTERS.map(([v, l]) => [v, t(l)] as [string, string])} />}>
           {subs.loading && !subs.data ? (
             <Spinner />
           ) : subs.data?.length ? (
@@ -302,13 +305,13 @@ export function PaymentPlans({ tab: tabParam }: { tab?: string }) {
                   side={
                     <>
                       <StatusBadge status={s.status} />
-                      {s.access !== 'active' && <span className="badge yellow">{ACCESS_LABEL[s.access]}</span>}
+                      {s.access !== 'active' && <span className="badge yellow">{accessLabel(s.access, t)}</span>}
                     </>
                   }
                 >
                   <strong>{s.contact?.name || t('Kontakt noch offen')}</strong> · {s.product_name}
                   <div className="cr-sub">
-                    {s.label} · {s.paid_count} von {s.installments} {t('Raten bezahlt ({v0}) · seit {v1}', { v0: money(s.paid_cents, s.currency), v1: d(s.started_at) })}
+                    {s.label} · {t('{paid} von {total} Raten bezahlt ({v0}) · seit {v1}', { paid: String(s.paid_count), total: String(s.installments), v0: money(s.paid_cents, s.currency), v1: d(s.started_at) })}
                   </div>
                   <Progress value={s.paid_count} max={s.installments} label={t('Bezahlte Raten')} />
                 </Item>
@@ -345,7 +348,7 @@ export function PaymentPlans({ tab: tabParam }: { tab?: string }) {
                       onClick={() => setEditing({ plan: p })}
                       side={
                         <>
-                          {!p.active && <span className="badge gray">aus</span>}
+                          {!p.active && <span className="badge gray">{t('aus')}</span>}
                           <button
                             className="btn small ghost danger-text"
                             onClick={(e) => {
@@ -360,7 +363,7 @@ export function PaymentPlans({ tab: tabParam }: { tab?: string }) {
                     >
                       <strong>{p.name || p.label}</strong>
                       <div className="cr-sub">
-                        {p.name ? `${p.label} · ` : ''}insgesamt {money(p.total_cents, p.currency)} · {p.running} {t('laufend ·')} {p.completed} {t('abgeschlossen ·')} {p.defaulted} ausgefallen
+                        {p.name ? `${p.label} · ` : ''}{t('insgesamt {total} · {running} laufend · {completed} abgeschlossen · {defaulted} ausgefallen', { total: money(p.total_cents, p.currency), running: String(p.running), completed: String(p.completed), defaulted: String(p.defaulted) })}
                       </div>
                     </Item>
                   ))}

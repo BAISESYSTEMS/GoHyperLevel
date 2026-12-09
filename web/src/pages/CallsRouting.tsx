@@ -65,7 +65,7 @@ function ScheduleDialog({ initial, meta, onClose, onSaved }: { initial: any | nu
         </button>
       }
     >
-      <Field label="Name" hint={t('Zum Beispiel „Büro“ oder „Support, werktags“.')}>
+      <Field label={t('Name')} hint={t('Zum Beispiel „Büro“ oder „Support, werktags“.')}>
         <Input value={s.name} onChange={(v) => set({ name: v })} maxLength={80} />
       </Field>
       <h4 style={{ margin: '4px 0 8px' }}>{t('Öffnungszeiten')}</h4>
@@ -75,13 +75,13 @@ function ScheduleDialog({ initial, meta, onClose, onSaved }: { initial: any | nu
           return (
             <div className="tl-day" key={k}>
               <span className="day">
-                <Check checked={iv.length > 0} onChange={(on) => setDay(k, on ? [{ from: '09:00', to: '17:00' }] : [])} label={label} />
+                <Check checked={iv.length > 0} onChange={(on) => setDay(k, on ? [{ from: '09:00', to: '17:00' }] : [])} label={t(label)} />
               </span>
               {iv.map((x, i) => (
                 <span className="cr-line" key={i}>
-                  <Input type="time" value={x.from} onChange={(v) => setDay(k, iv.map((y, j) => (j === i ? { ...y, from: v } : y)))} aria-label={t('{label} von', { label })} />
+                  <Input type="time" value={x.from} onChange={(v) => setDay(k, iv.map((y, j) => (j === i ? { ...y, from: v } : y)))} aria-label={t('{label} von', { label: t(label) })} />
                   <span className="muted">bis</span>
-                  <Input type="time" value={x.to} onChange={(v) => setDay(k, iv.map((y, j) => (j === i ? { ...y, to: v } : y)))} aria-label={t('{label} bis', { label })} />
+                  <Input type="time" value={x.to} onChange={(v) => setDay(k, iv.map((y, j) => (j === i ? { ...y, to: v } : y)))} aria-label={t('{label} bis', { label: t(label) })} />
                   {iv.length > 1 && (
                     <button className="icon-btn" aria-label={t('Zeitraum entfernen')} onClick={() => setDay(k, iv.filter((_, j) => j !== i))}>
                       ✕
@@ -126,8 +126,8 @@ function ScheduleDialog({ initial, meta, onClose, onSaved }: { initial: any | nu
       {s.holidays.map((h: any, i: number) => (
         <div className="tl-holi" key={i}>
           <Input value={h.date} onChange={(v) => set({ holidays: s.holidays.map((x: any, j: number) => (j === i ? { ...x, date: v } : x)) })} placeholder={t('24-12 oder 2026-12-24')} aria-label={t('Datum')} />
-          <Input value={h.name} onChange={(v) => set({ holidays: s.holidays.map((x: any, j: number) => (j === i ? { ...x, name: v } : x)) })} placeholder={t('Name, z. B. Betriebsferien')} aria-label="Name" />
-          <Check checked={h.closed !== false} onChange={(on) => set({ holidays: s.holidays.map((x: any, j: number) => (j === i ? { ...x, closed: on, intervals: on ? [] : x.intervals?.length ? x.intervals : [{ from: '10:00', to: '14:00' }] } : x)) })} label="geschlossen" />
+          <Input value={h.name} onChange={(v) => set({ holidays: s.holidays.map((x: any, j: number) => (j === i ? { ...x, name: v } : x)) })} placeholder={t('Name, z. B. Betriebsferien')} aria-label={t('Name')} />
+          <Check checked={h.closed !== false} onChange={(on) => set({ holidays: s.holidays.map((x: any, j: number) => (j === i ? { ...x, closed: on, intervals: on ? [] : x.intervals?.length ? x.intervals : [{ from: '10:00', to: '14:00' }] } : x)) })} label={t('geschlossen')} />
           <button className="icon-btn" aria-label={t('Eintrag entfernen')} onClick={() => set({ holidays: s.holidays.filter((_: any, j: number) => j !== i) })}>
             ✕
           </button>
@@ -192,7 +192,7 @@ function Schedules({ meta, reloadMeta }: { meta: Meta; reloadMeta: () => void })
                 <strong>{s.name}</strong>
                 <div className="cr-sub">
                   {DAYS.filter(([k]) => s.hours[k]?.length)
-                    .map(([k, l]) => `${l.slice(0, 2)} ${s.hours[k].map((x: any) => `${x.from}–${x.to}`).join(', ')}`)
+                    .map(([k, l]) => `${t(l).slice(0, 2)} ${s.hours[k].map((x: any) => `${x.from}–${x.to}`).join(', ')}`)
                     .join(' · ') || t('nie geöffnet')}
                 </div>
               </Item>
@@ -255,11 +255,11 @@ function GroupDialog({ initial, onClose, onSaved }: { initial: any | null; onClo
       }
     >
       <div className="cr-form-row">
-        <Field label="Name">
+        <Field label={t('Name')}>
           <Input value={cur.name} onChange={(v) => set({ name: v })} maxLength={80} placeholder={t('z. B. Support')} />
         </Field>
         <Field label={t('Art')} hint={queue ? t('Anrufer warten mit Musik, bis jemand frei ist.') : t('Es klingelt einmal in der Runde, dann der Überlauf.')}>
-          <Select value={cur.kind} onChange={(v) => set({ kind: v })} options={[['queue', 'Warteschlange (Anrufer warten)'], ['group', 'Ruf-Gruppe (eine Runde)']]} />
+          <Select value={cur.kind} onChange={(v) => set({ kind: v })} options={[['queue', t('Warteschlange (Anrufer warten)')], ['group', t('Ruf-Gruppe (eine Runde)')]]} />
         </Field>
         <Field label={t('Verteilung')}>
           <Select value={cur.strategy} onChange={(v) => set({ strategy: v })} options={m.strategies.map((s: any) => [s.key, s.label])} />
@@ -486,9 +486,9 @@ function Audio({ reloadMeta }: { reloadMeta: () => void }) {
     <div className="cr-panels two">
       <Panel title={t('Neue Audiodatei')} sub={t('Twilio spielt MP3 und WAV ab. Ansagen für Menüs, Musik für die Warteschlange, Voicemail-Drops für den Power-Dialer.')} tour="audio-new">
         <Field label={t('Art')}>
-          <Select value={kind} onChange={setKind} options={Object.entries(KIND)} />
+          <Select value={kind} onChange={setKind} options={Object.entries(KIND).map(([k, l]): [string, string] => [k, t(l)])} />
         </Field>
-        <Field label="Name">
+        <Field label={t('Name')}>
           <Input value={name} onChange={setName} maxLength={80} placeholder={t('z. B. Begrüßung Hauptnummer')} />
         </Field>
         <Field label={t('Datei hochladen (MP3 oder WAV)')}>
@@ -521,7 +521,7 @@ function Audio({ reloadMeta }: { reloadMeta: () => void }) {
                   </button>
                 }
               >
-                <strong>{a.name}</strong> <Badge>{KIND[a.kind] ?? a.kind}</Badge> <span className="muted small">{a.duration_s} s</span>
+                <strong>{a.name}</strong> <Badge>{KIND[a.kind] ? t(KIND[a.kind]) : a.kind}</Badge> <span className="muted small">{a.duration_s} s</span>
                 <audio controls preload="none" src={a.url} style={{ display: 'block', width: '100%', maxWidth: 380, marginTop: 6 }} />
                 {a.text && <div className="cr-sub">„{a.text.slice(0, 140)}“</div>}
               </Item>

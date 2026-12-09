@@ -36,7 +36,7 @@ export function SpatialCard({ p }: { p: Prefs }) {
   return (
     <div className="card ap-section" data-tour="appearance-spatial">
       <h2>
-        {t('Raum-Modus')} <span className="badge blue">{on ? 'aktiv' : 'aus'}</span>
+        {t('Raum-Modus')} <span className="badge blue">{on ? t('aktiv') : t('aus')}</span>
       </h2>
       <p className="muted small" style={{ marginTop: -4 }}>
         {t('Für Brillen und Headsets: bedienbar mit Blick und Pinch oder mit Controllern. Ziele von mindestens 60 px, mehr Abstand, größere Schrift, ein sanftes Leuchten beim Anschauen, nichts ist nur beim Darüberfahren erreichbar – und Glasflächen, deren Text lesbar bleibt (Kontrast AA).')}
@@ -44,11 +44,11 @@ export function SpatialCard({ p }: { p: Prefs }) {
       <div className="ap-seg" role="radiogroup" aria-label={t('Raum-Modus')}>
         {SPATIAL_MODES.map((m) => (
           <button key={m} role="radio" aria-checked={p.spatial === m} className={p.spatial === m ? 'on' : ''} onClick={() => void update({ spatial: m })} data-tour={`spatial-${m}`}>
-            {LABEL[m][0]}
+            {t(LABEL[m][0])}
           </button>
         ))}
       </div>
-      <p className="muted small">{LABEL[p.spatial][1]}</p>
+      <p className="muted small">{t(LABEL[p.spatial][1])}</p>
       <ul className="sp-facts small">
         <li>
           <Icon name="glasses" size={14} /> {t('Dieses Gerät:')} {device ? <b>{device.label}</b> : t('kein XR-Gerät erkannt')}
@@ -71,10 +71,10 @@ export function SpatialCard({ p }: { p: Prefs }) {
         <summary>{t('App auf dem Headset installieren')}</summary>
         {(mine ? [mine, ...INSTALL_HINTS.filter((h) => h.id !== mine.id)] : INSTALL_HINTS).map((h) => (
           <div key={h.id} className={`sp-install-item${h === mine ? ' mine' : ''}`}>
-            <b>{h.title}</b>
+            <b>{t(h.title)}</b>
             <ol>
               {h.steps.map((s) => (
-                <li key={s}>{s}</li>
+                <li key={s}>{t(s)}</li>
               ))}
             </ol>
           </div>

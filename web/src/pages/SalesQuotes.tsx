@@ -4,7 +4,7 @@ import { Badge, Check, Copy, Empty, Field, Input, Modal, Select, Spinner, Textar
 import { Choice, LinesEditor, Section, StatusBadge, eur, fromCents, fromDraft, sumNet, toCents, toDraft, type LineDraft } from './SalesKit';
 import { Later, lazyPages } from '../lazy';
 import { SortableGrid } from '../sortable/Sortable';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 
 // Internal approval (docs/sales.md#internal-approval): its own chunk, shown only where a rule or a request exists.
 const { QuoteApprovalPanel, QuoteApprovalInbox } = lazyPages(() => import('./QuoteApproval'), 'QuoteApprovalPanel', 'QuoteApprovalInbox');
@@ -67,7 +67,7 @@ function SendDialog({ quote, onClose, onSent }: { quote: any; onClose: () => voi
     if (r) onSent();
   };
   return (
-    <Modal title={`Angebot ${quote.number || ''} senden`.trim()} className="sales-modal" onClose={onClose} footer={<button className="btn" onClick={go} data-tour="quote-send-go">{deliver ? tx('Senden') : tx('Freigeben')}</button>}>
+    <Modal title={tx('Angebot {number} senden', { number: String(quote.number || '') }).replace(/s+/g, ' ').trim()} className="sales-modal" onClose={onClose} footer={<button className="btn" onClick={go} data-tour="quote-send-go">{deliver ? tx('Senden') : tx('Freigeben')}</button>}>
       <p className="muted">
         {tx('An')} <b>{quote.contact ? quote.contact.name : '–'}</b>
         {quote.contact?.email ? ` (${quote.contact.email})` : ''}{tx('. Der Kunde bekommt einen Link zur Angebotsseite, wählt dort und unterschreibt. Mit dem Senden bekommt das Angebot seine Nummer – danach lässt es sich nicht mehr ändern (nur eine neue Version anlegen).')}
@@ -255,11 +255,11 @@ export function QuoteEditor({ id, onClose, onChanged }: { id: string; onClose: (
         </Section>
 
         <Section title={tx('Was bei Annahme fällig wird')} tour="quote-payment">
-          <Choice name="pay" value={f.payment.mode} onChange={(v) => setP({ mode: v })} options={PAYMENT.map((p) => ({ value: p.value, label: p.label, text: p.text }))} />
+          <Choice name="pay" value={f.payment.mode} onChange={(v) => setP({ mode: v })} options={PAYMENT} />
           {f.payment.mode === 'deposit' && (
             <div className="grid2">
               <Field label={tx('Anzahlung als')}>
-                <Select value={f.payment.type} onChange={(v) => setP({ type: v, value: v === 'amount' ? '0.00' : '30' })} options={[['percent', 'Prozent vom Gesamtbetrag'], ['amount', 'Festbetrag netto']]} />
+                <Select value={f.payment.type} onChange={(v) => setP({ type: v, value: v === 'amount' ? '0.00' : '30' })} options={[['percent', tx('Prozent vom Gesamtbetrag')], ['amount', tx('Festbetrag netto')]]} />
               </Field>
               <Field label={f.payment.type === 'percent' ? tx('Prozent') : tx('Betrag netto ({cur})', { cur: String(cur) })}>
                 <Input inputMode="decimal" value={f.payment.value} onChange={(v) => setP({ value: v })} />
@@ -337,12 +337,12 @@ export function SalesQuotes() {
           <div><b>{s.open}</b><span>{tx('Warten auf Antwort')}</span></div>
           <div><b>{s.accepted}</b><span>{tx('Angenommen')}</span></div>
           <div><b>{eur(s.accepted_cents)}</b><span>{tx('Auftragswert (brutto)')}</span></div>
-          <div><b>{s.win_rate.toLocaleString('de-DE')} %</b><span>{tx('Annahmequote')}</span></div>
+          <div><b>{s.win_rate.toLocaleString(intlLocale())} %</b><span>{tx('Annahmequote')}</span></div>
         </SortableGrid>
       )}
       <div className="sales-bar">
         <div style={{ width: 220 }}>
-          <Select value={status} onChange={setStatus} placeholder={tx('Alle Status')} options={Object.entries<string>(s?.labels ?? { draft: 'Entwurf', sent: 'Gesendet', accepted: 'Angenommen' })} />
+          <Select value={status} onChange={setStatus} placeholder={tx('Alle Status')} options={Object.entries<string>(s?.labels ?? { draft: 'Entwurf', sent: 'Gesendet', accepted: 'Angenommen' }).map(([k, l]): [string, string] => [k, tx(l)])} />
         </div>
         <span className="grow" />
         <button className="btn" onClick={() => setPick(true)} data-tour="quote-new">

@@ -209,5 +209,7 @@ export const NAMESPACES = {
   webinars: { complete: true, files: ['pages/WebinarTabs.tsx', 'pages/WebinarRoomTab.tsx', 'pages/WebinarStats.tsx', 'pages/Webinars.tsx', 'pages/WebinarEditor.tsx', 'pages/webinar-format.ts'] },
   werkstatt: { complete: true, files: ['werkstatt/Admin.tsx', 'werkstatt/Plugins.tsx', 'werkstatt/Marktplatz.tsx', 'werkstatt/Build.tsx', 'werkstatt/Werkstatt.tsx', 'werkstatt/ChatCards.tsx', 'werkstatt/badges.tsx', 'werkstatt/scopes.tsx', 'werkstatt/PluginFrame.tsx', 'werkstatt/WorkflowStep.tsx', 'werkstatt/Nav.tsx'] },
   xr: { complete: true, files: ['xr/engine/textures.ts', 'xr/Workspace.tsx', 'xr/SpatialCard.tsx', 'xr/XrViewer.tsx', 'xr/install.ts', 'xr/workspace-layout.ts', 'xr/engine/board-scene.ts', 'xr/SpatialSuggest.tsx', 'xr/detect.ts', 'xr/engine/canvas-scene.ts', 'xr/XrButton.tsx', 'xr/MoveMenu.tsx', 'xr/engine/renderer.ts', 'xr/engine/runtime.ts', 'xr/engine/voice.ts'] },
+  // the tour card, the „?“ help, the „Lernen“ links and the handover check (the tour texts themselves: tour/handbook.en.ts / handbook.es.ts)
+  tours: { complete: true, files: ['tour/engine.tsx', 'tour/handover.tsx', 'tour/learn.tsx', 'tour/markdown.tsx', 'tour/help.tsx#HelpButton'] },
 } as const satisfies Record<string, { complete: boolean; server?: boolean; files: readonly string[] }>;
 export type Namespace = keyof typeof NAMESPACES;

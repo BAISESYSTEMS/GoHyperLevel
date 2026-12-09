@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ICONS, Icon, type IconName } from '../icons';
 import { api, d, dt } from '../api';
 import { act, Badge, Check, confirmAsk, Field, Input, Link, Modal, pressable, Select, Spinner, Textarea, useLoad } from '../ui';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
 import { readCsvFile } from '../csv-file';
 import { MoreFields, useSimple } from '../areas/fields';
 import { anyFilled } from '../areas/fields-model';
@@ -78,7 +78,7 @@ export function useUsers(): User[] {
   return list;
 }
 
-const eur = (v: number) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(v || 0);
+const eur = (v: number) => new Intl.NumberFormat(intlLocale(), { style: 'currency', currency: 'EUR' }).format(v || 0);
 
 /** A property value for reading (lists, record pages). */
 export function PropValue({ def, value, users }: { def: FieldDef; value: any; users?: User[] }): ReactNode {
@@ -96,7 +96,7 @@ export function PropValue({ def, value, users }: { def: FieldDef; value: any; us
     case 'phone':
       return <a href={`tel:${value}`}>{value}</a>;
     case 'checkbox':
-      return value ? <Badge tone="green">ja</Badge> : <Badge>nein</Badge>;
+      return value ? <Badge tone="green">{tx('ja')}</Badge> : <Badge>{tx('nein')}</Badge>;
     case 'multiselect':
       return (
         <span className="chip-list">
@@ -108,11 +108,11 @@ export function PropValue({ def, value, users }: { def: FieldDef; value: any; us
         </span>
       );
     case 'select':
-      return <>{def.optionLabels?.[value] ?? value}</>;
+      return <>{tx(def.optionLabels?.[value] ?? value)}</>;
     case 'currency':
       return <>{eur(Number(value))}</>;
     case 'number':
-      return <>{Number(value).toLocaleString('de-DE')}</>;
+      return <>{Number(value).toLocaleString(intlLocale())}</>;
     case 'date':
       return <>{d(value)}</>;
     case 'datetime':
@@ -153,7 +153,7 @@ export function PropInput({ def, value, onChange, users }: { def: FieldDef; valu
     case 'datetime':
       return <Input type="datetime-local" value={toLocalInput(value ?? '')} onChange={(v) => onChange(v ? new Date(v).toISOString() : '')} />;
     case 'select':
-      return <Select value={value ?? ''} onChange={onChange} placeholder="–" options={(def.options ?? []).map((o) => [o, def.optionLabels?.[o] ?? o] as [string, string])} />;
+      return <Select value={value ?? ''} onChange={onChange} placeholder="–" options={(def.options ?? []).map((o) => [o, tx(def.optionLabels?.[o] ?? o)] as [string, string])} />;
     case 'multiselect': {
       const cur: string[] = Array.isArray(value) ? value : [];
       return (
@@ -167,7 +167,7 @@ export function PropInput({ def, value, onChange, users }: { def: FieldDef; valu
       );
     }
     case 'checkbox':
-      return <Check checked={!!value} onChange={onChange} label={def.label} />;
+      return <Check checked={!!value} onChange={onChange} label={tx(def.label)} />;
     case 'user':
       return <Select value={value ?? ''} onChange={onChange} placeholder="–" options={(users ?? []).map((u) => [u.id, u.name] as [string, string])} />;
     case 'file':
@@ -315,6 +315,7 @@ export function ViewsBar({ object, current, active, onApply }: { object: string;
 
 /** Table with chosen columns, sortable headers and a click per row. */
 export function RecordTable({ fields, columns, rows, cell, sort, onSort, onRow }: { fields: FieldDef[]; columns: string[]; rows: any[]; cell: (row: any, def: FieldDef) => ReactNode; sort: string; onSort: (s: string) => void; onRow: (row: any) => void }) {
+  const tx = useT('objects');
   const defs = columns.map((c) => fields.find((f) => f.key === c)).filter(Boolean) as FieldDef[];
   return (
     <div className="table-wrap">
@@ -326,7 +327,7 @@ export function RecordTable({ fields, columns, rows, cell, sort, onSort, onRow }
               return (
                 <th key={f.key}>
                   <button type="button" className={`th-sort${on ? ' on' : ''}`} onClick={() => onSort(sort === f.key ? `-${f.key}` : f.key)}>
-                    {f.label} {on ? (sort.startsWith('-') ? '↓' : '↑') : ''}
+                    {tx(f.label)} {on ? (sort.startsWith('-') ? '↓' : '↑') : ''}
                   </button>
                 </th>
               );
@@ -471,7 +472,7 @@ export function AssociationsPanel({ type, id, exclude = [], title = 'Verknüpfun
     <div className={compact ? 'assoc compact' : 'card assoc'} data-tour="assoc">
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
         <h2 style={{ margin: 0 }}>
-          <Icon name="link" /> {title}
+          <Icon name="link" /> {tx(title)}
         </h2>
         <button className="btn small secondary" data-tour="assoc-add" onClick={() => setAdding(!adding)} aria-expanded={adding}>
           {adding ? tx('Schließen') : tx('+ Verknüpfen')}
@@ -714,13 +715,13 @@ export function PropertyCard({ id = 'props', title, fields, groups, values, edit
           <PropInput def={f} value={edit[f.key]} onChange={(v) => setEdit({ ...edit, [f.key]: v })} users={users} />
         </div>
       ) : (
-        <Field key={f.key} label={`${f.label}${f.required ? ' *' : ''}`} hint={f.description || undefined}>
+        <Field key={f.key} label={`${tx(f.label)}${f.required ? ' *' : ''}`} hint={f.description || undefined}>
           <PropInput def={f} value={edit[f.key]} onChange={(v) => setEdit({ ...edit, [f.key]: v })} users={users} />
         </Field>
       )
     ) : (
       <div key={f.key} className="kv">
-        <div className="muted small">{f.label}</div>
+        <div className="muted small">{tx(f.label)}</div>
         <div>
           <PropValue def={f} value={values[f.key]} users={users} />
         </div>
@@ -783,7 +784,7 @@ const COMPANY_FILTERS: [string, string][] = [
   ['company.q', 'Firma (Name/Domain)'],
   ['company.industry', 'Firma: Branche'],
   ['company.lifecycle_stage', 'Firma: Phase'],
-  ['company.size', 'Firma: Größe'],
+  ['company.size', 'Firma: Größe'], // i18n-ignore (message id of the contacts catalog, see CompanyFilter)
   ['company.city', 'Firma: Ort'],
   ['company.country', 'Firma: Land'],
 ];
@@ -842,7 +843,7 @@ export function DealProperties({ oppId }: { oppId: string }) {
               <PropInput def={f} value={v[f.key]} onChange={(x) => setVals({ ...v, [f.key]: x })} users={users} />
             </div>
           ) : (
-            <Field key={f.key} label={`${f.label}${f.required ? ' *' : ''}`}>
+            <Field key={f.key} label={`${tx(f.label)}${f.required ? ' *' : ''}`}>
               <PropInput def={f} value={v[f.key]} onChange={(x) => setVals({ ...v, [f.key]: x })} users={users} />
             </Field>
           ),

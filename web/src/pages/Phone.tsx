@@ -140,7 +140,7 @@ export async function startPhone() {
     if (gen !== generation) return;
     const d = new DeviceClass(tok.token, {
       edge: tok.edge,
-      closeProtection: 'Ein Anruf läuft – die Seite wirklich verlassen?',
+      closeProtection: tr('calls')('Ein Anruf läuft – die Seite wirklich verlassen?'),
       codecPreferences: ['opus', 'pcmu'],
       logLevel: 'error',
       appName: 'gohigh',
@@ -481,7 +481,7 @@ function PhonePanel() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [devices, transfer]);
-  const status = p.status === 'error' ? p.error : !p.incomingAllowed ? 'Nur ausgehend' : p.registered ? 'Erreichbar' : p.available ? 'Verbindet…' : 'Nicht erreichbar';
+  const status = p.status === 'error' ? p.error : !p.incomingAllowed ? tx('Nur ausgehend') : p.registered ? tx('Erreichbar') : p.available ? tx('Verbindet…') : tx('Nicht erreichbar');
   return (
     <div className="phone-panel" role="dialog" aria-label={tx('Telefon')}>
       <div className="phone-head">
@@ -619,7 +619,7 @@ function DevicesModal({ onClose }: { onClose: () => void }) {
       toastError(message(e));
     }
   };
-  const opts = (list: MediaDeviceInfo[]) => list.map((d, i): [string, string] => [d.deviceId, d.label || `Gerät ${i + 1}`]);
+  const opts = (list: MediaDeviceInfo[]) => list.map((d, i): [string, string] => [d.deviceId, d.label || `${tx('Gerät')} ${i + 1}`]);
   return (
     <Modal title={tx('Mikrofon & Lautsprecher')} onClose={onClose}>
       {err && <p className="voice-warn small">{err}</p>}
@@ -686,7 +686,7 @@ export function BrowserPhoneSettings() {
         <h2>
           <Icon name="headset" size={18} /> {tx('Browser-Telefon')}
         </h2>
-        {!d.enabled ? <Badge>aus</Badge> : d.ready ? <Badge tone="green">{tx('Bereit')}</Badge> : <Badge tone="yellow">{tx('Es fehlt:')} {d.missing.join(', ')}</Badge>}
+        {!d.enabled ? <Badge>{tx('aus')}</Badge> : d.ready ? <Badge tone="green">{tx('Bereit')}</Badge> : <Badge tone="yellow">{tx('Es fehlt:')} {d.missing.join(', ')}</Badge>}
       </div>
       <p className="muted small">
         {tx('Telefonieren direkt im Browser über Twilio (Headset empfohlen); eingehende Anrufe klingeln bei allen, die erreichbar sind. Braucht HTTPS und Mikrofon-Freigabe.')}
@@ -704,7 +704,7 @@ export function BrowserPhoneSettings() {
           <Input value={s.twiml_app_sid} onChange={(v) => set({ twiml_app_sid: v })} placeholder={tx('AP…')} autoComplete="off" />
         </Field>
         <Field label={tx('Twilio-Standort')}>
-          <Select value={s.edge} onChange={(v) => set({ edge: v })} options={d.edges.map((e: string) => [e, EDGE_LABEL[e] ?? e])} />
+          <Select value={s.edge} onChange={(v) => set({ edge: v })} options={d.edges.map((e: string) => [e, EDGE_LABEL[e] ? tx(EDGE_LABEL[e]) : e])} />
         </Field>
       </div>
       <Field label={tx('TwiML App → Voice Request URL (POST)')}>
@@ -733,7 +733,7 @@ export function BrowserPhoneSettings() {
         </button>
       </div>
       <Field label={tx('Eingehende Anrufe')}>
-        <Select value={s.incoming} onChange={(v) => set({ incoming: v })} options={INCOMING} />
+        <Select value={s.incoming} onChange={(v) => set({ incoming: v })} options={INCOMING.map(([k, l]): [string, string] => [k, tx(l)])} />
       </Field>
       <p>
         <button className="btn" onClick={save}>

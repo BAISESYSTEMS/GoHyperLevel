@@ -124,7 +124,7 @@ function WebinarList() {
                   <td>{w.next_session ? fmtSession(w.next_session, '') : w.status === 'published' ? t('Sofort / Just in time') : '–'}</td>
                   <td className="num">
                     {w.registrations}
-                    {w.upcoming_registrations ? <span className="muted small"> ({w.upcoming_registrations} {t('offen)')}</span> : null}
+                    {w.upcoming_registrations ? <span className="muted small"> {t('({n} offen)', { n: String(w.upcoming_registrations) })}</span> : null}
                   </td>
                   <td className="num">{w.attended}</td>
                   <td className="muted small">{dt(w.updated_at)}</td>

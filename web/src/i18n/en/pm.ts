@@ -871,4 +871,7 @@ export default {
   'Reststunden verfallen': 'Remaining hours expire',
   'Übertrag bis zu N Stunden': 'Carry over up to N hours',
   'Unbegrenzter Übertrag': 'Unlimited carry-over',
+  // names of the built-in project templates (server/services/pm-templates.ts), shown through t()
+  'Kunden-Onboarding': 'Client onboarding',
+  'Website-Projekt': 'Website project',
 } satisfies Catalog;

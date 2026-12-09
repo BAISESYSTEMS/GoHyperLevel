@@ -10,6 +10,7 @@ import { useT } from '../i18n';
 
 const EMPLOYMENT: [string, string][] = [['full', 'Vollzeit'], ['part', 'Teilzeit'], ['mini', 'Minijob'], ['intern', 'Praktikum / Ausbildung'], ['freelance', 'Freie Mitarbeit']];
 const WEEKDAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+const DOC_CATS: [string, string][] = [['vertrag', 'Vertrag'], ['zeugnis', 'Zeugnis'], ['bescheinigung', 'Bescheinigung'], ['abrechnung', 'Abrechnung'], ['sonstiges', 'Sonstiges']];
 
 // --- employees --------------------------------------------------------------------------------------------------------------
 
@@ -29,8 +30,8 @@ export function HrEmployees({ canSensitive, defaultState, states }: { canSensiti
           </Field>
         </div>
         <div style={{ width: 170 }}>
-          <Field label="Status">
-            <Select value={status} onChange={setStatus} options={[['active', 'Aktiv'], ['inactive', 'Ausgeschieden'], ['all', 'Alle']]} />
+          <Field label={tx('Status')}>
+            <Select value={status} onChange={setStatus} options={[['active', 'Aktiv'], ['inactive', 'Ausgeschieden'], ['all', 'Alle']].map(([k, l]): [string, string] => [k, tx(l)])} />
           </Field>
         </div>
         <div style={{ marginLeft: 'auto', marginBottom: 12 }}>
@@ -47,7 +48,7 @@ export function HrEmployees({ canSensitive, defaultState, states }: { canSensiti
             <thead>
               <tr>
                 <th>{tx('Nr.')}</th>
-                <th>Name</th>
+                <th>{tx('Name')}</th>
                 <th>{tx('Beschäftigung')}</th>
                 <th>{tx('Eintritt')}</th>
                 <th className="num">{tx('Urlaub (frei / Anspruch)')}</th>
@@ -63,7 +64,7 @@ export function HrEmployees({ canSensitive, defaultState, states }: { canSensiti
                     <div className="muted small">{[e.position, e.department].filter(Boolean).join(' · ')}</div>
                   </td>
                   <td>
-                    {EMPLOYMENT.find(([k]) => k === e.employment_type)?.[1]} <span className="muted small">{tx('{v0} Std.', { v0: qty(e.weekly_hours) })}</span>
+                    {tx(EMPLOYMENT.find(([k]) => k === e.employment_type)?.[1] ?? '')} <span className="muted small">{tx('{v0} Std.', { v0: qty(e.weekly_hours) })}</span>
                   </td>
                   <td>{germanDate(e.start_date)}</td>
                   <td className="num">{e.vacation ? `${qty(e.vacation.available)} / ${qty(e.vacation.entitlement + e.vacation.carryover)}` : '–'}</td>
@@ -89,7 +90,7 @@ function EmployeeModal({ employee, canSensitive, defaultState, states, onClose }
   const tabs: [string, string][] = emp ? [['data', 'Stammdaten'], ['vacation', 'Urlaub'], ['docs', 'Unterlagen'], ['sensitive', 'Gehalt & sensible Daten'], ['lists', 'Checklisten']] : [['data', 'Stammdaten']];
   return (
     <Modal wide title={emp ? emp.name : tx('Neuer Mitarbeiter')} onClose={onClose}>
-      <Tabs tabs={tabs} value={tab} onChange={setTab} />
+      <Tabs tabs={tabs.map(([k, l]): [string, string] => [k, tx(l)])} value={tab} onChange={setTab} />
       {tab === 'data' && <EmployeeData employee={emp} defaultState={defaultState} states={states} onSaved={(e) => (e && !emp ? setCreated(e) : onClose())} />}
       {tab === 'vacation' && emp && <EmployeeVacation employee={emp} />}
       {tab === 'docs' && emp && <EmployeeDocs employee={emp} canSensitive={canSensitive} />}
@@ -122,7 +123,7 @@ function EmployeeData({ employee, defaultState, states, onSaved }: { employee?: 
     status: e.status ?? 'active',
     user_id: e.user_id ?? '',
     manager_user_id: e.manager_user_id ?? '',
-    contact: e.contact_id ? { id: e.contact_id, name: 'Verknüpfter Kontakt' } : null,
+    contact: e.contact_id ? { id: e.contact_id, name: tx('Verknüpfter Kontakt') } : null,
     notes: e.notes ?? '',
   });
   const set = (k: string) => (v: any) => setF((s: any) => ({ ...s, [k]: v }));
@@ -132,10 +133,10 @@ function EmployeeData({ employee, defaultState, states, onSaved }: { employee?: 
       <div className="grid3">
         <Field label={tx('Vorname')}><Input value={f.first_name} onChange={set('first_name')} /></Field>
         <Field label={tx('Nachname')}><Input value={f.last_name} onChange={set('last_name')} /></Field>
-        <Field label="Status"><Select value={f.status} onChange={set('status')} options={[['active', 'Aktiv'], ['inactive', 'Ausgeschieden']]} /></Field>
-        <Field label="E-Mail"><Input type="email" value={f.email} onChange={set('email')} /></Field>
+        <Field label={tx('Status')}><Select value={f.status} onChange={set('status')} options={[['active', 'Aktiv'], ['inactive', 'Ausgeschieden']].map(([k, l]): [string, string] => [k, tx(l)])} /></Field>
+        <Field label={tx('E-Mail')}><Input type="email" value={f.email} onChange={set('email')} /></Field>
         <Field label={tx('Telefon')}><Input value={f.phone} onChange={set('phone')} /></Field>
-        <Field label={tx('Beschäftigung')}><Select value={f.employment_type} onChange={set('employment_type')} options={EMPLOYMENT} /></Field>
+        <Field label={tx('Beschäftigung')}><Select value={f.employment_type} onChange={set('employment_type')} options={EMPLOYMENT.map(([k, l]): [string, string] => [k, tx(l)])} /></Field>
         <Field label={tx('Position')}><Input value={f.position} onChange={set('position')} /></Field>
         <Field label={tx('Abteilung')}><Input value={f.department} onChange={set('department')} /></Field>
         <Field label={tx('Kündigungsfrist')}><Input value={f.notice_period} onChange={set('notice_period')} placeholder={tx('z. B. 4 Wochen zum Monatsende')} /></Field>
@@ -151,7 +152,7 @@ function EmployeeData({ employee, defaultState, states, onSaved }: { employee?: 
       <Field label={tx('Arbeitstage')}>
         <div className="row">
           {WEEKDAYS.map((w, i) => (
-            <Check key={w} checked={f.work_days.includes(i + 1)} onChange={(v) => set('work_days')(v ? [...f.work_days, i + 1].sort() : f.work_days.filter((x: number) => x !== i + 1))} label={w} />
+            <Check key={w} checked={f.work_days.includes(i + 1)} onChange={(v) => set('work_days')(v ? [...f.work_days, i + 1].sort() : f.work_days.filter((x: number) => x !== i + 1))} label={tx(w)} />
           ))}
         </div>
       </Field>
@@ -243,7 +244,7 @@ function EmployeeVacation({ employee }: { employee: any }) {
                 <td>{period(a)}</td>
                 <td className="num">{days(a.days)}</td>
                 <td>
-                  <Badge tone={ABS_STATUS[a.status]?.[1]}>{ABS_STATUS[a.status]?.[0]}</Badge>
+                  <Badge tone={ABS_STATUS[a.status]?.[1]}>{tx(ABS_STATUS[a.status]?.[0] ?? '')}</Badge>
                 </td>
               </tr>
             ))}
@@ -281,13 +282,13 @@ function EmployeeDocs({ employee, canSensitive }: { employee: any; canSensitive:
       setBusy(false);
     }
   };
-  const VIS: Record<string, string> = { hr: 'nur Personal', employee: 'Mitarbeiter sieht es', sensitive: 'vertraulich' };
+  const VIS: Record<string, string> = { hr: tx('nur Personal'), employee: tx('Mitarbeiter sieht es'), sensitive: tx('vertraulich') };
   return (
     <>
       <div className="row" style={{ alignItems: 'flex-end' }}>
         <div style={{ width: 170 }}>
           <Field label={tx('Art')}>
-            <Select value={cat} onChange={setCat} options={[['vertrag', 'Vertrag'], ['zeugnis', 'Zeugnis'], ['bescheinigung', 'Bescheinigung'], ['abrechnung', 'Abrechnung'], ['sonstiges', 'Sonstiges']]} />
+            <Select value={cat} onChange={setCat} options={DOC_CATS.map(([k, l]): [string, string] => [k, tx(l)])} />
           </Field>
         </div>
         <div style={{ width: 210 }}>
@@ -311,7 +312,7 @@ function EmployeeDocs({ employee, canSensitive }: { employee: any; canSensitive:
                   </a>
                   <div className="mono muted small" title={tx('SHA-256')}>{x.sha256.slice(0, 16)}…</div>
                 </td>
-                <td>{x.category}</td>
+                <td>{tx(DOC_CATS.find(([k]) => k === x.category)?.[1] ?? x.category)}</td>
                 <td>
                   <Badge tone={x.visibility === 'sensitive' ? 'red' : x.visibility === 'employee' ? 'green' : 'gray'}>{VIS[x.visibility]}</Badge>
                 </td>
@@ -361,8 +362,8 @@ function EmployeeSensitive({ employee, canSensitive, onDeleted }: { employee: an
         <Field label={tx('Gehalt (€)')}>
           <EuroInput value={f.salary} onChange={set('salary')} />
         </Field>
-        <Field label="je">
-          <Select value={f.salary_period} onChange={set('salary_period')} options={[['month', 'Monat'], ['year', 'Jahr'], ['hour', 'Stunde']]} />
+        <Field label={tx('je')}>
+          <Select value={f.salary_period} onChange={set('salary_period')} options={[['month', 'Monat'], ['year', 'Jahr'], ['hour', 'Stunde']].map(([k, l]): [string, string] => [k, tx(l)])} />
         </Field>
         <Field label={tx('Geburtsdatum')}>
           <Input type="date" value={f.birth_date} onChange={set('birth_date')} />
@@ -416,7 +417,7 @@ function EmployeeLists({ employee }: { employee: any }) {
       <div className="row" style={{ alignItems: 'flex-end' }}>
         <div style={{ width: 280 }}>
           <Field label={tx('Checkliste starten')}>
-            <Select value={t} onChange={setT} placeholder={tx('Vorlage wählen')} options={(tpl.data?.templates ?? []).map((x: any) => [x.id, `${x.kind === 'onboarding' ? 'Onboarding' : 'Offboarding'}: ${x.name}`] as [string, string])} />
+            <Select value={t} onChange={setT} placeholder={tx('Vorlage wählen')} options={(tpl.data?.templates ?? []).map((x: any) => [x.id, `${x.kind === 'onboarding' ? tx('Onboarding') : tx('Offboarding')}: ${x.name}`] as [string, string])} />
           </Field>
         </div>
         <button className="btn" style={{ marginBottom: 12 }} disabled={!t} onClick={async () => (await act(() => api.post('/api/hr/checklists', { employee_id: employee.id, template_id: t }), tx('Gestartet'))) && (setT(''), void lists.reload())}>
@@ -447,8 +448,8 @@ export function HrAbsences() {
     <>
       <div className="row" style={{ alignItems: 'flex-end' }}>
         <div style={{ width: 170 }}>
-          <Field label="Status">
-            <Select value={status} onChange={setStatus} options={[['requested', 'Beantragt'], ['approved', 'Genehmigt'], ['rejected', 'Abgelehnt'], ['cancelled', 'Zurückgezogen'], ['all', 'Alle']]} />
+          <Field label={tx('Status')}>
+            <Select value={status} onChange={setStatus} options={[['requested', 'Beantragt'], ['approved', 'Genehmigt'], ['rejected', 'Abgelehnt'], ['cancelled', 'Zurückgezogen'], ['all', 'Alle']].map(([k, l]): [string, string] => [k, tx(l)])} />
           </Field>
         </div>
         <div style={{ width: 220 }}>
@@ -458,7 +459,7 @@ export function HrAbsences() {
         </div>
         <div style={{ width: 170 }}>
           <Field label={tx('Art')}>
-            <Select value={type} onChange={setType} placeholder={tx('Alle')} options={ABS_TYPES} />
+            <Select value={type} onChange={setType} placeholder={tx('Alle')} options={ABS_TYPES.map(([k, l]): [string, string] => [k, tx(l)])} />
           </Field>
         </div>
         <div style={{ marginLeft: 'auto', marginBottom: 12 }}>
@@ -478,7 +479,7 @@ export function HrAbsences() {
                 <th>{tx('Art')}</th>
                 <th>{tx('Zeitraum')}</th>
                 <th className="num">{tx('Tage')}</th>
-                <th>Status</th>
+                <th>{tx('Status')}</th>
                 <th />
               </tr>
             </thead>
@@ -495,7 +496,7 @@ export function HrAbsences() {
                   <td>{period(a)}</td>
                   <td className="num">{days(a.days)}</td>
                   <td>
-                    <Badge tone={ABS_STATUS[a.status]?.[1]}>{ABS_STATUS[a.status]?.[0]}</Badge>
+                    <Badge tone={ABS_STATUS[a.status]?.[1]}>{tx(ABS_STATUS[a.status]?.[0] ?? '')}</Badge>
                     {a.decision_note && <div className="muted small">{a.decision_note}</div>}
                   </td>
                   <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
@@ -548,7 +549,7 @@ function EditAbsence({ a, onClose, onDone }: { a: any; onClose: () => void; onDo
       }
     >
       <div className="grid2">
-        <Field label={tx('Art')}><Select value={f.type} onChange={set('type')} options={ABS_TYPES} /></Field>
+        <Field label={tx('Art')}><Select value={f.type} onChange={set('type')} options={ABS_TYPES.map(([k, l]): [string, string] => [k, tx(l)])} /></Field>
         {f.type === 'other' && <Field label={tx('Bezeichnung')}><Input value={f.label} onChange={set('label')} /></Field>}
         <Field label={tx('Von')}><Input type="date" value={f.start_date} onChange={set('start_date')} /></Field>
         <Field label={tx('Bis')}><Input type="date" value={f.end_date} onChange={set('end_date')} /></Field>
@@ -654,7 +655,7 @@ function ChecklistCard({ c, onChange }: { c: any; onChange: () => void }) {
       {c.items.map((i: any) => (
         <label key={i.id} className="check">
           <input type="checkbox" checked={i.done} onChange={async (ev) => (await act(() => api.post(`/api/hr/checklists/${c.id}/items/${i.id}`, { done: ev.target.checked }))) && onChange()} /> {i.title}
-          <span className="muted small"> · {ASSIGNEE[i.assignee] ?? i.assignee}{i.due ? tx(', bis {v0}', { v0: germanDate(i.due) }) : ''}{i.done && i.done_by ? tx(', erledigt von {done_by}', { done_by: String(i.done_by) }) : ''}</span>
+          <span className="muted small"> · {tx(ASSIGNEE[i.assignee] ?? i.assignee)}{i.due ? tx(', bis {v0}', { v0: germanDate(i.due) }) : ''}{i.done && i.done_by ? tx(', erledigt von {done_by}', { done_by: String(i.done_by) }) : ''}</span>
         </label>
       ))}
     </div>
@@ -734,8 +735,8 @@ function TemplateModal({ t, onClose, onDone }: { t: any; onClose: () => void; on
       }
     >
       <div className="grid2">
-        <Field label="Name"><Input value={f.name} onChange={(v) => setF({ ...f, name: v })} /></Field>
-        <Field label={tx('Art')}><Select value={f.kind} onChange={(v) => setF({ ...f, kind: v })} options={[['onboarding', 'Onboarding (ab Eintritt)'], ['offboarding', 'Offboarding (ab Austritt)']]} /></Field>
+        <Field label={tx('Name')}><Input value={f.name} onChange={(v) => setF({ ...f, name: v })} /></Field>
+        <Field label={tx('Art')}><Select value={f.kind} onChange={(v) => setF({ ...f, kind: v })} options={[['onboarding', 'Onboarding (ab Eintritt)'], ['offboarding', 'Offboarding (ab Austritt)']].map(([k, l]): [string, string] => [k, tx(l)])} /></Field>
       </div>
       <table className="t">
         <thead>
@@ -750,7 +751,7 @@ function TemplateModal({ t, onClose, onDone }: { t: any; onClose: () => void; on
           {f.items.map((i, idx) => (
             <tr key={idx}>
               <td><Input value={i.title} onChange={(v) => upd(idx, 'title', v)} /></td>
-              <td><Select value={i.assignee} onChange={(v) => upd(idx, 'assignee', v)} options={Object.entries(ASSIGNEE)} /></td>
+              <td><Select value={i.assignee} onChange={(v) => upd(idx, 'assignee', v)} options={Object.entries(ASSIGNEE).map(([k, l]): [string, string] => [k, tx(l)])} /></td>
               <td><Input value={i.due_days} onChange={(v) => upd(idx, 'due_days', v)} inputMode="numeric" /></td>
               <td>
                 {f.items.length > 1 && (

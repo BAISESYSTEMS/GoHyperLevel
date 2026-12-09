@@ -71,7 +71,7 @@ function QuestionEditor({ q, i, n, set, move, remove }: { q: Q; i: number; n: nu
         </span>
       </div>
       <Field label={t('Art')}>
-        <Select value={q.kind} onChange={(v) => set({ kind: v as Q['kind'] })} options={KINDS} />
+        <Select value={q.kind} onChange={(v) => set({ kind: v as Q['kind'] })} options={KINDS.map(([v, l]) => [v, t(l)] as [string, string])} />
       </Field>
       <Field label={t('Frage *')}>
         <Textarea value={q.text} onChange={(v) => set({ text: v })} rows={2} maxLength={1000} />
@@ -143,7 +143,7 @@ function QuizDialog({ quiz, onClose, onSaved }: { quiz?: any; onClose: () => voi
     [next[i], next[i + d]] = [next[i + d], next[i]];
     setQuestions(next);
   };
-  const problem = !quiz && !lessonId ? 'Bitte Kurs und Lektion wählen.' : !questions.length ? 'Mindestens eine Frage.' : questions.some((q) => !q.text.trim()) ? 'Jede Frage braucht einen Text.' : '';
+  const problem = !quiz && !lessonId ? t('Bitte Kurs und Lektion wählen.') : !questions.length ? t('Mindestens eine Frage.') : questions.some((q) => !q.text.trim()) ? t('Jede Frage braucht einen Text.') : '';
   const save = async () => {
     const body = { title, intro, pass_percent: Number(pass), max_attempts: Number(attempts) || 0, gate, shuffle, show_answers: show, questions: questions.map(toServer), ...(quiz ? {} : { course_id: courseId, lesson_id: lessonId }) };
     const r = await act(() => (quiz ? api.put(`/api/quizzes/${quiz.id}`, body) : api.post('/api/quizzes', body)), t('Quiz gespeichert'));
@@ -194,7 +194,7 @@ function QuizDialog({ quiz, onClose, onSaved }: { quiz?: any; onClose: () => voi
             <Input type="number" min={0} max={50} value={attempts} onChange={setAttempts} />
           </Field>
           <Field label={t('Lösungen zeigen')}>
-            <Select value={show} onChange={setShow} options={SHOW} />
+            <Select value={show} onChange={setShow} options={SHOW.map(([v, l]) => [v, t(l)] as [string, string])} />
           </Field>
         </div>
         <Check checked={gate} onChange={setGate} label={t('Die nächste Lektion bleibt gesperrt, bis das Quiz bestanden ist')} />
@@ -239,7 +239,7 @@ function AttemptsDialog({ quiz, onClose }: { quiz: any; onClose: () => void }) {
             >
               <strong>{a.contact.name}</strong> {t('· Versuch')} {a.attempt_no} · {a.percent} %
               <div className="cr-sub">
-                {dt(a.submitted_at)} · {a.score} von {a.max_score} {t('Punkten')}
+                {dt(a.submitted_at)} · {t('{score} von {max} Punkten', { score: String(a.score), max: String(a.max_score) })}
               </div>
             </Item>
           ))}
@@ -311,11 +311,11 @@ function QuizzesTab() {
             >
               <strong>{q.title}</strong>
               <div className="cr-sub">
-                {q.course_title} › {q.lesson_title} · {q.question_count} {t('Fragen · bestanden ab')} {q.pass_percent} % · {q.max_attempts ? t('{max_attempts} Versuche', { max_attempts: String(q.max_attempts) }) : 'unbegrenzt'}
+                {q.course_title} › {q.lesson_title} · {t('{n} Fragen · bestanden ab {percent} %', { n: String(q.question_count), percent: String(q.pass_percent) })} · {q.max_attempts ? t('{max_attempts} Versuche', { max_attempts: String(q.max_attempts) }) : t('unbegrenzt')}
                 {q.gate ? (' ' + t('· sperrt die nächste Lektion')) : ''}
               </div>
               <div className="cr-sub">
-                {q.stats.people} {t('Person')}{q.stats.people === 1 ? '' : 'en'} · {q.stats.attempts} {t('Versuche ·')} {q.stats.passed} bestanden
+                {t.plural(q.stats.people, { one: '{n} Person', other: '{n} Personen' })} · {t('{attempts} Versuche · {passed} bestanden', { attempts: String(q.stats.attempts), passed: String(q.stats.passed) })}
               </div>
             </Item>
           ))}
@@ -351,10 +351,10 @@ export function Quizzes({ tab: tabParam }: { tab?: string }) {
       )}
       <Tabs
         tabs={[
-          ['quizzes', 'Quizze'],
-          ['assignments', 'Aufgaben'],
-          ['reviews', `Prüfen${pending ? ` (${pending})` : ''}`],
-          ['certificates', 'Zertifikate'],
+          ['quizzes', t('Quizze')],
+          ['assignments', t('Aufgaben')],
+          ['reviews', `${t('Prüfen')}${pending ? ` (${pending})` : ''}`],
+          ['certificates', t('Zertifikate')],
         ]}
         value={tab}
         onChange={setTab}

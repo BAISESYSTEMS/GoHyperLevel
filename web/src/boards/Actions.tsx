@@ -116,7 +116,7 @@ function ContactDialog({ title, onClose, onDone }: { title: string; onClose: () 
           <Input value={f.last_name} onChange={(v) => setF({ ...f, last_name: v })} />
         </Field>
       </div>
-      <Field label="E-Mail">
+      <Field label={tx('E-Mail')}>
         <Input type="email" value={f.email} onChange={(v) => setF({ ...f, email: v })} />
       </Field>
       <Field label={tx('Telefon')}>
@@ -151,7 +151,7 @@ function WorkflowDialog({ action, onClose, onDone }: { action: ActionView; onClo
             onClick={async () => {
               const r = await act(() => api.post(`/api/workflows/${action.target}/enroll`, { contact_ids: picked.map((c) => c.id) }));
               if (r) {
-                toast(r.enrolled ? tx('Automation für {enrolled} {v0} gestartet', { enrolled: String(r.enrolled), v0: r.enrolled === 1 ? tx('Kontakt') : tx('Kontakte') }) : tx('Niemand wurde aufgenommen (läuft die Automation für diesen Kontakt schon?)'));
+                toast(r.enrolled ? tx.plural(r.enrolled, { one: 'Automation für {n} Kontakt gestartet', other: 'Automation für {n} Kontakte gestartet' }) : tx('Niemand wurde aufgenommen (läuft die Automation für diesen Kontakt schon?)'));
                 onDone?.();
                 onClose();
               }

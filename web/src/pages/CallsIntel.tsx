@@ -6,7 +6,7 @@ import { Callout, Item, Panel } from './CreatorKit';
 import { Tl, dur, pct, uploadRaw, useCanSettings } from './CallsKit';
 import { Scores, ScorecardsDialog } from './CallsScorecards';
 import { SortableGrid } from '../sortable/Sortable';
-import { useT } from '../i18n';
+import { tr, useT } from '../i18n';
 
 /**
  * "Gespräche": the analysis of calls and uploaded meeting recordings – transcript (per speaker when the recording has two channels),
@@ -21,7 +21,7 @@ const STATUS_TEXT: Record<string, string> = { queued: 'wartet', transcribing: 'w
 const TONE: Record<string, 'green' | 'red' | 'gray' | 'yellow'> = { positiv: 'green', negativ: 'red', neutral: 'gray', gemischt: 'yellow' };
 const SPEAKER: Record<string, string> = { agent: 'Mitarbeiter', customer: 'Gegenüber' };
 
-const sentimentBadge = (s: any) => (s?.overall ? <Badge tone={TONE[s.overall] ?? 'gray'}>{s.overall}</Badge> : null);
+const sentimentBadge = (s: any) => (s?.overall ? <Badge tone={TONE[s.overall] ?? 'gray'}>{tr('calls')(s.overall)}</Badge> : null);
 
 // --- settings ---------------------------------------------------------------------------------------------------------------------
 
@@ -76,7 +76,7 @@ function SettingsDialog({ onClose }: { onClose: () => void }) {
       <Check checked={s.auto_tasks} onChange={(v) => set({ auto_tasks: v })} label={tx('Aufgaben der eigenen Seite sofort als Aufgabe anlegen')} />
       <Check checked={s.channel_swap} onChange={(v) => set({ channel_swap: v })} label={tx('Mitarbeiter und Gegenüber vertauschen (falls die Zuordnung der Tonspuren bei dir umgekehrt ist)')} />
       <Field label={tx('Standard-Scorecard')} hint={tx('Wird nach jeder Auswertung automatisch von der KI vorbewertet.')}>
-        <Select value={s.default_scorecard_id} onChange={(v) => set({ default_scorecard_id: v })} placeholder="keine" options={d.scorecards.map((c: any) => [c.id, c.name])} />
+        <Select value={s.default_scorecard_id} onChange={(v) => set({ default_scorecard_id: v })} placeholder={tx('keine')} options={d.scorecards.map((c: any) => [c.id, c.name])} />
       </Field>
       <Field label={tx('Eigene Füllwörter')} hint={tx('Kommen zur eingebauten Liste (äh, ähm, also, quasi …) dazu.')}>
         <TagInput value={s.fillers} onChange={(v) => set({ fillers: v })} placeholder={tx('Wort + Enter')} />
@@ -126,7 +126,7 @@ function UploadDialog({ onClose, onDone }: { onClose: () => void; onDone: (id: s
       }
     >
       <Field label={tx('Was hast du?')}>
-        <Select value={mode} onChange={setMode} options={[['audio', 'Eine Aufnahme (MP3, WAV, M4A, WebM …)'], ['text', 'Ein fertiges Transkript (Teams, Zoom, Meet)']]} />
+        <Select value={mode} onChange={setMode} options={[['audio', tx('Eine Aufnahme (MP3, WAV, M4A, WebM …)')], ['text', tx('Ein fertiges Transkript (Teams, Zoom, Meet)')]]} />
       </Field>
       <Field label={tx('Titel (optional)')}>
         <Input value={title} onChange={setTitle} maxLength={120} placeholder={tx('z. B. Erstgespräch Müller GmbH')} />
@@ -179,7 +179,7 @@ function Detail({ id, onClose, ready }: { id: string; onClose: () => void; ready
   return (
     <Modal title={d.title || tx('Gespräch')} wide onClose={onClose}>
       <div className="cr-line" style={{ marginBottom: 10 }}>
-        <Badge tone="blue">{SOURCE[d.source] ?? d.source}</Badge>
+        <Badge tone="blue">{SOURCE[d.source] ? tx(SOURCE[d.source]) : d.source}</Badge>
         {d.contact_id && (
           <Link to={`contacts/${d.contact_id}`} className="btn small secondary">
             {d.contact_name || tx('Kontakt')}
@@ -195,7 +195,7 @@ function Detail({ id, onClose, ready }: { id: string; onClose: () => void; ready
       </div>
       {running && (
         <p>
-          <Spinner /> {STATUS_TEXT[d.status]}
+          <Spinner /> {STATUS_TEXT[d.status] ? tx(STATUS_TEXT[d.status]) : d.status}
         </p>
       )}
       {d.status === 'failed' && (
@@ -295,7 +295,7 @@ function Detail({ id, onClose, ready }: { id: string; onClose: () => void; ready
             )}
             {d.sentiment?.score !== undefined && (
               <p className="muted small">
-                {tx('Stimmung:')} {d.sentiment.overall} ({d.sentiment.score > 0 ? '+' : ''}
+                {tx('Stimmung:')} {tx(d.sentiment.overall)} ({d.sentiment.score > 0 ? '+' : ''}
                 {Math.round(d.sentiment.score * 100) / 100}){d.sentiment.customer ? (' ' + tx('· Gegenüber {customer}', { customer: String(d.sentiment.customer) })) : ''}
                 {d.sentiment.agent ? (' ' + tx('· Mitarbeiter {agent}', { agent: String(d.sentiment.agent) })) : ''}
               </p>
@@ -330,7 +330,7 @@ function Detail({ id, onClose, ready }: { id: string; onClose: () => void; ready
               <div className="tl-transcript">
                 {d.utterances.map((u: any, i: number) => (
                   <div key={i}>
-                    <strong>{SPEAKER[u.speaker] ?? u.speaker}:</strong> {u.text}
+                    <strong>{SPEAKER[u.speaker] ? tx(SPEAKER[u.speaker]) : u.speaker}:</strong> {u.text}
                   </div>
                 ))}
               </div>
@@ -395,15 +395,15 @@ export function CallsIntel({ open }: { open?: string }) {
           <Stat label={tx('Ausgewertet (30 Tage)')} value={st.analysed} sub={st.open ? tx('{open} laufen', { open: String(st.open) }) : st.failed ? tx('{failed} fehlgeschlagen', { failed: String(st.failed) }) : undefined} />
           <Stat label={tx('Redeanteil Mitarbeiter')} value={st.avg_agent_talk_pct === null ? '–' : `${Math.round(st.avg_agent_talk_pct)} %`} sub={tx('Richtwert: unter 50 %')} />
           <Stat label={tx('Füllwörter je 100 Wörter')} value={st.avg_fillers_per_100 ?? '–'} />
-          <Stat label={tx('Stimmung')} value={Object.entries(st.sentiment as Record<string, number>).map(([k, n]) => `${n} ${k}`).join(' · ') || '–'} />
+          <Stat label={tx('Stimmung')} value={Object.entries(st.sentiment as Record<string, number>).map(([k, n]) => `${n} ${tx(k)}`).join(' · ') || '–'} />
         </SortableGrid>
       )}
       <div className="tl-bar">
         <div className="grow" data-tour="intel-search">
           <Input value={q} onChange={setQ} placeholder={tx('Suchen in Titel, Zusammenfassung, Transkript …')} aria-label={tx('Suchen')} />
         </div>
-        <Select value={sentiment} onChange={setSentiment} placeholder={tx('Jede Stimmung')} options={['positiv', 'neutral', 'negativ', 'gemischt']} />
-        <Select value={source} onChange={setSource} placeholder={tx('Jede Quelle')} options={Object.entries(SOURCE)} />
+        <Select value={sentiment} onChange={setSentiment} placeholder={tx('Jede Stimmung')} options={['positiv', 'neutral', 'negativ', 'gemischt'].map((v): [string, string] => [v, tx(v)])} />
+        <Select value={source} onChange={setSource} placeholder={tx('Jede Quelle')} options={Object.entries(SOURCE).map(([k, l]): [string, string] => [k, tx(l)])} />
         <button className="btn" onClick={() => setUpload(true)} data-tour="intel-upload">
           <Icon name="upload" size={14} /> {tx('Aufnahme oder Transkript')}
         </button>
@@ -426,8 +426,8 @@ export function CallsIntel({ open }: { open?: string }) {
               onClick={() => show(r.id)}
               side={
                 <>
-                  {RUNNING.includes(r.status) || r.status === 'failed' ? <Badge tone={r.status === 'failed' ? 'red' : 'blue'}>{STATUS_TEXT[r.status]}</Badge> : sentimentBadge(r.sentiment)}
-                  <Badge>{SOURCE[r.source] ?? r.source}</Badge>
+                  {RUNNING.includes(r.status) || r.status === 'failed' ? <Badge tone={r.status === 'failed' ? 'red' : 'blue'}>{STATUS_TEXT[r.status] ? tx(STATUS_TEXT[r.status]) : r.status}</Badge> : sentimentBadge(r.sentiment)}
+                  <Badge>{SOURCE[r.source] ? tx(SOURCE[r.source]) : r.source}</Badge>
                 </>
               }
             >

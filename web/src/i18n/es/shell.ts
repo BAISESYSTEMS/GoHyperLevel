@@ -48,6 +48,7 @@ export default {
   Ratenzahlung: 'Pago a plazos',
   Mahnwesen: 'Reclamación de pagos',
   SEPA: 'SEPA',
+  'SEPA-Lastschrift': 'Adeudo directo SEPA',
   'Online-Shop': 'Tienda online',
   Gutscheine: 'Tarjetas regalo',
   Affiliates: 'Afiliados',

@@ -6,7 +6,7 @@ import { api, currentLocation } from '../api';
 import { useTags } from '../tags';
 import { Check, CodeBox, Field, Input, Select, TagInput, Textarea, Badge, toast, toastError, useLoad } from '../ui';
 import { Section, WEEKDAYS, fileDuration, fmtDuration, fmtSession, parseDuration, videoLabel, zones } from './WebinarKit';
-import { useT } from '../i18n';
+import { getLocale, useT } from '../i18n';
 
 /** The editor tabs Grunddaten, Termine and Anmeldung. They edit `form` (the webinar as the editor holds it) through `set(path, value)`. */
 
@@ -42,7 +42,7 @@ function VideoPicker({ form, set, w, reload }: TabProps & { reload: () => void }
       setProgress(0);
       const start = await api.post(`/api/webinars/${w.id}/video/upload`, { name: f.name, size: f.size });
       for (let off = 0; off < f.size; off += start.chunk_size) {
-        const r = await fetch(`/api/webinars/${w.id}/video/upload/${start.id}?offset=${off}`, { method: 'PUT', headers: { 'x-pghl': '1', 'x-location-id': currentLocation(), 'content-type': 'application/octet-stream' }, body: f.slice(off, off + start.chunk_size), credentials: 'same-origin' });
+        const r = await fetch(`/api/webinars/${w.id}/video/upload/${start.id}?offset=${off}`, { method: 'PUT', headers: { 'x-pghl': '1', 'x-pghl-lang': getLocale(), 'x-location-id': currentLocation(), 'content-type': 'application/octet-stream' }, body: f.slice(off, off + start.chunk_size), credentials: 'same-origin' });
         if (!r.ok) throw new Error(((await r.json().catch(() => ({}))) as any).error || tx('Fehler {status}', { status: r.status }));
         setProgress(Math.min(1, (off + start.chunk_size) / f.size));
       }
@@ -60,7 +60,7 @@ function VideoPicker({ form, set, w, reload }: TabProps & { reload: () => void }
   return (
     <div data-tour="webinar-video">
       <Field label={tx('Videoquelle')} hint={tx('Das Video läuft zum Termin ab – für alle Angemeldeten zur gleichen Zeit, niemand kann vorspulen.')}>
-        <Select value={kind} onChange={(k) => (setKind(k), k !== kindOf(v) && set('video', { type: 'none' }))} options={SOURCES} />
+        <Select value={kind} onChange={(k) => (setKind(k), k !== kindOf(v) && set('video', { type: 'none' }))} options={SOURCES.map(([k, l]) => [k, tx(l)] as [string, string])} />
       </Field>
       {kind === 'upload' && (
         <Field label={tx('Videodatei')} hint={tx('MP4, MOV, WebM, MKV oder Ogg. Große Dateien werden in Teilen hochgeladen.')}>
@@ -163,7 +163,7 @@ function WeekdayChips({ value, onChange }: { value: string[]; onChange: (v: stri
     <div className="chips" role="group" aria-label={tx('Wochentage')}>
       {WEEKDAYS.map(([k, l]) => (
         <button key={k} type="button" className={`chip${value.includes(k) ? ' on' : ''}`} aria-pressed={value.includes(k)} onClick={() => onChange(value.includes(k) ? value.filter((d) => d !== k) : [...value, k])}>
-          {l}
+          {tx(l)}
         </button>
       ))}
     </div>
@@ -267,7 +267,7 @@ export function ScheduleTab({ form, set, w }: TabProps) {
               return (
                 <span className="row" style={{ alignItems: 'center', gap: 6 }}>
                   <input type="date" value={a} onChange={(e) => c(z ? `${e.target.value}..${z}` : e.target.value)} aria-label={tx('Von')} />
-                  <span className="muted small">bis</span>
+                  <span className="muted small">{tx('bis')}</span>
                   <input type="date" value={z ?? ''} min={a} onChange={(e) => c(e.target.value ? `${a}..${e.target.value}` : a)} aria-label={tx('Bis (optional)')} />
                 </span>
               );
@@ -284,12 +284,12 @@ export function ScheduleTab({ form, set, w }: TabProps) {
                 value={String(s.late_join_min)}
                 onChange={(v) => set('schedule.late_join_min', Number(v))}
                 options={[
-                  ['0', 'nur pünktlich'],
-                  ['5', 'bis 5 Minuten nach Beginn'],
-                  ['15', 'bis 15 Minuten nach Beginn'],
-                  ['30', 'bis 30 Minuten nach Beginn'],
-                  ['60', 'bis 60 Minuten nach Beginn'],
-                  ['9999', 'bis zum Ende'],
+                  ['0', tx('nur pünktlich')],
+                  ['5', tx('bis 5 Minuten nach Beginn')],
+                  ['15', tx('bis 15 Minuten nach Beginn')],
+                  ['30', tx('bis 30 Minuten nach Beginn')],
+                  ['60', tx('bis 60 Minuten nach Beginn')],
+                  ['9999', tx('bis zum Ende')],
                 ]}
               />
             </Field>
@@ -301,7 +301,7 @@ export function ScheduleTab({ form, set, w }: TabProps) {
           <ul className="wb-sessions">
             {preview.map((p) => (
               <li key={p.start}>
-                <b>{p.kind === 'ondemand' ? tx('Jetzt starten') : fmtSession(p.start, tz)}</b> <Badge tone={p.kind === 'ondemand' ? 'purple' : p.kind === 'jit' ? 'blue' : 'gray'}>{kindLabel[p.kind]}</Badge>
+                <b>{p.kind === 'ondemand' ? tx('Jetzt starten') : fmtSession(p.start, tz)}</b> <Badge tone={p.kind === 'ondemand' ? 'purple' : p.kind === 'jit' ? 'blue' : 'gray'}>{tx(kindLabel[p.kind])}</Badge>
               </li>
             ))}
           </ul>
@@ -366,7 +366,7 @@ export function RegistrationTab({ form, set, w }: TabProps) {
         </Field>
         <MoreFields id="webinar-tags" label={tx('Tags für Teilnahme, Angebot und Aufzeichnung')} values={more.tags}>
           {TAGS.map(([k, label]) => (
-            <Field key={k} label={label}>
+            <Field key={k} label={tx(label)}>
               <TagInput value={t[k]} onChange={(v) => set(`settings.tags.${k}`, v)} suggestions={tags} />
             </Field>
           ))}

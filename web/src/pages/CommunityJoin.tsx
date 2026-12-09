@@ -3,7 +3,7 @@ import { ago, api, d } from '../api';
 import { Badge, Check, Empty, Field, Input, Link, Modal, Select, Spinner, TagInput, Textarea, act, confirmAsk, useLoad } from '../ui';
 import { ImagePicker, MarkdownEditor } from './ContentKit';
 import { useCourses } from './Courses';
-import { CopyField, NumberField, Sec, StatusBadge, Sub, euro, fromLocalInput, run } from './CommunityParts';
+import { CopyField, NumberField, Sec, StatusBadge, Sub, euro, fromLocalInput, run, statusText } from './CommunityParts';
 import { useT } from '../i18n';
 
 /**
@@ -30,13 +30,13 @@ export function JoinTab({ group, onChange }: { group: any; onChange: () => void 
     <div className="cma" data-tour="community-join">
       {data.access_mode !== 'join' && (
         <div className="cma-note" role="note">
-          <strong>{tx('Aktuell kommen Mitglieder so herein:')} {ACCESS[data.access_mode] ?? data.access_mode}.</strong> {tx('Die Beitritts-Seite, Stufen, Zahlung und Freigabe wirken erst, wenn du den Zugang auf „Beitritt über die Community-Seite“ stellst. Alle, die jetzt schon drin sind, bleiben als kostenlose Mitglieder.')}
+          <strong>{tx('Aktuell kommen Mitglieder so herein:')} {ACCESS[data.access_mode] ? tx(ACCESS[data.access_mode]) : data.access_mode}.</strong> {tx('Die Beitritts-Seite, Stufen, Zahlung und Freigabe wirken erst, wenn du den Zugang auf „Beitritt über die Community-Seite“ stellst. Alle, die jetzt schon drin sind, bleiben als kostenlose Mitglieder.')}
           <div className="cma-actions">
             <button
               className="btn"
               onClick={async () => {
                 if (!(await confirmAsk(tx('Zugang auf „Beitritt über die Community-Seite“ umstellen? Wer schon in der Gruppe ist, bleibt als kostenloses Mitglied drin.')))) return;
-                await run(() => api.put(`/api/community/groups/${group.id}/join/page`, { enabled: data.page?.enabled ?? false, set_access_join: true }), 'Zugang umgestellt', reload);
+                await run(() => api.put(`/api/community/groups/${group.id}/join/page`, { enabled: data.page?.enabled ?? false, set_access_join: true }), tx('Zugang umgestellt'), reload);
               }}
             >
               {tx('Jetzt umstellen')}
@@ -48,12 +48,12 @@ export function JoinTab({ group, onChange }: { group: any; onChange: () => void 
         value={sub}
         onChange={setSub}
         tabs={[
-          ['page', 'Öffentliche Seite'],
-          ['tiers', `Stufen (${data.tiers.length})`],
-          ['requests', `Anfragen${pending ? ` (${pending})` : ''}`],
-          ['members', 'Mitgliedschaften'],
-          ['invites', 'Einladungs-Links'],
-          ['coupons', 'Rabattcodes'],
+          ['page', tx('Öffentliche Seite')],
+          ['tiers', tx('Stufen ({n})', { n: String(data.tiers.length) })],
+          ['requests', `${tx('Anfragen')}${pending ? ` (${pending})` : ''}`],
+          ['members', tx('Mitgliedschaften')],
+          ['invites', tx('Einladungs-Links')],
+          ['coupons', tx('Rabattcodes')],
         ]}
       />
       {sub === 'page' && <PageForm group={group} data={data} onSaved={reload} />}
@@ -94,7 +94,7 @@ function PageForm({ group, data, onSaved }: { group: any; data: any; onSaved: ()
   }));
   const set = (patch: any) => setF((x: any) => ({ ...x, ...patch }));
   const q = (i: number, patch: any) => set({ questions: f.questions.map((x: any, n: number) => (n === i ? { ...x, ...patch } : x)) });
-  const save = () => run(() => api.put(`/api/community/groups/${group.id}/join/page`, f), 'Gespeichert', onSaved);
+  const save = () => run(() => api.put(`/api/community/groups/${group.id}/join/page`, f), tx('Gespeichert'), onSaved);
   const url = data.url ?? `${location.origin}/c/${f.slug || '…'}`;
   return (
     <div className="cma-grid">
@@ -180,7 +180,7 @@ function PageForm({ group, data, onSaved }: { group: any; data: any; onSaved: ()
         <Field label={tx('Beschreibung in Suchergebnissen')} hint={`${f.seo_description.length}/160`}>
           <Textarea rows={3} value={f.seo_description} onChange={(v) => set({ seo_description: v.slice(0, 160) })} />
         </Field>
-        <Check checked={f.discoverable} onChange={(v) => set({ discoverable: v })} label={<>{tx('Im öffentlichen Verzeichnis zeigen (')}<a href={data.discovery_url} target="_blank" rel="noreferrer">/communities</a>)</>} />
+        <Check checked={f.discoverable} onChange={(v) => set({ discoverable: v })} label={<>{tx('Im öffentlichen Verzeichnis zeigen')} (<a href={data.discovery_url} target="_blank" rel="noreferrer">/communities</a>)</>} />
         {f.discoverable && (
           <Field label={tx('Kategorie im Verzeichnis')}>
             <Input value={f.category} maxLength={40} onChange={(v) => set({ category: v })} placeholder={tx('z. B. Business, Fitness, Kunst')} />
@@ -222,7 +222,7 @@ function Tiers({ group, data, onSaved }: { group: any; data: any; onSaved: () =>
             <div className="cma-chips" style={{ marginBottom: 8 }}>
               {t.billings.map((b: string) => (
                 <Badge key={b} tone="blue">
-                  {b === 'free' ? tx('Kostenlos') : `${BILL[b]}: ${t.prices[b]?.text ?? ''}`}
+                  {b === 'free' ? tx('Kostenlos') : `${tx(BILL[b])}: ${t.prices[b]?.text ?? ''}`}
                 </Badge>
               ))}
               {t.trial_days > 0 && <Badge tone="green">{t.trial_days} {tx('Tage testen')}</Badge>}
@@ -262,7 +262,7 @@ function TierEditor({ group, data, tier, onClose, onDone }: { group: any; data: 
   const del = async () => {
     if (await confirmAsk(tx('Stufe „{name}“ löschen?', { name: String(tier.name) }))) if (await act(() => api.del(`/api/community/tiers/${tier.id}`), tx('Gelöscht'))) onDone();
   };
-  const productLine = (p: any) => `${p.name} – ${euro(p.price_cents, p.currency)}${p.recurring === 'month' ? ' / Monat' : p.recurring === 'year' ? ' / Jahr' : ''}`;
+  const productLine = (p: any) => `${p.name} – ${euro(p.price_cents, p.currency)}${p.recurring === 'month' ? ` ${tx('/ Monat')}` : p.recurring === 'year' ? ` ${tx('/ Jahr')}` : ''}`;
   return (
     <Modal
       title={tier.id ? tx('Stufe „{name}“', { name: String(tier.name) }) : tx('Neue Stufe')}
@@ -300,7 +300,7 @@ function TierEditor({ group, data, tier, onClose, onDone }: { group: any; data: 
             <Select value={f.product_id} onChange={(v) => set({ product_id: v })} placeholder={tx('Kostenlos')} options={[...rec('month'), ...rec('one')].map((p: any) => [p.id, productLine(p)])} />
           </Field>
           <Field label={tx('Jahres-Alternative (optional)')}>
-            <Select value={f.annual_product_id} onChange={(v) => set({ annual_product_id: v })} placeholder="keine" options={rec('year').map((p: any) => [p.id, productLine(p)])} />
+            <Select value={f.annual_product_id} onChange={(v) => set({ annual_product_id: v })} placeholder={tx('keine')} options={rec('year').map((p: any) => [p.id, productLine(p)])} />
           </Field>
         </div>
         <div className="cma-two">
@@ -359,7 +359,7 @@ function Requests({ group, onDone }: { group: any; onDone: () => void }) {
                 </div>
                 {m.status === 'pending' ? (
                   <>
-                    <button className="btn" onClick={() => act1(m, { action: 'approve' }, 'Freigegeben')}>
+                    <button className="btn" onClick={() => act1(m, { action: 'approve' }, tx('Freigegeben'))}>
                       {tx('Freigeben')}
                     </button>
                     <button className="btn secondary" onClick={() => (setNote(''), setReject(m))}>
@@ -384,7 +384,7 @@ function Requests({ group, onDone }: { group: any; onDone: () => void }) {
             <button
               className="btn danger"
               onClick={async () => {
-                if (await act1(reject, { action: 'reject', note }, 'Abgelehnt')) setReject(null);
+                if (await act1(reject, { action: 'reject', note }, tx('Abgelehnt'))) setReject(null);
               }}
             >
               {tx('Ablehnen')}
@@ -415,7 +415,7 @@ function Memberships({ group, data, onDone }: { group: any; data: any; onDone: (
           <Input value={q} onChange={setQ} placeholder={tx('Name oder E-Mail …')} />
         </div>
         <div style={{ width: 220 }}>
-          <Select value={status} onChange={setStatus} placeholder={tx('Alle Status')} options={Object.entries(data.counts).map(([k, n]) => [k, `${k === 'active' ? 'Aktiv' : k === 'trialing' ? 'Testphase' : k === 'past_due' ? 'Zahlung offen' : k === 'canceled' ? 'Beendet' : k === 'rejected' ? 'Abgelehnt' : k === 'pending' ? 'Wartet auf Freigabe' : 'Wartet auf Zahlung'} (${n})`])} />
+          <Select value={status} onChange={setStatus} placeholder={tx('Alle Status')} options={Object.entries(data.counts).map(([k, n]) => [k, `${tx(statusText[k] ?? 'Wartet auf Zahlung')} (${n})`])} />
         </div>
         <button className="btn" onClick={() => setAdding(true)}>
           {tx('+ Person hinzufügen')}
@@ -443,21 +443,21 @@ function Memberships({ group, data, onDone }: { group: any; data: any; onDone: (
                     <div className="muted small">{m.email}</div>
                   </td>
                   <td>
-                    <Select value={m.tier_id ?? ''} onChange={(v) => v && patch(m, { action: 'tier', tier_id: v }, 'Stufe geändert')} options={data.tiers.map((t: any) => [t.id, t.name])} placeholder="–" />
+                    <Select value={m.tier_id ?? ''} onChange={(v) => v && patch(m, { action: 'tier', tier_id: v }, tx('Stufe geändert'))} options={data.tiers.map((t: any) => [t.id, t.name])} placeholder="–" />
                   </td>
                   <td>
                     <StatusBadge status={m.status} />
-                    {m.trial_ends_at && m.status === 'trialing' && <div className="muted small">bis {d(m.trial_ends_at)}</div>}
+                    {m.trial_ends_at && m.status === 'trialing' && <div className="muted small">{tx('bis {v0}', { v0: d(m.trial_ends_at) })}</div>}
                     {m.left_reason && m.status === 'canceled' && <div className="muted small">{m.left_reason}</div>}
                   </td>
                   <td className="muted">{d(m.joined_at ?? m.requested_at)}</td>
                   <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
                     {['active', 'trialing', 'past_due'].includes(m.status) ? (
-                      <button className="btn small ghost" onClick={async () => (await confirmAsk(tx('{v0} aus der Community nehmen?', { v0: String(m.name || m.email) }))) && patch(m, { action: 'end' }, 'Zugang beendet')}>
+                      <button className="btn small ghost" onClick={async () => (await confirmAsk(tx('{v0} aus der Community nehmen?', { v0: String(m.name || m.email) }))) && patch(m, { action: 'end' }, tx('Zugang beendet'))}>
                         {tx('Beenden')}
                       </button>
                     ) : m.status === 'canceled' ? (
-                      <button className="btn small secondary" onClick={() => patch(m, { action: 'reactivate' }, 'Wieder aktiv')}>
+                      <button className="btn small secondary" onClick={() => patch(m, { action: 'reactivate' }, tx('Wieder aktiv'))}>
                         {tx('Wieder freischalten')}
                       </button>
                     ) : null}
@@ -516,7 +516,7 @@ function Invites({ group, data }: { group: any; data: any }) {
   const create = () =>
     run(
       () => api.post(`/api/community/groups/${group.id}/invites`, { label: f.label, tier_id: f.tier_id || null, skip_approval: f.skip_approval, trial_days: f.trial_days === '' ? null : Number(f.trial_days), max_uses: f.max_uses === '' ? null : Number(f.max_uses), expires_at: f.expires_at ? fromLocalInput(f.expires_at) : null }),
-      'Link erstellt',
+      tx('Link erstellt'),
       () => (setF({ label: '', tier_id: '', skip_approval: false, trial_days: '', max_uses: '', expires_at: '' }), void list.reload()),
     );
   return (
@@ -558,10 +558,10 @@ function Invites({ group, data }: { group: any; data: any }) {
                       {i.expires_at ? (' ' + tx('· bis {v0}', { v0: d(i.expires_at) })) : ''}
                     </div>
                   </div>
-                  <button className="btn small secondary" onClick={() => run(() => api.patch(`/api/community/invites/${i.id}`, { active: !i.active }), i.active ? 'Ausgeschaltet' : 'Eingeschaltet', () => void list.reload())}>
+                  <button className="btn small secondary" onClick={() => run(() => api.patch(`/api/community/invites/${i.id}`, { active: !i.active }), i.active ? tx('Ausgeschaltet') : tx('Eingeschaltet'), () => void list.reload())}>
                     {i.active ? tx('Ausschalten') : tx('Einschalten')}
                   </button>
-                  <button className="btn small ghost" aria-label={tx('Link löschen')} onClick={async () => (await confirmAsk(tx('Link löschen?'))) && run(() => api.del(`/api/community/invites/${i.id}`), 'Gelöscht', () => void list.reload())}>
+                  <button className="btn small ghost" aria-label={tx('Link löschen')} onClick={async () => (await confirmAsk(tx('Link löschen?'))) && run(() => api.del(`/api/community/invites/${i.id}`), tx('Gelöscht'), () => void list.reload())}>
                     ✕
                   </button>
                 </div>
@@ -597,7 +597,7 @@ function Coupons({ group, data }: { group: any; data: any }) {
           expires_at: f.expires_at ? fromLocalInput(f.expires_at) : null,
           tier_id: f.tier_id || null,
         }),
-      'Code erstellt',
+      tx('Code erstellt'),
       () => (setF(blank), void list.reload()),
     );
   return (
@@ -614,7 +614,7 @@ function Coupons({ group, data }: { group: any; data: any }) {
         </div>
         <div className="cma-two">
           <Field label={tx('Rabatt')}>
-            <Select value={f.kind} onChange={(v) => setF({ ...f, kind: v })} options={[['percent', 'Prozent'], ['amount', 'Betrag in Euro']]} />
+            <Select value={f.kind} onChange={(v) => setF({ ...f, kind: v })} options={[['percent', tx('Prozent')], ['amount', tx('Betrag in Euro')]]} />
           </Field>
           <Field label={f.kind === 'percent' ? tx('Prozent') : tx('Euro')}>
             <Input value={f.value} onChange={(v) => setF({ ...f, value: v })} inputMode="decimal" />
@@ -622,7 +622,7 @@ function Coupons({ group, data }: { group: any; data: any }) {
         </div>
         <div className="cma-two">
           <Field label={tx('Wie lange')}>
-            <Select value={f.duration} onChange={(v) => setF({ ...f, duration: v })} options={[['once', 'Nur die erste Zahlung'], ['repeating', 'Mehrere Monate'], ['forever', 'Für immer']]} />
+            <Select value={f.duration} onChange={(v) => setF({ ...f, duration: v })} options={[['once', tx('Nur die erste Zahlung')], ['repeating', tx('Mehrere Monate')], ['forever', tx('Für immer')]]} />
           </Field>
           {f.duration === 'repeating' && <NumberField label={tx('Monate')} min={1} max={36} value={Number(f.months)} onChange={(v) => setF({ ...f, months: String(v ?? 3) })} />}
         </div>
@@ -653,14 +653,13 @@ function Coupons({ group, data }: { group: any; data: any }) {
                     <strong className="cma-mono">{c.code}</strong> {!c.active && <Badge>{tx('Aus')}</Badge>}
                   </div>
                   <div className="muted small">
-                    {c.text} · {c.uses}
-                    {c.max_uses ? `/${c.max_uses}` : ''} genutzt{c.expires_at ? (' ' + tx('· bis {v0}', { v0: d(c.expires_at) })) : ''}
+                    {c.text} · {tx('{uses} genutzt', { uses: `${c.uses}${c.max_uses ? `/${c.max_uses}` : ''}` })}{c.expires_at ? (' ' + tx('· bis {v0}', { v0: d(c.expires_at) })) : ''}
                   </div>
                 </div>
-                <button className="btn small secondary" onClick={() => run(() => api.patch(`/api/community/coupons/${c.id}`, { active: !c.active }), c.active ? 'Ausgeschaltet' : 'Eingeschaltet', () => void list.reload())}>
+                <button className="btn small secondary" onClick={() => run(() => api.patch(`/api/community/coupons/${c.id}`, { active: !c.active }), c.active ? tx('Ausgeschaltet') : tx('Eingeschaltet'), () => void list.reload())}>
                   {c.active ? tx('Ausschalten') : tx('Einschalten')}
                 </button>
-                <button className="btn small ghost" aria-label={tx('Code löschen')} onClick={async () => (await confirmAsk(tx('Code {code} löschen?', { code: String(c.code) }))) && run(() => api.del(`/api/community/coupons/${c.id}`), 'Gelöscht', () => void list.reload())}>
+                <button className="btn small ghost" aria-label={tx('Code löschen')} onClick={async () => (await confirmAsk(tx('Code {code} löschen?', { code: String(c.code) }))) && run(() => api.del(`/api/community/coupons/${c.id}`), tx('Gelöscht'), () => void list.reload())}>
                   ✕
                 </button>
               </li>

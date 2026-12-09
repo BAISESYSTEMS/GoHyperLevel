@@ -29,7 +29,7 @@ function Checklist() {
   return (
     <div className="card cloud-check" data-tour="cloud-checklist">
       <h3 style={{ marginTop: 0 }}>
-        {tx('Los geht’s')} <span className="muted small">{x.done} von {x.total} erledigt</span>
+        {tx('Los geht’s')} <span className="muted small">{tx('{done} von {total} erledigt', { done: x.done, total: x.total })}</span>
       </h3>
       <ul>
         {x.items.map((i) => (
@@ -54,7 +54,7 @@ function Checklist() {
 function Overview({ me, owner, onTab }: { me: CloudMe; owner: boolean; onTab: (t: string) => void }) {
   const tx = useT('cloud');
   const t = me.tenant;
-  const every = t.plan.interval === 'year' ? 'Jahr' : 'Monat';
+  const every = t.plan.interval === 'year' ? tx('Jahr') : tx('Monat');
   return (
     <>
       <div className="card" data-tour="cloud-plan">
@@ -67,7 +67,7 @@ function Overview({ me, owner, onTab }: { me: CloudMe; owner: boolean; onTab: (t
             <p className="muted">{t.plan.key === 'solo' ? tx('Eine Person, alle Funktionen.') : t.plan.key === 'team' ? tx('Unbegrenzt Nutzer, alle Funktionen.') : tx('Unbegrenzt Nutzer und Kunden-Accounts, White-Label inklusive.')}</p>
           </div>
           <div className="saas-price">
-            {t.comped ? 'geschenkt' : money(t.plan.price_cents, t.plan.currency)}
+            {t.comped ? tx('geschenkt') : money(t.plan.price_cents, t.plan.currency)}
             {!t.comped && <span className="muted"> / {every}</span>}
           </div>
         </div>
@@ -95,7 +95,7 @@ function Overview({ me, owner, onTab }: { me: CloudMe; owner: boolean; onTab: (t
         <p className="muted small" style={{ marginTop: 0 }}>{tx('Alle Funktionen sind in jedem Tarif frei. Nur teure Ressourcen haben Grenzen, pro Sub-Account und Monat.')}</p>
         <div className="saas-meters">
           {METERS.map(([k, l, u]) => (
-            <MeterBar key={k} label={l} m={t.meters[k]} unit={u} />
+            <MeterBar key={k} label={tx(l)} m={t.meters[k]} unit={u} />
           ))}
         </div>
         <p className="muted small" style={{ marginBottom: 0 }}>{tx('Mit eigenem KI-Schlüssel (Einstellungen → KI-Anbieter) rechnest du KI direkt mit deinem Anbieter ab.')}</p>
@@ -106,7 +106,7 @@ function Overview({ me, owner, onTab }: { me: CloudMe; owner: boolean; onTab: (t
           {me.status_url && (
             <>
               {' '}
-              · <a href={me.status_url} target="_blank" rel="noopener noreferrer">Status</a>
+              · <a href={me.status_url} target="_blank" rel="noopener noreferrer">{tx('Status')}</a>
             </>
           )}
         </p>
@@ -150,7 +150,7 @@ function CancelModal({ t, onClose, onDone }: { t: Tenant; onClose: () => void; o
         {tx('Dein Abo „{name}“ läuft bis', { name: t.plan.name })} {d(t.current_period_end ?? t.trial_end) || tx('zum Ende des Zeitraums')} {tx('weiter, danach ist das Konto schreibgeschützt. Du kannst die Kündigung bis dahin zurücknehmen und jederzeit alle Daten exportieren.')}
       </p>
       <Field label={tx('Warum kündigst du? (hilft uns, besser zu werden)')}>
-        <Select value={reason} onChange={setReason} options={REASONS} />
+        <Select value={reason} onChange={setReason} options={REASONS.map(([k, l]) => [k, tx(l)])} />
       </Field>
       <Field label={tx('Möchtest du etwas ergänzen? (optional)')}>
         <Textarea value={comment} onChange={setComment} maxLength={1000} />
@@ -167,11 +167,11 @@ function PlanTab({ me, reload }: { me: CloudMe; reload: () => void }) {
   const [interval, setInterval] = useState<'month' | 'year'>(t.plan.interval);
   const [cancel, setCancel] = useState(false);
   if (!plans.data) return <Spinner />;
-  const note = plans.data.price_note === 'net' ? 'zzgl. USt.' : plans.data.price_note === 'gross' ? 'inkl. USt.' : '';
+  const note = plans.data.price_note === 'net' ? tx('zzgl. USt.') : plans.data.price_note === 'gross' ? tx('inkl. USt.') : '';
   const choose = async (c: Card) => {
     if (t.billing === 'stripe' && !t.read_only) {
       if (c.key === t.plan.key && interval === t.plan.interval) return;
-      if (!window.confirm(tx('Auf „{name}“ ({v0}) wechseln? Der Preis wird anteilig verrechnet.', { name: c.name, v0: interval === 'year' ? tx('jährlich') : 'monatlich' }))) return;
+      if (!window.confirm(tx('Auf „{name}“ ({v0}) wechseln? Der Preis wird anteilig verrechnet.', { name: c.name, v0: interval === 'year' ? tx('jährlich') : tx('monatlich') }))) return;
       if (await act(() => api.post('/api/cloud/plan', { plan: c.key, interval }), tx('Tarif geändert'))) reload();
     } else if (t.billing === 'manual' && !t.read_only && t.status !== 'canceled' && t.stripe === false && t.phase !== 'comped') {
       // Trial without payment data: switch the plan first, paying is the next step.
@@ -202,7 +202,7 @@ function PlanTab({ me, reload }: { me: CloudMe; reload: () => void }) {
           return (
             <div key={c.key} className={`card cloud-plan${current ? ' current' : ''}`}>
               <h3>
-                {c.name} {current && <Badge tone="blue">aktuell</Badge>}
+                {c.name} {current && <Badge tone="blue">{tx('aktuell')}</Badge>}
               </h3>
               <p className="muted small">{c.tagline}</p>
               <div className="cloud-price">
@@ -262,7 +262,7 @@ function PlanTab({ me, reload }: { me: CloudMe; reload: () => void }) {
                 <th>{tx('Nummer')}</th>
                 <th>{tx('Datum')}</th>
                 <th>{tx('Betrag')}</th>
-                <th>Status</th>
+                <th>{tx('Status')}</th>
                 <th />
               </tr>
             </thead>
@@ -272,7 +272,7 @@ function PlanTab({ me, reload }: { me: CloudMe; reload: () => void }) {
                   <td>{i.number || '–'}</td>
                   <td>{d(i.created)}</td>
                   <td>{money(i.amount_cents, i.currency)}</td>
-                  <td>{i.status === 'paid' ? <Badge tone="green">bezahlt</Badge> : i.status === 'open' ? <Badge tone="yellow">offen</Badge> : <Badge>{i.status}</Badge>}</td>
+                  <td>{i.status === 'paid' ? <Badge tone="green">{tx('bezahlt')}</Badge> : i.status === 'open' ? <Badge tone="yellow">{tx('offen')}</Badge> : <Badge>{i.status}</Badge>}</td>
                   <td className="nowrap">
                     {i.hosted_url && (
                       <a href={i.hosted_url} target="_blank" rel="noopener noreferrer">
@@ -370,7 +370,7 @@ export function CloudAccount({ fallback }: { fallback?: ReactNode }) {
           </button>
         </div>
       )}
-      <Tabs tabs={tabs} value={active} onChange={setTab} />
+      <Tabs tabs={tabs.map(([k, l]) => [k, tx(l)])} value={active} onChange={setTab} />
       {active === 'overview' && <Overview me={m} owner={owner} onTab={setTab} />}
       {active === 'plan' && owner && <PlanTab me={m} reload={reload} />}
       {active === 'team' && <CloudTeam me={m} owner={owner} reload={reload} />}

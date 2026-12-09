@@ -60,14 +60,14 @@ function SettingsDialog({ onClose, onSaved }: { onClose: () => void; onSaved: ()
       <h4 style={{ margin: '8px 0' }}>{t('Anrufzeiten')}</h4>
       <div className="cr-line" style={{ marginBottom: 8 }}>
         {DAYS.map(([k, l]) => (
-          <Check key={k} checked={s.days.includes(k)} onChange={(on) => set({ days: on ? [...s.days, k] : s.days.filter((x: string) => x !== k) })} label={l} />
+          <Check key={k} checked={s.days.includes(k)} onChange={(on) => set({ days: on ? [...s.days, k] : s.days.filter((x: string) => x !== k) })} label={t(l)} />
         ))}
       </div>
       <div className="cr-form-row">
-        <Field label="von">
+        <Field label={t('von')}>
           <Input type="time" value={s.from} onChange={(v) => set({ from: v })} />
         </Field>
-        <Field label="bis">
+        <Field label={t('bis')}>
           <Input type="time" value={s.to} onChange={(v) => set({ to: v })} />
         </Field>
       </div>
@@ -79,7 +79,7 @@ function SettingsDialog({ onClose, onSaved }: { onClose: () => void; onSaved: ()
       )}
       <h4 style={{ margin: '14px 0 8px' }}>{t('Einwilligung')}</h4>
       <Field label={t('Wer darf angerufen werden?')} hint={data.data.consent_module ? t('Das Einwilligungs-Modul ist aktiv.') : t('Das Einwilligungs-Modul ist nicht aktiv: nur „Nicht stören“ zählt.')}>
-        <Select value={s.consent_policy} onChange={(v) => set({ consent_policy: v })} options={[['ledger', 'Nach der Einwilligungs-Regel des Projekts (Ledger)'], ['strict', 'Streng: nur mit bestätigter Telefon-Einwilligung']]} />
+        <Select value={s.consent_policy} onChange={(v) => set({ consent_policy: v })} options={[['ledger', t('Nach der Einwilligungs-Regel des Projekts (Ledger)')], ['strict', t('Streng: nur mit bestätigter Telefon-Einwilligung')]]} />
       </Field>
       <h4 style={{ margin: '14px 0 8px' }}>{t('Versuche')}</h4>
       <div className="cr-form-row">
@@ -100,7 +100,7 @@ function SettingsDialog({ onClose, onSaved }: { onClose: () => void; onSaved: ()
             <div className="grow">
               <Input value={d.label} onChange={(v) => setDisp(i, { label: v })} aria-label={t('Bezeichnung {key}', { key: String(d.key) })} />
             </div>
-            <Select value={d.kind} onChange={(v) => setDisp(i, { kind: v })} options={Object.entries(KIND_LABEL)} />
+            <Select value={d.kind} onChange={(v) => setDisp(i, { kind: v })} options={Object.entries(KIND_LABEL).map(([k, l]): [string, string] => [k, t(l)])} />
             <Check checked={d.positive} onChange={(v) => setDisp(i, { positive: v })} label={t('Erfolg')} />
             <Check checked={d.dnd} onChange={(v) => setDisp(i, { dnd: v })} label={t('Nicht mehr anrufen')} />
           </div>
@@ -142,23 +142,23 @@ function ListDialog({ onClose, onCreated }: { onClose: () => void; onCreated: (l
         </button>
       }
     >
-      <Field label="Name">
+      <Field label={t('Name')}>
         <Input value={f.name} onChange={(v) => set({ name: v })} maxLength={100} placeholder={t('z. B. Webinar-Teilnehmer nachfassen')} />
       </Field>
       <Field label={t('Woher kommen die Kontakte?')}>
-        <Select value={f.source} onChange={(v) => set({ source: v })} options={[['smart_list', 'Aus einer Smart List'], ['tags', 'Aus einem Tag']]} />
+        <Select value={f.source} onChange={(v) => set({ source: v })} options={[['smart_list', t('Aus einer Smart List')], ['tags', t('Aus einem Tag')]]} />
       </Field>
       {f.source === 'smart_list' ? (
         <Field label={t('Smart List')} hint={t('Nur Kontakte mit Telefonnummer kommen in die Liste. Kontakte, die nicht angerufen werden dürfen, werden beim Durchgehen markiert.')}>
           <Select value={f.smart_list_id} onChange={(v) => set({ smart_list_id: v })} placeholder={t('— bitte wählen —')} options={(smart.data ?? []).map((x) => [x.id, x.name])} />
         </Field>
       ) : (
-        <Field label="Tag">
+        <Field label={t('Tag')}>
           <Select value={f.tag} onChange={(v) => set({ tag: v })} placeholder={t('— bitte wählen —')} options={(tags.data ?? []).map((x) => x.name)} />
         </Field>
       )}
       <Field label={t('Nachricht für die Mailbox (optional)')} hint={t('Eine Aufnahme, die der Dialer bei einem Anrufbeantworter abspielt. Unter Telefonmenü → Audio als „Voicemail-Drop“ anlegen.')}>
-        <Select value={f.drop_id} onChange={(v) => set({ drop_id: v })} placeholder="keine" options={(drops.data?.audio ?? []).map((a: any) => [a.id, a.name])} />
+        <Select value={f.drop_id} onChange={(v) => set({ drop_id: v })} placeholder={t('keine')} options={(drops.data?.audio ?? []).map((a: any) => [a.id, a.name])} />
       </Field>
       <Field label={t('Notiz zur Liste (optional)')}>
         <Textarea value={f.notes} onChange={(v) => set({ notes: v })} rows={2} maxLength={2000} />
@@ -354,7 +354,7 @@ function Session({ list, onBack }: { list: any; onBack: () => void }) {
                 <Input type="datetime-local" value={cb.at} onChange={(v) => setCb({ ...cb, at: v })} />
               </Field>
               <Field label={t('Rückruf übernimmt')}>
-                <Select value={cb.user} onChange={(v) => setCb({ ...cb, user: v })} placeholder="ich" options={(colleagues.data ?? []).map((u) => [u.id, u.name])} />
+                <Select value={cb.user} onChange={(v) => setCb({ ...cb, user: v })} placeholder={t('ich')} options={(colleagues.data ?? []).map((u) => [u.id, u.name])} />
               </Field>
             </div>
             <div className="tl-dispo">

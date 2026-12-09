@@ -85,6 +85,13 @@ export function Markdown({ text }: { text: string }) {
       );
       continue;
     }
+    // `<a id="…"></a>` on its own line: a stable anchor (a translated page keeps the links of the English one)
+    const anchor = line.match(/^<a id="([A-Za-z0-9_-]{1,80})"><\/a>\s*$/);
+    if (anchor) {
+      blocks.push(<span key={k++} id={anchor[1]} className="md-anchor" />);
+      i++;
+      continue;
+    }
     const h = line.match(/^(#{1,4})\s+(.*)$/);
     if (h) {
       const level = h[1].length;

@@ -60,7 +60,7 @@ export function TemplatesDialog({ api: ed, onClose }: DialogProps) {
       <div className="cv-cats" role="tablist">
         {cats.map((c) => (
           <button key={c} className={`cv-chip${cat === c ? ' on' : ''}`} onClick={() => setCat(c)}>
-            {c}
+            {tx(c)}
           </button>
         ))}
       </div>
@@ -68,8 +68,8 @@ export function TemplatesDialog({ api: ed, onClose }: DialogProps) {
         {TEMPLATES.filter((t) => cat === 'Alle' || t.category === cat).map((t) => (
           <button key={t.key} className="cv-tpl" onClick={() => use(t.key)} disabled={ed.readOnly}>
             <Preview els={previews[t.key]} max={340} prefix={`t${t.key}`} />
-            <b>{t.name}</b>
-            <span className="muted small">{t.description}</span>
+            <b>{tx(t.name)}</b>
+            <span className="muted small">{tx(t.description)}</span>
           </button>
         ))}
       </div>
@@ -101,7 +101,7 @@ export function MediaDialog({ api: ed, onClose }: DialogProps) {
   };
   const upload = async (files: File[]) => {
     const ok = files.filter((f) => IMAGE_TYPES.test(f.type));
-    if (!ok.length) return toastError('Nur PNG, JPG, GIF oder WebP');
+    if (!ok.length) return toastError(tx('Nur PNG, JPG, GIF oder WebP'));
     setBusy(true);
     try {
       for (const [i, f] of ok.slice(0, 10).entries()) {
@@ -123,7 +123,7 @@ export function MediaDialog({ api: ed, onClose }: DialogProps) {
         onClose={() => setGen(false)}
         onPick={async (u) => {
           const src = new URL(u.url, window.location.href).pathname;
-          await place(src, u.name || 'KI-Bild', undefined);
+          await place(src, u.name || tx('KI-Bild'), undefined);
           onClose();
         }}
       />
@@ -132,9 +132,9 @@ export function MediaDialog({ api: ed, onClose }: DialogProps) {
     <Modal title={tx('Bild einfügen')} onClose={onClose} wide>
       <Tabs
         tabs={[
-          ['upload', 'Hochladen'],
-          ['library', 'Mediathek'],
-          ['ai', 'KI-Bild'],
+          ['upload', tx('Hochladen')],
+          ['library', tx('Mediathek')],
+          ['ai', tx('KI-Bild')],
         ]}
         value={tab}
         onChange={setTab}
@@ -207,8 +207,8 @@ export function IconsDialog({ api: ed, data, onClose }: DialogProps) {
   const [q, setQ] = useState('');
   const list = useMemo(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-    return Object.entries(CANVAS_ICONS).filter(([k, [label, more]]) => !words.length || words.every((w) => `${k} ${label} ${more}`.toLowerCase().includes(w)));
-  }, [q]);
+    return Object.entries(CANVAS_ICONS).filter(([k, [label, more]]) => !words.length || words.every((w) => `${k} ${label} ${tx(label)} ${more}`.toLowerCase().includes(w)));
+  }, [q, tx]);
   const pick = (name: string) => {
     if (data?.id) ed.patch([data.id], { icon: name });
     else {
@@ -222,9 +222,9 @@ export function IconsDialog({ api: ed, data, onClose }: DialogProps) {
       <Input value={q} onChange={setQ} placeholder={tx('Suchen: Person, Kalender, Euro …')} autoFocus aria-label={tx('Icons suchen')} />
       <div className="cv-icon-grid">
         {list.map(([k, [label]]) => (
-          <button key={k} className="cv-icon-pick" onClick={() => pick(k)} title={label}>
+          <button key={k} className="cv-icon-pick" onClick={() => pick(k)} title={tx(label)}>
             <IconGlyph name={k} size={26} />
-            <span>{label}</span>
+            <span>{tx(label)}</span>
           </button>
         ))}
         {!list.length && <p className="muted">{tx('Kein Icon gefunden.')}</p>}
@@ -333,7 +333,7 @@ const CHART_KINDS: [ChartKind, string][] = [
 export function ChartDialog({ api: ed, data, onClose }: DialogProps) {
   const tx = useT('canvas');
   const el = ed.store.els.get(data?.id);
-  const start: ChartData = el?.chart ?? { kind: 'bar', labels: ['A', 'B', 'C'], series: [{ name: 'Werte', values: [3, 5, 2] }] };
+  const start: ChartData = el?.chart ?? { kind: 'bar', labels: ['A', 'B', 'C'], series: [{ name: tx('Werte'), values: [3, 5, 2] }] };
   const [kind, setKind] = useState<ChartKind>(start.kind);
   const [title, setTitle] = useState(start.title ?? '');
   const [labels, setLabels] = useState<string[]>(start.labels);
@@ -353,7 +353,7 @@ export function ChartDialog({ api: ed, data, onClose }: DialogProps) {
   }, [el, chart]);
   if (!el) return null;
   const addRow = () => {
-    setLabels([...labels, `Wert ${labels.length + 1}`]);
+    setLabels([...labels, tx('Wert {n}', { n: labels.length + 1 })]);
     setSeries(series.map((s) => ({ ...s, values: [...s.values, '0'] })));
   };
   const paste = (text: string) => {
@@ -393,7 +393,7 @@ export function ChartDialog({ api: ed, data, onClose }: DialogProps) {
           <div className="cv-chips">
             {CHART_KINDS.map(([k, l]) => (
               <button key={k} className={`cv-chip${kind === k ? ' on' : ''}`} onClick={() => setKind(k)}>
-                {l}
+                {tx(l)}
               </button>
             ))}
           </div>
@@ -411,7 +411,7 @@ export function ChartDialog({ api: ed, data, onClose }: DialogProps) {
                     </th>
                   ))}
                   <th>
-                    <button className="icon-btn" title={tx('Reihe hinzufügen')} disabled={series.length >= 8 || kind === 'pie' || kind === 'donut'} onClick={() => setSeries([...series, { name: `Reihe ${series.length + 1}`, values: labels.map(() => '0') }])}>
+                    <button className="icon-btn" title={tx('Reihe hinzufügen')} disabled={series.length >= 8 || kind === 'pie' || kind === 'donut'} onClick={() => setSeries([...series, { name: tx('Reihe {v0}', { v0: series.length + 1 }), values: labels.map(() => '0') }])}>
                       +
                     </button>
                   </th>
@@ -460,14 +460,14 @@ export function ChartDialog({ api: ed, data, onClose }: DialogProps) {
 // --- Mermaid ------------------------------------------------------------------------------------------
 
 const MERMAID_EXAMPLES: [string, string][] = [
-  ['Flussdiagramm', 'flowchart TD\n  A([Anfrage]) --> B{Passt?}\n  B -->|Ja| C[Angebot senden]\n  B -->|Nein| D[Absage]\n  C --> E([Abschluss])'],
-  ['Mindmap', 'mindmap\n  root((Herbst-Kampagne))\n    Kanäle\n      E-Mail\n      Social\n    Inhalte\n      Blog\n      Video'],
-  ['Ablauf (Sequenz)', 'sequenceDiagram\n  Kunde->>Formular: Anfrage\n  Formular->>CRM: Kontakt anlegen\n  CRM-->>Kunde: Bestätigung'],
+  ['Flussdiagramm', 'flowchart TD\n  A([Anfrage]) --> B{Passt?}\n  B -->|Ja| C[Angebot senden]\n  B -->|Nein| D[Absage]\n  C --> E([Abschluss])'], // i18n-ignore (sample diagram source, translated with tx() where it is used)
+  ['Mindmap', 'mindmap\n  root((Herbst-Kampagne))\n    Kanäle\n      E-Mail\n      Social\n    Inhalte\n      Blog\n      Video'], // i18n-ignore (sample diagram source, translated with tx() where it is used)
+  ['Ablauf (Sequenz)', 'sequenceDiagram\n  Kunde->>Formular: Anfrage\n  Formular->>CRM: Kontakt anlegen\n  CRM-->>Kunde: Bestätigung'], // i18n-ignore (sample diagram source, translated with tx() where it is used)
 ];
 
 export function MermaidDialog({ api: ed, onClose }: DialogProps) {
   const tx = useT('canvas');
-  const [src, setSrc] = useState(MERMAID_EXAMPLES[0][1]);
+  const [src, setSrc] = useState(tx(MERMAID_EXAMPLES[0][1]));
   const [sketch, setSketch] = useState(!!ed.defaults.sketch);
   const built = useMemo(() => {
     if (!src.trim()) return { els: [] as CanvasElement[], error: '' };
@@ -476,9 +476,9 @@ export function MermaidDialog({ api: ed, onClose }: DialogProps) {
       const r = mermaidToElements(src, () => `m${n++}`, { x: 0, y: 0 }, { sketch });
       return { els: r.elements, error: '' };
     } catch (e) {
-      return { els: [] as CanvasElement[], error: e instanceof MermaidError ? e.message : 'Konnte nicht gelesen werden' };
+      return { els: [] as CanvasElement[], error: e instanceof MermaidError ? e.message : tx('Konnte nicht gelesen werden') };
     }
-  }, [src, sketch]);
+  }, [src, sketch, tx]);
   const insert = () => {
     try {
       const r = mermaidToElements(src, newId, { x: 0, y: 0 }, { sketch });
@@ -509,8 +509,8 @@ export function MermaidDialog({ api: ed, onClose }: DialogProps) {
         <div>
           <div className="cv-chips">
             {MERMAID_EXAMPLES.map(([l, s]) => (
-              <button key={l} className="cv-chip" onClick={() => setSrc(s)}>
-                {l}
+              <button key={l} className="cv-chip" onClick={() => setSrc(tx(s))}>
+                {tx(l)}
               </button>
             ))}
           </div>

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { AgentMarkdown } from '../agent/markdown';
 import { fmt, type Format, type ReportResult, type Viz } from '../charts/core';
 import { ReportView } from '../charts/ReportView';
@@ -8,7 +8,8 @@ import { Link, toastError } from '../ui';
 import { PluginFrame } from '../werkstatt/PluginFrame';
 import { ActionButtons } from './Actions';
 import type { ListRow, NumberFormat, Tone, View } from './types';
-import { useT } from '../i18n';
+import { intlLocale, useT } from '../i18n';
+import { localResult } from '../pages/ReportKit';
 
 /**
  * Draws the standard views a widget returns (server/services/boards-widgets.ts). A widget written by a module author
@@ -48,7 +49,7 @@ function NumberView({ v }: { v: Extract<View, { kind: 'number' }> }) {
         {v.label && <span className="bd-num-label">{v.label}</span>}
         {d !== null && d !== undefined && (
           <span className={`bd-delta ${d > 0 ? 'up' : d < 0 ? 'down' : ''}`} title={tx('Veränderung zur Vorperiode')}>
-            {d > 0 ? '▲' : d < 0 ? '▼' : '='} {Math.abs(d).toLocaleString('de-DE', { maximumFractionDigits: 1 })} %
+            {d > 0 ? '▲' : d < 0 ? '▼' : '='} {Math.abs(d).toLocaleString(intlLocale(), { maximumFractionDigits: 1 })} %
           </span>
         )}
         {v.hint && <span className="bd-hint">{v.hint}</span>}
@@ -125,7 +126,7 @@ function ListView({ v }: { v: Extract<View, { kind: 'list' }> }) {
       </ul>
       {v.total !== undefined && v.total > v.rows.length && (
         <Go url={v.url} className="bd-more">
-          {tx('Alle')} {v.total.toLocaleString('de-DE')} ansehen
+          {tx('Alle {n} ansehen', { n: v.total.toLocaleString(intlLocale()) })}
         </Go>
       )}
     </div>
@@ -161,7 +162,7 @@ function TableView({ v }: { v: Extract<View, { kind: 'table' }> }) {
       </table>
       {v.total !== undefined && v.total > v.rows.length && (
         <Go url={v.url} className="bd-more">
-          {tx('Alle')} {v.total.toLocaleString('de-DE')} ansehen
+          {tx('Alle {n} ansehen', { n: v.total.toLocaleString(intlLocale()) })}
         </Go>
       )}
     </div>
@@ -188,7 +189,7 @@ function KanbanView({ v }: { v: Extract<View, { kind: 'kanban' }> }) {
                 {k.meta && <span className="bd-row-meta">{k.meta}</span>}
               </Go>
             ))}
-            {c.count > c.cards.length && <span className="bd-hint">+ {c.count - c.cards.length} weitere</span>}
+            {c.count > c.cards.length && <span className="bd-hint">{tx('+ {n} weitere', { n: c.count - c.cards.length })}</span>}
           </div>
         </section>
       ))}
@@ -244,6 +245,17 @@ export function Quiet({ text, icon = 'sparkles' }: { text: string; icon?: 'spark
   );
 }
 
+/** A report widget: the server sends the report's own labels (measures, axis, months) in German, the reports catalog translates them. */
+function ReportBody({ result, viz, height }: { result: ReportResult; viz: Viz; height: number }) {
+  const t = useT('reports');
+  const shown = useMemo(() => localResult(result), [result, t]);
+  return (
+    <div className="bd-chart">
+      <ReportView r={shown} viz={viz} height={Math.max(90, height)} />
+    </div>
+  );
+}
+
 /** One widget's content. `height` is the card's body height in pixels (charts need it). */
 export function ViewBody({ view, title, height, onChanged }: { view: View; title: string; height: number; onChanged?: () => void }) {
   const tx = useT('boards');
@@ -253,11 +265,7 @@ export function ViewBody({ view, title, height, onChanged }: { view: View; title
     case 'numbers':
       return <NumbersView v={view} />;
     case 'report':
-      return (
-        <div className="bd-chart">
-          <ReportView r={view.result as ReportResult} viz={view.viz as Viz} height={Math.max(90, height)} />
-        </div>
-      );
+      return <ReportBody result={view.result as ReportResult} viz={view.viz as Viz} height={height} />;
     case 'list':
       return <ListView v={view} />;
     case 'table':
