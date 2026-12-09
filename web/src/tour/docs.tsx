@@ -18,11 +18,14 @@ function useAnchor(ready: boolean) {
   }, [ready]);
 }
 
-/** A page from docs/ (or the README), read inside the app – in English the English twin of a German page (`growth.de` → `growth`). */
+/**
+ * A page from docs/ (or the README), read inside the app – in English and Spanish the English twin of a German page
+ * (`growth.de` → `growth`); the guides have no Spanish pages yet.
+ */
 export function DocViewer({ name }: { name: string }) {
   const t = useT('academy');
   const locale = useLocale();
-  const page = locale === 'en' ? name.replace(/\.de$/, '') : name;
+  const page = locale === 'de' ? name : name.replace(/\.de$/, '');
   const doc = useLoad(() => api.get<{ name: string; title: string; markdown: string }>(`/api/academy/docs/${encodeURIComponent(page)}`), [page]);
   useAnchor(!!doc.data);
   return (
@@ -37,7 +40,7 @@ export function DocViewer({ name }: { name: string }) {
   );
 }
 
-/** The whole journey as a printable handbook (Drucken → „Als PDF speichern“) – in English when the app is in English. */
+/** The whole journey as a printable handbook (Drucken → „Als PDF speichern“) – in English when the app is in English or Spanish. */
 export function Handbook() {
   const t = useT('academy');
   const session = useSession();
@@ -52,7 +55,7 @@ export function Handbook() {
       </PageHead>
       <p className="muted no-print">{t('Tipp: Im Druckdialog „Als PDF speichern“ wählen – dann hast du das Handbuch als Datei. Die Markdown-Fassung liegt im Code unter docs/handbook.de.md (Englisch: docs/handbook.md).')}</p>
       <div className="card doc-card">
-        <Markdown text={handbookMarkdown(session.branding.name || 'HyperLevel', locale)} />
+        <Markdown text={handbookMarkdown(session.branding.name || 'HyperLevel', locale === 'es' ? 'en' : locale)} />
       </div>
     </div>
   );

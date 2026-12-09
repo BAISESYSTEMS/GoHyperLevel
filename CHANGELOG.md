@@ -6,6 +6,14 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
 
 ## [Unreleased]
 
+### Added
+- **Spanisch als dritte Sprache der Oberfläche:** Neben Deutsch und Englisch gibt es Spanisch – im Sprachmenü, auf der
+  Anmeldeseite und unter *Mein Konto → Sprache*; ohne eigene Wahl folgt die App dem Browser (`es`, `es-MX` …). Übersetzt
+  ist alles, was es schon auf Englisch gab (Phase 1 und 2 in `docs/translating.md`), dazu die Fehlermeldungen des
+  Servers (`server/i18n/errors-es.ts`); Zahlen und Daten folgen der Sprache. Touren, Handbuch und Anleitungen zeigen auf
+  Spanisch vorerst die englische Fassung. Die Liste der Katalog-Chunks (`web/src/i18n/catalogs.ts`) lädt erst mit dem
+  ersten Katalog – auf Deutsch lädt die App weiterhin keinen.
+
 ## [1.0.77] – 2026-11-25
 
 ### Added

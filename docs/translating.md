@@ -1,13 +1,13 @@
 # Translating HyperLevel
 
-HyperLevel's interface is written in German and ships an English translation of the areas people use most (phase 1 of
-the English UI) and of automations, marketing, the builders, projects, reports, the helpdesk, the social planner, the
-wiki and team chat, and courses (phase 2). This page explains how the language layer works, how to translate a page and how to add a
+HyperLevel's interface is written in German and ships English and Spanish translations of the areas people use most
+(phase 1) and of automations, marketing, the builders, projects, reports, the helpdesk, the social planner, the wiki
+and team chat, and courses (phase 2). This page explains how the language layer works, how to translate a page and how to add a
 language. The [roadmap](roadmap.md) lists what comes next.
 
 ## What is translated
 
-**Phase 1 (English):**
+**Phase 1 (English and Spanish):**
 
 | Area | Files | Namespace |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ language. The [roadmap](roadmap.md) lists what comes next.
 | Invoices, quotes, credit notes, subscriptions and products, with their state and Stripe badges | `pages/Payments.tsx` | `invoices` |
 | The most common generic messages the server sends (signed out, no access, not found, rate limits …) | – | `errors` |
 
-**Phase 2 (English):**
+**Phase 2 (English and Spanish):**
 
 | Area | Files | Namespace |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ language. The [roadmap](roadmap.md) lists what comes next.
 | Social planner: calendar, list, composer, statistics, connecting channels | `pages/Social.tsx` | `social` |
 | Wiki and team chat, with their emoji menu, embeds and record picker | `pages/Wiki*.tsx`, `pages/TeamChat.tsx`, `pages/Chat*.tsx`, `pages/CollabKit.tsx` | `collab` |
 | Courses: course editor, students, discussion, reviews, cohorts, analytics, video library, learning paths, member-area settings, the course workflow step, a contact's courses | `pages/Courses.tsx`, `pages/CourseTabs.tsx`, `pages/CourseVideo.tsx`, `pages/CoursePaths.tsx` | `courses` |
-| The *Akademie* page (tour cards, complete guide, badges, practice company), the handbook in the UI language and the guides from `docs/` (a German page opens its English twin); tour titles, summaries, groups and the complete guide come from the handbook's lines in `tour/handbook.en.ts` | `pages/Academy.tsx`, `tour/docs.tsx`, `tour/catalog.ts#badges` | `academy` |
+| The *Akademie* page (tour cards, complete guide, badges, practice company), the handbook in the UI language and the guides from `docs/` (a German page opens its English twin); tour titles, summaries, groups and the complete guide come from the handbook's lines in `tour/handbook.en.ts` – Spanish shows the English handbook and guides for now | `pages/Academy.tsx`, `tour/docs.tsx`, `tour/catalog.ts#badges` | `academy` |
 
 `core` also gained what several areas share: the charts (`charts/*`), the QR code dialog, the *Aufs Canvas* button
 of record pages, the opened/clicked note of e-mails, the *Konto anlegen ↗* links next to provider key fields, and the
@@ -60,7 +60,7 @@ and lesson, a report widget's title).
 - **Signed in:** the language saved at the user – *Einstellungen → Mein Konto → Sprache* or the language button in
   the sidebar's account corner (next to *Darstellung*). It applies on every device.
 - **Signed out** (login, setup, the AI app consent screen): the language picked on this device before, else what the
-  browser asks for (`Accept-Language`). The login card has a *Deutsch · English* switch; a choice made there is
+  browser asks for (`Accept-Language`). The login card has a *Deutsch · English · Español* switch; a choice made there is
   saved to the profile with the next sign-in.
 - When the browser asks for no supported language, the app is German.
 
@@ -70,7 +70,7 @@ The server side lives in `server/modules/language.ts`:
 | --- | --- | --- |
 | `GET /api/language` | public | `{ lang, locales }` – the language `Accept-Language` asks for (weights honoured), German when none matches |
 | `GET /api/me/language` | user | `{ lang, auto, locales }` – the saved choice (or `null`) and the `Accept-Language` pick |
-| `PUT /api/me/language` | user | `{ lang: "de" \| "en" \| null }` – `null` follows the browser again |
+| `PUT /api/me/language` | user | `{ lang: "de" \| "en" \| "es" \| null }` – `null` follows the browser again |
 
 `GET /api/me` carries `user.lang`, so the app starts in the right language without another request. The column
 `users.lang` is added by the module's own migration.
@@ -113,15 +113,17 @@ export default {
 - Plural forms follow `Intl.PluralRules` of the language; `forms.other` is the message id, a catalog may give one
   string or its own forms (`zero`, `one`, `two`, `few`, `many`, `other`).
 - Numbers, money and dates: `fmtNumber`, `fmtMoney`, `fmtDate`, `fmtDateTime`, `fmtTime` (and `money`, `amount`, `d`,
-  `dt`, `ago` in `api.ts`) use the active language – German stays `de-DE`, English takes the regional variant the
-  browser asks for (`en-US`, `en-AU` …) or `en-GB`.
+  `dt`, `ago` in `api.ts`) use the active language – German stays `de-DE`, English and Spanish take the regional
+  variant the browser asks for (`en-US`, `es-MX` …) or `en-GB` / `es-ES`.
 - Each catalog is a chunk of its own, loaded only when the language is in use: German users download no catalog. The
   runtime adds about 1.5 KB gzip to the first download; all English catalogs together are about 24 KB gzip, split by
-  area. A language switch loads every namespace on screen first and then re-renders everything at once.
+  area. The map of catalog chunks (`web/src/i18n/catalogs.ts`) is itself loaded with the first catalog, so German
+  users do not download it either. A language switch loads every namespace on screen first and then re-renders
+  everything at once.
 - `<html lang>` follows the language.
-- The web app sends its language with every request (header `x-pghl-lang`). For `en`, the server translates the text of
-  every error answer (`{ error: … }`) with `server/i18n/errors-en.ts` before sending it; other clients (API keys, MCP,
-  scripts) keep the German text. Keys are the German messages; `{v0}`, `{v1}` … stand for the values of a template
+- The web app sends its language with every request (header `x-pghl-lang`). For `en` and `es`, the server translates
+  the text of every error answer (`{ error: … }`) with `server/i18n/errors-en.ts` / `errors-es.ts` before sending it;
+  other clients (API keys, MCP, scripts) keep the German text. Keys are the German messages; `{v0}`, `{v1}` … stand for the values of a template
   literal and are translated too when they are known texts such as field names. A message whose values stay German
   is left entirely German rather than mixed. `serverText()` still maps the common generic ones with the `errors`
   catalog, so nothing changes for messages the dictionary does not know.
@@ -133,7 +135,7 @@ check below treats a catalog entry as the declaration of such a text.
 ## Translating a page
 
 1. Add the page's files to a namespace in `web/src/i18n/registry.ts` (or create one: an entry in `NAMESPACES` and a
-   loader in `CATALOGS.en`). `file.tsx#ComponentA,ComponentB` covers only those components of a file – useful when a
+   loader per language in `CATALOGS`, `web/src/i18n/catalogs.ts`). `file.tsx#ComponentA,ComponentB` covers only those components of a file – useful when a
    bigger page only shows a button somewhere else.
 2. Wrap every text in `t()` – JSX text, `title`, `placeholder`, `aria-label`, `label`/`hint` props, toast and confirm
    messages, `Error` texts users see.
@@ -161,9 +163,9 @@ translated (an HTTP header, diagnostics for bug reports) carries the comment `i1
 
 Community translations are welcome. To add, say, French:
 
-1. In `web/src/i18n/registry.ts` add `fr: { name: 'Français', intl: 'fr-FR' }` to `LOCALES` and a `fr` block to
-   `CATALOGS` with one loader per namespace (`core: () => import('./fr/core')` …). A namespace without a French
-   catalog simply stays German.
+1. In `web/src/i18n/registry.ts` add `fr: { name: 'Français', intl: 'fr-FR' }` to `LOCALES`, and in
+   `web/src/i18n/catalogs.ts` a `fr` block to `CATALOGS` with one loader per namespace (`core: () => import('./fr/core')`
+   …). A namespace without a French catalog simply stays German.
 2. Copy `web/src/i18n/en/` to `web/src/i18n/fr/` and replace the English values. The keys stay German – the English
    file next to it shows what each one means.
 3. Add `'fr'` to `UI_LOCALES` in `server/modules/language.ts` so the language can be saved and is picked from

@@ -1,0 +1,43 @@
+import type { Catalog } from '../registry';
+
+/** Spanish – Live-Zusammenarbeit überall (presence/Presence.tsx, presence/canvas.tsx). */
+export default {
+  online: 'en línea',
+  Agentur: 'Agencia',
+  und: 'y',
+  '{name} hat hier gerade gespeichert.': '{name} acaba de guardar cambios aquí.',
+  'Neu laden': 'Recargar',
+  'Hinweis schließen': 'Descartar aviso',
+  'bearbeiten das gerade auch – stimmt euch ab, damit nichts überschrieben wird.': {
+    one: 'también está editando esto: pónganse de acuerdo para que no se sobrescriba nada.',
+    other: 'también están editando esto: pónganse de acuerdo para que no se sobrescriba nada.',
+  },
+  '{name} – bearbeitet gerade': '{name} – editando ahora',
+  '{name} – ist auch auf dieser Seite': '{name} – también está en esta página',
+  'Auch auf dieser Seite': 'También en esta página',
+  'Team ist hier': 'El equipo está aquí',
+  'Team ist hier: {n} Personen online': { one: 'El equipo está aquí: {n} persona en línea', other: 'El equipo está aquí: {n} personas en línea' },
+  'Live-Zusammenarbeit ist in diesem Sub-Account ausgeschaltet.': 'La colaboración en vivo está desactivada en esta subcuenta.',
+  'Gerade ist niemand sonst online.': 'Ahora mismo no hay nadie más en línea.',
+  'bearbeitet gerade': 'editando ahora',
+  'Zu {name} gehen': 'Ir con {name}',
+  Hingehen: 'Ir allí',
+  'Team im Menü zeigen': 'Mostrar el equipo en el menú',
+  'Mauszeiger anderer zeigen': 'Mostrar los cursores de los demás',
+  'Nur auf Boards und Canvas': 'Solo en tableros y Canvas',
+  'Auf allen Seiten': 'En todas las páginas',
+  Aus: 'Desactivado',
+  'Unsichtbar – die anderen sehen mich nicht': 'Invisible: los demás no me ven',
+  'Live-Zusammenarbeit in diesem Sub-Account': 'Colaboración en vivo en esta subcuenta',
+  'Nur der Live-Zustand: kein Verlauf, keine Protokolle. Dein Mauszeiger geht nur an Leute, die ihre Zeiger auch teilen.':
+    'Solo el estado en vivo: sin historial ni registros. Tu cursor solo se comparte con quienes también comparten el suyo.',
+  '{names} sind hier': { one: '{names} está aquí', other: '{names} están aquí' },
+  '{name} ist bei {where}': '{name} está en {where}',
+  'Wer ist bei {where}: {names}': 'Quién está en {where}: {names}',
+  'Wer ist auf dem Board': 'Quién está en el tablero',
+  '{name} (du)': '{name} (tú)',
+  '{name} nicht mehr folgen': 'Dejar de seguir a {name}',
+  '{name} folgen – deine Ansicht geht mit': 'Seguir a {name}: tu vista lo acompaña',
+  'Du folgst {name}': 'Estás siguiendo a {name}',
+  'Nicht mehr folgen': 'Dejar de seguir',
+} satisfies Catalog;

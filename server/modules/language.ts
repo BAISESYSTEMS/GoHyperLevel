@@ -7,13 +7,13 @@ import { bad } from '../core/http.js';
  *
  *   GET /api/language          public – { lang, locales }: die Sprache, die der Browser verlangt (Accept-Language)
  *   GET /api/me/language       user   – { lang: gewählt oder null, auto: aus Accept-Language }
- *   PUT /api/me/language       user   – { lang: 'de' | 'en' | null }  (null = wieder der Browser-Sprache folgen)
+ *   PUT /api/me/language       user   – { lang: 'de' | 'en' | 'es' | null }  (null = wieder der Browser-Sprache folgen)
  *
  * GET /api/me trägt `user.lang` (über app.services.meFields), damit die App ohne zweite Anfrage in der richtigen Sprache startet.
  * Die Texte selbst liegen in der App (web/src/i18n); der Server antwortet weiter auf Deutsch.
  */
 
-export const UI_LOCALES = ['de', 'en'] as const;
+export const UI_LOCALES = ['de', 'en', 'es'] as const;
 export type UiLocale = (typeof UI_LOCALES)[number];
 const DEFAULT: UiLocale = 'de';
 const isUiLocale = (v: unknown): v is UiLocale => typeof v === 'string' && (UI_LOCALES as readonly string[]).includes(v);

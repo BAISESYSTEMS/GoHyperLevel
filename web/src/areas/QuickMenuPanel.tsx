@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { useLocale, setLocale, useT } from '../i18n';
+import { localeNames, useLocale, setLocale, useT } from '../i18n';
 import { navigate, useFocusLayer } from '../ui';
 import { update, useLook } from '../theme/store';
 import { DEFAULT_GOAL, isSimple } from '../../../server/services/areas-model';
@@ -47,7 +47,7 @@ export function QuickMenu({ onClose, anchor }: { onClose: () => void; anchor?: D
   };
   const go = (to: string) => (onClose(), navigate(to));
   const seg = (label: string, on: boolean, click: () => void, disabled = false) => (
-    <button type="button" className={`qm-seg${on ? ' on' : ''}`} aria-pressed={on} onClick={click} disabled={disabled}>{label}</button>
+    <button key={label} type="button" className={`qm-seg${on ? ' on' : ''}`} aria-pressed={on} onClick={click} disabled={disabled}>{label}</button>
   );
   return createPortal(
     <div className="qm-pop" ref={box} role="dialog" aria-modal="true" aria-label={t('Schnelleinstellungen')} style={{ top, left }}>
@@ -73,8 +73,7 @@ export function QuickMenu({ onClose, anchor }: { onClose: () => void; anchor?: D
       <div className="qm-row">
         <span className="qm-label">{t('Sprache')}</span>
         <div className="qm-segs" role="group">
-          {seg('Deutsch', locale === 'de', () => void setLocale('de'))}
-          {seg('English', locale === 'en', () => void setLocale('en'))}
+          {localeNames().map(({ id, name }) => seg(name, locale === id, () => void setLocale(id)))}
         </div>
       </div>
       <div className="qm-links">

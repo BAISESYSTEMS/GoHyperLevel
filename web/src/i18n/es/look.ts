@@ -1,0 +1,97 @@
+import type { Catalog } from '../registry';
+
+/** Spanish – Settings → Appearance → Style & windows (theme/LookStyle.tsx, the labels and presets of theme/look.ts). */
+export default {
+  // the section
+  Voreinstellungen: 'Ajustes predefinidos',
+  'Eigene Mischung – wähle oben eine Voreinstellung oder stimme unten fein ab.': 'Combinación propia – elige arriba un ajuste predefinido o afina abajo.',
+  Feineinstellung: 'Ajuste fino',
+  Fensterstil: 'Estilo de ventana',
+  Ecken: 'Esquinas',
+  Schatten: 'Sombra',
+  Rahmen: 'Borde',
+  Schriftart: 'Tipografía',
+  'Schriften, die dein Gerät schon hat – nichts wird nachgeladen. Fehlt eine, springt die nächste ähnliche ein.': 'Fuentes que tu dispositivo ya tiene – no se descarga nada. Si falta una, entra la más parecida.',
+  Seitenleiste: 'Barra lateral',
+  'Stil der Seitenleiste': 'Estilo de la barra lateral',
+  Kopfzeile: 'Barra superior',
+  Hintergrund: 'Fondo',
+  'Hinter den Seiten – am schönsten mit „Glas“ oder einer schwebenden Seitenleiste.': 'Detrás de las páginas – queda mejor con “Cristal” o con una barra lateral flotante.',
+  'Stil zurücksetzen': 'Restablecer estilo',
+  'Farben, Dichte und Schriftgröße bleiben, wie sie sind.': 'Los colores, la densidad y el tamaño de letra se quedan como están.',
+
+  // window styles
+  Standard: 'Estándar',
+  'Feiner Rahmen, klare Flächen – so kennst du HyperLevel.': 'Borde fino, superficies limpias – el HyperLevel de siempre.',
+  Flach: 'Plano',
+  'Ohne Rahmen und Schatten, nur ruhige Flächen.': 'Sin bordes ni sombras, solo superficies tranquilas.',
+  Klassisch: 'Clásico',
+  'Rahmen mit leichtem Schatten, wie ein Desktop-Programm.': 'Bordes con una sombra ligera, como un programa de escritorio.',
+  Weich: 'Suave',
+  'Große Rundungen und weiche, schwebende Schatten.': 'Grandes redondeces y sombras suaves y flotantes.',
+  Glas: 'Cristal',
+  'Halbtransparente Karten, die den Hintergrund durchscheinen lassen.': 'Tarjetas semitransparentes que dejan ver el fondo.',
+  Kantig: 'Angular',
+  'Eckig, kräftige Rahmen und harte Schatten.': 'Esquinas rectas, bordes marcados y sombras duras.',
+
+  // corners, shadow, border
+  'Wie der Stil': 'Como el estilo',
+  Eckig: 'Rectas',
+  Leicht: 'Ligeras',
+  Mittel: 'Medias',
+  Rund: 'Redondas',
+  'Sehr rund': 'Muy redondas',
+  Keine: 'Ninguna',
+  Zart: 'Tenue',
+  Kräftig: 'Intensa',
+  'Mit Rahmen': 'Con borde',
+  'Ohne Rahmen': 'Sin borde',
+
+  // typefaces
+  System: 'Sistema',
+  Modern: 'Moderna',
+  Humanistisch: 'Humanista',
+  Geometrisch: 'Geométrica',
+  'Rund & freundlich': 'Redondeada y amable',
+  Serif: 'Serif',
+  Monospace: 'Monoespaciada',
+
+  // sidebar and top bar
+  Fest: 'Sólida',
+  'Durchgehende Leiste in der Farbe des Themes.': 'Barra continua en el color del tema.',
+  Schwebend: 'Flotante',
+  'Abgesetzt mit Rundung und Schatten.': 'Separada, con esquinas redondeadas y sombra.',
+  Nahtlos: 'Integrada',
+  'In der Farbe der Seite, nur durch eine Linie getrennt.': 'Del color de la página, separada solo por una línea.',
+  'Kopfzeile als eigene Fläche mit Linie.': 'La barra superior como superficie propia con una línea.',
+  Offen: 'Abierta',
+  'In der Farbe der Seite, ohne Linie.': 'Del color de la página, sin línea.',
+  Milchglas: 'Cristal esmerilado',
+  'Halbtransparent – der Inhalt scheint beim Scrollen durch.': 'Semitransparente – el contenido se ve a través al desplazarte.',
+  'Als abgerundete Leiste über der Seite.': 'Como una barra redondeada flotando sobre la página.',
+
+  // backgrounds
+  Einfarbig: 'Liso',
+  Verlauf: 'Degradado',
+  Polarlicht: 'Aurora',
+  Punkte: 'Puntos',
+  Raster: 'Cuadrícula',
+  'Eigenes Bild': 'Imagen propia',
+  'Eigenes Bild hochladen': 'Subir tu propia imagen',
+  'Anderes Bild hochladen': 'Subir otra imagen',
+  'Wird hochgeladen …': 'Subiendo …',
+  'Bild entfernen': 'Quitar imagen',
+  'Das Foto wird so abgeschwächt, dass Schrift darauf immer lesbar bleibt.': 'La foto se atenúa para que el texto encima siempre se pueda leer.',
+  'Dieses Bild kann der Browser nicht lesen – bitte JPG, PNG oder WebP.': 'El navegador no puede leer esta imagen – usa JPG, PNG o WebP.',
+
+  // presets
+  'Das gewohnte HyperLevel: Rahmen, klare Flächen, Systemschrift.': 'El HyperLevel de siempre: bordes, superficies limpias, fuente del sistema.',
+  Minimal: 'Mínimo',
+  'Flach und nahtlos – nichts lenkt vom Inhalt ab.': 'Plano e integrado – nada distrae del contenido.',
+  'Rahmen und zarte Schatten wie ein Desktop-Programm.': 'Bordes y sombras tenues como un programa de escritorio.',
+  'Große Rundungen, schwebende Leisten, sanfter Verlauf.': 'Grandes redondeces, barras flotantes, degradado suave.',
+  'Halbtransparente Fenster über Polarlicht, Kopfzeile aus Milchglas.': 'Ventanas semitransparentes sobre una aurora, barra superior de cristal esmerilado.',
+  Redaktion: 'Editorial',
+  'Serifenschrift auf Punkteraster – ruhig wie ein Magazin.': 'Tipografía con serifas sobre una cuadrícula de puntos – tranquila como una revista.',
+  'Eckige Fenster, kräftige Rahmen, harte Schatten auf Raster.': 'Ventanas rectas, bordes marcados y sombras duras sobre una cuadrícula.',
+} satisfies Catalog;

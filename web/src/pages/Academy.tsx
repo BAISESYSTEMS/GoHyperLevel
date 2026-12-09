@@ -29,11 +29,14 @@ function Progress({ value, label }: { value: number; label?: string }) {
   );
 }
 
-/** A tour's title or summary in the UI language (the English lines of the handbook), with the brand filled in. */
+/**
+ * A tour's title or summary in the UI language (the English lines of the handbook), with the brand filled in.
+ * The tours have no Spanish lines yet: Spanish shows the English ones.
+ */
 function useTourText() {
   const locale = useLocale();
   const brand = useSession().branding.name || 'HyperLevel';
-  return (s: string) => tourText(s, locale).replace(/\{brand\}/g, brand);
+  return (s: string) => tourText(s, locale === 'es' ? 'en' : locale).replace(/\{brand\}/g, brand);
 }
 
 function TourCard({ tour, p }: { tour: Tour; p?: TourProgress }) {

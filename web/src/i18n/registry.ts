@@ -23,6 +23,7 @@ export type Catalog = Record<string, string | PluralForms>;
 export const LOCALES = {
   de: { name: 'Deutsch', intl: 'de-DE' },
   en: { name: 'English', intl: 'en-GB' },
+  es: { name: 'Español', intl: 'es-ES' },
 } as const;
 export type Locale = keyof typeof LOCALES;
 export const SOURCE_LOCALE = 'de' satisfies Locale;
@@ -31,7 +32,7 @@ export const SOURCE_LOCALE = 'de' satisfies Locale;
  * Namespaces: the texts of a group of files (paths relative to web/src). `complete: true` means every text in those files
  * is translated into every language – `npm run i18n:check` fails on a missing one. `server: true` holds messages the
  * server sends (its error texts), which the check finds in server/ instead of web/src.
- * The metadata is read by the check only; the app itself uses CATALOGS below.
+ * The metadata is read by the check only; the app itself uses CATALOGS (catalogs.ts).
  */
 export const NAMESPACES = {
   // + the "Aufs Canvas" button of record pages and editors (contact, company, deal pipeline, ticket, workflow), the
@@ -177,69 +178,3 @@ export const NAMESPACES = {
   agent: { complete: true, files: ['agent/Panel.tsx#MODE_LABEL,StatusIcon,SOURCE_LABEL,STATUS_TEXT,ToolCardView,ARG_LABELS,argValue,friendlyError,ConfirmCard,AgentPanel,TypingDots'] },
 } as const satisfies Record<string, { complete: boolean; server?: boolean; files: readonly string[] }>;
 export type Namespace = keyof typeof NAMESPACES;
-
-type Loader = () => Promise<{ default: Catalog }>;
-
-/** The catalog chunks per language (the source language has none). A namespace without a catalog falls back to German. */
-export const CATALOGS: { [L in Exclude<Locale, typeof SOURCE_LOCALE>]: Partial<Record<Namespace, Loader>> } = {
-  en: {
-    core: () => import('./en/core'),
-    errors: () => import('./en/errors'),
-    shell: () => import('./en/shell'),
-    login: () => import('./en/login'),
-    dashboard: () => import('./en/dashboard'),
-    contacts: () => import('./en/contacts'),
-    deals: () => import('./en/deals'),
-    inbox: () => import('./en/inbox'),
-    calendar: () => import('./en/calendar'),
-    calview: () => import('./en/calview'),
-    settings: () => import('./en/settings'),
-    invoices: () => import('./en/invoices'),
-    presence: () => import('./en/presence'),
-    workflows: () => import('./en/workflows'),
-    wfcanvas: () => import('./en/wfcanvas'),
-    email: () => import('./en/email'),
-    campaigns: () => import('./en/campaigns'),
-    sites: () => import('./en/sites'),
-    forms: () => import('./en/forms'),
-    formmap: () => import('./en/formmap'),
-    pm: () => import('./en/pm'),
-    reports: () => import('./en/reports'),
-    helpdesk: () => import('./en/helpdesk'),
-    social: () => import('./en/social'),
-    collab: () => import('./en/collab'),
-    courses: () => import('./en/courses'),
-    office: () => import('./en/office'),
-    customvalues: () => import('./en/customvalues'),
-    siteai: () => import('./en/siteai'),
-    tags: () => import('./en/tags'),
-    lists: () => import('./en/lists'),
-    spam: () => import('./en/spam'),
-    callscripts: () => import('./en/callscripts'),
-    notes: () => import('./en/notes'),
-    templates: () => import('./en/templates'),
-    reviewsources: () => import('./en/reviewsources'),
-    socialcomments: () => import('./en/socialcomments'),
-    aistudio: () => import('./en/aistudio'),
-    metapages: () => import('./en/metapages'),
-    voiceout: () => import('./en/voiceout'),
-    callerids: () => import('./en/callerids'),
-    projectfiles: () => import('./en/projectfiles'),
-    simple: () => import('./en/simple'),
-    ops: () => import('./en/ops'),
-    store: () => import('./en/store'),
-    parity: () => import('./en/parity'),
-    focus: () => import('./en/focus'),
-    companion: () => import('./en/companion'),
-    crmgaps: () => import('./en/crmgaps'),
-    smartlists: () => import('./en/smartlists'),
-    tickets: () => import('./en/tickets'),
-    rentals: () => import('./en/rentals'),
-    gaps: () => import('./en/gaps'),
-    portalfiles: () => import('./en/portalfiles'),
-    look: () => import('./en/look'),
-    onboarding: () => import('./en/onboarding'),
-    academy: () => import('./en/academy'),
-    agent: () => import('./en/agent'),
-  },
-};
