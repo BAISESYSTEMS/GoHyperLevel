@@ -216,10 +216,16 @@ describe('a community invite or discount code with a limit is not used more ofte
 
 describe('birthday and date workflows catch up on days the server was off (up to 3 days back, once per contact, date and year)', () => {
   const runs = (wfId: string) => t.app.db.all<any>('SELECT contact_id, event FROM workflow_runs WHERE workflow_id = ? ORDER BY created_at', wfId).map((r) => ({ contact: r.contact_id, late: JSON.parse(r.event).late_days }));
-  const flow = async (trigger: { type: string; config: Record<string, unknown> }) => {
+  // The scans play on fixed days in late 2026, which the real clock has passed. A missed day is only caught up for a workflow
+  // that was active then and for contacts that existed then, so both are dated to when the story says they were made.
+  const flow = async (trigger: { type: string; config: Record<string, unknown> }, activeSince: string) => {
     const wf = (await t.api.post('/api/workflows', { name: `Datum ${Math.random()}`, trigger, steps: [{ type: 'set_variable', rows: [{ name: 'x', value: '1' }] }] })).data;
     expect((await t.api.patch(`/api/workflows/${wf.id}`, { status: 'active' })).status).toBe(200);
+    t.app.db.run('UPDATE workflows SET updated_at = ? WHERE id = ?', activeSince, wf.id);
     return wf;
+  };
+  const existedSince = (at: string, ...contacts: { id: string }[]) => {
+    for (const c of contacts) t.app.db.run('UPDATE contacts SET created_at = ? WHERE id = ?', at, c.id);
   };
   afterAll(() => {
     delete t.app.services.wfxNow;
@@ -235,7 +241,8 @@ describe('birthday and date workflows catch up on days the server was off (up to
     const c8 = await contact('geb-8nov@kunde.example', { date_of_birth: '1979-11-08' });
     const c9 = await contact('geb-9nov@kunde.example', { date_of_birth: '09.11.2001' });
     const c13 = await contact('geb-13nov@kunde.example', { date_of_birth: '1995-11-13' });
-    const wf = await flow({ type: 'contact.birthday', config: { time: '09:00' } });
+    existedSince('2026-10-01T08:00:00.000Z', c2, c5, c8, c9, c13);
+    const wf = await flow({ type: 'contact.birthday', config: { time: '09:00' } }, '2026-10-30T12:00:00.000Z');
     await scan('2026-10-31T10:00:00Z');
     expect(runs(wf.id)).toEqual([]);
     // the server is off on 1 and 2 November: the birthday of the 2nd goes out on the 3rd, one day late – and only once
@@ -247,7 +254,7 @@ describe('birthday and date workflows catch up on days the server was off (up to
     expect(runs(wf.id).map((r) => [r.contact, r.late]).sort()).toEqual([[c2.id, 1], [c8.id, 2], [c9.id, 1]].sort());
     expect(runs(wf.id).some((r) => r.contact === c5.id)).toBe(false);
     // a workflow switched on today does not send what fell due before
-    const fresh = await flow({ type: 'contact.birthday', config: { time: '09:00' } });
+    const fresh = await flow({ type: 'contact.birthday', config: { time: '09:00' } }, '2026-11-10T10:20:00.000Z');
     await scan('2026-11-10T10:30:00Z');
     expect(runs(fresh.id)).toEqual([]);
     // a workflow paused over the 13th and switched on again on the 14th does not send it afterwards
@@ -259,7 +266,8 @@ describe('birthday and date workflows catch up on days the server was off (up to
   it('Datum erreicht (date.reached): the same rule', async () => {
     const { runDateTriggers } = await import('../server/modules/date-triggers.js');
     const c = await contact('datum-2dez@kunde.example', { date_of_birth: '1988-12-02' });
-    const wf = await flow({ type: 'date.reached', config: { field: 'date_of_birth', time: '09:00', yearly: true } });
+    existedSince('2026-11-01T08:00:00.000Z', c);
+    const wf = await flow({ type: 'date.reached', config: { field: 'date_of_birth', time: '09:00', yearly: true } }, '2026-11-29T12:00:00.000Z');
     await runDateTriggers(t.app, new Date('2026-11-30T10:00:00Z'));
     expect(runs(wf.id)).toEqual([]);
     // off on 1 and 2 December
