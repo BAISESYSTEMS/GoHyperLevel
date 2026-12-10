@@ -6,6 +6,10 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
 
 ## [Unreleased]
 
+### Fixed
+- **Live-Zusammenarbeit:** Aufgaben, Projektplanung und Zeiterfassung gehören seit 1.0.74 zum Bereich „Aufgaben & Projekte“ – wer nur
+  diesen Bereich hat, sieht jetzt auch, wer dort gerade arbeitet (die Anwesenheit verlangte noch den Bereich Kontakte).
+
 ## [1.0.77] – 2026-11-25
 
 ### Added
