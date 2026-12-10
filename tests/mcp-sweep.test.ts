@@ -84,11 +84,16 @@ const call = (name: string, args: unknown, key = agencyKey) => rpc(key, 'tools/c
 const problem = (r: Awaited<ReturnType<typeof rpc>>) =>
   r.status !== 200 ? `HTTP ${r.status}` : r.j.error && ![-32600, -32601, -32602].includes(r.j.error.code) ? `RPC-Code ${r.j.error.code}` : CRASH.test(r.text) ? r.text.slice(0, 200) : '';
 
-/** Tables written since the last reset (temporary triggers on every table). */
+/**
+ * Tables written since the last reset (temporary triggers on every ordinary table). Not on the shadow tables of a full-text
+ * index (messages_fts_data, _idx, _content …): temporary triggers on several of them make SQLite 3.54 (Node 22.23.5) crash
+ * natively on the next insert, and the test process dies ("Channel closed"). The index only changes with its own table, whose
+ * trigger still counts the write.
+ */
 function trackChanges() {
   const db = t.app.db;
   db.raw.exec('CREATE TEMP TABLE IF NOT EXISTS _sweep_changes (tbl TEXT)');
-  for (const { name } of db.all<{ name: string }>(`SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'`))
+  for (const { name } of db.all<{ name: string }>(`SELECT name FROM pragma_table_list WHERE schema = 'main' AND type = 'table' AND name NOT LIKE 'sqlite_%'`))
     for (const ev of ['INSERT', 'UPDATE', 'DELETE'])
       try {
         db.raw.exec(`CREATE TEMP TRIGGER IF NOT EXISTS "_sweep_${name}_${ev}" AFTER ${ev} ON main."${name}" BEGIN INSERT INTO _sweep_changes VALUES ('${name}'); END`);
