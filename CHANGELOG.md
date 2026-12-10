@@ -9,6 +9,8 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
 ### Fixed
 - **Live-Zusammenarbeit:** Aufgaben, Projektplanung und Zeiterfassung gehören seit 1.0.74 zum Bereich „Aufgaben & Projekte“ – wer nur
   diesen Bereich hat, sieht jetzt auch, wer dort gerade arbeitet (die Anwesenheit verlangte noch den Bereich Kontakte).
+- **Raum-Modus:** Die Favoriten-Sterne im Menü und in der Befehlspalette (Strg+K) sind dort immer zu sehen – ohne Maus gibt es kein
+  Darüberfahren, das sie einblendet.
 
 ## [1.0.77] – 2026-11-25
 

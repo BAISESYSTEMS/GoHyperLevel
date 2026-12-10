@@ -183,6 +183,7 @@ html[data-spatial='1'] .eb-sec-tools { display: flex; }
 html[data-spatial='1'] .eb-blk-label { display: block; }
 html[data-spatial='1'] .bd-card-tools, html[data-spatial='1'] .bd-resize, html[data-spatial='1'] .cv-board-actions, html[data-spatial='1'] .wkp-add, html[data-spatial='1'] .pm-cal-add, html[data-spatial='1'] .pm-g-conn { opacity: 1; }
 html[data-spatial='1'] .tc-tools { display: flex; }
+html[data-spatial='1'] .nav-fav-x, html[data-spatial='1'] .palette-fav { opacity: 1; }
 
 /* ---- reduced motion and contrast ---- */
 @media (prefers-reduced-motion: reduce) {
