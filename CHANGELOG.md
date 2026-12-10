@@ -11,6 +11,9 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
   diesen Bereich hat, sieht jetzt auch, wer dort gerade arbeitet (die Anwesenheit verlangte noch den Bereich Kontakte).
 - **Raum-Modus:** Die Favoriten-Sterne im Menü und in der Befehlspalette (Strg+K) sind dort immer zu sehen – ohne Maus gibt es kein
   Darüberfahren, das sie einblendet.
+- **Demo:** Ein Krankheitstag, der auf ein Wochenende oder einen Feiertag fällt, rückt auf den nächsten Arbeitstag – montags und
+  dienstags fehlten diese Abwesenheiten, die Demo meldete Fehler. Jeder Sub-Account zeigt in den letzten 30 Tagen gewonnene Deals,
+  auch die Rösterei, die bisher je nach Tag keinen hatte.
 
 ## [1.0.77] – 2026-11-25
 

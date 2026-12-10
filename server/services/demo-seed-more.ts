@@ -1,6 +1,7 @@
 import { id, now, token } from '../core/util.js';
 import { syncInvoices } from './acc-autopost.js';
 import type { Kit } from './demo-seed-extras.js';
+import { absenceDays, DEFAULT_WORK_DAYS, type WorkProfile } from './hr-leave.js';
 import { getOrCreateConversation } from './messaging.js';
 import { sealSecret } from '../core/secrets.js';
 import { postEntry } from './acc-ledger.js';
@@ -337,24 +338,27 @@ export async function seedTeam(k: Kit) {
   const team = TEAM[k.plan.key];
   if (!team) return;
   const domain = new URL(k.plan.website).hostname;
-  const people: string[] = [];
+  const people: { id: string; profile: WorkProfile }[] = [];
   for (const [i, [first, last, position, department, type, hours]] of team.entries()) {
     const e = await k.call('POST', '/api/hr/employees', {
       first_name: first, last_name: last, email: `${first.toLowerCase().replace(/ı/g, 'i').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')}@${domain}`, position, department,
       employment_type: type, weekly_hours: hours, start_date: k.ymd(-(1900 - i * 330)), ...(type === 'intern' ? { probation_end: k.ymd(-(1900 - i * 330) + 120) } : {}),
     });
-    if (e?.id) people.push(e.id);
+    if (e?.id) people.push({ id: e.id, profile: { work_days: e.work_days ?? DEFAULT_WORK_DAYS, state: e.state ?? '' } });
   }
   // past vacation, a sick day last week, an approved vacation ahead and an open request
   const plan: [who: number, type: string, from: number, to: number, decide?: 'approved'][] = [
     [1, 'vacation', -60, -51, 'approved'], [2, 'sick', -9, -8], [0, 'vacation', -33, -29, 'approved'], [1, 'vacation', 24, 30, 'approved'], [2, 'vacation', 40, 44], [3, 'sick', -2, -2],
   ];
   for (const [who, type, from, to, decide] of plan) {
-    const emp = people[who % Math.max(people.length, 1)];
-    if (!emp) continue;
-    const [start, end] = [k.ymd(from), k.ymd(to)];
-    // weekends hold no working day – move a lone weekend day to the Monday after
-    const a = await k.call('POST', '/api/hr/absences', { employee_id: emp, type, start_date: start, end_date: end, note: type === 'sick' ? 'Krankmeldung liegt vor' : '' });
+    const person = people[who % Math.max(people.length, 1)];
+    if (!person) continue;
+    // weekends and holidays hold no working day (the route refuses such a range) – it moves on to the next working day, so a
+    // sick day that falls on a Saturday becomes the Monday after
+    let shift = 0;
+    while (shift < 7 && !absenceDays({ start_date: k.ymd(from + shift), end_date: k.ymd(to + shift) }, person.profile).length) shift++;
+    const [start, end] = [k.ymd(from + shift), k.ymd(to + shift)];
+    const a = await k.call('POST', '/api/hr/absences', { employee_id: person.id, type, start_date: start, end_date: end, note: type === 'sick' ? 'Krankmeldung liegt vor' : '' });
     if (a?.id && decide) await k.call('POST', `/api/hr/absences/${a.id}/approve`, { note: 'Viel Erholung!' });
   }
 }
