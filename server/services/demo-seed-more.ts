@@ -4,6 +4,8 @@ import type { Kit } from './demo-seed-extras.js';
 import { getOrCreateConversation } from './messaging.js';
 import { sealSecret } from '../core/secrets.js';
 import { postEntry } from './acc-ledger.js';
+import { translateDemoCopy } from './demo-seed-templates.js';
+import { DEMO_MORE_EN } from './demo-seed-more-en.js';
 
 /**
  * The rest of the business for the demo seed (services/demo-seed.ts): real conversations over e-mail, SMS, WhatsApp and the
@@ -18,6 +20,8 @@ const iso = (ms: number) => new Date(ms).toISOString();
 const int = (k: Kit, a: number, b: number) => a + Math.floor(k.aux() * (b - a + 1));
 const todayMs = (k: Kit) => Math.min(Date.parse(k.inDays(0, 9)), k.nowMs - 60_000);
 const fill = (text: string, c: any) => text.replace(/\{first\}/g, c.first_name ?? '').replace(/\{last\}/g, c.last_name ?? '');
+const localText = (k: Kit, text: string) => (k.en ? DEMO_MORE_EN[text] ?? text : text);
+const localizeData = <T>(k: Kit, value: T): T => k.en ? translateDemoCopy(value, DEMO_MORE_EN) : value;
 
 // --- conversations with a real back and forth ---------------------------------------------------------------------------------
 
@@ -180,15 +184,15 @@ export async function seedThreads(k: Kit) {
           const when = iso(Math.min(at, k.nowMs - 60_000));
           db.insert('messages', {
             id: id(), location_id: k.L, conversation_id: conv, contact_id: c.id, channel: t.channel, direction: dir,
-            subject: t.channel === 'email' ? (dir === 'in' ? t.subject : `Re: ${t.subject}`) : '', body: fill(text, c),
-            status: dir === 'in' ? 'received' : 'logged', error: '', source: dir === 'in' ? (t.channel === 'chat' ? 'Live-Chat' : 'eingehend') : 'Demo', created_at: when,
+            subject: t.channel === 'email' ? (dir === 'in' ? localText(k, t.subject ?? '') : `Re: ${localText(k, t.subject ?? '')}`) : '', body: fill(localText(k, text), c),
+            status: dir === 'in' ? 'received' : 'logged', error: '', source: dir === 'in' ? (t.channel === 'chat' ? 'Live chat' : localText(k, 'eingehend')) : 'Demo', created_at: when,
           });
           last = when;
           at += (t.channel === 'chat' ? int(k, 1, 4) : int(k, 12, 150)) * 60e3;
         }
         const end = t.lines[t.lines.length - 1];
         const prev = db.get<{ last_message_at: string | null }>('SELECT last_message_at FROM conversations WHERE id = ?', conv)?.last_message_at;
-        if (!prev || prev < last) db.run('UPDATE conversations SET last_message_at = ?, last_message = ?, unread = ? WHERE id = ?', last, fill(end[1], c).slice(0, 120), end[0] === 'in' ? 1 : 0, conv);
+        if (!prev || prev < last) db.run('UPDATE conversations SET last_message_at = ?, last_message = ?, unread = ? WHERE id = ?', last, fill(localText(k, end[1]), c).slice(0, 120), end[0] === 'in' ? 1 : 0, conv);
         if (t.channel === 'chat') db.insert('chat_visitors', { token: token(16), location_id: k.L, contact_id: c.id, page: `${k.plan.website}/`, created_at: iso(todayMs(k) - (ti * 2 + 1) * DAY) });
       }),
     );
@@ -267,8 +271,8 @@ export async function seedGoogleReviews(k: Kit) {
         const published = today - (2 + i * 9 + int(k, 0, 4)) * DAY;
         db.insert('google_reviews', {
           id: id(), location_id: k.L, place_id: place, review_key: `demo-${k.plan.key}-${i}`, author: `${c.first_name} ${String(c.last_name).slice(0, 1)}.`, author_url: '', author_photo: '',
-          rating, text, language: 'de', published_at: iso(published), relative_time: '', link: '', contact_id: c.id, notified: 1,
-          first_seen_at: iso(published + 3600e3), updated_at: iso(published + 3600e3), reply_text: reply, reply_at: reply ? iso(Math.min(published + int(k, 3, 30) * 3600e3, today)) : null,
+          rating, text: localText(k, text), language: k.en ? 'en' : 'de', published_at: iso(published), relative_time: '', link: '', contact_id: c.id, notified: 1,
+          first_seen_at: iso(published + 3600e3), updated_at: iso(published + 3600e3), reply_text: localText(k, reply), reply_at: reply ? iso(Math.min(published + int(k, 3, 30) * 3600e3, today)) : null,
         });
       }
     }),
@@ -307,18 +311,18 @@ const SOCIAL: Record<string, { tips: string[]; approval: string[] }> = {
 export async function seedSocial(k: Kit) {
   const s = SOCIAL[k.plan.key];
   if (!s) return;
-  const q = await k.call('POST', '/api/social-queues', { name: 'Tipps & Wissen', slots: [{ day: 'tue', time: '09:00' }, { day: 'thu', time: '18:30' }], recycle: true });
-  if (q?.id) await k.call('POST', `/api/social-queues/${q.id}/items`, { items: s.tips.map((content) => ({ content })) });
-  const reviewsQueue = await k.call('POST', '/api/social-queues', { name: 'Kundenstimmen', slots: [{ day: 'fri', time: '12:00' }], recycle: true });
-  const quotes = (GOOGLE[k.plan.key] ?? []).filter(([r]) => r === 5).slice(0, 3).map(([, text]) => ({ content: `⭐⭐⭐⭐⭐ „${text}“` }));
+  const q = await k.call('POST', '/api/social-queues', localizeData(k, { name: 'Tipps & Wissen', slots: [{ day: 'tue', time: '09:00' }, { day: 'thu', time: '18:30' }], recycle: true }));
+  if (q?.id) await k.call('POST', `/api/social-queues/${q.id}/items`, { items: s.tips.map((content) => ({ content: localText(k, content) })) });
+  const reviewsQueue = await k.call('POST', '/api/social-queues', { name: localText(k, 'Kundenstimmen'), slots: [{ day: 'fri', time: '12:00' }], recycle: true });
+  const quotes = (GOOGLE[k.plan.key] ?? []).filter(([r]) => r === 5).slice(0, 3).map(([, text]) => ({ content: `⭐⭐⭐⭐⭐ “${localText(k, text)}”` }));
   if (reviewsQueue?.id && quotes.length) await k.call('POST', `/api/social-queues/${reviewsQueue.id}/items`, { items: quotes });
-  const link = await k.call('POST', '/api/social-approvals', { title: 'Posts für die nächsten zwei Wochen', posts: s.approval.map((content, i) => ({ content, date: k.inDays(3 + i * 4, 10) })) });
+  const link = await k.call('POST', '/api/social-approvals', { title: localText(k, 'Posts für die nächsten zwei Wochen'), posts: s.approval.map((content, i) => ({ content: localText(k, content), date: k.inDays(3 + i * 4, 10) })) });
   // the client already looked at the link: one approved, one with a change request, one still open
   const ids: string[] = (link?.approvals ?? []).map((a: any) => a.id);
   await k.step('social approvals', () => {
     const [a, b] = ids;
-    if (a) k.app.db.run(`UPDATE social_approvals SET status = 'approved', reviewer = 'Kunde', updated_at = ? WHERE id = ?`, now(), a);
-    if (b) k.app.db.run(`UPDATE social_approvals SET status = 'changes', reviewer = 'Kunde', note = 'Bitte ein Foto vom Team statt Grafik.', updated_at = ? WHERE id = ?`, now(), b);
+    if (a) k.app.db.run(`UPDATE social_approvals SET status = 'approved', reviewer = ?, updated_at = ? WHERE id = ?`, localText(k, 'Kunde'), now(), a);
+    if (b) k.app.db.run(`UPDATE social_approvals SET status = 'changes', reviewer = ?, note = ?, updated_at = ? WHERE id = ?`, localText(k, 'Kunde'), localText(k, 'Bitte ein Foto vom Team statt Grafik.'), now(), b);
   });
 }
 
@@ -339,8 +343,13 @@ export async function seedTeam(k: Kit) {
   const domain = new URL(k.plan.website).hostname;
   const people: string[] = [];
   for (const [i, [first, last, position, department, type, hours]] of team.entries()) {
+    const firstName = localText(k, first);
+    const lastName = localText(k, last);
+    const emailName = k.en
+      ? `${firstName}.${lastName}`.toLowerCase().replace(/[^a-z0-9.]+/g, '.').replace(/\.{2,}/g, '.').replace(/^\.|\.$/g, '')
+      : first.toLowerCase().replace(/ı/g, 'i').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
     const e = await k.call('POST', '/api/hr/employees', {
-      first_name: first, last_name: last, email: `${first.toLowerCase().replace(/ı/g, 'i').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')}@${domain}`, position, department,
+      first_name: firstName, last_name: lastName, email: `${emailName}@${domain}`, position: localText(k, position), department: localText(k, department),
       employment_type: type, weekly_hours: hours, start_date: k.ymd(-(1900 - i * 330)), ...(type === 'intern' ? { probation_end: k.ymd(-(1900 - i * 330) + 120) } : {}),
     });
     if (e?.id) people.push(e.id);
@@ -354,8 +363,8 @@ export async function seedTeam(k: Kit) {
     if (!emp) continue;
     const [start, end] = [k.ymd(from), k.ymd(to)];
     // weekends hold no working day – move a lone weekend day to the Monday after
-    const a = await k.call('POST', '/api/hr/absences', { employee_id: emp, type, start_date: start, end_date: end, note: type === 'sick' ? 'Krankmeldung liegt vor' : '' });
-    if (a?.id && decide) await k.call('POST', `/api/hr/absences/${a.id}/approve`, { note: 'Viel Erholung!' });
+    const a = await k.call('POST', '/api/hr/absences', { employee_id: emp, type, start_date: start, end_date: end, note: type === 'sick' ? localText(k, 'Krankmeldung liegt vor') : '' });
+    if (a?.id && decide) await k.call('POST', `/api/hr/absences/${a.id}/approve`, localizeData(k, { note: 'Viel Erholung!' }));
   }
 }
 
@@ -368,7 +377,7 @@ const NPS_COMMENTS: Record<string, string[]> = {
 };
 
 export async function seedNps(k: Kit) {
-  const c = await k.call('POST', '/api/surveys/nps', { name: `Kundenzufriedenheit ${new Date(k.nowMs).getFullYear()}`, question: `Wie wahrscheinlich ist es, dass du ${k.plan.name} Freunden oder Kollegen empfiehlst?` });
+  const c = await k.call('POST', '/api/surveys/nps', { name: `${localText(k, 'Kundenzufriedenheit')} ${new Date(k.nowMs).getFullYear()}`, question: k.en ? `How likely are you to recommend ${k.plan.name} to friends or colleagues?` : `Wie wahrscheinlich ist es, dass du ${k.plan.name} Freunden oder Kollegen empfiehlst?` });
   if (!c?.id) return;
   const db = k.app.db;
   await k.step('nps answers', () =>
@@ -386,7 +395,7 @@ export async function seedNps(k: Kit) {
         const score = roll < 0.66 ? int(k, 9, 10) : roll < 0.88 ? int(k, 7, 8) : int(k, 3, 6);
         const pool = score >= 9 ? NPS_COMMENTS.promoter : score >= 7 ? NPS_COMMENTS.passive : NPS_COMMENTS.detractor;
         const at = iso(sentAt + int(k, 1, 120) * 3600e3);
-        db.insert('nps_responses', { id: id(), location_id: k.L, campaign_id: c.id, contact_id: ct.id, score, comment: pool[i % pool.length], created_at: at, updated_at: at });
+        db.insert('nps_responses', { id: id(), location_id: k.L, campaign_id: c.id, contact_id: ct.id, score, comment: localText(k, pool[i % pool.length]), created_at: at, updated_at: at });
       }
     }),
   );
@@ -417,7 +426,7 @@ const SEQUENCE: Partial<Record<string, { name: string; steps: Record<string, any
 export async function seedSequence(k: Kit) {
   const spec = SEQUENCE[k.plan.key];
   if (!spec) return;
-  const s = await k.call('POST', '/api/sequences', { name: spec.name, description: 'Schritt für Schritt – endet automatisch, sobald der Kontakt antwortet.', steps: spec.steps });
+  const s = await k.call('POST', '/api/sequences', localizeData(k, { name: spec.name, description: 'Schritt für Schritt – endet automatisch, sobald der Kontakt antwortet.', steps: spec.steps }));
   if (!s?.id) return;
   // active, but nobody enrolled: a sequence sends from the user's own mailbox, and the demo has none connected
   await k.call('PATCH', `/api/sequences/${s.id}`, { status: 'active' });
@@ -428,17 +437,17 @@ export async function seedSequence(k: Kit) {
 export async function seedLoyalty(k: Kit) {
   if (!['shop', 'physio', 'coach'].includes(k.plan.key)) return;
   const reward = k.plan.key === 'shop' ? 'Gratis-Packung Kaffee (500 g)' : k.plan.key === 'physio' ? 'Massage (30 Min.) gratis' : 'Monat Community gratis';
-  await k.call('PUT', '/api/loyalty/settings', {
+  await k.call('PUT', '/api/loyalty/settings', localizeData(k, {
     enabled: true,
     notify: false,
     points_per_euro: 1,
     tiers: [{ name: 'Bronze', min_points: 0 }, { name: 'Silber', min_points: 250 }, { name: 'Gold', min_points: 750 }],
     rewards: [{ name: `Gutschein 10 €`, points: 200, kind: 'gift_card', value: 1000 }, { name: reward, points: 400, kind: 'gift_card', value: k.plan.key === 'shop' ? 1690 : 3900 }],
-  });
+  }));
   const reasons = k.plan.key === 'shop' ? ['Einkauf im Laden', 'Online-Bestellung', 'Barista-Kurs', 'Bewertung geschrieben'] : k.plan.key === 'physio' ? ['Behandlung Selbstzahler', 'Präventionskurs', 'Freundin geworben', 'Bewertung geschrieben'] : ['Programm gekauft', 'Challenge abgeschlossen', 'Freund geworben', 'Bewertung geschrieben'];
   for (let i = 0; i < 18; i++) {
     const c = k.contact(i * 3 + 1);
-    for (let j = 0; j < 1 + (i % 4); j++) await k.call('POST', `/api/loyalty/contacts/${c.id}/adjust`, { points: [40, 85, 120, 25, 160, 60][(i + j) % 6] * (i % 5 === 0 ? 3 : 1), reason: reasons[(i + j) % reasons.length] });
+    for (let j = 0; j < 1 + (i % 4); j++) await k.call('POST', `/api/loyalty/contacts/${c.id}/adjust`, localizeData(k, { points: [40, 85, 120, 25, 160, 60][(i + j) % 6] * (i % 5 === 0 ? 3 : 1), reason: reasons[(i + j) % reasons.length] }));
   }
   await k.step('loyalty dates', () => {
     for (const [i, row] of k.app.db.all<{ id: string }>('SELECT id FROM loyalty_ledger WHERE location_id = ? ORDER BY rowid', k.L).entries())
@@ -471,29 +480,29 @@ export async function seedInventory(k: Kit, products: any[]) {
   if (!spec) return;
   const places: any[] = [];
   for (const [name, code] of spec.places) {
-    const p = await k.call('POST', '/api/inventory/places', { name, code });
+    const p = await k.call('POST', '/api/inventory/places', localizeData(k, { name, code }));
     if (p?.id) places.push(p);
   }
   const articles: any[] = [];
   for (const [sku, name, unit, qty, min, cost] of spec.articles) {
-    const a = await k.call('POST', '/api/inventory/articles', { sku, name, unit, min_stock: min, reorder_qty: min * 3, supplier_name: spec.supplier, initial_qty: qty + min * 2, initial_cost_cents: cost });
+    const a = await k.call('POST', '/api/inventory/articles', localizeData(k, { sku, name, unit, min_stock: min, reorder_qty: min * 3, supplier_name: spec.supplier, initial_qty: qty + min * 2, initial_cost_cents: cost }));
     if (a?.id) articles.push({ ...a, qty, min, cost });
   }
   // the shop's own products are stock articles too (sold through the store)
   if (k.plan.key === 'shop')
     for (const p of products) {
       const a = await k.call('POST', '/api/inventory/articles/from-product', { product_id: p.id });
-      if (a?.id) await k.call('POST', '/api/inventory/movements', { article_id: a.id, type: 'receipt', qty: 40 + (p.price_cents % 7) * 6, unit_cost_cents: Math.round(p.price_cents * 0.38), note: 'Röstung KW' });
+      if (a?.id) await k.call('POST', '/api/inventory/movements', localizeData(k, { article_id: a.id, type: 'receipt', qty: 40 + (p.price_cents % 7) * 6, unit_cost_cents: Math.round(p.price_cents * 0.38), note: 'Röstung KW' }));
     }
   // usage over the last weeks brings some articles under their minimum
   for (const [i, a] of articles.entries()) {
     const used = a.min * 2;
-    for (let j = 0; j < 3; j++) await k.call('POST', '/api/inventory/movements', { article_id: a.id, type: 'issue', qty: Math.max(1, Math.round(used / 3)), note: ['Baustelle / Auftrag', 'Verbrauch', 'Entnahme'][j] });
-    if (i === 2 && places[1]) await k.call('POST', '/api/inventory/transfers', { article_id: a.id, from_place_id: places[0].id, to_place_id: places[1].id, qty: 1, note: 'Für die Woche umgelagert' });
+    for (let j = 0; j < 3; j++) await k.call('POST', '/api/inventory/movements', localizeData(k, { article_id: a.id, type: 'issue', qty: Math.max(1, Math.round(used / 3)), note: ['Baustelle / Auftrag', 'Verbrauch', 'Entnahme'][j] }));
+    if (i === 2 && places[1]) await k.call('POST', '/api/inventory/transfers', localizeData(k, { article_id: a.id, from_place_id: places[0].id, to_place_id: places[1].id, qty: 1, note: 'Für die Woche umgelagert' }));
   }
   const low = articles.filter((a) => a.qty < a.min);
-  const draft = await k.call('POST', '/api/inventory/orders', { supplier_name: spec.supplier, expected_at: k.ymd(6), notes: 'Nachbestellung Mindestbestand', lines: (low.length ? low : articles.slice(0, 2)).map((a) => ({ article_id: a.id, qty: a.min * 3, unit_cost_cents: a.cost })) });
-  const placed = await k.call('POST', '/api/inventory/orders', { supplier_name: spec.supplier, expected_at: k.ymd(2), notes: 'Monatsbestellung', lines: articles.slice(-2).map((a) => ({ article_id: a.id, qty: a.min * 2, unit_cost_cents: a.cost })) });
+  const draft = await k.call('POST', '/api/inventory/orders', localizeData(k, { supplier_name: spec.supplier, expected_at: k.ymd(6), notes: 'Nachbestellung Mindestbestand', lines: (low.length ? low : articles.slice(0, 2)).map((a) => ({ article_id: a.id, qty: a.min * 3, unit_cost_cents: a.cost })) }));
+  const placed = await k.call('POST', '/api/inventory/orders', localizeData(k, { supplier_name: spec.supplier, expected_at: k.ymd(2), notes: 'Monatsbestellung', lines: articles.slice(-2).map((a) => ({ article_id: a.id, qty: a.min * 2, unit_cost_cents: a.cost })) }));
   if (placed?.id) await k.call('POST', `/api/inventory/orders/${placed.id}/place`, {});
   void draft;
   await k.step('inventory dates', () => {
@@ -522,10 +531,11 @@ const BOARDS: Record<string, [name: string, mermaid: string][]> = {
 
 export async function seedCanvas(k: Kit) {
   for (const [i, [name, mermaid]] of (BOARDS[k.plan.key] ?? []).entries()) {
-    const b = await k.call('POST', '/api/canvas', { name, description: 'Demo-Board – frei bearbeitbar', mermaid });
-    if (b?.id && i === 0) await k.call('POST', `/api/canvas/${b.id}/comments`, { body: 'Sieht gut aus – lass uns den Schritt mit der Bewertung noch automatisieren.' });
+    const diagram = k.en ? mermaid.replace(/\[([^\]]+)\]|\|([^|]+)\|/g, (match, bracket: string, branch: string) => match.startsWith('[') ? `[${localText(k, bracket)}]` : `|${localText(k, branch)}|`) : mermaid;
+    const b = await k.call('POST', '/api/canvas', localizeData(k, { name, description: 'Demo-Board – frei bearbeitbar', mermaid: diagram }));
+    if (b?.id && i === 0) await k.call('POST', `/api/canvas/${b.id}/comments`, localizeData(k, { body: 'Sieht gut aus – lass uns den Schritt mit der Bewertung noch automatisieren.' }));
   }
-  if (k.plan.key === 'agency') await k.call('POST', '/api/canvas', { name: 'SWOT Nordlicht Digital 2027', template: 'swot' });
+  if (k.plan.key === 'agency') await k.call('POST', '/api/canvas', localizeData(k, { name: 'SWOT Nordlicht Digital 2027', template: 'swot' }));
 }
 
 // --- affiliates: clicks, referrals, commissions and a payout ------------------------------------------------------------------------------
@@ -544,7 +554,7 @@ export async function seedAffiliateDepth(k: Kit) {
           const at = todayMs(k) - (3 + r * 9) * DAY;
           db.run('INSERT OR IGNORE INTO affiliate_referrals (location_id, contact_id, affiliate_id, program_id, touch_at, created_at) VALUES (?, ?, ?, ?, ?, ?)', k.L, c.id, a.id, a.program_id, iso(at), iso(at));
           const paid = r >= 4;
-          db.insert('affiliate_commissions', { id: id(), location_id: k.L, program_id: a.program_id, affiliate_id: a.id, contact_id: c.id, invoice_id: `demo-${a.id}-${r}`, kind: 'sale', base_cents: 14900, amount_cents: 3725, currency: 'EUR', status: paid ? 'paid' : r < 2 ? 'pending' : 'approved', note: 'Fit in 30 Tagen', created_at: iso(at), approved_at: r < 2 ? null : iso(at + 14 * DAY), paid_at: paid ? iso(at + 30 * DAY) : null });
+          db.insert('affiliate_commissions', { id: id(), location_id: k.L, program_id: a.program_id, affiliate_id: a.id, contact_id: c.id, invoice_id: `demo-${a.id}-${r}`, kind: 'sale', base_cents: 14900, amount_cents: 3725, currency: 'EUR', status: paid ? 'paid' : r < 2 ? 'pending' : 'approved', note: localText(k, 'Fit in 30 Tagen'), created_at: iso(at), approved_at: r < 2 ? null : iso(at + 14 * DAY), paid_at: paid ? iso(at + 30 * DAY) : null });
         }
       }
     }),
@@ -574,7 +584,7 @@ export async function seedCreditNotes(k: Kit) {
     const first = items[0];
     if (!first) continue;
     const part = Math.max(100, Math.round(first.price_cents * (i === 0 ? 0.1 : 1)));
-    await k.call('POST', `/api/invoices/${inv.id}/credit-note`, { items: [{ name: `${first.name}${i === 0 ? ' – 10 % Nachlass' : ''}`, qty: 1, price_cents: part, tax_rate: first.tax_rate ?? 19 }], reason: reasons[(i + k.plan.key.length) % reasons.length] });
+    await k.call('POST', `/api/invoices/${inv.id}/credit-note`, localizeData(k, { items: [{ name: `${first.name}${i === 0 ? (k.en ? ' – 10% discount' : ' – 10 % Nachlass') : ''}`, qty: 1, price_cents: part, tax_rate: first.tax_rate ?? 19 }], reason: reasons[(i + k.plan.key.length) % reasons.length] }));
   }
 }
 
@@ -605,17 +615,17 @@ export async function seedBookkeeping(k: Kit) {
       const d = new Date(month.getFullYear(), month.getMonth(), Math.min(day, 28), 12);
       return d.getTime() <= k.nowMs - DAY ? d.toISOString().slice(0, 10) : null;
     };
-    const label = month.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+    const label = month.toLocaleDateString(k.en ? 'en-US' : 'de-DE', { month: 'long', year: 'numeric' });
     for (const [account, text, euros, tax, every, day] of spec.fixed) {
       if ((11 - m) % every) continue;
       const date = at(day);
       const cents = euros ? (f < 1 ? Math.round(euros * f) * 100 : Math.round(euros * 100)) : Math.round(monthly * 0.04 * (0.85 + k.aux() * 0.3));
-      if (date && cents > 0) entries.push({ date, text: `${text} ${label}`, account, cents, tax });
+      if (date && cents > 0) entries.push({ date, text: `${localText(k, text)} ${label}`, account, cents, tax });
     }
     for (const [vi, [account, text, weight, tax]] of spec.variable.entries()) {
       const date = at(account === '4120' ? 28 : 6 + vi * 5);
       const cents = Math.round(monthly * weight * (account === '4120' ? 1 : 0.8 + k.aux() * 0.4));
-      if (date && cents > 0) entries.push({ date, text: `${text} ${label}`, account, cents, tax });
+      if (date && cents > 0) entries.push({ date, text: `${localText(k, text)} ${label}`, account, cents, tax });
     }
   }
   entries.sort((a, b) => a.date.localeCompare(b.date));

@@ -1,5 +1,5 @@
 import { id } from '../core/util.js';
-import { COURSE_PLANS, SITE_PLANS, type CoursePlan } from './demo-seed-content.js';
+import { demoContent, type CoursePlan } from './demo-seed-content.js';
 import type { Kit } from './demo-seed-extras.js';
 
 /**
@@ -32,7 +32,7 @@ async function seedCourse(k: Kit, cp: CoursePlan, index: number) {
     const mod = await k.call('POST', `/api/courses/${course.id}/modules`, { title: mt });
     if (!mod?.id) continue;
     for (const [title, text, minutes] of ls) {
-      const l = await k.call('POST', `/api/courses/${course.id}/lessons`, { module_id: mod.id, title, body: `## ${title}\n\n${text}\n\n- Erfundener Demo-Inhalt\n- Du kannst ihn im Kurs-Editor frei bearbeiten`, duration_min: minutes, published: true });
+      const l = await k.call('POST', `/api/courses/${course.id}/lessons`, { module_id: mod.id, title, body: `## ${title}\n\n${text}\n\n- ${k.en ? 'Fictional demo content' : 'Erfundener Demo-Inhalt'}\n- ${k.en ? 'You can edit it freely in the course editor' : 'Du kannst ihn im Kurs-Editor frei bearbeiten'}`, duration_min: minutes, published: true });
       if (l?.id) lessons.push({ id: l.id, module: mi });
     }
   }
@@ -41,7 +41,7 @@ async function seedCourse(k: Kit, cp: CoursePlan, index: number) {
       course_id: course.id,
       lesson_id: lessons[Math.min(2, lessons.length - 1)].id,
       title: cp.quiz.title,
-      intro: 'Kurzer Check – du darfst es so oft versuchen, wie du möchtest.',
+      intro: k.en ? 'A short check. You can try as often as you like.' : 'Kurzer Check – du darfst es so oft versuchen, wie du möchtest.',
       pass_percent: 70,
       questions: cp.quiz.questions.map((q) => ({ kind: q.options.filter((o) => o[1]).length > 1 ? 'multiple' : 'single', text: q.text, points: 1, explanation: '', options: q.options.map(([text, correct]) => ({ text, correct })) })),
     });
@@ -94,6 +94,7 @@ async function seedCourse(k: Kit, cp: CoursePlan, index: number) {
 
 /** 1–3 courses per business with modules, lessons, a quiz, members with progress and – with several courses – a learning path. */
 export async function seedCourses(k: Kit) {
+  const { COURSE_PLANS } = demoContent(k.en);
   const plans = COURSE_PLANS[k.plan.key] ?? [];
   const made: { id: string; members: any[] }[] = [];
   for (const [i, cp] of plans.entries()) {
@@ -101,7 +102,7 @@ export async function seedCourses(k: Kit) {
     if (c) made.push(c);
   }
   if (made.length < 2) return;
-  const path = await k.call('POST', '/api/courses/paths', { title: `${k.plan.name}: Komplettprogramm`, description: 'Alle Kurse in einer sinnvollen Reihenfolge – der nächste öffnet sich, wenn der vorige geschafft ist.', items: made.map((m) => m.id) });
+  const path = await k.call('POST', '/api/courses/paths', { title: `${k.plan.name}: ${k.en ? 'Complete program' : 'Komplettprogramm'}`, description: k.en ? 'All courses in a useful order. The next one opens when you finish the previous one.' : 'Alle Kurse in einer sinnvollen Reihenfolge – der nächste öffnet sich, wenn der vorige geschafft ist.', items: made.map((m) => m.id) });
   if (!path?.id) return;
   await k.call('PATCH', `/api/courses/paths/${path.id}`, { status: 'published' });
   for (let i = 0; i < 14; i++) await k.call('POST', `/api/courses/paths/${path.id}/members`, { contact_id: k.contact(i * 3).id });
@@ -109,7 +110,7 @@ export async function seedCourses(k: Kit) {
 
 // --- landing pages, funnels and their visits --------------------------------------------------------------------------------
 
-const SOURCES = ['google (Suche)', 'direkt', 'instagram', 'newsletter', 'empfehlung', 'facebook', 'linkedin'];
+const SOURCES = (k: Kit) => k.en ? ['google (search)', 'direct', 'instagram', 'newsletter', 'referral', 'facebook', 'linkedin'] : ['google (Suche)', 'direkt', 'instagram', 'newsletter', 'empfehlung', 'facebook', 'linkedin'];
 const hex = (k: Kit, n: number) => Array.from({ length: n }, () => Math.floor(k.rand() * 16).toString(16)).join('');
 
 /** Visits per day for the last 60 days (growing, quieter at weekends) and conversions on the last page of the funnel. */
@@ -127,7 +128,7 @@ function seedTraffic(k: Kit, funnelId: string, daily: number, flow: number[], co
         const visitor = hex(k, 16);
         const roll = k.rand();
         const device = roll < 0.56 ? 'phone' : roll < 0.93 ? 'desktop' : 'tablet';
-        const source = pickOf(k, SOURCES);
+        const source = pickOf(k, SOURCES(k));
         const first = new Date(k.inDays(-back, int(k, 7, 21), int(k, 0, 59))).toISOString();
         let reached = 0;
         for (let p = 0; p < pages.length; p++) {
@@ -150,6 +151,7 @@ function seedTraffic(k: Kit, funnelId: string, daily: number, flow: number[], co
 
 /** A landing page, a booking page and a webinar funnel besides the website and funnel the seed already made – all with visits. */
 export async function seedSites(k: Kit) {
+  const { SITE_PLANS } = demoContent(k.en);
   const formId = k.app.db.get<{ id: string }>('SELECT id FROM forms WHERE location_id = ? ORDER BY created_at LIMIT 1', k.L)?.id ?? '';
   const calendar = k.app.db.get<{ slug: string }>('SELECT slug FROM calendars WHERE location_id = ? ORDER BY created_at LIMIT 1', k.L)?.slug ?? '';
   const traffic = new Map<string, { daily: number; flow: number[]; conversion: 'form' | 'booking' | 'purchase' }>();
@@ -188,7 +190,12 @@ export async function seedSites(k: Kit) {
 export async function seedCampaigns(k: Kit) {
   const db = k.app.db;
   const tags = k.plan.tags.map(([n]) => n);
-  const specs: { name: string; subject: string; back: number; filter: Record<string, any>; open: number; click: number }[] = [
+  const specs: { name: string; subject: string; back: number; filter: Record<string, any>; open: number; click: number }[] = k.en ? [
+    { name: 'Fall newsletter', subject: `News from ${k.plan.name}`, back: 6, filter: { tags: [tags.includes('Newsletter') ? 'Newsletter' : tags[2]] }, open: 0.46, click: 0.12 },
+    { name: 'Season launch offer', subject: 'Start the season with our offer', back: 29, filter: { tags: [tags[0]] }, open: 0.41, click: 0.09 },
+    { name: 'Welcome new customers', subject: 'It is great to have you here', back: 63, filter: { tags: [tags[1]] }, open: 0.58, click: 0.17 },
+    { name: 'Summer update', subject: 'Here is what happened this summer', back: 125, filter: { tags: [tags[tags.length - 1]] }, open: 0.39, click: 0.08 },
+  ] : [
     { name: 'Newsletter Herbst', subject: `Neuigkeiten von ${k.plan.name}`, back: 6, filter: { tags: [tags.includes('Newsletter') ? 'Newsletter' : tags[2]] }, open: 0.46, click: 0.12 },
     { name: 'Aktion zum Saisonstart', subject: 'Zum Start: unser Angebot für dich', back: 29, filter: { tags: [tags[0]] }, open: 0.41, click: 0.09 },
     { name: 'Neukunden-Willkommen', subject: 'Schön, dass du da bist', back: 63, filter: { tags: [tags[1]] }, open: 0.58, click: 0.17 },
@@ -199,7 +206,7 @@ export async function seedCampaigns(k: Kit) {
       name: sp.name,
       channel: 'email',
       subject: sp.subject,
-      body: `Hallo {{contact.first_name|du}},\n\nhier sind die Neuigkeiten von ${k.plan.name}: ein kurzer Überblick, was sich getan hat – und ein kleines Dankeschön für dich.\n\nBis bald!`,
+      body: k.en ? `Hi {{contact.first_name}},\n\nHere is the latest from ${k.plan.name}: a quick update on what has happened, plus a small thank-you.\n\nSee you soon!` : `Hallo {{contact.first_name|du}},\n\nhier sind die Neuigkeiten von ${k.plan.name}: ein kurzer Überblick, was sich getan hat – und ein kleines Dankeschön für dich.\n\nBis bald!`,
       filter: sp.filter,
     });
     if (!c?.id) continue;
@@ -219,7 +226,7 @@ export async function seedCampaigns(k: Kit) {
       }),
     );
   }
-  const scheduled = await k.call('POST', '/api/campaigns', { name: 'Adventsaktion', channel: 'email', subject: 'Unser Advents-Angebot', body: 'Hallo {{contact.first_name|du}},\n\nnur bis Weihnachten: unser Advents-Angebot …', filter: { tags: [tags[0]] } });
+  const scheduled = await k.call('POST', '/api/campaigns', { name: k.en ? 'Holiday offer' : 'Adventsaktion', channel: 'email', subject: k.en ? 'Our holiday offer' : 'Unser Advents-Angebot', body: k.en ? 'Hi {{contact.first_name}},\n\nAvailable only until Christmas: our holiday offer …' : 'Hallo {{contact.first_name|du}},\n\nnur bis Weihnachten: unser Advents-Angebot …', filter: { tags: [tags[0]] } });
   if (scheduled?.id) await k.call('POST', `/api/campaigns/${scheduled.id}/send`, { scheduled_at: k.inDays(6, 9) });
 }
 
@@ -272,6 +279,18 @@ const TICKETS: [subject: string, text: string, category: string][] = [
   ['Wie funktioniert der Export?', 'Ich möchte meine Daten als Tabelle herunterladen. Wo finde ich das?', 'Bedienung'],
   ['Lob und eine Frage', 'Vielen Dank für die tolle Betreuung! Eine Frage hätte ich noch zur Wartung.', 'Allgemein'],
 ];
+const TICKETS_EN: [string, string, string][] = [
+  ['Question about an invoice', 'There is a line item on my last invoice that I cannot identify. Could you explain it?', 'Billing'],
+  ['Reschedule an appointment', 'I need to move my appointment. What times are available next week?', 'Appointments'],
+  ['Customer portal access', 'I can no longer access my customer portal. The password reset email did not arrive.', 'Access'],
+  ['Update a proposal', 'Could you add a second location to the proposal and send the new total?', 'Sales'],
+  ['Delivery has not arrived', 'The email said my order would arrive yesterday. Is there a tracking number?', 'Shipping'],
+  ['Cancellation period', 'How long does my contract run, and when must I cancel?', 'Contract'],
+  ['Please call me back', 'I would like a call about my request, preferably in the morning.', 'General'],
+  ['Missing document', 'The email did not include its attachment. Could you send it again?', 'Documents'],
+  ['How do I export data?', 'I want to download my data as a spreadsheet. Where can I find that?', 'How-to'],
+  ['A compliment and a question', 'Thank you for the great service! I also have a question about maintenance.', 'General'],
+];
 const SAAS_TICKETS: [string, string, string][] = [
   ['Schichtplan lässt sich nicht veröffentlichen', 'Beim Veröffentlichen kommt eine Warnung wegen der Ruhezeiten. Wie finde ich die betroffene Schicht?', 'Bedienung'],
   ['Tauschbörse zeigt keine Angebote', 'Mein Team sieht keine offenen Schichten in der Tauschbörse. Haben wir etwas falsch eingestellt?', 'Bedienung'],
@@ -284,11 +303,29 @@ const SAAS_TICKETS: [string, string, string][] = [
   ['Testphase verlängern', 'Wir sind noch nicht ganz durch mit dem Test. Ist eine Verlängerung um eine Woche möglich?', 'Vertrieb'],
   ['Feature-Wunsch: Schichtgruppen', 'Wir würden gern Schichten für Gruppen planen (z. B. Küche, Service). Ist das geplant?', 'Feature-Wunsch'],
 ];
+const SAAS_TICKETS_EN: [string, string, string][] = [
+  ['Shift plan will not publish', 'When I publish, I see a rest-period warning. How can I find the affected shift?', 'How-to'],
+  ['Shift exchange shows no offers', 'My team cannot see any open shifts in the exchange. Did we set something up incorrectly?', 'How-to'],
+  ['Payroll export', 'Can I export each person’s hours as CSV, including supplements?', 'Export'],
+  ['Add a new location', 'We are opening a second branch. How do I add it and assign employees?', 'Setup'],
+  ['Invoice after a plan change', 'We are moving from Team to Business. When will you bill the difference?', 'Billing'],
+  ['Calendar subscription is not updating', 'My phone calendar shows new shifts only after several hours. Is that expected?', 'Integrations'],
+  ['Import employees from CSV', 'The import stops at accented characters. Which encoding do you expect?', 'Setup'],
+  ['Privacy: data processing agreement', 'Our privacy officer needs the data processing agreement. Where can I get it?', 'Privacy'],
+  ['Extend the trial', 'We need more time to finish testing. Could you extend our trial by one week?', 'Sales'],
+  ['Feature request: shift groups', 'We would like to plan shifts for groups, such as kitchen and service. Is this planned?', 'Feature request'],
+];
 const CSAT_COMMENTS: Record<number, string[]> = {
   5: ['Schnell und freundlich geholfen, danke!', 'Super Support – Problem sofort gelöst.', 'Sehr kompetent, gern wieder.', ''],
   4: ['Gut gelöst, die Antwort hätte etwas schneller kommen können.', 'Alles geklärt, danke.'],
   3: ['Es hat etwas gedauert, aber am Ende hat es geklappt.'],
   2: ['Meine Frage wurde erst nach mehreren Nachrichten beantwortet.'],
+};
+const CSAT_COMMENTS_EN: Record<number, string[]> = {
+  5: ['Quick and friendly help. Thank you!', 'Great support. The problem was fixed right away.', 'Very knowledgeable. I would recommend them.', ''],
+  4: ['Resolved well, though the reply could have been a little faster.', 'All sorted. Thank you.'],
+  3: ['It took a little while, but it worked in the end.'],
+  2: ['I needed several messages before I got an answer.'],
 };
 
 /**
@@ -328,7 +365,7 @@ function dateTicket(k: Kit, ticketId: string, back: number, mode: 'open' | 'answ
     '',
     resolvedAt ? iso(resolvedAt + 3600e3) : null,
     score,
-    score ? pickOf(k, CSAT_COMMENTS[score] ?? ['']) : '',
+    score ? pickOf(k, (k.en ? CSAT_COMMENTS_EN : CSAT_COMMENTS)[score] ?? ['']) : '',
     score && resolvedAt ? iso(Math.min(resolvedAt + int(k, 2, 40) * 3600e3, todayMs(k))) : null,
     ticketId,
   );
@@ -341,10 +378,10 @@ export async function seedSupportHistory(k: Kit) {
   // the few tickets the main seed made are the newest ones: answered and in progress, or just arrived
   for (const [i, t] of k.app.db.all<{ id: string }>('SELECT id FROM tickets WHERE location_id = ? ORDER BY created_at', k.L).entries()) {
     const answered = i % 2 === 0;
-    if (answered) await k.call('POST', `/api/tickets/${t.id}/reply`, { body: 'Danke für deine Nachricht – ich kümmere mich darum und melde mich heute noch mit dem Ergebnis.', status: 'in_bearbeitung' });
+    if (answered) await k.call('POST', `/api/tickets/${t.id}/reply`, { body: k.en ? 'Thanks for your message. I am looking into it and will get back to you with an update today.' : 'Danke für deine Nachricht – ich kümmere mich darum und melde mich heute noch mit dem Ergebnis.', status: 'in_bearbeitung' });
     await k.step('ticket dates', () => dateTicket(k, t.id, answered ? 1 + (i % 3) : 0, answered ? 'answered' : 'open', false));
   }
-  const pool = k.plan.key === 'saas' ? SAAS_TICKETS : TICKETS;
+  const pool = k.plan.key === 'saas' ? (k.en ? SAAS_TICKETS_EN : SAAS_TICKETS) : (k.en ? TICKETS_EN : TICKETS);
   const n = k.plan.key === 'saas' ? 26 : 10;
   for (let i = 0; i < n; i++) {
     const [subject, text, category] = pool[i % pool.length];
@@ -354,13 +391,18 @@ export async function seedSupportHistory(k: Kit) {
     const back = Math.floor(Math.pow(k.rand(), 1.4) * 88) + 1;
     const open = back <= 4 && i % 3 === 0;
     if (!open) {
-      await k.call('POST', `/api/tickets/${t.id}/reply`, { body: `Hallo ${c.first_name},
+      await k.call('POST', `/api/tickets/${t.id}/reply`, { body: k.en ? `Hi ${c.first_name},
+
+Thanks for your message. I have looked into this and will take care of it. I will send you an update shortly.
+
+Best,
+${k.plan.name}` : `Hallo ${c.first_name},
 
 danke für deine Nachricht! Ich habe mir das angesehen und kümmere mich darum – du bekommst gleich eine Rückmeldung.
 
 Viele Grüße
 ${k.plan.name}`, status: 'in_bearbeitung' });
-      await k.call('POST', `/api/tickets/${t.id}/reply`, { body: 'So, erledigt: Alles ist umgesetzt. Melde dich gern, falls noch etwas hakt.', status: i % 4 === 0 ? 'geschlossen' : 'geloest' });
+      await k.call('POST', `/api/tickets/${t.id}/reply`, { body: k.en ? 'All done. Please let us know if anything else comes up.' : 'So, erledigt: Alles ist umgesetzt. Melde dich gern, falls noch etwas hakt.', status: i % 4 === 0 ? 'geschlossen' : 'geloest' });
     }
     await k.step('ticket dates', () => dateTicket(k, t.id, back, open ? 'open' : 'done', i % 4 === 0));
   }
@@ -376,25 +418,40 @@ const WIKI: [title: string, body: string][] = [
   ['Checkliste Monatsabschluss', '- Offene Rechnungen prüfen und nachfassen\n- Zahlungseingänge abgleichen\n- Bewertungen anfragen\n- Monatsbericht verschicken'],
   ['Datenschutz im Alltag', '## Regeln\n\n- Kein Versand personenbezogener Daten per Messenger.\n- Bildschirm sperren beim Verlassen des Platzes.\n- Auskunftsanfragen sofort an die Leitung weitergeben.'],
 ];
+const WIKI_EN: [string, string][] = [
+  ['Welcome to the team handbook', '# Welcome\n\nEverything new teammates need in their first week: processes, contacts, and checklists.\n\n- Fictional demo content\n- You can edit everything freely'],
+  ['Your first day', '## Checklist\n\n1. Set up email and your inbox\n2. Meet the team\n3. Review your first tasks with your buddy\n4. Have a feedback conversation on Friday'],
+  ['How we handle requests', '## Response times\n\nWe reply to every request within one business day. For urgent cases (outages or disruptions), we call back within two hours.\n\n## Process\n\n1. Check the inbox\n2. Create or update the contact\n3. Offer a proposal or appointment'],
+  ['Price list and proposals', '## Principles\n\n- Proposals are valid for 30 days.\n- Get approval before offering discounts over 10%.\n- Every invoice states the service date and payment term.'],
+  ['Month-end checklist', '- Check and follow up on unpaid invoices\n- Reconcile incoming payments\n- Ask for reviews\n- Send the monthly report'],
+  ['Everyday data privacy', '## Rules\n\n- Do not send personal data through messengers.\n- Lock your screen when you leave your desk.\n- Forward data access requests to a manager right away.'],
+];
 const CHAT: [channel: string, topic: string, messages: string[]][] = [
   ['allgemein', 'Alles fürs ganze Team', ['Guten Morgen zusammen! ☕', 'Heute Nachmittag ist Teamrunde um 15 Uhr.', 'Neue Bewertung eingegangen – 5 Sterne 🎉', 'Bitte denkt an die Zeiterfassung vor dem Wochenende.', 'Danke an alle für den starken Monat!']],
   ['vertrieb', 'Anfragen, Angebote, Abschlüsse', ['Angebot für den neuen Interessenten ist raus – Nachfassen am Donnerstag.', 'Zwei Termine für morgen sind bestätigt.', 'Das große Projekt ist gewonnen! 🚀', 'Wer kann nächste Woche den Vor-Ort-Termin übernehmen?']],
   ['support', 'Fragen von Kundinnen und Kunden', ['Ticket vom Vormittag ist gelöst, Kundin hat sich bedankt.', 'Wir bekommen öfter die Frage zur Rechnung – ich schreibe einen Hilfe-Artikel.', 'Vorlage für die Standard-Antwort liegt im Wiki.']],
 ];
+const CHAT_EN: [string, string, string[]][] = [
+  ['general', 'Updates for the whole team', ['Good morning, everyone! ☕', 'Team meeting today at 3 pm.', 'We got a new five-star review 🎉', 'Please remember to log your time before the weekend.', 'Thanks, everyone, for a great month!']],
+  ['sales', 'Leads, proposals, and wins', ['The proposal for our new prospect is out. Follow up on Thursday.', 'Two appointments for tomorrow are confirmed.', 'We won the big project! 🚀', 'Who can take the on-site meeting next week?']],
+  ['support', 'Customer questions', ['This morning’s ticket is solved. The customer said thanks.', 'We often get questions about invoices. I will write a help article.', 'The standard reply template is in the wiki.']],
+];
 
 /** A team wiki with pages, team chat channels with a conversation each. */
 export async function seedKnowledge(k: Kit) {
-  const space = await k.call('POST', '/api/wiki/spaces', { name: 'Team-Handbuch', icon: '📘', description: 'Abläufe, Checklisten und Wissen des Teams' });
+  const wiki = k.en ? WIKI_EN : WIKI;
+  const chat = k.en ? CHAT_EN : CHAT;
+  const space = await k.call('POST', '/api/wiki/spaces', { name: k.en ? 'Team handbook' : 'Team-Handbuch', icon: '📘', description: k.en ? 'Team processes, checklists, and knowledge' : 'Abläufe, Checklisten und Wissen des Teams' });
   if (space?.id) {
-    const home = await k.call('POST', '/api/wiki/pages', { space_id: space.id, title: WIKI[0][0], body: WIKI[0][1], icon: '👋' });
-    for (const [title, body] of WIKI.slice(1)) await k.call('POST', '/api/wiki/pages', { space_id: space.id, parent_id: home?.id, title, body });
+    const home = await k.call('POST', '/api/wiki/pages', { space_id: space.id, title: wiki[0][0], body: wiki[0][1], icon: '👋' });
+    for (const [title, body] of wiki.slice(1)) await k.call('POST', '/api/wiki/pages', { space_id: space.id, parent_id: home?.id, title, body });
   }
   // The chat allows 20 messages per ten seconds per sender; the seed writes a conversation per business within a second.
   const services = k.app.services as Record<string, any>;
   const rate = services.chatRate;
   services.chatRate = { max: 100_000, windowMs: 1 };
   try {
-    for (const [name, topic, messages] of CHAT) {
+    for (const [name, topic, messages] of chat) {
       const ch = await k.call('POST', '/api/team-chat/channels', { name, topic, kind: 'public' });
       if (!ch?.id) continue;
       for (const body of messages) await k.call('POST', `/api/team-chat/channels/${ch.id}/messages`, { body });
@@ -426,15 +483,22 @@ export async function seedKnowledge(k: Kit) {
 /** A customer community with a few posts and comments (the coach has one already). */
 export async function seedCommunity(k: Kit) {
   if (!['saas', 'agency', 'shop'].includes(k.plan.key)) return;
-  const posts: Record<string, [string, string][]> = {
+  const postsDe: Record<string, [string, string][]> = {
     saas: [['Willkommen in der Taktwerk-Community', 'Hier tauschen sich Kundinnen und Kunden aus: Tipps zur Schichtplanung, Feature-Wünsche und Antworten vom Team.'], ['Tipp: Schichtvorlagen für Feiertage', 'Wir legen für jeden Feiertag eine eigene Vorlage an – spart jedes Jahr eine Stunde.'], ['Roadmap: Das kommt im nächsten Quartal', 'Schichtgruppen, ein Export für weitere Lohnprogramme und eine App für die Tauschbörse.'], ['Frage: Wie plant ihr Urlaub?', 'Wir sammeln Wünsche per Antrag und planen danach die Besetzung. Wie macht ihr das?']],
-    agency: [['Willkommen im Kunden-Club', 'Der Treffpunkt für alle Kundinnen und Kunden von Nordlicht Digital: Tipps, Neuigkeiten und Fragen.'], ['Neu: SEO-Check zum Mitmachen', 'Jeden Monat prüfen wir live eine Kunden-Website – meldet euch gern für den nächsten Termin.'], ['Beispiel: Newsletter mit 52 % Öffnungsrate', 'Was hinter einem einfachen Betreff steckt – und wie ihr ihn selbst testet.']],
+    agency: [['Willkommen im Kunden-Club', `Der Treffpunkt für alle Kundinnen und Kunden von ${k.plan.name}: Tipps, Neuigkeiten und Fragen.`], ['Neu: SEO-Check zum Mitmachen', 'Jeden Monat prüfen wir live eine Kunden-Website – meldet euch gern für den nächsten Termin.'], ['Beispiel: Newsletter mit 52 % Öffnungsrate', 'Was hinter einem einfachen Betreff steckt – und wie ihr ihn selbst testet.']],
     shop: [['Willkommen bei den Bohnenfreunden', 'Hier gibt es Brüh-Tipps, Röstkalender und Verkostungen für alle Stammkundinnen und Stammkunden.'], ['Rösttag am Donnerstag', 'Frisch geröstet: der neue Espresso aus Brasilien mit Noten von Schokolade und Haselnuss.'], ['Welche Mühle nutzt ihr?', 'Handmühle oder elektrisch? Wir sammeln eure Erfahrungen für den nächsten Newsletter.']],
   };
-  const group = await k.call('POST', '/api/community/groups', { name: k.plan.key === 'saas' ? 'Taktwerk-Community' : k.plan.key === 'agency' ? 'Kunden-Club' : 'Bohnenfreunde', description: 'Austausch, Fragen und Neuigkeiten.' });
+  const postsEn: Record<string, [string, string][]> = {
+    saas: [['Welcome to the Taktwerk community', 'Customers share shift-planning tips, feature ideas, and answers from our team here.'], ['Tip: shift templates for holidays', 'We create a template for each holiday. It saves us an hour every year.'], ['Roadmap: coming next quarter', 'Shift groups, an export for more payroll systems, and an app for shift exchanges.'], ['Question: how do you plan time off?', 'We collect requests and then plan coverage. How do you do it?']],
+    agency: [['Welcome to the customer club', `A place for ${k.plan.name} customers to share tips, news, and questions.`], ['New: take part in an SEO review', 'Each month we review a customer website live. Sign up for the next session.'], ['Example: newsletter with a 52% open rate', 'What goes into a simple subject line, and how you can test it yourself.']],
+    shop: [['Welcome, coffee friends', 'Brew tips, roast calendars, and tastings for our regular customers.'], ['Roasting day is Thursday', 'Freshly roasted: our new Brazilian espresso, with notes of chocolate and hazelnut.'], ['Which grinder do you use?', 'Manual or electric? Share your experience for our next newsletter.']],
+  };
+  const posts = k.en ? postsEn : postsDe;
+  const groupName = k.plan.key === 'saas' ? (k.en ? 'Taktwerk Community' : 'Taktwerk-Community') : k.plan.key === 'agency' ? (k.en ? 'Customer club' : 'Kunden-Club') : (k.en ? 'Coffee friends' : 'Bohnenfreunde');
+  const group = await k.call('POST', '/api/community/groups', { name: groupName, description: k.en ? 'Community updates, questions, and ideas.' : 'Austausch, Fragen und Neuigkeiten.' });
   if (!group?.id) return;
   for (const [i, [title, body]] of (posts[k.plan.key] ?? []).entries()) {
     const p = await k.call('POST', `/api/community/groups/${group.id}/posts`, { title, body, pinned: i === 0 });
-    if (p?.id && i > 0) await k.call('POST', `/api/community/posts/${p.id}/comments`, { body: pickOf(k, ['Danke fürs Teilen – das hilft uns direkt weiter!', 'Machen wir genauso, funktioniert gut.', 'Spannend, mehr davon bitte 👍']) });
+    if (p?.id && i > 0) await k.call('POST', `/api/community/posts/${p.id}/comments`, { body: pickOf(k, k.en ? ['Thanks for sharing. This helps us a lot!', 'We do the same. It works well.', 'Interesting. Please share more 👍'] : ['Danke fürs Teilen – das hilft uns direkt weiter!', 'Machen wir genauso, funktioniert gut.', 'Spannend, mehr davon bitte 👍']) });
   }
 }

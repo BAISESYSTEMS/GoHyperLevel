@@ -110,6 +110,7 @@ describe('demo mode write rules', () => {
 
 describe('demo mode (PGHL_DEMO_MODE=1)', () => {
   let t: Awaited<ReturnType<typeof startTestApp>>;
+  const englishDemo = String(process.env.PGHL_DEMO_LANG ?? '').trim().toLowerCase() === 'en';
   // Every connection the guard lets through reaches this spy – it must only ever see loopback.
   const passed: string[] = [];
   let realConnect: typeof net.Socket.prototype.connect;
@@ -136,10 +137,13 @@ describe('demo mode (PGHL_DEMO_MODE=1)', () => {
     const v = (await t.api.get('/api/version')).data;
     expect(v).toMatchObject({ name: 'HyperLevel', demo: { enabled: true, login: { email: 'demo@example.com', password: 'demo1234' }, reset_hour: 3 } });
     expect(v.version).toMatch(/^\d+\.\d+\.\d+/);
-    const n = (sql: string) => Number(t.app.db.get(sql)?.n ?? 0);
-    // The agency „Nordlicht Digital“ (white-label) and its five clients, each with a believable amount of data.
-    expect(t.app.db.all('SELECT name FROM locations ORDER BY name').map((r: any) => r.name)).toEqual(['Elektro Meyer', 'FitWerk Coaching', 'Nordlicht Digital', 'Praxis Sonnenweg', 'Rösterei Hafenbohne', 'Taktwerk Software']);
-    expect(n(`SELECT COUNT(*) n FROM locations WHERE json_extract(settings, '$.branding.name') = 'Nordlicht Digital'`)).toBe(5);
+    const n = (sql: string, ...args: string[]) => Number(t.app.db.get(sql, ...args)?.n ?? 0);
+    // The agency and its five clients, each with a believable amount of data.
+    expect(t.app.db.all('SELECT name FROM locations ORDER BY name').map((r: any) => r.name)).toEqual(englishDemo
+      ? ['FitWerk Coaching', 'Harbor Bean Roasters', 'Meyer Electric', 'Northern Lights Digital', 'Sunny Lane Physiotherapy', 'Taktwerk Software']
+      : ['Elektro Meyer', 'FitWerk Coaching', 'Nordlicht Digital', 'Praxis Sonnenweg', 'Rösterei Hafenbohne', 'Taktwerk Software']);
+    const agencyName = englishDemo ? 'Northern Lights Digital' : 'Nordlicht Digital';
+    expect(n(`SELECT COUNT(*) n FROM locations WHERE json_extract(settings, '$.branding.name') = ?`, agencyName)).toBe(5);
     // The agency is the HyperLevel demo without a logo of its own: sidebar and login page show PRODUCT_ICON (web/src/theme/brand-icon.ts).
     expect((await t.api.get('/api/branding')).data).toMatchObject({ name: 'HyperLevel Demo', logo_url: '', mark_url: '', logo_dark_url: '', mark_dark_url: '' });
     expect(PRODUCT_ICON).toBe('/icon.svg');
@@ -156,7 +160,8 @@ describe('demo mode (PGHL_DEMO_MODE=1)', () => {
     expect(n('SELECT COUNT(*) n FROM pm_time_entries')).toBeGreaterThan(0);
     // Coloured tags, and phone numbers only from the test range.
     expect(n(`SELECT COUNT(*) n FROM tags WHERE color != ''`)).toBeGreaterThan(20);
-    expect(n(`SELECT COUNT(*) n FROM contacts WHERE phone != '' AND phone NOT LIKE '+49301234%'`)).toBe(0);
+    const demoPhone = englishDemo ? '+1___55501__' : '+49301234%';
+    expect(n(`SELECT COUNT(*) n FROM contacts WHERE phone != '' AND phone NOT LIKE ?`, demoPhone)).toBe(0);
     // Fictional addresses only, and nothing was really sent.
     expect(n(`SELECT COUNT(*) n FROM contacts WHERE email != '' AND email NOT LIKE '%@example.com' AND email NOT LIKE '%@example.org' AND email NOT LIKE '%@example.net' AND email NOT LIKE '%.example'`)).toBe(0);
     expect(n(`SELECT COUNT(*) n FROM messages WHERE direction = 'out' AND status NOT IN ('logged', 'failed')`)).toBe(0);
@@ -294,6 +299,7 @@ describe('demo mode safety', () => {
 describe('demo seed: a thriving company everywhere', () => {
   let t: Awaited<ReturnType<typeof startTestApp>>;
   let seed: Awaited<ReturnType<typeof seedDemo>>;
+  let seedAt: Date;
   let ms = 0;
   const n = (sql: string, ...p: any[]) => Number(t.app.db.get(sql, ...p)?.n ?? 0);
   const loc = (name: string) => seed.locations.find((l) => l.name === name)!.id;
@@ -301,7 +307,18 @@ describe('demo seed: a thriving company everywhere', () => {
   beforeAll(async () => {
     t = await startTestApp();
     const started = Date.now();
-    seed = await seedDemo(t.app, {});
+    // The main fixture covers the documented German default even when the caller
+    // runs this suite with PGHL_DEMO_LANG=en. A separate parity case below covers
+    // the environment override.
+    const requestedLang = process.env.PGHL_DEMO_LANG;
+    seedAt = new Date();
+    try {
+      delete process.env.PGHL_DEMO_LANG;
+      seed = await seedDemo(t.app, { now: seedAt });
+    } finally {
+      if (requestedLang === undefined) delete process.env.PGHL_DEMO_LANG;
+      else process.env.PGHL_DEMO_LANG = requestedLang;
+    }
     ms = Date.now() - started;
     console.info(`[demo seed] ${ms} ms, ${seed.ok} calls, ${seed.failed.length} failed`);
     expect((await t.api.post('/api/auth/login', { email: seed.email, password: seed.password })).status).toBe(200);
@@ -324,10 +341,114 @@ describe('demo seed: a thriving company everywhere', () => {
 
   it('runs twice without doubling anything (idempotent)', async () => {
     const before = n('SELECT COUNT(*) n FROM invoices');
-    const again = await seedDemo(t.app, {});
+    const again = await seedDemo(t.app, { lang: 'de' });
     expect(again.locations).toHaveLength(6);
     expect(n('SELECT COUNT(*) n FROM invoices')).toBe(before);
   });
+
+  it('seeds the same stories, stages, values, and dates with PGHL_DEMO_LANG=en', async () => {
+    const snapshot = (app: typeof t.app, locations: typeof seed.locations) => {
+      const db = app.db;
+      const tables = ['contacts', 'companies', 'opportunities', 'tasks', 'invoices', 'appointments', 'messages', 'courses', 'course_lessons', 'course_enrollments', 'workflows', 'campaigns'];
+      return locations.map((location) => {
+        const counts = Object.fromEntries(tables.map((table) => [table, Number(db.get(`SELECT COUNT(*) n FROM ${table} WHERE location_id = ?`, location.id)?.n ?? 0)]));
+        const pipelines = db.all<{ id: string; position: number | null; stages: string }>(
+          'SELECT id, position, stages FROM pipelines WHERE location_id = ? ORDER BY position, rowid', location.id,
+        ).map((pipeline) => {
+          const stages = JSON.parse(pipeline.stages) as { id: string }[];
+          const grouped = db.all<{ stage_id: string; status: string; n: number; value: number }>(
+            'SELECT stage_id, status, COUNT(*) n, COALESCE(SUM(value), 0) value FROM opportunities WHERE pipeline_id = ? GROUP BY stage_id, status ORDER BY status, stage_id',
+            pipeline.id,
+          );
+          return {
+            position: pipeline.position,
+            stages: stages.map((stage, position) => ({
+              position,
+              deals: grouped.filter((row) => row.stage_id === stage.id)
+                .map(({ status, n, value }) => ({ status, n, value }))
+                .sort((a, b) => a.status.localeCompare(b.status)),
+            })),
+          };
+        });
+        const tasks = db.all(
+          'SELECT due_at, done, CASE WHEN completed_at IS NULL THEN 0 ELSE 1 END completed FROM tasks WHERE location_id = ? ORDER BY due_at, done, completed',
+          location.id,
+        );
+        const appointments = db.all('SELECT start_at, status FROM appointments WHERE location_id = ? ORDER BY start_at, status', location.id);
+        const deals = db.all('SELECT value, status, created_at, closed_at FROM opportunities WHERE location_id = ? ORDER BY rowid', location.id);
+        return { counts, pipelines, tasks, appointments, deals };
+      });
+    };
+
+    const german = snapshot(t.app, seed.locations);
+    const previous = process.env.PGHL_DEMO_LANG;
+    const englishApp = await startTestApp();
+    try {
+      process.env.PGHL_DEMO_LANG = 'en';
+      const englishSeed = await seedDemo(englishApp.app, { now: seedAt });
+      expect(englishSeed.failed, englishSeed.failed.join('\n')).toHaveLength(0);
+      expect(englishSeed.locations.map((location) => location.name)).toEqual([
+        'Northern Lights Digital', 'Sunny Lane Physiotherapy', 'Meyer Electric',
+        'FitWerk Coaching', 'Taktwerk Software', 'Harbor Bean Roasters',
+      ]);
+      expect(snapshot(englishApp.app, englishSeed.locations)).toEqual(german);
+
+      const englishDb = englishApp.app.db;
+      expect(englishDb.get("SELECT COUNT(*) n FROM contacts WHERE email != '' AND email NOT LIKE '%.example'")?.n).toBe(0);
+      expect(englishDb.get("SELECT COUNT(*) n FROM messages WHERE direction = 'out' AND status NOT IN ('logged', 'failed')")?.n).toBe(0);
+      expect(englishDb.get("SELECT COUNT(*) n FROM messages WHERE subject LIKE 'Appointment confirmed:%'")?.n).toBeGreaterThan(0);
+      expect(englishDb.get("SELECT COUNT(*) n FROM messages WHERE subject LIKE 'Termin bestätigt:%' OR body LIKE '%Hallo %'")?.n).toBe(0);
+      expect(englishDb.get("SELECT COUNT(*) n FROM tasks WHERE title = 'Get final client approval'")?.n).toBeGreaterThan(0);
+      const repeat = await seedDemo(englishApp.app, { now: seedAt });
+      expect(repeat.locations).toEqual(englishSeed.locations);
+      expect(repeat.ok).toBe(0);
+      const englishLocations = englishSeed.locations.map((location) => englishApp.app.db.get<{ name: string; email: string; address: string; website: string }>(
+        'SELECT name, email, address, website FROM locations WHERE id = ?', location.id,
+      ));
+      expect(englishLocations.every((location) => location?.website.endsWith('.example'))).toBe(true);
+      expect(englishLocations.every((location) => location?.email.endsWith('.example'))).toBe(true);
+      expect(englishLocations.every((location) => Boolean(location?.address))).toBe(true);
+      const germanLocations = seed.locations.map((location) => t.app.db.get<{ address: string; website: string }>(
+        'SELECT address, website FROM locations WHERE id = ?', location.id,
+      ));
+      expect(englishLocations.some((location, index) => location?.address !== germanLocations[index]?.address)).toBe(true);
+      expect(englishLocations.every((location, index) => location?.website !== germanLocations[index]?.website)).toBe(true);
+
+      const englishDealNames = englishApp.app.db.all<{ name: string }>('SELECT name FROM opportunities').map((deal) => deal.name).sort();
+      const germanDealNames = t.app.db.all<{ name: string }>('SELECT name FROM opportunities').map((deal) => deal.name).sort();
+      expect(englishDealNames).toContain('Morning Rise Bakery website redesign');
+      expect(englishDealNames).not.toEqual(germanDealNames);
+
+      const englishTaskTitles = englishApp.app.db.all<{ title: string }>('SELECT title FROM tasks').map((row) => row.title);
+      expect(englishTaskTitles).toEqual(expect.arrayContaining(['Follow up on quote', 'Prepare meeting documents']));
+      const germanTaskTitles = t.app.db.all<{ title: string }>('SELECT title FROM tasks').map((row) => row.title);
+      expect(germanTaskTitles).toEqual(expect.arrayContaining(['Angebot nachfassen', 'Unterlagen für Termin vorbereiten']));
+
+      const englishTemplates = englishApp.app.db.all<{ name: string; subject: string; body: string }>('SELECT name, subject, body FROM templates');
+      expect(englishTemplates).toEqual(expect.arrayContaining([
+        expect.objectContaining({ name: 'Appointment confirmation', subject: 'Your appointment at {{location.name}}' }),
+      ]));
+      expect(englishTemplates.some((template) => template.body.includes('We look forward to seeing you!'))).toBe(true);
+      const germanTemplates = t.app.db.all<{ name: string; subject: string; body: string }>('SELECT name, subject, body FROM templates');
+      expect(germanTemplates.some((template) => template.name === 'Terminbestätigung' && template.body.includes('wir freuen uns auf dich!'))).toBe(true);
+
+      const englishCourses = englishApp.app.db.all<{ title: string; description: string }>('SELECT title, description FROM courses ORDER BY title');
+      const germanCourses = t.app.db.all<{ title: string; description: string }>('SELECT title, description FROM courses ORDER BY title');
+      expect(englishCourses.length).toBe(germanCourses.length);
+      expect(englishCourses.map((course) => course.title)).not.toEqual(germanCourses.map((course) => course.title));
+      expect(englishCourses.some((course) => /30 days|back|marketing|solar/i.test(`${course.title} ${course.description}`))).toBe(true);
+      expect(germanCourses.some((course) => /Rückenfit|Online-Marketing|Photovoltaik/i.test(`${course.title} ${course.description}`))).toBe(true);
+
+      const englishReplies = englishApp.app.db.all<{ body: string }>("SELECT body FROM messages WHERE direction = 'out'");
+      expect(englishReplies.some((message) => message.body.includes('Thank you for your message'))).toBe(true);
+      const germanReplies = t.app.db.all<{ body: string }>("SELECT body FROM messages WHERE direction = 'out'");
+      expect(germanReplies.some((message) => message.body.includes('danke für deine Nachricht'))).toBe(true);
+    } finally {
+      if (previous === undefined) delete process.env.PGHL_DEMO_LANG;
+      else process.env.PGHL_DEMO_LANG = previous;
+      await englishApp.close();
+    }
+  }, 180_000);
 
   it('shows a growing SaaS book in the CEO cockpit (MRR, ARR, subscriptions, trials, a little churn)', async () => {
     const saas = loc('Taktwerk Software');

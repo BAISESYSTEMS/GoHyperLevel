@@ -1,5 +1,6 @@
 import { advanceDate } from '../modules/payments.js';
-import { CUSTOMER_POOL, DEAL_KINDS, DEAL_RATE, REVENUE, SUBSCRIPTIONS } from './demo-seed-content.js';
+import { PLANS } from './demo-seed-data.js';
+import { demoContent, SUBSCRIPTIONS } from './demo-seed-content.js';
 import type { Kit } from './demo-seed-extras.js';
 import { STAGE, TAG } from './hq-template.js';
 import { DEFAULT_LOST_REASONS } from './opportunities.js';
@@ -32,6 +33,9 @@ const int = (k: Kit, a: number, b: number) => a + Math.floor(k.rand() * (b - a +
 const pickOf = <T>(k: Kit, list: readonly T[]): T => list[Math.floor(k.rand() * list.length)];
 const whoOf = (c: any) => (c.company ? String(c.company) : `${c.first_name} ${c.last_name}`.trim());
 const plusDays = (iso: string, d: number) => new Date(Date.parse(iso) + d * DAY).toISOString();
+const lostReason = (k: Kit, i: number) => (k.en
+  ? ['Price too high', 'No budget', 'Chose a competitor', 'No longer needed', 'No response', 'Timing is not right', 'Other'][i % 7]
+  : DEFAULT_LOST_REASONS[i % DEFAULT_LOST_REASONS.length]);
 /** Today at 9 o'clock – or now, when that is earlier (the nightly reset runs at 3): nothing the history creates lies in the future. */
 const todayAt = (k: Kit) => Math.min(Date.parse(k.inDays(0, 9)), k.nowMs - 60_000);
 
@@ -42,15 +46,16 @@ const todayAt = (k: Kit) => Math.min(Date.parse(k.inDays(0, 9)), k.nowMs - 60_00
 export async function payInvoice(k: Kit, invoiceId: string, issued: string, days: [number, number] = [2, 12]) {
   const r = (a: number, b: number) => a + Math.floor(k.aux() * (b - a + 1));
   const paidAt = new Date(Math.min(Date.parse(issued) + r(days[0], days[1]) * DAY + r(0, 360) * 60e3, todayAt(k))).toISOString();
-  return k.call('POST', `/api/invoices/${invoiceId}/payments`, { paid_at: paidAt, method: ['Überweisung', 'Überweisung', 'Überweisung', 'Lastschrift', 'Karte'][r(0, 4)] });
+  return k.call('POST', `/api/invoices/${invoiceId}/payments`, { paid_at: paidAt, method: (k.en ? ['Bank transfer', 'Bank transfer', 'Bank transfer', 'Direct debit', 'Card'] : ['Überweisung', 'Überweisung', 'Überweisung', 'Lastschrift', 'Karte'])[r(0, 4)] });
 }
 
 /** Paid invoices over the last twelve months, a few more every month (the dashboard's revenue and the revenue reports). */
 export function seedRevenueHistory(k: Kit, products: any[], jobs: Job[]) {
+  const { REVENUE } = demoContent(k.en);
   const spec = REVENUE[k.plan.key];
   if (!spec) return;
   // one-off work only: the subscription products have their own invoices
-  products = products.filter((p) => !/((Monat|monatlich|Jahr))/.test(p.name));
+  products = products.filter((p) => !/(monat|month|year|jahr|annual|yearly)/i.test(p.name));
   // The line items rotate through the price list (not at random), so every month gets a comparable mix and no month is up to luck.
   const line = (m: number, j: number, second = false) => {
     const turn = m * 2 + j * 3 + (second ? 1 : 0);
@@ -130,8 +135,12 @@ export function subscription(k: Kit, jobs: Job[], product: { name: string; price
 /** Maintenance contracts, coaching memberships, coffee subscriptions: a handful of monthly subscriptions per business. */
 export function seedSubscriptions(k: Kit, products: any[], jobs: Job[]) {
   const spec = SUBSCRIPTIONS[k.plan.key];
-  const p = spec && products.find((x) => x.name === spec.product);
-  if (!spec || !p) return;
+  if (!spec) return;
+  // The subscription identifies a product in the original plan. Both locales keep its position.
+  const sourcePlan = PLANS.find((plan) => plan.key === k.plan.key)!;
+  const index = sourcePlan.products.findIndex(([name]) => name === spec.product);
+  const p = products.find((item) => item.name === k.plan.products[index]?.[0]);
+  if (!p) return;
   for (let i = 0; i < spec.n; i++) {
     const startBack = 20 + Math.round(300 * (1 - (i / spec.n) ** 0.7));
     // one ended contract, so MRR does not only ever grow
@@ -147,6 +156,7 @@ function dateDeal(k: Kit, dealId: string, created: string, closed: string | null
 
 /** Deals over twelve months: more every month, most of the old ones won or lost, the recent ones still open. */
 export async function seedDealHistory(k: Kit, pipe: any, deals: DealRef[]) {
+  const { DEAL_KINDS, DEAL_RATE } = demoContent(k.en);
   const kinds = DEAL_KINDS[k.plan.key];
   const rate = DEAL_RATE[k.plan.key];
   if (!pipe || !rate || !kinds?.length) return;
@@ -175,7 +185,7 @@ export async function seedDealHistory(k: Kit, pipe: any, deals: DealRef[]) {
         value,
         source: pickOf(k, k.plan.sources),
         status,
-        ...(status === 'lost' ? { lost_reason: DEFAULT_LOST_REASONS[(m + j) % DEFAULT_LOST_REASONS.length] } : {}),
+        ...(status === 'lost' ? { lost_reason: lostReason(k, m + j) } : {}),
         ...(status === 'open' ? { expected_close_date: k.ymd(int(k, 3, 60)) } : {}),
       });
       if (!o?.id) continue;
@@ -191,9 +201,11 @@ export async function seedDealHistory(k: Kit, pipe: any, deals: DealRef[]) {
  * in the lifecycle pipeline and paid invoices per month. The CEO cockpit (hq-template) reads exactly these.
  */
 export async function seedSaasBook(k: Kit, products: any[], pipe: any, jobs: Job[]): Promise<DealRef[]> {
+  const { CUSTOMER_POOL } = demoContent(k.en);
   const refs: DealRef[] = [];
-  const by = (prefix: string) => products.find((p) => p.name.startsWith(prefix));
-  const tiers = { starter: by('Taktwerk Starter'), team: by('Taktwerk Team (Monat)'), business: by('Taktwerk Business (Monat)'), teamY: by('Taktwerk Team (Jahr)'), businessY: by('Taktwerk Business (Jahr)') };
+  // Prices are stable selectors across translated product labels.
+  const byPrice = (cents: number) => products.find((p) => p.price_cents === cents);
+  const tiers = { starter: byPrice(4900), team: byPrice(9900), business: byPrice(39900), teamY: byPrice(99000), businessY: byPrice(399000) };
   if (!pipe || Object.values(tiers).some((t) => !t)) return refs;
   const stage = (id: string) => pipe.stages.find((s: any) => s.id === id)?.id ?? pipe.stages[0].id;
   const tagsOf = (c: any, extra: string[]) => [...new Set([...(Array.isArray(c.tags) ? c.tags : []), ...extra])];
@@ -226,7 +238,7 @@ export async function seedSaasBook(k: Kit, products: any[], pipe: any, jobs: Job
       value,
       source: pickOf(k, k.plan.sources),
       status: ended ? (lostForGood ? 'lost' : 'open') : 'won',
-      ...(lostForGood ? { lost_reason: DEFAULT_LOST_REASONS[s % DEFAULT_LOST_REASONS.length] } : {}),
+      ...(lostForGood ? { lost_reason: lostReason(k, s) } : {}),
     });
     if (!o?.id) continue;
     const created = plusDays(startIso, -int(k, 7, 21));
@@ -244,7 +256,7 @@ export async function seedSaasBook(k: Kit, products: any[], pipe: any, jobs: Job
       await k.call('PATCH', `/api/contacts/${c.id}`, { tags: tagsOf(c, [tag]) });
       // the plan's own ten deals (demo-seed-data.ts) are the open trials and the first waiting-list entries
       const planned = k.plan.deals[tag === TAG.trial ? i : 8 + i];
-      const name = planned ? planned[0] : `${company(from + i + 11)} – ${tag === TAG.trial ? 'Testphase' : 'Warteliste'}`;
+      const name = planned ? planned[0] : `${company(from + i + 11)} – ${tag === TAG.trial ? (k.en ? 'Trial' : 'Testphase') : (k.en ? 'Waitlist' : 'Warteliste')}`;
       const value = planned ? planned[1] : tag === TAG.trial ? [1188, 4788, 1188, 588, 4788][i % 5] : [588, 1188, 2388][i % 3];
       const o = await k.call('POST', '/api/opportunities', { contact_id: c.id, pipeline_id: pipe.id, stage_id: stage(st), name, value, source: pickOf(k, k.plan.sources) });
       if (!o?.id) continue;
@@ -256,8 +268,8 @@ export async function seedSaasBook(k: Kit, products: any[], pipe: any, jobs: Job
   }
   for (let i = 0; i < 7; i++) {
     const c = k.contact(N + 14 + i);
-    const name = `${company(N + i + 20)} – Testphase beendet`;
-    const o = await k.call('POST', '/api/opportunities', { contact_id: c.id, pipeline_id: pipe.id, stage_id: stage(STAGE.trial), name, value: [588, 1188, 1188, 4788][i % 4], status: 'lost', lost_reason: DEFAULT_LOST_REASONS[(i + 2) % DEFAULT_LOST_REASONS.length] });
+    const name = `${company(N + i + 20)} – ${k.en ? 'Trial ended' : 'Testphase beendet'}`;
+    const o = await k.call('POST', '/api/opportunities', { contact_id: c.id, pipeline_id: pipe.id, stage_id: stage(STAGE.trial), name, value: [588, 1188, 1188, 4788][i % 4], status: 'lost', lost_reason: lostReason(k, i + 2) });
     if (!o?.id) continue;
     const back = 20 + i * 41;
     const created = k.inDays(-back, 10);

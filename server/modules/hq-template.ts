@@ -1,6 +1,7 @@
 import type { App, Module } from '../core/app.js';
 import { HttpError, bad, notFound, str, type Ctx } from '../core/http.js';
 import { id, now } from '../core/util.js';
+import { englishDemoHq } from '../services/demo-seed-hq.js';
 import { HQ_TEMPLATE, type BuiltinTemplate, type TemplateExtras } from '../services/hq-template.js';
 import { packWidgets } from '../services/report-templates.js';
 import { callRoute } from '../services/route-call.js';
@@ -126,7 +127,10 @@ export const hqTemplateModule: Module = {
 
     /** One click: the template into a sub-account (default: the current one). Twice only with `again: true`. */
     router.post('/api/snapshot-templates/:id/apply', 'admin', async (ctx) => {
-      const t = find(ctx.params.id);
+      const template = find(ctx.params.id);
+      // Only the in-process demo seed supplies this flag. Keep the shared template immutable.
+      const englishDemo = (ctx as Ctx & { demoLanguage?: string }).demoLanguage === 'en';
+      const t = englishDemo && template === HQ_TEMPLATE ? englishDemoHq(template) : template;
       const locId = str(ctx.body?.location_id, 'Sub-Account') || ctx.locationId;
       if (!locId || !app.location(locId)) throw notFound('Sub-Account nicht gefunden');
       if (applied(locId, t.id) && ctx.body?.again !== true) throw new HttpError(409, 'Diese Vorlage ist in diesem Sub-Account schon geladen');
