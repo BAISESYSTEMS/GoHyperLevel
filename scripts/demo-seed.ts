@@ -19,6 +19,7 @@ import { demoCredentials, wipeData } from '../server/modules/demo.js';
 import { seedDemo } from '../server/services/demo-seed.js';
 import { blockedConnections, installOutboundGuard, uninstallOutboundGuard } from '../server/services/outbound-guard.js';
 
+const english = process.env.PGHL_DEMO_LANG?.trim().toLowerCase() === 'en';
 const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(`--${name}`);
 const value = (name: string) => {
@@ -54,14 +55,19 @@ try {
   const result = await seedDemo(app, demoCredentials());
   app.db.run(`INSERT INTO demo_state (key, value) VALUES ('seeded_at', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value`, new Date().toISOString());
   const count = (t: string) => Number(app.db.get(`SELECT COUNT(*) n FROM ${t}`)?.n ?? 0);
-  console.log(`Demo-Daten in ${config.dataDir}`);
+  console.log(`${english ? 'Demo data in' : 'Demo-Daten in'} ${config.dataDir}`);
   console.log(`  Login: ${result.email} / ${result.password}`);
   console.log(`  Sub-Accounts: ${result.locations.map((l) => l.name).join(', ')}`);
-  console.log(`  ${count('contacts')} Kontakte, ${count('opportunities')} Deals, ${count('appointments')} Termine, ${count('messages')} Nachrichten, ${count('invoices')} Rechnungen, ${count('tickets')} Tickets`);
-  console.log(`  ${result.ok} Schritte${result.failed.length ? `, ${result.failed.length} übersprungen:` : ''}`);
+  if (english) {
+    console.log(`  ${count('contacts')} contacts, ${count('opportunities')} deals, ${count('appointments')} appointments, ${count('messages')} messages, ${count('invoices')} invoices, ${count('tickets')} tickets`);
+    console.log(`  ${result.ok} steps, ${result.failed.length} skipped`);
+  } else {
+    console.log(`  ${count('contacts')} Kontakte, ${count('opportunities')} Deals, ${count('appointments')} Termine, ${count('messages')} Nachrichten, ${count('invoices')} Rechnungen, ${count('tickets')} Tickets`);
+    console.log(`  ${result.ok} Schritte${result.failed.length ? `, ${result.failed.length} übersprungen:` : ''}`);
+  }
   for (const f of result.failed) console.log(`    - ${f}`);
   if (blockedConnections().length) console.log(`  ${blockedConnections().length} Verbindungen nach außen blockiert (nichts wurde verschickt).`);
-  console.log(`Starten: PGHL_DATA_DIR=${config.dataDir} npm start`);
+  console.log(`${english ? 'Start' : 'Starten'}: PGHL_DATA_DIR=${config.dataDir} npm start`);
 } finally {
   uninstallOutboundGuard();
   await instance.close();
