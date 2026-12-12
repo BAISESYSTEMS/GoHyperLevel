@@ -303,7 +303,7 @@ export async function seedAgencyObjects(k: Kit) {
     name: k.en ? 'Lead Score' : 'Lead-Score',
     rules: [
       { kind: 'property', field: 'tag', op: 'has', value: 'VIP', points: 40 },
-      { kind: 'property', field: 'tag', op: 'has', value: k.en ? 'Prospect' : 'Interessent', points: 20 },
+      { kind: 'property', field: 'tag', op: 'has', value: k.plan.tags[0][0], points: 20 },
       { kind: 'property', field: 'source', op: 'equals', value: k.en ? 'Referral' : 'Empfehlung', points: 20 },
       { kind: 'event', event: 'form.submitted', points: 10, max_points: 30 },
       { kind: 'event', event: 'appointment.booked', points: 25 },

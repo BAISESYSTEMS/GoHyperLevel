@@ -12,7 +12,7 @@ or set `PGHL_DEMO_MODE=1` in `.env`.
 
 ### Demo language
 
-Set `PGHL_DEMO_LANG=en` to create English sample data. German is the default. Both languages use the same six businesses, seeded random sequence, deal values, and dates relative to the seed time. The browser language still controls the interface.
+Set `PGHL_DEMO_LANG=en` to create English sample data. German is the default. Both languages use the same six businesses, seeded random sequence, deal values, and dates relative to the seed time. Visitors can switch the interface between German, English and Spanish without changing the sample data.
 
 For a standalone English database, run `PGHL_DEMO_LANG=en npm run demo:seed -- --data-dir ./demo-en` in a fresh directory. In demo mode the setting applies on initial creation and at the next scheduled reset. An existing standalone demo keeps its data until you explicitly reset it.
 

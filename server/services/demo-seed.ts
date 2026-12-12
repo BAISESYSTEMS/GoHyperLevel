@@ -3,6 +3,7 @@ import type { Ctx, User } from '../core/http.js';
 import { hashPassword, id, now } from '../core/util.js';
 import { createLocation } from '../modules/core.js';
 import { DEFAULT_FIELDS, submitForm } from '../modules/forms.js';
+import { RECIPES as BUILTIN_RECIPES } from '../modules/workflows.js';
 import { localizeDemoMessages } from './demo-seed-messages.js';
 import { CART_COPY, localizeDemoReports, translateDemoCopy } from './demo-seed-templates.js';
 import { demoData } from './demo-seed-data.js';
@@ -125,6 +126,22 @@ const RECIPE_STEPS: Record<string, Record<number, Record<string, string>>> = {
   noshow: { 0: { subject: 'Sorry we missed you', body: 'Hello {{contact.first_name|there}},\n\nWe missed you today. Please book another appointment.\n\n{{location.name}}' }, 2: { body: 'Hi {{contact.first_name|}}, can we find another appointment? {{location.name}}' } },
   won: { 2: { subject: 'Welcome aboard!', body: 'Hello {{contact.first_name|there}},\n\nWe are glad to work with you!\n\n{{location.name}}' } },
 };
+
+// Translate before creation so the English demo has no extra workflow revisions or undo entries.
+function demoRecipe(app: App, key: string, en: boolean) {
+  const recipe = app.services.workflowRecipes?.[key] ?? BUILTIN_RECIPES[key];
+  if (!en || !recipe) return { recipe: key };
+  return {
+    name: RECIPE_NAMES[key] ?? recipe.name,
+    trigger: recipe.trigger,
+    settings: recipe.settings,
+    steps: recipe.steps.map((step: Record<string, any>, index: number) => ({
+      ...step,
+      ...RECIPE_STEPS[key]?.[index],
+      ...(step.design ? { design: translateDemoCopy(step.design, CART_COPY) } : {}),
+    })),
+  };
+}
 
 /** The demo admin and its sub-accounts; route failures are collected, never thrown. */
 export async function seedDemo(app: App, opts: DemoSeedOptions = {}): Promise<DemoSeedResult> {
@@ -455,18 +472,9 @@ export async function seedDemo(app: App, opts: DemoSeedOptions = {}): Promise<De
     // --- workflows from the built-in recipes (one with a paused step on the canvas) ---------------
     const meta = await call('GET', '/api/workflows/meta');
     for (const [i, r] of (meta?.recipes ?? []).entries()) {
-      const w = await call('POST', '/api/workflows', { recipe: r.key, ...(en && RECIPE_NAMES[r.key] ? { name: RECIPE_NAMES[r.key] } : {}) });
+      const w = await call('POST', '/api/workflows', demoRecipe(app, r.key, en));
       if (!w?.id) continue;
-      const patch: Record<string, unknown> = {};
-      if (i <= 5) patch.status = 'active';
-      if (en && RECIPE_STEPS[r.key]) {
-        patch.steps = w.steps.map((step: Record<string, any>, index: number) => ({
-          ...step,
-          ...RECIPE_STEPS[r.key][index],
-          ...(step.design ? { design: translateDemoCopy(step.design, CART_COPY) } : {}),
-        }));
-      }
-      if (Object.keys(patch).length) await call('PATCH', `/api/workflows/${w.id}`, patch);
+      if (i <= 5) await call('PATCH', `/api/workflows/${w.id}`, { status: 'active' });
       if (i === 0) await seedWorkflowCanvas(k, w.id);
     }
     await seedWorkflowRuns(k);

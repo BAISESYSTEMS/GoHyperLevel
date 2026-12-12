@@ -167,6 +167,21 @@ describe('demo mode (PGHL_DEMO_MODE=1)', () => {
     expect(n(`SELECT COUNT(*) n FROM messages WHERE direction = 'out' AND status NOT IN ('logged', 'failed')`)).toBe(0);
   });
 
+  it('keeps the seeded business names when the visitor switches interface languages', async () => {
+    expect((await t.api.post('/api/demo/login')).status).toBe(200);
+    const agency = englishDemo ? 'Northern Lights Digital' : 'Nordlicht Digital';
+    try {
+      for (const lang of ['de', 'es', 'en']) {
+        expect((await t.api.put('/api/me/language', { lang })).data).toEqual({ lang });
+        const me = (await t.api.get('/api/me')).data;
+        expect(me.user.lang).toBe(lang);
+        expect(me.locations).toContainEqual(expect.objectContaining({ name: agency }));
+      }
+    } finally {
+      await t.api.put('/api/me/language', { lang: null });
+    }
+  });
+
   it('signs in with one click and refuses dangerous writes', async () => {
     expect((await t.api.post('/api/demo/login')).status).toBe(200);
     const me = await t.api.get('/api/me');
@@ -349,7 +364,10 @@ describe('demo seed: a thriving company everywhere', () => {
   it('seeds the same stories, stages, values, and dates with PGHL_DEMO_LANG=en', async () => {
     const snapshot = (app: typeof t.app, locations: typeof seed.locations) => {
       const db = app.db;
-      const tables = ['contacts', 'companies', 'opportunities', 'tasks', 'invoices', 'appointments', 'messages', 'courses', 'course_lessons', 'course_enrollments', 'workflows', 'campaigns'];
+      const tables = [
+        'contacts', 'companies', 'opportunities', 'tasks', 'invoices', 'appointments', 'messages', 'courses',
+        'course_lessons', 'course_enrollments', 'workflows', 'workflow_versions', 'campaigns', 'lead_score_history',
+      ];
       return locations.map((location) => {
         const counts = Object.fromEntries(tables.map((table) => [table, Number(db.get(`SELECT COUNT(*) n FROM ${table} WHERE location_id = ?`, location.id)?.n ?? 0)]));
         const pipelines = db.all<{ id: string; position: number | null; stages: string }>(
@@ -376,7 +394,10 @@ describe('demo seed: a thriving company everywhere', () => {
         );
         const appointments = db.all('SELECT start_at, status FROM appointments WHERE location_id = ? ORDER BY start_at, status', location.id);
         const deals = db.all('SELECT value, status, created_at, closed_at FROM opportunities WHERE location_id = ? ORDER BY rowid', location.id);
-        return { counts, pipelines, tasks, appointments, deals };
+        const absences = db.all('SELECT type, start_date, end_date, days, status FROM hr_absences WHERE location_id = ? ORDER BY rowid', location.id);
+        const scores = db.all('SELECT score, label FROM lead_scores WHERE location_id = ? ORDER BY score, label', location.id);
+        const tickets = db.all('SELECT number, created_at, status_kind FROM tickets WHERE location_id = ? ORDER BY number', location.id);
+        return { counts, pipelines, tasks, appointments, deals, absences, scores, tickets };
       });
     };
 
@@ -394,6 +415,8 @@ describe('demo seed: a thriving company everywhere', () => {
       expect(snapshot(englishApp.app, englishSeed.locations)).toEqual(german);
 
       const englishDb = englishApp.app.db;
+      expect(englishDb.get("SELECT COUNT(*) n FROM workflows WHERE steps LIKE '%Thank you for your inquiry%'")?.n).toBeGreaterThan(0);
+      expect(englishDb.get("SELECT COUNT(*) n FROM hr_absences WHERE decision_note = 'Enjoy your time off!'")?.n).toBeGreaterThan(0);
       expect(englishDb.get("SELECT COUNT(*) n FROM contacts WHERE email != '' AND email NOT LIKE '%.example'")?.n).toBe(0);
       expect(englishDb.get("SELECT COUNT(*) n FROM messages WHERE direction = 'out' AND status NOT IN ('logged', 'failed')")?.n).toBe(0);
       expect(englishDb.get("SELECT COUNT(*) n FROM messages WHERE subject LIKE 'Appointment confirmed:%'")?.n).toBeGreaterThan(0);

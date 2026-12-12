@@ -375,8 +375,8 @@ function dateTicket(k: Kit, ticketId: string, back: number, mode: 'open' | 'answ
 
 /** Tickets of the last three months: most solved or closed, the first reply in time, a customer rating (CSAT); the freshest still open. */
 export async function seedSupportHistory(k: Kit) {
-  // the few tickets the main seed made are the newest ones: answered and in progress, or just arrived
-  for (const [i, t] of k.app.db.all<{ id: string }>('SELECT id FROM tickets WHERE location_id = ? ORDER BY created_at', k.L).entries()) {
+  // Alternate replies in creation order. Tied timestamps must not change which contacts get a reply.
+  for (const [i, t] of k.app.db.all<{ id: string }>('SELECT id FROM tickets WHERE location_id = ? ORDER BY rowid', k.L).entries()) {
     const answered = i % 2 === 0;
     if (answered) await k.call('POST', `/api/tickets/${t.id}/reply`, { body: k.en ? 'Thanks for your message. I am looking into it and will get back to you with an update today.' : 'Danke für deine Nachricht – ich kümmere mich darum und melde mich heute noch mit dem Ergebnis.', status: 'in_bearbeitung' });
     await k.step('ticket dates', () => dateTicket(k, t.id, answered ? 1 + (i % 3) : 0, answered ? 'answered' : 'open', false));
