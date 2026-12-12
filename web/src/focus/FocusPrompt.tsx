@@ -26,7 +26,7 @@ const WAIT_MS = 7000;
  * show here as they come. What was said becomes the question and is sent at once; speech never confirms anything – a confirmation
  * of the agent needs a click. Without a microphone the button is simply not there.
  */
-export function FocusPrompt({ busy, serverStt, lang, name, onAsk, inputRef, controlRef, onMic, micOn = false }: { busy: boolean; serverStt: boolean; lang: 'de' | 'en'; name: string; onAsk: (text: string, voice: boolean) => void; inputRef: RefObject<HTMLInputElement | null>; controlRef?: RefObject<PromptControl | null>; /** the realtime voice takes the microphone button (returns true when it did) */ onMic?: () => boolean; micOn?: boolean }) {
+export function FocusPrompt({ busy, serverStt, lang, name, onAsk, inputRef, controlRef, onMic, micOn = false }: { busy: boolean; serverStt: boolean; lang: 'de' | 'en' | 'es'; name: string; onAsk: (text: string, voice: boolean) => void; inputRef: RefObject<HTMLInputElement | null>; controlRef?: RefObject<PromptControl | null>; /** the realtime voice takes the microphone button (returns true when it did) */ onMic?: () => boolean; micOn?: boolean }) {
   const t = useT('focus');
   const b = useBus();
   const [text, setText] = useState('');

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { tr } from '../i18n';
 
 /**
  * An A2UI 1.0 interface inside the app (docs/a2ui.md): the same renderer as the website chat (web/public/a2ui-renderer.js), loaded
@@ -12,16 +13,17 @@ interface Renderer {
 
 let loading: Promise<Renderer> | null = null;
 function loadRenderer(): Promise<Renderer> {
+  const t = tr('misc');
   const w = window as unknown as { HLA2UI?: Renderer };
   if (w.HLA2UI) return Promise.resolve(w.HLA2UI);
   loading ??= new Promise<Renderer>((resolve, reject) => {
     const s = document.createElement('script');
     s.src = '/a2ui-renderer.js';
     s.async = true;
-    s.onload = () => (w.HLA2UI ? resolve(w.HLA2UI) : reject(new Error('A2UI renderer missing')));
+    s.onload = () => (w.HLA2UI ? resolve(w.HLA2UI) : reject(new Error(t('A2UI renderer missing'))));
     s.onerror = () => {
       loading = null;
-      reject(new Error('A2UI renderer could not be loaded'));
+      reject(new Error(t('A2UI renderer could not be loaded')));
     };
     document.head.appendChild(s);
   });

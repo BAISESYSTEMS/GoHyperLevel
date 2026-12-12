@@ -6,6 +6,8 @@ import { AiError } from '../services/anthropic.js';
 import type { Usage } from '../services/anthropic.js';
 import { DEFAULT_MODEL, KEY_RE, MODELS, MODEL_RE, callOpenAi, checkKey, costMicros, type OpenAiRequest } from '../services/openai.js';
 import { openSecret, sealSecret } from './mail-sync.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { AI_SETTINGS_TEXTS } from '../i18n/data/ai-settings.js';
 
 /**
  * AI provider for the KI-Assistent: Anthropic (Claude, built into ai-assistant.ts) or OpenAI (Responses API),
@@ -201,7 +203,9 @@ export const aiProvidersModule: Module = {
         })(),
       };
     };
-    router.get('/api/ai/provider', 'location', (ctx) => out(ctx.locationId));
+    // Model labels and the key hint in the web app's language (server/i18n/data/ai-settings.ts); ids stay.
+    const localized = <T>(ctx: { req: Parameters<typeof dataLang>[0] }, v: T) => localizeData(v, dataLang(ctx.req), AI_SETTINGS_TEXTS, ['label', 'key_hint']);
+    router.get('/api/ai/provider', 'location', (ctx) => localized(ctx, out(ctx.locationId)));
     router.put('/api/ai/provider', 'location', (ctx) => {
       const b = ctx.body ?? {};
       const cur = local(ctx.locationId);
@@ -221,7 +225,7 @@ export const aiProvidersModule: Module = {
         next.openai_key,
         now(),
       );
-      return out(ctx.locationId);
+      return localized(ctx, out(ctx.locationId));
     });
     /** Checks the OpenAI key (typed or effective) against the Models API – costs no tokens. */
     router.post('/api/ai/provider/test', 'location', async (ctx) => {
@@ -237,7 +241,7 @@ export const aiProvidersModule: Module = {
       const a = agency();
       return { provider: a.provider, openai: { model: a.openai_model, effective_model: a.openai_model || DEFAULT_MODEL, models: MODELS, key_set: !!a.openai_key, key_hint: hint(a.openai_key), key_source: a.openai_key ? 'agency' : envKey() ? 'server' : null } };
     };
-    router.get('/api/agency/ai-provider', 'admin', () => agencyOut());
+    router.get('/api/agency/ai-provider', 'admin', (ctx) => localized(ctx, agencyOut()));
     router.put('/api/agency/ai-provider', 'admin', (ctx) => {
       const b = ctx.body ?? {};
       const a = agency();
@@ -248,7 +252,7 @@ export const aiProvidersModule: Module = {
       if (b.openai_model !== undefined) a.openai_model = cleanModel(b.openai_model);
       a.openai_key = keyPatch(b, a.openai_key);
       saveAgency(a);
-      return agencyOut();
+      return localized(ctx, agencyOut());
     });
     router.post('/api/agency/ai-provider/test', 'admin', async (ctx) => {
       const typed = ctx.body?.openai_key ? cleanKey(ctx.body.openai_key) : '';

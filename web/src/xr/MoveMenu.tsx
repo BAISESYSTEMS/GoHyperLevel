@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Icon } from '../icons';
 import { useSpatial } from '../theme/store';
 import { Modal } from '../ui';
+import { useT } from '../i18n';
 
 /**
  * "Verschieben nach …": the way to move a card, a task or a widget without dragging it. Dragging needs a steady hand and a
@@ -18,7 +19,8 @@ export interface MoveTarget {
   icon?: string;
 }
 
-export function MoveMenu({ what, targets, current, onMove, title = 'Verschieben nach …' }: { what: string; targets: MoveTarget[]; current?: string; onMove: (id: string) => void | Promise<unknown>; title?: string }) {
+export function MoveMenu({ what, targets, current, onMove, title }: { what: string; targets: MoveTarget[]; current?: string; onMove: (id: string) => void | Promise<unknown>; title?: string }) {
+  const tx = useT('xr');
   const spatial = useSpatial();
   const [open, setOpen] = useState(false);
   if (!spatial) return null;
@@ -27,7 +29,7 @@ export function MoveMenu({ what, targets, current, onMove, title = 'Verschieben 
       <button
         type="button"
         className="btn secondary small sp-move-btn"
-        aria-label={`${what} verschieben`}
+        aria-label={tx('{what} verschieben', { what })}
         aria-haspopup="dialog"
         onClick={(e) => {
           e.stopPropagation();
@@ -36,14 +38,14 @@ export function MoveMenu({ what, targets, current, onMove, title = 'Verschieben 
         onPointerDown={(e) => e.stopPropagation()}
         draggable={false}
       >
-        <Icon name="move" size={16} /> Verschieben
+        <Icon name="move" size={16} /> {tx('Verschieben')}
       </button>
       {/* In a portal: the card is transformed on hover (a fixed dialog inside it would be placed and clipped by the card), and the
           wrapper keeps clicks in the dialog from reaching the card's own click handler (React events bubble through portals). */}
       {open &&
         createPortal(
           <div onClick={(e) => e.stopPropagation()} onPointerDown={(e) => e.stopPropagation()}>
-            <Modal title={title} onClose={() => setOpen(false)}>
+            <Modal title={title ?? tx('Verschieben nach …')} onClose={() => setOpen(false)}>
               <p className="muted small" style={{ marginTop: 0 }}>{what}</p>
               <div className="sp-move-list" role="list">
                 {targets.map((t) => (

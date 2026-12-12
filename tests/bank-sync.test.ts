@@ -135,6 +135,15 @@ describe('bank sync through Enable Banking', () => {
     expect((await t.api.post('/api/accounting/bank/sync/start', { bank: 'Gibt es nicht' })).data.error).toMatch(/kennt Enable Banking nicht/);
   });
 
+  it('asks for the bank login in the browser language: English, Spanish, otherwise German', async () => {
+    const start = (lang: string) =>
+      t.api.raw('/api/accounting/bank/sync/start', { method: 'POST', headers: { 'content-type': 'application/json', 'x-pghl': '1', cookie: t.api.cookie, 'x-location-id': t.api.location, 'accept-language': lang }, body: JSON.stringify({ bank: 'Sparkasse Siegen' }) });
+    for (const [lang, want] of [['es-ES,es;q=0.9', 'es'], ['en-GB,en;q=0.9', 'en'], ['de-DE', 'de'], ['fr-FR,en;q=0.5', 'de']]) {
+      expect((await start(lang)).status, lang).toBe(200);
+      expect(lastAuth.language, lang).toBe(want);
+    }
+  });
+
   it('connects through the bank login, stores the session sealed and fetches the first transactions right away', async () => {
     const start = await t.api.post('/api/accounting/bank/sync/start', { bank: 'Sparkasse Siegen', psu_type: 'business' });
     expect(start.status, JSON.stringify(start.data)).toBe(200);

@@ -4,6 +4,8 @@
  * files, and German labels.
  */
 
+import { getLocale, tr } from '../i18n';
+
 export class UmzugApiError extends Error {
   constructor(
     public status: number,
@@ -16,14 +18,14 @@ export class UmzugApiError extends Error {
 async function call<T>(target: string, method: string, path: string, body?: unknown): Promise<T> {
   const r = await fetch(path, {
     method,
-    headers: { 'x-pghl': '1', 'x-location-id': target, ...(body !== undefined ? { 'content-type': 'application/json' } : {}) },
+    headers: { 'x-pghl': '1', 'x-pghl-lang': getLocale(), 'x-location-id': target, ...(body !== undefined ? { 'content-type': 'application/json' } : {}) },
     body: body !== undefined ? JSON.stringify(body) : undefined,
     credentials: 'same-origin',
   });
   const data: any = (r.headers.get('content-type') ?? '').includes('json') ? await r.json() : await r.text();
   if (!r.ok) {
     if (r.status === 401) window.dispatchEvent(new Event('pghl:logout'));
-    throw new UmzugApiError(r.status, data?.error || `Fehler ${r.status}`);
+    throw new UmzugApiError(r.status, data?.error || tr('umzug')('Fehler {status}', { status: r.status }));
   }
   return data as T;
 }
@@ -39,9 +41,9 @@ export function umzugApi(target: string) {
     /** The file's bytes as the body (up to the server's limit), name and source in the query. */
     upload: async (source: string, file: File, kind = ''): Promise<any> => {
       const q = new URLSearchParams({ source, name: file.name, ...(kind ? { kind } : {}) });
-      const r = await fetch(`/api/umzug/files?${q}`, { method: 'POST', headers: { 'x-pghl': '1', 'x-location-id': target, 'content-type': 'application/octet-stream' }, body: file, credentials: 'same-origin' });
+      const r = await fetch(`/api/umzug/files?${q}`, { method: 'POST', headers: { 'x-pghl': '1', 'x-pghl-lang': getLocale(), 'x-location-id': target, 'content-type': 'application/octet-stream' }, body: file, credentials: 'same-origin' });
       const data = await r.json().catch(() => ({}));
-      if (!r.ok) throw new UmzugApiError(r.status, data?.error || `Fehler ${r.status}`);
+      if (!r.ok) throw new UmzugApiError(r.status, data?.error || tr('umzug')('Fehler {status}', { status: r.status }));
       return data;
     },
   };
@@ -85,19 +87,21 @@ export const STD_FIELDS: [string, string][] = [
 ];
 
 /** What a mapping target means, in words. */
-export function targetLabel(t: string, custom: { key: string; label: string }[] = []): string {
-  if (!t) return 'Überspringen';
-  const std = STD_FIELDS.find(([k]) => k === t);
-  if (std) return std[1];
-  if (t === 'tag') return 'Als Tag';
-  if (t.startsWith('tag:')) return `Als Tag „${t.slice(4)}…“`;
-  if (t === 'note') return 'Als Notiz';
-  if (t.startsWith('custom:')) return `Eigenes Feld: ${custom.find((c) => c.key === t.slice(7))?.label ?? t.slice(7)}`;
-  if (t.startsWith('new:')) {
-    const [, type, ...label] = t.split(':');
-    return `Neues Feld: ${label.join(':')} (${FIELD_TYPE_LABELS.find(([k]) => k === type)?.[1] ?? type})`;
+export function targetLabel(target: string, custom: { key: string; label: string }[] = []): string {
+  const t = tr('umzug');
+  if (!target) return t('Überspringen');
+  const std = STD_FIELDS.find(([k]) => k === target);
+  if (std) return t(std[1]);
+  if (target === 'tag') return t('Als Tag');
+  if (target.startsWith('tag:')) return t('Als Tag „{tag}…“', { tag: target.slice(4) });
+  if (target === 'note') return t('Als Notiz');
+  if (target.startsWith('custom:')) return t('Eigenes Feld: {label}', { label: custom.find((c) => c.key === target.slice(7))?.label ?? target.slice(7) });
+  if (target.startsWith('new:')) {
+    const [, type, ...label] = target.split(':');
+    const typeLabel = FIELD_TYPE_LABELS.find(([k]) => k === type)?.[1];
+    return t('Neues Feld: {label} ({type})', { label: label.join(':'), type: typeLabel ? t(typeLabel) : type });
   }
-  return t;
+  return target;
 }
 
 export const PART_KIND: Record<string, string> = { contacts: 'contact', segments: 'smart_list', companies: 'company', deals: 'deal', notes: 'note', tasks: 'task', templates: 'template', products: 'product', courses: 'course', students: 'enrollment', forms: 'form', automations: 'workflow' };

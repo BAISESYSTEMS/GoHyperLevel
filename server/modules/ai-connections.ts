@@ -37,6 +37,8 @@ import {
 import { MAX_MODEL_INFOS, parseModelInfo, rememberPrices, type ModelInfo } from '../services/ai-model-info.js';
 import { DEFAULT_MODEL as OPENAI_DEFAULT } from '../services/openai.js';
 import { openSecret, sealSecret } from '../core/secrets.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { AI_SETTINGS_TEXTS } from '../i18n/data/ai-settings.js';
 
 /**
  * KI-Anbieter (BYOK) – the one registry of AI connections: any text model (OpenAI, Anthropic, Gemini,
@@ -599,12 +601,22 @@ export const aiConnectionsModule: Module = {
       return Object.fromEntries(rows.map((r) => [r.connection_id, { calls: r.calls, input_tokens: r.input_tokens, output_tokens: r.output_tokens, cost_usd: (r.cost ?? 0) / 1e6 }]));
     };
 
-    router.get('/api/ai-connections/presets', 'user', () => ({
-      presets: PRESETS.map(presetOut),
-      capabilities: CAPABILITIES.map((c) => ({ id: c, label: CAPABILITY_LABELS[c] })),
-      usages: USAGE_KEYS.map((u) => ({ id: u, label: USAGES[u].label, capability: USAGES[u].cap })),
-      auth_styles: AUTH_STYLES,
-    }));
+    // Texts for people in the web app's language (server/i18n/data/ai-settings.ts); ids, providers and models stay.
+    const PRESET_TEXTS = ['label', 'key_hint', 'note', 'region'];
+    const CONNECTION_TEXTS = ['label', 'provider_label', 'status_message'];
+    router.get('/api/ai-connections/presets', 'user', (ctx) =>
+      localizeData(
+        {
+          presets: PRESETS.map(presetOut),
+          capabilities: CAPABILITIES.map((c) => ({ id: c, label: CAPABILITY_LABELS[c] })),
+          usages: USAGE_KEYS.map((u) => ({ id: u, label: USAGES[u].label, capability: USAGES[u].cap })),
+          auth_styles: AUTH_STYLES,
+        },
+        dataLang(ctx.req),
+        AI_SETTINGS_TEXTS,
+        PRESET_TEXTS,
+      ),
+    );
     router.get('/api/ai-connections', 'location', (ctx) => {
       const u = ctx.user;
       const all = rawFor(ctx.locationId, { all: true }).map((c) => info(c, u));
@@ -614,7 +626,8 @@ export const aiConnectionsModule: Module = {
           return [k, r ? { connection_id: r.connectionId, label: r.label, model: r.model } : null];
         }),
       );
-      return { connections: all, routing: { location: routingOf(ctx.locationId), agency: routingOf(AGENCY), effective }, usage: usageByConnection(ctx.locationId, u?.role === 'admin'), can_agency: u?.role === 'admin' };
+      const out = { connections: all, routing: { location: routingOf(ctx.locationId), agency: routingOf(AGENCY), effective }, usage: usageByConnection(ctx.locationId, u?.role === 'admin'), can_agency: u?.role === 'admin' };
+      return localizeData(out, dataLang(ctx.req), AI_SETTINGS_TEXTS, CONNECTION_TEXTS);
     });
     router.post('/api/ai-connections', 'location', (ctx) => {
       const u = needUser(ctx);
@@ -623,7 +636,7 @@ export const aiConnectionsModule: Module = {
       const c = clean(ctx.body ?? {}, u);
       const row = { id: rid(), location_id: agency ? null : ctx.locationId, ...c, created_by: u.id, created_at: now(), updated_at: now() };
       db.insert('ai_connections', row);
-      return info(fromRow(db.get('SELECT * FROM ai_connections WHERE id = ?', row.id)), u);
+      return localizeData(info(fromRow(db.get('SELECT * FROM ai_connections WHERE id = ?', row.id)), u), dataLang(ctx.req), AI_SETTINGS_TEXTS, CONNECTION_TEXTS);
     });
     router.patch('/api/ai-connections/:id', 'location', (ctx) => {
       const u = needUser(ctx);
@@ -647,7 +660,7 @@ export const aiConnectionsModule: Module = {
         row.id,
       );
       modelCache.delete(row.id);
-      return info(fromRow(db.get('SELECT * FROM ai_connections WHERE id = ?', row.id)), u);
+      return localizeData(info(fromRow(db.get('SELECT * FROM ai_connections WHERE id = ?', row.id)), u), dataLang(ctx.req), AI_SETTINGS_TEXTS, CONNECTION_TEXTS);
     });
     router.delete('/api/ai-connections/:id', 'location', (ctx) => {
       const row = editable(ctx);
@@ -761,7 +774,7 @@ export const aiConnectionsModule: Module = {
         if ((!url || noList) && cap !== 'text') {
           out.ok = true;
           out.message = 'Gespeichert. Dieser Anbieter hat keine Modell-Liste zum Prüfen – der Schlüssel wird beim ersten Auftrag geprüft.';
-          return out;
+          return localizeData(out, dataLang(ctx.req), AI_SETTINGS_TEXTS, ['message']);
         }
         out.ok = true;
         out.ms = Date.now() - started;
@@ -772,7 +785,7 @@ export const aiConnectionsModule: Module = {
               ? 'Verbunden – das Modell hat das Test-Werkzeug aber nicht benutzt. Für den KI-Agenten bitte ein Modell mit Werkzeug-Unterstützung (Tool Calling) wählen.'
               : 'Verbindung funktioniert.';
         if (row) db.run('UPDATE ai_connections SET status = ?, status_message = ?, checked_at = ? WHERE id = ?', out.model_found === false || out.tools === false ? 'warning' : 'ok', out.message, now(), row.id);
-        return out;
+        return localizeData(out, dataLang(ctx.req), AI_SETTINGS_TEXTS, ['message']);
       } catch (e) {
         const msg = (e as Error).message;
         if (row) db.run('UPDATE ai_connections SET status = ?, status_message = ?, checked_at = ? WHERE id = ?', 'error', msg.slice(0, 300), now(), row.id);

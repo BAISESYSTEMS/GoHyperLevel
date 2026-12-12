@@ -7,6 +7,8 @@ import { cleanFields, cleanFormSettings } from '../services/form-fields.js';
 import { TEMPLATES, TEMPLATE_CATEGORIES, templateById, templateCard } from '../services/form-templates.js';
 import { FONTS, PRESETS, cleanTheme } from '../services/form-themes.js';
 import { captchaKeys } from '../services/form-captcha.js';
+import { dataLang, dataText, localizeData } from '../i18n/data.js';
+import { FORM_TEMPLATE_TEXTS } from '../i18n/data/templates-forms.js';
 
 /**
  * The form editor's library (docs/forms.md): the template gallery (German starting points, opened as a normal form), the theme presets and
@@ -31,11 +33,14 @@ export const formLibraryModule: Module = {
     const { db, router } = app;
 
     // --- templates -------------------------------------------------------------------------------------------------------------------------
-    router.get('/api/forms/templates', 'location', () => ({ categories: TEMPLATE_CATEGORIES, templates: TEMPLATES.map(templateCard) }));
+    // The gallery's names and descriptions in the web app's language (categories and feature chips: the web's catalog).
+    // A template used without a name keeps its German name; its fields stay German.
+    router.get('/api/forms/templates', 'location', (ctx) => ({ categories: TEMPLATE_CATEGORIES, templates: localizeData(TEMPLATES.map(templateCard), dataLang(ctx.req), FORM_TEMPLATE_TEXTS, ['name', 'description']) }));
     router.get('/api/forms/templates/:tid', 'location', (ctx) => {
       const t = templateById(ctx.params.tid);
       if (!t) throw notFound('Vorlage nicht gefunden');
-      return t;
+      const lang = dataLang(ctx.req);
+      return lang ? { ...t, name: dataText(t.name, lang, FORM_TEMPLATE_TEXTS), description: dataText(t.description, lang, FORM_TEMPLATE_TEXTS) } : t;
     });
     /** Opens a template as a new form of this sub-account. A payment template needs one of the sub-account's products. */
     router.post('/api/forms/templates/:tid/use', 'location', (ctx) => {

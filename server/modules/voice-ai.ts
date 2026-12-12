@@ -4,6 +4,8 @@ import { HttpError, bad, notFound, num, text, type Ctx } from '../core/http.js';
 import { render } from '../core/template.js';
 import { addDaysYmd, formatInTz, ymdInTz, zonedToUtc } from '../core/time.js';
 import { id, normalizeEmail, normalizePhone, now } from '../core/util.js';
+import { dataLang, localizeData, type DataLang } from '../i18n/data.js';
+import { STATUS_TEXTS } from '../i18n/data/status.js';
 import { SUMMARY_SCHEMA, contactBlock, nowLine, parseSummary, redactSecrets } from '../services/ai-context.js';
 import { contactName, contactVars, getContact, logActivity, upsertContact, type Contact } from '../services/contacts.js';
 import { notifyTeam, sendToContact } from '../services/messaging.js';
@@ -774,7 +776,7 @@ export const voiceAiModule: Module = {
     });
 
     // --- API -----------------------------------------------------------------------------------
-    const settingsOut = (locId: string) => {
+    const settingsOut = (locId: string, lang: DataLang | null) => {
       const s = load(locId);
       const cfg = telephonyConfig(app, locId);
       const problem: string | null = app.services.aiReady ? app.services.aiReady(locId) : 'Das Modul KI-Assistent fehlt.';
@@ -782,7 +784,8 @@ export const voiceAiModule: Module = {
       const stats = db.all<{ outcome: string; n: number }>(`SELECT outcome, COUNT(*) n FROM voice_ai_sessions WHERE location_id = ? AND started_at >= ? AND ended_at IS NOT NULL GROUP BY outcome`, locId, since);
       return {
         settings: s,
-        voices: VOICES,
+        // the voices' labels in the web app's language (server/i18n/data/status.ts); ai_problem is translated in send()
+        voices: localizeData(VOICES, lang, STATUS_TEXTS, ['label']),
         outcomes: OUTCOMES,
         calendars: db.all('SELECT id, name, active, slug FROM calendars WHERE location_id = ? ORDER BY name', locId),
         pipelines: parseRows(db.all('SELECT id, name, stages FROM pipelines WHERE location_id = ? ORDER BY name', locId), ['stages']),
@@ -794,7 +797,7 @@ export const voiceAiModule: Module = {
         stats: Object.fromEntries(stats.map((r) => [r.outcome, r.n])),
       };
     };
-    router.get('/api/voice-ai/settings', 'location', (ctx) => settingsOut(ctx.locationId));
+    router.get('/api/voice-ai/settings', 'location', (ctx) => settingsOut(ctx.locationId, dataLang(ctx.req)));
     router.put('/api/voice-ai/settings', 'location', (ctx) => {
       const next = cleanVoiceSettings(ctx.body ?? {}, load(ctx.locationId));
       for (const cid of next.calendar_ids) if (!db.get('SELECT id FROM calendars WHERE id = ? AND location_id = ?', cid, ctx.locationId)) throw bad('Kalender nicht gefunden');
@@ -811,7 +814,7 @@ export const voiceAiModule: Module = {
         JSON.stringify(next),
         now(),
       );
-      return settingsOut(ctx.locationId);
+      return settingsOut(ctx.locationId, dataLang(ctx.req));
     });
 
     const sessionOut = (r: any, full = false) => {

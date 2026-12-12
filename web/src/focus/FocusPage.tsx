@@ -52,8 +52,8 @@ const MAX_HISTORY = 8;
 const READ_KEY = 'pghl.focus.read';
 const historyKey = (loc: string) => `pghl.focus.history.${loc}`;
 /** A bare "yes" while a confirmation waits: never sent, never confirming – the card needs a click. */
-const YES = /^(ja|jo|jep|jawohl|ok(ay)?|okey|gerne?|mach( das| es)?|mach'?s|bestätig(e|en)?|ausführen|los|klar|passt|yes|yep|sure|do it|go( ahead)?|confirm)[.!\s]*$/i;
-const NO = /^(nein|nee|nö|stopp?|abbrechen|ablehnen|lass( es| das)?|doch nicht|no|nope|cancel|stop|reject)[.!\s]*$/i;
+const YES = /^¡?(ja|jo|jep|jawohl|ok(ay)?|okey|gerne?|mach( das| es)?|mach'?s|bestätig(e|en)?|ausführen|los|klar|passt|yes|yep|sure|do it|go( ahead)?|confirm|s[ií]|vale|claro|de acuerdo|hazlo|adelante|confirma(r)?|ejecuta(r)?|dale)[.!\s]*$/i;
+const NO = /^¡?(nein|nee|nö|stopp?|abbrechen|ablehnen|lass( es| das)?|doch nicht|no|nope|cancel|stop|reject|cancela(r)?|para|detente|rechaza(r)?|mejor no|d[eé]jalo)[.!\s]*$/i;
 
 const loadQuestions = (loc: string): HistoryItem[] => {
   try {
@@ -94,7 +94,7 @@ type Mode = 'idle' | 'tiles' | 'agent' | 'briefing';
 export function FocusPage() {
   const t = useT('focus');
   const locale = useLocale();
-  const lang: 'de' | 'en' = locale === 'en' ? 'en' : 'de';
+  const lang: 'de' | 'en' | 'es' = locale === 'en' || locale === 'es' ? locale : 'de';
   const session = useSession();
   const loc = session.locationId;
   const c = useCompanion();

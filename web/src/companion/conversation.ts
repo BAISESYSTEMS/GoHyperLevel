@@ -26,7 +26,7 @@ export interface ConversationHooks {
 }
 
 export interface ConversationOpts {
-  lang: () => 'de' | 'en';
+  lang: () => 'de' | 'en' | 'es';
   name: () => string;
   /** the sub-account's speech to text (recording → server); else the browser's recognition */
   serverStt: () => boolean;

@@ -2,15 +2,18 @@ import { escapeHtml as h } from '../core/template.js';
 import type { PlanKey } from './cloud.js';
 
 /**
- * Cloud waitlist mode, the pure parts: when the mode is on, the texts of the waitlist form (German and English, shared by the
- * landing page, /cloud and /start), the check of a submission and the form's HTML. The module (modules/cloud-waitlist.ts) stores,
+ * Cloud waitlist mode, the pure parts: when the mode is on, the texts of the waitlist form (German, English and Spanish, shared by
+ * the landing page, /cloud and /start), the check of a submission and the form's HTML. The module (modules/cloud-waitlist.ts) stores,
  * forwards, rate-limits and gates the signup routes; docs/cloud.md#waitlist-mode.
  *
  * The mode: `PGHL_CLOUD_WAITLIST=1` switches it on, `=0` off; unset, it is on whenever the cloud mode runs without billing (no Stripe
  * key) – an instance that cannot charge must not look like it sells.
  */
 
-export type WlLang = 'de' | 'en';
+export type WlLang = 'de' | 'en' | 'es';
+/** Every language of the waitlist texts, German (the default) first. */
+export const WL_LANGS: WlLang[] = ['de', 'en', 'es'];
+export const isWlLang = (v: unknown): v is WlLang => WL_LANGS.includes(v as WlLang);
 export type WlPlan = PlanKey;
 export const WL_PLANS: WlPlan[] = ['solo', 'team', 'agency'];
 /** The source the forms path passes on (`source` field of the HQ form) and the built-in list stores. */
@@ -158,6 +161,48 @@ export const WL_TEXT: Record<WlLang, WaitlistText> = {
     },
     refused: 'The cloud is not available yet: new accounts, sub-accounts and payments are blocked. Join the waitlist – or self-host {b} for free.',
   },
+  es: {
+    h2: 'Cloud: únete a la lista de espera',
+    lead: 'Estamos preparando la nube alojada de {b}. Todavía nadie puede crear una cuenta, introducir datos de pago ni pagar nada. Apúntate y te avisaremos en cuanto se lance.',
+    selfLead: '¿No quieres esperar? Autoalojado, {b} ya es gratis hoy, con todas las funciones.',
+    name: 'Nombre (opcional)',
+    firstName: 'Nombre',
+    email: 'Correo electrónico',
+    plan: '¿Qué plan te interesa? (opcional)',
+    planAny: 'Aún no lo sé',
+    plans: { solo: 'Cloud Solo', team: 'Cloud Team & Company', agency: 'Cloud Agencia' },
+    consent: 'Sí, quiero recibir un correo electrónico en cuanto se lance la nube. Solo se guardan los datos de este formulario; puedo darme de baja en cualquier momento.',
+    privacyPrefix: 'Más información en la',
+    privacy: 'política de privacidad',
+    submit: 'Unirme a la lista de espera',
+    note: 'Sin boletín ni publicidad: solo un mensaje cuando se lance. Esta página no usa cookies.',
+    ok: '¡Gracias! Te avisaremos en cuanto se lance la nube.',
+    doi: 'Confirma tu dirección de correo electrónico con el enlace del correo que te acabamos de enviar.',
+    errors: {
+      email: 'Introduce una dirección de correo electrónico válida.',
+      consent: 'Marca la casilla de consentimiento: sin ella no podemos avisarte.',
+      name: 'Introduce tu nombre.',
+      stale: 'Se envió demasiado rápido o la página está desactualizada: vuelve a enviarlo.',
+      rate: 'Demasiados intentos desde aquí: inténtalo de nuevo más tarde.',
+      closed: 'La lista de espera no está activa en este momento.',
+      error: 'Algo salió mal: inténtalo de nuevo más tarde.',
+    },
+    soon: 'Próximamente',
+    planned: 'previsto',
+    join: 'Unirme a la lista de espera',
+    selfCta: 'Autoalojar gratis',
+    hp: 'Deja este campo vacío',
+    page: {
+      title: 'Lista de espera',
+      h1: 'La nube llega pronto',
+      lead: 'Estamos preparando la nube alojada de {b}. Todavía no se pueden crear cuentas y no se cobra nada. Únete a la lista de espera y te avisaremos en cuanto se lance.',
+      sideH: 'Empieza hoy mismo',
+      side: 'Autoalojado, {b} es gratis: todas las funciones, tu servidor, tus datos (código abierto, AGPL-3.0).',
+      login: '¿Ya tienes una cuenta?',
+      account: 'Iniciar sesión',
+    },
+    refused: 'La nube todavía no está disponible: las cuentas nuevas, las subcuentas y los pagos están bloqueados. Únete a la lista de espera o autoaloja {b} gratis.',
+  },
 };
 
 /** The texts with the product name filled in. */
@@ -167,7 +212,8 @@ export function wlText(lang: WlLang, brand: string): WaitlistText {
   return fill(WL_TEXT[lang]) as WaitlistText;
 }
 
-export const wlLang = (v: unknown): WlLang => (v === 'en' ? 'en' : 'de');
+/** A language value from a form, query or stored row; anything unknown is German. */
+export const wlLang = (v: unknown): WlLang => (isWlLang(v) ? v : 'de');
 export const wlPlan = (v: unknown): WlPlan | '' => (WL_PLANS.includes(v as WlPlan) ? (v as WlPlan) : '');
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
@@ -208,7 +254,7 @@ export const safeBack = (v: unknown): string => (WL_BACK as readonly string[]).i
 export function backUrl(back: string, state: WlState, lang: WlLang): string {
   const page = safeBack(back);
   const q = new URLSearchParams({ wl: state });
-  if (lang === 'en' && (page === '/start' || page === '/cloud')) q.set('lang', 'en');
+  if (lang !== 'de' && (page === '/start' || page === '/cloud')) q.set('lang', lang);
   return `${page}?${q}#${WAITLIST_ANCHOR}`;
 }
 

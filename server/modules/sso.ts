@@ -3,7 +3,7 @@ import { parseJson } from '../core/db.js';
 import { HttpError, bad, html, notFound, redirect, str, type Ctx } from '../core/http.js';
 import { publicPage } from '../core/page.js';
 import { escapeHtml } from '../core/template.js';
-import { hashPassword, id, now, sha256, token, verifyPassword } from '../core/util.js';
+import { hashPasswordAsync, id, now, sha256, token, verifyPasswordAsync } from '../core/util.js';
 import { JoseError, JwksCache, verifyIdToken } from '../services/jose.js';
 import { cleanPerms, domainList, emailDomain, PolicyError, socialReady } from '../services/login-policy.js';
 import { exchangeCode as oauthExchange, pkcePair } from '../services/oauth.js';
@@ -474,7 +474,7 @@ export const ssoModule: Module = {
     });
 
     /** "An account with this e-mail exists": confirm with its password (and second factor) to link and sign in. */
-    router.post('/api/auth/sso/link-confirm', 'public', (ctx) => {
+    router.post('/api/auth/sso/link-confirm', 'public', async (ctx) => {
       const t = String(ctx.body.token ?? '');
       const tk = lp().tickets.peek(t, 'link_confirm');
       if (!tk) throw new HttpError(410, 'Abgelaufen – bitte noch einmal anmelden');
@@ -487,7 +487,7 @@ export const ssoModule: Module = {
         }
         throw new HttpError(401, msg);
       };
-      if (!verifyPassword(String(ctx.body.password ?? ''), u.password_hash)) fail('Passwort falsch');
+      if (!(await verifyPasswordAsync(String(ctx.body.password ?? '').slice(0, 1024), u.password_hash))) fail('Passwort falsch');
       const second = app.services.secondFactor?.(u, ctx.body.code, ctx) ?? 'ok';
       if (second === 'needed') return { needs_code: true, ...(app.services.secondFactorOptions?.(u, ctx) ?? {}) };
       if (second === 'invalid') fail('Code falsch');
@@ -536,12 +536,12 @@ export const ssoModule: Module = {
       return { ok: true };
     });
     /** Accounts created by SSO/magic link have no password yet: set one (once) without the old one. */
-    router.post('/api/me/password/set', 'user', (ctx) => {
+    router.post('/api/me/password/set', 'user', async (ctx) => {
       const u = userRow(ctx.user!.id)!;
       if (u.password_set) throw bad('Du hast schon ein Passwort – ändere es mit dem aktuellen Passwort');
       const pw = str(ctx.body.password, 'Passwort', { required: true, max: 200 });
       if (pw.length < 8) throw bad('Passwort braucht mindestens 8 Zeichen');
-      db.run('UPDATE users SET password_hash = ?, password_set = 1 WHERE id = ?', hashPassword(pw), u.id);
+      db.run('UPDATE users SET password_hash = ?, password_set = 1 WHERE id = ? AND password_set = 0', await hashPasswordAsync(pw), u.id);
       return { ok: true };
     });
 

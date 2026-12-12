@@ -11,6 +11,7 @@ import { MermaidError, mermaidToElements } from '../../../server/services/canvas
 import { newId } from './store';
 import { imageElement, imageSize, uploadImage, IMAGE_TYPES } from './media';
 import type { DialogProps } from './dialogs';
+import { useT } from '../i18n';
 
 /** Dialogs that put things on the board: templates, images, icons, tables, charts and Mermaid text. */
 
@@ -18,6 +19,7 @@ const LIGHT_BG = '#ffffff';
 
 /** Inline SVG preview of some elements (all markup comes from the escaping renderer). */
 export function Preview({ els, max = 360, prefix = 'pv' }: { els: CanvasElement[]; max?: number; prefix?: string }) {
+  const tx = useT('canvas');
   const svg = useMemo(() => {
     try {
       return renderSvg(els, { background: LIGHT_BG, maxSize: max, padding: 12, idPrefix: prefix }).svg;
@@ -25,7 +27,7 @@ export function Preview({ els, max = 360, prefix = 'pv' }: { els: CanvasElement[
       return '';
     }
   }, [els, max, prefix]);
-  return svg ? <div className="cv-preview" dangerouslySetInnerHTML={{ __html: svg }} /> : <div className="cv-preview empty">Keine Vorschau</div>;
+  return svg ? <div className="cv-preview" dangerouslySetInnerHTML={{ __html: svg }} /> : <div className="cv-preview empty">{tx('Keine Vorschau')}</div>;
 }
 
 // --- templates ----------------------------------------------------------------------------------------
@@ -41,6 +43,7 @@ export function useTemplatePreviews() {
 }
 
 export function TemplatesDialog({ api: ed, onClose }: DialogProps) {
+  const tx = useT('canvas');
   const cats = ['Alle', ...new Set(TEMPLATES.map((t) => t.category))];
   const [cat, setCat] = useState('Alle');
   const previews = useTemplatePreviews();
@@ -53,11 +56,11 @@ export function TemplatesDialog({ api: ed, onClose }: DialogProps) {
     setTimeout(() => ed.zoomTo(ids), 40);
   };
   return (
-    <Modal title="Vorlagen" onClose={onClose} wide>
+    <Modal title={tx('Vorlagen')} onClose={onClose} wide>
       <div className="cv-cats" role="tablist">
         {cats.map((c) => (
           <button key={c} className={`cv-chip${cat === c ? ' on' : ''}`} onClick={() => setCat(c)}>
-            {c}
+            {tx(c)}
           </button>
         ))}
       </div>
@@ -65,12 +68,12 @@ export function TemplatesDialog({ api: ed, onClose }: DialogProps) {
         {TEMPLATES.filter((t) => cat === 'Alle' || t.category === cat).map((t) => (
           <button key={t.key} className="cv-tpl" onClick={() => use(t.key)} disabled={ed.readOnly}>
             <Preview els={previews[t.key]} max={340} prefix={`t${t.key}`} />
-            <b>{t.name}</b>
-            <span className="muted small">{t.description}</span>
+            <b>{tx(t.name)}</b>
+            <span className="muted small">{tx(t.description)}</span>
           </button>
         ))}
       </div>
-      <p className="muted small">Die Vorlage landet in der Mitte deiner Ansicht und lässt sich danach wie alles andere ändern (Strg Z nimmt sie zurück).</p>
+      <p className="muted small">{tx('Die Vorlage landet in der Mitte deiner Ansicht und lässt sich danach wie alles andere ändern (Strg Z nimmt sie zurück).')}</p>
     </Modal>
   );
 }
@@ -85,6 +88,7 @@ interface MediaItem {
 }
 
 export function MediaDialog({ api: ed, onClose }: DialogProps) {
+  const tx = useT('canvas');
   const [tab, setTab] = useState('upload');
   const [busy, setBusy] = useState(false);
   const [gen, setGen] = useState(false);
@@ -97,7 +101,7 @@ export function MediaDialog({ api: ed, onClose }: DialogProps) {
   };
   const upload = async (files: File[]) => {
     const ok = files.filter((f) => IMAGE_TYPES.test(f.type));
-    if (!ok.length) return toastError('Nur PNG, JPG, GIF oder WebP');
+    if (!ok.length) return toastError(tx('Nur PNG, JPG, GIF oder WebP'));
     setBusy(true);
     try {
       for (const [i, f] of ok.slice(0, 10).entries()) {
@@ -119,18 +123,18 @@ export function MediaDialog({ api: ed, onClose }: DialogProps) {
         onClose={() => setGen(false)}
         onPick={async (u) => {
           const src = new URL(u.url, window.location.href).pathname;
-          await place(src, u.name || 'KI-Bild', undefined);
+          await place(src, u.name || tx('KI-Bild'), undefined);
           onClose();
         }}
       />
     );
   return (
-    <Modal title="Bild einfügen" onClose={onClose} wide>
+    <Modal title={tx('Bild einfügen')} onClose={onClose} wide>
       <Tabs
         tabs={[
-          ['upload', 'Hochladen'],
-          ['library', 'Mediathek'],
-          ['ai', 'KI-Bild'],
+          ['upload', tx('Hochladen')],
+          ['library', tx('Mediathek')],
+          ['ai', tx('KI-Bild')],
         ]}
         value={tab}
         onChange={setTab}
@@ -146,23 +150,23 @@ export function MediaDialog({ api: ed, onClose }: DialogProps) {
         >
           <Icon name="imageUp" size={30} />
           <p>
-            Bilder hierher ziehen oder <button className="btn small" onClick={() => file.current?.click()} disabled={busy}>Dateien wählen</button>
+            {tx('Bilder hierher ziehen oder')} <button className="btn small" onClick={() => file.current?.click()} disabled={busy}>{tx('Dateien wählen')}</button>
           </p>
-          <p className="muted small">PNG, JPG, GIF oder WebP bis 8 MB. Du kannst Bilder auch direkt auf das Board ziehen oder mit Strg V einfügen. Sie landen in der Mediathek.</p>
+          <p className="muted small">{tx('PNG, JPG, GIF oder WebP bis 8 MB. Du kannst Bilder auch direkt auf das Board ziehen oder mit Strg V einfügen. Sie landen in der Mediathek.')}</p>
           <input ref={file} type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple hidden onChange={(e) => void upload([...(e.target.files ?? [])])} />
         </div>
       ) : tab === 'ai' ? (
         <div className="cv-drop">
           <Icon name="sparkles" size={30} />
-          <p>Beschreibe das Bild – es wird mit deinem KI-Anbieter (KI-Studio) erzeugt, in der Mediathek gespeichert und aufs Board gelegt.</p>
+          <p>{tx('Beschreibe das Bild – es wird mit deinem KI-Anbieter (KI-Studio) erzeugt, in der Mediathek gespeichert und aufs Board gelegt.')}</p>
           <button className="btn" onClick={() => setGen(true)} data-tour="canvas-media-ai">
-            <Icon name="sparkles" size={14} /> KI-Bild generieren
+            <Icon name="sparkles" size={14} /> {tx('KI-Bild generieren')}
           </button>
         </div>
       ) : (
         <div className="cv-media-grid">
-          {lib.loading && <p className="muted">Lädt …</p>}
-          {!lib.loading && !lib.data?.length && <p className="muted">Noch keine Bilder in der Mediathek.</p>}
+          {lib.loading && <p className="muted">{tx('Lädt …')}</p>}
+          {!lib.loading && !lib.data?.length && <p className="muted">{tx('Noch keine Bilder in der Mediathek.')}</p>}
           {(lib.data ?? []).map((m) => (
             <button
               key={m.id}
@@ -199,11 +203,12 @@ export function IconGlyph({ name, size = 24 }: { name: string; size?: number }) 
 }
 
 export function IconsDialog({ api: ed, data, onClose }: DialogProps) {
+  const tx = useT('canvas');
   const [q, setQ] = useState('');
   const list = useMemo(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-    return Object.entries(CANVAS_ICONS).filter(([k, [label, more]]) => !words.length || words.every((w) => `${k} ${label} ${more}`.toLowerCase().includes(w)));
-  }, [q]);
+    return Object.entries(CANVAS_ICONS).filter(([k, [label, more]]) => !words.length || words.every((w) => `${k} ${label} ${tx(label)} ${more}`.toLowerCase().includes(w)));
+  }, [q, tx]);
   const pick = (name: string) => {
     if (data?.id) ed.patch([data.id], { icon: name });
     else {
@@ -213,16 +218,16 @@ export function IconsDialog({ api: ed, data, onClose }: DialogProps) {
     onClose();
   };
   return (
-    <Modal title={data?.id ? 'Icon wechseln' : 'Icon einfügen'} onClose={onClose} wide>
-      <Input value={q} onChange={setQ} placeholder="Suchen: Person, Kalender, Euro …" autoFocus aria-label="Icons suchen" />
+    <Modal title={data?.id ? tx('Icon wechseln') : tx('Icon einfügen')} onClose={onClose} wide>
+      <Input value={q} onChange={setQ} placeholder={tx('Suchen: Person, Kalender, Euro …')} autoFocus aria-label={tx('Icons suchen')} />
       <div className="cv-icon-grid">
         {list.map(([k, [label]]) => (
-          <button key={k} className="cv-icon-pick" onClick={() => pick(k)} title={label}>
+          <button key={k} className="cv-icon-pick" onClick={() => pick(k)} title={tx(label)}>
             <IconGlyph name={k} size={26} />
-            <span>{label}</span>
+            <span>{tx(label)}</span>
           </button>
         ))}
-        {!list.length && <p className="muted">Kein Icon gefunden.</p>}
+        {!list.length && <p className="muted">{tx('Kein Icon gefunden.')}</p>}
       </div>
     </Modal>
   );
@@ -238,6 +243,7 @@ export function parseGrid(text: string): string[][] {
 }
 
 export function TableDialog({ api: ed, data, onClose }: DialogProps) {
+  const tx = useT('canvas');
   const el = ed.store.els.get(data?.id);
   const [cells, setCells] = useState<string[][]>(() => (el?.cells?.length ? el.cells.map((r) => [...r]) : [['', ''], ['', '']]));
   const [header, setHeader] = useState(!!el?.header);
@@ -267,15 +273,15 @@ export function TableDialog({ api: ed, data, onClose }: DialogProps) {
   };
   return (
     <Modal
-      title="Tabelle bearbeiten"
+      title={tx('Tabelle bearbeiten')}
       onClose={onClose}
       footer={
         <>
           <button className="btn secondary" onClick={onClose}>
-            Abbrechen
+            {tx('Abbrechen')}
           </button>
           <button className="btn" onClick={apply}>
-            Übernehmen
+            {tx('Übernehmen')}
           </button>
         </>
       }
@@ -284,30 +290,30 @@ export function TableDialog({ api: ed, data, onClose }: DialogProps) {
         {grid.map((row, r) => (
           <FragmentRow key={r}>
             {row.map((v, c) => (
-              <input key={c} value={v} className={header && r === 0 ? 'head' : ''} onChange={(e) => set(r, c, e.target.value)} onPaste={(e) => paste(r, c, e.clipboardData.getData('text')) && e.preventDefault()} aria-label={`Zeile ${r + 1}, Spalte ${c + 1}`} />
+              <input key={c} value={v} className={header && r === 0 ? 'head' : ''} onChange={(e) => set(r, c, e.target.value)} onPaste={(e) => paste(r, c, e.clipboardData.getData('text')) && e.preventDefault()} aria-label={tx('Zeile {v0}, Spalte {v1}', { v0: r + 1, v1: c + 1 })} />
             ))}
-            <button className="icon-btn" title="Zeile löschen" disabled={grid.length < 2} onClick={() => setCells(grid.filter((_, i) => i !== r))}>
+            <button className="icon-btn" title={tx('Zeile löschen')} disabled={grid.length < 2} onClick={() => setCells(grid.filter((_, i) => i !== r))}>
               ✕
             </button>
           </FragmentRow>
         ))}
         {cols > 1 &&
           Array.from({ length: cols }, (_, c) => (
-            <button key={`d${c}`} className="icon-btn" title="Spalte löschen" onClick={() => setCells(grid.map((row) => row.filter((_, j) => j !== c)))}>
+            <button key={`d${c}`} className="icon-btn" title={tx('Spalte löschen')} onClick={() => setCells(grid.map((row) => row.filter((_, j) => j !== c)))}>
               ✕
             </button>
           ))}
       </div>
       <div className="cv-actions" style={{ marginTop: 10 }}>
         <button className="btn small secondary" onClick={() => setCells([...grid, Array(cols).fill('')])} disabled={grid.length >= 40}>
-          + Zeile
+          {tx('+ Zeile')}
         </button>
         <button className="btn small secondary" onClick={() => setCells(grid.map((row) => [...row, '']))} disabled={cols >= 20}>
-          + Spalte
+          {tx('+ Spalte')}
         </button>
-        <Check checked={header} onChange={setHeader} label="Erste Zeile ist Kopfzeile" />
+        <Check checked={header} onChange={setHeader} label={tx('Erste Zeile ist Kopfzeile')} />
       </div>
-      <p className="muted small">Tipp: Zellen aus Excel oder Google Sheets kopieren und in eine Zelle einfügen.</p>
+      <p className="muted small">{tx('Tipp: Zellen aus Excel oder Google Sheets kopieren und in eine Zelle einfügen.')}</p>
     </Modal>
   );
 }
@@ -325,8 +331,9 @@ const CHART_KINDS: [ChartKind, string][] = [
 ];
 
 export function ChartDialog({ api: ed, data, onClose }: DialogProps) {
+  const tx = useT('canvas');
   const el = ed.store.els.get(data?.id);
-  const start: ChartData = el?.chart ?? { kind: 'bar', labels: ['A', 'B', 'C'], series: [{ name: 'Werte', values: [3, 5, 2] }] };
+  const start: ChartData = el?.chart ?? { kind: 'bar', labels: ['A', 'B', 'C'], series: [{ name: tx('Werte'), values: [3, 5, 2] }] };
   const [kind, setKind] = useState<ChartKind>(start.kind);
   const [title, setTitle] = useState(start.title ?? '');
   const [labels, setLabels] = useState<string[]>(start.labels);
@@ -346,7 +353,7 @@ export function ChartDialog({ api: ed, data, onClose }: DialogProps) {
   }, [el, chart]);
   if (!el) return null;
   const addRow = () => {
-    setLabels([...labels, `Wert ${labels.length + 1}`]);
+    setLabels([...labels, tx('Wert {n}', { n: labels.length + 1 })]);
     setSeries(series.map((s) => ({ ...s, values: [...s.values, '0'] })));
   };
   const paste = (text: string) => {
@@ -361,13 +368,13 @@ export function ChartDialog({ api: ed, data, onClose }: DialogProps) {
   };
   return (
     <Modal
-      title="Diagramm bearbeiten"
+      title={tx('Diagramm bearbeiten')}
       onClose={onClose}
       wide
       footer={
         <>
           <button className="btn secondary" onClick={onClose}>
-            Abbrechen
+            {tx('Abbrechen')}
           </button>
           <button
             className="btn"
@@ -376,7 +383,7 @@ export function ChartDialog({ api: ed, data, onClose }: DialogProps) {
               onClose();
             }}
           >
-            Übernehmen
+            {tx('Übernehmen')}
           </button>
         </>
       }
@@ -386,25 +393,25 @@ export function ChartDialog({ api: ed, data, onClose }: DialogProps) {
           <div className="cv-chips">
             {CHART_KINDS.map(([k, l]) => (
               <button key={k} className={`cv-chip${kind === k ? ' on' : ''}`} onClick={() => setKind(k)}>
-                {l}
+                {tx(l)}
               </button>
             ))}
           </div>
-          <Field label="Titel">
-            <Input value={title} onChange={setTitle} placeholder="z. B. Umsatz pro Monat" />
+          <Field label={tx('Titel')}>
+            <Input value={title} onChange={setTitle} placeholder={tx('z. B. Umsatz pro Monat')} />
           </Field>
           <div className="cv-table-wrap" onPaste={(e) => paste(e.clipboardData.getData('text')) && e.preventDefault()}>
             <table className="cv-data">
               <thead>
                 <tr>
-                  <th>Beschriftung</th>
+                  <th>{tx('Beschriftung')}</th>
                   {series.map((s, j) => (
                     <th key={j}>
-                      <input value={s.name} onChange={(e) => setSeries(series.map((x, i) => (i === j ? { ...x, name: e.target.value } : x)))} aria-label={`Reihe ${j + 1}`} />
+                      <input value={s.name} onChange={(e) => setSeries(series.map((x, i) => (i === j ? { ...x, name: e.target.value } : x)))} aria-label={tx('Reihe {v0}', { v0: j + 1 })} />
                     </th>
                   ))}
                   <th>
-                    <button className="icon-btn" title="Reihe hinzufügen" disabled={series.length >= 8 || kind === 'pie' || kind === 'donut'} onClick={() => setSeries([...series, { name: `Reihe ${series.length + 1}`, values: labels.map(() => '0') }])}>
+                    <button className="icon-btn" title={tx('Reihe hinzufügen')} disabled={series.length >= 8 || kind === 'pie' || kind === 'donut'} onClick={() => setSeries([...series, { name: tx('Reihe {v0}', { v0: series.length + 1 }), values: labels.map(() => '0') }])}>
                       +
                     </button>
                   </th>
@@ -414,7 +421,7 @@ export function ChartDialog({ api: ed, data, onClose }: DialogProps) {
                 {labels.map((l, i) => (
                   <tr key={i}>
                     <td>
-                      <input value={l} onChange={(e) => setLabels(labels.map((x, k) => (k === i ? e.target.value : x)))} aria-label={`Beschriftung ${i + 1}`} />
+                      <input value={l} onChange={(e) => setLabels(labels.map((x, k) => (k === i ? e.target.value : x)))} aria-label={tx('Beschriftung {v0}', { v0: i + 1 })} />
                     </td>
                     {series.map((s, j) => (
                       <td key={j}>
@@ -424,7 +431,7 @@ export function ChartDialog({ api: ed, data, onClose }: DialogProps) {
                     <td>
                       <button
                         className="icon-btn"
-                        title="Zeile löschen"
+                        title={tx('Zeile löschen')}
                         disabled={labels.length < 2}
                         onClick={() => {
                           setLabels(labels.filter((_, k) => k !== i));
@@ -440,9 +447,9 @@ export function ChartDialog({ api: ed, data, onClose }: DialogProps) {
             </table>
           </div>
           <button className="btn small secondary" onClick={addRow} disabled={labels.length >= 60}>
-            + Zeile
+            {tx('+ Zeile')}
           </button>
-          <p className="muted small">Tipp: Eine Tabelle aus Excel oder Sheets (erste Zeile = Reihen-Namen) kopieren und hier einfügen.</p>
+          <p className="muted small">{tx('Tipp: Eine Tabelle aus Excel oder Sheets (erste Zeile = Reihen-Namen) kopieren und hier einfügen.')}</p>
         </div>
         <div className="cv-preview wide" dangerouslySetInnerHTML={{ __html: `<svg viewBox="-6 -6 ${el.w + 12} ${el.h + 12}" width="100%" style="background:#fff;border-radius:8px">${prev}</svg>` }} />
       </div>
@@ -453,13 +460,14 @@ export function ChartDialog({ api: ed, data, onClose }: DialogProps) {
 // --- Mermaid ------------------------------------------------------------------------------------------
 
 const MERMAID_EXAMPLES: [string, string][] = [
-  ['Flussdiagramm', 'flowchart TD\n  A([Anfrage]) --> B{Passt?}\n  B -->|Ja| C[Angebot senden]\n  B -->|Nein| D[Absage]\n  C --> E([Abschluss])'],
-  ['Mindmap', 'mindmap\n  root((Herbst-Kampagne))\n    Kanäle\n      E-Mail\n      Social\n    Inhalte\n      Blog\n      Video'],
-  ['Ablauf (Sequenz)', 'sequenceDiagram\n  Kunde->>Formular: Anfrage\n  Formular->>CRM: Kontakt anlegen\n  CRM-->>Kunde: Bestätigung'],
+  ['Flussdiagramm', 'flowchart TD\n  A([Anfrage]) --> B{Passt?}\n  B -->|Ja| C[Angebot senden]\n  B -->|Nein| D[Absage]\n  C --> E([Abschluss])'], // i18n-ignore (sample diagram source, translated with tx() where it is used)
+  ['Mindmap', 'mindmap\n  root((Herbst-Kampagne))\n    Kanäle\n      E-Mail\n      Social\n    Inhalte\n      Blog\n      Video'], // i18n-ignore (sample diagram source, translated with tx() where it is used)
+  ['Ablauf (Sequenz)', 'sequenceDiagram\n  Kunde->>Formular: Anfrage\n  Formular->>CRM: Kontakt anlegen\n  CRM-->>Kunde: Bestätigung'], // i18n-ignore (sample diagram source, translated with tx() where it is used)
 ];
 
 export function MermaidDialog({ api: ed, onClose }: DialogProps) {
-  const [src, setSrc] = useState(MERMAID_EXAMPLES[0][1]);
+  const tx = useT('canvas');
+  const [src, setSrc] = useState(tx(MERMAID_EXAMPLES[0][1]));
   const [sketch, setSketch] = useState(!!ed.defaults.sketch);
   const built = useMemo(() => {
     if (!src.trim()) return { els: [] as CanvasElement[], error: '' };
@@ -468,9 +476,9 @@ export function MermaidDialog({ api: ed, onClose }: DialogProps) {
       const r = mermaidToElements(src, () => `m${n++}`, { x: 0, y: 0 }, { sketch });
       return { els: r.elements, error: '' };
     } catch (e) {
-      return { els: [] as CanvasElement[], error: e instanceof MermaidError ? e.message : 'Konnte nicht gelesen werden' };
+      return { els: [] as CanvasElement[], error: e instanceof MermaidError ? e.message : tx('Konnte nicht gelesen werden') };
     }
-  }, [src, sketch]);
+  }, [src, sketch, tx]);
   const insert = () => {
     try {
       const r = mermaidToElements(src, newId, { x: 0, y: 0 }, { sketch });
@@ -483,16 +491,16 @@ export function MermaidDialog({ api: ed, onClose }: DialogProps) {
   };
   return (
     <Modal
-      title="Mermaid-Diagramm einfügen"
+      title={tx('Mermaid-Diagramm einfügen')}
       onClose={onClose}
       wide
       footer={
         <>
           <button className="btn secondary" onClick={onClose}>
-            Abbrechen
+            {tx('Abbrechen')}
           </button>
           <button className="btn" onClick={insert} disabled={!built.els.length}>
-            Einfügen
+            {tx('Einfügen')}
           </button>
         </>
       }
@@ -501,14 +509,14 @@ export function MermaidDialog({ api: ed, onClose }: DialogProps) {
         <div>
           <div className="cv-chips">
             {MERMAID_EXAMPLES.map(([l, s]) => (
-              <button key={l} className="cv-chip" onClick={() => setSrc(s)}>
-                {l}
+              <button key={l} className="cv-chip" onClick={() => setSrc(tx(s))}>
+                {tx(l)}
               </button>
             ))}
           </div>
-          <textarea className="cv-code" rows={14} value={src} onChange={(e) => setSrc(e.target.value)} spellCheck={false} aria-label="Mermaid-Text" />
-          <Check checked={sketch} onChange={setSketch} label="Handgezeichnet" />
-          <p className="muted small">Unterstützt: flowchart/graph, mindmap und sequenceDiagram. Pfeile bleiben an den Formen haften.</p>
+          <textarea className="cv-code" rows={14} value={src} onChange={(e) => setSrc(e.target.value)} spellCheck={false} aria-label={tx('Mermaid-Text')} />
+          <Check checked={sketch} onChange={setSketch} label={tx('Handgezeichnet')} />
+          <p className="muted small">{tx('Unterstützt: flowchart/graph, mindmap und sequenceDiagram. Pfeile bleiben an den Formen haften.')}</p>
         </div>
         <div>{built.error ? <p className="cv-error">{built.error}</p> : <Preview els={built.els} max={460} prefix="mm" />}</div>
       </div>

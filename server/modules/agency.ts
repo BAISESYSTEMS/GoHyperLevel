@@ -4,7 +4,7 @@ import { domainAlias, normalizeDomain } from '../core/domains.js';
 import { HttpError, bad, notFound, str, text } from '../core/http.js';
 import { PERMISSIONS, cleanPermissions, grants, requiredPermission, visibleLocations } from '../core/permissions.js';
 import { isValidTz } from '../core/time.js';
-import { hashPassword, id, now, slugify } from '../core/util.js';
+import { hashPasswordAsync, id, now, slugify } from '../core/util.js';
 import { applySnapshot, exportSnapshot, snapshotSummary, validateSnapshot } from '../services/snapshots.js';
 import { knowledgeSummary, translateKnowledge, withoutKnowledge } from './knowledge-snapshot.js';
 import { createLocation } from './core.js';
@@ -229,7 +229,7 @@ export const agencyModule: Module = {
     );
 
     /** New client: sub-account, optionally from a snapshot, optionally with its own login. */
-    router.post('/api/agency/clients', 'admin', (ctx) => {
+    router.post('/api/agency/clients', 'admin', async (ctx) => {
       const b = ctx.body ?? {};
       const name = str(b.name, 'Firmenname', { required: true, max: 120 });
       const tz = str(b.timezone, 'Zeitzone') || 'Europe/Berlin';
@@ -241,6 +241,9 @@ export const agencyModule: Module = {
         if (db.get('SELECT id FROM users WHERE email = ?', String(login.email).trim().toLowerCase())) throw bad('E-Mail für den Login ist schon vergeben');
         if (String(login.password ?? '').length < 8) throw bad('Passwort braucht mindestens 8 Zeichen');
       }
+      // Hashed before anything is written: the await must not split the sub-account from its login.
+      const passwordHash = login ? await hashPasswordAsync(String(login.password)) : '';
+      if (login && db.get('SELECT id FROM users WHERE email = ?', String(login.email).trim().toLowerCase())) throw bad('E-Mail für den Login ist schon vergeben');
       const loc = createLocation(db, name, tz, { email: b.email, phone: b.phone, website: b.website, address: b.address });
       let created;
       if (snap) {
@@ -252,7 +255,7 @@ export const agencyModule: Module = {
       let user;
       if (login) {
         user = { id: id(), email: String(login.email).trim().toLowerCase(), name: str(login.name, 'Name') || name, role: 'member', locations: [loc.id], permissions: cleanPermissions(login.permissions), created_at: now() };
-        db.insert('users', { ...user, password_hash: hashPassword(String(login.password)) });
+        db.insert('users', { ...user, password_hash: passwordHash });
       }
       return { location: loc, created, user };
     });

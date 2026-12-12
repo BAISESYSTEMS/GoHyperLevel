@@ -10,7 +10,7 @@ import { AgentMarkdown } from './markdown';
 import { fileToBase64, streamPost, type AgentEvent } from './stream';
 import { canRecord, micError, onPlaying, speak, speakableText, startRecording, stopSpeaking, transcribe, type RecordingHandle } from './voice';
 import './agent.css';
-import { useT } from '../i18n';
+import { intlLocale, tr, useT } from '../i18n';
 import { useCompanion } from '../companion/store';
 import { A2uiView } from '../a2ui/A2uiView';
 
@@ -119,7 +119,7 @@ export function applyEvent(items: Item[], e: AgentEvent): Item[] {
       found = true;
       blocks[i] = { kind: 'tools', tools: b.tools.map((t) => (t.id === e.id ? { ...t, status: e.status, links: e.links ?? t.links, preview: e.preview ?? t.preview, error: e.error ?? t.error, undo: e.undo ?? t.undo, ui: e.ui ?? t.ui } : t)) };
     }
-    if (!found && e.status) blocks.push({ kind: 'tools', tools: [{ id: e.id, name: e.name ?? 'werkzeug', title: e.name ?? 'Werkzeug', status: e.status, error: e.error, links: e.links, preview: e.preview, undo: e.undo, ui: e.ui }] });
+    if (!found && e.status) blocks.push({ kind: 'tools', tools: [{ id: e.id, name: e.name ?? 'werkzeug', title: e.name ?? tr('agents')('Werkzeug'), status: e.status, error: e.error, links: e.links, preview: e.preview, undo: e.undo, ui: e.ui }] });
   }
   out[out.length - 1] = { role: 'assistant', blocks };
   return out;
@@ -279,8 +279,8 @@ const argValue = (v: unknown, t: (s: string) => string): string => {
 const friendlyError = (e: unknown): string => {
   const m = String((e as Error)?.message ?? e ?? '');
   if (/failed to fetch|networkerror|load failed|network request failed/i.test(m)) return 'Keine Verbindung zum Server – prüf das Netz und versuch es noch einmal.';
-  if (/\b401\b|unauthori[sz]ed|nicht angemeldet/i.test(m)) return 'Deine Anmeldung ist abgelaufen – bitte neu anmelden.';
-  if (/\b(502|503|504)\b|bad gateway|timeout|zeitüberschreitung/i.test(m)) return 'Der Server antwortet gerade nicht – versuch es in einem Moment noch einmal.';
+  if (/\b401\b|unauthori[sz]ed|nicht angemeldet|not signed in|sin iniciar sesión/i.test(m)) return 'Deine Anmeldung ist abgelaufen – bitte neu anmelden.';
+  if (/\b(502|503|504)\b|bad gateway|timeout|zeitüberschreitung|tiempo de espera/i.test(m)) return 'Der Server antwortet gerade nicht – versuch es in einem Moment noch einmal.';
   return m || 'Fehler';
 };
 
@@ -651,7 +651,7 @@ export function AgentPanel() {
     }
     if (!SpeechCtor) return;
     const rec: SpeechLike = new SpeechCtor();
-    rec.lang = 'de-DE';
+    rec.lang = intlLocale(); // dictation in the UI language
     rec.interimResults = true;
     rec.continuous = false;
     const before = input ? `${input.trim()} ` : '';

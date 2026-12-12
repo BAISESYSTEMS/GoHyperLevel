@@ -3,8 +3,9 @@ import type { Catalog } from '../registry';
 /**
  * English – automations: workflow list, editor (builder, trigger and step settings, action picker, conditions), runs, test run,
  * versions, import/export, the AI workflow builder and error handling (pages/Workflows.tsx, WorkflowTools.tsx, WorkflowRuns.tsx,
- * WorkflowAi.tsx, WorkflowErrors.tsx). The names and categories of the server's workflow catalogue (GET /api/workflow-catalog) are
- * translated where they are shown; their descriptions, docs and form fields still come in German.
+ * WorkflowAi.tsx, WorkflowErrors.tsx). The server sends its workflow catalogue (GET /api/workflow-catalog: names, docs, form
+ * fields) already in the UI language (server/i18n/workflow-catalog-*.ts); the step and trigger names here cover the web's own
+ * fallback labels (STEP_LABELS, TRIGGER_LABELS).
  */
 export default {
   // list

@@ -6,6 +6,55 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
 
 ## [Unreleased]
 
+## [1.0.78] – 2026-12-12
+
+### Added
+- **Module schema repair:** optional synchronous `beforeMigrations(db)` hooks run on every startup before any module's SQL
+  migrations. All hooks share a transaction; a failure rolls back their changes, closes the database, and aborts startup.
+- **Spanisch als dritte Sprache der Oberfläche:** Neben Deutsch und Englisch gibt es Spanisch – im Sprachmenü, auf der
+  Anmeldeseite und unter *Mein Konto → Sprache*; ohne eigene Wahl folgt die App dem Browser (`es`, `es-MX` …). Übersetzt
+  ist alles, was es schon auf Englisch gab, dazu die Fehlermeldungen des
+  Servers (`server/i18n/errors-es.ts`); Zahlen und Daten folgen der Sprache. Die Liste der Katalog-Chunks (`web/src/i18n/catalogs.ts`) lädt erst mit dem
+  ersten Katalog – auf Deutsch lädt die App weiterhin keinen.
+- **Texte vom Server in der Sprache der Oberfläche:** Was der Server der Web-App schickt, kommt auf Englisch und
+  Spanisch – der Workflow-Katalog (Namen, Beschreibungen, Felder und Hilfetexte aller Auslöser und Aktionen), Namen und
+  Beschreibungen der Vorlagen-Galerien, der Integrations- und Connector-Katalog, KI-Anbieter, -Modelle und -Stufen,
+  Status- und KI-Hinweise, Rechner, Umzug, Werkstatt und der eingebaute Agent (`server/i18n/data/`). Der Begleiter
+  spricht Spanisch, Focus versteht spanische Fragen, und die Warteliste `/start`, die Bank-Anmeldung,
+  Anruf-Zusammenfassungen, Sprachausgabe und der KI-Seitenbau können Spanisch. Andere Clients (API-Schlüssel, MCP,
+  Skripte) bekommen weiter Deutsch.
+- **Die ganze App auf Englisch und Spanisch:** Jede Seite ist übersetzt – auch Community, Telefonie, Buchhaltung, Lager,
+  Personal, KI- und Video-Studio, SaaS/Agentur, Integrationen, Canvas, Boards, Werkstatt und XR. Die Touren
+  (Sprechblasen, *?*-Hilfe, Kapitel und alle Schritte) und das Handbuch (`docs/handbook.es.md`) gibt es in allen drei
+  Sprachen. Seiten, die selbst `fetch` aufrufen (Uploads, Streams), schicken die Sprache mit. Was bewusst Deutsch
+  bleibt (Texte an Kunden, gespeicherte Vorgaben, Demo-Daten), steht in `docs/translating.md`.
+- **Anleitungen auf Spanisch:** Die Anleitungen, die die App öffnet (*Akademie → Anleitungen*), gibt es auf Spanisch
+  (`docs/*.es.md`) – Akademie, KI-Assistent, App, Backoffice, Canvas, E-Mail-Builder, E-Mail-Marketing, KI-Medien,
+  Wachstum, Helpdesk, Integrationen, iOS-Web-App, Postfach-Sync, Meta-Kanäle, Objekte, Berichte, Stripe, Team-Chat,
+  Werkstatt und Wiki. Jede Anleitung verlinkt oben ihre anderen Sprachen.
+- **Export eines ganzen Sub-Accounts:** *Einstellungen → Sub-Accounts → Exportieren* lädt alle Daten eines Sub-Accounts als ZIP
+  (je Tabelle JSON und CSV, seine Nutzer und Dateien, ohne Passwörter und Schlüssel) – auch ohne Cloud-Modus. Das ist, was eine
+  Agentur einem Kunden beim Abschied zurückgibt (DSGVO Art. 28 Abs. 3 g); danach löscht *Löschen* alles. Steht im Audit-Log
+  (`GET /api/locations/:id/export`, nur Admins).
+
+### Changed
+- **Passwörter blockieren den Server nicht mehr:** Einrichtung, Kunden-Login der Agentur, SSO-Verknüpfung und „Passwort setzen“
+  rechnen scrypt im Hintergrund statt im Request (vorher 100–300 ms Stillstand für alle). Konten aus SSO, Magic Link oder Einladung
+  bekommen ein Kennzeichen ohne Passwort statt eines Hashes von einem Zufallswert.
+- **Tag-Liste schneller:** `GET /api/tags` zählt die Kontakte je Tag in einem Durchlauf (statt einem je Tag) und merkt sich das
+  Ergebnis bis zur nächsten Änderung.
+- **API-Schlüssel schreiben „zuletzt benutzt“ höchstens einmal pro Minute:** vorher bei jeder Anfrage – und jede Schreibung
+  leerte den Ergebnis-Cache (Dashboards, Übersichten) aller Sub-Accounts.
+
+### Fixed
+- **Live-Zusammenarbeit:** Aufgaben, Projektplanung und Zeiterfassung gehören seit 1.0.74 zum Bereich „Aufgaben & Projekte“ – wer nur
+  diesen Bereich hat, sieht jetzt auch, wer dort gerade arbeitet (die Anwesenheit verlangte noch den Bereich Kontakte).
+- **Raum-Modus:** Die Favoriten-Sterne im Menü und in der Befehlspalette (Strg+K) sind dort immer zu sehen – ohne Maus gibt es kein
+  Darüberfahren, das sie einblendet.
+- **Demo:** Ein Krankheitstag, der auf ein Wochenende oder einen Feiertag fällt, rückt auf den nächsten Arbeitstag – montags und
+  dienstags fehlten diese Abwesenheiten, die Demo meldete Fehler. Jeder Sub-Account zeigt in den letzten 30 Tagen gewonnene Deals,
+  auch die Rösterei, die bisher je nach Tag keinen hatte.
+
 ## [1.0.77] – 2026-11-25
 
 ### Added

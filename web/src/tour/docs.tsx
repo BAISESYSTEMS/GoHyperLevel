@@ -18,12 +18,13 @@ function useAnchor(ready: boolean) {
   }, [ready]);
 }
 
-/** A page from docs/ (or the README), read inside the app – in English the English twin of a German page (`growth.de` → `growth`). */
+/** A page from docs/ (or the README), read inside the app – in English the English twin of a German page (`growth.de` → `growth`), in Spanish its Spanish twin when there is one. */
 export function DocViewer({ name }: { name: string }) {
   const t = useT('academy');
   const locale = useLocale();
-  const page = locale === 'en' ? name.replace(/\.de$/, '') : name;
-  const doc = useLoad(() => api.get<{ name: string; title: string; markdown: string }>(`/api/academy/docs/${encodeURIComponent(page)}`), [page]);
+  const page = locale !== 'de' ? name.replace(/\.de$/, '') : name;
+  // Spanish: the server sends the Spanish twin (docs/<page>.es.md) where there is one, else the English page
+  const doc = useLoad(() => api.get<{ name: string; title: string; markdown: string }>(`/api/academy/docs/${encodeURIComponent(page)}${locale === 'es' ? '?lang=es' : ''}`), [page, locale]);
   useAnchor(!!doc.data);
   return (
     <div className="doc-view">

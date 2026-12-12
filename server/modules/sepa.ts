@@ -1,5 +1,7 @@
 import type { App, Module } from '../core/app.js';
 import { bad, clampLimit, type Ctx, type RawResult } from '../core/http.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { SEPA_TEXTS } from '../i18n/data/status-sepa.js';
 import { deDate } from '../services/creator-kit.js';
 import { actorOf } from '../services/invoice-flow.js';
 import { sendToContact } from '../services/messaging.js';
@@ -84,6 +86,9 @@ export const sepaModule: Module = {
     const { db, router } = app;
     const uid = (ctx: Ctx) => ctx.user?.id ?? null;
     const hasTable = (name: string) => !!db.get(`SELECT 1 AS x FROM sqlite_master WHERE type = 'table' AND name = ?`, name);
+    /** Readiness reasons, labels and run errors in the web app's language (server/i18n/data/status-sepa.ts); names and stored values stay. */
+    const SHOWN = ['problems', 'errors', 'warnings', 'status_label', 'scheme_label', 'kind_label', 'seq_label', 'next_seq_label', 'return_label', 'label', 'error'];
+    const shown = <T>(ctx: Ctx, body: T): T => localizeData(body, dataLang(ctx.req), SEPA_TEXTS, SHOWN);
 
     // --- dunning: no reminders while a collection is under way (through the dunning route, when the module is there) ----------
     const hold = async (ctx: Ctx, invoiceIds: string[], on: boolean) => {
@@ -150,7 +155,7 @@ export const sepaModule: Module = {
       const since = new Date(Date.now() - 30 * 864e5).toISOString();
       const returns = db.get<{ n: number; c: number }>(`SELECT COUNT(*) AS n, COALESCE(SUM(amount_cents), 0) AS c FROM sepa_items WHERE location_id = ? AND status = 'returned' AND returned_at >= ?`, loc, since)!;
       const cands = candidates(app, loc);
-      return {
+      return shown(ctx, {
         ready: !cr.problems.length,
         problems: cr.problems,
         creditor: { name: cr.name, creditor_id: cr.creditor_id, iban_masked: maskIban(cr.iban) },
@@ -161,22 +166,22 @@ export const sepaModule: Module = {
         returns_30d: { count: returns.n, total_cents: returns.c },
         prenotify_days: s.prenotify_days,
         earliest: earliestCollection(todayOf(app, loc), s.prenotify_days),
-      };
+      });
     });
     router.get('/api/sepa/settings', 'location', (ctx) => {
       const s = settingsOf(app, ctx.locationId);
       const cr = creditorOf(app, ctx.locationId, s);
-      return { settings: s, defaults: DEFAULT_SETTINGS, creditor: { name: cr.name, address: cr.address, creditor_id: cr.creditor_id, iban: cr.iban, bic: cr.bic, problems: cr.problems }, return_codes: RETURN_CODES };
+      return shown(ctx, { settings: s, defaults: DEFAULT_SETTINGS, creditor: { name: cr.name, address: cr.address, creditor_id: cr.creditor_id, iban: cr.iban, bic: cr.bic, problems: cr.problems }, return_codes: RETURN_CODES });
     });
     router.put('/api/sepa/settings', 'location', (ctx) => ({ settings: saveSettings(app, ctx.locationId, ctx.body ?? {}) }));
 
     // --- mandates -------------------------------------------------------------------------------------------------------------
-    router.get('/api/sepa/mandates', 'location', (ctx) => listMandates(ctx.locationId, ctx.query));
-    router.post('/api/sepa/mandates', 'location', (ctx) => mandateOut(app, createMandate(app, ctx.locationId, ctx.body ?? {}, uid(ctx)), { full: true }));
+    router.get('/api/sepa/mandates', 'location', (ctx) => shown(ctx, listMandates(ctx.locationId, ctx.query)));
+    router.post('/api/sepa/mandates', 'location', (ctx) => shown(ctx, mandateOut(app, createMandate(app, ctx.locationId, ctx.body ?? {}, uid(ctx)), { full: true })));
     router.post('/api/sepa/mandates/request', 'location', async (ctx) => {
       const m = requestMandate(app, ctx.locationId, ctx.body ?? {}, uid(ctx));
       const mail = ctx.body?.send ? await sendLink(ctx.locationId, m) : null;
-      return { ...mandateOut(app, m, { full: true }), mail };
+      return shown(ctx, { ...mandateOut(app, m, { full: true }), mail });
     });
     router.get('/api/sepa/mandates/:id', 'location', (ctx) => {
       const m = mustMandate(app, ctx.locationId, ctx.params.id);
@@ -186,37 +191,40 @@ export const sepaModule: Module = {
         m.id,
         ctx.locationId,
       );
-      return { ...mandateOut(app, m, { full: true }), collections: items };
+      return shown(ctx, { ...mandateOut(app, m, { full: true }), collections: items });
     });
-    router.patch('/api/sepa/mandates/:id', 'location', (ctx) => mandateOut(app, patchMandate(app, ctx.locationId, ctx.params.id, ctx.body ?? {}), { full: true }));
+    router.patch('/api/sepa/mandates/:id', 'location', (ctx) => shown(ctx, mandateOut(app, patchMandate(app, ctx.locationId, ctx.params.id, ctx.body ?? {}), { full: true })));
     router.post('/api/sepa/mandates/:id/revoke', 'location', (ctx) => {
       const reason = String(ctx.body?.reason ?? '').trim();
-      return mandateOut(app, endMandate(app, ctx.locationId, ctx.params.id, 'revoked', reason || 'Widerrufen'), { full: true });
+      return shown(ctx, mandateOut(app, endMandate(app, ctx.locationId, ctx.params.id, 'revoked', reason || 'Widerrufen'), { full: true }));
     });
-    router.post('/api/sepa/mandates/:id/reactivate', 'location', (ctx) => mandateOut(app, reactivateMandate(app, ctx.locationId, ctx.params.id), { full: true }));
+    router.post('/api/sepa/mandates/:id/reactivate', 'location', (ctx) => shown(ctx, mandateOut(app, reactivateMandate(app, ctx.locationId, ctx.params.id), { full: true })));
     router.post('/api/sepa/mandates/:id/link', 'location', async (ctx) => {
       const m = renewLink(app, ctx.locationId, ctx.params.id);
       const mail = ctx.body?.send ? await sendLink(ctx.locationId, m) : null;
-      return { ...mandateOut(app, m, { full: true }), mail };
+      return shown(ctx, { ...mandateOut(app, m, { full: true }), mail });
     });
 
     // --- collection runs ----------------------------------------------------------------------------------------------------------
     router.get('/api/sepa/candidates', 'location', (ctx) => {
       const s = settingsOf(app, ctx.locationId);
-      return { earliest: earliestCollection(todayOf(app, ctx.locationId), s.prenotify_days), prenotify_days: s.prenotify_days, items: candidates(app, ctx.locationId).map(candidateOut) };
+      return shown(ctx, { earliest: earliestCollection(todayOf(app, ctx.locationId), s.prenotify_days), prenotify_days: s.prenotify_days, items: candidates(app, ctx.locationId).map(candidateOut) });
     });
     router.post('/api/sepa/runs/preview', 'location', (ctx) => {
       const p = planRun(app, ctx.locationId, ctx.body ?? {});
-      return { ...p, ok: !p.errors.length, rows: p.rows.map(candidateOut) };
+      return shown(ctx, { ...p, ok: !p.errors.length, rows: p.rows.map(candidateOut) });
     });
-    router.post('/api/sepa/runs', 'location', async (ctx) => runOut(app, await createRun(app, ctx.locationId, ctx.body ?? {}, uid(ctx)), true));
+    router.post('/api/sepa/runs', 'location', async (ctx) => shown(ctx, runOut(app, await createRun(app, ctx.locationId, ctx.body ?? {}, uid(ctx)), true)));
     router.get('/api/sepa/runs', 'location', (ctx) => {
       const kind = ctx.query.get('kind');
-      return db
-        .all<RunRow>(`SELECT * FROM sepa_runs WHERE location_id = ?${kind === 'debit' || kind === 'transfer' ? ' AND kind = ?' : ''} ORDER BY created_at DESC LIMIT ?`, ctx.locationId, ...(kind === 'debit' || kind === 'transfer' ? [kind] : []), clampLimit(ctx.query.get('limit'), 100, 500))
-        .map((r) => runOut(app, r));
+      return shown(
+        ctx,
+        db
+          .all<RunRow>(`SELECT * FROM sepa_runs WHERE location_id = ?${kind === 'debit' || kind === 'transfer' ? ' AND kind = ?' : ''} ORDER BY created_at DESC LIMIT ?`, ctx.locationId, ...(kind === 'debit' || kind === 'transfer' ? [kind] : []), clampLimit(ctx.query.get('limit'), 100, 500))
+          .map((r) => runOut(app, r)),
+      );
     });
-    router.get('/api/sepa/runs/:id', 'location', (ctx) => runOut(app, mustRun(app, ctx.locationId, ctx.params.id), true));
+    router.get('/api/sepa/runs/:id', 'location', (ctx) => shown(ctx, runOut(app, mustRun(app, ctx.locationId, ctx.params.id), true)));
     router.get('/api/sepa/runs/:id/xml', 'location', (ctx): RawResult => {
       const run = mustRun(app, ctx.locationId, ctx.params.id);
       if (!run.xml) throw bad('Die Datei entsteht beim Einreichen – bitte den Lauf zuerst einreichen');
@@ -226,31 +234,31 @@ export const sepaModule: Module = {
     router.post('/api/sepa/runs/:id/submit', 'location', async (ctx) => {
       const r = submitRun(app, ctx.locationId, ctx.params.id, actorOf(ctx));
       await hold(ctx, r.invoices, true);
-      return { ...runOut(app, r.run, true), dropped: r.dropped };
+      return shown(ctx, { ...runOut(app, r.run, true), dropped: r.dropped });
     });
-    router.post('/api/sepa/runs/:id/notify', 'location', async (ctx) => runOut(app, await renotify(app, ctx.locationId, ctx.params.id), true));
+    router.post('/api/sepa/runs/:id/notify', 'location', async (ctx) => shown(ctx, runOut(app, await renotify(app, ctx.locationId, ctx.params.id), true)));
     router.post('/api/sepa/runs/:id/cancel', 'location', async (ctx) => {
       const r = cancelRun(app, ctx.locationId, ctx.params.id, actorOf(ctx), String(ctx.body?.reason ?? ''));
       await hold(ctx, r.invoices, false);
-      return runOut(app, r.run, true);
+      return shown(ctx, runOut(app, r.run, true));
     });
     router.post('/api/sepa/runs/:id/paid', 'location', (ctx) => {
       const r = markRunPaid(app, ctx.locationId, ctx.params.id, ctx.body ?? {}, actorOf(ctx));
-      return { ...runOut(app, mustRun(app, ctx.locationId, ctx.params.id), true), paid: r.paid, failed: r.failed };
+      return shown(ctx, { ...runOut(app, mustRun(app, ctx.locationId, ctx.params.id), true), paid: r.paid, failed: r.failed });
     });
     router.post('/api/sepa/items/:id/paid', 'location', (ctx) => {
       const it = markPaid(app, ctx.locationId, ctx.params.id, ctx.body ?? {}, actorOf(ctx));
-      return runOut(app, mustRun(app, ctx.locationId, it.run_id), true);
+      return shown(ctx, runOut(app, mustRun(app, ctx.locationId, it.run_id), true));
     });
     router.post('/api/sepa/items/:id/return', 'location', async (ctx) => {
       const r = markReturned(app, ctx.locationId, ctx.params.id, ctx.body ?? {}, actorOf(ctx));
       if (r.item.invoice_id) await hold(ctx, [r.item.invoice_id], false);
-      return { ...runOut(app, mustRun(app, ctx.locationId, r.item.run_id), true), fee_invoice_id: r.fee_invoice_id };
+      return shown(ctx, { ...runOut(app, mustRun(app, ctx.locationId, r.item.run_id), true), fee_invoice_id: r.fee_invoice_id });
     });
 
     // --- transfers ----------------------------------------------------------------------------------------------------------------
-    router.get('/api/sepa/payables', 'location', (ctx) => payables(app, ctx.locationId));
-    router.post('/api/sepa/transfers', 'location', (ctx) => runOut(app, createTransfer(app, ctx.locationId, ctx.body ?? {}, uid(ctx)), true));
+    router.get('/api/sepa/payables', 'location', (ctx) => shown(ctx, payables(app, ctx.locationId)));
+    router.post('/api/sepa/transfers', 'location', (ctx) => shown(ctx, runOut(app, createTransfer(app, ctx.locationId, ctx.body ?? {}, uid(ctx)), true)));
 
     // --- hooks ----------------------------------------------------------------------------------------------------------------------
     // A collection that got paid another way (bank match, by hand) is settled, so its run can close.

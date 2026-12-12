@@ -1,3 +1,5 @@
+**English** · [Español](team-chat.es.md)
+
 # Team-Chat – talk to your team inside HyperLevel
 
 The Team-Chat is the internal messenger of a sub-account (and, if you want, of the whole agency): **channels**

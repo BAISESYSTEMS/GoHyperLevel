@@ -1,3 +1,5 @@
+**English** · [Español](ios-web-app.es.md)
+
 # iPhone, iPad and foldables: the installable web app
 
 There is no native iOS app, on purpose: HyperLevel runs on iPhone and iPad as a **web app from the Home Screen** – its own window

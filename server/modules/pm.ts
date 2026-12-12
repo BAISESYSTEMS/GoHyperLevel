@@ -56,6 +56,8 @@ import {
 } from '../services/pm-projects.js';
 import { DEP_LABELS, DEP_TYPES } from '../services/pm-schedule.js';
 import { BUILTIN_TEMPLATES } from '../services/pm-templates.js';
+import { dataLang, dataText } from '../i18n/data.js';
+import { PM_TEMPLATE_TEXTS } from '../i18n/data/templates-pm.js';
 import {
   addDependency,
   bulkTasks,
@@ -215,9 +217,11 @@ export const pmModule: Module = {
     router.post('/api/pm/projects/:id/save-template', 'location', (ctx) => saveProjectTemplate(app, ctx.locationId, ctx.params.id, ctx.body ?? {}, who(ctx)));
 
     // --- templates (built-in + saved) ---------------------------------------------------------------
+    // A built-in template's description in the web app's language; its name stays German (the web sends it as the name of
+    // the new project) and is translated where the web shows it.
     router.get('/api/pm/templates', 'location', (ctx) => ({
       projects: [
-        ...BUILTIN_TEMPLATES.map((t) => ({ id: t.key, name: t.name, description: t.description, builtin: true, tasks: t.data.tasks.length, sections: t.data.sections?.length ?? 0 })),
+        ...BUILTIN_TEMPLATES.map((t) => ({ id: t.key, name: t.name, description: dataText(t.description, dataLang(ctx.req), PM_TEMPLATE_TEXTS), builtin: true, tasks: t.data.tasks.length, sections: t.data.sections?.length ?? 0 })),
         ...db.all<any>(`SELECT id, name, description, data, created_at FROM pm_templates WHERE location_id = ? AND kind = 'project' ORDER BY name COLLATE NOCASE`, ctx.locationId).map((t) => ({ id: t.id, name: t.name, description: t.description, builtin: false, tasks: json<any>(t.data, {}).tasks?.length ?? 0, sections: json<any>(t.data, {}).sections?.length ?? 0, created_at: t.created_at })),
       ],
       tasks: listTaskTemplates(app, ctx.locationId),

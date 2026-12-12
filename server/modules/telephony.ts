@@ -3,6 +3,8 @@ import { parseJson } from '../core/db.js';
 import { HttpError, bad, notFound, num, str, text, type Ctx } from '../core/http.js';
 import { render } from '../core/template.js';
 import { id, normalizePhone, now, uniq } from '../core/util.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { STATUS_TEXTS } from '../i18n/data/status.js';
 import { contactName, getContact, logActivity, upsertContact } from '../services/contacts.js';
 import { getOrCreateConversation, notifyTeam } from '../services/messaging.js';
 import {
@@ -565,6 +567,8 @@ export const telephonyModule: Module = {
         webhooks: { voice: hook('voice', locationId), status: hook('voice-status', locationId) },
       };
     };
+    /** What is still missing, in the web app's language (server/i18n/data/status.ts); the greeting defaults stay German (spoken to callers). */
+    const shown = <T>(ctx: Ctx, body: T): T => localizeData(body, dataLang(ctx.req), STATUS_TEXTS, ['missing']);
     const saveSettings = (locationId: string, s: TelephonySettings, token?: string | null) => {
       const cur = db.get('SELECT location_id FROM telephony_settings WHERE location_id = ?', locationId);
       if (!cur) db.insert('telephony_settings', { location_id: locationId, data: s, updated_at: now() });
@@ -572,7 +576,7 @@ export const telephonyModule: Module = {
       if (token !== undefined) db.run('UPDATE telephony_settings SET auth_token = ? WHERE location_id = ?', token ? sealSecret(app, token) : null, locationId);
     };
 
-    router.get('/api/telephony/settings', 'location', (ctx) => settingsOut(ctx.locationId));
+    router.get('/api/telephony/settings', 'location', (ctx) => shown(ctx, settingsOut(ctx.locationId)));
     router.put('/api/telephony/settings', 'location', (ctx) => {
       const b = ctx.body ?? {};
       const cur = telephonyConfig(app, ctx.locationId);
@@ -587,7 +591,7 @@ export const telephonyModule: Module = {
         token = t;
       }
       saveSettings(ctx.locationId, s, token);
-      return settingsOut(ctx.locationId);
+      return shown(ctx, settingsOut(ctx.locationId));
     });
     /** Twilio numbers of the account, to pick one and point its webhooks here. */
     router.get('/api/telephony/numbers', 'location', async (ctx) => {
@@ -615,7 +619,7 @@ export const telephonyModule: Module = {
         if (cfg.s.forward_to.includes(j.phone_number)) throw bad('Diese Nummer ist als Weiterleitung eingetragen');
         saveSettings(ctx.locationId, { ...cfg.s, numbers: [...cfg.s.numbers, j.phone_number] });
       }
-      return { ok: true, phone_number: j.phone_number, settings: settingsOut(ctx.locationId) };
+      return shown(ctx, { ok: true, phone_number: j.phone_number, settings: settingsOut(ctx.locationId) });
     });
     router.post('/api/telephony/test-call', 'location', async (ctx) => {
       const cfg = telephonyConfig(app, ctx.locationId);
@@ -635,7 +639,7 @@ export const telephonyModule: Module = {
 
     router.get('/api/calls/status', 'location', (ctx) => {
       const cfg = telephonyConfig(app, ctx.locationId);
-      return { ready: cfg.ready, missing: cfg.missing, numbers: cfg.numbers, record_outbound: cfg.s.record_outbound };
+      return shown(ctx, { ready: cfg.ready, missing: cfg.missing, numbers: cfg.numbers, record_outbound: cfg.s.record_outbound });
     });
     router.get('/api/calls', 'location', (ctx) => {
       const where = ['c.location_id = ?'];

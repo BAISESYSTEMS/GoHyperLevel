@@ -153,6 +153,7 @@ export async function seedDealHistory(k: Kit, pipe: any, deals: DealRef[]) {
   const stages: { id: string }[] = pipe.stages;
   const last = stages[stages.length - 1];
   const limit = todayAt(k);
+  const won: WonDeal[] = [];
   for (let m = 11; m >= 0; m--) {
     const n = Math.round(rate * 1.08 ** (11 - m));
     const [pWon, pLost] = m >= 2 ? [0.6, 0.28] : m === 1 ? [0.45, 0.2] : [0.2, 0.08];
@@ -181,7 +182,38 @@ export async function seedDealHistory(k: Kit, pipe: any, deals: DealRef[]) {
       if (!o?.id) continue;
       dateDeal(k, o.id, created, closed, closed ?? new Date(Math.min(Date.parse(created) + int(k, 0, back) * DAY, limit)).toISOString());
       deals.push({ id: o.id, name, value, status });
+      if (status === 'won' && closed) won.push({ id: o.id, created, closed });
     }
+  }
+  keepRecentWins(k, won, limit);
+}
+
+interface WonDeal {
+  id: string;
+  created: string;
+  closed: string;
+}
+
+/** Wins the dashboard's default range (30 days) shows at the least – a thriving company closes deals every month. */
+const RECENT_WINS = 2;
+
+/**
+ * Whatever the draws were, the last four weeks hold a couple of wins: when they don't, the latest wins of a month that has more
+ * than one close a few weeks later instead. No new draw (the rest of the demo stays the same) and no month loses its last win.
+ */
+function keepRecentWins(k: Kit, won: WonDeal[], limit: number) {
+  const recentFrom = limit - 28 * DAY;
+  let missing = RECENT_WINS - won.filter((w) => Date.parse(w.closed) >= recentFrom).length;
+  const perMonth = new Map<string, number>();
+  for (const w of won) perMonth.set(w.closed.slice(0, 7), (perMonth.get(w.closed.slice(0, 7)) ?? 0) + 1);
+  for (const w of [...won].sort((a, b) => b.closed.localeCompare(a.closed))) {
+    if (missing <= 0) return;
+    const month = w.closed.slice(0, 7);
+    if (Date.parse(w.closed) >= recentFrom || (perMonth.get(month) ?? 0) < 2) continue;
+    perMonth.set(month, (perMonth.get(month) ?? 0) - 1);
+    const closed = new Date(limit - (3 + missing * 8) * DAY).toISOString();
+    dateDeal(k, w.id, w.created, closed, closed);
+    missing--;
   }
 }
 

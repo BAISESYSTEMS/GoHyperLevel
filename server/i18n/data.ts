@@ -1,0 +1,61 @@
+import type { IncomingMessage } from 'node:http';
+import { makeTranslator, type Translator } from './translate.js';
+
+/**
+ * Texts the server builds for the web app's screens – catalogue names and descriptions, status lines, hints, labels of
+ * built-in presets – in the app's language. Each area keeps a dictionary German → English and Spanish under
+ * server/i18n/data/ (keys are the German texts in the code; `{v0}`, `{v1}` … stand for the values of a template
+ * literal, see translate.ts). A route passes its answer through `localizeData` with the names of the fields that hold
+ * such texts, or a single text through `dataText`. Only known texts are replaced, so names people typed and stored
+ * values stay as they are. Requests without the header x-pghl-lang (other clients, the API) keep German.
+ */
+export type DataLang = 'en' | 'es';
+
+/** One area's texts: the German text → its English and its Spanish version (same keys in both). */
+export interface DataDict {
+  readonly en: Readonly<Record<string, string>>;
+  readonly es: Readonly<Record<string, string>>;
+}
+
+/** The language the web app asked for (header x-pghl-lang), or null for German and for every other client. */
+export function dataLang(req: IncomingMessage | undefined): DataLang | null {
+  const lang = String(req?.headers['x-pghl-lang'] ?? '');
+  return lang === 'en' || lang === 'es' ? lang : null;
+}
+
+const translators = new WeakMap<object, Translator>();
+
+function translator(map: Readonly<Record<string, string>>): Translator {
+  let t = translators.get(map);
+  if (!t) {
+    t = makeTranslator(map as Record<string, string>);
+    translators.set(map, t);
+  }
+  return t;
+}
+
+/** One text in the requested language (unchanged for German and for texts the dictionary does not know). */
+export function dataText(text: string, lang: DataLang | null, dict: DataDict): string {
+  return lang && text ? translator(dict[lang])(text) : text;
+}
+
+/**
+ * A copy of `value` with the strings in the named fields translated (also strings in arrays under such a field).
+ * Other fields are walked into but left alone, so ids, stored values and user data keep their text.
+ */
+export function localizeData<T>(value: T, lang: DataLang | null, dict: DataDict, fields: readonly string[]): T {
+  if (!lang) return value;
+  const t = translator(dict[lang]);
+  const names = new Set(fields);
+  const walk = (v: unknown, translate: boolean): unknown => {
+    if (typeof v === 'string') return translate ? t(v) : v;
+    if (Array.isArray(v)) return v.map((x) => walk(x, translate));
+    if (v && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype) {
+      const out: Record<string, unknown> = {};
+      for (const [k, x] of Object.entries(v)) out[k] = walk(x, names.has(k));
+      return out;
+    }
+    return v;
+  };
+  return walk(value, false) as T;
+}

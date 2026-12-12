@@ -1,3 +1,7 @@
+<!-- Thanks! We go through open pull requests once a week (usually Mondays, Europe/Berlin). Accepted ones are ported into the
+     main codebase with you as co-author and then closed with a link to the release – see CONTRIBUTING.md,
+     "How pull requests are reviewed and merged". -->
+
 ## What and why
 
 <!-- What does this change do, and which problem does it solve? Link issues: Fixes #123 -->

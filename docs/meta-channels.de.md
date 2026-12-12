@@ -1,4 +1,4 @@
-[English](meta-channels.md) · **Deutsch**
+[English](meta-channels.md) · **Deutsch** · [Español](meta-channels.es.md)
 
 # WhatsApp, Messenger & Instagram
 

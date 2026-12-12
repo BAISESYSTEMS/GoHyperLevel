@@ -24,6 +24,9 @@ import { openSettings, sealSettings } from './secrets.js';
 import { serveStatic } from './static.js';
 import { sha256 } from './util.js';
 import { errorText } from '../i18n/errors-en.js';
+import { errorTextEs } from '../i18n/errors-es.js';
+import { dataText, type DataLang } from '../i18n/data.js';
+import { AI_PROBLEM_TEXTS } from '../i18n/data/status.js';
 
 export interface Config {
   port: number;
@@ -94,6 +97,8 @@ export interface LocationRow {
 
 export interface Module {
   name: string;
+  /** Idempotent schema repair, run on every startup before any module’s SQL migrations. */
+  beforeMigrations?(db: Db): void;
   /** Ordered, named SQL migrations. Names must never change once shipped. */
   migrations?: [name: string, sql: string][];
   register(app: App): void;
@@ -185,6 +190,12 @@ export function createApp(config: Config, modules: Module[]) {
     },
   };
 
+  try {
+    db.tx(() => { for (const m of modules) m.beforeMigrations?.(db); });
+  } catch (error) {
+    db.close();
+    throw error;
+  }
   for (const m of modules) for (const [name, sql] of m.migrations ?? []) db.migrate(`${m.name}:${name}`, sql);
   // Planner statistics for tables and indexes that have none yet (new indexes from the migrations above).
   db.optimize(true);
@@ -266,9 +277,15 @@ export function createApp(config: Config, modules: Module[]) {
 const bodylessMethod = (m: string) => m === 'GET' || m === 'HEAD' || m === 'OPTIONS';
 
 function send(res: ServerResponse, status: number, body: unknown, headers: Record<string, string> = {}) {
-  // Error texts in English when the web app is in English (header x-pghl-lang, server/i18n/errors-en.ts). Other clients keep German.
-  if (body && typeof body === 'object' && typeof (body as { error?: unknown }).error === 'string' && String((res.req as IncomingMessage | undefined)?.headers['x-pghl-lang'] ?? '') === 'en') {
-    body = { ...(body as object), error: errorText((body as { error: string }).error) };
+  // Error texts in the web app's language (header x-pghl-lang: server/i18n/errors-en.ts, errors-es.ts). Other clients keep German.
+  const lang = String((res.req as IncomingMessage | undefined)?.headers['x-pghl-lang'] ?? '');
+  const translate = lang === 'en' ? errorText : lang === 'es' ? errorTextEs : undefined;
+  if (translate && body && typeof body === 'object' && typeof (body as { error?: unknown }).error === 'string') {
+    body = { ...(body as object), error: translate((body as { error: string }).error) };
+  }
+  // Why the AI cannot work (app.services.aiReady), which several screens show as `ai_problem`: translated once here (server/i18n/data/status.ts).
+  if (translate && body && typeof body === 'object' && typeof (body as { ai_problem?: unknown }).ai_problem === 'string') {
+    body = { ...(body as object), ai_problem: dataText((body as { ai_problem: string }).ai_problem, lang as DataLang, AI_PROBLEM_TEXTS) };
   }
   const json = JSON.stringify(body ?? null);
   void sendBody(res, status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers }, json);
@@ -307,6 +324,8 @@ async function sendBody(res: ServerResponse, status: number, headers: Record<str
 
 /** Simple per-IP limiters (loopback, i.e. the MCP relay, is exempt); one bucket per purpose. */
 const buckets = new Map<string, Map<string, { n: number; at: number }>>();
+/** How precise "last used" on API keys is; finer would mean a database write on every API request. */
+export const KEY_USE_RESOLUTION_MS = 60_000;
 function overLimit(ip: string, max: number, bucket = 'api'): boolean {
   if (ip === '127.0.0.1' || ip === '::1' || ip === '::ffff:127.0.0.1') return false;
   let hits = buckets.get(bucket);
@@ -571,7 +590,9 @@ function authenticate(app: App, ctx: Ctx, auth: string) {
       keyUser = { id: u.id, email: u.email, name: u.name, role: u.role, locations: JSON.parse(u.locations || '[]'), permissions: u.permissions ? JSON.parse(u.permissions) : null };
       if (keyUser.role !== 'admin' && !keyUser.locations.includes(key.location_id)) throw new HttpError(403, 'Der Nutzer dieses API-Schlüssels hat keinen Zugriff mehr auf den Sub-Account');
     }
-    app.db.run('UPDATE api_keys SET last_used_at = ? WHERE id = ?', new Date().toISOString(), key.id);
+    // At most once a minute: a write on every request would also throw away every cached result (db.memo).
+    const usedAt = new Date();
+    app.db.run('UPDATE api_keys SET last_used_at = ? WHERE id = ? AND (last_used_at IS NULL OR last_used_at < ?)', usedAt.toISOString(), key.id, new Date(usedAt.getTime() - KEY_USE_RESOLUTION_MS).toISOString());
     ctx.locationId = key.location_id;
     ctx.viaApiKey = true;
     ctx.via = isRelay(ctx) ? 'mcp' : 'api_key';

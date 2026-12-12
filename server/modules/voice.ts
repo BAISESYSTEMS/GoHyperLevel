@@ -24,6 +24,8 @@ import { resolveTtsVoice } from '../services/companion-prefs.js';
 
 /** One person may start this many calls of a kind per minute (the providers bill per use). */
 const RATE: Record<string, number> = { transcribe: 40, speak: 40, test: 15 };
+/** The language the companion says it speaks (`lang` of a speak request): one of the app's languages, else none. */
+const spokenLang = (v: unknown): 'de' | 'en' | 'es' | undefined => (v === 'de' || v === 'en' || v === 'es' ? v : undefined);
 
 export const voiceModule: Module = {
   name: 'voice',
@@ -293,7 +295,7 @@ export const voiceModule: Module = {
       const asked = str(b.voice, 'Stimme', { max: 120 });
       if (asked && !VOICE_RE.test(asked)) throw bad('Stimme: ungültige Zeichen');
       // "auto" is the Jarvis voice of whichever provider ends up speaking (Google: by language, kie.ai: Brian, others: their default)
-      const voiceFor = (provider: string | undefined) => (asked === 'auto' ? resolveTtsVoice(asked, b.lang === 'en' ? 'en' : 'de', provider ?? '') : asked);
+      const voiceFor = (provider: string | undefined) => (asked === 'auto' ? resolveTtsVoice(asked, spokenLang(b.lang) ?? 'de', provider ?? '') : asked);
       const wantConn = str(b.connection_id, 'Verbindung', { max: 120 });
       const wantProvider = str(b.provider, 'Anbieter', { max: 40 });
       const prefs = prefsOf(ctx.locationId, ctx.user?.id);
@@ -324,7 +326,7 @@ export const voiceModule: Module = {
       const text = str(b.text, 'Text', { required: true, max: MAX_TTS_CHARS });
       const { connectionId, voice, inherit } = speaker(ctx, b);
       // the companion says which language it speaks (kie.ai/ElevenLabs Turbo is told it; otherwise the sub-account's setting)
-      const language = b.lang === 'en' || b.lang === 'de' ? b.lang : undefined;
+      const language = spokenLang(b.lang);
       try {
         const out = await synthesize(app, { locationId: ctx.locationId, text, connectionId, voice, inherit, language });
         if (ctx.query.get('format') === 'json' || b.format === 'json') return { audio: dataUrl(out.mime, out.data), mime: out.mime, ms: out.ms, chars: out.chars };

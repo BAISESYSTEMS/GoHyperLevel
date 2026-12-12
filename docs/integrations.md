@@ -1,4 +1,4 @@
-**English** · [Deutsch](integrations.de.md)
+**English** · [Deutsch](integrations.de.md) · [Español](integrations.es.md)
 
 # Integrations: Zapier, Make, n8n, REST hooks, inbound webhooks, HubSpot migration, Lexware Office/sevDesk
 

@@ -22,6 +22,8 @@ import { WERKSTATT_ROUTES } from '../services/werkstatt/plan.js';
 import { loadPolicy, mayBuild } from '../services/werkstatt/policy.js';
 import { probeSandbox } from '../services/werkstatt/sandbox.js';
 import { activeFor, canManage, createPlugin, getPlugin, getPluginBySlug, getVersion, installsOf, manifestOrThrow, resolveFor, versionsOf, type ActivePlugin, type PluginRow, type VersionRow } from '../services/werkstatt/store.js';
+import { dataLang, dataText, localizeData, type DataLang } from '../i18n/data.js';
+import { WERKSTATT_TEXTS, sandboxReason, werkstattEffort, werkstattScopes, werkstattText } from '../i18n/data/werkstatt.js';
 
 /**
  * Plugin runtime: the registry (plugins, versions, installs), the isolated UI (host page + sandboxed frame),
@@ -50,6 +52,34 @@ const userRow = (r: any): User => ({ id: r.id, email: r.email, name: r.name, rol
 /** Admin or a team member with access to the sub-account's settings. */
 const isTeam = (u: User | undefined) => !!u && (u.role === 'admin' || !u.permissions || u.permissions.includes('settings'));
 const mayOpen = (u: User, locationId: string) => u.role === 'admin' || u.locations.includes(locationId);
+
+// --- answers in the web app's language (header x-pghl-lang; server/i18n/data/werkstatt.ts) ------------------------------------
+// Only texts the server wrote: permission labels, check results, badges, kill reasons, errors. Plugin names,
+// descriptions, manifests and changelogs the AI or a person wrote stay as they are (an unknown text is never touched).
+type Obj = Record<string, any>;
+const wt = (s: unknown, lang: DataLang | null) => (typeof s === 'string' ? werkstattText(s, lang) : s);
+/** healthOf: the last error. */
+export const localHealth = <T extends Obj | undefined>(h: T, lang: DataLang | null): T => (!lang || !h ? h : { ...h, last_error: wt(h.last_error, lang) });
+/** pluginBrief: the permissions, the kill reason and the last error. */
+export const localBrief = <T extends Obj>(b: T, lang: DataLang | null): T =>
+  !lang ? b : { ...b, scopes: werkstattScopes(b.scopes ?? [], lang), killed_reason: wt(b.killed_reason, lang), ...(b.health ? { health: localHealth(b.health, lang) } : {}) };
+/** The signature of a version or an imported bundle. */
+const localSignature = <T extends Obj | null | undefined>(s: T, lang: DataLang | null): T => (!lang || !s ? s : { ...s, label: wt(s.label, lang), ...(typeof s.warning === 'string' ? { warning: wt(s.warning, lang) } : {}) });
+/** versionBrief: badges, changelog, check results and the diff. */
+const localVersion = <T extends Obj>(v: T, lang: DataLang | null): T => {
+  if (!lang) return v;
+  const b = v.badges ?? {};
+  const effort = werkstattEffort({ label: b.effort, note: b.effort_note }, lang);
+  return {
+    ...v,
+    badges: { ...b, tests_detail: wt(b.tests_detail, lang), signature: localSignature(b.signature, lang), effort: effort.label, effort_note: effort.note },
+    changelog: wt(v.changelog, lang),
+    issues: (v.issues ?? []).map((i: unknown) => wt(i, lang)),
+    diff: v.diff && Array.isArray(v.diff.summary) ? { ...v.diff, summary: v.diff.summary.map((s: unknown) => wt(s, lang)) } : v.diff,
+  };
+};
+/** Runs and events: the error detail. */
+const localDetails = <T extends Obj>(rows: T[], lang: DataLang | null): T[] => (lang ? rows.map((r) => ({ ...r, detail: wt(r.detail, lang) })) : rows);
 
 /** When a job runs next: hourly (minute from `at`), daily at `at`, weekly on `weekday` at `at` – local time of the sub-account. */
 export function nextRun(job: { every: string; at?: string; weekday?: number }, tz: string, from: Date): Date {
@@ -215,7 +245,7 @@ export const pluginsModule: Module = {
     // --- listing and detail ------------------------------------------------------------------------------------------------
     router.get('/api/plugins', 'location', (ctx) => {
       const u = actor(ctx);
-      return { plugins: visible(u, ctx.locationId).map((p) => pluginBrief(p, u, ctx.locationId)), names: NAMES };
+      return { plugins: visible(u, ctx.locationId).map((p) => localBrief(pluginBrief(p, u, ctx.locationId), dataLang(ctx.req))), names: NAMES };
     });
     /** For the app shell: menu pages, contact/deal panels and dashboard widgets of the plugins that are on here. */
     router.get('/api/plugins/active', 'location', (ctx) => {
@@ -231,13 +261,19 @@ export const pluginsModule: Module = {
         .filter((a) => a.manifest.entries.actions?.length)
         .flatMap((a) => (a.manifest.entries.actions ?? []).map((x) => ({ plugin: a.plugin.id, slug: a.plugin.slug, plugin_name: a.plugin.name, action: x.id, label: x.label, fields: x.fields ?? [] }))),
     );
-    router.get('/api/plugins/sandbox', 'admin', async () => ({ ...(await probeSandbox()), policy: loadPolicy(app).server_logic }));
+    router.get('/api/plugins/sandbox', 'admin', async (ctx) => {
+      const s = await probeSandbox();
+      return { ...s, ...(s.reason ? { reason: sandboxReason(s.reason, dataLang(ctx.req)) } : {}), policy: loadPolicy(app).server_logic };
+    });
     router.get('/api/plugins/examples', 'location', (ctx) => {
       const u = user(ctx);
+      const lang = dataLang(ctx.req);
+      const tx = (s: string) => dataText(s, lang, WERKSTATT_TEXTS);
       return EXAMPLE_KEYS.map((k) => {
         const e = EXAMPLES[k];
         const mine = db.get<{ id: string }>('SELECT id FROM plugins WHERE slug LIKE ? AND owner_user_id = ?', `${k}%`, u.id);
-        return { key: k, name: e.manifest.name, icon: e.manifest.icon, description: e.manifest.description, scopes: scopesOut(e.manifest.scopes), entries: entriesOf(e.manifest), wish: e.wish, installed: mine?.id ?? null };
+        // The examples are the server's own texts: name, description, wish and entry titles in the app's language (the installed plugin keeps German).
+        return { key: k, name: tx(e.manifest.name), icon: e.manifest.icon, description: tx(e.manifest.description), scopes: werkstattScopes(scopesOut(e.manifest.scopes), lang), entries: localizeData(entriesOf(e.manifest), lang, WERKSTATT_TEXTS, ['title', 'label']), wish: tx(e.wish), installed: mine?.id ?? null };
       });
     });
     router.post('/api/plugins/examples/:key/install', 'location', async (ctx) => {
@@ -257,21 +293,22 @@ export const pluginsModule: Module = {
       }
       activateVersion(app, p, version, u, version.manifest.scopes);
       upsertInstall(app, { pluginId: p.id, locationId: ctx.locationId, userId: u.id, consent: version.manifest.scopes, by: u.id });
-      return pluginBrief(getPlugin(app, p.id)!, u, ctx.locationId);
+      return localBrief(pluginBrief(getPlugin(app, p.id)!, u, ctx.locationId), dataLang(ctx.req));
     });
 
     router.get('/api/plugins/:id', 'location', (ctx) => {
       const u = actor(ctx);
       const p = seeing(u, ctx.locationId, ctx.params.id);
-      const brief = pluginBrief(p, u, ctx.locationId);
+      const lang = dataLang(ctx.req);
+      const brief = localBrief(pluginBrief(p, u, ctx.locationId), lang);
       const mine = canManage(u, p);
       const cur = getVersion(app, p.active_version_id);
       return {
         ...brief,
         manifest: cur?.manifest ?? null,
-        versions: mine ? versionsOf(app, p.id).map((v) => versionBrief(v, p)) : cur ? [versionBrief(cur, p)] : [],
+        versions: (mine ? versionsOf(app, p.id).map((v) => versionBrief(v, p)) : cur ? [versionBrief(cur, p)] : []).map((v) => localVersion(v, lang)),
         installs: mine ? installsOf(app, p.id).map((i) => ({ id: i.id, location: loc(i.location_id)?.name ?? '', location_id: i.location_id, private: !!i.user_id, enabled: i.enabled === 1, version_id: i.version_id, created_at: i.created_at })) : undefined,
-        runs: mine ? db.all('SELECT kind, entry_id, status, detail, ms, created_at FROM plugin_runs WHERE plugin_id = ? ORDER BY created_at DESC LIMIT 20', p.id) : undefined,
+        runs: mine ? localDetails(db.all('SELECT kind, entry_id, status, detail, ms, created_at FROM plugin_runs WHERE plugin_id = ? ORDER BY created_at DESC LIMIT 20', p.id), lang) : undefined,
         created_count: mine ? db.get<{ n: number }>('SELECT COUNT(*) AS n FROM plugin_created WHERE plugin_id = ? AND location_id = ?', p.id, ctx.locationId)!.n : undefined,
         wish: p.wish_id ? (db.get('SELECT id, title FROM feedback_items WHERE id = ?', p.wish_id) ?? null) : null,
       };
@@ -284,7 +321,7 @@ export const pluginsModule: Module = {
       const v = getVersion(app, ctx.params.vid);
       if (!v || v.plugin_id !== p.id) throw notFound('Version nicht gefunden');
       const r = activateVersion(app, p, v, u, Array.isArray(ctx.body?.consent) ? ctx.body.consent.map(String) : undefined);
-      return { ...pluginBrief(getPlugin(app, p.id)!, u, ctx.locationId), new_scopes: r.newScopes };
+      return { ...localBrief(pluginBrief(getPlugin(app, p.id)!, u, ctx.locationId), dataLang(ctx.req)), new_scopes: r.newScopes };
     });
     /** Wider rollout: privat → Sub-Account (team) → Agentur-weit (admin). The Marktplatz has its own route (review first). */
     router.post('/api/plugins/:id/scope', 'location', (ctx) => {
@@ -316,7 +353,7 @@ export const pluginsModule: Module = {
         db.run('DELETE FROM plugin_installs WHERE plugin_id = ? AND location_id <> ?', p.id, homeLoc);
         db.run('UPDATE plugin_installs SET user_id = ?, updated_at = ? WHERE plugin_id = ? AND location_id = ? AND user_id IS NULL', p.owner_user_id ?? u.id, now(), p.id, homeLoc);
       } else throw bad('Bereich: private, location oder agency.');
-      return pluginBrief(getPlugin(app, p.id)!, u, ctx.locationId);
+      return localBrief(pluginBrief(getPlugin(app, p.id)!, u, ctx.locationId), dataLang(ctx.req));
     });
     /** Switch the plugin on/off for this sub-account (or just for me, if it is private). */
     router.post('/api/plugins/:id/toggle', 'location', (ctx) => {
@@ -332,7 +369,7 @@ export const pluginsModule: Module = {
         else if (p.scope === 'agency') upsertInstall(app, { pluginId: p.id, locationId: ctx.locationId, userId: null, enabled, consent: getVersion(app, p.active_version_id)?.manifest.scopes ?? [], by: u.id });
         else throw notFound('Das Plugin ist hier nicht installiert.');
       }
-      return pluginBrief(p, u, ctx.locationId);
+      return localBrief(pluginBrief(p, u, ctx.locationId), dataLang(ctx.req));
     });
     /** Uninstall from this sub-account. `cleanup`: also remove the data the plugin stored and the records it created. */
     router.post('/api/plugins/:id/uninstall', 'location', async (ctx) => {
@@ -363,7 +400,7 @@ export const pluginsModule: Module = {
       const u = user(ctx);
       const p = managing(u, ctx.locationId, ctx.params.id);
       const r = rollbackPlugin(app, p, u, ctx.body?.version_id ? String(ctx.body.version_id) : undefined);
-      return { ...r, plugin: pluginBrief(getPlugin(app, p.id)!, u, ctx.locationId) };
+      return { ...r, plugin: localBrief(pluginBrief(getPlugin(app, p.id)!, u, ctx.locationId), dataLang(ctx.req)) };
     });
     router.post('/api/plugins/:id/kill', 'admin', (ctx) => {
       const p = pluginOrThrow(app, ctx.params.id);
@@ -379,7 +416,7 @@ export const pluginsModule: Module = {
       const u = user(ctx);
       const p = managing(u, ctx.locationId, ctx.params.id);
       const rows = db.all('SELECT kind, detail, ms, created_at FROM plugin_events WHERE plugin_id = ? ORDER BY created_at DESC LIMIT 30', p.id);
-      return { health: healthOf(app, p.id), events: rows, kill: loadPolicy(app).kill };
+      return { health: localHealth(healthOf(app, p.id), dataLang(ctx.req)), events: localDetails(rows, dataLang(ctx.req)), kill: loadPolicy(app).kill };
     });
 
     // --- export / import ------------------------------------------------------------------------------------------------------------
@@ -412,13 +449,13 @@ export const pluginsModule: Module = {
       }
       activateVersion(app, p, version, u, version.manifest.scopes);
       upsertInstall(app, { pluginId: p.id, locationId: ctx.locationId, userId: u.id, consent: version.manifest.scopes, by: u.id });
-      return { ...pluginBrief(getPlugin(app, p.id)!, u, ctx.locationId), intact: b.intact, signature: b.signature };
+      return { ...localBrief(pluginBrief(getPlugin(app, p.id)!, u, ctx.locationId), dataLang(ctx.req)), intact: b.intact, signature: localSignature(b.signature, dataLang(ctx.req)) };
     });
     /** Dry-run of an import: shows what the bundle asks for (the consent screen), creates nothing. */
     router.post('/api/plugins/import/preview', 'location', (ctx) => {
       user(ctx);
       const b = parseBundle(ctx.body?.bundle ?? ctx.body, trustedKeys(app));
-      return { signature: b.signature, pro_required: b.signature.state === 'signed' && !!proProblem(app, 'signed'), name: b.manifest.name, version: b.manifest.version, description: b.manifest.description, icon: b.manifest.icon, scopes: scopesOut(b.manifest.scopes), risk: riskOf(b.manifest.scopes), entries: entriesOf(b.manifest), intact: b.intact, consent_required: b.manifest.scopes };
+      return { signature: localSignature(b.signature, dataLang(ctx.req)), pro_required: b.signature.state === 'signed' && !!proProblem(app, 'signed'), name: b.manifest.name, version: b.manifest.version, description: b.manifest.description, icon: b.manifest.icon, scopes: werkstattScopes(scopesOut(b.manifest.scopes), dataLang(ctx.req)), risk: riskOf(b.manifest.scopes), entries: entriesOf(b.manifest), intact: b.intact, consent_required: b.manifest.scopes };
     });
 
     // --- the bridge (UI side): host page → here ---------------------------------------------------------------------------

@@ -65,14 +65,28 @@ function literalValue(n) {
   return undefined;
 }
 
-/** Languages, the source language and the namespaces (with their files) from web/src/i18n/registry.ts. */
-export function readRegistry(root = repoRoot) {
-  const sf = parse('registry.ts', read(`${I18N}/registry.ts`, root));
+/** The top-level constants of a source file: name → initializer. */
+function constsOf(sf) {
   const consts = {};
   sf.forEachChild((s) => {
     if (!ts.isVariableStatement(s)) return;
     for (const d of s.declarationList.declarations) if (ts.isIdentifier(d.name)) consts[d.name.text] = d.initializer;
   });
+  return consts;
+}
+
+/**
+ * Languages, the source language and the namespaces (with their files) from web/src/i18n/registry.ts; the catalog
+ * loaders (CATALOGS) from web/src/i18n/catalogs.ts, or from the registry when there is no such file.
+ */
+export function readRegistry(root = repoRoot) {
+  const regSf = parse('registry.ts', read(`${I18N}/registry.ts`, root));
+  const consts = constsOf(regSf);
+  let sf = regSf;
+  if (!consts.CATALOGS && exists(`${I18N}/catalogs.ts`, root)) {
+    sf = parse('catalogs.ts', read(`${I18N}/catalogs.ts`, root));
+    consts.CATALOGS = constsOf(sf).CATALOGS;
+  }
   const locales = Object.keys(literalValue(consts.LOCALES) ?? {});
   const source = literalValue(consts.SOURCE_LOCALE);
   const namespaces = literalValue(consts.NAMESPACES) ?? {};

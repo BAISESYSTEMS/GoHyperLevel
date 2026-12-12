@@ -1,4 +1,5 @@
 import { currentLocation } from '../api';
+import { getLocale, tr } from '../i18n';
 
 /**
  * Voice in the browser, Android WebView and PWA: recording with MediaRecorder (→ the server's speech to text, see
@@ -18,11 +19,12 @@ export function recordingMime(): string {
 
 /** Why recording failed, in words for people. */
 export function micError(e: unknown): string {
+  const t = tr('agents');
   const name = (e as DOMException)?.name;
-  if (name === 'NotAllowedError' || name === 'SecurityError') return 'Der Browser darf das Mikrofon nicht benutzen – bitte in den Seiteneinstellungen erlauben.';
-  if (name === 'NotFoundError' || name === 'OverconstrainedError') return 'Kein Mikrofon gefunden.';
-  if (name === 'NotReadableError') return 'Das Mikrofon wird gerade von einer anderen App benutzt.';
-  return (e as Error)?.message || 'Aufnahme nicht möglich.';
+  if (name === 'NotAllowedError' || name === 'SecurityError') return t('Der Browser darf das Mikrofon nicht benutzen – bitte in den Seiteneinstellungen erlauben.');
+  if (name === 'NotFoundError' || name === 'OverconstrainedError') return t('Kein Mikrofon gefunden.');
+  if (name === 'NotReadableError') return t('Das Mikrofon wird gerade von einer anderen App benutzt.');
+  return (e as Error)?.message || t('Aufnahme nicht möglich.');
 }
 
 export interface RecordingHandle {
@@ -129,7 +131,7 @@ function watchSilence(stream: MediaStream, o: { ms: number; waitMs?: number; onS
 
 const headers = (extra: Record<string, string> = {}): Record<string, string> => {
   const loc = currentLocation();
-  return { 'x-pghl': '1', ...(loc ? { 'x-location-id': loc } : {}), ...extra };
+  return { 'x-pghl': '1', 'x-pghl-lang': getLocale(), ...(loc ? { 'x-location-id': loc } : {}), ...extra };
 };
 
 async function readError(r: Response): Promise<string> {

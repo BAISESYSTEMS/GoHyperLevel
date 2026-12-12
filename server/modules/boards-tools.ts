@@ -4,6 +4,8 @@ import { checkArea, bodyLocation, scope } from '../services/mobile.js';
 import { OP_NAMES } from '../services/boards-patch.js';
 import { LIMITS, parseSpec } from '../services/boards-model.js';
 import type { BoardRow } from '../services/boards-store.js';
+import { localizeBoardData } from '../services/boards-data-i18n.js';
+import { dataLang } from '../i18n/data.js';
 import type { Tool } from './mcp.js';
 
 /**
@@ -191,7 +193,7 @@ export const boardsToolsModule: Module = {
       ctx.skipAfterWrite = true;
       const ids = String(ctx.query.get('ids') ?? '').split(',').filter(Boolean).slice(0, LIMITS.widgets);
       const data = await B().data(c, board, ids.length ? ids : undefined);
-      return { version: board.head, data };
+      return { version: board.head, data: localizeBoardData(data, parseSpec(board.spec), dataLang(ctx.req)) };
     });
   },
 };

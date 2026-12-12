@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
+import { useT } from '../i18n';
 
 /** What the user is looking at – sent with every message (the agent's `ui_context` tool reads it). */
 export interface UiContext {
@@ -53,6 +54,8 @@ const PAGE_LABELS: Record<string, string> = {
   focus: 'Fokus-Modus',
 };
 
+const PAGE_LABEL_TEXTS = new Set(Object.values(PAGE_LABELS));
+
 // Record pages whose second segment is an id (server/services/agent-context.ts resolves them; tabs come back without a record).
 const WITH_ENTITY = new Set(['contacts', 'companies', 'conversations', 'tickets', 'invoices', 'canvas', 'wiki', 'forms', 'funnels', 'workflows', 'courses', 'campaigns', 'contracts', 'webinars']);
 
@@ -72,6 +75,7 @@ export function currentRoute(): string {
 
 /** The context chip: page label plus the open record (resolved with the user's rights). */
 export function useUiContext(route: string, enabled: boolean): UiContext {
+  const t = useT('agents');
   const [ctx, setCtx] = useState<UiContext>({ route });
   useEffect(() => {
     const [page, id] = route.split('/');
@@ -87,5 +91,6 @@ export function useUiContext(route: string, enabled: boolean): UiContext {
       alive = false;
     };
   }, [route, enabled]);
-  return ctx;
+  // The page names are German constants; the open record's name comes from the server and stays as it is.
+  return useMemo(() => (ctx.label && PAGE_LABEL_TEXTS.has(ctx.label) ? { ...ctx, label: t(ctx.label) } : ctx), [ctx, t]);
 }

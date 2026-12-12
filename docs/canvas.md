@@ -1,3 +1,5 @@
+**English** · [Español](canvas.es.md)
+
 # Canvas – infinite boards for drawing, planning and design
 
 The Canvas is HyperLevel's whiteboard and design surface: an infinite board per sub-account where people

@@ -171,6 +171,11 @@ your proxy (`PGHL_PROXY_HOPS`), never one a client made up.
   them (e-mail, full name, phone) keep the action but lose the summary, and other records' timelines say `[gelöscht]`
   instead of the name. Agency-wide by e-mail:
   `/api/agency/privacy/export|erase`. MCP: `ghl_contact_privacy_export`, `ghl_contact_erase`.
+- **A whole sub-account** (a client that leaves – what an agency as processor hands back or deletes, GDPR Art. 28(3)(g)):
+  *Einstellungen → Sub-Accounts → Exportieren* (`GET /api/locations/:id/export`, admins only) downloads a ZIP with one JSON and
+  one CSV per table, the sub-account's users and its files – the same content as the cloud export, without passwords, tokens or
+  keys; the audit log records it. *Löschen* (`DELETE /api/locations/:id`) then erases every row and file of the sub-account. In
+  cloud mode the operator reaches only sub-accounts that are open for support. Tests: `tests/location-export.test.ts`.
 - **Deleting a login** (a team member, a cloud team member or the logins of a deleted client account) also removes what was
   private to the person: AI assistant chats with their uploads and pending confirmations, Custom-GPT keys, personal tokens for
   outside MCP servers, login and connect leftovers, the own notification lists, private views and reports, and the person's

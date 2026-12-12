@@ -27,6 +27,8 @@ import {
   resolveConnection,
 } from '../services/genmedia/engine.js';
 import { adapterFor, catalogue } from '../services/genmedia/index.js';
+import { dataLang, dataText } from '../i18n/data.js';
+import { AI_SETTINGS_TEXTS } from '../i18n/data/ai-settings.js';
 import { ASPECTS, EXT, MAX_INPUT_BYTES, parseRange, sniff } from '../services/genmedia/media.js';
 import { GENMEDIA_TOOLS, workflowActions } from '../services/genmedia/tools.js';
 import { BYOK_MISSING, CAPABILITIES, CAPABILITY_LABEL, ProviderError, type Capability } from '../services/genmedia/types.js';
@@ -130,7 +132,7 @@ export const genmediaModule: Module = {
       const connections = reg ? await listConnections(app, ctx.locationId) : [];
       return {
         available: !!reg,
-        message: !reg || !connections.length ? BYOK_MISSING : null,
+        message: !reg || !connections.length ? dataText(BYOK_MISSING, dataLang(ctx.req), AI_SETTINGS_TEXTS) : null,
         connections,
         providers: catalogue(),
         capabilities: CAPABILITIES.map((c) => ({ id: c, label: CAPABILITY_LABEL[c] })),
@@ -141,9 +143,11 @@ export const genmediaModule: Module = {
     });
     router.get('/api/genmedia/connections', 'location', async (ctx) => {
       const cap = String(ctx.query.get('capability') ?? '') as Capability;
-      if (!registry(app)) return { available: false, message: BYOK_MISSING, connections: [] };
+      // The hint in the web app's language (server/i18n/data/ai-settings.ts).
+      const missing = dataText(BYOK_MISSING, dataLang(ctx.req), AI_SETTINGS_TEXTS);
+      if (!registry(app)) return { available: false, message: missing, connections: [] };
       const connections = await listConnections(app, ctx.locationId, CAPABILITIES.includes(cap) ? cap : undefined);
-      return { available: true, message: connections.length ? null : BYOK_MISSING, connections };
+      return { available: true, message: connections.length ? null : missing, connections };
     });
 
     const voiceCache = new Map<string, { at: number; list: any[] }>();

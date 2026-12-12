@@ -48,6 +48,7 @@ export default {
   Ratenzahlung: 'Payment plans',
   Mahnwesen: 'Dunning',
   SEPA: 'SEPA',
+  'SEPA-Lastschrift': 'SEPA direct debit',
   'Online-Shop': 'Online store',
   Gutscheine: 'Gift cards',
   Affiliates: 'Affiliates',

@@ -1,5 +1,6 @@
 import { use, useSyncExternalStore } from 'react';
-import { CATALOGS, LOCALES, SOURCE_LOCALE, type Catalog, type Locale, type Namespace, type PluralForms } from './registry';
+import type { CATALOGS } from './catalogs';
+import { LOCALES, SOURCE_LOCALE, type Catalog, type Locale, type Namespace, type PluralForms } from './registry';
 
 /**
  * The language layer of the app – no library, about 1.5 KB gzip in the first download (docs/translating.md):
@@ -42,6 +43,17 @@ const FAILED: Catalog = Object.freeze({});
 const used = new Set<Namespace>(['core', 'errors']);
 const listeners = new Set<() => void>();
 
+/** The map of catalog chunks, fetched with the first catalog of another language – German never downloads it. */
+let catalogMap: Promise<typeof CATALOGS> | undefined;
+const catalogsOf = (): Promise<typeof CATALOGS> =>
+  (catalogMap ??= import('./catalogs').then(
+    (m) => m.CATALOGS,
+    (e: unknown) => {
+      catalogMap = undefined; // the next switch tries again
+      throw e;
+    },
+  ));
+
 const slot = (l: Locale, ns: Namespace) => `${l}:${ns}`;
 const ready = (l: Locale, ns: Namespace) => l === SOURCE_LOCALE || catalogs.has(slot(l, ns));
 
@@ -50,12 +62,16 @@ function load(l: Locale, ns: Namespace): Promise<void> {
   const k = slot(l, ns);
   let p = pending.get(k);
   if (!p) {
-    const loader = (CATALOGS as Partial<Record<Locale, Partial<Record<Namespace, () => Promise<{ default: Catalog }>>>>>)[l]?.[ns];
     const done = (c: Catalog) => {
       catalogs.set(k, c);
       Object.assign(tracked, { status: 'fulfilled', value: undefined });
     };
-    const tracked: Tracked = (loader ? loader().then((m) => m.default) : Promise.resolve({} as Catalog)).then(done, () => done(FAILED));
+    const tracked: Tracked = catalogsOf()
+      .then((all) => {
+        const loader = (all as Partial<Record<Locale, Partial<Record<Namespace, () => Promise<{ default: Catalog }>>>>>)[l]?.[ns];
+        return loader ? loader().then((m) => m.default) : ({} as Catalog);
+      })
+      .then(done, () => done(FAILED));
     p = tracked;
     p.finally(() => pending.delete(k));
     pending.set(k, p);

@@ -75,7 +75,7 @@ const names = (l: { id: string; name: string }[]) => l.slice(0, 20).map((x) => `
 
 export function focusPrompt(o: { today: string; tz: string; person: string; lang: Lang; catalogue: Described[]; context: FocusContext; history: string[]; request: string }): string {
   return [
-    `Heute ist ${o.today} (Zeitzone ${o.tz}). Person: ${o.person}. Sprache der Antwort: ${o.lang === 'en' ? 'Englisch' : 'Deutsch'}.`,
+    `Heute ist ${o.today} (Zeitzone ${o.tz}). Person: ${o.person}. Sprache der Antwort: ${o.lang === 'en' ? 'Englisch' : o.lang === 'es' ? 'Spanisch' : 'Deutsch'}.`,
     '',
     '# Katalog der Widgets',
     describeCatalogue(o.catalogue),
@@ -192,32 +192,33 @@ export function validateTiles(list: { type: string; title: string; config: unkno
 
 // --- where the numbers come from -------------------------------------------------------------------------------------
 
-/** Report sources → the area (de, en) and the page it opens. */
-const AREAS: Record<string, [de: string, en: string, url: string]> = {
-  opportunities: ['Opportunities', 'Opportunities', '/app/opportunities'],
-  contacts: ['Kontakte', 'Contacts', '/app/contacts'],
-  tasks: ['Aufgaben', 'Tasks', '/app/tasks'],
-  conversations: ['Konversationen', 'Conversations', '/app/conversations'],
-  messages: ['Konversationen', 'Conversations', '/app/conversations'],
-  appointments: ['Kalender', 'Calendar', '/app/calendars'],
-  invoices: ['Rechnungen', 'Invoices', '/app/invoices'],
-  invoice_items: ['Rechnungen', 'Invoices', '/app/invoices'],
-  subscriptions: ['Abos', 'Subscriptions', '/app/invoices'],
-  tickets: ['Tickets', 'Tickets', '/app/tickets'],
-  csat_responses: ['Tickets', 'Tickets', '/app/tickets'],
-  form_submissions: ['Formulare', 'Forms', '/app/forms'],
-  calls: ['Anrufe', 'Calls', '/app/calls'],
+/** Report sources → the area (de, en, es) and the page it opens. */
+type Area = [de: string, en: string, url: string, es: string];
+const AREAS: Record<string, Area> = {
+  opportunities: ['Opportunities', 'Opportunities', '/app/opportunities', 'Oportunidades'],
+  contacts: ['Kontakte', 'Contacts', '/app/contacts', 'Contactos'],
+  tasks: ['Aufgaben', 'Tasks', '/app/tasks', 'Tareas'],
+  conversations: ['Konversationen', 'Conversations', '/app/conversations', 'Conversaciones'],
+  messages: ['Konversationen', 'Conversations', '/app/conversations', 'Conversaciones'],
+  appointments: ['Kalender', 'Calendar', '/app/calendars', 'Calendario'],
+  invoices: ['Rechnungen', 'Invoices', '/app/invoices', 'Facturas'],
+  invoice_items: ['Rechnungen', 'Invoices', '/app/invoices', 'Facturas'],
+  subscriptions: ['Abos', 'Subscriptions', '/app/invoices', 'Suscripciones'],
+  tickets: ['Tickets', 'Tickets', '/app/tickets', 'Tickets'],
+  csat_responses: ['Tickets', 'Tickets', '/app/tickets', 'Tickets'],
+  form_submissions: ['Formulare', 'Forms', '/app/forms', 'Formularios'],
+  calls: ['Anrufe', 'Calls', '/app/calls', 'Llamadas'],
 };
 const LIST_AREAS: Record<string, string> = { deals: 'opportunities', contacts: 'contacts', tasks: 'tasks', tickets: 'tickets' };
-const TYPE_AREAS: Record<string, [de: string, en: string, url: string]> = {
+const TYPE_AREAS: Record<string, Area> = {
   pipeline: AREAS.opportunities,
   agenda: AREAS.appointments,
   inbox: AREAS.conversations,
-  tasks: ['Projektplanung', 'Project planning', '/app/pm/my'],
-  wiki: ['Wiki', 'Wiki', '/app/wiki'],
-  calc: ['Gewinnrechner', 'Profit calculator', '/app/calc'],
+  tasks: ['Projektplanung', 'Project planning', '/app/pm/my', 'Planificación de proyectos'],
+  wiki: ['Wiki', 'Wiki', '/app/wiki', 'Wiki'],
+  calc: ['Gewinnrechner', 'Profit calculator', '/app/calc', 'Calculadora de beneficios'],
 };
-const REPORTS: [string, string, string] = ['Berichte', 'Reports', '/app/reports'];
+const REPORTS: Area = ['Berichte', 'Reports', '/app/reports', 'Informes'];
 const ALWAYS = ['all', ''];
 
 /** An internal address of the app ("/app/x" or "x/y"), or the fallback. */
@@ -239,14 +240,14 @@ export interface TileSource {
 
 /** Where a tile's numbers come from: the area, the period, the page to check them on. */
 export function sourceOf(def: WidgetDef, config: Record<string, unknown>, view: View | undefined, lang: Lang): TileSource {
-  const pick = (a: [string, string, string]) => (lang === 'en' ? a[1] : a[0]);
+  const pick = (a: Area) => (lang === 'en' ? a[1] : lang === 'es' ? a[3] : a[0]);
   const viewUrl = view && 'url' in view ? view.url : undefined;
   if (def.type === 'kpi' || def.type === 'chart') {
     const preset = def.type === 'kpi' ? KPI_PRESETS[String(config.preset ?? '')] : CHART_PRESETS[String(config.preset ?? '')];
     const area = AREAS[preset?.query.source ?? ''] ?? REPORTS;
     const range = String(config.range || (preset?.fixedRange ? 'all' : preset?.query.range) || '');
-    const when = ALWAYS.includes(range) ? (lang === 'en' ? 'all time' : 'gesamt') : rangeWords(range, lang) || range;
-    if (config.report_id) return { label: lang === 'en' ? 'Saved report' : 'Gespeicherter Bericht', url: '/app/reports', hint: '' };
+    const when = ALWAYS.includes(range) ? (lang === 'en' ? 'all time' : lang === 'es' ? 'total' : 'gesamt') : rangeWords(range, lang) || range;
+    if (config.report_id) return { label: lang === 'en' ? 'Saved report' : lang === 'es' ? 'Informe guardado' : 'Gespeicherter Bericht', url: '/app/reports', hint: '' };
     return { label: `${pick(area)} · ${when}`, url: area[2], hint: preset?.hint ?? '' };
   }
   if (def.type === 'list') {
@@ -265,7 +266,7 @@ export function sourceOf(def: WidgetDef, config: Record<string, unknown>, view: 
 const formatValue = (v: number, format: string, lang: Lang) => formatRaw(v, format, lang).replace(/[\u00a0\u202f]/g, ' ');
 
 function formatRaw(v: number, format: string, lang: Lang): string {
-  const locale = lang === 'en' ? 'en-GB' : 'de-DE';
+  const locale = lang === 'en' ? 'en-GB' : lang === 'es' ? 'es-ES' : 'de-DE';
   const nf = (max: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: max });
   switch (format) {
     case 'money':
@@ -273,9 +274,9 @@ function formatRaw(v: number, format: string, lang: Lang): string {
     case 'percent':
       return lang === 'en' ? `${nf(1).format(v)}%` : `${nf(1).format(v)} %`;
     case 'days':
-      return lang === 'en' ? `${nf(1).format(v)} days` : `${nf(1).format(v)} Tage`;
+      return lang === 'en' ? `${nf(1).format(v)} days` : lang === 'es' ? `${nf(1).format(v)} días` : `${nf(1).format(v)} Tage`;
     case 'minutes':
-      return lang === 'en' ? `${nf(1).format(v)} min` : `${nf(1).format(v)} Min.`;
+      return lang === 'en' ? `${nf(1).format(v)} min` : lang === 'es' ? `${nf(1).format(v)} min` : `${nf(1).format(v)} Min.`;
     default:
       return nf(2).format(v);
   }
@@ -295,7 +296,7 @@ export function factsOf(tiles: { type: string; title: string; config: Record<str
       out.push(`${x.title}: ${formatValue(v.value, v.format ?? 'number', lang)}`);
     } else if (v.kind === 'agenda' && Number(x.config.days) === 1) {
       const n = v.days.reduce((s, d) => s + d.items.length, 0);
-      out.push(`${lang === 'en' ? 'Appointments today' : 'Termine heute'}: ${n}`);
+      out.push(`${lang === 'en' ? 'Appointments today' : lang === 'es' ? 'Citas de hoy' : 'Termine heute'}: ${n}`);
     }
   }
   return out;

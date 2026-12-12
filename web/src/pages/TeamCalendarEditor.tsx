@@ -5,6 +5,7 @@ import { api, dt } from '../api';
 import { Badge, Check, Empty, Field, Input, Link, Modal, Select, Spinner, Textarea, act, confirmAsk, toast, useLoad } from '../ui';
 import { ShareLink } from '../QrCode';
 import { MoreFields } from '../areas/fields';
+import { useT } from '../i18n';
 
 /**
  * The Team-Kalender part of the calendar editor – type and team, questions of the booking page, payment (Stripe), video link and
@@ -52,16 +53,17 @@ function Stepper({ value, onChange, min = 1, max = 10, label }: { value: number;
 }
 
 function HoursGrid({ value, onChange }: { value: Record<string, string[][]>; onChange: (v: Record<string, string[][]>) => void }) {
+  const tx = useT('teamcal');
   return (
     <div className="tx-hours">
-      {DAYS.map(([k, l]) => {
+      {DAYS.map(([k, l0]) => { const l = tx(l0);
         const w = value[k]?.[0];
         return (
           <div key={k} className="tx-hours-row">
             <Check checked={!!w} onChange={(v) => onChange({ ...value, [k]: v ? [['09:00', '17:00']] : [] })} label={l} />
-            <input type="time" aria-label={`${l} von`} disabled={!w} value={w?.[0] ?? '09:00'} onChange={(e) => onChange({ ...value, [k]: [[e.target.value, w?.[1] ?? '17:00']] })} />
+            <input type="time" aria-label={tx('{l} von', { l })} disabled={!w} value={w?.[0] ?? '09:00'} onChange={(e) => onChange({ ...value, [k]: [[e.target.value, w?.[1] ?? '17:00']] })} />
             <span>–</span>
-            <input type="time" aria-label={`${l} bis`} disabled={!w} value={w?.[1] ?? '17:00'} onChange={(e) => onChange({ ...value, [k]: [[w?.[0] ?? '09:00', e.target.value]] })} />
+            <input type="time" aria-label={tx('{l} bis', { l })} disabled={!w} value={w?.[1] ?? '17:00'} onChange={(e) => onChange({ ...value, [k]: [[w?.[0] ?? '09:00', e.target.value]] })} />
           </div>
         );
       })}
@@ -72,6 +74,7 @@ function HoursGrid({ value, onChange }: { value: Record<string, string[][]>; onC
 // --- the editor ---------------------------------------------------------------------------------------------------------
 
 export function TeamEditor({ cal, tab, saveRef }: { cal: { id: string; name: string }; tab: string; saveRef: MutableRefObject<(() => Promise<boolean>) | null> }) {
+  const tx = useT('teamcal');
   const detail = useLoad(() => api.get<any>(`/api/team-calendars/${cal.id}`), [cal.id]);
   const meta = useLoad(() => api.get<any>('/api/team-calendars/meta'), []);
   const [draft, setDraft] = useState<{ config: any; members: any[] } | null>(null);
@@ -89,7 +92,7 @@ export function TeamEditor({ cal, tab, saveRef }: { cal: { id: string; name: str
       }),
     );
     if (!r) return false;
-    toast('Team-Einstellungen gespeichert');
+    toast(tx('Team-Einstellungen gespeichert'));
     for (const w of r.warnings ?? []) toast(w);
     void detail.reload();
     return true;
@@ -106,11 +109,11 @@ export function TeamEditor({ cal, tab, saveRef }: { cal: { id: string; name: str
     <div className="tx-set tc-editor" data-tour="team-calendar-editor">
       {tab === 'team' && (
         <>
-          <div className="tc-kinds" role="radiogroup" aria-label="Typ des Kalenders" data-tour="team-kind">
+          <div className="tc-kinds" role="radiogroup" aria-label={tx('Typ des Kalenders')} data-tour="team-kind">
             {KINDS.map(([k, label, text]) => (
               <button key={k} type="button" role="radio" aria-checked={c.kind === k} className={`tc-kind${c.kind === k ? ' on' : ''}`} onClick={() => set({ kind: k })}>
-                <strong>{label}</strong>
-                <span>{text}</span>
+                <strong>{tx(label)}</strong>
+                <span>{tx(text)}</span>
               </button>
             ))}
           </div>
@@ -120,42 +123,42 @@ export function TeamEditor({ cal, tab, saveRef }: { cal: { id: string; name: str
               onChange={setMembers}
               people={meta.data.people}
               weighted={c.kind === 'round_robin' && c.distribution === 'weighted'}
-              label={c.kind === 'group' ? 'Leitung' : c.kind === 'collective' ? 'Alle dabei' : 'Team'}
+              label={c.kind === 'group' ? tx('Leitung') : c.kind === 'collective' ? tx('Alle dabei') : 'Team'}
               calId={cal.id}
               onLinked={detail.reload}
             />
           )}
           {c.kind === 'round_robin' && (
             <div className="tc-opts">
-              <Field label="Wann ist eine Zeit buchbar?" hint="Verfügbarkeit: jede Zeit, zu der mindestens eine Person frei ist. Gleichmäßig: nur solange die freie Person nicht deutlich vor den anderen liegt.">
-                <Select value={c.strategy} onChange={(v) => set({ strategy: v })} options={[['availability', 'Maximale Verfügbarkeit'], ['equal', 'Gleichmäßig verteilen']]} />
+              <Field label={tx('Wann ist eine Zeit buchbar?')} hint={tx('Verfügbarkeit: jede Zeit, zu der mindestens eine Person frei ist. Gleichmäßig: nur solange die freie Person nicht deutlich vor den anderen liegt.')}>
+                <Select value={c.strategy} onChange={(v) => set({ strategy: v })} options={[['availability', tx('Maximale Verfügbarkeit')], ['equal', tx('Gleichmäßig verteilen')]]} />
               </Field>
-              <Field label="Verteilung" hint="Gewichtet: wer mehr Gewicht hat, bekommt entsprechend mehr Termine.">
-                <Select value={c.distribution} onChange={(v) => set({ distribution: v })} options={[['even', 'Gleich'], ['weighted', 'Nach Gewicht']]} />
+              <Field label={tx('Verteilung')} hint={tx('Gewichtet: wer mehr Gewicht hat, bekommt entsprechend mehr Termine.')}>
+                <Select value={c.distribution} onChange={(v) => set({ distribution: v })} options={[['even', tx('Gleich')], ['weighted', tx('Nach Gewicht')]]} />
               </Field>
             </div>
           )}
           {c.kind === 'group' && (
             <>
               <div className="tc-opts">
-                <Field label="Plätze pro Termin">
+                <Field label={tx('Plätze pro Termin')}>
                   <Input type="number" min={1} max={500} value={c.capacity} onChange={(v) => set({ capacity: Number(v) })} />
                 </Field>
                 <div className="tc-opts-check">
-                  <Check checked={c.waitlist} onChange={(v) => set({ waitlist: v })} label="Warteliste, wenn ausgebucht" />
+                  <Check checked={c.waitlist} onChange={(v) => set({ waitlist: v })} label={tx('Warteliste, wenn ausgebucht')} />
                 </div>
               </div>
               <Waitlist calId={cal.id} />
             </>
           )}
-          <h3 className="tx-h">Puffer</h3>
-          <p className="muted small">Leer = wie im Kalender unter „Allgemein“.</p>
+          <h3 className="tx-h">{tx('Puffer')}</h3>
+          <p className="muted small">{tx('Leer = wie im Kalender unter „Allgemein“.')}</p>
           <div className="grid2">
-            <Field label="Puffer davor (Min.)">
-              <Input type="number" min={0} value={c.buffer_before ?? ''} placeholder="wie Kalender" onChange={(v) => set({ buffer_before: v === '' ? null : Number(v) })} />
+            <Field label={tx('Puffer davor (Min.)')}>
+              <Input type="number" min={0} value={c.buffer_before ?? ''} placeholder={tx('wie Kalender')} onChange={(v) => set({ buffer_before: v === '' ? null : Number(v) })} />
             </Field>
-            <Field label="Puffer danach (Min.)">
-              <Input type="number" min={0} value={c.buffer_after ?? ''} placeholder="wie Kalender" onChange={(v) => set({ buffer_after: v === '' ? null : Number(v) })} />
+            <Field label={tx('Puffer danach (Min.)')}>
+              <Input type="number" min={0} value={c.buffer_after ?? ''} placeholder={tx('wie Kalender')} onChange={(v) => set({ buffer_after: v === '' ? null : Number(v) })} />
             </Field>
           </div>
         </>
@@ -165,83 +168,83 @@ export function TeamEditor({ cal, tab, saveRef }: { cal: { id: string; name: str
         <>
           {!meta.data.stripe && (
             <div className="tc-warn">
-              <Icon name="card" size={16} /> Stripe ist noch nicht verbunden. <Link to="settings/stripe">Einstellungen → Stripe</Link> – erst dann lässt sich Zahlung bei Buchung einschalten.
+              <Icon name="card" size={16} /> {tx('Stripe ist noch nicht verbunden.')} <Link to="settings/stripe">{tx('Einstellungen → Stripe')}</Link> {tx('– erst dann lässt sich Zahlung bei Buchung einschalten.')}
             </div>
           )}
-          <Field label="Zahlung bei Buchung" tour="team-payment">
-            <Select value={c.payment.mode} onChange={(v) => setPay({ mode: v })} options={[['none', 'Keine – Termin ist kostenlos'], ['full', 'Voller Preis vorab'], ['deposit', 'Anzahlung vorab']]} />
+          <Field label={tx('Zahlung bei Buchung')} tour="team-payment">
+            <Select value={c.payment.mode} onChange={(v) => setPay({ mode: v })} options={[['none', tx('Keine – Termin ist kostenlos')], ['full', tx('Voller Preis vorab')], ['deposit', tx('Anzahlung vorab')]]} />
           </Field>
           {c.payment.mode !== 'none' && (
             <>
               <div className="grid3">
-                <Money label="Preis (brutto)" cents={c.payment.amount_cents} onChange={(v) => setPay({ amount_cents: v })} hint="Was der Kunde für den ganzen Termin zahlt" />
-                {c.payment.mode === 'deposit' && <Money label="Anzahlung (brutto)" cents={c.payment.deposit_cents} onChange={(v) => setPay({ deposit_cents: v })} hint="Wird bei der Buchung bezahlt" />}
-                <Field label="Währung">
+                <Money label={tx('Preis (brutto)')} cents={c.payment.amount_cents} onChange={(v) => setPay({ amount_cents: v })} hint={tx('Was der Kunde für den ganzen Termin zahlt')} />
+                {c.payment.mode === 'deposit' && <Money label={tx('Anzahlung (brutto)')} cents={c.payment.deposit_cents} onChange={(v) => setPay({ deposit_cents: v })} hint={tx('Wird bei der Buchung bezahlt')} />}
+                <Field label={tx('Währung')}>
                   <Select value={c.payment.currency} onChange={(v) => setPay({ currency: v })} options={['EUR', 'CHF', 'USD', 'GBP']} />
                 </Field>
-                <Field label="Steuersatz (%)" hint="Leer = Standard aus den Rechnungs-Einstellungen">
-                  <Input type="number" min={0} max={100} value={c.payment.tax_rate ?? ''} placeholder="Standard" onChange={(v) => setPay({ tax_rate: v === '' ? null : Number(v) })} />
+                <Field label={tx('Steuersatz (%)')} hint={tx('Leer = Standard aus den Rechnungs-Einstellungen')}>
+                  <Input type="number" min={0} max={100} value={c.payment.tax_rate ?? ''} placeholder={tx('Standard')} onChange={(v) => setPay({ tax_rate: v === '' ? null : Number(v) })} />
                 </Field>
               </div>
-              <Field label="Bezeichnung auf der Rechnung" hint="Leer = Name des Kalenders">
+              <Field label={tx('Bezeichnung auf der Rechnung')} hint={tx('Leer = Name des Kalenders')}>
                 <Input value={c.payment.title} onChange={(v) => setPay({ title: v })} />
               </Field>
               <div className="grid2">
-                <Field label="Zeit reservieren (Minuten)" hint="So lange bleibt der Termin für die Zahlung reserviert. Danach ist er wieder frei.">
+                <Field label={tx('Zeit reservieren (Minuten)')} hint={tx('So lange bleibt der Termin für die Zahlung reserviert. Danach ist er wieder frei.')}>
                   <Input type="number" min={30} max={1440} value={c.payment.hold_minutes} onChange={(v) => setPay({ hold_minutes: Number(v) })} />
                 </Field>
-                <Field label="Absage – Erstattung" hint="Gilt, wenn der Kunde innerhalb der Absagefrist (Tab „Video & Regeln“) absagt.">
-                  <Select value={c.payment.refund} onChange={(v) => setPay({ refund: v })} options={[['auto', 'Automatisch über Stripe erstatten'], ['manual', 'Manuell – das Team bekommt Bescheid'], ['none', 'Keine Erstattung']]} />
+                <Field label={tx('Absage – Erstattung')} hint={tx('Gilt, wenn der Kunde innerhalb der Absagefrist (Tab „Video & Regeln“) absagt.')}>
+                  <Select value={c.payment.refund} onChange={(v) => setPay({ refund: v })} options={[['auto', tx('Automatisch über Stripe erstatten')], ['manual', tx('Manuell – das Team bekommt Bescheid')], ['none', tx('Keine Erstattung')]]} />
                 </Field>
               </div>
-              <p className="muted small">Der Termin gilt erst nach der Zahlung. Danach entsteht eine bezahlte Rechnung im Rechnungs-Bereich. Den Text zur Absage und Erstattung schreibst du im Tab „Video & Regeln“.</p>
+              <p className="muted small">{tx('Der Termin gilt erst nach der Zahlung. Danach entsteht eine bezahlte Rechnung im Rechnungs-Bereich. Den Text zur Absage und Erstattung schreibst du im Tab „Video & Regeln“.')}</p>
             </>
           )}
         </>
       )}
       {tab === 'video' && (
         <>
-          <Field label="Video-Link" tour="team-video">
-            <Select value={c.video} onChange={(v) => set({ video: v })} options={[['none', 'Kein Video-Link'], ['meet', 'Google Meet'], ['zoom', 'Zoom'], ['teams', 'Microsoft Teams'], ['static', 'Fester Ort oder Link (aus „Allgemein“)']]} />
+          <Field label={tx('Video-Link')} tour="team-video">
+            <Select value={c.video} onChange={(v) => set({ video: v })} options={[['none', tx('Kein Video-Link')], ['meet', 'Google Meet'], ['zoom', 'Zoom'], ['teams', tx('Microsoft Teams')], ['static', tx('Fester Ort oder Link (aus „Allgemein“)')]]} />
           </Field>
           <VideoHint video={c.video} meta={meta.data} members={draft.members} />
-          <h3 className="tx-h">Absagen und Verschieben</h3>
+          <h3 className="tx-h">{tx('Absagen und Verschieben')}</h3>
           <div className="tx-checks">
-            <Check checked={c.allow_cancel} onChange={(v) => set({ allow_cancel: v })} label="Kunden dürfen online absagen" />
-            <Check checked={c.allow_reschedule} onChange={(v) => set({ allow_reschedule: v })} label="Kunden dürfen online verschieben" />
+            <Check checked={c.allow_cancel} onChange={(v) => set({ allow_cancel: v })} label={tx('Kunden dürfen online absagen')} />
+            <Check checked={c.allow_reschedule} onChange={(v) => set({ allow_reschedule: v })} label={tx('Kunden dürfen online verschieben')} />
           </div>
           <div className="grid2">
-            <Field label="Absagen bis … Stunden vorher" hint="0 = bis zum Beginn">
+            <Field label={tx('Absagen bis … Stunden vorher')} hint={tx('0 = bis zum Beginn')}>
               <Input type="number" min={0} value={c.cancel_cutoff_hours} onChange={(v) => set({ cancel_cutoff_hours: Number(v) })} />
             </Field>
-            <Field label="Verschieben bis … Stunden vorher" hint="0 = bis zum Beginn">
+            <Field label={tx('Verschieben bis … Stunden vorher')} hint={tx('0 = bis zum Beginn')}>
               <Input type="number" min={0} value={c.reschedule_cutoff_hours} onChange={(v) => set({ reschedule_cutoff_hours: Number(v) })} />
             </Field>
           </div>
-          <Field label="Text zu Absage und Erstattung" hint="Steht auf der Buchungsseite und der Seite zum Termin, z. B. „Kostenlos stornierbar bis 24 Stunden vorher.“">
+          <Field label={tx('Text zu Absage und Erstattung')} hint={tx('Steht auf der Buchungsseite und der Seite zum Termin, z. B. „Kostenlos stornierbar bis 24 Stunden vorher.“')}>
             <Textarea value={c.policy_text} onChange={(v) => set({ policy_text: v })} rows={3} />
           </Field>
-          <Field label="Einwilligungstext">
+          <Field label={tx('Einwilligungstext')}>
             <Textarea value={c.consent_text} onChange={(v) => set({ consent_text: v })} rows={2} />
           </Field>
-          <Check checked={c.show_hosts} onChange={(v) => set({ show_hosts: v })} label="Gastgeber auf der Bestätigung nennen" />
+          <Check checked={c.show_hosts} onChange={(v) => set({ show_hosts: v })} label={tx('Gastgeber auf der Bestätigung nennen')} />
           {c.kind !== 'group' && (
-            <MoreFields id="tc-durations" values={[(c.durations ?? []).length ? 'x' : '']} label="Mehrere Termindauern">
-              <Field label="Weitere Dauern zur Auswahl (Minuten)" hint="Zum Beispiel 60, 90 – Besucher wählen auf der Buchungsseite. Die Dauer unter „Allgemein“ ist die erste Wahl. Nicht bei Kalendern mit Zahlung.">
+            <MoreFields id="tc-durations" values={[(c.durations ?? []).length ? 'x' : '']} label={tx('Mehrere Termindauern')}>
+              <Field label={tx('Weitere Dauern zur Auswahl (Minuten)')} hint={tx('Zum Beispiel 60, 90 – Besucher wählen auf der Buchungsseite. Die Dauer unter „Allgemein“ ist die erste Wahl. Nicht bei Kalendern mit Zahlung.')}>
                 <DurationsInput value={c.durations ?? []} onChange={(durations) => set({ durations })} />
               </Field>
             </MoreFields>
           )}
           {c.kind !== 'group' && (
-            <MoreFields id="tc-multi" values={[(c.multi_max ?? 0) > 1 ? 'x' : '']} label="Mehrere Termine auf einmal">
-              <Field label="Termine je Buchung (höchstens)" hint="1 = wie bisher. Besucher wählen mehrere Zeiten und buchen sie mit einem Formular – alle oder keine. Nicht bei Kalendern mit Zahlung.">
+            <MoreFields id="tc-multi" values={[(c.multi_max ?? 0) > 1 ? 'x' : '']} label={tx('Mehrere Termine auf einmal')}>
+              <Field label={tx('Termine je Buchung (höchstens)')} hint={tx('1 = wie bisher. Besucher wählen mehrere Zeiten und buchen sie mit einem Formular – alle oder keine. Nicht bei Kalendern mit Zahlung.')}>
                 <Input type="number" min={1} max={5} value={Math.max(1, c.multi_max ?? 0)} onChange={(v) => set({ multi_max: Number(v) })} />
               </Field>
             </MoreFields>
           )}
           {c.kind !== 'group' && (
-            <MoreFields id="tc-guests" values={[c.guests_max || '']} label="Gäste">
-              <Field label="Gäste je Buchung (höchstens)" hint="0 = aus. Die Gäste bekommen eine Einladung mit dem Termin; sie werden nicht als Kontakte gespeichert.">
+            <MoreFields id="tc-guests" values={[c.guests_max || '']} label={tx('Gäste')}>
+              <Field label={tx('Gäste je Buchung (höchstens)')} hint={tx('0 = aus. Die Gäste bekommen eine Einladung mit dem Termin; sie werden nicht als Kontakte gespeichert.')}>
                 <Input type="number" min={0} max={10} value={c.guests_max ?? 0} onChange={(v) => set({ guests_max: Number(v) })} />
               </Field>
             </MoreFields>
@@ -253,32 +256,34 @@ export function TeamEditor({ cal, tab, saveRef }: { cal: { id: string; name: str
 }
 
 function VideoHint({ video, meta, members }: { video: string; meta: any; members: any[] }) {
+  const tx = useT('teamcal');
   const info = (p: any) => meta.people.find((x: any) => x.id === p.user_id);
   if (video === 'meet' || video === 'teams') {
     const key = video === 'meet' ? 'google' : 'microsoft';
     const ok = members.filter((m) => info(m)?.[key] || m.connected?.[key]);
     return (
       <p className={ok.length ? 'muted small' : 'tc-warn'}>
-        {video === 'meet' ? 'Google Meet' : 'Microsoft Teams'}: Der Link entsteht im verbundenen {video === 'meet' ? 'Google' : 'Outlook'}-Kalender des Gastgebers.{' '}
-        {ok.length ? `Verbunden: ${ok.map((m) => m.name).join(', ')}.` : 'Noch niemand im Team hat einen Kalender verbunden (Einstellungen → Mein Konto) – bis dahin gibt es keinen Link.'}
+        {tx('{name}: Der Link entsteht im verbundenen {cal}-Kalender des Gastgebers.', { name: video === 'meet' ? 'Google Meet' : 'Microsoft Teams', cal: video === 'meet' ? 'Google' : 'Outlook' })}{' '}
+        {ok.length ? tx('Verbunden: {v0}.', { v0: ok.map((m) => m.name).join(', ') }) : tx('Noch niemand im Team hat einen Kalender verbunden (Einstellungen → Mein Konto) – bis dahin gibt es keinen Link.')}
       </p>
     );
   }
   if (video === 'zoom')
     return meta.zoom ? (
-      <p className="muted small">Zoom ist verbunden – für jeden Termin entsteht ein Meeting.</p>
+      <p className="muted small">{tx('Zoom ist verbunden – für jeden Termin entsteht ein Meeting.')}</p>
     ) : (
       <p className="tc-warn">
-        Zoom ist noch nicht eingerichtet. <Link to="apps">Apps → Direkt-Verbindungen</Link>
+        {tx('Zoom ist noch nicht eingerichtet.')} <Link to="apps">{tx('Apps → Direkt-Verbindungen')}</Link>
       </p>
     );
-  if (video === 'static') return <p className="muted small">Der Kontakt bekommt den festen Ort oder Link aus dem Tab „Allgemein“ (Ort / Meeting-Link).</p>;
+  if (video === 'static') return <p className="muted small">{tx('Der Kontakt bekommt den festen Ort oder Link aus dem Tab „Allgemein“ (Ort / Meeting-Link).')}</p>;
   return null;
 }
 
 // --- members ---------------------------------------------------------------------------------------------------------------
 
 function Members({ members, onChange, people, weighted, label, calId, onLinked }: { members: any[]; onChange: (m: any[]) => void; people: any[]; weighted: boolean; label: string; calId: string; onLinked: () => void }) {
+  const tx = useT('teamcal');
   const [add, setAdd] = useState('');
   const [hoursFor, setHoursFor] = useState('');
   const free = people.filter((p) => !members.some((m) => m.user_id === p.id));
@@ -286,7 +291,7 @@ function Members({ members, onChange, people, weighted, label, calId, onLinked }
   return (
     <div className="tc-members" data-tour="team-members">
       <h3 className="tx-h">{label}</h3>
-      {members.length === 0 && <Empty>Noch niemand – wähle unten Personen aus.</Empty>}
+      {members.length === 0 && <Empty>{tx('Noch niemand – wähle unten Personen aus.')}</Empty>}
       {members.map((m, i) => {
         const p = people.find((x) => x.id === m.user_id);
         const conn = p ?? m.connected ?? {};
@@ -296,22 +301,22 @@ function Members({ members, onChange, people, weighted, label, calId, onLinked }
             <div className="tc-member-main">
               <div className="grow">
                 <strong>{m.name}</strong>
-                {p?.me && <span className="muted"> (ich)</span>}
+                {p?.me && <span className="muted"> {tx('(ich)')}</span>}
                 <div className="tc-conn">
-                  {conn.google && <Badge tone="green">Google verbunden</Badge>}
-                  {conn.microsoft && <Badge tone="green">Outlook verbunden</Badge>}
-                  {!conn.google && !conn.microsoft && <Badge tone="yellow">Kein Kalender verbunden – nur Termine hier zählen</Badge>}
-                  {(conn.google || conn.microsoft) && !linked && <Badge tone="gray">noch nicht mit diesem Kalender verknüpft</Badge>}
+                  {conn.google && <Badge tone="green">{tx('Google verbunden')}</Badge>}
+                  {conn.microsoft && <Badge tone="green">{tx('Outlook verbunden')}</Badge>}
+                  {!conn.google && !conn.microsoft && <Badge tone="yellow">{tx('Kein Kalender verbunden – nur Termine hier zählen')}</Badge>}
+                  {(conn.google || conn.microsoft) && !linked && <Badge tone="gray">{tx('noch nicht mit diesem Kalender verknüpft')}</Badge>}
                 </div>
               </div>
-              {weighted && <Stepper value={m.weight} label={`Gewicht von ${m.name}`} onChange={(v) => upd(i, { weight: v })} />}
+              {weighted && <Stepper value={m.weight} label={tx('Gewicht von {name}', { name: String(m.name) })} onChange={(v) => upd(i, { weight: v })} />}
               <button type="button" className={`tx-btn${m.hours ? ' on' : ''}`} aria-expanded={hoursFor === m.user_id} onClick={() => setHoursFor(hoursFor === m.user_id ? '' : m.user_id)}>
-                <Icon name="schedule" size={16} /> {m.hours ? 'Eigene Zeiten' : 'Zeiten'}
+                <Icon name="schedule" size={16} /> {m.hours ? tx('Eigene Zeiten') : tx('Zeiten')}
               </button>
-              <button type="button" className="tx-btn" aria-label={`${m.name} nach oben`} disabled={i === 0} onClick={() => onChange(members.flatMap((x, j) => (j === i - 1 ? [members[i], x] : j === i ? [] : [x])))}>
+              <button type="button" className="tx-btn" aria-label={tx('{name} nach oben', { name: String(m.name) })} disabled={i === 0} onClick={() => onChange(members.flatMap((x, j) => (j === i - 1 ? [members[i], x] : j === i ? [] : [x])))}>
                 <Icon name="up" size={16} />
               </button>
-              <button type="button" className="tx-btn danger" aria-label={`${m.name} entfernen`} onClick={() => onChange(members.filter((_, j) => j !== i))}>
+              <button type="button" className="tx-btn danger" aria-label={tx('{name} entfernen', { name: String(m.name) })} onClick={() => onChange(members.filter((_, j) => j !== i))}>
                 <Icon name="trash" size={16} />
               </button>
             </div>
@@ -320,15 +325,15 @@ function Members({ members, onChange, people, weighted, label, calId, onLinked }
                 type="button"
                 className="tx-btn"
                 onClick={async () => {
-                  if (await act(() => api.post(`/api/team-calendars/${calId}/link-me`, {}), 'Dein Kalender ist verknüpft')) onLinked();
+                  if (await act(() => api.post(`/api/team-calendars/${calId}/link-me`, {}), tx('Dein Kalender ist verknüpft'))) onLinked();
                 }}
               >
-                <Icon name="link" size={16} /> Meinen Kalender verknüpfen
+                <Icon name="link" size={16} /> {tx('Meinen Kalender verknüpfen')}
               </button>
             )}
             {hoursFor === m.user_id && (
               <div className="tc-member-hours">
-                <Check checked={!!m.hours} onChange={(v) => upd(i, { hours: v ? { mon: [['09:00', '17:00']], tue: [['09:00', '17:00']], wed: [['09:00', '17:00']], thu: [['09:00', '17:00']], fri: [['09:00', '17:00']] } : null })} label="Nur zu eigenen Zeiten buchbar (sonst gelten die Zeiten des Kalenders)" />
+                <Check checked={!!m.hours} onChange={(v) => upd(i, { hours: v ? { mon: [['09:00', '17:00']], tue: [['09:00', '17:00']], wed: [['09:00', '17:00']], thu: [['09:00', '17:00']], fri: [['09:00', '17:00']] } : null })} label={tx('Nur zu eigenen Zeiten buchbar (sonst gelten die Zeiten des Kalenders)')} />
                 {m.hours && <HoursGrid value={m.hours} onChange={(h) => upd(i, { hours: h })} />}
               </div>
             )}
@@ -336,8 +341,8 @@ function Members({ members, onChange, people, weighted, label, calId, onLinked }
         );
       })}
       <div className="tx-inline">
-        <select aria-label="Person hinzufügen" value={add} onChange={(e) => setAdd(e.target.value)}>
-          <option value="">Person hinzufügen…</option>
+        <select aria-label={tx('Person hinzufügen')} value={add} onChange={(e) => setAdd(e.target.value)}>
+          <option value="">{tx('Person hinzufügen…')}</option>
           {free.map((p) => (
             <option key={p.id} value={p.id}>
               {p.name}
@@ -354,26 +359,27 @@ function Members({ members, onChange, people, weighted, label, calId, onLinked }
             setAdd('');
           }}
         >
-          Hinzufügen
+          {tx('Hinzufügen')}
         </button>
       </div>
-      {people.length === 0 && <p className="muted small">Personen erscheinen hier, wenn sie Zugriff auf den Bereich Kalender haben (Einstellungen → Team).</p>}
+      {people.length === 0 && <p className="muted small">{tx('Personen erscheinen hier, wenn sie Zugriff auf den Bereich Kalender haben (Einstellungen → Team).')}</p>}
     </div>
   );
 }
 
 function Waitlist({ calId }: { calId: string }) {
+  const tx = useT('teamcal');
   const list = useLoad(() => api.get<any[]>(`/api/team-calendars/${calId}/waitlist`), [calId]);
-  if (!list.data?.length) return <p className="muted small">Die Warteliste ist leer. Wird ein Platz frei, bekommt die erste Person eine E-Mail mit einem Link zum Buchen.</p>;
+  if (!list.data?.length) return <p className="muted small">{tx('Die Warteliste ist leer. Wird ein Platz frei, bekommt die erste Person eine E-Mail mit einem Link zum Buchen.')}</p>;
   return (
     <div className="tc-wait">
-      <h3 className="tx-h">Warteliste</h3>
+      <h3 className="tx-h">{tx('Warteliste')}</h3>
       {list.data.map((w) => (
         <div key={w.id} className="tx-away">
           <span className="grow">
             <strong>{[w.contact.first_name, w.contact.last_name].filter(Boolean).join(' ') || w.contact.email}</strong>
             <span className="muted"> · {dt(w.start_at)}</span>
-            {w.status === 'offered' && <Badge tone="blue">Platz angeboten</Badge>}
+            {w.status === 'offered' && <Badge tone="blue">{tx('Platz angeboten')}</Badge>}
           </span>
           <button
             type="button"
@@ -382,7 +388,7 @@ function Waitlist({ calId }: { calId: string }) {
               if (await act(() => api.del(`/api/team-calendars/waitlist/${w.id}`))) void list.reload();
             }}
           >
-            Entfernen
+            {tx('Entfernen')}
           </button>
         </div>
       ))}
@@ -393,43 +399,44 @@ function Waitlist({ calId }: { calId: string }) {
 // --- questions --------------------------------------------------------------------------------------------------------------
 
 function Questions({ list, onChange }: { list: any[]; onChange: (q: any[]) => void }) {
+  const tx = useT('teamcal');
   const upd = (i: number, patch: Record<string, unknown>) => onChange(list.map((q, j) => (j === i ? { ...q, ...patch } : q)));
   return (
     <div data-tour="team-questions">
-      <p className="muted small">Fragen erscheinen auf der Buchungsseite unter den Kontaktdaten. Die Antworten stehen im Termin, in der Notiz und in Workflows ({'{{appointment.answers_text}}'}).</p>
-      {list.length === 0 && <Empty>Noch keine Fragen – zum Beispiel „Worum geht es?“.</Empty>}
+      <p className="muted small">{tx('Fragen erscheinen auf der Buchungsseite unter den Kontaktdaten. Die Antworten stehen im Termin, in der Notiz und in Workflows (')}{'{{appointment.answers_text}}'}).</p>
+      {list.length === 0 && <Empty>{tx('Noch keine Fragen – zum Beispiel „Worum geht es?“.')}</Empty>}
       {list.map((q, i) => (
         <div key={q.id || i} className="tc-question">
           <div className="tc-question-head">
-            <Input value={q.label} aria-label="Frage" placeholder="Frage" onChange={(v) => upd(i, { label: v })} />
-            <Select value={q.type} onChange={(v) => upd(i, { type: v })} options={QTYPES} />
+            <Input value={q.label} aria-label={tx('Frage')} placeholder={tx('Frage')} onChange={(v) => upd(i, { label: v })} />
+            <Select value={q.type} onChange={(v) => upd(i, { type: v })} options={QTYPES.map(([v, l]) => [v, tx(l)] as [string, string])} />
           </div>
           {(q.type === 'choice' || q.type === 'multi') && (
-            <Field label="Antwortmöglichkeiten (eine pro Zeile)">
+            <Field label={tx('Antwortmöglichkeiten (eine pro Zeile)')}>
               <Textarea value={Array.isArray(q.options) ? q.options.join('\n') : q.options} rows={3} onChange={(v) => upd(i, { options: v.split('\n') })} />
             </Field>
           )}
-          <Field label="Hilfetext (optional)">
+          <Field label={tx('Hilfetext (optional)')}>
             <Input value={q.help} onChange={(v) => upd(i, { help: v })} />
           </Field>
           {i > 0 && <QuestionCondition q={q} earlier={list.slice(0, i)} onChange={(show_if) => upd(i, { show_if })} />}
           <div className="tc-question-foot">
-            <Check checked={q.required} onChange={(v) => upd(i, { required: v })} label="Pflichtfeld" />
+            <Check checked={q.required} onChange={(v) => upd(i, { required: v })} label={tx('Pflichtfeld')} />
             <span className="grow" />
-            <button type="button" className="tx-btn" aria-label="Frage nach oben" disabled={i === 0} onClick={() => onChange(list.flatMap((x, j) => (j === i - 1 ? [list[i], x] : j === i ? [] : [x])))}>
+            <button type="button" className="tx-btn" aria-label={tx('Frage nach oben')} disabled={i === 0} onClick={() => onChange(list.flatMap((x, j) => (j === i - 1 ? [list[i], x] : j === i ? [] : [x])))}>
               <Icon name="up" size={16} />
             </button>
-            <button type="button" className="tx-btn" aria-label="Frage nach unten" disabled={i === list.length - 1} onClick={() => onChange(list.flatMap((x, j) => (j === i ? [list[i + 1]] : j === i + 1 ? [list[i]] : [x])))}>
+            <button type="button" className="tx-btn" aria-label={tx('Frage nach unten')} disabled={i === list.length - 1} onClick={() => onChange(list.flatMap((x, j) => (j === i ? [list[i + 1]] : j === i + 1 ? [list[i]] : [x])))}>
               <Icon name="down" size={16} />
             </button>
-            <button type="button" className="tx-btn danger" aria-label="Frage löschen" onClick={() => onChange(list.filter((_, j) => j !== i))}>
+            <button type="button" className="tx-btn danger" aria-label={tx('Frage löschen')} onClick={() => onChange(list.filter((_, j) => j !== i))}>
               <Icon name="trash" size={16} />
             </button>
           </div>
         </div>
       ))}
       <button type="button" className="tx-btn" disabled={list.length >= 20} onClick={() => onChange([...list, { id: '', label: '', type: 'text', required: false, options: [], help: '' }])}>
-        + Frage hinzufügen
+        {tx('+ Frage hinzufügen')}
       </button>
     </div>
   );
@@ -443,19 +450,20 @@ function DurationsInput({ value, onChange }: { value: number[]; onChange: (v: nu
 
 /** Conditional logic: ask this question only when an earlier choice or yes/no question got one of the chosen answers. */
 function QuestionCondition({ q, earlier, onChange }: { q: any; earlier: any[]; onChange: (v: { id: string; values: string[] } | undefined) => void }) {
+  const tx = useT('teamcal');
   const refs = earlier.filter((x) => x.id && ['choice', 'multi', 'checkbox'].includes(x.type));
   const ref = refs.find((x) => x.id === q.show_if?.id);
-  const answers: string[] = ref ? (ref.type === 'checkbox' ? ['Ja', 'Nein'] : (Array.isArray(ref.options) ? ref.options : []).filter(Boolean)) : [];
+  const answers: string[] = ref ? (ref.type === 'checkbox' ? ['Ja', 'Nein'] : (Array.isArray(ref.options) ? ref.options : []).filter(Boolean)) : []; // i18n-ignore (stored and compared answer values)
   const values: string[] = q.show_if?.values ?? [];
   return (
-    <MoreFields id={`tc-q-cond-${q.id || 'neu'}`} values={[q.show_if?.id]} label="Bedingung">
+    <MoreFields id={`tc-q-cond-${q.id || 'neu'}`} values={[q.show_if?.id]} label={tx('Bedingung')}>
       {refs.length ? (
         <>
-          <Field label="Nur fragen, wenn diese Frage …" hint="Neue Auswahlfragen erst speichern, dann hier wählen.">
-            <Select value={ref?.id ?? ''} onChange={(v) => onChange(v ? { id: v, values: [] } : undefined)} options={[['', 'Immer fragen'], ...refs.map((x) => [x.id, x.label || 'Frage'] as [string, string])]} />
+          <Field label={tx('Nur fragen, wenn diese Frage …')} hint={tx('Neue Auswahlfragen erst speichern, dann hier wählen.')}>
+            <Select value={ref?.id ?? ''} onChange={(v) => onChange(v ? { id: v, values: [] } : undefined)} options={[['', tx('Immer fragen')], ...refs.map((x) => [x.id, x.label || tx('Frage')] as [string, string])]} />
           </Field>
           {ref && (
-            <Field label="… so beantwortet wurde">
+            <Field label={tx('… so beantwortet wurde')}>
               {answers.map((a) => (
                 <Check key={a} checked={values.includes(a)} onChange={(on) => onChange({ id: ref.id, values: on ? [...values, a] : values.filter((x) => x !== a) })} label={a} />
               ))}
@@ -463,7 +471,7 @@ function QuestionCondition({ q, earlier, onChange }: { q: any; earlier: any[]; o
           )}
         </>
       ) : (
-        <p className="muted small">Bedingungen gehen mit einer früheren, gespeicherten Auswahl- oder Ja/Nein-Frage.</p>
+        <p className="muted small">{tx('Bedingungen gehen mit einer früheren, gespeicherten Auswahl- oder Ja/Nein-Frage.')}</p>
       )}
     </MoreFields>
   );
@@ -472,22 +480,23 @@ function QuestionCondition({ q, earlier, onChange }: { q: any; earlier: any[]; o
 // --- routing forms -----------------------------------------------------------------------------------------------------------
 
 export function RoutingForms({ calendars }: { calendars: any[] }) {
+  const tx = useT('teamcal');
   const list = useLoad(() => api.get<any[]>('/api/team-routing'), []);
   const [edit, setEdit] = useState<any>(null);
   return (
     <div data-tour="team-routing">
       <p className="muted">
-        Ein Routing-Formular stellt eine Frage – „Wobei können wir helfen?“ – und führt jeden zum passenden Kalender. Die Antwort steht danach im Termin.
+        {tx('Ein Routing-Formular stellt eine Frage – „Wobei können wir helfen?“ – und führt jeden zum passenden Kalender. Die Antwort steht danach im Termin.')}
       </p>
       <div className="actions">
-        <button className="tx-btn primary" disabled={!calendars.length} onClick={() => setEdit({ name: '', question: 'Wobei können wir helfen?', intro: '', color: '#2563eb', options: [{ label: '', calendar_id: calendars[0]?.id ?? '' }, { label: '', calendar_id: calendars[0]?.id ?? '' }] })}>
-          + Routing-Formular
+        <button className="tx-btn primary" disabled={!calendars.length} onClick={() => setEdit({ name: '', question: tx('Wobei können wir helfen?'), intro: '', color: '#2563eb', options: [{ label: '', calendar_id: calendars[0]?.id ?? '' }, { label: '', calendar_id: calendars[0]?.id ?? '' }] })}>
+          {tx('+ Routing-Formular')}
         </button>
       </div>
       {!list.data ? (
         <Spinner />
       ) : list.data.length === 0 ? (
-        <Empty>Noch kein Routing-Formular.</Empty>
+        <Empty>{tx('Noch kein Routing-Formular.')}</Empty>
       ) : (
         list.data.map((r) => (
           <div key={r.id} className="card tc-route">
@@ -497,32 +506,32 @@ export function RoutingForms({ calendars }: { calendars: any[] }) {
                   {r.name} {!r.active && <Badge>inaktiv</Badge>}
                 </h2>
                 <span className="muted">
-                  „{r.question}“ · {r.options.length} Antworten
+                  „{r.question}“ · {r.options.length} {tx('Antworten')}
                 </span>
               </div>
               <div className="actions">
                 <a className="tx-btn" href={r.url} target="_blank" rel="noreferrer">
-                  Öffnen ↗
+                  {tx('Öffnen ↗')}
                 </a>
                 <button className="tx-btn" onClick={() => setEdit(r)}>
-                  Bearbeiten
+                  {tx('Bearbeiten')}
                 </button>
                 <button className="tx-btn" onClick={() => act(() => api.patch(`/api/team-routing/${r.id}`, { active: !r.active })).then(list.reload)}>
-                  {r.active ? 'Deaktivieren' : 'Aktivieren'}
+                  {r.active ? tx('Deaktivieren') : tx('Aktivieren')}
                 </button>
-                <button className="tx-btn danger" onClick={() => confirmAsk(`„${r.name}“ löschen?`) && act(() => api.del(`/api/team-routing/${r.id}`)).then(list.reload)}>
-                  Löschen
+                <button className="tx-btn danger" onClick={() => confirmAsk(tx('„{name}“ löschen?', { name: String(r.name) })) && act(() => api.del(`/api/team-routing/${r.id}`)).then(list.reload)}>
+                  {tx('Löschen')}
                 </button>
               </div>
             </div>
             <ul className="tc-route-opts">
               {r.options.map((o: any) => (
                 <li key={o.id}>
-                  {o.label} <span className="muted">→ {calendars.find((c) => c.id === o.calendar_id)?.name ?? '(Kalender gelöscht)'}</span>
+                  {o.label} <span className="muted">→ {calendars.find((c) => c.id === o.calendar_id)?.name ?? tx('(Kalender gelöscht)')}</span>
                 </li>
               ))}
             </ul>
-            <ShareLink url={r.url} title={`Routing-Formular ${r.name}`} />
+            <ShareLink url={r.url} title={tx('Routing-Formular {name}', { name: String(r.name) })} />
           </div>
         ))
       )}
@@ -532,51 +541,52 @@ export function RoutingForms({ calendars }: { calendars: any[] }) {
 }
 
 function RouteEditor({ route, calendars, onClose, onSaved }: { route: any; calendars: any[]; onClose: () => void; onSaved: () => void }) {
+  const tx = useT('teamcal');
   const [r, setR] = useState<any>(structuredClone(route));
   const setOpt = (i: number, patch: Record<string, unknown>) => setR({ ...r, options: r.options.map((o: any, j: number) => (j === i ? { ...o, ...patch } : o)) });
   const save = async () => {
     const body = { name: r.name, question: r.question, intro: r.intro, color: r.color, options: r.options };
-    const res = await act(() => (route.id ? api.patch(`/api/team-routing/${route.id}`, body) : api.post('/api/team-routing', body)), 'Gespeichert');
+    const res = await act(() => (route.id ? api.patch(`/api/team-routing/${route.id}`, body) : api.post('/api/team-routing', body)), tx('Gespeichert'));
     if (res) onSaved();
   };
   return (
     <Modal
-      title={route.id ? `Routing-Formular: ${route.name}` : 'Neues Routing-Formular'}
+      title={route.id ? tx('Routing-Formular: {name}', { name: String(route.name) }) : tx('Neues Routing-Formular')}
       wide
       onClose={onClose}
       footer={
         <button className="tx-btn primary" onClick={save}>
-          Speichern
+          {tx('Speichern')}
         </button>
       }
     >
       <div className="tx-set">
         <div className="grid2">
-          <Field label="Name (nur für dich)">
-            <Input value={r.name} onChange={(v) => setR({ ...r, name: v })} placeholder="Anliegen" />
+          <Field label={tx('Name (nur für dich)')}>
+            <Input value={r.name} onChange={(v) => setR({ ...r, name: v })} placeholder={tx('Anliegen')} />
           </Field>
-          <Field label="Farbe">
+          <Field label={tx('Farbe')}>
             <input type="color" value={r.color} onChange={(e) => setR({ ...r, color: e.target.value })} />
           </Field>
         </div>
-        <Field label="Frage">
+        <Field label={tx('Frage')}>
           <Input value={r.question} onChange={(v) => setR({ ...r, question: v })} />
         </Field>
-        <Field label="Einleitung (optional)">
+        <Field label={tx('Einleitung (optional)')}>
           <Textarea value={r.intro} onChange={(v) => setR({ ...r, intro: v })} rows={2} />
         </Field>
-        <h3 className="tx-h">Antworten</h3>
+        <h3 className="tx-h">{tx('Antworten')}</h3>
         {r.options.map((o: any, i: number) => (
           <div key={o.id ?? i} className="tc-route-opt">
-            <Input value={o.label} aria-label={`Antwort ${i + 1}`} placeholder="z. B. Ich möchte ein Angebot" onChange={(v) => setOpt(i, { label: v })} />
+            <Input value={o.label} aria-label={tx('Antwort {v0}', { v0: i + 1 })} placeholder={tx('z. B. Ich möchte ein Angebot')} onChange={(v) => setOpt(i, { label: v })} />
             <Select value={o.calendar_id} onChange={(v) => setOpt(i, { calendar_id: v })} options={calendars.map((c) => [c.id, c.name])} />
-            <button type="button" className="tx-btn danger" aria-label="Antwort entfernen" disabled={r.options.length <= 1} onClick={() => setR({ ...r, options: r.options.filter((_: any, j: number) => j !== i) })}>
+            <button type="button" className="tx-btn danger" aria-label={tx('Antwort entfernen')} disabled={r.options.length <= 1} onClick={() => setR({ ...r, options: r.options.filter((_: any, j: number) => j !== i) })}>
               <Icon name="trash" size={16} />
             </button>
           </div>
         ))}
         <button type="button" className="tx-btn" disabled={r.options.length >= 12} onClick={() => setR({ ...r, options: [...r.options, { label: '', calendar_id: calendars[0]?.id ?? '' }] })}>
-          + Antwort
+          {tx('+ Antwort')}
         </button>
       </div>
     </Modal>

@@ -5,7 +5,7 @@
  * The full `RunResult` of a 16 × 12 matrix has thousands of numbers; an agent needs the one it asked for, the
  * focus cell and the assumptions behind them, so it can say what the answer rests on.
  */
-import { DISCLAIMER, METRICS, cellOf, columnsOf, currentColumn, econ, eur, fixedCosts, headline, metricValue, minPrice, rounded, unitEcon, type CalcInput, type Detail, type MetricKey, type RunResult } from './calc-engine.js';
+import { DISCLAIMER, METRICS, cellOf, columnsOf, currentColumn, econ, eur, fixedCosts, headline, metricValue, minPrice, money, rounded, unitEcon, type CalcInput, type Detail, type MetricKey, type RunResult } from './calc-engine.js';
 
 export type Period = 'month' | 'year';
 export const METRIC_KEYS = METRICS.map((m) => m.key) as MetricKey[];
@@ -94,13 +94,13 @@ export function kpisOf(d: Detail): Kpis {
   };
 }
 
-/** "12,50 €" / "7,5 %" / "3,2" / "14 Monate" / "–" for a key figure. */
-export function formatKpi(v: number | null | undefined, unit: KpiUnit): string {
+/** "12,50 €" / "7,5 %" / "3,2" / "14 Monate" / "–" for a key figure (numbers in `locale`, German by default; the word stays German). */
+export function formatKpi(v: number | null | undefined, unit: KpiUnit, locale = 'de-DE'): string {
   if (v === null || v === undefined || !Number.isFinite(v)) return '–';
-  const n = (x: number, digits = 0) => new Intl.NumberFormat('de-DE', { maximumFractionDigits: digits }).format(x);
+  const n = (x: number, digits = 0) => new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(x);
   switch (unit) {
     case 'eur':
-      return `${n(v, Math.abs(v) < 100 ? 2 : 0)} €`;
+      return locale === 'de-DE' ? `${n(v, Math.abs(v) < 100 ? 2 : 0)} €` : money(v, Math.abs(v) < 100 ? 2 : 0, locale);
     case 'pct':
       return `${n(v, 1)} %`;
     case 'ratio':

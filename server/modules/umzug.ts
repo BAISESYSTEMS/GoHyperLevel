@@ -6,6 +6,8 @@ import { parseJson } from '../core/db.js';
 import { HttpError, bad, clampLimit, notFound, str, type Ctx } from '../core/http.js';
 import { openSecret, sealSecret } from '../core/secrets.js';
 import { id, now } from '../core/util.js';
+import { dataLang, dataText, localizeData, type DataLang } from '../i18n/data.js';
+import { UMZUG_TEXTS } from '../i18n/data/umzug.js';
 import { PART_KEYS, parseTarget, cleanOptions, type Mapping, type PartKey, type SourceDef, type SourceField, type SourceKey, isSourceKey, type CountRow } from '../services/umzug-core.js';
 import { Cancelled, buildPreview, emptyProgress, jobRow, reportLines, runJob, undoJob, type JobInput, type JobRow, type Progress, type PreviewResult } from '../services/umzug-engine.js';
 import { FILE_KINDS, detectLabel, fileContactFields, fileCounts, fileParts, fileSteps, guessKind, isFileKind, parseUpload, tableInfo, type FileKind, type LoadedFile, type Table } from '../services/umzug-files.js';
@@ -50,6 +52,26 @@ const publicSource = (d: SourceDef) => ({
   parts: d.parts,
   exports: d.exports,
 });
+
+/** Fields of the source registry shown in the wizard (the source names stay; see i18n/data/umzug.ts). */
+const SOURCE_TEXT_FIELDS = ['tagline', 'label', 'hint', 'placeholder', 'howto', 'limits', 'note', 'describe'];
+/** Fields of a job (summary, steps, report, undo) that hold the server's texts; the log is translated line by line. */
+const JOB_TEXT_FIELDS = ['step_label', 'label', 'notes', 'warnings', 'error'];
+
+/** A job in the app's language: its texts, and each log line after its time stamp. German stays byte-identical. */
+function localizeJob<T extends object>(job: T, lang: DataLang | null): T {
+  if (!lang) return job;
+  const out = localizeData(job, lang, UMZUG_TEXTS, JOB_TEXT_FIELDS);
+  const log = (out as { log?: unknown }).log;
+  if (!Array.isArray(log)) return out;
+  return {
+    ...out,
+    log: log.map((line: string) => {
+      const m = /^(\S+) ([\s\S]+)$/.exec(line);
+      return m ? `${m[1]} ${dataText(m[2], lang, UMZUG_TEXTS)}` : line;
+    }),
+  };
+}
 
 export const umzugModule: Module = {
   name: 'umzug',
@@ -115,14 +137,17 @@ export const umzugModule: Module = {
       }
     };
 
-    router.get('/api/umzug', 'location', (ctx) => ({
-      sources: sourceList().map(publicSource),
-      file_kinds: FILE_KINDS,
-      connections: Object.fromEntries(sourceList().map((s) => [s.key, connOut(connRow(ctx.locationId, s.key))])),
-      jobs: parseJobs(ctx.locationId, 10),
-      files: filesOf(ctx.locationId),
-      max_upload_mb: maxMb(),
-    }));
+    router.get('/api/umzug', 'location', (ctx) => {
+      const lang = dataLang(ctx.req);
+      return {
+        sources: localizeData(sourceList().map(publicSource), lang, UMZUG_TEXTS, SOURCE_TEXT_FIELDS),
+        file_kinds: localizeData(FILE_KINDS, lang, UMZUG_TEXTS, ['label', 'describe']),
+        connections: localizeData(Object.fromEntries(sourceList().map((s) => [s.key, connOut(connRow(ctx.locationId, s.key))])), lang, UMZUG_TEXTS, ['label']),
+        jobs: parseJobs(ctx.locationId, 10).map((j) => localizeJob(j, lang)),
+        files: localizeData(filesOf(ctx.locationId), lang, UMZUG_TEXTS, ['detected']),
+        max_upload_mb: maxMb(),
+      };
+    });
 
     router.put('/api/umzug/connections/:source', 'location', async (ctx) => {
       uiOnly(ctx);
@@ -139,15 +164,15 @@ export const umzugModule: Module = {
       try {
         acc = await def.connect(creds, deps());
       } catch (e) {
-        if (e instanceof UmzugError) throw bad(e.message);
-        throw bad(`${def.label} nicht erreichbar: ${(e as Error).message}`);
+        if (e instanceof UmzugError) throw bad(dataText(e.message, dataLang(ctx.req), UMZUG_TEXTS));
+        throw bad(dataText(`${def.label} nicht erreichbar: ${(e as Error).message}`, dataLang(ctx.req), UMZUG_TEXTS));
       }
       // The hint shows the last characters of the key – never of a password.
       const secretKey = def.credentials.find((c) => c.secret && !c.password)?.key ?? (def.credentials.some((c) => c.password) ? '' : def.credentials[0].key);
       const row = { label: acc.label.slice(0, 120), account: acc.account.slice(0, 120), secret_sealed: sealSecret(app, JSON.stringify(acc.secrets ?? creds)), hint: secretKey ? `…${String(creds[secretKey] ?? '').replace(/-[a-z]{2,4}\d{1,3}$/, '').slice(-4)}` : '', meta: acc.meta ?? {}, updated_at: now() };
       if (connRow(ctx.locationId, def.key)) db.update('umzug_connections', connRow(ctx.locationId, def.key).id, row);
       else db.insert('umzug_connections', { id: id(), location_id: ctx.locationId, source: def.key, created_at: now(), ...row });
-      return connOut(connRow(ctx.locationId, def.key));
+      return localizeData(connOut(connRow(ctx.locationId, def.key)), dataLang(ctx.req), UMZUG_TEXTS, ['label']);
     });
     router.delete('/api/umzug/connections/:source', 'location', (ctx) => {
       uiOnly(ctx);
@@ -202,7 +227,7 @@ export const umzugModule: Module = {
       try {
         tables = parseUpload(name, buf);
       } catch (e) {
-        throw bad((e as Error).message);
+        throw bad(dataText((e as Error).message, dataLang(ctx.req), UMZUG_TEXTS));
       }
       const asked = ctx.query.get('kind');
       const kind: FileKind = isFileKind(asked) ? asked : guessKind(tables);
@@ -213,14 +238,14 @@ export const umzugModule: Module = {
       const meta = { detected: detectLabel(source, tables, kind), tables: tables.slice(0, 20).map(tableInfo), rows: tables.reduce((n, t) => n + t.rows.length, 0) };
       db.insert('umzug_files', { id: fid, location_id: ctx.locationId, source, kind, name, size: buf.length, file, meta, created_at: now() });
       cache.set(fid, { at: Date.now(), tables });
-      return fileOut(db.get('SELECT * FROM umzug_files WHERE id = ?', fid));
+      return localizeData(fileOut(db.get('SELECT * FROM umzug_files WHERE id = ?', fid)), dataLang(ctx.req), UMZUG_TEXTS, ['detected']);
     });
     router.patch('/api/umzug/files/:id', 'location', (ctx) => {
       const f = db.get<any>('SELECT * FROM umzug_files WHERE id = ? AND location_id = ?', ctx.params.id, ctx.locationId);
       if (!f) throw notFound();
       if (!isFileKind(ctx.body?.kind)) throw bad('Unbekannte Art der Datei');
       db.update('umzug_files', f.id, { kind: ctx.body.kind }, ctx.locationId);
-      return fileOut(db.get('SELECT * FROM umzug_files WHERE id = ?', f.id));
+      return localizeData(fileOut(db.get('SELECT * FROM umzug_files WHERE id = ?', f.id)), dataLang(ctx.req), UMZUG_TEXTS, ['detected']);
     });
     router.delete('/api/umzug/files/:id', 'location', (ctx) => {
       const f = db.get<any>('SELECT * FROM umzug_files WHERE id = ? AND location_id = ?', ctx.params.id, ctx.locationId);
@@ -273,7 +298,7 @@ export const umzugModule: Module = {
       return { source, def, origin: 'api' as const, connection: c, files: [] as LoadedFile[], parts: cleanParts(def, body?.parts, def.parts.map((p) => p.key)), ns: `${source}:${c.account}` };
     };
 
-    const previewOf = async (loc: string, body: any): Promise<{ preview: PreviewResult; origin: 'api' | 'file'; connection_id: string | null; file_ids: string[]; parts: PartKey[] }> => {
+    const previewOf = async (loc: string, body: any, lang: DataLang | null = null): Promise<{ preview: PreviewResult; origin: 'api' | 'file'; connection_id: string | null; file_ids: string[]; parts: PartKey[] }> => {
       const r = resolve(loc, body);
       if (r.origin === 'file') {
         const counts = fileCounts(r.files).filter((c) => r.parts.includes(c.part));
@@ -287,7 +312,7 @@ export const umzugModule: Module = {
       try {
         described = await r.def.describe(r.def.http(creds, meta, deps()), r.parts, { creds, meta });
       } catch (e) {
-        throw bad(e instanceof UmzugError ? e.message : `${r.def.label}: ${(e as Error).message}`);
+        throw bad(dataText(e instanceof UmzugError ? e.message : `${r.def.label}: ${(e as Error).message}`, lang, UMZUG_TEXTS));
       }
       const preview = buildPreview(app, loc, r.source, 'api', described, r.ns, body?.mapping);
       if (r.parts.includes('students') && !r.parts.includes('contacts') && !preview.existing.contact) preview.warnings.push('Zugänge werden nur für Personen angelegt, die schon übernommen wurden – nimm „Kontakte“ mit dazu.');
@@ -303,8 +328,11 @@ export const umzugModule: Module = {
 
     router.post('/api/umzug/preview', 'location', async (ctx) => {
       throttle(ctx.locationId);
-      const r = await previewOf(ctx.locationId, ctx.body);
-      return { ...r.preview, parts: r.parts, file_ids: r.file_ids };
+      const lang = dataLang(ctx.req);
+      const r = await previewOf(ctx.locationId, ctx.body, lang);
+      const out = { ...r.preview, parts: r.parts, file_ids: r.file_ids };
+      // Only the counts and the warnings: field labels are keys of the mapping and stay as the source names them.
+      return lang ? { ...out, counts: localizeData(out.counts, lang, UMZUG_TEXTS, ['label', 'error']), warnings: out.warnings.map((w) => dataText(w, lang, UMZUG_TEXTS)) } : out;
     });
 
     // --- jobs -----------------------------------------------------------------------------------------------------------------------
@@ -384,19 +412,19 @@ export const umzugModule: Module = {
       if (running.has(ctx.locationId)) throw bad('Es läuft schon ein Umzug in diesem Sub-Account');
       const r = resolve(ctx.locationId, ctx.body);
       // Without a mapping from the wizard (MCP, API) the automatic one is used – that needs the source's field list.
-      const mapping = ctx.body?.mapping ? looseMapping(ctx.body.mapping) : looseMapping((await previewOf(ctx.locationId, ctx.body)).preview.mapping);
+      const mapping = ctx.body?.mapping ? looseMapping(ctx.body.mapping) : looseMapping((await previewOf(ctx.locationId, ctx.body, dataLang(ctx.req))).preview.mapping);
       if (running.has(ctx.locationId)) throw bad('Es läuft schon ein Umzug in diesem Sub-Account');
       const options = cleanOptions(ctx.body?.options);
       const jobId = id();
       db.insert('umzug_jobs', { id: jobId, location_id: ctx.locationId, source: r.source, kind, status: 'running', origin: r.origin, connection_id: r.connection?.id ?? null, file_ids: r.files.map((f) => f.id), parts: r.parts, options, mapping, progress: emptyProgress(), log: [], warnings: [], created_by: actor(ctx), created_at: now(), updated_at: now() });
       audit(jobRow(app, jobId)!, kind === 'dry_run' ? 'umzug.dryrun.start' : 'umzug.import.start', `${r.def.label}: ${r.parts.join(', ')}`, actor(ctx));
       void start(jobId);
-      return jobOut(ctx.locationId, jobId);
+      return localizeJob(jobOut(ctx.locationId, jobId), dataLang(ctx.req));
     };
     router.post('/api/umzug/dry-run', 'location', (ctx) => create(ctx, 'dry_run'));
     router.post('/api/umzug/jobs', 'location', (ctx) => create(ctx, 'import'));
-    router.get('/api/umzug/jobs', 'location', (ctx) => parseJobs(ctx.locationId, clampLimit(ctx.query.get('limit'), 20, 50)));
-    router.get('/api/umzug/jobs/:id', 'location', (ctx) => jobOut(ctx.locationId, ctx.params.id));
+    router.get('/api/umzug/jobs', 'location', (ctx) => parseJobs(ctx.locationId, clampLimit(ctx.query.get('limit'), 20, 50)).map((j) => localizeJob(j, dataLang(ctx.req))));
+    router.get('/api/umzug/jobs/:id', 'location', (ctx) => localizeJob(jobOut(ctx.locationId, ctx.params.id), dataLang(ctx.req)));
 
     router.post('/api/umzug/jobs/:id/pause', 'location', (ctx) => {
       const r = running.get(ctx.locationId);
@@ -410,7 +438,7 @@ export const umzugModule: Module = {
       if (running.has(ctx.locationId)) throw bad('Es läuft schon ein Umzug in diesem Sub-Account');
       if (!['failed', 'interrupted'].includes(j.status) || j.result?.phase === 'undo') throw bad('Nur abgebrochene oder pausierte Umzüge lassen sich fortsetzen');
       void start(j.id);
-      return jobOut(ctx.locationId, j.id);
+      return localizeJob(jobOut(ctx.locationId, j.id), dataLang(ctx.req));
     });
 
     router.post('/api/umzug/jobs/:id/undo', 'location', (ctx) => {
@@ -436,7 +464,7 @@ export const umzugModule: Module = {
           })
           .finally(() => running.delete(ctx.locationId)),
       );
-      return jobOut(ctx.locationId, j.id);
+      return localizeJob(jobOut(ctx.locationId, j.id), dataLang(ctx.req));
     });
 
     // --- housekeeping: uploaded files do not stay forever ---------------------------------------------------------------------------

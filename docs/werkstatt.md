@@ -1,3 +1,5 @@
+**English** · [Español](werkstatt.es.md)
+
 # Werkstatt, plugins and Marktplatz
 
 Wishes that people submit are built by AI agents – first only for the person (or sub-account) who wished for them,

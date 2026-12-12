@@ -281,6 +281,7 @@ export default {
   Bezahlt: 'Paid',
   Angenommen: 'Accepted',
   Storniert: 'Cancelled',
+  Gutgeschrieben: 'Credited',
   Kontakte: 'Contacts',
   'Leads und Kunden: Quelle, Zuständige, Tags, Herkunft.': 'Leads and customers: source, owners, tags, origin.',
   'Anzahl Kontakte': 'Number of contacts',
@@ -764,4 +765,5 @@ export default {
   Sofort: 'Immediately',
   Kanäle: 'Channels',
   'Viralität des Clips': 'Virality of the clip',
+  'alle Daten': 'all data',
 } satisfies Catalog;

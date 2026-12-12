@@ -1,3 +1,5 @@
+**English** · [Español](mailbox-sync.es.md)
+
 # Mailbox sync: Gmail and Outlook / Microsoft 365
 
 HyperLevel can work with a mailbox **natively through the official APIs** of Google (Gmail API) and Microsoft (Graph) –

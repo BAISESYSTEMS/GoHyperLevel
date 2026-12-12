@@ -145,6 +145,8 @@ describe('dates: parsing and formatting', () => {
     expect(dateOp('convert_tz', '2026-07-01T12:00:00Z', { to_tz: 'America/New_York' })).toBe('2026-07-01T08:00:00-04:00');
     expect(dateOp('convert_tz', '2026-07-01T12:00:00Z', { to_tz: 'Kein/Ort' })).toBe('2026-07-01T14:00:00+02:00'); // unknown zone → default zone
     expect(dateOp('weekday', '2026-10-05', { tz: BER, lang: 'en' })).toBe('Monday');
+    expect(formatDate(at, 'long', BER, 'es')).toBe('jueves, 31 de diciembre de 2026');
+    expect(dateOp('weekday', '2026-10-05', { tz: BER, lang: 'es' })).toBe('lunes');
     expect(dateOp('weekday', '2026-10-04', { tz: BER, pattern: 'number' })).toBe(7);
     expect(() => dateOp('format', 'nope')).toThrow(/kein Datum/);
   });

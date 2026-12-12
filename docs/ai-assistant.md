@@ -1,4 +1,4 @@
-**English** · [Deutsch](ai-assistant.de.md)
+**English** · [Deutsch](ai-assistant.de.md) · [Español](ai-assistant.es.md)
 
 # AI assistant (Conversation AI)
 

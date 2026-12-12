@@ -4,6 +4,8 @@ import { id, now, slugify } from '../core/util.js';
 import { CalcInputError, csvDe, detailOf, exportRows, headline, inputSchema, resolveInput, rounded, run, type CalcInput, type RunOptions } from '../services/calc-engine.js';
 import { PRESETS, presetByKey, presetInput } from '../services/calc-presets.js';
 import { METRIC_KEYS, breakevenReport, compactRun, compare, kpisOf, type Kpis } from '../services/calc-summary.js';
+import { dataLang, dataText, localizeData, type DataLang } from '../i18n/data.js';
+import { CALC_TEXTS } from '../i18n/data/calc.js';
 
 /**
  * Gewinnrechner: "What do I earn at which price and how many customers, after all costs, fees and taxes?"
@@ -75,7 +77,18 @@ const metricOf = (v: unknown) => {
   return String(v) as (typeof METRIC_KEYS)[number];
 };
 
-export const actorOf = (ctx: Ctx) => ctx.user?.name || (ctx.via === 'mcp' ? 'MCP' : ctx.viaApiKey ? 'API-Schlüssel' : '');
+const API_KEY_ACTOR = 'API-Schlüssel';
+export const actorOf = (ctx: Ctx) => ctx.user?.name || (ctx.via === 'mcp' ? 'MCP' : ctx.viaApiKey ? API_KEY_ACTOR : '');
+
+/**
+ * The fields whose texts the web app gets in its language (header x-pghl-lang, server/i18n/data/calc.ts): texts the
+ * engine builds – labels, the headline, warnings. Scenario names and notes, plan and add-on names and the whole
+ * `input` are what people typed and stay as they are. Other clients (API, MCP, the native app) keep German.
+ */
+const RUN_TEXTS = ['disclaimer', 'warnings', 'headline', 'label'];
+const COMPACT_TEXTS = ['disclaimer', 'warnings', 'headline', 'label', 'price', 'lever', 'metric', 'columns', 'column', 'price_basis', 'vat'];
+const BREAKEVEN_TEXTS = ['disclaimer', 'headline', 'column', 'price_basis', 'vat'];
+const COMPARE_TEXTS = ['disclaimer', 'label', 'price'];
 
 const summaryOf = (r: ScenarioRow): Kpis | null => {
   try {
@@ -85,15 +98,15 @@ const summaryOf = (r: ScenarioRow): Kpis | null => {
   }
 };
 
-const out = (r: ScenarioRow, withInput: boolean) => ({
+const out = (r: ScenarioRow, withInput: boolean, lang: DataLang | null = null) => ({
   id: r.id,
   name: r.name,
   note: r.note,
   preset: r.preset,
-  created_by: r.created_by,
+  created_by: r.created_by === API_KEY_ACTOR ? dataText(r.created_by, lang, CALC_TEXTS) : r.created_by,
   created_at: r.created_at,
   updated_at: r.updated_at,
-  summary: summaryOf(r),
+  summary: localizeData(summaryOf(r), lang, CALC_TEXTS, ['price']),
   ...(withInput ? { input: storedInput(r) } : {}),
 });
 
@@ -140,11 +153,11 @@ export const calcModule: Module = {
       return { input: guarded(() => resolveInput(patch ?? {}, base)), row };
     };
 
-    const answer = (input: CalcInput, body: any) => {
+    const answer = (input: CalcInput, body: any, lang: DataLang | null = null) => {
       const b = isObj(body) ? body : {};
       const r = run(input, runOptions(b));
-      if (b.compact === true) return compactRun(input, r, { metric: metricOf(b.metric), period: b.period === 'year' ? 'year' : 'month' });
-      return { ...rounded(r), headline: headline(input, r.focus), input };
+      if (b.compact === true) return localizeData(compactRun(input, r, { metric: metricOf(b.metric), period: b.period === 'year' ? 'year' : 'month' }), lang, CALC_TEXTS, COMPACT_TEXTS);
+      return { ...localizeData({ ...rounded(r), headline: headline(input, r.focus) }, lang, CALC_TEXTS, RUN_TEXTS), input };
     };
 
     /** For the native app (calc-tools.ts): the same answers without a request of their own – no write, no audit entry. */
@@ -154,19 +167,21 @@ export const calcModule: Module = {
     };
 
     // --- reference data ---------------------------------------------------------------------------------------------
-    router.get('/api/calc/schema', 'location', () => inputSchema());
-    router.get('/api/calc/presets', 'location', () => PRESETS.map((p) => ({ key: p.key, name: p.name, description: p.description })));
+    router.get('/api/calc/schema', 'location', (ctx) => localizeData(inputSchema(), dataLang(ctx.req), CALC_TEXTS, ['description', 'title']));
+    router.get('/api/calc/presets', 'location', (ctx) => localizeData(PRESETS.map((p) => ({ key: p.key, name: p.name, description: p.description })), dataLang(ctx.req), CALC_TEXTS, ['name', 'description']));
     router.get('/api/calc/presets/:key', 'location', (ctx) => {
       const p = presetByKey(ctx.params.key);
       if (!p) throw notFound('Vorlage nicht gefunden');
-      return { key: p.key, name: p.name, description: p.description, input: guarded(() => presetInput(p.key)) };
+      const lang = dataLang(ctx.req);
+      // The preset's input (plan names, notes, payment methods) is example data a person edits and saves: it stays German.
+      return { key: p.key, name: dataText(p.name, lang, CALC_TEXTS), description: dataText(p.description, lang, CALC_TEXTS), input: guarded(() => presetInput(p.key)) };
     });
 
     // --- calculate (no state, no audit entry) -----------------------------------------------------------------------
     router.post('/api/calc/run', 'location', (ctx) => {
       ctx.skipAfterWrite = true;
       const { input } = inputOf(ctx.locationId, ctx.body);
-      return answer(input, ctx.body);
+      return answer(input, ctx.body, dataLang(ctx.req));
     });
     router.post('/api/calc/breakeven', 'location', (ctx) => {
       ctx.skipAfterWrite = true;
@@ -178,11 +193,11 @@ export const calcModule: Module = {
         target = Number(b.target_net_profit_month);
         if (!Number.isFinite(target) || target < 0 || target > 1e9) throw bad('target_net_profit_month: Betrag in € pro Monat (0 bis 1 Mrd.) erwartet');
       }
-      return breakevenReport(input, o.customers ?? input.customers.count, target);
+      return localizeData(breakevenReport(input, o.customers ?? input.customers.count, target), dataLang(ctx.req), CALC_TEXTS, BREAKEVEN_TEXTS);
     });
 
     // --- scenarios (per sub-account) ----------------------------------------------------------------------------------
-    router.get('/api/calc/scenarios', 'location', (ctx) => db.all<ScenarioRow>('SELECT * FROM calc_scenarios WHERE location_id = ? ORDER BY updated_at DESC', ctx.locationId).map((r) => out(r, false)));
+    router.get('/api/calc/scenarios', 'location', (ctx) => db.all<ScenarioRow>('SELECT * FROM calc_scenarios WHERE location_id = ? ORDER BY updated_at DESC', ctx.locationId).map((r) => out(r, false, dataLang(ctx.req))));
 
     router.post('/api/calc/scenarios', 'location', (ctx) => {
       const b = isObj(ctx.body) ? ctx.body : {};
@@ -204,10 +219,10 @@ export const calcModule: Module = {
         updated_at: now(),
       };
       db.insert('calc_scenarios', row as unknown as Record<string, any>);
-      return out(row, true);
+      return out(row, true, dataLang(ctx.req));
     });
 
-    router.get('/api/calc/scenarios/:id', 'location', (ctx) => out(scenario(ctx.locationId, ctx.params.id), true));
+    router.get('/api/calc/scenarios/:id', 'location', (ctx) => out(scenario(ctx.locationId, ctx.params.id), true, dataLang(ctx.req)));
 
     router.patch('/api/calc/scenarios/:id', 'location', (ctx) => {
       const cur = scenario(ctx.locationId, ctx.params.id);
@@ -222,7 +237,7 @@ export const calcModule: Module = {
         summary = JSON.stringify(rounded(kpisOf(detailOf(next, next.customers.count))));
       }
       db.run('UPDATE calc_scenarios SET name = ?, note = ?, input = ?, summary = ?, updated_at = ? WHERE id = ? AND location_id = ?', name, note, input, summary, now(), cur.id, ctx.locationId);
-      return out(scenario(ctx.locationId, cur.id), true);
+      return out(scenario(ctx.locationId, cur.id), true, dataLang(ctx.req));
     });
 
     router.delete('/api/calc/scenarios/:id', 'location', (ctx) => {
@@ -233,7 +248,7 @@ export const calcModule: Module = {
     router.post('/api/calc/scenarios/:id/run', 'location', (ctx) => {
       ctx.skipAfterWrite = true;
       const { input } = inputOf(ctx.locationId, ctx.body, ctx.params.id);
-      return answer(input, ctx.body);
+      return answer(input, ctx.body, dataLang(ctx.req));
     });
 
     router.post('/api/calc/compare', 'location', (ctx) => {
@@ -246,7 +261,8 @@ export const calcModule: Module = {
         const input = storedInput(row);
         return { id: row.id, name: row.name, kpis: rounded(kpisOf(detailOf(input, input.customers.count))) };
       });
-      return compare(items);
+      // Scenario names stay as they were typed; the figures' labels and the price variants follow the web app's language.
+      return localizeData(compare(items), dataLang(ctx.req), CALC_TEXTS, COMPARE_TEXTS);
     });
 
     router.get('/api/calc/scenarios/:id/export.csv', 'location', (ctx) => {

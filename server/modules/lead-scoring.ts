@@ -2,6 +2,8 @@ import type { Module } from '../core/app.js';
 import { parseJson, parseRows } from '../core/db.js';
 import { bad, notFound, str, type Ctx } from '../core/http.js';
 import { id, now } from '../core/util.js';
+import { dataLang, dataText } from '../i18n/data.js';
+import { STATUS_TEXTS } from '../i18n/data/status.js';
 import { evalCondition } from '../services/workflow-engine.js';
 import { contactScopeClause, maskContactFields, resolve } from '../services/record-access.js';
 import type { SnapshotPart } from '../services/snapshots.js';
@@ -309,7 +311,8 @@ export const leadScoringModule: Module = {
     };
 
     router.get('/api/lead-scoring/meta', 'location', (ctx) => ({
-      events: SCORE_EVENTS,
+      // event names in the web app's language (server/i18n/data/status.ts); the keys stay
+      events: Object.fromEntries(Object.entries(SCORE_EVENTS).map(([k, label]) => [k, dataText(label, dataLang(ctx.req), STATUS_TEXTS)])),
       ops: SCORE_OPS,
       custom_fields: db.all('SELECT key, label, type, options FROM custom_fields WHERE location_id = ? ORDER BY position, label', ctx.locationId).map((f) => ({ ...f, options: JSON.parse(f.options || '[]') })),
       company_properties: tableExists('object_properties') ? db.all(`SELECT key, label, type FROM object_properties WHERE location_id = ? AND object_key = 'company' ORDER BY position`, ctx.locationId) : [],

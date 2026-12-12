@@ -170,7 +170,7 @@ export interface ExportInfo {
 }
 
 /** The customer's data as a ZIP: manifest, one JSON and one CSV per table, the team list and the uploaded files. */
-export function exportTenant(app: App, t: { id: string; name: string }, locationIds: string[]): ExportInfo {
+export function exportTenant(app: App, t: { id: string; name: string }, locationIds: string[], opts: { team?: { email: string; name: string; role: string; created_at: string }[] } = {}): ExportInfo {
   const scopes = tenantScopes(app, locationIds, true);
   const files: { name: string; data: Buffer }[] = [];
   const manifest: Record<string, number> = {};
@@ -185,10 +185,12 @@ export function exportTenant(app: App, t: { id: string; name: string }, location
     const csv = toCsv([cols, ...list.map((r) => cols.map((c) => (typeof r[c] === 'object' && r[c] !== null ? JSON.stringify(r[c]) : (r[c] as string | number | null | undefined))))]);
     files.push({ name: `csv/${s.name}.csv`, data: Buffer.from(`﻿${csv}`) });
   }
-  const team = app.db.all<{ email: string; name: string; role: string; created_at: string }>(
-    `SELECT u.email, u.name, m.role, u.created_at FROM cloud_members m JOIN users u ON u.id = m.user_id WHERE m.tenant_id = ? ORDER BY u.created_at`,
-    t.id,
-  );
+  const team =
+    opts.team ??
+    app.db.all<{ email: string; name: string; role: string; created_at: string }>(
+      `SELECT u.email, u.name, m.role, u.created_at FROM cloud_members m JOIN users u ON u.id = m.user_id WHERE m.tenant_id = ? ORDER BY u.created_at`,
+      t.id,
+    );
   files.push({ name: 'daten/team.json', data: Buffer.from(JSON.stringify(team, null, 2)) });
   let bytes = 0;
   let skipped = 0;

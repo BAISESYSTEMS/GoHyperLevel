@@ -6,6 +6,7 @@ import { renderSvg, sceneDisplayList } from '../../../server/services/canvas-ren
 import { withLocation } from './media';
 import type { EditorApi } from './Editor';
 import type { DialogProps } from './dialogs';
+import { useT } from '../i18n';
 
 /** Output and sharing: export (PNG/SVG/PDF) and "use in …", team and public links, versions, board settings. */
 
@@ -26,6 +27,7 @@ function exportQuery(o: { format: Format; scope: Scope; ids: string[]; frameId: 
 }
 
 export function ExportDialog({ api: ed, data, onClose }: DialogProps) {
+  const t = useT('canvas');
   const frames = ed.store.ordered.filter((e) => e.type === 'frame' && !e.hidden);
   const hasSel = ed.selection.length > 0;
   const [format, setFormat] = useState<Format>('png');
@@ -63,30 +65,30 @@ export function ExportDialog({ api: ed, data, onClose }: DialogProps) {
     const body: Record<string, unknown> = { format: format === 'pdf' ? 'png' : format, name: ed.board.name, scale, ...(dark ? { theme: 'dark' } : {}), ...(transparent ? { transparent: true } : {}) };
     if (scope === 'selection' && ed.selection.length) body.ids = ed.selection;
     if (scope === 'frame' && frameId) body.frame_id = frameId;
-    const r = await act(() => api.post(`/api/canvas/${ed.board.id}/export`, body), 'In der Mediathek gespeichert');
+    const r = await act(() => api.post(`/api/canvas/${ed.board.id}/export`, body), t('In der Mediathek gespeichert'));
     setBusy(false);
     if (r) setUse({ id: r.id, src: r.src, url: r.url, name: r.name });
   };
   if (use) return <UseDialog ed={ed} media={use} onClose={onClose} onBack={() => setUse(null)} />;
   return (
     <Modal
-      title="Exportieren"
+      title={t('Exportieren')}
       onClose={onClose}
       wide
       footer={
         <>
-          <button className="btn secondary" onClick={toLibrary} disabled={busy || format === 'pdf'} title={format === 'pdf' ? 'Für PDF: erst herunterladen' : 'Speichert die Grafik und bietet Social-Post, E-Mail und Funnel an'} data-tour="canvas-export-use">
-            In Mediathek / verwenden …
+          <button className="btn secondary" onClick={toLibrary} disabled={busy || format === 'pdf'} title={format === 'pdf' ? t('Für PDF: erst herunterladen') : t('Speichert die Grafik und bietet Social-Post, E-Mail und Funnel an')} data-tour="canvas-export-use">
+            {t('In Mediathek / verwenden …')}
           </button>
           <a className="btn" href={href} download data-tour="canvas-export-download">
-            <Icon name="download" /> Herunterladen
+            <Icon name="download" /> {t('Herunterladen')}
           </a>
         </>
       }
     >
       <div className="cv-two">
         <div>
-          <Field label="Format">
+          <Field label={t('Format')}>
             <div className="cv-seg">
               {(['png', 'svg', 'pdf'] as const).map((f) => (
                 <button key={f} className={format === f ? 'on' : ''} onClick={() => setFormat(f)}>
@@ -95,16 +97,16 @@ export function ExportDialog({ api: ed, data, onClose }: DialogProps) {
               ))}
             </div>
           </Field>
-          <Field label="Was?">
+          <Field label={t('Was?')}>
             <Select
               value={scope}
               onChange={(v) => setScope(v as Scope)}
-              options={[['board', 'Ganzes Board'], ...(hasSel ? ([['selection', `Auswahl (${ed.selection.length})`]] as [string, string][]) : []), ...(frames.length ? ([['frame', 'Ein Rahmen / Artboard']] as [string, string][]) : [])]}
+              options={[['board', t('Ganzes Board')], ...(hasSel ? ([['selection', t('Auswahl ({n})', { n: ed.selection.length })]] as [string, string][]) : []), ...(frames.length ? ([['frame', t('Ein Rahmen / Artboard')]] as [string, string][]) : [])]}
             />
           </Field>
-          {scope === 'frame' && <Select value={frameId} onChange={setFrameId} options={frames.map((f) => [f.id, `${f.name ?? 'Rahmen'} (${Math.round(f.w)}×${Math.round(f.h)})`] as [string, string])} />}
+          {scope === 'frame' && <Select value={frameId} onChange={setFrameId} options={frames.map((f) => [f.id, `${f.name ?? t('Rahmen')} (${Math.round(f.w)}×${Math.round(f.h)})`] as [string, string])} />}
           {format === 'png' && (
-            <Field label="Größe">
+            <Field label={t('Größe')}>
               <div className="cv-seg">
                 {[1, 2, 3, 4].map((s) => (
                   <button key={s} className={scale === s ? 'on' : ''} onClick={() => setScale(s)}>
@@ -114,18 +116,18 @@ export function ExportDialog({ api: ed, data, onClose }: DialogProps) {
               </div>
             </Field>
           )}
-          {format === 'pdf' && scope === 'board' && frames.length > 1 && <Check checked={pages} onChange={setPages} label="Eine Seite pro Rahmen" />}
-          <Check checked={dark} onChange={setDark} label="Dunkles Design" />
-          {format !== 'pdf' && <Check checked={transparent} onChange={setTransparent} label="Transparenter Hintergrund" />}
+          {format === 'pdf' && scope === 'board' && frames.length > 1 && <Check checked={pages} onChange={setPages} label={t('Eine Seite pro Rahmen')} />}
+          <Check checked={dark} onChange={setDark} label={t('Dunkles Design')} />
+          {format !== 'pdf' && <Check checked={transparent} onChange={setTransparent} label={t('Transparenter Hintergrund')} />}
           {dims && (
             <p className="muted small">
-              {format === 'pdf' && scope === 'board' && pages && frames.length > 1 ? `${frames.length} Seiten` : `${dims.w} × ${dims.h} px`}
-              {format === 'svg' ? ' · Vektor, Text bleibt Text' : format === 'pdf' ? ' · Vektor, druckfertig' : ''}
+              {format === 'pdf' && scope === 'board' && pages && frames.length > 1 ? t('{length} Seiten', { length: frames.length }) : t('{w} × {h} px', { w: dims.w, h: dims.h })}
+              {format === 'svg' ? (' ' + t('· Vektor, Text bleibt Text')) : format === 'pdf' ? (' ' + t('· Vektor, druckfertig')) : ''}
             </p>
           )}
-          <p className="muted small">CRM-Karten erscheinen mit dem aktuellen Stand der Daten.</p>
+          <p className="muted small">{t('CRM-Karten erscheinen mit dem aktuellen Stand der Daten.')}</p>
         </div>
-        <div className={`cv-preview wide${transparent ? ' checker' : ''}${dark ? ' dark' : ''}`} dangerouslySetInnerHTML={{ __html: preview || '<p class="muted" style="padding:20px">Nichts zu exportieren.</p>' }} />
+        <div className={`cv-preview wide${transparent ? ' checker' : ''}${dark ? ' dark' : ''}`} dangerouslySetInnerHTML={{ __html: preview || `<p class="muted" style="padding:20px">${t('Nichts zu exportieren.')}</p>` }} />
       </div>
     </Modal>
   );
@@ -133,22 +135,23 @@ export function ExportDialog({ api: ed, data, onClose }: DialogProps) {
 
 /** What to do with an exported image: social post, e-mail campaign, funnel page, or just the link. */
 function UseDialog({ ed, media, onClose, onBack }: { ed: EditorApi; media: { id: string; src: string; url: string; name: string }; onClose: () => void; onBack: () => void }) {
+  const t = useT('canvas');
   const [tab, setTab] = useState('link');
   return (
-    <Modal title="Grafik verwenden" onClose={onClose} wide footer={<button className="btn secondary" onClick={onBack}>Zurück zum Export</button>}>
+    <Modal title={t('Grafik verwenden')} onClose={onClose} wide footer={<button className="btn secondary" onClick={onBack}>{t('Zurück zum Export')}</button>}>
       <div className="cv-use-head">
         <img src={media.src} alt="" />
         <div>
           <b>{media.name}</b>
-          <p className="muted small">Liegt jetzt in der Mediathek und ist von dort in Social-Posts, E-Mails und Funnels nutzbar.</p>
+          <p className="muted small">{t('Liegt jetzt in der Mediathek und ist von dort in Social-Posts, E-Mails und Funnels nutzbar.')}</p>
         </div>
       </div>
       <Tabs
         tabs={[
-          ['link', 'Link'],
-          ['social', 'Social-Post'],
-          ['email', 'E-Mail'],
-          ['funnel', 'Funnel-Seite'],
+          ['link', t('Link')],
+          ['social', t('Social-Post')],
+          ['email', t('E-Mail')],
+          ['funnel', t('Funnel-Seite')],
         ]}
         value={tab}
         onChange={setTab}
@@ -167,22 +170,23 @@ function UseDialog({ ed, media, onClose, onBack }: { ed: EditorApi; media: { id:
 }
 
 function UseSocial({ media, board, onDone }: { media: { id: string }; board: string; onDone: () => void }) {
+  const t = useT('canvas');
   const social = useLoad(() => api.get<any>('/api/social'), []);
   const [text, setText] = useState('');
   const [chosen, setChosen] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
-  if (social.loading) return <p className="muted">Lädt …</p>;
+  if (social.loading) return <p className="muted">{t('Lädt …')}</p>;
   if (social.error || !social.data?.configured || !social.data.channels?.length)
     return (
       <p className="muted">
-        Es ist noch kein Social-Kanal verbunden. <a href="/app/social" onClick={(e) => (e.preventDefault(), onDone(), navigate('social'))}>Zum Social Planner</a> – danach kannst du Grafiken direkt als Entwurf einplanen.
+        {t('Es ist noch kein Social-Kanal verbunden.')} <a href="/app/social" onClick={(e) => (e.preventDefault(), onDone(), navigate('social'))}>{t('Zum Social Planner')}</a> {t('– danach kannst du Grafiken direkt als Entwurf einplanen.')}
       </p>
     );
   const channels = (social.data.channels as any[]).filter((c) => c.supported !== false && !c.disabled);
   return (
     <div>
-      <Field label="Text zum Post">
-        <textarea rows={4} value={text} onChange={(e) => setText(e.target.value)} placeholder={`z. B. Neu: ${board}`} />
+      <Field label={t('Text zum Post')}>
+        <textarea rows={4} value={text} onChange={(e) => setText(e.target.value)} placeholder={t('z. B. Neu: {board}', { board })} />
       </Field>
       <div className="cv-pick-list short">
         {channels.map((c) => (
@@ -199,24 +203,25 @@ function UseSocial({ media, board, onDone }: { media: { id: string }; board: str
         disabled={busy || !text.trim() || !chosen.length}
         onClick={async () => {
           setBusy(true);
-          const r = await act(() => api.post('/api/social/posts', { content: text.trim(), integration_ids: chosen, type: 'draft', upload_ids: [media.id] }), 'Als Entwurf im Social Planner gespeichert');
+          const r = await act(() => api.post('/api/social/posts', { content: text.trim(), integration_ids: chosen, type: 'draft', upload_ids: [media.id] }), t('Als Entwurf im Social Planner gespeichert'));
           setBusy(false);
           if (r) onDone();
         }}
       >
-        Als Entwurf speichern
+        {t('Als Entwurf speichern')}
       </button>
     </div>
   );
 }
 
 function UseEmail({ media, board, onDone }: { media: { url: string; name: string }; board: string; onDone: () => void }) {
+  const t = useT('canvas');
   const [subject, setSubject] = useState(board);
   const [busy, setBusy] = useState(false);
   return (
     <div>
-      <p className="muted">Legt eine neue E-Mail-Kampagne als Entwurf an – die Grafik steht schon im Text. Empfänger und Versand bestimmst du im Kampagnen-Editor.</p>
-      <Field label="Betreff">
+      <p className="muted">{t('Legt eine neue E-Mail-Kampagne als Entwurf an – die Grafik steht schon im Text. Empfänger und Versand bestimmst du im Kampagnen-Editor.')}</p>
+      <Field label={t('Betreff')}>
         <Input value={subject} onChange={setSubject} />
       </Field>
       <button
@@ -233,13 +238,14 @@ function UseEmail({ media, board, onDone }: { media: { url: string; name: string
           }
         }}
       >
-        E-Mail-Entwurf anlegen
+        {t('E-Mail-Entwurf anlegen')}
       </button>
     </div>
   );
 }
 
 function UseFunnel({ media, board, onDone }: { media: { url: string; name: string }; board: string; onDone: () => void }) {
+  const t = useT('canvas');
   const funnels = useLoad(() => api.get<any[]>('/api/funnels'), []);
   const [fid, setFid] = useState('');
   const [page, setPage] = useState('new');
@@ -248,14 +254,14 @@ function UseFunnel({ media, board, onDone }: { media: { url: string; name: strin
   useEffect(() => {
     if (!fid && funnels.data?.length) setFid(funnels.data[0].id);
   }, [funnels.data, fid]);
-  if (funnels.loading) return <p className="muted">Lädt …</p>;
-  if (!funnels.data?.length) return <p className="muted">Noch kein Funnel angelegt. Unter „Funnels & Websites“ geht’s los – oder gestalte Seiten als Rahmen und nutze „Rahmen → Funnel-Seiten“.</p>;
+  if (funnels.loading) return <p className="muted">{t('Lädt …')}</p>;
+  if (!funnels.data?.length) return <p className="muted">{t('Noch kein Funnel angelegt. Unter „Funnels & Websites“ geht’s los – oder gestalte Seiten als Rahmen und nutze „Rahmen → Funnel-Seiten“.')}</p>;
   const pages: any[] = detail.data?.pages ?? [];
   const block = { type: 'image', src: media.url, alt: media.name };
   return (
     <div>
       <div className="grid2">
-        <Field label="Funnel">
+        <Field label={t('Funnel')}>
           <Select
             value={fid}
             onChange={(v) => {
@@ -265,8 +271,8 @@ function UseFunnel({ media, board, onDone }: { media: { url: string; name: strin
             options={funnels.data.map((f) => [f.id, f.name] as [string, string])}
           />
         </Field>
-        <Field label="Seite">
-          <Select value={page} onChange={setPage} options={[['new', 'Neue Seite'], ...pages.map((p) => [p.id, `Unten an „${p.name}“`] as [string, string])]} />
+        <Field label={t('Seite')}>
+          <Select value={page} onChange={setPage} options={[['new', t('Neue Seite')], ...pages.map((p) => [p.id, t('Unten an „{name}“', { name: p.name })] as [string, string])]} />
         </Field>
       </div>
       <button
@@ -278,7 +284,7 @@ function UseFunnel({ media, board, onDone }: { media: { url: string; name: strin
             if (page === 'new') return api.post(`/api/funnels/${fid}/pages`, { name: board.slice(0, 100), blocks: [block] });
             const p = pages.find((x) => x.id === page);
             return api.patch(`/api/funnel-pages/${page}`, { blocks: [...(p?.blocks ?? []), block] });
-          }, 'Bild in den Funnel eingefügt');
+          }, t('Bild in den Funnel eingefügt'));
           setBusy(false);
           if (r) {
             onDone();
@@ -286,7 +292,7 @@ function UseFunnel({ media, board, onDone }: { media: { url: string; name: strin
           }
         }}
       >
-        Einfügen
+        {t('Einfügen')}
       </button>
     </div>
   );
@@ -304,6 +310,7 @@ interface Person {
 }
 
 export function ShareDialog({ api: ed, onClose }: DialogProps) {
+  const t = useT('canvas');
   const isOwner = ed.board.access === 'owner';
   const [tab, setTab] = useState('team');
   const people = useLoad(() => api.get<Person[]>(`/api/canvas/${ed.board.id}/people`), [ed.board.id]);
@@ -311,30 +318,30 @@ export function ShareDialog({ api: ed, onClose }: DialogProps) {
   const [label, setLabel] = useState('');
   const team = ed.board.team_access;
   return (
-    <Modal title="Teilen" onClose={onClose} wide>
+    <Modal title={t('Teilen')} onClose={onClose} wide>
       <Tabs
         tabs={[
-          ['team', 'Team'],
-          ['link', 'Öffentlicher Link'],
+          ['team', t('Team')],
+          ['link', t('Öffentlicher Link')],
         ]}
         value={tab}
         onChange={setTab}
       />
       {tab === 'team' && (
         <div data-tour="canvas-share-team">
-          <Field label="Alle mit Zugang zu diesem Projekt" hint={isOwner ? undefined : 'Nur die Besitzerin oder der Besitzer ändert das.'}>
+          <Field label={t('Alle mit Zugang zu diesem Projekt')} hint={isOwner ? undefined : t('Nur die Besitzerin oder der Besitzer ändert das.')}>
             <Select
               value={team}
               onChange={(v) => void ed.saveBoard({ team_access: v as 'edit' | 'view' | 'none' })}
               options={[
-                ['edit', 'dürfen bearbeiten'],
-                ['view', 'dürfen ansehen und kommentieren'],
-                ['none', 'haben keinen Zugriff (privat)'],
+                ['edit', t('dürfen bearbeiten')],
+                ['view', t('dürfen ansehen und kommentieren')],
+                ['none', t('haben keinen Zugriff (privat)')],
               ]}
             />
           </Field>
-          {!isOwner && <p className="muted small">Deine Rolle: {ed.board.access === 'edit' ? 'Bearbeiten' : 'Ansehen'}.</p>}
-          <h3 style={{ margin: '14px 0 6px' }}>Personen</h3>
+          {!isOwner && <p className="muted small">{t('Deine Rolle:')} {ed.board.access === 'edit' ? t('Bearbeiten') : t('Ansehen')}.</p>}
+          <h3 style={{ margin: '14px 0 6px' }}>{t('Personen')}</h3>
           <div className="cv-people-list">
             {(people.data ?? []).map((p) => (
               <div key={p.id} className="cv-person">
@@ -342,7 +349,7 @@ export function ShareDialog({ api: ed, onClose }: DialogProps) {
                   {p.name.slice(0, 1).toUpperCase()}
                 </span>
                 <span>
-                  <b>{p.name}</b> {p.owner && <Badge tone="blue">Besitzer:in</Badge>} {p.admin && <Badge tone="purple">Agentur</Badge>}
+                  <b>{p.name}</b> {p.owner && <Badge tone="blue">{t('Besitzer:in')}</Badge>} {p.admin && <Badge tone="purple">{t('Agentur')}</Badge>}
                   <br />
                   <small className="muted">{p.email}</small>
                 </span>
@@ -354,72 +361,72 @@ export function ShareDialog({ api: ed, onClose }: DialogProps) {
                       const r = await act(() => api.put(`/api/canvas/${ed.board.id}/members`, { user_id: p.id, role: v === 'default' ? 'none' : v }));
                       if (r) await people.reload();
                     }}
-                    aria-label={`Rolle von ${p.name}`}
+                    aria-label={t('Rolle von {name}', { name: p.name })}
                   >
-                    <option value="default">wie Team ({team === 'edit' ? 'bearbeiten' : team === 'view' ? 'ansehen' : 'kein Zugriff'})</option>
-                    <option value="edit">bearbeiten</option>
-                    <option value="view">nur ansehen</option>
+                    <option value="default">{t('wie Team ({role})', { role: team === 'edit' ? t('bearbeiten') : team === 'view' ? t('ansehen') : t('kein Zugriff') })}</option>
+                    <option value="edit">{t('bearbeiten')}</option>
+                    <option value="view">{t('nur ansehen')}</option>
                   </select>
                 ) : (
-                  <span className="muted small">{p.owner ? 'Besitz' : (p.member ?? 'Team')}</span>
+                  <span className="muted small">{p.owner ? t('Besitz') : (p.member ?? t('Team'))}</span>
                 )}
               </div>
             ))}
-            {people.loading && <p className="muted">Lädt …</p>}
+            {people.loading && <p className="muted">{t('Lädt …')}</p>}
           </div>
         </div>
       )}
       {tab === 'link' && (
         <div data-tour="canvas-share-link">
-          <p className="muted">Wer den Link hat, sieht das Board – nur ansehen, ohne Anmeldung, mit Zoom und Verschieben. CRM-Karten zeigen dort keine Live-Daten, nur ihre Form. Du kannst einen Link jederzeit widerrufen.</p>
+          <p className="muted">{t('Wer den Link hat, sieht das Board – nur ansehen, ohne Anmeldung, mit Zoom und Verschieben. CRM-Karten zeigen dort keine Live-Daten, nur ihre Form. Du kannst einen Link jederzeit widerrufen.')}</p>
           {isOwner ? (
             <div className="cv-link-new">
-              <Input value={label} onChange={setLabel} placeholder="Bezeichnung, z. B. „Kunde Müller“" />
+              <Input value={label} onChange={setLabel} placeholder={t('Bezeichnung, z. B. „Kunde Müller“')} />
               <button
                 className="btn"
                 onClick={async () => {
-                  const r = await act(() => api.post(`/api/canvas/${ed.board.id}/shares`, { label }), 'Link erstellt');
+                  const r = await act(() => api.post(`/api/canvas/${ed.board.id}/shares`, { label }), t('Link erstellt'));
                   if (r) {
                     setLabel('');
                     await shares.reload();
                   }
                 }}
               >
-                Link erstellen
+                {t('Link erstellen')}
               </button>
             </div>
           ) : (
-            <p className="muted small">Links erstellt die Besitzerin oder der Besitzer des Boards.</p>
+            <p className="muted small">{t('Links erstellt die Besitzerin oder der Besitzer des Boards.')}</p>
           )}
           <div className="cv-share-list">
             {(shares.data ?? []).map((s) => (
               <div key={s.id} className={`cv-share${s.revoked_at ? ' revoked' : ''}`}>
                 <div>
-                  <b>{s.label || 'Link'}</b> <small className="muted">von {s.created_by} · {ago(s.created_at)} · {s.views} Aufrufe{s.last_used_at ? ` · zuletzt ${ago(s.last_used_at)}` : ''}</small>
+                  <b>{s.label || t('Link')}</b> <small className="muted">{t('von {name}', { name: s.created_by })} · {ago(s.created_at)} · {s.views} {t('Aufrufe')}{s.last_used_at ? (' ' + t('· zuletzt {v0}', { v0: ago(s.last_used_at) })) : ''}</small>
                   {s.url ? (
                     <div className="codebox">
                       <code>{s.url}</code>
                       <Copy text={s.url} />
                     </div>
                   ) : (
-                    <div className="muted small">widerrufen {dt(s.revoked_at)}</div>
+                    <div className="muted small">{t('widerrufen {when}', { when: dt(s.revoked_at) })}</div>
                   )}
                 </div>
                 {s.url && isOwner && (
                   <button
                     className="btn small danger"
                     onClick={async () => {
-                      if (!confirmAsk('Diesen Link widerrufen? Er funktioniert dann nicht mehr.')) return;
-                      const r = await act(() => api.del(`/api/canvas/${ed.board.id}/shares/${s.id}`), 'Link widerrufen');
+                      if (!confirmAsk(t('Diesen Link widerrufen? Er funktioniert dann nicht mehr.'))) return;
+                      const r = await act(() => api.del(`/api/canvas/${ed.board.id}/shares/${s.id}`), t('Link widerrufen'));
                       if (r) await shares.reload();
                     }}
                   >
-                    Widerrufen
+                    {t('Widerrufen')}
                   </button>
                 )}
               </div>
             ))}
-            {!shares.loading && !shares.data?.length && <p className="muted small">Noch kein Link.</p>}
+            {!shares.loading && !shares.data?.length && <p className="muted small">{t('Noch kein Link.')}</p>}
           </div>
         </div>
       )}
@@ -430,6 +437,7 @@ export function ShareDialog({ api: ed, onClose }: DialogProps) {
 // --- versions ---------------------------------------------------------------------------------------------
 
 export function HistoryDialog({ api: ed, onClose }: DialogProps) {
+  const t = useT('canvas');
   const snaps = useLoad(() => api.get<any[]>(`/api/canvas/${ed.board.id}/snapshots`), [ed.board.id]);
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
@@ -437,7 +445,7 @@ export function HistoryDialog({ api: ed, onClose }: DialogProps) {
   const save = async () => {
     setBusy(true);
     await ed.store.flush();
-    const r = await act(() => api.post(`/api/canvas/${ed.board.id}/snapshots`, { name: name.trim() }), 'Version gespeichert');
+    const r = await act(() => api.post(`/api/canvas/${ed.board.id}/snapshots`, { name: name.trim() }), t('Version gespeichert'));
     setBusy(false);
     if (r) {
       setName('');
@@ -445,13 +453,13 @@ export function HistoryDialog({ api: ed, onClose }: DialogProps) {
     }
   };
   return (
-    <Modal title="Versionen" onClose={onClose} wide>
-      <p className="muted">Das Board speichert sich alle 30 Minuten selbst eine Version, wenn daran gearbeitet wird. Eigene Versionen kannst du jederzeit anlegen – und eine alte zurückholen, ohne dass etwas verloren geht (vorher wird der aktuelle Stand gesichert).</p>
+    <Modal title={t('Versionen')} onClose={onClose} wide>
+      <p className="muted">{t('Das Board speichert sich alle 30 Minuten selbst eine Version, wenn daran gearbeitet wird. Eigene Versionen kannst du jederzeit anlegen – und eine alte zurückholen, ohne dass etwas verloren geht (vorher wird der aktuelle Stand gesichert).')}</p>
       {canEdit && (
         <div className="cv-link-new">
-          <Input value={name} onChange={setName} placeholder="Name der Version, z. B. „Vor dem Kundentermin“" />
+          <Input value={name} onChange={setName} placeholder={t('Name der Version, z. B. „Vor dem Kundentermin“')} />
           <button className="btn" onClick={save} disabled={busy}>
-            Version speichern
+            {t('Version speichern')}
           </button>
         </div>
       )}
@@ -459,18 +467,18 @@ export function HistoryDialog({ api: ed, onClose }: DialogProps) {
         {(snaps.data ?? []).map((s) => (
           <div key={s.id} className="cv-snap">
             <img src={withLocation(`/api/canvas/${ed.board.id}/snapshots/${s.id}/svg`)} alt="" loading="lazy" />
-            <b>{s.name || 'Version'}</b>
+            <b>{s.name || t('Version')}</b>
             <span className="muted small">
-              {dt(s.created_at)} · {s.element_count} Elemente {s.auto ? <Badge>automatisch</Badge> : null}
+              {dt(s.created_at)} · {s.element_count} {t('Elemente')} {s.auto ? <Badge>{t('automatisch')}</Badge> : null}
             </span>
             {canEdit && (
               <div className="cv-actions">
                 <button
                   className="btn small secondary"
                   onClick={async () => {
-                    if (!confirmAsk('Diese Version wiederherstellen? Der aktuelle Stand wird vorher als Version gesichert.')) return;
+                    if (!confirmAsk(t('Diese Version wiederherstellen? Der aktuelle Stand wird vorher als Version gesichert.'))) return;
                     await ed.store.flush();
-                    const r = await act(() => api.post(`/api/canvas/${ed.board.id}/snapshots/${s.id}/restore`, { clientId: ed.store.clientId }), 'Version wiederhergestellt');
+                    const r = await act(() => api.post(`/api/canvas/${ed.board.id}/snapshots/${s.id}/restore`, { clientId: ed.store.clientId }), t('Version wiederhergestellt'));
                     if (r) {
                       await ed.store.catchUp();
                       onClose();
@@ -478,14 +486,14 @@ export function HistoryDialog({ api: ed, onClose }: DialogProps) {
                     }
                   }}
                 >
-                  Wiederherstellen
+                  {t('Wiederherstellen')}
                 </button>
                 {ed.board.access === 'owner' && (
                   <button
                     className="icon-btn"
-                    title="Version löschen"
+                    title={t('Version löschen')}
                     onClick={async () => {
-                      if (!confirmAsk('Diese Version löschen?')) return;
+                      if (!confirmAsk(t('Diese Version löschen?'))) return;
                       const r = await act(() => api.del(`/api/canvas/${ed.board.id}/snapshots/${s.id}`));
                       if (r) await snaps.reload();
                     }}
@@ -497,8 +505,8 @@ export function HistoryDialog({ api: ed, onClose }: DialogProps) {
             )}
           </div>
         ))}
-        {snaps.loading && <p className="muted">Lädt …</p>}
-        {!snaps.loading && !snaps.data?.length && <p className="muted">Noch keine Versionen.</p>}
+        {snaps.loading && <p className="muted">{t('Lädt …')}</p>}
+        {!snaps.loading && !snaps.data?.length && <p className="muted">{t('Noch keine Versionen.')}</p>}
       </div>
     </Modal>
   );
@@ -507,6 +515,7 @@ export function HistoryDialog({ api: ed, onClose }: DialogProps) {
 // --- settings ---------------------------------------------------------------------------------------------
 
 export function SettingsDialog({ api: ed, onClose }: DialogProps) {
+  const t = useT('canvas');
   const b = ed.board;
   const [name, setName] = useState(b.name);
   const [description, setDescription] = useState(b.description ?? '');
@@ -524,7 +533,7 @@ export function SettingsDialog({ api: ed, onClose }: DialogProps) {
   };
   return (
     <Modal
-      title="Board-Einstellungen"
+      title={t('Board-Einstellungen')}
       onClose={onClose}
       footer={
         <>
@@ -533,59 +542,59 @@ export function SettingsDialog({ api: ed, onClose }: DialogProps) {
               className="btn danger"
               style={{ marginRight: 'auto' }}
               onClick={async () => {
-                if (!confirmAsk(`Board „${b.name}“ endgültig löschen? Alle Elemente, Kommentare und Versionen gehen verloren.`)) return;
-                const r = await act(() => api.del(`/api/canvas/${b.id}`), 'Board gelöscht');
+                if (!confirmAsk(t('Board „{name}“ endgültig löschen? Alle Elemente, Kommentare und Versionen gehen verloren.', { name: b.name }))) return;
+                const r = await act(() => api.del(`/api/canvas/${b.id}`), t('Board gelöscht'));
                 if (r) navigate('canvas');
               }}
             >
-              Löschen
+              {t('Löschen')}
             </button>
           )}
           <button className="btn secondary" onClick={onClose}>
-            Abbrechen
+            {t('Abbrechen')}
           </button>
           <button className="btn" onClick={save} disabled={busy || b.access === 'view'}>
-            Speichern
+            {t('Speichern')}
           </button>
         </>
       }
     >
-      <Field label="Name">
+      <Field label={t('Name')}>
         <Input value={name} onChange={setName} maxLength={200} />
       </Field>
-      <Field label="Beschreibung">
+      <Field label={t('Beschreibung')}>
         <textarea rows={2} value={description} onChange={(e) => setDescription(e.target.value)} maxLength={2000} />
       </Field>
       <div className="grid2">
-        <Field label="Raster">
+        <Field label={t('Raster')}>
           <Select
             value={grid}
             onChange={(v) => setGrid(v as typeof grid)}
             options={[
-              ['dots', 'Punkte'],
-              ['lines', 'Linien'],
-              ['none', 'Kein Raster'],
+              ['dots', t('Punkte')],
+              ['lines', t('Linien')],
+              ['none', t('Kein Raster')],
             ]}
           />
         </Field>
         <div style={{ alignSelf: 'end' }}>
-          <Check checked={snap} onChange={setSnap} label="Am Raster einrasten" />
+          <Check checked={snap} onChange={setSnap} label={t('Am Raster einrasten')} />
         </div>
       </div>
-      <Check checked={sketch} onChange={setSketch} label="Neue Formen „Handgezeichnet“" />
+      <Check checked={sketch} onChange={setSketch} label={t('Neue Formen „Handgezeichnet“')} />
       <div className="cv-actions" style={{ marginTop: 14 }}>
         <button
           className="btn small secondary"
           onClick={async () => {
             await ed.store.flush();
-            const r = await act(() => api.post(`/api/canvas/${b.id}/duplicate`, {}), 'Board dupliziert');
+            const r = await act(() => api.post(`/api/canvas/${b.id}/duplicate`, {}), t('Board dupliziert'));
             if (r) {
               onClose();
               navigate(`canvas/${r.id}`);
             }
           }}
         >
-          <Icon name="copy" /> Board duplizieren
+          <Icon name="copy" /> {t('Board duplizieren')}
         </button>
       </div>
     </Modal>

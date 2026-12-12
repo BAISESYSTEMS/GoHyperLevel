@@ -2,6 +2,8 @@ import type { LocationRow, Module } from '../core/app.js';
 import { parseJson } from '../core/db.js';
 import { HttpError, bad, notFound, str, text, type Ctx } from '../core/http.js';
 import { id, normalizePhone, now } from '../core/util.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { STATUS_TEXTS } from '../i18n/data/status.js';
 import {
   API_KEY_SID,
   APP_SID,
@@ -122,8 +124,10 @@ export const browserPhoneModule: Module = {
         webhooks: { voice: hook('phone-out', locId), status: hook('voice-status', locId) },
       };
     };
+    /** What is still missing, in the web app's language (server/i18n/data/status.ts). */
+    const shown = <T>(ctx: Ctx, body: T): T => localizeData(body, dataLang(ctx.req), STATUS_TEXTS, ['missing']);
 
-    router.get('/api/phone/settings', 'location', (ctx) => settingsOut(ctx.locationId));
+    router.get('/api/phone/settings', 'location', (ctx) => shown(ctx, settingsOut(ctx.locationId)));
     router.put('/api/phone/settings', 'location', (ctx) => {
       const b = ctx.body ?? {};
       const cur = config(ctx.locationId);
@@ -155,7 +159,7 @@ export const browserPhoneModule: Module = {
         secret = v;
       }
       saveSettings(ctx.locationId, s, secret);
-      return settingsOut(ctx.locationId);
+      return shown(ctx, settingsOut(ctx.locationId));
     });
 
     /** Creates what's missing at Twilio with the account's credentials: an API key and a TwiML app pointing here. */
@@ -184,7 +188,7 @@ export const browserPhoneModule: Module = {
         s.twiml_app_sid = a.sid;
       }
       saveSettings(loc.id, s, secret);
-      return settingsOut(loc.id);
+      return shown(ctx, settingsOut(loc.id));
     });
 
     // --- per user: status, token, presence ---------------------------------------------------
@@ -196,7 +200,7 @@ export const browserPhoneModule: Module = {
     router.get('/api/phone/status', 'location', (ctx) => {
       const c = config(ctx.locationId);
       const p = ctx.user ? presenceOf(ctx.locationId, ctx.user.id) : undefined;
-      return { enabled: c.s.enabled, ready: c.ready, missing: c.missing, incoming: c.s.incoming, available: p ? !!p.available : true, number: c.tel.numbers[0] ?? '' };
+      return shown(ctx, { enabled: c.s.enabled, ready: c.ready, missing: c.missing, incoming: c.s.incoming, available: p ? !!p.available : true, number: c.tel.numbers[0] ?? '' });
     });
     router.get('/api/phone/token', 'location', (ctx) => {
       const user = requireUser(ctx);

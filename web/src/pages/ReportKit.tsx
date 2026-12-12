@@ -123,7 +123,7 @@ function labelText(l: string): string {
 
 const dayText = (d: string, m: string, y: string) => new Intl.DateTimeFormat(intlLocale(), { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }).format(Date.UTC(+y, +m - 1, +d));
 /** "07.09.2026 – 06.10.2026" (the server's range) in the UI language's date format. */
-const datesText = (s: string) => s.replace(/\b(\d{2})\.(\d{2})\.(\d{4})\b/g, (_, d, m, y) => dayText(d, m, y));
+const datesText = (s: string) => (s === 'alle Daten' ? tr('reports')('alle Daten') : s).replace(/\b(\d{2})\.(\d{2})\.(\d{4})\b/g, (_, d, m, y) => dayText(d, m, y));
 // i18n-ignore – the German month abbreviations of the server's bucket labels (a pattern, not a text)
 const MONTHS_DE = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
 /** A value of a group: time buckets (report-engine bucketLabel) in the UI language's format, other German labels translated. */
@@ -334,7 +334,7 @@ export function RangePicker({ value, onChange, ranges }: { value: Query['range']
 export async function downloadCsv(name: string, query: Query, scope: string) {
   const r = await fetch('/api/reports/export.csv', {
     method: 'POST',
-    headers: { 'x-pghl': '1', 'content-type': 'application/json', 'x-location-id': currentLocation() },
+    headers: { 'x-pghl': '1', 'x-pghl-lang': getLocale(), 'content-type': 'application/json', 'x-location-id': currentLocation() },
     body: JSON.stringify({ name, query, scope }),
   });
   const t = tr('reports');

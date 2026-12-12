@@ -50,7 +50,7 @@ const LANGS: [string, string][] = [['de', 'Deutsch'], ['en', 'Englisch'], ['fr',
 /** Uploads a file in parts. A running upload with the same name and size is continued where the server stopped. */
 export async function uploadVideo(file: File, open: VideoRow[], onProgress: (share: number) => void): Promise<string> {
   const t = tr('courses');
-  const headers = { 'x-pghl': '1', 'x-location-id': currentLocation(), 'content-type': 'application/octet-stream' };
+  const headers = { 'x-pghl': '1', 'x-pghl-lang': getLocale(), 'x-location-id': currentLocation(), 'content-type': 'application/octet-stream' };
   let id = open.find((v) => v.status === 'open' && v.name === file.name && v.size === file.size)?.id ?? '';
   let chunk = 8 * 1024 * 1024;
   let offset = 0;

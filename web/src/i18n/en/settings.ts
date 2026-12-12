@@ -146,6 +146,8 @@ export default {
   Wechseln: 'Switch',
   '„{name}“ mit ALLEN Daten löschen?': 'Delete “{name}” with ALL its data?',
   'Neuer Sub-Account': 'New sub-account',
+  Exportieren: 'Export',
+  'Alle Daten dieses Sub-Accounts als ZIP (Tabellen als JSON und CSV, Nutzer, Dateien)': 'All data of this sub-account as a ZIP (tables as JSON and CSV, users, files)',
   Backups: 'Backups',
   'Jeden Tag automatisch, die letzten 14 bleiben.': 'Automatically every day, the last 14 are kept.',
   'Automatische Backups sind aus (PGHL_BACKUPS=0).': 'Automatic backups are off (PGHL_BACKUPS=0).',

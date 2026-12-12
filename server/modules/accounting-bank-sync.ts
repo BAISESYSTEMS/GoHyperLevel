@@ -124,6 +124,11 @@ function origins(app: App): string[] {
 }
 
 const isHuman = (ctx: Ctx) => ctx.via === 'session' || ctx.via === 'app';
+/** The language of the bank's login page (Enable Banking takes a two-letter code): the browser's, if English or Spanish – else German. */
+const bankLanguage = (acceptLanguage: unknown): 'de' | 'en' | 'es' => {
+  const a = String(acceptLanguage ?? '').toLowerCase();
+  return a.startsWith('en') ? 'en' : a.startsWith('es') ? 'es' : 'de';
+};
 const fullUser = (row: any): User => ({ id: row.id, email: row.email, name: row.name, role: row.role, locations: JSON.parse(row.locations || '[]'), permissions: row.permissions ? JSON.parse(row.permissions) : null });
 
 // --- the list of banks (cached: it changes rarely and every call counts) -----------------------------------------------
@@ -344,7 +349,7 @@ export const bankSyncModule: Module = {
             state: signState(app.config.secret, payload),
             redirectUrl: redirectUri,
             psuType,
-            language: ctx.user && String(ctx.req.headers['accept-language'] ?? '').toLowerCase().startsWith('en') ? 'en' : 'de',
+            language: ctx.user ? bankLanguage(ctx.req.headers['accept-language']) : 'de',
           })
         ).url;
       } catch (e) {

@@ -2,6 +2,8 @@ import type { Module } from '../core/app.js';
 import { parseJson, parseRows } from '../core/db.js';
 import { bad, notFound, str } from '../core/http.js';
 import { id, now } from '../core/util.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { STATUS_TEXTS } from '../i18n/data/status.js';
 import { contactName } from '../services/contacts.js';
 
 /**
@@ -314,7 +316,12 @@ export const associationsModule: Module = {
     };
     const typeOut = (t: AssocType) => ({ type: t.type, label: t.label, plural: t.plural, icon: t.icon ?? 'link', searchable: !!t.search });
 
-    router.get('/api/associations/types', 'location', (ctx) => types(ctx.locationId).map(typeOut));
+    /** The built-in types' names in the web app's language (server/i18n/data/status.ts); custom objects keep the names people gave them. */
+    const BUILTIN = new Set(['contact', 'opportunity', 'task', 'company']);
+    router.get('/api/associations/types', 'location', (ctx) => {
+      const lang = dataLang(ctx.req);
+      return types(ctx.locationId).map((t) => (BUILTIN.has(t.type) ? localizeData(typeOut(t), lang, STATUS_TEXTS, ['label', 'plural']) : typeOut(t)));
+    });
     router.get('/api/associations', 'location', (ctx) => {
       const r = ref(ctx.query.get('type'), ctx.query.get('id'), 'Datensatz');
       if (!type(ctx.locationId, r.type)) throw bad('Unbekannter Objekttyp');

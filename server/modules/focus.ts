@@ -8,6 +8,8 @@ import { boardWidgets, type View } from '../services/boards-widgets.js';
 import { FOCUS_SYSTEM, factsOf, focusPrompt, focusSchema, focusTypes, noInventedNumbers, parseFocusAnswer, sourceOf, validateTiles, type FocusContext, type ValidTile } from '../services/focus-compose.js';
 import { planRules, type Lang } from '../services/focus-rules.js';
 import { callRoute } from '../services/route-call.js';
+import { dataLang, dataText } from '../i18n/data.js';
+import { AI_PROBLEM_TEXTS } from '../i18n/data/status.js';
 import { PURPOSES } from './ai-assistant.js';
 import type { Tool } from './mcp.js';
 
@@ -15,7 +17,7 @@ import type { Tool } from './mcp.js';
  * Fokus-Modus: HyperLevel as a source of truth you simply ask. A question – typed, spoken, or from another agent over MCP – becomes an
  * ephemeral view made of Living Boards widgets: a short spoken-style sentence plus tiles, each with its data and where that data
  * comes from. The model (KI-Assistent, purpose "focus") only picks widgets and settings in a strict schema; without a model, after
- * an invalid answer or over the hourly limit, German/English keyword rules do the same (services/focus-rules.ts). Every tile is
+ * an invalid answer or over the hourly limit, German/English/Spanish keyword rules do the same (services/focus-rules.ts). Every tile is
  * checked against the widget catalogue and read through the caller's own API routes, pinned to the caller's sub-account – so
  * nothing is invented and nothing is shown the caller could not open on its page. Read only: no route here writes CRM data (an AI
  * call is logged in ai_calls like every other). Asking for an action ("schick eine Mail …") gets a note and the offer to continue in
@@ -41,7 +43,7 @@ export const FOCUS_TOOLS: Tool[] = [
         location_id: { type: 'string', description: 'Sub-Account/Projekt-ID (aus ghl_list_projects)' },
         question: { type: 'string', description: 'Die Frage, z. B. „Offene Deals über 5.000 €“ oder „Was ist heute überfällig?“' },
         history: { type: 'array', items: { type: 'string' }, description: 'Frühere Fragen (älteste zuerst) für Rückfragen wie „und nur meine?“' },
-        lang: { type: 'string', enum: ['de', 'en'], description: 'Sprache von say und den Titeln (Standard de)' },
+        lang: { type: 'string', enum: ['de', 'en', 'es'], description: 'Sprache von say und den Titeln (Standard de)' },
         rules_only: { type: 'boolean', description: 'Ohne KI, nur nach festen Regeln (kostet keine Tokens)' },
       },
       ['location_id', 'question'],
@@ -119,7 +121,7 @@ export const focusModule: Module = {
         .map((h: string) => cleanLine(h, 200))
         .filter(Boolean)
         .slice(-4);
-      const lang: Lang = src.lang === 'en' ? 'en' : 'de';
+      const lang: Lang = src.lang === 'en' || src.lang === 'es' ? src.lang : 'de';
       const rulesOnly = query ? src.rules === '1' || src.rules === 'true' : src.rules_only === true;
       return { text, history, lang, rulesOnly };
     };
@@ -139,7 +141,7 @@ export const focusModule: Module = {
           const tz = app.location(ctx.locationId)?.timezone || 'Europe/Berlin';
           const types = focusTypes(reg);
           const prompt = focusPrompt({ today: ymdInTz(new Date(), tz), tz, person: ctx.user?.name ?? 'Unbekannt', lang: input.lang, catalogue: types.map((d) => reg.describe(d)), context: await viewerContext(ctx), history: input.history, request: input.text });
-          const system = FOCUS_SYSTEM.replace('{brand}', String(app.services.brandName?.() ?? 'HyperLevel')).replace('{lang}', input.lang === 'en' ? 'Englisch' : 'Deutsch');
+          const system = FOCUS_SYSTEM.replace('{brand}', String(app.services.brandName?.() ?? 'HyperLevel')).replace('{lang}', input.lang === 'en' ? 'Englisch' : input.lang === 'es' ? 'Spanisch' : 'Deutsch');
           const r = await app.services.aiRun({ locationId: ctx.locationId, purpose: 'focus', user: prompt, system: [{ text: system }], schema: focusSchema(types.map((d) => d.type)), maxTokens: 1500, timeoutMs: 45_000, userId: ctx.user?.id ?? null });
           const a = parseFocusAnswer(String(r?.text ?? ''));
           const checked = a ? validateTiles(a.tiles, reg, env, input.text, { fromModel: true }).tiles : [];
@@ -176,7 +178,7 @@ export const focusModule: Module = {
         // the general overview leaves out what the caller may not see; an explicit question keeps the locked card (it says why)
         .filter((x) => !(x.optional && x.data?.view?.kind === 'locked'))
         .map(({ optional: _o, ...x }) => x);
-      if (!say) say = input.lang === 'en' ? 'Here is what I found.' : 'Das habe ich dazu gefunden.';
+      if (!say) say = input.lang === 'en' ? 'Here is what I found.' : input.lang === 'es' ? 'Esto es lo que he encontrado.' : 'Das habe ich dazu gefunden.';
       const facts = factsOf(tiles.map((x) => ({ type: x.type, title: x.title, config: x.config, view: x.data?.view as View | undefined })), input.lang);
       if (facts.length) say = `${say.replace(/[.!?…]?$/, '.')} ${facts.join(', ')}.`;
       return { say, source, note, action, tiles, at: now() };
@@ -185,7 +187,7 @@ export const focusModule: Module = {
     router.get('/api/focus/status', 'location', (ctx) => {
       const block = aiBlock(ctx);
       const why = block === 'off' ? ((app.services.aiReady?.(ctx.locationId) as string | null) ?? 'Der KI-Assistent ist nicht verfügbar.') : block === 'limit' ? `Du hast in der letzten Stunde schon ${HOURLY} Fragen an die KI gestellt – bis dahin antworten feste Regeln.` : null;
-      return { ai: !block, reason: why, hourly: HOURLY, used: aiUsed(ctx), can_save: !denial(app, ctx, '/api/boards') };
+      return { ai: !block, reason: why === null ? null : dataText(why, dataLang(ctx.req), AI_PROBLEM_TEXTS), hourly: HOURLY, used: aiUsed(ctx), can_save: !denial(app, ctx, '/api/boards') };
     });
 
     router.post('/api/focus/ask', 'location', async (ctx) => {

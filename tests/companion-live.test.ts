@@ -98,6 +98,8 @@ describe('speaking while the agent writes (pure)', () => {
     expect(taskLine('done', 'Erinnerung an Anna', 'de')).toBe('Erledigt: Erinnerung an Anna.');
     expect(taskLine('confirm', 'Mail an Bert', 'de')).toMatch(/Bestätigung/);
     expect(taskLine('failed', 'Export', 'en')).toBe('That did not work: Export.');
+    expect(taskLine('done', 'Exportar', 'es')).toBe('Hecho: Exportar.');
+    expect(['Un momento, lo reviso …', 'Enseguida – dame un segundo.']).toContain(filler('es', () => 0));
   });
 
   it('PCM: float ↔ 16-bit little-endian round trip, downsampling 48 → 16 kHz', () => {
@@ -151,6 +153,8 @@ describe('trigger registry and routing (pure)', () => {
     expect(triggerMessage('deal_won', { opportunity: { id: 'o', name: 'Relaunch', value: 8000 }, status: 'won' }, 'de')!.say).toMatch(/Relaunch.*8\.000/);
     expect(triggerMessage('message_unanswered', { conversationId: 'v', contact: { first_name: 'Bo' }, minutes: 150 }, 'de')!.say).toBe('Bo wartet seit 2 Stunden auf eine Antwort. Soll ich antworten?');
     expect(digestSay(['A', 'B', 'C', 'D'], 'de')).toBe('Seit dem letzten Check-in: A; B; C und 1 weitere.');
+    expect(triggerMessage('message_unanswered', { conversationId: 'v', contact: { first_name: 'Bo' }, minutes: 150 }, 'es')!.say).toBe('Bo lleva 2 horas esperando una respuesta. ¿Respondo?');
+    expect(digestSay(['A', 'B', 'C', 'D'], 'es')).toBe('Desde el último check-in: A; B; C y 1 más.');
   });
 
   it('prefs: window, engine, initiative and trigger overrides validated', () => {

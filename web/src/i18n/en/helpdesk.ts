@@ -246,6 +246,7 @@ export default {
   'keine Mitglieder': 'no members',
   'Round Robin': 'Round robin',
   manuell: 'manual',
+  Import: 'Import',
   'Noch keine Teams. Teams verteilen Tickets reihum (Round Robin) und dienen als Queue.': 'No teams yet. Teams distribute tickets in turn (round robin) and serve as queues.',
   'Team bearbeiten': 'Edit team',
   'Neues Team': 'New team',

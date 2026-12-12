@@ -7,6 +7,8 @@ import { activeTypes, askableTypes, CATALOG, cleanBaseUrl, datasetName, isType, 
 import { recall } from '../services/cognee/recall.js';
 import { getSettings, getState, itemCounts, pendingDeletions, resetCursor, saveSettings } from '../services/cognee/store.js';
 import { queuePurge, reconcile } from '../services/cognee/sync.js';
+import { dataLang, dataText, localizeData, type DataLang } from '../i18n/data.js';
+import { AI_SETTINGS_TEXTS } from '../i18n/data/ai-settings.js';
 
 /**
  * Wissensgedächtnis (Cognee): the connection (agency), the opt-ins and the governance status (per sub-account), asking
@@ -74,6 +76,40 @@ const MIGRATION = `
 `;
 
 export const ACCESS_CONTROL_HINT = 'Auf dem Cognee-Server muss ENABLE_BACKEND_ACCESS_CONTROL=true gesetzt sein – nur dann liegt jedes Dataset getrennt und jeder Cognee-Nutzer sieht nur seine eigenen.';
+/** {v0}: the shared data types, comma-separated. */
+const PERSONAL_WARNING = 'Personenbezogene Daten werden geteilt: {v0}. Auftragsverarbeitung und Rechtsgrundlage sollten geklärt sein.';
+
+// --- the web app's language (server/i18n/data/ai-settings.ts): keys, states and stored values stay -------------------
+const TEXT_FIELDS = ['label', 'description', 'warning', 'reason', 'detail', 'hint', 'access_control_hint', 'note', 'type_label', 'account_label'];
+const inLang = <T>(ctx: Ctx, v: T): T => localizeData(v, dataLang(ctx.req), AI_SETTINGS_TEXTS, TEXT_FIELDS);
+const NO_NAME = 'Kontakt ohne Namen';
+/** Hit titles hold a name or a date, which can look German ("Notiz zu Jürgen"): only the frame is translated. */
+const TITLE_FRAMES: Partial<Record<CogneeType, [RegExp, string][]>> = {
+  notes: [[/^Notiz zu ([\s\S]+)$/, 'Notiz zu {v0}']],
+  conversations: [
+    [/^Gespräch mit ([\s\S]+) \((\d{4}-\d{2})\)$/, 'Gespräch mit {v0} ({v1})'],
+    [/^Gespräch mit ([\s\S]+)$/, 'Gespräch mit {v0}'],
+  ],
+  memory: [[/^Gemerkter Hinweis vom ([\s\S]+)$/, 'Gemerkter Hinweis vom {v0}']],
+};
+function hitTitle(type: CogneeType, title: string, lang: DataLang): string {
+  const t = (x: string) => dataText(x, lang, AI_SETTINGS_TEXTS);
+  if (title === NO_NAME) return t(title);
+  for (const [re, key] of TITLE_FRAMES[type] ?? []) {
+    const m = re.exec(title);
+    if (m) return t(key).replace(/\{v(\d)\}/g, (_, i: string) => (m[Number(i) + 1] === NO_NAME ? t(NO_NAME) : (m[Number(i) + 1] ?? '')));
+  }
+  return title;
+}
+/** The status for the web app: the personal-data warning lists data types, so it is put together again in the language. */
+function statusIn(ctx: Ctx, s: ReturnType<typeof governanceStatus>) {
+  const lang = dataLang(ctx.req);
+  if (!lang) return s;
+  const out = inLang(ctx, s);
+  const personal = PERSONAL_WARNING.replace('{v0}', s.types.filter((t) => t.active && t.personal).map((t) => t.label).join(', '));
+  const shared = out.types.filter((t) => t.active && t.personal).map((t) => t.label).join(', ');
+  return { ...out, warnings: s.warnings.map((w) => ({ ...w, text: w.text === personal ? dataText(PERSONAL_WARNING, lang, AI_SETTINGS_TEXTS).replace('{v0}', shared) : dataText(w.text, lang, AI_SETTINGS_TEXTS) })) };
+}
 
 const MEMORY_MAX = 4000;
 const ASKS_PER_MINUTE = 30;
@@ -202,7 +238,7 @@ export function governanceStatus(app: App, loc: string) {
   }
   if (s.enabled && !conn) warnings.push({ level: 'warning', text: 'Der Cognee-Server ist noch nicht eingerichtet – die Agentur trägt ihn unter Agentur → Integrationen → Einrichtung ein. Bis dahin wird nichts übertragen.' });
   const personal = types.filter((t) => t.active && t.personal).map((t) => t.label);
-  if (personal.length) warnings.push({ level: 'info', text: `Personenbezogene Daten werden geteilt: ${personal.join(', ')}. Auftragsverarbeitung und Rechtsgrundlage sollten geklärt sein.` });
+  if (personal.length) warnings.push({ level: 'info', text: PERSONAL_WARNING.replace('{v0}', personal.join(', ')) });
   if (failing) warnings.push({ level: 'warning', text: `${failing} Löschung(en) in Cognee sind noch nicht durch – sie werden automatisch wiederholt.` });
   // Our own lines carry a summary; the generic "route was called" lines of the audit hook do not and are left out here.
   const audit = app.db.all(`SELECT at, action, actor, summary FROM audit_log WHERE location_id = ? AND action LIKE 'cognee.%' AND summary != '' ORDER BY at DESC LIMIT 12`, loc);
@@ -295,7 +331,7 @@ export const cogneeModule: Module = {
 
     // --- agency: the connection ------------------------------------------------------------------------------------
 
-    router.get('/api/agency/cognee', 'admin', () => ({ ...connOut(readConn(app)), access_control_hint: ACCESS_CONTROL_HINT }));
+    router.get('/api/agency/cognee', 'admin', (ctx) => inLang(ctx, { ...connOut(readConn(app)), access_control_hint: ACCESS_CONTROL_HINT }));
 
     const readConnBody = (b: any, cur: AgencyConn | null) => {
       const auth_mode: AuthMode = b.auth_mode === 'api_key' ? 'api_key' : b.auth_mode === 'password' ? 'password' : (cur?.auth_mode ?? 'password');
@@ -337,7 +373,7 @@ export const cogneeModule: Module = {
       } catch {
         /* the status shows "nicht geprüft" */
       }
-      return connOut(readConn(app));
+      return inLang(ctx, connOut(readConn(app)));
     });
 
     router.delete('/api/agency/cognee', 'admin', (ctx) => {
@@ -364,7 +400,7 @@ export const cogneeModule: Module = {
       // A test of the saved connection is remembered (and its access-control finding is what the status panels show).
       if (!given && saved) writeConn(app, { ...saved, posture: r.posture ?? saved.posture, last_test: { at: now(), ok: r.ok, summary: r.steps.map((s) => `${s.label}: ${s.ok ? 'ok' : 'Fehler'}`).join(', '), version: r.version || undefined } });
       app.services.audit?.({ ctx, action: 'cognee.test', summary: `Verbindungstest: ${r.ok ? 'ok' : 'fehlgeschlagen'}${r.datasets ? `, ${r.datasets.gohigh} HyperLevel-Datasets` : ''}` });
-      return r;
+      return inLang(ctx, r);
     });
 
     // --- agency: a login of its own for one sub-account ------------------------------------------------------------------
@@ -400,12 +436,12 @@ export const cogneeModule: Module = {
       if (!acct) throw bad('Erst den Cognee-Server der Agentur einrichten.');
       const o = readOverride(app, ctx.params.id);
       const conn = readConn(app)!;
-      return testConnection(app, o ? { ...conn, auth_mode: o.auth_mode, email: o.email, secret: o.secret } : conn);
+      return inLang(ctx, await testConnection(app, o ? { ...conn, auth_mode: o.auth_mode, email: o.email, secret: o.secret } : conn));
     });
 
     // --- agency: all sub-accounts at a glance -------------------------------------------------------------------------------
 
-    router.get('/api/agency/cognee/overview', 'admin', () => {
+    router.get('/api/agency/cognee/overview', 'admin', (ctx) => {
       const conn = readConn(app);
       const locs = db.all<{ id: string; name: string }>('SELECT id, name FROM locations ORDER BY name');
       // Grouped queries, one per table – never one per sub-account.
@@ -416,9 +452,9 @@ export const cogneeModule: Module = {
       const state = new Map(states.map((r) => [r.location_id as string, r]));
       const pending = new Map(db.all<{ location_id: string; n: number }>('SELECT location_id, COUNT(*) AS n FROM cognee_deletions GROUP BY location_id').map((r) => [r.location_id, r.n]));
       const own = new Map(db.all<{ location_id: string; email: string; auth_mode: string }>('SELECT location_id, email, auth_mode FROM cognee_accounts').map((r) => [r.location_id, r]));
-      return {
+      return inLang(ctx, {
         connection: connOut(conn),
-        labels: Object.fromEntries(TYPES.map((t) => [t, CATALOG[t].label])),
+        labels: Object.fromEntries(TYPES.map((t) => [t, dataText(CATALOG[t].label, dataLang(ctx.req), AI_SETTINGS_TEXTS)])),
         locations: locs.map((l) => {
           const s = settings.get(l.id) ?? readSettings(undefined);
           const by = items.get(l.id) ?? {};
@@ -436,7 +472,7 @@ export const cogneeModule: Module = {
             account_label: own.get(l.id) ? (own.get(l.id)!.auth_mode === 'api_key' ? 'API-Schlüssel' : own.get(l.id)!.email) : '',
           };
         }),
-      };
+      });
     });
 
     // The agency may switch any sub-account's sharing (e.g. off) from the overview.
@@ -445,7 +481,7 @@ export const cogneeModule: Module = {
       sessionOnly(ctx);
       const r = applySettings(app, ctx, ctx.params.id, ctx.body, true);
       kick(ctx.params.id);
-      return r;
+      return inLang(ctx, r);
     });
 
     // --- sub-account: for everybody -----------------------------------------------------------------------------------------
@@ -454,13 +490,13 @@ export const cogneeModule: Module = {
       const s = getSettings(app, ctx.locationId);
       const conn = readConn(app);
       const askable = askableTypes(s, areasOf(ctx));
-      return {
+      return inLang(ctx, {
         enabled: s.enabled,
         connected: !!conn,
         can_ask: s.enabled && !!conn && askable.length > 0 && (!isMember(ctx) || s.members_ask),
         can_remember: s.enabled && s.types.memory && canRemember(ctx),
         types: askable.map((t) => ({ key: t, label: CATALOG[t].label })),
-      };
+      });
     });
 
     router.get('/api/cognee/recall', 'location', async (ctx) => {
@@ -492,7 +528,10 @@ export const cogneeModule: Module = {
       const out = await upstream(() => recall(app, acct.client, { query: ctx.query.get('q') ?? '', types, limit, mode, compact }));
       // Counts, never the question or the passages.
       app.services.audit?.({ ctx, action: 'cognee.search', route: 'GET /api/cognee/recall', locationId: loc, summary: `Gedächtnis befragt: ${out.results.length} Treffer in ${out.searched.map((x) => CATALOG[x].label).join(', ') || 'nichts durchsucht'}${out.answer ? ', mit Antwort' : ''}` });
-      return out;
+      const lang = dataLang(ctx.req);
+      if (!lang) return out;
+      const local = inLang(ctx, out);
+      return { ...local, results: local.results.map((h) => ({ ...h, title: hitTitle(h.type, h.title, lang) })) };
     });
 
     router.post('/api/cognee/remember', 'location', (ctx) => {
@@ -527,16 +566,16 @@ export const cogneeModule: Module = {
 
     // --- sub-account: governance (area Einstellungen, see core/permissions.ts) --------------------------------------------
 
-    router.get('/api/cognee/admin/settings', 'location', (ctx) => settingsOut(app, ctx.locationId));
+    router.get('/api/cognee/admin/settings', 'location', (ctx) => inLang(ctx, settingsOut(app, ctx.locationId)));
 
     router.put('/api/cognee/admin/settings', 'location', (ctx) => {
       sessionOnly(ctx);
       const r = applySettings(app, ctx, ctx.locationId, ctx.body, ctx.user?.role === 'admin');
       kick(ctx.locationId);
-      return r;
+      return inLang(ctx, r);
     });
 
-    router.get('/api/cognee/admin/status', 'location', (ctx) => governanceStatus(app, ctx.locationId));
+    router.get('/api/cognee/admin/status', 'location', (ctx) => statusIn(ctx, governanceStatus(app, ctx.locationId)));
 
     router.post('/api/cognee/admin/sync', 'location', (ctx) => {
       sessionOnly(ctx);

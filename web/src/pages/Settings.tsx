@@ -474,6 +474,9 @@ function Locations() {
                 {t('Wechseln')}
               </button>
             )}
+            <a className="btn small ghost" href={`/api/locations/${l.id}/export`} download title={t('Alle Daten dieses Sub-Accounts als ZIP (Tabellen als JSON und CSV, Nutzer, Dateien)')}>
+              {t('Exportieren')}
+            </a>
             {session.locations.length > 1 && (
               <button className="btn small ghost" onClick={async () => confirmAsk(t('„{name}“ mit ALLEN Daten löschen?', { name: l.name })) && (await act(() => api.del(`/api/locations/${l.id}`))) && session.reload()}>
                 {t('Löschen')}

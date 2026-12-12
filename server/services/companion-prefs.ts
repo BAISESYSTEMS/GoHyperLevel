@@ -16,9 +16,9 @@ import { VOICE_RE } from './voice-settings.js';
  * name in keeps it, an empty name follows the defaults. Order: the person's name → a custom agent's name → the sub-account's
  * default → the agency's default → this.
  */
-export const DEFAULT_NAMES = { de: 'Assistent', en: 'Assistant' } as const;
+export const DEFAULT_NAMES = { de: 'Assistent', en: 'Assistant', es: 'Asistente' } as const;
 export const DEFAULT_NAME: string = DEFAULT_NAMES.de;
-export const defaultName = (lang?: string | null): string => (lang === 'en' ? DEFAULT_NAMES.en : DEFAULT_NAMES.de);
+export const defaultName = (lang?: string | null): string => (lang === 'en' ? DEFAULT_NAMES.en : lang === 'es' ? DEFAULT_NAMES.es : DEFAULT_NAMES.de);
 /** How the assistant talks: neutral (default), casual ("du", relaxed) or formal ("Sie"). */
 export const TONES = ['neutral', 'casual', 'formal'] as const;
 export type Tone = (typeof TONES)[number];
@@ -46,28 +46,28 @@ export type CheckinMode = (typeof CHECKIN_MODES)[number];
 export const MAX_DAILY_TIMES = 6;
 /**
  * The companion's own voice by default: Google Cloud Text-to-Speech, a native male voice in the language of the app –
- * "de-DE-Chirp3-HD-Iapetus" in German, "en-US-Chirp3-HD-Iapetus" in English (Chirp 3 HD, characterised as "clear"; no accent,
+ * "de-DE-Chirp3-HD-Iapetus" in German, "en-US-Chirp3-HD-Iapetus" in English, "es-ES-Chirp3-HD-Iapetus" in Spanish (Chirp 3 HD, characterised as "clear"; no accent,
  * because each language gets a voice of its own). `tts_voice: 'auto'` picks it by language; any other value is a fixed voice.
  */
 export const DEFAULT_TTS_PROVIDER = 'google_speech';
 export const DEFAULT_TTS_VOICE = 'auto';
-export const JARVIS_VOICES = { de: 'de-DE-Chirp3-HD-Iapetus', en: 'en-US-Chirp3-HD-Iapetus' } as const;
+export const JARVIS_VOICES = { de: 'de-DE-Chirp3-HD-Iapetus', en: 'en-US-Chirp3-HD-Iapetus', es: 'es-ES-Chirp3-HD-Iapetus' } as const;
 /** Earlier defaults that were never picked on purpose – read as 'auto' (1.0.53 used a British voice that read German with an accent). */
 const LEGACY_DEFAULT_VOICES = new Set(['en-GB-Neural2-B']);
 /**
  * Jarvis per speaking provider: Google's native voice of each language; on kie.ai the ElevenLabs voice "Brian"
- * (genmedia/kie.ts KIE_JARVIS_VOICE – Turbo 2.5 is told the language, so it speaks both without an accent).
+ * (genmedia/kie.ts KIE_JARVIS_VOICE – Turbo 2.5 is told the language, so it speaks each one without an accent).
  * Providers not listed get '' – their own default voice.
  */
-export const JARVIS_PROVIDER_VOICES: Record<string, { de: string; en: string }> = {
+export const JARVIS_PROVIDER_VOICES: Record<string, { de: string; en: string; es: string }> = {
   google_speech: JARVIS_VOICES,
-  kie: { de: 'nPczCjzI2devNBz1zQrb', en: 'nPczCjzI2devNBz1zQrb' },
+  kie: { de: 'nPczCjzI2devNBz1zQrb', en: 'nPczCjzI2devNBz1zQrb', es: 'nPczCjzI2devNBz1zQrb' },
 };
 /** The voice to send to the provider: 'auto' (and the legacy default) → the Jarvis voice of that provider in the language. */
-export const resolveTtsVoice = (voice: string, lang: 'de' | 'en' | string, provider: string = DEFAULT_TTS_PROVIDER): string => {
+export const resolveTtsVoice = (voice: string, lang: 'de' | 'en' | 'es' | string, provider: string = DEFAULT_TTS_PROVIDER): string => {
   if (voice !== 'auto' && !LEGACY_DEFAULT_VOICES.has(voice)) return voice;
   const v = JARVIS_PROVIDER_VOICES[provider];
-  return v ? (lang === 'en' ? v.en : v.de) : '';
+  return v ? (lang === 'en' ? v.en : lang === 'es' ? v.es : v.de) : '';
 };
 /** tts_provider value for "always the browser's own voice". */
 export const BROWSER_TTS = 'browser';

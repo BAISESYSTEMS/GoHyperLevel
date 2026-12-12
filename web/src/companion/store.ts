@@ -74,11 +74,11 @@ export interface CompanionState {
 
 const DEFAULTS: CompanionState = {
   prefs: { agent_id: null, name: '', avatar: '', tone: 'neutral', wake_phrase: '', shortcut: true, read_aloud: null, voice_reply: true, browser_voice: '', tts_provider: 'google_speech', tts_connection_id: '', tts_voice: 'auto', tz: '', checkin: { mode: 'off', minutes: 60, times: ['08:30'], quiet_from: '20:00', quiet_to: '08:00', weekdays_only: false, only_changed: true, speak: false }, conversation_window: 8, barge_in: true, voice_engine: 'classic', live_connection_id: '', initiative: 'balanced', events: { on: true, unanswered_minutes: 30, triggers: {} }, role: 'business_developer', growth: { daily: false, time: '08:00', weekly: true } },
-  name: 'Assistent',
-  default_name: 'Assistent',
+  name: 'Assistent', // i18n-ignore (default name, replaced by the server's)
+  default_name: 'Assistent', // i18n-ignore (default name, replaced by the server's)
   avatar: '✨',
-  wake_phrase: 'Hey Assistent',
-  agent: { id: null, name: 'HyperLevel Agent', emoji: '✨' },
+  wake_phrase: 'Hey Assistent', // i18n-ignore (default wake phrase, spoken)
+  agent: { id: null, name: 'HyperLevel Agent', emoji: '✨' }, // i18n-ignore (product name)
   agent_missing: false,
   tz: '',
   intervals: [5, 10, 15, 20, 30, 45, 60, 120, 180, 240],
@@ -270,4 +270,4 @@ export function endConversation() {
 }
 
 /** "Was brennt?", "Lagebericht", "Briefing" … – the companion's briefing instead of a dashboard question. */
-export const isBriefingAsk = (text: string) => /\b(was brennt|wo brennt|brennpunkte|lagebericht|lage ?bericht|briefing|what['’]?s (burning|on fire)|status report)\b/i.test(text.trim());
+export const isBriefingAsk = (text: string) => /\b(was brennt|wo brennt|brennpunkte|lagebericht|lage ?bericht|briefing|what['’]?s (burning|on fire)|status report|qu[eé] es urgente|lo urgente|informe de situaci[oó]n)\b/i.test(text.trim());

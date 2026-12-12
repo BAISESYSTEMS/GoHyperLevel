@@ -88,6 +88,7 @@ describe('settings (pure)', () => {
   it('names the assistant neutrally by language and keeps avatar and tone clean', () => {
     expect(defaultName('de')).toBe('Assistent');
     expect(defaultName('en')).toBe('Assistant');
+    expect(defaultName('es')).toBe('Asistente');
     expect(defaultName(null)).toBe('Assistent');
     for (const ok of ['🦊', '✨', '🤖', '🇩🇪']) expect(cleanAvatar(ok), ok).toBe(ok);
     for (const bad of ['abc', '<b>', '🦊x', '1', '', '"🦊"']) expect(cleanAvatar(bad), bad).toBe(bad === '"🦊"' ? '🦊' : '');
@@ -128,6 +129,8 @@ describe('briefing ranking (pure)', () => {
     expect(briefingSig(ranked)).toBe('b=b|f=f|c=c|d=d|a=a');
     expect(rulesSay(ranked.slice(0, 2), nextSteps(ranked), { lang: 'de', hm: '08:10', name: 'Clara' })).toBe('Guten Morgen, Clara. 2 Sachen brauchen dich: b und f. Mein Vorschlag: Schritt s1.');
     expect(rulesSay([], [], { lang: 'en', hm: '19:00' })).toMatch(/^Good evening\. Nothing is burning/);
+    expect(rulesSay(ranked.slice(0, 2), nextSteps(ranked), { lang: 'es', hm: '08:10', name: 'Clara' })).toBe('Buenos días, Clara. 2 cosas te necesitan: b y f. Mi sugerencia: Schritt s1.');
+    expect(rulesSay([], [], { lang: 'es', hm: '19:00' })).toMatch(/^Buenas tardes\. Ahora mismo no hay nada urgente/);
   });
 });
 

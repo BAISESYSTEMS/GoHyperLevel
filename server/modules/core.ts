@@ -8,10 +8,10 @@ import { contentMatches, extFor } from '../core/files.js';
 import { HttpError, bad, notFound, str, text, type Ctx } from '../core/http.js';
 import { cleanPermissions, visibleLocations } from '../core/permissions.js';
 import { isValidTz } from '../core/time.js';
-import { hashPassword, hashPasswordAsync, id, needsRehash, now, sha256, token, verifyPasswordAsync } from '../core/util.js';
+import { hashPasswordAsync, id, needsRehash, now, sha256, slugify, token, verifyPasswordAsync } from '../core/util.js';
 import { openIfSealed, sealSecret, sealSettings } from '../core/secrets.js';
 import { snapshotInto } from './backups.js';
-import { eraseLocations } from '../services/cloud-export.js';
+import { eraseLocations, exportTenant } from '../services/cloud-export.js';
 import { forgetUser } from '../services/user-erase.js';
 
 const SESSION_DAYS = 30;
@@ -182,11 +182,14 @@ export const coreModule: Module = {
       needsSetup: !db.get('SELECT id FROM users LIMIT 1'),
     }));
 
-    router.post('/api/auth/setup', 'public', (ctx) => {
+    router.post('/api/auth/setup', 'public', async (ctx) => {
       if (db.get('SELECT id FROM users LIMIT 1')) throw new HttpError(409, 'Schon eingerichtet');
       const email = str(ctx.body.email, 'E-Mail', { required: true }).toLowerCase();
       const password = checkPassword(ctx.body.password, 'Passwort');
-      const user = { id: id(), email, name: str(ctx.body.name, 'Name') || email, password_hash: hashPassword(password), role: 'admin', locations: [], created_at: now() };
+      const passwordHash = await hashPasswordAsync(password);
+      // Checked again after the await: two setup requests at once must not both create an admin.
+      if (db.get('SELECT id FROM users LIMIT 1')) throw new HttpError(409, 'Schon eingerichtet');
+      const user = { id: id(), email, name: str(ctx.body.name, 'Name') || email, password_hash: passwordHash, role: 'admin', locations: [], created_at: now() };
       db.insert('users', user);
       createLocation(db, str(ctx.body.locationName, 'Firma') || 'Meine Firma', str(ctx.body.timezone, 'Zeitzone') || 'Europe/Berlin');
       startSession(ctx, app, user.id);
@@ -326,6 +329,21 @@ export const coreModule: Module = {
       const tz = str(ctx.body.timezone, 'Zeitzone') || 'Europe/Berlin';
       if (!isValidTz(tz)) throw bad('Unbekannte Zeitzone');
       return createLocation(db, str(ctx.body.name, 'Name', { required: true, max: 120 }), tz, ctx.body);
+    });
+    /**
+     * All data of one sub-account as a ZIP (one JSON and one CSV per table, its users and its files) – what an agency hands back
+     * when a client leaves (GDPR Art. 28(3)(g)). Same content as the cloud export; secrets never go along. In cloud mode the
+     * operator only reaches sub-accounts that are open for support. The audit log records it (security module, export hook).
+     */
+    router.get('/api/locations/:id/export', 'admin', (ctx) => {
+      const loc = db.get<{ id: string; name: string }>('SELECT id, name FROM locations WHERE id = ?', ctx.params.id);
+      if (!loc || !visibleLocations(app, ctx.user, [loc]).length) throw notFound('Sub-Account nicht gefunden');
+      const team = db.all<{ email: string; name: string; role: string; created_at: string }>(
+        `SELECT u.email, u.name, u.role, u.created_at FROM users u WHERE u.role != 'admin' AND EXISTS (SELECT 1 FROM json_each(u.locations) j WHERE j.value = ?) ORDER BY u.created_at`,
+        loc.id,
+      );
+      const r = exportTenant(app, loc, [loc.id], { team });
+      return { __raw: true, status: 200, headers: { 'content-type': 'application/zip', 'content-disposition': `attachment; filename="export-${slugify(loc.name) || loc.id}-${new Date().toISOString().slice(0, 10)}.zip"`, 'cache-control': 'no-store' }, body: r.zip };
     });
     router.delete('/api/locations/:id', 'admin', (ctx) => {
       if (db.get<{ n: number }>('SELECT COUNT(*) n FROM locations')!.n <= 1) throw bad('Der letzte Sub-Account kann nicht gelöscht werden');

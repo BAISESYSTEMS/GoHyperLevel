@@ -1,4 +1,4 @@
-**English** · [Deutsch](email-marketing.de.md)
+**English** · [Deutsch](email-marketing.de.md) · [Español](email-marketing.es.md)
 
 # E-mail marketing: tests, segments, templates and deliverability
 

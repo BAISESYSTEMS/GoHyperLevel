@@ -43,6 +43,10 @@ import { cleanBlocks } from '../services/site-layout.js';
 import { pageUrl, renderPage } from '../services/site-render.js';
 import { formSpec, settingsOf, wireBlocks, type Wiring } from '../services/site-templates.js';
 import { PURPOSES } from './ai-assistant.js';
+import { dataLang, dataText, localizeData } from '../i18n/data.js';
+import { SITE_AI_STATUS_TEXTS } from '../i18n/data/site-ai-status.js';
+import { AI_PROBLEM_TEXTS } from '../i18n/data/status.js';
+import { SITE_TEMPLATE_TEXTS } from '../i18n/data/templates-sites.js';
 import type { Tool } from './mcp.js';
 import { siteAiDraftsModule } from './site-ai-drafts.js';
 
@@ -61,6 +65,8 @@ const PURPOSE = 'site_builder';
 const HOUR = 3600_000;
 const LOC = { location_id: { type: 'string', description: 'Sub-Account/Projekt-ID (aus ghl_list_projects)' } };
 const obj = (props: Record<string, any>, required: string[] = []) => ({ type: 'object', properties: props, required, additionalProperties: false });
+/** Page languages other than German, for the note that the legal texts are German (the adjective of "eine … Seite"). */
+const FOREIGN_PAGE: Record<string, string> = { en: 'englische', es: 'spanische' };
 
 export const EXAMPLES = [
   'Landingpage für meinen Malerbetrieb in Köln: kostenloses Angebot für Innenanstrich anfordern.',
@@ -198,7 +204,9 @@ export const siteAiModule: Module = {
     };
     const briefFor = (ctx: Ctx, b: any, page?: any): Brief => {
       const brief = cleanBrief(b ?? {});
-      if (!b?.language && page?.layout?.lang === 'en') brief.language = 'en';
+      // without a choice, a page in a language the AI writes (English, Spanish …) is written in that language
+      const pageLang = page?.layout?.lang;
+      if (!b?.language && (LANGS as readonly string[]).includes(pageLang)) brief.language = pageLang;
       if (!brief.business) brief.business = app.location(ctx.locationId)?.name ?? '';
       return brief;
     };
@@ -231,13 +239,16 @@ export const siteAiModule: Module = {
     router.get('/api/site-ai/status', 'location', (ctx) => {
       const reason: string | null = app.services.aiReady?.(ctx.locationId) ?? (app.services.aiRun ? null : 'Der KI-Assistent ist nicht verfügbar.');
       const m = modelInfo(app, ctx.locationId, PURPOSE, ctx.user?.id);
+      // Shown texts in the web app's language; the style ids (sent back in the brief) and the option values stay.
+      const lang = dataLang(ctx.req);
+      const b = budget(app, ctx.locationId);
       return {
         ready: !reason,
-        reason,
+        reason: reason && dataText(reason, lang, AI_PROBLEM_TEXTS),
         provider: { label: m.label, model: m.model, byok: m.byok },
-        budget: budget(app, ctx.locationId),
-        examples: EXAMPLES,
-        options: { page_types: PAGE_TYPES, goals: GOALS, tones: TONES, languages: LANGS, styles: STYLE_CHOICES },
+        budget: { ...b, problem: b.problem && dataText(b.problem, lang, AI_PROBLEM_TEXTS) },
+        examples: EXAMPLES.map((e) => dataText(e, lang, SITE_AI_STATUS_TEXTS)),
+        options: { page_types: PAGE_TYPES, goals: GOALS, tones: TONES, languages: LANGS, styles: localizeData(STYLE_CHOICES, lang, SITE_TEMPLATE_TEXTS, ['name', 'category']) },
         commands: SECTION_COMMANDS.map((c) => ({ id: c.id, label: c.label })),
         blocks: Object.keys(AI_BLOCKS).filter((t) => registry().has(t)),
         limits: { per_hour: 30, attempts: 3 },
@@ -332,7 +343,8 @@ export const siteAiModule: Module = {
       if (used.has('form') && !refs.form.length) out.push('Ein Formular (Name, E-Mail, Einwilligung) wird beim Anlegen erstellt – Felder unter „Formulare“ anpassen.');
       if (used.has('calendar') && !refs.calendar.length) out.push('Es gibt noch keinen Kalender: unter „Kalender“ anlegen und im Block „Kalender“ wählen.');
       if (used.has('product')) out.push(refs.product.length ? 'Prüfe im Block „Produkt“, ob das richtige Produkt gewählt ist (Stripe muss verbunden sein).' : 'Lege unter „Rechnungen → Produkte“ das Produkt an und wähle es im Block „Produkt“.');
-      if (brief.language === 'en') out.push('Rechtstexte erzeugt HyperLevel auf Deutsch – für eine englische Seite bitte prüfen.');
+      const foreign = FOREIGN_PAGE[brief.language];
+      if (foreign) out.push(`Rechtstexte erzeugt HyperLevel auf Deutsch – für eine ${foreign} Seite bitte prüfen.`);
       out.push('Texte in [eckigen Klammern] sind Platzhalter: durch echte Angaben ersetzen, keine erfundenen Kundenstimmen veröffentlichen.');
       return out;
     }

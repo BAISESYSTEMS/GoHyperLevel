@@ -1,6 +1,8 @@
 import type { Module } from '../core/app.js';
-import { HttpError, bad, notFound, str } from '../core/http.js';
+import { HttpError, bad, notFound, str, type Ctx } from '../core/http.js';
 import { id, now } from '../core/util.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { UMZUG_TEXTS } from '../i18n/data/umzug.js';
 import { getAccount } from '../services/channel-kit.js';
 import { sigV4 } from '../services/email-providers.js';
 import { MAIL_PROVIDER_KEYS, PROVIDER_LABELS, checkDomain, cleanDomain, isMailProviderKey, smtpHint, systemResolver, type DomainResult, type MailProviderKey, type ProviderFacts, type Status } from '../services/umzug-mailcheck.js';
@@ -14,6 +16,8 @@ import { MAIL_PROVIDER_KEYS, PROVIDER_LABELS, checkDomain, cleanDomain, isMailPr
  */
 
 const FRESH_MS = 24 * 3600_000;
+/** Fields of the answers that hold the check's German texts (see i18n/data/umzug.ts). */
+const MAIL_TEXT_FIELDS = ['label', 'provider_label', 'summary', 'found', 'problems', 'steps', 'note', 'notes'];
 const MAX_DOMAINS = 20;
 
 const providerOf = (cfg: unknown): { key: MailProviderKey; active: boolean } => {
@@ -165,10 +169,13 @@ export const mailcheckModule: Module = {
     }
 
     // --- routes ------------------------------------------------------------------------------------------------------------------------------
+    /** An answer in the app's language (x-pghl-lang): verdicts, problems, steps, notes; DNS values and domains stay. */
+    const out = <T>(ctx: Ctx, value: T): T => localizeData(value, dataLang(ctx.req), UMZUG_TEXTS, MAIL_TEXT_FIELDS);
+
     router.get('/api/mail-domains', 'location', (ctx) => {
       const s = sender(ctx.locationId);
       const rows = db.all<any>('SELECT * FROM mail_domains WHERE location_id = ? ORDER BY domain', ctx.locationId);
-      return {
+      return out(ctx, {
         domains: rows.map(brief),
         sender: { from_email: s.from_email, domain: s.domain, provider: s.provider, provider_label: PROVIDER_LABELS[s.provider], active: s.active, added: !!s.domain && rows.some((r) => r.domain === s.domain), configured_provider: s.configured_provider },
         providers: MAIL_PROVIDER_KEYS.map((k) => ({ key: k, label: PROVIDER_LABELS[k], configured: k === 'smtp' ? s.configured_provider === 'smtp' : !!getAccount(app, ctx.locationId, `mail:${k}`)?.enabled })),
@@ -179,14 +186,14 @@ export const mailcheckModule: Module = {
           { label: 'One-Click-Abmeldung im Mail-Kopf – HyperLevel setzt sie bei Kampagnen und Automationen automatisch', key: 'unsub' },
           { label: 'Spam-Beschwerden unter 0,3 %: nur an Leute senden, die zugestimmt haben', key: 'spam' },
         ],
-      };
+      });
     });
 
     /** For the campaign send dialog: the verdict for the sender's domain (checks it first when nothing is known or it is old). */
     router.get('/api/mail-domains/status', 'location', async (ctx) => {
       const s = sender(ctx.locationId);
-      if (!s.from_email || !s.domain) return { status: 'none', domain: null, summary: 'Es ist noch keine Absender-Adresse eingestellt (Einstellungen → E-Mail & SMS).' };
-      if (!s.active) return { status: 'log', domain: s.domain, summary: 'Der Versand ist im Testmodus – es wird nichts verschickt.' };
+      if (!s.from_email || !s.domain) return out(ctx, { status: 'none', domain: null, summary: 'Es ist noch keine Absender-Adresse eingestellt (Einstellungen → E-Mail & SMS).' });
+      if (!s.active) return out(ctx, { status: 'log', domain: s.domain, summary: 'Der Versand ist im Testmodus – es wird nichts verschickt.' });
       let r = db.get<any>('SELECT * FROM mail_domains WHERE location_id = ? AND domain = ?', ctx.locationId, s.domain);
       const stale = !r?.checked_at || Date.now() - new Date(r.checked_at).getTime() > FRESH_MS;
       if (stale && ctx.query.get('refresh') === '1') {
@@ -198,10 +205,10 @@ export const mailcheckModule: Module = {
         }
         r = row(ctx.locationId, r.id);
       }
-      if (!r || !r.checked_at) return { status: 'new', domain: s.domain, summary: 'Die Domain wurde noch nicht geprüft.' };
+      if (!r || !r.checked_at) return out(ctx, { status: 'new', domain: s.domain, summary: 'Die Domain wurde noch nicht geprüft.' });
       const res = parse(r);
       const issues = (res?.checks ?? []).filter((c) => c.status !== 'ok' && !c.optional).map((c) => ({ key: c.key, label: c.label, status: c.status, summary: c.summary }));
-      return { status: r.status, domain: s.domain, provider: s.provider, summary: res?.summary ?? '', issues, checked_at: r.checked_at, stale };
+      return out(ctx, { status: r.status, domain: s.domain, provider: s.provider, summary: res?.summary ?? '', issues, checked_at: r.checked_at, stale });
     });
 
     router.post('/api/mail-domains', 'location', (ctx) => {
@@ -211,12 +218,12 @@ export const mailcheckModule: Module = {
       const selector = str(ctx.body?.selector, 'Selektor', { max: 80 }).toLowerCase().replace(/\._domainkey.*$/, '');
       if (selector && !/^[a-z0-9]([a-z0-9._-]{0,78}[a-z0-9])?$/.test(selector)) throw bad('Der Selektor darf nur Buchstaben, Zahlen, Punkt, Bindestrich und Unterstrich enthalten');
       if (db.get('SELECT 1 FROM mail_domains WHERE location_id = ? AND domain = ?', ctx.locationId, domain)) throw bad('Diese Domain ist schon in der Liste');
-      return full(ensureDomain(ctx.locationId, domain, provider, selector));
+      return out(ctx, full(ensureDomain(ctx.locationId, domain, provider, selector)));
     });
     router.get('/api/mail-domains/:id', 'location', (ctx) => {
       const r = row(ctx.locationId, ctx.params.id);
       if (!r) throw notFound();
-      return full(r);
+      return out(ctx, full(r));
     });
     router.patch('/api/mail-domains/:id', 'location', (ctx) => {
       const r = row(ctx.locationId, ctx.params.id);
@@ -233,7 +240,7 @@ export const mailcheckModule: Module = {
       }
       // A changed setup invalidates the last verdict.
       if (Object.keys(patch).length) db.update('mail_domains', r.id, { ...patch, status: 'new', result: null, checked_at: null });
-      return full(row(ctx.locationId, r.id));
+      return out(ctx, full(row(ctx.locationId, r.id)));
     });
     router.delete('/api/mail-domains/:id', 'location', (ctx) => {
       if (!db.run('DELETE FROM mail_domains WHERE id = ? AND location_id = ?', ctx.params.id, ctx.locationId).changes) throw notFound();
@@ -245,13 +252,13 @@ export const mailcheckModule: Module = {
       if (!d) throw bad(ctx.body?.domain ? 'Das ist keine gültige Domain' : 'Es ist noch keine Absender-Adresse eingestellt (Einstellungen → E-Mail & SMS)');
       const r = ensureDomain(ctx.locationId, d);
       await runCheck(ctx.locationId, r);
-      return full(row(ctx.locationId, r.id));
+      return out(ctx, full(row(ctx.locationId, r.id)));
     });
     router.post('/api/mail-domains/:id/check', 'location', async (ctx) => {
       const r = row(ctx.locationId, ctx.params.id);
       if (!r) throw notFound();
       await runCheck(ctx.locationId, r);
-      return full(row(ctx.locationId, r.id));
+      return out(ctx, full(row(ctx.locationId, r.id)));
     });
 
   },

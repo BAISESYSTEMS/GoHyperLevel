@@ -1,5 +1,5 @@
 import type { Module } from '../core/app.js';
-import { HttpError, bad, notFound, num, str } from '../core/http.js';
+import { HttpError, bad, notFound, num, str, type Ctx } from '../core/http.js';
 import { render } from '../core/template.js';
 import { id, normalizeEmail, now } from '../core/util.js';
 import type { Effort, EffortPlan } from '../services/ai-effort.js';
@@ -35,6 +35,8 @@ import { CONTACT_FIELDS, contactName, getContact, logActivity, upsertContact, ty
 import { getOrCreateConversation, notifyTeam, sendToContact } from '../services/messaging.js';
 import { createOpportunity, getPipeline } from '../services/opportunities.js';
 import { openSecret, sealSecret } from './mail-sync.js';
+import { dataLang, dataText, localizeData } from '../i18n/data.js';
+import { AI_SETTINGS_TEXTS } from '../i18n/data/ai-settings.js';
 import type { Tool } from './mcp.js';
 import { getProfile } from './projects.js';
 
@@ -425,7 +427,9 @@ export const aiAssistantModule: Module = {
       const { settings } = load(ctx.locationId);
       return { enabled: settings.enabled && hasKey(ctx.locationId), bot_mode: settings.bot_mode, assistant_name: settings.assistant_name };
     });
-    router.get('/api/ai/settings', 'location', (ctx) => settingsOut(ctx.locationId));
+    // Model labels and the key hint in the web app's language (server/i18n/data/ai-settings.ts); the settings stay.
+    const settingsFor = (ctx: Ctx) => localizeData(settingsOut(ctx.locationId), dataLang(ctx.req), AI_SETTINGS_TEXTS, ['label', 'key_hint']);
+    router.get('/api/ai/settings', 'location', (ctx) => settingsFor(ctx));
     router.put('/api/ai/settings', 'location', (ctx) => {
       const cur = load(ctx.locationId);
       const b = ctx.body ?? {};
@@ -452,7 +456,7 @@ export const aiAssistantModule: Module = {
         sealed,
         now(),
       );
-      return settingsOut(ctx.locationId);
+      return settingsFor(ctx);
     });
     /** Checks the key (typed or stored) against the Models API – costs no tokens. */
     router.post('/api/ai/test', 'location', async (ctx) => {
@@ -491,7 +495,7 @@ export const aiAssistantModule: Module = {
       );
       return {
         month,
-        purposes: PURPOSES,
+        purposes: Object.fromEntries(Object.entries(PURPOSES).map(([k, v]) => [k, dataText(v, dataLang(ctx.req), AI_SETTINGS_TEXTS)])),
         by_purpose: byPurpose.map((p) => ({ purpose: p.purpose, calls: p.calls, cost_usd: p.cost / 1e6, tokens: p.tokens, cached_tokens: p.cached })),
         recent: recent.map((r) => ({ ...r, cost_usd: r.cost_micros / 1e6 })),
       };

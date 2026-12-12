@@ -1,4 +1,4 @@
-[English](handbook.md) · **Deutsch**
+[English](handbook.md) · **Deutsch** · [Español](handbook.es.md)
 
 # Handbuch: Die Firma mit HyperLevel übernehmen
 

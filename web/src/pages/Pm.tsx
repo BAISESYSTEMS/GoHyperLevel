@@ -189,7 +189,7 @@ function NewProject({ meta, onClose }: { meta?: Meta; onClose: () => void }) {
     setBusy(true);
     const r = await act(() =>
       api.post<Project>('/api/pm/projects', {
-        name: f.name.trim() || tpl?.name || t('Neues Projekt'),
+        name: f.name.trim() || (tpl ? (tpl.builtin ? t(tpl.name) : tpl.name) : '') || t('Neues Projekt'), // the name as shown
         template: f.template || undefined,
         start: f.template ? f.start : undefined,
         billable: f.billable,
@@ -214,14 +214,14 @@ function NewProject({ meta, onClose }: { meta?: Meta; onClose: () => void }) {
       </>
     }>
       <Field label="Name" tour="pm-project-name">
-        <Input value={f.name} onChange={(v) => setF({ ...f, name: v })} placeholder={tpl?.name ?? t('z. B. Website-Relaunch Müller GmbH')} autoFocus />
+        <Input value={f.name} onChange={(v) => setF({ ...f, name: v })} placeholder={tpl ? (tpl.builtin ? t(tpl.name) : tpl.name) : t('z. B. Website-Relaunch Müller GmbH')} autoFocus />
       </Field>
       <Field label={t('Vorlage')} tour="pm-project-template" hint={tpl ? `${tpl.description || ''} ${t.plural(tpl.tasks, { other: '{n} Aufgaben, Termine relativ zum Start.' })}` : t('Eine Vorlage bringt Aufgaben, Unteraufgaben, Abhängigkeiten und Status mit.')}>
         <select value={f.template} onChange={(e) => setF({ ...f, template: e.target.value })}>
           <option value="">{t('Leeres Projekt')}</option>
           {(templates.data?.projects ?? []).map((tk) => (
             <option key={tk.id} value={tk.id}>
-              {tk.name}
+              {tk.builtin ? t(tk.name) : tk.name}
               {tk.builtin ? '' : t(' (eigene)')}
             </option>
           ))}

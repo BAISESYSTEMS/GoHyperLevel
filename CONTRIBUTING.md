@@ -196,11 +196,23 @@ Not sure whether a connector fits? Open a [connector request](https://github.com
   configure or use HyperLevel.
 - Fill in the pull request template; CI must be green before review.
 
+## How pull requests are reviewed and merged
+
+- **Once a week** – usually on Mondays (Europe/Berlin) – we go through every open pull request, issue and discussion. Expect
+  a first answer within about a week; there is no need to ping in between. Security reports are handled faster, see
+  [SECURITY.md](SECURITY.md).
+- **"Closed" can mean "merged".** This repository is an export of our main codebase. An accepted pull request is ported
+  into the main codebase with you as co-author (`Co-Authored-By`) and ships in the next release; we then close your pull
+  request with a link to that release instead of pressing *Merge*. Your name stays in the history of the next export.
+- Stacked pull requests are fine – say in each description which part it is and what it builds on.
+- Dependency updates: patch and minor versions go in with the weekly review once CI is green; major upgrades come in a
+  release of their own.
+
 ## Questions and support
 
 - **Questions, ideas and setup help go to [GitHub Discussions](https://github.com/BAISESYSTEMS/GoHyperLevel/discussions)**, not
   to issues. Issues are for reproducible bugs, feature requests and connector requests (the templates ask for what is needed).
-- HyperLevel is maintained on a best-effort basis: there is **no guarantee of support, response times or that a pull
+- HyperLevel is maintained on a best-effort basis: the weekly review is our aim, but there is **no guarantee of support, response times or that a pull
   request gets merged**. Small, focused PRs with tests have the best chance. Commercial help: see the
   [partner program](docs/partner-program.md).
 

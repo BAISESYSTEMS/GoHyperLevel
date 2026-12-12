@@ -8,7 +8,7 @@ import { useT } from '../i18n';
 /** Customer health score: badge, contact-list column + filter, and the "Service" card on the contact page. */
 
 /** [German label (message id of the contacts catalog), css class] */
-const BAND: Record<string, [string, string]> = { green: ['Gut', 'good'], yellow: ['Mittel', 'warn'], red: ['Kritisch', 'bad'] };
+const BAND: Record<string, [string, string]> = { green: ['Gut', 'good'], yellow: ['Mittel', 'warn'], red: ['Kritisch', 'bad'] }; // i18n-ignore (translated through the contacts catalog in HealthBadge)
 
 export function HealthBadge({ score, band, compact }: { score: number; band: string; compact?: boolean }) {
   // Badge and filter are part of the contact list: translated with it (contacts catalog).
