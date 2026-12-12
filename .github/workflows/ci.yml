@@ -32,7 +32,8 @@ jobs:
   server-web:
     name: Server & web (Node 22)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # The full suite (445 files, the isolation sweeps alone ~10 min) takes 15–20 min on a hosted runner.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
