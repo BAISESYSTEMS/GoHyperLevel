@@ -162,7 +162,7 @@ describe('own roles', () => {
     // Changing the role updates the member; contacts become writable.
     await t.api.patch(`/api/role-templates/${tpl.id}`, { permissions: ['dashboard', 'contacts', 'funnels'], readonly: [] });
     const u1 = (await t.api.get('/api/users')).data.find((u: any) => u.id === user.id);
-    expect(u1.permissions.sort()).toEqual(['contacts', 'dashboard', 'funnels']);
+    expect(u1.permissions.sort()).toEqual(['contacts', 'dashboard', 'funnels', 'tasks']); // contacts include tasks (1.0.72)
     // A manual edit takes the member out of the role.
     await t.api.patch(`/api/users/${user.id}`, { permissions: ['contacts'] });
     expect((await t.api.get('/api/role-templates')).data.assignments[user.id]).toBeUndefined();

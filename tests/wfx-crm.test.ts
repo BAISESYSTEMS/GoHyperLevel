@@ -63,8 +63,8 @@ describe('deal, task, appointment', () => {
       name: 'termin',
       trigger: { type: 'manual', config: {} },
       steps: [
-        { type: 'create_appointment', calendar_id: cal.id, when: 'at', date: '2026-12-01 14:00', notes: 'Von Workflow' },
-        { type: 'update_appointment', which: 'next', action: 'reschedule', new_when: 'at', new_date: '2026-12-02 10:30' },
+        { type: 'create_appointment', calendar_id: cal.id, when: 'at', date: '2099-12-01 14:00', notes: 'Von Workflow' },
+        { type: 'update_appointment', which: 'next', action: 'reschedule', new_when: 'at', new_date: '2099-12-02 10:30' },
         { type: 'update_appointment', which: 'id', appointment_id: '{{var.appointment_id}}', action: 'confirmed' },
         { type: 'update_appointment', which: 'next', action: 'cancelled' },
         { type: 'update_appointment', which: 'next', action: 'cancelled' },
@@ -75,12 +75,12 @@ describe('deal, task, appointment', () => {
     await t.app.events.flush();
     const a = t.app.db.get('SELECT * FROM appointments WHERE contact_id = ?', c.id)!;
     expect(a.status).toBe('cancelled');
-    expect(a.start_at).toBe('2026-12-02T09:30:00.000Z'); // 10:30 Berlin (CET)
+    expect(a.start_at).toBe('2099-12-02T09:30:00.000Z'); // 10:30 Berlin (CET)
     expect(a.notes).toBe('Von Workflow');
     expect(a.source).toBe('Workflow');
     expect(status).toContain('cancelled');
     const log = results(readRun(t, wf.id).log);
-    expect(log[0]).toContain('Termin gebucht: 2026-12-01T13:00:00.000Z');
+    expect(log[0]).toContain('Termin gebucht: 2099-12-01T13:00:00.000Z');
     expect(log[4]).toBe('Kein passender Termin');
   });
 });

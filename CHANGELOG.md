@@ -6,6 +6,10 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
 
 ## [Unreleased]
 
+### Fixed
+- **`.env.example` works with `docker compose` again:** a line break in the Enable Banking note made Compose refuse the copied `.env`.
+- **CI:** tests with fixed appointment dates in December 2026 ran into the past; they now use dates relative to today (or far ahead). The role test expects tasks with contacts, as since 1.0.72.
+
 ## [1.0.78] – 2026-12-12
 
 ### Added
