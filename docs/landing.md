@@ -200,7 +200,23 @@ cards `og-en.png` and `og-de.png` (1200×630, the page's own font, the HyperLeve
 refreshes `stats.json` (`--no-shots`: only the cards and the stats). Every screenshot is shown only while its file exists, at
 the width and height read from the file's header; a picture that fails to load anyway hides its figure (the page's script),
 and the spotlight text then takes the full width. Everything lands in `web/public/landing/`, which the build
-copies to `dist-web/landing/`. The font is Inter Tight as a variable font (SIL OFL 1.1, served from the same folder – no font CDN); headings use weight 600, text 400.
+copies to `dist-web/landing/`. Fonts (SIL OFL 1.1, served from the same folder – no font CDN): Newsreader for headings (weight 300, italic for
+the rotating words) and Geist for text; Inter Tight is still shipped for the social cards.
+
+### Look and the hero crowd (Dec 2026)
+
+The page is light: warm paper, a floating white header with a black pill button, pill buttons, the alternating sections as one
+big soft panel each. The look is a layer (`server/services/landing-theme.ts`) over the base CSS in `landing-page.ts`; the
+formerly dark boxes become light by re-scoping the colour variables inside them.
+
+Under the hero text stands a crowd (`server/services/landing-crowd.ts`): 41 people in three rows drawn from 20 Open Peeps
+(CC0) in `web/public/landing/peeps/`, light grey, with the HyperLevel mark above them. The page script picks a person near
+the middle, runs a dashed line with a blue pulse from the mark to them, brings them into full contrast and types two lines in
+a bubble: what bothers them about their CRM and tools today, then what HyperLevel does about it (numbers of tools, triggers
+and actions from the running code); the person keeps a check mark. It pauses while the crowd is off screen or the tab is
+hidden. With reduced motion one answer stands still; without the script the crowd stands still. The dialogues are in a list
+for screen readers, the crowd itself is `aria-hidden`. The dialogues live in `landing-crowd.ts` (de/en) – only claims the
+product keeps.
 
 ## Security, speed, accessibility
 

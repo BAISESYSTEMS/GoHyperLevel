@@ -12,6 +12,8 @@ import { waitlistNote, whyWaitlist, withWaitlist } from './landing-waitlist-copy
 import { AGENTIC, type AgenticCopy, type ShotKey } from './landing-agentic-copy.js';
 import { AGENTIC_CSS, academySection, designsSection, jarvisSection, ossSection, ssotSection, uspSection, xrSection, type AgenticCtx, type Shot } from './landing-agentic.js';
 import { LOGOS_CSS, logosHtml } from './landing-logos.js';
+import { CROWD_CSS, CROWD_SCRIPT, crowdHtml } from './landing-crowd.js';
+import { FONT_SANS, FONT_SERIF, THEME_CSS } from './landing-theme.js';
 
 /**
  * Launch landing page (PGHL_LANDING=1), the HTML: `/` (English), `/de`, `/vergleich` and `/vergleich/highlevel` (each also
@@ -122,7 +124,8 @@ const url=d.base+d.path+'?'+q+'#rechner';history.replaceState(null,'',d.path+'?'
 $('#share-x').href='https://x.com/intent/post?text='+tx+'&url='+u;$('#share-li').href='https://www.linkedin.com/sharing/share-offsite/?url='+u;$('#share-rd').href='https://www.reddit.com/submit?url='+u+'&title='+tx;};
 f.addEventListener('input',run);f.addEventListener('change',run);f.classList.add('live');}
 document.querySelectorAll('img[data-hide]').forEach(i=>{const f=()=>{const p=i.closest('[data-fig]');if(p)p.hidden=true};if(i.complete&&!i.naturalWidth)f();else i.addEventListener('error',f)});
-document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.copy);if(!t||!navigator.clipboard)return;navigator.clipboard.writeText(t.textContent.trim()).then(()=>{const l=b.querySelector('.lbl');const o=l.textContent;l.textContent=b.dataset.done;setTimeout(()=>l.textContent=o,1800)})}));})();`;
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.copy);if(!t||!navigator.clipboard)return;navigator.clipboard.writeText(t.textContent.trim()).then(()=>{const l=b.querySelector('.lbl');const o=l.textContent;l.textContent=b.dataset.done;setTimeout(()=>l.textContent=o,1800)})}));})();
+${CROWD_SCRIPT}`;
 export const SCRIPT_HASH = `sha256-${createHash('sha256').update(SCRIPT).digest('base64')}`;
 export const CSP = `default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; font-src 'self'; script-src '${SCRIPT_HASH}'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`;
 
@@ -482,7 +485,7 @@ function header(x: Ctx): string {
   const other = d.lang === 'de' ? 'en' : 'de';
   const sec = (id: string) => (d.kind === 'home' ? `#${id}` : `${home === '/' ? '' : home}/#${id}`.replace(/^\/#/, '/#'));
   return `<header class="top"><a class="brand" href="${home}"><img class="mk" src="/icon.svg" alt="" width="34" height="34"><span>${h(d.brand)}</span></a>
-<nav class="nav" aria-label="${d.lang === 'de' ? 'Hauptmenü' : 'Main menu'}"><a class="opt" href="${sec('agentisch')}">${h(c.nav.agents)}</a><a class="opt" href="${sec('warum')}">${h(c.nav.why)}</a><a class="opt" href="${sec('funktionen')}">${h(c.nav.features)}</a><a class="opt" href="${sec('akademie')}">${h(c.nav.academy)}</a><a class="opt" href="${sec('rechner')}">${h(c.nav.calc)}</a><a class="opt" href="${pagePath('compare', d.lang)}">${h(c.nav.compare)}</a><a href="${sec('preise')}">${h(c.nav.pricing)}</a><a class="opt" href="/app">${h(c.nav.login)}</a><a class="lang" href="${pagePath(d.kind, other)}" hreflang="${other}" lang="${other}" aria-label="${h(c.nav.switchLangLabel)}">${h(c.nav.switchLang)}</a></nav></header>`;
+<nav class="nav" aria-label="${d.lang === 'de' ? 'Hauptmenü' : 'Main menu'}"><a class="opt" href="${sec('agentisch')}">${h(c.nav.agents)}</a><a class="opt" href="${sec('warum')}">${h(c.nav.why)}</a><a class="opt" href="${sec('funktionen')}">${h(c.nav.features)}</a><a class="opt" href="${sec('akademie')}">${h(c.nav.academy)}</a><a class="opt" href="${sec('rechner')}">${h(c.nav.calc)}</a><a class="opt" href="${pagePath('compare', d.lang)}">${h(c.nav.compare)}</a><a href="${sec('preise')}">${h(c.nav.pricing)}</a><a class="opt" href="/app">${h(c.nav.login)}</a><a class="lang" href="${pagePath(d.kind, other)}" hreflang="${other}" lang="${other}" aria-label="${h(c.nav.switchLangLabel)}">${h(c.nav.switchLang)}</a><a class="navcta" href="${DEMO_URL}" rel="noopener">${h(c.hero.ctaDemo)}</a></nav></header>`;
 }
 
 function starLink(x: Ctx): string {
@@ -520,7 +523,8 @@ function hero(x: Ctx): string {
   const mock = shots.length
     ? `<figure class="mockfig" style="margin:0"><div class="mock"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>${h(d.base.replace(/^https?:\/\//, ''))}/app</span></div><div class="stage${shots.length === 1 ? ' solo' : ''}">${imgs}</div></div><figcaption class="mockcap">${h(c.hero.mockLabel)}</figcaption></figure>`
     : '';
-  return `<div class="hero"><div>
+  const nums = { tools: num(c, d.stats.tools), triggers: num(c, d.stats.triggers), actions: num(c, d.stats.actions) };
+  return `<div class="hero"><div class="hc">
 <p class="kicker">${h(c.hero.eyebrow)}</p>
 <h1 aria-label="${h(heroLabel(c))}">${tagline(c)}</h1>
 <p class="sub">${h(c.hero.sub)} <strong>${h(c.hero.subStrong)}</strong></p>
@@ -528,9 +532,13 @@ function hero(x: Ctx): string {
     d.waitlist
       ? `<a class="btn primary" href="#installieren">${h(c.hero.ctaSelf)}</a><a class="btn ghost" href="${DEMO_URL}" rel="noopener">${ICON.play}${h(c.hero.ctaDemo)}</a>`
       : `<a class="btn primary" href="${DEMO_URL}" rel="noopener">${ICON.play}${h(c.hero.ctaDemo)}</a><a class="btn ghost" href="#installieren">${h(c.hero.ctaSelf)}</a>`
-  }<a class="gh" href="${h(d.cloudUrl)}">${h(c.hero.ctaCloud)} →</a>${starLink(x)}</div>
+  }</div>
+<div class="ctas2"><a class="gh" href="${h(d.cloudUrl)}">${h(c.hero.ctaCloud)} →</a>${starLink(x)}</div>
+</div>
+${crowdHtml(d.lang, d.brand, nums)}
+${mock}
 <ul class="badges">${c.hero.badges.map((b) => `<li>${h(b)}</li>`).join('')}</ul>
-</div>${mock}</div>`;
+</div>`;
 }
 
 const CODEX_SNIPPET = (host: string) => [
@@ -841,15 +849,15 @@ function head(x: Ctx, o: { title: string; description: string; path: string; ogT
 <meta name="description" content="${h(o.description)}">
 <link rel="canonical" href="${h(`${d.base}${o.path}`)}">
 <link rel="alternate" hreflang="de" href="${h(alt('de'))}"><link rel="alternate" hreflang="en" href="${h(alt('en'))}"><link rel="alternate" hreflang="x-default" href="${h(alt('en'))}">
-<meta name="theme-color" content="#0b0d12">
+<meta name="theme-color" content="#f7f5f1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website"><meta property="og:site_name" content="${h(d.brand)}"><meta property="og:locale" content="${c.locale.replace('-', '_')}">
 <meta property="og:title" content="${h(o.ogTitle ?? o.title)}"><meta property="og:description" content="${h(o.ogDescription ?? o.description)}">
 <meta property="og:url" content="${h(`${d.base}${o.path}`)}"><meta property="og:image" content="${h(og)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${h(heroLabel(c))}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${h(o.ogTitle ?? o.title)}"><meta name="twitter:description" content="${h(o.ogDescription ?? o.description)}"><meta name="twitter:image" content="${h(og)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="${FONT_FILE}" as="font" type="font/woff2" crossorigin>
-<style>${CSS}${o.extraCss ?? ''}</style>
+<link rel="preload" href="${FONT_SANS}" as="font" type="font/woff2" crossorigin><link rel="preload" href="${FONT_SERIF}" as="font" type="font/woff2" crossorigin>
+<style>${CSS}${o.extraCss ?? ''}${THEME_CSS}${CROWD_CSS}</style>
 </head>`;
 }
 
@@ -857,7 +865,7 @@ export function renderLanding(d: LandingData, mixAvailable: MixTool[] = mixTools
   const c = branded(d.waitlist ? withWaitlist(COPY[d.lang], d.lang) : COPY[d.lang], d.brand);
   const x: Ctx = { d, c, a: branded(AGENTIC[d.lang], d.brand), mix: mixAvailable };
   const path = pagePath(d.kind, d.lang);
-  const darkTop = (inner: string) => `<div class="dark"><div class="wrap">${header(x)}${inner}</div></div>`;
+  const darkTop = (inner: string) => `<div class="topbar"><div class="wrap">${header(x)}</div></div><div class="dark"><div class="wrap">${inner}</div></div>`;
   const tail = `${footer(x)}\n<script>${SCRIPT}</script>\n</body>\n</html>`;
   const skip = `<a class="skip" href="#inhalt">${d.lang === 'de' ? 'Zum Inhalt springen' : 'Skip to content'}</a>`;
   if (d.kind === 'compare') {

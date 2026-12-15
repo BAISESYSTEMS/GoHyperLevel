@@ -59,6 +59,14 @@ Landing page assets (web/public/landing/, shown with PGHL_LANDING=1)
 - Inter Tight (inter-tight-latin-wght-normal.woff2) – Copyright 2022 The Inter Project Authors
   (https://github.com/rsms/inter-tight), SIL Open Font License 1.1, full text in
   web/public/landing/OFL-InterTight.txt (file taken from the @fontsource-variable/inter-tight package).
+- Newsreader (newsreader-latin-wght-normal.woff2, newsreader-latin-wght-italic.woff2) – Copyright 2020 The Newsreader
+  Project Authors (https://github.com/productiontype/Newsreader), SIL Open Font License 1.1, full text in
+  web/public/landing/OFL-Newsreader.txt (files taken from the @fontsource-variable/newsreader package).
+- Geist (geist-latin-wght-normal.woff2) – Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font),
+  SIL Open Font License 1.1, full text in web/public/landing/OFL-Geist.txt (file taken from the @fontsource-variable/geist package).
+- The people of the hero (web/public/landing/peeps/peep-01.svg … peep-20.svg) are Open Peeps by Pablo Stanley
+  (https://www.openpeeps.com), released under CC0 1.0; rendered once with the react-peeps package
+  (MIT, Copyright 2020-present Emre Çakır), coordinates rounded.
 - The Android robot is reproduced or modified from work created and shared by Google and used
   according to terms described in the Creative Commons 3.0 Attribution License.
 - The small line icons of the page (devices, share, copy, star, arrow and the icons of the reasons

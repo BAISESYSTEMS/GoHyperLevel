@@ -13,6 +13,7 @@ import { CSP, SCRIPT, SCRIPT_HASH, pagePath } from '../server/services/landing-p
 import { ACADEMY, AGENTIC, type AgenticCopy } from '../server/services/landing-agentic-copy.js';
 import { academySection, type AgenticCtx } from '../server/services/landing-agentic.js';
 import { LOGOS, logosHtml } from '../server/services/landing-logos.js';
+import { CROWD_SCRIPT, PEEPS, crowdDialogues, crowdHtml } from '../server/services/landing-crowd.js';
 import { imageSize } from '../server/modules/landing.js';
 import { CATALOG } from '../server/services/integrations-catalog.js';
 import { GROUPS, JOURNEY, MODULE_TOURS } from '../web/src/tour/catalog';
@@ -379,6 +380,33 @@ function runScript(dataJson: string, values: Record<string, string[]>) {
   return els;
 }
 
+describe('landing: the hero crowd', () => {
+  const n = { tools: '412', triggers: '110', actions: '140' };
+  it('draws its people from the committed drawings and names the numbers it is given', () => {
+    for (let i = 1; i <= PEEPS; i++) expect(existsSync(`web/public/landing/peeps/peep-${String(i).padStart(2, '0')}.svg`), `peep ${i}`).toBe(true);
+    for (const lang of ['de', 'en'] as const) {
+      const out = crowdHtml(lang, 'HyperLevel', n);
+      // the moving crowd is hidden from screen readers, the dialogues are there as a list
+      expect(out).toContain('<div class="crowd" id="crowd" aria-hidden="true">');
+      const d = crowdDialogues(lang, 'HyperLevel', n);
+      expect(d.d.length).toBeGreaterThanOrEqual(10);
+      expect(d.yes).toBe(lang === 'de' ? 'Mit HyperLevel' : 'With HyperLevel');
+      for (const x of d.d) expect(out).toContain(h(x.a));
+      expect(d.d.map((x) => x.a).join(' ')).toContain('110');
+      expect(d.d.map((x) => x.a).join(' ')).toContain('412');
+      // the data block parses back and cannot close the script early
+      const json = /<script type="application\/json" id="crowd-data">([\s\S]*?)<\/script>/.exec(out)![1];
+      expect(json).not.toContain('</');
+      expect(JSON.parse(json).d).toEqual(d.d);
+      for (const m of out.matchAll(/peep-(\d+)\.svg/g)) expect(+m[1]).toBeLessThanOrEqual(PEEPS);
+      expect(checkFragment({ html: out }).filter((i) => i.level !== 'info')).toEqual([]);
+    }
+    // inside the page script's template: no template literal of its own
+    expect(CROWD_SCRIPT).not.toMatch(/[`]|\$\{/);
+    expect(SCRIPT).toContain(CROWD_SCRIPT);
+  });
+});
+
 describe('landing page (PGHL_LANDING=1)', () => {
   let t: Awaited<ReturnType<typeof startTestApp>>;
   const prev = process.env.PGHL_LANDING;
@@ -452,8 +480,8 @@ describe('landing page (PGHL_LANDING=1)', () => {
       const issues = [...checkDocument(body), ...checkFragment({ html: body })].filter((i) => i.level !== 'info');
       expect(issues, p).toEqual([]);
     }
-    // ink on paper, muted on paper, light on the dark hero, muted on dark, ink on the accent
-    for (const [fg, bg] of [['#0b0d12', '#f6f5ef'], ['#545a66', '#f6f5ef'], ['#545a66', '#efede4'], ['#f4f4ef', '#0b0d12'], ['#aeb4c2', '#0b0d12'], ['#aeb4c2', '#151923'], ['#0b0d12', '#c8f031'], ['#c8f031', '#0b0d12'], ['#16794a', '#ffffff'], ['#a23b2a', '#ffffff'], ['#8a5a00', '#ffffff'], ['#ffe3ad', '#0a1430'], ['#f3c983', '#0a1430'], ['#dfe3ec', '#0a1430'], ['#aeb4c2', '#0a1430'], ['#0a1430', '#ffb547'], ['#8a5a00', '#fff1d6'], ['#545a66', '#ffffff']]) {
+    // ink on paper, muted on paper, light on the dark hero, muted on dark, ink on the accent; then the light look (landing-theme.ts, the crowd's tags)
+    for (const [fg, bg] of [['#0b0d12', '#f6f5ef'], ['#545a66', '#f6f5ef'], ['#545a66', '#efede4'], ['#f4f4ef', '#0b0d12'], ['#aeb4c2', '#0b0d12'], ['#aeb4c2', '#151923'], ['#0b0d12', '#c8f031'], ['#c8f031', '#0b0d12'], ['#16794a', '#ffffff'], ['#a23b2a', '#ffffff'], ['#8a5a00', '#ffffff'], ['#ffe3ad', '#0a1430'], ['#f3c983', '#0a1430'], ['#dfe3ec', '#0a1430'], ['#aeb4c2', '#0a1430'], ['#0a1430', '#ffb547'], ['#8a5a00', '#fff1d6'], ['#545a66', '#ffffff'], ['#5c5c63', '#f7f5f1'], ['#5c5c63', '#f0ede7'], ['#ffffff', '#0b0b0c'], ['#1d3fd1', '#e8eeff'], ['#6b5a4a', '#f2efe9'], ['#1d4ed8', '#ffffff'], ['#1d3fd1', '#f3f6ff']]) {
       expect(contrast(fg, bg), `${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
     }
   });
