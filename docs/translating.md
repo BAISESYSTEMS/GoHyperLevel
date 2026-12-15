@@ -24,8 +24,8 @@ page explains what is translated, how the language layer works, how to translate
   (booking pages, forms, funnels, invoices, the customer portal, course member pages), default subjects, bodies and
   templates of messages, contracts and certificates. They follow the business's own texts, not the UI language.
 - Default names and starter content the server stores with new records (a new course's first module and lesson, a
-  report widget's title, the content of the gallery templates – their names and descriptions are translated), and
-  the demo data of demo mode.
+  report widget's title, the content of the gallery templates – their names and descriptions are translated).
+- [Demo data](demo-mode.md#demo-language) defaults to German. Set `PGHL_DEMO_LANG=en` to seed English data independently of the interface language.
 - The German standard chart of accounts (SKR03/SKR04) and the DATEV export, which follow German tax law.
 - The marketing landing page (`/`, `/de`) is German and English.
 - The server's answers to other clients (API keys, MCP, scripts, the AI workflow builder) stay German – the
