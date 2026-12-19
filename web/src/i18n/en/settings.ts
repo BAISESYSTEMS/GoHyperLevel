@@ -40,6 +40,8 @@ export default {
   'Unbekannter Bereich.': 'Unknown area.',
   // company
   Firmenname: 'Company name',
+  'Sprache der Kundenseiten': 'Language of the customer pages',
+  'Buchungsseiten, Bewertungen und Verträge, die deine Kunden sehen': 'Booking pages, reviews and contracts your customers see',
   Zeitzone: 'Time zone',
   'E-Mail (bekommt Team-Benachrichtigungen)': 'Email (receives team notifications)',
   Webseite: 'Website',

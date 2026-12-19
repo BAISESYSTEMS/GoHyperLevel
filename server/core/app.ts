@@ -25,6 +25,7 @@ import { serveStatic } from './static.js';
 import { sha256 } from './util.js';
 import { errorText } from '../i18n/errors-en.js';
 import { errorTextEs } from '../i18n/errors-es.js';
+import { errorTextHu } from '../i18n/guest.js';
 import { dataText, type DataLang } from '../i18n/data.js';
 import { AI_PROBLEM_TEXTS } from '../i18n/data/status.js';
 
@@ -277,14 +278,14 @@ export function createApp(config: Config, modules: Module[]) {
 const bodylessMethod = (m: string) => m === 'GET' || m === 'HEAD' || m === 'OPTIONS';
 
 function send(res: ServerResponse, status: number, body: unknown, headers: Record<string, string> = {}) {
-  // Error texts in the web app's language (header x-pghl-lang: server/i18n/errors-en.ts, errors-es.ts). Other clients keep German.
+  // Error texts in the web app's language (header x-pghl-lang: server/i18n/errors-en.ts, errors-es.ts; hu: the customer pages, server/i18n/guest-texts.ts). Other clients keep German.
   const lang = String((res.req as IncomingMessage | undefined)?.headers['x-pghl-lang'] ?? '');
-  const translate = lang === 'en' ? errorText : lang === 'es' ? errorTextEs : undefined;
+  const translate = lang === 'en' ? errorText : lang === 'es' ? errorTextEs : lang === 'hu' ? errorTextHu : undefined;
   if (translate && body && typeof body === 'object' && typeof (body as { error?: unknown }).error === 'string') {
     body = { ...(body as object), error: translate((body as { error: string }).error) };
   }
   // Why the AI cannot work (app.services.aiReady), which several screens show as `ai_problem`: translated once here (server/i18n/data/status.ts).
-  if (translate && body && typeof body === 'object' && typeof (body as { ai_problem?: unknown }).ai_problem === 'string') {
+  if (translate && lang !== 'hu' && body && typeof body === 'object' && typeof (body as { ai_problem?: unknown }).ai_problem === 'string') {
     body = { ...(body as object), ai_problem: dataText((body as { ai_problem: string }).ai_problem, lang as DataLang, AI_PROBLEM_TEXTS) };
   }
   const json = JSON.stringify(body ?? null);
