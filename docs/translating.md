@@ -23,6 +23,10 @@ page explains what is translated, how the language layer works, how to translate
 - Texts the business sends or publishes to its customers: e-mails the server sends, server-rendered public pages
   (booking pages, forms, funnels, invoices, the customer portal, course member pages), default subjects, bodies and
   templates of messages, contracts and certificates. They follow the business's own texts, not the UI language.
+  Exception: the booking pages, the review page and the contract signing pages follow the sub-account's *language of the
+  customer pages* (German, English or Hungarian, `settings.guest_lang`; a contract can override it with `contracts.lang`).
+  Their texts live in `server/i18n/guest-texts.ts`, keyed by the German text like the UI catalogs;
+  `tests/guest-lang.test.ts` checks that every text has both translations.
 - Default names and starter content the server stores with new records (a new course's first module and lesson, a
   report widget's title, the content of the gallery templates – their names and descriptions are translated), and
   the demo data of demo mode.

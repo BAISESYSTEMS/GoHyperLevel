@@ -3,6 +3,7 @@ import { HttpError, bad, html, notFound, str } from '../core/http.js';
 import { jsonForScript, messagePage, publicPage } from '../core/page.js';
 import { escapeHtml, render } from '../core/template.js';
 import { formatInTz } from '../core/time.js';
+import { acceptGuestLang, guestLangOf, guestT, isGuestLang, type GuestT } from '../i18n/guest.js';
 import { id, now, sha256, token } from '../core/util.js';
 import { contactVars, getContact, logActivity } from '../services/contacts.js';
 import { notifyTeam, sendToContact } from '../services/messaging.js';
@@ -45,6 +46,9 @@ export function contractHtml(text: string): string {
   return out.join('\n');
 }
 
+/** A contract's own language: one of the customer-page languages, or '' for the sub-account's. */
+const cleanLang = (v: unknown) => (isGuestLang(v) ? v : '');
+
 function get(app: App, locationId: string, cid: string) {
   return app.db.get('SELECT * FROM contracts WHERE id = ? AND location_id = ?', cid, locationId);
 }
@@ -53,16 +57,16 @@ function publicUrl(app: App, c: any) {
   return `${app.baseUrl()}/s/${c.public_token}`;
 }
 
-function auditHtml(app: App, c: any) {
+function auditHtml(app: App, c: any, g: GuestT = guestT()) {
   const loc = app.location(c.location_id)!;
-  const when = (v: string) => (v ? formatInTz(v, loc.timezone, { weekday: undefined }) + ' Uhr' : '');
+  const when = (v: string) => (v ? formatInTz(v, loc.timezone, { weekday: undefined }, g.intl) + g(' Uhr') : '');
   const rows = [
-    ['Gesendet', when(c.sent_at)],
-    ['Geöffnet', when(c.viewed_at)],
-    [c.status === 'declined' ? 'Abgelehnt' : 'Unterschrieben', when(c.signed_at)],
-    ['Unterzeichner', c.signer_name ? `${c.signer_name}${c.signer_email ? ` (${c.signer_email})` : ''}` : ''],
-    ['IP-Adresse', c.signer_ip],
-    ['Dokument-Prüfsumme (SHA-256)', c.content_hash],
+    [g('Gesendet'), when(c.sent_at)],
+    [g('Geöffnet'), when(c.viewed_at)],
+    [c.status === 'declined' ? g('Abgelehnt') : g('Unterschrieben'), when(c.signed_at)],
+    [g('Unterzeichner'), c.signer_name ? `${c.signer_name}${c.signer_email ? ` (${c.signer_email})` : ''}` : ''],
+    [g('IP-Adresse'), c.signer_ip],
+    [g('Dokument-Prüfsumme (SHA-256)'), c.content_hash],
   ].filter(([, v]) => v);
   return `<table style="width:100%;font-size:13px;border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="padding:4px 8px 4px 0;color:#6b7280;white-space:nowrap">${k}</td><td style="padding:4px 0;overflow-wrap:anywhere">${escapeHtml(v)}</td></tr>`).join('')}</table>`;
 }
@@ -71,6 +75,7 @@ function signPage(app: App, c: any) {
   const loc = app.location(c.location_id)!;
   const signed = c.status === 'signed';
   const contact = c.contact_id ? getContact(app, c.location_id, c.contact_id) : undefined;
+  const g = guestT(guestLangOf(app, c.location_id, c.lang));
   const body = `<div class="wrap" style="max-width:820px"><div class="card contract">
   <div class="row" style="align-items:center;justify-content:space-between">
     <div>${loc.logo_url ? `<img src="${escapeHtml(loc.logo_url)}" alt="" style="max-height:44px">` : `<strong>${escapeHtml(loc.name)}</strong>`}</div>
@@ -81,23 +86,23 @@ function signPage(app: App, c: any) {
   ${
     signed
       ? `<div style="margin-top:28px;border-top:1px solid var(--line);padding-top:16px">
-    <p><strong>Unterschrift</strong></p>
-    <img src="${escapeHtml(c.signature)}" alt="Unterschrift" style="max-width:320px;max-height:120px;border-bottom:1px solid #111">
+    <p><strong>${g('Unterschrift')}</strong></p>
+    <img src="${escapeHtml(c.signature)}" alt="${g('Unterschrift')}" style="max-width:320px;max-height:120px;border-bottom:1px solid #111">
     <p style="margin:4px 0 16px">${escapeHtml(c.signer_name)}</p>
-    ${auditHtml(app, c)}
-    <p class="noprint" style="margin-top:18px"><button onclick="print()">Als PDF speichern / drucken</button></p>
+    ${auditHtml(app, c, g)}
+    <p class="noprint" style="margin-top:18px"><button onclick="print()">${g('Als PDF speichern / drucken')}</button></p>
   </div>`
       : c.status === 'declined'
-        ? `<p class="error" style="margin-top:24px">Dieser Vertrag wurde abgelehnt.</p>`
+        ? `<p class="error" style="margin-top:24px">${g('Dieser Vertrag wurde abgelehnt.')}</p>`
         : c.status === 'void'
-          ? `<p class="error" style="margin-top:24px">Dieser Vertrag ist nicht mehr gültig.</p>`
+          ? `<p class="error" style="margin-top:24px">${g('Dieser Vertrag ist nicht mehr gültig.')}</p>`
           : `<form id="sign" style="margin-top:28px;border-top:1px solid var(--line);padding-top:16px">
-    <label for="n">Vollständiger Name</label><input id="n" name="name" required value="${escapeHtml(contact ? [contact.first_name, contact.last_name].filter(Boolean).join(' ') : '')}" autocomplete="name">
-    <label style="margin-top:14px">Unterschrift <span class="muted" style="font-weight:400">(mit Maus oder Finger zeichnen)</span></label>
+    <label for="n">${g('Vollständiger Name')}</label><input id="n" name="name" required value="${escapeHtml(contact ? [contact.first_name, contact.last_name].filter(Boolean).join(' ') : '')}" autocomplete="name">
+    <label style="margin-top:14px">${g('Unterschrift')} <span class="muted" style="font-weight:400">${g('(mit Maus oder Finger zeichnen)')}</span></label>
     <canvas id="pad" width="600" height="180" style="width:100%;max-width:600px;height:180px;border:1px dashed #9ca3af;border-radius:9px;background:#fff;touch-action:none;display:block"></canvas>
-    <p style="margin:6px 0"><button type="button" class="btn secondary" id="clear" style="padding:6px 12px">Löschen</button></p>
-    <label class="check" style="margin-top:12px"><input type="checkbox" name="agree" required> Ich habe den Vertrag gelesen und stimme ihm mit meiner elektronischen Unterschrift zu.</label>
-    <div class="row" style="margin-top:16px"><button type="submit">Verbindlich unterschreiben</button><button type="button" class="btn secondary" id="decline">Ablehnen</button></div>
+    <p style="margin:6px 0"><button type="button" class="btn secondary" id="clear" style="padding:6px 12px">${g('Löschen')}</button></p>
+    <label class="check" style="margin-top:12px"><input type="checkbox" name="agree" required> ${g('Ich habe den Vertrag gelesen und stimme ihm mit meiner elektronischen Unterschrift zu.')}</label>
+    <div class="row" style="margin-top:16px"><button type="submit">${g('Verbindlich unterschreiben')}</button><button type="button" class="btn secondary" id="decline">${g('Ablehnen')}</button></div>
     <div class="error" id="err"></div>
   </form>
   <script>
@@ -110,16 +115,16 @@ function signPage(app: App, c: any) {
     cv.addEventListener('pointerup',function(){draw=false});
     document.getElementById('clear').onclick=function(){x.clearRect(0,0,cv.width,cv.height);ink=false};
     var f=document.getElementById('sign'),err=document.getElementById('err');
-    async function post(path,data){var r=await fetch('/api/public/contracts/'+T+'/'+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});var j=await r.json();if(!r.ok)throw new Error(j.error||'Fehler');location.reload()}
-    f.onsubmit=async function(e){e.preventDefault();err.textContent='';if(!ink){err.textContent='Bitte unterschreiben.';return}
+    async function post(path,data){var r=await fetch('/api/public/contracts/'+T+'/'+path,{method:'POST',headers:{'content-type':'application/json','x-pghl-lang':${g.js(g.lang)}},body:JSON.stringify(data)});var j=await r.json();if(!r.ok)throw new Error(j.error||${g.js('Fehler')});location.reload()}
+    f.onsubmit=async function(e){e.preventDefault();err.textContent='';if(!ink){err.textContent=${g.js('Bitte unterschreiben.')};return}
       try{await post('sign',{name:f.name.value,agree:f.agree.checked,signature:cv.toDataURL('image/png')})}catch(x){err.textContent=x.message}};
-    document.getElementById('decline').onclick=async function(){var why=prompt('Ablehnen – möchtest du uns einen Grund nennen? (optional)');if(why===null)return;try{await post('decline',{reason:why})}catch(x){err.textContent=x.message}};
+    document.getElementById('decline').onclick=async function(){var why=prompt(${g.js('Ablehnen – möchtest du uns einen Grund nennen? (optional)')});if(why===null)return;try{await post('decline',{reason:why})}catch(x){err.textContent=x.message}};
   })();
   </script>`
   }
 </div></div>`;
   const head = `<style>.doc{font-size:15px}.doc h2{font-size:19px;margin-top:22px}.doc h3{font-size:16px}@media print{.noprint{display:none}.card{box-shadow:none;border:0}body{background:#fff}}</style><meta name="robots" content="noindex">`;
-  return publicPage({ title: c.title, body, head, color: loc.settings?.branding?.color || undefined });
+  return publicPage({ lang: g.lang, title: c.title, body, head, color: loc.settings?.branding?.color || undefined });
 }
 
 /** A drawn signature as the sign page sends it: a PNG data URL of a sensible size. */
@@ -179,12 +184,14 @@ export const contractsModule: Module = {
       CREATE INDEX contracts_loc ON contracts(location_id, kind, updated_at);
       `,
     ],
+    // The language of the signing page and the copy e-mail ('' = the sub-account's customer-page language).
+    ['002-lang', `ALTER TABLE contracts ADD COLUMN lang TEXT NOT NULL DEFAULT ''`],
   ],
   register(app) {
     const { db, router } = app;
     const out = (c: any, full = false) => {
       const { signature, ...rest } = c;
-      return { ...rest, url: publicUrl(app, c), ...(full ? { signature } : {}) };
+      return { ...rest, url: publicUrl(app, c), guest_lang: guestLangOf(app, c.location_id, c.lang), ...(full ? { signature } : {}) };
     };
 
     router.get('/api/contracts', 'location', (ctx) =>
@@ -214,6 +221,7 @@ export const contractsModule: Module = {
         contact_id: contactId,
         title: str(ctx.body.title, 'Titel', { max: 200 }) || tpl?.title || 'Vertrag',
         content: ctx.body.content !== undefined ? str(ctx.body.content, 'Text', { max: 200_000 }) : (tpl?.content ?? ''),
+        lang: ctx.body.lang !== undefined ? cleanLang(ctx.body.lang) : (tpl?.lang ?? ''),
         status: 'draft',
         public_token: token(24),
         created_at: now(),
@@ -233,6 +241,7 @@ export const contractsModule: Module = {
         if (c.status !== 'draft') throw bad('Nach dem Versand lässt sich der Text nicht mehr ändern – neu anlegen oder stornieren');
         if (ctx.body.title !== undefined) patch.title = str(ctx.body.title, 'Titel', { required: true, max: 200 });
         if (ctx.body.content !== undefined) patch.content = str(ctx.body.content, 'Text', { max: 200_000 });
+        if (ctx.body.lang !== undefined) patch.lang = cleanLang(ctx.body.lang);
         if (ctx.body.contact_id !== undefined) {
           if (ctx.body.contact_id && !getContact(app, ctx.locationId, String(ctx.body.contact_id))) throw notFound('Kontakt nicht gefunden');
           patch.contact_id = ctx.body.contact_id || null;
@@ -259,11 +268,12 @@ export const contractsModule: Module = {
       // Placeholders are filled once, on the first send; afterwards the text is frozen.
       if (c.status === 'draft') db.update('contracts', c.id, { content: render(c.content, vars), title: render(c.title, vars), status: 'sent', sent_at: now(), updated_at: now() });
       const channel = ctx.body.channel === 'sms' ? 'sms' : 'email';
+      const g = guestT(guestLangOf(app, ctx.locationId, c.lang));
       const msg = await sendToContact(app, ctx.locationId, {
         contactId: contact.id,
         channel,
-        subject: render(str(ctx.body.subject, 'Betreff', { max: 300 }) || 'Bitte unterschreiben: {{contract.title}}', vars),
-        body: render(str(ctx.body.body, 'Nachricht', { max: 20_000 }) || 'Hallo {{contact.first_name|}},\n\nhier ist der Vertrag „{{contract.title}}“ zum Lesen und Unterschreiben:\n{{contract.url}}\n\nViele Grüße\n{{location.name}}', vars),
+        subject: render(str(ctx.body.subject, 'Betreff', { max: 300 }) || g('Bitte unterschreiben: {{contract.title}}'), vars),
+        body: render(str(ctx.body.body, 'Nachricht', { max: 20_000 }) || g('Hallo {{contact.first_name|}},\n\nhier ist der Vertrag „{{contract.title}}“ zum Lesen und Unterschreiben:\n{{contract.url}}\n\nViele Grüße\n{{location.name}}'), vars),
         userId: ctx.user?.id,
         source: 'Vertrag',
       });
@@ -273,7 +283,7 @@ export const contractsModule: Module = {
 
     router.get('/s/:token', 'public', (ctx) => {
       const c = db.get('SELECT * FROM contracts WHERE public_token = ?', ctx.params.token);
-      if (!c || c.kind !== 'contract' || c.status === 'draft') return html(messagePage('Nicht gefunden', 'Diesen Vertrag gibt es nicht.'), 404);
+      if (!c || c.kind !== 'contract' || c.status === 'draft') return html(messagePage('Nicht gefunden', 'Diesen Vertrag gibt es nicht.', guestT(acceptGuestLang(ctx.req.headers['accept-language']))), 404);
       if (c.status === 'sent') {
         db.run(`UPDATE contracts SET status = 'viewed', viewed_at = ? WHERE id = ? AND status = 'sent'`, now(), c.id);
         if (c.contact_id) logActivity(app, c.location_id, c.contact_id, 'contract.viewed', `Vertrag „${c.title}“ geöffnet`);
@@ -303,12 +313,13 @@ export const contractsModule: Module = {
       if (!done) throw new HttpError(409, 'Dieser Vertrag ist schon abgeschlossen');
       if (c.contact_id) logActivity(app, c.location_id, c.contact_id, 'contract.signed', `Vertrag „${c.title}“ unterschrieben`);
       void notifyTeam(app, c.location_id, `Vertrag unterschrieben: ${c.title}`, `${name} hat „${c.title}“ unterschrieben.\n\n${publicUrl(app, c)}`);
+      const g = guestT(guestLangOf(app, c.location_id, c.lang));
       if (contact?.email)
         void sendToContact(app, c.location_id, {
           contactId: contact.id,
           channel: 'email',
-          subject: `Deine Kopie: ${c.title}`,
-          body: `Hallo ${name},\n\ndanke für deine Unterschrift. Hier kannst du den unterschriebenen Vertrag jederzeit ansehen und als PDF speichern:\n${publicUrl(app, c)}`,
+          subject: g('Deine Kopie: {title}', { title: c.title }),
+          body: g('Hallo {name},\n\ndanke für deine Unterschrift. Hier kannst du den unterschriebenen Vertrag jederzeit ansehen und als PDF speichern:\n{url}', { name, url: publicUrl(app, c) }),
           source: 'Vertrag',
           ignoreDnd: true,
         });
