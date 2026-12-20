@@ -6,6 +6,15 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
 
 ## [Unreleased]
 
+### Added
+- **Language of the customer pages (German, English, Hungarian):** *Settings → Company → Language of the customer pages*
+  (`settings.guest_lang`) switches the booking pages (plain and team calendars: booking, manage, payment return, routing
+  forms, waiting list), the review page and the contract signing pages (single signer and several signers) with their
+  default e-mails. A contract can have its own language (`contracts.lang`, *Language of the contract page*); the contract
+  text itself stays the business's own. Dates, times and amounts follow the language; error texts of the public endpoints
+  come back in English or Hungarian (`x-pghl-lang`, `server/i18n/guest-texts.ts`). German stays the default.
+- **Hungarian forint (HUF)** in the currency lists of deals, team-calendar payments and ticket events.
+
 ## [1.0.82] – 2026-12-20
 
 ### Added

@@ -3,6 +3,7 @@ import { HttpError, bad, html, notFound, num } from '../core/http.js';
 import type { Module } from '../core/app.js';
 import { trimHits } from '../core/limits.js';
 import { messagePage } from '../core/page.js';
+import { acceptGuestLang, guestLangOf, guestT } from '../i18n/guest.js';
 import { addDaysYmd, ymdInTz } from '../core/time.js';
 import { busyFor, computeSlots, getCalendarBySlug, type CalendarRow } from './calendars.js';
 import { getConfig, hasConfig, hostNames, parseJsonSafe, slotsOfDay } from '../services/teamcal-engine.js';
@@ -109,9 +110,9 @@ export const teamCalPublicModule: Module = {
     // --- paying -----------------------------------------------------------------------------------------------------
     router.get('/book/paid/:token', 'public', (ctx) => {
       const hold = holdBy(app, 'token', ctx.params.token);
-      if (!hold) return html(messagePage('Nicht gefunden', 'Diese Buchung gibt es nicht (mehr).'), 404);
+      if (!hold) return html(messagePage('Nicht gefunden', 'Diese Buchung gibt es nicht (mehr).', guestT(acceptGuestLang(ctx.req.headers['accept-language']))), 404);
       const cal = calendarById(app, hold.calendar_id);
-      if (!cal) return html(messagePage('Nicht gefunden', 'Diesen Kalender gibt es nicht mehr.'), 404);
+      if (!cal) return html(messagePage('Nicht gefunden', 'Diesen Kalender gibt es nicht mehr.', guestT(acceptGuestLang(ctx.req.headers['accept-language']))), 404);
       const sid = String(ctx.query.get('session_id') ?? '');
       return html(paidPage(app, hold, cal, ctx.query.get('cancelled') === '1', /^cs_[A-Za-z0-9_]+$/.test(sid) ? sid : ''));
     });
@@ -173,22 +174,22 @@ export const teamCalPublicModule: Module = {
     // --- routing forms ------------------------------------------------------------------------------------------------
     router.get('/book/r/:slug', 'public', (ctx) => {
       const r = db.get<any>('SELECT * FROM teamcal_routes WHERE slug = ? AND active = 1', ctx.params.slug);
-      if (!r) return html(messagePage('Nicht gefunden', 'Dieses Formular gibt es nicht (mehr).'), 404);
+      if (!r) return html(messagePage('Nicht gefunden', 'Dieses Formular gibt es nicht (mehr).', guestT(acceptGuestLang(ctx.req.headers['accept-language']))), 404);
       const options = parseJsonSafe<{ id: string; label: string; calendar_id: string }[]>(r.options, []);
       const slugs: Record<string, string> = {};
       for (const o of options) {
         const c = db.get<{ slug: string }>('SELECT slug FROM calendars WHERE id = ? AND location_id = ? AND active = 1', o.calendar_id, r.location_id);
         if (c) slugs[o.calendar_id] = c.slug;
       }
-      return html(routingPage({ ...r, options: options.filter((o) => slugs[o.calendar_id]) }, slugs, ctx.query.get('embed') === '1'));
+      return html(routingPage({ ...r, options: options.filter((o) => slugs[o.calendar_id]) }, slugs, ctx.query.get('embed') === '1', guestT(guestLangOf(app, r.location_id))));
     });
 
     // --- waiting list ------------------------------------------------------------------------------------------------
     router.get('/book/waitlist/:token', 'public', (ctx) => {
       const w = db.get<any>('SELECT * FROM teamcal_waitlist WHERE token = ?', ctx.params.token);
-      if (!w) return html(messagePage('Nicht gefunden', 'Dieses Angebot gibt es nicht.'), 404);
+      if (!w) return html(messagePage('Nicht gefunden', 'Dieses Angebot gibt es nicht.', guestT(acceptGuestLang(ctx.req.headers['accept-language']))), 404);
       const cal = calendarById(app, w.calendar_id);
-      if (!cal) return html(messagePage('Nicht gefunden', 'Diesen Kalender gibt es nicht mehr.'), 404);
+      if (!cal) return html(messagePage('Nicht gefunden', 'Diesen Kalender gibt es nicht mehr.', guestT(acceptGuestLang(ctx.req.headers['accept-language']))), 404);
       const state = w.status === 'booked' ? 'booked' : w.status === 'offered' && (!w.offer_expires_at || w.offer_expires_at > new Date().toISOString()) ? 'offer' : 'expired';
       return html(waitlistPage(app, w, cal, state));
     });

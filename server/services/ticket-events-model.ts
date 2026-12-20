@@ -9,7 +9,7 @@ import { bad } from '../core/http.js';
 export const MAX_TYPES = 20;
 /** Tickets in one order, whatever a type allows (each ticket is its own QR code, page and check-in). */
 export const MAX_PER_ORDER = 20;
-export const CURRENCIES = ['EUR', 'CHF', 'USD', 'GBP'] as const;
+export const CURRENCIES = ['EUR', 'CHF', 'USD', 'GBP', 'HUF'] as const;
 /** How long a paid order holds its tickets while the buyer pays. */
 export const HOLD_MINUTES = 30;
 
