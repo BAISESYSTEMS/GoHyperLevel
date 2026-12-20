@@ -2,10 +2,12 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import type { App, Module } from '../core/app.js';
 import { toCsv } from '../core/csv.js';
 import { HttpError, notFound, redirect, text, type Ctx, type RawResult } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { id, now } from '../core/util.js';
 import { formTimeOk, isCloudPlanId } from '../services/cloud.js';
 import {
   WAITLIST_SOURCE,
+  WL_LANGS,
   WL_STATUS,
   WL_TEXT,
   backUrl,
@@ -24,9 +26,11 @@ import {
   type WlPlan,
   type WlState,
 } from '../services/cloud-waitlist.js';
-import { waitlistPage } from '../services/cloud-pages.js';
+import { messagePage, waitlistPage } from '../services/cloud-pages.js';
 import { getBranding } from './agency.js';
-import { cloudEnabled, cloudWaitlist, cloudWaitlistReason } from './cloud.js';
+import { cloudBrand, cloudEnabled, cloudMailReady, cloudSettings, cloudSupport, cloudWaitlist, cloudWaitlistReason, mailOperators, mailSender } from './cloud.js';
+import { deliverEmail } from '../services/messaging.js';
+import { REMOVE_TEXT, launchMail } from '../services/cloud-waitlist-launch.js';
 import { pageCtx, servePage } from './cloud-pages.js';
 import { landingEnabled } from './landing.js';
 import { landingConfig } from './landing-waitlist.js';
@@ -67,6 +71,7 @@ interface Row {
   ip_hash: string;
   created_at: string;
   updated_at: string;
+  notified_at?: string | null;
 }
 
 /** The receiving form of the forms path (PGHL_LANDING_LOCATION), with what the page needs to know about it. */
@@ -100,6 +105,8 @@ export const cloudWaitlistModule: Module = {
       CREATE UNIQUE INDEX cloud_waitlist_email ON cloud_waitlist(email);
       CREATE INDEX cloud_waitlist_created ON cloud_waitlist(created_at);`,
     ],
+    // The launch notice goes to each entry once (docs/cloud.md#launch-notice).
+    ['002-notified', `ALTER TABLE cloud_waitlist ADD COLUMN notified_at TEXT`],
   ],
   register(app) {
     if (!cloudEnabled(app) && !landingEnabled()) return;
@@ -130,7 +137,7 @@ export const cloudWaitlistModule: Module = {
       const list = (hits.get(key) ?? []).filter((x) => t - x < windowMs);
       list.push(t);
       hits.set(key, list);
-      if (hits.size > 20_000) hits.clear();
+      trimHits(hits, 20_000, 60 * 60_000);
       return list.length > max;
     };
     const ipHash = (ip: string) => createHmac('sha256', app.config.secret).update(`waitlist-ip:${ip}`).digest('hex').slice(0, 24);
@@ -161,8 +168,22 @@ export const cloudWaitlistModule: Module = {
 
     // --- storing ----------------------------------------------------------------------------------------------------------
     const admins = () => db.all<{ id: string }>(`SELECT id FROM users WHERE role = 'admin'`).map((r) => r.id);
+    /** Push reaches only admins who switched it on in a browser; the mail always arrives (with the address: it goes to the operator). */
+    function mailNew(entry: WaitlistEntry, total: number) {
+      mailOperators(app, {
+        subject: `Neu auf der Cloud-Warteliste: ${entry.email}`,
+        lines: [
+          'Hallo,',
+          `${entry.name ? `${entry.name} (${entry.email})` : entry.email} hat sich auf die Cloud-Warteliste eingetragen${entry.plan ? ` – Tarif ${WL_TEXT.de.plans[entry.plan]}` : ''}, Sprache ${entry.lang.toUpperCase()}${entry.utm ? `, Quelle ${entry.utm}` : ''}.`,
+          `${total} ${total === 1 ? 'Eintrag' : 'Einträge'} insgesamt.`,
+        ],
+        link: `${app.baseUrl()}/app/agency/cloud?tab=waitlist`,
+        button: 'Warteliste öffnen',
+      });
+    }
     function notify(entry: WaitlistEntry) {
       const total = Number(db.get<{ n: number }>('SELECT COUNT(*) AS n FROM cloud_waitlist')?.n ?? 0);
+      mailNew(entry, total);
       const ids = admins();
       if (!ids.length || !app.services.pushNotify) return;
       // No address in the notification: it travels through push services; the list in the console has it.
@@ -338,7 +359,7 @@ export const cloudWaitlistModule: Module = {
       const q = String(ctx.query.get('q') ?? '').trim().toLowerCase().slice(0, 100);
       const where = q ? `WHERE email LIKE ? ESCAPE '\\' OR lower(name) LIKE ? ESCAPE '\\'` : '';
       const like = `%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
-      const items = db.all<Row>(`SELECT id, email, name, plan, lang, source, consent_text, consent_at, created_at, updated_at FROM cloud_waitlist ${where} ORDER BY created_at DESC LIMIT 2000`, ...(q ? [like, like] : []));
+      const items = db.all<Row>(`SELECT id, email, name, plan, lang, source, consent_text, consent_at, created_at, updated_at, notified_at FROM cloud_waitlist ${where} ORDER BY created_at DESC LIMIT 2000`, ...(q ? [like, like] : []));
       const total = Number(db.get<{ n: number }>('SELECT COUNT(*) AS n FROM cloud_waitlist')?.n ?? 0);
       const byPlan = Object.fromEntries(db.all<{ plan: string; n: number }>('SELECT plan, COUNT(*) AS n FROM cloud_waitlist GROUP BY plan').map((r) => [r.plan || 'none', r.n]));
       return { enabled: enabled(), reason: cloudWaitlistReason(app), cloud: cloudEnabled(app), via: target() ? 'forms' : 'builtin', forms: target(), privacy_url: privacyUrl(), total, by_plan: byPlan, items };
@@ -358,6 +379,110 @@ export const cloudWaitlistModule: Module = {
     router.delete('/api/cloud/waitlist/:id', 'admin', (ctx) => {
       if (!db.run('DELETE FROM cloud_waitlist WHERE id = ?', ctx.params.id).changes) throw notFound('Eintrag nicht gefunden');
       return { ok: true };
+    });
+
+    // --- the launch notice: one mail per entry when the cloud opens (docs/cloud.md#launch-notice) ------------------------------
+    const removeMac = (eid: string) => createHmac('sha256', app.config.secret).update(`waitlist-remove:${eid}`).digest('hex').slice(0, 32);
+    const removeOk = (eid: string, sig: string) => {
+      const want = Buffer.from(removeMac(eid));
+      const got = Buffer.from(String(sig ?? ''));
+      return want.length === got.length && timingSafeEqual(want, got);
+    };
+    const launchFor = (r: Pick<Row, 'id' | 'name' | 'plan' | 'lang' | 'created_at'>) => {
+      const s = cloudSettings(app);
+      const lang = wlLang(r.lang);
+      const plan = wlPlan(r.plan);
+      const base = app.baseUrl();
+      const q = new URLSearchParams({ ...(plan ? { plan } : {}), ...(lang === 'de' ? {} : { lang }), utm_source: 'waitlist' });
+      return launchMail(lang, {
+        brand: cloudBrand(app),
+        name: r.name,
+        plan,
+        since: r.created_at,
+        link: `${base}/start?${q}`,
+        remove: `${base}/cloud/waitlist/remove/${encodeURIComponent(r.id)}/${removeMac(r.id)}${lang === 'de' ? '' : `?lang=${lang}`}`,
+        trialDays: s.trial_days,
+        card: s.card_required,
+        b2b: s.b2b_only,
+        support: cloudSupport(app),
+      });
+    };
+    type Blocked = 'waitlist' | 'signup_closed' | 'no_mail';
+    const BLOCKED: Record<Blocked, string> = {
+      waitlist: 'Die Cloud ist noch auf der Warteliste – erst Stripe einrichten (oder PGHL_CLOUD_WAITLIST entfernen), dann die Startnachricht senden.',
+      signup_closed: 'Neue Anmeldungen sind pausiert (Agentur → Cloud → Einstellungen) – die Nachricht würde auf eine geschlossene Seite führen.',
+      no_mail: 'Es ist kein Mailversand eingerichtet: Der Absender-Sub-Account der System-Mails speichert Mails nur („log“).',
+    };
+    const announceState = () => {
+      const n = (sql: string) => Number(db.get<{ n: number }>(sql)?.n ?? 0);
+      const blocked: Blocked | null = enabled() ? 'waitlist' : !cloudSettings(app).signup_open ? 'signup_closed' : !cloudMailReady(app) ? 'no_mail' : null;
+      return { pending: n('SELECT COUNT(*) AS n FROM cloud_waitlist WHERE notified_at IS NULL'), notified: n('SELECT COUNT(*) AS n FROM cloud_waitlist WHERE notified_at IS NOT NULL'), blocked, blocked_text: blocked ? BLOCKED[blocked] : '', mail_ready: cloudMailReady(app) };
+    };
+    const deliver = async (to: string, m: { subject: string; text: string; html: string }) => {
+      const sender = mailSender(app);
+      if (!sender) throw new Error('Kein Absender-Sub-Account für System-Mails');
+      await (app.services.cloudMailer ?? deliverEmail)(sender, { to, subject: m.subject, text: m.text, html: m.html });
+    };
+    const sample = (lang: WlLang, plan: WlPlan | '' = 'team') => launchFor({ id: 'beispiel', name: '', plan, lang, created_at: now() });
+
+    router.get('/api/cloud/waitlist/announce', 'admin', () => ({
+      ...announceState(),
+      preview: Object.fromEntries(WL_LANGS.map((l) => [l, (({ subject, text }) => ({ subject, text }))(sample(l))])),
+    }));
+    // A test to the operator's own address first (or another one), in any language – changes nothing on the list.
+    router.post('/api/cloud/waitlist/announce/test', 'admin', async (ctx) => {
+      if (!cloudMailReady(app)) throw new HttpError(409, BLOCKED.no_mail);
+      const to = String(ctx.body?.to ?? ctx.user?.email ?? '').trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(to)) throw new HttpError(400, 'Bitte eine gültige E-Mail-Adresse angeben');
+      try {
+        await deliver(to, sample(wlLang(ctx.body?.lang)));
+      } catch (e) {
+        throw new HttpError(502, `Versand fehlgeschlagen: ${(e as Error).message}`);
+      }
+      return { ok: true, to };
+    });
+    // The real thing: every entry that has not had it yet, once. `confirm` must repeat the number shown, so a stale page sends nothing.
+    router.post('/api/cloud/waitlist/announce', 'admin', async (ctx) => {
+      const st = announceState();
+      if (st.blocked) throw new HttpError(409, st.blocked_text, { blocked: st.blocked });
+      if (!st.pending) return { sent: 0, failed: [], ...st };
+      if (Number(ctx.body?.confirm) !== st.pending) throw new HttpError(409, `Die Liste hat sich geändert: ${st.pending} Einträge warten. Bitte neu laden und bestätigen.`);
+      const rows = db.all<Row>('SELECT * FROM cloud_waitlist WHERE notified_at IS NULL ORDER BY created_at');
+      let sent = 0;
+      const failed: { email: string; error: string }[] = [];
+      for (const r of rows) {
+        // Claim the row first: a second click or a parallel request never sends twice.
+        if (!db.run('UPDATE cloud_waitlist SET notified_at = ? WHERE id = ? AND notified_at IS NULL', now(), r.id).changes) continue;
+        try {
+          await deliver(r.email, launchFor(r));
+          sent++;
+        } catch (e) {
+          db.run('UPDATE cloud_waitlist SET notified_at = NULL WHERE id = ?', r.id);
+          failed.push({ email: r.email, error: (e as Error).message });
+        }
+      }
+      app.services.audit?.({ ctx, action: 'cloud.waitlist.announce', summary: `Startnachricht an ${sent} ${sent === 1 ? 'Eintrag' : 'Einträge'} der Warteliste${failed.length ? `, ${failed.length} fehlgeschlagen` : ''}` });
+      return { sent, failed, ...announceState() };
+    });
+
+    // The delete link of the notice: GET only asks (mail scanners open links), the button deletes.
+    const removePage = (ctx: Ctx, body: (t: (typeof REMOVE_TEXT)['de'], lang: WlLang) => { text: string; form?: boolean }, status = 200) => {
+      const lang = wlLang(ctx.query.get('lang'));
+      const t = REMOVE_TEXT[lang];
+      const b = body(t, lang);
+      const action = `/cloud/waitlist/remove/${encodeURIComponent(ctx.params.id)}/${encodeURIComponent(ctx.params.sig)}${lang === 'de' ? '' : `?lang=${lang}`}`;
+      return servePage(messagePage(pageCtx(app), { title: t.title, text: b.text, lang, ...(b.form ? { method: { action, label: t.button } } : {}) }), status);
+    };
+    router.get('/cloud/waitlist/remove/:id/:sig', 'public', (ctx) => {
+      const row = removeOk(ctx.params.id, ctx.params.sig) ? db.get<{ email: string }>('SELECT email FROM cloud_waitlist WHERE id = ?', ctx.params.id) : undefined;
+      if (!row) return removePage(ctx, (t) => ({ text: t.gone }), 404);
+      return removePage(ctx, (t) => ({ text: t.ask.replace('{email}', row.email), form: true }));
+    });
+    router.post('/cloud/waitlist/remove/:id/:sig', 'public', (ctx) => {
+      if (!removeOk(ctx.params.id, ctx.params.sig)) return removePage(ctx, (t) => ({ text: t.gone }), 404);
+      const gone = db.run('DELETE FROM cloud_waitlist WHERE id = ?', ctx.params.id).changes;
+      if (gone) app.services.audit?.({ ctx, action: 'cloud.waitlist.self_remove', summary: 'Eintrag der Warteliste über den Link in der Startnachricht gelöscht' });
+      return removePage(ctx, (t) => ({ text: gone ? t.done : t.gone }), gone ? 200 : 404);
     });
   },
 };

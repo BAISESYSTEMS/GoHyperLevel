@@ -18,8 +18,9 @@ Alle Variablen sind optional außer `PGHL_BASE_URL`; vieles lässt sich auch in 
 | `PGHL_DATA_DIR` | Datenbank, Uploads, Schlüssel (Standard `./data`, im Container `/data`) |
 | `PORT`, `PGHL_PORT` | Port (Standard 4700) |
 | `PGHL_HOST`, `PGHL_WEB_DIR` | Lausch-Adresse (Standard `127.0.0.1`, mit `PGHL_BEHIND_PROXY=1` `0.0.0.0`) und Ordner der gebauten Oberfläche (Standard `./dist-web`) |
-| `PGHL_BEHIND_PROXY=1` | Auf `0.0.0.0` lauschen und `X-Forwarded-For` vertrauen (hinter Traefik/Caddy) |
+| `PGHL_BEHIND_PROXY=1` | Auf `0.0.0.0` lauschen und die Besucher-Adresse aus `X-Forwarded-For` lesen, wenn die Verbindung von einem vertrauten Proxy kommt (hinter Traefik/Caddy) |
 | `PGHL_PROXY_HOPS` | Wie viele Proxys `X-Forwarded-For` ergänzen (Standard 1; 2 z. B. mit Cloudflare vor Traefik). Die Besucher-Adresse ist der Eintrag, den der eigene Proxy angehängt hat – nie ein vom Browser mitgeschickter |
+| `PGHL_TRUSTED_PROXIES` | Wessen `X-Forwarded-For` zählt: IP-Adressen und CIDR-Netze, durch Kommas getrennt (z. B. `203.0.113.10, 10.0.0.0/8`). Standard: Loopback und private Netze, also ein Proxy auf demselben Host oder im selben Docker-Netz. Nur nötig, wenn dein Proxy mit einer öffentlichen Adresse ankommt; die Liste ersetzt den Standard. Von allen anderen wird der Header ignoriert |
 | `PGHL_TICK_MS` | Takt für Wartezeiten, Erinnerungen, geplante Kampagnen und Abgleiche (Standard 15000; `0` = aus) |
 | `PGHL_VERSION`, `PGHL_BUILD` | Nur für Image-Bauer: Version, die Fehlermeldungen in der Diagnose nennen (Standard: `version` aus `package.json`), und eine Build-Kennung, die als `+<build>` angehängt wird ([docs/bug-reports.de.md](bug-reports.de.md)) |
 

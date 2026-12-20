@@ -3,6 +3,7 @@ import { toCsv } from '../core/csv.js';
 import { parseJson } from '../core/db.js';
 import { domainAlias } from '../core/domains.js';
 import { notFound, text, type Ctx } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { addDaysYmd, ymdInTz, zonedToUtc } from '../core/time.js';
 import { id, now } from '../core/util.js';
 import { isBot } from '../services/ab-stats.js';
@@ -103,7 +104,7 @@ export const siteAnalyticsModule: Module = {
       const l = (BEATS.get(ip) ?? []).filter((x) => t - x < 60_000);
       l.push(t);
       BEATS.set(ip, l);
-      if (BEATS.size > 20_000) BEATS.clear();
+      trimHits(BEATS, 20_000, 60_000);
       return l.length > 240;
     };
     /** Time on the page and scroll depth, sent by the page when the visitor leaves (signed per page view). */

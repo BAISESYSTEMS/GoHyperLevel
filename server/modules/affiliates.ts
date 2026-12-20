@@ -1,5 +1,6 @@
 import type { LocationRow, Module } from '../core/app.js';
 import { bad, html, notFound, num, redirect, str, text, type Ctx, type RawResult } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { escapeHtml } from '../core/template.js';
 import { addDaysYmd } from '../core/time.js';
 import { centsToMoney, id, normalizeEmail, now, sha256, slugify, token } from '../core/util.js';
@@ -712,7 +713,7 @@ export const affiliatesModule: Module = {
       const list = (ipHits.get(key) ?? []).filter((x) => t - x < 15 * 60_000);
       list.push(t);
       ipHits.set(key, list);
-      if (ipHits.size > 20_000) ipHits.clear();
+      trimHits(ipHits, 20_000, 15 * 60_000);
       return list.length > max;
     };
 

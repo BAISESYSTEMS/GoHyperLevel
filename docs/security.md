@@ -156,7 +156,9 @@ sha256=<HMAC-SHA256(secret, body)>` (preferred) plus the older `x-pghl-signature
 HSTS (with an https base URL), `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`,
 `X-Frame-Options: DENY` + `frame-ancestors 'none'` + `Cross-Origin-Opener-Policy` for the app; forms and
 booking pages stay embeddable on purpose. The client address is the right-most `X-Forwarded-For` entry added by
-your proxy (`PGHL_PROXY_HOPS`), never one a client made up.
+your proxy (`PGHL_PROXY_HOPS`), never one a client made up: the header only counts when the connection comes from a
+trusted proxy (`PGHL_TRUSTED_PROXIES`, default loopback and private networks). Rate-limit and lockout counters are
+bounded; a full one drops expired and low counters, never all of them.
 
 ### Audit log and privacy
 - Every authenticated write is logged (who, how – session, API key, agency key, MCP, app – from where, which
@@ -209,7 +211,8 @@ all capabilities. CI workflows should pin third-party actions by commit SHA.
 - [ ] Serve only over HTTPS and set `PGHL_BASE_URL=https://…` (enables `Secure` cookies and HSTS).
 - [ ] Behind a reverse proxy: `PGHL_BEHIND_PROXY=1`, and `PGHL_PROXY_HOPS` = number of proxies that append to
       `X-Forwarded-For` (1 for Traefik/Caddy/nginx alone, 2 with Cloudflare in front). Never expose port 4700
-      directly when you trust the header (the compose file binds it to 127.0.0.1).
+      directly (the compose file binds it to 127.0.0.1): Docker can pass outside connections on from its own private
+      address, which then look like your proxy. A proxy with a public address goes into `PGHL_TRUSTED_PROXIES`.
 - [ ] Create the first admin with `PGHL_ADMIN_EMAIL`/`PGHL_ADMIN_PASSWORD` – until an admin exists, whoever opens
       the setup page first becomes admin.
 - [ ] Turn on 2FA for every admin; give client logins only the areas they need.

@@ -1,6 +1,7 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import { performance } from 'node:perf_hooks';
 import type { Duplex } from 'node:stream';
+import { clientIp, isLoopbackIp, trustedProxies, type ProxyCheck } from './client-ip.js';
 import { compressBuffer, headerValue, isCompressible, MIN_COMPRESS_BYTES, pickEncoding, varyAcceptEncoding } from './compress.js';
 import { Db } from './db.js';
 import { EventBus } from './events.js';
@@ -19,6 +20,7 @@ import {
   type Route,
   type User,
 } from './http.js';
+import { trimHits } from './limits.js';
 import { PerfMonitor } from './perf.js';
 import { openSettings, sealSettings } from './secrets.js';
 import { serveStatic } from './static.js';
@@ -39,6 +41,8 @@ export interface Config {
   behindProxy: boolean;
   /** Proxies in front of the app that append to X-Forwarded-For (PGHL_PROXY_HOPS, default 1). */
   proxyHops?: number;
+  /** Whose X-Forwarded-For counts: addresses and CIDR networks (PGHL_TRUSTED_PROXIES); default loopback and private networks. */
+  trustedProxies?: string[];
   /** Ticks of the background scheduler (workflow waits, scheduled campaigns). 0 turns it off. */
   tickMs: number;
   /** How long the scheduler waits for one job before it goes on with the next one (default 60 s; the job keeps running). */
@@ -209,8 +213,9 @@ export function createApp(config: Config, modules: Module[]) {
   registering = 'core';
   app.router.owner = 'core';
 
+  const trusted = trustedProxies(config.trustedProxies);
   const server = createServer((req, res) => {
-    handle(app, req, res).catch((e) => {
+    handle(app, req, res, trusted).catch((e) => {
       console.error(e);
       if (!res.headersSent) send(res, 500, { error: 'Interner Fehler' });
     });
@@ -327,14 +332,14 @@ const buckets = new Map<string, Map<string, { n: number; at: number }>>();
 /** How precise "last used" on API keys is; finer would mean a database write on every API request. */
 export const KEY_USE_RESOLUTION_MS = 60_000;
 function overLimit(ip: string, max: number, bucket = 'api'): boolean {
-  if (ip === '127.0.0.1' || ip === '::1' || ip === '::ffff:127.0.0.1') return false;
+  if (isLoopbackIp(ip)) return false;
   let hits = buckets.get(bucket);
   if (!hits) buckets.set(bucket, (hits = new Map()));
   const t = Date.now();
   const h = hits.get(ip);
   if (!h || t - h.at > 60_000) {
     hits.set(ip, { n: 1, at: t });
-    if (hits.size > 50_000) hits.clear();
+    trimHits(hits, 50_000, 60_000, t);
     return false;
   }
   h.n++;
@@ -356,31 +361,15 @@ function bodyLimit(app: App, method: string, path: string, auth: string, req: In
 /** Baseline for every response; pages add their own CSP (funnels: sandbox, portals: strict). */
 const PERMISSIONS_POLICY = 'camera=(), geolocation=(), microphone=(self), payment=(self), usb=(), browsing-topics=()';
 
-/**
- * The visitor's address. Behind a proxy the *rightmost* X-Forwarded-For entries are the ones our proxies added
- * (PGHL_PROXY_HOPS, default 1); the leftmost is whatever the client sent and must never be trusted – otherwise
- * every rate limit and login lockout could be dodged with a made-up header.
- */
-export function clientIp(req: IncomingMessage, behindProxy: boolean, hops = 1): string {
-  if (behindProxy) {
-    const list = String(req.headers['x-forwarded-for'] ?? '')
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean);
-    if (list.length) return list[Math.max(0, list.length - Math.max(1, hops))];
-  }
-  return req.socket.remoteAddress || '';
-}
-
 /** Long-lived requests that are slow by design (long polls, streams): not counted as slow. */
 const LONG_LIVED = /^\/api\/agent\/bridge\//;
 
 /** Times the request (until the handler has answered or started streaming) for app.perf. */
-async function handle(app: App, req: IncomingMessage, res: ServerResponse) {
+async function handle(app: App, req: IncomingMessage, res: ServerResponse, trusted: ProxyCheck) {
   const t0 = performance.now();
   const seen: { route?: string } = {};
   try {
-    await handleRequest(app, req, res, seen);
+    await handleRequest(app, req, res, seen, trusted);
   } finally {
     const path = (req.url ?? '/').split('?')[0];
     if (!LONG_LIVED.test(path) && !String(res.getHeader('content-type') ?? '').startsWith('text/event-stream')) {
@@ -391,7 +380,7 @@ async function handle(app: App, req: IncomingMessage, res: ServerResponse) {
   }
 }
 
-async function handleRequest(app: App, req: IncomingMessage, res: ServerResponse, seen: { route?: string }) {
+async function handleRequest(app: App, req: IncomingMessage, res: ServerResponse, seen: { route?: string }, trusted: ProxyCheck) {
   // A leading `//` would otherwise be read as a host (`//api/users` → host `api`, path `/users`).
   const url = new URL((req.url ?? '/').replace(/^\/{2,}/, '/'), 'http://local');
   const method = (req.method ?? 'GET').toUpperCase();
@@ -414,7 +403,7 @@ async function handleRequest(app: App, req: IncomingMessage, res: ServerResponse
   res.setHeader('referrer-policy', 'strict-origin-when-cross-origin');
   res.setHeader('permissions-policy', PERMISSIONS_POLICY);
   if (app.config.baseUrl.startsWith('https://')) res.setHeader('strict-transport-security', 'max-age=31536000');
-  const ip = clientIp(req, app.config.behindProxy, app.config.proxyHops);
+  const ip = clientIp(req, { behindProxy: app.config.behindProxy, hops: app.config.proxyHops, trusted });
   if (path.startsWith('/api/') || path === '/mcp' || path.startsWith('/hooks/')) {
     if (overLimit(ip, 900)) return send(res, 429, { error: 'Zu viele Anfragen – bitte kurz warten' });
   }
@@ -637,7 +626,7 @@ export { SESSION_COOKIE };
 
 /** A request relayed by our own MCP endpoint (loopback + marker header). */
 export function isRelay(ctx: Ctx): boolean {
-  return ctx.req.headers['x-pghl-via'] === 'mcp' && ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(ctx.ip);
+  return ctx.req.headers['x-pghl-via'] === 'mcp' && isLoopbackIp(ctx.ip);
 }
 
 /** Extra origins a module may allow in the admin app (app.services.cspExtra), e.g. the browser phone's Twilio hosts. */

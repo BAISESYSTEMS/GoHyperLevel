@@ -2,6 +2,7 @@ import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Module } from '../core/app.js';
 import { HttpError, bad, notFound, redirect, str, type Ctx, type RawResult } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { publicPage } from '../core/page.js';
 import { escapeHtml as esc } from '../core/template.js';
 import { isValidTz } from '../core/time.js';
@@ -27,7 +28,7 @@ function limited(ip: string): boolean {
   const list = (recent.get(ip) ?? []).filter((x) => t - x < 60_000);
   list.push(t);
   recent.set(ip, list);
-  if (recent.size > 20_000) recent.clear();
+  trimHits(recent, 20_000, 60_000);
   return list.length > 20;
 }
 

@@ -1,5 +1,6 @@
 import type { App, Module } from '../core/app.js';
 import { HttpError, html, num, type Ctx, type RawResult } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { sealSettings } from '../core/secrets.js';
 import { id, now } from '../core/util.js';
 import { attributionConsent, applyCmp, cleanCmp, cmpCookie, OPTIONAL, parseChoice, previewHtml, placeholderLabels, wordingKey, CMP_COOKIE, DEFAULT_CMP, type BannerUrls, type Choice, type CmpSettings, type Optional } from '../services/cmp.js';
@@ -83,7 +84,7 @@ export const consentBannerModule: Module = {
       const l = (hits.get(ip) ?? []).filter((x) => t - x < 60_000);
       l.push(t);
       hits.set(ip, l);
-      if (hits.size > 20_000) hits.clear();
+      trimHits(hits, 20_000, 60_000);
       return l.length > 30;
     };
 

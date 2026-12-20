@@ -36,6 +36,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     webDir: resolve(env.PGHL_WEB_DIR ?? './dist-web'),
     behindProxy,
     proxyHops: Math.max(1, Number(env.PGHL_PROXY_HOPS ?? 1) || 1),
+    trustedProxies: (env.PGHL_TRUSTED_PROXIES ?? '').split(/[\s,]+/).filter(Boolean),
     tickMs: Number(env.PGHL_TICK_MS ?? 15_000),
     secret,
     demoMode: env.PGHL_DEMO_MODE === '1',

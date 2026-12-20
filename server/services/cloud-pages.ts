@@ -3,6 +3,7 @@ import { PERMISSIONS } from '../core/permissions.js';
 import { FAIR_USE_LABEL, METRICS, PLAN_KEYS, type FairUse, type PlanKey } from './cloud.js';
 import { LEGAL_TITLE, type LegalDoc } from './cloud-legal.js';
 import { WAITLIST_ANCHOR, WL_LANGS, waitlistFormHtml, wlText, type WaitlistView, type WlClasses, type WlLang } from './cloud-waitlist.js';
+import { AREA_EN, FAIR_EN, PAGES_TEXT, PLAN_EN, eurIn, numIn, pageLang, type PageLang } from './cloud-pages-text.js';
 
 /**
  * The public pages of the hosted service, server-rendered without any script, cookie, font or tracker:
@@ -35,9 +36,6 @@ export interface PlanCard {
   fair_use: FairUse;
 }
 
-const eur = (cents: number) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 }).format(cents / 100);
-const num = (n: number) => n.toLocaleString('de-DE');
-const vat = (note: string) => (note === 'net' ? 'zzgl. USt.' : note === 'gross' ? 'inkl. USt.' : '');
 
 export const CSS = `
 :root{color-scheme:light dark;--brand:#2563eb;--bg:#f6f7fb;--card:#ffffff;--text:#0f172a;--muted:#566075;--line:#e2e6ee;--soft:#eef3ff;--ok:#047857;--okbg:#d1fae5;--err:#991b1b;--errbg:#fef2f2;--shadow:0 10px 30px rgba(15,23,42,.07)}
@@ -232,6 +230,8 @@ export interface PricingData {
   b2b_only?: boolean;
   /** Waitlist mode: nothing can be ordered; the page shows planned prices and the waitlist form (services/cloud-waitlist.ts). */
   waitlist?: WaitlistView;
+  /** The page's language (Spanish shows English here; services/cloud-pages-text.ts). */
+  lang?: WlLang;
 }
 
 /** The waitlist form in the look of these pages. */
@@ -242,148 +242,105 @@ const tick = (items: string[]) => `<ul class="ticks">${items.map((x) => `<li>${h
 /** Cloud or self-hosted: the same software, the difference is who runs the server – a fair two-column comparison. */
 function chooseBlock(d: PricingData, docsUrl: string): string {
   if (d.waitlist) return chooseWaitlist(d, docsUrl);
-  const cloud = tick([
-    'In wenigen Minuten startklar – ohne Server, Docker oder Linux-Kenntnisse.',
-    'Updates und Sicherheits-Patches spielen wir ein.',
-    'Tägliche Server-Backups; deinen Datenexport (ZIP) machst du jederzeit selbst.',
-    'TLS-Zertifikate und Betrieb übernehmen wir; eigene Domains im Tarif Cloud Agentur.',
-    `${d.hosting ? `Gehostet bei ${d.hosting}. ` : ''}Den Auftragsverarbeitungsvertrag (AVV) schließt du bei der Anmeldung ab und lädst ihn als PDF.`,
-    'Keine Grenzen für Kontakte, Funnels und Workflows (Fair Use für E-Mails, KI und Speicher).',
-    'Tarif Cloud Agentur: White-Label und Kunden-Sub-Accounts.',
-  ]);
-  const self = tick([
-    'Volle Kontrolle: dein Server, deine Daten, deine Regeln.',
-    '0 € ohne Grenzen, mit dem ganzen Quellcode (AGPL) – anpassbar bis ins Letzte.',
-    'Inklusive SaaS-Modus: Sub-Accounts mit eigenen Tarifen über dein Stripe verkaufen.',
-    'Updates, Backups, Sicherheit, TLS und E-Mail-Zustellbarkeit liegen bei dir – mit Anleitungen.',
-    'Hilfe aus der Community.',
-  ]);
-  return `<section class="block" aria-labelledby="choose-h"><h2 id="choose-h">Cloud oder selbst hosten?</h2><p class="lead">Dieselbe Software, alle Funktionen. Der Unterschied ist, wer den Server betreibt.</p>
-<div class="choose"><div class="card"><h3>Cloud</h3>${cloud}<p class="verdict">Für alle, die arbeiten wollen statt Server zu pflegen.</p></div>
-<div class="card"><h3>Selbst hosten · 0 €</h3>${self}<p class="verdict">Für alle, die ihren Server selbst betreiben wollen – oder müssen.${docsUrl ? ` <a href="${h(docsUrl)}" rel="noopener">Zur Anleitung</a>` : ''}</p></div></div>
-<p class="lead small">Wechseln: Aus der Cloud exportierst du jederzeit alles als ZIP (JSON, CSV und Dateien); Kontakte liest der CSV-Import wieder ein. Einen kompletten Umzug zwischen Cloud und eigenem Server auf Knopfdruck gibt es noch nicht.</p></section>`;
+  const T = PAGES_TEXT[pageLang(d.lang)];
+  return `<section class="block" aria-labelledby="choose-h"><h2 id="choose-h">${h(T.chooseH)}</h2><p class="lead">${h(T.chooseLead)}</p>
+<div class="choose"><div class="card"><h3>${h(T.cloudH)}</h3>${tick(T.cloudTicks(d.hosting ?? ''))}<p class="verdict">${h(T.cloudVerdict)}</p></div>
+<div class="card"><h3>${h(T.selfHostH)}</h3>${tick(T.selfTicks)}<p class="verdict">${h(T.selfVerdict)}${docsUrl ? ` <a href="${h(docsUrl)}" rel="noopener">${h(T.guide)}</a>` : ''}</p></div></div>
+<p class="lead small">${h(T.switchNote)}</p></section>`;
 }
 
 /** The same comparison while the cloud is not open: self-hosting first (it works today), the cloud as planned. */
 function chooseWaitlist(d: PricingData, docsUrl: string): string {
-  const self = tick([
-    'Volle Kontrolle: dein Server, deine Daten, deine Regeln.',
-    '0 € ohne Grenzen, mit dem ganzen Quellcode (AGPL) – anpassbar bis ins Letzte.',
-    'Inklusive SaaS-Modus: Sub-Accounts mit eigenen Tarifen über dein Stripe verkaufen.',
-    'Updates, Backups, Sicherheit, TLS und E-Mail-Zustellbarkeit liegen bei dir – mit Anleitungen.',
-    'Hilfe aus der Community.',
-  ]);
-  const cloud = tick([
-    'Startklar ohne Server, Docker oder Linux-Kenntnisse.',
-    'Updates, Sicherheits-Patches, Server-Backups und TLS-Zertifikate übernimmt der Betrieb.',
-    `${d.hosting ? `Geplanter Standort: ${d.hosting}. ` : ''}Mit Auftragsverarbeitungsvertrag (AVV).`,
-    'Keine Grenzen für Kontakte, Funnels und Workflows (Fair Use für E-Mails, KI und Speicher).',
-    'Tarif Cloud Agentur: White-Label und Kunden-Sub-Accounts.',
-  ]);
-  return `<section class="block" aria-labelledby="choose-h"><h2 id="choose-h">Cloud oder selbst hosten?</h2><p class="lead">Dieselbe Software, alle Funktionen. Selbst hosten geht heute schon – die Cloud ist geplant.</p>
-<div class="choose"><div class="card"><h3>Selbst hosten · 0 €</h3>${self}<p class="verdict">Heute verfügbar.${docsUrl ? ` <a href="${h(docsUrl)}" rel="noopener">Zur Anleitung</a>` : ''}</p></div>
-<div class="card"><span class="soonchip">Bald verfügbar</span><h3>Cloud (geplant)</h3>${cloud}<p class="verdict">Noch nicht buchbar. <a href="#${WAITLIST_ANCHOR}">Auf die Warteliste</a></p></div></div></section>`;
+  const T = PAGES_TEXT[pageLang(d.lang)];
+  return `<section class="block" aria-labelledby="choose-h"><h2 id="choose-h">${h(T.chooseH)}</h2><p class="lead">${h(T.chooseLeadWl)}</p>
+<div class="choose"><div class="card"><h3>${h(T.selfHostH)}</h3>${tick(T.selfTicks)}<p class="verdict">${h(T.availableToday)}${docsUrl ? ` <a href="${h(docsUrl)}" rel="noopener">${h(T.guide)}</a>` : ''}</p></div>
+<div class="card"><span class="soonchip">${h(T.soon)}</span><h3>${h(T.cloudPlannedH)}</h3>${tick(T.cloudTicksWl(d.hosting ?? ''))}<p class="verdict">${h(T.notBookableYet)} <a href="#${WAITLIST_ANCHOR}">${h(T.joinWaitlist)}</a></p></div></div></section>`;
 }
 
 function fairRow(label: string, vals: string[]) {
   return `<tr><th scope="row">${h(label)}</th>${vals.map((v) => `<td>${v}</td>`).join('')}</tr>`;
 }
-const lim = (v: number | null, unit = '') => (v === null ? 'unbegrenzt' : `${num(v)}${unit}`);
+
+/** Plan cards in the page's language (names, taglines and highlights in English come from PLAN_EN). */
+const plansIn = (plans: PlanCard[], lang: PageLang): PlanCard[] => (lang === 'de' ? plans : plans.map((p) => ({ ...p, ...PLAN_EN[p.key] })));
 
 export function pricingPage(c: PageCtx, d: PricingData): string {
   const wl = d.waitlist;
-  const note = vat(d.price_note);
-  const trial = d.trial_days > 0 ? `${d.trial_days} Tage kostenlos testen` : 'Jetzt starten';
-  const trialNote = d.trial_days > 0 ? (d.card_required ? 'Zahlungsmittel nötig, erst nach der Testphase wird abgebucht.' : 'Ohne Zahlungsmittel testen.') : 'Jederzeit kündbar.';
-  const cards = d.plans
+  const lang = pageLang(d.lang);
+  const T = PAGES_TEXT[lang];
+  const eur = eurIn(lang);
+  const num = numIn(lang);
+  const lim = (v: number | null, unit = '') => (v === null ? T.unlimited : `${num(v)}${unit}`);
+  const plans = plansIn(d.plans, lang);
+  const note = d.price_note === 'net' ? T.vat.net : d.price_note === 'gross' ? T.vat.gross : '';
+  const trial = d.trial_days > 0 ? T.trialCta(d.trial_days) : T.startNow;
+  const trialNote = d.trial_days > 0 ? (d.card_required ? T.trialNoteCard : T.trialNoteNoCard) : T.cancelAny;
+  const lq = lang === 'de' ? '' : `&amp;lang=${lang}`;
+  const cards = plans
     .map((p) => {
       const perMonthYear = Math.round(p.price_year_cents / 12);
       const cta = (iv: string) =>
         wl
-          ? `<a class="btn ghost wide" href="/cloud?plan=${p.key}#${WAITLIST_ANCHOR}">Auf die Warteliste</a><p class="trialnote">Noch nicht buchbar – wir melden uns zum Start.</p>`
+          ? `<a class="btn ghost wide" href="/cloud?plan=${p.key}${lq}#${WAITLIST_ANCHOR}">${h(T.joinWaitlist)}</a><p class="trialnote">${h(T.notBookable)}</p>`
           : d.signup_open
-            ? `<a class="btn wide" href="/start?plan=${p.key}&amp;interval=${iv}">${h(trial)}</a><p class="trialnote">${h(trialNote)}</p>`
-            : '<p class="trialnote">Neue Anmeldungen sind gerade pausiert.</p>';
-      const tag = wl ? '<span class="tag soon">Bald verfügbar</span>' : p.key === 'team' ? '<span class="tag">Beliebt</span>' : '';
-      const planned = wl ? '<div class="planned">voraussichtlich</div>' : '';
+            ? `<a class="btn wide" href="/start?plan=${p.key}&amp;interval=${iv}${lq}">${h(trial)}</a><p class="trialnote">${h(trialNote)}</p>`
+            : `<p class="trialnote">${h(T.paused)}</p>`;
+      const tag = wl ? `<span class="tag soon">${h(T.soon)}</span>` : p.key === 'team' ? `<span class="tag">${h(T.popular)}</span>` : '';
+      const planned = wl ? `<div class="planned">${h(T.planned)}</div>` : '';
       return `<article class="pcard${p.key === 'team' && !wl ? ' pop' : ''}">${tag}
 <h2>${h(p.name)}</h2><p class="tagline">${h(p.tagline)}</p>
-<div class="p-month">${planned}<div class="price">${eur(p.price_month_cents)}<small> / Monat</small></div><div class="priceNote">${note ? `${h(note)} · ` : ''}${wl ? 'geplanter Preis' : 'monatlich kündbar'}</div></div>
-<div class="p-year">${planned}<div class="price">${eur(perMonthYear)}<small> / Monat</small></div><div class="priceNote">${eur(p.price_year_cents)} pro Jahr${note ? ` ${h(note)}` : ''}</div></div>
+<div class="p-month">${planned}<div class="price">${eur(p.price_month_cents)}<small>${h(T.perMonth)}</small></div><div class="priceNote">${note ? `${h(note)} · ` : ''}${h(wl ? T.plannedPrice : T.cancelMonthly)}</div></div>
+<div class="p-year">${planned}<div class="price">${eur(perMonthYear)}<small>${h(T.perMonth)}</small></div><div class="priceNote">${eur(p.price_year_cents)} ${h(T.perYear)}${note ? ` ${h(note)}` : ''}</div></div>
 <ul>${p.highlights.map((x) => `<li>${h(x)}</li>`).join('')}</ul>
 <div class="p-month">${cta('month')}</div><div class="p-year">${cta('year')}</div>
 </article>`;
     })
     .join('');
+  const fairLabel = (k: keyof FairUse) => (lang === 'de' ? FAIR_USE_LABEL[k] : FAIR_EN[k]);
   const rows = [
-    ...METRICS.map((m) => fairRow(FAIR_USE_LABEL[m], d.plans.map((p) => (m === 'sms' && p.fair_use.sms === 0 ? 'zum Selbstkostenpreis' : lim(p.fair_use[m]))))),
-    fairRow(FAIR_USE_LABEL.storage_mb, d.plans.map((p) => lim(p.fair_use.storage_mb, ' MB'))),
+    ...METRICS.map((m) => fairRow(fairLabel(m), plans.map((p) => (m === 'sms' && p.fair_use.sms === 0 ? h(T.atCost) : lim(p.fair_use[m]))))),
+    fairRow(fairLabel('storage_mb'), plans.map((p) => lim(p.fair_use.storage_mb, ' MB'))),
   ].join('');
-  const areas = (Object.values(PERMISSIONS) as string[]).map((x) => `<span>${h(x.replace(/ \(.*$/, ''))}</span>`).join('');
+  const areas = (Object.entries(PERMISSIONS) as [string, string][]).map(([k, x]) => `<span>${h(lang === 'de' ? x.replace(/ \(.*$/, '') : (AREA_EN[k] ?? x))}</span>`).join('');
+  const taxLine = wl ? T.taxWl(d.price_note) : d.price_note === 'net' ? T.taxNet(!!d.stripe_tax) : d.price_note === 'gross' ? T.taxGross : '';
   // The switch itself: two labels bound to the radios above (CSS only).
-  const taxLine = wl
-    ? `Geplante Preise${d.price_note === 'net' ? ', netto zzgl. gesetzlicher Umsatzsteuer' : d.price_note === 'gross' ? ' inklusive Umsatzsteuer' : ''}. Noch nicht buchbar – es gibt noch keine Konten und keine Zahlungen.`
-    : d.price_note === 'net'
-      ? `Alle Preise netto zzgl. gesetzlicher Umsatzsteuer.${d.stripe_tax ? ' Die Steuer berechnet Stripe Tax beim Bezahlen nach deinem Land; Unternehmen in der EU mit USt-IdNr. zahlen im Reverse-Charge-Verfahren.' : ''}`
-      : d.price_note === 'gross'
-        ? 'Alle Preise inklusive Umsatzsteuer.'
-        : '';
-  const toggle = `<div class="toggle" role="group" aria-label="Abrechnung"><label for="iv-month">Monatlich</label><label for="iv-year">Jährlich${d.yearly_discount_percent > 0 ? ` <span class="save">-${d.yearly_discount_percent} %</span>` : ''}</label></div>`;
+  const toggle = `<div class="toggle" role="group" aria-label="${h(T.billing)}"><label for="iv-month">${h(T.monthly)}</label><label for="iv-year">${h(T.yearly)}${d.yearly_discount_percent > 0 ? ` <span class="save">-${d.yearly_discount_percent} %</span>` : ''}</label></div>`;
   const docs = c.docs_url ? h(c.docs_url) : '';
-  const heroTop = wl
-    ? `<p class="soonbox"><strong>Bald verfügbar.</strong> Die gehostete Cloud ist in Vorbereitung: Konten und Zahlungen gibt es noch nicht. Die Tarife und Preise unten sind geplant.</p>`
-    : '';
-  const heroCtas = wl ? `<div class="ctas">${docs ? `<a class="btn" href="${docs}" rel="noopener">Kostenlos selbst hosten</a>` : ''}<a class="btn ghost" href="#${WAITLIST_ANCHOR}">Auf die Warteliste</a></div>` : '';
-  const faq = wl
-    ? `<section class="block faq"><h2>Häufige Fragen</h2>
-<details><summary>Wann startet die Cloud?</summary><p>Wir bereiten sie gerade vor; einen festen Termin gibt es noch nicht. Wer auf der Warteliste steht, erfährt es zuerst.</p></details>
-<details><summary>Was passiert mit meinem Eintrag auf der Warteliste?</summary><p>${
-      wl.consentLabel
-        ? 'Wir verwenden deine Angaben so, wie es die Einwilligung im Formular beschreibt.'
-        : 'Wir speichern deine E-Mail-Adresse und – wenn du sie angibst – deinen Namen und Tarifwunsch, nur um dich zum Start zu informieren. Kein Newsletter, keine Werbung.'
-    } Austragen kannst du dich jederzeit${c.support_email ? ` per E-Mail an ${h(c.support_email)}` : ''}.</p></details>
-<details><summary>Kann ich schon heute loslegen?</summary><p>Ja – selbst gehostet, kostenlos und mit allen Funktionen. Du brauchst einen Server mit Docker und eine Domain; die Anleitung führt dich durch.</p></details>
-<details><summary>Sind die Preise schon fest?</summary><p>Es sind die geplanten Preise. Bevor du etwas bezahlst, siehst du den endgültigen Preis und die Bedingungen.</p></details>
-<details><summary>Was kostet jeder weitere Nutzer?</summary><p>Selbst gehostet nichts. Auch die geplanten Tarife Cloud Team &amp; Company und Cloud Agentur sollen unbegrenzt Nutzer zum gleichen Preis haben.</p></details>
-</section>`
-    : `<section class="block faq"><h2>Häufige Fragen</h2>
-<details><summary>Gibt es eine Mindestlaufzeit?</summary><p>Nein. Du kannst jederzeit zum Ende des bezahlten Zeitraums kündigen – mit einem Klick im Konto.</p></details>
-<details><summary>Was kostet jeder weitere Nutzer?</summary><p>Nichts. Cloud Team &amp; Company und Cloud Agentur haben unbegrenzt Nutzer zum gleichen Preis. Cloud Solo ist für eine Person gedacht.</p></details>
-<details><summary>Kann ich meine Daten mitnehmen?</summary><p>Jederzeit: Im Konto exportierst du alles als ZIP (JSON und CSV, dazu deine Dateien). Und weil die Software Open Source ist, kannst du sie auch selbst betreiben.</p></details>
-<details><summary>Wie läuft die Testphase?</summary><p>${d.trial_days > 0 ? `${d.trial_days} Tage mit allen Funktionen. ${d.card_required ? 'Du hinterlegst ein Zahlungsmittel, abgebucht wird erst nach der Testphase.' : 'Du brauchst dafür kein Zahlungsmittel; danach wählst du Tarif und Zahlungsart.'}` : 'Du startest direkt mit dem Tarif deiner Wahl.'}</p></details>
-<details><summary>Wie bezahle ich?</summary><p>Über Stripe: Karte, SEPA-Lastschrift und weitere Zahlungsarten. ${d.price_note === 'net' ? 'Die Preise sind netto; die Umsatzsteuer kommt beim Bezahlen dazu. ' : ''}Rechnungen mit Umsatzsteuer findest du jederzeit im Konto; Unternehmen in der EU können ihre USt-ID angeben.</p></details>
-<details><summary>Was passiert, wenn eine Zahlung scheitert?</summary><p>Du bekommst eine Nachricht und eine Kulanzzeit. Danach wird das Konto schreibgeschützt – deine Daten bleiben lesbar und exportierbar. Erst viel später werden sie nach Ankündigung gelöscht.</p></details>
+  const heroTop = wl ? `<p class="soonbox">${T.heroSoonHtml}</p>` : '';
+  const heroCtas = wl ? `<div class="ctas">${docs ? `<a class="btn" href="${docs}" rel="noopener">${h(T.selfHostFree)}</a>` : ''}<a class="btn ghost" href="#${WAITLIST_ANCHOR}">${h(T.joinWaitlist)}</a></div>` : '';
+  const faqItems = wl ? T.faqWl({ consentLabel: !!wl.consentLabel, support: c.support_email }) : T.faqOpen({ trialDays: d.trial_days, card: d.card_required, net: d.price_note === 'net' });
+  const faq = `<section class="block faq"><h2>${h(T.faqH)}</h2>
+${faqItems.map((f) => `<details><summary>${h(f.q)}</summary><p>${h(f.a)}</p></details>`).join('\n')}
 </section>`;
   const waitlistBlock = wl
     ? (() => {
-        const t = wlText('de', c.brand.name);
+        const t = wlText(d.lang ?? 'de', c.brand.name);
         return `<section class="block" id="${WAITLIST_ANCHOR}" aria-labelledby="wl-form-h"><div class="signup"><div class="card"><h2 id="wl-form-h">${h(t.h2)}</h2><p class="lead" style="color:var(--muted)">${h(t.lead)}</p>${waitlistFormHtml(wl, WL_CLASSES, 'cwl')}</div>
 <aside class="card side"><h3>${h(t.page.sideH)}</h3><p style="color:var(--muted)">${h(t.page.side)}</p>${docs ? `<p><a class="btn ghost" href="${docs}" rel="noopener">${h(t.selfCta)}</a></p>` : ''}<p style="color:var(--muted);margin:18px 0 0">${h(t.page.login)} <a href="/app">${h(t.page.account)}</a></p></aside></div></section>`;
       })()
     : '';
   return shell(c, {
-    title: wl ? 'Cloud – bald verfügbar' : 'Preise',
-    description: wl
-      ? 'Die gehostete Cloud ist geplant: alle Funktionen in jedem Tarif, keine Gebühr pro Nutzer. Trag dich auf die Warteliste ein – selbst hosten ist kostenlos.'
-      : 'Alle Funktionen in jedem Tarif, keine Gebühr pro Nutzer. Solo, Team & Company und Agentur mit White-Label.',
+    title: wl ? T.titleWl : T.titleOpen,
+    lang: d.lang,
+    description: wl ? T.descWl : T.descOpen,
     body: `<main class="pricing">
-<input type="radio" name="iv" id="iv-month" checked class="vh" aria-label="Monatlich"><input type="radio" name="iv" id="iv-year" class="vh" aria-label="Jährlich">
-<section class="hero">${heroTop}<h1>Software, die sich an dich anpasst. Nicht andersrum.</h1>
-<p>CRM, Postfach, Funnels, Automationen, KI und Büro-Werkzeuge in einer Anwendung – zu einem fairen Preis pro Firma, nicht pro Platz.</p>
-${heroCtas}<ul class="chips"><li>Alle Funktionen in jedem Tarif</li><li>Keine Gebühr pro Nutzer</li><li>Kein Kontakt-Limit</li><li>Datenexport jederzeit</li><li>Open Source</li></ul>
-<p class="chipnote">White-Label und Kunden-Accounts nur im Tarif Cloud Agentur.</p>
+<input type="radio" name="iv" id="iv-month" checked class="vh" aria-label="${h(T.monthly)}"><input type="radio" name="iv" id="iv-year" class="vh" aria-label="${h(T.yearly)}">
+<section class="hero">${heroTop}<h1>${h(T.heroH1)}</h1>
+<p>${h(T.heroP)}</p>
+${heroCtas}<ul class="chips">${T.chips.map((x) => `<li>${h(x)}</li>`).join('')}</ul>
+<p class="chipnote">${h(T.chipNote)}</p>
 ${toggle}</section>
-<section class="plans" aria-label="${wl ? 'Geplante Tarife' : 'Tarife'}">${cards}</section>
+<section class="plans" aria-label="${h(T.plansAria(!!wl))}">${cards}</section>
 ${taxLine ? `<p class="taxnote">${h(taxLine)}</p>` : ''}
 ${waitlistBlock}
-<section class="block wl" aria-labelledby="wl-h"><h2 id="wl-h">White-Label im Tarif Cloud Agentur${wl ? ' (geplant)' : ''}</h2><p class="lead">${wl ? 'Deine Kunden sehen deine Marke, nicht unsere – ohne Aufpreis pro Kunde. Selbst gehostet gibt es White-Label schon heute, kostenlos.' : 'Deine Kunden sehen deine Marke, nicht unsere. Alles inklusive, ohne Aufpreis pro Kunde.'}</p>
-<ul class="wlgrid"><li><strong>Dein Name, Logo und deine Farben</strong> im Login, in der App und im Browser-Tab</li><li><strong>Eigene Login-Domain</strong> für dich und <strong>eigene Domains</strong> für jeden Kunden – das Zertifikat kommt von selbst</li><li><strong>Installierbare App mit deinem Namen und Icon</strong> (Web-App für Android, iPhone und iPad); eine eigene Android-APK baust du mit der dokumentierten Anleitung selbst</li><li><strong>Kunden-Sub-Accounts</strong> für deine Kunden, getrennt voneinander, mit eigenen Logins</li></ul>
-<p class="lead small">Weiterverkaufen mit eigenen Tarifen und eigenem Stripe-Konto (SaaS-Modus) gehört zum selbst gehosteten Betrieb und ist in der Cloud nicht enthalten.</p></section>
-<section class="block"><div class="selfhost"><div><h2>${wl ? 'Heute schon loslegen: selbst hosten, 0 €' : 'Selbst hosten: 0 €'}</h2><p>Dieselbe Software, alle Funktionen, auf deinem eigenen Server – Open Source unter AGPL. ${wl ? 'Das geht schon heute, ohne Warteliste.' : 'Wenn du die Technik lieber selbst betreibst, bist du hier nicht verpflichtet.'}</p></div>${docs ? `<a class="btn${wl ? '' : ' ghost'}" href="${docs}" rel="noopener">${wl ? 'Kostenlos selbst hosten' : 'Zur Anleitung'}</a>` : ''}</div></section>
+<section class="block wl" aria-labelledby="wl-h"><h2 id="wl-h">${h(T.wlH(!!wl))}</h2><p class="lead">${h(T.wlLead(!!wl))}</p>
+<ul class="wlgrid">${T.wlGridHtml}</ul>
+<p class="lead small">${h(T.wlSaas)}</p></section>
+<section class="block"><div class="selfhost"><div><h2>${h(T.selfH(!!wl))}</h2><p>${h(T.selfP(!!wl))}</p></div>${docs ? `<a class="btn${wl ? '' : ' ghost'}" href="${docs}" rel="noopener">${h(T.selfBtn(!!wl))}</a>` : ''}</div></section>
 ${chooseBlock(d, c.docs_url)}
-<section class="block"><h2>Alle Funktionen in jedem Tarif</h2><p class="lead">Kein Tarif sperrt einen Bereich – einzige Ausnahme: White-Label und Kunden-Accounts gibt es nur im Tarif Cloud Agentur. Der Unterschied: Cloud Solo ist für eine Person, Cloud Team &amp; Company für beliebig viele Nutzer, Cloud Agentur kommt mit White-Label und Kunden-Accounts${d.agency_max_clients ? ` (bis ${num(d.agency_max_clients)})` : ' ohne Aufpreis'}.</p><div class="areas">${areas}</div></section>
-<section class="block"><h2>${wl ? 'Fair Use – die geplanten Grenzen' : 'Fair Use – transparent'}</h2><p class="lead">Teure Ressourcen haben großzügige Grenzen, damit wenige Vielnutzer nicht alle anderen bezahlen lassen. Das sind Grenzen für Verbrauch, keine gesperrten Funktionen. Mit eigenem KI-Schlüssel (BYOK) rechnest du KI direkt mit deinem Anbieter ab. Die Zahlen gelten pro Sub-Account und Monat.</p>
-<div class="tablewrap"><table class="fair"><thead><tr><th></th>${d.plans.map((p) => `<th scope="col">${h(p.name)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></section>
+<section class="block"><h2>${h(T.allH)}</h2><p class="lead">${T.allLeadHtml(d.agency_max_clients ? num(d.agency_max_clients) : '')}</p><div class="areas">${areas}</div></section>
+<section class="block"><h2>${h(T.fairH(!!wl))}</h2><p class="lead">${h(T.fairLead)}</p>
+<div class="tablewrap"><table class="fair"><thead><tr><th></th>${plans.map((p) => `<th scope="col">${h(p.name)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></section>
 ${faq}</main>`,
   });
 }
@@ -422,62 +379,69 @@ export interface SignupData extends PricingData {
 }
 
 export function signupPage(c: PageCtx, d: SignupData): string {
-  const note = vat(d.price_note);
+  const lang = pageLang(d.lang);
+  const T = PAGES_TEXT[lang];
+  const eur = eurIn(lang);
+  const note = d.price_note === 'net' ? T.vat.net : d.price_note === 'gross' ? T.vat.gross : '';
   const v = d.values;
-  const chosen = d.plans.find((p) => p.key === v.plan) ?? d.plans.find((p) => p.key === 'team') ?? d.plans[0];
+  const plans = plansIn(d.plans, lang);
+  const chosen = plans.find((p) => p.key === v.plan) ?? plans.find((p) => p.key === 'team') ?? plans[0];
   const iv = v.interval === 'year' ? 'year' : 'month';
-  if (d.closed) return messagePage(c, { title: 'Anmeldung pausiert', text: 'Neue Konten können gerade nicht online angelegt werden. Bitte versuche es später noch einmal.', action: ['/cloud', 'Zu den Preisen'] });
-  const cards = d.plans
+  if (d.closed) return messagePage(c, { title: T.closedTitle, text: T.closedText, lang: d.lang, action: [lang === 'de' ? '/cloud' : `/cloud?lang=${lang}`, T.toPricing] });
+  const cards = plans
     .map(
       (p) => `<label class="plan"><input type="radio" name="plan" value="${p.key}"${p.key === chosen.key ? ' checked' : ''}><span class="pb"><strong>${h(p.name)}</strong>
-<span class="pr"><span class="p-month">${eur(p.price_month_cents)}</span><span class="p-year">${eur(Math.round(p.price_year_cents / 12))}</span><small> / Monat ${note ? h(note) : ''}</small></span>
-<small class="p-year">${eur(p.price_year_cents)} jährlich</small><small>${p.users === 1 ? '1 Nutzer' : 'Unbegrenzt Nutzer'}</small></span></label>`,
+<span class="pr"><span class="p-month">${eur(p.price_month_cents)}</span><span class="p-year">${eur(Math.round(p.price_year_cents / 12))}</span><small>${h(T.perMonth)} ${note ? h(note) : ''}</small></span>
+<small class="p-year">${eur(p.price_year_cents)} ${h(T.perYearShort)}</small><small>${h(p.users === 1 ? T.users1 : T.usersN)}</small></span></label>`,
     )
     .join('');
-  const legalLink = (doc: LegalDoc, label: string) => `<a href="/cloud/legal/${doc}" target="_blank" rel="noopener">${label}</a>`;
+  const legalLink = (doc: LegalDoc, label: string) => `<a href="/cloud/legal/${doc}" target="_blank" rel="noopener"${lang === 'de' ? '' : ' hreflang="de"'}>${h(label)}</a>`;
   const trial = d.trial_days > 0;
-  const submit = trial ? (d.card_required ? 'Weiter zur Zahlung' : `${d.trial_days} Tage kostenlos testen`) : 'Weiter zur Zahlung';
-  const field = (name: string, label: string, type: string, extra = '', val = '') => `<label class="f" for="f-${name}">${label}</label><input class="in" id="f-${name}" name="${name}" type="${type}" value="${h(val)}" ${extra}>`;
+  const submit = trial ? (d.card_required ? T.submitPay : T.submitTrial(d.trial_days)) : T.submitPay;
+  const field = (name: string, label: string, type: string, extra = '', val = '') => `<label class="f" for="f-${name}">${h(label)}</label><input class="in" id="f-${name}" name="${name}" type="${type}" value="${h(val)}" ${extra}>`;
   return shell(c, {
-    title: 'Konto anlegen',
+    title: T.signupTitle,
     nav: true,
+    lang: d.lang,
     body: `<main class="pricing"><form method="post" action="/start" autocomplete="on" novalidate>
-<input type="radio" name="interval" value="month" id="iv-month"${iv === 'month' ? ' checked' : ''} class="vh" aria-label="Monatlich"><input type="radio" name="interval" value="year" id="iv-year"${iv === 'year' ? ' checked' : ''} class="vh" aria-label="Jährlich">
-<h1>Konto anlegen</h1>
-<p class="muted" style="color:var(--muted);margin:0">${trial ? `${d.trial_days} Tage kostenlos testen – ${d.card_required ? 'abgebucht wird erst danach' : 'ohne Zahlungsmittel'}.` : 'Du startest direkt mit dem gewählten Tarif.'} Jederzeit kündbar.</p>
-${d.canceled ? '<div class="okbox" role="status">Die Zahlung wurde abgebrochen. Du kannst es jederzeit noch einmal versuchen – dein Konto wurde nicht angelegt.</div>' : ''}
+<input type="radio" name="interval" value="month" id="iv-month"${iv === 'month' ? ' checked' : ''} class="vh" aria-label="${h(T.monthly)}"><input type="radio" name="interval" value="year" id="iv-year"${iv === 'year' ? ' checked' : ''} class="vh" aria-label="${h(T.yearly)}">
+${lang === 'de' ? '' : `<input type="hidden" name="lang" value="${h(d.lang ?? lang)}">`}<h1>${h(T.signupTitle)}</h1>
+<p class="muted" style="color:var(--muted);margin:0">${h(T.signupSub({ trialDays: d.trial_days, card: d.card_required }))}</p>
+${d.canceled ? `<div class="okbox" role="status">${h(T.canceledNote)}</div>` : ''}
 ${d.error ? `<div class="alert" role="alert">${h(d.error)}</div>` : ''}
 <div class="signup"><div class="card">
-<div class="toggle" role="group" aria-label="Abrechnung"><label for="iv-month">Monatlich</label><label for="iv-year">Jährlich${d.yearly_discount_percent > 0 ? ` <span class="save">-${d.yearly_discount_percent} %</span>` : ''}</label></div>
+<div class="toggle" role="group" aria-label="${h(T.billing)}"><label for="iv-month">${h(T.monthly)}</label><label for="iv-year">${h(T.yearly)}${d.yearly_discount_percent > 0 ? ` <span class="save">-${d.yearly_discount_percent} %</span>` : ''}</label></div>
 <div class="mini">${cards}</div>
-${field('company', 'Firmenname', 'text', 'required maxlength="120" autocomplete="organization"', v.company)}
-${d.b2b_only ? `${field('vat_id', 'USt-IdNr. (falls vorhanden)', 'text', 'maxlength="20" autocomplete="off" placeholder="DE123456789"', v.vat_id ?? '')}<label class="chk"><input type="checkbox" name="business" value="1"${v.business ? ' checked' : ''}><span>Ich bestelle als Unternehmen (§ 14 BGB). Das Angebot richtet sich nur an Unternehmen, nicht an Verbraucher.</span></label>` : ''}
-<div class="two"><div>${field('name', 'Dein Name', 'text', 'maxlength="120" autocomplete="name"', v.name)}</div><div>${field('email', 'E-Mail (dein Login)', 'email', 'required maxlength="200" autocomplete="email"', v.email)}</div></div>
-${field('password', 'Passwort (mindestens 8 Zeichen)', 'password', 'minlength="8" maxlength="200" autocomplete="new-password"')}
-<details class="coupon"><summary>Gutscheincode?</summary>${field('coupon', 'Gutscheincode', 'text', 'maxlength="60" autocomplete="off"', v.coupon)}</details>
+${field('company', T.company, 'text', 'required maxlength="120" autocomplete="organization"', v.company)}
+${d.b2b_only ? `${field('vat_id', T.vatId, 'text', 'maxlength="20" autocomplete="off" placeholder="DE123456789"', v.vat_id ?? '')}<label class="chk"><input type="checkbox" name="business" value="1"${v.business ? ' checked' : ''}><span>${h(T.b2bConfirm)}</span></label>` : ''}
+<div class="two"><div>${field('name', T.yourName, 'text', 'maxlength="120" autocomplete="name"', v.name)}</div><div>${field('email', T.email, 'email', 'required maxlength="200" autocomplete="email"', v.email)}</div></div>
+${field('password', T.password, 'password', 'minlength="8" maxlength="200" autocomplete="new-password"')}
+<details class="coupon"><summary>${h(T.couponQ)}</summary>${field('coupon', T.coupon, 'text', 'maxlength="60" autocomplete="off"', v.coupon)}</details>
 <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
 <input type="hidden" name="t" value="${h(d.token)}">
-<label class="chk"><input type="checkbox" name="agb" value="1" required><span>Ich akzeptiere die ${legalLink('agb', 'AGB')}.</span></label>
-<label class="chk"><input type="checkbox" name="avv" value="1" required><span>Ich schließe den ${legalLink('avv', 'Auftragsverarbeitungsvertrag (AVV)')} ab.</span></label>
-<label class="chk"><input type="checkbox" name="datenschutz" value="1" required><span>Ich habe die ${legalLink('datenschutz', 'Datenschutzerklärung')} gelesen.</span></label>
-<button class="btn wide" type="submit" name="via" value="email">${h(submit)}</button>
-${d.google ? '<div class="or">oder</div><button class="btn wide ghost" type="submit" name="via" value="google" formnovalidate>Mit Google fortfahren</button>' : ''}
-<p class="trialnote">Keine Cookies, kein Tracking auf dieser Seite.</p>
+<label class="chk"><input type="checkbox" name="agb" value="1" required><span>${T.agbHtml(legalLink)}</span></label>
+<label class="chk"><input type="checkbox" name="avv" value="1" required><span>${T.avvHtml(legalLink)}</span></label>
+<label class="chk"><input type="checkbox" name="datenschutz" value="1" required><span>${T.privacyHtml(legalLink)}</span></label>
+${T.legalGerman ? `<p class="trialnote">${h(T.legalGerman)}</p>` : ''}<button class="btn wide" type="submit" name="via" value="email">${h(submit)}</button>
+${d.google ? `<div class="or">${h(T.or)}</div><button class="btn wide ghost" type="submit" name="via" value="google" formnovalidate>${h(T.google)}</button>` : ''}
+<p class="trialnote">${h(T.noCookies)}</p>
 </div>
-<aside class="card side"><h3>So geht es weiter</h3><ol><li>Du bestätigst deine E-Mail-Adresse${d.google ? ' (mit Google entfällt das)' : ''}.</li><li>${trial && !d.card_required ? 'Dein Konto ist sofort bereit.' : 'Du gibst bei Stripe dein Zahlungsmittel an.'}</li><li>Dein Konto wird eingerichtet – Pipeline und Vorlagen sind schon da.</li><li>Du arbeitest sofort weiter, im Browser oder in der Android-App.</li></ol>
-<p style="color:var(--muted);margin:18px 0 0">Schon ein Konto? <a href="/app">Zur Anmeldung</a></p></aside></div>
+<aside class="card side"><h3>${h(T.nextH)}</h3><ol>${T.nextSteps({ google: d.google, instant: trial && !d.card_required })
+      .map((x) => `<li>${h(x)}</li>`)
+      .join('')}</ol>
+<p style="color:var(--muted);margin:18px 0 0">${h(T.haveAccount)} <a href="/app">${h(T.toSignIn)}</a></p></aside></div>
 </form></main>`,
   });
 }
 
 // --- small pages ---------------------------------------------------------------------------------------------------
 
-export function messagePage(c: PageCtx, o: { title: string; text: string; action?: [string, string]; extra?: string; head?: string; error?: string; method?: { action: string; label: string; fields?: Record<string, string>; /** Asks for a new password (twice): the sign-up's verification in another browser than the form. */ passwords?: boolean } }): string {
+export function messagePage(c: PageCtx, o: { title: string; text: string; lang?: WlLang; action?: [string, string]; extra?: string; head?: string; error?: string; method?: { action: string; label: string; fields?: Record<string, string>; /** Asks for a new password (twice): the sign-up's verification in another browser than the form. */ passwords?: boolean } }): string {
   const pw = (id: string, name: string, label: string, focus: boolean) => `<label class="f" for="${id}">${label}</label><input class="in" id="${id}" name="${name}" type="password" minlength="8" maxlength="200" required autocomplete="new-password"${focus ? ' autofocus' : ''}>`;
   const form = o.method
     ? `<form method="post" action="${h(o.method.action)}">${Object.entries(o.method.fields ?? {}).map(([k, x]) => `<input type="hidden" name="${h(k)}" value="${h(x)}">`).join('')}${o.method.passwords ? `${pw('p1', 'password', 'Passwort (mindestens 8 Zeichen)', true)}${pw('p2', 'password2', 'Passwort wiederholen', false)}<p></p>` : ''}<button class="btn" type="submit">${h(o.method.label)}</button></form>`
     : '';
-  const page = shell(c, { title: o.title, body: `<main class="msg"><div class="card"><h1>${h(o.title)}</h1><p>${h(o.text)}</p>${o.error ? `<div class="alert" role="alert">${h(o.error)}</div>` : ''}${o.extra ?? ''}${o.action ? `<p><a class="btn" href="${h(o.action[0])}">${h(o.action[1])}</a></p>` : ''}${form}</div></main>` });
+  const page = shell(c, { title: o.title, lang: o.lang, body: `<main class="msg"><div class="card"><h1>${h(o.title)}</h1><p>${h(o.text)}</p>${o.error ? `<div class="alert" role="alert">${h(o.error)}</div>` : ''}${o.extra ?? ''}${o.action ? `<p><a class="btn" href="${h(o.action[0])}">${h(o.action[1])}</a></p>` : ''}${form}</div></main>` });
   return o.head ? page.replace('</head>', `${o.head}</head>`) : page;
 }
 

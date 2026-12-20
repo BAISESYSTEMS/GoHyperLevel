@@ -254,7 +254,8 @@ export const cloudBrand = (app: App) => getBranding(app).name || 'HyperLevel';
 export const cloudSupport = (app: App) => cloudSettings(app).support_email || getBranding(app).support_email || cloudSettings(app).operator.email || '';
 export const appLink = (app: App, path = '') => `${app.baseUrl()}${path}`;
 export const billingLink = (app: App) => appLink(app, '/app/settings/cloud');
-export const fmtDay = (iso: string | null | undefined) => (iso ? new Date(iso).toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin' }) : '');
+export const fmtDay = (iso: string | null | undefined, lang: 'de' | 'en' = 'de') =>
+  iso ? new Date(iso).toLocaleDateString(lang === 'en' ? 'en-GB' : 'de-DE', lang === 'en' ? { timeZone: 'Europe/Berlin', day: 'numeric', month: 'long', year: 'numeric' } : { timeZone: 'Europe/Berlin' }) : '';
 
 /** The sub-account the system mails go out of: the operator's choice, the SaaS one, else the oldest non-tenant sub-account. */
 export function mailSender(app: App) {
@@ -267,8 +268,32 @@ export function mailSender(app: App) {
   return row ? app.location(row.id) : undefined;
 }
 
+/** A sender that really sends: the default provider "log" only stores the mail, so nobody would get it (a test mailer counts). */
+export function cloudMailReady(app: App): boolean {
+  if (app.services.cloudMailer) return true;
+  const p = mailSender(app)?.settings.email?.provider;
+  return !!p && p !== 'log';
+}
+
+/**
+ * Tells the operator's admins by mail – a new waitlist entry, a new customer. Only with a sender that really sends; never throws.
+ * Push notifications reach only admins who switched them on in a browser, so this is the way that always arrives.
+ */
+export function mailOperators(app: App, o: { subject: string; lines: string[]; link?: string; button?: string }): void {
+  if (!cloudMailReady(app)) return;
+  const to = app.db.all<{ email: string }>(`SELECT email FROM users WHERE role = 'admin' AND email <> ''`).map((r) => r.email);
+  for (const addr of to)
+    void sendCloudMail(app, 'notice', addr, { subject: o.subject, lines: o.lines, link: o.link, button: o.button }).catch((e: Error) => console.error('[cloud] operator mail', e.message));
+}
+
+/** The mail language of a tenant: English for everyone who signed up in English or Spanish. */
+export function tenantMailLang(app: App, tenantId: string): 'de' | 'en' {
+  const l = app.db.get<{ lang: string }>('SELECT lang FROM cloud_tenants WHERE id = ?', tenantId)?.lang ?? 'de';
+  return l === 'de' ? 'de' : 'en';
+}
+
 /** Sends one system mail; with `dedupe` (tenant + key) each reminder goes out once. Returns what happened. */
-export async function sendCloudMail(app: App, kind: MailKind, to: string, vars: Partial<MailVars> = {}, o: { tenantId?: string; dedupe?: string } = {}): Promise<string> {
+export async function sendCloudMail(app: App, kind: MailKind, to: string, vars: Partial<MailVars> = {}, o: { tenantId?: string; dedupe?: string; lang?: 'de' | 'en' } = {}): Promise<string> {
   if (!to) return 'no_recipient';
   if (o.tenantId && o.dedupe && !app.db.run('INSERT OR IGNORE INTO cloud_mails (tenant_id, kind, ref, sent_at) VALUES (?, ?, ?, ?)', o.tenantId, kind, o.dedupe, now()).changes) return 'duplicate';
   if (kind === 'trial_ending') tapCloudEvent(app, o.tenantId ?? null, 'trial_ending', String(vars.trial_end ?? ''));
@@ -279,7 +304,9 @@ export async function sendCloudMail(app: App, kind: MailKind, to: string, vars: 
     logCloudEvent(app, o.tenantId ?? null, 'mail_failed', `${kind}: kein Absender-Sub-Account`);
     return 'no_sender';
   }
-  const m = composeMail(kind, { brand: cloudBrand(app), support: cloudSupport(app), ...vars });
+  // The customer's language: given, else the one stored on the tenant at signup (German for everyone before 1.0.81).
+  const lang = o.lang ?? (o.tenantId ? tenantMailLang(app, o.tenantId) : 'de');
+  const m = composeMail(kind, { brand: cloudBrand(app), support: cloudSupport(app), ...vars }, lang);
   try {
     await (app.services.cloudMailer ?? deliverEmail)(sender, { to, subject: m.subject, text: m.text, html: m.html });
     return 'sent';
@@ -551,6 +578,8 @@ export const cloudModule: Module = {
       CREATE INDEX cloud_invoices_tenant ON cloud_invoices(tenant_id, created);
       `,
     ],
+    // The language of the sign-up and of the customer (pages, system mails, Stripe Checkout); German for everyone before.
+    ['002-lang', `ALTER TABLE cloud_signups ADD COLUMN lang TEXT NOT NULL DEFAULT 'de'; ALTER TABLE cloud_tenants ADD COLUMN lang TEXT NOT NULL DEFAULT 'de';`],
   ],
   register(app) {
     if (!cloudEnabled(app)) return;

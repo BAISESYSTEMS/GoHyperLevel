@@ -1,6 +1,7 @@
 import type { App, Module } from '../core/app.js';
 import { parseRows } from '../core/db.js';
 import { HttpError, notFound } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { addDaysYmd, isValidTz, zonedToUtc } from '../core/time.js';
 import { id as newId, normalizeEmail, normalizePhone, now } from '../core/util.js';
 import { sliceTimer } from '../core/perf.js';
@@ -171,7 +172,7 @@ export const wfxTriggersModule: Module = {
       const list = (hits.get(ctx.ip) ?? []).filter((t) => Date.now() - t < 60_000);
       list.push(Date.now());
       hits.set(ctx.ip, list);
-      if (hits.size > 5000) hits.clear();
+      trimHits(hits, 5000, 60_000);
       if (list.length > 30) throw new HttpError(429, 'Zu viele Anfragen');
       const form = db.get<any>('SELECT id, location_id, name FROM forms WHERE id = ?', ctx.params.id);
       if (!form) throw notFound();

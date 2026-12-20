@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { api, dt } from '../api';
-import { act, Badge, Empty, Input, Spinner, Stat, useLoad } from '../ui';
+import { act, Badge, Empty, Input, Spinner, Stat, toast, useLoad } from '../ui';
 import { SortableGrid } from '../sortable/Sortable';
 import { useT } from '../i18n';
 
@@ -21,6 +21,7 @@ interface Item {
   consent_at: string;
   created_at: string;
   updated_at: string;
+  notified_at?: string | null;
 }
 interface Data {
   enabled: boolean;
@@ -34,11 +35,90 @@ interface Data {
   items: Item[];
 }
 
+interface Announce {
+  pending: number;
+  notified: number;
+  blocked: 'waitlist' | 'signup_closed' | 'no_mail' | null;
+  blocked_text: string;
+  mail_ready: boolean;
+  preview: Record<'de' | 'en' | 'es', { subject: string; text: string }>;
+}
+
 const PLAN: Record<string, string> = { solo: 'Cloud Solo', team: 'Cloud Team & Company', agency: 'Cloud Agentur' };
 const REASON: Record<string, string> = {
   env: 'PGHL_CLOUD_WAITLIST=1 ist gesetzt.',
   no_billing: 'Stripe ist nicht eingerichtet – ohne Abrechnung bleibt die Cloud automatisch auf der Warteliste.',
 };
+
+/**
+ * The launch notice (docs/cloud.md#launch-notice): once the cloud is open, every entry gets one mail in its language. Preview, a test to
+ * the own address, then the real send – it asks for the number once more and never sends an entry twice.
+ */
+function LaunchNotice({ onSent }: { onSent: () => void }) {
+  const t = useT('cloud');
+  const a = useLoad(() => api.get<Announce>('/api/cloud/waitlist/announce'), []);
+  const [lang, setLang] = useState<'de' | 'en' | 'es'>('de');
+  const [busy, setBusy] = useState(false);
+  const x = a.data;
+  if (!x) return null;
+  const test = async () => {
+    setBusy(true);
+    const r = await act(() => api.post<{ to: string }>('/api/cloud/waitlist/announce/test', { lang }));
+    setBusy(false);
+    if (r) toast(t('Test an {to} gesendet', { to: r.to }));
+  };
+  const send = async () => {
+    if (!window.confirm(t('Startnachricht jetzt an {n} Einträge senden? Jeder Eintrag bekommt sie genau einmal.', { n: x.pending }))) return;
+    setBusy(true);
+    const r = await act(() => api.post<{ sent: number; failed: { email: string; error: string }[] }>('/api/cloud/waitlist/announce', { confirm: x.pending }));
+    setBusy(false);
+    if (r) {
+      toast(r.failed.length ? t('{sent} gesendet, {failed} fehlgeschlagen', { sent: r.sent, failed: r.failed.length }) : t('{sent} gesendet', { sent: r.sent }));
+      a.reload();
+      onSent();
+    }
+  };
+  const p = x.preview[lang];
+  return (
+    <div className="card" style={{ marginTop: 12 }}>
+      <h3 style={{ marginTop: 0 }}>{t('Startnachricht')}</h3>
+      <p style={{ marginTop: 0 }}>
+        {t('Wenn die Cloud offen ist, bekommt jeder Eintrag einmal eine Mail in seiner Sprache: Die Cloud ist offen, ein Knopf zur Anmeldung mit dem gewählten Tarif und ein Link, der den Eintrag löscht.')}{' '}
+        <span className="muted">{t('{pending} warten, {notified} schon benachrichtigt.', { pending: x.pending, notified: x.notified })}</span>
+      </p>
+      {x.blocked && (
+        <p className="muted small">
+          {x.blocked === 'waitlist'
+            ? t('Noch nicht möglich: Die Cloud ist auf der Warteliste. Erst Stripe einrichten, dann senden.')
+            : x.blocked === 'signup_closed'
+              ? t('Noch nicht möglich: Neue Anmeldungen sind pausiert (Einstellungen).')
+              : t('Noch nicht möglich: Es ist kein Mailversand eingerichtet – der Absender der System-Mails speichert Mails nur („log“).')}
+        </p>
+      )}
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', margin: '8px 0' }}>
+        <span className="muted small">{t('Vorschau')}:</span>
+        {(['de', 'en', 'es'] as const).map((l) => (
+          <button key={l} className={`btn small ${l === lang ? '' : 'secondary'}`} aria-pressed={l === lang} onClick={() => setLang(l)}>
+            {l === 'de' ? t('Deutsch') : l === 'en' ? t('Englisch') : t('Spanisch')}
+          </button>
+        ))}
+      </div>
+      <div style={{ border: '1px solid var(--line, #e2e6ee)', borderRadius: 10, padding: 12, whiteSpace: 'pre-wrap', fontSize: 14 }} lang={lang}>
+        <strong>{p.subject}</strong>
+        {'\n\n'}
+        {p.text}
+      </div>
+      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 12 }}>
+        <button className="btn small secondary" disabled={busy || !x.mail_ready} onClick={test} title={x.mail_ready ? '' : t('Erst den Mailversand einrichten')}>
+          {t('Test an mich senden')}
+        </button>
+        <button className="btn small" disabled={busy || !!x.blocked || !x.pending} onClick={send}>
+          {t('An {n} Einträge senden', { n: x.pending })}
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export function CloudWaitlist() {
   const t = useT('cloud');
@@ -71,6 +151,7 @@ export function CloudWaitlist() {
           {x.privacy_url ? (' ' + t('Datenschutz-Link am Formular: {privacy_url}', { privacy_url: x.privacy_url })) : (' ' + t('Kein Datenschutz-Link gesetzt (PGHL_LANDING_PRIVACY_URL).'))}
         </p>
       </div>
+      {x.via === 'builtin' && <LaunchNotice onSent={d.reload} />}
       <SortableGrid id="cloud-waitlist.stats" className="stats" style={{ margin: '12px 0' }}>
         <Stat label={t('Einträge')} value={x.total} />
         {Object.entries(PLAN).map(([k, n]) => (
@@ -97,6 +178,7 @@ export function CloudWaitlist() {
                   <th>{t('Tarif')}</th>
                   <th>{t('Sprache')}</th>
                   <th>{t('Einwilligung')}</th>
+                  <th>{t('Startnachricht')}</th>
                   <th />
                 </tr>
               </thead>
@@ -113,6 +195,7 @@ export function CloudWaitlist() {
                     <td className="nowrap" title={it.consent_text}>
                       {dt(it.consent_at)}
                     </td>
+                    <td className="nowrap">{it.notified_at ? dt(it.notified_at) : '–'}</td>
                     <td>
                       <button className="btn small secondary" onClick={() => remove(it)}>
                         {t('Löschen')}

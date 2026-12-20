@@ -1,7 +1,7 @@
 import { createSign, generateKeyPairSync } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startTestApp } from './helpers.js';
-import { parseBrevo, parseMailgun, parseMultipart, parsePostmark, parseResend, parseSesMessage, sigV4, signMailgun, signSvix, snsStringToSign, verifyMailgun, verifySvix } from '../server/services/email-providers.js';
+import { parseBrevo, parseMailgun, parseMultipart, parsePostmark, parseResend, parseSesMessage, sigV4, signMailgun, signSvix, snsStringToSign, testMail, verifyMailgun, verifySvix } from '../server/services/email-providers.js';
 
 const RESEND_SECRET = `whsec_${Buffer.from('resend-signing-secret-1234').toString('base64')}`;
 const MAILGUN_KEY = 'key-mailgun-signing-0123456789abcdef';
@@ -25,6 +25,8 @@ const fake = async (input: string, init: RequestInit = {}) => {
   if (url === SNS_CERT_URL) return new Response(snsPublic.export({ type: 'spki', format: 'pem' }) as string, { status: 200 });
   if (url.startsWith('https://sns.eu-central-1.amazonaws.com/?Action=ConfirmSubscription')) return new Response('<ok/>', { status: 200 });
   if (url === 'https://api.resend.com/emails') return headers.authorization === 'Bearer re_test_123456789' ? json({ id: `re-${++n}` }) : json({ message: 'API key is invalid' }, 401);
+  if (url === 'https://api.resend.com/domains' && headers.authorization === 'Bearer re_sendonly_123456') return json({ statusCode: 401, name: 'restricted_api_key', message: 'This API key is restricted to only send emails' }, 401);
+  if (url === 'https://api.resend.com/domains' && headers.authorization === 'Bearer re_wrongkey_123456') return json({ statusCode: 401, name: 'validation_error', message: 'API key is invalid' }, 401);
   if (url === 'https://api.resend.com/domains') return json({ data: [{ name: 'example.com', status: 'verified' }] });
   if (url === 'https://api.postmarkapp.com/email') return json({ ErrorCode: 0, Message: 'OK', MessageID: `pm-${++n}` });
   if (url === 'https://api.postmarkapp.com/server') return json({ Name: 'Malerei' });
@@ -126,6 +128,22 @@ describe('email providers: settings, sending, delivery reports, inbound', () => 
     expect(s.active).toBe('resend');
     expect((await t.api.post('/api/settings/channels/mail/resend/test')).data.info).toContain('example.com (bestätigt)');
     expect((await t.api.put('/api/settings/channels/mail/unknown', {})).status).toBe(404);
+  });
+
+  it('Resend: the test accepts a key that may only send, a wrong key stays an error', async () => {
+    const check = (api_key: string) => testMail('resend', { secrets: { api_key }, config: {} }, fake);
+    await expect(check('re_sendonly_123456')).resolves.toContain('Schlüssel darf nur senden');
+    await expect(check('re_wrongkey_123456')).rejects.toThrow('Resend 401: API key is invalid');
+    // the same through the settings screen, in the app's language
+    const put = (api_key: string) => t.api.put('/api/settings/channels/mail/resend', { api_key });
+    const run = (lang: string) => t.api.post('/api/settings/channels/mail/resend/test', {}, { 'x-pghl-lang': lang });
+    await put('re_sendonly_123456');
+    expect(await run('de')).toMatchObject({ status: 200, data: { ok: true, info: expect.stringContaining('Schlüssel darf nur senden') } });
+    expect((await run('en')).data.info).toContain('the key may only send');
+    expect((await run('es')).data.info).toContain('la clave solo permite enviar');
+    await put('re_wrongkey_123456');
+    expect((await run('de')).status).toBe(502);
+    await put('re_test_123456789');
   });
 
   it('Resend: sends, then signed webhooks move the status; a hard bounce sets DND', async () => {

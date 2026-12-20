@@ -1,6 +1,7 @@
 import { SESSION_COOKIE, type App, type Module } from '../core/app.js';
 import { normalizeDomain } from '../core/domains.js';
 import { HttpError, bad, notFound, str, type Ctx } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { id, now, NO_PASSWORD, sha256, token } from '../core/util.js';
 import {
   DEFAULT_POLICY,
@@ -292,7 +293,7 @@ export const loginPolicyModule: Module = {
       const list = (discoverHits.get(ctx.ip) ?? []).filter((x) => t - x < 60_000);
       list.push(t);
       discoverHits.set(ctx.ip, list);
-      if (discoverHits.size > 20_000) discoverHits.clear();
+      trimHits(discoverHits, 20_000, 60_000);
       if (list.length > 60) throw new HttpError(429, 'Zu viele Anfragen – bitte kurz warten');
       const email = str(ctx.body.email, 'E-Mail', { max: 200 }).toLowerCase();
       const sso = email.includes('@') ? enforced(email) : null;

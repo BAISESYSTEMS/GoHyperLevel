@@ -1,6 +1,7 @@
 import type { App, Module } from '../core/app.js';
 import { parseJson, parseRows } from '../core/db.js';
 import { HttpError, bad, html, notFound, str, type Ctx, type RawResult } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { escapeHtml } from '../core/template.js';
 import { id, now, slugify } from '../core/util.js';
 import { isBot } from '../services/ab-stats.js';
@@ -304,7 +305,7 @@ export const siteRoutingModule: Module = {
       const l = (SEARCH_HITS.get(ip) ?? []).filter((x) => t - x < 60_000);
       l.push(t);
       SEARCH_HITS.set(ip, l);
-      if (SEARCH_HITS.size > 20_000) SEARCH_HITS.clear();
+      trimHits(SEARCH_HITS, 20_000, 60_000);
       return l.length > 40;
     };
 

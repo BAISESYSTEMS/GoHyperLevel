@@ -1,5 +1,6 @@
 import type { LocationRow, Module } from '../core/app.js';
 import { HttpError, str, type Ctx } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { escapeHtml } from '../core/template.js';
 import { now, sha256, token } from '../core/util.js';
 import { emailDomain, hostMethods, signupAllowed } from '../services/login-policy.js';
@@ -86,7 +87,7 @@ export const magicLinkModule: Module = {
       const list = (ipHits.get(ip) ?? []).filter((x) => t - x < WINDOW);
       list.push(t);
       ipHits.set(ip, list);
-      if (ipHits.size > 20_000) ipHits.clear();
+      trimHits(ipHits, 20_000, WINDOW);
       return list.length > 10;
     };
 

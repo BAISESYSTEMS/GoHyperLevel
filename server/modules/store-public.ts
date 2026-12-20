@@ -2,6 +2,7 @@ import { randomBytes } from 'node:crypto';
 import type { App, Module } from '../core/app.js';
 import { parseJson } from '../core/db.js';
 import { HttpError, bad, html, notFound, str } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { jsonForScript, publicPage } from '../core/page.js';
 import { escapeHtml } from '../core/template.js';
 import { centsToMoney, id, normalizeEmail, now, token } from '../core/util.js';
@@ -29,7 +30,7 @@ function throttled(key: string, max: number, windowMs = 60 * 60_000): boolean {
   const list = (hits.get(key) ?? []).filter((x) => t - x < windowMs);
   list.push(t);
   hits.set(key, list);
-  if (hits.size > 20_000) hits.clear();
+  trimHits(hits, 20_000, 60 * 60_000);
   return list.length > max;
 }
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;

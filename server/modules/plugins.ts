@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import type { Module } from '../core/app.js';
 import { HttpError, bad, notFound, type Ctx, type RawResult, type User } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { render } from '../core/template.js';
 import { addDaysYmd, weekdayKey, ymdInTz, zonedToUtc } from '../core/time.js';
 import { now } from '../core/util.js';
@@ -39,7 +40,7 @@ const limited = (key: string, max: number) => {
   const h = calls.get(key);
   if (!h || t - h.at > 60_000) {
     calls.set(key, { n: 1, at: t });
-    if (calls.size > 20_000) calls.clear();
+    trimHits(calls, 20_000, 60_000);
     return false;
   }
   return ++h.n > max;

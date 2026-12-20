@@ -402,7 +402,9 @@ page leads with *Kostenlos selbst hosten* ([landing.md](landing.md#cloud-waitlis
 first name it requires. Without it into the **built-in list**: e-mail, optional name, plan, language, the consent text as
 shown (with the privacy link) and its time, the IP only as a keyed hash; one row per address (a second sign-up updates plan
 and language). Both ways: a honeypot, a signed time token (at least 2 seconds), 6 posts per IP and 3 per address an hour. The
-built-in list **never sends mail**; a new entry reaches the admins as a push notification without the address. The consent
+built-in list never mails the people on it by itself; a new entry reaches the admins as a push notification without the address
+(only admins who switched push on in a browser get it) and, when the system-mail sender really sends (not "log"), as a mail with the
+address. A new cloud customer is mailed to the admins the same way. The consent
 links `PGHL_LANDING_PRIVACY_URL`, else `/cloud/legal/datenschutz` – mention the waitlist (purpose, consent, deletion) in that
 privacy policy.
 
@@ -410,6 +412,19 @@ privacy policy.
 export and delete (access and erasure under the GDPR; export and delete land in the audit log). On a landing-page instance
 without cloud mode there is no console tab – use the admin routes below (e.g. the CSV export). When the cloud opens, send
 the launch notice yourself, once – the entries were collected without Double-Opt-in.
+
+<a id="launch-notice"></a>**Launch notice.** The *Startnachricht* card on the list: a preview per language (de/en/es), a test to your
+own address, then one send to every entry that has not had it. It is refused (409) while the cloud is still on the waitlist, while
+sign-ups are paused or while system mails only go to "log"; the send repeats the number of waiting entries (`confirm`) so a stale page
+sends nothing. Each entry gets the mail once, in the language it signed up in, with a button to `/start?plan=…&lang=…` and a link that
+deletes the entry (an HMAC of the server secret; the page asks first, only its button deletes – mail scanners open links). Nothing else
+follows. Routes (admin): `GET /api/cloud/waitlist/announce` → `{pending, notified, blocked, blocked_text, mail_ready, preview}`,
+`POST /api/cloud/waitlist/announce/test` `{lang?, to?}`, `POST /api/cloud/waitlist/announce` `{confirm: <pending>}` →
+`{sent, failed[], pending, notified}`; public: `GET|POST /cloud/waitlist/remove/:id/:sig`.
+
+**Languages.** `/cloud` and `/start` speak German or English (`?lang=`, else the browser's language; Spanish gets English there). The
+sign-up keeps its language (`cloud_signups.lang`, then `cloud_tenants.lang`): pages of the flow, Stripe Checkout and every system mail
+follow it. The legal documents stay German; the English form says the German version is binding.
 
 API: `GET /api/public/cloud-waitlist[?lang=en|es]` → `{enabled, via: forms|builtin, token, plans, consent, privacy_url, need_name, doi}`;
 `POST /api/public/cloud-waitlist` with JSON `{email, name?, plan?: solo|team|agency, consent: true, lang?: de|en|es, wt}` (`wt` = the

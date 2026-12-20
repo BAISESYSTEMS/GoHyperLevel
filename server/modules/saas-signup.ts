@@ -1,5 +1,6 @@
 import { SESSION_COOKIE, type LocationRow, type Module } from '../core/app.js';
 import { HttpError, bad, html, notFound, redirect, type Ctx } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { publicPage } from '../core/page.js';
 import { PERMISSIONS } from '../core/permissions.js';
 import { escapeHtml } from '../core/template.js';
@@ -34,7 +35,7 @@ function throttled(key: string, max: number, windowMs = 60 * 60_000): boolean {
   const list = (hits.get(key) ?? []).filter((x) => t - x < windowMs);
   list.push(t);
   hits.set(key, list);
-  if (hits.size > 20_000) hits.clear();
+  trimHits(hits, 20_000, 60 * 60_000);
   return list.length > max;
 }
 

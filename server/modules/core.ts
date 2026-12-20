@@ -6,6 +6,7 @@ import { SESSION_COOKIE, type App, type Module } from '../core/app.js';
 import { parseRows } from '../core/db.js';
 import { contentMatches, extFor } from '../core/files.js';
 import { HttpError, bad, notFound, str, text, type Ctx } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { cleanPermissions, visibleLocations } from '../core/permissions.js';
 import { isValidTz } from '../core/time.js';
 import { hashPasswordAsync, id, needsRehash, now, sha256, slugify, token, verifyPasswordAsync } from '../core/util.js';
@@ -15,7 +16,7 @@ import { eraseLocations, exportTenant } from '../services/cloud-export.js';
 import { forgetUser } from '../services/user-erase.js';
 
 const SESSION_DAYS = 30;
-const loginAttempts = new Map<string, { n: number; until: number }>();
+const loginAttempts = new Map<string, { n: number; until: number; at: number }>();
 
 /** Settings fields whose values are secrets: never sent back to the browser. */
 const SECRET_KEYS = ['pass', 'password', 'authToken', 'apiKey', 'secret', 'token', 'inbound_key'];
@@ -73,9 +74,14 @@ const accountFails = new Map<string, number[]>();
 function accountLocked(email: string): boolean {
   const t = Date.now();
   const list = (accountFails.get(email) ?? []).filter((x) => t - x < 15 * 60_000);
-  if (accountFails.size > 100_000) accountFails.clear();
-  accountFails.set(email, list);
+  if (list.length) accountFails.set(email, list);
+  else accountFails.delete(email);
   return list.length >= 10;
+}
+function accountFailed(email: string) {
+  const t = Date.now();
+  accountFails.set(email, [...(accountFails.get(email) ?? []), t]);
+  trimHits(accountFails, 100_000, 15 * 60_000, t);
 }
 
 /**
@@ -209,10 +215,12 @@ export const coreModule: Module = {
         throw new HttpError(429, 'Zu viele Fehlversuche für dieses Konto – bitte in 15 Minuten wieder');
       }
       const failed = (what: string, userId?: string) => {
-        const n = (att?.n ?? 0) + 1;
-        loginAttempts.set(key, { n, until: n >= 5 ? Date.now() + 60_000 : 0 });
-        if (loginAttempts.size > 50_000) loginAttempts.clear();
-        accountFails.get(email)!.push(Date.now());
+        const t = Date.now();
+        // Read again: other tries may have failed while this password was checked.
+        const n = (loginAttempts.get(key)?.n ?? 0) + 1;
+        loginAttempts.set(key, { n, until: n >= 5 ? t + 60_000 : 0, at: t });
+        trimHits(loginAttempts, 50_000, 15 * 60_000, t);
+        accountFailed(email);
         app.services.audit?.({ ctx, action: what, summary: email, userId });
       };
       const u = db.get('SELECT * FROM users WHERE email = ?', email);
@@ -262,7 +270,7 @@ export const coreModule: Module = {
       // A stolen session must not be able to guess the current password at full speed.
       if (accountLocked(`pw:${u.id}`)) throw new HttpError(429, 'Zu viele Fehlversuche – bitte in 15 Minuten wieder');
       if (!(await verifyPasswordAsync(String(ctx.body.current ?? '').slice(0, 1024), u.password_hash))) {
-        accountFails.get(`pw:${u.id}`)!.push(Date.now());
+        accountFailed(`pw:${u.id}`);
         throw bad('Aktuelles Passwort falsch');
       }
       const next = checkPassword(ctx.body.next, 'Neues Passwort');

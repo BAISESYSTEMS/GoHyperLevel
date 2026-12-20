@@ -473,6 +473,7 @@ export default {
   'Absendername': 'Nombre del remitente',
   'Absender-E-Mail (beim Anbieter bestätigt)': 'Correo del remitente (verificado con el proveedor)',
   'Antwort an (optional)': 'Responder a (opcional)',
+  'Leer: Antworten gehen an die Absender-E-Mail. Wenn dort keine Mails ankommen, hier eine Adresse eintragen, die du liest.': 'Vacío: las respuestas van al correo del remitente. Si allí no llegan correos, introduce una dirección que leas.',
   'Webhook für Zustell-Meldungen und eingehende Mails': 'Webhook para informes de entrega y correos entrantes',
   'Webhook für Zustell-Meldungen': 'Webhook para informes de entrega',
   'Webhook für Zustellberichte und eingehende SMS': 'Webhook para informes de entrega y SMS entrantes',

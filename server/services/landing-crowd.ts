@@ -106,7 +106,7 @@ export const CROWD_CSS = `
 .r2{--w:clamp(82px,9.8vw,138px);z-index:2;margin-top:calc(var(--w) * -.86)}
 .r3{--w:clamp(96px,11.4vw,160px);z-index:3;margin-top:calc(var(--w) * -.84)}
 .r2{left:calc(var(--w) * .1)}
-.pp{position:relative;flex:none;width:var(--w);margin:0 calc(var(--w) * -.13)}
+.pp{position:relative;flex:none;width:var(--w);margin:0 calc(var(--w) * -.13);will-change:transform}
 .pp.m img{transform:scaleX(-1)}
 .pp img{display:block;width:100%;height:auto;filter:contrast(.15) brightness(1.75);transition:filter .6s ease}
 .pp.done img{filter:contrast(.36) brightness(1.5)}
@@ -148,6 +148,12 @@ const type=async s=>{X.classList.add('typing');X.textContent='';for(const ch of 
 const pulse=()=>{const L=U.getTotalLength(),s=Math.min(70,L*.3);U.style.transition='none';U.style.strokeDasharray=s+' '+(L+s);U.style.strokeDashoffset=s;U.style.opacity=1;U.getBoundingClientRect();U.style.transition='stroke-dashoffset .9s cubic-bezier(.5,0,.3,1), opacity .3s .8s';U.style.strokeDashoffset=-L;U.style.opacity=0};
 const say=(tag,cls,role,txt)=>{T.textContent=tag;T.className='cr-tag '+cls;R.textContent=role;X.textContent=txt};
 if(still){const p=pick();if(!p)return;const x=d.d[0];say(d.yes,'yes',x.r,x.a);place(p);p.classList.add('on');A.style.opacity=1;B.classList.add('show');return}
-(async()=>{await wait(900);for(;;){await go();const p=pick();if(!p){await wait(500);continue}last=p;const x=d.d[k++%d.d.length];say(d.pain,'pain',x.r,'');X.textContent=x.p;place(p);X.textContent='';
+const W=P.map(p=>({p:p,i:p.querySelector('img'),x:0,tx:0,v:0,ph:Math.random()*6,idle:Math.random()*2600,f:p.classList.contains('m')?-1:1,sf:0,hold:false}));let t0=0;
+const walk=t=>{const dt=t0?Math.min(.05,(t-t0)/1000):0;t0=t;if(seen&&!document.hidden){for(const q of W){if(q.hold)continue;const w=q.p.offsetWidth||100;let m=0;
+if(q.idle>0){q.idle-=dt*1000;if(q.idle<=0){q.tx=(Math.random()*2-1)*w*1.15;q.v=w*(.11+Math.random()*.09)}}
+else{const dx=q.tx-q.x,st=q.v*dt;m=1;if(Math.abs(dx)<=st){q.x=q.tx;q.idle=700+Math.random()*(Math.random()<.3?7000:3200)}else{q.x+=dx>0?st:-st;q.f=dx>0?1:-1;q.ph+=dt*7}}
+const s=Math.sin(q.ph);q.p.style.transform='translate3d('+q.x.toFixed(1)+'px,'+(-Math.abs(s)*w*.02*m).toFixed(1)+'px,0) rotate('+(s*1.1*m).toFixed(2)+'deg)';if(q.sf!==q.f){q.sf=q.f;q.i.style.transform='scaleX('+q.f+')'}}}requestAnimationFrame(walk)};
+requestAnimationFrame(walk);const hold=(p,on)=>{const q=W[P.indexOf(p)];if(q){q.hold=on;if(on)q.p.style.transform='translate3d('+q.x.toFixed(1)+'px,0,0)'}};
+(async()=>{await wait(900);for(;;){await go();const p=pick();if(!p){await wait(500);continue}last=p;hold(p,true);const x=d.d[k++%d.d.length];say(d.pain,'pain',x.r,'');X.textContent=x.p;place(p);X.textContent='';
 A.style.opacity=1;await wait(350);pulse();await wait(850);p.classList.add('on');B.classList.add('show');await type(x.p);await wait(1500);
-T.textContent=d.yes;T.className='cr-tag yes';await type(x.a);await wait(2600);B.classList.remove('show');A.style.opacity=0;p.classList.remove('on');p.classList.add('done');await wait(700)}})()})();`;
+T.textContent=d.yes;T.className='cr-tag yes';await type(x.a);await wait(2600);B.classList.remove('show');A.style.opacity=0;p.classList.remove('on');p.classList.add('done');hold(p,false);await wait(700)}})()})();`;

@@ -473,6 +473,7 @@ export default {
   'Absendername': 'Sender name',
   'Absender-E-Mail (beim Anbieter bestätigt)': 'Sender e-mail (verified with the provider)',
   'Antwort an (optional)': 'Reply to (optional)',
+  'Leer: Antworten gehen an die Absender-E-Mail. Wenn dort keine Mails ankommen, hier eine Adresse eintragen, die du liest.': 'Empty: replies go to the sender e-mail. If no mail arrives there, enter an address you read.',
   'Webhook für Zustell-Meldungen und eingehende Mails': 'Webhook for delivery reports and incoming mails',
   'Webhook für Zustell-Meldungen': 'Webhook for delivery reports',
   'Webhook für Zustellberichte und eingehende SMS': 'Webhook for delivery reports and incoming SMS',

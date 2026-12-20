@@ -215,7 +215,10 @@ export async function sendMail(p: MailProvider, c: MailCreds, m: Outgoing, fetch
 export async function testMail(p: MailProvider, c: MailCreds, fetcher: FetchLike): Promise<string> {
   switch (p) {
     case 'resend': {
-      const j = await readJson(await fetcher('https://api.resend.com/domains', { headers: { authorization: `Bearer ${c.secrets.api_key}` }, signal: T() }), 'Resend');
+      const r = await fetcher('https://api.resend.com/domains', { headers: { authorization: `Bearer ${c.secrets.api_key}` }, signal: T() });
+      // A valid key with "Sending access" may not list domains: Resend says so by name. A wrong key gets another answer and stays an error.
+      if (r.status === 401 && (await r.clone().json().catch(() => null))?.name === 'restricted_api_key') return 'Verbunden – Schlüssel darf nur senden, die Absender-Domain lässt sich damit nicht prüfen';
+      const j = await readJson(r, 'Resend');
       const list: any[] = Array.isArray(j.data) ? j.data : [];
       return list.length ? `Domains: ${list.slice(0, 5).map((d) => `${d.name} (${d.status === 'verified' ? 'bestätigt' : d.status})`).join(', ')}` : 'Verbunden – noch keine Domain bestätigt';
     }

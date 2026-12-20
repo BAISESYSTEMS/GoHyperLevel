@@ -1,5 +1,6 @@
 import type { Module } from '../core/app.js';
 import { HttpError, redirect, type RawResult } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { hashPasswordAsync, id, normalizeEmail, now, sha256, token } from '../core/util.js';
 import { ALL_AREAS, PLAN_INFO, entitlements, isDisposableEmail, isPlanKey, planIdOf, tenantSlug, type PlanKey } from '../services/cloud.js';
 import { ACCEPTED_DOCS } from '../services/cloud-legal.js';
@@ -20,13 +21,17 @@ import {
   grantOwnerHr,
   legalCurrent,
   logCloudEvent,
+  mailOperators,
   recordAcceptance,
   sendCloudMail,
   starterContent,
   tenantById,
   type Tenant,
 } from './cloud.js';
-import { formTokenOk, formToken, pageCtx, pricingData, servePage } from './cloud-pages.js';
+import { formTokenOk, formToken, langOf, pageCtx, pricingData, servePage } from './cloud-pages.js';
+import { PLAN_EN, pageLang, type PageLang } from '../services/cloud-pages-text.js';
+import { tx } from '../services/cloud-signup-text.js';
+import { wlLang } from '../services/cloud-waitlist.js';
 import { messagePage, signupPage, type SignupData } from '../services/cloud-pages.js';
 import { fetchSubscription, fromStripeSub, logSaasEvent, planById, saasStripe, stripeKeyOf, upsertSubscription } from './saas.js';
 
@@ -74,6 +79,8 @@ interface Signup {
   user_id: string | null;
   error: string;
   ip: string;
+  /** Language of the sign-up (de/en/es): pages, mails and Stripe Checkout follow it; Spanish gets English (services/cloud-pages-text.ts). */
+  lang: string;
   created_at: string;
 }
 
@@ -91,14 +98,32 @@ export const cloudSignupModule: Module = {
       const list = (hits.get(key) ?? []).filter((x) => t - x < windowMs);
       list.push(t);
       hits.set(key, list);
-      if (hits.size > 20_000) hits.clear();
+      trimHits(hits, 20_000, 60 * 60_000);
       return list.length > max;
     }
     Object.assign(app.services.cloud, { resetLimits: () => hits.clear() });
 
-    const checkMail = (title = 'Bitte prüfe dein Postfach') =>
-      servePage(messagePage(pageCtx(app), { title, text: 'Wir haben dir eine E-Mail geschickt. Mit einem Klick auf den Link darin bestätigst du deine Adresse – danach geht es direkt weiter. Der Link gilt 24 Stunden.', action: ['/cloud', 'Zurück zu den Preisen'] }));
-    const message = (title: string, text: string, status = 200, o: { action?: [string, string]; head?: string; error?: string; method?: { action: string; label: string; passwords?: boolean } } = {}) => servePage(messagePage(pageCtx(app), { title, text, ...o }), status);
+    const checkMail = (lang: PageLang = 'de') =>
+      message('Bitte prüfe dein Postfach', 'Wir haben dir eine E-Mail geschickt. Mit einem Klick auf den Link darin bestätigst du deine Adresse – danach geht es direkt weiter. Der Link gilt 24 Stunden.', 200, { lang, action: ['/cloud', 'Zurück zu den Preisen'] });
+    /** A message page in the sign-up's language: title, text, error and button labels go through the English table (services/cloud-signup-text.ts). */
+    const message = (title: string, text: string, status = 200, o: { lang?: PageLang; action?: [string, string]; head?: string; error?: string; method?: { action: string; label: string; passwords?: boolean } } = {}) => {
+      const lang = o.lang ?? 'de';
+      const t = (x: string) => tx(lang, x);
+      const q = (url: string) => (lang === 'de' || !url.startsWith('/') || url.startsWith('/app') || url.startsWith('/start/') ? url : `${url}${url.includes('?') ? '&' : '?'}lang=${lang}`);
+      return servePage(
+        messagePage(pageCtx(app), {
+          ...o,
+          title: t(title),
+          text: t(text),
+          lang,
+          error: o.error ? t(o.error) : o.error,
+          action: o.action ? [q(o.action[0]), t(o.action[1])] : undefined,
+          method: o.method ? { ...o.method, label: t(o.method.label) } : undefined,
+        }),
+        status,
+      );
+    };
+    const langOfSignup = (s?: { lang?: string } | null): PageLang => pageLang(s?.lang);
 
     // --- Stripe: the Checkout of a verified signup -----------------------------------------------------------------
     /** A promotion code of the operator's Stripe account, or null when it does not exist / is not active. */
@@ -130,7 +155,7 @@ export const cloudSignupModule: Module = {
         metadata: meta,
         subscription_data: { metadata: meta, ...(s.trial_days > 0 ? { trial_period_days: s.trial_days } : {}) },
         billing_address_collection: 'required',
-        locale: 'de',
+        locale: pageLang(signup.lang) === 'de' ? 'de' : 'en',
         ...(promo ? { discounts: [{ promotion_code: promo }] } : { allow_promotion_codes: true }),
         ...(s.stripe_tax ? { automatic_tax: { enabled: true } } : {}),
         ...(s.tax_id_collection ? { tax_id_collection: { enabled: true } } : {}),
@@ -174,7 +199,7 @@ export const cloudSignupModule: Module = {
         if (signup.google_sub) db.insert('auth_identities', { id: id(), user_id: userId, provider: 'google', subject: signup.google_sub, email: signup.email, name: signup.name, created_at: now(), last_login_at: now() });
         const tid = id();
         const trialEnd = !stripe && s.trial_days > 0 ? new Date(Date.now() + s.trial_days * 864e5).toISOString() : null;
-        db.insert('cloud_tenants', { id: tid, name: signup.company, slug, email: signup.email, location_id: loc.id, owner_user_id: userId, coupon: signup.coupon, trial_started_at: s.trial_days > 0 ? now() : null, created_at: now(), updated_at: now() });
+        db.insert('cloud_tenants', { id: tid, name: signup.company, slug, email: signup.email, lang: wlLang(signup.lang), location_id: loc.id, owner_user_id: userId, coupon: signup.coupon, trial_started_at: s.trial_days > 0 ? now() : null, created_at: now(), updated_at: now() });
         db.insert('cloud_locations', { location_id: loc.id, tenant_id: tid, role: 'primary', created_at: now() });
         db.insert('cloud_members', { user_id: userId, tenant_id: tid, role: 'owner', all_locations: 1, created_at: now() });
         const fields = stripe?.sub
@@ -193,16 +218,26 @@ export const cloudSignupModule: Module = {
         return { tid, loc, userId };
       });
       app.services.audit?.({ action: 'cloud.provisioned', summary: `${signup.company} (${signup.plan_key})`, userId: out.userId, locationId: out.loc.id, actor: 'Cloud-Anmeldung' });
+      mailOperators(app, {
+        subject: `Neuer Cloud-Kunde: ${signup.company}`,
+        lines: ['Hallo,', `${signup.company} (${signup.email}) hat ein Cloud-Konto angelegt – Tarif ${PLAN_INFO[signup.plan_key].name}, ${signup.interval === 'year' ? 'jährlich' : 'monatlich'}${cloudSettings(app).trial_days > 0 ? `, Testphase ${cloudSettings(app).trial_days} Tage` : ''}.`],
+        link: `${app.baseUrl()}/app/agency/cloud`,
+        button: 'Cloud-Konsole öffnen',
+      });
       return out;
     }
 
     function welcome(tid: string, signup: Signup) {
       const t = tenantById(app, tid) as Tenant;
       const sub = db.get<{ trial_end: string | null }>('SELECT trial_end FROM saas_subscriptions WHERE location_id = ?', t.location_id);
-      const list = ['Firmendaten ergänzen: Einstellungen → Firma', 'E-Mail-Versand einrichten: Einstellungen → E-Mail & SMS', 'Erste Kontakte anlegen oder importieren', 'Die Akademie öffnen: kurze Touren für jeden Bereich'];
-      if (entitlements(signup.plan_key, cloudSettings(app)).users !== 1) list.push('Kolleginnen und Kollegen einladen: Einstellungen → Cloud-Konto → Team');
-      if (signup.plan_key === 'agency') list.push('Eigenes Branding festlegen und den ersten Kunden-Account anlegen: Einstellungen → Cloud-Konto');
-      return sendCloudMail(app, 'welcome', signup.email, { name: signup.name, company: signup.company, plan: PLAN_INFO[signup.plan_key].name, trial_end: sub?.trial_end ? fmtDay(sub.trial_end) : '', link: appLink(app, '/app'), checklist: list }, { tenantId: tid, dedupe: 'welcome' });
+      const en = langOfSignup(signup) === 'en';
+      const list = en
+        ? ['Complete your company details: Settings → Company', 'Set up sending e-mail: Settings → E-mail & SMS', 'Add or import your first contacts', 'Open the Academy: short tours for every area']
+        : ['Firmendaten ergänzen: Einstellungen → Firma', 'E-Mail-Versand einrichten: Einstellungen → E-Mail & SMS', 'Erste Kontakte anlegen oder importieren', 'Die Akademie öffnen: kurze Touren für jeden Bereich'];
+      if (entitlements(signup.plan_key, cloudSettings(app)).users !== 1) list.push(en ? 'Invite your colleagues: Settings → Cloud account → Team' : 'Kolleginnen und Kollegen einladen: Einstellungen → Cloud-Konto → Team');
+      if (signup.plan_key === 'agency') list.push(en ? 'Set your own branding and create your first client account: Settings → Cloud account' : 'Eigenes Branding festlegen und den ersten Kunden-Account anlegen: Einstellungen → Cloud-Konto');
+      const plan = en ? PLAN_EN[signup.plan_key].name : PLAN_INFO[signup.plan_key].name;
+      return sendCloudMail(app, 'welcome', signup.email, { name: signup.name, company: signup.company, plan, trial_end: sub?.trial_end ? fmtDay(sub.trial_end, en ? 'en' : 'de') : '', link: appLink(app, '/app'), checklist: list }, { tenantId: tid, dedupe: 'welcome' });
     }
 
     /** Stripe confirmed a Checkout (webhook or the customer's return). Safe to call twice. */
@@ -238,13 +273,13 @@ export const cloudSignupModule: Module = {
       if (needsStripe) {
         if (!stripeKeyOf(app)) {
           logCloudEvent(app, null, 'signup_blocked', 'Stripe ist nicht eingerichtet (Agentur → SaaS → Einstellungen)');
-          return message('Bezahlung nicht möglich', 'Die Online-Bezahlung ist gerade nicht eingerichtet. Bitte melde dich beim Anbieter.', 503);
+          return message('Bezahlung nicht möglich', 'Die Online-Bezahlung ist gerade nicht eingerichtet. Bitte melde dich beim Anbieter.', 503, { lang: langOfSignup(signup) });
         }
         try {
           return redirect(await createCheckout(signup), 303);
         } catch (e) {
           db.run(`UPDATE cloud_signups SET status = 'failed', error = ? WHERE id = ?`, (e as Error).message.slice(0, 300), signup.id);
-          return message('Bezahlung gerade nicht möglich', (e as Error).message, 502, { action: ['/cloud', 'Zurück'] });
+          return message('Bezahlung gerade nicht möglich', (e as Error).message, 502, { lang: langOfSignup(signup), action: ['/cloud', 'Zurück'] });
         }
       }
       if (!db.run(`UPDATE cloud_signups SET status = 'provisioning' WHERE id = ? AND status IN ('pending', 'verified', 'failed')`, signup.id).changes) return redirect(`/start/done?s=${signup.id}`, 303);
@@ -253,7 +288,7 @@ export const cloudSignupModule: Module = {
         void welcome(r.tid, signup);
       } catch (e) {
         db.run(`UPDATE cloud_signups SET status = 'failed', error = ? WHERE id = ?`, (e as Error).message.slice(0, 300), signup.id);
-        return message('Das hat nicht geklappt', (e as Error).message, 409, { action: ['/app', 'Zur Anmeldung'] });
+        return message('Das hat nicht geklappt', (e as Error).message, 409, { lang: langOfSignup(signup), action: ['/app', 'Zur Anmeldung'] });
       }
       return redirect(`/start/done?s=${signup.id}`, 303);
     }
@@ -265,13 +300,15 @@ export const cloudSignupModule: Module = {
       const via = b.via === 'google' ? 'google' : 'email';
       const val = (k: string, max = 200) => String(b[k] ?? '').trim().slice(0, max);
       const values = { plan: val('plan', 20), interval: val('interval', 10) === 'year' ? 'year' : 'month', company: val('company', 130), name: val('name', 130), email: normalizeEmail(val('email', 210)), coupon: val('coupon', 70), vat_id: val('vat_id', 30), business: b.business ? '1' : '' };
+      const wl = wlLang(b.lang);
+      const lang = pageLang(wl);
       const fail = (error: string, status = 400) => {
-        const d: SignupData = { ...pricingData(app), values, error, token: formToken(app), google: !!googleReady() };
+        const d: SignupData = { ...pricingData(app), values, error: tx(lang, error), token: formToken(app), google: !!googleReady(), lang: wl };
         return servePage(signupPage(pageCtx(app), d), status);
       };
       if (!s.signup_open) return fail('Neue Anmeldungen sind gerade pausiert.', 503);
       // Bots fill the hidden field: answer like a success, do nothing.
-      if (String(b.website ?? '').trim()) return checkMail();
+      if (String(b.website ?? '').trim()) return checkMail(lang);
       if (!isPlanKey(values.plan)) return fail('Bitte einen Tarif wählen.');
       if (values.company.length < 2 || values.company.length > 120) return fail('Bitte den Firmennamen angeben (2 bis 120 Zeichen).');
       if (values.name.length > 120) return fail('Der Name ist zu lang.');
@@ -293,7 +330,7 @@ export const cloudSignupModule: Module = {
       if (values.coupon && stripeKeyOf(app) && !(await promotion(values.coupon))) return fail('Der Gutscheincode ist unbekannt oder abgelaufen.');
       // The business confirmation rides along with the accepted versions (recordAcceptance reads only the documents).
       const legal = { ...Object.fromEntries(ACCEPTED_DOCS.map((d) => [d, legalCurrent(app, d).version])), ...(business.data ? { b2b: business.data } : {}) };
-      const base = { id: id(), plan_key: values.plan, interval: values.interval, company: values.company, name: values.name, coupon: values.coupon, legal: JSON.stringify(legal), ip: ctx.ip, created_at: now() };
+      const base = { id: id(), plan_key: values.plan, interval: values.interval, company: values.company, name: values.name, coupon: values.coupon, legal: JSON.stringify(legal), ip: ctx.ip, lang: wl, created_at: now() };
 
       if (via === 'google') {
         if (!googleReady()) return fail('Die Anmeldung mit Google ist nicht eingerichtet.');
@@ -314,50 +351,62 @@ export const cloudSignupModule: Module = {
       ctx.setCookie(COOKIE, browser, { maxAge: VERIFY_HOURS * 3600 });
       const passwordHash = await hashPasswordAsync(password);
       if (db.get('SELECT id FROM users WHERE email = ?', values.email)) {
-        if (!throttled(`exists:${values.email}`, 2)) void sendCloudMail(app, 'account_exists', values.email, { link: appLink(app, '/app') });
-        return checkMail();
+        if (!throttled(`exists:${values.email}`, 2)) void sendCloudMail(app, 'account_exists', values.email, { link: appLink(app, '/app') }, { lang });
+        return checkMail(lang);
       }
       const recent = Number(db.get<{ n: number }>(`SELECT COUNT(*) AS n FROM cloud_signups WHERE email = ? AND created_at > ?`, values.email, new Date(Date.now() - 3600_000).toISOString())?.n ?? 0);
-      if (recent >= 3) return checkMail();
+      if (recent >= 3) return checkMail(lang);
       const verify = token(32);
       db.insert('cloud_signups', { ...base, email: values.email, password_hash: passwordHash, browser_hash: sha256(browser), verify_hash: sha256(verify), status: 'pending' });
-      void sendCloudMail(app, 'verify', values.email, { name: values.name, company: values.company, link: appLink(app, `/start/verify/${verify}`) });
-      return checkMail();
+      void sendCloudMail(app, 'verify', values.email, { name: values.name, company: values.company, link: appLink(app, `/start/verify/${verify}`) }, { lang });
+      return checkMail(lang);
     });
 
     // --- e-mail verification: a button, not a GET with side effects (mail scanners open links) ----------------------
     const byVerify = (t: string): Signup | undefined => (/^[A-Za-z0-9_-]{20,100}$/.test(t) ? db.get<Signup>('SELECT * FROM cloud_signups WHERE verify_hash = ?', sha256(t)) : undefined);
     const stale = (s: Signup) => new Date(s.created_at).getTime() < Date.now() - VERIFY_HOURS * 3600_000;
-    const expired = () => message('Link abgelaufen', 'Dieser Link ist nicht mehr gültig. Bitte starte die Anmeldung noch einmal.', 410, { action: ['/start', 'Neu anmelden'] });
+    const expired = (lang: PageLang) => message('Link abgelaufen', 'Dieser Link ist nicht mehr gültig. Bitte starte die Anmeldung noch einmal.', 410, { lang, action: ['/start', 'Neu anmelden'] });
     /** The browser that sent the form (before the proof) or that verified (after it). */
     const ownBrowser = (ctx: { cookies: Record<string, string> }, s: Signup) => !!s.browser_hash && !!ctx.cookies[COOKIE] && sha256(ctx.cookies[COOKIE]) === s.browser_hash;
-    const used = () => message('Link schon benutzt', 'Diese Adresse ist schon bestätigt. Weiter geht es nur in dem Browser, in dem sie bestätigt wurde – oder du startest die Anmeldung neu.', 410, { action: ['/start', 'Neu anmelden'] });
+    const used = (lang: PageLang) => message('Link schon benutzt', 'Diese Adresse ist schon bestätigt. Weiter geht es nur in dem Browser, in dem sie bestätigt wurde – oder du startest die Anmeldung neu.', 410, { lang, action: ['/start', 'Neu anmelden'] });
     /** The verification page: the form's password counts only in the browser that sent the form; anywhere else the person sets it here. */
-    const verifyPage = (t: string, s: Signup, own: boolean, error = '', status = 200) =>
-      own && s.password_hash
-        ? message('Fast geschafft', `Bestätige, dass ${s.email} dir gehört – danach richten wir „${s.company}“ ein.`, status, { error, method: { action: `/start/verify/${t}`, label: 'E-Mail bestätigen und weiter' } })
-        : message('Fast geschafft', `Bestätige, dass ${s.email} dir gehört, und lege dein Passwort fest – danach richten wir „${s.company}“ ein. Ein Passwort, das vorher im Anmeldeformular eingegeben wurde, gilt nicht.`, status, { error, method: { action: `/start/verify/${t}`, label: 'Passwort speichern und weiter', passwords: true } });
+    const verifyPage = (t: string, s: Signup, own: boolean, error = '', status = 200) => {
+      const lang = langOfSignup(s);
+      const en = lang === 'en';
+      return own && s.password_hash
+        ? message('Fast geschafft', en ? `Confirm that ${s.email} is yours – then we set up “${s.company}”.` : `Bestätige, dass ${s.email} dir gehört – danach richten wir „${s.company}“ ein.`, status, { lang, error, method: { action: `/start/verify/${t}`, label: 'E-Mail bestätigen und weiter' } })
+        : message(
+            'Fast geschafft',
+            en
+              ? `Confirm that ${s.email} is yours and set your password – then we set up “${s.company}”. A password entered in the sign-up form before does not count.`
+              : `Bestätige, dass ${s.email} dir gehört, und lege dein Passwort fest – danach richten wir „${s.company}“ ein. Ein Passwort, das vorher im Anmeldeformular eingegeben wurde, gilt nicht.`,
+            status,
+            { lang, error, method: { action: `/start/verify/${t}`, label: 'Passwort speichern und weiter', passwords: true } },
+          );
+    };
     /** Every other open sign-up for the address dies with the first verification: links, passwords and browser bindings. Those already at Stripe stay – provisioning refuses a second account and cancels their subscription. */
     const closeOthers = (email: string, keep: string) =>
       db.run(`UPDATE cloud_signups SET status = 'superseded', password_hash = '', verify_hash = '', browser_hash = '', google_state = '', error = 'Durch eine spätere Bestätigung der Adresse ersetzt' WHERE email = ? AND id <> ? AND status IN ('pending', 'verified', 'failed') AND session_id IS NULL`, email, keep);
 
     router.get('/start/verify/:token', 'public', (ctx) => {
       const s = byVerify(ctx.params.token);
-      if (!s || stale(s) || s.status === 'superseded') return expired();
-      if (s.status === 'done') return message('Dein Konto ist schon bereit', 'Du hast diese Adresse schon bestätigt. Melde dich einfach an.', 200, { action: ['/app', 'Zur Anmeldung'] });
+      if (!s || stale(s) || s.status === 'superseded') return expired(pageLang(langOf(ctx)));
+      const lang = langOfSignup(s);
+      if (s.status === 'done') return message('Dein Konto ist schon bereit', 'Du hast diese Adresse schon bestätigt. Melde dich einfach an.', 200, { lang, action: ['/app', 'Zur Anmeldung'] });
       const own = ownBrowser(ctx, s);
-      if (s.verified_at) return own ? message('Adresse bestätigt', 'Es geht weiter, wo du aufgehört hast.', 200, { method: { action: `/start/verify/${ctx.params.token}`, label: 'Weiter' } }) : used();
+      if (s.verified_at) return own ? message('Adresse bestätigt', 'Es geht weiter, wo du aufgehört hast.', 200, { lang, method: { action: `/start/verify/${ctx.params.token}`, label: 'Weiter' } }) : used(lang);
       return verifyPage(ctx.params.token, s, own);
     });
     router.post('/start/verify/:token', 'public', async (ctx) => {
-      if (throttled(`verify:${ctx.ip}`, 30)) return message('Zu viele Versuche', 'Bitte warte ein paar Minuten.', 429);
+      if (throttled(`verify:${ctx.ip}`, 30)) return message('Zu viele Versuche', 'Bitte warte ein paar Minuten.', 429, { lang: pageLang(langOf(ctx)) });
       const s = byVerify(ctx.params.token);
-      if (!s || stale(s) || s.status === 'superseded') return expired();
-      if (s.status === 'done') return message('Dein Konto ist schon bereit', 'Melde dich einfach an.', 200, { action: ['/app', 'Zur Anmeldung'] });
-      if (db.get('SELECT id FROM users WHERE email = ?', s.email)) return message('Für diese Adresse gibt es schon ein Konto', 'Bitte melde dich an.', 409, { action: ['/app', 'Zur Anmeldung'] });
+      if (!s || stale(s) || s.status === 'superseded') return expired(pageLang(langOf(ctx)));
+      const lang = langOfSignup(s);
+      if (s.status === 'done') return message('Dein Konto ist schon bereit', 'Melde dich einfach an.', 200, { lang, action: ['/app', 'Zur Anmeldung'] });
+      if (db.get('SELECT id FROM users WHERE email = ?', s.email)) return message('Für diese Adresse gibt es schon ein Konto', 'Bitte melde dich an.', 409, { lang, action: ['/app', 'Zur Anmeldung'] });
       const own = ownBrowser(ctx, s);
       // Verified before (e.g. the payment page failed): only the browser that verified goes on – nobody else can reuse the link.
-      if (s.verified_at) return own ? continueSignup(s) : used();
+      if (s.verified_at) return own ? continueSignup(s) : used(lang);
       let passwordHash = s.password_hash;
       if (!own || !passwordHash) {
         const b = ctx.body ?? {};
@@ -368,7 +417,7 @@ export const cloudSignupModule: Module = {
       }
       // Claim the link: of two parallel clicks only one verifies (and sets the password).
       const browser = token(24);
-      if (!db.run(`UPDATE cloud_signups SET verified_at = ?, browser_hash = ?, password_hash = ?, status = 'verified' WHERE id = ? AND verified_at IS NULL AND status = 'pending'`, now(), sha256(browser), passwordHash, s.id).changes) return used();
+      if (!db.run(`UPDATE cloud_signups SET verified_at = ?, browser_hash = ?, password_hash = ?, status = 'verified' WHERE id = ? AND verified_at IS NULL AND status = 'pending'`, now(), sha256(browser), passwordHash, s.id).changes) return used(lang);
       closeOthers(s.email, s.id);
       ctx.setCookie(COOKIE, browser, { maxAge: 24 * 3600 });
       return continueSignup(db.get<Signup>('SELECT * FROM cloud_signups WHERE id = ?', s.id)!);
@@ -385,9 +434,10 @@ export const cloudSignupModule: Module = {
       const state = String(q.state ?? '');
       const signup = state && state.length < 200 ? db.get<Signup>(`SELECT * FROM cloud_signups WHERE google_state = ? AND status = 'pending'`, sha256(state)) : undefined;
       const cookie = ctx.cookies[COOKIE];
-      if (!signup || !cookie || sha256(cookie) !== signup.browser_hash || stale(signup)) return message('Anmeldung abgelaufen', 'Bitte starte die Anmeldung noch einmal.', 400, { action: ['/start', 'Neu anmelden'] });
+      if (!signup || !cookie || sha256(cookie) !== signup.browser_hash || stale(signup)) return message('Anmeldung abgelaufen', 'Bitte starte die Anmeldung noch einmal.', 400, { lang: pageLang(signup?.lang ?? langOf(ctx)), action: ['/start', 'Neu anmelden'] });
+      const lang = langOfSignup(signup);
       db.run(`UPDATE cloud_signups SET google_state = '' WHERE id = ?`, signup.id);
-      if (q.error) return message('Anmeldung abgebrochen', 'Du hast die Anmeldung mit Google abgebrochen. Du kannst es mit E-Mail und Passwort versuchen.', 400, { action: ['/start', 'Zurück'] });
+      if (q.error) return message('Anmeldung abgebrochen', 'Du hast die Anmeldung mit Google abgebrochen. Du kannst es mit E-Mail und Passwort versuchen.', 400, { lang, action: ['/start', 'Zurück'] });
       try {
         const cfg = clientConfig(app, 'google');
         if (!cfg) throw new Error('Die Google-App fehlt');
@@ -397,13 +447,14 @@ export const cloudSignupModule: Module = {
         const claims = await verifyIdToken(t.id_token, jwks, ep.jwks!, { issuer: socialIssuerCheck('google'), audience: cfg.client_id, nonce: signup.google_nonce });
         const ident = identityFromClaims('google', claims);
         if (!ident.email || !ident.emailVerified) throw new Error('Google hat keine bestätigte E-Mail-Adresse übermittelt');
-        if (db.get('SELECT id FROM users WHERE email = ?', ident.email)) return message('Für diese Adresse gibt es schon ein Konto', `${ident.email} hat schon ein Konto. Bitte melde dich an.`, 409, { action: ['/app', 'Zur Anmeldung'] });
+        if (db.get('SELECT id FROM users WHERE email = ?', ident.email))
+          return message('Für diese Adresse gibt es schon ein Konto', lang === 'en' ? `${ident.email} already has an account. Please sign in.` : `${ident.email} hat schon ein Konto. Bitte melde dich an.`, 409, { lang, action: ['/app', 'Zur Anmeldung'] });
         db.run(`UPDATE cloud_signups SET email = ?, name = CASE WHEN name = '' THEN ? ELSE name END, google_sub = ?, verified_at = ?, status = 'verified' WHERE id = ?`, ident.email, ident.name.slice(0, 120), ident.subject, now(), signup.id);
         // Google proved the address: open sign-ups somebody else started for it (with a password of their choosing) end here.
         closeOthers(ident.email, signup.id);
         return continueSignup(db.get<Signup>('SELECT * FROM cloud_signups WHERE id = ?', signup.id)!);
       } catch (e) {
-        return message('Anmeldung mit Google fehlgeschlagen', (e as Error).message.slice(0, 200), 400, { action: ['/start', 'Zurück'] });
+        return message('Anmeldung mit Google fehlgeschlagen', (e as Error).message.slice(0, 200), 400, { lang, action: ['/start', 'Zurück'] });
       }
     });
 
@@ -412,7 +463,7 @@ export const cloudSignupModule: Module = {
       const sid = String(ctx.query.get('session_id') ?? '');
       const own = String(ctx.query.get('s') ?? '');
       let signup = /^cs_[A-Za-z0-9_]+$/.test(sid) ? db.get<Signup>('SELECT * FROM cloud_signups WHERE session_id = ?', sid) : /^[A-Za-z0-9]{16}$/.test(own) ? db.get<Signup>('SELECT * FROM cloud_signups WHERE id = ?', own) : undefined;
-      if (!signup) return message('Danke!', 'Wir richten dein Konto ein. Du bekommst gleich eine E-Mail.', 200, { action: ['/app', 'Zur Anmeldung'] });
+      if (!signup) return message('Danke!', 'Wir richten dein Konto ein. Du bekommst gleich eine E-Mail.', 200, { lang: pageLang(langOf(ctx)), action: ['/app', 'Zur Anmeldung'] });
       if (sid && ['checkout', 'verified', 'failed'].includes(signup.status)) {
         try {
           const session = await saasStripe(app, 'GET', `/v1/checkout/sessions/${encodeURIComponent(sid)}`, { expand: ['subscription'] });
@@ -431,10 +482,12 @@ export const cloudSignupModule: Module = {
           app.services.audit?.({ ctx, action: 'login', summary: `${user.email} (Cloud-Anmeldung)`, userId: user.id, actor: user.name });
           return redirect('/app', 303);
         }
-        return message('Dein Konto ist bereit', `Melde dich mit ${signup.email} an – wir haben dir außerdem eine E-Mail geschickt.`, 200, { action: ['/app', 'Zur Anmeldung'] });
+        const en = langOfSignup(signup) === 'en';
+        return message('Dein Konto ist bereit', en ? `Sign in with ${signup.email} – we have also sent you an e-mail.` : `Melde dich mit ${signup.email} an – wir haben dir außerdem eine E-Mail geschickt.`, 200, { lang: langOfSignup(signup), action: ['/app', 'Zur Anmeldung'] });
       }
-      if (signup.status === 'failed') return message('Das hat nicht geklappt', signup.error || 'Dein Konto konnte nicht angelegt werden. Eine Zahlung wird nicht abgebucht – bitte versuche es noch einmal oder melde dich beim Anbieter.', 409, { action: ['/start', 'Noch einmal'] });
-      return message('Einen Moment …', 'Wir bestätigen gerade deine Zahlung und richten dein Konto ein. Diese Seite lädt sich von selbst neu.', 200, { head: '<meta http-equiv="refresh" content="3">' });
+      const lang = langOfSignup(signup);
+      if (signup.status === 'failed') return message('Das hat nicht geklappt', signup.error || 'Dein Konto konnte nicht angelegt werden. Eine Zahlung wird nicht abgebucht – bitte versuche es noch einmal oder melde dich beim Anbieter.', 409, { lang, action: ['/start', 'Noch einmal'] });
+      return message('Einen Moment …', 'Wir bestätigen gerade deine Zahlung und richten dein Konto ein. Diese Seite lädt sich von selbst neu.', 200, { lang, head: '<meta http-equiv="refresh" content="3">' });
     });
 
     // --- housekeeping: unfinished signups do not stay around ---------------------------------------------------------

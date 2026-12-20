@@ -1,5 +1,6 @@
 import type { App, Module } from '../core/app.js';
 import { HttpError, bad, html, notFound, num, str, type Ctx } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { messagePage } from '../core/page.js';
 import { isValidTz } from '../core/time.js';
 import { centsToMoney, id, now, slugify } from '../core/util.js';
@@ -124,7 +125,7 @@ function throttled(ip: string, max = 15, windowMs = 10 * 60_000): boolean {
   const list = (stamp.get(ip) ?? []).filter((x) => t - x < windowMs);
   list.push(t);
   stamp.set(ip, list);
-  if (stamp.size > 20_000) stamp.clear();
+  trimHits(stamp, 20_000, 10 * 60_000);
   return list.length > max;
 }
 

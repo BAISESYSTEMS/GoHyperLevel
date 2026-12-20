@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { bad } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import type { Stage } from './helpdesk.js';
 
 /**
@@ -318,7 +319,7 @@ export class RateLimiter {
     }
     list.push(at);
     this.hits.set(key, list);
-    if (this.hits.size > 20_000) this.hits.clear();
+    trimHits(this.hits, 20_000, this.windowMs, at);
     return true;
   }
   reset() {

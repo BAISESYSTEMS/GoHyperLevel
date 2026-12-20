@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import type { App } from '../core/app.js';
 import { contentMatches, extFor } from '../core/files.js';
 import { HttpError, bad, notFound, type Ctx } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { id, now, sha256 } from '../core/util.js';
 import { actorOf, isBot, teamUsers, userById, type Actor, type TeamUser } from './collab-actor.js';
 import type { Fts } from './collab-fts.js';
@@ -415,7 +416,7 @@ export function rateLimit(app: App, key: string) {
   if (list.length >= max) throw new HttpError(429, 'Zu viele Nachrichten – bitte kurz warten');
   list.push(t);
   windows.set(key, list);
-  if (windows.size > 5000) windows.clear();
+  trimHits(windows, 5000, windowMs, t);
 }
 
 export interface PostInput {

@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import { trimHits } from '../core/limits.js';
 
 /**
  * Inbound webhooks ("Webhook empfangen" workflow trigger): read fields out of any JSON with
@@ -121,7 +122,7 @@ export class RateLimiter {
     const h = this.hits.get(key);
     if (!h || at - h.start >= 60_000) {
       this.hits.set(key, { n: 1, start: at });
-      if (this.hits.size > 20_000) this.hits.clear();
+      trimHits(this.hits, 20_000, 60_000, at);
       return true;
     }
     h.n++;

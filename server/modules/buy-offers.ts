@@ -1,6 +1,7 @@
 import type { App, Module } from '../core/app.js';
 import { parseJson } from '../core/db.js';
 import { HttpError, bad, html, notFound, num, redirect, str, type Ctx } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { jsonForScript, publicPage } from '../core/page.js';
 import { escapeHtml } from '../core/template.js';
 import { centsToMoney, id, now, token } from '../core/util.js';
@@ -42,7 +43,7 @@ function throttled(ip: string, max = 30, windowMs = 10 * 60_000) {
   const list = (tries.get(ip) ?? []).filter((x) => t - x < windowMs);
   list.push(t);
   tries.set(ip, list);
-  if (tries.size > 20_000) tries.clear();
+  trimHits(tries, 20_000, 10 * 60_000);
   return list.length > max;
 }
 

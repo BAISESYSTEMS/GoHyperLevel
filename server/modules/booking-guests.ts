@@ -1,5 +1,6 @@
 import type { App, LocationRow, Module } from '../core/app.js';
 import { HttpError, notFound } from '../core/http.js';
+import { trimMap } from '../core/limits.js';
 import { textToHtml } from '../core/template.js';
 import { formatInTz } from '../core/time.js';
 import { id, normalizeEmail, now } from '../core/util.js';
@@ -127,7 +128,7 @@ export const bookingGuestsModule: Module = {
         if (list.reduce((s, x) => s + x.n, 0) + n > GUESTS_PER_IP_HOUR) throw new HttpError(429, 'Zu viele Gäste-Einladungen – bitte später noch einmal oder ohne Gäste buchen');
         const entry = { at: t, n };
         byIp.set(ctx.ip, [...list, entry]);
-        if (byIp.size > 20_000) byIp.clear();
+        trimMap(byIp, 20_000, (l) => l.reduce((s, x) => s + (t - x.at < 3600_000 ? x.n : 0), 0));
         try {
           return await next(ctx);
         } catch (e) {

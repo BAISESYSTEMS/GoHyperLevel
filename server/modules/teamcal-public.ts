@@ -1,6 +1,7 @@
 import type { Ctx } from '../core/http.js';
 import { HttpError, bad, html, notFound, num } from '../core/http.js';
 import type { Module } from '../core/app.js';
+import { trimHits } from '../core/limits.js';
 import { messagePage } from '../core/page.js';
 import { addDaysYmd, ymdInTz } from '../core/time.js';
 import { busyFor, computeSlots, getCalendarBySlug, type CalendarRow } from './calendars.js';
@@ -23,7 +24,7 @@ function throttled(ip: string, max = 15, windowMs = 10 * 60_000): boolean {
   const list = (stamp.get(ip) ?? []).filter((x) => t - x < windowMs);
   list.push(t);
   stamp.set(ip, list);
-  if (stamp.size > 20_000) stamp.clear();
+  trimHits(stamp, 20_000, 10 * 60_000);
   return list.length > max;
 }
 const verifyStamp = new Map<string, number>();

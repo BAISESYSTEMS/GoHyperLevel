@@ -1,5 +1,6 @@
 import type { Module } from '../core/app.js';
 import { HttpError, bad, notFound, str, type Ctx } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { id, now, sha256, token } from '../core/util.js';
 import { openSecret, sealSecret } from '../core/secrets.js';
 import { RateLimiter, minimalMessage, transportFromEnv, type ContentMode, type NativeTransport, type PushProvider } from '../services/native-push.js';
@@ -81,7 +82,7 @@ export const pushRelayModule: Module = {
       const recent = (registrations.get(ctx.ip) ?? []).filter((x) => t - x < 3600_000);
       if (recent.length >= REGISTRATIONS_PER_IP_HOUR) throw new HttpError(429, 'Zu viele Registrierungen von dieser Adresse – bitte später erneut');
       registrations.set(ctx.ip, [...recent, t]);
-      if (registrations.size > 10_000) registrations.clear();
+      trimHits(registrations, 10_000, 60 * 60_000);
       const url = str(ctx.body?.url, 'url', { required: true, max: 300 }).replace(/\/+$/, '');
       if (!/^https?:\/\/[^\s/]+/i.test(url)) throw bad('url muss die Adresse der Instanz sein (https://…)');
       const raw = `${TOKEN_PREFIX}${token(32)}`;

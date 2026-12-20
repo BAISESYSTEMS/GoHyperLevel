@@ -1,6 +1,7 @@
 import { SESSION_COOKIE, type Module } from '../core/app.js';
 import { parseJson } from '../core/db.js';
 import { HttpError, bad, html, notFound, redirect, str, type Ctx } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { publicPage } from '../core/page.js';
 import { escapeHtml } from '../core/template.js';
 import { hashPasswordAsync, id, now, sha256, token, verifyPasswordAsync } from '../core/util.js';
@@ -201,7 +202,7 @@ export const ssoModule: Module = {
       const list = (starts.get(ip) ?? []).filter((x) => t - x < 10 * 60_000);
       list.push(t);
       starts.set(ip, list);
-      if (starts.size > 20_000) starts.clear();
+      trimHits(starts, 20_000, 10 * 60_000);
       if (list.length > 40) throw new HttpError(429, 'Zu viele Anmeldeversuche – bitte kurz warten');
     };
 

@@ -1,6 +1,7 @@
 import { createSign, sign as edSign } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { connect } from 'node:http2';
+import { trimHits } from '../core/limits.js';
 
 /**
  * Native push for the apps (FCM for Android, APNs for iOS) – used by the push relay (`PGHL_PUSH_RELAY=1`, modules/push-relay.ts)
@@ -93,7 +94,7 @@ export class RateLimiter {
     if (!h || t - h.at >= 60_000) {
       if (n > limit) return false;
       this.hits.set(key, { n, at: t });
-      if (this.hits.size > 50_000) this.hits.clear();
+      trimHits(this.hits, 50_000, 60_000, t);
       return true;
     }
     if (h.n + n > limit) return false;

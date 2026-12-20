@@ -1,6 +1,7 @@
 import type { Module } from '../core/app.js';
 import { toCsv } from '../core/csv.js';
 import { bad, num, str, text, type Ctx, type RawResult } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { jsonForScript } from '../core/page.js';
 import { escapeHtml } from '../core/template.js';
 import { zonedToUtc, ymdInTz } from '../core/time.js';
@@ -374,7 +375,7 @@ fetch(base+'/api/public/attribution/'+encodeURIComponent(loc)+'/touch',{method:'
       const hits = (touchHits.get(ctx.ip) ?? []).filter((x) => t0 - x < 60_000);
       hits.push(t0);
       touchHits.set(ctx.ip, hits);
-      if (touchHits.size > 20_000) touchHits.clear();
+      trimHits(touchHits, 20_000, 60_000);
       if (hits.length > 120) return { token: '' };
       const loc = app.location(ctx.params.loc);
       if (!loc || !settingsOf(loc.id).enabled || isBot(ctx)) return { token: '' };

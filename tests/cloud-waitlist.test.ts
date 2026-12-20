@@ -247,6 +247,24 @@ describe('cloud mode without Stripe (waitlist on by itself)', () => {
     t.app.services.cloudWaitlist.resetLimits();
   });
 
+  it('mails the admins about a new entry (with the address) – push alone reached nobody who had not switched it on', async () => {
+    mails.length = 0;
+    const landing = await page('/');
+    await t.api.raw('/api/public/cloud-waitlist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: 'neu@example.com', name: 'Nora Neu', plan: 'solo', consent: true, lang: 'en', wt: token(landing.body), utm_source: 'chatgpt.com' }) });
+    await new Promise((res) => setTimeout(res, 20));
+    const m = mails.find((x) => x.subject === 'Neu auf der Cloud-Warteliste: neu@example.com');
+    expect(m?.to).toBe('chef@example.com');
+    expect(m.text).toContain('Nora Neu (neu@example.com) hat sich auf die Cloud-Warteliste eingetragen – Tarif Cloud Solo, Sprache EN, Quelle chatgpt.com.');
+    expect(m.text).toContain('/app/agency/cloud?tab=waitlist');
+    // the launch notice waits for the cloud to open
+    const a = (await t.api.get('/api/cloud/waitlist/announce')).data;
+    expect(a).toMatchObject({ blocked: 'waitlist', mail_ready: true, notified: 0 });
+    expect(a.pending).toBeGreaterThan(0);
+    expect((await t.api.post('/api/cloud/waitlist/announce', { confirm: a.pending })).status).toBe(409);
+    expect(count('SELECT COUNT(*) AS n FROM cloud_waitlist WHERE notified_at IS NOT NULL')).toBe(0);
+    t.app.services.cloudWaitlist.resetLimits();
+  });
+
   it('needs the consent, a valid address and a fresh form; ignores bots; limits the rate', async () => {
     const post = async (body: Record<string, unknown>) => {
       const r = await t.api.raw('/api/public/cloud-waitlist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
@@ -366,6 +384,7 @@ describe('cloud mode with Stripe', () => {
     env('PGHL_CLOUD_WAITLIST', prev);
   });
   const { signUp, createCustomer } = cloudKit(() => t, stripe, mails);
+  const count = (sql: string, ...a: unknown[]) => Number(t.app.db.get<{ n: number }>(sql, ...a)!.n);
 
   it('keeps the signup and Checkout working while the waitlist is off', async () => {
     expect((await t.api.get('/api/version')).data.cloud.waitlist).toBe(false);
@@ -379,6 +398,120 @@ describe('cloud mode with Stripe', () => {
     const r = await t.api.raw('/api/public/cloud-waitlist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: 'z@example.com', consent: true }) });
     expect(r.status).toBe(404);
     expect((await t.api.get('/api/public/cloud-waitlist')).data).toEqual({ enabled: false });
+  });
+
+  it('tells the admins about a new customer by mail', async () => {
+    const m = mails.find((x) => x.subject === 'Neuer Cloud-Kunde: Offen GmbH');
+    expect(m?.to).toBe('chef@example.com');
+    expect(m!.text).toContain('Offen GmbH (offen@example.com) hat ein Cloud-Konto angelegt – Tarif Cloud Team & Company, monatlich');
+  });
+
+  it('sends the launch notice once per entry, in its language, with a link that deletes the entry', async () => {
+    const add = (email: string, lang: string, plan: string, name = '') =>
+      t.app.db.run(
+        `INSERT INTO cloud_waitlist (id, email, name, plan, lang, source, consent_text, consent_at, ip_hash, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 'Cloud-Warteliste', 'ok', ?, '', ?, ?)`,
+        `wl-${lang}`, email, name, plan, lang, '2026-11-10T16:23:02.184Z', '2026-11-10T16:23:02.184Z', '2026-11-10T16:23:02.184Z',
+      );
+    add('de@example.com', 'de', 'team', 'Dora');
+    add('en@example.com', 'en', 'agency', 'Josué');
+    add('es@example.com', 'es', '');
+    const a = (await t.api.get('/api/cloud/waitlist/announce')).data;
+    expect(a).toMatchObject({ pending: 3, notified: 0, blocked: null, mail_ready: true });
+    expect(a.preview.de.subject).toBe('Die HyperLevel Cloud ist offen');
+    expect(a.preview.en.subject).toBe('HyperLevel Cloud is open');
+    expect(a.preview.es.subject).toBe('HyperLevel Cloud ya está abierta');
+    // a test to the own address changes nothing on the list
+    mails.length = 0;
+    expect((await t.api.post('/api/cloud/waitlist/announce/test', { lang: 'en' })).data).toEqual({ ok: true, to: 'chef@example.com' });
+    expect(mails.map((m) => m.subject)).toEqual(['HyperLevel Cloud is open']);
+    expect((await t.api.get('/api/cloud/waitlist/announce')).data.pending).toBe(3);
+    // the number must be confirmed – a stale page sends nothing
+    expect((await t.api.post('/api/cloud/waitlist/announce', { confirm: 2 })).status).toBe(409);
+    mails.length = 0;
+    const r = await t.api.post('/api/cloud/waitlist/announce', { confirm: 3 });
+    expect(r.data).toMatchObject({ sent: 3, failed: [], pending: 0, notified: 3 });
+    const by = (to: string) => mails.find((m) => m.to === to)!;
+    expect(by('de@example.com').subject).toBe('Die HyperLevel Cloud ist offen');
+    expect(by('de@example.com').text).toContain('Hallo Dora,');
+    expect(by('de@example.com').text).toContain('am 10. November 2026 auf die Warteliste');
+    expect(by('de@example.com').text).toContain(`Konto anlegen: ${t.app.baseUrl()}/start?plan=team&utm_source=waitlist`);
+    expect(by('de@example.com').text).toContain('Du kannst 14 Tage kostenlos testen');
+    const en = by('en@example.com');
+    expect(en.text).toContain('Hi Josué,');
+    expect(en.text).toContain('You were interested in Cloud Agency');
+    expect(en.text).toContain(`${t.app.baseUrl()}/start?plan=agency&lang=en&utm_source=waitlist`);
+    expect(en.html).toContain('<html lang="en">');
+    expect(by('es@example.com').text).toContain('Hola:');
+    expect(by('es@example.com').text).not.toContain('Te interesaba');
+    // never twice
+    mails.length = 0;
+    expect((await t.api.post('/api/cloud/waitlist/announce', { confirm: 0 })).data).toMatchObject({ sent: 0, pending: 0 });
+    expect(mails).toEqual([]);
+    expect((await t.api.get('/api/cloud/waitlist')).data.items.find((x: any) => x.email === 'en@example.com').notified_at).toBeTruthy();
+    // the delete link: GET asks (mail scanners), POST deletes; a forged link does nothing
+    const link = /Remove me from the waitlist: (\S+)/.exec(en.text)![1].replace(t.app.baseUrl(), '');
+    expect(link).toMatch(/^\/cloud\/waitlist\/remove\/wl-en\/[0-9a-f]{32}\?lang=en$/);
+    const ask = await t.api.raw(link);
+    expect(ask.status).toBe(200);
+    const askHtml = await ask.text();
+    expect(askHtml).toContain('Delete your entry (en@example.com) from the waitlist?');
+    expect(askHtml).toContain('<html lang="en">');
+    expect(count(`SELECT COUNT(*) AS n FROM cloud_waitlist WHERE id = 'wl-en'`)).toBe(1);
+    expect((await t.api.raw(link.replace(/[0-9a-f]{32}/, '0'.repeat(32)), { method: 'POST' })).status).toBe(404);
+    const done = await browser(t.base).form(link, {});
+    expect(done.status).toBe(200);
+    expect(count(`SELECT COUNT(*) AS n FROM cloud_waitlist WHERE id = 'wl-en'`)).toBe(0);
+    expect((await t.api.raw(link)).status).toBe(404);
+    // only admins
+    for (const [method, path] of [['GET', '/api/cloud/waitlist/announce'], ['POST', '/api/cloud/waitlist/announce'], ['POST', '/api/cloud/waitlist/announce/test']])
+      expect((await t.api.raw(path, { method, headers: { 'x-pghl': '1' } })).status, `${method} ${path}`).toBe(401);
+  });
+
+  it('speaks English to an English sign-up: pricing, form, errors, mails, Checkout – and remembers it on the account', async () => {
+    const pricing = await (await t.api.raw('/cloud?lang=en')).text();
+    expect(pricing).toContain('<html lang="en">');
+    expect(pricing).toContain('Software that adapts to you.');
+    expect(pricing).toContain('Cloud Agency');
+    expect(pricing).toContain('/start?plan=team&amp;interval=month&amp;lang=en');
+    expect(pricing).not.toMatch(/Häufige Fragen|Monatlich|Alle Funktionen/);
+    // the browser's language counts when the link has none; German stays the default
+    expect(await (await t.api.raw('/cloud', { headers: { 'accept-language': 'en-US,en;q=0.9' } })).text()).toContain('<html lang="en">');
+    expect(await (await t.api.raw('/cloud')).text()).toContain('<html lang="de">');
+    const b = browser(t.base);
+    const page = await b.get('/start?plan=agency&lang=en');
+    expect(page.text).toContain('Create your account');
+    expect(page.text).toContain('<input type="hidden" name="lang" value="en">');
+    expect(page.text).toContain('the German version is binding');
+    const tok = /name="t" value="([^"]+)"/.exec(page.text)![1];
+    const form = { plan: 'agency', interval: 'month', company: 'Lion Ltd', name: 'Leo Lion', email: 'leo@example.com', password: 'secret1234', agb: '1', avv: '1', datenschutz: '1', business: '1', t: tok, via: 'email', lang: 'en' };
+    const bad = await b.form('/start', { ...form, password: 'short' });
+    expect(bad.status).toBe(400);
+    expect(bad.text).toContain('The password needs 8 to 200 characters.');
+    mails.length = 0;
+    const r = await b.form('/start', form);
+    expect(r.status).toBe(200);
+    expect(r.text).toContain('Please check your inbox');
+    const mail = mails.find((m) => m.to === 'leo@example.com')!;
+    expect(mail.subject).toBe('Please confirm your e-mail address – HyperLevel');
+    expect(mail.text).toContain('Hi Leo Lion,');
+    expect(mail.text).toContain('Best regards');
+    const link = /(https?:\/\/\S+\/start\/verify\/\S+)/.exec(mail.text)![1].replace(/^https?:\/\/[^/]+/, '');
+    const ask = await b.get(link);
+    expect(ask.text).toContain('Almost done');
+    expect(ask.text).toContain('Confirm e-mail and continue');
+    const go = await b.form(link, {});
+    expect(go.status).toBe(303);
+    const sid = go.location.split('/').pop()!;
+    expect(stripe.called('POST', '/v1/checkout/sessions').at(-1)!.params.get('locale')).toBe('en');
+    stripe.complete(sid);
+    mails.length = 0;
+    expect((await b.get(`/start/done?session_id=${sid}`)).location).toBe('/app');
+    expect(t.app.db.get<any>(`SELECT lang FROM cloud_tenants WHERE email = 'leo@example.com'`)!.lang).toBe('en');
+    await new Promise((res) => setTimeout(res, 20));
+    const welcome = mails.find((m) => m.to === 'leo@example.com')!;
+    expect(welcome.subject).toBe('Welcome to HyperLevel – your account is ready');
+    expect(welcome.text).toContain('plan Cloud Agency');
+    expect(welcome.text).toContain('Invite your colleagues');
   });
 
   it('PGHL_CLOUD_WAITLIST=1 closes signup and Checkout even with Stripe – existing customers keep their account', async () => {

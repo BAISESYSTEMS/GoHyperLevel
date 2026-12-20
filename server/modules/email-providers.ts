@@ -1,5 +1,7 @@
 import type { App, LocationRow, Module } from '../core/app.js';
 import { HttpError, bad, notFound, str, type Ctx } from '../core/http.js';
+import { dataLang, dataText } from '../i18n/data.js';
+import { INTEGRATIONS_TEXTS } from '../i18n/data/integrations.js';
 import { applyDelivery, channelFetch, deleteAccount, firstSeen, forgetSeen, getAccount, header, noteError, noteWebhook, safeEqual, saveAccount, secretsSet, type ChannelAccount } from '../services/channel-kit.js';
 import { MAIL_PROVIDERS, isMailProvider, parseBrevo, parseMailgun, parseMultipart, parsePostmark, parseResend, parseSesMessage, sendMail, testMail, verifyMailgun, verifySns, verifySvix, isSnsHost, type MailProvider, type MailWebhook } from '../services/email-providers.js';
 import { receiveMessage, type OutMail } from '../services/messaging.js';
@@ -123,7 +125,7 @@ export const emailProvidersModule: Module = {
       try {
         const info = await testMail(p, mailCreds(a), fetcher());
         noteError(app, ctx.locationId, chan(p), null);
-        return { ok: true, info };
+        return { ok: true, info: dataText(info, dataLang(ctx.req), INTEGRATIONS_TEXTS) };
       } catch (e) {
         throw new HttpError(502, (e as Error).message);
       }

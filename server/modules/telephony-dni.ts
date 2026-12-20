@@ -3,6 +3,7 @@ import type { Module } from '../core/app.js';
 import { bad, notFound, num, str, text } from '../core/http.js';
 import { id, now } from '../core/util.js';
 import { toCsv } from '../core/csv.js';
+import { trimHits } from '../core/limits.js';
 import { ymdInTz, zonedToUtc } from '../core/time.js';
 import { CONSENT_COOKIE, VISITOR_COOKIE, parseTouch, sourceLabel, verifyVisitor } from '../services/attribution.js';
 import { dniScript, formatDisplay, matchesSources, pickNumber } from '../services/dni.js';
@@ -222,7 +223,7 @@ export const telephonyDniModule: Module = {
       const list = (hits.get(ctx.ip) ?? []).filter((x) => t0 - x < 60_000);
       list.push(t0);
       hits.set(ctx.ip, list);
-      if (hits.size > 20_000) hits.clear();
+      trimHits(hits, 20_000, 60_000);
       if (list.length > 120) return shown('');
       const loc = app.location(ctx.params.loc);
       const b = ctx.body ?? {};

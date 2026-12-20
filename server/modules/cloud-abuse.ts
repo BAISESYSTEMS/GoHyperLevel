@@ -1,6 +1,7 @@
 import type { App, Module } from '../core/app.js';
 import { domainAlias } from '../core/domains.js';
 import { bad, HttpError, notFound, str, type Auth, type Ctx } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { id, now, sha256 } from '../core/util.js';
 import { CATEGORIES, cleanReport, pauseReason, REPORT_STATUS, reportForm, WINDOW } from '../services/cloud-abuse.js';
 import { messagePage } from '../services/cloud-pages.js';
@@ -240,7 +241,7 @@ export const cloudAbuseModule: Module = {
     const throttled = (key: string, max: number) => {
       const t = Date.now();
       const list = (hits.get(key) ?? []).filter((x) => t - x < 3600_000);
-      if (hits.size > 20_000) hits.clear();
+      trimHits(hits, 20_000, 60 * 60_000);
       list.push(t);
       hits.set(key, list);
       return list.length > max;

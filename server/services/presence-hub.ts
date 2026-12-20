@@ -13,6 +13,7 @@ import { randomUUID } from 'node:crypto';
 import { PassThrough } from 'node:stream';
 import { CURSOR_MIN_MS, PRESENCE_TTL_MS, SAVED_MIN_MS, cursorsOn, maySeePage, type PresencePrefs } from './presence-model.js';
 import { byeEvent, type ByeReason, type LoginCheck } from './stream-login.js';
+import { trimHits } from '../core/limits.js';
 
 /** The rights of a receiver, refreshed on every check of its stream. */
 export interface PresenceViewer {
@@ -151,9 +152,10 @@ export class PresenceHub {
     const t = this.now();
     let p = this.posts.get(userId);
     if (!p || t - p.at >= 60_000) {
-      if (!p && this.posts.size >= 10_000) this.posts.clear();
-      p = { at: t, n: 0 };
+      p = { at: t, n: 1 };
       this.posts.set(userId, p);
+      trimHits(this.posts, 10_000, 60_000, t);
+      return true;
     }
     return ++p.n <= PRESENCE_POSTS_PER_MINUTE;
   }

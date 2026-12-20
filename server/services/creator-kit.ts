@@ -1,6 +1,7 @@
 import { createHmac } from 'node:crypto';
 import type { App } from '../core/app.js';
 import { HttpError, type Ctx } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { centsToMoney, safeEqual } from '../core/util.js';
 import { openSecret } from '../core/secrets.js';
 import { addTags, removeTags } from './contacts.js';
@@ -156,7 +157,7 @@ export function limiter(max: number, windowMs: number) {
     const list = (hits.get(key) ?? []).filter((x) => t - x < windowMs);
     list.push(t);
     hits.set(key, list);
-    if (hits.size > 20_000) hits.clear();
+    trimHits(hits, 20_000, windowMs, t);
     return list.length > max;
   };
 }

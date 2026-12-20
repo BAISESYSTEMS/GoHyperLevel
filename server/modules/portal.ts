@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import type { LocationRow, Module } from '../core/app.js';
 import { parseJson } from '../core/db.js';
 import { html, redirect, type Ctx, type RawResult } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { escapeHtml } from '../core/template.js';
 import { normalizeEmail, now, sha256, token } from '../core/util.js';
 import { getContact, logActivity } from '../services/contacts.js';
@@ -199,7 +200,7 @@ export const portalModule: Module = {
       const list = (ipHits.get(ip) ?? []).filter((x) => t - x < WINDOW_MS);
       list.push(t);
       ipHits.set(ip, list);
-      if (ipHits.size > 20_000) ipHits.clear();
+      trimHits(ipHits, 20_000, WINDOW_MS);
       return list.length > REQUESTS_PER_IP;
     };
     /** Test hook: tests capture the login mail instead of sending it. */

@@ -1,5 +1,6 @@
 import type { App, Module } from '../core/app.js';
 import { HttpError, bad, notFound } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { getCalendarBySlug, type CalendarRow } from './calendars.js';
 import { getConfig } from '../services/teamcal-engine.js';
 import { bookTeam, cancelAppointment } from '../services/teamcal-book.js';
@@ -18,7 +19,7 @@ function throttled(ip: string, max = 10, windowMs = 10 * 60_000): boolean {
   const list = (stamp.get(ip) ?? []).filter((x) => t - x < windowMs);
   list.push(t);
   stamp.set(ip, list);
-  if (stamp.size > 20_000) stamp.clear();
+  trimHits(stamp, 20_000, 10 * 60_000);
   return list.length > max;
 }
 

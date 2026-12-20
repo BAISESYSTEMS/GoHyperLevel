@@ -6,6 +6,42 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
 
 ## [Unreleased]
 
+## [1.0.82] – 2026-12-20
+
+### Added
+- **`PGHL_TRUSTED_PROXIES`:** IP addresses and CIDR networks whose `X-Forwarded-For` counts. The default, loopback and private
+  networks, covers a proxy on the same host or in the same Docker network. Only a proxy that connects from a public address
+  has to be listed; the log says so once when a header was ignored.
+
+### Fixed
+- **Resend: "Test connection" with a send-only key.** A key with "Sending access" showed a red error although it can send; it now counts
+  as connected. A wrong key still shows the error. The reply-to field says where replies go when it is empty.
+
+### Security
+- **Made-up visitor addresses:** with `PGHL_BEHIND_PROXY=1` (the Docker default) and port 4700 reachable without the proxy,
+  anyone could send their own `X-Forwarded-For` and so dodge the per-address rate limits and the login lockout. The header now
+  only counts when the connection comes from a trusted proxy, and it can never claim to be the server itself. Reported by
+  FrankieBot.
+- **Full counters no longer reset everyone:** rate limits and login lockouts used to start over for all visitors once a counter
+  held too many addresses. Now expired and low counters go first, and whoever is blocked stays blocked. Parallel wrong
+  passwords from one address are all counted, too.
+
+## [1.0.81] – 2026-12-18
+
+### Added
+- **Cloud: mail to the operator** for every new waitlist entry and every new cloud customer (push alone reached only admins who had
+  switched it on in a browser – nobody, so far).
+- **Cloud: launch notice to the waitlist** – preview in German, English and Spanish, a test to yourself, then one mail per entry in its
+  language with a button to the sign-up and a link that deletes the entry. Never twice, never while the cloud is still closed.
+- **Cloud in English:** pricing page, sign-up, every message of the sign-up flow, Stripe Checkout and all system mails follow the
+  customer's language (`?lang=en`, else the browser); the language is stored on the account.
+
+## [1.0.80] – 2026-12-15
+
+### Changed
+- **The hero crowd walks:** the people under the landing page hero wander a little to the left and right at their own pace,
+  pause, bob as they step and turn to face where they go. The person who is being answered stands still. Reduced motion keeps them still.
+
 ## [1.0.79] – 2026-12-15
 
 ### Changed

@@ -1,6 +1,7 @@
 import type { Module } from '../core/app.js';
 import { isRelay } from '../core/app.js';
 import { HttpError, notFound, redirect, str, type Ctx, type RawResult, type User } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { messagePage } from '../core/page.js';
 import { id, now, sha256, token } from '../core/util.js';
 import {
@@ -61,6 +62,7 @@ const LIMITS: Record<string, [max: number, windowMs: number]> = {
   revoke: [120, 60_000],
   consent: [30, 60_000],
 };
+const LONGEST_WINDOW = Math.max(...Object.values(LIMITS).map(([, windowMs]) => windowMs));
 const hits = new Map<string, { n: number; at: number }>();
 function limited(bucket: keyof typeof LIMITS, who: string): boolean {
   const [max, windowMs] = LIMITS[bucket];
@@ -68,8 +70,8 @@ function limited(bucket: keyof typeof LIMITS, who: string): boolean {
   const t = Date.now();
   const h = hits.get(k);
   if (!h || t - h.at > windowMs) {
-    if (hits.size > 50_000) hits.clear();
     hits.set(k, { n: 1, at: t });
+    trimHits(hits, 50_000, LONGEST_WINDOW, t);
     return false;
   }
   return ++h.n > max;

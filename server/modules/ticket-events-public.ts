@@ -1,5 +1,6 @@
 import type { App, Module } from '../core/app.js';
 import { HttpError, html, notFound, redirect, type Ctx } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { jsonForScript, messagePage, publicPage } from '../core/page.js';
 import { escapeHtml } from '../core/template.js';
 import { formatInTz } from '../core/time.js';
@@ -22,7 +23,7 @@ function throttled(key: string, max: number, windowMs = 10 * 60_000): boolean {
   const list = (hits.get(key) ?? []).filter((x) => t - x < windowMs);
   list.push(t);
   hits.set(key, list);
-  if (hits.size > 20_000) hits.clear();
+  trimHits(hits, 20_000, 10 * 60_000);
   return list.length > max;
 }
 

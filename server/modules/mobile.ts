@@ -2,6 +2,7 @@ import type { IncomingMessage } from 'node:http';
 import type { Module } from '../core/app.js';
 import { cached } from '../core/cache.js';
 import { HttpError, bad, notFound, str, type Ctx } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { zonedToUtc } from '../core/time.js';
 import { centsToMoney, id, now, sha256, token } from '../core/util.js';
 import {
@@ -53,7 +54,7 @@ function rateLimited(deviceId: string): boolean {
   const h = hits.get(deviceId);
   if (!h || t - h.at > 60_000) {
     hits.set(deviceId, { n: 1, at: t });
-    if (hits.size > 20_000) hits.clear();
+    trimHits(hits, 20_000, 60_000);
     return false;
   }
   h.n++;

@@ -2,6 +2,7 @@ import { createHmac } from 'node:crypto';
 import type { Module } from '../core/app.js';
 import { parseJson, parseRows } from '../core/db.js';
 import { HttpError, bad, notFound, redirect, text, type Ctx } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { id, normalizeEmail, now, safeEqual } from '../core/util.js';
 import { centsToMoney } from '../core/util.js';
 import { getContact, upsertContact } from '../services/contacts.js';
@@ -92,7 +93,7 @@ function limited(key: string, max: number, windowMs: number): boolean {
   const list = (hits.get(key) ?? []).filter((x) => t - x < windowMs);
   list.push(t);
   hits.set(key, list);
-  if (hits.size > 30_000) hits.clear();
+  trimHits(hits, 30_000, 60 * 60_000);
   return list.length > max;
 }
 

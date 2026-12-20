@@ -40,7 +40,8 @@ sudo useradd --system --home /var/lib/gohigh gohigh && sudo mkdir -p /var/lib/go
 sudo systemctl daemon-reload && sudo systemctl enable --now gohigh
 ```
 
-`PGHL_BEHIND_PROXY=1` tells HyperLevel to read client IPs from `X-Forwarded-For` (rate limits, audit log); on
+`PGHL_BEHIND_PROXY=1` tells HyperLevel to read client IPs from `X-Forwarded-For` (rate limits, audit log) when the
+connection comes from this machine or a private network (other proxies: `PGHL_TRUSTED_PROXIES`); on
 its own it also makes HyperLevel listen on all interfaces, so `PGHL_HOST=127.0.0.1` keeps it local when the proxy
 runs on the same machine.
 

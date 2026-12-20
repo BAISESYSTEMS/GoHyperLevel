@@ -2,6 +2,7 @@ import type { App, Module } from '../core/app.js';
 import { parseJson, parseRows } from '../core/db.js';
 import { cached } from '../core/cache.js';
 import { HttpError, bad, html, notFound, num, str } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { messagePage, publicPage } from '../core/page.js';
 import { escapeHtml, render } from '../core/template.js';
 import { centsToMoney, id, now, token } from '../core/util.js';
@@ -816,7 +817,7 @@ export const paymentsModule: Module = {
       const list = (hits.get(ip) ?? []).filter((x) => t - x < 60_000);
       list.push(t);
       hits.set(ip, list);
-      if (hits.size > 5000) hits.clear();
+      trimHits(hits, 5000, 60_000);
       return list.length > 40;
     };
     router.get('/i/:token/pdf', 'public', (ctx) => {

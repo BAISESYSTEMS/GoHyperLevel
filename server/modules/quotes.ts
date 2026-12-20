@@ -1,5 +1,6 @@
 import type { Module } from '../core/app.js';
 import { HttpError, bad, clampLimit, html, notFound, str, type Ctx } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { messagePage } from '../core/page.js';
 import { now } from '../core/util.js';
 import { SYSTEM, convertEstimate, mustInvoice } from '../services/invoice-flow.js';
@@ -260,7 +261,7 @@ export const quotesModule: Module = {
       const list = (hits.get(ip) ?? []).filter((x) => t - x < 60_000);
       list.push(t);
       hits.set(ip, list);
-      if (hits.size > 5000) hits.clear();
+      trimHits(hits, 5000, 60_000);
       return list.length > per;
     };
     const open = (tok: string): QuoteRow => {

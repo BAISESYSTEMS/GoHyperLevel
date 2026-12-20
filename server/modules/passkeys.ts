@@ -1,5 +1,6 @@
 import type { App, Module } from '../core/app.js';
 import { HttpError, bad, notFound, str, type Ctx } from '../core/http.js';
+import { trimHits } from '../core/limits.js';
 import { id, now, token } from '../core/util.js';
 import { WebAuthnError, verifyAssertion, verifyRegistration, type CredentialJSON } from '../services/webauthn.js';
 import { getBranding } from './agency.js';
@@ -190,7 +191,7 @@ export const passkeysModule: Module = {
       const list = (hits.get(ip) ?? []).filter((x) => t - x < 10 * 60_000);
       list.push(t);
       hits.set(ip, list);
-      if (hits.size > 20_000) hits.clear();
+      trimHits(hits, 20_000, 10 * 60_000);
       if (list.length > 60) throw new HttpError(429, 'Zu viele Versuche – bitte kurz warten');
     };
     const methodOn = (ctx: Ctx) => {
