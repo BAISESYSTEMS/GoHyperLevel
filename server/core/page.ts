@@ -1,10 +1,11 @@
 import { escapeHtml } from './template.js';
+import type { GuestT } from '../i18n/guest.js';
 
 /** Shell for the public, server-rendered pages (booking, forms, funnels, invoices, reviews). */
-export function publicPage(opts: { title: string; body: string; head?: string; color?: string; embed?: boolean; description?: string }): string {
+export function publicPage(opts: { title: string; body: string; head?: string; color?: string; embed?: boolean; description?: string; lang?: string }): string {
   const color = /^#[0-9a-f]{3,8}$/i.test(opts.color ?? '') ? opts.color : '#2563eb';
   return `<!doctype html>
-<html lang="de">
+<html lang="${/^[a-z]{2}$/.test(opts.lang ?? '') ? opts.lang : 'de'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,13 +42,15 @@ ${opts.body}
 </html>`;
 }
 
-export function messagePage(title: string, message: string): string {
-  return publicPage({ title, body: `<div class="wrap"><div class="card"><h1>${escapeHtml(title)}</h1><p class="muted">${escapeHtml(message)}</p></div></div>` });
+export function messagePage(title: string, message: string, t?: GuestT): string {
+  if (t) [title, message] = [t(title), t(message)];
+  return publicPage({ lang: t?.lang, title, body: `<div class="wrap"><div class="card"><h1>${escapeHtml(title)}</h1><p class="muted">${escapeHtml(message)}</p></div></div>` });
 }
 
 /** For public pages that only work with JavaScript (booking, webinar, review): a short hint for visitors without it, like the forms have. */
-export function noscriptNotice(what: string): string {
-  return `<noscript><p class="error">Bitte JavaScript einschalten, um ${escapeHtml(what)}.</p></noscript>`;
+export function noscriptNotice(what: string, t?: GuestT): string {
+  const de = `Bitte JavaScript einschalten, um ${what}.`;
+  return `<noscript><p class="error">${escapeHtml(t ? t(de) : de)}</p></noscript>`;
 }
 
 /** Serializes data for a <script> block without letting it close the tag. */

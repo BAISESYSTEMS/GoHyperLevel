@@ -20,7 +20,7 @@ import { DealForecastPanel } from './DealForecast';
 
 // Positions, quotes and call notes of a deal (Vertrieb): a chunk of its own, loaded when a deal is opened.
 const { DealSales } = lazyPages(() => import('./SalesDeal'), 'DealSales');
-const CURRENCIES = ['EUR', 'USD', 'CHF', 'GBP'];
+const CURRENCIES = ['EUR', 'USD', 'CHF', 'GBP', 'HUF'];
 const OTHER_REASON = '__other';
 
 function PipelineEditor({ pipeline, onClose, onSaved }: { pipeline?: any; onClose: () => void; onSaved: () => void }) {
