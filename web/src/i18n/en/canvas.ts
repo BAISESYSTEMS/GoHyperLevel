@@ -625,4 +625,5 @@ export default {
   'Mond': 'Moon',
   'Farben': 'Colours',
   'Pinsel': 'Brush',
+  '{n} live': '{n} live',
 } satisfies Catalog;

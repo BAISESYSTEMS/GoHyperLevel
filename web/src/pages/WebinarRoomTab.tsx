@@ -86,7 +86,7 @@ export function RoomTab({ form, set, w }: TabProps) {
             {room.scripted.map((m: any, i: number) => (
               <div className="wb-line wb-top" key={m.id ?? i}>
                 <MomentInput label={tx('Zeitpunkt')} value={m.at_s} max={dur} onChange={(s) => set(`settings.room.scripted.${i}.at_s`, s)} />
-                <input value={m.name} placeholder="Name" aria-label="Name" style={{ width: 120 }} onChange={(e) => set(`settings.room.scripted.${i}.name`, e.target.value)} />
+                <input value={m.name} placeholder={tx('Name')} aria-label={tx('Name')} style={{ width: 120 }} onChange={(e) => set(`settings.room.scripted.${i}.name`, e.target.value)} />
                 <input className="grow" value={m.text} placeholder={tx('Nachricht')} aria-label={tx('Nachricht')} onChange={(e) => set(`settings.room.scripted.${i}.text`, e.target.value)} />
                 <button type="button" className="icon-btn" aria-label={tx('Entfernen')} onClick={() => set('settings.room.scripted', room.scripted.filter((_: any, j: number) => j !== i))}>
                   ✕
@@ -146,7 +146,7 @@ export function RoomTab({ form, set, w }: TabProps) {
             </Field>
             <div className="grid2">
               <Field label={tx('Führt zu')}>
-                <Select value={target.type} onChange={(v) => set('settings.offer.target', v === 'product' ? { type: 'product', product_id: '' } : v === 'form' ? { type: 'form', form_id: '' } : { type: 'url', url: '' })} options={[['product', 'Produkt (Kaufseite)'], ['form', 'Formular / Bestellformular'], ['url', 'Link']]} />
+                <Select value={target.type} onChange={(v) => set('settings.offer.target', v === 'product' ? { type: 'product', product_id: '' } : v === 'form' ? { type: 'form', form_id: '' } : { type: 'url', url: '' })} options={[['product', tx('Produkt (Kaufseite)')], ['form', tx('Formular / Bestellformular')], ['url', 'Link']]} />
               </Field>
               <Field label={target.type === 'product' ? tx('Produkt') : target.type === 'form' ? tx('Formular') : tx('Adresse')}>
                 {target.type === 'product' && <Select value={target.product_id} placeholder={tx('Produkt wählen …')} onChange={(v) => set('settings.offer.target.product_id', v)} options={(products.data ?? []).map((p: any) => [p.id, p.name] as [string, string])} />}
@@ -205,7 +205,7 @@ export function RemindersTab({ form, set }: TabProps) {
                 <b>{r.offset_min === 0 ? tx('Beim Start') : tx('Vor dem Start')}</b>
                 <input type="number" min={0} value={n} aria-label={tx('Anzahl')} style={{ width: 80 }} onChange={(e) => put({ offset_min: Math.max(0, Number(e.target.value) || 0) * (UNITS.find((u) => u[0] === unit)?.[2] ?? 1) })} />
                 <Select value={unit} onChange={(u) => put({ offset_min: n * (UNITS.find((x) => x[0] === u)?.[2] ?? 1) })} options={UNITS.map(([k, l]) => [k, tx(l)] as [string, string])} />
-                <Check checked={r.email} onChange={(v) => put({ email: v })} label="E-Mail" />
+                <Check checked={r.email} onChange={(v) => put({ email: v })} label={tx('E-Mail')} />
                 <Check checked={r.sms} onChange={(v) => put({ sms: v })} label="SMS" />
                 <span className="grow" />
                 <button type="button" className="icon-btn" aria-label={tx('Erinnerung entfernen')} onClick={() => set('settings.reminders.items', rem.items.filter((_: any, j: number) => j !== i))}>

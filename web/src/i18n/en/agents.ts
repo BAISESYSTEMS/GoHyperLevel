@@ -280,4 +280,7 @@ export default {
   'Lager & Einkauf': 'Inventory & purchasing',
   'versendet': 'sends',
   'Tag': 'Day',
+  'keine': 'none',
+  'alle': 'all',
+  'zuletzt {date}': 'last {date}',
 } satisfies Catalog;

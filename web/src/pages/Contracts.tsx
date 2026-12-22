@@ -62,7 +62,7 @@ export function Contracts() {
               <tr>
                 <th>{tx('Titel')}</th>
                 {kind === 'contract' && <th>{tx('Kunde')}</th>}
-                {kind === 'contract' && <th>Status</th>}
+                {kind === 'contract' && <th>{tx('Status')}</th>}
                 <th>{tx('Geändert')}</th>
               </tr>
             </thead>
@@ -211,7 +211,7 @@ export function ContractEditor({ id }: { id: string }) {
         </div>
         {!template && (
           <div className="card" style={{ flex: '1 1 260px' }}>
-            <h2>Status</h2>
+            <h2>{tx('Status')}</h2>
             {v.status === 'signed' ? (
               <>
                 <img src={v.signature} alt={tx('Unterschrift')} style={{ maxWidth: '100%', background: '#fff', borderRadius: 8 }} />
@@ -275,7 +275,7 @@ function SendContract({ contract, onClose, onSent }: { contract: any; onClose: (
         </button>
       }
     >
-      <Tabs tabs={[['email', 'E-Mail'], ['sms', 'SMS']]} value={channel} onChange={setChannel} />
+      <Tabs tabs={[['email', tx('E-Mail')], ['sms', 'SMS']]} value={channel} onChange={setChannel} />
       {channel === 'email' && (
         <Field label={tx('Betreff')}>
           <Input value={subject} onChange={setSubject} />

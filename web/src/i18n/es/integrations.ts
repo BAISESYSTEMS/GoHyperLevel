@@ -621,4 +621,5 @@ export default {
   Bereit: 'Lista',
   'Nicht verfügbar': 'No disponible',
   offen: 'pendientes',
+  'bereit.': 'listo para usar.',
 } satisfies Catalog;

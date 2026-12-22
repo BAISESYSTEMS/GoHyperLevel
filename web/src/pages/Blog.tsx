@@ -147,7 +147,7 @@ function PostEditor({ funnel, postId, tags, onBack }: { funnel: any; postId: str
           <div className="card">
             <h3 style={{ marginBottom: 10 }}>{t('Veröffentlichung')}</h3>
             <div className="grid2">
-              <Field label="Status">
+              <Field label={t('Status')}>
                 <Select value={p.status} onChange={(v) => set({ status: v })} options={[['draft', t('Entwurf')], ['scheduled', t('Geplant')], ['published', t('Veröffentlicht')]]} />
               </Field>
               {p.status !== 'draft' && (
@@ -261,7 +261,7 @@ export function BlogTab({ funnel }: { funnel: any }) {
             <thead>
               <tr>
                 <th>{t('Beitrag')}</th>
-                <th>Status</th>
+                <th>{t('Status')}</th>
                 <th>{t('Datum')}</th>
                 <th style={{ textAlign: 'right' }}>{t('Aufrufe')}</th>
               </tr>

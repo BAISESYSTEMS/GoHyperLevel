@@ -603,4 +603,5 @@ export default {
   bezahlt: 'paid',
   entfernt: 'removed',
   eingereicht: 'submitted',
+  'angelegt {date}': 'created {date}',
 } satisfies Catalog;

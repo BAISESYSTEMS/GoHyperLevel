@@ -460,7 +460,7 @@ export function RecordsList({ objectKey }: { objectKey: string }) {
       ) : list.data.records.length ? (
         <RecordTable fields={fields} columns={cols} rows={list.data.records} cell={cell} sort={sort} onSort={(s) => (setSort(s), setPage(0))} onRow={(r) => navigate(`objects/${type.key}/${r.id}`)} />
       ) : (
-        <Empty action={<button className="btn" onClick={() => setModal('new')}>{type.singular} anlegen</button>}>{debounced || active.length ? tx('Nichts passt zu Suche und Filter.') : tx('Noch keine {plural}.', { plural: String(type.plural) })}</Empty>
+        <Empty action={<button className="btn" onClick={() => setModal('new')}>{tx('{singular} anlegen', { singular: type.singular })}</button>}>{debounced || active.length ? tx('Nichts passt zu Suche und Filter.') : tx('Noch keine {plural}.', { plural: String(type.plural) })}</Empty>
       )}
       {list.data && <Pager total={list.data.total} page={page} size={50} onPage={setPage} />}
       {modal === 'new' && <NewRecord type={type} onClose={() => setModal('')} onSaved={(r) => navigate(`objects/${type.key}/${r.id}`)} />}

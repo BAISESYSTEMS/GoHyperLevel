@@ -282,7 +282,7 @@ export function GooglePostsPanel() {
                   </div>
                 </td>
                 <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
-                  <Badge tone={p.state === 'LIVE' ? 'green' : p.state === 'REJECTED' ? 'red' : 'gray'}>{p.state === 'LIVE' ? 'online' : p.state === 'REJECTED' ? 'abgelehnt' : p.state || 'gesendet'}</Badge>{' '}
+                  <Badge tone={p.state === 'LIVE' ? 'green' : p.state === 'REJECTED' ? 'red' : 'gray'}>{p.state === 'LIVE' ? tx('online') : p.state === 'REJECTED' ? tx('abgelehnt') : p.state || tx('gesendet')}</Badge>{' '}
                   {p.search_url && (
                     <a className="btn small ghost" href={p.search_url} target="_blank" rel="noopener noreferrer" aria-label={tx('Auf Google ansehen')}>
                       <Icon name="external" size={14} />

@@ -605,4 +605,13 @@ export default {
   'Seiten & Funnels': 'Pages & funnels',
   'KI': 'AI',
   'Einstellungen & Hilfe': 'Settings & help',
+  'bereit': 'ready',
+  'automatisch': 'automatic',
+  'gut': 'good',
+  'hoch': 'high',
+  'kritisch': 'critical',
+  'eingerichtet': 'set up',
+  'Zeichen (quadratisch)': 'Mark (square)',
+  'bis {date}': 'until {date}',
+  '{name} verbinden?': 'Connect {name}?',
 } satisfies Catalog;

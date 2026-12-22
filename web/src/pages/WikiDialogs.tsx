@@ -76,7 +76,7 @@ export function SpaceDialog({ space, onSaved, onDeleted, onClose }: { space?: Sp
         </>
       }
     >
-      <Field label="Name">
+      <Field label={t('Name')}>
         <Input value={name} onChange={setName} maxLength={80} placeholder={t('z. B. Team-Wiki, Onboarding, Prozesse')} />
       </Field>
       <Field label={t('Symbol')}>

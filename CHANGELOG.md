@@ -6,6 +6,12 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
 
 ## [Unreleased]
 
+### Fixed
+- **Labels that were never translated:** some 250 labels that are the same in German and English (*Status*, *Team*, *Name*, *E-Mail* …) and a
+  few German tabs and badges (*Attribution*, *Surveys*, the calculator's results) now follow the chosen language.
+- **Words with two meanings:** the left alignment in the e-mail designer read "Links" in English, a repeating task "All 2 weeks", and the views of
+  a help article "Calls". Each meaning has its own text now.
+
 ## [1.0.82] – 2026-12-20
 
 ### Added

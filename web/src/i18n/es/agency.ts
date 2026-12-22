@@ -637,4 +637,11 @@ export default {
   'SMS diesen Monat': 'SMS este mes',
   'KI-Aufrufe diesen Monat': 'Llamadas de IA este mes',
   'Alle': 'Todos',
+  '{n} ungelesen': '{n} sin leer',
+  'seit {date}': 'desde el {date}',
+  '{n} freigeben': 'Aprobar {n}',
+  'lesen': 'leer',
+  'schreiben': 'escribir',
+  'angelegt': 'creado',
+  'zuletzt {date}': 'último: {date}',
 } satisfies Catalog;

@@ -129,7 +129,7 @@ export function ContactConsent({ contactId }: { contactId: string }) {
                 .filter(([p, x]) => p !== 'transactional' && (x.status !== 'unknown' || ch === 'email'))
                 .map(([p, x]) => (
                   <div key={p}>
-                    {t(PURPOSE[p])}: <StatusBadge status={x.status} />
+                    {t(PURPOSE[p])}{t(':')} <StatusBadge status={x.status} />
                   </div>
                 ))}
             </div>

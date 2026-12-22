@@ -216,4 +216,5 @@ export default {
   'Erstattet': 'Reembolsado',
   'Erstattung offen': 'Reembolso pendiente',
   '{name}: Der Link entsteht im verbundenen {cal}-Kalender des Gastgebers.': '{name}: el enlace se crea en el calendario de {cal} conectado del anfitrión.',
+  'inaktiv': 'inactivo',
 } satisfies Catalog;

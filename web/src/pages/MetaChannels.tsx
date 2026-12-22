@@ -60,7 +60,7 @@ export function MetaSettings() {
     const r = await act(() => api.put('/api/settings/meta', patch), tx('Getrennt'));
     if (r) (s.setData(r), setResults({}));
   };
-  const status = (on: boolean, label?: string) => (on ? <Badge tone="green">verbunden{label ? ` · ${label}` : ''}</Badge> : <Badge>{tx('nicht eingerichtet')}</Badge>);
+  const status = (on: boolean, label?: string) => (on ? <Badge tone="green">{tx('verbunden')}{label ? ` · ${label}` : ''}</Badge> : <Badge>{tx('nicht eingerichtet')}</Badge>);
 
   return (
     <div className="meta-settings">

@@ -368,7 +368,7 @@ function SegmentEditor({ seg, meta, onClose, onSaved }: { seg: any | null; meta:
         </div>
       )}
       <div className="grid2">
-        <Field label="Name" tour="segment-name">
+        <Field label={t('Name')} tour="segment-name">
           <Input value={name} onChange={setName} placeholder={t('z. B. Interessenten ohne Kauf')} maxLength={120} />
         </Field>
         <Field label={t('Beschreibung (optional)')}>

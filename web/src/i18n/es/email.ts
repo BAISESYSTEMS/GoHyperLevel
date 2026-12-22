@@ -65,6 +65,7 @@ export default {
   Darstellung: 'Apariencia',
   Ausrichtung: 'Alineación',
   Links: 'Izquierda',
+  'Farbe der Links': 'Color de los enlaces',
   Mitte: 'Centro',
   Rechts: 'Derecha',
   'Abstand oben/unten': 'Espaciado superior/inferior',

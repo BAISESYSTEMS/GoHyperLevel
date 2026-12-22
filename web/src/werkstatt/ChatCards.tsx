@@ -297,7 +297,7 @@ function PluginPreview({ pluginId, onNavigate, onNested, onChanged, showBadges }
     <>
       <p className="small" style={{ margin: '6px 0 0' }}>
         {tx('{name} · Version {version}', { name: p.name, version: p.version })}
-        {p.status !== 'active' && <> · <Badge tone="red">{p.status === 'killed' ? 'abgeschaltet' : p.status}</Badge></>}
+        {p.status !== 'active' && <> · <Badge tone="red">{p.status === 'killed' ? tx('abgeschaltet') : p.status}</Badge></>}
       </p>
       {showBadges && <VersionBadges b={active?.badges} />}
       {entry && p.active_here && p.status === 'active' ? (

@@ -71,7 +71,7 @@ export function NewChannelDialog({ me, people, onCreated, onClose }: { me: Me; p
         </>
       }
     >
-      <Field label="Name" hint={t('Kleinbuchstaben, Ziffern und Bindestriche – z. B. vertrieb oder projekt-müller.')}>
+      <Field label={t('Name')} hint={t('Kleinbuchstaben, Ziffern und Bindestriche – z. B. vertrieb oder projekt-müller.')}>
         <Input value={name} onChange={setName} maxLength={40} placeholder={t('z. B. vertrieb')} />
       </Field>
       <Field label={t('Thema (optional)')}>
@@ -216,7 +216,7 @@ export function ChannelSettingsDialog({ ch, me, people, slack, onChanged, onLeft
       )}
       {manage && (
         <>
-          <Field label="Name">
+          <Field label={t('Name')}>
             <Input value={name} onChange={setName} maxLength={40} />
           </Field>
           <Field label={t('Thema')}>

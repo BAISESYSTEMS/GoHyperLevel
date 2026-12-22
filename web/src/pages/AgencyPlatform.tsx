@@ -23,7 +23,7 @@ export function ApiAndMcp() {
         <h2>{tx('Agentur-Schlüssel')}</h2>
         <p className="muted small">{tx('Gelten für alle Projekte (Sub-Account per')} <code>x-location-id</code>{tx('). Für REST-API und den MCP-Server. Nutzer und Schlüssel lassen sich damit nicht verwalten.')}</p>
         <div className="grid2">
-          <Field label="Name">
+          <Field label={tx('Name')}>
             <Input value={name} onChange={setName} />
           </Field>
           <Field label={tx('Rechte')}>
@@ -47,7 +47,7 @@ export function ApiAndMcp() {
               {keys.data.map((k) => (
                 <tr key={k.id}>
                   <td>
-                    <strong>{k.name}</strong> <Badge tone={k.scope === 'read' ? 'gray' : 'purple'}>{k.scope === 'read' ? 'lesen' : 'schreiben'}</Badge>
+                    <strong>{k.name}</strong> <Badge tone={k.scope === 'read' ? 'gray' : 'purple'}>{k.scope === 'read' ? tx('lesen') : tx('schreiben')}</Badge>
                     <div className="muted small">
                       {k.prefix}{tx('… · zuletzt')} {k.last_used_at ? dt(k.last_used_at) : tx('nie')}
                     </div>
@@ -275,7 +275,7 @@ export function MailAccounts() {
       {edit && (
         <Modal title={edit.id ? tx('Postfach: {name}', { name: String(edit.name) }) : tx('Postfach verbinden')} onClose={() => setEdit(null)} wide footer={<button className="btn" onClick={save}>{tx('Speichern')}</button>}>
           <div className="grid2">
-            <Field label="Name">
+            <Field label={tx('Name')}>
               <Input value={edit.name} onChange={(v) => setEdit({ ...edit, name: v })} />
             </Field>
             <Field label={tx('IMAP-Server')}>

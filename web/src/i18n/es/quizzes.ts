@@ -240,4 +240,9 @@ export default {
   '{n} ausgestellt': '{n} emitidos',
   '{{nps_link}} wird zum persönlichen Umfrage-Link; außerdem {{contact.first_name}}, {{location.name}}. Kontakte mit „Nicht stören“ bekommen nichts.': '{{nps_link}} se convierte en el enlace personal de la encuesta; además {{contact.first_name}} y {{location.name}}. Los contactos con “No molestar” no reciben nada.',
   '{n} Personen': { one: '{n} persona', other: '{n} personas' },
+  'Zufriedenheit (CSAT)': 'Satisfacción (CSAT)',
+  'Weiterempfehlung (NPS)': 'Recomendación (NPS)',
+  'Einreichungen': 'envíos',
+  '{name} herunterladen': 'Descargar {name}',
+  '{n} von {total} geantwortet': '{n} de {total} han respondido',
 } satisfies Catalog;

@@ -644,7 +644,7 @@ export function FilterBar({ value, onChange, team, statuses, tags, tour }: { val
               </option>
             ))}
           </select>
-          <select value={value.status} onChange={(e) => set({ status: e.target.value })} aria-label="Status">
+          <select value={value.status} onChange={(e) => set({ status: e.target.value })} aria-label={t('Status')}>
             <option value="">{t('Alle Status')}</option>
             <option value="todo">{t('Zu erledigen')}</option>
             <option value="active">{t('In Arbeit')}</option>

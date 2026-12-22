@@ -578,7 +578,7 @@ function RetainerForm({ initial, onClose, onSaved }: { initial: Retainer | null;
         </button>
       }
     >
-      <Field label="Name">
+      <Field label={t('Name')}>
         <Input value={f.name} onChange={(v) => setF({ ...f, name: v })} placeholder={t('z. B. Website-Wartung')} maxLength={120} />
       </Field>
       <Field label={t('Projekt (optional)')} hint={t('Ohne Projekt zählt die Zeit aller Projekte des Kunden.')}>

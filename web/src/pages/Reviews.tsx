@@ -84,7 +84,7 @@ export function Reviews() {
       {modal && (
         <Modal title={tx('Bewertung anfragen')} onClose={() => setModal(false)}>
           <Field label={tx('Kanal')}>
-            <Select value={channel} onChange={setChannel} options={[['email', 'E-Mail'], ['sms', 'SMS']]} />
+            <Select value={channel} onChange={setChannel} options={[['email', tx('E-Mail')], ['sms', 'SMS']]} />
           </Field>
           <Field label={tx('Kontakt')}>
             <Input value={q} onChange={setQ} placeholder={tx('Name oder E-Mail…')} autoFocus />

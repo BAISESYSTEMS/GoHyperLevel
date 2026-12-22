@@ -521,7 +521,7 @@ function Templates({ meta, onChange }: { meta: GenMeta | undefined; onChange: ()
           <table className="t">
             <thead>
               <tr>
-                <th>Name</th>
+                <th>{tx('Name')}</th>
                 <th>{tx('Art')}</th>
                 <th>{tx('Adresse')}</th>
                 <th />
@@ -586,7 +586,7 @@ function TemplateEditor({ tpl, onClose, onSaved }: { tpl: any; onClose: () => vo
   return (
     <Modal title={t.id ? tx('Vorlage bearbeiten') : tx('Neue HTTP-Vorlage')} onClose={onClose} wide footer={<button className="btn" onClick={save}>{tx('Speichern')}</button>}>
       <div className="grid2">
-        <Field label="Name">
+        <Field label={tx('Name')}>
           <Input value={t.name} onChange={(v) => setT({ ...t, name: v })} placeholder={tx('z. B. ComfyUI im Büro')} />
         </Field>
         <Field label={tx('Art')}>

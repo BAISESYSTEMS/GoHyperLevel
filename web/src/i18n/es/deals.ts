@@ -112,4 +112,5 @@ export default {
   Quelle: 'Origen',
   // Einfach-Modus: fold-outs in the deal dialog
   'Positionen, Angebote & Notizen': 'Partidas, presupuestos y notas',
+  Alle: 'Todas',
 } satisfies Catalog;

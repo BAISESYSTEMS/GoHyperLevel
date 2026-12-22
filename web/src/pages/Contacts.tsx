@@ -329,7 +329,7 @@ export function Contacts() {
                     <input type="checkbox" checked={sel.includes(c.id)} onChange={(e) => setSel(e.target.checked ? [...sel, c.id] : sel.filter((x) => x !== c.id))} aria-label={t('Wählen')} />
                   </td>
                   <td>
-                    <strong>{name(c)}</strong> {c.dnd ? <Badge tone="red">DND</Badge> : null}
+                    <strong>{name(c)}</strong> {c.dnd ? <Badge tone="red">{t('DND')}</Badge> : null}
                     {c.company && <div className="muted small">{c.company}</div>}
                     {/* only shown in the narrow list next to an open contact (web/src/ios/ios.css) */}
                     {c.email && <div className="muted small md-sub">{c.email}</div>}

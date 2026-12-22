@@ -486,7 +486,7 @@ function Entries({ accounts, lockedThrough }: { accounts: any[]; lockedThrough: 
                     <strong>{e.text}</strong>
                     <div className="muted small">
                       {SOURCES[e.source] ? tx(SOURCES[e.source]) : e.source}
-                      {e.party_name ? ` · ${e.party_name}` : ''} {e.reverses_id && <Badge tone="purple">{tx('Storno')}</Badge>} {e.reversed_by && <Badge tone="red">storniert</Badge>}
+                      {e.party_name ? ` · ${e.party_name}` : ''} {e.reverses_id && <Badge tone="purple">{tx('Storno')}</Badge>} {e.reversed_by && <Badge tone="red">{tx('storniert')}</Badge>}
                     </div>
                   </td>
                   <td>{e.doc_ref || '–'}</td>
@@ -512,7 +512,7 @@ function Entries({ accounts, lockedThrough }: { accounts: any[]; lockedThrough: 
       ) : (
         <Empty>{tx('Keine Buchungen im Zeitraum.')}</Empty>
       )}
-      {list.data && list.data.total > rows.length && <p className="muted small">{rows.length} von {list.data.total} {tx('Buchungen – Zeitraum oder Suche eingrenzen.')}</p>}
+      {list.data && list.data.total > rows.length && <p className="muted small">{tx('{n} von {total}', { n: rows.length, total: list.data.total })} {tx('Buchungen – Zeitraum oder Suche eingrenzen.')}</p>}
       {modal?.kind === 'new' && <NewEntry accounts={accounts} lockedThrough={lockedThrough} onClose={() => setModal(undefined)} onDone={done} />}
       {modal?.kind === 'view' && <EntryView entry={modal.entry} accounts={accounts} onClose={() => setModal(undefined)} />}
       {modal?.kind === 'storno' && <StornoModal entry={modal.entry} onClose={() => setModal(undefined)} onDone={done} />}

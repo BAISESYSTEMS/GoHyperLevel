@@ -149,7 +149,7 @@ export function NewTicket({ onClose, onSaved, initial = {} }: { onClose: () => v
             <Field label={t('Kategorie')}>
               <Select value={f.category} onChange={(v) => setF({ ...f, category: v })} placeholder="–" options={m.categories} />
             </Field>
-            <Field label="Team" tour="ticket-team">
+            <Field label={t('Team')} tour="ticket-team">
               <Select value={f.team_id} onChange={(v) => setF({ ...f, team_id: v })} placeholder={t('– automatisch –')} options={m.teams.map((tk: any) => [tk.id, tk.name])} />
             </Field>
             <Field label={t('Zuständig')}>
@@ -414,7 +414,7 @@ function TicketList() {
                   <input type="checkbox" aria-label={t('Alle wählen')} checked={sel.length === tickets.length} onChange={(e) => setSel(e.target.checked ? tickets.map((tk) => tk.id) : [])} />
                 </th>
                 <th>{t('Ticket')}</th>
-                <th>Status</th>
+                <th>{t('Status')}</th>
                 <th>{t('Priorität')}</th>
                 <th>{t('Zuständig')}</th>
                 <th>{t('SLA')}</th>
@@ -965,7 +965,7 @@ export function TicketDetail({ id }: { id: string }) {
         <aside className="ticket-side">
           <div className="card" data-tour="ticket-props">
             <h2>{t('Eigenschaften')}</h2>
-            <Field label="Status">
+            <Field label={t('Status')}>
               <Select value={tk.stage_id} onChange={(v) => patch({ status: v })} options={stages.map((s: any) => [s.id, s.name])} />
             </Field>
             <div className="grid2">

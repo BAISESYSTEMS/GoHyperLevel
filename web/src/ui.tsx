@@ -615,7 +615,7 @@ export function MergeHint() {
   const t = useT('core');
   return (
     <small className="muted">
-      {t('Platzhalter:')} {'{{contact.first_name}}'}, {'{{contact.last_name}}'}, {'{{contact.email}}'}, {'{{contact.phone}}'}, {`{{contact.custom.<${t('feld')}>}}`}, {'{{location.name}}'} – {t('Fallback mit')}{' '}
+      {t('Platzhalter:')} {'{{contact.first_name}}'}, {'{{contact.last_name}}'}, {'{{contact.email}}'}, {'{{contact.phone}}'}, {`{{contact.custom.<${t('feld')}>}}`}, {'{{location.name}}'}{t(' – ')}{t('Fallback mit')}{' '}
       {`{{contact.first_name|${t('du')}}}`}
     </small>
   );

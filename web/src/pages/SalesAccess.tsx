@@ -107,7 +107,7 @@ function TeamEditor({ team, people, onClose, onSaved }: { team?: any; people: an
         </>
       }
     >
-      <Field label="Name">
+      <Field label={tx('Name')}>
         <Input value={nameV} onChange={setName} maxLength={80} placeholder={tx('Vertrieb Nord')} />
       </Field>
       <Field label={tx('Beschreibung (optional)')}>

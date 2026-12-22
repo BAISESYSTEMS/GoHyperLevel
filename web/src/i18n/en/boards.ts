@@ -268,4 +268,5 @@ export default {
   'Dieses Board wurde gelöscht.': 'This board has been deleted.',
   'Alle {n} ansehen': 'View all {n}',
   '+ {n} weitere': '+ {n} more',
+  '{n} live': '{n} live',
 } satisfies Catalog;

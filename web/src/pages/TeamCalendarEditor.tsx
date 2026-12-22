@@ -503,7 +503,7 @@ export function RoutingForms({ calendars }: { calendars: any[] }) {
             <div className="row" style={{ alignItems: 'center', justifyContent: 'space-between' }}>
               <div>
                 <h2 style={{ margin: 0 }}>
-                  {r.name} {!r.active && <Badge>inaktiv</Badge>}
+                  {r.name} {!r.active && <Badge>{tx('inaktiv')}</Badge>}
                 </h2>
                 <span className="muted">
                   „{r.question}“ · {r.options.length} {tx('Antworten')}

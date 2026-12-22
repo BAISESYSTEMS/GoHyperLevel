@@ -110,7 +110,7 @@ function Meter({ label, used, limit, billed }: { label: string; used: number; li
         <span>{label}</span>
         <strong>
           {used.toLocaleString(intlLocale())}
-          <span className="muted"> / {unlimited ? 'unbegrenzt' : limit!.toLocaleString(intlLocale())}</span>
+          <span className="muted"> / {unlimited ? t('unbegrenzt') : limit!.toLocaleString(intlLocale())}</span>
         </strong>
       </div>
       {!unlimited && (

@@ -518,7 +518,7 @@ function ComposioEvents() {
         </div>
         <p className="muted small">
           {tx('Eine neue Shopify-Bestellung, eine Typeform-Antwort, eine Calendly-Buchung oder ein GitHub-Issue legt den Kontakt an (per E-Mail/Telefon) und startet Workflows mit dem Auslöser')} <strong>{tx('„App-Ereignis (Composio)“')}</strong>{tx('. Alle Felder stehen dort als')}{' '}
-          <code>{'{{event.<feld>}}'}</code> bereit.
+          <code>{'{{event.<feld>}}'}</code> {tx('bereit.')}
         </p>
         {!active.length && <p className="small">{tx('Erst eine App verbinden (Reiter „Composio-Apps“).')}</p>}
         {list.data.items.length ? (
@@ -710,7 +710,7 @@ function TriggerMapping({ row, onClose, onDone }: { row: Json; onClose: () => vo
         </button>
       }
     >
-      <p className="muted small">{tx('Leer = automatisch (erste E-Mail-Adresse, Telefonnummer und Name im Ereignis). Pfade mit Punkten, z. B.')} <code>customer.email</code> oder <code>answers.0.email</code>.</p>
+      <p className="muted small">{tx('Leer = automatisch (erste E-Mail-Adresse, Telefonnummer und Name im Ereignis). Pfade mit Punkten, z. B.')} <code>customer.email</code> {tx('oder')} <code>answers.0.email</code>.</p>
       {map.map((m, i) => (
         <div key={i} className="row" style={{ marginBottom: 6 }}>
           <div className="grow">

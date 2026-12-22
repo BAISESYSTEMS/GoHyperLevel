@@ -61,7 +61,7 @@ function NewGroup({ onClose }: { onClose: () => void }) {
         </button>
       }
     >
-      <Field tour="community-name" label="Name" hint={tx('Startet mit den Kanälen Allgemein, Vorstellungsrunde und Ankündigungen (nur Team). Zugang: alle im Mitgliederbereich – änderbar.')}>
+      <Field tour="community-name" label={tx('Name')} hint={tx('Startet mit den Kanälen Allgemein, Vorstellungsrunde und Ankündigungen (nur Team). Zugang: alle im Mitgliederbereich – änderbar.')}>
         <Input value={f.name} onChange={(v) => setF({ ...f, name: v })} autoFocus placeholder={tx('z. B. Mastermind')} />
       </Field>
       <Field label={tx('Beschreibung (optional)')}>
@@ -111,7 +111,7 @@ export function Community({ tab: initial }: { tab?: string }) {
   const open = (groups.data ?? []).reduce((n, g) => n + (g.open_reports || 0), 0);
   return (
     <>
-      <PageHead title="Community" sub={tx('Gruppen mit Kanälen, Beiträgen, Terminen und Rangliste im Mitgliederbereich')}>
+      <PageHead title={tx('Community')} sub={tx('Gruppen mit Kanälen, Beiträgen, Terminen und Rangliste im Mitgliederbereich')}>
         <button className="btn" data-tour="community-new" onClick={() => setModal(true)}>
           {tx('+ Neue Gruppe')}
         </button>
@@ -281,7 +281,7 @@ function PostModal({ postId, onClose, onChanged }: { postId: string; onClose: ()
     <div key={c.id} className={`cm-admin-comment${c.status === 'hidden' ? ' hidden' : ''}${c.parent_id ? ' reply' : ''}`}>
       <div className="row" style={{ alignItems: 'center', gap: 6 }}>
         <strong>{c.author_name}</strong>
-        {!c.contact_id && <Badge tone="blue">Team</Badge>}
+        {!c.contact_id && <Badge tone="blue">{tx('Team')}</Badge>}
         {c.status === 'hidden' && <Badge tone="yellow">{tx('ausgeblendet')}</Badge>}
         <span className="muted small grow">{dt(c.created_at)}{c.like_count ? ` · ♥ ${c.like_count}` : ''}</span>
         {!c.parent_id && (
@@ -374,7 +374,7 @@ function Posts({ group, onChange }: { group: any; onChange: () => void }) {
           <div key={p.id} className={`card cm-admin-post${p.status === 'hidden' ? ' hidden' : ''}`}>
             <div className="row" style={{ alignItems: 'center', gap: 8 }}>
               <strong>{p.author_name}</strong>
-              {p.by_team ? <Badge tone="blue">Team</Badge> : p.contact && <Link to={`contacts/${p.contact.id}`}>{tx('Kontakt')}</Link>}
+              {p.by_team ? <Badge tone="blue">{tx('Team')}</Badge> : p.contact && <Link to={`contacts/${p.contact.id}`}>{tx('Kontakt')}</Link>}
               <span className="muted small grow">
                 {p.channel_name} · {ago(p.created_at)}
               </span>
@@ -449,7 +449,7 @@ function Channels({ group, reload }: { group: any; reload: () => void }) {
           <thead>
             <tr>
               <th style={{ width: 70 }}>{tx('Emoji')}</th>
-              <th>Name</th>
+              <th>{tx('Name')}</th>
               <th>{tx('Kategorie')}</th>
               <th>{tx('Beschreibung')}</th>
               <th>{tx('Nur Team')}</th>
@@ -791,7 +791,7 @@ function GroupSettings({ group, onSaved }: { group: any; onSaved: () => void }) 
     <div className="grid2 course-settings">
       <div className="card">
         <h2>{tx('Gruppe')}</h2>
-        <Field label="Name">
+        <Field label={tx('Name')}>
           <Input value={g.name} onChange={(v) => setG({ ...g, name: v })} />
         </Field>
         <Field label={tx('Adresse')} hint={group.url}>
@@ -803,7 +803,7 @@ function GroupSettings({ group, onSaved }: { group: any; onSaved: () => void }) 
         <Field label={tx('Titelbild')}>
           <ImagePicker value={g.cover_image} onChange={(v) => setG({ ...g, cover_image: v })} />
         </Field>
-        <Field label="Status">
+        <Field label={tx('Status')}>
           <Select value={g.status} onChange={(v) => setG({ ...g, status: v })} options={[['active', tx('Aktiv')], ['archived', tx('Archiviert (für Mitglieder unsichtbar)')]]} />
         </Field>
       </div>

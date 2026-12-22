@@ -54,7 +54,7 @@ export function GoogleConversions() {
     <div className="card gconv" data-tour="ads-gconv">
       <div className="gconv-head">
         <h2 style={{ margin: 0 }}>{t('Google Ads: Offline-Conversions')}</h2>
-        {!s.google.connected ? <Badge>{t('Google Ads nicht verbunden')}</Badge> : s.enabled ? <Badge tone={s.last_error ? 'red' : 'green'}>{s.last_error ? t('Fehler') : 'aktiv'}</Badge> : <Badge>aus</Badge>}
+        {!s.google.connected ? <Badge>{t('Google Ads nicht verbunden')}</Badge> : s.enabled ? <Badge tone={s.last_error ? 'red' : 'green'}>{s.last_error ? t('Fehler') : t('aktiv')}</Badge> : <Badge>{t('aus')}</Badge>}
       </div>
       <p className="muted small">
         {t('Gewonnene Deals, Formulare, Termine und bezahlte Rechnungen gehen als Conversion an Google zurück – mit der Klick-ID (gclid, gbraid, wbraid) des Kontakts und auf Wunsch als erweiterte Conversions für Leads (E-Mail und Telefon nur als SHA-256-Hash).')} <strong>{t('Nur Kontakte mit Einwilligung für Marketing')}</strong> {t('(Einwilligungen → Tracking & Cookies) werden hochgeladen.')}
@@ -127,7 +127,7 @@ export function GoogleConversions() {
                   <th>{t('Zeit')}</th>
                   <th>{t('Ereignis')}</th>
                   <th>{t('Kontakt')}</th>
-                  <th>Status</th>
+                  <th>{t('Status')}</th>
                   <th />
                 </tr>
               </thead>

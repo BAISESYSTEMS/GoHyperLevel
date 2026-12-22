@@ -81,7 +81,7 @@ function MeBar({ me }: { me: WerkstattMe }) {
       )}
       {me.can_build && !me.ai_problem && <p className="muted small">{tx('KI: {label} · {model}', { label: me.ai.label, model: me.ai.model })}</p>}
       {me.can_build && !me.ai_problem && me.model_gate?.ok && <ModelGateNotice gate={me.model_gate} />}
-      {me.server_logic !== 'script' && <p className="muted small">{tx('Server-Logik:')} {me.server_logic === 'declarative' ? tx('nur deklarative Schritte (ohne Skripte)') : 'ausgeschaltet'}.</p>}
+      {me.server_logic !== 'script' && <p className="muted small">{tx('Server-Logik:')} {me.server_logic === 'declarative' ? tx('nur deklarative Schritte (ohne Skripte)') : tx('ausgeschaltet')}.</p>}
     </div>
   );
 }
@@ -339,7 +339,7 @@ function ApprovalsTab() {
                 <td>{s.location}</td>
                 <td>{usd(s.spent_usd)}</td>
                 <td>
-                  {usd(s.limit_usd)} {s.spent_usd >= s.limit_usd && <Badge tone="red">aufgebraucht</Badge>}
+                  {usd(s.limit_usd)} {s.spent_usd >= s.limit_usd && <Badge tone="red">{tx('aufgebraucht')}</Badge>}
                 </td>
               </tr>
             ))}

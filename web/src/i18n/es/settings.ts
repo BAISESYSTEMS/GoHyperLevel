@@ -372,4 +372,11 @@ export default {
   'Mit Microsoft (Outlook) verbinden': 'Conectar con Microsoft (Outlook)',
   // accessibility: names of controls without a visible label
   Feldtyp: 'Tipo de campo',
+  'text': 'texto',
+  'textarea': 'varias líneas',
+  'number': 'número',
+  'date': 'fecha',
+  'select': 'selección',
+  'checkbox': 'casilla',
+  'url': 'URL',
 } satisfies Catalog;

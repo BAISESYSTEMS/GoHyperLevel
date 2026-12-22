@@ -187,7 +187,7 @@ export function InboundWebhookTrigger({ workflowId }: { workflowId: string }) {
           <Field label={tx('HMAC-Signatur')}>
             {c.signature.enabled ? (
               <div>
-                <Badge tone="green">{tx('verlangt')}</Badge> <small className="muted">Secret {c.signature.hint}</small>
+                <Badge tone="green">{tx('verlangt')}</Badge> <small className="muted">{tx('Secret')} {c.signature.hint}</small>
               </div>
             ) : (
               <div className="muted small">{tx('aus – jeder mit der URL darf senden')}</div>

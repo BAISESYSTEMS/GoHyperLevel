@@ -103,7 +103,7 @@ function Basics() {
         <Field label={t('Double-Opt-in verlangen bei')}>
           <div>
             {SOURCES.map(([k, l, h]) => (
-              <Check key={k} checked={!!doi.sources[k]} onChange={(v) => setDoi({ sources: { ...doi.sources, [k]: v } })} label={<><strong>{t(l)}</strong> <span className="muted small">– {t(h)}</span></>} />
+              <Check key={k} checked={!!doi.sources[k]} onChange={(v) => setDoi({ sources: { ...doi.sources, [k]: v } })} label={<><strong>{t(l)}</strong> <span className="muted small">{t('– {hint}', { hint: t(h) })}</span></>} />
             ))}
           </div>
         </Field>

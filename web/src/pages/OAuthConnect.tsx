@@ -55,7 +55,7 @@ export function OAuthApps() {
   const count = (p: string, purpose: string) => s.data.connections.find((c: any) => c.provider === p && c.purpose === purpose)?.n ?? 0;
   const status = (p: string) =>
     s.data[p].configured ? (
-      <Badge tone="green">eingerichtet{s.data[p].from_env ? (' ' + tx('(Umgebung)')) : ''}</Badge>
+      <Badge tone="green">{tx('eingerichtet')}{s.data[p].from_env ? (' ' + tx('(Umgebung)')) : ''}</Badge>
     ) : (
       <Badge>{tx('nicht eingerichtet')}</Badge>
     );

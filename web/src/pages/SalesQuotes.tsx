@@ -249,7 +249,7 @@ export function QuoteEditor({ id, onClose, onChanged }: { id: string; onClose: (
                 )}
               </div>
               <LinesEditor lines={o.items} onChange={(items) => setOpt(i, { items })} products={products.data ?? []} currency={cur} optional />
-              {data.options[i] && <div className="lines-total">{tx('Preis dieser Variante (gespeicherter Stand):')} <b>{eur(data.options[i].totals.net_cents, cur)}</b> netto</div>}
+              {data.options[i] && <div className="lines-total">{tx('Preis dieser Variante (gespeicherter Stand):')} <b>{eur(data.options[i].totals.net_cents, cur)}</b> {tx('netto')}</div>}
             </div>
           ))}
         </Section>
@@ -359,7 +359,7 @@ export function SalesQuotes() {
             <thead>
               <tr>
                 <th>{tx('Angebot')}</th>
-                <th>Status</th>
+                <th>{tx('Status')}</th>
                 <th>{tx('Kontakt')}</th>
                 <th className="r">{tx('Summe')}</th>
                 <th>{tx('Gültig bis')}</th>
@@ -370,11 +370,11 @@ export function SalesQuotes() {
                 <tr key={x.id} className="click" tabIndex={0} onClick={() => setOpen(x.id)} onKeyDown={(e) => e.key === 'Enter' && setOpen(x.id)}>
                   <td data-label="Angebot">
                     <b>{x.number || tx('Entwurf')}</b> {x.title}
-                    <div className="muted small">{tx('Deal „')}{x.deal?.name}“{x.revision > 1 ? (' ' + tx('· Version {revision}', { revision: String(x.revision) })) : ''}</div>
+                    <div className="muted small">{tx('Deal „{v0}“', { v0: String(x.deal?.name ?? '') })}{x.revision > 1 ? (' ' + tx('· Version {revision}', { revision: String(x.revision) })) : ''}</div>
                   </td>
                   <td data-label="Status">
                     <StatusBadge status={x.status} label={x.expired && x.status !== 'expired' ? tx('Abgelaufen') : x.status_label} />
-                    {x.paid_at && <Badge tone="green">bezahlt</Badge>}
+                    {x.paid_at && <Badge tone="green">{tx('bezahlt')}</Badge>}
                   </td>
                   <td data-label="Kontakt">{x.contact?.name ?? '–'}</td>
                   <td className="r" data-label="Summe">{eur(x.total_cents, x.currency)}</td>

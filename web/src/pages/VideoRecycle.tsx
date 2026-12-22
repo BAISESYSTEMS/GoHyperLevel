@@ -643,7 +643,7 @@ export function Autopilot({ publicBase, layouts, subtitles }: { publicBase: bool
           <div className="vr-feed" key={f.id ?? i}>
             <Select value={f.type} onChange={(v) => setFeed(i, { type: v })} options={[['youtube', tx('YouTube-Kanal')], ['podcast', tx('Podcast (RSS)')]]} />
             <Input value={f.url} onChange={(v) => setFeed(i, { url: v })} placeholder={f.type === 'podcast' ? 'https://…/feed.xml' : tx('Kanal-ID UC… oder https://www.youtube.com/channel/UC…')} />
-            <Input value={f.label} onChange={(v) => setFeed(i, { label: v })} placeholder="Name" />
+            <Input value={f.label} onChange={(v) => setFeed(i, { label: v })} placeholder={tx('Name')} />
             <button type="button" className="btn small ghost" aria-label={tx('Quelle entfernen')} onClick={() => set({ feeds: feeds.filter((_, j) => j !== i) })}>
               <Icon name="trash" />
             </button>
@@ -687,7 +687,7 @@ export function Autopilot({ publicBase, layouts, subtitles }: { publicBase: bool
             <Select value={String(s.max_per_day)} onChange={(v) => set({ max_per_day: Number(v) })} options={['1', '2', '3', '5', '10']} />
           </Field>
           <Field label={tx('Clips je Job (OpenShorts)')}>
-            <Select value={String(s.options?.clips ?? '')} onChange={(v) => set({ options: { ...s.options, clips: v ? Number(v) : undefined } })} options={[['', 'KI entscheidet'], ...Array.from({ length: 10 }, (_, i) => [String(i + 1), String(i + 1)] as [string, string])]} />
+            <Select value={String(s.options?.clips ?? '')} onChange={(v) => set({ options: { ...s.options, clips: v ? Number(v) : undefined } })} options={[['', tx('KI entscheidet')], ...Array.from({ length: 10 }, (_, i) => [String(i + 1), String(i + 1)] as [string, string])]} />
           </Field>
           <Field label={tx('Untertitel')}>
             <Select value={s.options?.subtitles ?? 'default'} onChange={(v) => set({ options: { ...s.options, subtitles: v } })} options={subtitles} />

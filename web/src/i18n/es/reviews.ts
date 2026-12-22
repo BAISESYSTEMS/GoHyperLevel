@@ -147,4 +147,6 @@ export default {
   Kaufen: 'Comprar',
   Registrieren: 'Registrarse',
   Anrufen: 'Llamar',
+  'online': 'en línea',
+  'abgelehnt': 'rechazado',
 } satisfies Catalog;

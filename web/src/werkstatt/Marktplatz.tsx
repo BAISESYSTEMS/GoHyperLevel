@@ -160,10 +160,10 @@ function MarktCard({ p }: { p: Card }) {
         <span className="muted small">{tx.plural(p.installs, { one: '{n} Installation', other: '{n} Installationen' })}</span>
       </div>
       <div className="wk-badges">
-        {p.installed && <Badge tone="green">installiert</Badge>}
+        {p.installed && <Badge tone="green">{tx('installiert')}</Badge>}
         {p.update_available && <Badge tone="yellow">{tx('Update')}</Badge>}
         {p.in_core && <Badge tone="purple">{tx(NAMES.inCore)}</Badge>}
-        {p.killed && <Badge tone="red">abgeschaltet</Badge>}
+        {p.killed && <Badge tone="red">{tx('abgeschaltet')}</Badge>}
         <Badge tone={RISK[p.risk]?.tone ?? 'gray'}>{tx('Risiko')} {tx(RISK[p.risk]?.label ?? p.risk)}</Badge>
       </div>
     </Link>

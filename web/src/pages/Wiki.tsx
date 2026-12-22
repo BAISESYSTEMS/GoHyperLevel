@@ -883,7 +883,7 @@ function PageView({ id, spaces, pages, people, store, refresh, newChild, openDra
           </span>
         )}
         {page.published && <span className="badge green">{t('Im Help Center')}</span>}
-        {page.shares > 0 && <span className="badge blue">{page.shares} {t('Link')}{page.shares > 1 ? 's' : ''}</span>}
+        {page.shares > 0 && <span className="badge blue">{page.shares} {page.shares > 1 ? t('Links') : t('Link')}</span>}
         {!canEdit && <span className="badge gray">{t('Nur lesen')}</span>}
       </div>
 

@@ -600,7 +600,7 @@ function FlowList({ onOpen }: { onOpen: (id: string) => void }) {
                 onClick={() => onOpen(f.id)}
                 side={
                   <>
-                    {f.issues.length > 0 && <Badge tone="yellow">{f.issues.length} {tx('Hinweis')}{f.issues.length > 1 ? 'e' : ''}</Badge>}
+                    {f.issues.length > 0 && <Badge tone="yellow">{f.issues.length} {f.issues.length > 1 ? tx('Hinweise') : tx('Hinweis')}</Badge>}
                     <button
                       className="icon-btn"
                       aria-label={tx('{name} löschen', { name: String(f.name) })}

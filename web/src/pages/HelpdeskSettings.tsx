@@ -86,7 +86,7 @@ function Pipelines() {
             </>
           }
         >
-          <Field label="Name">
+          <Field label={t('Name')}>
             <Input value={edit.name} onChange={(v) => setEdit({ ...edit, name: v })} />
           </Field>
           <Field label={t('Stufen')}>
@@ -169,7 +169,7 @@ function Teams() {
             </>
           }
         >
-          <Field label="Name">
+          <Field label={t('Name')}>
             <Input value={edit.name} onChange={(v) => setEdit({ ...edit, name: v })} placeholder={t('z. B. 1st Level Support')} />
           </Field>
           <Field label={t('Mitglieder')}>
@@ -233,7 +233,7 @@ function Canned() {
           }
         >
           <div className="grid2">
-            <Field label="Name">
+            <Field label={t('Name')}>
               <Input value={edit.name} onChange={(v) => setEdit({ ...edit, name: v })} />
             </Field>
             <Field label={t('Kürzel (optional)')}>
@@ -406,7 +406,7 @@ export function HelpdeskSettings() {
                           <Select value={r.category} onChange={(v) => setR({ category: v })} placeholder={t('Kategorie')} options={s.categories} />
                         </div>
                         <div className="grow">
-                          <Select value={r.team_id} onChange={(v) => setR({ team_id: v })} placeholder="Team" options={teams.map((tk: any) => [tk.id, tk.name])} />
+                          <Select value={r.team_id} onChange={(v) => setR({ team_id: v })} placeholder={t('Team')} options={teams.map((tk: any) => [tk.id, tk.name])} />
                         </div>
                         <div className="grow">
                           <Select value={r.user_id} onChange={(v) => setR({ user_id: v })} placeholder={t('oder Person')} options={agents.map((a: any) => [a.id, a.name])} />
@@ -515,7 +515,7 @@ export function HelpdeskSettings() {
             <Field label={t('Betreff')}>
               <Input value={s.csat.subject} onChange={(v) => set('csat', { subject: v })} />
             </Field>
-            <Field label={t('Text')} hint="{{csat_link}} ist Pflicht – per E-Mail erscheinen dort fünf Smiley-Knöpfe. Der Link ist signiert und gilt nur für dieses Ticket.">
+            <Field label={t('Text')} hint={t('{{csat_link}} ist Pflicht – per E-Mail erscheinen dort fünf Smiley-Knöpfe. Der Link ist signiert und gilt nur für dieses Ticket.')}>
               <Textarea value={s.csat.body} onChange={(v) => set('csat', { body: v })} rows={7} />
             </Field>
             {saveBtn}
@@ -661,7 +661,7 @@ export function TicketStep({ step, set }: { step: any; set: (p: any) => void }) 
           <Field label={t('Kategorie')}>
             <Select value={step.category} onChange={(v) => set({ category: v })} placeholder="–" options={m.categories} />
           </Field>
-          <Field label="Team">
+          <Field label={t('Team')}>
             <Select value={step.team_id} onChange={(v) => set({ team_id: v })} placeholder={t('nach Regeln')} options={m.teams.map((tk: any) => [tk.id, tk.name])} />
           </Field>
           <Field label={t('Zuständig')}>
@@ -674,13 +674,13 @@ export function TicketStep({ step, set }: { step: any; set: (p: any) => void }) 
     <>
       <p className="muted small">{t('Ändert das Ticket aus dem Auslöser (sonst das neueste offene Ticket des Kontakts).')}</p>
       <div className="grid2">
-        <Field label="Status">
+        <Field label={t('Status')}>
           <Select value={step.status} onChange={(v) => set({ status: v })} placeholder={t('unverändert')} options={stages} />
         </Field>
         <Field label={t('Priorität')}>
           <Select value={step.priority} onChange={(v) => set({ priority: v })} placeholder={t('unverändert')} options={[['raise', t('↑ eine Stufe höher')], ...m.priorities.map(([k, l]: [string, string]) => [k, t(l)] as [string, string])]} />
         </Field>
-        <Field label="Team">
+        <Field label={t('Team')}>
           <Select value={step.team_id} onChange={(v) => set({ team_id: v })} placeholder={t('unverändert')} options={[['__none', t('– kein Team –')], ...m.teams.map((tk: any) => [tk.id, tk.name])]} />
         </Field>
         <Field label={t('Zuständig')}>
@@ -757,7 +757,7 @@ export function FormTicketSetting({ s, setS }: { s: any; setS: (p: any) => void 
           <Field label={t('Kategorie')}>
             <Select value={s.ticket_category} onChange={(v) => setS({ ticket_category: v })} placeholder="–" options={meta.data.categories} />
           </Field>
-          <Field label="Team">
+          <Field label={t('Team')}>
             <Select value={s.ticket_team_id} onChange={(v) => setS({ ticket_team_id: v })} placeholder={t('nach Regeln')} options={meta.data.teams.map((tk: any) => [tk.id, tk.name])} />
           </Field>
         </div>

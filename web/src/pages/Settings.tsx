@@ -351,7 +351,7 @@ function CustomFields() {
               <tr key={x.id}>
                 <td>{x.label}</td>
                 <td className="mono">{`{{contact.custom.${x.key}}}`}</td>
-                <td>{x.type}</td>
+                <td>{t(x.type)}</td>
                 <td>
                   <button className="icon-btn" onClick={() => confirmAsk(t('Feld löschen? Werte bleiben am Kontakt gespeichert.')) && act(() => api.del(`/api/custom-fields/${x.id}`)).then(list.reload)} aria-label={t('Löschen')}>
                     ✕

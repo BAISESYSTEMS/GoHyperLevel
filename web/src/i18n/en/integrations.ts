@@ -621,4 +621,5 @@ export default {
   Bereit: 'Ready',
   'Nicht verfügbar': 'Not available',
   offen: 'open',
+  'bereit.': 'ready to use.',
 } satisfies Catalog;

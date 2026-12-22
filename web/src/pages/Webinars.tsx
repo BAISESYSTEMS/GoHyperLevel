@@ -103,7 +103,7 @@ function WebinarList() {
             <thead>
               <tr>
                 <th>{t('Webinar')}</th>
-                <th>Status</th>
+                <th>{t('Status')}</th>
                 <th>{t('Nächster Termin')}</th>
                 <th className="num">{t('Anmeldungen')}</th>
                 <th className="num">{t('Teilgenommen')}</th>

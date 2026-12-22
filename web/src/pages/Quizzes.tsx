@@ -343,7 +343,7 @@ export function Quizzes({ tab: tabParam }: { tab?: string }) {
       </PageHead>
       {pending > 0 && tab !== 'reviews' && (
         <Callout tone="warn" tour="quiz-pending">
-          <strong>{pending} {t('Einreichung')}{pending === 1 ? '' : 'en'} {t('warten auf deine Prüfung.')}</strong>{' '}
+          <strong>{pending} {pending === 1 ? t('Einreichung') : t('Einreichungen')} {t('warten auf deine Prüfung.')}</strong>{' '}
           <button className="btn small secondary" onClick={() => setTab('reviews')}>
             {t('Jetzt prüfen')}
           </button>

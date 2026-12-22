@@ -62,7 +62,7 @@ export function VoiceAiSettings() {
         <h2>
           <Icon name="bot" size={18} /> {t('KI-Telefonagent')}
         </h2>
-        {d.settings.mode === 'off' ? <Badge>aus</Badge> : d.active_now ? <Badge tone="green">{t('nimmt Anrufe an')}</Badge> : <Badge tone="yellow">wartet</Badge>}
+        {d.settings.mode === 'off' ? <Badge>{t('aus')}</Badge> : d.active_now ? <Badge tone="green">{t('nimmt Anrufe an')}</Badge> : <Badge tone="yellow">{t('wartet')}</Badge>}
       </div>
       <p className="muted small">
         {t('Claude nimmt Anrufe an, beantwortet Fragen aus dem Wissen des KI-Assistenten, bucht Termine, nimmt Nachrichten auf oder verbindet weiter. Danach liegen Zusammenfassung und Verlauf am Anruf und beim Kontakt.')}

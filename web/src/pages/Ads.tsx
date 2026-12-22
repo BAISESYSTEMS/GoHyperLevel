@@ -233,7 +233,7 @@ function AccountCard({ a, onChange }: { a: any; onChange: () => void }) {
     <div className="card" data-tour="ads-account">
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
         <h2 style={{ margin: 0 }}>{a.platform === 'meta' ? t('Meta Ads (Facebook & Instagram)') : t('Google Ads')} {a.platform === 'meta' && <SignupLink id="meta" />}</h2>
-        {a.connected ? <Badge tone={a.last_error ? 'red' : 'green'}>{a.last_error ? t('Fehler') : 'verbunden'}</Badge> : <Badge>{t('nicht verbunden')}</Badge>}
+        {a.connected ? <Badge tone={a.last_error ? 'red' : 'green'}>{a.last_error ? t('Fehler') : t('verbunden')}</Badge> : <Badge>{t('nicht verbunden')}</Badge>}
       </div>
       <p className="muted small">
         {a.last_sync_at ? t('Zuletzt abgerufen {v0} · {campaigns} Kampagnen', { v0: dt(a.last_sync_at), campaigns: String(a.campaigns) }) : t('Nur lesender Zugriff: Ausgaben, Impressionen, Klicks und Leads je Kampagne, täglich.')}
@@ -310,7 +310,7 @@ export function AdsAccounts() {
                 <tr>
                   <th>{t('Zeit')}</th>
                   <th>{t('Ereignis')}</th>
-                  <th>Status</th>
+                  <th>{t('Status')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -319,7 +319,7 @@ export function AdsAccounts() {
                     <td className="muted">{dt(l.created_at)}</td>
                     <td>{l.event_name}</td>
                     <td>
-                      <Badge tone={l.status === 'sent' ? 'green' : l.status === 'failed' ? 'red' : l.status === 'blocked' ? 'yellow' : 'gray'}>{l.status === 'sent' ? 'gesendet' : l.status === 'failed' ? t('Fehler') : l.status === 'blocked' ? 'blockiert' : t('läuft')}</Badge> <span className="muted small">{l.error}</span>
+                      <Badge tone={l.status === 'sent' ? 'green' : l.status === 'failed' ? 'red' : l.status === 'blocked' ? 'yellow' : 'gray'}>{l.status === 'sent' ? t('gesendet') : l.status === 'failed' ? t('Fehler') : l.status === 'blocked' ? t('blockiert') : t('läuft')}</Badge> <span className="muted small">{l.error}</span>
                     </td>
                   </tr>
                 ))}

@@ -233,4 +233,7 @@ export default {
   'Docker-Projekt, Port …': 'Docker project, port …',
   'Alle Quellen': 'All sources',
   '(ohne Herkunft)': '(no origin)',
+  'Werbung: CPL & ROAS': 'Ads: CPL & ROAS',
+  'Tracking & Werbekonten': 'Tracking & ad accounts',
+  'darunter': 'below that',
 } satisfies Catalog;

@@ -79,7 +79,7 @@ export function CmpEditor() {
       <div className="card" data-tour="cmp-intro">
         <h2>{tx('Cookie-Banner (Einwilligungsverwaltung)')}</h2>
         <p className="muted">
-          {tx('Eigene Einwilligungsverwaltung für Funnels, Websites, Buchungsseiten, Kunden- und Community-Portale – ohne Drittanbieter. Skripte mit')} <code>{tx('type="text/plain"')}</code> und <code>data-category</code> {tx('laufen erst nach Zustimmung; eingebettete Videos und Karten werden bis dahin durch einen Platzhalter ersetzt. Der Banner ersetzt den bisherigen Hinweis der Besucher-Statistik – es gibt immer nur einen.')}
+          {tx('Eigene Einwilligungsverwaltung für Funnels, Websites, Buchungsseiten, Kunden- und Community-Portale – ohne Drittanbieter. Skripte mit')} <code>{tx('type="text/plain"')}</code> {tx('und')} <code>data-category</code> {tx('laufen erst nach Zustimmung; eingebettete Videos und Karten werden bis dahin durch einen Platzhalter ersetzt. Der Banner ersetzt den bisherigen Hinweis der Besucher-Statistik – es gibt immer nur einen.')}
         </p>
         <Check checked={s.enabled} onChange={(v) => set({ enabled: v })} label={<strong>{tx('Cookie-Banner auf allen öffentlichen Seiten anzeigen')}</strong>} tour="cmp-enabled" />
         <p className="muted small">{tx('Version')} {s.version} {tx('· Ändert sich der Wortlaut oder die Kategorien, entsteht eine neue Version und alle Besucher werden erneut gefragt.')}</p>

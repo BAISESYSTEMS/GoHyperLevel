@@ -111,7 +111,7 @@ function BadgeEditor({ group, badge, rules, onClose, onDone }: { group: any; bad
     >
       <div className="cma">
         <div className="cma-two">
-          <Field label="Name">
+          <Field label={tx('Name')}>
             <Input value={f.name} maxLength={60} onChange={(v) => set({ name: v })} autoFocus />
           </Field>
           <Field label={tx('Symbol (Emoji)')}>
@@ -463,7 +463,7 @@ function ChallengeEditor({ group, challenge, badges, onClose, onDone }: { group:
             <Input type="date" value={f.ends_on} onChange={(v) => set({ ends_on: v })} />
           </Field>
           <NumberField label={tx('Ziel: so viele Check-ins')} min={1} max={days} value={f.goal_days} onChange={(v) => set({ goal_days: v })} hint={tx('Leer = alle Tage')} />
-          <Field label="Status">
+          <Field label={tx('Status')}>
             <Select value={f.status} onChange={(v) => set({ status: v })} options={[['draft', tx('Entwurf (Mitglieder sehen nichts)')], ['active', tx('Offen')], ['archived', tx('Archiviert')]]} />
           </Field>
         </div>

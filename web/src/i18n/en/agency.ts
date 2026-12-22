@@ -637,4 +637,11 @@ export default {
   'SMS diesen Monat': 'SMS this month',
   'KI-Aufrufe diesen Monat': 'AI calls this month',
   'Alle': 'All',
+  '{n} ungelesen': '{n} unread',
+  'seit {date}': 'since {date}',
+  '{n} freigeben': 'Approve {n}',
+  'lesen': 'read',
+  'schreiben': 'write',
+  'angelegt': 'created',
+  'zuletzt {date}': 'last {date}',
 } satisfies Catalog;

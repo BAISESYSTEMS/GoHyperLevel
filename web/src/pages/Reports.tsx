@@ -77,7 +77,7 @@ function NewDashboard({ onClose, onCreated }: { onClose: () => void; onCreated: 
         </button>
       }
     >
-      <Field label="Name">
+      <Field label={t('Name')}>
         <Input value={name} onChange={setName} autoFocus placeholder={t('z. B. Wochenüberblick')} />
       </Field>
       <Field label={t('Sichtbar für')}>

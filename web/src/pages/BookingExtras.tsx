@@ -105,7 +105,7 @@ export function RemindersEditor({ s, setS }: { s: any; setS: SetS }) {
             <input type="number" min={0.25} max={720} step={0.25} value={r.hours} aria-label={t('Stunden vorher')} onChange={(e) => set(list.map((x, j) => (j === i ? { ...x, hours: Number(e.target.value) } : x)))} />
             <span>{t('Std. vorher')}</span>
           </span>
-          <Check checked={!!r.email} onChange={(v) => set(list.map((x, j) => (j === i ? { ...x, email: v } : x)))} label="E-Mail" />
+          <Check checked={!!r.email} onChange={(v) => set(list.map((x, j) => (j === i ? { ...x, email: v } : x)))} label={t('E-Mail')} />
           <Check checked={!!r.sms} onChange={(v) => set(list.map((x, j) => (j === i ? { ...x, sms: v } : x)))} label={smsReady ? 'SMS' : t('SMS (kein Anbieter)')} />
           <button type="button" className="icon-btn" aria-label={t('Erinnerung entfernen')} onClick={() => set(list.filter((_, j) => j !== i))}>
             ✕
@@ -170,7 +170,7 @@ export function AfterEditor({ kind, s, setS }: { kind: 'followup' | 'noshow'; s:
             </Field>
           )}
           <div className="row" style={{ gap: 16 }}>
-            <Check checked={v.email !== false} onChange={(x) => set({ email: x })} label="E-Mail" />
+            <Check checked={v.email !== false} onChange={(x) => set({ email: x })} label={t('E-Mail')} />
             <Check checked={!!v.sms} onChange={(x) => set({ sms: x })} label={t('SMS (nur mit eingerichtetem SMS-Anbieter und Telefonnummer)')} />
           </div>
           <Field label={t('E-Mail: Betreff')}>

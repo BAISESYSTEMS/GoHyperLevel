@@ -200,7 +200,7 @@ export function MailboxSettings() {
           {scheduled.data.map((x: any) => (
             <div key={x.id} className="row" style={{ justifyContent: 'space-between' }}>
               <span>
-                {dt(x.send_at)} · {(x.to ?? []).map((a: any) => a.email ?? a).join(', ')} · <strong>{x.subject || tx('(kein Betreff)')}</strong> {x.status === 'failed' && <Badge tone="red">fehlgeschlagen: {x.error}</Badge>}
+                {dt(x.send_at)} · {(x.to ?? []).map((a: any) => a.email ?? a).join(', ')} · <strong>{x.subject || tx('(kein Betreff)')}</strong> {x.status === 'failed' && <Badge tone="red">{tx('fehlgeschlagen: {error}', { error: x.error ?? '' })}</Badge>}
               </span>
               <button className="btn small secondary" onClick={async () => (await act(() => api.del(`/api/mail/scheduled/${x.id}`), tx('Abgebrochen'))) && scheduled.reload()}>
                 {tx('Abbrechen')}
@@ -269,7 +269,7 @@ function MailboxEditor({ mb, locations, push, onClose, onChanged }: { mb: any; l
       }
     >
       <div className="grid2">
-        <Field label="Name">
+        <Field label={tx('Name')}>
           <Input value={f.name} onChange={(v) => setF({ ...f, name: v })} />
         </Field>
         <Field label={tx('Abgleich-Zeitraum')} hint={tx('So weit zurück wird beim ersten Mal gelesen (und nach einer Änderung neu).')}>
@@ -425,7 +425,7 @@ export function MailboxAgencyCard() {
         </div>
         <div>
           <h3>
-            {tx('Microsoft Graph')} {d.graph.ready ? <Badge tone="green">bereit</Badge> : <Badge>{tx('nicht möglich')}</Badge>} {d.active.graph ? <Badge tone="blue">{d.active.graph} aktiv</Badge> : null}
+            {tx('Microsoft Graph')} {d.graph.ready ? <Badge tone="green">{tx('bereit')}</Badge> : <Badge>{tx('nicht möglich')}</Badge>} {d.active.graph ? <Badge tone="blue">{d.active.graph} {tx('aktiv')}</Badge> : null}
           </h3>
           {d.graph.ready ? (
             <>

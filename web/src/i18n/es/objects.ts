@@ -287,4 +287,6 @@ export default {
   'Kontakt': 'Contacto',
   'Firma': 'Empresa',
   'Deal': 'Deal',
+  ' anlegen.': '.',
+  'hochgeladen': 'subido',
 } satisfies Catalog;
