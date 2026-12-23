@@ -249,16 +249,16 @@ s2660	İmza eksik veya geçersiz
 s2661	İş akışı aktif değil
 s2662	İletişim bilgisi bulunamadı (e-posta, telefon veya ad). Alan eşleştirmesini kontrol edin
 s2663	Bu kişi engellenmiş değil
-s2664	Bu depo konumu zaten var
-s2665	Depo konumu bulunamadı
-s2666	Bu depo konumunda hâlâ mal var, lütfen önce başka konuma aktarın
-s2667	Depo konumunda stok hareketleri var, lütfen silmek yerine devre dışı bırakın
-s2668	Ürün numarası: harf, rakam ve . - _ / kullanılabilir
-s2669	{v0} ürün numarası zaten var
+s2664	Bu depo zaten var
+s2665	Depo bulunamadı
+s2666	Bu depoda hâlâ mal var, lütfen önce başka depoya aktarın
+s2667	Depoda stok hareketleri var, lütfen silmek yerine devre dışı bırakın
+s2668	Stok kodu: harf, rakam ve . - _ / kullanılabilir
+s2669	{v0} stok kodu zaten var
 s2670	EAN geçerli değil (doğru kontrol basamağıyla 8, 12, 13 veya 14 rakam)
-s2671	Geçersiz minimum stok
+s2671	Geçersiz asgari stok
 s2672	Geçersiz yeniden sipariş miktarı
-s2673	Bir ürün kendi varyantı olamaz
-s2674	Ana ürün bulunamadı
-s2675	Ürünün stok hareketleri var, lütfen silmek yerine devre dışı bırakın
-s2676	Ürün bir siparişte yer alıyor, lütfen silmek yerine devre dışı bırakın
+s2673	Bir stok kalemi kendi varyantı olamaz
+s2674	Ana kalem bulunamadı
+s2675	Stok kaleminin hareketleri var, lütfen silmek yerine devre dışı bırakın
+s2676	Stok kalemi bir siparişte yer alıyor, lütfen silmek yerine devre dışı bırakın

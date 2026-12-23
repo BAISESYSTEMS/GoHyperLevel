@@ -51,7 +51,7 @@ s722	Yönlendirme https:// ile başlamalı
 s723	Randevu ID'si eksik veya geçersiz (Calendly URI değeri: …/scheduled_events/<id>)
 s724	Form ID'si eksik veya geçersiz (Typeform URL'sinde bulunur: …/to/<id>)
 s725	Geçersiz yanıt ID'si
-s726	Geçersiz ev sahibi (e-posta veya kullanıcı ID'si)
+s726	Geçersiz toplantı sahibi (e-posta veya kullanıcı ID'si)
 s727	Son tarih “{v0}” bir tarih değil
 s728	Notion özelliği “{v0}”: “{v1}” bir sayı değil
 s729	Notion özelliği “{v0}” (tür: {v1}) buradan doldurulamaz
@@ -99,7 +99,7 @@ s770	Codex için görev eksik
 s771	GitHub'a ulaşılamıyor
 s772	GitHub token'ı yok
 s773	Bu e-posta adresine sahip çalışan bulunamadı
-s774	Ürün bulunamadı (article_id veya sku belirtin)
+s774	Stok kalemi bulunamadı (article_id veya sku belirtin)
 s775	Posta kutusu seçilmedi (Ayarlar → E-posta ve SMS → “Bağlı posta kutusu” sağlayıcısı)
 s776	Bu posta kutusunun gönderim izni yok
 s777	Posta kutusunun e-posta adresi belirlenemedi

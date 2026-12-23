@@ -168,7 +168,7 @@ s1377	Personel numarası
 s1378	Açıklama notu
 s1379	Madde
 s1380	Kısaltma
-s1381	Ürün numarası
+s1381	Stok kodu
 s1382	Birim
 s1383	Tedarikçi
 s1384	Notlar
@@ -254,7 +254,7 @@ s1463	Ürün linki
 s1464	Ses
 s1465	Senaryo
 s1466	İlk cümle
-s1467	Sesli mesaj metni
+s1467	Telesekreter mesajı
 s1468	Stil
 s1469	Dosya
 s1470	Sağlayıcı
@@ -293,7 +293,7 @@ s1502	Paket adı (örn. Solo, Ekip, Ajans Pro)
 s1503	Paket notu (örn. “2–99 kullanıcı”, “en fazla 5 müşteri hesabı”)
 s1504	Fiyat müşteri başına değil, birim (konum/kullanıcı) başına geçerlidir
 s1505	Tekil hesap için ödeme yapan müşteri sayısı (“… müşteriyle ne kazanırım?”)
-s1506	Başlangıçtaki müşteri
+s1506	Başlangıçtaki müşteri sayısı
 s1507	Tahmin süresi
 s1508	Küçük işletme (§ 19 UStG): ciroda USt yoktur, indirilecek KDV de yoktur; alımlar brüt tutarla maliyete girer
 s1509	Vergi değerlerinin ait olduğu yıl (yalnızca yazı; 2024–2026 hazır gelir, değerleri tek başına “year” yükler)

@@ -199,8 +199,8 @@ s3113	Bu derste zaten bir ödev var, quiz'i lütfen başka bir derste oluşturun
 s3114	Deneme bulunamadı
 s3115	Bu deneme zaten değerlendirildi
 s3116	Bu quiz'i zaten geçtiniz.
-s3117	Son denemeniz hâlâ kurs yöneticisi tarafından inceleniyor.
-s3118	Tüm deneme haklarınız kullanıldı. Lütfen kurs yöneticisine başvurun.
+s3117	Son denemeniz hâlâ eğitmen tarafından inceleniyor.
+s3118	Tüm deneme haklarınız kullanıldı. Lütfen eğitmene başvurun.
 s3119	Başlangıç: tarihi YYYY-AA-GG biçiminde girin
 s3120	quotas: {scope, subject_id, target} listesi bekleniyor
 s3121	Aynı anda en fazla 500 kota

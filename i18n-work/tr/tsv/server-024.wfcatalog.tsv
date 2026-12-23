@@ -175,4 +175,4 @@ s5854	Muhasebede bir belge kaydedildiğinde tetiklenir.
 s5855	Belge geldi (Muhasebe)
 s5856	Gelen belgelere bir belge düştüğünde tetiklenir (yükleme, e-posta veya tarama).
 s5857	Stok asgari seviyenin altında (Stok)
-s5858	Bir ürünün stoğu asgari seviyenin altına düştüğünde tetiklenir – kişi, ürünün tedarikçisidir.
+s5858	Bir kalemin stoku asgari seviyenin altına düştüğünde tetiklenir – kişi, kalemin tedarikçisidir.

@@ -1,8 +1,8 @@
-s4132	Ürün bulunamadı
+s4132	Stok kalemi bulunamadı
 s4133	Miktar 0 olamaz
 s4134	Miktar çok büyük
 s4135	Miktar 0'dan büyük olmalı
-s4136	{v0} ürünü devre dışı
+s4136	{v0} stok kalemi devre dışı
 s4137	Stok yetersiz: {v0} için {v1} deposunda {v2} var, işlenmek istenen {v3}
 s4138	Kaynak ve hedef depo farklı olmalı
 s4139	Bu alan için zaten devam eden bir sayım var, lütfen önce tamamlayın veya iptal edin

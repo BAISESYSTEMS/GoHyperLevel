@@ -161,8 +161,8 @@ s4530	“{v0}” sorusunun yanıtı çok uzun
 s4531	Bu takvim için çevrimiçi ödeme henüz kurulmadı (Ayarlar → Stripe)
 s4532	Tutar çevrimiçi ödeme için çok küçük
 s4533	Stripe kurulmadı, iade Stripe Dashboard üzerinden yapılmalı
-s4534	Hiçbir ev sahibi Google takvimi bağlamadı (Ayarlar → Hesabım)
-s4535	Hiçbir ev sahibi Outlook takvimi bağlamadı (Ayarlar → Hesabım)
+s4534	Hiçbir görüşme sahibi Google takvimi bağlamadı (Ayarlar → Hesabım)
+s4535	Hiçbir görüşme sahibi Outlook takvimi bağlamadı (Ayarlar → Hesabım)
 s4536	Microsoft bir Teams linki döndürmedi (Teams lisansı olmayan hesap olabilir mi?)
 s4537	Zoom kurulmadı (Uygulamalar → Doğrudan bağlantılar → Zoom)
 s4538	Bunu yalnızca kanalı oluşturan kişi (veya ajans) yapabilir

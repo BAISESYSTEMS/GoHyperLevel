@@ -101,7 +101,7 @@ s4701	“query” çok büyük.
 s4702	“{v0}” nesne olmalı.
 s4703	“{v0}” liste olmalı.
 s4704	Bilinmeyen yapı taşı “{v0}”, olası değerler: {v1}.
-s4705	“Kim oluşturabilir”: admins, team veya everyone.
+s4705	“Kimler yaptırabilir”: admins, team veya everyone.
 s4706	Geçersiz host: {v0} (yalnızca ad, örn. cdn.example.com).
 s4707	Güvenilen anahtarları liste olarak girin.
 s4708	Anahtar ID'si: 2–40 karakter (a-z, 0-9, . _ -).

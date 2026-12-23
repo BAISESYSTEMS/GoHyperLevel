@@ -156,7 +156,7 @@ s155	Önce HubSpot token'ını girin
 s156	JSON gövdesi bekleniyor
 s157	Neden: spam, harassment veya other
 s158	Otomatik stok çıkışı: paid, sent veya off
-s159	Tür: receipt (mal girişi), issue (mal çıkışı) veya correction (düzeltme)
+s159	Tür: receipt (stok girişi), issue (stok çıkışı) veya correction (düzeltme)
 s160	Referans tarihini YYYY-AA-GG biçiminde belirtin
 s161	En az bir kalem
 s162	provider: norman, lexware, sevdesk veya other

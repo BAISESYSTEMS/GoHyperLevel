@@ -101,9 +101,9 @@ s5958	Bir deneme geçme sınırının altında kaldığında tetiklenir.
 s5959	{{event.percent}} sonuç, {{event.attempts_left}} kalan deneme hakkı (boş = sınırsız). Çalışma ipuçları içeren bir e-posta için uygundur.
 s5960	Ödev teslim edildi
 s5961	Biri bir kurs ödevi teslim ettiğinde tetiklenir.
-s5962	{{event.assignment.title}} ödevi, {{event.attempt}} teslim numarasını belirtir. Kurs yöneticisine bildirim veya ekibe görev için uygundur.
+s5962	{{event.assignment.title}} ödevi, {{event.attempt}} teslim numarasını belirtir. Eğitmene bildirim veya ekibe görev için uygundur.
 s5963	Ödev değerlendirildi
-s5964	Kurs yöneticisi bir teslimi değerlendirdiğinde tetiklenir (geçti, kaldı, lütfen düzeltin).
+s5964	Eğitmen bir teslimi değerlendirdiğinde tetiklenir (geçti, kaldı, lütfen düzeltin).
 s5965	{{event.status}} passed, failed veya revision olur; {{event.feedback}} geri bildirimdir.
 s5966	Yalnızca şu sonuç
 s5967	Sertifika verildi
