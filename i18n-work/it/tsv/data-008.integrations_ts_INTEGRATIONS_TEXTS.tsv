@@ -29,7 +29,7 @@ d648	Chiave API Anthropic (sk-ant-…) in Impostazioni → Assistente IA (oppure
 d649	Server MCP (Claude e co.)
 d650	Claude, Cursor e co. gestiscono progetti, contatti, opportunità e posta in arrivo tramite /mcp.
 d651	Chiave dell'agenzia (pghla_…) in Agenzia → API e MCP, oppure chiave del sub-account (pghl_…).
-d652	Agenzia → API e MCP → “Crea chiave” (lettura o scrittura).
+d652	Agenzia → API e MCP → “Genera chiave” (lettura o scrittura).
 d653	In Claude Code: claude mcp add --transport http ghl https://<deine-domain>/mcp --header "Authorization: Bearer pghla_…"
 d654	In Claude Desktop/claude.ai: un connettore con l'URL https://<deine-domain>/mcp e la chiave come Bearer token.
 d655	Norman (contabilità via MCP)
@@ -45,7 +45,7 @@ d664	Indirizzo e chiave Public API della tua istanza Postiz in Agenzia → Integ
 d665	Account pubblicitari (Meta e Google Ads)
 d666	Spesa, clic e lead per campagna; CPL e ROAS con l'attribuzione.
 d667	Meta: ID dell'account pubblicitario + token; Google: ID cliente, developer token, client OAuth + refresh token in Attribuzione → Tracking e account pubblicitari.
-d668	Copia su Supabase
+d668	Mirror Supabase
 d669	Progetti, contatti, opportunità, attività e fatture riportati di continuo nel tuo Supabase.
 d670	URL del progetto e Service Role Key in Agenzia → Integrazioni → Configurazione.
 d671	App Zapier pronta nel repo (integrations/zapier): trigger istantanei via REST hook, azioni e ricerche.
@@ -195,6 +195,6 @@ d814	{v0} chiavi
 d815	1 app
 d816	{v0} app
 d817	Pronto – crea una chiave o connetti un'app
-d818	Composio (250+ app)
+d818	Composio (oltre 250 app)
 d819	Slack, Notion, HubSpot, Shopify, Google Sheets, Calendly e altre 250+ app con accesso gestito: come azione nei workflow, evento app, per l'IA e tramite MCP.
 d820	Chiave API Composio dell'agenzia in Agenzia → Integrazioni → Configurazione (facoltativa una propria per sub-account in App → Composio); ogni sub-account connette le sue app con “Connetti”.

@@ -4,7 +4,7 @@
 # Wiki: il sapere del team accanto al CRM
 
 Il Wiki è la knowledge base interna di HyperLevel: **spazi** con un **albero di pagine annidate**, pagine scritte in
-Markdown con anteprima in tempo reale, checklist da spuntare, tabelle e riquadri evidenziati, e **card dinamiche** che mostrano un
+Markdown con anteprima in tempo reale, checklist da spuntare, tabelle e riquadri evidenziati, e **card live** che mostrano un
 contatto, un'opportunità, un'attività, un ticket o una board Canvas con i dati *attuali*. I colleghi si menzionano con @, le pagine hanno
 commenti, cronologia delle versioni con ripristino, preferiti, ricerca a testo completo, modelli, importazione ed esportazione (Markdown,
 PDF), link di condivisione in sola lettura e pubblicazione con un clic nel centro assistenza pubblico. HyperLevel Agent, Claude e
@@ -106,7 +106,7 @@ del Canvas, stessi permessi per area, stesso filtro per sub-account).
 * **Link di condivisione** (*Condividi*): `/wiki/s/<token>`, una pagina di sola lettura che si apre senza accedere, fino a 10 per pagina, ciascuno revocabile,
   con un contatore di visualizzazioni. Il token è composto da 192 bit casuali; viene salvato solo il suo hash (una copia cifrata permette al proprietario di copiare
   di nuovo il link). La pagina viene inviata con `noindex`, `no-referrer`, `no-store` e una content security
-  policy rigida (nessuno script); **non** mostra card dinamiche, menzioni o link verso l'app. È disponibile anche un PDF
+  policy rigida (nessuno script); **non** mostra card live, menzioni o link verso l'app. È disponibile anche un PDF
   (`/api/public/wiki/<token>/pdf`). Le immagini caricate vengono servite da `/uploads/<random name>`, quindi chi ha il
   link della pagina può aprire anche quelle immagini: non mettere segreti nelle immagini delle pagine condivise.
   Revocare un link, cestinare la pagina o eliminare lo spazio interrompe subito l'accesso.
@@ -117,7 +117,7 @@ del Canvas, stessi permessi per area, stesso filtro per sub-account).
 
 ## Assistente IA
 
-*Altro → Aiuto alla scrittura IA* (o il pulsante **IA** nell'editor): richiede la connessione IA del sub-account
+*Altro → Assistente di scrittura IA* (o il pulsante **IA** nell'editor): richiede la connessione IA del sub-account
 (*Impostazioni → Assistente IA*, con la tua chiave): **riassumi**, **riscrivi** (con un'istruzione), **continua**,
 **traduci**, **trova attività** (una checklist). L'assistente lavora sulla selezione, se ce n'è una. La risposta è solo una
 *proposta* in una finestra di dialogo: *Inserisci sotto*, *Sostituisci selezione* o *Scarta*; senza quel clic non viene scritto nulla,

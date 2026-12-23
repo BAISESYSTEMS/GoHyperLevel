@@ -268,7 +268,7 @@ a12946	In caso di superamento, passa al team
 a12947	– non riassegnare –
 a12948	In caso di superamento, avvisa il responsabile via email e con una notifica push
 a12949	In caso di superamento, alza la priorità di un livello
-a12950	Altre escalation con le automazioni: trigger “SLA in scadenza” / “SLA superato” con “Modifica / escalation ticket” e “Avvisa il team”.
+a12950	Altre escalation con le automazioni: trigger “SLA in scadenza” / “SLA superato” con “Modifica ticket / escalation” e “Avvisa il team”.
 a12951	Orari di apertura
 a12952	{day} dalle
 a12953	alle

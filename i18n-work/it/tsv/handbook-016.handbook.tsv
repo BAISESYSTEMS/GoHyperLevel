@@ -117,7 +117,7 @@ h2592	Trasforma il testo in voce con scelta delle voci (ad es. ElevenLabs, OpenA
 h2593	Provider personalizzati
 h2594	Manca un servizio? Con un modello HTTP (indirizzo, corpo JSON con segnaposto, percorso del risultato e, se vuoi, richiesta di stato) lo colleghi senza codice.
 h2595	Usato ovunque
-h2596	Nell'editor email, nel builder di funnel, nel Social Planner e nel blog c'è il pulsante **Genera immagine IA**. Nelle automazioni, “Genera immagine IA”, “Genera video con l'IA” e “Sintesi vocale” creano contenuti multimediali per i contatti.
+h2596	Nell'editor email, nel builder di funnel, nel Social Planner e nel blog c'è il pulsante **Genera immagine IA**. Nelle automazioni, “Genera immagine IA”, “Genera video IA” e “Da testo a voce” creano contenuti multimediali per i contatti.
 h2597	Che colleghi una tua chiave del provider (BYOK) e paghi direttamente lui
 h2598	Scegliere la connessione e qualsiasi modello, impostare prompt e opzioni
 h2599	Portare i risultati nella libreria media, nei post social, nelle email e nei funnel

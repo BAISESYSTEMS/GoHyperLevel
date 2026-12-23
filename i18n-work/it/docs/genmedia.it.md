@@ -10,7 +10,7 @@ Dove: **Marketing → Studio IA** (schede *Immagine*, *Video*, *Audio*, *Voce*, 
 <a id="connect-a-provider-byok"></a>
 ## Connettere un provider (BYOK)
 
-Le chiavi si trovano nel registro condiviso delle connessioni IA: **Impostazioni → Provider IA (BYOK)** (un unico posto per tutte le funzioni IA di un sub-account). Lo Studio IA chiede al registro una connessione ogni volta che chiama un provider (`app.services.aiConnections.resolve(locationId, capability, connectionId?)`) e non salva mai le chiavi nelle elaborazioni, nei registri o nel browser. Senza una connessione, ogni schermata, strumento e azione dice: *“Prima connetti un provider in Impostazioni → Provider IA (BYOK)”*.
+Le chiavi si trovano nel registro condiviso delle connessioni IA: **Impostazioni → Provider IA (BYOK)** (un unico posto per tutte le funzioni IA di un sub-account). Lo Studio IA chiede al registro una connessione ogni volta che chiama un provider (`app.services.aiConnections.resolve(locationId, capability, connectionId?)`) e non salva mai le chiavi nelle elaborazioni, nei registri o nel browser. Senza una connessione, ogni schermata, strumento e azione dice: *“Connetti prima un provider in Impostazioni → Provider IA (BYOK)”*.
 
 Capacità: `image`, `video`, `audio_tts` (da testo a voce), `audio_music` (musica e suoni) e `stt` (da voce a testo). Una connessione può servirne diverse; il campo del modello accetta sempre testo libero, così i nuovi modelli funzionano dal giorno in cui escono.
 
@@ -77,8 +77,8 @@ Quando un'elaborazione termina, scatta l'evento `genmedia.completed` (`{contactI
 | Azione | Campi | Il risultato va in |
 | --- | --- | --- |
 | **Genera immagine IA** (`genmedia_image`) | connessione (facoltativa), modello, prompt con campi unione, proporzioni | campo personalizzato (link), nota sul contatto (con link), bozza di post social o solo Studio IA |
-| **Genera video con l'IA** (`genmedia_video`) | + durata | come sopra |
-| **Sintesi vocale** (`genmedia_tts`) | testo con campi unione, voce | campo personalizzato o nota |
+| **Genera video IA** (`genmedia_video`) | + durata | come sopra |
+| **Da testo a voce** (`genmedia_tts`) | testo con campi unione, voce | campo personalizzato o nota |
 
 L'azione avvia l'elaborazione e il workflow prosegue; il risultato arriva quando il provider ha finito (sempre anche nella libreria media). Concatena i passaggi successivi con il trigger **Contenuto IA pronto**: ad es. invia al contatto un'email con `{{event.url}}`.
 

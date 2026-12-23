@@ -22,7 +22,7 @@ h2189	Valorizzazione del magazzino
 h2190	Il valore di magazzino a oggi o a una data di riferimento passata, anche in CSV. È un aiuto per l'inventario: la valutazione a bilancio la stabilisce il tuo commercialista.
 h2191	Ubicazioni
 h2192	Scaffali, furgoni, depositi esterni: crea le ubicazioni e definiscine una predefinita. Un'ubicazione con merce si può disattivare solo dopo il trasferimento.
-h2193	Scarico automatico
+h2193	Uscita merci automatica
 h2194	Quando una fattura viene pagata (o inviata), {brand} scarica le voci corrispondenti. L'abbinamento usa il numero articolo nel testo, il prodotto o il nome: in caso di dubbio non si tira a indovinare.
 h2195	Creare articoli con varianti, numero ed EAN e distribuire le giacenze tra le ubicazioni
 h2196	Registrare entrata merci, uscita merci e trasferimenti, e cosa fa scattare la scorta minima

@@ -26,7 +26,7 @@ Menu: **Attribuzione** (sotto *Marketing*) e **Affiliati** (sotto *Fatturato*). 
 | Prenotazione di appuntamenti, chat dal vivo | il token o l'indirizzo della pagina su cui è attiva la prenotazione o la chat |
 | altri siti web (WordPress e simili) | con lo script in *Attribuzione → Tracking e account pubblicitari* (vedi sotto) |
 
-Senza UTM: ID di clic → fonte della piattaforma pubblicitaria (`google / cpc`, `facebook / social` …), motore di ricerca noto → `organic`, social network → `social`, altro sito web → `referral`, niente di niente → `(direkt)`. Un link di affiliazione senza UTM compare come `affiliate / affiliate`.
+Senza UTM: ID di clic → fonte della piattaforma pubblicitaria (`google / cpc`, `facebook / social` …), motore di ricerca noto → `organic`, social network → `social`, altro sito web → `referral`, niente di niente → `(diretto)`. Un link di affiliazione senza UTM compare come `affiliate / affiliate`.
 
 Sul **contatto** (card *Origine*) trovi il primo e l'ultimo touchpoint con campagna, funnel e orario, e sotto l'intera cronologia. “Ultimo contatto” è l'ultima visita *non diretta* prima della conversione (chi arriva prima tramite Google e in seguito digita l'indirizzo resta attribuito a Google).
 
@@ -34,12 +34,12 @@ Sul **contatto** (card *Origine*) trovi il primo e l'ultimo touchpoint con campa
 
 *Attribuzione → Report*: periodo (con 7/30/90 giorni e “Anno”), raggruppato per **fonte**, **fonte / mezzo**, **campagna** o **funnel**, attribuito in base al **primo** o all'**ultimo contatto**. Per ogni riga: nuovi lead (contatti creati nel periodo), opportunità vinte con il loro valore (in base al giorno in cui sono state vinte), clienti paganti e fatturato (fatture pagate incl. Stripe, in base alla data di pagamento). **CSV** scarica la tabella (con BOM, si apre in Excel con le lettere accentate intatte).
 
-I contatti senza dati (importazione, inserimento manuale, senza consenso) compaiono come `(unbekannt)`.
+I contatti senza dati (importazione, inserimento manuale, senza consenso) compaiono come `(sconosciuto)`.
 
 <a id="filtering-contacts--smart-lists"></a>
 ### Filtrare contatti e smart list
 
-In **Contatti** ci sono (non appena esistono dei dati) i filtri per fonte e campagna, solo sul primo o solo sull'ultimo contatto; `(ohne Herkunft)` mostra i contatti senza dati. “Salva filtro” crea una smart list: le campagne inviate a quella smart list usano lo stesso filtro. Tramite l'API: `GET /api/contacts?attr_source=google&attr_campaign=Sommer&attr_touch=first`.
+In **Contatti** ci sono (non appena esistono dei dati) i filtri per fonte e campagna, solo sul primo o solo sull'ultimo contatto; `(senza origine)` mostra i contatti senza dati. “Salva filtro” crea una smart list: le campagne inviate a quella smart list usano lo stesso filtro. Tramite l'API: `GET /api/contacts?attr_source=google&attr_campaign=Sommer&attr_touch=first`.
 
 <a id="utm-parameters-in-ads"></a>
 ### Parametri UTM negli annunci
