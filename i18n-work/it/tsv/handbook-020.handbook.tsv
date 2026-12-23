@@ -64,7 +64,7 @@ h3110	Invio SMS
 h3111	Gratis con un vecchio telefono Android (app SMS gateway) o a pagamento con Twilio. Le password non vengono mai più mostrate.
 h3112	Messaggi in arrivo
 h3113	Indirizzi a cui gli SMS gateway e gli inoltri di posta inviano le risposte: così arrivano nella posta in arrivo.
-h3114	Dati del mittente (indirizzo, codice fiscale, partita IVA (USt-IdNr.)), numerazioni per tipo di documento, IVA predefinita, termine di pagamento, regola per piccole imprese, fattura elettronica e piè di pagina.
+h3114	Dati del mittente (indirizzo, codice fiscale, partita IVA), numerazioni per tipo di documento, IVA predefinita, termine di pagamento, regola per piccole imprese, fattura elettronica e piè di pagina.
 h3115	Dati bancari
 h3116	IBAN e BIC compaiono su ogni fattura. Senza, i clienti non sanno dove fare il bonifico.
 h3117	Campi personalizzati
@@ -78,7 +78,7 @@ h3124	Migrazione da GoHighLevel
 h3125	Porta qui contatti, campi, tag, pipeline e opportunità da un sub-account GHL.
 h3126	Gestire i dati aziendali (note legali, fatture, piè di pagina delle email)
 h3127	Configurare email via SMTP e SMS, altrimenti viene solo salvato
-h3128	Numeri di fattura, IVA (USt) e dati bancari
+h3128	Numeri di fattura, IVA e dati bancari
 h3129	Campi personalizzati, tag, chiavi API e webhook
 h3130	Inviare email e SMS gratis
 h3131	Non è consulenza legale

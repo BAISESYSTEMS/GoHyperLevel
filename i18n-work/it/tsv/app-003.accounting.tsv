@@ -3,9 +3,9 @@ a387	Regime IVA ordinario
 a388	– ripreso dalla fattura, una nota di credito non lo cambia.
 a389	Trattamento IVA
 a390	Testo obbligatorio in fattura
-a391	Obbligatorio, insieme alla partita IVA (USt-IdNr.) tua e del cliente.
+a391	Obbligatorio, insieme alla partita IVA tua e del cliente.
 a392	Obbligatorio: senza questa nota la fattura non è ammessa.
-a393	USt-IdNr. del cliente
+a393	Partita IVA del cliente
 a394	Obbligatorio con questo trattamento IVA
 a395	DE123456789
 a396	Verifica
@@ -102,7 +102,7 @@ a486	Nome o sigla, ad es. DE
 a487	DE
 a488	Codice fiscale
 a489	dell'ufficio imposte (Finanzamt), ad es. 12/345/67890
-a490	USt-IdNr.
+a490	Partita IVA
 a491	necessaria per reverse charge e cessioni intracomunitarie
 a492	Referente (per la XRechnung)
 a493	Email del referente
@@ -113,7 +113,7 @@ a497	Banca
 a498	riportata in fattura e nel GiroCode (QR per il bonifico)
 a499	Nome PayPal.me (facoltativo)
 a500	Imposte e pagamento
-a501	USt % predefinita
+a501	IVA % predefinita
 a502	Termine di pagamento (giorni)
 a503	Piccola impresa (§ 19 UStG): senza IVA, con nota obbligatoria
 a504	Trattamento IVA delle nuove fatture
@@ -121,8 +121,8 @@ a505	Puoi cambiarlo per ogni singola fattura; il testo obbligatorio viene aggiun
 a506	Alla finalizzazione e all'invio
 a507	Allega il PDF della fattura all'email
 a508	Fattura elettronica e verifiche
-a509	Verifica rigorosa: non finalizzare senza i dati completi del mittente (indirizzo, codice fiscale o partita IVA (USt-IdNr.))
-a510	Verifica la partita IVA (USt-IdNr.) del cliente con il servizio UE VIES (reverse charge, cessione intracomunitaria)
+a509	Verifica rigorosa: non finalizzare senza i dati completi del mittente (indirizzo, codice fiscale o partita IVA)
+a510	Verifica la partita IVA del cliente con il servizio UE VIES (reverse charge, cessione intracomunitaria)
 a511	Allega il PDF ZUGFeRD invece del PDF semplice (fattura elettronica nel PDF, EN 16931)
 a512	Allega anche la XRechnung (XML)
 a513	Formato della XRechnung
@@ -158,7 +158,7 @@ a542	Tutti
 a543	Suggerimento
 a544	Ignorato
 a545	Entrate/uscite (EÜR)
-a546	Dichiarazione IVA (USt-Voranmeldung)
+a546	Dichiarazione IVA (UStVA)
 a547	Bilancio di verifica (SuSa)
 a548	Report gestionale (BWA)
 a549	Partite aperte

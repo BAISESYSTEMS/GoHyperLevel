@@ -204,7 +204,7 @@ s501	Tipo: onboarding o offboarding
 s502	decision: approved o rejected
 s503	q: almeno due caratteri
 s504	Profilo: en16931 o xrechnung
-s505	La tua partita IVA (USt-IdNr.): {v0}
+s505	La tua partita IVA: {v0}
 s506	Termine di pagamento: da 0 a 365 giorni
 s507	Trattamento fiscale sconosciuto
 s508	Formato fattura elettronica: cii o ubl
@@ -320,7 +320,7 @@ s617	Indica contact_id o email
 s618	Indica tier_id
 s619	Risposta di {v0}: {v1}{v2}
 s620	Indica segment_id o definition
-s621	Partita IVA (USt-IdNr.) del cliente: {v0}
+s621	Partita IVA del cliente: {v0}
 s622	Indica attempt_id o submission_id
 s623	SMS a {v0}: {v1}
 s624	Indica page_id o title

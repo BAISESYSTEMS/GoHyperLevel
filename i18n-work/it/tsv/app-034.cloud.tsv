@@ -57,7 +57,7 @@ a7965	Rappresentante legale
 a7966	Via e numero civico
 a7967	CAP e città
 a7968	Paese
-a7969	USt-IdNr.
+a7969	Partita IVA
 a7970	Registro delle imprese
 a7971	Provider di hosting e posizione dei server
 a7972	Email questo mese
@@ -186,7 +186,7 @@ a8094	Sconto per pagamento annuale (%)
 a8095	Periodo di prova (giorni, 0 = nessuno)
 a8096	Prezzi sulla pagina
 a8097	più IVA
-a8098	incl. IVA
+a8098	IVA incl.
 a8099	senza indicazione
 a8100	Richiedi i dati di pagamento già all'inizio (altrimenti la prova parte senza carta e poi l'account passa in sola lettura)
 a8101	Consenti nuove registrazioni
@@ -221,8 +221,8 @@ a8129	). HyperLevel crea da sé i prezzi in Stripe: non devi preparare alcun pro
 a8130	Indirizzo del webhook in Stripe
 a8131	Eventi:
 a8132	Stripe Tax calcola l'IVA automaticamente (da attivare in Stripe alla voce Tax)
-a8133	Richiedi la partita IVA (USt-IdNr.), con reverse charge per i clienti aziendali in altri Paesi UE
-a8134	Solo aziende (B2B): alla registrazione richiedi nome dell'azienda e partita IVA (USt-IdNr.) oppure la conferma “Ordino come azienda”. Il modello delle condizioni generali dice “solo B2B”
+a8133	Richiedi la partita IVA, con reverse charge per i clienti aziendali in altri Paesi UE
+a8134	Solo aziende (B2B): alla registrazione richiedi nome dell'azienda e partita IVA oppure la conferma “Ordino come azienda”. Il modello delle condizioni generali dice “solo B2B”
 a8135	Protezione dagli abusi
 a8136	Senza captcha: campo nascosto, tempo minimo di compilazione, limite per indirizzo e conferma via email.
 a8137	Registrazioni all'ora per indirizzo
@@ -280,8 +280,8 @@ a8188	termine del periodo
 a8189	e poi l'account passa in sola lettura. Fino ad allora puoi ritirare la disdetta e in qualsiasi momento esportare tutti i dati.
 a8190	Perché vuoi disdire? (ci aiuta a migliorare)
 a8191	Vuoi aggiungere qualcosa? (facoltativo)
-a8192	più IVA (USt)
-a8193	incl. IVA (USt)
+a8192	più IVA
+a8193	IVA incl.
 a8194	Passare a “{name}” ({v0})? Il prezzo viene calcolato in proporzione.
 a8195	Il tuo piano è un regalo: le modifiche spettano al provider.
 a8196	Fatturazione

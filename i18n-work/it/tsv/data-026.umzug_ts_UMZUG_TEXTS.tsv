@@ -33,7 +33,7 @@ d2389	Articoli e servizi, modelli di documento, fatture ricorrenti e condizioni 
 d2390	Fornitori (vengono importati solo i clienti) e contatti archiviati; bozze di documenti
 d2391	Lexware non prevede un consenso alle comunicazioni promozionali: i clienti sono annotati nella prova del consenso come “ohne Werbeeinwilligung” (senza consenso). Fatture e assistenza sono possibili, newsletter solo dopo un nuovo consenso
 d2392	Clienti → contatti e aziende
-d2393	Un'impresa diventa un'azienda con il referente principale come contatto (le altre persone come altri contatti); numero cliente, codice fiscale e partita IVA (USt-IdNr.) vengono importati come campi.
+d2393	Un'impresa diventa un'azienda con il referente principale come contatto (le altre persone come altri contatti); numero cliente, codice fiscale e partita IVA vengono importati come campi.
 d2394	Documenti → cronologia dei contatti (sola lettura)
 d2395	Fatture, note di credito, preventivi, conferme d'ordine, documenti di trasporto e solleciti come voce nella cronologia. Serve la parte “Clienti” (ora o da una migrazione precedente).
 d2396	Documenti → cronologia dei contatti
@@ -47,7 +47,7 @@ d2403	Prodotti e articoli, modelli, fatture ricorrenti, tag e categorie proprie;
 d2404	Fornitori (vengono importati solo clienti e potenziali clienti)
 d2405	sevDesk non prevede un consenso alle comunicazioni promozionali: i clienti sono annotati nella prova del consenso come “ohne Werbeeinwilligung” (senza consenso). Fatture e assistenza sono possibili, newsletter solo dopo un nuovo consenso
 d2406	Clienti e potenziali clienti → contatti e aziende
-d2407	Un'organizzazione diventa azienda e contatto, le sue persone diventano contatti dell'azienda; i potenziali clienti ricevono il tag “Interessent”. Numero cliente, codice fiscale e partita IVA (USt-IdNr.) vengono importati come campi.
+d2407	Un'organizzazione diventa azienda e contatto, le sue persone diventano contatti dell'azienda; i potenziali clienti ricevono il tag “Interessent”. Numero cliente, codice fiscale e partita IVA vengono importati come campi.
 d2408	Fatture, note di credito, preventivi, conferme d'ordine e documenti di trasporto come voce nella cronologia. Serve la parte “Clienti” (ora o da una migrazione precedente).
 d2409	Contatti (CSV)
 d2410	Esportazione dei tuoi contatti, iscritti o persone: uno o più file CSV, anche come ZIP.

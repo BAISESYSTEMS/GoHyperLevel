@@ -100,7 +100,7 @@ Tutti i report sono calcolati dalla contabilità generale e sono anteprime per i
 
 - **Entrate/uscite (EÜR)** (principio di cassa, per incassi e pagamenti): entrate e uscite d'esercizio per gruppo, IVA incassata e pagata, IVA versata all'ufficio imposte (Finanzamt), ammortamento dei beni indicato come acquisto di beni, utile. Le registrazioni con pagamento differito contano quando viene registrato il saldo (in proporzione per i pagamenti parziali); l'imposta in reverse charge si compensa.
 - **Bilancio di verifica (SuSa)** (Summen- und Saldenliste) e **Report gestionale (BWA)** per gruppi; i conti patrimoniali vengono riportati di anno in anno, i conti economici si azzerano con l'esercizio.
-- **Dichiarazione IVA (USt-Voranmeldung):** i codici **81, 86, 41, 43, 21, 46/47, 66, 67** e l'importo da versare, per mese, trimestre o anno, in base alla data della fattura (Soll) o al pagamento (Ist). *Solo preparazione, niente ELSTER.*
+- **Dichiarazione IVA (UStVA):** i codici **81, 86, 41, 43, 21, 46/47, 66, 67** e l'importo da versare, per mese, trimestre o anno, in base alla data della fattura (Soll) o al pagamento (Ist). *Solo preparazione, niente ELSTER.*
 - **Partite aperte** (crediti e debiti) con anzianità e giorni di ritardo, a una data scelta.
 - **Libro giornale** in CSV (punto e virgola, UTF-8 con BOM, formule neutralizzate).
 

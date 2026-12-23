@@ -25,7 +25,7 @@ h2035	Scadenza, note e, se vuoi, un link di pagamento. Con Stripe connesso, nel 
 h2036	Ricorrente
 h2037	Trasforma la fattura in modello di abbonamento: alla data prevista la successiva viene creata e inviata automaticamente.
 h2038	Dati della fattura
-h2039	Data della prestazione, trattamento fiscale (reverse charge, piccola impresa § 19, esente: il testo obbligatorio viene aggiunto in automatico), partita IVA (USt-IdNr.) e Leitweg-ID del cliente, sconto per pagamento anticipato, fattura d'acconto e fattura a saldo.
+h2039	Data della prestazione, trattamento fiscale (reverse charge, piccola impresa § 19, esente: il testo obbligatorio viene aggiunto in automatico), partita IVA e Leitweg-ID del cliente, sconto per pagamento anticipato, fattura d'acconto e fattura a saldo.
 h2040	I dati della fattura si trovano nell'editor di una fattura (non nei preventivi).
 h2041	Finalizza e invia
 h2042	La finalizzazione assegna il numero progressivo e blocca voci, importi e dati del cliente (GoBD). “Invia” finalizza e spedisce la fattura via email con il PDF in allegato. Dopo, puoi correggere solo con uno storno o una nota di credito.
@@ -144,8 +144,8 @@ h2154	Qui inserisci le tue registrazioni. Quelle effettuate sono immutabili: un 
 h2155	Riconcilia la banca
 h2156	Carica l'esportazione CSV della tua banca o un file CAMT.053. {brand} suggerisce quale fattura o giustificativo corrisponde a quale pagamento: si registra solo dopo il tuo clic. Non c'è un collegamento bancario.
 h2157	Analisi
-h2158	EÜR (per cassa: entrate e uscite), dichiarazione IVA periodica (USt-Voranmeldung) con i righi, bilancio di verifica, BWA e partite aperte, per il periodo che scegli.
-h2159	Dichiarazione IVA (USt-Voranmeldung)
+h2158	EÜR (per cassa: entrate e uscite), dichiarazione IVA periodica con i righi, bilancio di verifica, BWA e partite aperte, per il periodo che scegli.
+h2159	Dichiarazione IVA (UStVA)
 h2160	Qui vedi i righi come 81, 86 e 66 e l'importo da versare per mese, trimestre o anno. Non viene trasmesso nulla: lo fa il tuo commercialista.
 h2161	Esportazione DATEV
 h2162	Il lotto di registrazioni in formato DATEV (EXTF) e i giustificativi in ZIP con DATEV-document.xml vanno al tuo commercialista: ogni registrazione rimanda al suo giustificativo tramite un link. Prima inserisci nelle impostazioni il numero consulente e il numero cliente e testa l'importazione con lui.

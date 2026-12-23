@@ -73,12 +73,12 @@ a14309	Voce
 a14310	Quantità
 a14311	Unità
 a14312	Prezzo (€)
-a14313	USt %
+a14313	IVA %
 a14314	Totale
 a14315	Rimuovi voce
 a14316	Inserisci prodotto…
 a14317	Netto
-a14318	USt {rate}%
+a14318	IVA {rate}%
 a14319	Totale
 a14320	meno acconti
 a14321	Ancora da pagare
@@ -123,11 +123,11 @@ a14359	Prodotti
 a14360	Servizi e prezzi per fatture e preventivi
 a14361	Prodotto
 a14362	Prezzo
-a14363	USt
+a14363	IVA
 a14364	Predefinito
 a14365	una tantum
 a14366	Eliminare?
 a14367	Ancora nessun prodotto.
 a14368	Prezzo netto (€)
-a14369	USt % (vuoto = predefinito)
+a14369	IVA % (vuoto = predefinito)
 a14370	Link di pagamento (Stripe/PayPal, facoltativo)

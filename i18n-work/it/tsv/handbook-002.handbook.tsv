@@ -41,7 +41,7 @@ h215	Stato per ogni fattura. Un badge blu **Norman** significa che la fattura è
 h216	Preventivi e abbonamenti
 h217	Il cliente può accettare i preventivi online. Gli abbonamenti sono fatture che si ripetono automaticamente: controlla che debbano essere tutti ancora attivi.
 h218	Dati di fatturazione
-h219	Numerazione, IVA (USt), termini di pagamento e, molto importante: coordinate bancarie e codice fiscale. Se il conto cambia, aggiornalo qui.
+h219	Numerazione, IVA, termini di pagamento e, molto importante: coordinate bancarie e codice fiscale. Se il conto cambia, aggiornalo qui.
 h220	Stripe
 h221	Con Stripe i clienti pagano con carta, SEPA o Apple/Google Pay. “Live” significa soldi veri, “Modalità test” no.
 h222	Verifica il webhook

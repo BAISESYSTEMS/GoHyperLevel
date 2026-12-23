@@ -15,7 +15,7 @@ a18389	Voci rimosse
 a18390	Voci
 a18391	Con le voci (prodotti, quantità, sconto, imposta) il valore dell'opportunità si calcola da solo, come totale netto.
 a18392	Netto inserito:
-a18393	Salvato: netto {v0} · USt {v1} · lordo {v2} – il valore dell'opportunità (
+a18393	Salvato: netto {v0} · IVA {v1} · lordo {v2} – il valore dell'opportunità (
 a18394	) è il totale netto in unità intere.
 a18395	Salva voci
 a18396	Preventivi
@@ -37,7 +37,7 @@ a18411	Quantità
 a18412	Prezzo ({currency})
 a18413	Sconto
 a18414	Tipo di sconto
-a18415	USt %
+a18415	IVA %
 a18416	Netto dopo lo sconto
 a18417	Netto
 a18418	Facoltativo (sceglie il cliente)

@@ -71,7 +71,7 @@ a4077	Ancora nessun acquisto a rate. Crea un piano: apparirà sulla pagina di ac
 a4078	Ancora nessun prodotto una tantum
 a4079	Il pagamento a rate è disponibile per i prodotti con prezzo una tantum. Creane prima uno.
 a4080	Prezzo una tantum {v0}{v1}
-a4081	+ {v0}% USt
+a4081	+ IVA {v0}%
 a4082	+ Piano
 a4083	totale {total} · {running} in corso · {completed} completati · {defaulted} in mora
 a4084	Ancora nessun piano: i clienti pagano in un'unica soluzione.
@@ -259,7 +259,7 @@ a4264	Prodotto in abbonamento: addebito Stripe {interval}; ogni rinnovo genera u
 a4265	Finora proposto {n}× ·
 a4266	{n} accettati
 a4267	{n} rifiutati
-a4268	+ USt
+a4268	+ IVA
 a4269	e
 a4270	pagato
 a4271	rimosso

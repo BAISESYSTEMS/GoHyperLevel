@@ -1,7 +1,7 @@
 d384	Calcolatore utili HyperLevel
 d386	Dati inseriti nel calcolatore utili
 d387	Modello di prezzo
-d388	I prezzi sono netti (senza IVA, USt) o lordi (IVA tedesca incl., come li vedono i clienti finali)
+d388	I prezzi sono netti (senza IVA) o lordi (IVA tedesca incl., come li vedono i clienti finali)
 d389	Piani con mix di clienti (scaglioni per dimensione del team, livelli per agenzie, modello per sedi…)
 d390	Piano / scaglione
 d391	Nome del piano (ad es. Solo, Team, Agenzia Pro)
@@ -212,10 +212,10 @@ d596	EBIT (dopo i costi fissi) al mese
 d597	EBIT (dopo i costi fissi) all'anno
 d598	Utile netto (dopo le imposte) al mese
 d599	Utile netto (dopo le imposte) all'anno
-d600	Prezzi lordi (USt incl.)
-d601	Prezzi netti (senza USt)
-d602	Piccola impresa (niente USt)
-d603	{v0}% USt
+d600	Prezzi lordi (IVA incl.)
+d601	Prezzi netti (senza IVA)
+d602	Piccola impresa (senza IVA)
+d603	IVA {v0}%
 d604	A questi prezzi nessun cliente copre i propri costi: non esiste un break-even. Aumenta il prezzo o riduci i costi variabili. Stima, non è una consulenza fiscale.
 d605	Break-even prima delle imposte da {v0} clienti{v1} (fatturato netto {v2} al mese con costi fissi di {v3}). Stima, non è una consulenza fiscale.
 d606	Break-even prima delle imposte da {v0} cliente{v1} (fatturato netto {v2} al mese con costi fissi di {v3}). Stima, non è una consulenza fiscale.

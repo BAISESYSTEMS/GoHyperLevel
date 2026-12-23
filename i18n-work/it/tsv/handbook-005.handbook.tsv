@@ -42,7 +42,7 @@ h705	Perché prima la configurazione?
 h706	Tutto ciò che {brand} invia (fatture, email, preventivi, centro assistenza) prende da qui nome, indirizzo, logo e dati fiscali. Dieci minuti adesso ti risparmiano ogni correzione futura.
 h707	Nome, indirizzo, fuso orario, sito web e logo. Per una GmbH va indicato il nome completo dell'azienda con la forma giuridica, per le ditte individuali il tuo nome.
 h708	Dati di fatturazione e fiscali
-h709	Codice fiscale o partita IVA (USt-IdNr.), coordinate bancarie, regime di piccola impresa sì/no, termine di pagamento e numerazione. Ciò che scrivi qui compare su ogni fattura: nel dubbio confrontati con il commercialista.
+h709	Codice fiscale o partita IVA, coordinate bancarie, regime di piccola impresa sì/no, termine di pagamento e numerazione. Ciò che scrivi qui compare su ogni fattura: nel dubbio confrontati con il commercialista.
 h710	Il team
 h711	Ogni persona ha un accesso proprio: mai password condivise. Gli admin vedono tutto; i membri solo le aree che spunti (ad es. solo assistenza o solo vendite).
 h712	Accesso a due fattori
@@ -104,7 +104,7 @@ h767	Un promemoria cordiale, poi i livelli di sollecito: in automatico, ma con l
 h768	Contabilità leggera e DATEV
 h769	Carica i giustificativi, abbina i movimenti bancari e ogni mese invia l'esportazione DATEV al commercialista. La contabilità prepara, il commercialista decide.
 h770	Calcolatore utili
-h771	Cosa resta di 49,99 €, 99,99 € e 199 € dopo IVA (USt), commissioni, costi e imposte? Crea uno scenario con i tuoi numeri veri: è una stima, non una consulenza fiscale.
+h771	Cosa resta di 49,99 €, 99,99 € e 199 € dopo IVA, commissioni, costi e imposte? Crea uno scenario con i tuoi numeri veri: è una stima, non una consulenza fiscale.
 h772	Scrivi una fattura di prova intestata a te, attiva un livello di sollecito e crea nel Calcolatore utili uno scenario con i tuoi tre piani.
 h773	Apri il **Calcolatore utili** e parti dal modello “HyperLevel a scaglioni”.
 h774	Scrivere fatture elettroniche conformi all'obbligo

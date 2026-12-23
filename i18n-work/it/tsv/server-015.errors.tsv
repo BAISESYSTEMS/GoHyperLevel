@@ -1,6 +1,6 @@
 s3901	ChatGPT non ha inviato un token di rinnovo (manca offline_access). Accedi di nuovo.
-s3902	La partita IVA (USt-IdNr.) non sembra valida (codice paese e numero, ad es. DE123456789).
-s3903	La nostra offerta è rivolta solo alle aziende: indica la partita IVA (USt-IdNr.) o conferma che ordini come azienda.
+s3902	La partita IVA non sembra valida (codice paese e numero, ad es. DE123456789).
+s3903	La nostra offerta è rivolta solo alle aziende: indica la partita IVA o conferma che ordini come azienda.
 s3904	Qualcosa non ha funzionato: riprova più tardi.
 s3905	Nessun accesso a Canvas
 s3906	Board non trovata (eliminata, privata o in un altro sub-account)

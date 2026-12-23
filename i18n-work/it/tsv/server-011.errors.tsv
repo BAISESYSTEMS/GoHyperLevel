@@ -72,7 +72,7 @@ s2986	Il contatto non ha un indirizzo email
 s2987	Il contatto non ha un numero di telefono
 s2988	Il documento è stornato
 s2989	La fattura è finalizzata ({v0}), ma l'invio non è riuscito: {v1}
-s2990	{v0}: senza una partita IVA (USt-IdNr.) valida, {v1} non è consentito
+s2990	{v0}: senza una partita IVA valida, {v1} non è consentito
 s2991	Fattura finalizzata {v0}: “{v1}” non si può più modificare. Storna la fattura e creane una nuova; si possono ancora cambiare solo nota, scadenza, link di pagamento e abbonamento.
 s2992	Data della fattura non valida
 s2993	Solo le fatture possono essere ricorrenti
