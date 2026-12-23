@@ -2,6 +2,7 @@ import type { App, Module } from '../core/app.js';
 import { parseJson, parseRows } from '../core/db.js';
 import { HttpError, bad, html, notFound, num, str, text } from '../core/http.js';
 import { jsonForScript, messagePage, noscriptNotice, publicPage } from '../core/page.js';
+import { acceptGuestLang, guestLangOf, guestT } from '../i18n/guest.js';
 import { escapeHtml, render } from '../core/template.js';
 import { addDaysYmd, formatInTz, isValidTz, ymdInTz, zonedToUtc } from '../core/time.js';
 import { id, now, slugify, token } from '../core/util.js';
@@ -126,7 +127,8 @@ export function apptVars(app: App, appt: any, cal: CalendarRow) {
   return {
     appointment: {
       ...appt,
-      start_text: formatInTz(appt.start_at, cal.timezone) + ` (${cal.timezone})`,
+      // In the customer-page language: the default messages around a booking go to the customer.
+      start_text: formatInTz(appt.start_at, cal.timezone, {}, guestT(guestLangOf(app, cal.location_id)).intl) + ` (${cal.timezone})`,
       manage_url: `${app.baseUrl()}/book/manage/${appt.manage_token}`,
       // Team calendars (modules/teamcal*.ts): who hosts, and the video link made for this appointment.
       ...(app.services.teamcalVars?.(appt) ?? {}),
@@ -194,11 +196,13 @@ export function beginBooking(app: App, cal: CalendarRow, input: BookInput) {
     const row = app.db.get('SELECT * FROM appointments WHERE id = ?', appt.id) ?? appt;
     const vars = { contact: contactVars(getContact(app, cal.location_id, contact.id)), ...apptVars(app, row, cal) };
     if (cal.settings.confirmation_email) {
+      // An untouched default text comes in the customer-page language, a text of the business's own stays as it is.
+      const g = guestT(guestLangOf(app, cal.location_id));
       void sendToContact(app, cal.location_id, {
         contactId: contact.id,
         channel: 'email',
-        subject: render(cal.settings.confirmation_subject, vars),
-        body: render(cal.settings.confirmation_body, vars),
+        subject: render(g(cal.settings.confirmation_subject), vars),
+        body: render(g(cal.settings.confirmation_body), vars),
         source: 'Terminbestätigung',
         ignoreDnd: true,
       });
@@ -246,28 +250,29 @@ function icsFor(appt: any, cal: CalendarRow, locName: string) {
 function bookingPage(app: App, cal: CalendarRow, embed: boolean) {
   const loc = app.location(cal.location_id)!;
   const s = cal.settings;
+  const g = guestT(guestLangOf(app, cal.location_id));
   const body = `
 <div class="wrap">
   <div class="card">
     <p class="muted" style="margin:0 0 4px">${escapeHtml(loc.name)}</p>
     <h1>${escapeHtml(cal.name)}</h1>
-    <p class="muted">⏱ ${cal.duration} Minuten${s.meeting_location ? ` · 📍 ${escapeHtml(s.meeting_location)}` : ''}</p>
+    <p class="muted">⏱ ${g('{n} Minuten', { n: cal.duration })}${s.meeting_location ? ` · 📍 ${escapeHtml(s.meeting_location)}` : ''}</p>
     ${cal.description ? `<p>${escapeHtml(cal.description).replace(/\n/g, '<br>')}</p>` : ''}
-    ${noscriptNotice('einen Termin zu buchen')}
+    ${noscriptNotice('einen Termin zu buchen', g)}
     <div id="step1">
       <div class="days" id="days"></div>
-      <div class="slots" id="slots" aria-live="polite"><p class="muted">Lade freie Termine…</p></div>
-      <div class="row" style="margin-top:12px"><button class="btn secondary" id="prev" type="button">← Früher</button><button class="btn secondary" id="next" type="button">Später →</button></div>
-      <p class="muted" style="font-size:13px">Zeiten in deiner Zeitzone: <span id="tz"></span></p>
+      <div class="slots" id="slots" aria-live="polite"><p class="muted">${g('Lade freie Termine…')}</p></div>
+      <div class="row" style="margin-top:12px"><button class="btn secondary" id="prev" type="button">${g('← Früher')}</button><button class="btn secondary" id="next" type="button">${g('Später →')}</button></div>
+      <p class="muted" style="font-size:13px">${g('Zeiten in deiner Zeitzone:')} <span id="tz"></span></p>
     </div>
     <form id="step2" hidden>
-      <p><strong id="chosen"></strong> <a href="#" id="back">ändern</a></p>
-      <div class="row"><div><label for="bk-first">Vorname *</label><input id="bk-first" name="first_name" required autocomplete="given-name"></div><div><label for="bk-last">Nachname</label><input id="bk-last" name="last_name" autocomplete="family-name"></div></div>
-      <label for="bk-email">E-Mail *</label><input id="bk-email" name="email" type="email" required autocomplete="email">
-      ${s.ask_phone ? '<label for="bk-phone">Telefon</label><input id="bk-phone" name="phone" type="tel" autocomplete="tel">' : ''}
-      ${s.ask_notes ? '<label for="bk-notes">Worum geht es?</label><textarea id="bk-notes" name="notes"></textarea>' : ''}
-      <label class="check"><input type="checkbox" required> Ich bin einverstanden, dass meine Angaben zur Terminvereinbarung gespeichert werden.</label>
-      <div style="margin-top:16px"><button type="submit">Termin buchen</button></div>
+      <p><strong id="chosen"></strong> <a href="#" id="back">${g('ändern')}</a></p>
+      <div class="row"><div><label for="bk-first">${g('Vorname')} *</label><input id="bk-first" name="first_name" required autocomplete="given-name"></div><div><label for="bk-last">${g('Nachname')}</label><input id="bk-last" name="last_name" autocomplete="family-name"></div></div>
+      <label for="bk-email">${g('E-Mail')} *</label><input id="bk-email" name="email" type="email" required autocomplete="email">
+      ${s.ask_phone ? `<label for="bk-phone">${g('Telefon')}</label><input id="bk-phone" name="phone" type="tel" autocomplete="tel">` : ''}
+      ${s.ask_notes ? `<label for="bk-notes">${g('Worum geht es?')}</label><textarea id="bk-notes" name="notes"></textarea>` : ''}
+      <label class="check"><input type="checkbox" required> ${g('Ich bin einverstanden, dass meine Angaben zur Terminvereinbarung gespeichert werden.')}</label>
+      <div style="margin-top:16px"><button type="submit">${g('Termin buchen')}</button></div>
       <div class="error" id="err" role="alert"></div>
     </form>
     <div id="done" hidden class="ok" role="status"></div>
@@ -282,7 +287,7 @@ function bookingPage(app: App, cal: CalendarRow, embed: boolean) {
 .slot:hover { background:var(--brand); color:#fff; }
 </style>
 <script>
-const CFG = ${jsonForScript({ slug: cal.slug, redirect: s.redirect_url || '' })};
+const CFG = ${jsonForScript({ slug: cal.slug, redirect: s.redirect_url || '' })}, LOC = ${g.js(g.intl)}, LANG = ${g.js(g.lang)};
 const tz = Intl.DateTimeFormat().resolvedOptions().timeZone; document.getElementById('tz').textContent = tz;
 // Days are YYYY-MM-DD and moved in UTC: local setDate() on a UTC midnight lands on the day before across a DST change in Europe.
 const shiftDay = (ymd, n) => { const d = new Date(ymd + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
@@ -290,7 +295,7 @@ const localToday = () => { const n = new Date(); return new Date(n.getTime() - n
 let from = localToday(), days = [], sel = null, chosen = null;
 const $ = (id) => document.getElementById(id);
 async function load() {
-  $('slots').innerHTML = '<p class="muted">Lade freie Termine…</p>';
+  $('slots').innerHTML = '<p class="muted">' + ${g.js('Lade freie Termine…')} + '</p>';
   const r = await fetch('/api/public/calendars/' + CFG.slug + '/slots?from=' + from + '&days=7');
   const j = await r.json(); days = j.days || [];
   sel = days.find(d => d.slots.length) || days[0]; draw();
@@ -301,16 +306,16 @@ function draw() {
     const b = document.createElement('button'); b.type = 'button';
     b.className = 'day' + (d === sel ? ' on' : '') + (d.slots.length ? '' : ' none');
     const dt = new Date(d.date + 'T12:00:00');
-    b.innerHTML = dt.toLocaleDateString('de-DE', { weekday: 'short' }) + '<br>' + dt.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+    b.innerHTML = dt.toLocaleDateString(LOC, { weekday: 'short' }) + '<br>' + dt.toLocaleDateString(LOC, { day: '2-digit', month: '2-digit' });
     b.setAttribute('aria-pressed', String(d === sel));
-    b.setAttribute('aria-label', dt.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) + (d.slots.length ? '' : ' – keine freien Zeiten'));
+    b.setAttribute('aria-label', dt.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long' }) + (d.slots.length ? '' : ${g.js(' – keine freien Zeiten')}));
     b.onclick = () => { sel = d; draw(); }; $('days').appendChild(b);
   }
-  $('slots').innerHTML = sel && sel.slots.length ? '' : '<p class="muted">Keine freien Zeiten an diesem Tag.</p>';
+  $('slots').innerHTML = sel && sel.slots.length ? '' : '<p class="muted">' + ${g.js('Keine freien Zeiten an diesem Tag.')} + '</p>';
   for (const s of (sel ? sel.slots : [])) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'slot';
-    b.textContent = new Date(s).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
-    b.onclick = () => { chosen = s; $('chosen').textContent = new Date(s).toLocaleString('de-DE', { weekday:'long', day:'2-digit', month:'long', hour:'2-digit', minute:'2-digit' }) + ' Uhr'; $('step1').hidden = true; $('step2').hidden = false; };
+    b.textContent = new Date(s).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' });
+    b.onclick = () => { chosen = s; $('chosen').textContent = new Date(s).toLocaleString(LOC, { weekday:'long', day:'2-digit', month:'long', hour:'2-digit', minute:'2-digit' }) + ${g.js(' Uhr')}; $('step1').hidden = true; $('step2').hidden = false; };
     $('slots').appendChild(b);
   }
 }
@@ -323,16 +328,16 @@ $('step2').onsubmit = async (e) => {
   const ab = new URLSearchParams(location.search).get('ab'); if (ab) data._ab = ab;
   const q = new URLSearchParams(location.search); q.forEach((v, k) => { if (/^(utm_[a-z]+|gclid|fbclid|ref)$/.test(k)) data['_' + k] = v; }); if (q.get('_a')) data._attr = q.get('_a');
   data._page = (window.top === window ? location.href : document.referrer) || '';
-  const r = await fetch('/api/public/calendars/' + CFG.slug + '/book', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+  const r = await fetch('/api/public/calendars/' + CFG.slug + '/book', { method: 'POST', headers: { 'content-type': 'application/json', 'x-pghl-lang': LANG }, body: JSON.stringify(data) });
   const j = await r.json(); btn.disabled = false;
-  if (!r.ok) { $('err').textContent = j.error || 'Fehler'; if (r.status === 409) { $('step2').hidden = true; $('step1').hidden = false; load(); } return; }
+  if (!r.ok) { $('err').textContent = j.error || ${g.js('Fehler')}; if (r.status === 409) { $('step2').hidden = true; $('step1').hidden = false; load(); } return; }
   if (CFG.redirect) { location.href = CFG.redirect; return; }
   $('step2').hidden = true; $('done').hidden = false;
-  $('done').innerHTML = '<strong>Termin gebucht! ✅</strong><br>' + $('chosen').textContent + '<br>Eine Bestätigung kommt per E-Mail. <a href="' + j.icsUrl + '">In Kalender eintragen</a>';
+  $('done').innerHTML = '<strong>' + ${g.js('Termin gebucht! ✅')} + '</strong><br>' + $('chosen').textContent + '<br>' + ${g.js('Eine Bestätigung kommt per E-Mail.')} + ' <a href="' + j.icsUrl + '">' + ${g.js('In Kalender eintragen')} + '</a>';
 };
 load();
 </script>`;
-  return publicPage({ title: `${cal.name} – ${loc.name}`, body, color: cal.color, embed });
+  return publicPage({ lang: g.lang, title: `${cal.name} – ${loc.name}`, body, color: cal.color, embed });
 }
 
 export const calendarsModule: Module = {
@@ -523,7 +528,7 @@ export const calendarsModule: Module = {
     // --- public booking -----------------------------------------------------
     router.get('/book/:slug', 'public', (ctx) => {
       const cal = getCalendarBySlug(app, ctx.params.slug);
-      if (!cal) return html(messagePage('Nicht gefunden', 'Diesen Kalender gibt es nicht (mehr).'), 404);
+      if (!cal) return html(messagePage('Nicht gefunden', 'Diesen Kalender gibt es nicht (mehr).', guestT(acceptGuestLang(ctx.req.headers['accept-language']))), 404);
       // Team calendars (questions, payment, several hosts …) render their own server-side page.
       const team = app.services.teamcalPage?.(cal, ctx.query.get('embed') === '1', ctx) as string | undefined;
       return html(team ?? bookingPage(app, cal, ctx.query.get('embed') === '1'));
@@ -569,20 +574,21 @@ export const calendarsModule: Module = {
     });
     router.get('/book/manage/:token', 'public', (ctx) => {
       const a = db.get('SELECT * FROM appointments WHERE manage_token = ?', ctx.params.token);
-      if (!a) return html(messagePage('Nicht gefunden', 'Diesen Termin gibt es nicht.'), 404);
+      if (!a) return html(messagePage('Nicht gefunden', 'Diesen Termin gibt es nicht.', guestT(acceptGuestLang(ctx.req.headers['accept-language']))), 404);
       const cal = parseJson(db.get<CalendarRow>('SELECT * FROM calendars WHERE id = ?', a.calendar_id)!, ['availability', 'settings']);
+      const g = guestT(guestLangOf(app, a.location_id));
       // Cancel and reschedule with the calendar's rules (modules/teamcal-public.ts).
       const manage = app.services.teamcalManagePage?.(a, cal, ctx) as string | undefined;
       if (manage) return html(manage);
       const cancelled = a.status === 'cancelled';
       const body = `<div class="wrap"><div class="card">
         <h1>${escapeHtml(cal.name)}</h1>
-        <p>${escapeHtml(formatInTz(a.start_at, cal.timezone))} (${escapeHtml(cal.timezone)})</p>
-        <p>Status: <strong>${cancelled ? 'abgesagt' : 'bestätigt'}</strong></p>
-        ${cancelled ? `<a class="btn" href="/book/${escapeHtml(cal.slug)}">Neuen Termin buchen</a>` : `${noscriptNotice('den Termin abzusagen')}<div class="row"><a class="btn secondary" href="/book/ics/${escapeHtml(a.manage_token)}">In Kalender eintragen</a><button id="cancel" class="btn">Termin absagen</button></div>`}
+        <p>${escapeHtml(formatInTz(a.start_at, cal.timezone, {}, g.intl))} (${escapeHtml(cal.timezone)})</p>
+        <p>${g('Status:')} <strong>${cancelled ? g('abgesagt') : g('bestätigt')}</strong></p>
+        ${cancelled ? `<a class="btn" href="/book/${escapeHtml(cal.slug)}">${g('Neuen Termin buchen')}</a>` : `${noscriptNotice('den Termin abzusagen', g)}<div class="row"><a class="btn secondary" href="/book/ics/${escapeHtml(a.manage_token)}">${g('In Kalender eintragen')}</a><button id="cancel" class="btn">${g('Termin absagen')}</button></div>`}
         <p id="msg" class="muted"></p></div></div>
-        <script>const b=document.getElementById('cancel'); if (b) b.onclick=async()=>{ if(!confirm('Termin wirklich absagen?'))return; const r=await fetch('/api/public/appointments/${escapeHtml(a.manage_token)}/cancel',{method:'POST'}); if(r.ok) location.reload(); else document.getElementById('msg').textContent='Absagen ging nicht.'; };</script>`;
-      return html(publicPage({ title: 'Termin verwalten', body, color: cal.color }));
+        <script>const b=document.getElementById('cancel'); if (b) b.onclick=async()=>{ if(!confirm(${g.js('Termin wirklich absagen?')}))return; const r=await fetch('/api/public/appointments/${escapeHtml(a.manage_token)}/cancel',{method:'POST'}); if(r.ok) location.reload(); else document.getElementById('msg').textContent=${g.js('Absagen ging nicht.')}; };</script>`;
+      return html(publicPage({ lang: g.lang, title: g('Termin verwalten'), body, color: cal.color }));
     });
     router.post('/api/public/appointments/:token/cancel', 'public', (ctx) => {
       const a = db.get('SELECT * FROM appointments WHERE manage_token = ?', ctx.params.token);
@@ -616,11 +622,12 @@ export const calendarsModule: Module = {
         const a = db.get<any>('SELECT * FROM appointments WHERE id = ?', row.id)!;
         const cal = parseJson(db.get<CalendarRow>('SELECT * FROM calendars WHERE id = ?', a.calendar_id)!, ['availability', 'settings']);
         const vars = { contact: contactVars(getContact(app, a.location_id, a.contact_id)), ...apptVars(app, a, cal) };
+        const g = guestT(guestLangOf(app, a.location_id));
         await sendToContact(app, a.location_id, {
           contactId: a.contact_id,
           channel: 'email',
-          subject: render(cal.settings.reminder_subject || DEFAULT_SETTINGS.reminder_subject, vars),
-          body: render(cal.settings.reminder_body || DEFAULT_SETTINGS.reminder_body, vars),
+          subject: render(g(cal.settings.reminder_subject || DEFAULT_SETTINGS.reminder_subject), vars),
+          body: render(g(cal.settings.reminder_body || DEFAULT_SETTINGS.reminder_body), vars),
           source: 'Terminerinnerung',
           ignoreDnd: true,
         });

@@ -2,6 +2,7 @@ import type { App } from '../core/app.js';
 import { parseJson } from '../core/db.js';
 import { sliceTimer } from '../core/perf.js';
 import { render } from '../core/template.js';
+import { guestLangOf, guestT } from '../i18n/guest.js';
 import { contactVars, getContact } from './contacts.js';
 import { sendToContact } from './messaging.js';
 import { DEFAULT_FOLLOWUP, DEFAULT_NOSHOW, DEFAULT_SMS_REMINDER, type AfterMessage, type Reminder } from './booking-rules.js';
@@ -55,13 +56,15 @@ async function deliver(app: App, a: any, cal: CalendarRow, t: Template, defaults
   const contact = getContact(app, a.location_id, a.contact_id);
   if (!contact) return;
   const vars: any = { contact: contactVars(contact), ...apptVars(app, a, cal) };
+  // An untouched default text comes in the customer-page language, a text of the business's own stays as it is.
+  const g = guestT(guestLangOf(app, a.location_id));
   vars.appointment.booking_url = `${app.baseUrl()}/book/${cal.slug}`;
   if (t.email && contact.email) {
-    await sendToContact(app, a.location_id, { contactId: contact.id, channel: 'email', subject: render(t.subject || defaults.subject, vars), body: render(t.body || defaults.body, vars), source: o.source, ignoreDnd: o.ignoreDnd });
+    await sendToContact(app, a.location_id, { contactId: contact.id, channel: 'email', subject: render(g(t.subject || defaults.subject), vars), body: render(g(t.body || defaults.body), vars), source: o.source, ignoreDnd: o.ignoreDnd });
   }
   // SMS only when a provider is set up and the contact has a number; it follows "Nicht stören" (E-Mail-Bestätigungen sind Pflichtmails, SMS nicht).
   if (t.sms && contact.phone && smsReady(app, a.location_id)) {
-    await sendToContact(app, a.location_id, { contactId: contact.id, channel: 'sms', body: render(t.sms_body || defaults.sms_body, vars).slice(0, 480), source: o.source, ignoreDnd: false });
+    await sendToContact(app, a.location_id, { contactId: contact.id, channel: 'sms', body: render(g(t.sms_body || defaults.sms_body), vars).slice(0, 480), source: o.source, ignoreDnd: false });
   }
 }
 
