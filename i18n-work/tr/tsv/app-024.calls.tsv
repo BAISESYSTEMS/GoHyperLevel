@@ -1,0 +1,331 @@
+a5641	Kaydı sil (Twilio'dan da)
+a5642	Kaydı sil
+a5643	Kayıt Twilio'dan da kalıcı olarak silinsin mi?
+a5644	Kayıt silindi
+a5645	Henüz çağrı yok. Twilio numaranıza gelen çağrılar ve kişideki “Ara” tıklamaları burada görünür.
+a5646	Bu görünümde çağrı yok.
+a5647	Twilio erişimi
+a5648	Hazır
+a5649	Account SID ve Auth Token, Twilio konsolunun ana sayfasında yer alır (Alman numaraları için adres kanıtı gerekir).
+a5650	Boş bırakılırsa telefon sistemi “E-posta ve SMS” bölümündeki Twilio bilgilerini kullanır.
+a5651	SMS ayarlarından
+a5652	AC…
+a5653	Şifrelenmiş olarak saklanır ve bir daha gösterilmez.
+a5654	Twilio numaraları
+a5655	SMS ayarlarından: {v0}
+a5656	Birden fazlasını virgülle ayırın; tıkla-ara çağrılarında ilki arayan numara olur.
+a5657	Numaraları Twilio'dan yükle
+a5658	Bu numara şu anda {voice_url} adresine yönlendiriyor. HyperLevel'e çevrilsin mi?
+a5659	Webhook'lar girildi
+a5660	Bağla
+a5661	Bu Twilio hesabında numara yok.
+a5662	Webhook adresleri
+a5663	“Bağla” bu adresleri numaraya girer. Elle: Twilio → Phone Numbers → Numara → Voice Configuration.
+a5664	A call comes in (Webhook, POST)
+a5665	Call status changes (POST)
+a5666	Gelen çağrılar
+a5667	Yönlendirilecek numara (cep telefonunuz)
+a5668	Birden fazla numara aynı anda çalar.
+a5669	Cep telefonunuzun telesekreterinden kısa olsun, yoksa o açar.
+a5670	Ulaşılabilirlik
+a5671	Çalışma saatlerinde yönlendir, diğer zamanlarda sesli mesaj
+a5672	Her zaman yönlendir
+a5673	Hiç yönlendirme, hep sesli mesaj
+a5674	Saat dilimi: {tz}
+a5675	{l} başlangıcı
+a5676	{l}: bitiş
+a5677	Anons ve sesli mesaj
+a5678	Kimse açmadığında okunacak anons
+a5679	Yer tutucu: {{location.name}}. Almanca bir bilgisayar sesiyle okunur.
+a5680	Anonstan sonra sesli mesaj kaydet
+a5681	En uzun süre (saniye)
+a5682	Sesli mesajı yazıya dök (Twilio, en fazla 2 dakika; yalnızca İngilizcede güvenilir, ek ücretlidir)
+a5683	Yeni sesli mesajları ekibe e-postayla bildir
+a5684	Sesli mesaj bırakılmayan cevapsız çağrıları da ekibe bildir
+a5685	Kayıt
+a5686	Görüşmeleri yalnızca tüm katılımcılar onay verdiyse kaydedin (§ 201 StGB, GDPR). Kayıtlar Twilio'da durur ve çağrı listesinden silinebilir.
+a5687	Tıkla-ara çağrılarını kaydet
+a5688	Yanıtlanan gelen çağrıları kaydet
+a5689	Kayıttan önce görüşmenin kaydedildiğini anons et (önerilir)
+a5690	Bilgilendirme metni
+a5691	Bağlanmadan önce tüm katılımcılara okunur: gelen çağrılarda arayana, giden çağrılarda aranan kişiye. Boş: varsayılan anons.
+a5692	Bilgilendirme yapılmazsa görüşmeler yalnızca tüm katılımcılar önceden onay verdiyse kaydedilebilir (§ 201 StGB). Aynı kural tarayıcı telefonundan ve Power Dialer ile yapılan çağrılarda da geçerlidir.
+a5693	Otomatik silme
+a5694	Kayıtları şu süre sonunda sil (gün)
+a5695	0 = otomatik silinmez. Kayıt Twilio'dan da silinir.
+a5696	Sesli mesajları şu süre sonunda sil (gün)
+a5697	0 = otomatik silinmez.
+a5698	Yönlendirme numaranızı arar
+a5699	Önce her şeyi girip kaydedin
+a5700	Test çağrısı başlatıldı; cep telefonunuz birazdan çalacak.
+a5701	Cep telefonuma test çağrısı
+a5702	İpucu: Otomasyonlar altında “Cevapsız çağrı: SMS ile dönüş + geri arama görevi” iş akışı şablonu var.
+a5703	Zaten süren bir çağrı var.
+a5704	Beklemeye alma ancak bağlantı kurulduktan sonra mümkün.
+a5705	Önce süren çağrıyı bitirin veya beklemeye alın.
+a5706	Bekletilen çağrı sonlandırıldı: {v0}
+a5707	Tuş {k}
+a5708	Telefon: {error}
+a5709	Gelen çağrı
+a5710	Zili burada gizle
+a5711	Burada artık çalmasın (Esc)
+a5712	Aç
+a5713	Reddet
+a5714	Yalnızca giden
+a5715	Ulaşılabilir
+a5716	Bağlanıyor…
+a5717	Ulaşılamıyor
+a5718	Ses cihazları
+a5719	Mikrofon ve hoparlör
+a5720	Kapat (Esc)
+a5721	Beklemede…
+a5722	Çalıyor…
+a5723	Bağlanıyor…
+a5724	Sesi aç
+a5725	Sesi kapat
+a5726	Sessiz
+a5727	Mikrofon
+a5728	Beklet: arayan bekleme müziği duyar
+a5729	Beklet
+a5730	Tuş takımı (tonlu arama)
+a5731	Kapat
+a5732	Numara girin
+a5733	Telefon numarası
+a5734	Gelen çağrılar için ulaşılabilir
+a5735	Gösterilen numara: {number}
+a5736	Bir ekip arkadaşına veya bir numaraya aktar
+a5737	Aktar
+a5738	Bekletilen çağrıyı bitir
+a5739	Mikrofona erişim yok. Lütfen tarayıcıda izin verin.
+a5740	Cihaz
+a5741	Mikrofon
+a5742	Hoparlör / kulaklık
+a5743	Zil sesinin çalacağı yer
+a5744	Bu tarayıcı çıkış seçmeye izin vermiyor; varsayılan hoparlör kullanılır.
+a5745	Ara
+a5746	Twilio üzerinden doğrudan tarayıcıdan telefon görüşmesi (kulaklık önerilir); gelen çağrılar ulaşılabilir olan herkeste çalar. HTTPS ve mikrofon izni gerekir.
+a5747	Tarayıcı telefonunu aç
+a5748	Elle kur
+a5749	API Key SID
+a5750	Twilio konsolu → Account → API keys & tokens → Create API key (Standard).
+a5751	SK…
+a5752	API Key Secret
+a5753	TwiML App SID
+a5754	Twilio → Voice → TwiML Apps; Voice URL aşağıda.
+a5755	AP…
+a5756	Twilio konumu
+a5757	TwiML App → Voice Request URL (POST)
+a5758	TwiML App → Status Callback URL (POST, isteğe bağlı)
+a5759	Account SID ve Auth Token ile API anahtarını ve TwiML uygulamasını oluşturur (veya adresleri mevcut uygulamaya girer)
+a5760	Twilio'da kuruldu
+a5761	Twilio'da otomatik kur
+a5762	AI telefon ajanı
+a5763	çağrıları yanıtlar
+a5764	Claude çağrıları yanıtlar, AI asistanının bilgisinden soruları cevaplar, randevu alır, mesaj kaydeder veya çağrıyı aktarır. Ardından özet ve geçmiş, çağrıda ve kişide yer alır.
+a5765	O zamana kadar ajan çağrı yanıtlamaz:
+a5766	AI asistanını kur
+a5767	Önce yukarıya Twilio erişim bilgilerini ve numarayı girin.
+a5768	Ajan ne zaman açsın?
+a5769	Almanca (de-DE), Twilio üzerinden Amazon Polly ve Google'ın nöral sesleri. Kendi sesiniz (ElevenLabs, OpenAI, Deepgram …) ve canlı akış için:
+a5770	Ayarlar → Ses
+a5771	Karşılama
+a5772	Yer tutucular: {{location.name}}, {{contact.first_name}} (numara tanınıyorsa). Burada bir yapay zekanın konuştuğunu dürüstçe söyleyin.
+a5773	Talimatlar
+a5774	Ajan ne yapmalı, ne yapmamalı?
+a5775	İlk görüşmeler için randevu ver. Acil durumlarda hemen aktar. Fiyat söyleme.
+a5776	Telefondaki kimlik
+a5777	“AI asistanı” bölümündeki üsluba ve bilgiye eklenir.
+a5778	Sakin ve dostça, arayanlara “siz” diye hitap eder. Kendini muayenehanenin asistanı olarak tanıtır.
+a5779	Veda
+a5780	Ajanın yapabilecekleri
+a5781	Randevu al (takvimdeki boş saatler, tarih ve saatle onay)
+a5782	Takvimler (hiçbiri işaretli değilse tüm aktif takvimler, en fazla üç):
+a5783	(pasif)
+a5784	Henüz takvim yok:
+a5785	Takvim oluştur
+a5786	Randevu alındıktan sonra randevu bilgisi ve iptal linki içeren SMS gönder
+a5787	İstek üzerine online randevu linkini SMS ile gönder
+a5788	Mesajlar için geri arama görevi oluştur (istenirse başka görevler de)
+a5789	Arayan isterse bir insana aktar
+a5790	Aktarılacak yer
+a5791	Boş = yukarıdaki ayar{v0} ve ulaşılabilir tarayıcı telefonları. Kimse açmazsa ajan mesaj alır.
+a5792	Satın alma ilgisinde fırsat oluştur
+a5793	Boş = fırsat oluşturulmaz
+a5794	– kapalı –
+a5795	Aşama
+a5796	ilk aşama
+a5797	Sınırlar ve bildirim
+a5798	Her AI çağrısından sonra ekibe özet içeren e-posta gönder
+a5799	Cep telefonuna anlık bildirim (açıksa)
+a5800	Sınırlar ve maliyet
+a5801	En uzun süre (dakika)
+a5802	Çağrı başına en fazla konuşma turu
+a5803	Ardından ajan veda eder; ekip özeti alır.
+a5804	Maliyet: Her konuşma turu bir Claude çağrısıdır ve AI asistanının aylık sınırından düşer (sonda bir de özet). Twilio dakika, konuşma tanıma ve nöral ses için ayrıca ücret alır. İş akışı tetikleyicisi: “AI çağrısı sona erdi”.
+a5805	Son 30 gün:
+a5806	AI çağrısının konuşma geçmişi
+a5807	AI geçmişi
+a5808	AI çağrısı
+a5809	Sistem
+a5810	Hata:
+a5811	herhangi biri
+a5812	Puan kaydedildi
+a5813	katılmıyorum
+a5814	Evet
+a5815	Hayır
+a5816	5 üzerinden {v}
+a5817	/ 100
+a5818	· kontrol eden: {v0}
+a5819	· Yapay zeka önerisi, henüz kontrol edilmedi
+a5820	Yapay zeka {v0} vermişti.
+a5821	Ağırlık
+a5822	5 – çok iyi
+a5823	1 – zayıf
+a5824	(Yapay zeka: {v0})
+a5825	Bu ölçüte yorum (isteğe bağlı)
+a5826	Yorum: {label}
+a5827	Yönetici:
+a5828	Genel yorum
+a5829	Puanı kaydet
+a5830	Yorum:
+a5831	Puanı değiştir
+a5832	Kontrol et ve düzelt
+a5833	Kontrolü yöneticiler ve ayarlara erişimi olan kişiler yapabilir.
+a5834	Yapay zeka ön değerlendirmesi
+a5835	Scorecard ile değerlendir …
+a5836	Yapay zeka ön değerlendirsin
+a5837	Yapay zeka ön değerlendirmesi için AI asistanı gerekir (Ayarlar → AI asistanı).
+a5838	Henüz scorecard yok. “Scorecard'lar” bölümünde bir tane oluşturun.
+a5839	Scorecard: {name}
+a5840	Yeni scorecard
+a5841	Şablon:
+a5842	örn. Satış görüşmesi
+a5843	Açıklama (isteğe bağlı)
+a5844	Ölçütler
+a5845	Ağırlık, bir ölçütün genel nota (0 – 100) ne kadar etki edeceğini belirler. Açıklamayı yapay zeka da okur: ne kadar ayrıntılıysa ön değerlendirmesi o kadar iyi olur.
+a5846	Ölçüt
+a5847	örn. İhtiyaç soruldu
+a5848	Puan
+a5849	Ağırlık (1 – 10)
+a5850	Nasıl anlaşılır?
+a5851	Teklif sunmadan önce açık uçlu sorular sorar ve dinler.
+a5852	Ölçütü kaldır
+a5853	Analiz: {name}
+a5854	Dönem
+a5855	7 gün
+a5856	30 gün
+a5857	90 gün
+a5858	1 yıl
+a5859	Puanlanan görüşmeler
+a5860	{reviewed} tanesi yöneticilerce kontrol edildi
+a5861	Ortalama
+a5862	Ölçüte göre
+a5863	Ortalama karşılanma
+a5864	Kişiye göre
+a5865	Bu dönemde bu scorecard ile henüz bir şey puanlanmadı.
+a5866	Scorecard, görüşmeleri sabit ölçütlere göre değerlendirir. Yapay zeka her ölçüt için gerekçe ve alıntıyla bir not önerir; bir yönetici kontrol edip düzeltir. İnsanların verdiği puanlar koçluk için bir araçtır. Bunları personel kararlarında kullananlar, işyerindeki yönetime katılım ve veri koruma kurallarını netleştirmelidir.
+a5867	Analiz
+a5868	“{name}” scorecard'ı tüm puanlarıyla birlikte silinsin mi?
+a5869	Henüz scorecard yok. Satış veya müşteri hizmetleri için bir şablonla başlayın.
+a5870	Scorecard kaydedildi
+a5871	Görüşme notu
+a5872	Aktarma, çağrı bağlandıktan sonra mümkün
+a5873	Not alma, çağrı bağlandıktan sonra mümkün.
+a5874	Çağrı beklemeye alınamadı.
+a5875	Aktar: {name}
+a5876	Şimdi yönlendir
+a5877	Aktarmayı başlat
+a5878	Arayan yönlendiriliyor.
+a5879	Arayan müzik eşliğinde beklemeye devam ediyor. “Devam et” ile görüşmeye dönebilirsiniz.
+a5880	Kime?
+a5881	Numara girin …
+a5882	(ulaşılamıyor)
+a5883	Ülke koduyla, örn. +49151…
+a5884	Nasıl?
+a5885	Hemen yönlendir: arayan doğrudan orada çalar
+a5886	Anonslu: arayan müzikle bekler, diğer kişi kimin aradığını duyar ve 1 tuşuyla kabul eder
+a5887	Diğer kişiye not (sesli okunur)
+a5888	örn. Fatura hakkında soru
+a5889	Bu sırada görüşme bekletilir.
+a5890	Tarayıcı telefonu kapalı olan ekip arkadaşlarına ulaşılamaz.
+a5891	Not kaydedildi
+a5892	Notu sil
+a5893	Görüşme notu (kişiye de kaydedilir). Ctrl+Enter kaydeder
+a5894	Notu kaydet
+a5895	Notlar: {v0}
+a5896	Çağrı
+a5897	Posta kutusu: “
+a5898	Arayanın geldiği kampanya
+a5899	Kayıttan önce bilgilendirme okundu
+a5900	Kayıt bilgilendirmesi çalındı
+a5901	Analiz ediliyor; birkaç dakika sürer.
+a5902	Çağrı notları
+a5903	Analizi aç ({v0})
+a5904	Analizi aç
+a5905	Görüşmeyi analiz et (transkript, özet, görevler)
+a5906	Hata {status}
+a5907	Ana numara
+a5908	Takip numarası
+a5909	Havuz numarası
+a5910	Yerel numara
+a5911	Cep numarası
+a5912	Ücretsiz hat
+a5913	Almanca
+a5914	İngilizce
+a5915	Fransızca
+a5916	İspanyolca
+a5917	İtalyanca
+a5918	Felemenkçe
+a5919	Lehçe
+a5920	Portekizce
+a5921	Türkçe
+a5922	Otomatik (sağlayıcı destekliyorsa canlı akış)
+a5923	Canlı akış (hızlı, arayanlar söz kesebilir)
+a5924	Kayıtlı turlar (daha yavaş, her sağlayıcıyla çalışır)
+a5925	Twilio sesi
+a5926	Canlı akış
+a5927	Kayıtlı turlar
+a5928	Pazartesi
+a5929	Salı
+a5930	Çarşamba
+a5931	Perşembe
+a5932	Cuma
+a5933	Cumartesi
+a5934	Pazar
+a5935	Sesli mesaj bırakma
+a5936	Menü
+a5937	Yönlendir
+a5938	Hiçbir tuşa basılmazsa (tekrarlardan sonra)
+a5939	Atanmamış bir tuşa basılırsa
+a5940	Açıksa
+a5941	Kapalıysa
+a5942	Resmi tatillerde (boş: kapalıyken olduğu gibi)
+a5943	Ardından devam edilecek adım
+a5944	Kimseye ulaşılamazsa
+a5945	Yapay zeka yanıt veremezse
+a5946	Menü burada bir tuşa basılmasını bekler.
+a5947	Normal akış devralır (yönlendirme, AI telefon ajanı veya sesli mesaj).
+a5948	Yol bir döngü oluşturuyor.
+a5949	Çağrı yönlendirilir.
+a5950	Çağrı, çağrı grubuna veya bekleme kuyruğuna gider.
+a5951	Arayan sesli mesaj bırakır.
+a5952	AI telefon ajanı görüşmeyi yanıtlar.
+a5953	Çağrı sonlandırılır.
+a5954	Anonstan sonra çağrı sona erer.
+a5955	yazıya dökülüyor …
+a5956	analiz ediliyor …
+a5957	Pzt
+a5958	Sal
+a5959	Çar
+a5960	Per
+a5961	Cum
+a5962	Cmt
+a5963	Paz
+a5964	sonra tekrar dene
+a5965	geri arama kararlaştırıldı
+a5966	Giden
+a5967	Çağrı listesi
+a5968	Power Dialer
+a5969	Görüşme senaryoları
+a5970	Telefon menüsü
+a5971	Süren bir çağrı var. Sayfadan yine de çıkılsın mı?

@@ -1,0 +1,387 @@
+a1799	paket yok
+a1800	Ajans Stripe'ı henüz bağlı değil; paketler yalnızca Stripe olmadan atanabilir.
+a1801	Şimdi kur
+a1802	MRR
+a1803	ARR {v0}
+a1804	Aktif abonelikler
+a1805	30 günde {new_30d} yeni
+a1806	Deneme süresi
+a1807	henüz ciro yok
+a1808	Ödeme bekliyor
+a1809	{paused} tanesi duraklatıldı
+a1810	Kayıp (30 gün)
+a1811	{lost_30d} sona erdi
+a1812	Pakete göre abonelikler
+a1813	Paket
+a1814	Hesaplar
+a1815	deneme)
+a1816	{name}: ayda {v0}
+a1817	Henüz paket yok.
+a1818	Yaklaşan yenilemeler (30 gün)
+a1819	yıllık
+a1820	aylık
+a1821	sona eriyor
+a1822	Önümüzdeki 30 günde yenileme yok.
+a1823	Son olaylar
+a1824	Henüz bir şey olmadı.
+a1825	Paket kaydedildi
+a1826	“{name}” paketi
+a1827	Yeni paket
+a1828	ve Stripe ile senkronize et
+a1829	Ad *
+a1830	örn. Starter
+a1831	Kayıt sayfasında fiyatın altında görünür
+a1832	Aylık fiyat (€)
+a1833	boş = aylık fiyat yok
+a1834	Yıllık fiyat (€)
+a1835	boş = yıllık fiyat yok
+a1836	Deneme süresi (gün)
+a1837	0 = hemen ödeme
+a1838	Kayıt sayfasında göster (yoksa yalnızca ?plan=… linkiyle)
+a1839	Aktif (satın alınabilir)
+a1840	Pakete dahil bölümler
+a1841	{label} (her zaman)
+a1842	Snapshot, limitler ve aşım kullanımı
+a1843	Yeni hesaplar için snapshot
+a1844	Başlangıç paketi (web siteleri, formlar, iş akışları …); boş = ayarlardaki varsayılan
+a1845	Varsayılan
+a1846	Limitler
+a1847	Boş = sınırsız. Kişiler, kullanıcılar, huniler ve kurslar oluşturulurken kontrol edilir; e-postalar, SMS'ler ve AI çağrıları takvim ayına göre sayılır.
+a1848	sınırsız
+a1849	Aşım kullanımı (e-posta, SMS, AI)
+a1850	Limit aşımında {label}
+a1851	Müşteri adet başına {v0} öder
+a1852	engelle
+a1853	müşteriye yansıt (Stripe)
+a1854	Maliyetinize eklenen kâr payı (%)
+a1855	boş = varsayılan (%{markup_percent}). Adet başı maliyetiniz Ayarlar'da yazılıdır.
+a1856	Paketler, bir müşteri hesabının hangi bölümleri göreceğini ve ne kadar kullanabileceğini belirler. Fiyatlar Stripe hesabınızda ürün ve fiyat olarak oluşturulur.
+a1857	+ Yeni paket
+a1858	pasif
+a1859	gizli
+a1860	Ücretsiz
+a1861	Ay
+a1862	Yıl
+a1863	veya {v0} / yıl ·
+a1864	{trial_days} gün deneme
+a1865	deneme süresi yok
+a1866	(+ aşım kullanımı)
+a1867	bölüm
+a1868	Hesap
+a1869	Stripe hatası
+a1870	Stripe ile senkronize edildi
+a1871	henüz senkronize edilmedi
+a1872	Stripe olmadan
+a1873	Stripe ile senkronize et
+a1874	Senkronize edildi
+a1875	“{name}” paketi silinsin mi?
+a1876	İlk paketi oluştur
+a1877	Paket – {name}
+a1878	Şu an:
+a1879	{date} tarihinde bitiyor
+a1880	Faturalandırma
+a1881	Stripe üzerinden işler: paket değişikliği Stripe'taki aboneliği de değiştirir (kıst hesaplamayla). Durum Stripe'tan gelir.
+a1882	Paket değiştirildi
+a1883	Paketi değiştir
+a1884	İptal geri alındı
+a1885	İptali geri al
+a1886	Dönem sonunda iptal edilsin mi?
+a1887	İptal edildi
+a1888	Süre sonunda iptal et
+a1889	Abonelik hemen sona erdirilsin mi? Hesap salt okunur olur.
+a1890	Sona erdi
+a1891	Hemen sona erdir
+a1892	Stripe olmadan ata
+a1893	Müşteriye Stripe ödeme linki
+a1894	örn. “duraklatıldı” hesabı salt okunur yapar
+a1895	Paket kaldırılsın mı? Sonrasında hiçbir limit geçerli olmaz.
+a1896	Paketi kaldır
+a1897	Müşterinin e-postası
+a1898	Stripe Checkout'u önceden doldurur
+a1899	Ödeme linki oluştur
+a1900	Linki müşteriye gönderin. Ödeme yaptığında abonelik Stripe üzerinden işler ve burada görünür.
+a1901	Alt hesap ara…
+a1902	Kullanım: bu ay
+a1903	Alt hesap
+a1904	Yenileme
+a1905	E-postalar
+a1906	iptal edildi
+a1907	Kayıt sayfasından gelen kayıtlar
+a1908	Hata
+a1909	ödeme bekleniyor
+a1910	Yeni davet oluşturuldu
+a1911	Davet linki (7 gün geçerli):
+a1912	Yeni davet
+a1913	Ajans Stripe'ı
+a1914	bağlı
+a1915	bağlı değil
+a1916	Canlı
+a1917	Test modu
+a1918	Müşterilerinizin abonelikleri için kendi Stripe hesabınız; bir alt hesabın kendi faturaları için kullandığı Stripe'tan ayrıdır.
+a1919	Hesap:
+a1920	Secret Key
+a1921	Stripe Dashboard → Developers → API keys (denemek için sk_test_…)
+a1922	kayıtlı ({key_hint}) – korumak için boş bırakın
+a1923	sk_live_… veya sk_test_…
+a1924	kuruldu
+a1925	eksik
+a1926	Webhook'u kur
+a1927	Stripe → Developers → Webhooks → “Add endpoint”
+a1928	URL:
+a1929	Olaylar:
+a1930	Signing secret'ı (whsec_…) buraya girin
+a1931	Webhook signing secret
+a1932	kayıtlı – korumak için boş bırakın
+a1933	Bağlantıyı test et
+a1934	Ajans Stripe'ının bağlantısı kesilsin mi? Sonrasında yeni abonelikler ve ödeme linkleri çalışmaz.
+a1935	Bağlantı kesildi
+a1936	Bağlantıyı kes
+a1937	✓ Bağlantı çalışıyor
+a1938	Kayıt sayfası
+a1939	Kayıt sayfası aktif – müşteriler paketi kendileri alır
+a1940	Adres
+a1941	white label'daki uygulama alan adınızda da çalışır
+a1942	Name ile hemen başlayın
+a1943	Başlığın altındaki metin
+a1944	Genel şartlarınızın linki
+a1945	girilirse müşterinin onaylaması gerekir
+a1946	Yeni hesaplar için varsayılan snapshot
+a1947	paketin kendi snapshot'ı yoksa
+a1948	yok (boş hesap)
+a1949	Davet e-postalarını gönderen
+a1950	seçilenin e-posta ayarları (SMTP) kullanılır
+a1951	yeni alt hesap
+a1952	Snapshot'taki iş akışlarını hemen etkinleştir (yoksa taslak olarak)
+a1953	Ödeme gecikmesi ve maliyet yansıtma
+a1954	Ödeme beklerken tanınan süre (gün)
+a1955	sonra hesap duraklatılır (salt okunur)
+a1956	Kâr payı ve maliyetleriniz
+a1957	Varsayılan kâr payı (%)
+a1958	aşım kullanımında maliyetinize eklenir
+a1959	{v0} başına maliyetiniz (sent)
+a1960	AI çağrısı
+a1961	Bir ayın aşım kullanımı, ay bittikten sonra müşterinin bir sonraki Stripe faturasına kalem olarak eklenir.
+a1962	Ayarları kaydet
+a1963	Genel bakış
+a1964	Paketler
+a1965	Müşteri abonelikleri
+a1966	Ayarlar
+a1967	Kayıt linkini kopyala
+a1968	Yeni müşteri
+a1969	Müşteri oluştur
+a1970	Firma adı *
+a1971	Firmanın e-postası (bildirimleri alır)
+a1972	Saat dilimi
+a1973	Web sitesi
+a1974	Başlangıç paketi (snapshot)
+a1975	Web sitelerini (blog dahil), hunileri, formları, takvimleri, iş akışlarını, pipeline'ları, şablonları, kursları ve topluluk gruplarını kopyalar; kişiler, katılımcılar ve gönderiler kopyalanmaz.
+a1976	– boş başlat –
+a1977	İş akışlarını hemen etkinleştir (yoksa taslak olarak)
+a1978	Müşteri için giriş oluştur
+a1979	Bölümleri kısıtla
+a1980	Görebildikleri
+a1981	{length} müşteri ·
+a1982	kişi ·
+a1983	site/huni
+a1984	+ Yeni müşteri
+a1985	Müşteri
+a1986	Adaylar (30 gün)
+a1987	Randevular
+a1988	Siteler ve huniler
+a1989	Girişler
+a1990	Aktif
+a1991	Formlar
+a1992	Snapshot oluşturuldu
+a1993	Şablon olarak
+a1994	Markalama
+a1995	Markalama: {name}
+a1996	{name} oluşturuldu
+a1997	Müşteriye geç
+a1998	Snapshot'tan gelenler:
+a1999	site/huni,
+a2000	form,
+a2001	takvim,
+a2002	iş akışı.
+a2003	Müşterinin erişim bilgileri (şimdi not alın, şifre bir daha gösterilmez):
+a2004	{origin}/app  ·  {email}  ·  {password}
+a2005	Sonraki adım: müşteride Huniler ve siteler bölümüne alan adını girin.
+a2006	Snapshot içe aktarıldı
+a2007	Snapshot bir başlangıç paketidir: bir alt hesabın blog yazılarıyla web siteleri, hunileri, formları, takvimleri, iş akışları, pipeline'ları, şablonları, ürünleri, özel alanları, kursları (modüller ve dersler) ve topluluk gruplarının yapısı. Kişiler, kurs katılımcıları ve topluluk gönderileri dahil değildir. Böylece yeni müşterileri saniyeler içinde kurarsınız.
+a2008	Bilgiyi de al
+a2009	öğrenilenleri de ekler: AI ajanları ve talimatları, bellekleri ve kayıtlı notları, wiki, yardım makaleleri ve rakamlarınızdan oluşturulan bir Learnings sayfası (en iyi konu satırları, aday kaynakları, kanallar). Yeni bir ülke veya yeni bir marka için idealdir; uygularken her şey çevrilebilir. Bu tür snapshot'lar iç bilgi içerir: müşterilere vermeyin.
+a2010	Kaynak alt hesap
+a2011	örn. Usta web sitesi
+a2012	Snapshot oluştur
+a2013	JSON içe aktar
+a2014	İçerik
+a2015	Oluşturuldu
+a2016	site/huni (
+a2017	sayfa) ·
+a2018	form ·
+a2019	takvim ·
+a2020	iş akışı ·
+a2021	pipeline ·
+a2022	şablon
+a2023	· {blog_posts} blog yazısı
+a2024	· {courses} kurs ({lessons} ders)
+a2025	· {community_groups} topluluk grubu
+a2026	Bilgi:
+a2027	AI ajanı ·
+a2028	not ·
+a2029	wiki sayfası ·
+a2030	yardım makalesi
+a2031	· Learnings sayfası
+a2032	Uygula
+a2033	İndir
+a2034	Snapshot silinsin mi?
+a2035	Henüz snapshot yok. Web sitesi ve iş akışları olan örnek bir müşteri hazırlayın ve şablon olarak kaydedin.
+a2036	Uygula: “{name}”
+a2037	{n} AI ajanı
+a2038	{n} wiki sayfası
+a2039	{n} metin çevrildi
+a2040	Kopyalandı: {length} site/huni, {length2} form, {length3} iş akışı{k}
+a2041	Ekle
+a2042	Her şeyi alt hesaba kopya olarak ekler. Mevcut içerik değişmez.
+a2043	Hedef alt hesap
+a2044	İş akışlarını hemen etkinleştir
+a2045	Bilgiyi şu dile çevir
+a2046	Ajan talimatları, notlar, wiki, yardım makaleleri ve Learnings, hedef alt hesabın AI asistanıyla çevrilir (AI kredisi harcar). Boş: olduğu gibi alınır.
+a2047	– çevirme –
+a2048	İngilizce
+a2049	Fransızca
+a2050	İspanyolca
+a2051	İtalyanca
+a2052	Felemenkçe
+a2053	Lehçe
+a2054	Almanca
+a2055	Müşteri alan adı nasıl yayına alınır
+a2056	Müşteride Huniler ve siteler → Ayarlar ve alan adı bölümüne alan adını girin (örn.
+a2057	Alan adı sağlayıcınızda bir
+a2058	A kaydı
+a2059	oluşturup şu adrese yönlendirin:
+a2060	sunucu IP'si
+a2061	– kayıt adları:
+a2062	ve
+a2063	Hazır: alan adı ajanı birkaç dakika içinde nginx'i ve SSL sertifikasını kurar. Durum aşağıda görünür.
+a2064	Bu sunucuda alan adı ajanı kurulu değil (PGHL_AGENT_TOKEN eksik); alan adlarının proxy'ye elle girilmesi gerekir.
+a2065	Alan adı
+a2066	Tür
+a2067	Kontrol edildi
+a2068	Ajans uygulaması
+a2069	Web sitesi/huni
+a2070	Henüz özel alan adı yok.
+a2071	Yenile
+a2072	Bu müşteri için uygulama adı
+a2073	Ajansınızın / uygulamanızın adı
+a2074	Marka rengi
+a2075	Ajans rengi
+a2076	Logolar ve favicon
+a2077	Giriş sayfası metinleri
+a2078	Giriş: başlık
+a2079	Giriş yapın: {name}
+a2080	Giriş: metin
+a2081	Müşteri portalınıza hoş geldiniz.
+a2082	Destek e-postası (giriş sayfasında)
+a2083	Müşterinin giriş alan adı (isteğe bağlı)
+a2084	Özel uygulama alan adı
+a2086	– A kaydı şu adrese:
+a2087	. Oradaki giriş sayfası müşterinin markalamasını gösterir.
+a2088	. Müşteriler oradan giriş yapar; HTTPS aktif olunca e-postalardaki linkler (randevu, fatura) bu alan adını kullanır.
+a2089	Markalama kaydedildi
+a2090	Önizleme
+a2091	Bu müşterinin kullanıcıları bunu görür. Boş alanlar = ajans markalamanız.
+a2092	Bundan sonra “HyperLevel” hiçbir yerde görünmez, müşteri girişlerinde de.
+a2093	Postiz (Social Planner)
+a2094	Gönderileri Postiz yayınlar. Müşterileriniz Postiz'i görmeden Social Planner'da planlar.
+a2095	API anahtarı
+a2096	Postiz → Settings → Public API
+a2097	•••••••• (kayıtlı)
+a2098	Bağlandı
+a2099	Kaydet ve test et
+a2100	ulaşılamıyor
+a2101	Kanallar → projeler
+a2102	Bir kanal birden fazla projeye hizmet edebilir (örn. X hesabınız hem ajans hem de bir ürün için). Müşteri kendisi bir kanal bağlarsa otomatik olarak eşleştirilir.
+a2103	Yalnızca Postiz'de planlama (video/bülten)
+a2104	Eşleştirmeyi kaldır
+a2105	Kaldırıldı
+a2106	+ Proje eşleştir
+a2107	Eşleştirildi
+a2108	Postiz'de henüz bağlı kanal yok.
+a2109	Ajans
+a2110	Tüm projeler ve müşteriler, şablonlar, alan adları, white label, API ve işlem günlüğü tek yerde
+a2111	Projeler
+a2112	Fırsatlar
+a2113	Görevler
+a2114	Belgeler
+a2115	Müşteriler
+a2116	SaaS
+a2117	Cloud
+a2118	Snapshot'lar
+a2119	Veri taşıma
+a2120	Alan adları
+a2121	White label
+a2122	Giriş
+a2123	Entegrasyonlar
+a2124	Ortaklık linkleri
+a2125	API ve MCP
+a2126	MCP sunucuları
+a2127	AI araçları
+a2128	AI sağlayıcıları (BYOK)
+a2129	Hatalar ve istekler
+a2130	İşlem günlüğü
+a2131	Sistem
+a2132	ilk tıklama
+a2133	son tıklama
+a2134	abonelik yenilemeleri de dahil
+a2135	ödeme alt sınırı {amount}
+a2136	Ortaklar sizi kendi linkleriyle (?ref=…) tavsiye eder, siz de satışlardan komisyon ödersiniz.
+a2137	Programlar ({n})
+a2138	Komisyonlar
+a2139	Ortak ödemeleri
+a2140	İlk programı oluştur
+a2141	Önce bir ortaklık programı oluşturun: komisyon, çerez süresi ve ödeme alt sınırı.
+a2142	Aktif satış ortakları
+a2143	{pending_affiliates} onay bekliyor
+a2144	tümü onaylandı
+a2145	Tıklamalar
+a2146	{leads} müşteri adayı
+a2147	Satışlar
+a2148	Ciro {v0} net
+a2149	Bekleyen komisyon
+a2150	onaylanan {v0}
+a2151	Ödenen
+a2152	+ Satış ortağı
+a2153	Satış ortağı
+a2154	Program / kod
+a2155	Müşteri adayları
+a2156	Ciro
+a2157	Açık
+a2158	Onaylandı
+a2159	Henüz satış ortağı yok. Programınızın kayıt linkini paylaşın veya ortakları elle ekleyin.
+a2160	Satış ortağı ekle
+a2161	Satış ortağı silinsin mi? Tıklamalar ve komisyonlar da silinir.
+a2162	Erişime açıldı
+a2163	Erişime aç
+a2164	E-posta gönderimi kurulmadı. Test için giriş linki:
+a2165	Giriş linki e-postayla gönderildi
+a2166	E-posta gönderimi kurulmadı; link yalnızca kaydedildi
+a2167	Giriş linki gönder
+a2168	Ortak alanı
+a2169	Program
+a2170	Kod
+a2171	boş = addan oluşturulur
+a2172	Ödeme yöntemi
+a2173	Havale (SEPA)
+a2174	PayPal e-postası
+a2175	BIC (isteğe bağlı)
+a2176	+ Program
+a2177	duraklatıldı
+a2178	Ortak alanı (e-posta linkiyle giriş)
+a2179	Herkese açık kayıt
+a2180	Kayıt yalnızca sizin üzerinizden (herkese açık kayıt kapalı).
+a2181	Program oluştur
+a2182	Henüz ortaklık programı yok.
+a2183	Programı düzenle
+a2184	Yeni ortaklık programı
+a2185	Program, tüm satış ortakları ve komisyonlarıyla birlikte silinsin mi?
+a2186	örn. Ortaklık programı 2026

@@ -1,0 +1,333 @@
+a18470	Firma
+a18471	E-posta ve SMS
+a18472	E-posta teslimatı
+a18473	Kanallar
+a18474	Diğer kanallar
+a18475	Telefon sistemi
+a18476	Faturalar
+a18477	Stripe ve ödemeler
+a18478	Değerlendirmeler
+a18479	Canlı sohbet
+a18480	AI asistanı
+a18481	AI araçları
+a18482	Destek
+a18483	Ekip gelen kutusu
+a18484	Alanlar ve etiketler
+a18485	Özel değerler
+a18486	Rıza ve hukuk
+a18487	API ve webhook'lar
+a18488	AI sağlayıcıları (BYOK)
+a18489	Ses
+a18490	Bellek
+a18491	İçe aktarma
+a18492	Veri taşıma
+a18493	Ekip
+a18494	Alt hesaplar
+a18495	Bulut hesabı
+a18496	Abonelik ve fatura
+a18497	Görünüm
+a18498	Hesabım
+a18499	Ayarlar
+a18500	Bilinmeyen bölüm.
+a18501	Firma adı
+a18502	Saat dilimi
+a18503	E-posta (ekip bildirimlerini alır)
+a18504	Web sitesi
+a18505	Logo URL'si
+a18506	Adres (künye, faturalar, e-posta alt bilgisi)
+a18507	E-posta gönderimi
+a18508	Sağlayıcı
+a18509	Yalnızca kaydet (test, gönderim yok)
+a18510	SMTP (kendi posta kutunuz)
+a18511	Bağlı posta kutusu (Gmail / Outlook)
+a18512	Açılmaları ve tıklamaları ölç (izleme pikseli + yönlendirme linkleri)
+a18513	Açılmaları ölç (izleme pikseli ekle)
+a18514	İş e-postalarında açılmaları ölç
+a18515	İzleme pikseli olmadan da tıklamalar ölçülebilir. İş e-postaları: faturalar, teklifler, ihtarlar, randevu ve SEPA e-postaları; bot ve proxy istekleri hiçbir zaman sayılmaz.
+a18516	Açılmaları ve tıklamaları ölç
+a18517	boş = 587
+a18518	Adresleri göster
+a18519	İstek metni
+a18520	Bölümleri sınırla
+a18521	Telefon uygulaması ve anlık bildirimler
+a18522	Mevcut posta kutunuzla ücretsiz: Hostinger e-posta (smtp.hostinger.com:465), Gmail (smtp.gmail.com:587 + uygulama şifresi), Brevo ücretsiz (günde 300)…
+a18523	SMTP sunucusu
+a18524	Port
+a18525	Kullanıcı
+a18526	Şifre
+a18527	Gönderen adı
+a18528	Gönderen e-postası
+a18529	= kullanıcı
+a18530	Yanıt adresi (isteğe bağlı)
+a18531	SMS gönderimi
+a18532	HTTP ağ geçidi (örn. kendi Android telefonunuz, ücretsiz)
+a18533	Twilio (SMS başına ücretli)
+a18534	Ücretsiz seçenek: eski bir telefonda “SMS Gateway for Android” uygulaması (sms-gate.app). URL örneği: https://api.sms-gate.app/3rdparty/v1/message (kullanıcı/şifre uygulamadan alınır).
+a18535	URL
+a18536	Kullanıcı (Basic Auth)
+a18537	JSON gövdesi ({{to}}, {{body}})
+a18538	Account SID
+a18539	Auth Token
+a18540	Gönderen numara
+a18541	Test için e-posta veya +90…
+a18542	Yalnızca kaydedildi: “Yalnızca kaydet” sağlayıcısı aktif
+a18543	Test gönderildi ✓
+a18544	Test gönder
+a18545	Gelen mesajlar
+a18546	SMS ağ geçidi veya e-posta yönlendirmesiyle (örn. Cloudflare, ImprovMX) gelen yanıtlar için; bunlar Konuşmalar bölümüne düşer.
+a18547	SMS webhook'u
+a18548	E-posta webhook'u (JSON: from, subject, text)
+a18549	Herkese açık değerlendirme profili
+a18550	Google: Business Profile → “Ask for reviews” → linki kopyalayın
+a18551	Değerlendirme linki
+a18552	Değerlendirme linki için QR kod
+a18553	Kaç yıldızdan itibaren yönlendirilsin?
+a18554	Konu
+a18555	{{location.name}} deneyiminiz nasıldı?
+a18556	Mesaj ({{review.url}} = değerlendirme linki)
+a18557	Merhaba {{contact.first_name|du}}, …{{review.url}}
+a18558	Web sitelerinde canlı sohbet sun
+a18559	Başlık
+a18560	Karşılama
+a18561	Renk
+a18562	İlk mesajdan önce ad ve e-posta iste
+a18563	Herhangi bir web sitesi için yerleştirme kodu (</body> öncesine)
+a18564	Kendi hunileriniz için huni ayarlarındaki “Canlı sohbeti göster” onay kutusu yeterlidir. Mesajlar Konuşmalar bölümüne düşer.
+a18565	Özel alanlar
+a18566	Tüm özellikler (firmalar, fırsatlar, nesneler, gruplar) →
+a18567	örn. Bütçe
+a18568	Alanın adı
+a18569	Metin
+a18570	Çok satırlı
+a18571	Sayı
+a18572	Tarih
+a18573	Seçim
+a18574	Onay kutusu
+a18575	Alan oluştur
+a18576	Seçenekler, virgülle ayrılmış
+a18577	Alan silinsin mi? Değerler kişide kayıtlı kalır.
+a18578	Etiketler
+a18579	Etiket oluştur
+a18580	Yönetici
+a18581	Ekip üyesi
+a18582	tüm alt hesaplar
+a18583	Telefonunuz kaybolursa diye
+a18584	2FA sıfırlansın mı: {name}?
+a18585	2FA sıfırlandı
+a18586	2FA'yı sıfırla
+a18587	Kullanıcı silinsin mi?
+a18588	Kullanıcıyı düzenle
+a18589	Yeni kullanıcı
+a18590	Yeni şifre (boş = değişmez)
+a18591	Rol
+a18592	Yönetici (her şey)
+a18593	Erişim
+a18594	Bölümler
+a18595	Alt hesaplar, kendi kişileri, takvimleri ve ayarları olan ayrı firmalar/müşterilerdir; GHL'deki gibi. Sınırsız ve ücretsiz.
+a18596	Geç
+a18597	“{name}” TÜM verileriyle silinsin mi?
+a18598	Yeni alt hesap
+a18599	Dışa aktar
+a18600	Bu alt hesabın tüm verileri ZIP olarak (JSON ve CSV tablolar, kullanıcılar, dosyalar)
+a18601	Yedekler
+a18602	Her gün otomatik alınır, son 14 yedek saklanır.
+a18603	Otomatik yedekleme kapalı (PGHL_BACKUPS=0).
+a18604	Yüklemeler (görseller) ayrıca veri klasöründe durur.
+a18605	Şimdi indir
+a18606	Yedek oluşturuldu
+a18607	Sunucuda yedek oluştur
+a18608	indir
+a18609	API anahtarları
+a18610	Zapier/Make/n8n veya kendi betikleriniz için:
+a18611	ile şu adreslere:
+a18612	vb.
+a18613	Anahtarın adı
+a18614	Entegrasyon
+a18615	Anahtar
+a18616	Yalnızca şimdi görünür, kopyalayın:
+a18617	son kullanım: {date}
+a18618	Anahtar iptal edilsin mi?
+a18619	AI ajanları için: anahtarı bir ekip kullanıcısına bağlayın; ajan yalnızca o kullanıcının bölümlerine erişir ve işlem günlüğünde onun adı görünür.
+a18620	Anahtarın yetkileri
+a18621	Tüm alt hesap
+a18622	{name} gibi
+a18623	{name} ile aynı yetkiler
+a18624	tüm alt hesap
+a18625	salt okunur
+a18626	İptal et
+a18627	Giden webhook'lar
+a18628	Her olay (contact.created, form.submitted, appointment.booked …) adresinize JSON POST olarak gönderilir.
+a18629	İmza: x-pghl-signature başlığı = sha256(secret + body).
+a18630	Webhook URL'si
+a18631	Webhook oluştur
+a18632	Secret:
+a18633	henüz çağrılmadı
+a18634	GoHighLevel'den veri taşı
+a18635	GHL'den kişileri (etiketler ve özel alanlarla), pipeline'ları, fırsatları, takvimleri ve randevuları bu alt hesaba alır. Birden çok kez çalıştırılabilir; kayıtları çoğaltmaz, günceller. Token saklanmaz.
+a18636	GHL'de alt hesapta (ajansta değil): Settings → Private Integrations → “New integration”.
+a18637	Şu scope'ları işaretleyin:
+a18638	Token'ı (pit-…) buraya yapıştırın.
+a18639	GHL Private Integration Token
+a18640	Bağlantıyı kontrol et
+a18641	GHL alt hesabı
+a18642	seçin…
+a18643	GHL Location ID (GHL URL'sinden: /location/<ID>/…)
+a18644	Eksik scope'lar → GHL'de token'a ekleyin veya bir alt hesap token'ı kullanın. Eksik bölümler atlanır.
+a18645	İçe aktarmayı başlat
+a18646	Çalışıyor…
+a18647	Bitti ✅
+a18648	Hata: {error}
+a18649	Kişilere git
+a18650	Bilinmeyen cihaz
+a18651	Cihaz
+a18652	Tarayıcı
+a18653	{os} üzerinde {browser}
+a18654	Giriş yapılmış cihazlar
+a18655	bu cihaz
+a18656	giriş: {date}
+a18657	Çıkış yapıldı
+a18658	Diğer cihazlardan çıkış yapıldı
+a18659	Diğerlerinin tümünden çıkış yap
+a18660	İki faktörlü giriş
+a18661	Yedek kodlar: şimdi güvenli bir yere kaydedin!
+a18662	Telefonunuz kaybolursa diye her kod bir kez çalışır.
+a18663	Hesabınızı bir uygulamadaki kodla korur (Google Authenticator, Authy, 1Password …).
+a18664	2FA kur
+a18665	1. QR kodu kimlik doğrulama uygulamasıyla tarayın:
+a18666	QR kod
+a18667	Veya elle girin:
+a18668	2. Gösterilen 6 haneli kodu girin
+a18669	2FA aktif
+a18670	Etkinleştir
+a18671.one	{n} yedek kod kaldı.
+a18671.other	{n} yedek kod kaldı.
+a18672	Güncel kod (değiştirmek için)
+a18673	Şifre (yalnızca kapatmak için)
+a18674	Yeni yedek kodlar
+a18675	İki faktörlü giriş gerçekten kapatılsın mı?
+a18676	2FA kapatıldı
+a18677	Kapat
+a18678	Şifre değiştir
+a18679	Mevcut şifre
+a18680	Yeni şifre
+a18681	Şifre değiştirildi
+a18682	Değiştir
+a18683	Geçiş anahtarı kaydedildi
+a18684	Geçiş anahtarları
+a18685	Parmak izi, yüz veya cihaz PIN'iyle, şifresiz giriş yapın. Geçiş anahtarı, onu oluşturduğunuz adreste geçerlidir ({host}).
+a18686	Yeniden adlandırıldı
+a18687	senkronize edildi
+a18688	oluşturulma: {date}
+a18689	son kullanım: {date}
+a18690	Yeniden adlandır
+a18691	“{name}” geçiş anahtarı kaldırılsın mı?
+a18692	Kaldırıldı
+a18693	Ad (isteğe bağlı)
+a18694	örn. MacBook, iPhone
+a18695	Geçiş anahtarı ekle
+a18696	Bu tarayıcı geçiş anahtarı oluşturamıyor. Güncel bir Chrome, Safari, Edge veya Firefox ile olur.
+a18697	{provider} bağlı
+a18698	Giriş yöntemleri
+a18699	Firmanız “{provider}” üzerinden giriş yaptırıyor.
+a18700	bağlanma: {date}
+a18701	{provider} ({email}) bağlantısı kesilsin mi?
+a18702	Bağlantı kesildi
+a18703	Bağlantıyı kes
+a18704	Henüz bağlı hesap yok.
+a18705	Hesabı bağla: {provider}
+a18706	Şu ana kadar şifresiz giriş yapıyorsunuz. İsterseniz bir şifre belirleyebilirsiniz.
+a18707	Şifre belirle
+a18708	Şifre kaydedildi
+a18709	Bildirimler açık
+a18710	Bildirimler kapalı
+a18711	Bildirimler
+a18712	açık
+a18713	kapalı
+a18714	Talimatları göster
+a18715	Bu cihazda bildirimler
+a18716	Şunlarda bildir (tüm cihazlarınız için geçerli):
+a18717	Test gönderildi, birazdan ulaşır
+a18718	Test bildirimi gönder
+a18719	Bildirim alan diğer cihazlar
+a18720	son teslimat: {date}
+a18721	Uygulamayı yükle
+a18722	Yeni mesajlar
+a18723	Web sitesi erişilemiyor / yeniden çevrimiçi
+a18724	Görevler (size atanan, bugün son tarih)
+a18725	Ödemeler ve satın almalar
+a18726	Geri bildirimlerim ve istekler (yanıtlar, durum)
+a18727	Canvas: yorumlarda bahsetmeler
+a18728	Önce ana ekrana ekleyin
+a18729	iPhone ve iPad yalnızca ana ekrandaki uygulamalara bildirim gönderir: Share → “Add to Home Screen” seçin, uygulamayı oradan açın ve burada “Bildirimleri aç” seçeneğine dokunun.
+a18730	Bunun için iOS 16.4 veya daha yenisi gerekir
+a18731	Web uygulaması bildirimleri iPhone ve iPad'de iOS/iPadOS 16.4'ten itibaren vardır. Uygulama bildirimsiz de çalışır; mesajları açtığınızda görürsünüz.
+a18732	Bu tarayıcı bunu desteklemiyor
+a18733	Bu tarayıcı anlık bildirimleri desteklemiyor. Chrome, Edge, Firefox ve Safari (yüklü uygulama olarak) destekler.
+a18734	Bildirimler engellenmiş
+a18735	iOS'ta Settings → Notifications → bu uygulama yolunu izleyip bildirimlere izin verin. Ardından burayı yeniden açın.
+a18736	Tarayıcının site ayarlarında (adresin yanındaki kilit simgesi) bildirimlere izin verin.
+a18737	Bildirimleri aç
+a18738	Yeni mesajlar, görevler ve ödemeler, uygulama kapalıyken bile bu cihaza bildirilir. Uygulama simgesindeki sayı okunmamışları gösterir.
+a18739	Cihazı yeniden bağla
+a18740	Bildirimlere izin verilmiş, ancak bu cihaz HyperLevel'e (artık) kayıtlı değil. Bu, bir iOS güncellemesinden sonra veya başka bir hesapla giriş yaptığınızda olur.
+a18741	Cihazı bağla
+a18742	Bildirimler açık
+a18743	Bu cihaz bildirim alıyor. “Test gönder” ile nasıl göründüklerine bakabilirsiniz.
+a18744	“{name}” cihazından çıkış yapılsın mı? O cihazdaki uygulamaya yeniden giriş yapmak gerekir.
+a18745	Cihazdan çıkış yapıldı
+a18746	Telefon uygulaması
+a18747	Android uygulaması
+a18748	Android uygulaması henüz yüklenmedi.
+a18749	Uygulamayı al
+a18750	Cihazlar (uygulama)
+a18751	Henüz uygulamayla eşleştirilmiş telefon yok. Uygulamayı yükleyin ve oradan giriş yapın.
+a18752	eşleştirme: {date}
+a18753	uygulama olarak açıldı
+a18754	tarayıcıda
+a18755	HyperLevel burada ana ekrandan uygulama olarak çalışıyor: kendi penceresi var, oturum açık kalır, bildirim gelebilir.
+a18756	Uygulama simgesindeki sayı: bildirimlere izin verilince gösterilir.
+a18757	Uygulama simgesindeki sayı: bu iOS sürümü desteklemiyor.
+a18758	iPad: kenar çubuğu, iki sütunlu görünümler, klavye kısayolları (⌘/) ve kalem (Scribble) açık.
+a18759	Yenilemek için sayfayı yukarıdan aşağı çekin.
+a18760	Ana ekrana tek dokunuşla HyperLevel uygulamaya dönüşür: bildirimler, simgede sayı ve tarayıcı çubuğu yok.
+a18761	HyperLevel, iPhone ve iPad'e App Store olmadan uygulama olarak yüklenebilir; bildirimler ve simgede sayı ile.
+a18762	iPhone veya iPad'de (Safari'de) açılacak adres:
+a18763	Görselli talimatları göster
+a18764	Bu sayfayı Safari'de açın (linki kopyalayın veya bu uygulamanın menüsünden “Open in Safari” seçin).
+a18765	Ardından: Share → “Add to Home Screen”.
+a18766	Sağ üstteki “Share” düğmesine dokunun (yukarı oklu kare).
+a18767	Alttaki “Share” düğmesine dokunun (yukarı oklu kare). Yoksa ⋯ altındadır.
+a18768	Tarayıcıda “Share” (yukarı oklu kare) veya ⋯ simgesine dokunun.
+a18769	Aşağı kaydırın ve “Add to Home Screen” seçin.
+a18770	“Open as Web App” seçeneğini açık bırakın ve “Add” seçeneğine dokunun.
+a18771	Bundan sonra uygulamayı ana ekrandan açın; bildirimler ve simge sayacı yalnızca orada çalışır.
+a18772	Kaydedildi, senkronizasyon hatası: {error}
+a18773	Kaydedildi ve senkronize edildi
+a18774	Senkronizasyon hatası: {error}
+a18775	Senkronize edildi: {created} yeni, {updated} değiştirildi, {deleted} silindi, {pulled} alındı
+a18776	{calendar} bağlantısı kesilsin mi? Eklenmiş randevular orada kalır ama artık senkronize edilmez.
+a18777	Google Takvim
+a18778	Outlook takvimi
+a18779	bağlı
+a18780	yeniden bağla
+a18781	Hata
+a18782	Son senkronizasyon: {date}
+a18783	Henüz senkronize edilmedi
+a18784.one	{n} randevu eklendi
+a18784.other	{n} randevu eklendi
+a18785.one	{n} dolu zaman
+a18785.other	{n} dolu zaman
+a18786	{n} kayıt yeniden deneme bekliyor
+a18787	Yeniden bağla
+a18788	Şimdi senkronize et
+a18789	Bu takvimlerdeki dolu zamanları engelle
+a18790	ana
+a18791	Alınan randevuları şuraya ekle
+a18792	Orada taşır veya silerseniz buraya da yansır.
+a18793	– ekleme –
+a18794	Şu randevu takvimleri için
+a18795	Dolu zamanlar bu takvimlerin randevu sayfalarını kapatır, randevuları takviminize eklenir.
+a18796	Henüz randevu takvimi yok;
+a18797	Takvim
+a18798	bölümünden oluşturun.
+a18799	Kaydet ve senkronize et

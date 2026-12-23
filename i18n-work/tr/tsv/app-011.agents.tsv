@@ -1,0 +1,278 @@
+a2570	Yalnızca ben
+a2571	Ajans ekibi
+a2572	Alt hesaptaki herkes
+a2573	ChatGPT ve Claude abonelikleri (Plus, Pro, Max), sağlayıcıların kendi uygulamalarında kişisel kullanım içindir. HyperLevel bunları yalnızca resmi yollardan kullanır: ChatGPT/Claude içinde araç olarak (konnektör, Custom GPT) veya kendi bilgisayarınızdaki resmi CLI'lar üzerinden. HyperLevel abonelik giriş bilgilerini saklamaz. Otomasyonlar, ekipler ve müşteriler için lütfen API anahtarı kullanın (AI sağlayıcıları).
+a2574	Ajanlar
+a2575	Şablonlar
+a2576	Onaylar
+a2577	Aboneliğinizle
+a2578	Modeller
+a2579	Prompt testleri
+a2580	Kullanım
+a2581	AI asistanının bilgisi
+a2582	Proje belgeleri
+a2583	Proje profili
+a2584	Site sohbeti
+a2585	Günlük
+a2586	Hafta içi her gün
+a2587	Haftalık
+a2588	Aylık
+a2589	Pazartesi
+a2590	Salı
+a2591	Çarşamba
+a2592	Perşembe
+a2593	Cuma
+a2594	Cumartesi
+a2595	Pazar
+a2596	Bana e-posta
+a2597	Görev (bağlıysa Todoist'te de)
+a2598	Yalnızca okuyup analiz edebilir; değişiklik önerir ama yapmaz.
+a2599	Her değişikliği önceden tüm ayrıntılarıyla bir kartta gösterir, siz de “Çalıştır” düğmesine tıklarsınız. Önerilir.
+a2600	“Değişiklikten önce sor” gibidir, ancak boş saatlere bakar ve boş bir saate randevuyu kendisi alır (otomatik yanıtta da); yeniden planlama ve iptal linklerini içeren bir onay gönderir.
+a2601	Değişiklikleri kendi başına yapar. Gönderme, silme, ödeme ve sosyal medya gönderileri için yine onayınız gerekir.
+a2602	Raporlar
+a2603	Konuşmalar
+a2604	Çağrılar
+a2605	Takvimler
+a2606	Firmalar
+a2607	Nesneler
+a2608	Görevler
+a2609	Office
+a2610	Ekip sohbeti
+a2611	Bilgi bankası
+a2612	Anketler
+a2613	Kampanyalar
+a2614	Otomasyonlar
+a2615	Video stüdyosu
+a2616	Formlar
+a2617	Kurslar
+a2618	Faturalar
+a2619	Sözleşmeler
+a2620	Ürünler
+a2621	Değerlendirmeler
+a2622	Muhasebe
+a2623	Personel
+a2624	Ayarlar
+a2625	Ajans
+a2626	AI ajanları
+a2627	Akademi
+a2628	Uygulamalar
+a2629	Odak modu
+a2630	Yeni ajan
+a2631	AI ile oluştur
+a2632	Şablondan
+a2633	İçe aktar
+a2634	Henüz AI modeli bağlanmadı.
+a2635	Şu sayfaya gidin:
+a2636	AI sağlayıcıları (BYOK)
+a2637	ve bir anahtar girin (OpenAI, Anthropic, Gemini, OpenRouter, Groq, Mistral, yerel model (Ollama) …) veya ChatGPT/Claude aboneliğinizi şununla kullanın:
+a2638	Bridge
+a2639	Yerleşik · {v0}
+a2640	Sohbet
+a2641	· oluşturan: {owner}
+a2642	Rol tanımı yok.
+a2643	Zamanlama
+a2644	Otomatik yanıt:
+a2645	Araçlar
+a2646	tüm araçlar
+a2647	Kopya oluşturuldu
+a2648	Klonla
+a2649	JSON olarak dışa aktar
+a2650	“{name}” silinsin mi?
+a2651	Henüz kendi ajanınız yok. Bir ajan oluşturun veya bir şablon seçin, örneğin “Satış asistanı” ya da “Destek ajanı”.
+a2652	Ajanı içe aktar
+a2653	Bu geçerli bir JSON değil.
+a2654	İçe aktarıldı
+a2655	Dışa aktarılan dosya (.agent.json)
+a2656	… veya JSON yapıştırın
+a2657	Görünürlük, model bağlantısı ve otomatik yanıt aktarılmaz; ajan başlangıçta gizlidir.
+a2658	Uygun araçları, talimatları ve başlangıç soruları olan hazır AI çalışanları. Sonrasında her şeyi özelleştirebilirsiniz.
+a2659	Fikir:
+a2660	“{name}” oluşturuldu
+a2661	Kullan
+a2662	Ajanlar otomatik çalışırken (iş akışları, zamanlamalar, MCP) onay gerektiren hiçbir şeyi yapmaz; bunlar buraya düşer. Ne olacağını tam olarak görürsünüz.
+a2663	Sizi bekleyen bir şey yok.
+a2664	Çalıştırıldı
+a2665	Çalıştır
+a2666	Reddedildi
+a2667	Reddet
+a2668	1. ChatGPT veya Claude içinde araç olarak HyperLevel (önerilir)
+a2669	Sohbeti şurada yaparsınız:
+a2670	Claude.ai
+a2671	ve kendi aboneliğinizi kullanırsınız. HyperLevel orada bir konnektördür (MCP, OAuth ile giriş). Kurulum şu sayfada anlatılır:
+a2672	AI araçları
+a2673	Konnektör adresi (MCP sunucusu)
+a2674	ChatGPT: Settings → Apps & connectors → Developer mode → “Create” → URL'yi yapıştırın, authentication: OAuth.
+a2675	Claude.ai: Settings → Connectors → “Add custom connector” → URL'yi yapıştırın.
+a2676	HyperLevel'e giriş yapın, alt hesabı seçin, “İzin ver” deyin, hepsi bu. Ardından yapay zeka, sizin yetkilerinizle kişi arayabilir, fırsatları yönetebilir, görev oluşturabilir …
+a2677	Not: Bu sunucuda MCP için OAuth etkin değil; bunun yerine bir anahtarla bağlanın (AI araçları).
+a2678	2. HyperLevel işlemleriyle kendi Custom GPT'niz
+a2679	ChatGPT'de “Create a GPT” → Configure → “Create new action”: şemayı URL ile içe aktarın, authentication olarak “API key” → type “Bearer” seçin ve buradaki anahtarı girin. ChatGPT, bir şeyi değiştiren her işlemden önce sorar.
+a2680	Custom GPT işlemleri bu ajans için kapalı.
+a2681	Anahtar (yalnızca şimdi gösterilir):
+a2682	“Import from URL” için şema URL'si
+a2683	Anahtar ve şema oluştur
+a2684	Yetkiler
+a2685	Son kullanım
+a2686	gönderim de yapabilir
+a2687	okuma ve değiştirme
+a2688	salt okunur
+a2689	Şema URL'si
+a2690	Anahtar silinsin mi? GPT erişimini kaybeder.
+a2691	Custom GPT anahtarı
+a2692	Değiştirebilir (kişiler, görevler, fırsatlar …), aksi halde salt okunur
+a2693	En fazla
+a2694	işlem (ChatGPT sınırı). Gönderme ve silmeyi yalnızca bir ajans yöneticisi açabilir.
+a2695	değiştirir
+a2696	3. Aboneliğinizle doğrudan bu sohbette
+a2697	Deneysel:
+a2698	yerel Bridge
+a2699	bilgisayarınızda Codex CLI'ı (ChatGPT aboneliği) veya Claude Code'u (Claude aboneliği) başlatır ve yanıtı bu sohbete aktarır.
+a2700	Tüm ajans için (yönetici)
+a2701	Yerel Bridge'e izin ver (deneysel)
+a2702	Custom GPT işlemlerine izin ver
+a2703	Ajanlar web sayfalarını okuyabilir (ajanda açıksa)
+a2704	Kendi aboneliğinizle (yerel Bridge)
+a2705	Deneysel
+a2706	Kendi aboneliğinizle bilgisayarınızda çalışır, yalnızca sizin kullanımınız içindir.
+a2707	Bridge, bağımlılığı olmayan küçük bir Node betiğidir. HyperLevel'e giden bir bağlantıyı açık tutar (açık port yok), sohbet görevlerinizi alır ve zaten giriş yapmış olduğunuz resmi CLI'ı başlatır:
+a2708	Codex CLI
+a2709	(“Sign in with ChatGPT”, Plus/Pro) veya
+a2710	Claude Code
+a2711	(Claude Pro/Max). CLI yalnızca HyperLevel araçlarıyla çalışır; yetkiler sizindir, onayları bu sohbette verirsiniz. Abonelik girişiniz bilgisayarınızdan hiç çıkmaz.
+a2712	Önce “ChatGPT ve Claude içinde” sekmesinde “Yerel Bridge'e izin ver” seçeneğini açın.
+a2713	Bridge bu ajans için etkin değil; ajans yöneticinize sorun.
+a2714	Şunları kurun: Node.js 18+ ve
+a2715	npm i -g @openai/codex
+a2716	, ardından
+a2717	codex login
+a2718	) veya
+a2719	npm i -g @anthropic-ai/claude-code
+a2720	ile giriş yapın).
+a2721	Betiği indirin:
+a2722	gohigh-bridge.mjs dosyasını indir
+a2723	Eşleştirin:
+a2724	Tek kullanımlık kod oluştur
+a2725	Geçerlilik sonu: {v0}.
+a2726	Başlatın:
+a2727	node gohigh-bridge.mjs
+a2728	komutunu, kullanmak istediğiniz sürece çalışır durumda bırakın. Ardından sohbetin üst kısmında model olarak “Bridge üzerinden aboneliğim” seçeneğini seçin.
+a2729	Cihazlarınız
+a2730	Henüz eşleştirilmiş cihaz yok.
+a2731	bağlı
+a2732	çevrimdışı
+a2733	Cihaz kaldırılsın mı?
+a2734	Bu ay AI ajanı
+a2735	{calls} model çağrısı · {v0} token
+a2736	Tüm AI çağrıları
+a2737	Aylık limit {v0}
+a2738	Ajan çağrıları AI asistanının aylık limitinden düşer (Ayarlar → AI asistanı). Bağlantı başına maliyeti AI sağlayıcıları bölümünde görebilirsiniz.
+a2739	Ajana göre
+a2740	Çalıştırmalar
+a2741	Kişiye göre
+a2742	Bu alt hesabın ayarları
+a2743	Alt hesapta AI ajanını aç
+a2744	Yerleşik HyperLevel Agent modu
+a2745	HyperLevel Agent herkese açık web sayfalarını okuyabilir
+a2746	Son çalıştırmalar
+a2747	Ne zaman
+a2748	Ajan
+a2749	Nereden
+a2750	Adımlar
+a2751	Maliyet
+a2752	AI ekibiniz: CRM'deki görevleri sizin yetkilerinizle yapar, değişiklikten önce onay ister.
+a2753	Sohbeti aç
+a2754	Düzenle: {emoji} {v0}
+a2755	Yeni AI ajanı
+a2756	Temel bilgiler
+a2757	Model ve araçlar
+a2758	Güvenlik
+a2759	Bilgi
+a2760	Otomatik
+a2761	örn. Satış asistanı
+a2762	Emoji
+a2763	Rol (kısa)
+a2764	Ajan ne yapar? Kartta da görünür.
+a2765	Müşteri adaylarını ve fırsatları takip eder …
+a2766	Talimatlar
+a2767	Nasıl çalışmalı? Üslup, kurallar, asla yapmaması gerekenler.
+a2768	Satış ekibine yardım edersiniz. Önceliklendirin …
+a2769	Başlangıç soruları
+a2770	Her satıra bir soru; sohbette buton olarak görünür.
+a2771	Kimler görebilir
+a2772	Ajans ekibi (tüm yöneticiler)
+a2773	Alt hesaptaki herkes (müşteri girişleri dahil)
+a2774	Model bağlantısı
+a2775	Varsayılan = AI sağlayıcıları bölümündeki “AI ajanı” ataması.
+a2776	Varsayılan
+a2777	Bridge üzerinden aboneliğim (yalnızca sohbet, yalnızca benim için)
+a2778	Model (isteğe bağlı)
+a2779	Boş = bağlantının varsayılanı. Her model ID'si kullanılabilir.
+a2780	örn. gpt-5-mini
+a2781	Tüm araçlar (modüllerin sonradan eklediği yeniler de)
+a2782	Gönderme, silme ve ödemeyi gerçekten onay sormadan yapsın mı? Ajan, e-posta veya web sayfası okuduktan sonra yine de sorar.
+a2783	Gönderme, silme, ödeme ve sosyal medya gönderilerini her zaman onayla (önerilir)
+a2784	Gönderme, silme, ödeme ve sosyal medya gönderileri her zaman onaylanır (bunu yalnızca bir ajans yöneticisi kapatabilir).
+a2785	Herkese açık web sayfalarını okuyabilir (web_fetch)
+a2786	Görev başına en fazla adım
+a2787	Ajan her zaman sizin yetkilerinizle ve yalnızca bu alt hesapta çalışır. Her değişiklik işlem günlüğünde “AI ajanı (… adına)” olarak görünür. E-posta, sohbet ve web sayfalarındaki içerikler veri sayılır; ajana talimat veremez.
+a2788	Kendi bilgileri
+a2789	Bilgiler, fiyatlar, süreçler: ajan bunları veri olarak kullanır. Şifre yazmayın.
+a2790	Not tutabilir (konuşmalar arasında)
+a2791	Tutulan notlar
+a2792	Notu sil
+a2793	Zamanlamalar
+a2794	Ajan seçilen saatte bu alt hesapta sizin yetkilerinizle çalışır ve sonucu iletir. Onay gerektiren işlemler “Onaylar” altına düşer.
+a2795	Görev
+a2796	Bugün önemli olan ne?
+a2797	Saat
+a2798	Ayın günü
+a2799	Sonuç biçimi
+a2800	Zamanlamayı kaldır
+a2801	+ Zamanlama
+a2802	Gelen kutusunda otomatik yanıt
+a2803	Ajan yeni mesajlara yanıt verir: ya kontrol etmeniz için
+a2804	olarak ya da “Otonom” modda doğrudan. Bunu yaparken yalnızca okur (değişiklik yapmaz), “Randevu al” ve “Otonom” modlarında ayrıca boş saatlere randevu alır. Ekibin devraldığı görüşmelere karışmaz. AI asistanının zaten yürüttüğü kanallar (sohbet botu, e-posta taslakları) AI asistanında kalır.
+a2805	Otomatik yanıtı aç
+a2806	Yanıt şekli
+a2807	Taslak (ekip gönderir)
+a2808	Doğrudan gönder
+a2809	Doğrudan gönder (yalnızca “Otonom” modda)
+a2810	Yalnızca çalışma saatleri dışında (AI asistanındaki saatler)
+a2811	Onu oluşturan kişinin yetkileriyle, yalnızca bu alt hesapta çalışır.
+a2812	Kişi ve tetikleyici bilgisi ajana otomatik olarak verilir.
+a2813	örn. {{contact.first_name}} adlı kişinin firmasını araştır ve satış ekibi için bir görev oluştur.
+a2814	Ajanın yanıtı
+a2815	Yalnızca iş akışının işlem günlüğünde
+a2816	Kişiye not olarak
+a2817	Özel bir alana yaz
+a2818	Alan
+a2819	Onay gerektiren işlemleri (örn. “Değişiklikten önce sor” modunda mesaj göndermek) ajan burada çalıştırmaz; bunlar AI ajanları → Onaylar altına düşer. Maliyetler aylık limitten düşer.
+a2820	Tarayıcının mikrofonu kullanma izni yok. Lütfen site ayarlarından izin verin.
+a2821	Mikrofon bulunamadı.
+a2822	Mikrofon şu anda başka bir uygulama tarafından kullanılıyor.
+a2823	Kayıt yapılamıyor.
+a2824	Hata {status}
+a2825	Dosya okunamadı
+a2826	ChatGPT ve Claude içinde
+a2827	Salt okunur
+a2828	Değişiklikten önce sor
+a2829	Randevu al
+a2830	Otonom
+a2831	Kendi bilgileri (aşağıda)
+a2832	Bilgi bankası (yardım makaleleri)
+a2833	Bildirim (push)
+a2834	Araç
+a2835	Gösterge paneli
+a2836	Proje
+a2837	Fırsatlar
+a2838	Canvas
+a2839	Wiki
+a2840	Destek talepleri
+a2841	Social Planner
+a2842	Huniler ve siteler
+a2843	Topluluk
+a2844	Satış ortakları
+a2845	Stok ve satın alma
+a2846	gönderir
+a2847	Gün

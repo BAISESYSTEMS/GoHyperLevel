@@ -1,0 +1,361 @@
+a1240	Hedef
+a1241	Hedef kitle
+a1242	Reklam
+a1243	Kontrol et ve oluştur
+a1244	Almanca
+a1245	İngilizce
+a1246	Fransızca
+a1247	İspanyolca
+a1248	İtalyanca
+a1249	Felemenkçe
+a1250	Lehçe
+a1251	Türkçe
+a1252	Onaylıyorum: Bu listedeki kişiler verilerinin reklam için kullanılmasına rıza gösterdi. Yalnızca e-posta, telefon ve adın SHA-256 özetleri aktarılır.
+a1253	Ad
+a1254	Soyad
+a1255	Şehir
+a1256	Cadde/sokak
+a1257	Meslek
+a1258	Eyalet
+a1259	Ülke
+a1260	Doğum tarihi
+a1261	Cinsiyet
+a1262	Ad soyad
+a1263	Kampanyalar
+a1264	Hedef kitleler
+a1265	Aday formları
+a1266	Kurallar
+a1267	Bağlantılar
+a1268	MCP istemcisi
+a1269	AI ajanı
+a1270	API anahtarı
+a1271	Ajans anahtarı
+a1272	Meta
+a1273	Reklam hesabı kimliği
+a1274	ads_read yetkisine sahip bir sistem kullanıcısının uzun ömürlü token'ı (yalnızca raporlar; kampanya yönetimi: Pazarlama → Reklamlar)
+a1275	Müşteri kimliği
+a1276	yalnızca erişim bir yönetici (MCC) hesabı üzerinden sağlanıyorsa
+a1277	Developer token
+a1278	OAuth Client ID
+a1279	OAuth Client Secret
+a1280	Refresh token
+a1281	örn. OAuth 2.0 Playground ile oluşturulur (kapsam: adwords). Kılavuz: docs/growth.md
+a1282	Müşteri adayı başına maliyet
+a1283	Tıklama başına maliyet
+a1284	Harcama
+a1285	Müşteri adayları
+a1286	Adet
+a1287	yeniden deneme planlandı
+a1288	zaten vardı
+a1289	Hata
+a1290	rıza yok
+a1291	atlandı
+a1292	Değer ve para birimi fırsattan alınır.
+a1293	Form başına sabit değer (isteğe bağlı); yalnızca belirli formlar: ID'leri virgülle ayırın.
+a1294	Değer ve para birimi faturadan alınır.
+a1295	Google Ads
+a1296	Müşteri adayı kazan
+a1297	İletişim talepleri: Meta'da anlık form, Google'da arama ağı reklamları
+a1298	Web sitesi ziyaretçileri
+a1299	İnsanları bir sayfaya çekin (huni, web sitesi)
+a1300	Dönüşümler
+a1301	Satış veya kayıt: piksel ya da dönüşüm izleme gerekir
+a1302	Erişim
+a1303	Mümkün olduğunca çok kişiye ulaşın (yalnızca Meta)
+a1304	Daha fazla bilgi
+a1305	Kaydol
+a1306	Teklif al
+a1307	Hemen başvur
+a1308	İndir
+a1309	Abone ol
+a1310	Hemen randevu al
+a1311	Hemen satın al
+a1312	Hemen sipariş ver
+a1313	Teklifi kaçırma
+a1314	Oluşturuluyor …
+a1315	Duraklatıldı
+a1316	Aktif
+a1317	Sona erdi
+a1318	Lütfen kampanyaya bir ad verin
+a1319	Duraklatılmış olarak oluşturuldu; etkinleştirene kadar hiçbir harcama yapılmaz
+a1320	Kampanyayı düzenle
+a1321	Yeni kampanya
+a1322	Her şey duraklatılmış olarak oluşturulur; Meta ve Google'da ancak kampanyayı etkinleştirdiğinizde para harcanır.
+a1323	Adımlar
+a1324	{v0} henüz bağlı değil. Taslağı hazırlayabilirsiniz, ancak kampanyayı oluşturmak için önce şunu yapmanız gerekir:
+a1325	Bağla
+a1326	Taslak kaydedildi
+a1327	Taslağı kaydet
+a1328	Önce yukarıdaki hataları düzeltin
+a1329	Oluşturuluyor …
+a1330	Duraklatılmış oluştur
+a1331	Anlık form (aday reklamı): form doğrudan Facebook/Instagram içinde
+a1332	Web sitesine link (piksel gerekli)
+a1333	Web sitesine linkli reklam
+a1334	Arama Ağı: anahtar kelimeli duyarlı arama ağı reklamı
+a1335	Performance Max: Google tüm kanallarda yayınlar
+a1336	Bağlı: {v0}
+a1337	Bağlı değil
+a1338	Kampanya adı
+a1339	Raporlarda ve utm_campaign olarak görünür.
+a1340	örn. Yaz yoga kampanyası
+a1341	Yalnızca Meta
+a1342	Reklam türü
+a1343	Optimizasyon olayı
+a1344	Piksel {pixel_id}
+a1345	Bunun için bir Meta pikseli gerekir (Bağlantılar).
+a1346	Satın alma
+a1347	Müşteri adayı
+a1348	Kayıt
+a1349	Sepete ekleme
+a1350	Ödemeye başlama
+a1351	Bütçe
+a1352	Günlük bütçe
+a1353	Toplam bütçe (bitiş tarihli)
+a1354	Tutar ({currency})
+a1355	Bu alt hesabın günlük sınırı: {v0}. Bağlantılar bölümünden değiştirilebilir.
+a1356	Başlangıç (isteğe bağlı)
+a1357	Boş = kampanyayı etkinleştirdiğiniz anda.
+a1358	Bitiş (zorunlu)
+a1359	Bitiş (isteğe bağlı)
+a1360	Google yalnızca günlük bütçe tanır: toplam bütçe bitişe kadar olan günlere bölünür.
+a1361	Kampanya kesintisiz yayında kalırsa bu, ayda yaklaşık {v0} eder.
+a1362	Kaldır: {label}
+a1363	Kendi hedef kitleleriniz
+a1364	Henüz yok. Şu bölümde
+a1365	akıllı listeden müşteri listesi oluşturabilirsiniz
+a1366	(ve ondan benzer kitleler)
+a1367	Hedefle
+a1368	(benzer kitle)
+a1369	Hariç tut
+a1370	Nerede?
+a1371	Ülkeler
+a1372	İki harfli kodlar, örn. DE, AT, CH
+a1373	Ülke + Enter
+a1374	Ya da daha ayrıntılı: şehir, bölge, posta kodu
+a1375	Şehir veya posta kodu ara …
+a1376	Kim?
+a1377	En küçük yaş
+a1378	Kadınlar
+a1379	Erkekler
+a1380	İlgi alanları ve kendi hedef kitleleriniz
+a1381	İlgi alanları (isteğe bağlı)
+a1382	İlgi alanı ara, örn. yoga …
+a1383	Nerede ve hangi dilde?
+a1384	Hedef bölgeler
+a1385	Ülke, bölge veya şehir ara …
+a1386	Anahtar kelimeler
+a1387	Arama terimleri, her satıra bir tane
+a1388	İşaretsiz veya "tırnak içinde" = sıralı eşleme · [köşeli parantez] = tam eşleme · +artı = geniş eşleme
+a1389	yoga köln\n[yeni başlayanlar yoga kursu]
+a1390	Negatif anahtar kelimeler, her satıra bir tane
+a1391	ücretsiz\niş ilanları
+a1392	+ daha fazla
+a1393	Hedef link
+a1394	HyperLevel hunisi / web sitesi
+a1395	– yok (kendi adresiniz) –
+a1396	Sayfa
+a1397	Ana sayfa
+a1398	Kendi adresiniz
+a1399	https:// ile başlar
+a1400	UTM parametrelerini otomatik ekle (HyperLevel müşteri adaylarını ve ciroyu kampanyayla bu şekilde eşleştirir)
+a1401	Görsel veya video
+a1402	Görseller
+a1403	Medya kitaplığı boş. Bir huniye görsel yükleyin veya Yapay zeka stüdyosu ile bir görsel oluşturun.
+a1404	Video kullanıyorsanız önizleme için ayrıca bir görsel seçin. Meta videoyu bu kurulumun herkese açık adresinden alır.
+a1405	Metinler
+a1406	Ana metin
+a1407	Yaklaşık 125 karakterden sonra “… daha fazla” ile kısaltılır
+a1408	Açıklama (isteğe bağlı)
+a1409	Buton
+a1410	Anlık form
+a1411	– seçin –
+a1412	+ Yeni
+a1413	AB bilgileri (reklamdan yararlanan ve reklamı ödeyen)
+a1414	AB'deki hedefler için Meta bu bilgileri zorunlu tutar. Boş = Facebook sayfasının adı
+a1415	Yararlanan
+a1416	Ödeyen
+a1417	Başlıklar
+a1418	En az 3, en fazla 15; her biri en çok 30 karakter. Google bunları birleştirir.
+a1419	Uzun başlıklar
+a1420	En az 1, en çok 90 karakter
+a1421	Açıklamalar
+a1422	En az 2 (biri en çok 60, diğerleri en çok 90 karakter)
+a1423	En az 2, en fazla 4; her biri en çok 90 karakter
+a1424	Firma adı
+a1425	Yol 1 (isteğe bağlı)
+a1426	Reklam adresine eklenir, en çok 15 karakter
+a1427	Yol 2 (isteğe bağlı)
+a1428	Uygula
+a1429	AI önerileri
+a1430	Neyin reklamını yapıyorsunuz? (boş = huni sayfasının metni)
+a1431	örn. Köln'de yeni başlayanlar için deneme yoga dersi, küçük gruplar, ilk ders ücretsiz
+a1432	Yazıyor …
+a1433	Öneri oluştur
+a1434	Ana metinler: uygulamak için tıklayın
+a1435	Başlıklar: eklemek için tıklayın
+a1436	Anahtar kelime fikirleri:
+a1437	(“Hedef kitle” altına girin)
+a1438	Yapay zeka taslak yazar; iddiaları ve reklam politikalarını kendiniz kontrol edin. İstek, alt hesabın AI sınırından düşülür.
+a1439	Şunların düzeltilmesi gerekiyor:
+a1440	Kontrol edilecekler:
+a1441	Özet
+a1442	Reklam böyle görünür
+a1443	Tıklayan şuraya gider: {example_link}
+a1444	Akıllı listelerden hedef kitleler
+a1445	Kişileriniz Meta'da (Özel Hedef Kitle) veya Google'da (Müşteri Eşleştirme) müşteri listesi olur; yalnızca SHA-256 özetleri aktarılır. Meta'da bu listeden benzer kitle oluşturabilirsiniz.
+a1446	+ Hedef kitle
+a1447	Henüz hedef kitle yok. Bir akıllı liste oluşturun (Kişiler) ve onu hedef kitleye dönüştürün.
+a1448	Aktarıldı
+a1449	Son
+a1450	· Benzer kitle
+a1451	bir hedef kitleden
+a1452	Akıllı liste “{smart_list_name}”
+a1453	({skipped} atlandı)
+a1454	Yenile
+a1455	Benzer kitle
+a1456	“{name}” hedef kitlesi{v0} silinsin mi?
+a1457	(platformdan da)
+a1458	Meta bir listeyi yayınlamadan önce en az 100 eşleşen kişi ister, Google ise listeye göre 1.000 ve üzeri. Yeni listeler Google'da 48 saat içinde dolar. Abonelikten çıkan kişiler (“Rahatsız etmeyin”) hiçbir zaman aktarılmaz.
+a1459	Güncellendi
+a1460	Hedef kitle oluşturuldu
+a1461	“{name}” hedef kitlesini güncelle
+a1462	Akıllı listeden hedef kitle
+a1463	Aktarılıyor …
+a1464	Şimdi aktar
+a1465	Oluştur ve aktar
+a1466	Platform
+a1467	(bağlı değil)
+a1468	örn. Mevcut müşteriler
+a1469	Akıllı liste
+a1470	Akıllı listenin şu anda içerdiği kişiler
+a1471	kişi aktarılacak
+a1472	· {opted_out} abonelikten çıkmış
+a1473	· {no_identifier} e-posta/telefonsuz
+a1474	Benzer kitle oluşturuldu; Meta 24 saat içinde hazırlar
+a1475	Benzer kitle oluştur
+a1476	Benzer kitle oluştur
+a1477	Meta,
+a1478	listesindeki kişilere benzeyen insanları arar.
+a1479	İki harfli kod, örn. DE
+a1480	Boyut
+a1481	%1 = en benzerler, %20 = daha geniş
+a1482	Teşekkürler!
+a1483	Size geri döneceğiz.
+a1484	Anlık form Meta'da oluşturuldu
+a1485	Yeni anlık form
+a1486	Meta'da oluştur
+a1487	Form adı
+a1488	Yalnızca içeride görünür
+a1489	Sonbahar deneme dersi
+a1490	Gizlilik politikası linki (zorunlu)
+a1491	Sorular
+a1492	Başlık (isteğe bağlı)
+a1493	Kısa metin (isteğe bağlı)
+a1494	Kendi sorularınız
+a1495	Yanıtlar kişide ayrı bir alana ve nota kaydedilir
+a1496	Soru + Enter, örn. Deneyiminiz nedir?
+a1497	Teşekkür sayfası
+a1498	Link (isteğe bağlı)
+a1499	Meta aday reklamlarından gelen müşteri adayları
+a1500	Her yanıt bir kişiye dönüşür (etiketlerle, yanıtlar not olarak, kaynak olarak kampanya) ve “Reklamdan yeni müşteri adayı” tetikleyicili otomasyonları başlatır.
+a1501	İçe aktarma açık
+a1502	İçe aktarma kapalı
+a1503	Bunun için bağlı bir Facebook sayfası gerekir. Şu bölümde
+a1504	“Aday formları” seçeneğiyle bağlanıp sayfayı seçin.
+a1505	Sayfa:
+a1506	· sayfa erişimi yok; “Aday formları” ile yeniden bağlayın
+a1507	· son alım: {v0}
+a1508	Yeni müşteri adayları için etiketler
+a1509	“Etiket eklendi” otomasyonlarını da tetikle
+a1510	Aday içe aktarma açık
+a1511	Aday içe aktarmayı aç
+a1512	Etiketleri kaydet
+a1513	Şimdi al
+a1514	Aday içe aktarma kapatılsın mı?
+a1515	Kapat
+a1516	Meta'da webhook kur (her Meta uygulaması için bir kez)
+a1517	Meta uygulaması → Webhooks → nesne
+a1518	Page
+a1519	→ Callback URL
+a1520	, Verify token
+a1521	, alan:
+a1522	için abone olun. Webhook olmadan HyperLevel müşteri adaylarını 10 dakikada bir alır. Ayrıntılar: docs/ads-manager.md.
+a1523	Anlık formlar
+a1524	+ Form
+a1525	HyperLevel ile oluşturulmuş form henüz yok. Bir form oluşturup kampanyada seçin.
+a1526	Form
+a1527	“{name}” formu arşivlensin mi?
+a1528	Arşivlendi
+a1529	Arşivle
+a1530	Son içe aktarılan müşteri adayları
+a1531	Zaman
+a1532	Kampanya
+a1533	{v0} bağlandı, şimdi hesap seçin
+a1534	Bağlanamadı
+a1535	Bağlantılar için erişim yok.
+a1536	Giriş yapmak yerine token'ı elle de girebilirsiniz (Meta'da sistem kullanıcısı, Google'da refresh token):
+a1537	İlişkilendirme → İzleme ve reklam hesapları
+a1538	. Bu bağlantı reklam raporları için de kullanılır.
+a1539	süresi doldu
+a1540	süresi {days} gün sonra doluyor (otomatik yenilenir)
+a1541	geçerlilik sonu: {date}
+a1542	Hesap seç
+a1543	bağlı değil
+a1544	Meta Ads (Facebook ve Instagram)
+a1545	Reklam hesabı:
+a1546	) · Sayfa:
+a1547	seçilmedi
+a1548	· Piksel {pixel_id}
+a1549	Henüz reklam hesabı seçilmedi.
+a1550	giriş yapan: {v0}
+a1551	Meta girişi
+a1552	Elle token
+a1553	Erişim salt okunur. Kampanya oluşturulabilmesi için yeniden bağlayın ve “Reklamları yönet” (ads_management) iznini verin.
+a1554	Aday reklamları için yeniden bağlayın ve “Aday formları” kutusunu işaretleyin.
+a1555	Facebook hesabınızla giriş yapın; HyperLevel reklam hesabınızda kampanyaları (duraklatılmış) oluşturur ve rakamları okur. HyperLevel şifrenizi asla görmez.
+a1556	Önce ajansın Meta uygulamasını kaydetmesi gerekir (aşağıda, “Ajans”).
+a1557	Aday formları da (Lead Ads): anlık form oluştur ve müşteri adaylarını kişi olarak al
+a1558	Yeniden bağla
+a1559	Meta ile bağlan
+a1560	Hesap, sayfa ve piksel seç
+a1561	Meta bağlantısı kesilsin mi? Meta'dan alınıp saklanan reklam rakamları silinir.
+a1562	Bağlantı kesildi
+a1563	Bağlantıyı kes
+a1564	Reklam hesabı
+a1565	Facebook sayfası
+a1566	Reklamlar bu sayfa adına yayınlanır; aday reklamları için gereklidir
+a1567	– yok –
+a1568	Piksel (isteğe bağlı)
+a1569	Web sitesi müşteri adayları ve dönüşümler için
+a1570	– yok –
+a1571	Seçimi kaydet
+a1572	Hesap:
+a1573	· Test hesabı
+a1574	· yönetici hesabı {login_customer_id} üzerinden
+a1575	Henüz hesap seçilmedi.
+a1576	giriş yapan: {account_email}
+a1577	Elle giriş bilgileri
+a1578	Google Ads hesabına erişme yetkisi olan Google hesabıyla giriş yapın. HyperLevel bunun için ajansın Google uygulamasını ve developer token'ını kullanır.
+a1579	Bunun için hâlâ eksik olanlar:
+a1580	Google uygulaması (Ajans → Entegrasyonlar)
+a1581	developer token (aşağıda, “Ajans”)
+a1582	Google ile bağlan
+a1583	Google Ads bağlantısı kesilsin mi? Erişim iptal edilir, Google'dan alınıp saklanan reklam rakamları silinir.
+a1584	Google Ads hesabı
+a1585	Bu girişin hiçbir reklam hesabına erişimi yok (veya developer token yalnızca test hesaplarını okuyabiliyor).
+a1586	Günlük sınır
+a1587	Hiçbir bütçe bunu aşamaz; yeni kampanyalar ve bütçe değişiklikleri için, AI ajanının yaptıkları dahil, geçerlidir. Yazım hatalarına karşı korur.
+a1588	En yüksek günlük bütçe (€)
+a1589	Şu an: {v0}
+a1590	Ajans: tüm alt hesaplar için erişim
+a1591	Bir kez kurun, sonrasında her alt hesap yalnızca giriş yaparak bağlanır. Gizli bilgiler şifrelenmiş olarak saklanır ve asla gösterilmez.
+a1592	Meta uygulaması
+a1593	App ID
+a1594	developers.facebook.com → Your app → Settings → Basic
+a1595	App Secret
+a1596	•••••• kaydedildi
+a1597	Geçerli OAuth yönlendirme URI'si (Facebook Login → Settings):
+a1598	Aday reklamları için webhook (App → Webhooks → Page →
+a1599	): Callback URL ve Verify token
+a1600	Google Ads (yönetici hesabı) → Tools → API Center

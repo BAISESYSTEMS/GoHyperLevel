@@ -1,0 +1,125 @@
+d2101	Kurallar → iş akışı taslakları
+d2102	Huniler → referans listesi
+d2103	Özellikleri ve rızasıyla (e-posta ve SMS) profiller, listeler, segmentler, şablonlar ve Flow listesi
+d2104	Özel (private) API anahtarı
+d2105	Klaviyo → Settings → API Keys → “Create Private API Key” (okuma erişimi yeterli)
+d2106	Klaviyo'da sol altta hesabınıza tıklayın → “Settings” → “API keys”.
+d2107	“Private API Keys” altında “Create Private API Key” düğmesine tıklayın, bir ad verin (örn. “Taşıma”) ve “Custom Key” seçin: Accounts, Profiles, Lists, Segments, Flows ve Templates için okuma (Read) erişimi yeterli.
+d2108	Anahtarı (pk_ ile başlar) buraya yapıştırın. “Public API Key” değil; o yalnızca altı karakterdir. Taşımadan sonra anahtarı Klaviyo'dan silin.
+d2109	Flow'lar: wiki'ye referans listesi olarak gelir (tetikleyici, kapsam, akış), yeniden kurmayı siz yaparsınız
+d2110	Olaylar ve metrikler (satın almalar, tıklamalar, açılmalar), tahminler ve müşteri değeri
+d2111	Formlar, pop-up'lar, kampanyalar ve istatistikleri, raporlar
+d2112	Ürün kataloğu ve mağaza entegrasyonları (Shopify, WooCommerce …): bunları HyperLevel'de yeniden bağlarsınız
+d2113	Kural olarak segmentler: mevcut üyelerin sabit bir listesine dönüşür
+d2114	Profiller, özellikler ve listeler
+d2115	Abonelikten çıkmış, engellenmiş ve ulaşılamayan profiller “Rahatsız etmeyin” olarak işaretlenir ve etiket alır. Her liste “Liste: …” etiketine dönüşür. Rıza (e-posta ve SMS), tarihi ve türüyle rıza kanıtına yazılır.
+d2116	Dinamik bir kural değil, mevcut üyelerin sabit bir listesi.
+d2117	Flow'lar → wiki'de referans listesi
+d2118	Yeniden kurarken hatırlatıcı olarak ad, durum, tetikleyici ve akış.
+d2119	Profil dışa aktarımı (CSV)
+d2120	Lists & Segments → bir liste veya segment açın → “Export” (CSV). API olmadan rıza zamanları, liste eşleştirmeleri ve şablonlar eksik kalır.
+d2121	Listeler → etiketler
+d2122	Profiller
+d2123	Liste ata
+d2124	Flow'lar → referans listesi
+d2125	Öznitelikleriyle kişiler, listeler, engel listesi ve çift onay (double opt-in), segmentler, şablonlar
+d2126	API anahtarı (v3)
+d2127	Brevo → hesap (sağ üstte) → “SMTP & API” → “API keys” → “Generate a new API key”
+d2128	Brevo'da sağ üstte adınıza tıklayın → “SMTP & API” → “API keys” sekmesi.
+d2129	“Generate a new API key” düğmesine tıklayın, bir ad verin (örn. “Taşıma”) ve anahtarı (xkeysib- ile başlar) buraya yapıştırın.
+d2130	Taşımadan sonra anahtarı oradan silin. Yalnızca okuma yapılır; HyperLevel Brevo hesabınızda hiçbir şeyi değiştirmez.
+d2131	Gönderilmiş kampanyalar, istatistikler ve raporlar
+d2132	Otomasyonlar (Workflows) ve işlem e-postaları: API bunları yeniden kurulabilecek bir biçimde vermiyor
+d2133	Kayıt formları ve açılış sayfaları, Brevo'nun sohbet ve CRM verileri (fırsatlar, görevler)
+d2134	Birinin neden engel listesinde olduğu (abonelikten çıktı, ulaşılamıyor, elle eklendi): API bunları ayırt etmiyor, hepsi “Rahatsız etmeyin” olur
+d2135	Kişiler, öznitelikler ve listeler
+d2136	Engellenen kişiler “Rahatsız etmeyin” olarak işaretlenir ve etiket alır. Her liste “Liste: …” etiketine dönüşür. Onaylanmış çift onay (DOUBLE_OPT-IN özniteliği) kanıta onaylanmış rıza olarak, diğerlerinin tümü eski kayıt olarak yazılır.
+d2137	Contacts → “Export” (CSV). Kimlerin “Rahatsız etmeyin” olarak işaretleneceğini “EMAIL_BLACKLISTED” veya “BLACKLISTED” sütunu belirler.
+d2138	Alan ve etiketleriyle kişiler, opt-in durumu rıza kanıtına
+d2139	Kullanıcı adı
+d2140	KlickTipp girişiniz (en iyisi yalnızca taşıma için ayrı bir kullanıcı)
+d2141	Şifre
+d2142	Bu kullanıcının şifresi; şifrelenmiş olarak saklanır ve yalnızca taşıma için okunur
+d2143	Arayüz “Premium” veya üstü paketlerde bulunur. En iyisi KlickTipp'te “Account” → “Users” altında taşıma için ayrı bir kullanıcı oluşturun; sonrasında şifresini kolayca değiştirebilir veya kullanıcıyı silebilirsiniz.
+d2144	Bu kullanıcının kullanıcı adını ve şifresini buraya girin. HyperLevel bunlarla giriş yapar (yalnızca bellekte kalan bir oturum açılır) ve sadece okur; KlickTipp'te hiçbir şey değişmez.
+d2145	Abonelikten çıkanlar arayüzün listesinde yer almaz. Bu kişileri ayrıca CSV olarak dışa aktarın (Contacts → “Export”) ve dosyayı “Dışa aktarma dosyası yükle” bölümünden yükleyin; kimlerin “Rahatsız etmeyin” olacağını orada durum belirler.
+d2146	Abonelikten çıkan kişiler (arayüz yalnızca aktif olanları verir, bunlar için CSV dışa aktarımını kullanın)
+d2147	Smart Tag'ler (kurallardan hesaplanır) ve koşullu etiket sorguları
+d2148	E-posta metinleri, bültenler, kampanyalar ve otomasyonlar (kampanya oluşturucu okunamıyor, HyperLevel'de iş akışı olarak yeniden kurun)
+d2149	Kayıt süreçleri ve formlar, açılış sayfaları ve istatistikler
+d2150	Ondalık alanlar (100 ile çarpılmış tam sayı olarak gelir) ve alan türleri: KlickTipp türleri bildirmiyor, tarih alanları değerinden anlaşılır
+d2151	Kişiler, alanlar ve etiketler
+d2152	Onaylanmış opt-in (zaman bilgisiyle) kanıta onaylanmış rıza olarak, diğerlerinin tümü eski kayıt olarak yazılır; “Pending” durumundakiler kişi onaylayana kadar “Rahatsız etmeyin” olarak kalır.
+d2153	Contacts → “Export” (tüm alanlarla CSV). Abonelikten çıkanlar da burada yer alır; kimlerin “Rahatsız etmeyin” olacağını “Status” sütunu belirler.
+d2154	Dışa aktarma dosyasından kanalları, etiketleri ve alanlarıyla kişiler; ayrıca arayüz üzerinden etiketler ve Flow listesi
+d2155	ManyChat → Settings → “API” → “Generate Your API Key” (Pro paketi)
+d2156	ManyChat'te sol altta “Settings” → “API” → “Generate Your API Key” (arayüz Pro paketine dahildir). Anahtarı buraya yapıştırın; sayfa numarası, iki nokta ve token ile başlar.
+d2157	Arayüz kişileri listeleyemiyor. Bu yüzden onları ManyChat'ten dosya olarak dışa aktarın (Contacts → “Export” veya toplu işlem menüsü) ve dosyayı “Dışa aktarma dosyası yükle” bölümünden yükleyin: adlar, e-posta, telefon, etiketler, özel alanlar ve opt-in sütunları da gelir.
+d2158	HyperLevel anahtarla etiketleri oluşturur ve Flow'larınızın referans listesini wiki'ye yazar. Yalnızca okuma yapılır; ManyChat'te hiçbir şey değişmez.
+d2159	Arayüz üzerinden kişiler (ManyChat liste sunmuyor, dışa aktarma dosyasını kullanın)
+d2160	Flow'ların içeriği (mesajlar, koşullar, butonlar): wiki'ye referans listesi olarak yalnızca adlar ve klasörler gelir
+d2161	Konuşma geçmişi, canlı sohbet mesajları ve Broadcast istatistikleri
+d2162	Kanal bağlantıları (Instagram, WhatsApp, Messenger, Telegram) ve şablonlar: bunları HyperLevel'de yeniden kurarsınız; bir kişinin kanal kimlikleri (örn. Instagram ID) yalnızca ManyChat'te geçerlidir
+d2163	Bot alanı değerleri (güvenlik nedeniyle listede yer almaz)
+d2164	Hesabın etiketlerini oluştur
+d2165	Kişilerin kendisi dışa aktarma dosyasıyla gelir.
+d2166	Flow'lar, etiketler ve alanlar → wiki'de referans listesi
+d2167	Yeniden kurarken hatırlatıcı olarak adlar, klasörler ve türler.
+d2168	ManyChat → Contacts → Export (CSV). “Opt-in E-Mail” / “Opt-in Telefon” sütunları kanıtta rıza olur; “Subscribed” = no olanlar “Rahatsız etmeyin” olarak işaretlenir.
+d2169	Flow'lar, etiketler ve alanlar → referans listesi
+d2170	Tüm yorumlarıyla destek talepleri, müşteriler ve organizasyonlar, yardım makaleleri
+d2171	.zendesk.com'dan önceki kısım
+d2172	Yöneticinin e-postası
+d2173	Erişim bir yöneticiye aittir; API token'ı bu kullanıcı için verilir
+d2174	admin@firmam.com
+d2175	Zendesk → Admin Center → Apps and integrations → APIs → Zendesk API → “Enable token access” → “Add API token”
+d2176	Zendesk Admin Center'da: Apps and integrations → APIs → “Zendesk API”. Orada “Enable token access” seçeneğini açın ve “Add API token” düğmesine tıklayın.
+d2177	Alt alan adını (.zendesk.com'dan önceki kısım), yöneticinin e-postasını ve token'ı buraya girin. Token, bu yöneticinin gördüklerini görür.
+d2178	Taşımadan sonra token'ı Zendesk'te devre dışı bırakın. Yalnızca okuma yapılır; HyperLevel Zendesk'te hiçbir şeyi değiştirmez.
+d2179	Ekler ve görseller (dosyalar Zendesk'te kalır; adları destek talebinde yazar, makaleler hâlâ oraya link verir)
+d2180	Makrolar, tetikleyiciler, otomasyonlar, görünümler, SLA politikaları ve raporlar: HyperLevel'de hazır yanıt, iş akışı ve SLA olarak yeniden kurun
+d2181	Temsilciler ve gruplar (ekip üyelerini HyperLevel'de kendiniz oluşturursunuz; talebin sorumlusu not olarak yazılır)
+d2182	Memnuniyet puanları, Talk çağrıları ve destek talepleri dışındaki sohbet dökümleri
+d2183	Çok dilli makale çevirileri (yardım merkezi arayüzünün verdiği makaleler gelir); tüm makaleler taslak olarak alınır
+d2184	Müşteriler → kişiler
+d2185	Zendesk'te reklam rızası bilgisi yoktur: rıza kanıtında “keine Werbeeinwilligung” yazar; pazarlama mesajları ancak yeni bir rızadan sonra gönderilir. Destek mesajları etkilenmez.
+d2186	Yorumlarıyla destek talepleri
+d2187	SLA süreleri, e-postalar ve iş akışı tetikleyicileri olmadan; müşteri ve ekip yanıtları ile dahili notlar zaman bilgisiyle geçmişte yer alır.
+d2188	Yardım makaleleri → bilgi bankası (taslak olarak)
+d2189	Tüm makaleler taslak olarak gelir; yayınlamadan önce görselleri ve linkleri kontrol edin.
+d2190	Müşteriler
+d2191	Yardım makaleleri (taslak)
+d2192	Kişiler (kullanıcılar ve müşteri adayları), şirketler, gelen kutusu geçmişi olarak görüşmeler, yardım makaleleri
+d2193	Access token
+d2194	Intercom → Settings → Integrations → Developer Hub → Apps → yeni uygulama → Authentication → access token
+d2195	Bölge (isteğe bağlı)
+d2196	Workspace'inizin bulunduğu yer: us (varsayılan), eu veya au; Settings → Workspace → Data hosting altında yazar
+d2197	us, eu veya au
+d2198	Intercom'da: Settings (dişli) → Integrations → “Developer Hub” → “New app” (dahili). “Authentication” altındaki access token'ı kopyalayın; uygulamanın kişiler, şirketler, görüşmeler, etiketler ve yardım merkezi için okuma yetkisi olmalı.
+d2199	Token'ı buraya yapıştırın. Workspace'iniz AB'de veya Avustralya'daysa bölge olarak “eu” veya “au” girin (aksi halde “us”).
+d2200	Taşımadan sonra uygulamayı Developer Hub'dan silin. Yalnızca okuma yapılır; HyperLevel Intercom'da hiçbir şeyi değiştirmez.
+d2201	Görüşme ve makalelerdeki ekler ve görseller (dosyalar Intercom'da kalır)
+d2202	Segmentler, kampanyalar, mesaj dizileri, ürün turları, botlar ve iş akışları (HyperLevel'de yeniden kurun)
+d2203	Kişilerdeki notlar (yalnızca görüşmelerdeki notlar gelir) ve uygulamanın olayları/aktiviteleri
+d2204	Destek talepleri ve SLA gibi yardım masası işlevleri (görüşmeler destek talebi olarak değil, geçmiş olarak gelen kutusuna gelir)
+d2205	Makale çevirileri ve koleksiyonların sırası
+d2206	Kişiler, öznitelikler ve etiketler
+d2207	Abonelikten çıkanlar, hard bounce'lar ve spam şikayetleri “Rahatsız etmeyin” olarak işaretlenir ve etiket alır; Intercom'da ulaşılabilir olanlar rıza kanıtına eski kayıt olarak yazılır (ayrı bir belge yoktur). Müşteri adayları “Intercom: Lead” etiketini alır.
+d2208	Şirketler → firmalar
+d2209	Görüşmeler → gelen kutusunda geçmiş
+d2210	Mesajlar yalnızca kaydedilir; hiçbir şey gönderilmez veya okunmadı olarak işaretlenmez. Dahili notlar kişiye not olur.
+d2211	Tüm makaleler taslak olarak gelir; yayınlamadan önce görselleri ve linkleri kontrol edin.
+d2212	Contacts → Export data (CSV). API olmadan ne görüşmeler ne de makaleler gelir.
+d2213	Şirketler
+d2214	Görüşmeler → gelen kutusu geçmişi
+d2215	Account'lar, kişiler, müşteri adayları, aşamalarıyla fırsatlar, görevler
+d2216	Org adresiniz
+d2217	Adres çubuğundaki My Domain adresi (Lightning'de “.lightning.force.com” kısmı olmadan da çalışır)
+d2218	https://meinefirma.my.salesforce.com
+d2219	Client ID (Consumer Key)
+d2220	“Client Credentials Flow” kullanan bir uygulamadan; ya da bunun yerine aşağıya bir access token girin
+d2221	Client secret (Consumer Secret)
+d2222	Access token (Client ID ve secret yerine)
+d2223	Yalnızca birkaç saat geçerlidir; örn. Salesforce CLI'den: “sf org display”
+d2224	En sağlam yol: Salesforce'ta Setup → App Manager altında “New External Client App” (veya bağlı uygulama) oluşturun, “Client Credentials Flow” seçeneğini etkinleştirin, okuma yetkisi olan bir çalıştırma kullanıcısı seçin (Account, Contact, Lead, Opportunity, Task nesneleri ve meta veriler) ve Consumer Key ile Secret'ı buraya girin.
+d2225	Daha hızlı ama yalnızca birkaç saatlik: bir access token girin (örn. Salesforce CLI ile: “sf org display”). Taşıma sırasında süresi dolarsa yenisini girip “Devam et” ile sürdürün.

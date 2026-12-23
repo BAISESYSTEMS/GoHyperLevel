@@ -1,0 +1,273 @@
+a13449	{v0} bağlandı
+a13450	Uygulama
+a13451	{v0}: bağlantı hâlâ kontrol ediliyor, birazdan “Yenile” butonuna basın
+a13452	Bağlanamadı
+a13453	Bu işlem için bir şey girmeniz gerekmez.
+a13454	Evet
+a13455	Hayır
+a13456	her satıra bir giriş veya JSON listesi
+a13457	JSON olarak
+a13458	Sayı
+a13459	Diğer alanlar ({length})
+a13460	Uygulamalar ve entegrasyonlar
+a13461	Yerleşik entegrasyonlar, Composio üzerinden 250'den fazla uygulama ve doğrudan bağlantılar: bu alt hesabın bağladığı her şey.
+a13462	Katalog
+a13463	Composio uygulamaları
+a13464	Uygulama olayları
+a13465	AI ve MCP
+a13466	Doğrudan bağlantılar
+a13467	Muhasebe
+a13468	Nango
+a13469	MCP sunucuları
+a13470	Composio üzerinden “{term}”
+a13471	Composio üzerinden 250'den fazla uygulama daha
+a13472	Yönetilen girişle Slack, Notion, HubSpot, Shopify, Google Sheets, Calendly ve daha fazlası:
+a13473	Ajans → Entegrasyonlar → Kurulum bölümüne bir Composio anahtarı girin.
+a13474	ajansın Composio'yu bir kez kurması gerekir.
+a13475	Tüm Composio uygulamalarına göz at →
+a13476	Composio uygulaması bulunamadı.
+a13477	{tools_count} işlem
+a13478	· {triggers_count} olay
+a13479	giriş gerekmez
+a13480	Yeniden bağla
+a13481	Bağla
+a13482	Composio
+a13483	kuruldu
+a13484	kurulmadı
+a13485	Composio, 250'den fazla uygulamayı yönetilen girişle (OAuth, API anahtarı) bağlar. Composio'da bu alt hesap şu kullanıcıdır:
+a13486	– bağlantıları diğer alt hesaplardan ayrı tutulur.
+a13487	Kullanılan:
+a13488	Anahtarı ajans için bir kez (Ajans → Entegrasyonlar → Kurulum) veya burada yalnızca bu alt hesap için girin.
+a13489	Ajans henüz Composio'yu kurmadı. İsterseniz buraya kendi anahtarınızı girebilirsiniz.
+a13490	Bağlantıyı test et
+a13491	Kendi anahtarını değiştir
+a13492	Bu alt hesap için kendi anahtarı
+a13493	Kendi Composio anahtarınız kaldırılsın mı? Onunla bağlanan uygulamalar artık çalışmaz.
+a13494	Kaldırıldı
+a13495	Kendi anahtarını kaldır
+a13496.one	auth yapılandırması
+a13496.other	auth yapılandırması
+a13497	(Composio projesinde)
+a13498	· webhook HyperLevel'i gösteriyor
+a13499	· webhook başka bir yeri gösteriyor (uygulama olayları yine de ulaşır)
+a13500	· webhook ilk uygulama olayında oluşturulur
+a13501	Composio API anahtarı
+a13502	Composio → Settings → API Keys. Şifrelenmiş olarak saklanır ve bir daha gösterilmez.
+a13503	kaydedildi {override_hint}
+a13504	Bağlı uygulamalar
+a13505	Durum güncellendi
+a13506	Yenile
+a13507	{v0} tarihinden beri
+a13508	{toolkit_name} bağlantısı kesilsin mi? Bağlantı Composio'da da silinir; bu uygulamayı kullanan iş akışları artık başarısız olur.
+a13509	Bağlantı kesildi
+a13510	Bağlantıyı kes
+a13511	Henüz bağlı uygulama yok; aşağıdan arayıp “Bağla” butonuna basın.
+a13512	Uygulama kataloğu
+a13513	Arama: Shopify, HubSpot, Typeform, Calendly …
+a13514	Composio uygulamalarına göz at
+a13515	Daha fazla yükle
+a13516	Aramayla eşleşen uygulama yok.
+a13517	Önce Composio'yu kurun (“Composio uygulamaları” sekmesi).
+a13518	+ Uygulama olayı
+a13519	Yeni bir Shopify siparişi, Typeform yanıtı, Calendly randevusu veya GitHub issue'su kişiyi (e-posta/telefonla) oluşturur ve şu tetikleyiciye bağlı iş akışlarını başlatır:
+a13520	“Uygulama olayı (Composio)”
+a13521	. Tüm alanlar orada şu adla bulunur:
+a13522	Önce bir uygulama bağlayın (“Composio uygulamaları” sekmesi).
+a13523	Olay
+a13524	Alındı
+a13525	· Etiketler: {v0}
+a13526	duraklatıldı
+a13527	Hata
+a13528	· son: {v0}
+a13529	İşlem günlüğü
+a13530	Alanlar
+a13531	Duraklatıldı
+a13532	Aktif
+a13533	Duraklat
+a13534	Etkinleştir
+a13535	“{name}” silinsin mi? Tetikleyici Composio'dan da kaldırılır.
+a13536	Henüz abone olunan uygulama olayı yok.
+a13537	Composio'nun teslimat adresi:
+a13538	(imzalı, tekrarlanan teslimatlar tanınır).
+a13539	Uygulama olayına abone ol
+a13540	Abone olundu; şimdi iş akışında “Uygulama olayı (Composio)” tetikleyicisini seçin
+a13541	Abone ol
+a13542	Bu uygulamanın Composio'da olayı yok.
+a13543	Kişiye eklenecek etiketler (isteğe bağlı)
+a13544	Alan eşleştirmesi olmadan HyperLevel e-posta, telefon ve adı olayın içinde kendisi arar. Eşleştirmeyi sonradan “Alanlar” altında ayarlayabilirsiniz.
+a13545	İşlem günlüğü: {name}
+a13546	Veriler
+a13547	Henüz olay alınmadı.
+a13548	Alan: {label}
+a13549	Örnek geçerli bir JSON değil
+a13550	Alanlar: {name}
+a13551	Boş = otomatik (olaydaki ilk e-posta adresi, telefon numarası ve ad). Noktalı yollar, örn.
+a13552	Olaydaki yol
+a13553	Kişi alanı
+a13554	+ Eşleştirme
+a13555	Kişiye eklenecek etiketler
+a13556	Örnek olay (isteğe bağlı, JSON)
+a13557	Boş = en son alınan olay.
+a13558	Önizleme
+a13559	kişi yok
+a13560	AI ve MCP için onaylar
+a13561	AI asistanı (“Uygulamalı AI ajanı” adımı) ile Claude veya Codex gibi bir MCP istemcisi yalnızca bu uygulama işlemlerini
+a13562	aracıyla çalıştırabilir. “Uygulama işlemi çalıştır” kullanan iş akışları için onay gerekmez.
+a13563	Önce bir uygulama bağlayın.
+a13564	Diğer onaylar:
+a13565	Kaldır: {a}
+a13566	Onaylar kaydedildi
+a13567	MCP: tüm uygulamalarda Claude ve Codex
+a13568	HyperLevel'in MCP sunucusunda (
+a13569	, anahtar: Ayarlar → API ve webhook'lar veya Ajans → API ve MCP) şu araç bulunur:
+a13570	mode: "search"
+a13571	onaylanan işlemleri girdileriyle birlikte bulur,
+a13572	mode: "execute"
+a13573	birini çalıştırır; her zaman anahtarın alt hesabında veya şununla belirtilen alt hesapta:
+a13574	Son çağrılar
+a13575	kanal:
+a13576	Henüz uygulama işlemi çalıştırılmadı.
+a13577	tüm işlemler
+a13578	İşlem ara, örn. “mesaj gönder”
+a13579	onaylandı
+a13580	+ Onayla
+a13581	Uygulamalarla AI'ı deneyin
+a13582	AI asistanı adım adım planlar, onaylanan işlemleri bulup çalıştırır. Her adım aylık AI limitinden düşer; işlemler uygulamada gerçekten etki eder.
+a13583	örn. Slack'te #satis kanalına bugünkü yeni müşteri adaylarının kısa bir özetini gönder.
+a13584	Çalışıyor …
+a13585	Çalıştır
+a13586	Arama
+a13587	İşlem: {tool}
+a13588	Yanıt
+a13589	Composio (250'den fazla uygulama)
+a13590	Şu siteden alınan proje anahtarı:
+a13591	– tüm alt hesaplar için: yönetilen girişle Slack, Notion, HubSpot, Shopify, Google Sheets ve daha fazlası. Her alt hesap kendi hesaplarını bağlar; bir alt hesap kendi anahtarını da kullanabilir.
+a13592	API anahtarı
+a13593	Composio → Settings → API Keys (proje anahtarı). Şifrelenmiş olarak saklanır.
+a13594	ortam değişkeninden
+a13595	kaydedildi
+a13596	Ajansın Composio anahtarı kaldırılsın mı? Alt hesapların bağlı uygulamaları artık çalışmaz.
+a13597	bağlı
+a13598	· webhook başka bir adresi gösteriyor
+a13599	· henüz webhook yok
+a13600	bağlı uygulama,
+a13601	alt hesapta
+a13602	· {overrides} alt hesap kendi anahtarını kullanıyor
+a13603	. Uygulama olaylarının geldiği adres:
+a13604	– HyperLevel webhook'u ilk abonelikte kendisi kurar.
+a13605	Henüz bağlı uygulama yok.
+a13606	Uygulamalar → Composio uygulamaları
+a13607	İşlem
+a13608	Ara, örn. “send”, “create”, “row”
+a13609	İşlem ara …
+a13610	Seçilen:
+a13611	Uygulama bağlı değil
+a13612	Sonucu aktar (isteğe bağlı)
+a13613	Sonuçtaki yol → kişi alanı, örn.
+a13614	→ özel alan. Sonraki adımlar sonucu şöyle okur:
+a13615	örn. data.id
+a13616	Hatalar (örn. uygulama reddetti) kişinin geçmişinde görünür; Composio'daki kısa kesintiler otomatik olarak yeniden denenir. Bu durumda iş akışı ayarlarındaki “Hatada durdur” iş akışını sonlandırır.
+a13617	Yapay zeka için görev
+a13618	Yapay zeka yalnızca Uygulamalar → AI ve MCP altında onaylanan işlemleri kullanabilir.
+a13619	örn. {{contact.name}} ({{contact.email}}) için HubSpot'ta bir fırsat oluştur ve Slack'te #satis kanalında paylaş.
+a13620	Yanıtın kaydedileceği yer (isteğe bağlı)
+a13621	kaydetme
+a13622	Uygulama olayı
+a13623	her uygulama olayı
+a13624	Uygulamalar → Uygulama olayları
+a13625	– olayın alanları
+a13626	olarak kullanılabilir; ayrıca
+a13627	ve
+a13628	Nango (kendi OAuth uygulamaları)
+a13629	Yüzlerce API:
+a13630	üzerinden, bulutta veya kendi sunucunuzda. Her sağlayıcı için Nango Dashboard'da bir kez kendi OAuth uygulamanızı oluşturursunuz; sonrasında alt hesaplar yalnızca “Bağla” butonuna basar. Nango, Elastic License 2.0 altındadır (kaynağı açık, OSI onaylı değil); ücretsiz self-hosted sürüm giriş + proxy özelliklerini sunar, HyperLevel de tam olarak bunları kullanır.
+a13631	Nango adresi
+a13632	Nango Cloud: https://api.nango.dev · kendi sunucunuzda: sunucu adresi (örn. https://nango.example.com veya aynı Docker ağında http://nango-server:3003).
+a13633	Nango Cloud
+a13634	Kendi sunucunuzda
+a13635	Secret Key
+a13636	Nango → Environment Settings → Secret Key (her ortam için ayrı, örn. prod). Şifrelenmiş olarak saklanır ve bir daha gösterilmez.
+a13637	(ortam değişkeninden)
+a13638	Webhook'lar, Connect UI, dahili ağ
+a13639	Webhook imza anahtarı (isteğe bağlı)
+a13640	Nango Cloud/Enterprise: Environment Settings → Webhooks → Signing key. Nango'daki webhook URL'si:
+a13641	. Webhook olmadan (ücretsiz self-hosted sürüm) HyperLevel geri döndüğünüzde senkronize eder.
+a13642	•••••••• kayıtlı
+a13643	Connect UI adresi (isteğe bağlı)
+a13644	Yalnızca Nango sürümünüz connect_link döndürmüyorsa gerekir (self-hosted: NANGO_PUBLIC_CONNECT_URL, örn. https://connect.nango.example.com).
+a13645	Dahili ağa izin ver (Nango aynı Docker ağında veya LAN'da çalışıyor)
+a13646	Ajansın Nango erişimi kaldırılsın mı? Alt hesapların bağlı uygulamaları artık çalışmaz.
+a13647.one	entegrasyon
+a13647.other	entegrasyon
+a13648	(Nango'da)
+a13649	– ilkini Nango Dashboard'da oluşturun
+a13650	bağlantı,
+a13651	alt hesapta. Kim neyi kurar (ajans her sağlayıcı için bir kez, kullanıcılar yalnızca “Bağla”):
+a13652	{integration} bağlandı
+a13653	Ajansın kendi OAuth uygulamalarıyla, Nango üzerinden giriş yapılan uygulamalar. Nango'da bu alt hesap şu kullanıcıdır:
+a13654	; bağlantıları diğer alt hesaplardan ayrı tutulur. “Bağla” sizi doğrudan uygulamanın giriş sayfasına götürür (açılır pencere yok); ardından “Geri” ile veya sekmeyi kapatarak buraya dönün, bağlantı otomatik olarak görünür.
+a13655	Ajans → Entegrasyonlar → Kurulum bölümüne Nango'yu bir kez girin.
+a13656	Ajans henüz Nango'yu kurmadı.
+a13657	Giriş sürüyor:
+a13658	Durumu kontrol et
+a13659	Nango'daki entegrasyonlar
+a13660	Ara …
+a13661	Nango'da henüz entegrasyon oluşturulmadı; bunu ajans Nango Dashboard'da bir kez yapar (her sağlayıcı için kendi OAuth uygulaması).
+a13662	Nango üzerinden
+a13663	HyperLevel harf, rakam ve . _ - ~ @ içeren entegrasyon ID'lerini destekler
+a13664	ID desteklenmiyor
+a13665	Nango üzerinden bağlandı
+a13666	· {v0} tarihinden beri
+a13667	{integration} bağlantısı kesilsin mi? Bağlantı Nango'da da silinir; onu kullanan iş akışları artık başarısız olur.
+a13668	Henüz bağlı bir şey yok; aşağıdan bir entegrasyon seçip “Bağla” butonuna basın.
+a13669	AI ajanı ve MCP istemcileri (Claude, Codex …; araç:
+a13670	) yalnızca burada listelenenleri yapabilir. İş akışları için onay gerekmez. “Salt okunur” yalnızca GET çağrılarına izin verir; ajan bunları sormadan çalıştırır.
+a13671	Salt okunur (GET)
+a13672	Her şey (yazma dahil)
+a13673	tüm yollar, örn. /repos/* de girilebilir
+a13674	Önce bir entegrasyon bağlayın.
+a13675	Onayları kaydet
+a13676	Henüz çağrı yok.
+a13677	Nango üzerinden “{v0}”
+a13678	Nango üzerinden diğer uygulamalar (ajansın kendi OAuth uygulamaları)
+a13679	Tüm Nango entegrasyonları →
+a13680	Nango üzerinden henüz bağlı bir şey yok.
+a13681	Uygulamalar → Nango
+a13682	Entegrasyon
+a13683	Yöntem
+a13684	API yolu
+a13685	/ ile başlar, örn. /user, /crm/v3/objects/contacts veya /repos/{{event.repo}}/issues. Temel adresi ve girişi Nango ekler.
+a13686	Query (isteğe bağlı)
+a13687	a=1&b={{contact.email}} veya JSON nesnesi
+a13688	Body (JSON)
+a13689	Metinlerdeki yer tutucular: {{contact.first_name}} …
+a13691	Yanıttaki yol → kişi alanı, örn.
+a13692	veya
+a13693	. Sonraki adımlar yanıtı şöyle okur:
+a13694	örn. id
+a13695	API'nin HTTP hatalarını (4xx/5xx) hata say
+a13696	Atandı
+a13697	Bu, Todoist'te en fazla {toCreate} yeni proje oluşturur{v0}. Yine de açılsın mı?
+a13698	– ücretsiz pakette yalnızca 5 projeye izin verilir
+a13699	Senkronize edildi
+a13700	Otomatik: “{name}”
+a13701	{name} (Gelen kutusu)
+a13702	Var olan projeyi seçin …
+a13703	Bölüm bir sonraki senkronizasyonda oluşturulur (“{name}” içinde)
+a13704	Proje bir sonraki senkronizasyonda oluşturulur
+a13705	(“{name}” altında)
+a13706	Todoist
+a13707	Görevleri Todoist'inizle iki yönlü senkronize edin: başlık, açıklama (geri dönüş linkiyle), son tarih, tamamlanma ve silme. Varsayılan: her alt hesap için bir bölüm içeren “HyperLevel” projesi. Değişiklikler 3 dakikada bir, her şey günde bir kez; burada değiştirdikleriniz birkaç saniye içinde gider.
+a13708	Kişisel API token'ı
+a13709	Todoist → Settings → Integrations → Developer → API token'ını kopyalayın (burada şifreli kalır)
+a13710	•••••••• {token_hint} (kayıtlı)
+a13711	ücretsiz paket
+a13712	bağlı değil
+a13713	Bağlandı
+a13714	Kaydet ve test et
+a13715	Todoist bağlantısı kesilsin mi? Görevler her iki sistemde de kalır, senkronizasyon durur.
+a13716	Senkronizasyon aktif
+a13717	“Her alt hesap için bir proje” seçeneğinde senkronizasyon ancak siz açınca başlar.
+a13718	Todoist'teki yapı
+a13719	Tek proje, içinde her alt hesap için bir bölüm; ücretsiz pakete de sığar (en fazla 5 proje, proje başına 20 bölüm).
+a13720	Ücretsiz paket: en fazla 5 proje. Daha çok alt hesabınız varsa “Bölümlü tek proje” seçin.

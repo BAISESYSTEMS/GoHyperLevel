@@ -1,0 +1,249 @@
+a3378	Kapat
+a3379	Verileri sil …
+a3380	Bu alt hesapta Ayarlar → Bellek
+a3381	Cognee erişimi: {name}
+a3382	Erişim kaldırıldı
+a3383	Kendi erişimini kaldır
+a3384	Varsayılan olarak ajansın erişimi kullanılır (herkes için tek Cognee kullanıcısı). Bu alt hesap için ayrı bir Cognee kullanıcısı olursa dataset'leri o kullanıcıya ait olur; böylece ayrım Cognee'nin içinde de geçerlidir. Değiştirmek yalnızca Cognee'de bu alt hesaba ait veri yokken mümkündür.
+a3385	Şu an:
+a3386	kendi erişimi (
+a3387	Ajans erişimi
+a3388	Bu alt hesabın paylaştıklarından oluşan bir bilgi grafiği: soru sormak için (“Onboarding sürecimiz nasıl işliyor?”), AI ajanı ve Claude gibi MCP istemcileri için. Yalnızca aşağıda açıkça açtıklarınız paylaşılır; varsayılan durum:
+a3389	. Veriler ajansın Cognee sunucusunda, bu alt hesaba ait ayrı dataset'lerde tutulur. Gönderilen, aranan veya silinen her şey işlem günlüğüne yazılır (yalnızca sayılar, içerik asla).
+a3390	Ajans henüz Cognee sunucusunu kurmadı.
+a3391	Şimdi kur
+a3392	Lütfen ajansa sorun. O zamana kadar hiçbir veri aktarılmaz.
+a3393	Belleğe sor
+a3394	Soru veya anahtar kelimeler, örn. Onboarding görüşmesi nasıl yürüyor?
+a3395	Belleğe soru
+a3396	Aranıyor …
+a3397	Yanıt yazılsın (Cognee sunucusunun dil modelini kullanır ve orada maliyet doğurabilir)
+a3398	Aranan yerler:
+a3399	. Yalnızca erişiminiz olan bölümlerdeki sonuçları görürsünüz.
+a3400	Sonuç yok.
+a3401	Neler paylaşılıyor
+a3402	Bu alt hesap için bilgi belleğini aç
+a3403	Belleği ajans kendisi açar, ajansa sorun.
+a3404	Cognee'de {v0}
+a3405	Göndermeden önce e-posta adreslerini, telefon numaralarını ve IBAN'ları karart
+a3406	Üyeler (müşteri girişleri) belleğe soru sorabilir, yalnızca erişimleri olan bölümlerle ilgili
+a3407	Kişisel veriler paylaşılıyor:
+a3408	. Veri işleme ve hukuki dayanak netleştirilmelidir. Bir kişi GDPR kapsamında silinirse HyperLevel o kişinin verilerini Cognee'den de siler.
+a3409	Karartma bir güvenlik önlemidir, anonimleştirme değildir: adlar ve serbest metinler kalır. Karartmayı sonradan açan veya kapatan, etkilenen her şeyi yeniden gönderir ve eski sürümün yerine geçer.
+a3410	kapalı, veriler hâlâ Cognee'de
+a3411	Bilgi grafiği oluşturuluyor
+a3412	ilk senkronizasyon bekleniyor
+a3413	(kontrol: {v0})
+a3414	Veriler
+a3415	Durum
+a3416	Cognee'deki dataset
+a3417	karartıldı
+a3418	sonraki deneme: {v0}
+a3419	kayıt Cognee tarafından reddedildi
+a3420	Senkronizasyon başlatıldı
+a3421	Şimdi senkronize et
+a3422	Her kayda bir kez daha bakar; değişmeyenler maliyet doğurmaz
+a3423	Her şey yeniden senkronize edilsin mi? Paylaşıma açık her kayıt bir kez daha kontrol edilir; yalnızca değişenler gönderilir.
+a3424	Tam senkronizasyon başlatıldı
+a3425	Her şeyi yeniden senkronize et
+a3426	Cognee'deki verileri sil …
+a3427	silme işlemi Cognee'ye gönderiliyor (hata olursa HyperLevel otomatik olarak yeniden dener).
+a3428	Hâlâ Cognee'de olup artık paylaşıma açık olmayanlar:
+a3429	Son işlemler
+a3430	Henüz bir şey yok. Günlüğün tamamını Ayarlar → API ve webhook'lar veya Ajans → İşlem günlüğü altında bulabilirsiniz (“cognee.…” işlemleri).
+a3431	Belleğe alınan notlar
+a3432	Buraya yazılanlar belleğe girer ve bulunabilir; AI ajanı da bulabilir (“ghl_memory_remember” aracı). Şifre veya giriş bilgisi yazmayın.
+a3433	Yeni not
+a3434	örn. Faturalar her zaman muhasebeye gider, asla yönetime değil.
+a3435	Belleğe alındı
+a3436	Belleğe al
+a3437	bellekte
+a3438	aktarılıyor
+a3439	Bu not silinsin mi? Cognee'den de kaldırılır.
+a3440	Kategoriyi düzenle
+a3441	Yeni kategori
+a3442	“{name}” kategorisi silinsin mi? Makaleler kalır (kategorisiz).
+a3443	Açıklama (herkese açık)
+a3444	Adres
+a3445	Yardım merkezindeki URL'nin parçası
+a3446	Yayınlandı
+a3447	Makaleyi düzenle
+a3448	Yeni makale
+a3449	Makale silinsin mi?
+a3450	Önizlemeyi aç
+a3451	Taslağa geri al
+a3452	Taslak olarak kaydet
+a3453	Yayınla
+a3454	örn. Şifre sıfırlama
+a3455	Kategori
+a3456	– yok –
+a3457	Etiketler (arama terimleri)
+a3458	## Başlık, **kalın**, *italik*, - liste, 1. liste, [Link](https://…), ![Görsel](https://…), > Not, ``` Kod; satırda tek başına duran bir YouTube/Vimeo linki videoya dönüşür.
+a3459	Kısa açıklama
+a3460	Listelerde ve arama sonuçlarında görünür; boş = metnin başı
+a3461	SEO başlığı
+a3462	SEO açıklaması (meta description)
+a3463	Adres (slug)
+a3464	Arama motorlarında gösterme (noindex)
+a3465	Bilgi bankası
+a3466	Herkese açık yardım merkeziniz için yardım makaleleri; destek taleplerini yanıtlarken öneri olarak da çıkar
+a3467	Yardım merkezi
+a3468	aç
+a3469	(herkese açık değil)
+a3470	+ Kategori
+a3471	+ Makale
+a3472	Yardım merkezi henüz herkese açık değil. Şuradan açın:
+a3473	Ayarlar → Destek
+a3474	(“Müşteri portalı ve yardım merkezi” bölümü).
+a3475	Tüm makaleler
+a3476	{name} kategorisini düzenle
+a3477	Kategorisiz
+a3478	Makale ara…
+a3479	Tüm durumlar
+a3480	Makaleler
+a3481	Yararlı
+a3482	Değiştirildi
+a3483	kategorisiz
+a3484	İlk makaleyi yaz
+a3485	Henüz makale yok
+a3486	(bu filtrelerle)
+a3487	Model ID'si, örn. gpt-5
+a3488	OpenAI API anahtarı
+a3489	Anahtarı şuradan alırsınız:
+a3490	platform.openai.com → API keys
+a3491	. Anahtar şifrelenmiş olarak saklanır ve bir daha gösterilmez; maliyetler OpenAI hesabınıza yansır.
+a3492	OpenAI anahtarı kaldırılsın mı?
+a3493	boş = {v0}
+a3494	Kendi anahtarı yoksa {v0} kullanılır.
+a3495	Hızlı AI metinleri şu anda şunun üzerinden çalışıyor:
+a3496	(Ayarlar → AI sağlayıcıları → “Hangi iş için hangi model?”). Oradaki atama kaldırıldığında buradaki seçim yeniden geçerli olur.
+a3497	AI sağlayıcısı
+a3498	“Ajansla aynı”, ajansın varsayılanını izler (şu anda: {v0}). Öneriler, sohbet botu, iş akışları, telefon ajanı, video dönüştürme ve uygulamadaki sesle yazma hep bu sağlayıcıyı kullanır.
+a3499	OpenAI modeli
+a3500	GPT-5 mini neredeyse her şeye yeter; kendi model ID'leriniz (ince ayarlı olanlar da) serbest metin olarak yazılabilir.
+a3501	Sağlayıcıyı kaydet
+a3502	Bağlantı sorunsuz: {model} erişilebilir
+a3503	OpenAI'ı test et
+a3504	AI sağlayıcısı (tüm alt hesaplar için varsayılan)
+a3505	Ayarlar → AI asistanı altında kendi seçimini yapmamış her alt hesabın AI asistanı için geçerlidir. OpenAI için bir ajans anahtarını o zaman hepsi kullanır; limitler ve işlem günlüğü alt hesap bazında kalır.
+a3506	Sağlayıcı
+a3507	Düşünme seviyesi
+a3508	Modellerin ne kadar ayrıntılı düşüneceği.
+a3509	Model bu seviyeyi desteklemiyorsa desteklediği en yüksek seviyeyi kullanır; bu durum işlem günlüğünde görünür (“xhigh → high, model desteklemiyor”).
+a3510	Düşünme seviyesi (varsayılan)
+a3511	Bölüm
+a3512	en az yüksek
+a3513	Varsayılan
+a3514	Erişim denetimi açık
+a3515	Sunucu girişsiz!
+a3516	Erişim denetimi kontrol edilmedi
+a3517	Cognee'deki veriler silinsin mi?
+a3518	Sonra
+a3519	Silme başlatıldı ({items} {v0})
+a3520	kayıt
+a3521	Cognee'den şimdi sil
+a3522	Paylaşım sona erdi, artık hiçbir veri aktarılmıyor. Ancak daha önce aktarılan veriler hâlâ Cognee sunucusunda:
+a3523	“Şimdi sil”, bu verileri oradan kalıcı olarak kaldırır (ilgili dataset, bilgi grafiği ve vektörleriyle birlikte). HyperLevel'de hiçbir şey değişmez. “Sonra” derseniz, “Durum” üzerinden silene kadar Cognee'de kalır.
+a3524	Bağlantı tüm ajans için geçerlidir: her proje bir alt hesaptır; location_id `ghl_list_projects` ile alınır.
+a3525	Bağlantı yalnızca “{locName}” alt hesabı için geçerlidir (location_id `{locId}`); diğer alt hesaplara erişilemez.
+a3526	## {brand} (CRM), MCP üzerinden\n\nBu projenin CRM'i {brand} üzerinde çalışıyor. `gohigh` MCP sunucusu ({mcpUrl}) bağlı.\n{scope}\n\n- Önce proje profilini okuyun: `ghl_list_projects`, `ghl_get_project` (hedefler, linkler, depolar, metrikler).\n- Kişiler ve fırsatlar: `ghl_search_contacts`, `ghl_get_contact`, `ghl_upsert_contact`, `ghl_list_opportunities`, `ghl_create_opportunity`, `ghl_update_opportunity`.\n- Görevler: `ghl_list_tasks`, `ghl_create_task`, `ghl_complete_task`.\n- Gelen kutusu: `ghl_list_conversations`, `ghl_get_conversation`; `ghl_send_message` gerçekten gönderir, önce sorun.\n- İçerik: `ghl_create_social_post` ve `ghl_create_blog_post` taslak oluşturur.\n- Çalışmayı ilişkilendirin: bu Codex görevini veya Claude oturumunu `ghl_update_project` (`codex_sessions` / `claude_sessions`) ile projeye kaydedin.\n\nKurallar: Yazan araçlar hemen etki eder ve işlem günlüğüne kaydedilir. Anahtarı asla depoya yazmayın; `GOHIGH_API_KEY` ortam değişkeninde durur (veya bağlantı OAuth ile çalışır).
+a3527	Cursor
+a3528	Okuma ve yazma
+a3529	Salt okunur
+a3530	okuma
+a3531	yazma
+a3532	Bilgi
+a3533	Kullanım ve limit
+a3534	–
+a3535	Bir alana yaz
+a3536	E-posta taslağı olarak kaydet (gönderilmez)
+a3537	Not olarak kaydet
+a3538	Alan: {label}
+a3539	hiç
+a3540	az önce
+a3541	{n} sn. önce
+a3542	{n} dk. önce
+a3543	{n} sa. önce
+a3544	{n} gün önce
+a3545	Atölye modeli
+a3546	yeni
+a3547	veya
+a3548	Herkes için tek erişim (ajans bağlar)
+a3549	Alt hesap başına (her alt hesap kendisi bağlanır)
+a3550	Kullanıcı başına (iş akışlarında değil)
+a3551	Bu alt hesap için tek erişim
+a3552	Girişsiz
+a3553	Token / API anahtarı
+a3554	OAuth 2.1 (“Bağla”)
+a3555	Otomatik (HTTP, olmazsa SSE)
+a3556	Streamable HTTP
+a3557	SSE (eski)
+a3558	Araçlar yeniden yüklendi
+a3559	Bu alt hesap
+a3560	Tüm alt hesaplar (ajans)
+a3561	Bu alt hesap
+a3562	Ajans varsayılanı
+a3563	Otomatik
+a3564	{label} (ajans)
+a3565	E-posta ve şifre (HyperLevel için Cognee kullanıcısı)
+a3566	API anahtarı (Cognee → /api/v1/auth/api-keys)
+a3567	E-posta ve şifre
+a3568	güncel
+a3569	Önizleme
+a3570	SEO ve adres
+a3571	Ajansın anahtarı
+a3572	Sunucunun anahtarı (PGHL_OPENAI_API_KEY)
+a3573	Ajansla aynı ({label})
+a3574	Varsayılan: {level}
+a3575	Varsayılanla aynı
+a3576	Codex
+a3577	Codex (CLI, IDE uzantısı)
+a3578	Başka bir AI aracı
+a3579	Diğer
+a3580	Pazartesi
+a3581	Salı
+a3582	Çarşamba
+a3583	Perşembe
+a3584	Cuma
+a3585	Cumartesi
+a3586	Pazar
+a3587	Kapalı (yalnızca ekibe öneri)
+a3588	Çalışma saatleri dışında yanıtla
+a3589	Her zaman yanıtla
+a3590	Limit
+a3591	Şehir
+a3592	Ülke
+a3593	Web sitesi
+a3594	girişsiz
+a3595	Ad
+a3596	Soyad
+a3597	Authorization: Bearer <API-anahtarı>
+a3598	x-api-key: <API-anahtarı>
+a3599	Authorization: Key <API-anahtarı> (fal.ai)
+a3600	Authorization: Token <API-anahtarı> (Deepgram)
+a3601	Özel header
+a3602	URL parametresi olarak (?name=<API-anahtarı>)
+a3603	Anahtarsız
+a3604	Gönderildi
+a3605	Soruldu
+a3606	Silindi
+a3607	GDPR
+a3608	Silme başlatıldı
+a3609	Paylaşım ayarları
+a3610	Unutuldu
+a3611	Senkronizasyon
+a3612	ücretsiz
+a3613	1 Mn token başına ${in} / ${out}
+a3614	yok
+a3615	açık
+a3616	kapalı
+a3617	Varsayılan ({model})
+a3618	Başka model (serbest metin) …
+a3619	kayıtlı {hint}
+a3620	kişisel veri
+a3621	başarısız
+a3622	belirsiz
+a3623.one	{n} veri türü
+a3623.other	{n} veri türü
+a3624	özel: {label}
+a3625	<API-ANAHTARINIZ>

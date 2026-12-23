@@ -1,0 +1,347 @@
+a13721	Üst projenin altında her alt hesap için bir proje.
+a13722	Bölümlü tek proje (önerilen)
+a13723	Her alt hesap için bir proje
+a13724	Todoist projesi
+a13725	Bölümler bu projede oluşturulur
+a13726	Oluşturuldu; bölümler “{name}” projesinde
+a13727	İlk senkronizasyonda oluşturulur (veya aynı adlı mevcut olan kullanılır)
+a13728	Üst proje
+a13729	Otomatik projeler bunun altına eklenir; boş = en üst düzey
+a13730	Proje adı
+a13731	Yeni ad, Todoist'teki projeyi yeniden adlandırır
+a13732	Bölümsüz görevler
+a13733	Projede hiçbir bölümde olmayan yeni görevler
+a13734	Yok say
+a13735	Yön
+a13736	İki yönlü
+a13737	Yalnızca HyperLevel → Todoist
+a13738	Hangi görevler
+a13739	Daha önce ilişkilendirilen görevler ilişkili kalır
+a13740	Tüm görevler
+a13741	Yalnızca bana atananlar
+a13742	Kendi ayarı olmayan alt hesaplar
+a13743	Bölümü otomatik oluştur
+a13744	Projeyi otomatik oluştur
+a13745	Senkronize etme
+a13746	Etiket
+a13747	buradan gelen görevlerde
+a13748	Her alt hesap için bölüm
+a13749	Her alt hesap için proje
+a13750	Alt hesap
+a13751	Todoist'teki bölüm
+a13752	Todoist'teki proje
+a13753	İlişkili
+a13754	Bölüm seçin …
+a13755	Proje seçin …
+a13756	yükleniyor …
+a13757	ilişkili
+a13758	Bir görev Todoist'te başka bir bölüme taşınırsa burada önceki alt hesabında kalır.
+a13759	Limit
+a13760	Son senkronizasyon {v0}
+a13761	· tam: {v0}
+a13762	· {pending} yolda
+a13763	· {failed} hatalı
+a13764	Henüz senkronize edilmedi.
+a13765	Son çalıştırma:
+a13766	Senkronize ediliyor …
+a13767	Şimdi senkronize et
+a13768	Tam senkronizasyon
+a13769	Todoist'te silinen görevler burada silinmez; tamamlandı olarak işaretlenir ve ilişkisi kaldırılır. İki taraf da değiştiyse sonraki değişiklik geçerli olur (işlem günlüğünde yazar).
+a13770	Webhook (isteğe bağlı, Todoist'ten anında aktarım için)
+a13771	Webhook olmadan senkronizasyon değişiklikleri 3 dakikada bir alır. Anında aktarım için: Todoist App Console'da (Settings → Integrations → Developer → App Console) bir uygulama oluşturun, webhook URL'si olarak aşağıdaki adresi girin, şu olayları
+a13772	item:*
+a13773	seçin ve Client Secret'ı buraya kaydedin.
+a13774	Webhook URL'si
+a13775	Client Secret
+a13776	•••••••• (kayıtlı)
+a13777	Secret'ı kaydet
+a13778	Webhook'u kaldır
+a13779	İşlem günlüğü (
+a13780	Henüz kayıt yok.
+a13781	Faturalar HyperLevel'de kalır; muhasebe yazılımınız onları otomatik alır: kesinleştirilen faturalar ve alacak dekontları hemen aktarılır, gelen ödemeler geri döner ve burada ödeme olarak kaydedilir. API anahtarı şifrelenmiş olarak saklanır ve bir daha gösterilmez.
+a13782	Test başarısız
+a13783	{failed} hata
+a13784	Son test {v0}:
+a13785	Ödemeler son senkronizasyon: {v0}
+a13786	Başka bir program zaten bağlı
+a13787	Ayarlar
+a13788	Bağlantı çalışıyor
+a13789	Ödemeler senkronize edildi
+a13790	Ödemeleri senkronize et
+a13791	Eski faturaları aktar
+a13792	{name} bağlantısı kesilsin mi? Aktarılan belgeler orada kalır, yenileri artık gönderilmez.
+a13793	API belgeleri ↗
+a13794	Aktarımlar
+a13795	aktarıldı ·
+a13796	devam ediyor ·
+a13797	Henüz bir şey aktarılmadı; kesinleştirilecek bir sonraki fatura otomatik olarak gider.
+a13798	Belge
+a13799	Not
+a13800	Alacak dekontu
+a13801	Fatura
+a13802	sonraki deneme: {v0}
+a13803	ID {remote_id}
+a13804	Yeni deneme başlatıldı
+a13805	Yeniden dene
+a13806	Bilgi
+a13807	Bağla: {name}
+a13808	•••••••• kayıtlı ({hint})
+a13809	Anahtarı yapıştırın
+a13810	Otomatik aktar (kapalı = duraklatılır, hiçbir şey gitmez)
+a13811	Eşleştirme
+a13812	Muhasebedeki müşteri
+a13813	Önce kayıtlı ilişki, sonra müşteri numarası, sonra e-posta; hiçbiri yoksa müşteri oluşturulur.
+a13814	Müşterileri eşleştir veya oluştur
+a13815	Toplu müşteri (müşteri verisi olmadan)
+a13816	Müşteri numarasını içeren özel alan
+a13817	Özel kişi alanının anahtarı (veri taşıma customer_number alanını doldurur)
+a13818	Muhasebe kategorisi (ID)
+a13819	Varsayılan: gelir. Diğer ID'ler GET /v1/posting-categories ile alınır.
+a13820	İlgili kişi (sevDesk kullanıcı ID'si)
+a13821	Boş = test sırasında otomatik olarak belirlenir
+a13822	Kalemlerin birimi (ID)
+a13823	1 = adet
+a13824	Alacak dekontlarını ve iptal faturalarını aktar
+a13825	Gelen ödemeleri al ve burada ödeme olarak kaydet (2 saatte bir)
+a13826	Fatura PDF'ini belgeye ekle
+a13827	sevDesk'te gönderildi olarak işaretle (hiçbir şey gönderilmez)
+a13828	Yalnızca kesinleştirilen belgeler aktarılır ve asla iki kez değil: her fatura için tam bir iş vardır ve oluşturmadan önce fatura numarası aranır.
+a13829	Aktar
+a13830	Fatura tarihi başlangıcı
+a13831	Bu tarihten itibaren kesinleştirilmiş ve henüz hiçbir yerle ilişkilendirilmemiş faturalar (tek seferde en fazla 200).
+a13832	Google Sheets bağlandı
+a13833	Composio'suz küçük bağlantılar: Slack ve Discord'a bildirimler, Notion'a notlar ve Google Sheets ile kişiler. Erişim bilgileri şifrelenmiş olarak saklanır ve bir daha gösterilmez.
+a13834	Test başarılı
+a13835	{name} kaldırılsın mı? Onu kullanan iş akışı adımları artık başarısız olur.
+a13836	İş akışında:
+a13837	hazır
+a13838	OAuth uygulaması eksik
+a13839	Ajans, Ajans → Entegrasyonlar → Kurulum altında Google OAuth uygulamasını girer, Google Sheets API'yi etkinleştirir ve şu yönlendirme URI'sini ekler:
+a13840	Bir kereliğine: ajansın Google OAuth uygulamasına şu yönlendirme URI'sini
+a13841	ekleyin ve Google Sheets API'yi etkinleştirin.
+a13842	Google ile bağlan
+a13843	Hesap:
+a13844	Google Sheets bağlantısı kesilsin mi?
+a13845	Dışa aktar
+a13846	Yalnızca şu etikete sahip kişiler (isteğe bağlı)
+a13847	Var olan e-tabloya (isteğe bağlı)
+a13848	Link; yeni bir sekme eklenir.
+a13849	Dışa aktarıldı
+a13850	Dışa aktarılıyor …
+a13851	Kişileri dışa aktar
+a13852	Son: {v0}:
+a13853	kişi →
+a13854	E-tabloyu aç
+a13855	İçe aktar
+a13856	E-tablo (link veya ID)
+a13857	İlk satır = sütun adları: E-posta, Ad, Soyad, Telefon, Firma, Etiketler veya özel alan adları.
+a13858	Sekme (isteğe bağlı)
+a13859	ilk sekme
+a13860	İçe aktarılan kişilere etiket (isteğe bağlı)
+a13861	Yeni/değişen kişiler için iş akışlarını başlat
+a13862	Deneme
+a13863	İçe aktarıldı
+a13864	kişi tanındı
+a13865	, {skipped} satırda e-posta/telefon yok
+a13866	. Sütunlar:
+a13867	Son içe aktarma {v0}:
+a13868	yeni,
+a13869	güncellendi
+a13870	, {skipped} atlandı
+a13871	Hizmet
+a13872	henüz kurulmadı: Uygulamalar → Doğrudan bağlantılar.
+a13873	Başlık (isteğe bağlı)
+a13874	Yeni müşteri adayı
+a13875	{{contact.name}} ({{contact.email}}) formu doldurdu.
+a13876	Başka kanal (isteğe bağlı)
+a13877	Aynı hizmetin başka bir webhook URL'si; bu durumda iş akışında saklanır.
+a13878	Notion henüz kurulmadı: Uygulamalar → Doğrudan bağlantılar.
+a13879	Müşteri adayı {{contact.name}}
+a13880	Paragrafları boş satırla ayırın; “- ” ile başlayan satırlar madde işaretli liste olur.
+a13881	Başka sayfa (isteğe bağlı)
+a13882	Link veya ID; aksi halde varsayılan sayfa. Sayfa entegrasyonla paylaşılmış olmalı.
+a13883	Abonelik oluşturuldu
+a13884	Yeni abonelik
+a13885	Zapier, Make ve n8n aboneliklerini kendileri oluşturur. Burada kendi URL'nizi elle girebilirsiniz.
+a13886	Tetikleyici
+a13887	Hedef URL
+a13888	Filtre ve ad
+a13889	Ad (isteğe bağlı)
+a13890	Yeniden gönderildi
+a13891	Teslimat
+a13892	Yeniden gönder
+a13893	Denemeler
+a13894	HTTP
+a13895	Süre
+a13896	{duration_ms} ms
+a13897	Sonraki deneme
+a13898	Payload
+a13899	REST hook'ları: Zapier, Make ve n8n
+a13900	API referansı
+a13901	+ Abonelik
+a13902	Otomasyon araçları için anlık tetikleyiciler:
+a13903	POST /api/hooks
+a13904	abone olur,
+a13905	DELETE /api/hooks/:id
+a13906	abonelikten çıkar. Her teslimatta şu bulunur:
+a13907	x-pghl-signature = sha256(secret + body)
+a13908	, hatalar en fazla 6 kez yeniden denenir; üç kez 410 yanıtı alınırsa abonelik devre dışı bırakılır.
+a13909	Hedef
+a13910	henüz bir şey gönderilmedi
+a13911	Örnek gönderildi
+a13912	Test et
+a13913	Yeniden aktif
+a13914	Aboneliği sil
+a13915	Abonelik silinsin mi? Araç artık olay almaz.
+a13916	Henüz abonelik yok. Zapier, Make veya n8n'i bir API anahtarıyla bağlayın; abonelikler burada görünür.
+a13917	Teslimat günlüğü
+a13918	7 gün:
+a13919	teslim edildi ·
+a13920	yeniden deneniyor ·
+a13921	{n} başarısız
+a13922	Tüm durumlar
+a13923	Zaman
+a13924	Daha fazla yükle (
+a13925	Henüz teslimat yok
+a13926	bu durumda
+a13927	Hızlı başlangıç
+a13928	Hazır bağlantılar depoda şurada:
+a13929	. Postman, Insomnia veya n8n için OpenAPI:
+a13930	Özel alan: {label}
+a13931	Webhook URL'si (JSON ile POST)
+a13932	{hits} {v0} · son {v1}: {last_status}
+a13933	çağrı
+a13934	çağrı
+a13935	Henüz çağrılmadı
+a13936	Yeni URL oluşturulsun mu? Eskisi artık çalışmaz.
+a13937	Yeni URL
+a13938	İş akışı aktif değil: istekler yalnızca test verisi olarak kaydedilir (yanıt 409).
+a13939	Test modu açık
+a13940	Test modu kapalı
+a13941	Test modu: yalnızca test verisini kaydet, iş akışını başlatma
+a13942	Test verileri
+a13943	İstek bekleniyor …
+a13944	Test verisi bekle
+a13945	Test verilerini sil
+a13946	URL'ye bir istek gönderin; son beşi burada görünür ve eşleştirme için alanları sağlar.
+a13947	Alan eşleştirme
+a13948	Otomatik eşleştir
+a13949	Eşleştirme olmadan email, phone, first_name, last_name, name, company … ve tags doğrudan JSON'dan (veya “contact” içinden) okunur.
+a13950	JSON'daki alan, örn. customer.email
+a13951	JSON'daki alan
+a13952	Hedef alanı seçin
+a13953	Eşleştirmeyi kaldır
+a13954	Her kişi için ek etiketler
+a13955	Eşleştirmeyi kaydet
+a13956	Kişi oluşturulur/güncellenir
+a13957	E-posta, telefon veya ad yok; istek reddedilir
+a13958	Güvenlik
+a13959	Dakikada en fazla istek
+a13960	HMAC imzası
+a13961	zorunlu
+a13962	kapalı, URL'ye sahip herkes gönderebilir
+a13963	Yalnızca şimdi görünür; gönderen araca imza secret'ı olarak girin:
+a13964	Header
+a13965	X-Signature-256: sha256=<HMAC-SHA256 (ham metin, hex)>
+a13966	(şu da olur:
+a13967	X-Hub-Signature-256
+a13968	X-Pghl-Hmac
+a13969	Secret oluşturuldu
+a13970	Yeni secret
+a13971	İmza zorunlu olsun
+a13972	İmza kapalı
+a13973	İmzayı kapat
+a13974	Kuruluma git
+a13975	Erişim bilgileri
+a13976	Nasıl çalışır
+a13977	Adresler
+a13978	API referansını aç
+a13979	Ayrıntılı bilgi depoda:
+a13980	eksik
+a13981	kullanıma hazır
+a13982	Durum, alt hesaplara göre özetlendi (
+a13983	Arama: Stripe, WhatsApp, Zapier …
+a13984	Entegrasyonlarda ara
+a13985	Yönet
+a13986	Kur
+a13987	Kılavuz
+a13988	Ayrıntılar
+a13989	Aramayla eşleşen entegrasyon yok.
+a13990	Kurulum
+a13991	Bu alt hesapta neler bağlı; ayrıca Zapier, Make, n8n, webhook'lar veya HubSpot'tan veri taşıma nasıl kurulur.
+a13992	Supabase aynası
+a13993	Projeler, kişiler, fırsatlar, görevler, faturalar ve belgeler sürekli olarak Supabase'inize aktarılır (tablolar
+a13994	ghl_*
+a13995	); böylece başka projeler ve Supabase MCP bunlara erişebilir. Değişiklikler 10 dakikada bir, silmeler dahil her şey geceleri.
+a13996	Supabase adresi
+a13997	Service Role Key
+a13998	Supabase → Settings → API (burada şifreli kalır)
+a13999	Ayna aktif
+a14000	Senkronize edildi
+a14001	Şimdi tam senkronize et
+a14002	SQL'i gizle
+a14003	Tablolar için SQL
+a14004	Supabase SQL Editor'da bir kez çalıştırın (veya Supabase MCP “apply_migration” ile):
+a14005	bağlanıyor
+a14006	süresi doldu, yeniden bağlayın
+a14007	başarısız
+a14008	pasif
+a14009	iptal edildi
+a14010	Ajansın anahtarı
+a14011	bu alt hesabın kendi anahtarı
+a14012	Sunucu ortam değişkeninden anahtar
+a14013	E-posta
+a14014	Telefon
+a14015	Ad
+a14016	Soyad
+a14017	Ad soyad (bölünür)
+a14018	Firma
+a14019	Adres
+a14020	Şehir
+a14021	Posta kodu
+a14022	Ülke
+a14023	Web sitesi
+a14024	Etiketler
+a14025	Kaynak
+a14026	Doğum günü
+a14027	Rahatsız etmeyin
+a14028	Kişi + iş akışları
+a14029	kişi yok
+a14030	yok sayıldı
+a14031	İş akışı
+a14032	Arayüz
+a14033	API
+a14034	MCP
+a14035	Yapay zeka
+a14036	yeniden bağla
+a14037	Kendi bölümü (otomatik)
+a14038	Var olan bölüm …
+a14039	Kendi projesi (otomatik)
+a14040	Var olan proje …
+a14041	Todoist'te yeni
+a14042	Todoist'te değiştirildi
+a14043	Todoist'te silindi
+a14044	Todoist'ten içe aktarıldı
+a14045	Todoist'ten değiştirildi
+a14046	burada tamamlandı
+a14047	Çakışmalar
+a14048	Çakışma
+a14049	bekliyor
+a14050	çalışıyor
+a14051	yeni deneme planlandı
+a14052	aktarıldı
+a14053	atlandı
+a14054	Kesinleştirilen her fatura Lexware Office'te belge olarak muhasebeleştirilir: fatura numaranız, müşteri, vergi oranı başına bir satır ve PDF'inizle. Lexware ikinci bir fatura oluşturmaz.
+a14055	Kesinleştirilen her fatura sevDesk'te numaranız, müşteri ve tüm kalemlerle oluşturulur ve gönderildi olarak işaretlenir (gönderilmeden). Alacak dekontları sevDesk alacak dekontu olur.
+a14056	aktif
+a14057	devre dışı
+a14058	teslim edildi
+a14059	yeniden deneniyor
+a14060	410 Gone
+a14061	iptal edildi
+a14062	Kuruldu
+a14063	Eksik
+a14064	Kurulmadı
+a14065	Hazır
+a14066	Kullanılamıyor
+a14067	açık

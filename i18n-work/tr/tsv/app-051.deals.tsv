@@ -1,0 +1,110 @@
+a11128	kazanıldı
+a11129	kaybedildi
+a11130	vazgeçildi
+a11131	Yeni
+a11132	Devam ediyor
+a11133	Kazanıldı
+a11134	Pipeline kaydedildi
+a11135	Pipeline'ı düzenle
+a11136	Yeni pipeline
+a11137	Pipeline tüm fırsatlarıyla birlikte silinsin mi?
+a11138	Aşamalar
+a11139	Sağdaki sayı: tahmin için % olarak kazanma olasılığı (boş = otomatik).
+a11140	Ağırlıklı ciro tahmini için kazanma olasılığı (Raporlar)
+a11141	Olasılık (%)
+a11142	Yukarı
+a11143	Aşağı
+a11144	Yeni aşama
+a11145	Aşama
+a11146	Kayıp nedenleri
+a11147	Her satıra bir neden; “Kaybedildi” seçilince sunulur (boş = standart liste).
+a11148	Fiyat çok yüksek\nBütçe yok\nRakip tercih edildi
+a11149	Lütfen bir kayıp nedeni seçin
+a11150	Yeni fırsat
+a11151	Silinsin mi?
+a11152	başkasını seç
+a11153	Mevcut bir kişiyi arayın veya aşağıda yeni kişi oluşturun
+a11154	Kişi ara…
+a11155	Ad (yeni)
+a11156	E-posta (yeni)
+a11157	Kişi:
+a11158	Ad (isteğe bağlı)
+a11159	Değer
+a11160	Kalemlerden hesaplanır (net toplam)
+a11161	Para birimi
+a11162	Beklenen kapanış
+a11163	Aylık ciro tahmini için
+a11164	Açık
+a11165	Kaybedildi
+a11166	Vazgeçildi
+a11167	Kayıp nedeni (zorunlu)
+a11168	Neden seçin…
+a11169	Başka bir neden…
+a11170	Fırsatın neden kaybedildiğini kısaca açıklayın
+a11171	Özel kayıp nedeni
+a11172	Firmalar ve ilişkiler
+a11173	Pipeline yok.
+a11174	Fırsatlar
+a11175	Pipeline
+a11176	Fırsat
+a11177	Fırsatlarda ara
+a11178	Kapanış: {date}
+a11179	gecikmiş
+a11180	Neden: {reason}
+a11181	“{name}” fırsatı
+a11182	{name} aşamasını genişlet
+a11183	{name} aşamasını daralt
+a11184	Genişlet
+a11185	Daralt
+a11186.one	{n} fırsat
+a11186.other	{n} fırsat
+a11187	{name} aşamasının genişliği
+a11188	Genişliği değiştirmek için sürükleyin, sıfırlamak için çift tıklayın
+a11189	Sıra kaydedildi
+a11190	Pipeline'ları sırala
+a11191	Sürükleyin veya oklarla taşıyın; sıra, alt hesaptaki herkes için geçerlidir.
+a11192.one	{n} açık
+a11192.other	{n} açık
+a11193	Yukarı taşı: {name}
+a11194	Aşağı taşı: {name}
+a11195	Aşamanın panodaki rengi
+a11196	Görünüm
+a11197	Pano
+a11198	Liste
+a11199	Sorumlu
+a11200	Kayıp nedeni
+a11201	Değiştirildi
+a11202	Oluşturuldu
+a11203	Aşamaya giriş tarihi
+a11204	evet
+a11205	hayır
+a11206	Kimse
+a11207	Aşama değiştirildi
+a11208	Sorumlu değiştirildi
+a11209	Etiket eklendi
+a11210	Etiket kaldırıldı
+a11211.one	{n} fırsat silinsin mi?
+a11211.other	{n} fırsat silinsin mi?
+a11212	Silindi, geçmişten geri alınabilir
+a11213	Tüm fırsatlar
+a11214	Filtreler ({n})
+a11215	Filtreler
+a11216	Sütunlar
+a11217	CSV dışa aktar
+a11218	ilk 2.000 kayıt; filtreleri daraltın
+a11219	Aşama değiştir…
+a11220	Seçili fırsatların aşamasını değiştir
+a11221	Sorumlu…
+a11222	Seçili fırsatların sorumlusu
+a11223	Etiket
+a11224	Etiketler
+a11225	Seçili fırsatlardaki kişiler için etiket
+a11226	Bu filtrelere uyan fırsat yok.
+a11227	Henüz fırsat yok.
+a11228	Fırsatlar
+a11229	Kişi
+a11230	E-posta
+a11231	Telefon
+a11232	Firma
+a11233	Kaynak
+a11234	Kalemler, teklifler ve notlar

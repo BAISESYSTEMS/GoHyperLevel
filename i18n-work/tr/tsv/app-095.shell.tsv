@@ -1,0 +1,201 @@
+a18809	Gösterge paneli
+a18810	Panolar
+a18811	Çalışma alanı
+a18812	Raporlar
+a18813	Proje
+a18814	Konuşmalar
+a18815	Çağrılar
+a18816	Takvim
+a18817	Kişiler
+a18818	Firmalar
+a18819	Nesneler
+a18820	Fırsatlar
+a18821	Satış
+a18822	Görevler
+a18823	Proje planlama
+a18824	Zaman takibi
+a18825	Canvas
+a18826	Wiki
+a18827	Office
+a18828	Ekip sohbeti
+a18829	Destek talepleri
+a18830	Bilgi bankası
+a18831	Anketler
+a18832	Kampanyalar
+a18833	Otomasyonlar
+a18834	Social Planner
+a18835	Video stüdyosu
+a18836	Yapay zeka stüdyosu
+a18837	İlişkilendirme
+a18838	Reklamlar
+a18839	Aday puanlama
+a18840	Webinarlar
+a18841	Yorumdan DM'e
+a18842	Huniler ve siteler
+a18843	AI Studio
+a18844	Formlar ve anketler
+a18845	Kurslar
+a18846	Quiz ve sertifikalar
+a18847	Topluluk
+a18848	Faturalar ve teklifler
+a18849	Sözleşmeler
+a18850	Ürünler
+a18851	Taksitli ödeme
+a18852	İhtar takibi
+a18853	SEPA
+a18854	SEPA doğrudan borçlandırma
+a18855	Online mağaza
+a18856	Hediye kartları
+a18857	Satış ortakları
+a18858	Kâr hesaplayıcı
+a18859	Kârlılık
+a18860	Değerlendirmeler
+a18861	Muhasebe
+a18862	Stok ve satın alma
+a18863	Personel
+a18864	AI ajanları
+a18865	Atölye
+a18866	Pazaryeri
+a18867	Uygulamalar
+a18868	Veri taşıma
+a18869	Akademi
+a18870	Çöp kutusu
+a18871	Ayarlar
+a18872	Destek
+a18873	Pazarlama
+a18874	Sayfalar
+a18875	Ciro
+a18876	Back office
+a18877	Ara: kişiler, fırsatlar…
+a18878	Ara: kişiler…
+a18879	Ara: fırsatlar…
+a18880	Bu bölüm için erişim yok.
+a18881	Yalnızca ajans için.
+a18882	Soldan bir kişi seçin.
+a18883	Soldan bir kayıt seçin.
+a18884	Sayfa bulunamadı.
+a18885	Menü
+a18886	Proje, sayfa veya Claude oturumu (Ctrl+K)
+a18887	Git
+a18888	Bir AI uygulamasını hesabınıza bağlamak için giriş yapın.
+a18889	Kenar çubuğunu genişlet (Ctrl B)
+a18890	Kenar çubuğunu daralt (Ctrl B)
+a18891	Ajans
+a18892	Alt hesap
+a18893	Gizli bölümleri tekrar sakla
+a18894	Tüm bölümleri göster
+a18895	Gizlileri sakla
+a18896	Tüm bölümleri göster ({n} gizli)
+a18897	Tüm bölümleri göster ({n})
+a18898	Görünüm
+a18899	Görünümü özelleştir
+a18900	Fikir
+a18901	Geliştiriliyor
+a18902	Beta
+a18903	Yayında
+a18904	Duraklatıldı
+a18905	Arşivlendi
+a18906	Claude oturumunu aç
+a18907	Claude oturumları
+a18908	Codex görevini aç
+a18909	Codex görevleri
+a18910	Proje değiştir
+a18911	Proje ara…
+a18912	{deals} fırsat · {tasks} görev
+a18913	{n} yeni
+a18914	Proje bulunamadı.
+a18915	Arşivlenenler
+a18916	Tüm projeler →
+a18917	Projeyi aç
+a18918	Gelen
+a18919	Sayfa
+a18920	Favori
+a18921	Favoriler
+a18922	Son açılanlar
+a18923	E-posta ve SMS
+a18924	E-posta teslimatı
+a18925	Kanallar
+a18926	Telefon sistemi
+a18927	Faturalar
+a18928	Stripe ve ödemeler
+a18929	Canlı sohbet
+a18930	AI asistanı
+a18931	AI sağlayıcıları (BYOK)
+a18932	Ses
+a18933	Alanlar ve etiketler
+a18934	API ve webhook'lar
+a18935	İçe aktarma
+a18936	Ekip
+a18937	Hesabım
+a18938	Fırsat
+a18939	Odak modu: {name}
+a18940	Bu sayfayı favorilerden çıkar
+a18941	Bu sayfayı favorilere sabitle
+a18942	{name} asistanına sor: “{q}”
+a18943	Favorilerden çıkar: {name}
+a18944	Favorilere sabitle: {name}
+a18945	Favorilerden çıkar
+a18946	Favorilere sabitle
+a18947	Geçmiş: son değişikliklerim
+a18948	Geri al
+a18949	Silinenleri geri yükle
+a18950	Tüm projeler
+a18951	Tüm kişiler
+a18952	Tüm fırsatlar
+a18953	Tüm görevler
+a18954	Tüm belgeler ve artifaktlar
+a18955	Şuraya git
+a18956	Sayfa, ayar, kişi, fırsat, proje; ya da sorun: {name}…
+a18957	↑↓ seç · Enter aç · ☆ favori · Esc kapat
+a18958	Ana sayfa
+a18959	Mesajlar
+a18960	Fırsatlar
+a18961	Ana menü
+a18962	{n} okunmamış
+a18963	Daha fazla: tüm menü
+a18964	Daha fazla
+a18965	Daha fazla: tüm bölümler ({n})
+a18966	Zaman
+a18967	Zamanlayıcı çalışıyor: {title}
+a18968	Zamanlayıcıyı durdur
+a18969.one	{n} okunmamış bildirim
+a18969.other	{n} okunmamış bildirim
+a18970	Bildirimler
+a18971	Tümünü okundu say
+a18972	Yeni bir şey yok. Bahsetmeler, atamalar ve son tarihler burada görünür.
+a18973	Geri alındı
+a18974	Değişiklik
+a18975	Yinele
+a18976	Geri al
+a18977	Notu kapat
+a18978	Geçmiş: son değişikliklerim ({key}+Z sonuncuyu geri alır)
+a18979	Geçmişi aç
+a18980	Geçmiş
+a18981	Ctrl
+a18982	Aç: {name} ({key}+J)
+a18983	Aç: {name}
+a18984	Menüye sabitle: {name}
+a18985	Menüye sabitle
+a18986	Geri bildirim: hata bildir, istekler, yenilikler
+a18987	Hata bildir, istek listesi, yenilikler (Ctrl+Shift+F)
+a18988	Geri bildirim
+a18989	Hata bildir
+a18990	Bir şey çalışmıyor mu?
+a18991	İstek gönder
+a18992	Yeni bir özellik fikri
+a18993	Soru sor
+a18994	Ekip size yanıt verir
+a18995	Geri bildirimlerim
+a18996	{n} açık
+a18997	Durum ve yanıtlar
+a18998	İstek listesi
+a18999	Sırada ne olacağını oylayın
+a19000	Yenilikler
+a19001	Yeni özellikler ve hata düzeltmeleri
+a19002	yeni
+a19003	Demo: veriler her gün sıfırlanır.
+a19004	Her şey kurgudur; e-postalar, SMS, WhatsApp, sosyal medya gönderileri ve ödemeler yalnızca kaydedilir, asla gönderilmez.
+a19005	Demo: veriler her gün sıfırlanır
+a19006	Demoyu aç
+a19007	Alanları doldur
+a19008	Bu kurulumun sürümü

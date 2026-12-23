@@ -1,0 +1,287 @@
+a2848	Bu adımlar
+a2849	Codex CLI
+a2850	ve VS Code, Cursor vb. içindeki
+a2851	Codex uzantısı
+a2852	için geçerlidir. İkisi de şu dosyayı okur:
+a2853	1. ~/.codex/config.toml dosyasına ekleyin
+a2854	2. Anahtarı ortam değişkeni olarak ayarlayın (örn. ~/.zshrc veya ~/.bashrc içinde)
+a2855	Ya da hepsini tek komutla yapın
+a2856	Anahtarsız (tarayıcıda OAuth ile giriş)
+a2857	Kontrol edin:
+a2858	komutunu çalıştırın, ardından Codex'te örneğin “{brand} içinde hangi görevler açık?” diye sorun.
+a2859	Terminalde
+a2860	Komutta
+a2861	kullanılırsa bağlantı, deponun
+a2862	dosyasına yazılır; o zaman anahtarı commit etmeyin. Ayrıca
+a2863	kullanılmazsa Claude Code OAuth ile giriş yapar (
+a2864	→ “Authenticate”).
+a2865	~/.cursor/mcp.json (veya projedeki .cursor/mcp.json)
+a2866	Ardından Cursor'da Settings → MCP altında “gohigh” sunucusunu açın. Anahtar içeren proje dosyalarını commit etmeyin.
+a2867	ChatGPT → Settings →
+a2868	Apps & connectors
+a2869	→ Advanced →
+a2870	Developer mode
+a2871	“Create” (connector/app): ad
+a2872	, MCP sunucusu URL'si
+a2873	, authentication
+a2874	OAuth
+a2875	ChatGPT, {brand} giriş ekranını açar: giriş yapın,
+a2876	ajans veya alt hesap
+a2877	alt hesap
+a2878	seçin ve “İzin ver” deyin.
+a2879	Sohbette “+” → Developer mode üzerinden konnektörü seçin. Bağlantıyı buradaki “Bağlı uygulamalar” bölümünden kesersiniz.
+a2880	Claude.ai (veya Claude Desktop) → Settings →
+a2881	Connectors
+a2882	→ “Add custom connector”.
+a2883	, URL
+a2884	(client ID/secret gerekmez, uygulama kendini kaydeder).
+a2885	“Connect” → {brand} girişi →
+a2886	seçin → “İzin ver”.
+a2887	Sohbette “Search and tools” altından konnektörü açın.
+a2888	Depolarınızdaki
+a2889	AGENTS.md
+a2890	(Codex) veya
+a2891	CLAUDE.md
+a2892	(Claude Code) dosyasına ekleyin; böylece ajan {brand} araçlarının neler yapabildiğini bilir:
+a2893	Bağlandı:
+a2894	· Protokol
+a2895	araç (
+a2896	Hatalı adım:
+a2897	Bağlantıyı test et
+a2898	Anahtarla bu sunucuya gerçek bir MCP “initialize” ve “tools/list” isteği gönderir, tıpkı Codex veya Claude Code gibi.
+a2899	pghla_… veya pghl_…
+a2900	Test et
+a2901	{name}: şimdi kurun
+a2902	Anahtar
+a2903	yalnızca bu kez
+a2904	gösterilir. Hemen kurun veya şifre yöneticinize kaydedin.
+a2905	Ajans · salt okunur
+a2906	Ajans · okuma ve yazma
+a2907	yalnızca bu alt hesap
+a2908	AI araçlarını bağla
+a2909	Codex, Claude Code, Cursor, ChatGPT veya Claude.ai doğrudan {brand} ile çalışır: tüm projeler, kişiler, fırsatlar, görevler, gelen kutusu, raporlar. Ajans anahtarları tüm alt hesaplar için geçerlidir.
+a2910	Codex, Claude Code, Cursor, ChatGPT veya Claude.ai doğrudan “{v0}” ile çalışır: kişiler, fırsatlar, görevler, gelen kutusu, içerikler. Yalnızca bu alt hesap. Her değişiklik işlem günlüğüne yazılır.
+a2911	bu alt hesap
+a2912	MCP adresi
+a2913	Anahtarla: Codex, Claude Code, Cursor
+a2914	Tek tıkla her araç ve cihaz için ayrı bir anahtar oluşturulur. Böylece neyin ne zaman kullanıldığını görür ve anahtarları tek tek iptal edebilirsiniz.
+a2915	Araç
+a2916	Cihaz / amaç
+a2917	örn. Dizüstü bilgisayar
+a2918	Yetkiler
+a2919	Ajans anahtarları tüm alt hesaplar için geçerlidir.
+a2920	Ajans anahtarı oluştur
+a2921	Anahtar oluştur
+a2922	Anahtar yalnızca bu alt hesap için geçerlidir.
+a2923	Tüm alt hesaplar için ajans anahtarlarını Ajans → AI araçları altında bulabilirsiniz.
+a2924	Anahtarsız: ChatGPT ve Claude.ai
+a2925	ChatGPT (Developer mode'daki konnektörler), Claude.ai konnektörleri ve
+a2926	giriş için
+a2927	kullanır: MCP adresini girmeniz yeterli, ardından {brand} giriş ekranı açılır. Orada
+a2928	alt hesabı veya tüm ajansı
+a2929	alt hesabı
+a2930	ve uygulamanın yalnızca okuyup okuyamayacağını seçersiniz.
+a2931	Erişim bir saat sonra sona erer ve uygulama tarafından yenilenir. Bağlantıyı aşağıdaki “Bağlı uygulamalar” bölümünden istediğiniz zaman kesebilirsiniz.
+a2932	Kurulum
+a2933	Anahtarlar
+a2934	· oluşturulma: {v0} · son kullanım:
+a2935	“{name}” anahtarı iptal edilsin mi? Bu anahtarı kullanan araçlar erişimi hemen kaybeder.
+a2936	İptal edildi
+a2937	Henüz anahtar yok.
+a2938	Bağlı uygulamalar (OAuth)
+a2939	salt okunur
+a2940	okuma ve yazma
+a2941	· onaylayan:
+a2942	{v0} · son kullanım:
+a2943	“{client_name}” bağlantısı kesilsin mi? Uygulama erişimi hemen kaybeder.
+a2944	Bağlantı kesildi
+a2945	Bağlantıyı kes
+a2946	Henüz OAuth ile bağlanan uygulama yok.
+a2947	Codex için GitHub
+a2948	“Codex için GitHub issue'su oluştur” iş akışı işlemi için: Kişiyle ilgili bağlamı ve şu satırı içeren bir issue açar:
+a2949	Codex bunu görev olarak üstlenir. Depoda Codex GitHub entegrasyonu açık olmalıdır.
+a2950	GitHub token'ı
+a2951	İstediğiniz depolar için “Issues: okuma ve yazma” yetkisine sahip fine-grained token. Şifrelenmiş olarak saklanır ve bir daha gösterilmez.
+a2952	Değiştir
+a2953	Token kaldırılsın mı?
+a2954	Varsayılan depo
+a2955	Erişim sorunsuz: {repo}
+a2956	Erişimi kontrol et
+a2957	Önce Ayarlar → AI araçları → “Codex için GitHub” bölümüne bir token kaydedin.
+a2958	Depo
+a2959	owner/name, boş = varsayılan{v0}. Codex orada GitHub entegrasyonu üzerinden etkin olmalıdır.
+a2960	{{contact.first_name}} tarafından bildirilen hata
+a2961	Açıklama (isteğe bağlı)
+a2962	Kişi, e-posta, firma ve kişiye giden bir link otomatik olarak eklenir.
+a2963	Kodlama ajanı
+a2964	Ajana verilecek görev
+a2965	Issue'da “@codex …” veya “@claude …” satırı olarak yer alır; ajan da issue'yu görev olarak üstlenir.
+a2966	Lütfen hatayı bulup düzeltin ve bir pull request açın.
+a2967	Etiketler (isteğe bağlı, virgülle)
+a2968	bug, müşteri
+a2969	AI asistanı
+a2970	{v0} · Canlı sohbet botu: {v1}{v2}
+a2971	OpenAI · {model}
+a2972	(şu anda yanıtlıyor)
+a2973	(şu anda sessiz)
+a2974	{v0} ile öneriler, özetler ve sohbet botu, kendi {v1} anahtarınızla.
+a2975	OpenAI (GPT)
+a2976	Bu ay: {v0} / {v1}
+a2977	Anthropic API anahtarı
+a2978	Anahtarı
+a2979	Anthropic Console
+a2980	içindeki “API Keys” bölümünden alırsınız. Anahtar şifrelenmiş olarak saklanır ve bir daha gösterilmez; maliyetler Anthropic hesabınıza yansır.
+a2981	Anahtar kaldırılsın mı? Asistan bu durumda kapatılır.
+a2982	boş = sunucunun anahtarını kullan
+a2983	Sunucu ortamındaki anahtar kullanılıyor (PGHL_ANTHROPIC_API_KEY).
+a2984	Bağlantı sorunsuz: {name} erişilebilir
+a2985	AI asistanını aç
+a2986	Model
+a2987	Sonnet neredeyse her şeye yeter; zorlu durumlar için Opus, düşük fiyata bol sohbet için Haiku.
+a2988	Firmayla ilgili bilgiler
+a2989	Hizmetler, fiyatlar, bölge, çalışma saatleri, iletişim kişileri, linkler (randevu alma, fiyat listesi) …
+a2990	Sohbetteki adı
+a2991	örn. Paula
+a2992	Üslup ve kişilik
+a2993	Asistan nasıl konuşsun? “Sen” mi “siz” mi, samimi mi resmi mi, hangi konular yasak?
+a2994	İpucu: Kaydettikten sonra asistanın çalışmaya başlaması için “AI asistanını aç” onay kutusunu işaretleyin.
+a2995	Sorular ve yanıtlar
+a2996	Asistan bilgi olarak yalnızca bunları kullanır. Burada yazmayan konuları ekibe aktarır.
+a2997	Soru, örn. Bir web sitesi ne kadar tutar?
+a2998	Yanıt
+a2999	Soruyu kaldır
+a3000	+ Soru ekle
+a3001	Ek bilgiler (serbest metin)
+a3002	Süreçler, koşullar, teslim süreleri, garanti, gizlilik notları … Şifre veya giriş bilgisi yazmayın.
+a3003	Proje profilini de gönder
+a3004	Huniler ve sitelerdeki SSS bloklarını da gönder
+a3005	Sorular
+a3006	Her istekte iletişim bilgileri, son 20 mesaj ve bu bilgiler Claude'a gönderilir; anahtarlar, şifreler, kart numaraları ve IBAN'lar önceden çıkarılır. Bilgiler önbelleğe alınır (prompt caching), bu yüzden tekrarlanan istekler maliyetin yalnızca küçük bir kısmını tutar.
+a3007	Site sohbeti
+a3008	Bot canlı sohbette yanıt verir (Ayarlar → Canlı sohbet). Mesajları gelen kutusunda mor işaretlidir ve 🤖 ile başlar.
+a3009	Şu anda çalışma saatleri içinde
+a3010	Şu anda çalışma saatleri dışında
+a3011	Bot yanıt veriyor
+a3012	Bot sessiz
+a3013	(son kayda göre)
+a3014	Çalışma saatleri
+a3015	“Başlangıç” ve “bitiş” saati aynıysa (örn. 00:00–00:00) = günün 24 saati.
+a3016	{l}: başlangıç
+a3017	{l}: bitiş
+a3018	Ekibe devretme
+a3019	Biri gerçek bir kişiyle görüşmek istediğinde, bir anahtar kelime geçtiğinde, bot emin olmadığında veya en yüksek yanıt sayısına ulaşıldığında bot görüşmeyi devreder. Ekibe bir e-posta gider (firma e-postası), bot ardından bu görüşmede sessiz kalır.
+a3020	Hemen devretme için anahtar kelimeler
+a3021	Kelime + Enter
+a3022	Devretme metni
+a3023	En düşük güven: %{v0}
+a3024	Bunun altında bot tahmin yürütmek yerine devreder.
+a3025	Görüşme başına en fazla bot yanıtı
+a3026	Müşteri adayları
+a3027	Ad ve e-posta eksikse sor ve kişi bilgilerini tamamla
+a3028	Satın alma ilgisi varsa fırsat oluştur
+a3029	Aşama
+a3030	ilk aşama
+a3031	Satın alma ilgisi varsa “Sohbet adayını takip et” görevi oluştur
+a3032	Gelen e-postalar için yanıt taslağı oluştur
+a3033	Asistan e-postaları hiçbir zaman kendisi göndermez. Taslaklar kontrol etmeniz, göndermeniz veya silmeniz için konuşmada görünür (saatte en fazla 30).
+a3034	Bu ayki maliyet
+a3035	/ {v0} limit
+a3036	Token
+a3037	/ {v0}
+a3038	token limiti yok
+a3039	AI çağrıları
+a3040	{v0} tarihinden beri
+a3041	Aylık limit (ABD doları)
+a3042	Limite ulaşıldığında asistan ay sonuna kadar hiçbir şey yapmaz; sohbet botu o zaman ekibe devreder.
+a3043	Aylık token limiti (0 = yok)
+a3044	Maliyetler Anthropic liste fiyatlarına göre tahmin edilir (prompt önbelleği dahil); esas olan Anthropic Console'daki faturadır.
+a3045	Amaç
+a3046	Çağrılar
+a3047	bunun önbellekten
+a3048	Maliyet
+a3049	Son çağrılar
+a3050	Zaman
+a3051	Giriş / Çıkış / Önbellek
+a3052	Not
+a3053	Henüz AI çağrısı yok.
+a3054	Öneri eklendi, lütfen kontrol edip gönderin
+a3055	AI asistanıyla bir taslak yazar
+a3056	Yazıyor…
+a3057	Yanıt öner
+a3058	Yapay zekaya not (isteğe bağlı)
+a3059	Yapay zekaya not
+a3060	Bot yeniden aktif
+a3061	Bot duraklatıldı
+a3062	Canlı sohbet botu
+a3063	yanıt
+a3064	ekibe devredildi
+a3065	Botu duraklat
+a3066	Botu yeniden devreye al
+a3067	Özet
+a3068	Özetleniyor…
+a3069	Yeniden özetle
+a3070	Özetle
+a3071	Sonraki adım:
+a3072	En önemli noktalar ve sonraki adım, tek tıkla.
+a3073	Bot oluşturdu
+a3074	Fırsat
+a3075	Yapay zekaya görev
+a3076	İletişim bilgileri ve son mesajlar yapay zekaya otomatik olarak verilir.
+a3077	örn. {{contact.first_name}} için etiketlerine uygun, kişisel bir giriş yaz.
+a3078	Sonuç
+a3079	Alan
+a3080	Sonrasında örneğin e-postalarda {{contact.custom.<feld>}} ile kullanabilirsiniz.
+a3081	Konu (yer tutucu kullanılabilir)
+a3082	AI asistanını kullanır (Ayarlar → AI asistanı) ve aylık limitten düşer. Hatalar (örn. limite ulaşıldı) iş akışının işlem günlüğünde görünür.
+a3083	Kopyalanamadı, lütfen elle seçin.
+a3084	ChatGPT ile yeniden giriş yap
+a3085	ChatGPT ile giriş yap
+a3086	Artık ChatGPT aboneliğinizi kullanıyorsunuz.
+a3087	HyperLevel'deki uygun istekler ChatGPT paketiniz üzerinden çalışır. Kullanımı ve limitleri ChatGPT'de şuradan yönetirsiniz:
+a3088	Ayarlar → Kullanım ↗
+a3089	Anladım
+a3090	Nasıl çalışır?
+a3091	Doğrudan ChatGPT'ye giriş yaparsınız ve HyperLevel'in model isteklerini paketiniz (Plus, Pro, Team) üzerinden çalıştırmasına izin verirsiniz. HyperLevel ne konuşmalarınızı ne de bir API anahtarı alır; şifrenizi de asla görmez. Bağlantı yalnızca size aittir: diğer kişiler, ajans yöneticileri, API anahtarları, iş akışları ve otomatik çalıştırmalar bunu kullanamaz.
+a3092	ChatGPT giriş sayfasını aç
+a3093	Yeni bir sekmede OpenAI giriş sayfası açılır. Orada hesabınızı ve çalışma alanınızı seçer, paketinizin kullanılmasına izin verirsiniz.
+a3094	Başlatılıyor …
+a3095	Girişi başlat
+a3096	ChatGPT'yi aç ↗
+a3097	Linki kopyala
+a3098	Geçerlilik:
+a3099	saatine kadar.
+a3100	Adresi kopyala
+a3101	İzin verdikten sonra tarayıcı bir hata sayfası gösterir (“Sayfaya ulaşılamıyor”), bu normaldir: OpenAI geri dönüş adresi olarak yalnızca şunu kabul eder:
+a3102	, yani kendi bilgisayarınız. Şunu kopyalayın:
+a3103	adres çubuğundaki adresin tamamı
+a3104	, adres şöyle başlar:
+a3105	Buraya yapıştırın
+a3106	Girişten sonraki adres
+a3107	Bağlanıyor …
+a3108	Bağla
+a3109	Adresteki kod yalnızca bir kez ve yalnızca HyperLevel sunucusunda kalan gizli bir anahtarla birlikte geçerlidir (PKCE). Dayanak: OpenAI'ın açık kaynak uygulamalar için “Sign in with ChatGPT” özelliği (
+a3110	Belgeler ↗
+a3111	yukarıdakiyle aynı
+a3112	Model ID'si
+a3113	ChatGPT aboneliği
+a3114	Bağlı
+a3115	Süresi doldu
+a3116	Pakete izin verilmiyor
+a3117	kullanılamıyor
+a3118	Plus, Pro veya Team: AI ajanı, asistan ve Atölye kendi ChatGPT paketinizde çalışır; API anahtarı gerekmez, yalnızca sizin kişisel kullanımınız içindir.
+a3119	Şu anda kullanılamıyor
+a3120	Açık
+a3121	Yeniden aç (ajans)
+a3122	Hesap
+a3123	Paket
+a3124	ChatGPT tarafından yönetilir (Kullanım bölümüne bakın)
+a3125	Giriş
+a3126	{v0} tarihine kadar geçerli, her kullanımda uzar
+a3127	Erişim
+a3128	kendini yeniler · bitiş: {v0}
+a3129	Son kullanım
+a3130	{v0} · 30 gün:
+a3131	istek,
+a3132	Aboneliğiniz ne için kullanılabilsin?
+a3133	Test ediliyor …
+a3134	Yeniden giriş yap

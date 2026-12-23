@@ -1,0 +1,54 @@
+d187	Birinin açıkça belleğe aldırdığı notlar (“ghl_memory_remember” aracı veya arayüz). HyperLevel'de de durur ve oradan silinebilir.
+d188	Sunucu istekleri giriş istemeden yanıtlıyor.
+d189	Giriş zorunlu; dataset bazında erişim denetiminin etkin olup olmadığı anlaşılamıyor.
+d190	Sunucu giriş istiyor.
+d191	Sunucuya erişilebiliyor
+d192	Erişim denetimi
+d193	Giriş
+d194	Dataset'leri okuma
+d195	Cognee {v0} hazır ({v1}).
+d196	Cognee hazır ({v0}).
+d197	Cognee yanıt veriyor ama hazır değil: {v0}
+d198	Sunucu giriş istiyor (ENABLE_BACKEND_ACCESS_CONTROL açık).
+d199	{v0} ENABLE_BACKEND_ACCESS_CONTROL=true olarak ayarlayın; aksi halde tüm alt hesaplar tek bir grafiği paylaşır.
+d200	Cognee sunucusunda ENABLE_BACKEND_ACCESS_CONTROL=true ayarlanmış olmalıdır; ancak o zaman her dataset ayrı tutulur ve her Cognee kullanıcısı yalnızca kendininkileri görür.
+d201	{v0} Cognee sunucusunda ENABLE_BACKEND_ACCESS_CONTROL=true ayarlanmış olmalıdır; ancak o zaman her dataset ayrı tutulur ve her Cognee kullanıcısı yalnızca kendininkileri görür.
+d202	Giriş yapıldı: {v0}.
+d203	Giriş yapıldı.
+d204	{v0} dataset görünüyor, bunların {v1} tanesi HyperLevel'den.
+d205	Cognee e-postası veya şifresi yanlış.
+d206	Cognee isteği reddetti
+d207	Cognee isteği reddetti: {v0}
+d208	Cognee girişi reddediyor, giriş bilgilerini kontrol edin.
+d209	Cognee sunucusunun token bütçesi tükendi.
+d210	Cognee erişime izin vermiyor: Cognee kullanıcısının dataset için yetkisi yok.
+d211	Cognee'de bulunamadı.
+d212	Cognee'de bulunamadı ({v0}).
+d213	Cognee bir çakışma bildiriyor
+d214	Cognee bir çakışma bildiriyor: {v0}
+d215	Cognee verileri reddetti
+d216	Cognee verileri reddetti: {v0}
+d217	Cognee yoğun (çok fazla istek), sonra tekrar denenecek.
+d218	Cognee'de şu anda bir sorun var ({v0})
+d219	Cognee'de şu anda bir sorun var ({v0}): {v1}
+d220	Cognee hatası ({v0})
+d221	Cognee hatası ({v0}): {v1}
+d222	Cognee giriş sırasında token döndürmedi.
+d223	Cognee'ye erişilemiyor: {v0}
+d224	Ağ hatası
+d225	Cognee sunucusu giriş istemeden yanıt veriyor: erişim denetimi (ENABLE_BACKEND_ACCESS_CONTROL=true) kapalı, farklı alt hesapların verileri orada ayrı tutulmuyor. Ajans yine de aktarıma izin verdi.
+d226	Cognee sunucusu giriş istemeden yanıt veriyor: erişim denetimi (ENABLE_BACKEND_ACCESS_CONTROL=true) kapalı, farklı alt hesapların verileri orada ayrı tutulmuyor. Bu giderilene kadar hiçbir veri aktarılmaz.
+d227	Cognee sunucusunda erişim denetiminin etkin olup olmadığı kontrol edilemedi. Cognee sunucusunda ENABLE_BACKEND_ACCESS_CONTROL=true ayarlanmış olmalıdır; ancak o zaman her dataset ayrı tutulur ve her Cognee kullanıcısı yalnızca kendininkileri görür.
+d228	Cognee sunucusu henüz kurulmadı; ajans onu Ajans → Entegrasyonlar → Kurulum altından girer. O zamana kadar hiçbir veri aktarılmaz.
+d229	Kişisel veriler paylaşılıyor: {v0}. Veri işleme ve hukuki dayanak netleştirilmelidir.
+d230	Cognee'de {v0} silme işlemi henüz tamamlanmadı; otomatik olarak yeniden denenecek.
+d231	Bellekte bununla ilgili henüz bir şey yok; önce senkronizasyonun çalışmış olması gerekir.
+d232	Cognee sonuçları hiçbir dataset'e atamadı. Sunucuda erişim denetimi (ENABLE_BACKEND_ACCESS_CONTROL=true) çalışıyor mu? Bu yüzden sonuçlar gösterilmiyor.
+d233	Sonuçlar artık var olmayan kayıtlara ait.
+d234	Sonuç yok.
+d235	Yanıt ancak Cognee'deki bekleyen silme işlemleri tamamlandıktan sonra verilir. Bulunan yerler aşağıda.
+d236	{v0} ile ilgili not
+d237	Konuşma: {v0} ({v1})
+d238	Konuşma: {v0}
+d239	{v0} tarihli, belleğe alınan not
+d240	Adsız kişi

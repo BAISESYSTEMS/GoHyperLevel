@@ -1,0 +1,69 @@
+a1	Akademi
+a2	Doğrudan gerçek arayüzde rehberli turlar: adım adım, aralarla, istediğiniz zaman kaldığınız yerden devam edersiniz.
+a3	Tur ara, örn. fatura, WhatsApp …
+a4	El kitabı
+a5	Tam kılavuz · {n} bölüm · yakl. {h} sa.
+a6	Firmayı devralma
+a7	Firmayı {brand} ile yönetmek için ihtiyacınız olan her şey: güvenli erişimden günlük rutine ve sunucu işletimine kadar. Bölümleri sırayla tamamlayın; istediğiniz zaman ara verebilirsiniz.
+a8	Devam et
+a9	Şimdi başla
+a10	🏆 Hepsi tamamlandı
+a11	Tam kılavuzda ilerleme
+a12	{done}/{total} bölüm
+a13	{n} adım · {m} dk.
+a14	başlandı
+a15	Adım {n}
+a16	Rozetler
+a17	{total} turdan {done} tanesi tamamlandı
+a18	Tüm turlar
+a19	Tur bulunamadı. Başka bir kelime deneyin veya sağ üstteki “?” simgesine sorun.
+a20	{n} adım · yakl. {m} dk.
+a21	Ajans
+a22	İlerleme: {title}
+a23	✓ tamamlandı
+a24	Tekrarla
+a25	Başlat
+a26	Baştan başla
+a27	Alıştırma firması
+a28	Uydurma müşterileri, fırsatları, randevuları ve faturaları olan ayrı bir alt hesap (…@example.com). E-postalar ve SMS'ler orada yalnızca kaydedilir, asla gönderilmez; her şeyi risksiz denemek için idealdir.
+a29	Şu anda buradasınız
+a30	Alıştırma firmasına geç
+a31	“{name}” tüm alıştırma verileriyle silinsin mi?
+a32	Alıştırma firması silindi
+a33	Sil
+a34	Alıştırma firması oluşturuldu
+a35	Oluşturuluyor …
+a36	Demo verilerle alıştırma firması oluştur
+a37	İlk tur
+a38	Bir turu sonuna kadar tamamladınız
+a39	Yolunu buldu
+a40	“İlk adımlar” altındaki tüm turlar
+a41	Firma kontrol altında
+a42	“Firmanızı yönetin” kursunun tüm dersleri
+a43	CRM ustası
+a44	Müşteriler ve günlük işlerle ilgili tüm turlar
+a45	Pazarlama ustası
+a46	Tüm pazarlama turları
+a47	Site ustası
+a48	Web siteleri, kurslar ve toplulukla ilgili tüm turlar
+a49	Ciro ustası
+a50	Tüm ciro turları
+a51	Yüksek puanlı
+a52	Değerlendirmeler ve Google ile ilgili tüm turlar
+a53	Destek kahramanı
+a54	Destek ile ilgili tüm turlar
+a55	AI öncüsü
+a56	Tüm AI turları
+a57	Ayar uzmanı
+a58	Ayarlar ve kanallarla ilgili tüm turlar
+a59	Ajans patronu
+a60	Tüm ajans turları
+a61	Firma devralındı
+a62	“Firmayı devralma” kılavuzunun tüm bölümleri
+a63	Mezun
+a64	Akademideki turların tamamı
+a65	Kılavuz
+a66	← Akademi
+a67	Yazdır / PDF
+a68	Yazdır / PDF olarak kaydet
+a69	İpucu: Yazdırma penceresinde “PDF olarak kaydet” seçeneğini seçin; el kitabı dosya olarak elinizde olur. Markdown sürümü kodda docs/handbook.de.md dosyasındadır (İngilizce: docs/handbook.md).

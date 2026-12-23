@@ -1,0 +1,243 @@
+a3135	ChatGPT aboneliğinin bağlantısı kesilsin mi? HyperLevel, OpenAI'daki onayı iptal eder ve giriş bilgilerini siler.
+a3136	Bağlantı kesildi, OpenAI'daki onay iptal edildi
+a3137	Kullanım ve limitleri ChatGPT'de yönet ↗
+a3138	Kullanım paketinizin limitinden düşer (Plus pakette tüm uygulamalar 5 saatlik tek bir limiti paylaşır). Paketiniz için OpenAI'ın koşulları geçerlidir.
+a3139	Veya: bilgisayarınızdaki Codex CLI üzerinden
+a3140	Claude ile bağlan
+a3141	ChatGPT'yi Codex CLI üzerinden bağla
+a3142	Neden bilgisayarınız üzerinden çalışıyor?
+a3143	Anthropic, üçüncü taraf sağlayıcılara “Claude ile giriş yap” özelliği ve Free, Pro veya Max erişimleri üzerinden istek gönderme izni vermiyor. Bu yüzden girişi
+a3144	kendi bilgisayarınızdaki Claude Code'da
+a3145	yaparsınız. Abonelik girişiniz orada kalır, HyperLevel onu hiç görmez. Bridge yalnızca sohbet görevlerinizi Claude Code'a iletir (
+a3146	Anthropic'in kuralı ↗
+a3147	Doğrudan girişin alternatifi
+a3148	Resmi Codex CLI, ChatGPT aboneliğinizle kendi bilgisayarınızda çalışır. HyperLevel görevleri ona verir; girişiniz bilgisayarınızdan çıkmaz. Bu kurulumda “ChatGPT ile giriş yap” kullanılamıyorsa da işe yarar.
+a3149	Bilmekte fayda var
+a3150	Yalnızca bilgisayarınız açıkken ve Bridge çalışırken çalışır · yalnızca sizin kişisel kullanımınız içindir (otomasyon, iş akışı veya başka kişiler için değil) · kullanım, paket limitinizden düşer:
+a3151	.
+a3152	Bridge bu ajans için kapalı.
+a3153	Bridge'e izin var
+a3154	Bu ajans için Bridge'e izin ver
+a3155	Bir ajans yöneticisinden AI ajanları → ChatGPT ve Claude içinde bölümünden izin vermesini isteyin.
+a3156	{name} uygulamasını kurun ve giriş yapın
+a3157	Bilgisayarınızda bir kez yapılır (Node.js 18 veya üzeri). Orada şu hesapla giriş yapın:
+a3158	.
+a3159	Bilgisayarı bağla
+a3160	Kodun süresi doldu.
+a3161	10 dakika ve yalnızca bir kez geçerli bir kod oluşturur.
+a3162	Yeni kod oluştur
+a3163	Bağlantı kodu oluştur
+a3164	Kod {code}
+a3165	geçerli · yalnızca bir kez kullanılabilir
+a3166	Eşleştirme komutunun QR kodu
+a3167	İşletim sistemi
+a3168	macOS / Linux
+a3169	Windows (PowerShell)
+a3170	Komutu kopyala
+a3171	Komut, Bridge'i HyperLevel sunucunuzdan indirir, eşleştirir ve başlatır; ardından terminali açık bırakın. QR kod eşleştirme komutunu içerir: telefonla tarayıp bilgisayarınıza gönderin. İndirmeden yalnızca eşleştirme:
+a3172	Henüz bağlı bilgisayar yok, komut bekleniyor …
+a3173	Çevrimdışı
+a3174	son görülme: {v0}
+a3175	Program
+a3176	Claude Code
+a3177	(bulunamadı)
+a3178	Model (boş = CLI varsayılanı)
+a3179	örn. claude-sonnet-5-5
+a3180	örn. gpt-6.1-sol
+a3181	Model kaydedildi
+a3182	Bridge sürümü
+a3183	AI ajanı sohbetinde üstten “Bridge üzerinden aboneliğim” modelini seçin.
+a3184	“{name}” kaldırılsın mı?
+a3185	Bridge, ağ sorunlarından ve HyperLevel yeniden başlatıldıktan sonra kendiliğinden yeniden bağlanır. Bilgisayarda oturum açılınca başlaması için “AI sağlayıcısı → Bridge” belgelerine bakın.
+a3186	Claude aboneliği
+a3187	Pro veya Max: Claude Code, aboneliğinizle bilgisayarınızda çalışır ve AI ajanınızın görevlerini yanıtlar. Abonelik girişiniz orada kalır.
+a3188	{name}, son görülme: {v0}
+a3189	Anthropic, üçüncü taraf uygulamalarda Claude ile girişe izin vermiyor (
+a3190	Kaynak ↗
+a3191	). Bu yüzden aboneliğiniz bilgisayarınızdaki Claude Code üzerinden çalışır.
+a3192	Veya: API anahtarıyla Claude (Console)
+a3193	Aboneliğinizle
+a3194	API anahtarı yerine ChatGPT veya Claude aboneliğinizi kullanın. Giriş yalnızca size aittir; diğer kişiler, iş akışları ve otomatik çalıştırmalar onu kullanamaz.
+a3195	“ChatGPT ile giriş yap” açık
+a3196	“ChatGPT ile giriş yap” kapalı
+a3197	Bu ajans için “ChatGPT ile giriş yap” özelliğine izin ver (ajans yöneticisi)
+a3198	MCP sunucuları bağlı
+a3199	MCP sunucuları
+a3200	+ Kendi sunucunuz
+a3201	Tüm veya seçilen alt hesaplar için harici MCP sunucuları: HyperLevel araçlarını okur, siz tek tek açarsınız. Bunlar iş akışlarında (“MCP aracı çalıştır”), AI ajanında ve isterseniz HyperLevel'in kendi /mcp adresi üzerinden Claude ve Codex için kullanılabilir.
+a3202	Diğer MCP sunucularından bu alt hesaba gelen araçlar: kendi araçları ve ajansın paylaştıkları. Yalnızca açılan araçlar çalışır; HyperLevel onları sunucu tarafında çağırır ve yanıtları veri olarak işler.
+a3203	Ajans
+a3204	araç açık
+a3205	· /mcp üzerinden
+a3206	bağlı değil
+a3207	Hata
+a3208	değiştirildi
+a3209	Henüz MCP sunucusu yok. Aşağıdan bir şablon seçin veya kendi sunucunuzu ekleyin.
+a3210	Şablonlar
+a3211	Kılavuz linkiyle birlikte bilinen MCP sunucuları.
+a3212	= sağlayıcıda giriş yaparak “Bağla” (çoğunlukla otomatik kayıtla),
+a3213	Token
+a3214	= sağlayıcının anahtarını girin.
+a3215	Kılavuz ↗
+a3216	Ekle
+a3217	Düzenle: {name}
+a3218	MCP sunucusu ekle
+a3219	örn. Notion
+a3220	Sunucu adresi
+a3221	Kaydedildi: {url_hint}. Yalnızca değiştirmek için doldurun (bağlantılar ve açılan araçlar o zaman sıfırdan başlar).
+a3222	Streamable HTTP (…/mcp) veya eski SSE (…/sse). <zone> gibi yer tutucuları değiştirin. Adres şifrelenmiş olarak saklanır.
+a3223	Aktarım
+a3224	Header
+a3225	“Authorization” için HyperLevel başına “Bearer ” ekler. Şifrelenmiş olarak saklanır, bir daha gösterilmez.
+a3226	kaydedildi {secret_hint}
+a3227	Erişimin kapsamı
+a3228	Scope'lar (isteğe bağlı)
+a3229	Boş = sunucunun önerdiği.
+a3230	örn. read write
+a3231	Çoğu sunucu HyperLevel'i otomatik olarak kaydeder (Dynamic Client Registration). Aksi halde sağlayıcıda kendi OAuth uygulamanızı oluşturun. Yönlendirme adresi:
+a3232	Client ID (yalnızca otomatik kayıt yoksa)
+a3233	Client secret
+a3234	Hangi alt hesaplar için
+a3235	Tüm alt hesaplar
+a3236	Açılan araçları AI ajanında sun
+a3237	HyperLevel'in /mcp adresi üzerinden Claude, Codex vb. araçlara aktar (ext_… olarak)
+a3238	İç ağa izin ver (LAN/Docker ağındaki sunucu{v0}), yalnızca ajans
+a3239	(kendi barındırdığınız sunucularda olağandır)
+a3240	Ajans sunucusu
+a3241	iç ağ
+a3242	Her alt hesap kendisi bağlanır.
+a3243	Her kullanıcı kendi hesabını bağlar (iş akışlarında kullanılamaz).
+a3244	Herkes için tek erişim.
+a3245	Token {v0} tarihine kadar geçerli (otomatik yenilenir).
+a3246	Yeniden bağla
+a3247	Sil: {name}? Araçlarını kullanan iş akışları bundan sonra başarısız olur.
+a3248	Araçlar
+a3249	· {length} değişiklik, lütfen kontrol edin
+a3250	({v0} itibarıyla)
+a3251	yalnızca okur
+a3252	yazabilir
+a3253	Henüz araç yüklenmedi. “Test et”, araçları sunucudan okur.
+a3254	Araç izinleri kaydedildi
+a3255	Araç izinlerini kaydet
+a3256	Yalnızca okuyanları seç
+a3257	AI ajanında
+a3258	HyperLevel'in /mcp adresi üzerinden (Claude, Codex)
+a3259	Henüz çağrı yok.
+a3260	Deneyin
+a3261	Çalıştır
+a3262	Sunucudan hata döndü
+a3263	· kısaltıldı
+a3264	· Yanıtlar, harici sunucudan gelen verilerdir.
+a3265	Henüz araçları açılmış bir MCP sunucusu yok.
+a3266	Uygulamalar → MCP sunucuları
+a3267	Sunucu artık kullanılamıyor veya açılmış aracı yok.
+a3268	Sonucu kullan (isteğe bağlı)
+a3269	Sonuçtaki yol → kişi alanı (yapılandırılmış yanıt veya JSON metni). Sonraki adımlar bunu şöyle okur:
+a3270	örn. id
+a3271	Kişi alanı
+a3272	+ Eşleştirme
+a3273	Model listesi alınamıyor: {error}
+a3274	Model ID'si (serbest metin yazılabilir)
+a3275	{length} model ↻
+a3276	Listeyi yükle
+a3277	Bağlantıyı düzenle
+a3278	Ad (isteğe bağlı)
+a3279	Kapsam
+a3280	Adres (Base URL)
+a3281	Sunucu başka bir bilgisayarda çalışıyorsa onun adresini girin. Yerel ağlara bir ajans yöneticisi izin verir.
+a3282	örn. https://…/v1
+a3283	API anahtarı
+a3284	Kayıtlı ({key_hint}). Korumak için boş bırakın.
+a3285	Şifrelenmiş olarak saklanır ve bir daha gösterilmez.
+a3286	Anahtar al
+a3287	Yetenekler
+a3288	Varsayılan model: {v0}
+a3289	Deployment adı
+a3290	Aktif
+a3291	Gelişmiş (kimlik doğrulama, header, fiyatlar)
+a3292	URL parametresinin adı
+a3293	Header adı
+a3294	Webhook gizli anahtarı (isteğe bağlı)
+a3295	{v0}HyperLevel bununla sağlayıcıdan gelen geri bildirimlerin imzasını doğrular (kie.ai'de “webhookHmacKey”). Şifrelenmiş olarak saklanır, bir daha gösterilmez.
+a3296	Kayıtlı. Korumak için boş bırakın.
+a3297	HTTP şablonu (JSON, isteğe bağlı)
+a3298	url, method, headers, {{prompt}} vb. içeren body, result_path, poll … Yapısı için “Yapay zeka stüdyosu” belgelerine bakın. Şablon yoksa Yapay zeka stüdyosu “Özel sağlayıcılar” şablonlarından birini kullanır.
+a3299	Ek header'lar
+a3300	örn. OpenAI-Organization veya proxy'nizin bir header'ı. Değerler şifrelenmiş olarak saklanır ve bir daha gösterilmez (boş = korunur).
+a3301	(kayıtlı)
+a3302	Değer
+a3303	Header'ı kaldır
+a3304	+ Header
+a3305	Girdi fiyatı (1 Mn token başına $)
+a3306	Varsayılan: {input}
+a3307	Çıktı fiyatı (1 Mn token başına $)
+a3308	Varsayılan: {output}
+a3309	API sürümü
+a3310	Varsayılan 2024-10-21; /openai/v1 içeren adreslerde fark etmez.
+a3311	Yerel ağa izin ver (örn. bu sunucuda veya LAN'da Ollama), yalnızca ajans yöneticileri
+a3312	Model bulundu.
+a3313	Araç çağrıları çalışıyor, AI ajanı için uygun.
+a3314	Hangi iş için hangi model?
+a3315	“Otomatik”, uygun ilk bağlantıyı seçer (önce alt hesap, sonra ajans). Atama yapılmazsa hızlı AI metinleri ve özetleri AI asistanının sağlayıcısında kalır.
+a3316	Kullanım yeri
+a3317	Bağlantı
+a3318	Güncel
+a3319	Bağlantının varsayılanı
+a3320	Yedek modeller
+a3321	örn. claude-sonnet-5, claude-haiku-5-5
+a3322	Yedek modeller, virgülle ayrılmış
+a3323	Model yanıt veremezse (aşırı yük, 5xx, 429) ajan aynı bağlantının bu modellerini sırayla, ardından diğer metin bağlantılarını dener. Boş = sağlayıcının varsayılan sırası.
+a3324	Bring your own key: her modeli kendi anahtarınızla bağlayın. AI ajanı ve AI asistanı için metin modelleri, medya için görsel, video ve ses sağlayıcıları. Anahtarlar şifrelenmiş olarak saklanır ve bir daha gösterilmez; maliyetler sağlayıcıdaki hesabınıza yansır.
+a3325	Henüz bağlantı yok, aşağıdan bir sağlayıcı seçin.
+a3326	· Ajans
+a3327	· Alt hesap
+a3328	· AI asistanından
+a3329	doğrulandı
+a3330	Anahtar {key_hint}
+a3331	anahtarsız
+a3332	· bu ay {calls} çağrı, {v0}
+a3333	Modeller ve fiyatlar
+a3334	“{label}” kaldırılsın mı?
+a3335	Kaldırıldı
+a3336	AI asistanında değiştir
+a3337	Sağlayıcı ekle
+a3338	Amazon Bedrock, Vertex AI vb.: LiteLLM proxy'si (OpenAI uyumlu) üzerinden bağlayın. OpenAI uyumlu diğer tüm adresler “Özel” ile çalışır.
+a3339	Ses, konuşma tanıma ve telefon: sağlayıcı, ses ve “Sesi test et” seçeneği şurada:
+a3340	Ayarlar → Ses
+a3341	. “Live” işaretli sağlayıcılar telefon görüşmesinde akışla çalışabilir.
+a3342	Bilgi belleği (Cognee)
+a3343	HyperLevel'i kendi barındırdığınız bir
+a3344	Cognee
+a3345	sunucusuna (bilgi grafiği, Apache-2.0) REST arayüzü üzerinden bağlar. Her alt hesap, veri paylaşıp paylaşmayacağına ve hangi verileri paylaşacağına kendisi karar verir (varsayılan: kapalı). Her alt hesabın kendi dataset'leri olur (
+a3346	gh_<ID>_<Typ>
+a3347	); diğer dataset'ler hiçbir zaman okunmaz veya yazılmaz. Kurulum, sunucu ayarları ve gönderilen veriler:
+a3348	Cognee sunucusunda
+a3349	ENABLE_BACKEND_ACCESS_CONTROL=true
+a3350	ayarlanmış olmalı ve HyperLevel'e ayrı bir Cognee kullanıcısı açılmalıdır; böylece her dataset ayrı tutulur.
+a3351	Cognee sunucusu giriş istemeden yanıt veriyor, yani erişim denetimi kapalı. Şu ayar yapılana kadar hiçbir veri aktarılmaz:
+a3352	.
+a3353	Cognee sunucusunun adresi
+a3354	örn. https://cognee.example.com – veya aynı Docker ağında http://cognee:8000 adresi. http:// olmadan yalnızca kendi ağınızda.
+a3355	Cognee kullanıcısının e-postası
+a3356	Şifrelenmiş olarak saklanır ve bir daha gösterilmez. Boş bırakılırsa önceki değer korunur.
+a3357	İç ağa izin ver (Cognee aynı Docker ağında veya LAN'da çalışıyor){v0}
+a3358	(büyük olasılıkla gerekli)
+a3359	Alt hesap yöneticileri belleği kendileri açabilir (kapalı: yalnızca ajans)
+a3360	Diğer ayarlar
+a3361	Erişim denetimi olmayan sunucuya da gönder (önerilmez, alt hesaplar orada ayrı tutulmaz)
+a3362	Kaydet ve test et
+a3363	Cognee bağlantısı kaldırılsın mı? Bu yalnızca hiçbir alt hesap veri paylaşmıyorsa ve Cognee'de verisi kalmadıysa mümkündür.
+a3364	{message}\n\nYine de kaldırılsın mı? Veriler o zaman sunucuda kalır ve artık HyperLevel üzerinden silinemez.
+a3365	Son test {v0}:
+a3366	Cognee {version} ile
+a3367	. Alt hesaplar artık belleği Ayarlar → Bellek altından açabilir.
+a3368	Alt hesaplara genel bakış
+a3369	{length} alt hesaptan {active} tanesi veri paylaşıyor. Paylaşım, alt hesabın ayarlarından (“Bellek” sekmesi) açılır; burada durumu görür ve kapatabilirsiniz.
+a3370	Paylaşım
+a3371	Kayıtlar
+a3372	Son senkronizasyon
+a3373	Erişim
+a3374	silme işlemi bekliyor
+a3375	Ajans erişimi
+a3376	“{name}” için paylaşım kapatılsın mı? Artık hiçbir veri aktarılmaz; Cognee'deki mevcut verileri sonrasında silebilirsiniz.
+a3377	Kapatıldı

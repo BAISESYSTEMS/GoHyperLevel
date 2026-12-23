@@ -1,0 +1,185 @@
+a6607	+ Koşul ekle …
+a6608	+ Grup
+a6609	· sayılıyor …
+a6610	Tüm kişiler
+a6611	Segment kaydedildi
+a6612	Segmenti düzenle
+a6613	Yeni segment
+a6614	Hızlı başlangıç
+a6615	örn. Satın almayan müşteri adayları
+a6616	Açıklama (isteğe bağlı)
+a6617	Katılma ve ayrılmaları izle (“Kişi bir segmente katıldığında / ayrıldığında” tetikleyicili iş akışlarını başlatır)
+a6618	Üyelik birkaç dakikada bir yeniden hesaplanır. Bunu açtığınızda bugünkü üyeler yalnızca not edilir, hiçbir şey tetiklemez.
+a6619	“{name}” içindeki kişiler
+a6620	Adsız
+a6621	Şu anda koşulları sağlayan kimse yok.
+a6622	İlk {n} kayıt gösteriliyor.
+a6623	“{name}” segmenti silinsin mi?
+a6624	Segment silindi
+a6625	“{name}” için kampanya
+a6626	Segmentler davranışa göre hedef kitlelerdir: kim e-postayı açtı, tıkladı, satın aldı, form doldurdu veya uzun süredir hiçbir şey yapmadı? Kampanyalarda alıcı olarak seçilebilir ve biri katıldığında iş akışı başlatır.
+a6627	+ Segment
+a6628	izleniyor
+a6629	{date} itibarıyla
+a6630	henüz sayılmadı
+a6631	Kişileri görüntüle
+a6632	Yeniden sayıldı
+a6633	Yeniden say
+a6634	Kampanya başlat
+a6635	Henüz segment yok. “+ Segment” ile ilkini oluşturun; “Tıkladı ama satın almadı” gibi hızlı başlangıçlar da var.
+a6636	Kendi şablonunuz olarak kaydedildi (Kampanyalar → Şablonlar)
+a6637	Kampanyanın mevcut içeriği bu şablonla değiştirilir. Devam edilsin mi?
+a6638	Kampanyaya uygulandı
+a6639	Kampanya oluşturuldu
+a6640	Önizleme boyutu
+a6641	Bilgisayar
+a6642	Akıllı telefon
+a6643	Önizleme: {name}
+a6644	Kategori
+a6645	Önizleme metni
+a6646	Hitap şekli
+a6647	Sie (resmi)
+a6648	Du (samimi)
+a6649	Mevcut müşteri ilişkilerine yönelik hizmet e-postası (fatura, sipariş), reklam değildir. Reklam içerikli eklemeler rıza gerektirir.
+a6650	Önizleme örnek veriler gösterir. Şu gibi yer tutucular:
+a6651	gönderim sırasında gerçek değerlerle doldurulur. Sonrasında her şeyi tasarımcıda değiştirebilirsiniz.
+a6652	Şablonun konusunu kullan
+a6653	Bu kampanyaya uygula
+a6654	Bununla yeni kampanya oluştur
+a6655	Kendi şablonum olarak kaydet
+a6656	← Galeriye dön
+a6657	{n} hazır Almanca şablon
+a6658	Hazır Almanca şablonlar
+a6659	bülten, teklif, etkinlik, fatura ve daha fazlası için; hepsi telefonda da rahat okunur. Şablona tıklayın, inceleyin, uygulayın ve tasarımcıda uyarlayın.
+a6660	Arayın, örn. Rabatt, Webinar, Mahnung, Ostern …
+a6661	Şablon ara
+a6662	Kategoriler
+a6663	Görüntüle: {name}
+a6664	Sie
+a6665	Şablon bulunamadı. Başka bir arama sözcüğü deneyin veya “Tümü” seçeneğini seçin.
+a6666	Galeriden şablon
+a6667	veri yetersiz
+a6668	Uyarı
+a6669	kritik
+a6670	Uyarı eşiği: {warn}, kritik eşik: {critical}
+a6671	Son {days} günün kampanya e-postalarına göre ({sent} gönderim, gönderen alan adı {domain}).
+a6672	Son {days} günün kampanya e-postalarına göre ({sent} gönderim).
+a6673	Bu dönemde henüz kampanya e-postası yok. İlk e-postalar gönderildiğinde ne kadar iyi ulaştıklarını burada görürsünüz.
+a6674	Gönderilen
+a6675	Geri dönmeler
+a6676	Spam şikayetleri
+a6677	Abonelikten çıkmalar
+a6678	Tıklamalar {pct}
+a6679	Şimdiye kadar 100'den az e-posta gönderildi; güvenilir bir değerlendirme için bu çok az. Oranlar yaklaşık değerlerdir.
+a6680	Tüm değerler eşiklerin altında. Böyle devam edin.
+a6681	Eşikler: geri dönmelerde uyarı {bw}, kritik {bc} · şikayetlerde {cw} / {cc} · abonelikten çıkmalarda {uw} / {uc}. Gmail ve Yahoo gibi büyük sağlayıcılar şikayet oranının %0,3'ün altında olmasını bekler.
+a6682	Kampanya
+a6683	Alıcı alan adı
+a6684	Hafta
+a6685	Kırılım
+a6686	Kırılım seçin
+a6687	Kampanyaya göre
+a6688	Alıcı alan adına göre
+a6689	Haftaya göre
+a6690	Şikayetler
+a6691	{date} tarihinde başlayan hafta
+a6692	Seçilen dönemde veri yok.
+a6693	Abonelikten çıkmalar, kişinin önceki 7 gün içinde aldığı son kampanya e-postasına yazılır. Açılmalarda yalnızca kişiler sayılır, arka planda çalışan e-posta programları sayılmaz.
+a6694	Isınma planı başlatıldı
+a6695	Isınma planı
+a6696	Yeni bir gönderen alan adının Gmail, GMX vb. nezdinde henüz itibarı yoktur. Herkese aynı anda gönderen spam'e düşer. Plan, günlük kampanya e-postalarını sınırlar ve sınırı her gün artırır; sığmayanlar ertesi gün gönderilir.
+a6697	Plan seçin
+a6698	İlk günlerin günlük sınırları
+a6699	Gün {day}: {cap}
+a6700	Gönderen alan adı (yalnızca hatırlatma amaçlı, isteğe bağlı)
+a6701	firma.com
+a6702	Isınma planını başlat
+a6703	Isınma tamamlandı: Plan bitti, artık günlük sınır yok. Planı kaldırabilirsiniz.
+a6704	Duraklatıldı, şu anda günlük sınır yok. “Devam et” ile plan yeniden devreye girer.
+a6705	Gün {day} / {total}
+a6706	{n} e-posta
+a6707	Bugünün sınırı
+a6708	Bugün gönderilen
+a6709	Bugün kalan hak
+a6710	Son günlerin değerleri kritik olduğu için günlük sınır yarıya indirildi (yukarıdaki İtibar bölümüne bakın). Önce nedeni giderin, sonra sınır yeniden yükselir.
+a6711	Sonraki günler
+a6712	sınırsız
+a6713	Plan yeniden çalışıyor
+a6714	Plan duraklatıldı
+a6715	Devam et
+a6716	Duraklat
+a6717	Plan değiştirildi
+a6718	Plan 1. günden yeniden başlatılsın mı?
+a6719	Yeniden başlat
+a6720	Isınma planı sonlandırılsın mı? Sonrasında günlük sınır olmaz.
+a6721	Plan sonlandırıldı
+a6722	Planı sonlandır
+a6723	{domain} için {date} tarihinde başlatıldı.
+a6724	{date} tarihinde başlatıldı.
+a6725	Gönderimde önce yakın zamanda e-posta açan kişiler sıraya alınır; iyi bir itibar için en iyi başlangıç onlardır.
+a6726	E-postaların gelen kutusuna düşmesi için itibarı takip edin, yeni gönderenleri ısıtın, listeyi temiz tutun ve adresleri göndermeden önce kontrol edin.
+a6727	Son 30 gün
+a6728	Son 90 gün
+a6729	Son 180 gün
+a6730	Geçen yıl
+a6731	“Rahatsız etmeyin” olarak işaretlendi
+a6732	Sunset segmenti: {n} kişi, {tagged} etiketlendi
+a6733	Sunset segmenti: {n} kişi
+a6734	Liste temizliği
+a6735	Sürekli ulaşmayan veya hiç okunmayan adresler itibara zarar verir. Bunları erkenden ayıklamak diğerlerine teslimatı korur.
+a6736	Tekrarlayan soft bounce'lar
+a6737	Soft bounce geçici bir teslimat hatasıdır (posta kutusu dolu, sunucuya ulaşılamıyor).
+a6738	Art arda {n} hatadan itibaren adres “Rahatsız etmeyin” durumuna alınır; bu her saat otomatik olarak yapılır.
+a6739	Art arda {n} hatadan itibaren adres “Rahatsız etmeyin” durumuna alınır. Otomatik işlem kapalı, kararı burada siz verirsiniz.
+a6740	Hariç tut
+a6741.one	{n} adres “Rahatsız etmeyin” durumuna alınsın mı?
+a6741.other	{n} adres “Rahatsız etmeyin” durumuna alınsın mı?
+a6742	Tümünü hariç tut ({n})
+a6743	Tekrarlayan teslimat hatası olan adres yok.
+a6744	Toplam {n} kişi “Rahatsız etmeyin” durumunda ve kampanya almıyor.
+a6745	Pasif kişiler (sunset)
+a6746	Aylardır e-posta alan ama hiç açmayan veya tıklamayan kişiler istatistikleri aşağı çeker. Sunset segmenti bu kişileri toplar. Önce onlara bir yeniden etkileşim e-postası gönderin, ardından tepki vermeyenleri hariç tutun.
+a6747	Açılma veya tıklama olmayan ay sayısı
+a6748	Kişileri ayrıca “inaktiv” etiketiyle işaretle
+a6749	Segmenti güncelle
+a6750	Segment oluştur
+a6751	“Sunset” segmenti
+a6752	Segmentlerde görüntüle
+a6753	Adresler kontrol edildi
+a6754	{n} kişi “{tag}” etiketiyle işaretlendi
+a6755	Yazımı, alan adının e-posta alıp alamadığını (MX), tek kullanımlık adresleri ve info@ gibi rol adreslerini kontrol eder. Yeni kişiler arka planda kontrol edilir; kampanyalar geçersiz adresleri atlar.
+a6756	Kontrol edildi
+a6757	Sorunsuz
+a6758	Riskli
+a6759	Tek kullanımlık {disposable} · Rol {role}
+a6760	Geçersiz
+a6761	Kontrol bekleyen
+a6762	Sıradaki adresleri şimdi kontrol et
+a6763	Geçersizleri etiketle
+a6764	Geçersiz ve riskli olanları etiketle
+a6765	Liste seçin
+a6766	Geçersiz adresler
+a6767	Riskli adresler
+a6768	Geçersiz adres bulunamadı.
+a6769	Riskli adres bulunamadı.
+a6770	Adresleri elle kontrol et
+a6771	Bir veya birden fazla adres (en fazla 200, satır sonu veya virgülle ayrılmış)
+a6772	max@ornek.com
+a6773	Kontrol et
+a6774	Şunu mu demek istediniz:
+a6775	Alan adı DNS'te sorgulanmadı.
+a6776	Ayarlar kaydedildi
+a6777	Ayarlar
+a6778	Temizlik
+a6779	Hariç tutmadan önceki soft bounce sayısı (2–10)
+a6780	Otomatik olarak “Rahatsız etmeyin” durumuna al (saatlik)
+a6781	Kişinin pasif sayılacağı ay sayısı (1–36)
+a6782	Yeni adresleri arka planda kontrol et
+a6783	Alan adını DNS'te sorgula (MX)
+a6784	Kampanyalar geçersiz adresleri atlar
+a6785	… tek kullanımlık adresleri de
+a6786	… rol adreslerini de (info@, support@ …)
+a6787	Henüz açılma verisi yokken varsayılan gönderim saati
+a6788	Kampanyalardaki “Kişiye göre en iyi saatte” seçeneği için
+a6789	Terk edilen sepet: bilinmeyen e-posta adresleri için de kişi oluştur
+a6790	Kapalı: yalnızca bilinen kişilere hatırlatma gider.

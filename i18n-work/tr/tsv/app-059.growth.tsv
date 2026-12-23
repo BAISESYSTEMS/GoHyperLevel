@@ -1,0 +1,229 @@
+a12455	eşittir
+a12456	eşit değildir
+a12457	içerir
+a12458	var / içerir
+a12459	yok
+a12460	boş
+a12461	boş değil
+a12462	büyüktür
+a12463	küçüktür
+a12464	Web sitesi
+a12465	Şehir
+a12466	Posta kodu
+a12467	Ülke
+a12468	Ad
+a12469	Soyad
+a12470	Firma: büyüklük
+a12471	İlk ortam
+a12472	Son ortam
+a12473	İlk kampanya
+a12474	Son kampanya
+a12475	Ziyaret sayısı
+a12476	Ziyaret
+a12477	Form
+a12478	Sohbet
+a12479	Satın alma
+a12480	Kampanya
+a12481	Huni
+a12482	İlk temas
+a12483	Son temas
+a12484	Fikir
+a12485	Geliştiriliyor
+a12486	Beta
+a12487	Yayında
+a12488	Duraklatıldı
+a12489	Arşivlendi
+a12490	Metrik
+a12491	Gerçekleşen
+a12492	Hedef
+a12493	Artifact
+a12494	Belge
+a12495	Claude oturumu
+a12496	Puan
+a12497	puan
+a12498	Ölçütü kaldır
+a12499	Olay
+a12500	her seferinde, en fazla
+a12501	En yüksek puan
+a12502	son
+a12503	tümü
+a12504	Gün cinsinden dönem
+a12505	gün
+a12506	Alan
+a12507	Koşul
+a12508	Etiket seçin…
+a12509	Değer
+a12510	Alan: {label}
+a12511	Firma: {label}
+a12512	Kaydedildi ve yeniden hesaplandı
+a12513	Model adı
+a12514	Aktif
+a12515	Ana puan (kişi listesi)
+a12516	Özellikler
+a12517	– kişi uygun mu?
+a12518	+ Özellik
+a12519	Aktivite
+a12520	– ne kadar ilgili?
+a12521	+ Aktivite
+a12522	Eksi puanlar düşülür (örn. ücretsiz e-posta adresi, rakip alan adı). Puan hiçbir zaman 0'ın altına düşmez.
+a12523	“{name}” modeli silinsin mi? Tüm puanlar ve geçmiş kaybolur.
+a12524	Yeniden hesaplandı
+a12525	Yeniden hesapla
+a12526	Kaydedildi ✓
+a12527	Eşikler
+a12528	Eşik adı
+a12529	en az
+a12530	Minimum puan
+a12531	Eşiği kaldır
+a12532	+ Eşik
+a12533	Bir kişi bir eşiğe ulaştığında “Aday puanı eşiğe ulaştı” iş akışı tetikleyicisi çalışır.
+a12534	Puan azalması ve sınır
+a12535	Yüzde
+a12536	% düşüş, her
+a12537	Gün
+a12538	gün hareketsizlikte
+a12539	En yüksek değer (boş = sınır yok)
+a12541	Her gece yeniden hesaplanır (azalma, dönemler), yeni olaylarda ise hemen.
+a12542	Dağılım
+a12543	kişi puanlandı · ortalama
+a12544	· hesaplandı: {v0}
+a12545	En iyi adaylar
+a12546	Model oluşturuldu
+a12547	Uygun özellikler ve aktivite için puan; MQL ve SQL gibi eşikler iş akışı başlatır
+a12548	+ Model
+a12549	İlk puanlama modelini oluştur
+a12550	Henüz aday puanlama yok. Uyarlayabileceğiniz bir şablonla (formlar, tıklamalar, randevular) başlıyoruz.
+a12551	(duraklatıldı)
+a12552	Aday puanı
+a12553	Henüz puan yok.
+a12554	Geçmiş (
+a12555	Önce şu bölümde
+a12556	bir model oluşturun.
+a12557	Model
+a12558	Eşik
+a12559	Yön
+a12560	Yeni puan en az
+a12561	herhangi biri
+a12562	herhangi biri
+a12563	{label} (en az {min})
+a12564	ikisi de
+a12565	yükseldi
+a12566	düştü
+a12567	Müşteri adayları, müşteriler ve ciro nereden geliyor: ilk ve son temas noktası, üçüncü taraf izleme olmadan.
+a12568	Gruplama
+a12569	İlişkilendirme
+a12570	Tabloyu CSV olarak indir
+a12571	Yeni müşteri adayları
+a12572	Dönem içinde eklenen kişiler
+a12573	Kazanılan fırsatlar
+a12574	Fırsat değeri {v0}
+a12575	Ödeme yapan müşteriler
+a12576	ödenmiş faturası olan
+a12577	Ciro
+a12578	Stripe dahil ödenen faturalar
+a12579	Müşteri adayları
+a12580	Fırsatlar
+a12581	Fırsat değeri
+a12582	Müşteriler
+a12583	Ciro payı
+a12584	Aday payı
+a12585	Bu dönemde henüz müşteri adayı veya ciro yok.
+a12586	“İlk temas” her müşteri adayını ilk geldiği kaynağa, “Son temas” ise kapanıştan önceki son kaynağa yazar (doğrudan ziyaretler sayılmaz). Fırsatlar kazanıldıkları tarihe, ciro ise ödeme tarihine göre sayılır.
+a12587	İzleme
+a12588	Huniler, web siteleri ve satın alma linkleri UTM parametrelerini, gclid/fbclid'i, yönlendiren sayfayı ve giriş sayfasını kendisi kaydeder: sunucunuzda, Google Analytics veya Meta pikseli olmadan. Formlar, randevular, sohbet ve satın almalar kaynağı kişiye aktarır.
+a12589	Kaynağı kaydet
+a12590	Ziyaretçi çerezi
+a12591	Çerez olmadan yalnızca formun gönderildiği sayfa görüntülenmesi sayılır.
+a12592	Yalnızca rıza ile (önerilir)
+a12593	Her zaman (yalnızca kendi yasal dayanağınız varsa)
+a12594	Hiçbir zaman
+a12595	Çerez ömrü (gün)
+a12596	Huni sayfalarında “Kabul ediyorum / Hayır” seçenekli küçük bir bildirim göster (yalnızca “Yalnızca rıza ile” seçiliyken)
+a12597	Bildirim metni
+a12598	Diğer web siteleri (WordPress vb.)
+a12599	Bu script kaynağı oralarda da kaydeder ve gömülü formlara, randevu alımlarına, satın alma linklerine ve canlı sohbete aktarır:
+a12600	Rıza: Çerez banner'ınız şunu ayarlar:
+a12601	window.pghlConsent = true
+a12602	(veya şunu çağırır:
+a12603	pghl.consent(true)
+a12604	) ya da şu çerezi:
+a12605	“Hayır” demektir. Tarayıcının Global Privacy Control ayarı da Hayır sayılır. Huni sayfalarında şu link
+a12606	(veya
+a12607	) seçimi belirler.
+a12608	kontrol edilmedi
+a12609	HTTP {v0} · {ms} ms · {v1}
+a12610	çevrimiçi
+a12611	çevrimdışı
+a12613	+ Ekle
+a12614	Proje künyesi
+a12615	Web sitesini aç
+a12616	Açık fırsatlar
+a12617	Açık görevler
+a12618	{overdue_tasks} gecikmiş
+a12619	Okunmamış / taslaklar
+a12620	Web sitesi
+a12621	Aktiflik: {v0}
+a12622	Kategori
+a12623	örn. Uygulama, oyun, pazaryeri
+a12624	Kısa açıklama
+a12625	Erişilebilirlik 10 dakikada bir kontrol edilir.
+a12626	Hedefler
+a12627	Ne zamana kadar neye ulaşılmalı?
+a12628	Notlar
+a12629	Metrikler
+a12630	Linkler
+a12631	Claude oturumları
+a12632	claude.ai/code adresinden bir link yapıştırın; böylece her yerden tek tıkla projenin oturumuna geçersiniz.
+a12633	Codex görevleri
+a12634	chatgpt.com/codex adresinden bir link (görev veya ortam) yapıştırın; Codex butonu onu her yerden, Ctrl+K ile de açar.
+a12635	Kod ve sunucular
+a12636	Repository'ler
+a12637	Sunucular / deployment'lar
+a12638	Henüz proje yok.
+a12639	Tüm durumlar
+a12640	web sitesi yok
+a12641	açık fırsat
+a12642	Görevler
+a12643	({overdue_tasks} gecikmiş)
+a12644	E-postalar ve taslaklar
+a12645	kişi ·
+a12646	son aktivite: {v0}
+a12647	henüz aktivite yok
+a12648	Codex görevi
+a12649	Oturumu aç
+a12650	Raporlar ve artifact'ler
+a12651	Sabitlemeyi kaldır
+a12652	Sabitle
+a12653	“{title}” projeden kaldırılsın mı?
+a12654	Henüz bir şey eklenmedi. Bu projeye ait Claude artifact'leri, ChatGPT canvas'ları ve Codex görevleri burada otomatik görünür.
+a12655	Link (claude.ai, chatgpt.com …)
+a12656	Eklendi
+a12657	+ Ekle
+a12658	Eşleştirildi
+a12659	Gelen kutusuna kondu
+a12660	Başlık, proje…
+a12661	Tüm projeler
+a12662	Gelen kutusu
+a12663	· {length} projesiz
+a12664	Projeye ata…
+a12665	Gelen kutusuna geri al
+a12666	Belge bulunamadı.
+a12667	Firma (metin)
+a12668	Firma: sektör
+a12669	Firma: aşama
+a12670	Firma: şehir
+a12671	Firma: ülke
+a12672	Firma: alan adı
+a12673	İlk kaynak (UTM)
+a12674	Son kaynak (UTM)
+a12675	Etiket
+a12676	Kaynak / ortam
+a12677	(doğrudan)
+a12678	(yok)
+a12679	(bilinmiyor)
+a12680	örn. Pazara çıkış
+a12681	örn. Ödeme sayfası hatası
+a12682	örn. KVM 8
+a12683	Docker projesi, port …
+a12684	Tüm kaynaklar
+a12685	(kaynaksız)

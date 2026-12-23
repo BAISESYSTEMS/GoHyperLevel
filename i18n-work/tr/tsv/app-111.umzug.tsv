@@ -1,0 +1,295 @@
+a21022	Atla
+a21023	Etiket olarak
+a21024	Etiket olarak: “{tag}…”
+a21025	Not olarak
+a21026	Özel alan: {label}
+a21027	Yeni alan: {label} ({type})
+a21028	Öncelik: {priority}
+a21029	Ad / host
+a21030	Değer
+a21031	Tam ad: {fqdn}
+a21032	Tavsiye
+a21033	Nasıl düzeltilir
+a21034	Kayıtları göster
+a21035	DNS'te bulduklarım
+a21036	Sağlayıcı: {domain}
+a21037	Kaydet ve yeniden kontrol et
+a21038	Hangi DKIM kaydını ve hangi SPF bölümünü arayacağımı sağlayıcı belirler. “Otomatik” seçilirse sağlayıcı Ayarlar → E-posta ve SMS bölümünden alınır.
+a21039	Gönderim sağlayıcısı
+a21040	Otomatik
+a21041	DKIM seçicisi (isteğe bağlı)
+a21042	Yalnızca sağlayıcınız kendine özgü bir seçici verdiyse gerekir, örn. “s1” veya “mail”. Sağlayıcınızın DKIM kılavuzunda “._domainkey” ifadesinden önce yazar.
+a21044	Kontrol edildi
+a21045	{domain} listeden kaldırılsın mı? DNS'te hiçbir şey değişmez.
+a21046	Sağlayıcı otomatik
+a21047	· seçici {selector}
+a21048	· kontrol: {v0}
+a21049	Kontrol ediliyor …
+a21050	Yeniden kontrol et
+a21051	Şimdi kontrol et
+a21052	Sağlayıcı
+a21053	Kaldır
+a21054	Ayrıntıları gizle
+a21055	Ayrıntıları ve kılavuzu göster
+a21056	Alan adı kontrol edildi
+a21057	E-posta teslimatını kontrol et
+a21058	Gmail, Yahoo ve benzerleri, gönderen alan adı düzgün kurulmamış e-postaları ayıklar. Burada alan adınızın SPF, DKIM, DMARC ve MX ayarlarını kontrol eder, eksik kayıtları kopyalayabilmeniz için gösteririm.
+a21059	Göndereniniz
+a21060	E-postaların gönderildiği adres:
+a21061	· sağlayıcı:
+a21062	Gönderim “test modunda”, henüz hiçbir şey gönderilmiyor.
+a21063	Henüz bir gönderen adresi ayarlanmadı.
+a21064	Ayarlar → E-posta ve SMS
+a21065	{domain} alan adını şimdi kontrol et
+a21066	Listede henüz alan adı yok. E-posta gönderdiğiniz alan adını aşağıya girin.
+a21067	Başka alan adı kontrol et
+a21068	Alan adı
+a21069	Yalnızca @ işaretinden sonraki kısım, örn. firmam.com
+a21070	Yalnızca sağlayıcınız kendine özgü bir tane verdiyse.
+a21071	Ekle ve kontrol et
+a21072	Büyük posta sağlayıcılarının istedikleri
+a21073	SMTP sunucunuz {smtp_hint} gibi görünüyor, kılavuz bunu dikkate alıyor.
+a21074	Aktarılacak bir şey yoktu.
+a21075	Ne
+a21076	Yeni
+a21077	Güncellendi
+a21078	Atlandı
+a21079	Hatalar
+a21080	Taşıma geri alınsın mı?
+a21081	Geri al
+a21082	{source_label} kaynağından yapılan taşımanın
+a21083	yeni oluşturduğu
+a21084	her şey yeniden silinir. Zaten var olan ve taşımanın yalnızca tamamladığı kişiler eski değerlerine döner.
+a21085	Şunlar kalabilir: taşımadan sonra sizin değiştirdiğiniz kişiler, artık başka yerlerde de kullanılan etiketler ve alanlar, etkinleştirilmiş otomasyonlar. Sonraki rapor, kalan her şeyi listeler.
+a21086	Deneme: {source_label}
+a21087	Veri taşıma: {source_label}
+a21088	geri alınıyor
+a21089	Başlangıç: {v0}
+a21090	· bitiş: {v0}
+a21091	Duraklat
+a21092	Devam et
+a21093	İlerleme
+a21094	Oluşturulanlar yeniden kaldırılıyor …
+a21095	/ {total}
+a21096	Başlatılıyor …
+a21097	Duraklatıldı. “Devam et” ile aynı yerden sürer. Daha önce aktarılanlar ikinci kez oluşturulmaz.
+a21098	İçe aktarma böyle görünecek
+a21099	Sonuç
+a21100	Denemede hiçbir şey yazılmadı. Her bölümün en fazla ilk kayıtları okunur, bu yüzden sayılar yalnızca bir kesittir.
+a21101	Geri alındı
+a21102	silindi
+a21103	{restored} kişi eski durumuna döndürüldü
+a21104	yerinde kaldı (bu arada değiştirildi veya kullanımda)
+a21105	Şimdi içe aktar
+a21106	Taşımayı geri al
+a21107	Yeni veri taşıma
+a21108	Notlar ({length})
+a21109	{length} notun tümünü göster
+a21110	İşlem günlüğü ({length} satır)
+a21111	Son taşımalar
+a21112	Ne zaman
+a21113	Tür
+a21114	Deneme
+a21115	İçe aktarma (dosya)
+a21116	İçe aktarma
+a21117	{total} kayıt
+a21118	HubSpot'tan taşı
+a21119	Owner'ları (e-postayla kullanıcı olarak), tüm özel özellikleriyle kişileri, firmaları, pipeline'larıyla fırsatları, notları, görevleri, geçmiş olarak çağrı/e-posta/toplantıları, destek taleplerini ve listeleri (etiket olarak) bu alt hesaba getirir. Birden çok kez çalıştırılabilir, kopya oluşturmak yerine günceller; yarıda kalan içe aktarma aynı yerden devam eder.
+a21120	HubSpot'ta:
+a21121	Settings → Integrations → Private Apps → “Create private app”
+a21122	Scope'lar (okuma):
+a21123	Token'ı (pat-…) buraya girin. Şifrelenmiş olarak saklanır ve bir daha gösterilmez.
+a21124	bağlı
+a21125	HubSpot portalı
+a21126	· Token
+a21127	HubSpot token'ı kaldırılsın mı? İçe aktarılan veriler kalır.
+a21128	Bağlantı kesildi
+a21129	Bağlantıyı kes
+a21130	HubSpot özel uygulama token'ı
+a21131	Bağlandı
+a21132	Bağla
+a21133	Neler taşınsın?
+a21134	Firmalar, firma modülüne alınır ve kişileriyle ilişkilendirilir.
+a21135	Firma modülü yüklü değil: firma adı, kişinin “Firma” alanına yazılır.
+a21136	Destek talepleri yardım masasına gider.
+a21137	Yardım masası modülü yüklü olmadığı sürece destek talepleri atlanır.
+a21138	Fırsatlar, notlar ve geçmiş, içe aktarılan kişilere bağlanır.
+a21139	Sayılıyor …
+a21140	İçe aktarma başlatıldı
+a21141	İçe aktarmayı başlat
+a21142	Deneme tarihi: {v0}
+a21143	Bölüm
+a21144	HubSpot'ta
+a21145	Daha önce aktarılan
+a21146	Bu sayfadan sonra duraklatılacak
+a21147	Kişilere git
+a21148	… ve
+a21149	not daha
+a21150	İşlem günlüğü
+a21151	Kişilerinizi, listelerinizi, fırsatlarınızı ve kurslarınızı şimdiye kadar kullandığınız araçtan {brand} platformuna getirin: önizleme, deneme ve tek tuşla geri alma ile.
+a21152	{brand} platformuna veri taşıma
+a21153	Hedef: bu alt hesaba aktar
+a21154	Her alt hesabın kendi bağlantıları ve taşımaları olur.
+a21155	{n} dosya
+a21156	Okunuyor:
+a21157	Henüz hiçbir şey aktarılmadı. Nelerin taşınacağını kontrol edin, isterseniz önce bir deneme başlatın.
+a21158	Neler taşınsın?
+a21159	{label} tarafında bulunanlar
+a21160	Sayı
+a21161	Hiçbir şey seçilmedi.
+a21162	HyperLevel'in önceki taşımalardan zaten tanıdıkları:
+a21163	. Bunlar güncellenir, hiçbir şey iki kez oluşturulmaz.
+a21164	Lütfen dikkat
+a21165	Alanları eşleştir
+a21166	Eşleştirme özeti
+a21167	Ayarlar
+a21168	Kişi zaten varsa (aynı e-posta veya telefon numarası) ne yapılsın?
+a21169	Yalnızca boş alanları doldur (önerilen)
+a21170	Mevcut değerlerin üzerine yaz
+a21171	Aktarılan tüm kişilere ayrıca etiket ekle (isteğe bağlı)
+a21172	Örneğin “Taşıma Mailchimp”; böylece sonradan kolayca bulursunuz.
+a21173	Yüklenen dosyaları içe aktarmadan sonra sakla (kişisel veri içerirler, varsayılan: silinir)
+a21174	Denemeyi başlat
+a21175	Taşıma başlatılsın mı?
+a21176	Taşımayı başlat
+a21177	→ Alt hesap
+a21178	Taşınacaklar:
+a21179	Taşıma arka planda çalışır; duraklatıp sonra devam ettirebilirsiniz. Mevcut kişiler:
+a21180	yalnızca tamamlanır
+a21181	üzerine yazılır
+a21182	. Otomasyonlar her zaman taslak olarak gelir. Sonrasında tüm taşımayı geri alabilirsiniz.
+a21183	{label} bağlandı
+a21184	{label} ile bağlantı kesilsin mi? Kayıtlı anahtar silinir, aktarılmış veriler kalır.
+a21185	Bağlantı kesildi
+a21186	“{name}” {maxMb} MB sınırından büyük
+a21187	Anahtarla bağlan
+a21188	Dışa aktarma dosyası yükle
+a21189	Bağla: {label}
+a21190	· anahtar {hint}
+a21191	Anahtar sunucunuzda şifrelenmiş olarak durur ve yalnızca taşıma için okunur.
+a21192	Önizlemeye geç
+a21193	Başka anahtar gir
+a21194	Bağla ve kontrol et
+a21195	Anahtar nasıl alınır
+a21196	Dosya yükle
+a21197	Dosya başına en fazla {maxMb} MB. Dosyalar yalnızca sunucunuzda durur ve içe aktarmadan sonra silinir.
+a21198	Yükleniyor …
+a21199	Dosya seç
+a21200	Hazır dosyalar
+a21201	Kullan: {name}
+a21202	satır
+a21203	· algılanan: {detected}
+a21204	Sütunlar:
+a21205	Dosya türü: {name}
+a21206	Sil: {name}
+a21207	Hangi dosyalar olur?
+a21208	Dosyanın türü otomatik algılanır; yanlışsa listeden değiştirin.
+a21209	Neler taşınmaz
+a21210	Yeni özel alan oluştur
+a21211	Uygula
+a21212	Kaynaktaki “{label}” alanı için yeni bir kişi alanı açılır. İçe aktarma sırasında oluşturulur; aynı adlı mevcut alanlar yeniden kullanılır.
+a21213	HyperLevel'deki adı
+a21214	Alan türü
+a21215	Kaynakta {length} alan · {newCount} tanesi yeni özel alan olarak oluşturulacak · {skipped} tanesi atlanacak. Uymayan yerde eşleştirmeyi değiştirin.
+a21216	Kaynaktaki alan
+a21217	Örnekler
+a21218	Şuna dönüşür
+a21219	· standart alan
+a21220	Eşleştirme: {label}
+a21221	Standart alanlar
+a21222	Mevcut özel alanlar
+a21223	Diğer
+a21224	Etiket olarak aktar
+a21225	Kişiye not olarak
+a21226	Yeni özel alan oluştur …
+a21227	İlk 300 alan gösterilir, kalanlar aktarılmaz.
+a21228	Mailchimp, Klaviyo, Zendesk, Salesforce, monday.com, Notion, Typeform, Calendly, sevDesk veya başka bir araçtan mı geçiyorsunuz?
+a21229	Taşıma asistanı kişileri, fırsatları, destek taleplerini, projeleri, wiki sayfalarını, formları, randevuları ve daha fazlasını anahtarla veya dışa aktarma dosyasıyla getirir; önizleme, deneme ve geri alma ile.
+a21230	Taşıma asistanına git
+a21231	E-postalarınız yerine ulaşıyor mu?
+a21232	Gönderen alan adınızın SPF, DKIM ve DMARC ayarlarını kontrol edin, eksik DNS kayıtlarını kopyalayın.
+a21233	geri alındı
+a21234	Hata {status}
+a21235	çalışıyor
+a21236	tamamlandı
+a21237	iptal edildi
+a21238	duraklatıldı
+a21239	Metin
+a21240	Uzun metin
+a21241	Sayı
+a21242	Tarih
+a21243	Seçim
+a21244	Evet/Hayır
+a21245	E-posta
+a21246	Telefon
+a21247	Web adresi
+a21248	Ad
+a21249	Soyad
+a21250	Firma
+a21251	Cadde/sokak
+a21252	Şehir
+a21253	Posta kodu
+a21254	Ülke
+a21255	Web sitesi
+a21256	Doğum tarihi
+a21257	Kaynak
+a21258	Kişiler
+a21259	Akıllı listeler
+a21260	Firmalar
+a21261	Fırsatlar
+a21262	Pipeline'lar
+a21263	Notlar
+a21264	Görevler
+a21265	Şablonlar
+a21266	Ürünler
+a21267	Kurslar
+a21268	Dersler
+a21269	Kurs erişimleri
+a21270	Formlar
+a21271	Otomasyonlar
+a21272	Referans listeleri
+a21273	Destek talepleri
+a21274	Yardım makaleleri
+a21275	Yardım kategorileri
+a21276	Görüşmeler
+a21277	Projeler
+a21278	Projelerdeki görevler
+a21279	Wiki sayfaları
+a21280	Özel nesneler
+a21281	Özel nesnelerdeki kayıtlar
+a21282	Rıza kanıtları
+a21283	Gelen kutusundaki mesajlar
+a21284	Wiki bölümleri
+a21285	Form yanıtları
+a21286	Takvimler
+a21287	Randevular
+a21288	Geçmiş kayıtları
+a21289	Tamam
+a21290	Kontrol et
+a21291	Belirsiz
+a21292	Henüz kontrol edilmedi
+a21293	Segmentler
+a21294	E-posta şablonları
+a21295	Kampanya geçmişi
+a21296	Katılımcılar ve erişimler
+a21297	Projeler ve görevler
+a21298	Görev yorumları
+a21299	Belgeler (wiki)
+a21300	Tablolar (özel nesneler)
+a21301	Referans listeleri (wiki)
+a21302	Belgeler (geçmiş)
+a21303	Owner'lar
+a21304	Özellikler
+a21305	Listeler
+a21306	Çağrılar
+a21307	E-postalar
+a21308	Toplantılar
+a21309	Durum
+a21310	Önizleme
+a21311	Veri taşıma
+a21312	Owner'lar → kullanıcılar (e-postayla)
+a21313	Özellikleriyle kişiler → özel alanlar
+a21314	Pipeline ve aşamalarıyla fırsatlar
+a21315	Çağrılar, e-postalar, toplantılar → aktiviteler
+a21316	Destek talepleri (yardım masası modülü varsa)
+a21317	Listeler → etiketler

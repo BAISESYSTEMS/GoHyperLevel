@@ -1,0 +1,270 @@
+a12191	Hata
+a12192	Uyarı
+a12193	Not
+a12194	SEO kontrolü
+a12195	Kontrol ediliyor …
+a12196	Yeniden kontrol et
+a12197	Sayfaları kontrol et
+a12198	Her sayfanın başlığını, açıklamasını, ara başlıklarını, alternatif metinlerini, metin miktarını, linklerini ve yapılandırılmış verilerini kontrol eder.
+a12199	Sayfa
+a12200	Puan
+a12201	Bulgular
+a12202	Her şey yolunda
+a12203.one	{n} bulgu
+a12203.other	{n} bulgu
+a12204	Kaldırıldı
+a12205	Yapılandırılmış veri (Schema.org)
+a12206	Google bunlarla yıldızları, SSS'yi, çalışma saatlerini veya fiyatları doğrudan arama sonuçlarında gösterebilir.
+a12207	Tür
+a12208	– yok –
+a12209	Sayfanın SSS bloklarından {n} soru.
+a12210	Sayfada henüz SSS bloğu yok.
+a12211	sayfada aktif
+a12212	JSON-LD'yi görüntüle
+a12213	Tüm web sitesi
+a12214	Şifre belirlendi
+a12215	Şifre koruması
+a12216	Ziyaretçiler sayfa yerine bir şifre alanı görür. Yeni şifre, açık tüm erişimleri sonlandırır.
+a12217	“{n}” için şifre koruması kaldırılsın mı?
+a12218	Koru
+a12219	en az 4 karakter
+a12220	Ziyaretçiler için not
+a12221	örn. Şifre davetiyenizde yazıyor.
+a12222	Şifre belirle
+a12223	Sayfalar: sıra ve yayın durumu
+a12224	İlk sayfa ana sayfadır. Yayından alınan sayfada ziyaretçiler 404 sayfasını görür; diğer her şey yayında kalır.
+a12225	Ana sayfa
+a12226	çevrimdışı
+a12227	Yukarı taşı: {n}
+a12228	Aşağı taşı: {n}
+a12229	Yayına al
+a12230	Yayından al
+a12231	Linkten gelen metin (URL parametreleri)
+a12232	Bir metne şunu yazın:
+a12233	…/seite?name=Anna adresini açan “Anna”, diğer herkes “Freund” yazısını okur.
+a12234	Linke göre metin gösterin:
+a12235	Herhangi bir web sitesini kontrol et
+a12236	Potansiyel müşterinin sitesini veya eski sitenizi kontrol edin
+a12237	Web sitesi adresi
+a12238	Kontrol et
+a12239	Yazı tipi dosyası 3 MB'tan büyük
+a12240	Yazı tipi yüklendi
+a12241	Tasarımdaki yazı tipi
+a12242	Özel yazı tipleri
+a12243	WOFF2, WOFF, TTF veya OTF yükleyin. Dosyalar kendi sunucunuzda durur, Google Fonts kullanılmaz.
+a12244	Gövde metni
+a12245	Başlıklar
+a12246	Yazı tipinin adı
+a12247	örn. Marka yazı tipi
+a12248	Dosya
+a12249	Kalınlık
+a12250	Stil
+a12251	italik
+a12252	“{n}” yazı tipi silinsin mi?
+a12253	Onay bekliyor
+a12254	Onaylandı
+a12255	Değişiklik istendi
+a12256	Reddedildi
+a12257	Onaylandı ve planlandı
+a12258	Müşteri onayı
+a12259	+ Onaya gönder
+a12260	Müşteriler gönderileri giriş yapmadan bir linkten inceler; onaylanan gönderiler otomatik planlanır.
+a12261	Müşteri için link:
+a12262	Kopyalandı
+a12263	Henüz onay yok.
+a12264	Zaman belli değil
+a12265	Planla
+a12266	Onay silinsin mi?
+a12267	Gönderileri onaya gönder
+a12268	Link oluştur
+a12269	Kanallar
+a12270	Gönderi {n}
+a12271	Planlanan zaman
+a12272	+ Bir gönderi daha
+a12273	Müşteriye görünen başlık
+a12274	örn. Kasım gönderileri
+a12275	Sürekli güncel kategoriler
+a12276	Belirli saatlerde sırayla otomatik yayınlanan, tekrar kullanılabilir gönderiler, örn. ipuçları veya müşteri yorumları.
+a12277	Henüz kategori yok.
+a12278.one	{n} gönderi
+a12278.other	{n} gönderi
+a12279	duraklatıldı
+a12280	sıradaki: {d}
+a12281	Yeni kategori, örn. İpuçları
+a12282	Kategori adı
+a12283	+ Kategori
+a12284	Pzt
+a12285	Sal
+a12286	Çar
+a12287	Per
+a12288	Cum
+a12289	Cmt
+a12290	Paz
+a12291	Kategori aktif
+a12292	Kategori duraklatıldı
+a12293	Otomatik paylaş
+a12294	Paylaşıldı
+a12295	Sıradakini şimdi paylaş
+a12296	Haftalık plan
+a12297	Saati kaldır
+a12298	Haftanın günü
+a12299	Saat
+a12300	+ Saat
+a12301	Gönderiler
+a12302.one	{n}× paylaşıldı
+a12302.other	{n}× paylaşıldı
+a12303	Gönderiyi kaldır
+a12304	Gönderi kategoriden kaldırılsın mı?
+a12305	Yeni gönderi
+a12306	Ekle
+a12307	Tüm gönderiler birer kez yayınlanınca baştan kullan
+a12308	Sıradaki yayın zamanları
+a12309	gönderi kalmadı
+a12310	“{n}” kategorisi silinsin mi?
+a12311	Kategoriyi sil
+a12312	Daha fazla bilgi
+a12313	Duyuruyu kapat
+a12314	Bilgi
+a12315	Başarılı
+a12316	Alt hesaplara duyurular
+a12317	+ Duyuru
+a12318	Müşterilerinizin uygulamasında en üstte görünen bir not: bakım, yeni özellik veya webinar daveti gibi.
+a12319.one	{n} alt hesap
+a12319.other	{n} alt hesap
+a12320	tüm alt hesaplar
+a12321	“{n}” duyurusu silinsin mi?
+a12322	Duyuruyu düzenle
+a12323	Yeni duyuru
+a12324	örn. Bu gece saat 22:00'den itibaren bakım
+a12325	Tür
+a12326	Link (https://…)
+a12327	Link metni
+a12328	Başlangıç
+a12329	Bitiş
+a12330	Yalnızca şu alt hesaplar için (boş = tümü)
+a12331	Kapatılabilir
+a12332	Aktif
+a12333	Rol atandı
+a12334	Roller
+a12335	Hazır şablon kullan
+a12336	Şablondan …
+a12337	+ Rol
+a12338	Rol, üyelerin hangi bölümleri göreceğini ve nerede yalnızca okuyabileceğini belirler. Rolü değiştirirseniz bu role sahip herkes için hemen geçerli olur.
+a12339.one	{n} kişi
+a12339.other	{n} kişi
+a12340	okuma
+a12341	Ata
+a12342	“{n}” rolü silinsin mi? Kişiler şu anki bölümlerini korur.
+a12343	Rolü düzenle
+a12344	Yeni rol
+a12345	örn. Satış
+a12346	Bölümler
+a12347	Salt okunur ve açıklama
+a12348	Salt okunur (oluşturma, değiştirme ve silme yok)
+a12349	Rol ata
+a12350	Seçilen üyelerin bölümleri, rolün bölümleriyle değiştirilir. Yöneticiler her zaman tüm yetkilere sahiptir.
+a12351	yeni
+a12352	onaylandı
+a12353	reddedildi
+a12354	Video referansları
+a12355	Toplama sayfasının linkini kopyala
+a12356	Sayfayı özelleştir
+a12357	Müşteriler cep telefonlarıyla kısa bir video çeker. Video, ancak siz onayladıktan sonra video duvarında görünür.
+a12358	Toplama sayfası kapalı
+a12359	Henüz video yok. Başarılı bir işten sonra linki gönderin.
+a12360	İzle
+a12361	Onayla
+a12362	Reddet
+a12363	Videoyu sil
+a12364	{n} adlı kişinin videosu kalıcı olarak silinsin mi?
+a12365	Video duvarını göm
+a12366	Onaylanan tüm videoları gösterir; herhangi bir web sitesine iframe olarak eklenir.
+a12367	Kodu kopyala
+a12368	Toplama sayfasını özelleştir
+a12369	Giriş metni
+a12370	Teşekkür metni
+a12371	Toplama sayfası video kabul ediyor
+a12372	AI ajanı
+a12373	AI telefon ajanı
+a12374	Özel istem
+a12375	İstem testleri
+a12376	+ Test
+a12377	Beklenen yanıtla birlikte tipik müşteri soruları: yapay zeka bunları ajanınızın talimatlarıyla yanıtlar, sıkı değerlendirir ve daha iyi talimatlar önerir.
+a12378	Henüz test yok.
+a12379.one	{n} test durumu
+a12379.other	{n} test durumu
+a12380	{n} testten {p} tanesi geçti
+a12381	henüz test edilmedi
+a12382	Yeni istem testi
+a12383	örn. Fiyat soruları
+a12384	Ne test ediliyor?
+a12385	Talimatlar
+a12386	Müşteri mesajı {n}
+a12387	örn. İlk görüşme ne kadar?
+a12388	İyi bir yanıt …
+a12389	örn. ücretsiz olduğunu söylemeli
+a12390	+ Test durumu
+a12391	Talimatlar uygulandı
+a12392	Test ediliyor …
+a12393	Şimdi test et
+a12394	Düşünülüyor …
+a12395	İyileştirme öner
+a12396	Puan: {s}
+a12397	Her test durumu iki yapay zeka çağrısı harcar.
+a12398	geçti
+a12399	geçemedi
+a12400	Tüm testler geçiyor, iyileştirilecek bir şey yok.
+a12401	Öneri
+a12402	Yeni talimatlar
+a12403	Uygula
+a12404	Test durumlarını düzenle
+a12405	Test durumlarını kaydet
+a12406	“{n}” testi silinsin mi?
+a12407	Testi sil
+a12408	Google müşteri adayı formlarından gelen adaylar
+a12409	bağlı
+a12410	Yeni anahtar oluşturulsun mu? Eskisi artık geçmez.
+a12411	Yeni anahtar
+a12412	Bağla
+a12413	Bağlantıyı kes
+a12414	Google Ads'te müşteri adayı formundaki “Webhook integration” altına URL ve anahtarı girin: her aday kişi olur ve “Reklamdan yeni müşteri adayı” tetiklenir.
+a12415	Webhook URL'si:
+a12416	Anahtar (yalnızca şimdi görünür):
+a12417	Test
+a12418	Sistem e-postalarının metinleri
+a12419	Davet, giriş linki ve karşılama e-postası kendi sözlerinizle. Kendi metniniz yoksa standart metin kullanılır.
+a12420	özel metin
+a12421	Standart
+a12422	Özelleştir
+a12423	Yeniden standart metin kullanılsın mı?
+a12424	Konu
+a12425	Yer tutucular: {list}. {{link}} metinde bulunmalı.
+a12426	WordPress eklentisi
+a12427	Eklentiyi indir
+a12428	WordPress'te Plugins → Add new → Upload plugin yolunu izleyin. Formlar ve takvimler kısa kodla, canlı sohbet ve ilişkilendirme onay kutusuyla eklenir.
+a12429	Kısa kodlar
+a12430	Birçok müşteriye tek seferde sorun
+a12431	Şu etikete sahip tüm kişiler
+a12432	örn. is-tamamlandi
+a12433	Kanal
+a12434	Gönderiliyor …
+a12435	İstekleri gönder
+a12436	{n} gönderildi, {m} atlandı.
+a12437	Hatırlatma ve aralık
+a12438	Kaç gün sonra hatırlatılsın (0 = kapalı)
+a12439	Kimseye şu kadar günden sık sorma …
+a12440	Kurs oluşturuldu
+a12441	AI ile oluştur
+a12442	AI ile kurs oluştur
+a12443	Yeni taslak
+a12444	Oluşturuluyor …
+a12445	Kurs oluştur
+a12446	Yapay zeka yazıyor …
+a12447	Taslak oluştur
+a12448	Kursun konusu ne?
+a12449	örn. Zanaat işletmeleri için sosyal medya
+a12450	Hedef kitle
+a12451	Modüller
+a12452	Modül başına ders
+a12453	Yapay zeka ana hatları ve ders metinlerini yazar. Siz tıklamadan hiçbir şey oluşturulmaz; tıkladığınızda yayınlanmamış derslerle taslak olarak eklenir.
+a12454	dk.

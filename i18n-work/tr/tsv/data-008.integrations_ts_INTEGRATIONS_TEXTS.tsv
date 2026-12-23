@@ -1,0 +1,200 @@
+d621	Ödemeler
+d622	İletişim
+d623	Takvim ve Google
+d624	Yapay zeka
+d625	Üretkenlik
+d626	Veriler
+d627	Otomasyon
+d628	Veri taşıma
+d629	CRM ve satış
+d630	E-ticaret
+d631	Randevular
+d632	Formlar
+d633	Faturaları çevrimiçi ödeme, satın alma linkleri, abonelikler, order bump ve upsell.
+d634	Her alt hesap için Secret Key (sk_…/rk_…) ve webhook secret (whsec_…), Ayarlar → Stripe altında.
+d635	SMS, telefon sistemi, tarayıcı telefonu ve AI telefon ajanı.
+d636	Ayarlar → Telefon sistemi altında Account SID, Auth Token ve numara (SMS için E-posta ve SMS altında).
+d637	Gelen kutusunda WhatsApp Business, Facebook Messenger ve Instagram Direct.
+d638	Ayarlar → Kanallar altında App Secret, WhatsApp token'ı + Phone Number ID veya sayfa token'ı.
+d639	E-posta (SMTP) ve posta kutuları (IMAP)
+d640	Kendi SMTP sunucunuz üzerinden gönderim; IMAP ile posta kutusu senkronizasyonu (Gelen kutusu, Gönderildi, Taslaklar).
+d641	Ayarlar → E-posta ve SMS altında SMTP sunucusu, kullanıcı ve şifre; Ajans → Entegrasyonlar → Kurulum altında IMAP posta kutuları.
+d642	Her giriş için Google Takvim ve Outlook ile iki yönlü senkronizasyon; Google İşletme Profili'nin temelidir.
+d643	Ajans → Entegrasyonlar → Kurulum altında kendi OAuth uygulamanızın Client ID ve Client Secret değerleri; her giriş Ayarlar → Hesabım altından bağlanır.
+d644	Google İşletme Profili
+d645	Yanıtlarıyla birlikte tüm yorumlar, doğrudan yanıtlama ve Google gönderileri yayınlama.
+d646	Ayarlar → Değerlendirmeler altında Google ile bağlanıp konum seçin (ajansın OAuth uygulaması gerekir).
+d647	Gelen kutusunda AI asistanı, sohbet botu, iş akışlarında AI metinleri ve AI telefon ajanı.
+d648	Ayarlar → AI asistanı altında Anthropic API anahtarı (sk-ant-…) (veya tüm sunucu için tek bir anahtar).
+d649	MCP sunucusu (Claude ve benzerleri)
+d650	Claude, Cursor ve benzerleri projeleri, kişileri, fırsatları ve gelen kutusunu /mcp üzerinden yönetir.
+d651	Ajans → API ve MCP altında ajans anahtarı (pghla_…) veya alt hesap anahtarı (pghl_…).
+d652	Ajans → API ve MCP → “Anahtar oluştur” (okuma veya yazma).
+d653	Claude Code'da: claude mcp add --transport http ghl https://<alan-adiniz>/mcp --header "Authorization: Bearer pghla_…"
+d654	Claude Desktop/claude.ai'da: https://<alan-adiniz>/mcp URL'sini ve Bearer token olarak anahtarı kullanan bir Connector.
+d655	Norman (MCP ile muhasebe)
+d656	Norman faturaları MCP sunucusu üzerinden okur ve muhasebeyle ilişkilendirir.
+d657	Ajans → API ve MCP altında ajans anahtarı; Norman'a https://<alan-adiniz>/mcp MCP sunucusunu girin.
+d658	Ajans → API ve MCP: “Norman” adlı bir anahtar oluşturun (ilişkiler kaydedilebilsin diye yazma yetkili).
+d659	Norman'da MCP sunucusu olarak https://<alan-adiniz>/mcp URL'sini, Bearer token olarak anahtarı girin.
+d660	Norman ghl_list_invoices ve ghl_link_invoice kullanır; ilişkilendirilen faturalarda “Norman” rozeti görünür.
+d661	Tüm alt hesapların görevlerini iki yönlü senkronize edin.
+d662	Ajans → Entegrasyonlar → Kurulum altında kişisel API token'ı (Todoist → Settings → Integrations → Developer).
+d663	Social Planner gönderilerini X, LinkedIn, Instagram ve benzerlerinde yayınlar.
+d664	Ajans → Entegrasyonlar → Kurulum altında kendi Postiz kurulumunuzun adresi ve Public API anahtarı.
+d665	Reklam hesapları (Meta ve Google Ads)
+d666	Kampanya başına gider, tıklama ve müşteri adayı; ilişkilendirmeyle CPL ve ROAS.
+d667	Meta: reklam hesabı ID'si + token; Google: müşteri ID'si, Developer Token, OAuth Client + Refresh Token; İlişkilendirme → İzleme ve reklam hesapları altında.
+d668	Supabase aynası
+d669	Projeler, kişiler, fırsatlar, görevler ve faturalar sürekli olarak kendi Supabase'inize aktarılır.
+d670	Ajans → Entegrasyonlar → Kurulum altında proje URL'si ve Service Role Key.
+d671	Depodaki hazır Zapier uygulaması (integrations/zapier): REST hook ile anlık tetikleyiciler, işlemler ve aramalar.
+d672	Ayarlar → API ve webhook'lar altında API anahtarı (pghl_…); Zapier'de bağlarken adresi ve anahtarı girin.
+d673	Bir kez (ajans): depodaki integrations/zapier klasöründe “npm install”, ardından “zapier login” ve “zapier push” çalıştırın; uygulama Zapier hesabınızda özel kalır.
+d674	Üye davet edin: “zapier users:add <email>” veya Zapier Developer Portal'dan davet linki.
+d675	Zap'te “HyperLevel” uygulamasını seçin, adresi (https://<alan-adiniz>) ve API anahtarını girin.
+d676	“Neuer Kontakt” (yeni kişi) veya “Deal gewonnen” (fırsat kazanıldı) gibi tetikleyiciler kendileri abone olur (REST hook) ve aşağıda teslimat günlüğünde görünür.
+d677	Depoda JSON olarak özel Make uygulaması (integrations/make): bağlantı, anlık tetikleyici, işlemler, aramalar.
+d678	Ayarlar → API ve webhook'lar altında API anahtarı (pghl_…); Make'te bağlantıyı oluştururken girin.
+d679	Make'te: Custom Apps → “Create a new app”, ad “HyperLevel”.
+d680	integrations/make/ içindeki Base, Connection, Webhooks, Modules ve RPCs dosyalarını aynı adlı sekmelere kopyalayın (klasördeki README).
+d681	Senaryoda “Neues Ereignis (sofort)” (yeni olay, anlık) modülünü seçin; webhook'u Make kendisi kaydeder.
+d682	HTTP Request ve Webhook düğümleri içeren, içe aktarılabilir iş akışı şablonları (integrations/n8n).
+d683	n8n'de bir “Header Auth” erişim bilgisi: ad Authorization, değer “Bearer pghl_…”.
+d684	n8n'de: Workflows → “Import from File” ile integrations/n8n'den bir şablon seçin.
+d685	Header Auth erişim bilgisi oluşturun (Authorization: Bearer pghl_…) ve HTTP Request düğümlerinde seçin.
+d686	Düğümlerdeki BASE_URL değişkenini alan adınıza ayarlayın; abonelik iş akışını bir kez çalıştırın.
+d687	REST hook'ları ve API
+d688	Olaylara abone olma (imzalı, yeniden denemeli ve işlem günlüklü), REST ile işlemler, OpenAPI açıklaması.
+d689	Ayarlar → API ve webhook'lar altında API anahtarı (pghl_…).
+d690	{"target_url": "https://…", "event": "contact.created"} ile POST /api/hooks abone eder, DELETE /api/hooks/<id> abonelikten çıkarır.
+d691	İmzayı doğrulayın: x-pghl-signature = sha256(secret + body); secret yanıtta yer alır.
+d692	Tüm uç noktalar: /api/docs.html veya /api/openapi.json.
+d693	Gelen webhook'lar
+d694	“Webhook alındı” tetikleyicisi: herhangi bir JSON'u kabul edin, alanları eşleştirin, iş akışını başlatın.
+d695	Yok; gizli URL iş akışında yazar; isteğe bağlı HMAC imzası.
+d696	İş akışı oluşturun, “Webhook alındı” tetikleyicisini seçip kaydedin.
+d697	URL'yi gönderen araca girin ve bir test isteği gönderin.
+d698	Alınan test verilerindeki alanları kişi alanlarıyla eşleştirin, iş akışını etkinleştirin.
+d699	HubSpot'tan içe aktarma
+d700	Sahipleri, kişileri, firmaları, pipeline'larıyla fırsatları, notları, görevleri, aktiviteleri, destek taleplerini ve listeleri aktarın.
+d701	Ayarlar → İçe aktarma altında bir HubSpot Private App token'ı (pat-…); şifrelenmiş olarak saklanır.
+d702	HubSpot'ta: Settings → Integrations → Private Apps → “Create a private app”.
+d703	Scopes: crm.objects.contacts/companies/deals/owners.read, crm.schemas.contacts.read, crm.lists.read, tickets, sales-email-read.
+d704	Token'ı Ayarlar → İçe aktarma altına girin, deneme başlatın, sonra içe aktarın (birkaç kez çalıştırılabilir).
+d705	GoHighLevel'den içe aktarma
+d706	GHL'den kişiler, alanlar, etiketler, pipeline'lar, fırsatlar, takvimler ve randevular.
+d707	Ayarlar → İçe aktarma altında GHL alt hesabının Private Integration Token'ı (pit-…) (kaydedilmez).
+d708	Hazır
+d709	Ajans tarafından kurulur
+d710	Modül yüklü değil
+d711	Hata: {v0}
+d712	Eksik: {v0}
+d713	Stripe anahtarı yok
+d714	bağlı
+d715	Canlı
+d716	Test modu
+d717	Webhook secret eksik
+d718	Numara
+d719	Numara {v0}
+d720	Twilio erişim bilgisi yok
+d721	App Secret eksik (webhook'lar)
+d722	App Secret var, henüz kanal yok
+d723	Bağlı kanal yok
+d724	Gönderim: {v0}
+d725	Yalnızca işlem günlüğü, e-postalar gönderilmez
+d726	OAuth uygulaması eksik (ajans)
+d727	1 takvim bağlı ({v0})
+d728	{v0} takvim bağlı ({v1})
+d729	{v0} hazır, henüz takvim bağlı değil
+d730	Yeniden bağla
+d731	Konum seçin
+d732	Henüz bağlı değil
+d733	Anthropic anahtarı yok
+d734	Anahtar
+d735	Anahtar {v0}
+d736	Sunucu anahtarı
+d737	Asistan açık
+d738	Asistan kapalı
+d739	1 API anahtarı
+d740	{v0} API anahtarı
+d741	Hazır: anahtar oluşturun
+d742	Bağlı reklam hesabı yok
+d743	{v1} üzerinden {v0} aktif tetikleyici
+d744	{v1} üzerinden {v0} aktif tetikleyici
+d745	Hazır: {v0} aracını bir API anahtarıyla bağlayın
+d746	{v0} aktif abonelik
+d747	{v0} aktif abonelik
+d748	{v0} aktif abonelik, {v1} devre dışı
+d749	{v0} aktif abonelik, {v1} devre dışı
+d750	{v0} aktif abonelik, {v1} başarısız teslimat (7 gün)
+d751	{v0} aktif abonelik, {v1} başarısız teslimat (7 gün)
+d752	{v0} aktif abonelik, {v1} devre dışı, {v2} başarısız teslimat (7 gün)
+d753	{v0} aktif abonelik, {v1} devre dışı, {v2} başarısız teslimat (7 gün)
+d754	Hazır: /api/hooks
+d755	1 iş akışı
+d756	{v0} iş akışı
+d757	Hazır: “Webhook alındı” tetikleyicisi
+d758	içe aktarıldı
+d759	Hazır: Private App token'ını girin
+d760	{v0} IMAP posta kutusu
+d761	{v0} IMAP posta kutusu
+d762	IMAP posta kutusu yok
+d763	OAuth uygulaması: {v0}
+d764	Kayıtlı OAuth uygulaması yok
+d765	1 ajans anahtarı
+d766	{v0} ajans anahtarı
+d767	Hazır: ajans anahtarı oluşturun
+d768	{v0} fatura ilişkilendirildi
+d769	{v0} fatura ilişkilendirildi
+d770	Anahtar var, henüz ilişkilendirilen fatura yok
+d771	Norman için ajans anahtarı yok
+d772	Todoist token'ı yok
+d773	Hesap {v0}
+d774	Senkronizasyon açık
+d775	Token var, senkronizasyon kapalı
+d776	Postiz bağlı
+d777	Postiz adresi/anahtarı yok
+d778	Supabase erişim bilgisi yok
+d779	Ayna çalışıyor
+d780	Kapatıldı
+d781	{v1} alt hesaptan {v0} tanesi kuruldu
+d782	{v1} alt hesaptan {v0} tanesi kuruldu
+d783	{v1} alt hesaptan {v0} tanesi kuruldu, {v2} eksik
+d784	{v1} alt hesaptan {v0} tanesi kuruldu, {v2} eksik
+d785	OpenShorts (Video stüdyosu)
+d786	Uzun videolar → yapay zekanın seçtiği altyazılı 9:16 kısa videolar; Video stüdyosunda inceleme ve Social Planner'da planlama.
+d787	Ajans → Entegrasyonlar → Kurulum altında kendi OpenShorts kurulumunuzun adresi (örn. http://openshorts:8000) veya https://api.openshorts.app ile API anahtarı (osk_…). Gemini veya LLM_BASE_URL OpenShorts ortamında tanımlanır; ElevenLabs/fal.ai isteğe bağlı olarak burada.
+d788	OpenShorts'u HyperLevel'in yanında başlatın: deploy/openshorts/docker-compose.yml (CPU, aynı anda 1 iş, sınırlı bellek); veya openshorts.app'te bir hesap oluşturun.
+d789	OpenShorts ortamında GEMINI_API_KEY (Google AI Studio'da ücretsiz) veya OpenAI uyumlu bir sunucuyu gösteren LLM_BASE_URL ayarlayın.
+d790	Ajans → Entegrasyonlar → Kurulum → OpenShorts: adresi (kendi sunucunuzda örn. http://openshorts:8000) ve gerekiyorsa API anahtarını girip “Bağlantıyı test et” butonuna basın.
+d791	Alt hesapta Pazarlama → Video stüdyosu: link yapıştırın veya video yükleyin, klipleri kontrol edip Social Planner'da planlayın.
+d792	OpenShorts adresi yok
+d793	Kaydedildi, bağlantı henüz test edilmedi
+d794	Paket {v0}
+d795	Kendi sunucunuzda
+d796	Claude yerine GPT ile AI asistanı: yanıt önerileri, sohbet botu, iş akışlarında AI metinleri, telefon ajanı, video geri dönüşümü.
+d797	Ayarlar → AI asistanı → AI sağlayıcısı altında OpenAI API anahtarı (sk-…) veya Ajans → AI araçları altında herkes için tek anahtar.
+d798	platform.openai.com → API keys altında anahtar oluşturun.
+d799	Ayarlar → AI asistanı → AI sağlayıcısı “OpenAI” seçin, anahtarı girin, modeli seçin ve “OpenAI'ı test et” butonuna basın.
+d800	Asistanı açın; limit ve işlem günlüğü Claude'da olduğu gibi geçerlidir.
+d801	Seçilmedi (Claude aktif)
+d802	kendi anahtarı
+d803	Ajans anahtarı
+d804	OpenAI anahtarı yok
+d805	Varsayılan: OpenAI {v0}
+d806	Varsayılan: Claude
+d807	Codex, ChatGPT, Claude ve Cursor (AI araçları)
+d808	OpenAI Codex (CLI/IDE), Claude Code, Cursor ile ChatGPT ve Claude.ai bağlayıcıları MCP üzerinden doğrudan kişiler, fırsatlar, görevler ve gelen kutusuyla çalışır.
+d809	Her araç için bir anahtar (Ayarlar → AI araçları altında tek tıkla) veya anahtarsız OAuth girişi (ChatGPT, Claude.ai, codex mcp login).
+d810	Ayarlar → AI araçları → aracı ve cihazı seçin → “Anahtar oluştur”.
+d811	Gösterilen kod parçasını ekleyin (Codex: ~/.codex/config.toml, Claude Code: claude mcp add …, Cursor: mcp.json) ve “Bağlantıyı test et” butonuna basın.
+d812	ChatGPT/Claude.ai: MCP adresiyle bir bağlayıcı oluşturun, girişte alt hesabı seçip izin verin.
+d813	1 anahtar
+d814	{v0} anahtar
+d815	1 uygulama
+d816	{v0} uygulama
+d817	Hazır: anahtar oluşturun veya uygulama bağlayın
+d818	Composio (250'den fazla uygulama)
+d819	Slack, Notion, HubSpot, Shopify, Google Sheets, Calendly ve 250'den fazla uygulama daha, yönetilen girişle: iş akışı işlemi ve uygulama olayı olarak, yapay zeka için ve MCP üzerinden.
+d820	Ajans → Entegrasyonlar → Kurulum altında ajansın Composio API anahtarı (isteğe bağlı olarak Uygulamalar → Composio altında alt hesap başına kendi anahtarı); her alt hesap uygulamalarını “Bağla” ile bağlar.

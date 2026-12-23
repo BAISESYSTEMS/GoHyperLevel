@@ -1,0 +1,197 @@
+d1904	Audience'lar, etiket ve durumlarıyla kişiler, segmentler, şablonlar
+d1905	API anahtarı
+d1906	Mailchimp → Account → Extras → API keys → “Create a key”. Tireden sonraki kısım (us12) da anahtara dahildir.
+d1907	Mailchimp'te sol altta profilinize tıklayın → “Profile” → “Extras” sekmesi → “API keys”.
+d1908	“Create A Key” seçeneğini seçin, bir ad verin (örn. “Taşıma”) ve anahtarı tireden sonraki kısmıyla birlikte buraya yapıştırın.
+d1909	Anahtarın yalnızca Audience'lara ve şablonlara okuma erişimi olması yeterli; taşımadan sonra Mailchimp'ten silebilirsiniz.
+d1910	Raporlar ve istatistikler (yalnızca isteğe bağlı olarak kişi başına not: kampanya alındı/açıldı)
+d1911	Otomasyonlar (Customer Journeys): API ile okunamıyor, HyperLevel'de iş akışı olarak yeniden kurun
+d1912	Açılış sayfaları, formlar, pop-up'lar ve web siteleri
+d1913	Dinamik segmentler, mevcut üyelerin sabit bir listesine dönüşür
+d1914	Şablonlardaki görseller Mailchimp'e bağlı kalır; aboneliğinizi iptal etmeden önce indirip yeniden yükleyin
+d1915	Audience'lar, kişiler, etiketler ve alanlar
+d1916	“unsubscribed” ve “bounced” durumundakiler “Rahatsız etmeyin” olarak işaretlenir ve etiket alır; her Audience “Liste: …” etiketine dönüşür.
+d1917	Segmentler → etiketler ve akıllı listeler
+d1918	Dinamik segmentler, mevcut üyelerin sabit bir listesine dönüşür.
+d1919	E-posta şablonları (HTML)
+d1920	Not olarak kampanya geçmişi (son 20 kampanya)
+d1921	Her kişiye “Kampanya alındı / açıldı” notu. Büyük listelerde zaman alabilir.
+d1922	Audience dışa aktarımı (CSV veya ZIP)
+d1923	Audience → Contacts → Export audience. ZIP dosyasını doğrudan yükleyebilirsiniz (abonelikten çıkanlar ve geri dönen adresler içinde ayrı dosyalar olarak yer alır).
+d1924	Şablonlar (HTML dosyaları)
+d1925	Her şablon için “Export as HTML” seçin ve dosyaları yükleyin.
+d1926	Etiketler ve Audience'lar
+d1927	Kişiler
+d1928	Segmentler
+d1929	E-posta şablonları
+d1930	Kampanya geçmişi
+d1931	Listeleri, etiketleri ve alanlarıyla kişiler, firmalar, fırsatlar, notlar, taslak olarak otomasyonlar
+d1932	API URL
+d1933	ActiveCampaign → Settings → Developer → “API Access”
+d1934	https://meinekonto.api-us1.com
+d1935	API anahtarı
+d1936	Aynı yerde “Key” altında bulunur
+d1937	ActiveCampaign'de sol altta “Settings” (dişli) → “Developer”.
+d1938	“API Access” altında URL (…api-us1.com) ve anahtar yazar; ikisini de buraya girin.
+d1939	Anahtar tüm hesap için geçerlidir; taşımadan sonra oradan yenisini oluşturabilirsiniz, eskisi geçersiz olur.
+d1940	Kampanya içerikleri ve istatistikleri, formlar, açılış sayfaları ve site izleme
+d1941	Otomasyonlar yalnızca taslak olarak gelir: dallanmaları, hedefleri ve koşulları yeniden kurmanız gerekir
+d1942	Özel fırsat alanları ve fırsat görevleri
+d1943	Aday puanlama kuralları ve koşula dayalı segmentler
+d1944	Kişiler, listeler, etiketler ve alanlar
+d1945	Listeler “Liste: …” etiketlerine dönüşür, abonelikten çıkanlar “Rahatsız etmeyin” olarak işaretlenir.
+d1946	Firmalar (Accounts)
+d1947	Pipeline ve aşamalarıyla fırsatlar
+d1948	Notlar
+d1949	Otomasyonlar → iş akışı taslakları (lütfen kontrol edin)
+d1950	Yaygın tetikleyiciler ve işlemler dönüştürülür, kalanı orijinaliyle birlikte nota yazılır. Dallanmaları yeniden kurmanız gerekir.
+d1951	Kişi dışa aktarımı (CSV)
+d1952	Contacts → Export. Sütun olarak gelen etiketler ve listeler etikete dönüşür.
+d1953	Fırsat dışa aktarımı (CSV)
+d1954	Deals → Export (başlık, değer, aşama, pipeline, kişi e-postası).
+d1955	Etiketler
+d1956	Firmalar
+d1957	Pipeline'lar ve fırsatlar
+d1958	Otomasyonlar (taslak)
+d1959	Etiket ve alanlarıyla aboneler, formlar, diziler ve Broadcast'ler
+d1960	API anahtarı (v4)
+d1961	Kit → Settings → Developer → “API Keys” → “Add a new API Key”
+d1962	Kit'te sağ üstte profilinize tıklayın → “Settings” → “Developer”.
+d1963	“API Keys” bölümünde yeni bir anahtar oluşturup buraya yapıştırın (v4 anahtarı, eski “API Secret” değil).
+d1964	Taşımadan sonra anahtarı oradan silebilirsiniz.
+d1965	Dizi e-postalarının içeriği (API vermiyor)
+d1966	Açılış sayfaları, form tasarımı ve Commerce ürünleri
+d1967	Visual Automations
+d1968	Koşula dayalı segmentler
+d1969	Aboneler, etiketler ve alanlar
+d1970	Abonelikten çıkanlar, geri dönen adresler ve spam şikayetleri “Rahatsız etmeyin” olarak işaretlenir ve etiket alır.
+d1971	Formlar → form taslakları
+d1972	Yalnızca ad ve standart alanlar; API tasarımı ve açılış sayfalarını sunmuyor.
+d1973	Diziler → iş akışı taslakları (lütfen kontrol edin)
+d1974	API bir dizinin e-postalarını vermiyor: taslakta yeniden kurmanız için bir not bulunur.
+d1975	Broadcast'ler → e-posta şablonları
+d1976	Gönderilen Broadcast'in HTML'iyle birlikte.
+d1977	Abone dışa aktarımı (CSV)
+d1978	Subscribers → Export. Kimlerin “Rahatsız etmeyin” olarak işaretleneceğini “State” sütunu belirler.
+d1979	Aboneler
+d1980	Etiket ata
+d1981	Formlar (taslak)
+d1982	Diziler (taslak)
+d1983	Broadcast'ler → şablonlar
+d1984	Etiketleriyle kişiler, kurs olarak ürünler, teklifler, kurs erişimleri
+d1985	Client ID
+d1986	Kajabi → Settings → Developer (API) → “Create API Key”
+d1987	Client secret
+d1988	Kajabi'de: Settings → “API” veya “Developer” → yeni API erişimi oluşturun (Client ID ve Client secret).
+d1989	İkisini de buraya girin. API erişimi her Kajabi paketinde yoktur; sizde yoksa dışa aktarma dosyalarını kullanın (kişiler, satın almalar, kurs yapısı).
+d1990	Kajabi, dersleri ve videoları API üzerinden vermiyor: kurslar oluşturulur, yapı ise kurs yapısı dosyasından gelir.
+d1991	Kursların dersleri, videoları ve dosyaları (API ile gelmez, bunun için kurs yapısı dosyasını kullanın)
+d1992	Topluluk, podcast ve koçluk ürünleri
+d1993	Sayfalar, huniler ve e-posta dizileri
+d1994	Süren abonelikler ödeme sağlayıcısında (Stripe/PayPal) kalır; yeni ödemeleri HyperLevel'de kurmanız gerekir
+d1995	Kişiler ve etiketler
+d1996	Abonelikten çıkan kişiler “Rahatsız etmeyin” olarak işaretlenir.
+d1997	Teklifler → ürünler
+d1998	Ürünler → kurslar (dersler olmadan)
+d1999	API dersleri ve videoları sunmuyor; kurs yapısı dosyasına bakın.
+d2000	Satın almalar → kurs erişimleri
+d2001	Contacts → Export (ad, e-posta, etiketler, tarih).
+d2002	Kurs yapısı (CSV/JSON)
+d2003	course, module, lesson, video_url, text içeren kendi dosyanız; Kajabi'den kurs yapısı dışa aktarılamıyor.
+d2004	Satın almalar/katılımcılar (CSV)
+d2005	E-posta ve ürün bilgisiyle işlemler veya katılımcı listesi.
+d2006	Ürünler → kurslar
+d2007	Katılımcılar, bölüm ve dersleriyle kurslar, fiyat planları, ilerlemeyle birlikte kurs kayıtları
+d2008	Teachable → Settings → “Public API” (Pro paketi veya üstü)
+d2009	Okul adresi (isteğe bağlı)
+d2010	Böylece anahtarı sonradan değiştirseniz de eşleştirme korunur.
+d2011	okulum.teachable.com
+d2012	Teachable'da: Settings → “Public API” (Pro ve üstü paketlerde bulunur).
+d2013	API anahtarını oluşturup buraya yapıştırın.
+d2014	Videoların kendisi Teachable'da kalır, kopyalanmaz; metinler, linkler ve dosya ile quizlere ilişkin notlar aktarılır.
+d2015	Video dosyaları (Teachable'da kalır, yalnızca linkler ve notlar aktarılır)
+d2016	Quizler, sertifikalar ve yorumlar
+d2017	Kurs tasarımı ve sayfalar
+d2018	Ödemeler ve süren abonelikler
+d2019	Katılımcılar → kişiler
+d2020	Bölüm ve dersleriyle kurslar (taslak olarak)
+d2021	API'nin verdiği ölçüde metinler ve video linkleri. Video dosyaları kopyalanmaz.
+d2022	Fiyat planları → ürünler
+d2023	İlerlemeyle birlikte kurs kayıtları
+d2024	İlerleme yüzde olarak gelir; buna göre ilk dersler tamamlandı olarak işaretlenir (yaklaşık).
+d2025	Katılımcı dışa aktarımı (CSV)
+d2026	API'yi kullanamıyorsanız: dosya olarak kurs yapısı (course, module, lesson, video_url, text).
+d2027	Kurs kayıtları (CSV)
+d2028	Her kurs için: Students → Export (e-posta, tarih, ilerleme).
+d2029	Katılımcılar
+d2030	Kurslar ve dersler
+d2031	Kurs kayıtları ve ilerleme
+d2032	Etiket ve alanlarıyla kişiler, firmalar, fırsatlar, notlar, görevler, ürünler
+d2033	Service Account Key (veya OAuth token'ı)
+d2034	Keap → Settings → API → “Service Account Key” oluşturun
+d2035	Keap'te: Settings → “Keap Developer” veya “API” → “Service Account Key” oluşturun (okuma erişimi yeterli).
+d2036	Anahtarı buraya yapıştırın. OAuth access token'ı (“Bearer …” ile başlayan) da olur.
+d2037	Kampanyalar (“Campaign Builder”) REST API ile okunamıyor; bunları HyperLevel'de iş akışı olarak yeniden kurmanız gerekir.
+d2038	Campaign Builder (kampanyalar): REST API ile okunamıyor
+d2039	Faturalar, siparişler ve abonelikler
+d2040	Formlar ve açılış sayfaları
+d2041	Pipeline aşamaları yapılandırmadan veya mevcut fırsatlardan alınır
+d2042	Kişiler, etiketler ve alanlar
+d2043	E-posta durumu “Unsubscribed/NonMarketable/Bounced” → “Rahatsız etmeyin” ve etiket.
+d2044	Opportunities → fırsatlar
+d2045	Görevler
+d2046	Ürünler
+d2047	Contacts → Export (“Email”, “First Name”, “Tags” gibi sütunlar).
+d2048	Fırsat dışa aktarımı (CSV)
+d2049	Fırsatlar
+d2050	Özel alanlarıyla kişiler, organizasyonlar, pipeline'lar, fırsatlar, aktiviteler, notlar
+d2051	API token'ı
+d2052	Pipedrive → Personal preferences → “API”
+d2053	Şirket alan adı (isteğe bağlı)
+d2054	.pipedrive.com'dan önceki kısım; hesabınızın kendi alan adı varsa gerekir.
+d2055	firmam
+d2056	Pipedrive'da sağ üstte profilinize tıklayın → “Personal preferences” → “API” sekmesi.
+d2057	Kişisel API token'ını kopyalayıp buraya yapıştırın. Sizin gördüğünüz her şeyi görür; en iyisi bir yönetici hesabı kullanın.
+d2058	Taşımadan sonra oradan yeni bir token oluşturabilirsiniz; eskisi geçersiz olur.
+d2059	E-postalar (posta senkronizasyonu) ve ekler
+d2060	Otomasyonlar, Leads Inbox ve projeler
+d2061	Özel fırsat alanları ve ürünler
+d2062	Kişiler ve özel alanlar
+d2063	Pipedrive etiketleri etikete dönüşür; pazarlama durumundaki “unsubscribed” ise “Rahatsız etmeyin” olur.
+d2064	Organizasyonlar → firmalar
+d2065	Aktiviteler → görevler
+d2066	Tür (çağrı, toplantı …) başlığın önüne yazılır.
+d2067	Kişi dışa aktarımı (CSV)
+d2068	Contacts → People → Export (CSV).
+d2069	Deals → Export (başlık, değer, aşama, pipeline, kişi).
+d2070	Organizasyonlar
+d2071	Kişiler
+d2072	Etiket ve alanlarıyla kişiler, ürünler, kurslar, erişimler, bültenler, e-posta dizileri, kurallar ve huni listesi
+d2073	systeme.io → profil resmi → Settings → “MCP & API keys” → “Create”
+d2074	systeme.io'da sağ üstte profil resminize tıklayın → “Settings” → “MCP & API keys”.
+d2075	“Public API keys” altında “Create” düğmesine tıklayın, bir ad verin ve anahtarı buraya yapıştırın (hesap başına üç anahtar olabilir).
+d2076	Taşımadan sonra anahtarı oradan silin. Yalnızca okuma yapılır; HyperLevel systeme.io hesabınızda hiçbir şeyi değiştirmez.
+d2077	Huni sayfaları ve tasarımları: API yalnızca adları, adımları ve adresleri veriyor (bunlar wiki'ye referans listesi olarak gelir)
+d2078	Derslerin içerikleri (videolar, metinler, dosyalar): API yalnızca yapıyı veriyor
+d2079	Siparişler, faturalar ve süren abonelikler (ödeme sağlayıcısında kalır; yeni ödemeleri HyperLevel'de kurarsınız)
+d2080	Kuponlar, randevu takvimleri, SMS şablonları ve görsel düzenleyicide hazırlanan bültenler (API bunların HTML'ini vermiyor)
+d2081	Kişiler, etiketler ve özel alanlar
+d2082	Abonelikten çıkmış, ulaşılamayan ve henüz onaylanmamış adresler “Rahatsız etmeyin” olarak işaretlenir ve etiket alır. Rıza kanıtında, kayıt sayfasıyla birlikte “aus systeme.io übernommen (Altbestand)” yazar.
+d2083	Fiyat planlı dijital ürünler → ürünler
+d2084	Aylık ve yıllık doğrudan uyar; diğer periyotlar, deneme süreleri ve süreli abonelikler raporda not olarak yer alır.
+d2085	Modül ve dersleriyle kurslar (taslak olarak)
+d2086	Yalnızca yapı; API derslerin içeriğini vermiyor.
+d2087	Kurs erişimleri ve topluluk üyelikleri
+d2088	Erişimler kişilere tanımlanır; topluluk üyeliği “Community: …” etiketine dönüşür.
+d2089	Bültenler → e-posta şablonları
+d2090	E-posta dizileri ve kurallar → iş akışı taslakları (lütfen kontrol edin)
+d2091	Sık kullanılan tetikleyiciler ve işlemler dönüştürülür, kalanı orijinaliyle birlikte nota yazılır.
+d2092	Huniler → wiki'de referans listesi
+d2093	Adlar, adımlar ve adresler; yeniden kurarken hatırlatıcı olarak.
+d2094	Contacts → Export (CSV). API olmadan kişileri ve etiketleri alırsınız, ancak ürünler, kurslar ve erişimler gelmez.
+d2095	Ürünler ve fiyat planları
+d2096	Modül ve dersleriyle kurslar
+d2097	Kurs erişimleri
+d2098	Topluluk üyelikleri
+d2099	Bültenler → şablonlar
+d2100	E-posta dizileri → iş akışı taslakları

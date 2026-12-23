@@ -1,0 +1,36 @@
+a21377	Arayan numara
+a21378	Arama yapılıyor, kişinin telefonu çalıyor.
+a21379	Giden AI çağrıları
+a21380	AI telefon ajanı kişileri arar: ön eleme, randevu veya hatırlatma için. Toplu kullanım “AI çağrısı başlat” iş akışı işlemiyle yapılır; sonuçlar (yanıtlandı, randevu alındı, ulaşılamadı, telesekreter) kendi tetikleyicilerini çalıştırır.
+a21381	Sonuç
+a21382	Kaydedildi
+a21383	Bugün: {n}/{max}
+a21384	Günde en fazla çağrı
+a21385	Şimdi ara
+a21386	AI çağrısı başlat
+a21387	Kişi
+a21388	Senaryo / prompt
+a21389	Telesekreter mesajı (varsayılan)
+a21390	Ad, e-posta veya telefon…
+a21391	Aranmadı: {reason}
+a21392	Henüz giden AI çağrısı yok.
+a21393	Kaydet
+a21394	Varsayılan
+a21395	Twilio numarası veya doğrulanmış kendi numaranız (Ayarlar → Telefon sistemi).
+a21396	Sunucu önce “Rahatsız etmeyin” ayarını, rızayı (§ 7 UWG; reklam aramaları için onaylanmış rıza gerekir), arama saatlerini, tatilleri ve günlük sınırı kontrol eder.
+a21397	Ajan ne sormalı, ne teklif etmeli veya nelerden kaçınmalı? {{contact.first_name}} gibi yer tutucular kullanılabilir.
+a21398	Telesekreter açtığında söylenir. Boş = kapat.
+a21399	Zaman
+a21400	Hedef
+a21401	Özet
+a21402	numara yok
+a21403	çalışıyor
+a21404	aranmadı
+a21405	değiştir
+a21406	Ön eleme
+a21407	Randevu ayarla
+a21408	Randevu hatırlatması
+a21409	Yanıtlandı
+a21410	Randevu alındı
+a21411	Ulaşılamadı
+a21412	Telesekreter

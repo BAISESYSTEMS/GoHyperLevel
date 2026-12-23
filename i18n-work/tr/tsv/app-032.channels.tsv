@@ -1,0 +1,305 @@
+a7414	Gelen kutusu
+a7415	Arşiv
+a7416	Gönderildi
+a7417	Taslaklar
+a7418	Çöp kutusu
+a7419	Klasör
+a7420	Tam erişim: okuma, gönderme ve yönetme (arşiv, etiketler, okundu/yıldız)
+a7421	Salt okunur (posta kutusunu senkronize eder, hiçbir şeyi değiştirmez veya göndermez)
+a7422	Yalnızca gönderme (senkronizasyon yok, iş akışı e-postaları için)
+a7423	Instagram ve Facebook
+a7424	anahtar kelimeyi içerir (tam kelime)
+a7425	anahtar kelimenin aynısıdır
+a7426	•••••• kayıtlı – korumak için boş bırakın
+a7427	Site sohbeti
+a7428	Çağrı
+a7429	Push
+a7430	Yorumlar
+a7431	Resend → Webhooks → Add Endpoint: bu adres, email.sent/delivered/bounced/complained/delivery_delayed/failed olayları. Signing Secret'ı yukarıya girin.
+a7432	Postmark → Server → Webhooks: Delivery, Bounce ve Spam Complaint için bu adres. Gelen postalar için aynı adresi “Inbound” altında webhook olarak girin.
+a7433	SES → Configuration Set → Event destination “Amazon SNS” (Send, Delivery, Bounce, Complaint, Reject). SNS topic içinde bu adresle bir HTTPS aboneliği oluşturun, otomatik olarak onaylanır. Gelen postalar: aynı adresi kullanan bir topic'e SNS eylemli (Encoding Base64) bir Receipt Rule.
+a7434	Brevo → Transactional → Settings → Webhooks: bu adres (delivered, hard/soft bounce, spam, blocked, unsubscribed). Gelen postalar: Inbound Parsing'i aynı adrese yönlendirin.
+a7435	Mailgun → Sending → Webhooks: delivered, permanent/temporary failure, complained, unsubscribed için bu adres. Gelen postalar: Receiving → forward("…bu adres") içeren bir Route.
+a7436	seven.io → Developer → Webhooks: “SMS durumu” (dlr) ve “Gelen SMS” (sms_mo) için bu adres.
+a7437	Bird → Developer → Webhooks: bu adresle sms.outbound (durum) ve sms.inbound aboneliği.
+a7438	Vonage application → Messages: Inbound URL ve Status URL = bu adres; Signature Secret ile “Signed webhooks”.
+a7439	Plivo → Messaging → Applications: Message URL = bu adres (POST). HyperLevel durum bildirimlerini her SMS ile birlikte gönderir.
+a7440	Posta kutusu bağlandı, senkronizasyon sürüyor
+a7441	Dosya okunamadı
+a7442	yeniden bağla
+a7443	Hata
+a7444	içe aktarılıyor
+a7445	Senkronizasyon zaten sürüyor
+a7446	Senkronize edildi: {created} yeni, {updated} değişti{v0}{v1}
+a7447	, {deleted} silindi
+a7448	– devamı arka planda gelecek
+a7449	“{name}” bağlantısı kesilsin mi? Erişim kaldırılacak. Daha önce senkronize edilen e-postalar konuşmalarda kalır.
+a7450	Bağlantı kesildi
+a7451	Posta kutusu bağla (Gmail / Outlook)
+a7452	Google ve Microsoft'un resmi arayüzleri üzerinden, IMAP/SMTP şifresi olmadan. Yanıtlama, arşivleme ve etiketler iki yönde de geçerlidir.
+a7453	Ajans henüz bir Google veya Microsoft uygulaması kaydetmedi (
+a7454	Ajans → Entegrasyonlar → Google ve Microsoft
+a7455	). Kılavuz:
+a7456	Sağlayıcı
+a7457	Kimin için?
+a7458	Alt hesap: tüm ekip için. Kişisel: yalnızca sizin için; CRM'e nelerin gireceğini kurallar belirler.
+a7459	Bu alt hesap
+a7460	Bu alt hesap (ayarlar yetkisi eksik)
+a7461	Yalnızca benim için (kişisel)
+a7462	Erişim
+a7463	Ad (isteğe bağlı)
+a7464	örn. Bilgi posta kutusu
+a7465	Ortak posta kutusu (isteğe bağlı)
+a7466	Ortak posta kutusunun adresi; bu kutuya erişimi olan kendi hesabınızla giriş yaparsınız.
+a7467	{v0} ile bağlan
+a7468	Not: Gmail'de okuma/değiştirme izinleri Google tarafından “kısıtlı” sayılır. Ajansınızın “Test” modundaki (test kullanıcıları ekleyin) veya dahili Workspace uygulaması olan kendi uygulaması inceleme gerektirmez; test modunda her 7 günde bir yeniden bağlanmak gerekir. Ayrıntılar:
+a7469	Bağlı posta kutuları
+a7470	kişisel
+a7471	Alt hesap
+a7472	Yalnızca gönderme, senkronizasyon yok
+a7473	Son senkronizasyon {v0} · {messages} mesaj
+a7474	Henüz senkronize edilmedi
+a7475	· salt okunur
+a7476	· push aktif
+a7477	· 3 dakikada bir kontrol
+a7478	Push:
+a7479	Yeniden bağla
+a7480	Şimdi senkronize et
+a7481	Ayarlar
+a7482	Bağlantıyı kes
+a7483	Planlanan e-postalar
+a7484	(konu yok)
+a7485	İptal edildi
+a7486	Push kuruldu
+a7487	Push kapatıldı
+a7488	Ayarlanan dönemdeki tüm e-postalar yeniden okunsun mu? Bilinen postalar tanınır, hiçbir şey iki kez oluşturulmaz.
+a7489	Yeniden içe aktarıldı
+a7490	Posta kutusu: {name}
+a7491	Tümünü yeniden içe aktar
+a7492	Senkronizasyon dönemi
+a7493	İlk seferde (ve bir değişiklikten sonra yeniden) ne kadar geriye gidileceği.
+a7494	1 yıl
+a7495	Posta kutusu aktif (senkronizasyon ve gönderim)
+a7496	İmza
+a7497	HyperLevel'den bu posta kutusuyla gönderdiğiniz e-postaların altına eklenir.
+a7498	Açılma ve tıklamaları izle
+a7499	Varsayılan: kapalı. Açıkken HyperLevel'den giden postalara izleme pikseli ve yönlendirilen linkler eklenir; bu, alıcıların rızasını gerektirebilir (gizlilik politikası).
+a7500	Etiketler
+a7501	: senkronize edilecekler
+a7502	Spam ve çöp kutusu hiçbir zaman içe aktarılmaz. Seçim yapılmazsa: Gelen kutusu, Gönderildi ve Taslaklar
+a7503	(ve Arşiv)
+a7504	Gönderen
+a7505	Tüm gönderenler (yeni kişiler oluşturulur)
+a7506	Yalnızca zaten var olan kişiler
+a7507	Tanıtım ve sosyal bildirimleri (Gmail kategorileri) atla
+a7508	Yeni gelen postalar otomasyonları başlatır (“Mesaj alındı”)
+a7509	Hangi posta hangi alt hesaba gider
+a7510	Kişisel posta kutuları yalnızca bir kuralla eşleşeni (ilk eşleşen kural geçerli) veya geri kalan her şeyi varsayılan alt hesaba aktarır. Böylece CRM'e özel hiçbir şey girmez.
+a7511	Adres şu
+a7512	Alan adı şu
+a7513	Konu şunu içerir
+a7514	Metin şunu içerir
+a7515	örn. musteri.com
+a7516	Kuralı kaldır
+a7517	+ Kural
+a7518	Diğer her şey
+a7519	İçe aktarma
+a7520	Push aktif ({v0}), yeni postalar saniyeler içinde görünür.
+a7521	Gmail → Pub/Sub
+a7522	Microsoft bildirimleri
+a7523	Push yok: HyperLevel 3 dakikada bir kontrol eder. {v0}
+a7524	Gmail push için ajans bir Pub/Sub konusu girer (Ajans → Entegrasyonlar).
+a7525	Microsoft push için herkese açık bir https adresi gerekir.
+a7526	Push'u (yeniden) kur
+a7527	Push'u kapat
+a7528	Bu alt hesabın tüm e-postaları (otomasyonlar, kampanyalar, gelen kutusundaki mesajlar) seçilen posta kutusu üzerinden gider ve onun “Gönderildi” klasöründe görünür.
+a7529	Posta kutusu
+a7530	Posta kutusu seçin …
+a7531	Gönderme izni olan bağlı bir alt hesap posta kutusu yok. Aşağıdaki “Posta kutusu bağla” bölümünü kullanın.
+a7532	Posta kutusu senkronizasyonu: push (Gmail ve Outlook)
+a7533	Posta kutusu senkronizasyonu bu ayarlar olmadan da çalışır: HyperLevel yeni postaları 3 dakikada bir kontrol eder. Push ile saniyeler içinde görünürler. Her ekip posta kutularını şu bölümden bağlar:
+a7534	Ayarlar → E-posta ve SMS
+a7535	; yukarıdaki Google/Microsoft uygulamasıyla (ek izinler: Gmail
+a7536	veya Graph
+a7537	Mail.ReadWrite
+a7538	Mail.Send
+a7539	; aynı yönlendirme URI'leri). Kılavuz:
+a7540	Konu girildi
+a7541	Pub/Sub konusu
+a7542	projects/<projekt>/topics/<name> – gmail-api-push@system.gserviceaccount.com Google hesabının orada “Pub/Sub Publisher” rolüne ihtiyacı var.
+a7543	Push aboneliğinin hizmet hesabı
+a7544	Pub/Sub her çağrıyı bu hizmet hesabının bir OpenID token'ı ile imzalar; çağrı token ile ancak o zaman kabul edilir.
+a7545	Hedef kitle (audience), isteğe bağlı
+a7546	Boş = {endpoint_url}
+a7547	Aboneliğin push uç noktası (gizli anahtarlı)
+a7548	Token kontrolü aktif (audience + hizmet hesabı).
+a7549	Hizmet hesabı yoksa yalnızca adresteki gizli anahtar geçerlidir.
+a7550	Microsoft Graph
+a7551	mümkün değil
+a7552	Her posta kutusu için otomatik kurulur (gizli clientState'li abonelik, süresi dolmadan yenilenir). Girmeniz gereken bir şey yok.
+a7553	Bildirim URL'si
+a7554	Lifecycle URL'si
+a7555	Yeni bir gizli anahtar oluşturulsun mu? Aboneliğin push adresinin yeniden girilmesi gerekir.
+a7556	Anahtarı yenile
+a7557	Tüm konuşmalar
+a7558	Yalnızca posta kutusu e-postaları
+a7559	Taslak şimdi posta kutusu üzerinden şu alıcıya gönderilsin mi: {v0}?
+a7560	kişi
+a7561	Taslak silinsin mi? Posta kutusundan da silinir.
+a7562	Silindi
+a7563	Sil
+a7564	Taslağı düzenle
+a7565	Taslak kaydedildi
+a7566	Kime
+a7567	Cc
+a7568	Konu
+a7569	Mesaj
+a7570	Gelen kutusuna geri alındı
+a7571	Arşivlendi
+a7572	Gelen kutusuna geri taşı
+a7573	Arşivle
+a7574	Etiket değiştirildi
+a7575	Etiket kaldırıldı
+a7576	Yeni etiket
+a7577	Etiket eklendi
+a7578	Yanıtı kapat
+a7579	Posta kutusundan yanıtla
+a7580	Planlandı: {v0}
+a7581	Taslak posta kutusuna kaydedildi
+a7582	Gönderen posta kutusu
+a7583	Bcc
+a7584	Boş = yanıtladığınız postanın “Re: …” konusu.
+a7585	Cc/Bcc gizle
+a7586	Cc/Bcc
+a7587	Ek
+a7588	Sonra gönder
+a7589	Kaldır: {filename}
+a7590	Planla
+a7591	Taslak olarak kaydet
+a7592	En az bir anahtar kelime girin veya “her yorum” seçin.
+a7593	Doğrudan mesaja bir metin, link veya buton gerekir.
+a7594	Lütfen gönderiyi seçin veya ID'sini girin.
+a7595	Kural kaydedildi
+a7596	Kural: {name}
+a7597	Yeni kural
+a7598	Anahtar kelime “Guide”
+a7599	Tetikleyici
+a7600	Bir gönderiye veya Reel'e yorum
+a7601	Instagram hikayesine yanıt
+a7602	Platform
+a7603	Hangi gönderi?
+a7604	Tüm gönderiler ve Reels
+a7605	Yalnızca belirli bir gönderi
+a7606	Gönderi
+a7607	Son gönderilerinizi yükleyip birini seçin veya ID'yi elle girin.
+a7608	Gönderinin veya Reel'in ID'si
+a7609	Gönderileri yükle
+a7610	Seçilen: {media_label}
+a7611	Anahtar kelime …
+a7612	Anahtar kelimeler *
+a7613	Büyük/küçük harf, aksanlar, noktalama ve emojiler fark etmez. Enter ile ekleyin.
+a7614	örn. guide
+a7615	Yorumun altına herkese açık yanıt (dönüşümlü)
+a7616	Birden fazla metin sırayla kullanılır; birçok yorumun altında aynı metin spam sayılabilir. Boş = herkese açık yanıt yok.
+a7617	DM'lerinize bakın 📬
+a7618	Yanıtı kaldır
+a7619	+ Yanıt
+a7620	Doğrudan mesaj
+a7621	Kişinin hikayeye yanıt verdiği sohbete gider.
+a7622	Meta her yorum için tek bir özel yanıta izin verir. Sonrasında kişinin yanıtı 24 saatlik pencereyi açar.
+a7623	İşte rehberiniz, keyifli okumalar!
+a7624	Link (https)
+a7625	Link butonunun yazısı
+a7626	Diğer butonlar (toplamda en fazla 3)
+a7627	“Yanıt” butonları metnini mesaj olarak geri gönderir; böylece bir sohbet veya başka bir otomasyon başlatırsınız.
+a7628	Yanıt
+a7629	Yazı
+a7630	Yanıt metni (boş = buton yazısı)
+a7631	Butonu kaldır
+a7632	+ Buton
+a7633	Mesaj önizlemesi
+a7634	Önizleme
+a7635	Merhaba!
+a7636	Şimdi aç
+a7637	Sonrasında
+a7638	Kişiye eklenecek etiketler
+a7639	Kişi CRM'de oluşturulur (veya tanınır) ve bu etiketleri alır.
+a7640	örn. lead-magnet
+a7641	İş akışı başlat (isteğe bağlı)
+a7642	Yalnızca aktif iş akışları. “Yorum anahtar kelimesi eşleşti” tetikleyicisi başka akışları da başlatır.
+a7643	Hiçbiri
+a7644	Saatte en fazla
+a7645	Spam engeline karşı koruma (1–700)
+a7646	Her kişi doğrudan mesajı yalnızca bir kez alır
+a7647	Kural aktif
+a7648	Kuralı test et
+a7649	Örnek bir yorum yazın, hiçbir şey gönderilmez.
+a7650	Yorum
+a7651	Guide lütfen 🙏
+a7652	Test et
+a7653	Eşleşme:
+a7654	(anahtar kelime “
+a7655	Herkese açık yanıt: “
+a7656	Doğrudan mesaj: “
+a7657	· Butonlar: {v0}
+a7658	Etiketler:
+a7659	Eşleşme yok, bu yorum hiçbir kuralı tetiklemiyor.
+a7660	“{name}” kuralı silinsin mi?
+a7661	Kural silindi
+a7662	Yorumdan DM'e
+a7663	Biri gönderinize “Guide” yorumu yazar; siz herkese açık yanıt verir, linki özelden gönderir, kişiyi oluşturur ve bir iş akışı başlatırsınız.
+a7664	Instagram veya Facebook henüz bağlı değil.
+a7665	Şu bölüme gidin:
+a7666	Ayarlar → Kanallar
+a7667	ve sayfa ID'sini, sayfa token'ını ve Instagram hesabını girin. Meta uygulaması için gereken izinler kılavuzda yazıyor.
+a7668	Eşleşmeler (7 gün)
+a7669	Gönderilen doğrudan mesajlar
+a7670	Başarısız
+a7671	Ayrıntılar “Son eşleşmeler” altında
+a7672	Sınırlandırılan (limit)
+a7673	Kurallar
+a7674	İlk eşleşen kural geçerlidir; belirli bir gönderiye ait kural, tüm gönderiler için olandan önceliklidir.
+a7675	Kapat
+a7676	Aç
+a7677	Hikaye yanıtı
+a7678	Her yorum
+a7679	eşleşme ·
+a7680	mesaj ·
+a7681	herkese açık yanıt
+a7682	· {failed} hata
+a7683	· son: {v0}
+a7684	İlk kuralı oluştur
+a7685	Henüz kural yok.
+a7686	Meta bağlantısı
+a7687	Yorumlar Meta uygulamanızın webhook'u üzerinden gelir.
+a7688	bağlı değil
+a7689	Facebook sayfası
+a7690	Yorumlara abone ol
+a7691	Webhook ve izinler
+a7692	Meta uygulamasındaki Callback URL (Webhooks):
+a7693	Instagram:
+a7694	Alanlar
+a7695	· İzinler
+a7696	Facebook sayfası:
+a7697	Başkalarının hesapları için uygulamaya “Advanced Access” (App Review) gerekir. Kendi hesabınız için geliştirici modu yeterlidir.
+a7698	Meta'nın kuralları
+a7699	Son eşleşmeler
+a7700	Son yorumlara ne olduğu.
+a7701	(Hikaye)
+a7702	· {v0} · DM:
+a7703	zaten aldı
+a7704	· Yanıt: {v0}
+a7705	Henüz hiçbir yorum bir kuralla eşleşmedi.
+a7706	kurulmadı
+a7707	Son gelen: {v0}.
+a7708	Gelen kutusu için diğer kanallar. Token'lar şifrelenmiş olarak saklanır ve bir daha gösterilmez. Maliyetleri ve webhook adreslerini içeren kılavuz:
+a7709	Webhook eksik
+a7710	Botu şuradan
+a7711	@BotFather
+a7712	oluşturun (
+a7713	), token'ı buraya girip kaydedin, ardından
+a7714	“Webhook ayarla”
+a7715	butonuna tıklayın. Ücretsizdir. Özel sohbetler konuşmalara düşer.
+a7716	Bot token'ı
+a7717	123456789:AA…
+a7718	Kampanya linki (yeni müşteri adaylarının kaynağı)

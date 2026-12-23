@@ -1,0 +1,45 @@
+a6025	Görüşme senaryosu
+a6026	Başka senaryo…
+a6027	Başka bir senaryo seç
+a6028	Senaryonun sonu.
+a6029	Adım {n}/{total}
+a6030	İleri
+a6031	Geri
+a6032	Scorecard: {name}
+a6033	Karşılama
+a6034	Merhaba {{contact.first_name}}, ben {{location.name}} firmasından … . Şu an uygun musunuz?
+a6035	Senaryo kaydedildi
+a6036	Senaryoyu düzenle
+a6037	Yeni senaryo
+a6038	Kaydet
+a6039	Ad
+a6040	örn. Web tasarımı ilk görüşmesi
+a6041	Aktif
+a6042	Geçerli olduğu Power Dialer listeleri
+a6043	Listelerde ve pipeline'larda seçim yoksa, daha uygun bir senaryonun olmadığı her yerde geçerlidir.
+a6044	Henüz liste yok.
+a6045	Açık fırsatı şuradaki kişiler için geçerli:
+a6046	Scorecard (isteğe bağlı)
+a6047	Senaryo, görüşme sırasında adını gösterir; puanlama ise sonrasında görüşme analizinde yapılır.
+a6048	Yok
+a6049	Adımlar
+a6050	Yer tutucular: {{contact.first_name}}, {{contact.last_name}}, {{contact.company}}, {{location.name}}. Yanıtlar bir adıma atlar (dallanma) veya senaryoyu bitirir.
+a6051	Adımın başlığı
+a6052	{n}. adımı kaldır
+a6053	Adımın metni
+a6054	Yanıt, örn. İlgilenmiyorum
+a6055	Yanıt
+a6056	Şuraya geç
+a6057	Bitiş
+a6058	Adım
+a6059	Yanıtı kaldır
+a6060	Senaryolar tarayıcı telefonunda ve Power Dialer'da görünür: listeye veya pipeline'a göre, yer tutucular ve dallanmalarla.
+a6061	Senaryo
+a6062	Henüz senaryo yok.
+a6063	pasif
+a6064	{n} adım
+a6065	{l} liste, {p} pipeline
+a6066	her yerde geçerli
+a6067	Düzenle
+a6068	“{name}” senaryosu silinsin mi?
+a6069	Senaryoyu sil: {name}

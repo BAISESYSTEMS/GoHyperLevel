@@ -1,0 +1,22 @@
+a4998	Doğrulama çağrısını başlat
+a4999	Ad (isteğe bağlı)
+a5000	Ardından numara arayan numara olarak seçilebilir. Çağrı gelmediyse pencereyi kapatıp yeniden başlatın.
+a5001	Arayan numara olarak kendi numaranız
+a5002	Kendi numaranızı doğrulayın
+a5003	İlk Twilio numarası ({n})
+a5004	Kaydedildi
+a5005	Kodu girdim
+a5006	+49… biçiminde; numaraya şu anda ulaşılabiliyor olmalı.
+a5007	Numarayı doğrula
+a5008	Numara
+a5009	Kontrol et
+a5010	Twilio numarası yerine mevcut sabit hat veya cep numaranızla arayın: Twilio numarayı bir kez arar, siz de gösterilen kodu tuşlarsınız. Tarayıcı telefonu, Power Dialer, tıkla-ara ve AI çağrıları için geçerlidir. Bu numaraya gelen çağrılar eskisi gibi çalışır.
+a5011	Varsayılan arayan numara
+a5012	Durum
+a5013	Twilio şu anda {n} numarasını arıyor. Açın ve şu kodu tuşlayın:
+a5014	doğrulandı
+a5015	başarısız
+a5016	{code} kodu bekleniyor
+a5017	örn. Ofis
+a5018	{n} arayan numaralardan kaldırılsın mı?
+a5019	Kaldır: {n}

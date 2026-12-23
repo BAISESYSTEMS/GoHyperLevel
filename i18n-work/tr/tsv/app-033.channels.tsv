@@ -1,0 +1,185 @@
+a7719	Linki açıp “Start” butonuna basan herkes, telegram / bot / kampanya kaynağıyla kişi olur; “Telegram botu başlatıldı” tetikleyicisi çalışır.
+a7720	örn. fuar-2026
+a7721	Başlangıçta eklenecek etiketler (virgülle)
+a7722	/start sonrası karşılama (isteğe bağlı)
+a7723	Merhaba {{contact.first_name|}}, mesajınız için teşekkürler! Hemen size dönüş yapacağız.
+a7724	Webhook adresi (“Webhook ayarla” otomatik olarak ayarlar)
+a7725	Webhook ayarlandı, mesajlar artık geliyor
+a7726	Webhook ayarla
+a7727	Bağlantıyı test et
+a7728	Telegram bağlantısı kesilsin mi? Önceki mesajlar korunur.
+a7729	Gateway bağlı
+a7730	Gateway hatası
+a7731	Gateway bağlanıyor …
+a7732	Şuraya gidin:
+a7733	Discord Developer Portal
+a7734	ve botlu bir uygulama oluşturun; şu bölümde:
+a7735	Bot
+a7736	Message Content Intent
+a7737	seçeneğini açın ve token'ı kopyalayın. Bota gelen doğrudan mesajlar ve seçilen kanallardaki mesajlar konuşmaya dönüşür. Ücretsizdir.
+a7738	MTIz…
+a7739	Okunacak kanal ID'leri (virgülle)
+a7740	Kanala sağ tıklayın → ID'yi kopyala (geliştirici modu). Boş = yalnızca doğrudan mesajlar.
+a7741	Botu sunucunuza davet edin
+a7742	Kanal mesajlarını kanalda yanıtla (aksi halde doğrudan mesajla)
+a7743	/support için yanıt (yalnızca o kişi görür)
+a7744	Teşekkürler! Size doğrudan mesajla yanıt vereceğiz.
+a7745	Interactions Endpoint URL (Developer Portal → General Information, /support için)
+a7746	/support komutu kaydedildi (birkaç dakika sonra görünür)
+a7747	/support komutunu kaydet
+a7748	Discord bağlantısı kesilsin mi? Önceki mesajlar korunur.
+a7749	Slack (ekip)
+a7750	yalnızca bildirimler
+a7751	Yeni müşteri mesajları bir Slack kanalında konu dizisi olarak görünür. Dizide yanıt veren, müşteriye kendi kanalından yazar (e-posta, SMS, WhatsApp, Telegram …). Şununla başlayan mesajlar:
+a7752	dahili kalır.
+a7753	Tür
+a7754	Slack uygulaması (yanıtlı)
+a7755	Yalnızca Incoming Webhook
+a7756	Bot User OAuth Token
+a7757	Kanal ID'si
+a7758	Kanal → Ayrıntılar → en altta; botu /invite ile kanala ekleyin
+a7759	C0123ABCD
+a7760	Slack'ten yanıtlar
+a7761	Signing Secret (Slack'ten gelen yanıtlar için)
+a7762	Basic Information → App Credentials
+a7763	Event Subscriptions için Request URL (bot olayları: message.channels, message.groups)
+a7764	Incoming Webhook adresi
+a7765	Hangi kanallar iletilsin? (seçim yoksa tümü)
+a7766	Test mesajı
+a7767	Slack bağlantısı kesilsin mi?
+a7768	Kişilere push
+a7769	{subscribers} abonelik
+a7770	Huni ve web sitelerinizin ziyaretçileri tarayıcı bildirimlerine izin verebilir (sol alttaki zil). Form doldurdukları anda abonelik kişiye bağlanır; ardından gönderimi şu iş akışı işlemi yapar:
+a7771	“Kişiye push”
+a7772	. Ücretsizdir, üçüncü taraf hizmet gerekmez.
+a7773	Huni ve sitelerde zili göster
+a7774	Zil metni
+a7775	Penceredeki başlık
+a7776	Penceredeki açıklama
+a7777	Abonelik linki (e-postalar veya başka web siteleri için de)
+a7778	{subscribers} abonelikten {linked} tanesi zaten bir kişiye bağlı.
+a7779	Dosya linki (isteğe bağlı)
+a7780	Görsel, PDF, ses veya video için https linki; metin, görsel altı yazısı olur (en fazla 1024 karakter).
+a7781	Yalnızca Telegram botunu başlatmış kişilere gider.
+a7782	Metin (en fazla 2000 karakter)
+a7783	Yalnızca daha önce Discord üzerinden yazmış kişilere gider (doğrudan mesaj).
+a7784	Başlık (boş = firma adı)
+a7785	Metin (en fazla 300 karakter)
+a7786	Dokununca açılacak link (isteğe bağlı)
+a7787	Kişinin bildirimlere izin verdiği tüm cihazlara gider (Ayarlar → Diğer kanallar → Push).
+a7788	Yalnızca kampanya (boş = hepsi)
+a7789	t.me/<bot>?start=… linkinde ?start= sonrasındaki kısım
+a7790	WhatsApp bağlantısı kesilsin mi? Önceki mesajlar korunur.
+a7791	Messenger ve Instagram bağlantısı kesilsin mi? Önceki mesajlar korunur.
+a7792	Meta uygulamasında webhook
+a7793	developers.facebook.com adresindeki uygulamada şu bölümde
+a7794	WhatsApp → Configuration
+a7795	Messenger/Instagram → Webhooks
+a7796	bunları girin ve
+a7797	alanına abone olun. Adım adım kılavuz:
+a7798	Webhook bilgileri
+a7799	Geri çağırma URL'si (Callback URL)
+a7800	Verify token
+a7801	App secret
+a7802	Meta uygulaması → Settings → Basic. Gelen her mesaj bununla doğrulanır; secret olmadan hiçbir şey kabul edilmez.
+a7803	App secret'ı yapıştırın
+a7804	Son gelen: {v0}
+a7805	Henüz hiçbir şey alınmadı
+a7806	Yeni bir verify token oluşturulsun mu? Ardından Meta uygulamasına yeniden girilmesi gerekir.
+a7807	Yeni verify token
+a7808	Yeni verify token oluştur
+a7809	WhatsApp Business
+a7810	Görünen ad:
+a7811	Telefon numarası ID'si
+a7812	WhatsApp → API Setup: “Phone number ID” (telefon numarasının kendisi değil)
+a7814	WhatsApp Business hesap ID'si
+a7815	“WhatsApp Business Account ID”, şablonlar için gerekli
+a7817	Kalıcı erişim token'ı
+a7818	Business Manager'daki bir sistem kullanıcısından (süresi dolmaz), yetkiler: whatsapp_business_messaging + whatsapp_business_management
+a7819	EAAG…
+a7820	WhatsApp bağlantısını kes
+a7822	Sayfa “
+a7823	· Instagram @
+a7824	Sayfa ID'si
+a7825	Facebook sayfası → About → Page transparency veya Meta Business Suite
+a7827	Sayfa erişim token'ı
+a7828	Sayfanın kalıcı token'ı (sistem kullanıcısı), yetkiler: pages_messaging (Instagram için + instagram_manage_messages)
+a7829	Instagram hesap ID'si (isteğe bağlı)
+a7830	Sayfaya bağlı Instagram profesyonel hesabının ID'si
+a7832	Messenger ve Instagram bağlantısını kes
+a7833	Kontrol ediliyor…
+a7834	Uygulamayı WhatsApp hesabına (bu geri çağırma URL'siyle) ve Facebook sayfasına abone eder
+a7835	Abone olunuyor…
+a7836	Meta'da webhook'lara abone ol
+a7837	Graph API
+a7838	Maliyet:
+a7839	24 saatlik pencere içindeki yanıtlar ücretsizdir; pencere dışındaki WhatsApp şablonları mesaj başına ücretlendirilir (Meta fiyat listesi). Messenger ve Instagram ücretsizdir.
+a7840	Gönderim şekli
+a7841	24 saatlik pencerede metin, dışında şablon
+a7842	Yalnızca metin (sadece 24 saatlik pencerede çalışır)
+a7843	Her zaman şablon
+a7844	Şablonlar yüklenemedi: {error}
+a7845	Şablon (pencere dışında)
+a7846	Şablon
+a7847	Metin veya {{contact.first_name}}
+a7848	Haritayı aç
+a7849	Dosya artık Meta'da mevcut değil
+a7850	Çıkartma
+a7851	Görsel
+a7852	Dosyayı aç
+a7853	{n} sa. kaldı
+a7854	{n} dk. kaldı
+a7855	24 saatlik pencere açık · {v0}
+a7856	Pencere kapalı (son mesaj 24 saatten eski), yalnızca onaylı şablonlar
+a7857	Kişi henüz WhatsApp'tan yazmadı; ilk mesaj bir şablon olmalı
+a7858	Pencere kapalı; {label} üzerinden ancak kişi yeniden yazınca devam edilebilir
+a7859	Video
+a7860	Belge
+a7861	Bu şablonda yer tutucu yok.
+a7863	Kişide “Rahatsız etmeyin” açık. Yine de gönderilsin mi?
+a7864	Gönderilmedi: {error}
+a7865	{v0} üzerinden gönderildi
+a7866	{v0} mesajı, alıcı: {v1}
+a7867	Serbest metin ancak kişiden mesaj gelince mümkün; lütfen “Şablon” seçin
+a7868	Serbest metin ancak kişiden mesaj gelince mümkün
+a7869	Şablonlar için WhatsApp Business hesap ID'si eksik:
+a7870	Onaylı şablon yok. Şablonları Meta'nın WhatsApp Manager aracında oluşturursunuz; onaylandıktan sonra burada görünür.
+a7871	Şablon seçin…
+a7872	Pazarlama
+a7873	Destek
+a7874	Kod
+a7875	– desteklenmiyor
+a7876	{length} / {limit} karakter
+a7877	Şablonlar kategoriye göre bir Meta ücretine tabidir.
+a7878	{label} kaydedildi ve aktif
+a7879	eksik
+a7880	(isteğe bağlı)
+a7881	•••••• kayıtlı
+a7882	Gönderen adı
+a7883	Gönderen e-postası (sağlayıcıda doğrulanmış)
+a7884	Yanıt adresi (isteğe bağlı)
+a7885	Boş: yanıtlar gönderen e-postasına gider. Oraya posta ulaşmıyorsa okuduğunuz bir adres girin.
+a7886	Teslimat bildirimleri ve gelen postalar için webhook
+a7887	Teslimat bildirimleri için webhook
+a7888	Teslimat raporları ve gelen SMS'ler için webhook
+a7889	{v0} kontrolü:
+a7890	Webhook adresi ilk kayıttan sonra görünür.
+a7891	Kaydet ve etkinleştir
+a7892	{label} erişim bilgileri silinsin mi?
+a7893	Erişim bilgilerini sil
+a7894	Son bildirim: {v0}.
+a7895	Kanalda yanıt
+a7896	https://… (görsel, PDF, ses veya video)
+a7897	Dosya linki
+a7898	karakter
+a7899	Dosya linki ekle
+a7900	Push {v0} cihaza gönderildi
+a7901	Tarayıcı bildirimi, alıcı:
+a7902	cihaz
+a7903	cihaz
+a7904	Kısa metin
+a7905	Dokununca açılacak link (https://…, isteğe bağlı)
+a7906	{length} / 300 karakter
+a7907	Dosya artık mevcut değil
+a7908	veya
+a7909	bağlı

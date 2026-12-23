@@ -1,0 +1,305 @@
+a5020	Numara {v0}
+a5021	Ad
+a5022	Örneğin “Ana numara” veya “Google reklamları sonbahar”.
+a5023	Tür
+a5024	Takip numarası tek bir kampanyaya (el ilanı, reklam) aittir. Havuz numaralarını ise web sitesi her ziyaretçi için değiştirir.
+a5025	örn. google
+a5026	Ortam
+a5027	örn. cpc, flyer
+a5028	Kampanya
+a5029	örn. sonbahar-kampanyasi
+a5030	Havuz
+a5031	— lütfen seçin —
+a5032	Bu numaraya gelen çağrı nereye gitsin?
+a5033	— telefon menüsü seçin —
+a5034	— grup seçin —
+a5035	— kişi seçin —
+a5036	Posta kutusunun adı, örn. Satış
+a5037	Normal akış: çalışma saatlerinde cep telefonunuza ve tarayıcı telefonlarına yönlendirme, diğer zamanlarda AI telefon ajanı veya sesli mesaj.
+a5038	Bu kişinin tarayıcı telefonunda çalar. Açık değilse normal akış devreye girer.
+a5039	Numara satın alındı
+a5040	Numara satın al
+a5041	Numara Twilio hesabınız üzerinden satın alınır ve orada aylık ücreti vardır. Aşağıda açıkça onaylamadan hiçbir şey satın alınmaz.
+a5042	Ülke
+a5043	İki harf, örn. DE, AT, CH
+a5044	Alan kodu
+a5045	örn. Berlin için 30
+a5046	Şu rakamları içersin
+a5047	İstediğiniz rakamlar, örn. 777
+a5048	Numara ara
+a5049	Müsait numaralar
+a5050	Beta
+a5051	/ay
+a5052	Bu ölçütlere uyan numara yok. Alan kodunu veya istediğiniz rakamları boş bırakın.
+a5053	Adres
+a5054	Bu Twilio hesabında bu ülke için henüz adres yok.
+a5055	Twilio'nun bu numara için doğruladığı adres.
+a5056	— yok —
+a5057	(doğrulanmadı)
+a5058	Regulatory Bundle
+a5059	Yalnızca onaylanmış bundle'larla numara satın alınabilir.
+a5060	Henüz onaylanmış bundle yok. Twilio'nun incelemesi genellikle birkaç iş günü sürer.
+a5061	— yok —
+a5062	onaylandı
+a5063	Bunun için Twilio'da hâlâ eksikler var:
+a5064	ülkede bir adres
+a5065	onaylanmış bir Regulatory Bundle
+a5066	İkisini de Twilio konsolunda oluşturun:
+a5067	Adresler
+a5068	Regulatory Bundles
+a5069	. Ardından bu pencereyi yeniden açın.
+a5070	örn. Ana numara
+a5071	Kullanım yeri
+a5072	Twilio'dan {v0} numarasını satın alıyorum{v1}.
+a5073	– aylık {monthly} {currency} karşılığında
+a5074	(Twilio fiyat listesine göre aylık ücretli)
+a5075	Havuz: {name}
+a5076	Yeni numara havuzu
+a5077	Havuz, web sitenizdeki telefon numarasını ziyaretçinin geldiği kaynağa göre değiştirir. Biri aradığında çağrı ilgili kampanyayla eşleştirilir. Havuzda ne kadar çok numara varsa, aynı anda o kadar çok ziyaretçi kendine özel bir numara görebilir.
+a5078	örn. Web sitesi
+a5079	Web sitesinde yazdığı şekliyle numara
+a5080	Sayfa metnindekiyle birebir aynı yazın, çünkü bu yazım değiştirilecek.
+a5081	Yedek numara
+a5082	Havuzda boş yer kalmadığında gösterilir (bu numaraya gelen çağrılar “kaynaksız” sayılır).
+a5083	isteğe bağlı
+a5084	Yalnızca şu kaynaklarda değiştir
+a5085	Boş = kampanyadan veya arama motorundan gelen tüm ziyaretçiler. Örnekler: google/cpc, facebook, newsletter.
+a5086	Kaynak + Enter
+a5087	Ziyaret süresi (dakika)
+a5088	Bir numaranın ziyaretçiye ayrılı kaldığı süre.
+a5089	Sonradan gelen çağrıyı eşleştirme süresi (dakika)
+a5090	Sayfadan ayrılıp sonra arayanlar için.
+a5091	Tüm numaralar doluysa
+a5092	Yedek numarayı göster
+a5093	En eski numarayı paylaş
+a5094	Yalnızca bu alanda (CSS seçicisi, isteğe bağlı)
+a5095	Örneğin header veya .contact. Boş bırakılırsa tüm sayfa.
+a5096	Bu projenin huni ve açılış sayfalarına otomatik ekle
+a5097	Havuz açık
+a5098	Havuzdaki numaralar
+a5099	Henüz numara yok. Önce numara satın alın (tür: “Havuz numarası”).
+a5100	Web sitesi için havuzlar
+a5101	Web sitesi her ziyaretçiye geldiği kaynağa göre ayrı bir numara gösterir. Böylece çağrılar kampanya, reklam veya arama terimiyle eşleştirilir.
+a5102	Yeni havuz
+a5103	Numara
+a5104	Sil: {name}
+a5105	“{name}” havuzu silinsin mi? Numaralar takip numarası olarak kalır.
+a5106	Yerini aldığı numara: “
+a5107	aktif ziyaret ·
+a5108	çağrı (30 gün)
+a5109	Henüz havuz yok. Bir havuz oluşturun, havuz numaraları satın alın ve snippet'i web sitenize ekleyin.
+a5110	Snippet, web sitenizin
+a5111	<head>
+a5112	bölümüne eklenir. Yukarıdan kapatmadığınız sürece bu projenin huni ve açılış sayfalarına otomatik eklenir. Kampanyadan gelmeyen ziyaretçiler normal numarayı görmeye devam eder.
+a5113	Kaynağa göre çağrılar
+a5114	{from} – {to}
+a5115	Son 30 gün
+a5116	Çağrılar
+a5117	{answered} yanıtlandı · {missed} cevapsız
+a5118	Kendine özel numara gören ziyaretler
+a5119	Kaynak / ortam / kampanya
+a5120	Yanıtlandı
+a5121	Cevapsız
+a5122	Ort. süre
+a5123	Arayanlar
+a5124	Henüz kaynağı bilinen çağrı yok. Biri takip veya havuz numarasını aradığında burada görünür.
+a5125	Numaraları ajans veya ayarlara erişimi olan üyeler yönetir.
+a5126	{v0} Twilio'ya iade edilsin mi? Numara sonradan geri alınamaz.
+a5127	Numara iade edildi
+a5128	Telefon sistemi henüz kurulmadı. Önce Account SID ve Auth Token girin (Ayarlar → Telefon sistemi), ardından numara satın alıp atayabilirsiniz.
+a5129	Telefon numaraları
+a5130	Her numara bir telefon menüsüne, gruba, kişiye veya cep telefonuna, ya da normal akışa yönlendirir.
+a5131	Çağrılar / 30 gün
+a5132	İade et: {number}
+a5133	Twilio'ya iade et
+a5134	Normal akış
+a5135	· Kampanya: {v0}
+a5136	Henüz numara yok. Twilio numaralarınızı telefon sistemi ayarlarına girin veya buradan bir numara satın alın.
+a5137	İade edildi:
+a5138	Otomatik
+a5139	– bağlantı yok
+a5140	Bu sağlayıcının ses listesi yok, sesi metin olarak girin.
+a5141	Ses
+a5142	Sağlayıcının ses ID'si. Boş = sağlayıcının varsayılan sesi.
+a5143	Varsayılan ses
+a5144	Yükleniyor …
+a5145	{length} ses
+a5146	Sesleri yükle
+a5147	Sesi test et
+a5148	Bu metni yukarıdaki ayarlarla seslendirir (kaydedilmemiş değişiklikler de geçerlidir).
+a5149	Seslendiriliyor …
+a5150	Oynat
+a5151	Varsayılan model
+a5152	karakter ·
+a5153	Hiçbir şey kaydedilmedi.
+a5154	(bir şey algılanmadı)
+a5155	Bu tarayıcı ses kaydı yapamıyor (mikrofon testi mümkün değil).
+a5156	Kaydı bitir
+a5157	Tanınıyor …
+a5158	Mikrofonu test et
+a5159	● Kayıt sürüyor, bir cümle söyleyin
+a5160	Henüz kendi sesinizle yapılan görüşme yok. Yanıt süreleri burada görünür.
+a5161	tipik (medyan)
+a5162	en yavaş %5
+a5163	Konuşma tanıma
+a5164	Yapay zeka yanıtı
+a5165	Seslendirme
+a5166	Kesilen turlar
+a5167	Ne zaman
+a5168	Yöntem
+a5169	Tanıma
+a5170	Yapay zeka
+a5171	Canlı
+a5172	Tur sayısı
+a5173	· kesildi
+a5174	Kendi sağlayıcınızla (BYOK) konuşun ve dinleyin: AI ajanı ve telefon için seslendirme, mikrofon tuşu ve sesli mesajlar için konuşma tanıma. Anahtarların yeri:
+a5175	AI sağlayıcıları
+a5176	; maliyet sağlayıcıdaki hesabınıza yansır.
+a5177	Henüz bağlı bir ses sağlayıcısı yok. Şuradaki
+a5178	bölümünden örn. OpenAI, ElevenLabs, Deepgram, Cartesia, Azure, Google veya yerel bir ses sunucusu (Kokoro, Whisper) ekleyin. Sağlayıcı olmadan her şey eskisi gibi kalır.
+a5179	bağlı değil
+a5180	Sağlayıcı
+a5181	Otomatik seçeneği, AI sağlayıcıları altındaki “Seslendirme” eşleştirmesini kullanır.
+a5182	Model (isteğe bağlı)
+a5183	Boş = bağlantının varsayılanı.
+a5184	örn. gpt-4o-mini-tts
+a5185	Hız: {v0}×
+a5186	Her sağlayıcı hızı değiştiremez.
+a5187	Konuşma hızı
+a5188	Stil talimatı (isteğe bağlı)
+a5189	Yalnızca OpenAI gpt-4o-mini-tts: “Muayenehanede telefondaki gibi sıcak ve sakin.”
+a5190	Otomatik seçeneği, AI sağlayıcıları altındaki “Transkripsiyon” eşleştirmesini kullanır.
+a5191	örn. gpt-4o-transcribe, nova-3
+a5192	Telefon (AI telefon ajanı)
+a5193	Telefonda ses ve dinleme
+a5194	Twilio (varsayılan): Amazon Polly ve Google'ın Almanca sesleri
+a5195	Kendi sağlayıcınız: kendi sesiniz ve konuşma tanımanız
+a5196	Aktarım
+a5197	Canlı akış: Twilio sunucunuza bir WebSocket bağlantısı açar (herkese açık https adresi gerekir). Kayıtlı turlar: her cümleden sonra ses kaydedilir, tanınır ve yanıt oynatılır. Söz kesilemez.
+a5198	Telefonda yukarıdakinden farklı sağlayıcı veya ses kullan
+a5199	Telefon sesinin sağlayıcısı
+a5200	Konuşma tanıma sağlayıcısı
+a5201	Telefon sesi (isteğe bağlı)
+a5202	yukarıdaki gibi
+a5203	Modeller (isteğe bağlı)
+a5204	Tanıma
+a5205	ElevenLabs ile WebSocket üzerinden konuş (daha da hızlı başlangıç)
+a5206	Ajan yanıt verene kadar bekleme: {endpoint_ms} ms
+a5207	Ajanın, arayanın sözünü bitirdiğini kabul etmesi için gereken sessizlik süresi.
+a5208	Yanıt öncesi bekleme
+a5209	Arayanlar ajanın sözünü kesebilsin
+a5210	Yanıt uzun sürerse “Bir saniye lütfen” desin
+a5211	Sonraki çağrı
+a5212	(kayıtlı ayarlarla)
+a5213	Twilio sesi (varsayılan).
+a5214	· Ses:
+a5215	· Tanıma:
+a5216	(canlı)
+a5217	(cümle cümle)
+a5218	Twilio erişimi ve numara hâlâ eksik (Ayarlar → Telefon sistemi).
+a5219	AI telefon ajanı için AI asistanının açık olması gerekir (Ayarlar → Telefon sistemi).
+a5220	Kendi sağlayıcınız görüşmenin ortasında devre dışı kalırsa Twilio konuşmaya devam eder; çağrı asla sessiz kalmaz.
+a5221	Son çağrıların yanıt süreleri
+a5222	HyperLevel Agent
+a5223	Ajan penceresindeki mikrofon tuşu: kaydedin, tanıtın, metni kontrol edip gönderin. Herkes bunu kendine göre ayarlayabilir. CRM'deki değişiklikleri her zaman kendiniz onaylarsınız; sesli komutlar hiçbir şeyi onaylamaz.
+a5224	Ajanın yanıtlarını sesli oku (herkes için varsayılan)
+a5225	Tanınan metni kontrol etmeden hemen gönder
+a5226	Sesli mesajlar
+a5227	Sesli mesajları kendi konuşma tanıma sağlayıcınızla yazıya dök
+a5228	Sonraki adımı da içeren kısa bir özet ekle (AI asistanını kullanır)
+a5229	Metin, çağrıda ve gelen kutusunda görünür. Bu durumda Twilio'nun transkripsiyonunu kapatın (Ayarlar → Telefon sistemi).
+a5230	Son
+a5231	günlük kullanım
+a5232	karakter seslendirildi (
+a5233	istek) ·
+a5234	kayıt tanındı ·
+a5235	görüşme kendi sesinizle ({v0} dk.)
+a5236	Ücret sağlayıcı tarafından alınır; burada yalnızca HyperLevel'in ne kadar istek gönderdiğini görürsünüz.
+a5237	Zamanlama: {name}
+a5238	Yeni zamanlama
+a5239	Örneğin “Ofis” veya “Destek, hafta içi”.
+a5240	Açılış saatleri
+a5241	{label}: başlangıç
+a5242	{label}: bitiş
+a5243	Zaman aralığını kaldır
+a5244	＋ Mola ekle
+a5245	Gece yarısını aşan bir aralık (22:00 – 02:00) ertesi sabaha kadar geçerlidir.
+a5246	Resmi tatiller
+a5247	Resmi tatillerde kapalı say
+a5248	Eyalet
+a5249	Seçim yapılmazsa yalnızca ülke genelindeki tatiller geçerlidir.
+a5250	yalnızca ülke geneli
+a5251	Kontrol için
+a5252	Bu yılın tatillerini göster
+a5253	Özel tatiller ve özel saatler
+a5254	24-12 veya 2026-12-24
+a5255	Ad, örn. firma tatili
+a5256	kapalı
+a5257	Kaydı kaldır
+a5258	Özel saat
+a5259	Özel saat başlangıcı
+a5260	Özel saat bitişi
+a5261	＋ Kayıt
+a5262	“24-12” her yıl, “2026-12-24” yalnızca bir kez geçerlidir. Kendi kayıtlarınız resmi tatillerden önceliklidir.
+a5263	Zamanlamalar
+a5264	Ne zaman açık olduğunuz: molalar, resmi tatiller ve kendi özel saatlerinizle. Telefon menüsü zamanlamaya bakar ve buna göre yönlendirir.
+a5265	şu anda açık
+a5266	şu anda kapalı
+a5267	“{name}” zamanlaması silinsin mi?
+a5268	hiç açık değil
+a5269	Henüz zamanlama yok. Zamanlama olmadan menü, telefon sistemi ayarlarındaki çalışma saatlerini kullanır.
+a5270	Grup
+a5271	Grup: {name}
+a5272	Yeni çağrı grubu veya bekleme kuyruğu
+a5273	örn. Destek
+a5274	Arayanlar, biri müsait olana kadar müzik eşliğinde bekler.
+a5275	Grupta bir tur çalar, ardından taşma yönlendirmesi devreye girer.
+a5276	Bekleme kuyruğu (arayanlar bekler)
+a5277	Çağrı grubu (tek tur)
+a5278	Dağılım
+a5279	Üyeler
+a5280	Kişiler tarayıcı telefonunda çalar; yalnızca orada ulaşılabilirken ve izinde ya da başka bir görüşmede değilken. Numaralar her zaman çalar.
+a5281	Bu projede henüz ekip üyesi yok.
+a5282	Numara ekleyin, örn. +49151…
+a5283	Numaralar
+a5284	Ekle
+a5285	Tarayıcı telefonu
+a5286	yukarı taşı
+a5287	aşağı taşı
+a5288	Kaldır: {name}
+a5289	Deneme başına çalma süresi (saniye)
+a5290	En uzun bekleme (saniye)
+a5291	Ardından taşma yönlendirmesi devreye girer.
+a5292	Bekleme müziği
+a5293	Kendi müziğinizi “Ses” sekmesinden yüklersiniz.
+a5294	Yerleşik melodi
+a5295	Bekleme öncesi karşılama (isteğe bağlı)
+a5296	Tüm temsilcilerimiz şu anda görüşmede.
+a5297	Kuyruktaki sırayı anons et
+a5298	Bekleme süresi dolduğunda veya kimseye ulaşılamadığında
+a5299	Kimse açmazsa
+a5300	Taşma
+a5301	Posta kutusunun adı
+a5302	Bunun için anons (isteğe bağlı)
+a5303	{answered} yanıtlandı
+a5304	Beklerken kapattı
+a5305	{overflowed} çağrı taşma ile
+a5306	Bekleme süresi
+a5307	en uzun {v0}
+a5308	20 sn. içinde yanıtlandı
+a5309	Çağrı grupları ve bekleme kuyrukları
+a5310	Tek çağrı için birden fazla kişi veya numara: hepsi aynı anda, sırayla veya dönüşümlü. Kuyrukta arayanlar, biri müsait olana kadar müzik ve sıralarını duyar.
+a5311	Yeni grup
+a5312	Sayılar
+a5313	“{name}” silinsin mi?
+a5314	Bekleme kuyruğu
+a5315	Çağrı grubu
+a5316	Üye
+a5317	· Numara {v0}
+a5318	Henüz grup yok. Çağrıları birlikte yanıtlayan bir ekip oluşturun.
+a5319	Lütfen MP3 veya WAV dosyası seçin.
+a5320	Yüklendi
+a5321	Kayıt oluşturuldu
+a5322	Yeni ses dosyası
+a5323	Twilio MP3 ve WAV oynatır. Menüler için anonslar, kuyruk için müzik, Power Dialer için sesli mesaj bırakma kayıtları.
+a5324	örn. Ana numara karşılaması

@@ -1,0 +1,189 @@
+a10347	Kapat
+a10348	Diğer işlemler
+a10349	Emin misiniz?
+a10350	Lütfen onaylayın
+a10351	Evet, devam et
+a10352	Tamam
+a10353	Onaylamak için “{word}” yazın
+a10354	Kaldır: {tag}
+a10355	Etiket + Enter
+a10356	Kopyala
+a10357	Kopyalandı ✓
+a10358	Yükleniyor
+a10359	Yer tutucular:
+a10360	alan
+a10361	yedek değerle:
+a10362	değerli müşterimiz
+a10363	Bilinmiyor
+a10364	az önce
+a10365	{n} dk. önce
+a10366	{n} sa. önce
+a10367	{n} gün önce
+a10368	sırada
+a10369	gönderildi
+a10370	teslim edildi
+a10371	okundu
+a10372	kaydedildi (gönderilmedi)
+a10373	başarısız
+a10374	ulaştırılamadı
+a10375	spam olarak bildirildi
+a10376	alındı
+a10377	spam (engellendi)
+a10378	Taslak
+a10379	bağlanıyor
+a10380	çalıyor
+a10381	sürüyor
+a10382	yanıtlandı
+a10383	cevapsız
+a10384	Sesli mesaj
+a10385	meşgul
+a10386	ulaşılamadı
+a10387	iptal edildi
+a10388	Bu normalden uzun sürüyor, bağlantı zayıf olabilir.
+a10389	Yeniden yükle
+a10390	Çevrimdışı verileri sil
+a10391	Uygulama başlatılamadı
+a10392	Bu bölüm yüklenemedi, yeni bir sürüm yayınlanmış olabilir.
+a10393	Dil: {name}
+a10394	Dil
+a10395	Tüm cihazlarınızda sizin için geçerlidir. Henüz çevrilmemiş bölümler şimdilik Almanca kalır.
+a10396	Canvas'a ekle
+a10397	Bu akışı bir Canvas panosuna diyagram olarak çiz
+a10398	Bir Canvas panosuna canlı kart olarak koy
+a10399	Yeni pano
+a10400	İş akışını Canvas'a diyagram olarak çiz
+a10401	Canvas'a ekle: {kind}
+a10402	Canvas'a ekle
+a10403	Tetikleyiciyi, adımları ve dalları akış şeması olarak çizer; çerçeve iş akışına geri bağlanır.
+a10404	Kart her zaman kaydın güncel durumunu gösterir ve çift tıklayınca kaydı açar.
+a10405	Hangi panoya?
+a10406	+ Yeni pano
+a10407	Yeni panonun adı
+a10408	Görev
+a10409	Randevu
+a10410	Proje
+a10411	Rapor
+a10412	açıldı
+a10413	tıklandı
+a10414	+{n} otomatik
+a10415	Bir kişi değil, otomatik istekler: Apple Mail görselleri önceden yükler, Gmail görsel proxy'si teslimat sırasında yükler, güvenlik tarayıcıları ise gönderimden saniyeler sonra linkleri kontrol eder. Bunlar açılma veya tıklama sayılmaz ve otomasyon başlatmaz.
+a10416	QR kod
+a10417	QR kod: {title}
+a10418	QR kod: {title}
+a10419	Telefon kamerasıyla tarayın
+a10420	Dosya boyutu
+a10421	Küçük (256 px)
+a10422	Orta (512 px)
+a10423	Büyük (1024 px)
+a10424	Poster (2048 px)
+a10425	Renk
+a10426	Koyu renkler en iyi taranır.
+a10427	Çok açık, kod bu renkle zor taranır. Lütfen daha koyu bir renk seçin.
+a10428	QR kod rengi
+a10429	Dayanıklı (çıkartma, el ilanı ve küçük baskılar için)
+a10430	PNG indir
+a10431	SVG indir
+a10432	Baskı sayfası
+a10433	Başlık, büyük bir kod ve altında link içeren tek sayfa; asmak veya masaya koymak için.
+a10434	Başlık
+a10435	Kodun altındaki metin
+a10436	Sayfayı yazdır
+a10437	Bu linki kullanarak HyperLevel'in geliştirilmesine destek olursunuz; sizin için hiçbir şey değişmez.
+a10438	Bu kurulumun işleticisine ait iş ortağı linki; sizin için hiçbir şey değişmez.
+a10439	İş ortağı linki: {hint}
+a10440	İş ortağı linki
+a10441	{name} sitesinde hesap oluştur
+a10442	Hesap oluştur
+a10443.one	{n} gün
+a10443.other	{n} gün
+a10444	{n} dk.
+a10445	{n} Mn
+a10446	{n} B
+a10448	Diğer
+a10449	Bu dönemde veri yok.
+a10450	Toplam
+a10451	Önceki dönem
+a10452	+ {n} tane daha (tablo)
+a10453	{label} (önceki dönem)
+a10454	Toplam
+a10455	Yalnızca ilk {n} satır. Filtre veya “Top N” kullanın.
+a10456	Çizgi grafik için bir gruplama seçin, tercihen bir tarih (örn. “Oluşturulma tarihi · Hafta”).
+a10457	Bu grafik için bir gruplama seçin.
+a10458	Yığılmış sütunlar için iki gruplama seçin (örn. kullanıcı ve durum).
+a10459	Çubuklar tek bir gruplama gösterir; iki gruplama için “Yığılmış” veya “Sütunlar” seçin.
+a10460	Isı haritası için iki gruplama seçin (örn. haftanın günü ve saat).
+a10461	Huni {label}
+a10462	 (önceki aşamaya göre {pct})
+a10463	Isı haritası {label}
+a10464	{n} puan
+a10465	Önceki dönem: {value}
+a10466	Kaydet
+a10467	Kaydedildi
+a10468	Vazgeç
+a10469	Sil
+a10470	Silindi
+a10471	Düzenle
+a10472	Kaldır
+a10473	Oluştur
+a10474	Oluşturuldu
+a10475	Geri
+a10476	İleri
+a10477	Bitti
+a10478	Ara
+a10479	Ara…
+a10480	Tümü
+a10481	Ad
+a10482	E-posta
+a10483	Telefon
+a10484	Firma
+a10485	Not
+a10486	Durum
+a10487	Tarih
+a10488	Tutar
+a10489	Açıklama
+a10490	Başlık
+a10491	Kaynak
+a10492	Etiketler
+a10493	Kişi
+a10494	Kişiler
+a10495	Şifre
+a10496	Gönder
+a10497	Aç
+a10498	aktif
+a10499	kapalı
+a10500	seçin…
+a10501	Hiçbir şey bulunamadı.
+a10502	Çıkış yap
+a10503	Dosya 8 MB'tan büyük
+a10504	Yüklemelerden görsel seç
+a10505	Yüklemelerden dosya seç
+a10506	Henüz yükleme yok.
+a10507	https://… veya yükleyin
+a10508	Yükleniyor…
+a10509	Yükle
+a10510	Yüklemelerden
+a10511	AI görseli
+a10512	Metin
+a10513	Kalın
+a10514	İtalik
+a10515	Ara başlık
+a10516	Küçük başlık
+a10517	Liste
+a10518	Numaralı liste
+a10519	Alıntı
+a10520	Link
+a10521	Link adresi (https://…)
+a10522	link metni
+a10523	Video (YouTube, Vimeo, Loom, MP4)
+a10524	Video linki (YouTube, Vimeo, Loom veya https://….mp4)
+a10525	Ayırıcı
+a10526	Görsel yükle
+a10527	Yüklemelerden görsel
+a10528	Metin (Markdown)
+a10529	Markdown: **kalın**, *italik*, ## Başlık, - liste, [Link](https://…), ![Görsel](https://…); yalnızca bir YouTube/Vimeo linki içeren satır videoya dönüşür.
+a10530	Görünen ad
+a10531	+ Dosya yükle
+a10532	PDF veya görsel, en fazla 8 MB; yalnızca erişimi olan üyeler indirebilir.
+a10533	Yeni konum: {n} / {total}
+a10534	Ok tuşları kutucuklar arasında geçiş yapar, Alt+Shift+ok tuşları kutucuğu taşır.
+a10535	Sırayı sıfırla
