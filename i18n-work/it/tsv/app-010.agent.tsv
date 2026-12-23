@@ -1,0 +1,136 @@
+a2434	Sola lettura
+a2435	Chiedi prima di modificare
+a2436	Prenota appuntamenti
+a2437	Autonomo
+a2438	in corso
+a2439	completato
+a2440	bloccato
+a2441	in attesa
+a2442	non eseguito
+a2443	in corso…
+a2444	Errore
+a2445	bloccato (sola lettura)
+a2446	rifiutato
+a2447	da approvare
+a2448	aperto
+a2449	Annulla: {label}
+a2450	Annulla modifica
+a2451	Dati inseriti
+a2452	Risultato
+a2453	Workflow
+a2454	Pianificazione
+a2455	Risposta automatica
+a2456	App
+a2457	MCP
+a2458	Focus
+a2459	Conferma
+a2460	Esce verso l'esterno o non si può annullare: controlla
+a2461	Modifica: conferma
+a2462	Destinatario
+a2463	Esegui
+a2464	Rifiuta
+a2465	sì
+a2466	no
+a2467	In copia
+a2468	Oggetto
+a2469	Testo
+a2470	Messaggio
+a2471	Nome
+a2472	Titolo
+a2473	Nome
+a2474	Cognome
+a2475	Email
+a2476	Telefono
+a2477	Azienda
+a2478	Importo
+a2479	Valore
+a2480	Totale (centesimi)
+a2481	Prezzo (centesimi)
+a2482	Scadenza
+a2483	Inizio
+a2484	Fine
+a2485	Data
+a2486	Stato
+a2487	Tag
+a2488	Tag
+a2489	Canale
+a2490	Descrizione
+a2491	Note
+a2492	Nota
+a2493	Contatto
+a2494	Opportunità
+a2495	Pipeline
+a2496	Fase
+a2497	Fattura
+a2498	Responsabile
+a2499	Nessuna connessione al server: controlla la rete e riprova.
+a2500	La sessione è scaduta: accedi di nuovo.
+a2501	Il server non risponde al momento: riprova tra poco.
+a2502	Invia di nuovo
+a2503	Interrotto.
+a2504	Non ho capito nulla: parla di nuovo.
+a2505	{name}: al massimo 8 MB
+a2506	Nota: il modello scelto non può vedere le immagini.
+a2507	Bridge: avvio in corso…
+a2508	Bridge: in attesa di {device}…
+a2509	Bridge: in attesa del tuo computer…
+a2510	Bridge: in esecuzione su {device} (il tuo abbonamento)
+a2511	Bridge: in esecuzione sul tuo computer (il tuo abbonamento)
+a2512	Aperto: {name}
+a2513	Agente IA
+a2514	HyperLevel Agent
+a2515	Scegli agente
+a2516	Cronologia
+a2517	Nuova chat
+a2518	Riduci
+a2519	Schermo intero
+a2520	Chiudi (Esc)
+a2521	Chiudi
+a2522	Modello per questa chat
+a2523	Scegli modello
+a2524	Predefinito
+a2525	Il mio abbonamento (Bridge)
+a2526	nessun modello
+a2527	Il mio abbonamento tramite Bridge
+a2528	Il mio abbonamento tramite Bridge (offline)
+a2529	Questa conversazione usa il tuo abbonamento ChatGPT: utilizzo e limiti si gestiscono in ChatGPT
+a2530	Il tuo abbonamento ChatGPT · utilizzo ↗
+a2531	Modalità di sicurezza
+a2532	Il contesto viene inviato: clicca per disattivarlo
+a2533	Contesto disattivato
+a2534	Pagina: {name}
+a2535	Le tue conversazioni
+a2536	Ancora nessuna conversazione.
+a2537	in attesa di te
+a2538	Elimina
+a2539	Ancora nessun modello IA connesso.
+a2540	Impostazioni → Provider IA
+a2541	Bridge
+a2542	aggiungi una chiave (OpenAI, Anthropic, Gemini, OpenRouter, Groq, Ollama…) oppure usa il tuo abbonamento ChatGPT/Claude tramite
+a2543	Rimuovi {name}
+a2544	Oppure scrivi qualcos'altro…
+a2545	Chiedi a {name} o assegna un incarico…
+a2546	Chiedi all'agente o assegna un incarico…
+a2547	Messaggio per l'agente
+a2548	Allega un file (CSV, immagine, testo)
+a2549	Allega file
+a2550	Termina registrazione (tocca o rilascia)
+a2551	Parla: tocca o tieni premuto
+a2552	Termina registrazione
+a2553	Dettatura
+a2554	Parla
+a2555	Ferma la lettura
+a2556	La lettura ad alta voce è attiva: clicca per disattivarla
+a2557	Leggi le risposte ad alta voce
+a2558	Disattiva lettura ad alta voce
+a2559	Attiva lettura ad alta voce
+a2560	Registrazione · {n} s
+a2561	Riconoscimento…
+a2562	Invio per inviare · Maiusc+Invio per andare a capo
+a2563	Ferma
+a2564	Stop
+a2565	Invia
+a2566	sta scrivendo
+a2567	Scegli prima un orario.
+a2568	Prenota l'appuntamento nel calendario “{calendar}” per questo orario: {slot}.
+a2569	Scelto: {slot}

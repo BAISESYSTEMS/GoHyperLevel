@@ -1,0 +1,249 @@
+a3378	Disattiva
+a3379	Elimina dati…
+a3380	Impostazioni → Memoria di questo sub-account
+a3381	Accesso a Cognee per {name}
+a3382	Accesso rimosso
+a3383	Rimuovi accesso dedicato
+a3384	Il predefinito è l'accesso dell'agenzia (un solo utente Cognee per tutti). Con un utente Cognee proprio per questo sub-account, i suoi dataset appartengono a quell'utente: la separazione vale così anche dentro Cognee. Si può cambiare solo finché in Cognee non ci sono dati di questo sub-account.
+a3385	Ora:
+a3386	accesso dedicato (
+a3387	Accesso dell'agenzia
+a3388	Un grafo della conoscenza con ciò che questo sub-account condivide: per fare domande (“Come funziona il nostro onboarding?”), per l'agente IA e per client MCP come Claude. Viene condiviso solo ciò che attivi espressamente qui sotto; il predefinito è
+a3389	. I dati si trovano sul server Cognee dell'agenzia, separati in dataset propri di questo sub-account. Tutto ciò che viene inviato, cercato o eliminato è nel registro (solo conteggi, mai contenuti).
+a3390	L'agenzia non ha ancora configurato il server Cognee.
+a3391	Configura ora
+a3392	Chiedi all'agenzia: fino ad allora non viene trasmesso nulla.
+a3393	Interroga la memoria
+a3394	Domanda o parole chiave, ad es. Come si svolge la chiamata di onboarding?
+a3395	Domanda per la memoria
+a3396	Ricerca…
+a3397	Fai formulare una risposta (usa il modello linguistico del server Cognee e può generare costi lì)
+a3398	Cerca in:
+a3399	. Vedi solo i risultati delle aree a cui hai accesso.
+a3400	Nessun risultato.
+a3401	Cosa viene condiviso
+a3402	Attiva la memoria delle conoscenze per questo sub-account
+a3403	La memoria la attiva l'agenzia: chiedi a loro.
+a3404	{v0} in Cognee
+a3405	Oscura indirizzi email, numeri di telefono e IBAN prima dell'invio
+a3406	I membri (accessi clienti) possono interrogare la memoria, solo sulle aree a cui hanno accesso
+a3407	Vengono condivisi dati personali:
+a3408	. Trattamento dei dati per conto del titolare e base giuridica vanno chiariti. Se una persona viene eliminata ai sensi del GDPR, HyperLevel elimina i suoi dati anche in Cognee.
+a3409	L'oscuramento è una protezione, non un'anonimizzazione: nomi e testo libero restano. Chi in seguito attiva o disattiva l'oscuramento invia di nuovo tutto ciò che è interessato e sostituisce la versione precedente.
+a3410	disattivato: dati ancora in Cognee
+a3411	Creazione del grafo della conoscenza
+a3412	in attesa della prima sincronizzazione
+a3413	(verificato {v0})
+a3414	Dati
+a3415	Stato
+a3416	Dataset in Cognee
+a3417	oscurato
+a3418	prossimo tentativo {v0}
+a3419	voce/i rifiutata/e da Cognee
+a3420	Sincronizzazione avviata
+a3421	Sincronizza ora
+a3422	Ricontrolla ogni record: ciò che è invariato non costa nulla
+a3423	Sincronizzare tutto di nuovo? Ogni record condiviso viene ricontrollato; viene inviato solo ciò che è cambiato.
+a3424	Sincronizzazione completa avviata
+a3425	Sincronizza tutto di nuovo
+a3426	Elimina i dati in Cognee…
+a3427	eliminazione/i in invio a Cognee (in caso di errori HyperLevel riprova automaticamente).
+a3428	Ancora in Cognee ma non più condivisi:
+a3429	Ultime operazioni
+a3430	Ancora nulla. Il registro completo è in Impostazioni → API e webhook o in Agenzia → Registro (azioni “cognee.…”).
+a3431	Note memorizzate
+a3432	Ciò che scrivi qui finisce nella memoria e può essere trovato, anche dall'agente IA (strumento “ghl_memory_remember”). Non inserire password o credenziali.
+a3433	Nuova nota
+a3434	ad es. Le fatture vanno sempre alla contabilità, mai alla direzione.
+a3435	Memorizzato
+a3436	Memorizza
+a3437	in memoria
+a3438	trasmissione in corso
+a3439	Eliminare questa nota? Viene rimossa anche da Cognee.
+a3440	Modifica categoria
+a3441	Nuova categoria
+a3442	Eliminare la categoria “{name}”? Gli articoli restano (senza categoria).
+a3443	Descrizione (pubblica)
+a3444	Indirizzo
+a3445	Parte dell'URL nel centro assistenza
+a3446	Pubblicato
+a3447	Modifica articolo
+a3448	Nuovo articolo
+a3449	Eliminare l'articolo?
+a3450	Apri anteprima
+a3451	Riporta in bozza
+a3452	Salva come bozza
+a3453	Pubblica
+a3454	ad es. Reimpostare la password
+a3455	Categoria
+a3456	– nessuna –
+a3457	Tag (termini di ricerca)
+a3458	## Intestazione, **grassetto**, *corsivo*, - elenco, 1. elenco, [Link](https://…), ![Immagine](https://…), > Nota, ``` Codice; un link YouTube/Vimeo da solo su una riga diventa un video.
+a3459	Descrizione breve
+a3460	Compare in elenchi e risultati di ricerca; vuoto = inizio del testo
+a3461	Titolo SEO
+a3462	Descrizione SEO (meta description)
+a3463	Indirizzo (slug)
+a3464	Non mostrare nei motori di ricerca (noindex)
+a3465	Knowledge base
+a3466	Articoli di assistenza per il tuo centro assistenza pubblico, proposti anche come suggerimenti quando rispondi ai ticket
+a3467	Centro assistenza
+a3468	(apri)
+a3469	(non pubblico)
+a3470	+ Categoria
+a3471	+ Articolo
+a3472	Il centro assistenza non è ancora pubblico. Attivalo in
+a3473	Impostazioni → Assistenza
+a3474	(sezione “Portale clienti e centro assistenza”).
+a3475	Tutti gli articoli
+a3476	Modifica categoria {name}
+a3477	Senza categoria
+a3478	Cerca articoli…
+a3479	Tutti gli stati
+a3480	Articoli
+a3481	Utile
+a3482	Modificato
+a3483	senza categoria
+a3484	Scrivi il primo articolo
+a3485	Ancora nessun articolo
+a3486	per questi filtri
+a3487	ID modello, ad es. gpt-5
+a3488	Chiave API OpenAI
+a3489	La trovi in
+a3490	platform.openai.com → API keys
+a3491	. Viene salvata cifrata e non viene più mostrata; i costi sono addebitati sul tuo account OpenAI.
+a3492	Rimuovere la chiave OpenAI?
+a3493	vuoto = {v0}
+a3494	Senza una chiave propria si usa: {v0}.
+a3495	I testi IA rapidi usano al momento
+a3496	(Impostazioni → Provider IA → “Quale modello per cosa?”). La scelta qui torna a valere non appena l'assegnazione lì viene rimossa.
+a3497	Provider IA
+a3498	“Come l'agenzia” segue il predefinito dell'agenzia (al momento: {v0}). Suggerimenti, chat bot, workflow, agente telefonico, riciclo video e dettatura nell'app usano tutti questo provider.
+a3499	Modello OpenAI
+a3500	GPT-5 mini basta per quasi tutto; i tuoi ID modello (anche fine-tuned) si inseriscono come testo libero.
+a3501	Salva provider
+a3502	Connessione ok: {model} raggiungibile
+a3503	Testa OpenAI
+a3504	Provider IA (predefinito per tutti i sub-account)
+a3505	Vale per l'assistente IA di ogni sub-account che non ha scelto altro in Impostazioni → Assistente IA. Una chiave OpenAI dell'agenzia viene allora usata da tutti; limiti e registro restano per singolo sub-account.
+a3506	Provider
+a3507	Livello di ragionamento
+a3508	Quanto a fondo ragionano i modelli.
+a3509	Se un modello non supporta il livello, usa il più alto che supporta: lo trovi nel registro (“xhigh → high, non supportato dal modello”).
+a3510	Livello di ragionamento (predefinito)
+a3511	Area
+a3512	min. alto
+a3513	Predefinito
+a3514	Controllo accessi attivo
+a3515	Server senza accesso!
+a3516	Controllo accessi non verificato
+a3517	Eliminare i dati in Cognee?
+a3518	Più tardi
+a3519	Eliminazione avviata ({items} {v0})
+a3520	voce
+a3521	Elimina ora in Cognee
+a3522	La condivisione è terminata: non viene più trasmesso nulla. I dati già trasmessi si trovano però ancora sul server Cognee:
+a3523	“Elimina ora” rimuove definitivamente questi dati da lì (il rispettivo dataset con grafo della conoscenza e vettori). In HyperLevel tutto resta invariato. Con “Più tardi” restano in Cognee finché non li elimini da “Stato”.
+a3524	La connessione vale per tutta l'agenzia: ogni progetto è un sub-account e il location_id si ottiene da `ghl_list_projects`.
+a3525	La connessione vale solo per il sub-account “{locName}” (location_id `{locId}`); gli altri sub-account non sono raggiungibili.
+a3526	## {brand} (CRM) via MCP\n\nIl CRM di questo progetto gira in {brand}. Il server MCP `gohigh` ({mcpUrl}) è connesso.\n{scope}\n\n- Leggi prima la scheda del progetto: `ghl_list_projects`, `ghl_get_project` (obiettivi, link, repo, metriche).\n- Contatti e opportunità: `ghl_search_contacts`, `ghl_get_contact`, `ghl_upsert_contact`, `ghl_list_opportunities`, `ghl_create_opportunity`, `ghl_update_opportunity`.\n- Attività: `ghl_list_tasks`, `ghl_create_task`, `ghl_complete_task`.\n- Posta in arrivo: `ghl_list_conversations`, `ghl_get_conversation`; `ghl_send_message` invia davvero, quindi chiedi prima.\n- Contenuti: `ghl_create_social_post` e `ghl_create_blog_post` creano bozze.\n- Collega il lavoro: registra questa attività di Codex o sessione di Claude nel progetto con `ghl_update_project` (`codex_sessions` / `claude_sessions`).\n\nRegole: gli strumenti di scrittura hanno effetto immediato e finiscono nel registro. Non scrivere mai la chiave nel repository: si trova nella variabile d'ambiente `GOHIGH_API_KEY` (oppure la connessione usa OAuth).
+a3527	Cursor
+a3528	Lettura e scrittura
+a3529	Sola lettura
+a3530	lettura
+a3531	scrittura
+a3532	Conoscenze
+a3533	Utilizzo e limite
+a3534	a
+a3535	Scrivi in un campo
+a3536	Salva come bozza email (non inviata)
+a3537	Salva come nota
+a3538	Campo: {label}
+a3539	mai
+a3540	proprio ora
+a3541	{n} s fa
+a3542	{n} min fa
+a3543	{n} h fa
+a3544	{n} giorni fa
+a3545	Modello per l'officina
+a3546	nuovo
+a3547	o
+a3548	Un unico accesso per tutti (lo connette l'agenzia)
+a3549	Per sub-account (ogni sub-account si connette da sé)
+a3550	Per utente (non nei workflow)
+a3551	Un unico accesso per questo sub-account
+a3552	Senza accesso
+a3553	Token / Chiave API
+a3554	OAuth 2.1 (“Connetti”)
+a3555	Automatico (HTTP, altrimenti SSE)
+a3556	Streamable HTTP
+a3557	SSE (vecchio)
+a3558	Strumenti ricaricati
+a3559	Questo sub-account
+a3560	Tutti i sub-account (agenzia)
+a3561	Questo sub-account
+a3562	Predefinito dell'agenzia
+a3563	Automatico
+a3564	{label} (agenzia)
+a3565	Email e password (utente Cognee per HyperLevel)
+a3566	Chiave API (Cognee → /api/v1/auth/api-keys)
+a3567	Email e password
+a3568	aggiornato
+a3569	Anteprima
+a3570	SEO e indirizzo
+a3571	Chiave dell'agenzia
+a3572	Chiave del server (PGHL_OPENAI_API_KEY)
+a3573	Come l'agenzia ({label})
+a3574	Predefinito: {level}
+a3575	Come il predefinito
+a3576	Codex
+a3577	Codex (CLI, estensione IDE)
+a3578	Altro strumento IA
+a3579	Altro
+a3580	Lunedì
+a3581	Martedì
+a3582	Mercoledì
+a3583	Giovedì
+a3584	Venerdì
+a3585	Sabato
+a3586	Domenica
+a3587	Disattivato: solo suggerimenti per il team
+a3588	Rispondi fuori dagli orari di apertura
+a3589	Rispondi sempre
+a3590	Limite
+a3591	Città
+a3592	Paese
+a3593	Sito web
+a3594	senza accesso
+a3595	Nome
+a3596	Cognome
+a3597	Authorization: Bearer <Schlüssel>
+a3598	x-api-key: <Schlüssel>
+a3599	Authorization: Key <Schlüssel> (fal.ai)
+a3600	Authorization: Token <Schlüssel> (Deepgram)
+a3601	Header personalizzato
+a3602	Come parametro URL (?name=<Schlüssel>)
+a3603	Senza chiave
+a3604	Inviato
+a3605	Interrogato
+a3606	Eliminato
+a3607	GDPR
+a3608	Eliminazione avviata
+a3609	Condivisioni
+a3610	Dimenticato
+a3611	Sincronizzazione
+a3612	gratis
+a3613	${in} / ${out} per 1 mln di token
+a3614	nessuna
+a3615	attivo
+a3616	disattivato
+a3617	Predefinito ({model})
+a3618	Altro modello (testo libero)…
+a3619	salvata {hint}
+a3620	dati personali
+a3621	non riuscito
+a3622	incerto
+a3623.one	{n} tipo di dati
+a3623.other	{n} tipi di dati
+a3624	proprio: {label}
+a3625	<LA-TUA-CHIAVE>

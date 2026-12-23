@@ -1,0 +1,254 @@
+a13059	Cerca
+a13060	Nome, posizione, reparto…
+a13061	Aggiungi dipendente
+a13062	N.
+a13063	Impiego
+a13064	Assunzione
+a13065	Ferie (disponibili / spettanti)
+a13066	Login
+a13067	{v0} h
+a13068	collegato
+a13069	senza login
+a13070	Aggiungi il primo dipendente
+a13071	Nessun dipendente.
+a13072	Nuovo dipendente
+a13073	Nome
+a13074	Cognome
+a13075	Posizione
+a13076	Reparto
+a13077	Preavviso
+a13078	ad es. 4 settimane a fine mese
+a13079	Fine del periodo di prova
+a13080	Uscita
+a13081	Ore settimanali
+a13082	Giorni di ferie all'anno
+a13083	Festività in
+a13084	Vuoto = predefinito ({v0})
+a13085	Predefinito
+a13086	Giorni lavorativi
+a13087	Login HyperLevel
+a13088	Permette alla persona di richiedere ferie e vedere i suoi documenti
+a13089	– senza login –
+a13090	Responsabile (approva le richieste)
+a13091	– nessuno –
+a13092	Contatto CRM
+a13093	Così i workflow possono raggiungere la persona
+a13094	Note interne (solo HR)
+a13095	Saldo ferie {year}
+a13096	Anno precedente
+a13097	Anno successivo
+a13098	Inserisci assenza
+a13099	Ferie residue e rettifica {year}
+a13100	Ferie residue dell'anno precedente (giorni)
+a13101	Nell'anno di assunzione non c'è riporto.
+a13102	Proposta: {v0} giorni
+a13103	Rettifica (+/− giorni)
+a13104	Usa la proposta
+a13105	Nessuna assenza nel {year}.
+a13106	Impossibile leggere il file
+a13107	Caricato
+a13108	Tipo
+a13109	Visibile a
+a13110	Caricamento…
+a13111	Carica file
+a13112	SHA-256
+a13113	Eliminare {name}?
+a13114	Ancora nessun documento.
+a13115	Contratti, attestati di lavoro e buste paga sono soggetti a obblighi di conservazione (di solito da 6 a 10 anni): elimina solo ciò che non devi più conservare.
+a13116	Questi dati li vedono solo gli amministratori e le persone autorizzate in Personale → Impostazioni.
+a13117	Salvati in forma cifrata. La visualizzazione e ogni modifica vengono registrate (senza i valori).
+a13118	Stipendio (€)
+a13119	Data di nascita
+a13120	Codice fiscale tedesco (11 cifre)
+a13121	Numero di previdenza sociale
+a13122	Classe fiscale
+a13123	Cassa malattia
+a13124	Eliminare definitivamente {name} con tutti i documenti? Rispetta gli obblighi di conservazione.
+a13125	Elimina dipendente
+a13126	L'eliminazione è possibile solo dopo lo stato “Cessato”.
+a13127	Salvato e registrato
+a13128	Avvia checklist
+a13129	Scegli modello
+a13130	Avviata
+a13131	Avvia
+a13132	Nessuna checklist.
+a13133	Dipendenti
+a13134	Periodo
+a13135	Giorni
+a13136	Certificato
+a13137	Approva
+a13138	Rifiuta
+a13139	tua richiesta
+a13140	Cambia
+a13141	Ritirare l'assenza?
+a13142	Ritirata
+a13143	Ritira
+a13144	Nessuna assenza per questa selezione.
+a13145	{employee_name}: modifica assenza
+a13146	Nome
+a13147	Dal
+a13148	Al
+a13149	primo giorno a metà
+a13150	ultimo giorno a metà
+a13151	Anche oltre le ferie spettanti
+a13152	Nota
+a13153	Previste (h)
+a13154	Registrate (h)
+a13155	Saldo
+a13156	Ferie
+a13157	Malattia
+a13158	Altro
+a13159	Festività
+a13160	{v0} h/settimana
+a13161	Nessun dipendente attivo.
+a13162	Ore previste = ore settimanali distribuite sui giorni lavorativi, escluse festività e assenze approvate.
+a13163	Il registro ore non è collegato: le ore registrate compaiono qui non appena un modulo di registrazione delle ore le fornisce (vedi docs/backoffice.md).
+a13164	Le ore registrate provengono dal registro ore.
+a13165	Eliminare la checklist?
+a13166	, scadenza {v0}
+a13167	, completata da {done_by}
+a13168	Modelli
+a13169	Crea modello
+a13170	Avvia una checklist nella finestra del dipendente, alla voce “Checklist”. Le scadenze si contano dall'assunzione (onboarding) o dall'uscita (offboarding).
+a13171	Onboarding
+a13172	Offboarding
+a13173	voci
+a13174	Checklist in corso
+a13175	Nessuna checklist aperta.
+a13176	Modifica modello
+a13177	Nuovo modello
+a13178	Eliminare il modello? Le checklist in corso restano.
+a13179	Voce
+a13180	Responsabile
+a13181	Scadenza (giorni)
+a13182	Rimuovi voce
+a13183	+ Voce
+a13184	Scadenza in giorni rispetto alla data di assunzione o di uscita; negativo = prima (−7: una settimana prima).
+a13185	Personale
+a13186	Dipendenti, assenze, ferie e checklist.
+a13187	Le tue assenze, le tue ferie e i tuoi documenti.
+a13188	Stipendio, dati bancari, codice fiscale e altri campi sensibili sono bloccati per te: li vedono solo gli amministratori e le persone autorizzate nelle impostazioni.
+a13189	Dipendenti attivi
+a13190	Richieste aperte
+a13191	In ferie oggi
+a13192	Assenti oggi (malattia, altro)
+a13193	Checklist aperte
+a13194	Richieste da decidere
+a13195	Nessuna richiesta aperta.
+a13196	Approva richiesta
+a13197	Rifiuta richiesta
+a13198	Approvata
+a13199	Rifiutata
+a13200	Saldo ferie
+a13201	: {v0} giorni disponibili su {v1}.
+a13202	Nota (facoltativa)
+a13203	Motivazione
+a13204	Approva anche se le ferie spettanti non bastano
+a13205	Il tuo login non è ancora associato a una scheda dipendente. Contatta l'ufficio del personale: poi potrai richiedere ferie e vedere i tuoi documenti qui.
+a13206	Responsabile
+a13207	Ferie {year}
+a13208	Richiedi assenza
+a13209	Le mie assenze {year}
+a13210	Ritirare la richiesta?
+a13211	Le mie checklist
+a13212	I miei documenti
+a13213	Approvati: {v0}, richiesti: {v1}, su {v2}
+a13214	Spettanza
+a13215	Ferie residue dell'anno precedente
+a13216	(scadono il {v0})
+a13217	(di cui scaduti: {v0})
+a13218	Rettifica
+a13219	Richiesti, in attesa
+a13220	Ancora disponibili
+a13221	{v0} giorni
+a13222	{v0} giorno
+a13223	Giorni di malattia: {v0} · altre assenze: {v1}
+a13224	Richieste del tuo team
+a13225	{v0} giorni disponibili
+a13226	· fino a {v0}
+a13227	Inserita: {v0}
+a13228	Richiesta: {v0}
+a13229	Inserisci
+a13230	Segnala malattia
+a13231	Richiedi
+a13232	scegli
+a13233	ad es. permesso speciale, visita medica
+a13234	Al (compreso)
+a13235	primo giorno solo mezza giornata
+a13236	ultimo giorno solo mezza giornata
+a13237	Si contano solo i tuoi giorni lavorativi: i fine settimana e le festività della tua regione non contano.
+a13238	Certificato medico disponibile
+a13239	Viene registrata solo l'assenza, mai il motivo. Le comunicazioni di malattia non richiedono approvazione.
+a13240	Inserisci subito come approvata
+a13241	Anche oltre le ferie spettanti
+a13242	Calendario del team
+a13243	Mese precedente
+a13244	Oggi
+a13245	Mese successivo
+a13246	Nessuna assenza in questo mese
+a13247	(festività: {v0})
+a13248	(richiesta)
+a13249	Festività · tratteggiato = richiesta
+a13250	· festività secondo {state}
+a13251	Regione
+a13252	Anno
+a13253	Festività legali dell'intera regione. Le festività locali dei singoli comuni (ad es. l'Assunzione in Baviera, la Festa della pace di Augusta) non sono incluse.
+a13254	Ferie e festività
+a13255	Regione per le festività
+a13256	Impostabile diversamente per ogni dipendente
+a13257	Giorni di ferie all'anno (predefinito)
+a13258	Le ferie residue scadono il (MM-GG)
+a13259	Vuoto = non scadono mai. Di solito: 03-31
+a13260	Massimo di giorni riportabili
+a13261	Vuoto = illimitato
+a13262	Le comunicazioni di malattia non richiedono approvazione
+a13263	Accesso ai dati sensibili
+a13264	Stipendio, IBAN, codice fiscale, numero di previdenza sociale, classe fiscale, cassa malattia, data di nascita e documenti “riservati” sono visibili solo agli amministratori e alle persone selezionate qui, e solo nell'interfaccia (mai tramite chiavi API, MCP o app). Ogni accesso viene registrato. Le persone devono avere anche l'area “Personale”.
+a13265	In questo sub-account non ci sono altri login.
+a13266	Solo gli amministratori e le persone già autorizzate possono modificare questo elenco.
+a13267	Comunicazione di malattia
+a13268	Panoramica
+a13269	Assenze
+a13270	Orario di lavoro
+a13271	Checklist
+a13272	Impostazioni
+a13273	La mia area
+a13274	Richiesta
+a13275	Lun
+a13276	Mar
+a13277	Mer
+a13278	Gio
+a13279	Ven
+a13280	Sab
+a13281	Dom
+a13282	Assente
+a13283	completata
+a13284	malattia
+a13285	altro
+a13286	assente
+a13287	Tempo pieno
+a13288	Part-time
+a13289	Minijob
+a13290	Tirocinio / apprendistato
+a13291	Collaborazione freelance
+a13292	Attivo
+a13293	Cessato
+a13294	Anagrafica
+a13295	Documenti
+a13296	Stipendio e dati sensibili
+a13297	Contatto collegato
+a13298	solo HR
+a13299	Visibile al dipendente
+a13300	riservato
+a13301	Contratto
+a13302	Attestato di lavoro
+a13303	Certificato
+a13304	Busta paga
+a13305	Mese
+a13306	Ora
+a13307	per
+a13308	Onboarding (dall'assunzione)
+a13309	Offboarding (dall'uscita)
+a13310	Ufficio del personale
+a13311	Dipendente
+a13312	IT / Tecnica

@@ -1,0 +1,199 @@
+a20378	Pagamento in sospeso
+a20379	Pagato
+a20380	Interrotto
+a20381	Rimborsato
+a20382	Aperto
+a20383	In lavorazione
+a20384	Spedito
+a20385	Consegnato
+a20386	Annullato
+a20387	Merce (con spedizione)
+a20388	Digitale (senza spedizione)
+a20389	Buono regalo
+a20390	Rimborsare l'intero ordine? Il denaro torna tramite il provider di pagamento, la quota pagata con buono torna sul buono regalo.
+a20391	Ordine {number}
+a20392	Ordine
+a20393	Spedizione: {name}
+a20394	di cui con buono regalo
+a20395	Acquirente
+a20396	Pagamento
+a20397	rimborsati {amount}
+a20398	Fattura {number}
+a20399	Fattura non finalizzata: {error}
+a20400	L'importo non corrisponde: {text}
+a20401	Buoni regalo venduti: {codes}
+a20402	Spedizione
+a20403	Corriere
+a20404	Numero di tracciamento
+a20405	Traccia spedizione
+a20406	Informa l'acquirente della spedizione via email
+a20407	Segnato come spedito
+a20408	Segna come spedito
+a20409	Salva numero di tracciamento
+a20410	Rimborsa
+a20411	Conferma inviata
+a20412	Invia di nuovo la conferma
+a20413	Ordine annullato
+a20414	Annulla ordine
+a20415	Pagina per l'acquirente
+a20416	Filtro
+a20417	Tutti gli ordini
+a20418	Da spedire
+a20419	Cerca: numero, email, nome, numero di tracciamento
+a20420	Cerca ordini
+a20421	Ancora nessun ordine. Appena qualcuno compra nel negozio, l'ordine compare qui.
+a20422	N.
+a20423	Prodotto salvato
+a20424	Pubblica nel negozio
+a20425	Tipo
+a20426	Nome breve (link alla pagina del prodotto)
+a20427	I buoni regalo vengono venduti come buoni multiuso senza IVA (§ 3 Abs. 15 UStG); l'imposta sorge solo al momento del riscatto. Per ogni pezzo venduto si crea un buono regalo del valore del prezzo.
+a20428	Immagini (un indirizzo per riga, https:// o /uploads/…)
+a20429	Peso in grammi (per la spedizione in base al peso)
+a20430	Ordine
+a20431	Vendi anche senza giacenza
+a20432	Collezioni
+a20433	Varianti (da Magazzino e acquisti): prezzo netto in €, vuoto = prezzo del prodotto
+a20434	senza gestione giacenze
+a20435	{n} in giacenza
+a20436	Prezzo {name}
+a20437	Varianti (taglia, colore…) e giacenze si creano in Magazzino e acquisti: collega un articolo a questo prodotto e aggiungi le varianti.
+a20438	Pubblicato
+a20439	Rimosso dal negozio
+a20440	Vai ai prodotti
+a20441	Ancora nessun prodotto. Crea i prodotti in Fatturato → Prodotti e pubblicali qui.
+a20442	Prodotto
+a20443	Prezzo netto
+a20444	Varianti / giacenza
+a20445	Nel negozio
+a20446	Abbonamento: solo link di acquisto
+a20447	Pubblica {name}
+a20448	Collezione creata
+a20449	Nuova collezione, ad es. Stoviglie
+a20450	Nome della collezione
+a20451	Le collezioni raggruppano i prodotti: il blocco “Elenco prodotti” mostra una collezione o tutti i prodotti.
+a20452	Eliminare la collezione “{name}”? I prodotti restano.
+a20453	Modifica collezione
+a20454	Nome breve (per il blocco “Elenco prodotti”)
+a20455	Impostazioni salvate
+a20456	Negozio attivo (cassa e blocchi prodotto sono pubblici)
+a20457	Nome del negozio
+a20458	Nome breve nei link
+a20459	/store/<kurzname>/checkout – vuoto: l'ID del sub-account
+a20460	Paesi di consegna
+a20461	Metodi di spedizione
+a20462	Prezzi lordi. Forfait o in base al peso (scaglioni fino a … g); senza paesi un metodo di spedizione vale per tutti i paesi di consegna. Alla spedizione si applica l'IVA della merce nel pacco.
+a20463	Calcolo
+a20464	Forfait
+a20465	In base al peso
+a20466	Prezzo (€)
+a20467	fino a grammi
+a20468	Rimuovi scaglione
+a20469	+ Scaglione
+a20470	Paesi (ad es. DE, AT – vuoto = tutti)
+a20471	Gratis da (€, lordo)
+a20472	Tempi di consegna
+a20473	ad es. 2–4 giorni lavorativi
+a20474	Rimuovi metodo di spedizione
+a20475	+ Metodo di spedizione
+a20476	Ordini
+a20477	Prefisso del numero d'ordine
+a20478	Carrello abbandonato dopo (minuti)
+a20479	Avvia il trigger “Checkout abbandonato” per i carrelli con email e senza ordine
+a20480	Validità dei buoni regalo (mesi, 0 = illimitata)
+a20481	Notifica a (email del team, facoltativa)
+a20482	Nota sopra il pulsante d'ordine
+a20483	ad es. spedizione entro 2 giorni lavorativi
+a20484	Richiedi l'accettazione delle condizioni generali (indirizzo in Consenso e note legali → Pagina di acquisto)
+a20485	Salva impostazioni
+a20486	Prodotti
+a20487	Impostazioni
+a20488	Negozio online
+a20489	Prodotti con varianti, carrello e cassa, spedizione, ordini con fattura: pagamenti tramite Stripe, PayPal o Mollie.
+a20490	Link alla cassa
+a20491	Ordini pagati
+a20492	Fatturato
+a20493	Metodi di pagamento
+a20494	Impostazioni → Stripe e pagamenti
+a20495	Il negozio è ancora disattivato. Attivalo in Impostazioni, definisci i metodi di spedizione e pubblica i prodotti; sul tuo sito li mostrano i blocchi “Elenco prodotti” e “Dettaglio prodotto”.
+a20496	Attivo
+a20497	Esaurito
+a20498	Scaduto
+a20499	Bloccato
+a20500	Emesso
+a20501	Riscattato
+a20502	Riaccreditato
+a20503	Correzione
+a20504	a mano
+a20505	Buono regalo emesso
+a20506	Emetti buono regalo
+a20507	Emetti
+a20508	Importo (€)
+a20509	Valido fino al (facoltativo)
+a20510	Per (nome)
+a20511	Email del destinatario
+a20512	Messaggio (incluso nell'email)
+a20513	Nota interna
+a20514	Invia il codice via email
+a20515	I buoni regalo sono considerati buoni multiuso: l'IVA sorge solo al momento del riscatto (§ 3 Abs. 15 UStG).
+a20516	Saldo corretto
+a20517	di {amount}
+a20518	{amount} riservati per pagamenti in corso
+a20519	valido fino al {date}
+a20520	senza scadenza
+a20521	per {who}
+a20522	Registrazione
+a20523	Riferimento
+a20524	Correggi saldo
+a20525	Direzione
+a20526	sottrai
+a20527	ricarica
+a20528	Motivo
+a20529	ad es. riscattato in negozio
+a20530	Registra
+a20531	Email inviata
+a20532	Invia di nuovo il codice
+a20533	Bloccare il buono regalo? Non potrà più essere riscattato.
+a20534	Blocca
+a20535	Sbloccato
+a20536	Sblocca
+a20537	Buoni regalo
+a20538	Buoni regalo con codice e saldo, da riscattare nel negozio online, sulle fatture e nelle prenotazioni.
+a20539	Saldo residuo
+a20540	non ancora riscattato: in bilancio è un debito
+a20541	Cerca: codice, nome, email
+a20542	Cerca buoni regalo
+a20543	Ancora nessun buono regalo. Emettine uno a mano o vendi buoni regalo nel negozio online (tipo di prodotto “Buono regalo”).
+a20544	Codice
+a20545	Saldo
+a20546	Valore
+a20547	Per
+a20548	Valido fino al
+a20549	Origine
+a20550	PayPal salvato e verificato
+a20551	connesso
+a20552	non configurato
+a20553	Orders API v2: conto PayPal, carta e, per gli acquirenti idonei, “Paga dopo” e pagamento a rate. Credenziali da developer.paypal.com → Apps & Credentials.
+a20554	Client ID
+a20555	Secret
+a20556	Ambiente
+a20557	Sandbox (test)
+a20558	Live
+a20559	ID webhook
+a20560	Crea un webhook con questo indirizzo, eventi: {events}
+a20561	Indirizzo webhook
+a20562	Offri “Paga dopo” con PayPal
+a20563	Salva e verifica
+a20564	Disconnettere PayPal? Le credenziali vengono eliminate.
+a20565	Disconnesso
+a20566	Disconnetti
+a20567	Mollie salvato e verificato
+a20568	Payments API: iDEAL, bonifico SEPA, carte, Klarna, Bancontact…, molto usati nell'area DACH e nei Paesi Bassi. La chiave API (test_… o live_…) si trova nella dashboard Mollie in Developers.
+a20569	Chiave API
+a20570	Metodi di pagamento (nessuno scelto = tutti quelli attivi nella dashboard Mollie)
+a20571	Mollie comunica i pagamenti a {url}: HyperLevel invia l'indirizzo con ogni pagamento, non devi inserire nulla.
+a20572	Disconnettere Mollie? La chiave API viene eliminata.
+a20573	Altri provider di pagamento
+a20574	Fatture, link di acquisto, prenotazioni e negozio online offrono ogni provider connesso. I buoni regalo si riscattano nella pagina di pagamento.
+a20575	Carrelli abbandonati
+a20576	Distinta di spedizione

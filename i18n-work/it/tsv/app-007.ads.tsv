@@ -1,0 +1,197 @@
+a1601	ID account amministratore (MCC, facoltativo)
+a1602	Solo se gli account dei clienti sono sotto un account amministratore
+a1603	App Google presente
+a1604	Manca l'app Google
+a1605	Inserisci l'app Google (client OAuth) in
+a1606	Agenzia → Integrazioni
+a1607	e verifica che lì ci sia anche questo URI di reindirizzamento e che l'ambito “Google Ads API” sia attivato:
+a1608	Generare un nuovo token di verifica? Andrà inserito anche su Meta.
+a1609	Nuovo token
+a1610	Rinnova token di verifica
+a1611	Annunci
+a1612	Crea e gestisci campagne su Meta e Google: tutto viene creato in pausa e attivato solo con la tua conferma.
+a1613	+ Nuova campagna
+a1614	Approvazioni ({length})
+a1615	Chiavi API, client MCP e agente IA non spendono mai soldi da soli: chiedono qui. Verifica la modifica e decidi.
+a1616	Richiesto tramite
+a1617	· {v0} · scadenza: {v1}
+a1618	Verifica e approva
+a1619	Rifiutare la richiesta? Non verrà modificato nulla.
+a1620	Rifiuta
+a1621	Ricarica stato, budget e dati da Meta e Google
+a1622	Caricamento…
+a1623	Connetti account pubblicitario
+a1624	Connetti Meta Ads o Google Ads per creare e gestire le campagne direttamente qui.
+a1625	{v0} impressioni · {v1} clic
+a1626	Lead nel CRM
+a1627	secondo la piattaforma pubblicitaria: {v0}
+a1628	Spesa ÷ lead nel CRM
+a1629	ROAS
+a1630	Fatturato ÷ spesa
+a1631	Crea la prima campagna
+a1632	Ancora nessuna campagna. Creane una: parte in pausa e non si spende nulla.
+a1633	Clic
+a1634	CTR
+a1635	Lead (CRM)
+a1636	CPL
+a1637	· dall'account pubblicitario
+a1638	/ giorno
+a1639	Correggi
+a1640	Eliminare la bozza “{name}”?
+a1641	Metti in pausa
+a1642	Attiva
+a1643	Copia come nuova bozza
+a1644	Copia creata come bozza
+a1645	Duplica
+a1646	I lead nel CRM vengono attribuiti tramite
+a1647	(modulo Attribuzione).
+a1648	Budget modificato
+a1649	Verifica approvazione
+a1650	Approvato ed eseguito
+a1651	Approva ed esegui
+a1652	. Con “Approva” viene eseguito subito su
+a1653	e annotato nel registro.
+a1654	in totale
+a1655	al giorno
+a1656	il budget impostato
+a1657	Attivare la campagna?
+a1658	Sì, attiva ora
+a1659	Meta (Facebook e Instagram)
+a1660	verrà attivata.
+a1661	D'ora in poi verranno
+a1662	spesi soldi
+a1663	– al massimo {budget}. Puoi mettere in pausa la campagna in qualsiasi momento.
+a1664	Cambia budget
+a1665	Nuovo budget ({unit}, €)
+a1666	Finora: {v0} {unit}
+a1667	Budget precedente sconosciuto: premi “Aggiorna”
+a1668	Spesa più alta
+a1669	Spesa più bassa
+a1670	Vale il limite giornaliero del sub-account (Connessioni). La modifica ha effetto subito sulla piattaforma ed è annotata nel registro.
+a1671	Dal
+a1672	Al
+a1673	7 giorni
+a1674	30 giorni
+a1675	90 giorni
+a1676	Anno
+a1677	Spesa giornaliera
+a1678	Spesa giornaliera, periodo {v0} – {v1}; giorno più alto: {v2} con {v3}
+a1679	{v0}: {v1} · {v2} clic
+a1680	Conta i lead per
+a1681	Ultimo contatto
+a1682	Primo contatto
+a1683	Dati recuperati
+a1684	Recupero in corso…
+a1685	Recupera ora
+a1686	Non ci sono ancora dati pubblicitari per questo periodo. Il recupero avviene ogni giorno, oppure subito con “Recupera ora”.
+a1687	Connetti Meta Ads o Google Ads per vedere spesa, costo per lead e ROAS.
+a1688	Fatturato
+a1689	fatture pagate di questi lead
+a1690	Lead (piattaforma)
+a1691	Lead CRM e fatturato vengono attribuiti tramite
+a1692	in questo modo: nome o ID della campagna (ad es.
+a1693	su Meta,
+a1694	su Google).
+a1695	Ultimo recupero {v0} · {campaigns} campagne
+a1696	Accesso in sola lettura: spesa, impressioni, clic e lead per campagna, ogni giorno.
+a1697	Conversions API (facoltativo): segnala lead e acquisti a Meta
+a1698	Invia Lead (nuovo contatto da modulo, appuntamento, chat) e Purchase (fattura pagata)
+a1699	ID pixel / dataset
+a1700	Token CAPI (facoltativo)
+a1701	vuoto = token di accesso qui sopra
+a1702	Codice di test (facoltativo)
+a1703	da Events Manager, solo per test
+a1704	Invia solo i contatti arrivati dalla pubblicità Meta (fbclid o utm_source facebook/instagram)
+a1705	Email, telefono e nome escono solo come hash SHA-256. Serve una base giuridica (consenso): vedi le note sulla privacy in docs/growth.md.
+a1706	Testa connessione
+a1707	Recupera 30 giorni
+a1708	Disconnettere ed eliminare i dati pubblicitari salvati?
+a1709	Conversioni inviate
+a1710	Evento
+a1711	Regole per le campagne in corso
+a1712	Esempio: “Metti in pausa se il costo per lead supera 25 €”. Controllo ogni 30 minuti con dati aggiornati. Le regole possono solo mettere in pausa o notificare: mai attivare o aumentare il budget.
+a1713	Simulazione
+a1714	+ Regola
+a1715	Simulazione:
+a1716	campagne controllate,
+a1717	quelle che farebbero scattare la regola ({length}):
+a1718	nessuna la farebbe scattare.
+a1719	” su
+a1720	(valore
+a1721	metti in pausa
+a1722	notifica
+a1723	Non è stato modificato nulla.
+a1724	Ancora nessuna regola.
+a1725	Regola
+a1726	Vale per
+a1727	Scattata
+a1728	una campagna
+a1729	tutte le attive
+a1730	Meta e Google
+a1731	{times_triggered}× · ultima {v0}
+a1732	Attiva
+a1733	Modifica
+a1734	Eliminare la regola “{name}”?
+a1735	Cronologia
+a1736	Risultato
+a1737	Modifica regola
+a1738	Nuova regola
+a1739	Se
+a1740	è
+a1741	maggiore di
+a1742	minore di
+a1743	Valore ({unit})
+a1744	Allora
+a1745	Metti in pausa la campagna
+a1746	Solo notifica (registro, evento)
+a1747	Per
+a1748	tutte le campagne attive (Meta e Google)
+a1749	tutte le campagne Meta attive
+a1750	tutte le campagne Google attive
+a1751	La regola è attiva
+a1752	Nome (facoltativo)
+a1753	ad es. pausa se CPL oltre 25 €
+a1754	Periodo (giorni)
+a1755	Gli ultimi 1–30 giorni
+a1756	Spesa minima (€)
+a1757	Evita decisioni basate su troppo pochi dati
+a1758	I lead si contano dal CRM (Attribuzione), altrimenti secondo la piattaforma. Senza lead, la spesa sostenuta finora vale come costo: “oltre 25 €” scatta quindi anche con 25 € e nessun lead.
+a1759	Google Ads: conversioni offline
+a1760	Google Ads non connesso
+a1761	Opportunità vinte, moduli, appuntamenti e fatture pagate tornano a Google come conversioni, con l'ID clic (gclid, gbraid, wbraid) del contatto e, se vuoi, come conversioni avanzate per i lead (email e telefono solo come hash SHA-256).
+a1762	Vengono caricati solo i contatti con consenso al marketing
+a1763	(Consensi → Tracking e cookie).
+a1764	Prima connetti Google Ads:
+a1765	Annunci → Connessioni
+a1766	(oppure inserisci le credenziali qui sopra, in “Google Ads”).
+a1767	Carica automaticamente le conversioni
+a1768	Azione di conversione
+a1769	customers/{v0}/conversionActions/… o solo l'ID
+a1771	Valore (facoltativo)
+a1772	Solo questi moduli (facoltativo)
+a1773	tutti i moduli
+a1774	Conversioni avanzate per i lead: invia anche email/telefono in hash (anche lead senza ID clic)
+a1775	Valuta, se non è indicata
+a1776	Esecuzione di verifica (validate_only)
+a1777	Carica ora
+a1778	caricate ·
+a1779	in attesa ·
+a1780	errori ·
+a1781	· ultima {v0}
+a1782	Registro ({length})
+a1783	Nuovo tentativo
+a1784	Ripeti
+a1785	Esecuzione di verifica su Google
+a1786	Google ha accettato tutto: in un'esecuzione di verifica non viene salvato nulla.
+a1787	Google segnala problemi (in un'esecuzione di verifica non viene salvato nulla):
+a1788	Nessuna conversione in attesa: è stato verificato un esempio con un'email di prova.
+a1789	Percentuale di clic (CTR)
+a1790	caricata
+a1791	Token di accesso (utente di sistema, ads_read)
+a1792	act_1234567890 – Meta Business Suite → Account pubblicitari
+a1793	123-456-7890 (in alto a destra in Google Ads)
+a1794	Google Ads → Tools → Centro API
+a1795	Valore fisso per appuntamento (facoltativo).
+a1796	CAP
+a1797	ID account amministratore (facoltativo)
+a1798	su

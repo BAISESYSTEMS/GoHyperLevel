@@ -1,0 +1,267 @@
+a4273	Desktop
+a4274	Tablet
+a4275	Cellulare
+a4276	In cima
+a4277	Su di una riga
+a4278	Giù di una riga
+a4279	A sinistra
+a4280	A destra
+a4281	Più largo
+a4282	una colonna in più
+a4283	Più stretto
+a4284	una colonna in meno
+a4285	Più alto
+a4286	una riga in più
+a4287	Più basso
+a4288	una riga in meno
+a4289	Mostrami la mia pipeline e le attività di oggi
+a4290	Un grafico con il fatturato degli ultimi 90 giorni
+a4291	Le ultime conversazioni e il calendario affiancati
+a4292	Vai a tutte le board
+a4293	Il team vede questa board
+a4294	Solo tu vedi questa board
+a4295	Team
+a4296	Personale
+a4297	La tua pagina iniziale
+a4298	Pagina iniziale
+a4299	Puoi visualizzare questa board, ma non modificarla
+a4300	Sola lettura
+a4301	{names} sta guardando
+a4302	{names} stanno guardando
+a4303	Riconnessione in corso…
+a4304	Annulla modifica (Ctrl+Z)
+a4305	Ripeti (Ctrl+Maiusc+Z)
+a4306	Cronologia
+a4307	Impostazioni board
+a4308	Impostazioni
+a4309	Personalizza
+a4310	(IA)
+a4311	ha modificato la board: {summary}
+a4312	Aggiungi widget
+a4313	Usa le frecce per ordinare i widget.
+a4314	Trascina dalla maniglia e ridimensiona dall'angolo in basso a destra. Tastiera: seleziona la maniglia, Barra spaziatrice, frecce (Maiusc = dimensione), Barra spaziatrice.
+a4315	Stai modificando la vista “{v0}”.
+a4316	Ricava di nuovo la disposizione dalla vista desktop
+a4317	Reimposta disposizione {v0}
+a4318	Questa board è ancora vuota
+a4319	Aggiungi widget, oppure scrivi qui sotto alla board cosa vuoi vedere.
+a4320	Sfoglia modelli
+a4321	Widget “{title}”
+a4322	Sposta o adatta il widget
+a4323	Annulla modifica
+a4324	{widgets} widget
+a4325	· di {author} · installato {installs}×
+a4326	Board creata
+a4327	Board vuota
+a4328	Aggiungi tu i widget, oppure di' alla board cosa vuoi vedere.
+a4329	Nuova board
+a4330	Crea board
+a4331	Chi la vede?
+a4332	Solo io
+a4333	Il team
+a4334	Da dove iniziare?
+a4335	modello proprio
+a4336	I modelli del marketplace li trovi in “Modelli”.
+a4337	Eliminare il modello “{name}”?
+a4338	Modello eliminato
+a4339	Rimosso dal marketplace
+a4340	Rimuovi dal marketplace
+a4341	Esporta
+a4342	Crea una board da qui
+a4343	{category_label} · Versione {version} · di {author}
+a4344	· installato {installs}×
+a4345	Cosa fa questo modello
+a4346	Verifica
+a4347	Ho letto e voglio installare il modello.
+a4348	Cerca modelli
+a4349	Categoria
+a4350	Importa modello
+a4351	“{name}” importato: il checksum non corrisponde, il file è stato modificato.
+a4352	“{name}” importato
+a4353	Da {name}
+a4354	Per iniziare
+a4355	I miei modelli
+a4356	Visibile solo in questo sub-account, oppure pubblicato nel marketplace.
+a4357	Pubblicati da altri sub-account di questa installazione. Prima di installare vedi cosa legge e mostra un modello.
+a4358	Nessun modello corrisponde alla ricerca.
+a4359	Nome
+a4360	Icona
+a4361	Colore d'accento
+a4362	Predefinito
+a4363	Chi vede la board?
+a4364	Visibilità
+a4365	La board diventerà invisibile a tutti gli altri. Vuoi continuare?
+a4366	Il team può
+a4367	solo visualizzare
+a4368	visualizzare e modificare
+a4369	Solo {owner} o l'agenzia possono cambiarlo.
+a4370	chi è proprietario
+a4371	Ogni persona vede nei widget solo ciò che potrebbe vedere anche nella propria pagina, a prescindere da chi ha condiviso la board.
+a4372	Per me
+a4373	Usa come mia pagina iniziale (dopo l'accesso)
+a4374	Applica subito le piccole modifiche di layout richieste (spostamento, dimensione, colore): tutto il resto te lo mostro prima
+a4375	Altro
+a4376	Copia creata
+a4377	Duplica
+a4378	Salva come modello
+a4379	Eliminare definitivamente “{name}”? Anche la cronologia andrà persa.
+a4380	Board eliminata
+a4381	Vendite
+a4382	Assistenza
+a4383	Progetti
+a4384	Marketing
+a4385	Agenzia
+a4386	Altro
+a4387	“{name}” ora si trova in “Modelli”
+a4388	Pubblicato nel marketplace
+a4389	Modello salvato
+a4390	Pubblica
+a4391	Un modello contiene solo la disposizione e le impostazioni dei widget: nessun contatto, dato numerico o credenziale. Chi lo usa vede i dati del proprio sub-account.
+a4392	A cosa serve la board?
+a4393	Chi può usarlo?
+a4394	Solo questo sub-account
+a4395	Solo gli admin possono farlo
+a4396	Pubblica nel marketplace
+a4397	Non inclusi (appartengono a questo sub-account: chi usa il modello li sceglie di nuovo):
+a4398	Ho letto le note.
+a4399	Voglio pubblicare questo modello nel marketplace. Tutti i sub-account di questa installazione potranno installarlo.
+a4400	Ancora nessun pulsante. Apri le impostazioni e aggiungine qualcuno.
+a4401	Attività creata
+a4402	Cosa c'è da fare?
+a4403	Scadenza (facoltativa)
+a4404	Contatto salvato
+a4405	Nome
+a4406	Cognome
+a4407	Email
+a4408.one	Automazione avviata per {n} contatto
+a4408.other	Automazione avviata per {n} contatti
+a4409	Nessuno è stato inserito (l'automazione è già in corso per questo contatto?)
+a4410	Avvia
+a4411	Per quali contatti?
+a4412	Cerca per nome, email o telefono.
+a4413	Nome o email
+a4414	Rimuovi {v0}
+a4415	{value} (selezione attuale)
+a4416	Cerca pagina…
+a4417	Cerca pagina
+a4418	Caricamento…
+a4419	Non disponibile
+a4420	– nessuna selezione –
+a4421	JSON non valido.
+a4422	Sposta su l'elemento {v0}
+a4423	Sposta giù l'elemento {v0}
+a4424	Rimuovi l'elemento {v0}
+a4425	Aggiungi {label}
+a4426	Impostazioni: {v0}
+a4427	Questo widget non è più disponibile (il modulo non è attivo). Puoi rimuoverlo.
+a4428	Lascia vuoto per “{label}”
+a4429	Questo widget non ha altre impostazioni.
+a4430	Visibile solo a chi ha il permesso “{access_label}”. Ogni persona vede solo ciò che potrebbe vedere anche nella propria pagina.
+a4431	{name} · {length} widget
+a4432	Ogni modifica è una versione, anche quelle fatte a voce o dall'agente. Il ripristino salva lo stato precedente come nuova versione.
+a4433	Ancora nessuna modifica.
+a4434	· {widgets} widget
+a4435	Editor
+a4436	HyperLevel Agent
+a4437	MCP
+a4438	Chiave API
+a4439	Voce
+a4440	Creata
+a4441	Da modello
+a4442	Modificata
+a4443	Su richiesta
+a4444	Ripetuta
+a4445	Ripristinata
+a4446	Attuale
+a4447	Nascondi
+a4448	Visualizza
+a4449	Riportare la board alla versione {n}? Lo stato attuale resta nella cronologia.
+a4450	Ripristina
+a4451	Mostrami i preventivi aperti e le attività di oggi
+a4452	Ingrandisci il grafico del fatturato e spostalo in alto
+a4453	Aggiungi un calendario accanto alla pipeline
+a4454	Rimuovi le note e chiama la board “Lunedì”
+a4455	Colora la board di viola
+a4456	Applicata
+a4457	Non ho capito: parla di nuovo.
+a4458	Puoi visualizzare questa board, ma non modificarla.
+a4459	Configura l'assistente IA
+a4460	Ti ascolto… {v0} s
+a4461	Trascrizione in corso…
+a4462	Di' alla board cosa vuoi…
+a4463	Di' alla board cosa vuoi vedere, ad es. “{v0}”
+a4464	Richiesta alla board
+a4465	Termina registrazione
+a4466	Parla (tieni premuto il tasto o tocca)
+a4467	Parla: tieni premuto il tasto o tocca
+a4468	Vai
+a4469	Vuoto
+a4470	sconosciuto
+a4471	{widgets} widget · tua
+a4472	{widgets} widget · di {owner}
+a4473	Il software che si adatta a te. Non il contrario. Componi la tua area di lavoro a blocchi: trascinando o chiedendo.
+a4474	Le mie board
+a4475	Modelli
+a4476	La tua prima board
+a4477	Inizia da una board già pronta: poi puoi spostare, aggiungere o rielaborare tutto su richiesta.
+a4478	Crea board vuota
+a4479	Condivise nel team
+a4480	Board personali di altri
+a4481	Nessuna board.
+a4482	Come admin mostra anche le board personali di altri
+a4483	Indirizzi di incorporamento approvati
+a4484	Proposta per la tua board
+a4485	Scarta proposta
+a4486	Ora
+a4487	Dopo
+a4488	Nel frattempo la board è stata modificata. La modifica sarà applicata allo stato attuale.
+a4489	Per questo non c'è ancora un widget:
+a4490	Widget per board: {need}
+a4491	Mi manca un widget per Living Boards: {need}
+a4492	Fallo realizzare in Officina
+a4493	Applica
+a4494	Scarta
+a4495	Ogni modifica diventa una versione: puoi annullarla subito.
+a4496	Cambia solo il layout
+a4497	Cambia ciò che viene mostrato
+a4498	Incorpora contenuti esterni o aggiunge pulsanti che avviano qualcosa: controlla con attenzione
+a4499	Chi vede il widget ha bisogno di questo permesso
+a4500	Permesso: {access_label}
+a4501	mostra contenuti esterni / avvia azioni
+a4502	Modulo: {source}
+a4503	Cerca: fatturato, attività, pipeline, calendario…
+a4504	Cerca tra i widget
+a4505	La board ha già {widgets} widget: rimuovine uno per aggiungerne un altro.
+a4506	Nessun widget corrisponde a “{q}”.
+a4507	Vorrei un widget per Living Boards: {q}
+a4508	Variazione rispetto al periodo precedente
+a4509	“{title}” completata
+a4510	Niente da mostrare.
+a4511	Nessuna fase.
+a4512	Nessun appuntamento.
+a4513	La nota è ancora vuota. Apri le impostazioni per scrivere il testo.
+a4514	Impossibile visualizzare qui questo widget.
+a4515	Nessun dato.
+a4516	Il widget “Incorporamento” mostra solo pagine di questi indirizzi (sempre via https, senza credenziali). Se rimuovi un indirizzo, viene disattivato subito in tutte le board.
+a4517	Sempre consentiti
+a4518	Indirizzi propri (uno per riga)
+a4519	Ad esempio report.azienda.it: sottopagine e sottodomini sono inclusi.
+a4520	Posizione {n}
+a4521	Colonna {x}, riga {y}, larghezza {w} colonne, altezza {h} righe
+a4522	sollevato. Le frecce spostano, Maiusc e frecce ridimensionano, la Barra spaziatrice rilascia, Esc annulla. Ora {pos}.
+a4523	rilasciato. {pos}.
+a4524	Posizione {v0} di {v1}
+a4525	Sposta su {v0}
+a4526	Sposta giù {v0}
+a4527	Sposta {v0}: Barra spaziatrice per sollevare, poi frecce (Maiusc = dimensione), Barra spaziatrice per rilasciare
+a4528	Trascina per spostare
+a4529	Trascina per ingrandire
+a4530	Apri {title}
+a4531	{title}: impostazioni
+a4532	Rimuovi {title}
+a4533	Modelli di board
+a4534	Vedi tutti
+a4535	{widgets} widget · di {author} · installato {installs}×
+a4536	Questa board è stata eliminata.
+a4537	Vedi tutti ({n})
+a4538	+ altri {n}

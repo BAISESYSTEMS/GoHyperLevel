@@ -1,0 +1,347 @@
+a13721	Un progetto per sub-account sotto un progetto principale.
+a13722	Un progetto con sezioni (consigliato)
+a13723	Un progetto per sub-account
+a13724	Progetto Todoist
+a13725	Le sezioni vengono create in questo progetto
+a13726	Creato: le sezioni si trovano in “{name}”
+a13727	Viene creato alla prima sincronizzazione (o si usa uno esistente con lo stesso nome)
+a13728	Progetto principale
+a13729	I progetti automatici vengono creati al suo interno; vuoto = livello superiore
+a13730	Nome del progetto
+a13731	Un nuovo nome rinomina il progetto in Todoist
+a13732	Attività senza sezione
+a13733	Nuove attività nel progetto che non sono in nessuna sezione
+a13734	Ignora
+a13735	Direzione
+a13736	Entrambe le direzioni
+a13737	Solo HyperLevel → Todoist
+a13738	Quali attività
+a13739	Le attività già collegate restano collegate
+a13740	Tutte le attività
+a13741	Solo quelle assegnate a me
+a13742	Sub-account senza impostazione propria
+a13743	Crea sezione automaticamente
+a13744	Crea progetto automaticamente
+a13745	Non sincronizzare
+a13746	Etichetta
+a13747	sulle attività che provengono da qui
+a13748	Sezione per sub-account
+a13749	Progetto per sub-account
+a13750	Sub-account
+a13751	Sezione in Todoist
+a13752	Progetto in Todoist
+a13753	Collegato
+a13754	Scegli sezione…
+a13755	Scegli progetto…
+a13756	caricamento…
+a13757	collegato
+a13758	Se in Todoist un'attività viene spostata in un'altra sezione, qui resta nel sub-account attuale.
+a13759	Limite
+a13760	Ultima sincronizzazione {v0}
+a13761	· completa {v0}
+a13762	· {pending} in corso
+a13763	· {failed} con errori
+a13764	Non ancora sincronizzato.
+a13765	Ultima esecuzione:
+a13766	Sincronizzazione…
+a13767	Sincronizza ora
+a13768	Sincronizza tutto
+a13769	Le attività eliminate in Todoist non vengono eliminate qui, ma segnate come completate e scollegate. Se sono cambiate entrambe le parti, prevale la modifica più recente (vedi registro).
+a13770	Webhook (facoltativo, per ricevere subito le modifiche da Todoist)
+a13771	Senza webhook la sincronizzazione recupera le modifiche ogni 3 minuti. Per riceverle subito: nella Todoist App Console (Impostazioni → Integrazioni → Sviluppatore → App Console) crea un'app, inserisci come URL webhook l'indirizzo qui sotto, scegli gli eventi
+a13772	item:*
+a13773	e salva qui il client secret.
+a13774	URL webhook
+a13775	Client secret
+a13776	•••••••• (salvato)
+a13777	Salva secret
+a13778	Rimuovi webhook
+a13779	Registro (
+a13780	Ancora nessuna voce.
+a13781	Le fatture restano in HyperLevel e la tua contabilità le riceve automaticamente: fatture definitive e note di credito vengono trasferite subito, i pagamenti ricevuti tornano indietro e vengono registrati qui come pagamenti. La chiave API viene salvata cifrata e non viene più mostrata.
+a13782	Test non riuscito
+a13783	{failed} errori
+a13784	Ultimo test {v0}:
+a13785	Pagamenti sincronizzati l'ultima volta {v0}
+a13786	È già connesso un altro programma
+a13787	Impostazioni
+a13788	La connessione funziona
+a13789	Pagamenti sincronizzati
+a13790	Sincronizza pagamenti
+a13791	Trasferisci fatture precedenti
+a13792	Disconnettere {name}? I giustificativi già trasferiti restano lì, quelli nuovi non verranno più inviati.
+a13793	Documentazione API ↗
+a13794	Trasferimenti
+a13795	trasferiti ·
+a13796	in corso ·
+a13797	Ancora nessun trasferimento: la prossima fattura definitiva viene inviata automaticamente.
+a13798	Giustificativo
+a13799	Nota
+a13800	Nota di credito
+a13801	Fattura
+a13802	prossimo tentativo {v0}
+a13803	ID {remote_id}
+a13804	Nuovo tentativo avviato
+a13805	Riprova
+a13806	Info
+a13807	Connetti {name}
+a13808	•••••••• salvata ({hint})
+a13809	Incolla chiave
+a13810	Trasferisci automaticamente (disattivato = in pausa, non viene inviato nulla)
+a13811	Corrispondenza
+a13812	Cliente in contabilità
+a13813	Prima il collegamento salvato, poi il numero cliente, poi l'email; altrimenti il cliente viene creato.
+a13814	Associa o crea cliente
+a13815	Cliente collettivo (senza dati cliente)
+a13816	Campo personalizzato con il numero cliente
+a13817	Chiave del campo contatto personalizzato (la migrazione compila customer_number)
+a13818	Categoria di registrazione (ID)
+a13819	Predefinito: entrate. Altri ID si ottengono con GET /v1/posting-categories.
+a13820	Referente (ID utente sevDesk)
+a13821	Vuoto = impostato automaticamente durante il test
+a13822	Unità delle voci (ID)
+a13823	1 = pezzo
+a13824	Trasferisci note di credito e fatture di storno
+a13825	Recupera i pagamenti ricevuti e registrali qui come pagamenti (ogni 2 ore)
+a13826	Allega il PDF della fattura al giustificativo
+a13827	Segna come inviata in sevDesk (non viene spedito nulla)
+a13828	Vengono trasferiti solo giustificativi definitivi, mai due volte: ogni fattura ha una sola elaborazione e prima della creazione si cerca il numero di fattura.
+a13829	Trasferisci
+a13830	Data fattura dal
+a13831	Fatture definitive da questa data in poi, non ancora collegate da nessuna parte (al massimo 200 alla volta).
+a13832	Google Sheets connesso
+a13833	Piccole connessioni senza Composio: notifiche a Slack e Discord, note in Notion e contatti con Google Sheets. Le credenziali vengono salvate cifrate e non vengono più mostrate.
+a13834	Test riuscito
+a13835	Rimuovere {name}? I passaggi dei workflow che lo usano daranno errore.
+a13836	Nel workflow:
+a13837	pronto
+a13838	Manca l'app OAuth
+a13839	L'agenzia inserisce la propria app OAuth Google in Agenzia → Integrazioni → Configurazione, attiva la Google Sheets API e aggiunge questo URI di reindirizzamento:
+a13840	Una sola volta: nell'app OAuth Google dell'agenzia aggiungi l'URI di reindirizzamento
+a13841	e attiva la Google Sheets API.
+a13842	Connetti con Google
+a13843	Account:
+a13844	Disconnettere Google Sheets?
+a13845	Esporta
+a13846	Solo contatti con tag (facoltativo)
+a13847	In un foglio esistente (facoltativo)
+a13848	Link: viene aggiunta una nuova scheda.
+a13849	Esportato
+a13850	Esportazione…
+a13851	Esporta contatti
+a13852	Ultima volta {v0}:
+a13853	contatti →
+a13854	Apri foglio
+a13855	Importa
+a13856	Foglio (link o ID)
+a13857	Prima riga = nomi delle colonne (in inglese o tedesco): Email, First name, Last name, Phone, Company, Tags o nomi di campi personalizzati.
+a13858	Scheda (facoltativa)
+a13859	prima scheda
+a13860	Tag per i contatti importati (facoltativo)
+a13861	Avvia i workflow per contatti nuovi/modificati
+a13862	Simulazione
+a13863	Importato
+a13864	contatti riconosciuti
+a13865	, {skipped} righe senza email/telefono
+a13866	. Colonne:
+a13867	Ultima importazione {v0}:
+a13868	nuovi,
+a13869	aggiornati
+a13870	, {skipped} saltati
+a13871	Servizio
+a13872	non è ancora configurato: App → Connessioni dirette.
+a13873	Intestazione (facoltativa)
+a13874	Nuovo lead
+a13875	{{contact.name}} ({{contact.email}}) ha compilato il modulo.
+a13876	Canale diverso (facoltativo)
+a13877	Un altro URL webhook dello stesso servizio: viene poi memorizzato nel workflow.
+a13878	Notion non è ancora configurato: App → Connessioni dirette.
+a13879	Lead {{contact.name}}
+a13880	Separa i paragrafi con una riga vuota; le righe che iniziano con “- ” diventano elenchi puntati.
+a13881	Altra pagina (facoltativa)
+a13882	Link o ID; altrimenti la pagina predefinita. La pagina deve essere condivisa con l'integrazione.
+a13883	Sottoscrizione creata
+a13884	Nuova sottoscrizione
+a13885	Zapier, Make e n8n creano da sé le loro sottoscrizioni. Qui puoi inserire a mano un tuo URL.
+a13886	Trigger
+a13887	URL di destinazione
+a13888	Filtro e nome
+a13889	Nome (facoltativo)
+a13890	Inviato di nuovo
+a13891	Consegna
+a13892	Invia di nuovo
+a13893	Tentativi
+a13894	HTTP
+a13895	Durata
+a13896	{duration_ms} ms
+a13897	Prossimo tentativo
+a13898	Payload
+a13899	REST hook: Zapier, Make e n8n
+a13900	Riferimento API
+a13901	+ Sottoscrizione
+a13902	Trigger immediati per strumenti di automazione:
+a13903	POST /api/hooks
+a13904	sottoscrive,
+a13905	DELETE /api/hooks/:id
+a13906	annulla la sottoscrizione. Ogni consegna include
+a13907	x-pghl-signature = sha256(secret + body)
+a13908	, gli errori vengono ritentati fino a 6× e dopo tre risposte con 410 la sottoscrizione viene disattivata.
+a13909	Destinazione
+a13910	ancora nessun invio
+a13911	Esempio inviato
+a13912	Testa
+a13913	Di nuovo attivo
+a13914	Elimina sottoscrizione
+a13915	Eliminare la sottoscrizione? Lo strumento non riceverà più eventi.
+a13916	Ancora nessuna sottoscrizione. Connetti Zapier, Make o n8n con una chiave API: le sottoscrizioni compariranno qui.
+a13917	Registro consegne
+a13918	7 giorni:
+a13919	consegnate ·
+a13920	da ritentare ·
+a13921	{n} non riuscite
+a13922	Tutti gli stati
+a13923	Ora
+a13924	Carica altro (
+a13925	Ancora nessuna consegna
+a13926	con questo stato
+a13927	Avvio rapido
+a13928	Le connessioni pronte si trovano nel repo in
+a13929	. OpenAPI per Postman, Insomnia o n8n:
+a13930	Campo personalizzato: {label}
+a13931	URL webhook (POST con JSON)
+a13932	{hits} {v0} · ultima {v1}: {last_status}
+a13933	chiamata
+a13934	chiamate
+a13935	Non ancora chiamato
+a13936	Generare un nuovo URL? Quello vecchio non funzionerà più.
+a13937	Nuovo URL
+a13938	Il workflow non è attivo: le richieste vengono solo salvate come dati di prova (risposta 409).
+a13939	Modalità test attivata
+a13940	Modalità test disattivata
+a13941	Modalità test: salva solo i dati di prova, senza avviare il workflow
+a13942	Dati di prova
+a13943	In attesa di una richiesta…
+a13944	Attendi dati di prova
+a13945	Elimina dati di prova
+a13946	Invia una richiesta all'URL: le ultime cinque compaiono qui e forniscono i campi per la corrispondenza.
+a13947	Corrispondenza campi
+a13948	Abbina automaticamente
+a13949	Senza corrispondenza, email, phone, first_name, last_name, name, company … e tags vengono letti direttamente dal JSON (o da “contact”).
+a13950	Campo nel JSON, ad es. customer.email
+a13951	Campo nel JSON
+a13952	Scegli campo di destinazione
+a13953	Rimuovi corrispondenza
+a13954	Tag aggiuntivi per ogni contatto
+a13955	Salva corrispondenza
+a13956	Il contatto viene creato/aggiornato
+a13957	Nessuna email, telefono o nome: la richiesta verrebbe rifiutata
+a13958	Sicurezza
+a13959	Max richieste al minuto
+a13960	Firma HMAC
+a13961	richiesta
+a13962	disattivata: chiunque abbia l'URL può inviare
+a13963	Visibile solo ora: inseriscilo come secret di firma nello strumento mittente:
+a13964	Header
+a13965	X-Signature-256: sha256=<HMAC-SHA256 del testo grezzo in esadecimale>
+a13966	(anche
+a13967	X-Hub-Signature-256
+a13968	X-Pghl-Hmac
+a13969	Secret generato
+a13970	Nuovo secret
+a13971	Richiedi firma
+a13972	Firma disattivata
+a13973	Disattiva firma
+a13974	Vai alla configurazione
+a13975	Credenziali
+a13976	Come funziona
+a13977	Indirizzi
+a13978	Apri riferimento API
+a13979	Dettagli nel repo:
+a13980	incompleto
+a13981	subito utilizzabile
+a13982	Stato riepilogato per sub-account (
+a13983	Cerca: Stripe, WhatsApp, Zapier…
+a13984	Cerca integrazioni
+a13985	Gestisci
+a13986	Configura
+a13987	Guida
+a13988	Dettagli
+a13989	Nessuna integrazione corrisponde alla ricerca.
+a13990	Configurazione
+a13991	Cosa è connesso in questo sub-account e come configurare Zapier, Make, n8n, webhook o la migrazione da HubSpot.
+a13992	Mirror Supabase
+a13993	Progetti, contatti, opportunità, attività, fatture e documenti copiati di continuo nel tuo Supabase (tabelle
+a13994	ghl_*
+a13995	), così altri progetti e il Supabase MCP possono accedervi. Modifiche ogni 10 minuti, di notte sincronizzazione completa, eliminazioni comprese.
+a13996	Indirizzo Supabase
+a13997	Chiave service role
+a13998	Supabase → Impostazioni → API (resta cifrato qui)
+a13999	Mirror attivo
+a14000	Sincronizzato
+a14001	Sincronizza tutto ora
+a14002	Nascondi SQL
+a14003	SQL per le tabelle
+a14004	Esegui una volta nell'editor SQL di Supabase (o tramite Supabase MCP “apply_migration”):
+a14005	connessione in corso
+a14006	scaduta: riconnetti
+a14007	non riuscita
+a14008	non attiva
+a14009	revocata
+a14010	Chiave dell'agenzia
+a14011	chiave propria di questo sub-account
+a14012	Chiave dall'ambiente del server
+a14013	Email
+a14014	Telefono
+a14015	Nome
+a14016	Cognome
+a14017	Nome completo (viene diviso)
+a14018	Azienda
+a14019	Indirizzo
+a14020	Città
+a14021	CAP
+a14022	Paese
+a14023	Sito web
+a14024	Tag
+a14025	Fonte
+a14026	Compleanno
+a14027	Non disturbare
+a14028	Contatto + workflow
+a14029	senza contatto
+a14030	ignorato
+a14031	Workflow
+a14032	Interfaccia
+a14033	API
+a14034	MCP
+a14035	IA
+a14036	riconnetti
+a14037	Sezione propria (automatica)
+a14038	Sezione esistente…
+a14039	Progetto proprio (automatico)
+a14040	Progetto esistente…
+a14041	nuove in Todoist
+a14042	modificate in Todoist
+a14043	eliminate in Todoist
+a14044	importate da Todoist
+a14045	modificate da Todoist
+a14046	completate qui
+a14047	Conflitti
+a14048	Conflitto
+a14049	in attesa
+a14050	in corso
+a14051	nuovo tentativo programmato
+a14052	trasferito
+a14053	saltato
+a14054	Ogni fattura definitiva viene registrata in Lexware Office come giustificativo, con il tuo numero di fattura, il cliente, una voce per aliquota e il tuo PDF. Lexware non crea una seconda fattura.
+a14055	Ogni fattura definitiva viene creata in sevDesk con il tuo numero, il cliente e tutte le voci e segnata come inviata (senza spedirla). Le note di credito diventano note di credito sevDesk.
+a14056	attivo
+a14057	disattivato
+a14058	consegnata
+a14059	da ritentare
+a14060	410 Gone
+a14061	interrotta
+a14062	Configurato
+a14063	Incompleto
+a14064	Non configurato
+a14065	Pronto
+a14066	Non disponibile
+a14067	aperto

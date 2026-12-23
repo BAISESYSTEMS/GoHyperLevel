@@ -1,0 +1,89 @@
+a9506	App per i membri
+a9507	L'area membri è un'app installabile (PWA) con il nome, il colore e il logo del tuo cliente. I membri toccano “Installa” o “Aggiungi alla schermata Home” nel browser e ricevono notifiche push per messaggi, menzioni e risposte.
+a9508	Link al gruppo (da condividere o come codice QR)
+a9509	Nome e logo vengono dal branding del sub-account (Agenzia → Branding). Su Android il link si apre direttamente nell'app, se è installata come collegamento: i dettagli in docs/community.md.
+a9510	Periodo:
+a9511	Ultimi 7 giorni
+a9512	Ultimi 30 giorni
+a9513	Ultimi 90 giorni
+a9514	Ultimo anno
+a9515	{new_in_range} nuovi · {left_in_range} usciti
+a9516	Attivi oggi
+a9517	Media di {n} al giorno
+a9518	Engagement
+a9519	{mau} di {members} attivi in 30 giorni
+a9520	MRR (netto)
+a9521	{v0} all'anno
+a9522	Paganti
+a9523	{trialing} in prova{v0}
+a9524	{n} con pagamento in sospeso
+a9525	Abbandono
+a9526	Paganti · tutti i membri {v0}
+a9527	Prova → abbonamento
+a9528	{started} avviate · {converted} convertite · {lost} perse
+a9529	Post al giorno
+a9530	{n} commenti al giorno
+a9531	Ci sono richieste di iscrizione che ti aspettano.
+a9532	Le trovi in “Iscrizione → Richieste”.
+a9533	Tutti i membri presenti a fine giornata.
+a9534	Nuovi e usciti
+a9535	Chi è arrivato e chi se n'è andato ogni giorno (disdetta, pagamento non riuscito, rimozione).
+a9536	Nuovi
+a9537	Usciti
+a9538	Membri attivi al giorno
+a9539	Chi ha aperto la community quel giorno.
+a9540	Post e commenti al giorno
+a9541	Fatturato per piano
+a9542	Ricorrente mensile, netto (quote annuali divise per 12, senza periodi di prova né pagamenti una tantum).
+a9543	MRR
+a9544	Ancora nessun abbonamento con un piano.
+a9545	Si aggiungeranno {v0} al mese quando le prove in corso verranno pagate. Pagamenti una tantum nel periodo: {v1}.
+a9546	Membri più attivi
+a9547	In base ai punti nel periodo.
+a9548	In questo periodo nessuno ha ancora raccolto punti.
+a9549	Cerca membro
+a9550	Nome o email (almeno 2 caratteri)
+a9551	Seleziona
+a9552	Tutti nell'area membri
+a9553	Partecipanti a determinati corsi
+a9554	Contatti con determinati tag
+a9555	Iscrizione dalla pagina della community
+a9556	tutti nell'area membri
+a9557	gratis
+a9558	mensile
+a9559	annuale
+a9560	una tantum
+a9561	Download
+a9562	Link
+a9563	Testo
+a9564	Nome
+a9565	Cognome
+a9566	Membro dal
+a9567	Contatto noto
+a9568	Già presente
+a9569	Non valido
+a9570	Duplicato
+a9571	Completa il profilo (foto o testo)
+a9572	Presentati (post)
+a9573	Scrivi un post
+a9574	Commenta un post
+a9575	Metti un “Mi piace”
+a9576	Partecipa a una sfida
+a9577	Leggi il post “Inizia da qui”
+a9578	Voce personalizzata (la spunta il membro)
+a9579	Push sul cellulare
+a9580	Campanella nella community
+a9581	Email
+a9582	Nome
+a9583	Tag
+a9584	Telefono
+a9585	Periodo di prova
+a9586	Pagamento in sospeso
+a9587	Terminato
+a9588	In attesa di approvazione
+a9589	In attesa di pagamento
+a9590	Bozza
+a9591	Tutti
+a9592	Totale
+a9593	Rimuovi
+a9594	e

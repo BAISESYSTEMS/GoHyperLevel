@@ -1,0 +1,341 @@
+a4539	Piano {v0}
+a4540	+ {v0}/unità
+a4541	· {v0}% dei clienti
+a4542	Nome del piano
+a4543	Sposta su
+a4544	Sposta giù
+a4545	Rimuovi piano {v0}
+a4546	Quota clienti
+a4547	Prezzo base
+a4548	Unità incluse
+a4549	pz.
+a4550	Per ogni unità in più
+a4551	Tetto (0 = nessuno)
+a4552	Configurazione una tantum
+a4553	Utenti per cliente
+a4554	utenti
+a4555	Unità medie (0 = predefinite)
+a4556	Costi aggiuntivi
+a4557	Nota
+a4558	+ Aggiungi piano
+a4559	Totale delle quote: {v0}%
+a4560	– riportato in proporzione al 100%
+a4561	Add-on
+a4562	Prezzo
+a4563	Lo acquistano
+a4564	per unità
+a4565	Rimuovi add-on {name}
+a4566	+ Add-on
+a4567	Modello di prezzo
+a4568	Piani, scaglioni, sconto
+a4569	I prezzi sono
+a4570	Netti (senza IVA)
+a4571	Lordi (IVA incl.)
+a4572	Per ogni piano: prezzo base più un prezzo a scaglioni per ogni unità oltre quelle incluse, limitato dal tetto. Le unità sono sedi, postazioni o account clienti.
+a4573	Pagamento annuale
+a4574	Pagano annualmente
+a4575	Sconto
+a4576	Add-on
+a4577	Unità
+a4578	Quota di clienti
+a4579	Rimuovi riga
+a4580	+ Distribuzione
+a4581	Totale: {v0}%
+a4582	Clienti
+a4583	Numero, disdette, crescita
+a4584	Clienti paganti
+a4585	Unità medie per cliente
+a4586	Disdette
+a4587	Durata massima
+a4588	Clienti aziendali
+a4589	Clienti in altri Paesi UE
+a4590	Distribuzione delle unità
+a4591	Più preciso di una media: tetto e unità incluse non hanno un effetto lineare. Se vuoto: tutti i clienti hanno la media.
+a4592	Crescita (per la previsione)
+a4593	Clienti iniziali
+a4594	Nuovi clienti al mese
+a4595	Crescita dei nuovi clienti
+a4596	Durata della previsione
+a4597	IVA
+a4598	19 / 7 / 0%, piccola impresa
+a4599	Piccola impresa (§ 19 UStG): niente IVA, niente IVA a credito
+a4600	Aliquota nazionale
+a4601	IVA per privati UE
+a4602	IVA a credito sugli acquisti
+a4603	I clienti aziendali UE pagano senza IVA tedesca (reverse charge), i privati UE pagano l'IVA del loro Paese. Le commissioni di pagamento si applicano all'importo lordo.
+a4604	Metodo di pagamento {label}
+a4605	Metodo di pagamento
+a4606	Rimuovi {label}
+a4607	Quota
+a4608	Commissione in %
+a4609	Fisso per addebito
+a4610	Commissione max (0 = nessuna)
+a4611	+ Metodo di pagamento
+a4612	{title} (€ al mese)
+a4613	per cliente
+a4614	per utente
+a4615	Costi variabili
+a4616	Commissioni, hosting, IA, assistenza
+a4617	Provider di pagamento
+a4618	Costi che crescono con ogni cliente
+a4619	Hosting
+a4620	Token IA
+a4621	Email/SMS
+a4622	Assistenza
+a4623	Minuti per cliente
+a4624	Tariffa oraria
+a4625	Altro
+a4626	del fatturato netto
+a4627	Provvigione partner
+a4628	Provvigione
+a4629	Clienti tramite partner
+a4630	App store
+a4631	Commissione dello store
+a4632	Clienti tramite lo store
+a4633	Costi fissi e acquisizione clienti
+a4634	al mese, CAC
+a4635	Server e strumenti
+a4636	Stipendi
+a4637	Assicurazioni
+a4638	Marketing
+a4639	Investimento una tantum
+a4640	Costo per nuovo cliente (CAC)
+a4641	Imposte
+a4642	ESt, GewSt, KSt: stima
+a4643	Stima, non è una consulenza fiscale. Calcolo semplificato: senza riporto delle perdite, detrazioni per i figli e casi particolari.
+a4644	Forma giuridica
+a4645	Ditta individuale / libero professionista (imposta sul reddito)
+a4646	GmbH / UG (imposta sulle società)
+a4647	Nessuna imposta (risultato prima delle imposte)
+a4648	2024–2026 sono già inclusi; i parametri qui sotto si possono modificare
+a4649	Anno fiscale dei parametri
+a4650	Anno fiscale
+a4651	(attuale, Steuerfortentwicklungsgesetz)
+a4652	Personalizzato
+a4653	Tassazione congiunta (splitting)
+a4654	Imposta ecclesiastica
+a4655	Aliquota dell'imposta ecclesiastica
+a4656	Altri redditi
+a4657	Altre deduzioni
+a4658	Assicurazione sanitaria/pensionistica
+a4659	Soli
+a4660	Franchigia Soli
+a4661	Modifica i parametri § 32a EStG
+a4662	Reimposta al 2026
+a4663	Imposta sulle società
+a4664	Soli sulla KSt
+a4665	Distribuzione al titolare
+a4666	Imposta sulla distribuzione
+a4667	Imposta commerciale
+a4668	Calcola l'imposta commerciale (liberi professionisti: no)
+a4669	Moltiplicatore comunale
+a4670	Aliquota base
+a4671	Franchigia
+a4672	Riprese fiscali
+a4673	Credito § 35 (fattore)
+a4674	Tabella (matrice)
+a4675	Righe e colonne
+a4676	Righe: numeri di clienti (separa con ;)
+a4677	Colonne
+a4678	Prezzi base
+a4679	Fattori di prezzo
+a4680	Un piano per colonna
+a4681	Prezzi base al mese
+a4682	Fattori (1 = prezzi attuali)
+a4683	Piano di cui cambia il prezzo
+a4684	Oscillazione per l'analisi delle leve
+a4685	Franchigia base
+a4686	Fine zona 2
+a4687	Fine zona 3
+a4688	Inizio aliquota massima
+a4689	Zona 2: fattore y²
+a4690	Zona 2: fattore y
+a4691	Zona 3: fattore z²
+a4692	Zona 3: fattore z
+a4693	Zona 3: importo
+a4694	Aliquota marginale (fattore)
+a4695	Aliquota marginale: detrazione
+a4696	Aliquota massima (fattore)
+a4697	Aliquota massima: detrazione
+a4698	Fatturato netto al mese
+a4699	lordo {v0}
+a4700	Dopo i costi variabili
+a4701	{v0} del fatturato
+a4702	EBIT al mese
+a4703	dopo i costi fissi {v0}
+a4704	Utile netto al mese
+a4705	{v0} all'anno · margine {v1}
+a4706	Break-even
+a4707	dopo le imposte da {v0}
+a4708	a questi prezzi
+a4709	prima delle imposte
+a4710	mai
+a4711	subito
+a4712	da {v0} clienti
+a4713	MRR / ARR
+a4714	ARR {v0}
+a4715	Valore cliente / costo
+a4716	LTV {v0} · CAC {v1}
+a4717	Recupero per cliente
+a4718	{v0} mesi
+a4719	Durata media {v0} mesi
+a4720	Cosa rimane?
+a4721	Clienti × prezzo
+a4722	Fai clic su una cella per vederne il calcolo qui sotto.
+a4723	Metrica
+a4724	Metrica della tabella
+a4725	Periodo
+a4726	Mese
+a4727	Anno
+a4728	all'anno
+a4729	al mese
+a4730	{label}{unit} per numero di clienti (righe) e variante di prezzo (colonne)
+a4731	{v0} clienti con {label}: {label2}{unit} {v1}
+a4732	da {v0}
+a4733	LTV / CAC
+a4734	{label}{unit} · {v0} numeri di clienti × {v1} varianti di prezzo
+a4735	Torna al mio calcolo
+a4736	Dal pagamento all'utile netto {per}
+a4737	{v0} clienti · {label}
+a4738	Cosa incide di più sull'utile netto annuo (± {v0}%)
+a4739	Ogni barra: questo valore ridotto e aumentato della percentuale, tutto il resto resta invariato.
+a4740	Totali dei primi 12, 24 e 36 mesi (MRR e clienti: valore a fine periodo). I clienti aumentano di {v0} nuovi clienti al mese
+a4741	({v0}{v1}% al mese)
+a4742	meno {v0}% di disdette.
+a4743	In utile complessivo dal mese {breakeven_month}.
+a4744	Nel periodo della previsione l'attività non andrà in utile nel complesso.
+a4745	Fatturato per cliente al mese
+a4746	Resta per cliente al mese
+a4747	dopo commissioni e costi variabili
+a4748	Durata media
+a4749	Disdette {v0}% al mese
+a4750	Valore del cliente (LTV)
+a4751	Costo per nuovo cliente {v0}
+a4752	senza costi di acquisizione clienti
+a4753	sano (da 3×)
+a4754	sotto 3×: al limite
+a4755	Recupero costi
+a4756	finché un nuovo cliente non ha ripagato il suo costo
+a4757	Media unità / utenti
+a4758	per cliente, su tutti i piani
+a4759	Prezzo minimo
+a4760	Prezzo base per EBIT 0 con {v0} clienti
+a4761	Stima, non è una consulenza fiscale.
+a4762	Carico fiscale medio: {v0} dell'utile.
+a4763	Parametri {year}, moltiplicatore dell'imposta commerciale {v0}%.
+a4764	I parametri fiscali si trovano nella sezione “Imposte” e si possono modificare; fa sempre fede l'avviso di accertamento.
+a4765	Ditta individuale: imposta sul reddito secondo il § 32a EStG (tariffa base o splitting) sull'utile più altri redditi, al netto di previdenza e deduzioni; più Soli ed eventualmente l'imposta ecclesiastica. L'imposta commerciale viene in parte accreditata sull'imposta sul reddito secondo il § 35 EStG.
+a4766	GmbH/UG: imposta sulle società più Soli sull'utile e imposta commerciale senza franchigia. In caso di distribuzione si aggiunge l'imposta sostitutiva alla fonte a carico del titolare.
+a4767	Calcolo senza imposte: qui l'utile netto è il risultato prima delle imposte.
+a4768	Cascata
+a4769	Leve
+a4770	Previsione
+a4771	Per cliente
+a4772	Dopo
+a4773	{v0} mesi
+a4774	Fatturato netto
+a4775	EBIT
+a4776	MRR
+a4777	ARR
+a4778	Utile netto
+a4779	Variante di prezzo
+a4780	Fatturato/cliente
+a4781	Resta/cliente
+a4782	LTV/CAC
+a4783	{v0} mesi
+a4784	Anno (proiezione da un mese)
+a4785	Importo
+a4786	EBIT (utile prima delle imposte)
+a4787	Reddito imponibile (con altri redditi)
+a4788	Imposta sul reddito sull'utile
+a4789	di cui: credito per l'imposta commerciale (§ 35 EStG)
+a4790	Contributo di solidarietà
+a4791	Imposte totali
+a4792	Previdenza (assicurazione sanitaria/pensionistica)
+a4793	Modello “{v0}” caricato
+a4794	Reimpostare tutti i dati ai valori predefiniti?
+a4795	Dati copiati come JSON: per l'API o l'agente
+a4796	Calcolatore utili
+a4797	Cosa rimane, a quale prezzo e con quanti clienti, dopo imposte, commissioni e costi? Cambia i valori: la tabella ricalcola subito.
+a4798	Scenari
+a4799	Salva *
+a4800	Salva come scenario
+a4801	I dati in formato JSON: da incollare nell'API o per l'agente
+a4802	I numeri sono un aiuto al calcolo con ipotesi semplificate; le imposte non sostituiscono una consulenza.
+a4803	Modelli
+a4804	Modello:
+a4805	Scenario:
+a4806	– modifiche non salvate
+a4807	Vista
+a4808	Dati inseriti
+a4809	Risultato
+a4810	Reimposta
+a4811	Controlla i dati: {error}
+a4812	Calcola con HyperLevel Agent
+a4813	L'agente e i client IA esterni (Claude, ChatGPT, Codex tramite MCP) usano proprio questo calcolatore: fai domande, salva scenari, confrontali. Un clic passa la domanda all'agente.
+a4814	Scenario aggiornato
+a4815	Scenario salvato
+a4816	Salva scenario
+a4817	Aggiorna
+a4818	Salva come
+a4819	Sovrascrivi “{name}”
+a4820	Come nuovo scenario
+a4821	{v0} (copia)
+a4822	ad es. modello per sede, 300 clienti
+a4823	Nota (facoltativa)
+a4824	A cosa serve lo scenario? Chi l'ha controllato?
+a4825	Vengono salvati tutti i dati inseriti per questo sub-account. L'agente e l'API trovano lo scenario con questo nome.
+a4826	Eliminare lo scenario “{name}”?
+a4827	Scenario eliminato
+a4828	Scenari a confronto
+a4829	Scenari salvati
+a4830	Torna all'elenco
+a4831	Ancora nessuno scenario salvato. Imposta prezzi e costi a sinistra e salva il calcolo con “Salva come scenario”.
+a4832	Seleziona per confrontare
+a4833	Nome
+a4834	Utile netto/mese
+a4835	Modificato
+a4836	Azioni
+a4837	Seleziona {name} per il confronto
+a4838	Elimina {name}
+a4839	Scegline almeno due da confrontare
+a4840	Confronta {length} scenari
+a4841	Fino a sei affiancati.
+a4842	Differenza rispetto al primo scenario; il miglior risultato di ogni riga è evidenziato. {disclaimer}.
+a4843	HyperLevel a scaglioni
+a4844	HyperLevel modello per sede
+a4845	SaaS per utente
+a4846	Retainer di agenzia
+a4847	Corso/Community
+a4848	Artigianato
+a4849	Con {v0} clienti a {v1}
+a4850	Il tuo calcolo: {v0} clienti
+a4851	ai prezzi inseriti
+a4852	Cosa rimane con 300 clienti nel modello HyperLevel per sede, dopo tutti i costi e le imposte?
+a4853	A partire da quanti clienti sono in utile con HyperLevel a scaglioni?
+a4854	Quale prezzo base dà 5.000 € di utile netto al mese con 200 clienti?
+a4855	Confronta i miei scenari salvati nel calcolatore utili.
+a4856	Nessuna leva ha effetto: non c'è nulla da confrontare.
+a4857	{title}. Base {v0} all'anno. {alt}
+a4858	Base {v0}
+a4859	{label} {v0}{v1}%: utile netto {v2} all'anno
+a4860	{v0}: da {v1} a {v2}
+a4861	peggio della base
+a4862	meglio della base
+a4863	{v0}: mese 1 {v1}, mese {n} {v2}
+a4864	Fatturato e utile mensili
+a4865	Previsione per mese
+a4866	Fatturato ricorrente (MRR)
+a4867	Utile netto nel mese
+a4868	Mese {v0}: {v1} clienti · MRR {v2} · utile netto {v3}
+a4869	Utile cumulato
+a4870	incluso l'investimento una tantum
+a4871	in utile dal mese {v0}
+a4872	Utile dall'avvio
+a4873	Mese {v0}: dall'avvio {v1} · EBIT nel mese {v2}
+a4874	% al mese
+a4875	min
+a4876	mesi
+a4877	€/anno
+a4878	€/h
+a4879	Manca CalcContext

@@ -1,0 +1,136 @@
+a13313	Bozza IA
+a13314	Assistente IA
+a13315	Inviare ora la bozza a {to}?
+a13316	Salvato (nessun provider di invio configurato)
+a13317	Inviato
+a13318	Non inviato: {error}
+a13319	Scartare la bozza?
+a13320	Scarta
+a13321	Bozza scartata
+a13322	Nuova bozza disponibile
+a13323	usala
+a13324	Agente IA
+a13325	Bozza {channel} di {source}: controllala, modificala se serve e inviala.
+a13326	Bozza {channel} di {source}: {channel} qui non è configurato, il testo è nella cronologia.
+a13327	È pronta da inviare nel campo qui sotto.
+a13328	Conversazioni
+a13329	Tutti i canali di tutti i contatti in un unico posto
+a13330	La mia disponibilità
+a13331	Scorciatoie da tastiera
+a13332	Scorciatoie da tastiera (?)
+a13333	Scorciatoie
+a13334	Team e regole
+a13335	Cerca conversazioni
+a13336	Nuovo
+a13337	Bozze
+a13338	Spam
+a13339	Seleziona per azioni multiple (X)
+a13340	Seleziona {name}
+a13341	Ancora nessuna conversazione.
+a13342	Scegli una conversazione.
+a13343	Torna alla lista
+a13344	Lista
+a13345	Contrassegnate
+a13346	Contrassegna
+a13347	Non lette
+a13348	Tutte
+a13349	Aperte
+a13350	Assegnate a me
+a13351	Non assegnate
+a13352	Team
+a13353	In attesa del contatto
+a13354	Completate
+a13355	Posticipate
+a13356	SLA a rischio
+a13357	Menzioni
+a13358	Bassa
+a13359	Normale
+a13360	Alta
+a13361	Urgente
+a13362	In attesa
+a13363	ora
+a13364	{n} min
+a13365	{n} h
+a13367	tra {time}
+a13368	da {time}
+a13369	Viste
+a13370	Prima risposta in ritardo {when}
+a13371	Risposta in ritardo {when}
+a13372	Prima risposta prevista {when}
+a13373	Risposta prevista {when}
+a13374	Team {name}
+a13375	Responsabile
+a13376	fino a {date}
+a13377	Posticipa
+a13378	Annulla posticipo
+a13379	Tra 1 ora
+a13380	Tra 3 ore
+a13381	Stasera (17:00)
+a13382	Domattina (8:00)
+a13383	Lunedì prossimo (8:00)
+a13384	Tra una settimana
+a13385	Orario personalizzato
+a13386	Nessuno
+a13387	Persone
+a13388	io
+a13389	assente
+a13390	Team
+a13391	Assegna a me (tasto A)
+a13392	Assegna a me
+a13393	A me
+a13394	Tasto E
+a13395	Priorità
+a13396	Priorità: {level}
+a13397	posticipata fino a {date}
+a13398	I nuovi messaggi vanno a un'altra persona, se le impostazioni lo prevedono
+a13399	{name} è assente fino a {date}
+a13400	{name} è assente
+a13401	e
+a13402	sta scrivendo… Coordina prima la risposta, così il contatto non riceve due risposte.
+a13403	sta guardando questa conversazione.
+a13404	Nota interna · visibile solo al team
+a13405	Eliminare la nota?
+a13406.one	Nota salvata: {n} persona avvisata
+a13406.other	Nota salvata: {n} persone avvisate
+a13407	Nota salvata
+a13408	Tasto N
+a13409	Scrivi una nota interna
+a13410	La vede solo il team, mai il contatto
+a13411	Nota interna: non viene mai inviata al contatto
+a13412	Nota interna
+a13413	Nota per il team: avvisa qualcuno con @nome
+a13414	Menziona una persona
+a13415	Menziona
+a13416	Salva nota
+a13417	{updated} aggiornate, {skipped} saltate: {error}
+a13418	Selezione
+a13419	Selezionate: {n}
+a13420	Assegna a
+a13421	Assegnate
+a13422	Assegna a…
+a13423	Posticipo annullato
+a13424	Deseleziona
+a13425	Conversazione successiva / precedente
+a13426	Completa (o riapri)
+a13427	Scrivi una risposta
+a13428	Seleziona la conversazione per azioni multiple
+a13429	Cerca
+a13430	Questa panoramica
+a13431	Scorciatoie da tastiera nella posta in arrivo
+a13432	Le scorciatoie funzionano finché non è attivo un campo di testo.
+a13433	Canale
+a13434	Tutti i canali
+a13435	Email
+a13436	SMS
+a13437	Chat del sito
+a13438	Chiamata
+a13439	WhatsApp
+a13440	Messenger
+a13441	Instagram
+a13442	Telegram
+a13443	Discord
+a13444	Commenti
+a13445	Push
+a13446	Ticket #{n}
+a13447	Crea ticket
+a13448	Cronologia messaggi

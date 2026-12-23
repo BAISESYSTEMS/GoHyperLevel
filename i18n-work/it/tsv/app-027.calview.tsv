@@ -1,0 +1,173 @@
+a6070	Giorno
+a6071	Settimana
+a6072	Mese
+a6073	Team
+a6074	Agenda
+a6075	Oggi
+a6076	Indietro
+a6077	Avanti
+a6078	Vista
+a6079	Filtri e livelli
+a6080	Appuntamento
+a6081	Scorciatoie da tastiera
+a6082	Tastiera: ← → sfoglia · T oggi · D giorno · W settimana · M mese · P team · A agenda · N nuovo appuntamento · Tab per raggiungere un appuntamento, Invio lo apre, Alt+↑/↓ lo sposta di 15 minuti, Alt+Maiusc+↑/↓ ne cambia la durata, Alt+←/→ lo sposta di un giorno
+a6083	Calendari
+a6084	Persone
+a6085	Stato
+a6086	Livelli
+a6087	Attività con scadenza
+a6088	Occupato (Google/Outlook/iCal)
+a6089	Assenze
+a6090	Buffer
+a6091	Orari nel fuso orario del sub-account: {tz}
+a6092	Ancora nessun calendario: creane uno in “Calendari”.
+a6093	Crea prima un calendario
+a6094	Aggiungi appuntamento
+a6095	Aggiungi appuntamento: {day}
+a6096	tutto il giorno
+a6097	occupato
+a6098	Occupato nel calendario collegato
+a6099	assente
+a6100	Senza persona
+a6101	Apri giorno: {date}
+a6102.one	+{n} altro
+a6102.other	+{n} altri
+a6103	Nessun appuntamento in queste due settimane.
+a6104	Aggiungi un appuntamento in questo giorno
+a6105	Serie
+a6106	Attività
+a6107	confermato
+a6108	presente
+a6109	assente
+a6110	annullato
+a6111	bloccato
+a6112	Spostato: il contatto è stato informato
+a6113	Spostato
+a6114	Gli appuntamenti annullati non si possono spostare
+a6115	Serie modificata
+a6116	Spostare comunque?
+a6117	Sposta comunque
+a6118	Sposta appuntamento
+a6119	L'orario non è libero:
+a6120	Si sovrappone a un altro appuntamento
+a6121	Cade in un orario bloccato
+a6122	Troppo vicino a un altro appuntamento (buffer)
+a6123	La persona ha un altro appuntamento a quell'ora
+a6124	Occupato nel calendario collegato (Google/Outlook/iCal)
+a6125	Fuori dagli orari prenotabili
+a6126	Limite giornaliero o settimanale raggiunto
+a6127	La persona è assente
+a6128	Annulla
+a6129	Questo appuntamento fa parte di una serie.
+a6130	Solo questo appuntamento
+a6131	Questo e tutti i successivi
+a6132	Tutti gli appuntamenti della serie
+a6133	Il giorno della settimana di un'intera serie si cambia in “Modifica serie”.
+a6134	Ripeti
+a6135	Non ripetere
+a6136	Ogni giorno
+a6137	Ogni settimana
+a6138	Ogni mese
+a6139	Ogni
+a6140	giorni
+a6141	settimane
+a6142	mesi
+a6143	Giorni della settimana
+a6144	Lun
+a6145	Mar
+a6146	Mer
+a6147	Gio
+a6148	Ven
+a6149	Sab
+a6150	Dom
+a6151	Termina
+a6152	Mai (creati 90 giorni in anticipo)
+a6153	Dopo un numero di appuntamenti
+a6154	In una data
+a6155	Numero di appuntamenti
+a6156	Ultimo giorno
+a6157.one	Verrà creato {n} appuntamento
+a6157.other	Verranno creati {n} appuntamenti
+a6158.one	{n} si sovrappone
+a6158.other	{n} si sovrappongono
+a6159	Blocca orario
+a6160	Blocca orario (senza contatto)
+a6161	Data
+a6162	Inizio
+a6163	Fine
+a6164	Titolo
+a6165	ad es. Ferie
+a6166	Cambia
+a6167	Cerca contatto
+a6168	Nome, email o telefono
+a6169	Risultati
+a6170	Oppure nuovo contatto:
+a6171	Nome
+a6172	Cognome
+a6173	Email
+a6174	Telefono
+a6175	Nota
+a6176	Salva
+a6177	Indica inizio e fine
+a6178	Scegli o crea un contatto
+a6179	Bloccato
+a6180	Serie creata
+a6181	Orario bloccato
+a6182	Appuntamento aggiunto
+a6183	Aggiungere comunque?
+a6184	Aggiungi comunque
+a6185	Modifica serie
+a6186	Una serie ha bisogno di una ripetizione: per terminarla, annulla la serie
+a6187	Serie salvata
+a6188	Ora
+a6189	Durata (min)
+a6190	Modifica per
+a6191	Solo questo appuntamento
+a6192	Questo e tutti i successivi
+a6193	Stato salvato
+a6194	Annullato
+a6195	Bozza di fattura creata
+a6196	Link copiato
+a6197	Annulla appuntamento
+a6198	Annulla serie
+a6199	Annulla questo e i successivi
+a6200	Il contatto riceve un'email e l'orario torna libero.
+a6201	Motivo (facoltativo)
+a6202	Fuso orario
+a6203	Con
+a6204	modificato singolarmente
+a6205	Contatto
+a6206	Non disturbare
+a6207	Apri conversazione
+a6208	Note
+a6209	Nota salvata
+a6210	Salva nota
+a6211	Pagamento
+a6212	Pagato
+a6213	Prenotato senza pagamento
+a6214	Rimborsato
+a6215	Rimborso in sospeso
+a6216	Pagamento in sospeso
+a6217	Fattura {number}
+a6218	bozza
+a6219	inviata
+a6220	pagata
+a6221	stornata
+a6222	scaduta
+a6223	Crea fattura
+a6224	Link per il contatto
+a6225	Copia link per spostare
+a6226	Copia link per annullare
+a6227	Orario liberato
+a6228	Libera orario
+a6229	Prenotazione appuntamenti
+a6230	Il bot vede gli orari liberi con le stesse regole della pagina di prenotazione e dell'agente telefonico IA, e prenota solo dopo che il visitatore ha confermato un orario e indicato nome ed email. La conferma in chat contiene i link per spostare e annullare.
+a6231	Il chat bot del sito può prenotare appuntamenti (“Prenota appuntamenti”)
+a6232	Calendari che l'IA può prenotare
+a6233	Vale anche per gli agenti IA con livello di sicurezza “Prenota appuntamenti” e per MCP. L'IA non prenota mai calendari a pagamento o con domande obbligatorie.
+a6234	Tutti i calendari adatti
+a6235	solo tramite la pagina di prenotazione
+a6236	non attivo
+a6237	Prenotazioni massime per contatto al giorno
+a6238	Salvato
+a6239	Crea nuovo contatto

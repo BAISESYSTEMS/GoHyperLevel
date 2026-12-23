@@ -1,0 +1,243 @@
+a3135	Disconnettere l'abbonamento ChatGPT? HyperLevel revoca l'autorizzazione presso OpenAI ed elimina le credenziali.
+a3136	Disconnesso: autorizzazione revocata presso OpenAI
+a3137	Gestisci utilizzo e limiti in ChatGPT ↗
+a3138	L'utilizzo rientra nel limite del tuo piano (con Plus tutte le app condividono un limite di 5 ore). Valgono le condizioni di OpenAI per il tuo piano.
+a3139	Oppure: con la Codex CLI sul tuo computer
+a3140	Connetti con Claude
+a3141	Connetti ChatGPT tramite Codex CLI
+a3142	Perché passa dal tuo computer?
+a3143	Anthropic non consente a terzi una funzione “Accedi con Claude” né richieste tramite account Free, Pro o Max. Per questo accedi a
+a3144	Claude Code sul tuo computer
+a3145	– l'accesso al tuo abbonamento resta lì e HyperLevel non lo vede mai. Il bridge inoltra a Claude Code solo le tue richieste in chat (
+a3146	Regola di Anthropic ↗
+a3147	L'alternativa all'accesso diretto
+a3148	La Codex CLI ufficiale funziona con il tuo abbonamento ChatGPT sul tuo computer. HyperLevel le passa le richieste: il tuo accesso non lascia il computer. È utile anche se “Accedi con ChatGPT” non è disponibile su questa installazione.
+a3149	Da sapere
+a3150	Funziona solo finché il computer è acceso e il bridge è in esecuzione · solo per te (niente automazioni, workflow o altre persone) · rientra nel limite del tuo piano
+a3151	.
+a3152	Il bridge è disattivato per questa agenzia.
+a3153	Bridge consentito
+a3154	Consenti il bridge per questa agenzia
+a3155	Chiedi a un admin dell'agenzia di consentirlo in Agenti IA → In ChatGPT e Claude.
+a3156	Installa {name} e accedi
+a3157	Una sola volta sul tuo computer (Node.js 18 o successivo). Lì accedi con il tuo account
+a3158	.
+a3159	Connetti computer
+a3160	Il codice è scaduto.
+a3161	Genera un codice valido 10 minuti e utilizzabile una sola volta.
+a3162	Genera nuovo codice
+a3163	Genera codice di connessione
+a3164	Codice {code}
+a3165	valido · utilizzabile una sola volta
+a3166	Codice QR del comando di abbinamento
+a3167	Sistema operativo
+a3168	macOS / Linux
+a3169	Windows (PowerShell)
+a3170	Copia comando
+a3171	Il comando scarica il bridge dal tuo HyperLevel, lo abbina e lo avvia; poi lascia aperto il terminale. Il codice QR contiene il comando di abbinamento: scansionalo con il cellulare e invialo al tuo computer. Solo abbinamento, senza download:
+a3172	Ancora nessun computer connesso: in attesa del comando…
+a3173	Offline
+a3174	visto l'ultima volta {v0}
+a3175	Programma
+a3176	Claude Code
+a3177	(non trovato)
+a3178	Modello (vuoto = predefinito della CLI)
+a3179	ad es. claude-sonnet-5-5
+a3180	ad es. gpt-6.1-sol
+a3181	Modello salvato
+a3182	Versione del bridge
+a3183	Nella chat dell'agente IA in alto, scegli il modello “Il mio abbonamento tramite Bridge”.
+a3184	Rimuovere “{name}”?
+a3185	Il bridge si riconnette da solo, dopo problemi di rete e dopo un riavvio di HyperLevel. Per avviarlo all'accesso al computer, vedi la documentazione “Provider IA → Bridge”.
+a3186	Abbonamento Claude
+a3187	Pro o Max: Claude Code funziona con il tuo abbonamento sul tuo computer ed esegue le richieste del tuo agente IA. L'accesso al tuo abbonamento resta lì.
+a3188	{name} – visto l'ultima volta {v0}
+a3189	Anthropic non consente l'accesso con Claude in app di terze parti (
+a3190	Fonte ↗
+a3191	): per questo il tuo abbonamento passa da Claude Code sul tuo computer.
+a3192	Oppure: Claude tramite chiave API (Console)
+a3193	Con il tuo abbonamento
+a3194	Usa il tuo abbonamento ChatGPT o Claude al posto di una chiave API. L'accesso è personale: altre persone, workflow ed esecuzioni automatiche non possono usarlo.
+a3195	“Accedi con ChatGPT” attivato
+a3196	“Accedi con ChatGPT” disattivato
+a3197	Consenti “Accedi con ChatGPT” per questa agenzia (admin dell'agenzia)
+a3198	Server MCP connessi
+a3199	Server MCP
+a3200	+ Server personalizzato
+a3201	Server MCP esterni per tutti i sub-account o solo alcuni: HyperLevel ne legge gli strumenti e tu abiliti quelli che vuoi. Si usano nei workflow (“Esegui strumento MCP”), nell'agente IA e, se vuoi, tramite il /mcp di HyperLevel per Claude e Codex.
+a3202	Strumenti di altri server MCP per questo sub-account: i propri e quelli condivisi dall'agenzia. Funzionano solo gli strumenti abilitati; HyperLevel li richiama lato server e tratta le risposte come dati.
+a3203	Agenzia
+a3204	strumenti abilitati
+a3205	· tramite /mcp
+a3206	non connesso
+a3207	Errore
+a3208	modificato
+a3209	Ancora nessun server MCP: scegli un modello qui sotto o aggiungine uno tuo.
+a3210	Modelli
+a3211	Server MCP noti con link alle istruzioni.
+a3212	= “Connetti” con accesso presso il provider (di solito con registrazione automatica),
+a3213	Token
+a3214	= inserisci la chiave del provider.
+a3215	Istruzioni ↗
+a3216	Aggiungi
+a3217	Modifica {name}
+a3218	Aggiungi server MCP
+a3219	ad es. Notion
+a3220	Indirizzo del server
+a3221	Salvato: {url_hint}. Compila solo per cambiarlo (connessioni e abilitazioni ripartono da zero).
+a3222	Streamable HTTP (…/mcp) o il precedente SSE (…/sse). Sostituisci i segnaposto come <zone>. L'indirizzo viene salvato cifrato.
+a3223	Trasporto
+a3224	Header
+a3225	Con “Authorization” HyperLevel antepone “Bearer ”. Viene salvato cifrato e non viene più mostrato.
+a3226	salvato {secret_hint}
+a3227	L'accesso vale per
+a3228	Scope (facoltativi)
+a3229	Vuoto = ciò che propone il server.
+a3230	ad es. read write
+a3231	La maggior parte dei server registra HyperLevel automaticamente (Dynamic Client Registration). Altrimenti crea una tua app OAuth presso il provider. Indirizzo di reindirizzamento:
+a3232	Client ID (solo senza registrazione automatica)
+a3233	Client secret
+a3234	Per quali sub-account
+a3235	Tutti i sub-account
+a3236	Offri gli strumenti abilitati nell'agente IA
+a3237	Inoltra a Claude, Codex e simili tramite il /mcp di HyperLevel (come ext_…)
+a3238	Consenti la rete interna (server nella rete LAN/Docker{v0}): solo agenzia
+a3239	– comune con server self-hosted
+a3240	Server dell'agenzia
+a3241	rete interna
+a3242	Ogni sub-account si connette da sé.
+a3243	Ogni utente connette il proprio account (non nei workflow).
+a3244	Un unico accesso per tutti.
+a3245	Token fino al {v0} (rinnovato automaticamente).
+a3246	Riconnetti
+a3247	Eliminare {name}? I workflow che usano i suoi strumenti falliranno.
+a3248	Strumenti
+a3249	· {length} modificati: verifica
+a3250	(stato al {v0})
+a3251	sola lettura
+a3252	può scrivere
+a3253	Ancora nessuno strumento caricato: “Testa” li legge dal server.
+a3254	Abilitazioni salvate
+a3255	Salva abilitazioni
+a3256	Seleziona solo quelli in lettura
+a3257	Nell'agente IA
+a3258	Tramite il /mcp di HyperLevel (Claude, Codex)
+a3259	Ancora nessuna chiamata.
+a3260	Prova
+a3261	Esegui
+a3262	Errore dal server
+a3263	· troncato
+a3264	· Le risposte sono dati del server esterno.
+a3265	Ancora nessun server MCP con strumenti abilitati.
+a3266	App → Server MCP
+a3267	Il server non è più disponibile o non ha strumenti abilitati.
+a3268	Usa il risultato (facoltativo)
+a3269	Percorso nel risultato → campo del contatto (risposta strutturata o testo JSON). I passaggi successivi lo leggono come
+a3270	ad es. id
+a3271	Campo del contatto
+a3272	+ Corrispondenza
+a3273	Elenco modelli non disponibile: {error}
+a3274	ID modello (testo libero consentito)
+a3275	{length} modelli ↻
+a3276	Carica lista
+a3277	Modifica connessione
+a3278	Nome (facoltativo)
+a3279	Vale per
+a3280	Indirizzo (Base URL)
+a3281	Se il server gira su un altro computer, inserisci il suo indirizzo. Le reti locali vanno autorizzate da un admin dell'agenzia.
+a3282	ad es. https://…/v1
+a3283	Chiave API
+a3284	Salvata ({key_hint}): lascia vuoto per mantenerla.
+a3285	Viene salvata cifrata e non viene più mostrata.
+a3286	Ottieni chiave
+a3287	Funzionalità
+a3288	Modello predefinito: {v0}
+a3289	Nome del deployment
+a3290	Attivo
+a3291	Avanzate (accesso, header, prezzi)
+a3292	Nome del parametro URL
+a3293	Nome dell'header
+a3294	Secret del webhook (facoltativo)
+a3295	{v0}HyperLevel lo usa per verificare la firma delle notifiche di ritorno del provider (per kie.ai è il “webhookHmacKey”). Viene salvato cifrato e non viene più mostrato.
+a3296	Salvato: lascia vuoto per mantenerlo.
+a3297	Modello HTTP (JSON, facoltativo)
+a3298	url, method, headers, body con {{prompt}} ecc., result_path, poll…: per la struttura vedi la documentazione “Studio IA”. Senza modello, Studio IA ne usa uno dei “Provider personalizzati”.
+a3299	Header aggiuntivi
+a3300	ad es. OpenAI-Organization o un header del tuo proxy. I valori vengono cifrati e non più mostrati (vuoto = mantieni).
+a3301	(salvato)
+a3302	Valore
+a3303	Rimuovi header
+a3304	+ Header
+a3305	Prezzo input ($ per 1 mln di token)
+a3306	Predefinito: {input}
+a3307	Prezzo output ($ per 1 mln di token)
+a3308	Predefinito: {output}
+a3309	Versione API
+a3310	Predefinito 2024-10-21; irrilevante per un indirizzo con /openai/v1.
+a3311	Consenti la rete locale (ad es. Ollama su questo server o nella LAN): solo admin dell'agenzia
+a3312	Modelli trovati.
+a3313	Le chiamate agli strumenti funzionano: adatto all'agente IA.
+a3314	Quale modello per cosa?
+a3315	“Automatico” usa la prima connessione adatta (sub-account prima dell'agenzia). Senza assegnazione, i testi IA rapidi e i riepiloghi restano sul provider dell'assistente IA.
+a3316	Utilizzo
+a3317	Connessione
+a3318	Attuale
+a3319	Predefinito della connessione
+a3320	Modelli di riserva
+a3321	ad es. claude-sonnet-5, claude-haiku-5-5
+a3322	Modelli di riserva, separati da virgola
+a3323	Se il modello non risponde (sovraccarico, 5xx, 429), l'agente prova in ordine questi modelli della stessa connessione, poi le altre connessioni di testo. Vuoto = ordine predefinito del provider.
+a3324	Bring your own key: connetti qualsiasi modello con la tua chiave (modelli di testo per agente IA e assistente IA, provider di immagini, video e audio per i media). Le chiavi vengono salvate cifrate e non più mostrate; i costi sono sul tuo account presso il provider.
+a3325	Ancora nessuna connessione: scegli un provider qui sotto.
+a3326	· Agenzia
+a3327	· Sub-account
+a3328	· dall'assistente IA
+a3329	verificata
+a3330	Chiave {key_hint}
+a3331	senza chiave
+a3332	· questo mese {calls} chiamate, {v0}
+a3333	Modelli e prezzi
+a3334	Rimuovere “{label}”?
+a3335	Rimosso
+a3336	Cambia nell'assistente IA
+a3337	Aggiungi provider
+a3338	Amazon Bedrock, Vertex AI e simili: connettili tramite un proxy LiteLLM (compatibile con OpenAI). Ogni altro indirizzo compatibile con OpenAI funziona con “Personalizzato”.
+a3339	Voce, riconoscimento vocale e telefono: provider, voce e “Prova voce” si trovano in
+a3340	Impostazioni → Voce
+a3341	. I provider con “Live” possono fare streaming durante la chiamata.
+a3342	Memoria delle conoscenze (Cognee)
+a3343	Connette HyperLevel a
+a3344	Cognee
+a3345	, un server self-hosted (grafo della conoscenza, Apache-2.0), tramite la sua interfaccia REST. Ogni sub-account decide se e quali dati condividere (predefinito: disattivato). Ogni sub-account ha i propri dataset (
+a3346	gh_<ID>_<Typ>
+a3347	); gli altri dataset non vengono mai letti né scritti. Configurazione, impostazioni del server e cosa viene inviato:
+a3348	Sul server Cognee deve essere impostato
+a3349	ENABLE_BACKEND_ACCESS_CONTROL=true
+a3350	e HyperLevel dovrebbe avere un proprio utente Cognee: così ogni dataset resta separato.
+a3351	Il server Cognee risponde senza accesso: il controllo degli accessi è disattivato. Non viene trasmesso nulla finché non è impostato
+a3352	sul server.
+a3353	Indirizzo del server Cognee
+a3354	ad es. https://cognee.example.com – o http://cognee:8000 nella stessa rete Docker. Senza http:// solo nella tua rete.
+a3355	Email dell'utente Cognee
+a3356	Viene salvata cifrata e non viene più mostrata. Lascia vuoto = mantieni il valore precedente.
+a3357	Consenti la rete interna (Cognee gira nella stessa rete Docker o LAN){v0}
+a3358	– probabilmente necessario
+a3359	Gli admin dei sub-account possono attivare la memoria autonomamente (disattivato: solo l'agenzia)
+a3360	Altre impostazioni
+a3361	Invia anche a un server senza controllo degli accessi (sconsigliato: lì i sub-account non sono separati)
+a3362	Salva e testa
+a3363	Rimuovere la connessione a Cognee? È possibile solo se nessun sub-account condivide più dati o ne ha in Cognee.
+a3364	{message}\n\nRimuovere comunque? I dati restano sul server e non potranno più essere eliminati tramite HyperLevel.
+a3365	Ultimo test {v0}:
+a3366	con Cognee {version}
+a3367	. Ora i sub-account possono attivare la memoria in Impostazioni → Memoria.
+a3368	Panoramica dei sub-account
+a3369	{active} sub-account su {length} condividono dati. La condivisione si attiva nelle impostazioni del sub-account (scheda “Memoria”); qui vedi lo stato e puoi disattivarla.
+a3370	Condivisione
+a3371	Voci
+a3372	Ultima sincronizzazione
+a3373	Accesso
+a3374	eliminazione/i in sospeso
+a3375	Accesso dell'agenzia
+a3376	Disattivare la condivisione per “{name}”? Non verrà più trasmesso nulla; poi potrai eliminare i dati presenti in Cognee.
+a3377	Disattivato

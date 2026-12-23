@@ -1,0 +1,301 @@
+a9205	+ Vantaggio
+a9206	Sblocca canali
+a9207	Un canale può essere aperto a partire da un livello o solo per determinati piani. Chi non può ancora aprirlo vede il motivo. Team e moderatori vedono tutto.
+a9208	· solo team
+a9209	Fin dall'inizio
+a9210	Dal livello {n}
+a9211	Il gruppo non ha ancora canali.
+a9212	Il file supera gli 8 MB.
+a9213	Vantaggio “{title}”
+a9214	Nuovo vantaggio
+a9215	Eliminare il vantaggio?
+a9216	Tipo
+a9217	Disponibile da
+a9218	Livello {n}: {name}
+a9219	ad es. 20% su tutti i corsi
+a9220	Codice sconto
+a9221	Senza spazi. Il codice sconto corrispondente si crea nei prodotti o in Iscrizione → Codici sconto.
+a9222	Link (https://)
+a9223	Attuale:
+a9224	PDF, ZIP, immagini, file Office: fino a 8 MB
+a9225	Scegli file
+a9226	Nota per i membri (facoltativa)
+a9227	ad es. Valido fino a fine anno
+a9228	{from} – {to} · {days} giorni · Obiettivo: {goal} check-in
+a9229	In corso
+a9230	Inizia presto
+a9231	Conclusa
+a9232	Partecipanti
+a9233	completata da {n}
+a9234	Nuova sfida
+a9235	Un compito a tempo, ad es. “30 giorni di scrittura”. I membri fanno il check-in ogni giorno, raccolgono punti e compaiono in una classifica dedicata.
+a9236	+ Crea sfida
+a9237	Sfida “{title}”
+a9238	Eliminare la sfida “{title}” con tutti i check-in?
+a9239	Simbolo
+a9240	Descrizione (Markdown)
+a9241	Primo giorno
+a9242	Ultimo giorno
+a9243	{days} giorni
+a9244	Obiettivo: numero di check-in
+a9245	Vuoto = tutti i giorni
+a9246	Bozza (i membri non vedono nulla)
+a9247	Punti per check-in
+a9248	Vuoto = predefinito del gruppo
+a9249	Bonus al completamento
+a9250	Badge al completamento
+a9251	nessuno
+a9252	Promemoria alle ore…
+a9253	Vuoto = nessun promemoria
+a9254	Richiedi un breve testo al check-in
+a9255	Compiti per giorno (facoltativo)
+a9256	I membri vedono il compito del giorno. I giorni senza compito restano semplici giorni di check-in.
+a9257	Giorno {day}
+a9258	Compito giorno {day}
+a9259	Nota (facoltativa)
+a9260	Nota giorno {day}
+a9261	Partecipanti: {title}
+a9262	Check-in
+a9263	Serie
+a9264	Serie migliore
+a9265	completata
+a9266	Live call attivata
+a9267	Live call
+a9268	· presenti: {attendees}
+a9269	· Registrazione online
+a9270	Registrazione
+a9271	Con sala live
+a9272	Un appuntamento diventa una live call con una sala video propria (Jitsi) direttamente nella community. Chi entra risulta presente e riceve punti. Poi alleghi la registrazione come post.
+a9273	Server video:
+a9274	. Inserisci un tuo server Jitsi: impostazioni del gruppo → Live. La sala apre 15 minuti prima dell'inizio; poco prima tutti i membri ricevono un promemoria.
+a9275	+ Nuova live call
+a9276	Prossimi appuntamenti
+a9277	Nessun appuntamento in arrivo.
+a9278	Appuntamenti passati
+a9279	Nuova live call
+a9280	Live call creata
+a9281	ad es. Sessione di domande
+a9282	Fine (facoltativa, altrimenti 1 ora)
+a9283	Descrizione (facoltativa)
+a9284	Tutti i membri ricevono una notifica del nuovo appuntamento.
+a9285	Registrazione: {title}
+a9286	Pubblica come post
+a9287	Carica la registrazione su YouTube (non in elenco), Vimeo o Loom e inserisci il link. Compare come post nella community e sulla pagina live dell'appuntamento.
+a9288	Link del video
+a9289	Titolo del post
+a9290	Primo canale libero
+a9291	Notifica tutti i membri
+a9292	Presenti: {title}
+a9293	Ancora nessuno.
+a9294	Cosa fa guadagnare punti
+a9295	I punti per post, commenti e like si impostano in Impostazioni. Qui quelli per corsi, live call e sfide (0 = nessuno).
+a9296	Corso completato
+a9297	Presenza a live call
+a9298	Check-in di una sfida
+a9299	Sfida completata
+a9300	Assegna punti a mano
+a9301	Classifica azzerata ogni mese
+a9302	Con l'azzeramento mensile, “Questo mese” conta dal 1° del mese: così anche i nuovi hanno una possibilità. Punti totali e livelli restano. I primi 3 del mese precedente ricevono una notifica e compaiono qui nell'archivio.
+a9303	Classifica mensile (mese di calendario)
+a9304	Archivio
+a9305	{v0}{pts} punti
+a9306	A
+a9307	(attualmente {points} punti)
+a9308	Punti (i negativi sottraggono)
+a9309	Motivo (facoltativo)
+a9310	Importazione ed esportazione
+a9311	Importa membri
+a9312	Importa post
+a9313	Esporta
+a9314	Migrazione da Skool
+a9315	Fatto.
+a9316	nuovi creati,
+a9317	contatti noti aggiunti,
+a9318	saltati
+a9319	, punti iniziali assegnati: {points}
+a9320	, email inviate: {mails}
+a9321	. Le persone possono accedere da subito con il loro indirizzo email.
+a9322	File CSV con i tuoi membri
+a9323	Colonne come nome o nome/cognome, email, membro dal, piano: i nomi li riconosciamo noi (anche in inglese, anche l'esportazione di Skool).
+a9324	Scegli file CSV
+a9325	… o incolla qui
+a9326	Name,Email,Joined\nAnna Muster,anna@example.de,2023-03-14
+a9327	Verifica…
+a9328	Verifica (non viene salvato nulla)
+a9329	Data: riconoscimento automatico
+a9330	Data: giorno/mese/anno
+a9331	Data: mese/giorno/anno
+a9332	{n} nuovi
+a9333	contatti noti
+a9334	già presenti
+a9335	non validi
+a9336	{n} duplicati
+a9337	Corrispondenza delle colonne
+a9338	non presente
+a9339	Abbina i piani
+a9340	Questi nomi presenti nel file non esistono tra i tuoi piani. Scegli in quale piano inserirli, altrimenti finiscono nel primo piano gratuito.
+a9341	Piano predefinito
+a9342	Riga
+a9343	Sono mostrate le prime 60 di
+a9344	righe: i problemi sono in cima.
+a9345	Opzioni
+a9346	Usa i punti del file come saldo iniziale
+a9347	Sblocca i corsi del piano
+a9348	Invia a tutti un'email con il link alla community
+a9349	Avvia i workflow per i nuovi contatti (altrimenti l'importazione resta silenziosa)
+a9350	Ho il diritto di contattare e salvare queste persone (ad es. perché si sono iscritte loro stesse alla mia community).
+a9351	Importazione…
+a9352	Importa {v0} persone
+a9353	Fatto:
+a9354	post importati,
+a9355	saltati (doppi o con problemi).
+a9356	Ogni file Markdown (.md) diventa un post. Titolo e data vanno in alto, tra due righe
+a9357	:
+a9358	(email di un membro),
+a9359	. Senza titolo vale la prima intestazione. I post compaiono con la data originale, senza notifica e senza punti.
+a9360	Scegli file Markdown
+a9361	{length} file scelti
+a9362	Fino a 500 file, al massimo 120 KB ciascuno
+a9363	Canale predefinito
+a9364	Usa la data del file
+a9365	File
+a9366	Nota
+a9367	Importa post
+a9368	CSV con nome, cognome, email, data di iscrizione, piano, livello, punti e stato: per il backup o per una migrazione.
+a9369	Scarica membri in CSV
+a9370	JSON con tutti i post, compresi commenti, autore, canale e data.
+a9371	Scarica post in JSON
+a9372	Skool non ha un'interfaccia pubblica (API). L'unica strada è la funzione di esportazione di Skool per l'elenco dei membri. La migrazione funziona così:
+a9373	In Skool, come admin del gruppo:
+a9374	Impostazioni → Membri
+a9375	(area admin) e lì, per l'elenco dei membri, scegli
+a9376	Esporta CSV
+a9377	. Skool ti invia il file per email o lo scarica.
+a9378	Qui, in
+a9379	scegli il file. Vengono riconosciuti nomi, indirizzi email e data di iscrizione; con
+a9380	Verifica
+a9381	vedi prima esattamente cosa succederà.
+a9382	Abbina i piani di Skool ai tuoi e decidi se i membri ricevono un'email con il link.
+a9383	I post che vuoi conservare, copiali come file Markdown (uno per post, con
+a9384	in alto) e importali in
+a9385	I membri paganti riattivano l'abbonamento da te: per questo invia loro il link di invito della pagina di iscrizione. I dati di pagamento non si possono trasferire da Skool.
+a9386	I nomi esatti in Skool cambiano ogni tanto: i passaggi, con suggerimenti per gli screenshot, sono anche in docs/community.md.
+a9387	Vai all'importazione
+a9388	Benvenuto
+a9389	Comunicazioni
+a9390	Programma partner
+a9391	Messaggio di benvenuto
+a9392	Ogni nuovo membro riceve subito un messaggio privato nella posta in arrivo della community (con avviso e, se consentito, push). Le risposte ti arrivano in “Messaggi”.
+a9393	Dai il benvenuto ai nuovi membri con un messaggio
+a9394	Mittente
+a9395	Ad esempio il tuo nome. Vuoto = “Team”.
+a9396	Segnaposto: {{name}}, {{first_name}}, {{group}}
+a9397	Post di benvenuto
+a9398	Un post a nome del team che menziona il nuovo membro: così riceve le prime risposte del gruppo.
+a9399	Scrivi un post per ogni nuovo membro
+a9400	Segnaposto: {{name}}, {{mention}} (menziona il membro), {{group}}
+a9401	“Inizia da qui”
+a9402	Un post che ogni membro vede in cima al feed finché non l'ha letto. Meglio anche fissarlo.
+a9403	Nessuno
+a9404	Intestazione della card
+a9405	Checklist per iniziare
+a9406	“Come iniziare” nel feed: le voci si spuntano da sole appena il membro le ha completate.
+a9407	Mostra la checklist ai nuovi membri
+a9408	Mostra per … giorni dopo l'iscrizione
+a9409	Voce {v0}
+a9410	Rimuovi voce {v0}
+a9411	+ Aggiungi voce
+a9412	Programmare la comunicazione?
+a9413	Inviare ora la comunicazione?
+a9414	Raggiunge {members} membri{v0}.
+a9415	({email} via email)
+a9416	Programmata
+a9417	Inviata
+a9418	Nuova comunicazione
+a9419	Un messaggio a tutti i membri o a una parte: per email (tramite le tue campagne), come push sul cellulare e come voce nella campanella.
+a9420	Oggetto
+a9421	ad es. È arrivato un nuovo corso
+a9422	Dove
+a9423	A chi
+a9424	Senza selezione tutti i membri ricevono il messaggio (mai quelli bloccati).
+a9425	Solo questi piani
+a9426	Livello minimo
+a9427	Attivi negli ultimi … giorni
+a9428	Non attivi da … giorni
+a9429	Per riconquistarli
+a9430	Invia più tardi (facoltativo)
+a9431	Raggiunge
+a9432	membri –
+a9433	via email,
+a9434	con push sul dispositivo.
+a9435	Conta destinatari
+a9436	Programma
+a9437	Inviate finora
+a9438	Programmata
+a9439	per {v0}
+a9440	destinatari ·
+a9441	· {push_devices} dispositivi
+a9442	Ancora nessun invio.
+a9443	I membri invitano altri membri
+a9444	Collega la community a un programma partner: i membri hanno un link personale nell'area membri e tu paghi una provvigione appena qualcuno si iscrive tramite quel link e acquista (fatturazione e pagamento come per tutti i partner).
+a9445	Nessuno (pagina partner disattivata)
+a9446	I link del programma puntano alla pagina pubblica
+a9447	Gestisci programmi partner
+a9448	Crea programma
+a9449	Non c'è ancora nessun programma partner. Creane uno (provvigione, durata del cookie, pagamento) e poi torna qui.
+a9450	Come funziona per i membri
+a9451	Nell'area membri compare la scheda
+a9452	🤝 Partner
+a9453	. Un clic su “Diventa partner” crea il link personale; i membri vedono anche clic, iscrizioni, vendite e la loro provvigione.
+a9454	partner nel programma
+a9455	Provvigioni, approvazione e pagamento: Vendite → Partner
+a9456	Pagina di iscrizione al programma (senza community)
+a9457	Posta in arrivo
+a9458	Messaggi segnalati
+a9459	Admin e moderatori
+a9460	Funzioni per i membri
+a9461	Conversazioni con il team
+a9462	I membri scrivono al team tramite “Scrivi al team” nell'area membri. Qui vedi tutto quello che scrivono e rispondi come “Team” (o con il nome che scegli). Non leggi i messaggi privati tra i membri.
+a9463	+ Nuovo messaggio
+a9464	Ancora nessun messaggio.
+a9465	Nuovo messaggio a un membro
+a9466	Messaggi con {name}
+a9467	Ancora nulla di scritto.
+a9468	Il tuo messaggio
+a9469	Nome del mittente
+a9470	Vuoto = “Team”
+a9471	Segnalato da {name}
+a9472	Il messaggio segnalato è stato scritto da
+a9473	Tutto a posto
+a9474	Messaggio rimosso
+a9475	Rimuovi messaggio
+a9476	Bloccare {name} e rimuovere il messaggio?
+a9477	Blocca mittente
+a9478	Nessun messaggio segnalato. I membri segnalano un messaggio dal menu (⋯) nella conversazione.
+a9479	Admin e moderatori
+a9480	I membri con un ruolo hanno nell'area membri una pagina “Moderazione” per nascondere, eliminare o fissare post e commenti e gestire le segnalazioni. Gli admin decidono anche sulle richieste di iscrizione. Hanno un badge e compaiono sulla pagina pubblica.
+a9481	Moderatore
+a9482	Togliere il ruolo a {name}?
+a9483	Ruolo rimosso
+a9484	Rimuovi ruolo
+a9485	Ancora nessuno. Puoi nominare moderatore qualsiasi membro.
+a9486	+ Assegna ruolo
+a9487	Assegna ruolo
+a9488	Ruolo
+a9489	Moderatore: modera i contenuti
+a9490	Admin: anche le richieste di iscrizione
+a9491	Messaggi privati
+a9492	I membri di un gruppo possono scriversi in privato, bloccare e segnalare messaggi. Ci sono limiti contro lo spam.
+a9493	Consenti messaggi privati
+a9494	Al massimo all'ora
+a9495	Nuove conversazioni al giorno
+a9496	Rendi visibili i membri
+a9497	Chi c'è, da dove veniamo? Ogni membro decide cosa mostrare di sé (pallino online, posizione sulla mappa, attività).
+a9498	Elenco dei membri con ricerca e filtro per livello
+a9499	Mostra “Online ora”
+a9500	Mappa dei membri (solo città, solo chi lo consente; senza servizi di mappe esterni)
+a9501	Video e live call
+a9502	I membri possono caricare video nei post (fino a una dimensione impostata sul tuo server) o inserire link. Le live call usano Jitsi.
+a9503	Consenti il caricamento di video nei post (altrimenti solo link a YouTube, Vimeo, Loom)
+a9504	Server Jitsi proprio (facoltativo)
+a9505	Vuoto = meet.jit.si o l'impostazione PGHL_JITSI_URL del tuo server. Solo https://adresse – senza percorso.

@@ -1,0 +1,305 @@
+a7414	Posta in arrivo
+a7415	Archivio
+a7416	Inviati
+a7417	Bozze
+a7418	Cestino
+a7419	Cartella
+a7420	Accesso completo: leggere, inviare e gestire (archivio, etichette, letto/stella)
+a7421	Sola lettura (sincronizza la casella, non modifica né invia nulla)
+a7422	Solo invio (nessuna sincronizzazione, per le email dei workflow)
+a7423	Instagram e Facebook
+a7424	contiene la parola chiave (parola intera)
+a7425	è esattamente la parola chiave
+a7426	•••••• salvato: lascia vuoto per mantenerlo
+a7427	Chat del sito
+a7428	Chiamata
+a7429	Push
+a7430	Commenti
+a7431	Resend → Webhooks → Add Endpoint: questo indirizzo, eventi email.sent/delivered/bounced/complained/delivery_delayed/failed. Inserisci qui sopra il Signing Secret.
+a7432	Postmark → Server → Webhooks: questo indirizzo per Delivery, Bounce, Spam Complaint. Per le email in arrivo inserisci lo stesso indirizzo come webhook in “Inbound”.
+a7433	SES → Configuration Set → Event destination “Amazon SNS” (Send, Delivery, Bounce, Complaint, Reject). Nel topic SNS crea un abbonamento HTTPS con questo indirizzo: viene confermato automaticamente. In arrivo: Receipt Rule con azione SNS (Encoding Base64) verso un topic con lo stesso indirizzo.
+a7434	Brevo → Transazionale → Impostazioni → Webhooks: questo indirizzo (delivered, hard/soft bounce, spam, blocked, unsubscribed). In arrivo: Inbound Parsing verso lo stesso indirizzo.
+a7435	Mailgun → Sending → Webhooks: questo indirizzo per delivered, permanent/temporary failure, complained, unsubscribed. In arrivo: Receiving → Route con forward("…questo indirizzo").
+a7436	seven.io → Sviluppatori → Webhooks: questo indirizzo per “Stato SMS” (dlr) e “SMS in arrivo” (sms_mo).
+a7437	Bird → Developer → Webhooks: abbonamento per sms.outbound (stato) e sms.inbound con questo indirizzo.
+a7438	Vonage-Application → Messages: Inbound URL e Status URL = questo indirizzo; “Signed webhooks” con il Signature Secret.
+a7439	Plivo → Messaging → Applications: Message URL = questo indirizzo (POST). HyperLevel richiede i report di stato con ogni SMS.
+a7440	Casella connessa: sincronizzazione in corso
+a7441	Impossibile leggere il file
+a7442	riconnetti
+a7443	Errore
+a7444	importazione in corso
+a7445	La sincronizzazione è già in corso
+a7446	Sincronizzazione completata: {created} nuovi, {updated} modificati{v0}{v1}
+a7447	, {deleted} eliminati
+a7448	– altri seguiranno in background
+a7449	Disconnettere “{name}”? L'accesso verrà revocato. Le email già sincronizzate restano nelle conversazioni.
+a7450	Disconnesso
+a7451	Connetti casella email (Gmail / Outlook)
+a7452	Tramite le interfacce ufficiali di Google e Microsoft, senza password IMAP/SMTP. Risposte, archiviazione ed etichette valgono in entrambe le direzioni.
+a7453	L'agenzia non ha ancora configurato un'app Google o Microsoft (
+a7454	Agenzia → Integrazioni → Google & Microsoft
+a7455	). Guida:
+a7456	Provider
+a7457	Per chi?
+a7458	Sub-account: per tutto il team. Personale: solo per te, sono le regole a decidere cosa entra nel CRM.
+a7459	Questo sub-account
+a7460	Questo sub-account (manca il permesso sulle impostazioni)
+a7461	Solo per me (personale)
+a7462	Accesso
+a7463	Nome (facoltativo)
+a7464	ad es. Casella info
+a7465	Casella condivisa (facoltativo)
+a7466	Indirizzo di una Shared Mailbox; accedi con il tuo account che ha accesso a quella casella.
+a7467	Connetti con {v0}
+a7468	Nota: i permessi Gmail di lettura/modifica per Google sono “con restrizioni”. Un'app propria dell'agenzia in modalità “Test” (aggiungi gli utenti di test) o come app Workspace interna non richiede verifiche; in modalità test bisogna riconnettersi ogni 7 giorni. Dettagli:
+a7469	Caselle connesse
+a7470	personale
+a7471	Sub-account
+a7472	Solo invio, nessuna sincronizzazione
+a7473	Ultima sincronizzazione {v0} · {messages} messaggi
+a7474	Non ancora sincronizzata
+a7475	· sola lettura
+a7476	· push attivo
+a7477	· controllo ogni 3 minuti
+a7478	Push:
+a7479	Riconnetti
+a7480	Sincronizza ora
+a7481	Impostazioni
+a7482	Disconnetti
+a7483	Email programmate
+a7484	(senza oggetto)
+a7485	Annullata
+a7486	Push configurato
+a7487	Push disattivato
+a7488	Rileggere tutte le email del periodo impostato? Quelle già note vengono riconosciute, nulla viene creato due volte.
+a7489	Importazione ripetuta
+a7490	Casella: {name}
+a7491	Reimporta tutto
+a7492	Periodo di sincronizzazione
+a7493	Quanto indietro leggere la prima volta (e di nuovo dopo una modifica).
+a7494	1 anno
+a7495	Casella attiva (sincronizzazione e invio)
+a7496	Firma
+a7497	Viene aggiunta sotto le email che invii da HyperLevel tramite questa casella.
+a7498	Traccia aperture e clic
+a7499	Predefinito: disattivato. Se attivo, le email inviate da HyperLevel contengono un pixel di tracciamento e link reindirizzati: può essere necessario il consenso dei destinatari (informativa sulla privacy).
+a7500	Etichette
+a7501	, da sincronizzare
+a7502	Spam e cestino non vengono mai importati. Senza selezione: posta in arrivo, inviati e bozze
+a7503	(e archivio)
+a7504	Mittente
+a7505	Tutti i mittenti (vengono creati nuovi contatti)
+a7506	Solo contatti già esistenti
+a7507	Salta promozioni e notifiche social (categorie Gmail)
+a7508	Le nuove email in arrivo avviano le automazioni (“Messaggio ricevuto”)
+a7509	Quale email va in quale sub-account
+a7510	Le caselle personali importano solo ciò che corrisponde a una regola (vale la prima che corrisponde), oppure tutto il resto nel sub-account predefinito. Così nulla di privato finisce nel CRM.
+a7511	L'indirizzo è
+a7512	Il dominio è
+a7513	L'oggetto contiene
+a7514	Il testo contiene
+a7515	ad es. cliente.it
+a7516	Rimuovi regola
+a7517	+ Regola
+a7518	Tutto il resto
+a7519	Non importare
+a7520	Il push è attivo ({v0}): le nuove email arrivano in pochi secondi.
+a7521	Gmail → Pub/Sub
+a7522	Notifiche Microsoft
+a7523	Nessun push: HyperLevel controlla ogni 3 minuti. {v0}
+a7524	Per il push di Gmail l'agenzia inserisce un topic Pub/Sub (Agenzia → Integrazioni).
+a7525	Il push di Microsoft richiede un indirizzo https pubblico.
+a7526	Configura push (di nuovo)
+a7527	Disattiva push
+a7528	Tutte le email di questo sub-account (automazioni, campagne, messaggi in posta in arrivo) partono dalla casella scelta e compaiono nei suoi “Inviati”.
+a7529	Casella email
+a7530	Scegli una casella…
+a7531	Nessuna casella del sub-account con permesso di invio è connessa: usa “Connetti casella email” qui sotto.
+a7532	Sincronizzazione caselle: push (Gmail e Outlook)
+a7533	La sincronizzazione delle caselle funziona anche senza queste impostazioni: HyperLevel controlla le nuove email ogni 3 minuti. Con il push arrivano in pochi secondi. Ogni team connette le caselle in
+a7534	Impostazioni → Email e SMS
+a7535	con l'app Google/Microsoft qui sopra (permessi aggiuntivi: Gmail
+a7536	o Graph
+a7537	Mail.ReadWrite
+a7538	Mail.Send
+a7539	; stessi URI di reindirizzamento). Guida:
+a7540	Topic inserito
+a7541	Topic Pub/Sub
+a7542	projects/<projekt>/topics/<name> – l'account Google gmail-api-push@system.gserviceaccount.com deve avere lì il ruolo “Pub/Sub Publisher”.
+a7543	Account di servizio della subscription push
+a7544	Pub/Sub firma ogni chiamata con un token OpenID di questo account di servizio; solo così viene accettata tramite token.
+a7545	Pubblico (audience), facoltativo
+a7546	Vuoto = {endpoint_url}
+a7547	Endpoint push della subscription (con chiave segreta)
+a7548	Verifica del token attiva (audience + account di servizio).
+a7549	Senza account di servizio vale solo la chiave segreta nell'indirizzo.
+a7550	Microsoft Graph
+a7551	non possibile
+a7552	Viene configurato automaticamente per ogni casella (abbonamento con clientState segreto, rinnovato prima della scadenza). Non devi inserire nulla.
+a7553	URL di notifica
+a7554	URL del ciclo di vita
+a7555	Generare una nuova chiave segreta? L'indirizzo push della subscription andrà poi inserito di nuovo.
+a7556	Rinnova chiave
+a7557	Tutte le conversazioni
+a7558	Solo email della casella
+a7559	Inviare ora la bozza a {v0} tramite la casella?
+a7560	questo contatto
+a7561	Scartare la bozza? Verrà eliminata anche dalla casella.
+a7562	Scartata
+a7563	Scarta
+a7564	Modifica bozza
+a7565	Bozza salvata
+a7566	A
+a7567	Cc
+a7568	Oggetto
+a7569	Messaggio
+a7570	Di nuovo in posta in arrivo
+a7571	Archiviata
+a7572	Riporta in posta in arrivo
+a7573	Archivia
+a7574	Etichetta modificata
+a7575	Etichetta rimossa
+a7576	Nuova etichetta
+a7577	Etichetta assegnata
+a7578	Chiudi risposta
+a7579	Rispondi dalla casella
+a7580	Programmata per {v0}
+a7581	Bozza salvata nella casella
+a7582	Casella mittente
+a7583	Ccn
+a7584	Vuoto = “Re:…” dell'email a cui rispondi.
+a7585	Nascondi Cc/Ccn
+a7586	Cc/Ccn
+a7587	Allegato
+a7588	Invia più tardi
+a7589	Rimuovi {filename}
+a7590	Programma
+a7591	Salva come bozza
+a7592	Inserisci almeno una parola chiave o scegli “ogni commento”.
+a7593	Il messaggio diretto richiede un testo, un link o dei pulsanti.
+a7594	Scegli il post o inserisci il suo ID.
+a7595	Regola salvata
+a7596	Regola: {name}
+a7597	Nuova regola
+a7598	Parola chiave “Guida”
+a7599	Trigger
+a7600	Commento a un post o a un reel
+a7601	Risposta a una storia Instagram
+a7602	Piattaforma
+a7603	Quale post?
+a7604	Tutti i post e i reel
+a7605	Solo un post specifico
+a7606	Post
+a7607	Carica i tuoi ultimi post e scegline uno, oppure inserisci l'ID a mano.
+a7608	ID del post o del reel
+a7609	Carica post
+a7610	Scelto: {media_label}
+a7611	La parola chiave…
+a7612	Parole chiave *
+a7613	Maiuscole/minuscole, accenti, punteggiatura ed emoji non contano. Aggiungi con Invio.
+a7614	ad es. guida
+a7615	Risposta pubblica sotto il commento (a rotazione)
+a7616	Più testi si alternano: testi identici sotto molti commenti possono essere considerati spam. Vuoto = nessuna risposta pubblica.
+a7617	Controlla i tuoi DM 📬
+a7618	Rimuovi risposta
+a7619	+ Risposta
+a7620	Messaggio diretto
+a7621	Va nella conversazione in cui la persona ha risposto alla storia.
+a7622	Meta consente una sola risposta privata per commento. Poi la risposta della persona apre la finestra di 24 ore.
+a7623	Ecco la tua guida, buona lettura!
+a7624	Link (https)
+a7625	Etichetta del pulsante link
+a7626	Altri pulsanti (fino a 3 in totale)
+a7627	I pulsanti “Risposta” rimandano il loro testo come messaggio: così avvii una conversazione o un'altra automazione.
+a7628	Risposta
+a7629	Etichetta
+a7630	Testo della risposta (vuoto = etichetta)
+a7631	Rimuovi pulsante
+a7632	+ Pulsante
+a7633	Anteprima del messaggio
+a7634	Anteprima
+a7635	Ciao!
+a7636	Apri ora
+a7637	Dopo
+a7638	Tag per il contatto
+a7639	La persona viene creata come contatto (o riconosciuta) e riceve questi tag.
+a7640	ad es. lead-magnet
+a7641	Avvia workflow (facoltativo)
+a7642	Solo workflow attivi. Il trigger “Parola chiave nei commenti rilevata” avvia altri flussi.
+a7643	Nessuno
+a7644	Al massimo all'ora
+a7645	Protezione dai blocchi per spam (1–700)
+a7646	Ogni persona riceve il messaggio diretto una sola volta
+a7647	La regola è attiva
+a7648	Testa la regola
+a7649	Scrivi un commento di esempio: non viene inviato nulla.
+a7650	Commento
+a7651	Guida per favore 🙏
+a7652	Testa
+a7653	Corrispondenza:
+a7654	(parola chiave “
+a7655	Risposta pubblica: “
+a7656	Messaggio diretto: “
+a7657	· Pulsanti: {v0}
+a7658	Tag:
+a7659	Nessuna corrispondenza: questo commento non attiva alcuna regola.
+a7660	Eliminare la regola “{name}”?
+a7661	Regola eliminata
+a7662	Da commento a DM
+a7663	Qualcuno commenta “Guida” sotto un tuo post: rispondi in pubblico, invii il link in privato, crei il contatto e avvii un workflow.
+a7664	Instagram o Facebook non è ancora connesso.
+a7665	In
+a7666	Impostazioni → Canali
+a7667	inserisci ID della pagina, token della pagina e account Instagram. I permessi necessari dell'app Meta sono indicati nella guida.
+a7668	Corrispondenze (7 giorni)
+a7669	Messaggi diretti inviati
+a7670	Non riusciti
+a7671	Dettagli in “Ultime corrispondenze”
+a7672	Rallentati (limite)
+a7673	Regole
+a7674	Vale la prima regola che corrisponde; una regola per un post specifico prevale su una per tutti.
+a7675	Disattiva
+a7676	Attiva
+a7677	Risposta alla storia
+a7678	Ogni commento
+a7679	Corrispondenze ·
+a7680	Messaggi ·
+a7681	risposte pubbliche
+a7682	· errori: {failed}
+a7683	· ultima {v0}
+a7684	Crea la prima regola
+a7685	Ancora nessuna regola.
+a7686	Connessione a Meta
+a7687	I commenti arrivano tramite il webhook della tua app Meta.
+a7688	non connesso
+a7689	Pagina Facebook
+a7690	Sottoscrivi commenti
+a7691	Webhook e permessi
+a7692	URL di callback nell'app Meta (Webhooks):
+a7693	Instagram:
+a7694	Campi
+a7695	· Permessi
+a7696	Pagina Facebook:
+a7697	Per gli account di altri l'app richiede “Advanced Access” (App Review). Per il tuo account basta la modalità sviluppatore.
+a7698	Regole di Meta
+a7699	Ultime corrispondenze
+a7700	Cosa è successo agli ultimi commenti.
+a7701	(storia)
+a7702	· {v0} · DM:
+a7703	già ricevuto
+a7704	· Risposta: {v0}
+a7705	Ancora nessun commento ha attivato una regola.
+a7706	non configurato
+a7707	Ultima ricezione: {v0}.
+a7708	Altri canali per la posta in arrivo. I token vengono salvati cifrati e non vengono mai più mostrati. Guida con costi e indirizzi webhook:
+a7709	Webhook mancante
+a7710	Crea il bot con
+a7711	@BotFather
+a7712	(
+a7713	), inserisci qui il token, salva, poi
+a7714	“Imposta webhook”
+a7715	. Gratis. Le chat private finiscono nelle conversazioni.
+a7716	Token del bot
+a7717	123456789:AA…
+a7718	Link campagna (fonte per nuovi lead)

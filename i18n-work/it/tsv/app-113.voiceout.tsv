@@ -1,0 +1,36 @@
+a21377	Numero chiamante
+a21378	Chiamata in corso: il telefono del contatto squilla.
+a21379	Chiamate IA in uscita
+a21380	L'agente telefonico IA chiama i contatti per qualificarli, fissare un appuntamento o come promemoria. Su larga scala con l'azione del workflow “Avvia chiamata IA”; i risultati (risposta, appuntamento prenotato, nessuna risposta, segreteria) avviano trigger propri.
+a21381	Risultato
+a21382	Salvato
+a21383	Oggi: {n} di {max}
+a21384	Chiamate al giorno, al massimo
+a21385	Chiama ora
+a21386	Avvia chiamata IA
+a21387	Contatto
+a21388	Script / prompt
+a21389	Messaggio in segreteria (predefinito)
+a21390	Nome, email o telefono…
+a21391	Non chiamato: {reason}
+a21392	Ancora nessuna chiamata IA in uscita.
+a21393	Salva
+a21394	Predefinito
+a21395	Numero Twilio o un tuo numero verificato (Impostazioni → Telefonia).
+a21396	Prima il server controlla Non disturbare, consenso (§ 7 UWG; per le chiamate promozionali deve essere confermato), orari di chiamata, festività e limite giornaliero.
+a21397	Cosa l'agente deve chiedere, proporre o evitare. Funzionano segnaposto come {{contact.first_name}}.
+a21398	Viene pronunciato quando risponde una segreteria. Vuoto = riaggancia.
+a21399	Ora
+a21400	Obiettivo
+a21401	Riepilogo
+a21402	nessun numero
+a21403	in corso
+a21404	non chiamato
+a21405	cambia
+a21406	Qualificare
+a21407	Fissare un appuntamento
+a21408	Promemoria appuntamento
+a21409	Risposta
+a21410	Appuntamento prenotato
+a21411	Nessuna risposta
+a21412	Segreteria

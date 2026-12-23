@@ -1,0 +1,47 @@
+a20831	Eventi con tipi di biglietto: gli acquirenti scelgono tipo e quantità, ogni biglietto ha un proprio codice QR per l'ingresso.
+a20832	Standard
+a20833	Evento
+a20834	Ancora nessun evento con biglietti.
+a20835	non attivo
+a20836	{sold} venduti · {checked} check-in
+a20837	Report
+a20838	Eliminare “{name}”?
+a20839	Tipo di biglietto
+a20840	Venduti
+a20841	Check-in
+a20842	Riservati
+a20843	Disponibili
+a20844	Fatturato
+a20845	Esaurito
+a20846	Totale
+a20847	Salvato
+a20848	Modifica evento
+a20849	Nuovo evento
+a20850	Salva
+a20851	ad es. Festa d'estate 2027
+a20852	Inizio
+a20853	Luogo
+a20854	Descrizione
+a20855	Fine
+a20856	Valuta
+a20857	Aliquota in %
+a20858	Vuoto = aliquota predefinita delle fatture
+a20859	Nome breve nel link
+a20860	Vuoto = dal nome
+a20861	Vendi biglietti al pubblico
+a20862	Tipi di biglietto
+a20863	Tipo di biglietto {n}
+a20864	Nome del tipo di biglietto
+a20865	ad es. posto in piedi, VIP
+a20866	Prezzo ({cur}, lordo)
+a20867	Vuoto o 0 = gratis
+a20868	Contingente
+a20869	Vuoto = illimitato
+a20870	Inizio vendita
+a20871	Fine vendita
+a20872	Vuoto = fino all'inizio
+a20873	Max per ordine
+a20874	Vuoto = 10
+a20875	Descrizione del tipo di biglietto
+a20876	In vendita
+a20877	Rimuovi tipo di biglietto

@@ -1,0 +1,212 @@
+a14905	Ancora nessuna connessione di tipo “Provider personalizzato”: puoi comunque già creare modelli.
+a14906	+ Modello
+a14907	Apri esempio
+a14908	Tipo
+a14909	Eliminare il modello “{name}”?
+a14910	Intestazioni: JSON non valido
+a14911	Modello salvato
+a14912	Modifica modello
+a14913	Nuovo modello HTTP
+a14914	ad es. ComfyUI in ufficio
+a14915	https://… o /percorso (a partire dall'indirizzo di base della connessione); {{api_key}} consentito
+a14916	Metodo
+a14917	Intestazioni (JSON)
+a14918	La chiave arriva dalla connessione; qui solo le aggiunte
+a14919	Segnaposto: {{prompt}} {{negative_prompt}} {{aspect_ratio}} {{duration}} {{seed}} {{voice}} {{language}} {{model}} {{image_url}} {{audio_url}} {{params.feld}}
+a14921	Percorso del risultato
+a14922	ad es. images[0].url o output[*]
+a14923	Il risultato è
+a14924	un URL
+a14925	dati Base64
+a14926	Percorso del testo (trascrizione)
+a14927	Asincrono: interroga lo stato finché il risultato è pronto
+a14928	Indirizzo di interrogazione
+a14929	con valori della prima risposta, ad es. https://api.example.com/v1/tasks/{{response.id}}
+a14930	Percorso dello stato
+a14931	Completato quando…
+a14932	Valori separati da virgole
+a14933	succeeded, completed
+a14934	Intervallo (s)
+a14935	Percorso dell'errore
+a14936	Errore quando…
+a14937	Percorso del messaggio di errore
+a14938	Percorso del risultato nell'interrogazione (facoltativo)
+a14939	come sopra
+a14940	Con la tua chiave (BYOK) usi fal.ai, kie.ai, Replicate, OpenAI, Google Gemini, Stability, ElevenLabs, Runway, Luma o qualsiasi altro servizio tramite un modello HTTP. La fatturazione avviene direttamente presso il tuo provider.
+a14941	Vai alle impostazioni
+a14942	Genera immagine IA
+a14943	Genera di nuovo
+a14944	Scegli un suggerimento o inserisci un ID modello qualsiasi
+a14945	Cosa deve esserci nell'immagine?
+a14946	ad es. Ufficio luminoso con piante, team cordiale, stile fotografico, colori naturali
+a14947	Generazione in corso…
+a14948	Costo secondo il provider: {v0}
+a14949	Connessione IA
+a14950	Predefinito del sub-account
+a14951	Modello (facoltativo)
+a14952	Testo (segnaposto consentiti)
+a14953	Ciao {{contact.first_name}}, che bello averti qui!
+a14954	Voce (ID)
+a14955	ad es. nova (OpenAI), Kore (Gemini) o l'ID voce di ElevenLabs
+a14956	Prompt (segnaposto consentiti)
+a14957	Clip breve: prodotto di {{contact.company}} su un tavolo, delicata carrellata
+a14958	Immagine di benvenuto per {{contact.first_name}}, cordiale, luminosa
+a14959	Durata (secondi)
+a14960	Risultato
+a14961	Solo nello Studio IA
+a14962	In un campo personalizzato del contatto (link)
+a14963	Come nota con allegato sul contatto
+a14964	Come bozza di post social
+a14965	Campo
+a14966	Scegli un campo…
+a14967	Nessun canale connesso (Social Planner)
+a14968	Testo del post
+a14969	Viene eseguito in background con la chiave del sub-account. Quando il risultato è pronto, finisce nella libreria media e nella destinazione scelta; poi per lo stesso contatto parte il trigger “Media IA pronto”.
+a14970	File più grande di 25 MB
+a14971	Errore {status}
+a14972	{text} Per il riuso scrive l'assistente IA.
+a14973	Configura l'assistente IA
+a14974	Chiedi all'agenzia di configurarlo.
+a14975	Il riuso è disponibile non appena il job è completato.
+a14976	L'IA sta scrivendo: ci vogliono uno o due minuti
+a14977	Ricava da questo video…
+a14978	L'assistente IA scrive a partire dalla trascrizione e dalle clip migliori. Nulla viene pubblicato finché non fai clic su
+a14979	Applica
+a14980	in un contenuto. Ogni contenuto conta come una chiamata IA.
+a14981	già generato
+a14982	Scegli i contenuti
+a14983	Genera 1 contenuto
+a14984	Genera {length} contenuti
+a14985	in corso: l'elenco si aggiorna da solo
+a14986	Le clip in blog, newsletter e lezione rimandano a HyperLevel: perché i lettori le vedano, HyperLevel deve essere raggiungibile pubblicamente via https.
+a14987	Ancora nessun contenuto generato. Scegli i contenuti sopra e falli generare.
+a14988	Generare di nuovo? Ciò che hai applicato resta dov'è; qui comparirà il nuovo testo.
+a14989	Generare di nuovo? Le tue modifiche verranno sostituite.
+a14990	Rimuovere “{label}” dal riuso? Ciò che è già stato applicato resta.
+a14991	· modificato
+a14992	L'IA sta scrivendo…
+a14993	Genera di nuovo
+a14994	Mostra meno
+a14995	Mostra tutto il testo
+a14996	Applicato
+a14997	{text} (di nuovo)
+a14998	Incorpora il video YouTube
+a14999	Incorpora la clip migliore
+a15000	Senza video
+a15001	Crea come bozza del blog
+a15002	Crea come bozza di campagna
+a15003	Come bozza nel Social Planner
+a15004	Porta in YouTube Studio
+a15005	Pubblica nella community
+a15006	Il post compare subito per i membri del gruppo. Pubblicare ora?
+a15007	Clip nella lezione
+a15008	Ancora nessun sito web con blog: crea un sito in Funnel e siti web.
+a15009	Instagram riceve la clip migliore come reel: per questo HyperLevel deve essere raggiungibile via https.
+a15010	Nessun canale adatto ({platforms}) nel Social Planner di questo sub-account: copia il testo o connettine uno lì.
+a15011	Ancora nessun gruppo nella community.
+a15012	Scegli una lezione
+a15013	Ancora nessuna lezione del corso.
+a15014	Applica di nuovo
+a15015	{length} caratteri
+a15016	una riga per voce
+a15017	ogni riga nel formato “00:00 Titolo”: il primo capitolo inizia a 00:00
+a15018	Testo (Markdown, sottotitoli con ##)
+a15019	Introduzione (dopo “Ciao Nome,”)
+a15020	I punti principali
+a15021	Punto {v0}
+a15022	Post {v0}
+a15023	Rimuovi post
+a15024	+ Post
+a15025	Introduzione della descrizione
+a15026	Modifica {label}
+a15027	Fonti controllate
+a15028	Programmazione automatica: clip e testi social escono agli orari indicati senza approvazione. Blog e newsletter restano bozze. Attivare?
+a15029	Attivo
+a15030	Disattivato
+a15031	I nuovi video di un canale YouTube o di un podcast diventano automaticamente short. Le clip migliori e i contenuti del riuso finiscono nel Social Planner, distribuiti sui giorni successivi.
+a15032	Fonti
+a15033	Canale YouTube
+a15034	Podcast (RSS)
+a15035	ID canale UC… o https://www.youtube.com/channel/UC…
+a15036	Rimuovi fonte
+a15037	+ Fonte
+a15038	YouTube: l'ID del canale si trova in “Condividi → Copia ID canale” (i nomi con @ non funzionano). I podcast devono avere episodi video o un link YouTube: gli episodi solo audio vengono saltati. Al primo recupero l'autopilota memorizza i video esistenti; vengono elaborati solo quelli nuovi.
+a15039	Approvazione
+a15040	Bozze da approvare
+a15041	consigliato
+a15042	Tutto arriva come bozza nel Social Planner; l'approvazione la date voi in Postiz.
+a15043	Programmazione automatica
+a15044	Clip e testi social escono agli orari indicati senza approvazione.
+a15045	Clip migliori per video
+a15046	Max video al giorno
+a15047	Clip per job (OpenShorts)
+a15048	Orari
+a15049	ad es. 10:00, 17:30 – un post per orario
+a15050	Giorni della settimana
+a15051	Le clip vanno ai canali con video (YouTube Shorts, TikTok, Instagram…), i testi alla piattaforma adatta
+a15052	Ancora nessun canale nel Social Planner.
+a15053	Il Social Planner non è connesso: le clip restano quindi nel Video Studio.
+a15054	Postiz preleva le clip da HyperLevel: per questo HyperLevel deve essere raggiungibile pubblicamente via https.
+a15055	Bozze del blog in
+a15056	Newsletter e testi social vengono sempre salvati come bozze; YouTube, note dell'episodio, community e lezione attendono nella scheda “Riuso” del job.
+a15057	– non usare il blog –
+a15058	Avvisa
+a15059	Push al team
+a15060	Email all'indirizzo aziendale
+a15061	Controlla ora
+a15062	Stato
+a15063	Ultimo controllo {v0} · ogni 10 minuti
+a15064	Non ancora controllato.
+a15065	controllato {v0}
+a15066	non ancora controllato
+a15067	· ultimo: “{last_item}”
+a15068	Registro
+a15069	Qui vedi cosa ha fatto l'autopilota: nuovi video, clip programmate, avvisi.
+a15070	Job
+a15071	Dopo il trigger “Short pronti” usa {{event.jobId}}
+a15072	… o link del video (segnaposto consentiti)
+a15073	Senza job completato: prima gli short, poi il riuso
+a15074	Contenuti
+a15075	Nessuna selezione = tutto ciò che è adatto al sub-account
+a15076	L'assistente IA scrive i contenuti (conta nel limite IA). Attendono l'approvazione nel Video Studio, nella scheda “Riuso”: nulla viene pubblicato automaticamente.
+a15077	Cerca provider…
+a15078	Cerca provider
+a15079	Filtri
+a15080	Tipo di provider
+a15081	{length} di {length2} provider
+a15082	Accedi con ChatGPT
+a15083	Il tuo piano ChatGPT invece della chiave API: personale, per il tuo agente, l'assistente e l'Officina.
+a15084	Connetti con Claude
+a15085	Claude Code sul tuo computer con il tuo abbonamento Pro o Max (bridge).
+a15086	Consigliato
+a15087	{note} Fonte: {source}
+a15088	Hosting UE ·
+a15089	Abbonamento possibile
+a15090	Gateway
+a15091	Live
+a15092	Valore indicativo ≈ {v0} / {v1} per 1 mln di token ·
+a15093	Chiave facoltativa
+a15094	Documentazione ↗
+a15095	Nessun provider corrisponde a questa ricerca. Qualsiasi indirizzo compatibile con OpenAI funziona anche con “Personalizzato”.
+a15096	“{id}” è ora il modello predefinito
+a15097	Modelli di {v0}
+a15098	Cerca modelli…
+a15099	Cerca modelli
+a15100	Caricamento…
+a15101	Elenco non disponibile:
+a15102	Questo provider non offre un elenco dei modelli via API: questi sono suggerimenti. Puoi digitare qualsiasi ID modello nel modulo di connessione.
+a15103	Questo provider non indica prezzi nel suo elenco. Puoi inserire prezzi tuoi (per la stima dei costi) nel modulo in “Avanzate”.
+a15104	Contesto
+a15105	Input per 1 mln
+a15106	Output per 1 mln
+a15107	Caratteristiche
+a15108	Immagini
+a15109	Strumenti
+a15110	Imposta predefinito
+a15111	Nessun risultato.
+a15112	{length} modelli su {total}: cerca sopra per restringere l'elenco.
+a15113	{length} modelli.
+a15114	Prezzi in dollari USA per milione di token, come indicati dal provider; la stima dei costi di HyperLevel li usa finché non ne inserisci di tuoi.
+a15115	{n} mln
+a15116	{n} mila
+a15117	gratis

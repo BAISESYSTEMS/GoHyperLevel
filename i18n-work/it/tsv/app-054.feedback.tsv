@@ -1,0 +1,269 @@
+a11488	Impossibile leggere l'immagine
+a11489	Impossibile leggere il file
+a11490	L'immagine è troppo grande
+a11491	Screenshot
+a11492	Rimuovi screenshot
+a11493	Incolla uno screenshot (
+a11494	Ctrl
+a11495	), scegli un file
+a11496	o cattura lo schermo
+a11497	– facoltativo
+a11498	Scegli file
+a11499	Cattura schermo
+a11500	Preparazione immagine…
+a11501	nessuno
+a11502	Dati di diagnostica
+a11503	verranno allegati
+a11504	– tutti rimossi
+a11505	Nascondi
+a11506	Visualizza
+a11507	Ripristina
+a11508	Rimuovi tutto
+a11509	Rimuovi {v0}
+a11510	Solo dati tecnici: niente contenuti dei moduli, password o chiavi. Ci aiutano a trovare rapidamente l'errore.
+a11511	Admin dell'agenzia
+a11512	Accesso cliente
+a11513	Dai un titolo alla tua richiesta
+a11514	Scrivi la tua domanda
+a11515	Descrivi brevemente cosa è successo
+a11516	Grazie!
+a11517	La tua richiesta è nella lista dei desideri
+a11518	La tua {v0} è arrivata
+a11519	Domanda
+a11520	Segnalazione
+a11521	Ora altri possono votarla.
+a11522	Numero del ticket
+a11523	– ti avvisiamo appena il team risponde o lo stato cambia.
+a11524	Visualizza richiesta
+a11525	Visualizza in “Le mie segnalazioni”
+a11526	Invia una richiesta
+a11527	Fai una domanda
+a11528	Segnala un errore
+a11529	Invio in corso…
+a11530	Tipo
+a11531	ad es. prenotare appuntamenti direttamente dalla fattura
+a11532	Cosa vuoi ottenere? Quanto spesso ti serve?
+a11533	Area
+a11534	Le richieste sono visibili a tutti gli utenti, senza il tuo nome e senza il sub-account. Altri possono votarle.
+a11535	La tua domanda
+a11536	Cosa è successo?
+a11537	Come posso…
+a11538	ad es. Quando salvo un contatto, la rotellina gira all'infinito.
+a11539	Cosa ti aspettavi?
+a11540	Passaggi per riprodurlo
+a11541	Quanto è grave?
+a11542	Impostazioni
+a11543	Segnala errori automaticamente
+a11544	– gli errori tecnici del browser arrivano al team senza contenuti
+a11545	(predefinito per gli admin)
+a11546	Email quando il team risponde o lo stato cambia
+a11547	Le notifiche push si configurano in Impostazioni → Il mio account.
+a11548	Le mie segnalazioni
+a11549	Le tue segnalazioni di errori, domande e richieste, con stato e risposte del team.
+a11550	Lista dei desideri
+a11551	{v0} · aggiornato {v1}
+a11552	· Versione {version}
+a11553	· unito a #{number}
+a11554	Nuovo
+a11555	Ancora nessuna segnalazione. Hai notato qualcosa che non funziona? Segnalalo con un clic, con uno screenshot.
+a11556	Al momento qui non c'è nulla.
+a11557	Ancora nessuna risposta: ti avviseremo.
+a11558	Stato:
+a11559	Apri screenshot
+a11560	Altre informazioni per il team…
+a11561	Inviato
+a11562	Dati di diagnostica inviati
+a11563	Vai a “Le mie segnalazioni”
+a11564	← Le mie segnalazioni
+a11565	{v0} · segnalato {v1}
+a11566	· App Android
+a11567	Riapri
+a11568	Questa segnalazione è stata unita a
+a11569	– riceverai gli aggiornamenti lì.
+a11570	Realizzato
+a11571	Risolto
+a11572	nella versione
+a11573	Motivazione del team:
+a11574	Errore
+a11575	La tua segnalazione
+a11576	Rilevato automaticamente: i dettagli sono visibili al team.
+a11577	Atteso
+a11578	Passaggi
+a11579	Cronologia
+a11580	Riapri segnalazione
+a11581	Riaperto
+a11582	Cosa non funziona ancora?
+a11583	Nessun dato di diagnostica
+a11584	– rimossi da chi ha segnalato
+a11585	Il browser usava una versione web più vecchia (pagina non ricaricata).
+a11586	Schermo
+a11587	Messaggio di errore e stack
+a11588	Ultimi errori nel browser ({length})
+a11589	Richieste non riuscite ({length})
+a11590	Rete
+a11591	Ultime occorrenze ({length})
+a11592	Richiesta
+a11593	Errori e richieste
+a11594	Voti
+a11595	rilevato
+a11596	Utenti
+a11597	Segnalanti
+a11598	Sub-account
+a11599	realizzato in {version}
+a11600	risolto in {version}
+a11601	Duplicato di
+a11602	Duplicati:
+a11603	Come duplicato di…
+a11604	Completato nella versione…
+a11605	Risolto nella versione…
+a11606	Rispondi pubblicamente
+a11607	Rifiuta
+a11608	Di nuovo visibile
+a11609	Nascosto
+a11610	Mostra nella lista dei desideri
+a11611	Nascondi dalla lista dei desideri
+a11612	Utenti interessati
+a11613	interessati
+a11614	Sub-account interessati ({length})
+a11615	Voti espressi ({votes})
+a11616	Screenshot ({length})
+a11617	Diagnostica
+a11618	Commenti e risposte (pubblici)
+a11619	Come lo vede chi ha segnalato
+a11620	Segna come duplicato
+a11621	Unito
+a11622	Unisci
+a11623	, voti
+a11624	e occorrenze passano all'originale, dove arriveranno gli aggiornamenti. Questo ticket diventa “Duplicato”.
+a11625	Cerca l'originale (titolo o #numero)
+a11626	#12 o parola chiave
+a11627	Salvato: i segnalanti verranno avvisati
+a11628	Salva e avvisa
+a11629	Versione
+a11630	ad es. 2.4.1: compare in “Novità”
+a11631	Riga per “Novità” (facoltativo)
+a11632	Senza testo, lì compare il titolo della richiesta.
+a11633	Senza testo, l'errore conta solo come “correzione di errori”: i titoli delle segnalazioni restano privati.
+a11634	Già rilasciato (altrimenti stato “Risolto”)
+a11635	Utenti interessati con segnalazioni di errori
+a11636	L'autore e tutti i votanti
+a11637	Tutti i segnalanti ({length})
+a11638	ricevono un messaggio nell'app, via push e per email.
+a11639	Risposta inviata
+a11640	Risposta
+a11641	Visibile a tutti sotto la richiesta; l'autore viene avvisato.
+a11642	Chi ha segnalato la vede in “Le mie segnalazioni” e riceve push + email.
+a11643	Rifiutato
+a11644	Motivazione (pubblica)
+a11645	Visibile a chi ha segnalato o a tutti i votanti.
+a11646	Voti / occorrenze
+a11647	Da
+a11648	Ultima volta
+a11649	· Android
+a11650	{votes} voti
+a11651	automatico
+a11652	Area di supporto per le segnalazioni di errori
+a11653	Tutte le segnalazioni di errori, le domande e le richieste dei tuoi utenti, oltre agli errori rilevati automaticamente, arrivano come ticket in questo sub-account: pipeline “Errori e richieste” con SLA dell'helpdesk. Chi segnala diventa lì un contatto (tramite l'email di accesso), ma non riceve alcun accesso.
+a11654	Sub-account
+a11655	Automatico: crea “{name} Support” alla prima segnalazione
+a11656	Apri ticket
+a11657	Configurato
+a11658	Configura ora
+a11659	Registra automaticamente come ticket gli errori imprevisti del server (5xx), con stack, route e ID richiesta, senza il contenuto delle richieste
+a11660	Accetta gli errori di browser e app (ogni utente decide per sé; per gli admin attivo per impostazione predefinita)
+a11661	Segnalazioni aperte
+a11662	Errori automatici aperti
+a11663	Richieste aperte
+a11664	Nessuna segnalazione aperta.
+a11665	Ancora nessuna richiesta.
+a11666	Nessun errore rilevato automaticamente aperto.
+a11667	Claude/Codex fanno il triage via MCP:
+a11668	Ritira il voto ({votes} voti)
+a11669	Vota ({votes} voti)
+a11670	Ritira il voto
+a11671	Vota
+a11672	Votato
+a11673	la tua richiesta
+a11674	nascosto
+a11675	Versione {version}
+a11676	Motivazione: {reason}
+a11677	Cerca richieste…
+a11678	Tutte le aree
+a11679	Qualsiasi stato
+a11680	Solo mie e votate
+a11681	Nessuna richiesta corrisponde al filtro.
+a11682	Ancora nessuna richiesta: inizia tu!
+a11683	Ancora nulla.
+a11684	Qui compaiono le nuove funzioni dalla lista dei desideri e gli errori risolti, con il numero di versione.
+a11685.one	e {n} altra correzione di errori
+a11685.other	e altre {n} correzioni di errori
+a11686.one	{n} correzione di errori
+a11686.other	{n} correzioni di errori
+a11687	Vai alla lista dei desideri
+a11688	← Lista dei desideri
+a11689	inviata {date}
+a11690	· la tua richiesta
+a11691	Modifica nel ticket #{number}
+a11692	Unita a
+a11693	– voti e commenti contano lì.
+a11694	Realizzata nella versione
+a11695	Rifiutata: {reason}
+a11696	Nessuna descrizione.
+a11697	Commenti
+a11698	A cosa ti serve? Le tue aggiunte aiutano nella pianificazione.
+a11699	Commento salvato
+a11700	Commenta
+a11701	Cosa dovrebbe saper fare {name} in futuro? Vota le richieste o proponi qualcosa.
+a11702	Novità
+a11703	Rilevato automaticamente
+a11704	Pagina
+a11705	Sub-account e ruolo
+a11706	Versione dell'app
+a11707	Browser e sistema
+a11708	Finestra
+a11709	Ultimi errori
+a11710	Richieste non riuscite
+a11711	Richiesta di miglioramento
+a11712	Ostacola il lavoro
+a11713	Mi blocca
+a11714	Critico: dati errati o tutti coinvolti
+a11715	Aperto
+a11716	Completato
+a11717	Ruolo
+a11718	Attenzione
+a11719	Browser
+a11720	Dispositivo
+a11721	ID richiesta
+a11722	User agent
+a11723	Prima / ultima volta
+a11724	Lingua / fuso
+a11725	Di poco conto
+a11726	Bloccante
+a11727	Critico
+a11728	Gravità
+a11729	Motivazione
+a11730	Richieste più votate
+a11731	Errori più frequenti
+a11732	Più voti
+a11733	Più recenti
+a11734	Per stato
+a11735	Tutte le richieste
+a11736	Roadmap
+a11737	Stato
+a11738	CRM
+a11739	Marketing
+a11740	Siti web e funnel
+a11741	Automazioni
+a11742	Assistenza
+a11743	Fatturato
+a11744	IA
+a11745	App
+a11746	Agenzia
+a11747	Altro
+a11748	Idea
+a11749	In programma
+a11750	In lavorazione
+a11751	Fatto
+a11752	Confermato
+a11753	Rilasciato
+a11754	Duplicato

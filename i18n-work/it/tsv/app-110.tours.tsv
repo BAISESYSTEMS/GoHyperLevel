@@ -1,0 +1,149 @@
+a20878	Dove vuoi fare pratica?
+a20879	In questo tour sei tu a creare qualcosa. Ti conviene esercitarti nell'**azienda di prova**: lì tutti i clienti sono inventati e non viene inviato nulla.
+a20880	Ce l'hai fatta!
+a20881	Capitolo {n} completato!
+a20882	Ecco cosa hai imparato:
+a20883	Capitolo {chapter} ·
+a20884	Chiudi tour
+a20885	Chiudi (Esc)
+a20886	Sei già nell'azienda di prova: perfetto.
+a20887	Passa all'azienda di prova
+a20888	Crea e apri l'azienda di prova
+a20889	Continua qui nell'account attuale
+a20890	Approfondisci: {label}
+a20891	Inizia a scrivere, oppure clicca su “Avanti”.
+a20892	Aspetto che funzioni…
+a20893	Aspetto il tuo clic … oppure “Avanti”.
+a20894	L'elemento evidenziato qui al momento non si vede (forse la lista è ancora vuota o l'area non è configurata). Nessun problema: puoi semplicemente andare avanti.
+a20895	Fallo per me
+a20896	Salta al prossimo capitolo
+a20897	Termina tour: l'avanzamento resta salvato
+a20898	Salta
+a20899	Avanti: capitolo
+a20900	Avanti →
+a20901	Manca: {list}
+a20902	Modalità: {mode}
+a20903	connesso
+a20904	Live
+a20905	Modalità test
+a20906.one	{n} canale
+a20906.other	{n} canali
+a20907	assegnazione automatica
+a20908	Email → ticket
+a20909	Centro assistenza pubblico
+a20910.one	{n} ticket aperto senza responsabile
+a20910.other	{n} ticket aperti senza responsabile
+a20911	Importazione del {date}
+a20912	· Token ancora connesso (disconnettilo dopo la migrazione)
+a20913	(non ancora attivo)
+a20914	nessun dominio personalizzato
+a20915	{n} di {total} non attivi: {domains}
+a20916	{n} attivi
+a20917	Ultimo backup del {date}
+a20918	Ultimo backup {date}
+a20919.one	{n} chiave ({names})
+a20919.other	{n} chiavi ({names})
+a20920	App {v}
+a20921.one	{n} cellulare abbinato
+a20921.other	{n} cellulari abbinati
+a20922	Ancora nessun cellulare abbinato
+a20923	Impossibile verificare
+a20924	{name} (admin) non ha l'accesso a due fattori
+a20925	Il sito web di “{name}” non è raggiungibile
+a20926.one	{n} attività scaduta in tutti i progetti
+a20926.other	{n} attività scadute in tutti i progetti
+a20927	{n} messaggi non letti in tutti i progetti
+a20928	verifica in corso…
+a20929	Visualizza
+a20930	Configura
+a20931	Passaggio di consegne
+a20932	{done} punti su {length} configurati · i segreti non vengono mai mostrati
+a20933	Punti aperti
+a20934	Niente di urgente in sospeso.
+a20935	Chi ha accesso?
+a20936	Admin dell'agenzia: vede tutto
+a20937	Membro · {v0} sub-account · {v1}
+a20938	{length} aree
+a20939	tutte le aree
+a20940	senza 2FA
+a20941	Gli accessi si gestiscono in
+a20942	Impostazioni → Team
+a20943	, gli accessi dei clienti in
+a20944	Agenzia → Clienti
+a20945	Questo sub-account
+a20946	Agenzia e server
+a20947	Tour guidato di quest'area, direttamente nell'interfaccia reale
+a20948	Aiuto e tour
+a20949	Aiuto: tour guidato di questa pagina
+a20950	Aiuto
+a20951	Aiuto per questa pagina
+a20952	Continua:
+a20953	Passaggio {n}
+a20954	Impara: si parte in 10 minuti
+a20955	Tour guidato “{title}” · circa {minutes} min
+a20956	{steps} passaggi · circa {minutes} min
+a20957	· ✓ completato
+a20958	· iniziato
+a20959	Per questa pagina non c'è un tour dedicato: nell'Academy li trovi tutti.
+a20960	Guida completa “Prendere in mano l'azienda”
+a20961	{done}/{total} capitoli · avanti con {title}
+a20962	Tutti i tour nell'Academy →
+a20963	Invio email
+a20964	Solo salvataggio: non parte nessuna email
+a20965	Invio SMS
+a20966	Solo salvataggio
+a20967	Dati di fatturazione (IBAN, numero fiscale)
+a20968	IBAN e dati fiscali inseriti
+a20969	Manca l'IBAN
+a20970	Manca il numero fiscale / la partita IVA
+a20971	Non connesso
+a20972	Telefonia (Twilio)
+a20973	pronto
+a20974	Non configurato
+a20975	Telefono nel browser
+a20976	Disattivato
+a20977	attivo
+a20978	Assistente IA
+a20979	Disattivato o nessuna chiave Anthropic
+a20980	Agente telefonico IA
+a20981	Telefonia non pronta
+a20982	Stripe (pagamento online)
+a20983	Manca il signing secret del webhook: i pagamenti non vengono registrati
+a20984	Recensioni Google / Profilo dell'attività
+a20985	Riconnetti il profilo dell'attività
+a20986	Profilo dell'attività connesso
+a20987	Chat del sito web
+a20988	Social Planner (Postiz)
+a20989	Postiz connesso, ma nessun canale
+a20990	Postiz non connesso
+a20991	Assistenza (ticket, assegnazione, casella di supporto)
+a20992	Non configurata (assegnazione manuale, nessuna casella di supporto)
+a20993	Migrazione da HubSpot
+a20994	Importazione in corso
+a20995	Importazione interrotta: riprendila in Impostazioni → Importazione
+a20996	Connesso, ma non ancora importato
+a20997	Nessuna migrazione da HubSpot
+a20998	White label (nome, logo, dominio dell'app)
+a20999	Mancano nome e logo dell'agenzia
+a21000	Domini personalizzati
+a21001	Nessuno inserito
+a21002	Accesso con Google/Microsoft (OAuth)
+a21003	Nessuna app OAuth
+a21004	Sincronizzazione casella (IMAP)
+a21005	Nessuna casella email
+a21006	Mirror Supabase
+a21007	Sincronizzazione Todoist
+a21008	Modalità SaaS (Stripe dell'agenzia)
+a21009	Manca il signing secret del webhook
+a21010	Non utilizzato
+a21011	Backup giornalieri
+a21012	I backup automatici sono disattivati (PGHL_BACKUPS=0)
+a21013	Ancora nessun backup
+a21014	API agenzia / chiavi MCP
+a21015	Nessuna creata
+a21016	App Android (cellulare abbinato)
+a21017	L'app non è ancora stata caricata
+a21018	Avvia tour
+a21019	Impara
+a21020	Avvia tour guidato
+a21021	Avvia Academy

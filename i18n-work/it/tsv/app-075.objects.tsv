@@ -1,0 +1,285 @@
+a15239	Nome, ad es. targa
+a15240	Opzioni, separate da virgole
+a15241	Obbligatorio
+a15242	Univoco
+a15243	Rimuovi proprietà
+a15244	Creato, non applicato: {v0}
+a15245	Creazione completata: {plural}
+a15246	Proprietà creata
+a15247	Modifica {plural}
+a15248	Nuovo oggetto
+a15249	Eliminare l'oggetto “{plural}” con tutti i suoi record ({records})?
+a15250	Crea oggetto
+a15251	Nome (singolare) *
+a15252	Veicolo
+a15253	Nome (plurale)
+a15254	Veicoli
+a15255	A cosa serve l'oggetto?
+a15256	Proprietà visualizzata
+a15257	Nome di un record in liste e collegamenti
+a15258	Univoco (ad es. targa)
+a15259	Testo, email, telefono, URL, numero o data
+a15260	Icona
+a15261	Icona {n}
+a15262	Proprietà
+a15263	Visualizzazione
+a15264	univoco
+a15265	+ Proprietà
+a15266	Gruppi, descrizioni e modifiche:
+a15267	Gestisci proprietà →
+a15268	La proprietà visualizzata (
+a15269	) esiste sempre. Aggiungine altre ora o più tardi in Proprietà.
+a15270	+ Altra proprietà
+a15271	Oggetti
+a15272	Tipi di record personalizzati accanto a contatti, aziende e opportunità: ad es. veicoli, contratti, immobili
+a15273	+ Oggetto
+a15274	Oggetto standard
+a15275	Aziende
+a15276	Opportunità
+a15277	Record ·
+a15278	Imposta nome, icona e proprietà
+a15279	Crea {singular}
+a15280	Creazione completata: {singular}
+a15281	Esisteva già: aggiornato
+a15282	Oggetto non trovato.
+a15283	senza nome
+a15284	{total} record
+a15285	← Oggetti
+a15286	Oggetto
+a15287	Importa
+a15288	Esporta
+a15289	Cerca {plural}…
+a15290	Filtro
+a15291	Colonne
+a15292	Nessun risultato per ricerca e filtro.
+a15293	{plural}: ancora nessun record.
+a15294	Importa {plural} (CSV)
+a15295	Riga di intestazione con i nomi delle proprietà (
+a15296	). Se i valori delle proprietà univoche coincidono, il record viene aggiornato invece di crearne un doppione.
+a15297	{singular} senza nome
+a15298	· creato {v0} · modificato {v1}
+a15299	Eliminare {singular}? Verranno eliminati anche collegamenti e note.
+a15300	Attività
+a15301	Note ({n})
+a15302	Etichetta del collegamento (facoltativo)
+a15303	qualsiasi oggetto personalizzato
+a15304	Proprietà
+a15305	qualsiasi
+a15306	Nuovo valore (vuoto = qualsiasi)
+a15307	ad es. customer
+a15308	Solo contatti con questa etichetta
+a15309	Solo contatti per cui è l'azienda principale
+a15310	Il workflow parte per i contatti collegati al record. Segnaposto:
+a15311	Valore o {{contact.…}}
+a15312	Quale record
+a15313	Il record del trigger
+a15314	Tutti quelli collegati al contatto
+a15315	L'azienda principale del contatto
+a15316	Solo con etichetta (facoltativo)
+a15317	Valori
+a15318	Nuovi valori
+a15319	Stesso dominio = l'azienda esistente viene aggiornata
+a15320	Le proprietà univoche evitano i duplicati
+a15321	Trova record
+a15322	Tramite una proprietà
+a15323	è uguale a
+a15324	Gli indirizzi email diventano il dominio
+a15325	Crea se nessuno corrisponde
+a15326	Collega al contatto
+a15327	Come azienda principale del contatto
+a15328	sì
+a15329	no
+a15330	File
+a15331	Scegli file
+a15332	Rimuovi file
+a15333	Elimina vista {name}
+a15334	Eliminare la vista “{name}”?
+a15335	Vista salvata
+a15336	Salva modifiche
+a15337	Salva vista
+a15338	ad es. clienti di Berlino
+a15339	Visibile a tutto il team
+a15340	Vengono salvati ricerca, filtri, colonne e ordinamento.
+a15341	← Indietro
+a15342	Pagina
+a15343	Avanti →
+a15344	Importa
+a15345	nuovi,
+a15346	aggiornati,
+a15347	saltati.
+a15348	Colonne riconosciute:
+a15349	Riga
+a15350	…oppure incolla
+a15351	Avvia i workflow
+a15352	+ Collega
+a15353	Ancora nessun collegamento.
+a15354	Principale
+a15355	Azienda principale
+a15356	Principale (lì)
+a15357	Etichette / principale
+a15358	Modifica collegamento
+a15359	Rimuovi collegamento
+a15360	Rimuovere il collegamento con “{name}”?
+a15361	cambia
+a15362	Come azienda principale
+a15363	Collegato
+a15364	Collega
+a15365	Nessuna etichetta per questo collegamento: vedi
+a15366	Azienda principale di questo record
+a15367	Ancora nessuna attività.
+a15368	Nota…
+a15369	Salva nota
+a15370	Automazione
+a15371	Eliminare la nota?
+a15372	elimina
+a15373	Ancora nessun dato: compila con “Modifica”.
+a15374	Proprietà dell'opportunità
+a15375	Proprietà salvate
+a15376	Salva proprietà
+a15377	Azienda creata
+a15378	Esiste già ({domain}): aggiornata
+a15379	Nuova azienda
+a15380	Nome *
+a15381	Esempio S.r.l.
+a15382	Dominio
+a15383	I contatti con questo dominio email vengono collegati
+a15384	Settore
+a15385	Dimensione
+a15386	Fase
+a15387	Responsabile
+a15388	Città
+a15389	Impostazioni aziende
+a15390	Collega automaticamente i contatti alle aziende tramite il dominio email (mai per email gratuite come gmail.com, web.de)
+a15391	Crea automaticamente un'azienda per i domini aziendali sconosciuti
+a15392	Crea un'azienda dal campo “Azienda” del contatto e collegala come principale
+a15393	Il campo “Azienda” del contatto mostra sempre il nome dell'azienda principale: se lo modifichi, l'azienda corrispondente diventa principale.
+a15394	Contatti controllati: {contacts} · Aziende: {companies}
+a15395	Sincronizza ora tutti i contatti
+a15396	{total} aziende
+a15397	Impostazioni
+a15398	+ Azienda
+a15399	Nome, dominio, città, settore…
+a15400	Crea la prima azienda
+a15401	Nessuna azienda corrisponde a ricerca e filtro.
+a15402	Ancora nessuna azienda. I contatti con nome azienda o email aziendale vengono assegnati automaticamente.
+a15403	Importa aziende (CSV)
+a15404	Riga di intestazione con ad es. nome, dominio, settore, dimensione, telefono, sito web, città; le proprietà personalizzate con il loro nome. Se il dominio (altrimenti il nome) coincide, l'azienda viene aggiornata invece di essere creata due volte.
+a15405	Nome;Dominio;Settore
+a15406	Unisci aziende
+a15407	L'azienda scelta viene unita a
+a15408	– contatti, opportunità, note e campi vuoti passano qui, poi l'azienda scelta viene eliminata.
+a15409	Cerca azienda…
+a15410	Unire “{name}” in “{name2}”?
+a15411	Unione completata
+a15412	Nessun'altra azienda trovata.
+a15413	Creata {v0}
+a15414	· Fonte: {source}
+a15415	← Aziende
+a15416	Unisci
+a15417	Eliminare l'azienda? Contatti e opportunità vengono conservati.
+a15418	Valore opportunità
+a15419	Opportunità, escluse quelle perse
+a15420	Attività aperte
+a15421	Attività ({n})
+a15422	Modifiche all'azienda e attività recenti di tutti i contatti collegati.
+a15423	Nuova attività per l'azienda
+a15424	Scadenza
+a15425	Crea attività
+a15426	entro {date}
+a15427	Attività aperte dei contatti
+a15428	Nessuna attività.
+a15429	Contatti, opportunità e altro
+a15430	Proprietà “{label}”
+a15431	Nuova proprietà
+a15432	Nome *
+a15433	ad es. fine contratto
+a15434	Nome interno
+a15435	Non si può più modificare
+a15436	Vuoto = derivato dal nome
+a15437	Tipo
+a15438	Gruppo
+a15439	senza gruppo
+a15440	Opzioni (una per riga)
+a15441	Bronzo\nArgento\nOro
+a15442	Appare come aiuto sotto il campo
+a15443	Campo obbligatorio
+a15444	Univoco (nessun record con lo stesso valore di un altro)
+a15445	Le proprietà dei contatti sono i campi personalizzati dei contatti: segnaposto
+a15446	Rinomina gruppo
+a15447	Nuovo gruppo
+a15448	ad es. Vendite
+a15449	Etichette di collegamento
+a15450	Descrivono come sono legati i record, ad es. contatto ↔ azienda: “Decisore”, “Destinatario fatture”.
+a15451	Elimina etichetta {name}
+a15452	Eliminare l'etichetta “{name}”? Sparisce da tutti i collegamenti.
+a15453	Ancora nessuna etichetta.
+a15454	con {type}
+a15455	con…
+a15456	Etichetta, ad es. Decisore
+a15457	Crea etichetta
+a15458	Etichetta creata
+a15459	Campi personalizzati per contatti, aziende, opportunità e oggetti personalizzati, con gruppi ed etichette di collegamento
+a15460	Cerca proprietà…
+a15461	+ Gruppo
+a15462	Nome
+a15463	Ancora nessuna proprietà personalizzata per
+a15464	Proprietà standard ({length})
+a15465	Standard
+a15466	Oggetto personalizzato · nome interno {key}
+a15467	proprietà personalizzate ·
+a15468	Gruppi
+a15469	I valori compaiono nella pagina del contatto e nei segnaposto
+a15470	Modifichi i valori nella finestra dell'opportunità nella pipeline.
+a15471	Vai a
+a15472	Vai alle aziende →
+a15473	Rinomina gruppo {label}
+a15474	Elimina gruppo {label}
+a15475	Eliminare il gruppo “{label}”? Le proprietà restano (senza gruppo).
+a15476	Opzioni
+a15477	Modifica {label}
+a15478	Elimina {label}
+a15479	Eliminare “{label}”? I valori restano salvati nel contatto.
+a15480	Eliminare “{label}”? I valori salvati verranno rimossi.
+a15481	Modificato
+a15482	Testo su più righe
+a15483	Numero
+a15484	Valuta (€)
+a15485	Selezione
+a15486	Selezione multipla
+a15487	Checkbox
+a15488	Utente
+a15489	Iscritto
+a15490	Lead
+a15491	Opportunità
+a15492	Cliente
+a15493	Promotore
+a15494	Altro
+a15495	Collegamenti
+a15496	Sito web
+a15497	Indirizzo
+a15498	Paese
+a15499	Testo
+a15500	Data
+a15501	Data e ora
+a15502	URL
+a15503	Email
+a15504	Telefono
+a15505	Creato
+a15506	Nome
+a15507	CAP
+a15508	Descrizione
+a15509	Contatti
+a15510	MQL
+a15511	SQL
+a15512	Azienda (testo, sincronizzato con l'azienda principale)
+a15513	Compleanno
+a15514	Dimensione (dipendenti)
+a15515	Fase del ciclo di vita
+a15516	Cognome
+a15517	Fonte
+a15518	Stato
+a15519	Nome
+a15520	Valore
+a15521	Contatto
+a15522	Azienda
+a15523	Opportunità

@@ -1,0 +1,61 @@
+a11427	Accesso non effettuato
+a11428	Serve l'accesso
+a11429	Solo per admin
+a11430	Nessun accesso
+a11431	Nessun accesso a questo sub-account
+a11432	Nessun accesso a quest'area
+a11433	Nessun accesso alle impostazioni di questo sub-account
+a11434	Nessun sub-account selezionato (x-location-id)
+a11435	Protezione CSRF: manca l'header
+a11436	Email o password errate
+a11437	Codice errato
+a11438	Password errata
+a11439	La password attuale è errata
+a11440	La password deve avere almeno 8 caratteri
+a11441	La password è troppo lunga
+a11442	Email già in uso
+a11443	Link scaduto
+a11444	Questo link non è valido.
+a11445	Questo link è scaduto o è già stato usato.
+a11446	Questo link è scaduto o è già stato usato: richiedine uno nuovo
+a11447	Troppe richieste: attendi un momento
+a11448	Troppi tentativi: attendi un momento
+a11449	Troppi tentativi: riprova tra qualche minuto.
+a11450	Troppi tentativi falliti: riprova tra 15 minuti
+a11451	Non trovato
+a11452	Errore interno
+a11453	Errore interno (ID richiesta {id})
+a11454	Errore {id}
+a11455	Questa voce esiste già
+a11456	Il record collegato non esiste (più)
+a11457	Valore non valido
+a11458	Azione non consentita
+a11459	Data o ora non valida
+a11460	Data non valida
+a11461	URL non valido
+a11462	JSON non valido
+a11463	Fuso orario sconosciuto
+a11464	Inserisci un indirizzo email valido
+a11465	Inserisci un indirizzo email valido.
+a11466	Il servizio esterno al momento non è raggiungibile o non risponde: riprova più tardi
+a11467	Questa chiave consente solo la lettura
+a11468	File più grande di 8 MB
+a11469	Il contenuto del file non corrisponde al tipo di file
+a11470	La fine è precedente all'inizio
+a11471	Contatto non trovato
+a11472	Sub-account non trovato
+a11473	Conversazione non trovata
+a11474	Messaggio non trovato
+a11475	Calendario non trovato
+a11476	Appuntamento non trovato
+a11477	Pipeline non trovata
+a11478	Opportunità non trovata
+a11479	Opportunità non trovata
+a11480	Azienda non trovata
+a11481	Fattura non trovata
+a11482	Prodotto non trovato
+a11483	File non trovato
+a11484	Manca il messaggio
+a11485	Non puoi toglierti da solo il ruolo di admin
+a11486	Non puoi eliminare il tuo stesso account
+a11487	Impossibile eliminare l'ultimo sub-account

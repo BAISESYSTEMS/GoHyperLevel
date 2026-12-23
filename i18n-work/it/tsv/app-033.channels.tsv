@@ -1,0 +1,185 @@
+a7719	Chi apre il link e preme “Start” diventa un contatto con fonte telegram / bot / campagna: trigger “Bot Telegram avviato”.
+a7720	ad es. fiera-2026
+a7721	Tag all'avvio (virgola)
+a7722	Messaggio di benvenuto dopo /start (facoltativo)
+a7723	Ciao {{contact.first_name|}}, grazie per il tuo messaggio! Ti rispondiamo a breve.
+a7724	Indirizzo webhook (impostato automaticamente da “Imposta webhook”)
+a7725	Webhook impostato: ora i messaggi arrivano
+a7726	Imposta webhook
+a7727	Testa connessione
+a7728	Disconnettere Telegram? I messaggi precedenti vengono conservati.
+a7729	Gateway connesso
+a7730	Errore del gateway
+a7731	Connessione del gateway…
+a7732	Nel
+a7733	Discord Developer Portal
+a7734	crea un'app con bot, in
+a7735	Bot
+a7736	Message Content Intent
+a7737	attivalo e copia il token. I messaggi diretti al bot e quelli nei canali scelti diventano conversazioni. Gratis.
+a7738	MTIz…
+a7739	ID dei canali da leggere (virgola)
+a7740	Clic destro sul canale → Copia ID (modalità sviluppatore). Vuoto = solo messaggi diretti.
+a7741	Invita il bot sul tuo server
+a7742	Rispondi ai messaggi dei canali nel canale (altrimenti con messaggio diretto)
+a7743	Risposta a /support (visibile solo alla persona)
+a7744	Grazie! Ti rispondiamo con un messaggio diretto.
+a7745	Interactions Endpoint URL (Developer Portal → General Information, per /support)
+a7746	Comando /support registrato (compare dopo alcuni minuti)
+a7747	Registra /support
+a7748	Disconnettere Discord? I messaggi precedenti vengono conservati.
+a7749	Slack (team)
+a7750	solo notifiche
+a7751	I nuovi messaggi dei clienti compaiono come thread in un canale Slack. Chi risponde nel thread scrive al cliente sul suo canale (email, SMS, WhatsApp, Telegram…). I messaggi che iniziano con
+a7752	restano interni.
+a7753	Tipo
+a7754	App Slack (con risposte)
+a7755	Solo Incoming Webhook
+a7756	Bot User OAuth Token
+a7757	ID canale
+a7758	Canale → Dettagli → in fondo; aggiungi il bot al canale con /invite
+a7759	C0123ABCD
+a7760	Risposte da Slack
+a7761	Signing Secret (per le risposte da Slack)
+a7762	Basic Information → App Credentials
+a7763	Request URL per Event Subscriptions (eventi bot message.channels, message.groups)
+a7764	Indirizzo dell'Incoming Webhook
+a7765	Quali canali inoltrare? (nessuna scelta = tutti)
+a7766	Messaggio di prova
+a7767	Disconnettere Slack?
+a7768	Push ai contatti
+a7769	{subscribers} iscrizioni
+a7770	I visitatori dei tuoi funnel e siti web possono consentire le notifiche del browser (campanella in basso a sinistra). Appena compilano un modulo, l'iscrizione viene collegata al contatto: a quel punto si può inviare con l'azione del workflow
+a7771	“Push al contatto”
+a7772	. Gratis, senza servizi esterni.
+a7773	Mostra la campanella su funnel e siti web
+a7774	Testo della campanella
+a7775	Intestazione nella finestra
+a7776	Spiegazione nella finestra
+a7777	Link di iscrizione (anche per email o siti esterni)
+a7778	{linked} iscrizioni su {subscribers} sono già collegate a un contatto.
+a7779	Link al file (facoltativo)
+a7780	Link https a immagine, PDF, audio o video: il testo diventa la didascalia (max 1024 caratteri).
+a7781	Arriva solo ai contatti che hanno avviato il bot Telegram.
+a7782	Testo (max 2000 caratteri)
+a7783	Arriva solo ai contatti che hanno già scritto tramite Discord (messaggio diretto).
+a7784	Titolo (vuoto = nome dell'azienda)
+a7785	Testo (max 300 caratteri)
+a7786	Link al tocco (facoltativo)
+a7787	Arriva a tutti i dispositivi su cui il contatto ha consentito le notifiche (Impostazioni → Altri canali → Push).
+a7788	Solo campagna (vuoto = tutte)
+a7789	La parte dopo ?start= nel link t.me/<bot>?start=…
+a7790	Disconnettere WhatsApp? I messaggi precedenti vengono conservati.
+a7791	Disconnettere Messenger e Instagram? I messaggi precedenti vengono conservati.
+a7792	Webhook nell'app Meta
+a7793	Nell'app su developers.facebook.com, in
+a7794	WhatsApp → Configurazione
+a7795	Messenger/Instagram → Webhooks
+a7796	inserisci questi dati e sottoscrivi il campo
+a7797	nell'elenco. Una guida passo passo si trova in
+a7798	Dati del webhook
+a7799	URL di callback (Callback URL)
+a7800	Token di verifica
+a7801	App Secret
+a7802	App Meta → Impostazioni → Generali. Serve a verificare ogni messaggio in arrivo: senza secret non viene accettato nulla.
+a7803	Incolla l'App Secret
+a7804	Ultima ricezione {v0}
+a7805	Ancora nulla di ricevuto
+a7806	Generare un nuovo token di verifica? Andrà poi inserito di nuovo nell'app Meta.
+a7807	Nuovo token di verifica
+a7808	Genera nuovo token di verifica
+a7809	WhatsApp Business
+a7810	Nome visualizzato:
+a7811	ID numero di telefono
+a7812	WhatsApp → Configurazione API: “Phone number ID” (non il numero di telefono)
+a7814	ID account WhatsApp Business
+a7815	“WhatsApp Business Account ID”: necessario per i modelli
+a7817	Token di accesso permanente
+a7818	Generato da un utente di sistema nel Business Manager (non scade), permessi whatsapp_business_messaging + whatsapp_business_management
+a7819	EAAG…
+a7820	Disconnetti WhatsApp
+a7822	Pagina “
+a7823	· Instagram @
+a7824	ID pagina
+a7825	Pagina Facebook → Informazioni → Trasparenza della Pagina, oppure Meta Business Suite
+a7827	Token di accesso della pagina
+a7828	Token permanente della pagina (utente di sistema), permessi pages_messaging (+ instagram_manage_messages per Instagram)
+a7829	ID account Instagram (facoltativo)
+a7830	ID dell'account Instagram professionale collegato alla pagina
+a7832	Disconnetti Messenger e Instagram
+a7833	Verifica…
+a7834	Sottoscrive l'app per l'account WhatsApp (con questo URL di callback) e per la pagina Facebook
+a7835	Sottoscrizione…
+a7836	Sottoscrivi i webhook su Meta
+a7837	Graph API
+a7838	Costi:
+a7839	Le risposte nella finestra di 24 ore sono gratis, i modelli WhatsApp fuori dalla finestra si pagano a messaggio (listino Meta). Messenger e Instagram sono gratis.
+a7840	Invia come
+a7841	Testo nella finestra di 24 h, altrimenti modello
+a7842	Solo testo (funziona solo nella finestra di 24 h)
+a7843	Sempre modello
+a7844	Modelli non caricati: {error}
+a7845	Modello (fuori dalla finestra)
+a7846	Modello
+a7847	Testo o {{contact.first_name}}
+a7848	Apri mappa
+a7849	File non più disponibile su Meta
+a7850	Sticker
+a7851	Immagine
+a7852	Apri file
+a7853	ancora {n} h
+a7854	ancora {n} min
+a7855	Finestra di 24 ore aperta · {v0}
+a7856	Finestra chiusa (ultimo messaggio oltre 24 ore fa): solo modelli approvati
+a7857	Il contatto non ha ancora scritto su WhatsApp: il primo messaggio deve essere un modello
+a7858	Finestra chiusa: su {label} si può continuare solo quando il contatto scrive di nuovo
+a7859	Video
+a7860	Documento
+a7861	Questo modello non ha segnaposto.
+a7863	Il contatto ha “Non disturbare”. Inviare comunque?
+a7864	Non inviato: {error}
+a7865	Inviato tramite {v0}
+a7866	Messaggio {v0} a {v1}
+a7867	Testo libero di nuovo disponibile solo dopo un messaggio del contatto: scegli “Modello”
+a7868	Testo libero di nuovo disponibile solo dopo un messaggio del contatto
+a7869	Per i modelli manca l'ID account WhatsApp Business:
+a7870	Nessun modello approvato. I modelli si creano nel WhatsApp Manager di Meta; dopo l'approvazione compaiono qui.
+a7871	Scegli un modello…
+a7872	Marketing
+a7873	Service
+a7874	Code
+a7875	– non supportato
+a7876	{length} / {limit} caratteri
+a7877	I modelli hanno una commissione Meta che dipende dalla categoria.
+a7878	{label} salvato e attivo
+a7879	incompleto
+a7880	(facoltativo)
+a7881	•••••• salvato
+a7882	Nome mittente
+a7883	Email mittente (confermata presso il provider)
+a7884	Rispondi a (facoltativo)
+a7885	Vuoto: le risposte vanno all'email mittente. Se lì non arrivano email, inserisci un indirizzo che leggi.
+a7886	Webhook per report di consegna ed email in arrivo
+a7887	Webhook per report di consegna
+a7888	Webhook per report di consegna e SMS in arrivo
+a7889	{v0} Verifica:
+a7890	L'indirizzo webhook compare dopo il primo salvataggio.
+a7891	Salva e attiva
+a7892	Eliminare le credenziali di {label}?
+a7893	Elimina credenziali
+a7894	Ultimo report: {v0}.
+a7895	Risposta nel canale
+a7896	https://… (immagine, PDF, audio o video)
+a7897	Link al file
+a7898	caratteri
+a7899	Allega link al file
+a7900	Push inviato a {v0} dispositivo/i
+a7901	Notifica del browser a
+a7902	dispositivo
+a7903	dispositivi
+a7904	Testo breve
+a7905	Link al tocco (https://…, facoltativo)
+a7906	{length} / 300 caratteri
+a7907	File non più disponibile
+a7908	o
+a7909	connesso

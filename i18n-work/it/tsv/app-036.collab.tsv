@@ -1,0 +1,416 @@
+a8356	Non puoi scrivere in nessuno dei tuoi spazi.
+a8357	Wiki del team
+a8358	Nuova pagina
+a8359	Comprimi
+a8360	Espandi
+a8361	Pubblicata nel centro assistenza
+a8362	Crea sottopagina
+a8363	Crea una sottopagina di “{title}”
+a8364	Navigazione del wiki
+a8365	Altre azioni
+a8366	Da modello…
+a8367	Importa Markdown…
+a8368	Nuovo spazio…
+a8369	Cestino
+a8370	Cerca nel wiki…
+a8371	Cerca nel wiki
+a8372	Preferiti
+a8373	Comprimi {name}
+a8374	Espandi {name}
+a8375	Privato
+a8376	Azioni per {name}
+a8377	Modifica spazio…
+a8378	Ancora nessuna pagina.
+a8379	Crea la prima pagina
+a8380	Ancora nessuno spazio. Crea il wiki del team con “Nuova pagina”.
+a8381	Pagine
+a8382	Le conoscenze del team in un unico posto: processi, checklist, note di progetto e inserimento dei nuovi, con card in tempo reale dal CRM, commenti e cronologia delle versioni.
+a8383	Crea wiki del team
+a8384	Da modello
+a8385	Importa Markdown
+a8386	Nuovo spazio
+a8387	Spazi
+a8388	Pagina
+a8389	Sola lettura
+a8390	Il team legge
+a8391	Il team modifica
+a8392	Ultima modifica
+a8393	“{title}” è stata aggiornata da {name}
+a8394	qualcuno
+a8395	Qualcuno
+a8396	Nel frattempo la pagina è cambiata: spunta di nuovo la voce.
+a8397	Vai alla panoramica del wiki
+a8398	Non salvato…
+a8399	Salvataggio…
+a8400	Salvato
+a8401	Salvataggio non riuscito
+a8402	Conflitto
+a8403	Spostare “{title}” nel cestino?{children} Puoi ripristinarla per 30 giorni.
+a8404.one	 Viene spostata anche {n} sottopagina.
+a8404.other	 Vengono spostate anche le {n} sottopagine.
+a8405	Spostata nel cestino
+a8406	Copia creata
+a8407	Inserito: la pagina viene salvata.
+a8408	Sostituito: la versione precedente resta nella cronologia.
+a8409	Apri albero delle pagine
+a8410	Percorso
+a8411	Rimuovi dai preferiti
+a8412	Aggiungi ai preferiti
+a8413	Preferito
+a8414	Commenti
+a8415	Condividi
+a8416	Altro
+a8417	Cronologia
+a8418	Aiuto alla scrittura IA…
+a8419	Duplica
+a8420	Duplica con sottopagine
+a8421	Sposta…
+a8422	Scarica come Markdown
+a8423	Scarica come PDF
+a8424	Con sottopagine come Markdown
+a8425	Con sottopagine come PDF
+a8426	Sposta nel cestino
+a8427	Nel frattempo la pagina è cambiata.
+a8428	{name} ha appena modificato questa pagina. Se continui a scrivere, potrebbe nascere un conflitto.
+a8429	Ricarica (scarta le mie modifiche)
+a8430	Testo copiato
+a8431	Copia il mio testo
+a8432	Tieni la mia versione
+a8433	Riprova
+a8434	Nel centro assistenza c'è ancora una versione precedente di questa pagina.
+a8435	Aggiorna
+a8436	Cambia icona
+a8437	Titolo della pagina
+a8438	Versione
+a8439	parole
+a8440	Nel centro assistenza
+a8441	Link
+a8442	Questa pagina è ancora vuota.
+a8443	Scrivi ora
+a8444	Indice
+a8445	In questa pagina
+a8446	Sottopagine
+a8447	Collegata da
+a8448	testo del link
+a8449	“{name}”: puoi caricare immagini (PNG, JPG, GIF, WebP), PDF, testo/CSV, documenti Office e ZIP.
+a8450	“{name}” supera gli 8 MB.
+a8451	File
+a8452	Intestazione 2
+a8453	Intestazione 3
+a8454	Elenco puntato
+a8455	Elenco numerato
+a8456	Checklist
+a8457	Citazione
+a8458	Riquadro: {kind}
+a8459	Blocco di codice
+a8460	Tabella
+a8461	Linea di separazione
+a8462	Incorpora un record o una pagina…
+a8463	Card
+a8464	Carica immagine o file…
+a8465	IA
+a8466	Formattazione
+a8467	Grassetto (Ctrl+B)
+a8468	Corsivo (Ctrl+I)
+a8469	Barrato
+a8470	Codice
+a8471	Link (Ctrl+K)
+a8472	Inserisci riquadro
+a8473	Carica immagine o file
+a8474	Incorpora un record, una board Canvas o una pagina
+a8475	Incorpora record
+a8476	Menziona una persona
+a8477	Aiuto alla scrittura IA
+a8478	Vista
+a8479	Scrivi
+a8480	Diviso
+a8481	Anteprima
+a8482	Inserisci file
+a8483	Inizia a scrivere… “/” apre il menu dei blocchi, “@” menziona una persona, puoi trascinare qui i file.
+a8484	Contenuto della pagina (Markdown)
+a8485	L'anteprima compare qui.
+a8486	Caricamento…
+a8487	Guida alla sintassi
+a8488	# Intestazione
+a8489	**grassetto**
+a8490	*corsivo*
+a8491	- elenco
+a8492	- [ ] attività
+a8493	> citazione
+a8494	> [!TIP] nota
+a8495	[testo](https://…)
+a8496	[Nome](card:contact:ID)
+a8497	[Pagina](page:ID)
+a8498	```Code```
+a8499	Inserita: la card mostra sempre i dati aggiornati.
+a8500	Info
+a8501	Consiglio
+a8502	Avviso
+a8503	Attenzione
+a8504	Successo
+a8505	| Colonna 1 | Colonna 2 | Colonna 3 |\n| --- | --- | --- |\n| | | |\n| | | |
+a8506	Spazio creato
+a8507	Modifica spazio
+a8508.one	Eliminare definitivamente lo spazio “{name}” con {n} pagina? L'operazione non si può annullare.
+a8508.other	Eliminare definitivamente lo spazio “{name}” con tutte le {n} pagine? L'operazione non si può annullare.
+a8509	Spazio eliminato
+a8510	Elimina spazio
+a8511	ad es. Wiki del team, onboarding, processi
+a8512	Icona
+a8513	Emoji
+a8514	Icona {icon}
+a8515	A cosa serve questo spazio?
+a8516	Chi può fare cosa?
+a8517	L'agenzia e tu come proprietario potete sempre fare tutto. L'impostazione vale per gli altri membri del team di questo sub-account.
+a8518	Il team può leggere e modificare
+a8519	Il team può solo leggere
+a8520	Privato: solo proprietario e agenzia
+a8521	Non hai ancora uno spazio in cui puoi scrivere. Crea prima uno spazio.
+a8522	✨ Scrivi con l'IA
+a8523	Spazio
+a8524	Di cosa deve parlare?
+a8525	L'IA scrive una bozza che poi modifichi come qualsiasi pagina. Non inventa fatti: controlla il testo.
+a8526	ad es. checklist per l'onboarding di nuovi clienti con accessi, appuntamento di kickoff e prima consulenza
+a8527	Scrittura in corso…
+a8528	Crea pagina
+a8529	“{name}”: sono ammessi .md, .markdown, .txt e .html.
+a8530	“{name}” supera 1 MB.
+a8531	Importazione
+a8532.one	{n} pagina importata
+a8532.other	{n} pagine importate
+a8533	Importazione…
+a8534	Importa
+a8535	Ogni file diventa una pagina. La prima intestazione (“# Titolo”) diventa il titolo della pagina, i file HTML vengono convertiti in Markdown. Immagini e script da fonti esterne non vengono ripresi.
+a8536	File
+a8537	Rimuovi {name}
+a8538	File ·
+a8539	… o incolla Markdown
+a8540	# Titolo\n\nTesto…
+a8541	Titolo (se il testo non ha un'intestazione)
+a8542	Link creato
+a8543	Pubblicazione ritirata
+a8544	Condividi e pubblica
+a8545	Link pubblico (sola lettura)
+a8546	Chiunque abbia il link può leggere la pagina, senza accedere e senza poterla modificare. Card, @menzioni e rimandi interni non vengono mostrati. Puoi revocare un link in qualsiasi momento.
+a8547	Ancora nessun link.
+a8548	visualizzazioni
+a8549	 · ultima {time}
+a8550	revocato
+a8551	Revocare questo link? Dopo non funzionerà più.
+a8552	Link revocato
+a8553	Revoca
+a8554	Nome (facoltativo), ad es. “Cliente Müller”
+a8555	Crea link
+a8556	Pubblica nel centro assistenza
+a8557	La pagina diventa un articolo della knowledge base (pubblico, con un proprio indirizzo). L'articolo è una copia: le modifiche successive alla pagina compaiono lì solo se pubblichi di nuovo.
+a8558	Pubblicato
+a8559	La pagina è cambiata da allora
+a8560	Apri articolo
+a8561	Ritira
+a8562	Pubblica
+a8563	Cronologia: {title}
+a8564	Ripristinare questa versione ({date})? Lo stato attuale resta nella cronologia.
+a8565	Versione ripristinata
+a8566	Ripristina questa versione
+a8567	Versioni
+a8568	attuale
+a8569	Differenze rispetto allo stato attuale
+a8570	Questa versione
+a8571	Questo è lo stato attuale.
+a8572	Nessuna differenza nel testo.
+a8573	App IA
+a8574	Ripristino
+a8575	Spostata
+a8576	Sposta “{title}”
+a8577	Sposta qui
+a8578	Destinazione
+a8579	Al livello principale dello spazio
+a8580	Le pagine eliminate restano nel cestino per 30 giorni. Le sottopagine tornano insieme alla loro pagina.
+a8581	Il cestino è vuoto.
+a8582	· eliminata
+a8583.one	 · con {n} sottopagina
+a8583.other	 · con {n} sottopagine
+a8584	Ripristinata
+a8585	Ripristina
+a8586	Elimina definitivamente
+a8587	Elimina definitivamente {title}
+a8588	Eliminare definitivamente “{title}”?
+a8589	Eliminata definitivamente
+a8590	Icona della pagina
+a8591	Nessuna icona
+a8592	Applica
+a8593	Inglese
+a8594	Riassumi
+a8595	breve sintesi con i punti principali
+a8596	Riformula
+a8597	più chiaro, più breve, più cordiale, o come lo descrivi tu
+a8598	Continua a scrivere
+a8599	prosegue la pagina in modo coerente
+a8600	Traduci
+a8601	in un'altra lingua, la formattazione resta
+a8602	Trova attività
+a8603	trasforma il testo in una checklist
+a8604.one	Si applica alla tua selezione ({n} carattere).
+a8604.other	Si applica alla tua selezione ({n} caratteri).
+a8605	Si applica a tutta la pagina.
+a8606	L'IA fa una proposta, che viene applicata solo se lo vuoi. Controlla il testo prima di usarlo.
+a8607	Lingua
+a8608	Che tono deve avere?
+a8609	Istruzioni aggiuntive (facoltativo)
+a8610	ad es. più formale, per principianti
+a8611	Crea proposta
+a8612	Proposta
+a8613	Inserisci sotto
+a8614	Sostituisci selezione
+a8615	Sostituisci pagina
+a8616	Scarta
+a8617	risolto
+a8618	Modifica commento
+a8619	Rispondi
+a8620	Riapri
+a8621	Risolvi
+a8622	Eliminare il commento?
+a8623	Tutti i commenti sono risolti.
+a8624	Ancora nessun commento. Con @ menzioni qualcuno, che riceve una notifica.
+a8625	Mostra risolti ({n})
+a8626	Risposta a
+a8627	Annulla risposta
+a8628	Scrivi un commento… @ menziona una persona
+a8629	Nuovo commento
+a8630	Ctrl+Invio per inviare
+a8631	Commenta
+a8632	Agenzia
+a8633	Silenziato
+a8634.one	{n} menzione
+a8634.other	{n} menzioni
+a8635	{n} non letti
+a8636	Canali e messaggi diretti
+a8637	Chat del team
+a8638	Connesso: i messaggi arrivano subito
+a8639	Connessione in corso…
+a8640	Nessuna connessione: riconnessione in corso
+a8641	Nuovo
+a8642	Nuovo canale…
+a8643	Nuovo messaggio diretto…
+a8644	Impostazioni chat…
+a8645	Cerca messaggi…
+a8646	Cerca messaggi
+a8647	Canali
+a8648	Nuovo canale
+a8649	Ancora nessun canale.
+a8650	Messaggi diretti
+a8651	Nuovo messaggio diretto
+a8652	Scrivi direttamente a una persona con “+”.
+a8653	Vai alla panoramica
+a8654	Questo canale non esiste (più) o non hai accesso.
+a8655	Scegli a sinistra un canale o una conversazione.
+a8656	Questo messaggio non c'è più o è molto vecchio.
+a8657	{name} sta scrivendo…
+a8658	{a} e {b} stanno scrivendo…
+a8659	Più persone stanno scrivendo…
+a8660	Torna all'elenco
+a8661	archiviato
+a8662	online
+a8663	Messaggio diretto
+a8664.one	{n} persona
+a8664.other	{n} persone
+a8665	Messaggi fissati
+a8666	Notifiche
+a8667	Tutti i messaggi
+a8668	Solo menzioni
+a8669	Partecipanti
+a8670	Membri e impostazioni
+a8671	Caricamento…
+a8672	Carica messaggi precedenti
+a8673	Inizio di {name}.
+a8674	Scrivi il primo messaggio a {name}.
+a8675	Qui non c'è ancora niente. Scrivi il primo messaggio in {name}.
+a8676	Suggerimento: “/aufgabe…” crea un'attività, “/kontakt…” condivide un contatto, “/agent…” chiede all'agente IA.
+a8677	nuovi
+a8678	Messaggio
+a8679	Messaggi
+a8680	I messaggi di questo canale vengono replicati anche su Slack.
+a8681	Eliminare questo messaggio? L'operazione non si può annullare.
+a8682	Il messaggio non può essere vuoto.
+a8683	Rispondi in un thread
+a8684	Rispondi nel thread
+a8685	Stacca
+a8686	Fissa
+a8687	Copia link
+a8688	Link copiato
+a8689	Salva come nota su un contatto…
+a8690	Agente
+a8691	Bot
+a8692	(modificato)
+a8693	fissato
+a8694	Questo messaggio è stato eliminato.
+a8695	Modifica messaggio
+a8696	Invio per salvare · Esc per annullare
+a8697	L'agente sta lavorando…
+a8698	L'agente vuole modificare qualcosa:
+a8699	Esegui
+a8700	Rifiuta
+a8701	In attesa della conferma di
+a8702	chi ha fatto la richiesta
+a8703	– solo questa persona può approvare.
+a8704	📌 fissato 
+a8705	Rimuovi la tua reazione
+a8706	Reagisci anche tu così
+a8707.one	{n} risposta
+a8707.other	{n} risposte
+a8708	Crea un'attività: “… domani @persona”
+a8709	Condividi un contatto come card
+a8710	Chiedi all'agente HyperLevel
+a8711	Al massimo 10 file per messaggio.
+a8712	L'agente risponderà a breve nel canale.
+a8713	Stai solo leggendo. Entra nel canale per scrivere e ricevere notifiche.
+a8714	Entra nel canale
+a8715	Questo canale è archiviato: non si può più scrivere.
+a8716	Qui non puoi scrivere.
+a8717	Scegli un contatto
+a8718	Quale contatto?
+a8719	Rispondi nel thread…
+a8720	Messaggio a {name}
+a8721	Allega file
+a8722	Condividi un record, una board o una pagina wiki
+a8723	Condividi record
+a8724	Invio per inviare · Maiusc+Invio per andare a capo · / comandi
+a8725	Allega file
+a8726	Persone
+a8727	Nessun'altra persona in questo sub-account.
+a8728	Canale creato
+a8729	Crea canale
+a8730	Lettere minuscole, numeri e trattini, ad es. vendite o progetto-müller.
+a8731	ad es. vendite
+a8732	Argomento (facoltativo)
+a8733	Di cosa si parla qui?
+a8734	Chi può leggere?
+a8735	Pubblico: tutti nel team possono entrare e leggere
+a8736	Privato: solo le persone invitate (non lo vede nemmeno l'agenzia)
+a8737	Vale per
+a8738	Un canale dell'agenzia compare in tutti i sub-account, per il team dell'agenzia e le persone invitate che lavorano su più progetti.
+a8739	Questo sub-account
+a8740	Tutta l'agenzia
+a8741	Invita membri
+a8742	Apri gruppo
+a8743	Apri conversazione
+a8744	Scegli una persona, o più di una (fino a 8) per un gruppo. I messaggi diretti li leggono solo i partecipanti, nemmeno gli admin dell'agenzia.
+a8745	Conversazione
+a8746	Canale {name}
+a8747	Uscire da questa conversazione? Sparirà dal tuo elenco.
+a8748	Uscire da “{name}”?
+a8749	Esci
+a8750	Le tue notifiche
+a8751	I messaggi diretti e le menzioni ti avvisano sempre, a meno che tu non scelga “Silenziato”.
+a8752	Argomento
+a8753	Replica i nuovi messaggi anche su Slack (solo in una direzione: chat → Slack)
+a8754	Archivia il canale (resta leggibile, nessuno può più scrivere)
+a8755	Membri (
+a8756	(tu)
+a8757	Proprietario
+a8758	Rimuovere {name} dal canale?
+a8759	Rimosso
+a8760	Aggiungi persone
+a8761	Aggiunto
+a8762	Aggiungi
+a8763	Nei canali pubblici può entrare chiunque nel team, senza invito.

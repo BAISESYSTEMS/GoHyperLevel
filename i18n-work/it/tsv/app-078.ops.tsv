@@ -1,0 +1,137 @@
+a15675	OK
+a15676	Avviso
+a15677	Errore
+a15678	disattivato
+a15679	in corso
+a15680	riuscito
+a15681	non riuscito
+a15682	Prestazioni ridotte
+a15683	Interruzione
+a15684	Manutenzione
+a15685	In analisi
+a15686	Causa individuata
+a15687	Sotto osservazione
+a15688	Risolto
+a15689	Operativo
+a15690	Nessun dato
+a15691	attivo
+a15692	risolto
+a15693	Segnalazione
+a15694	Database
+a15695	Spazio su disco
+a15696	Processi in background
+a15697	Backup
+a15698	Stato di salute e allarmi
+a15699	Indirizzo per il monitoraggio esterno (UptimeRobot, Better Stack, Uptime Kuma): risponde 503 appena un controllo fallisce:
+a15700	Gli allarmi vanno a:
+a15701	nessun destinatario email
+a15702	push disattivato
+a15703	push a {n} dispositivi admin
+a15704	webhook {host}
+a15705	nessun webhook
+a15706	Allarme di prova inviato
+a15707	Invia allarme di prova
+a15708	Ultimi allarmi
+a15709	Ancora nessun allarme.
+a15710	Backup off-site
+a15711	Non ancora configurato. Senza un backup off-site tutte le copie stanno sullo stesso disco dell'app.
+a15712	Variabili d'ambiente mancanti:
+a15713	Guida: docs/backups.md (storage compatibile S3 come Hetzner, Backblaze, Hostinger o MinIO, chiave da openssl rand -hex 32).
+a15714	Destinazione:
+a15715	ogni {n} minuti
+a15716	conserva {h} backup orari, {d} giornalieri, {m} mensili
+a15717	con le cartelle di upload ({n} file)
+a15718	solo database
+a15719	ID chiave {id}
+a15720	Ultimo backup riuscito
+a15721	ancora nessuno
+a15722	Ultimo test di ripristino
+a15723	ancora nessuno
+a15724	Backup avviato
+a15725	In corso…
+a15726	Esegui backup ora
+a15727	Test di ripristino avviato
+a15728	Avvia test di ripristino
+a15729	Avvio
+a15730	Tipo
+a15731	Risultato
+a15732	Dettagli
+a15733	Backup
+a15734	Test di ripristino
+a15735	{size}, {n} nuovi file
+a15736	integrity_check ok, {n} file verificati
+a15737	Incidente aggiornato
+a15738	Incidente pubblicato
+a15739	Aggiorna incidente
+a15740	Segnala incidente
+a15741	Aggiorna
+a15742	Pubblica
+a15743	Titolo
+a15744	ad es. invio delle email in ritardo
+a15745	Impatto
+a15746	Stato
+a15747	Aree interessate
+a15748	Nuovo aggiornamento (facoltativo)
+a15749	Cosa succede?
+a15750	Visibile pubblicamente nella pagina di stato.
+a15751	Pagina di stato
+a15752	Pubblica all'indirizzo
+a15753	Disattivata: attivala con PGHL_STATUS_PAGE=1 (in modalità cloud è attiva automaticamente). Puoi comunque gestire già gli incidenti.
+a15754	{p} in 90 giorni
+a15755	Nessun incidente negli ultimi 90 giorni.
+a15756	Eliminare l'incidente “{title}”? Sparirà dalla pagina di stato.
+a15757	Eliminato
+a15758	Elimina
+a15759	Operatività
+a15760	Metti in pausa l'invio
+a15761	Metti offline siti e moduli
+a15762	Blocca account
+a15763	Riattiva l'invio
+a15764	Rimetti online i siti
+a15765	Rimuovi blocco
+a15766	Provvedimento salvato
+a15767	Provvedimento per {name}
+a15768	Adotta provvedimento
+a15769	Esegui
+a15770	Cliente
+a15771	Scegli un cliente…
+a15772	Provvedimento
+a15773	Motivazione
+a15774	Viene inviata al titolare dell'account (obbligo di motivazione, DSA art. 17). Sii specifico: quale contenuto, quale regola.
+a15775	Informa il titolare via email
+a15776	Nuova
+a15777	In esame
+a15778	Provvedimento adottato
+a15779	Rifiutata
+a15780	Segnalazione salvata
+a15781	Segnalazione {id}
+a15782	Salva
+a15783	Indirizzi
+a15784	Motivazione del segnalante
+a15785	Segnalato da:
+a15786	anonimo
+a15787	Cliente:
+a15788	non associata a un cliente
+a15789	Decisione e motivazione
+a15790	Alla chiusura (provvedimento adottato / rifiutata) il segnalante la riceve via email (DSA art. 16, par. 5).
+a15791	Informa il segnalante
+a15792	Revocato
+a15793	Canali di segnalazione
+a15794	Modulo di segnalazione pubblico (DSA art. 16):
+a15795	Indirizzo per abusi
+a15796	Compare nel modulo di segnalazione, ad es. abuse@tuo-dominio.it
+a15797	Metti in pausa l'invio automaticamente (reclami oltre lo 0,1% o bounce oltre il 5% delle ultime 500 email)
+a15798	Salvato
+a15799	Account con provvedimenti
+a15800	Nessun account è in pausa, offline o bloccato.
+a15801	Bloccato
+a15802	Revoca
+a15803	Invio messo in pausa automaticamente
+a15804	Invio in pausa
+a15805	Riattiva
+a15806	Siti offline
+a15807	Di nuovo online
+a15808	Segnalazioni
+a15809	Ancora nessuna segnalazione.
+a15810	Ricevuta
+a15811	Indirizzo

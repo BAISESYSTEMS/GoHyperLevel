@@ -1,0 +1,146 @@
+a17810	Salvato, ma il recupero non è riuscito: {error}
+a17811	Connesso: {v0} recensioni recuperate
+a17812	Profilo dell'attività su Google
+a17813	connesso
+a17814	Scegli sede
+a17815	Con l'account Google che gestisce il profilo della tua attività: recupera tutte le recensioni con le risposte, rispondi direttamente qui (puoi anche modificare ed eliminare) e pubblica post, anche tramite workflow. Senza connessione l'app usa la chiave API qui sotto (Places API).
+a17816	L'agenzia non ha ancora inserito un'app Google
+a17817	Agenzia → Integrazioni
+a17818	Connetti con Google
+a17819	Account:
+a17820	Account Google
+a17821	· Sede:
+a17822	Sede
+a17823	– scegli –
+a17824	Applica
+a17825	In questo account Google non c'è un profilo dell'attività: connettiti con l'account che gestisce il profilo.
+a17826	Riconnetti
+a17827	Cambia sede
+a17828	Disconnettere il profilo dell'attività? Le recensioni salvate restano; risposte e post si potranno fare solo su Google.
+a17829	Disconnesso
+a17830	Disconnetti
+a17831	Google deve abilitare l'accesso alle Business Profile API per il progetto Cloud dell'agenzia (richiesta a Google, di solito qualche giorno).
+a17832	Risposta pubblicata
+a17833	Bozza salvata
+a17834	Eliminare la risposta su Google?
+a17835	Risposta eliminata
+a17836	Bozza IA: controllala
+a17837	Non ancora pubblicata.
+a17838	Ciao {v0}, grazie per…
+a17839	Risposta alla recensione
+a17840	Rispondi pubblicamente
+a17841	Salva bozza
+a17842	Nuovo suggerimento IA
+a17843	Suggerisci risposta IA
+a17844	Scarta bozza
+a17845	{length}/4096 · visibile a tutti su Google
+a17846	Risposte
+a17847	La tua risposta
+a17848	Post pubblicato
+a17849	Post Google
+a17850	{length}/1500 caratteri
+a17851	Novità da noi:…
+a17852	URL immagine (facoltativo)
+a17853	accessibile pubblicamente, https://
+a17854	Pulsante
+a17855	nessun pulsante
+a17856	Link del pulsante
+a17857	Pubblica ora
+a17858	· Pulsante: {v0}
+a17859	· con immagine
+a17860	Visualizza su Google
+a17861	Eliminare il post su Google?
+a17862	Ancora nessun post da qui. Suggerimento: azione workflow “Crea post Google”.
+a17863	Testo del post
+a17864	Link del pulsante (segnaposto consentiti)
+a17865	Pubblica subito sul profilo dell'attività su Google di questo sub-account (connettilo in
+a17866	Impostazioni → Recensioni
+a17867	Cronologia dal prossimo recupero
+a17868	{label}: da {v0} il {v1} a {v2} il {v3}
+a17869	Mostra qui le recensioni Google:
+a17870	Stelle, numero e nuove recensioni del profilo della tua attività su Google, aggiornati ogni giorno: con il profilo connesso puoi anche rispondere e pubblicare post.
+a17871	Connetti ora
+a17872	Profilo dell'attività
+a17873	· ultimo recupero {v0}
+a17874.one	{n} nuova recensione
+a17874.other	{n} nuove recensioni
+a17875	Tutto aggiornato: nessuna novità
+a17876	Recupera ora
+a17877	Valutazione Google
+a17878	Media
+a17879	dal {date}
+a17880	Recensioni su Google
+a17881	Numero
+a17882	{rating} stelle su 5
+a17883	Apre la recensione su Google: come titolare del profilo puoi rispondere lì
+a17884	Rispondi su Google
+a17885	(senza testo)
+a17886	Risposta del titolare
+a17887	Ancora nessuna recensione recuperata.
+a17888	Tramite il profilo dell'attività connesso ({account_email}): tutte le recensioni, aggiornate ogni giorno. Le risposte compaiono subito pubblicamente su Google.
+a17889	Google fornisce al massimo 5 recensioni per recupero (le più pertinenti); quelle nuove si accumulano qui ogni giorno. Puoi rispondere dal profilo dell'attività su Google, oppure qui se è connesso in Impostazioni → Recensioni.
+a17890	Connesso: {v0} ★ da {v1} recensioni
+a17891	Recensioni Google
+a17892	Una volta al giorno recupera stelle, numero e ultime recensioni del profilo della tua attività su Google (Places API). Le nuove recensioni fino a 3★ arrivano via email al team e possono avviare workflow (trigger “Nuova recensione Google”).
+a17893	Chiave API Google Places
+a17894	Google Cloud Console → API e servizi → attiva “Places API (New)” → Credenziali → crea una chiave API e limitala alla Places API. Viene salvata in forma criptata.
+a17895	AIza…
+a17896	Place ID
+a17897	Cerca con “Trova Place ID” o inseriscilo direttamente (di solito inizia con ChIJ).
+a17898	ChIJ…
+a17899	Nome dell'azienda e città, ad es. Malerei Muster Berlin
+a17900	Trova Place ID
+a17901	Nessun risultato: scrivilo in altro modo o aggiungi la città.
+a17902	Disconnettere le recensioni Google? Le recensioni Google salvate e la cronologia verranno eliminate.
+a17903	Ultimo recupero {v0}
+a17904	Link diretto “Scrivi una recensione”
+a17905	Per “Profilo pubblico per le recensioni” qui sopra: così i clienti soddisfatti arrivano direttamente al modulo di recensione di Google.
+a17906	Scrivi una recensione Google
+a17907	Per rispondere direttamente e pubblicare post serve il profilo dell'attività su Google connesso (sopra); altrimenti “Rispondi su Google” apre la recensione su Google.
+a17908	Sostituire il testo nel campo con un nuovo suggerimento IA?
+a17909	L'IA scrive una bozza nel tono della tua azienda: la controlli e la pubblichi tu.
+a17910	Sta scrivendo…
+a17911	Tono del suggerimento
+a17912	Tono di questo suggerimento
+a17913	Impostazioni
+a17914	Non viene pubblicato: copia il testo e incollalo su Google.
+a17915	Bozza della risposta
+a17916	Copia testo
+a17917	Nuovo suggerimento
+a17918	Scarta
+a17919	Non salvato
+a17920	Risposte IA: tono e stile
+a17921	L'IA scrive bozze di risposta nello stile della tua azienda (persona e informazioni da
+a17922	Impostazioni → Assistente IA
+a17923	). Non pubblica mai da sola: sei tu a controllare, modificare e inviare ogni risposta.
+a17924	Tono
+a17925	Forma di cortesia
+a17926	Lei (formale)
+a17927	tu (informale)
+a17928	Indicazioni tue (facoltative)
+a17929	ad es. “Non citare mai i prezzi.” o “In caso di critiche, proponi sempre di richiamare.”
+a17930	Saluto finale sotto ogni risposta (facoltativo)
+a17931	Cordiali saluti, il team di Malerei Muster
+a17932	Scrivi automaticamente una bozza per le nuove recensioni Google (non viene mai pubblicata)
+a17933	Recensioni
+a17934	I clienti soddisfatti arrivano sul tuo profilo Google, le critiche restano interne
+a17935	+ Invia richiesta
+a17936	su {sent} richieste
+a17937	Widget recensioni per il tuo sito web
+a17938	Mostra le recensioni da 4★ in su i cui autori hanno dato il consenso e, se connesse, quelle di Google e delle altre piattaforme.
+a17939	Valutazione
+a17940	Commento
+a17941	Pubblica
+a17942	in attesa
+a17943	Mostra pubblicamente
+a17944	Ancora nessuna richiesta. Suggerimento: modello di workflow “Dopo l'appuntamento: chiedi una recensione”.
+a17945	Richiedi recensione
+a17946	Canale
+a17947	Nome o email…
+a17948	Richiesta inviata
+a17949	Scopri di più
+a17950	Prenota
+a17951	Ordina
+a17952	Acquista
+a17953	Registrati
+a17954	Chiama

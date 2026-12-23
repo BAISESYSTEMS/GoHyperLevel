@@ -1,0 +1,379 @@
+a6240	Campagne
+a6241	Segmenti
+a6242	Galleria modelli
+a6243	Modelli
+a6244	Consegna email
+a6245	Link trigger
+a6246	programmata
+a6247	test A/B in corso
+a6248	invio in corso
+a6249	Errore
+a6250	in sospeso
+a6251	in attesa del vincitore
+a6252	saltato
+a6253	Campagne email, SMS e WhatsApp a tag, smart list o segmenti
+a6254	Nuova campagna
+a6255	+ Campagna
+a6256	Canale
+a6257	Inviati / errori
+a6259	Promemoria
+a6260	{n} in attesa
+a6261	Ancora nessuna campagna.
+a6262	Modello salvato
+a6263	+ Modello
+a6264	Designer
+a6265	Eliminare?
+a6266	I modelli ti fanno risparmiare tempo nella posta in arrivo e nei workflow.
+a6267	Modello
+a6268	Oggetto
+a6269	Contenuto
+a6270	Nuovo modello
+a6271	Testo
+a6272	Il testo è HTML
+a6273	Aperture e clic
+a6274	Aperte
+a6275	{n} di {total}
+a6276	Cliccate
+a6277.one	{n} persona
+a6277.other	{n} persone
+a6278	Solo persone; Apple Mail, il proxy di Gmail e gli scanner contano come “automatici”. Valori indicativi.
+a6279	Link brevi che al clic assegnano tag e avviano workflow (trigger “Link trigger cliccato”).
+a6280	Iscrizione al webinar
+a6281	URL di destinazione
+a6282	Tag al clic
+a6283	Link creato
+a6284.one	{n} clic
+a6284.other	{n} clic
+a6285.one	{n} contatto
+a6285.other	{n} contatti
+a6286.one	contatto
+a6286.other	contatti
+a6287	Eliminare il link?
+a6288	Link trigger {name}
+a6289	← Campagne
+a6290	Eliminare la bozza?
+a6291	Questo è il promemoria per chi ha ricevuto
+a6292	la prima campagna
+a6293	 ma non l'ha aperta.
+a6294	Campagna salvata
+a6295	Scegli dalla galleria
+a6296	Nel designer è obbligatorio un footer con l'indirizzo dell'azienda e il link di disiscrizione (GDPR/UWG).
+a6297	Ogni email riceve automaticamente l'indirizzo del mittente e il link di disiscrizione (GDPR/UWG).
+a6298	Test A/B e promemoria a chi non apre
+a6299	Ora di invio per contatto e velocità
+a6300	Destinatari
+a6301	Smart list
+a6302	Con tutti i tag
+a6303	Con uno di questi tag
+a6304	Senza tag
+a6305	Destinatari: chi ha ricevuto la prima campagna e non l'ha aperta (calcolato al momento dell'invio).
+a6306	raggiungibili
+a6307	su {total} (esclusi DND / email mancante)
+a6308	su {total} (esclusi DND / numero mancante)
+a6309	senza consenso valido verranno saltati
+a6310	regola di invio
+a6311	con indirizzo non valido verranno saltati
+a6312	Verifica indirizzi
+a6313	Testa
+a6314	Contatto di prova (cerca per ID o email)
+a6315	tua@email.it
+a6316	Variante
+a6317	A (originale)
+a6318	Variante {key}
+a6319	Contatto non trovato: crealo prima
+a6320	Test inviato a {name}
+a6321	Invia test
+a6322	Invio
+a6323	Programmata per (vuoto = subito)
+a6324	Test A/B: il {pct}% riceve le varianti, il resto riceve la variante vincente dopo {hours} ore.
+a6325	Programmare la campagna per il {date}?
+a6326.one	Vuoi inviare ora a {n} contatto?
+a6326.other	Vuoi inviare ora a {n} contatti?
+a6327	Programmata
+a6328	Invio avviato
+a6329	Programma
+a6330	Invia ora
+a6331	Programmata:
+a6332	annulla
+a6333	Risultato
+a6334	{n} inviati
+a6335.one	{n} errore
+a6335.other	{n} errori
+a6336	{n} in sospeso
+a6337	{n} in attesa del vincitore
+a6338	Velocità modificata
+a6339	Velocità predefinita
+a6340	Aggiorna
+a6341	Ora
+a6342	programmata {date}
+a6343	Aperture (persone)
+a6344	Clic
+a6345	Fatturato (fatture pagate)
+a6346	Aperture
+a6347	Fatturato
+a6348	1 ora
+a6349	2 ore
+a6350	4 ore
+a6351	8 ore
+a6352	12 ore
+a6353	24 ore
+a6354	2 giorni
+a6355	3 giorni
+a6356	7 giorni
+a6357	dopo 1 giorno
+a6358	dopo 2 giorni
+a6359	dopo 3 giorni
+a6360	dopo 4 giorni
+a6361	dopo 7 giorni
+a6362	dopo 14 giorni
+a6363.one	{n} ora
+a6363.other	{n} ore
+a6364.one	dopo {n} ora
+a6364.other	dopo {n} ore
+a6365.one	{n} giorno
+a6365.other	{n} giorni
+a6366	Test A/B
+a6367	Testa oggetto o contenuto
+a6368	Invia due o più varianti a una piccola parte dei destinatari. Dopo il periodo di attesa gli altri ricevono automaticamente la variante che è andata meglio.
+a6369	Originale
+a6370	Rimuovi variante {key}
+a6371	Oggetto, nome del mittente e contenuto della campagna (a sinistra). Oggetto:
+a6372	Nome del mittente (facoltativo)
+a6373	come nella campagna
+a6374	Crea un contenuto proprio
+a6375	(prima crea la campagna nel designer)
+a6376	+ Variante {key}
+a6377	Gruppo di test (5–50% dei destinatari)
+a6378	Circa {pct} per variante ({n} persone)
+a6379	Circa {pct} per variante
+a6380	Vincitore in base a
+a6381	Attesa prima della decisione
+a6382	Come funziona: {pct} dei destinatari riceve le varianti in parti uguali. Dopo {wait}, la variante con più aperture va automaticamente a tutti gli altri.
+a6383	Come funziona: {pct} dei destinatari riceve le varianti in parti uguali. Dopo {wait}, la variante con più clic va automaticamente a tutti gli altri.
+a6384	Come funziona: {pct} dei destinatari riceve le varianti in parti uguali. Dopo {wait}, la variante con più fatturato va automaticamente a tutti gli altri.
+a6385	Come funziona: {pct} dei destinatari riceve le varianti in parti uguali. Dopo {wait}, la variante con più {metric} va automaticamente a tutti gli altri.
+a6386	{n} giorno
+a6387	{n} ora
+a6388	I programmi di posta che caricano le immagini in background (Apple Mail, proxy di Gmail) non contano. Senza dati parte l'originale.
+a6389	Con solo {n} destinatari un test dice poco. Ogni variante richiede almeno 2 destinatari, altrimenti l'invio avviene senza test.
+a6390	ancora troppo presto
+a6391	nettamente migliore di A
+a6392	peggiore di A
+a6393	nessuna differenza chiara
+a6394	Inviare ora la variante {key} ai restanti {n} destinatari?
+a6395	Determinare ora il vincitore automaticamente e inviarlo a tutti gli altri?
+a6396	Vincitore deciso: invio al resto in corso
+a6397	Test A/B: risultato
+a6398	deciso
+a6399	in attesa della decisione
+a6400	senza test
+a6401	in avvio
+a6402.one	{n} destinatario è in attesa del vincitore.
+a6402.other	{n} destinatari sono in attesa del vincitore.
+a6403	Inviati
+a6404	Acquirenti
+a6405	Valutazione
+a6406	Vincitore
+a6407	contenuto proprio
+a6408	{n}% di probabilità di battere A
+a6409	in testa
+a6410	Ancora pochi dati: una differenza è affidabile solo con abbastanza destinatari e reazioni. Criterio di valutazione:
+a6411	Determina il vincitore ora
+a6412	Invia {key}
+a6413	Senza un tuo intervento, la decisione viene presa automaticamente: {when}.
+a6414	dopo il periodo di attesa
+a6415	“Invia {key}” ecc. invia subito una determinata variante a tutti gli altri.
+a6416	Promemoria a chi non apre
+a6417	Invia di nuovo
+a6418	Chi non ha aperto l'email dopo qualche giorno la riceve di nuovo, con un nuovo oggetto. Così spesso si ottiene un terzo di aperture in più.
+a6419	Nuovo oggetto
+a6420	ad es. L'hai già visto?…
+a6421	Quando
+a6422	Chi ha aperto o cliccato non riceve nulla. Conta solo ciò che ha fatto una persona: le immagini caricate da Apple Mail o dal proxy di Gmail non valgono come apertura, quindi quei lettori non vengono saltati per errore. Il promemoria parte una sola volta.
+a6423	Inviare ora l'email con il nuovo oggetto a chi non l'ha ancora aperta?
+a6424	Invio del promemoria in corso
+a6425	Promemoria programmato
+a6426	Il promemoria è stato creato
+a6427	vai alla campagna
+a6428	Oggetto:
+a6429	Nessun promemoria inviato
+a6430	con l'oggetto
+a6431	finora senza apertura: {n}
+a6432	Promemoria rimosso
+a6433	Rimuovi promemoria
+a6434	Programma promemoria
+a6435	Invia ora a chi non apre
+a6436	Ora di invio
+a6437	Quando parte l'email?
+a6438	Tutte insieme
+a6439	All'ora migliore per contatto
+a6440	Entro 24 ore ogni contatto riceve l'email nell'ora in cui di solito apre le email (in base alle aperture precedenti). Chi non ha ancora dati la riceve nell'ora più popolare del progetto. L'invio può quindi durare fino a 24 ore.
+a6441	Aggiorna anteprima
+a6442	Mostra distribuzione
+a6443	Destinatari per ora di invio
+a6444	{hour}: {n} destinatari
+a6445	00:00
+a6446	{own} destinatari su {recipients} hanno dati propri, {fallback} la ricevono alle {hour} ({source}). Fuso orario: {tz}.
+a6447	ora più popolare del progetto
+a6448	ora predefinita, ancora nessun dato
+a6449	Segmento (comportamento)
+a6450	Il segmento non esiste più
+a6451	Il segmento viene combinato con i criteri qui sotto: devono essere soddisfatti tutti.
+a6452	Gestisci segmenti
+a6453	Vuoto = si usa il nome delle impostazioni email. L'indirizzo resta lo stesso.
+a6454	ad es. Anna di Muster GmbH
+a6455	Piano di warm-up, giorno {day}: oggi possono ancora partire {remaining} email su {cap}. Il resto segue automaticamente nei prossimi giorni
+a6456	questa campagna richiederà probabilmente {n} giorni
+a6457	Dettagli
+a6458	Valori di consegna critici:
+a6459	Valori di consegna anomali:
+a6460	Bounce, reclami o disiscrizioni sono in aumento.
+a6461	Prima dell'invio controlla la
+a6462	reputazione
+a6463	Pubblicità
+a6464	Servizio
+a6465	Codice monouso
+a6466	Configura i canali
+a6467	Caricamento modelli…
+a6468	Modello WhatsApp
+a6469	Solo modelli approvati da Meta. Fuori dalla finestra di 24 ore le campagne possono inviare solo modelli.
+a6470	Scegli modello…
+a6471	non supportato
+a6472	Non c'è ancora nessun modello approvato. Crealo in Meta Business Manager e attendi l'approvazione.
+a6473	Questo modello non è supportato qui
+a6474	Modello promozionale (Marketing): ricevono il messaggio solo i contatti con consenso WhatsApp valido, tutti gli altri vengono saltati.
+a6475	Modello di servizio (Utility): non serve il consenso pubblicitario, ma vale solo per messaggi relativi a una pratica esistente, senza pubblicità. I contatti con “Non disturbare” vengono comunque esclusi.
+a6477	Questo modello non ha segnaposto.
+a6478	Anteprima
+a6479	I segnaposto come
+a6480	vengono sostituiti per ogni destinatario.
+a6481	Velocità di invio
+a6482	Messaggi all'ora
+a6483	Predefinita (circa {n} all'ora)
+a6484	{n} all'ora: per il warm-up
+a6485	{n} all'ora
+a6486	Valore personalizzato…
+a6487	Valore personalizzato (da 10 a 50.000 all'ora)
+a6488	Inserisci un numero intero tra 10 e 50.000.
+a6489	Non c'è più nulla da inviare.
+a6490	Quando i destinatari saranno definiti, qui comparirà la durata.
+a6491	(ancora {n} da inviare, {duration})
+a6492	Equivale a circa {n} messaggi ogni {s} secondi.
+a6493	Predefinita: {n} messaggi ogni {s} secondi (impostazione del sub-account).
+a6494	Il tempo è una stima: server di posta lenti o errori lo allungano.
+a6495	meno di 1 min
+a6496	{n} min
+a6497	{h} h {m} min
+a6498	{h} h
+a6499.one	{n} giorno {h} h
+a6499.other	{n} giorni {h} h
+a6500.one	{n} giorno
+a6500.other	{n} giorni
+a6501.one	Durata circa {duration} per {n} destinatario: fine prevista alle {when}.
+a6501.other	Durata circa {duration} per {n} destinatari: fine prevista alle {when}.
+a6502.one	Durata circa {duration} per {n} destinatario: fine prevista il {when}.
+a6502.other	Durata circa {duration} per {n} destinatari: fine prevista il {when}.
+a6503	Attenzione: il tuo dominio mittente {domain} ha problemi di consegna email ({what}). Le email potrebbero finire nello spam. Come risolvere il problema è spiegato in Impostazioni → Consegna email.
+a6504	Attenzione: il tuo dominio mittente {domain} ha problemi di consegna email. Le email potrebbero finire nello spam. Come risolvere il problema è spiegato in Impostazioni → Consegna email.
+a6505	✓ Dominio mittente {domain}: SPF, DKIM e DMARC sono a posto.
+a6506	Ancora nessun mittente configurato
+a6507	Consegna non ancora verificata
+a6508	Consegna a rischio
+a6509	Verifica consegna
+a6510	Verifica la consegna email
+a6511	Comportamento email
+a6512	Acquisto
+a6513	Pagina visitata
+a6514	Modulo
+a6515	Tag
+a6516	Campo contatto
+a6517	Consenso
+a6518	Ultima attività
+a6519	Contatto creato
+a6520	Interesse per le email
+a6521	Non disturbare
+a6522	Altro segmento
+a6523	Clic ma nessun acquisto
+a6524	Hanno cliccato un link in un'email negli ultimi 30 giorni senza comprare nulla
+a6525	Nessuna apertura da tempo
+a6526	Ricevono email, ma da 6 mesi non le aprono né cliccano mai
+a6527	Nuovi in lista
+a6528	Creati negli ultimi 30 giorni
+a6529	Pagina prezzi visitata, nessun acquisto
+a6530	Hanno visitato una pagina con “preis” negli ultimi 14 giorni senza comprare nulla
+a6531	Lettori attivi
+a6532	Hanno aperto un'email negli ultimi 30 giorni
+a6533	Nome
+a6534	Cognome
+a6535	Indirizzo
+a6536	Città
+a6537	CAP
+a6538	Paese
+a6539	Sito web
+a6540	Responsabile
+a6541	Compleanno
+a6542	è
+a6543	non è
+a6544	contiene
+a6545	non contiene
+a6546	inizia con
+a6547	è vuoto
+a6548	è compilato
+a6549	maggiore di
+a6550	minore di
+a6551	almeno
+a6552	al massimo
+a6553	prima di (data)
+a6554	dopo (data)
+a6555	qualsiasi
+a6556	giorni
+a6557	ha il tag
+a6558	non ha il tag
+a6559	AAAA-MM-GG
+a6560	Valore
+a6561	ha aperto
+a6562	ha cliccato
+a6563	non ha aperto
+a6564	ha ricevuto
+a6565	qualsiasi campagna
+a6566	negli ultimi
+a6567	ha visitato una pagina il cui indirizzo
+a6568	contiene ad es. /prezzi
+a6569	Parte dell'indirizzo della pagina
+a6570	ha comprato
+a6571	non ha comprato
+a6572	qualsiasi prodotto
+a6573	ha compilato
+a6574	non ha compilato
+a6575	qualsiasi modulo
+a6576	Consenso per
+a6577	è presente
+a6578	manca
+a6579	negli ultimi
+a6580	da più di
+a6581	mai
+a6582	ha aperto o cliccato email
+a6583	non apre né clicca mai, anche se le email sono arrivate
+a6584	con almeno
+a6585	Email ricevute (minimo)
+a6586	email ricevute
+a6587	L'indirizzo email è
+a6588	a posto
+a6589	rischioso
+a6590	non valido
+a6591	non ancora verificato
+a6592	ha “Non disturbare”
+a6593	non ha “Non disturbare”
+a6594	è membro di
+a6595	Scegli segmento…
+a6596	Contatti per cui
+a6597	Gruppo: vale se
+a6598	tutte
+a6599	almeno una
+a6600	le condizioni seguenti sono soddisfatte
+a6601	delle condizioni seguenti è soddisfatta
+a6602	inverti (non)
+a6603	Rimuovi gruppo
+a6604	Ancora nessuna condizione: senza condizioni ne fanno parte tutti i contatti.
+a6605	non
+a6606	Rimuovi condizione

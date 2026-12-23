@@ -1,0 +1,261 @@
+a21413	Carica un file
+a21414	Link (MP4, WebM o HLS)
+a21415	YouTube
+a21416	Vimeo
+a21417	Video Studio
+a21418	appuntamento fisso
+a21419	Appuntamento singolo
+a21420	Just in time
+a21421	subito
+a21422	Presenza al webinar
+a21423	Webinar perso
+a21424	Clic sull'offerta
+a21425	Acquisto dopo l'offerta
+a21426	Registrazione guardata
+a21427	Minuti
+a21428	Ore
+a21429	Giorni
+a21430	Dati di base
+a21431	Appuntamenti
+a21432	Iscrizione
+a21433	Sala e offerta
+a21434	Promemoria
+a21435	Analisi
+a21436	Lun
+a21437	Mar
+a21438	Mer
+a21439	Gio
+a21440	Ven
+a21441	Sab
+a21442	Dom
+a21443	Link
+a21444	Europe/Berlin
+a21445	File caricato
+a21446	Clip di Video Studio
+a21447	Upload di Video Studio
+a21448	Ancora nessun video
+a21449	Errore {status}
+a21450	Video caricato
+a21451	Origine del video
+a21452	Il video parte all'orario dell'appuntamento, nello stesso momento per tutti gli iscritti, e nessuno può andare avanti.
+a21453	File video
+a21454	MP4, MOV, WebM, MKV o Ogg. I file grandi vengono caricati a parti.
+a21455	Avanzamento
+a21456	Attuale: {v0}
+a21457	Link del video
+a21458	Link https diretto a un file MP4/WebM o a una playlist HLS (.m3u8). Chrome e Firefox riproducono HLS solo con hls.js, facoltativo: vedi docs/webinars.md.
+a21459	Link YouTube o ID del video
+a21460	Link Vimeo o ID del video
+a21461	I video incorporati partono dal secondo giusto, ma poi non vengono risincronizzati: per tempi precisi è meglio un file.
+a21462	Da Video Studio
+a21463	Clip pronte e upload di questo sub-account.
+a21464	Scegli un video…
+a21465	Il webinar
+a21466	Titolo *
+a21467	Compare nella pagina di iscrizione. Le righe vuote separano i paragrafi.
+a21468	Relatore
+a21469	Erika Muster
+a21470	Foto (link)
+a21471	Indirizzo https di un'immagine, ad es. dalla libreria media.
+a21472	Indirizzo della pagina di iscrizione
+a21473	Solo lettere minuscole, cifre e trattini.
+a21474	Video
+a21475	Durata
+a21476	Minuti o mm:ss, ad es. 45 o 45:30. Per i file la pagina la legge da sola.
+a21477	Indica i minuti (45) o mm:ss (45:30).
+a21478	Giorni della settimana
+a21479	Orari fissi
+a21480	Ad esempio ogni lunedì e giovedì alle 19:00.
+a21481	Offri giorni e orari fissi
+a21482	Orari
+a21483	Ora
+a21484	Con quanto anticipo (giorni)
+a21485	Appuntamenti singoli
+a21486	Giorni specifici, in aggiunta o al posto degli orari fissi.
+a21487	Data e ora
+a21488	Altri tipi di appuntamento, fuso orario e posti
+a21489	Fuso orario
+a21490	Gli orari qui sotto valgono in questo fuso orario. I visitatori vedono automaticamente gli appuntamenti nel proprio fuso orario.
+a21491	Fuso orario degli appuntamenti
+a21492	come il sub-account ({v0})
+a21493	La prossima partenza è sempre tra pochi minuti, per esempio ogni 15 minuti tra le 9 e le 21.
+a21494	Offri partenze regolari
+a21495	Ogni … minuti
+a21496	Da
+a21497	A
+a21498	Nei giorni
+a21499	Partenza immediata
+a21500	Chi si iscrive entra subito in sala e per quella persona il video parte da zero.
+a21501	Offri “Inizia ora”
+a21502	Giorni esclusi
+a21503	In questi giorni non ci sono appuntamenti (festività, ferie). Un periodo va dal … al….
+a21504	Al (facoltativo)
+a21505	Posti e ingresso
+a21506	Posti per appuntamento
+a21507	0 = illimitati. Se un appuntamento è pieno, nella pagina di iscrizione risulta al completo.
+a21508	Ingresso dopo l'inizio
+a21509	Chi arriva più tardi si inserisce nel punto in cui si trova il video.
+a21510	solo in orario
+a21511	fino a 5 minuti dopo l'inizio
+a21512	fino a 15 minuti dopo l'inizio
+a21513	fino a 30 minuti dopo l'inizio
+a21514	fino a 60 minuti dopo l'inizio
+a21515	fino alla fine
+a21516	Prossimi appuntamenti
+a21517	I visitatori vedono gli appuntamenti così, qui nel fuso orario {tz}.
+a21518	Inizia ora
+a21519	Ancora nessun appuntamento configurato.
+a21520	Pagina di iscrizione
+a21521	I visitatori scelgono un appuntamento e inseriscono nome ed email. La pagina definisce sempre il webinar “automatizzato”.
+a21522	Consenso
+a21523	Campo obbligatorio. Descrivi a cosa servono i dati.
+a21524	Chiedi il numero di telefono (per i promemoria via SMS)
+a21525	Il numero di telefono è obbligatorio
+a21526	Testo del consenso SMS
+a21527	Compare solo se viene inserito un numero ed è impostato almeno un promemoria via SMS.
+a21528	Testo di ringraziamento dopo l'iscrizione
+a21529	Informa il team via email di ogni iscrizione
+a21530	Intestazione (facoltativa)
+a21531	Sostituisce il titolo come intestazione grande. “Live” qui non è ammesso, perché il webinar è automatizzato.
+a21532	Testo del pulsante
+a21533	Reindirizzamento dopo l'iscrizione (facoltativo)
+a21534	Un link https, ad es. una tua pagina di ringraziamento.
+a21535	I tag vengono aggiunti al contatto e attivano le automazioni (“Tag aggiunto”).
+a21536	All'iscrizione
+a21537	Tag per partecipazione, offerta e registrazione
+a21538	Moduli che iscrivono
+a21539	Chi compila uno di questi moduli viene iscritto automaticamente al prossimo appuntamento libero: comodo per le pagine dei funnel con un modulo proprio.
+a21540	Ancora nessun modulo.
+a21541	Incorpora
+a21542	Puoi linkare direttamente la pagina di iscrizione o incorporarla come blocco “HTML” in una pagina di un funnel: l'altezza si adatta da sola.
+a21543	Codice di incorporamento per una pagina di un funnel
+a21544	Sala
+a21545	Il nome si può cambiare, ma mai in “live” (ingannevole secondo § 5 UWG).
+a21546	Nome nella sala
+a21547	Webinar automatizzato
+a21548	Nome della registrazione
+a21549	Registrazione
+a21550	Testo nella sala d'attesa
+a21551	Testo dopo la fine
+a21552	Prova la sala dal minuto
+a21553	Minuto iniziale dell'anteprima
+a21554	Apri anteprima ↗
+a21555	L'anteprima mostra la versione salvata, non conteggia e non salva nulla.
+a21556	Domande, contatore e avvisi
+a21557	Gli spettatori possono fare domande al team (arrivano in Conversazioni, canale “Chat”)
+a21558	Mostra il contatore “Persone in sala”: è sempre il numero reale, non c'è modo di gonfiarlo
+a21559	Mostra messaggi automatici in chat in momenti prestabiliti
+a21560	Ognuno di questi messaggi ha in sala la nota fissa “Messaggio automatico”: non sembrano mai interventi di spettatori veri.
+a21561	Momento
+a21562	Messaggio
+a21563	+ Messaggio
+a21564	Sondaggi
+a21565	Una domanda con risposte che compare in sala al momento scelto. Ogni persona può rispondere una volta; il risultato è reale.
+a21566	Domanda
+a21567	Rimuovi sondaggio
+a21568	Risposte (una per riga)
+a21569	Sono possibili più risposte
+a21570	Mostra il risultato dopo la risposta
+a21571	+ Sondaggio
+a21572	Offerta
+a21573	Un pulsante che compare sopra il video al momento scelto e porta a un prodotto, a un modulo o a un link.
+a21574	Mostra l'offerta in sala
+a21575	Compare a
+a21576	Momento dell'offerta
+a21577	Testo del pulsante
+a21578	Porta a
+a21579	Prodotto
+a21580	Modulo
+a21581	Indirizzo
+a21582	Scegli un prodotto…
+a21583	Scegli un modulo…
+a21584	Scadenza in minuti (0 = nessuna)
+a21585	La scadenza è reale: dopo, il pulsante non funziona più per nessuno, nemmeno nella registrazione.
+a21586	Mostra anche nella registrazione (finché la scadenza non è passata)
+a21587	Dopo la fine gli iscritti possono guardare il webinar liberamente e andare avanti, con la nota “Registrazione”.
+a21588	Offri la registrazione
+a21589	Disponibile dopo la fine per (ore)
+a21590	Conferma
+a21591	Parte subito dopo l'iscrizione, con il file di calendario (.ics) e il link personale alla sala. Segnaposto: {MERGE}
+a21592	Oggetto
+a21593	Ogni promemoria parte una volta per iscrizione, mai per momenti precedenti all'iscrizione. Gli SMS vanno solo a chi ha accettato i promemoria via SMS. “Non disturbare” vale per email e SMS.
+a21594	All'inizio
+a21595	Prima dell'inizio
+a21596	Numero
+a21597	Rimuovi promemoria
+a21598	Vedi e modifica i testi
+a21599	Testo dell'email
+a21600	Testo dell'SMS (al massimo 320 caratteri)
+a21601	+ Promemoria
+a21602	Spettatori in sala nel corso del video
+a21603	{v0}: {viewers} persone ({v1}%)
+a21604	Avviati subito (tutti)
+a21605	Impossibile caricare l'analisi.
+a21606	Iscrizioni
+a21607	{cancelled} annullate
+a21608	Partecipanti
+a21609	Tasso di presenza {v0}
+a21610	Visione media
+a21611	{avg_watch_pct}% del video
+a21612	Clic sull'offerta
+a21613	{cta_unique} persone
+a21614	Acquisti
+a21615	Tasso di chiusura {v0}
+a21616	Fatturato
+a21617	Visualizzazioni
+a21618	Domande
+a21619	Quanto restano gli spettatori?
+a21620	Quota di partecipanti presenti in sala in questo punto del video. Chi entra tardi conta da quando è entrato.
+a21621	Nessuno è ancora entrato in sala.
+a21622	Presenza
+a21623	Clic
+a21624	Avvio immediato
+a21625	al completo
+a21626	a
+a21627	annullato
+a21628	presente
+a21629	iscritto
+a21630	acquistato {price}
+a21631	cliccato
+a21632	Ancora nessuna iscrizione.
+a21633	Risposte
+a21634	Iscritti
+a21635	Tutti gli appuntamenti
+a21636	Solo partecipanti
+a21637	Solo assenti
+a21638	{total} voci
+a21639	Visto
+a21640	Subito, {v0}
+a21641	assente
+a21642	Nessuna voce.
+a21643	Domande al team
+a21644	· a {v0}
+a21645	Rispondi in Conversazioni →
+a21646	Ancora nessuna domanda. Arrivano anche in Conversazioni.
+a21647	Webinar creato
+a21648	Nuovo webinar
+a21649	Video, appuntamenti e testi li configuri dopo nell'editor. Un nuovo webinar è solo una bozza: nessuno lo vede.
+a21650	Più clienti con i webinar automatizzati
+a21651	Relatore (facoltativo)
+a21652	Copia creata (come bozza)
+a21653	Eliminare “{title}” con tutte le iscrizioni e le analisi?
+a21654	Webinar
+a21655	Il video parte all'orario dell'appuntamento, nello stesso momento per tutti gli iscritti. Con pagina di iscrizione, promemoria, domande, sondaggi e offerta.
+a21656	Crea il primo webinar
+a21657	Ancora nessun webinar. Carica un video, scegli gli appuntamenti e lascia che la pagina raccolga le iscrizioni.
+a21658	Webinar
+a21659	Prossimo appuntamento
+a21660	Modificato
+a21661	Pubblicato
+a21662	Subito / Just in time
+a21663	({n} aperte)
+a21664	Elimina {title}
+a21665	← Tutti i webinar
+a21666	Salvato ✓
+a21667	Di nuovo in bozza: la pagina non è più raggiungibile
+a21668	Riporta in bozza
+a21669	Pubblica
+a21670	Per pubblicare manca ancora:
+a21671	Video e appuntamenti si salvano nelle schede “Dati di base” e “Appuntamenti”.
+a21672	Questa scheda non esiste.
+a21673	Modifiche non salvate

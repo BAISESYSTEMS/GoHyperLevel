@@ -1,0 +1,120 @@
+a4880	Tipo e team
+a4881	Domande
+a4882	Pagamento
+a4883	Video e regole
+a4884	Lunedì
+a4885	Martedì
+a4886	Mercoledì
+a4887	Giovedì
+a4888	Venerdì
+a4889	Sabato
+a4890	Domenica
+a4891	confermato
+a4892	annullato
+a4893	presente
+a4894	assente
+a4895	bloccato
+a4896	Calendario salvato
+a4897	Creato: ora imposta tipo, team e domande
+a4898	Calendario: {name}
+a4899	Nuovo calendario
+a4900	Generale
+a4901	Disponibilità
+a4902	Conferma e promemoria
+a4903	Follow-up
+a4904	CRM
+a4905	Sync Google/Outlook
+a4906	Primo colloquio
+a4907	Percorso URL
+a4908	automatico
+a4909	Luogo / link riunione
+a4910	ad es. link Jitsi (gratis): https://meet.jit.si/deine-firma
+a4911	Durata (min)
+a4912	Intervallo (min)
+a4913	Distanza tra gli orari di inizio
+a4914	Margine (min)
+a4915	Preavviso (h)
+a4916	con almeno questo numero di ore di anticipo
+a4917	Prenotabile fino a (giorni)
+a4918	Colore
+a4919	Chiedi il numero di telefono
+a4920	Chiedi il motivo
+a4921	Dopo la prenotazione reindirizza a (facoltativo)
+a4922	https://…/danke
+a4923	Disponibilità condivisa
+a4924	I calendari con lo stesso nome di gruppo si bloccano a vicenda (ad es. una persona, più tipi di appuntamento)
+a4925	ad es. paul
+a4926	{day}: dalle
+a4927	{day}: alle
+a4928	Fascia oraria
+a4929	Email di conferma al contatto
+a4930	Oggetto
+a4931	Testo
+a4932	Notifica il team via email (all'email aziendale)
+a4933	Inoltre:
+a4934	Tag alla prenotazione
+a4935	Crea un'opportunità nella pipeline
+a4936	– nessuna –
+a4937	Fase
+a4938	Per tutto il resto: workflow con trigger “Appuntamento prenotato”.
+a4939	Oppure via iCal: importa gli orari occupati dal tuo calendario
+a4940	Google Calendar → Impostazioni → il tuo calendario → copia l'“Indirizzo segreto in formato iCal”. Outlook: pubblica il calendario → link ICS. Apple: condividi il calendario → link pubblico. Gli appuntamenti presenti lì bloccano poi la pagina di prenotazione (sincronizzazione ogni 10 minuti).
+a4941	Indirizzi iCal (uno per riga)
+a4942	Salva e sincronizza ora
+a4943	Ultima sincronizzazione {date}: {n} orari occupati
+a4944	Mostra gli appuntamenti prenotati in Google/Outlook/Apple
+a4945	Aggiungi questo indirizzo privato in Google Calendar sotto “Altri calendari → Da URL” (Outlook: “Aggiungi calendario → Da Internet”). Chi lo conosce vede gli appuntamenti: non condividerlo.
+a4946	Generare un nuovo indirizzo? Quello vecchio non funzionerà più.
+a4947	Genera nuovo indirizzo
+a4948	Inserito
+a4949	Aggiungi appuntamento
+a4950	Calendario
+a4951	Blocca orario (senza contatto)
+a4952	Inizio
+a4953	Fine
+a4954	Ferie
+a4955	Nome
+a4956	Cognome
+a4957	{n} posti + lista d'attesa
+a4958	{n} posti
+a4959	Acconto di {amount} in anticipo
+a4960	{amount} in anticipo
+a4961	luogo fisso
+a4962.one	{n} domanda
+a4962.other	{n} domande
+a4963	Appuntamenti
+a4964	Vista calendario
+a4965	Calendari ({n})
+a4966	Moduli di routing
+a4967	Menu dei servizi
+a4968	Eventi e biglietti
+a4969	Noleggio
+a4970	In programma
+a4971	Passati (90 g)
+a4972	Sposta
+a4973	Annulla…
+a4974	Libera
+a4975	Nessun appuntamento.
+a4976	non attivo
+a4977	{min} min · {days} giorni/settimana · preavviso {hours} h
+a4978	Disattiva
+a4979	Attiva
+a4980	Eliminare il calendario e tutti gli appuntamenti?
+a4981	Pagina di prenotazione {name}
+a4982	Crea calendario
+a4983	Ancora nessun calendario: creane uno e i clienti potranno prenotare appuntamenti online.
+a4984	Con un account Google o Outlook (consigliato)
+a4985	{calendar} di {name} ({email})
+a4986	Google Calendar
+a4987	Calendario Outlook
+a4988	connesso
+a4989	Errore
+a4990	blocca e inserisce appuntamenti
+a4991	blocca gli orari occupati
+a4992	ultima sync {date}
+a4993	Sincronizzazione bidirezionale senza indirizzi iCal: in
+a4994	Impostazioni → Il mio account
+a4995	connetti il tuo account Google o Microsoft e scegli questo calendario.
+a4996.one	+ {n} altra sezione
+a4996.other	+ {n} altre sezioni
+a4997	Limiti di prenotazione

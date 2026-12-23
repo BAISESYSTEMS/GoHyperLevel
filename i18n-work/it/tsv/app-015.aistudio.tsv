@@ -1,0 +1,46 @@
+a3626	Crea app e siti web in chat, con il tuo provider IA.
+a3627	AI Studio
+a3628	React
+a3629	Nuovo progetto
+a3630	{n} token
+a3631	Crea
+a3632	Modello
+a3633	Versione ripristinata
+a3634	{tokens} token · {cost} $ · limite mensile {used} su {limit} $
+a3635	Modello predefinito
+a3636	Modello
+a3637	Versioni
+a3638	Esporta ZIP
+a3639	Ragionamento: {s} s
+a3640	{n} strumenti usati
+a3641	modificato
+a3642	eliminato
+a3643	{i} in entrata / {o} in uscita · {cost} $
+a3644	Descrivi cosa creare o modificare…
+a3645	Messaggio
+a3646	Al lavoro…
+a3647	Invia
+a3648	Anteprima
+a3649	Ancora nessun progetto. Inizia con un esempio:
+a3650	Pubblica
+a3651	Connetti la tua chiave Claude, OpenAI o OpenRouter
+a3652	AI Studio usa il tuo provider IA: paghi direttamente il provider e qui vedi il costo di ogni richiesta.
+a3653	Vai ai provider IA
+a3654	Landing page
+a3655	Widget di prenotazione
+a3656	App calcolatrice
+a3657	Crea una landing page moderna per un caffè con sezione hero, tre offerte, orari di apertura, recensioni dei clienti e un pulsante di contatto.
+a3658	Crea un widget di prenotazione: scegli il servizio, seleziona data e orario libero, inserisci nome ed email e alla fine un riepilogo da confermare.
+a3659	Crea un piccolo calcolatore di prezzo: scegli quantità e pacchetto, supplemento express facoltativo, sconto a partire da 10 pezzi, con netto, IVA e lordo in tempo reale.
+a3660	Ripubblicato
+a3661	Pubblicato
+a3662	Messo offline
+a3663	Metti offline
+a3664	Ripubblica
+a3665	Online all'indirizzo
+a3666	Indirizzo
+a3667	L'app si trova in /apps/<adresse>/: file statici, senza cookie, con criteri di sicurezza rigorosi.
+a3668	automatico dal nome
+a3669	Dominio personalizzato (facoltativo)
+a3670	Fai puntare il DNS del dominio a questo server; il certificato arriva automaticamente se Caddy è in esecuzione con TLS on demand.
+a3671	La pubblicazione ricompila il progetto e sostituisce la versione pubblica. Le modifiche successive sono visibili solo dopo una nuova pubblicazione.

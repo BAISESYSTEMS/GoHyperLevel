@@ -1,0 +1,287 @@
+a2848	Vale per la
+a2849	Codex CLI
+a2850	e
+a2851	l'estensione Codex
+a2852	in VS Code, Cursor e simili: entrambi leggono
+a2853	1. Aggiungi in ~/.codex/config.toml
+a2854	2. Imposta la chiave come variabile d'ambiente (ad es. in ~/.zshrc o ~/.bashrc)
+a2855	Oppure fai tutto con un comando
+a2856	Senza chiave (accesso nel browser con OAuth)
+a2857	Verifica:
+a2858	– poi in Codex chiedi ad es. “Quali attività sono aperte in {brand}?”.
+a2859	Nel terminale
+a2860	Con
+a2861	la connessione finisce nel file
+a2862	del repo: in tal caso non fare il commit della chiave. Senza
+a2863	Claude Code accede con OAuth (
+a2864	→ “Authenticate”).
+a2865	~/.cursor/mcp.json (o .cursor/mcp.json nel progetto)
+a2866	Poi in Cursor, in Impostazioni → MCP, attiva il server “gohigh”. Non fare il commit dei file di progetto che contengono la chiave.
+a2867	ChatGPT → Impostazioni →
+a2868	App e connettori
+a2869	→ Avanzate →
+a2870	Modalità sviluppatore
+a2871	“Crea” (connettore/app): nome
+a2872	, URL del server MCP
+a2873	, autenticazione
+a2874	OAuth
+a2875	ChatGPT apre la pagina di accesso di {brand}: accedi, scegli
+a2876	agenzia o sub-account
+a2877	Sub-account
+a2878	e poi “Consenti”.
+a2879	Nella chat, da “+” → Modalità sviluppatore seleziona il connettore. Puoi disconnetterlo qui sotto “App connesse”.
+a2880	Claude.ai (o Claude Desktop) → Impostazioni →
+a2881	Connettori
+a2882	→ “Aggiungi connettore personalizzato”.
+a2883	, URL
+a2884	– senza client ID/secret (l'app si registra da sola).
+a2885	“Connetti” → accesso a {brand} → scegli
+a2886	→ “Consenti”.
+a2887	Nella chat, attiva il connettore in “Cerca e strumenti”.
+a2888	Aggiungi al file
+a2889	AGENTS.md
+a2890	(Codex) o
+a2891	CLAUDE.md
+a2892	(Claude Code) dei tuoi repo, così l'agente sa cosa possono fare gli strumenti di {brand}:
+a2893	Connesso a
+a2894	· Protocollo
+a2895	strumenti (
+a2896	Errore con
+a2897	Testa connessione
+a2898	Invia con la chiave un vero “initialize” e “tools/list” MCP a questa istanza, esattamente come Codex o Claude Code.
+a2899	pghla_… o pghl_…
+a2900	Testa
+a2901	{name} – configura ora
+a2902	La chiave viene
+a2903	mostrata solo questa volta
+a2904	– configurala subito o salvala nel gestore di password.
+a2905	Agenzia · sola lettura
+a2906	Agenzia · lettura e scrittura
+a2907	solo questo sub-account
+a2908	Connetti strumenti IA
+a2909	Codex, Claude Code, Cursor, ChatGPT o Claude.ai lavorano direttamente con {brand}: tutti i progetti, contatti, opportunità, attività, posta in arrivo e report. Le chiavi agenzia valgono per tutti i sub-account.
+a2910	Codex, Claude Code, Cursor, ChatGPT o Claude.ai lavorano direttamente con “{v0}”: contatti, opportunità, attività, posta in arrivo, contenuti, solo per questo sub-account. Ogni modifica viene registrata.
+a2911	questo sub-account
+a2912	Indirizzo MCP
+a2913	Con chiave: Codex, Claude Code, Cursor
+a2914	Con un clic crei una chiave separata per ogni strumento e dispositivo: così vedi cosa è stato usato e quando, e puoi revocarle singolarmente.
+a2915	Strumento
+a2916	Dispositivo / Scopo
+a2917	ad es. Laptop
+a2918	Permessi
+a2919	Le chiavi agenzia valgono per tutti i sub-account.
+a2920	Crea chiave agenzia
+a2921	Crea chiave
+a2922	La chiave vale solo per questo sub-account.
+a2923	Le chiavi agenzia per tutti i sub-account si trovano in Agenzia → Strumenti IA.
+a2924	Senza chiave: ChatGPT e Claude.ai
+a2925	ChatGPT (connettori in modalità sviluppatore), i connettori di Claude.ai e
+a2926	accedono con
+a2927	senza chiave: basta inserire l'indirizzo MCP e si apre la pagina di accesso di {brand}. Lì scegli
+a2928	il sub-account o l'intera agenzia
+a2929	il sub-account
+a2930	e se l'app può solo leggere.
+a2931	Gli accessi scadono dopo un'ora e vengono rinnovati dall'app; puoi disconnetterla quando vuoi qui sotto in “App connesse”.
+a2932	Configurazione
+a2933	Chiavi
+a2934	· creata {v0} · ultimo uso
+a2935	Revocare la chiave “{name}”? Gli strumenti che la usano perdono subito l'accesso.
+a2936	Revoca
+a2937	Ancora nessuna chiave.
+a2938	App connesse (OAuth)
+a2939	sola lettura
+a2940	lettura e scrittura
+a2941	· autorizzata da
+a2942	{v0} · ultimo uso
+a2943	Disconnettere “{client_name}”? L'app perde subito l'accesso.
+a2944	Disconnesso
+a2945	Disconnetti
+a2946	Ancora nessuna app connessa con OAuth.
+a2947	GitHub per Codex
+a2948	Per l'azione del workflow “Crea issue GitHub per Codex”: crea un issue con il contesto del contatto e una riga
+a2949	– Codex lo prende in carico come attività. Nel repository deve essere attiva l'integrazione Codex per GitHub.
+a2950	Token GitHub
+a2951	Token fine-grained con “Issues: lettura e scrittura” per i repository desiderati. Viene salvato cifrato e non viene più mostrato.
+a2952	Sostituisci
+a2953	Rimuovere il token?
+a2954	Repository predefinito
+a2955	Accesso ok: {repo}
+a2956	Verifica accesso
+a2957	Prima salva un token in Impostazioni → Strumenti IA → “GitHub per Codex”.
+a2958	Repository
+a2959	proprietario/nome: vuoto = predefinito{v0}. Codex deve essere attivo lì tramite l'integrazione GitHub.
+a2960	Errore segnalato da {{contact.first_name}}
+a2961	Descrizione (facoltativa)
+a2962	Contatto, email, azienda e un link al contatto vengono aggiunti automaticamente.
+a2963	Coding agent
+a2964	Istruzioni per l'agente
+a2965	Compare nell'issue come riga “@codex…” o “@claude…”: l'agente prende quindi in carico l'issue come attività.
+a2966	Trova il bug, correggilo e apri una pull request.
+a2967	Label (facoltative, separate da virgola)
+a2968	bug, cliente
+a2969	Assistente IA
+a2970	{v0} · Bot della live chat: {v1}{v2}
+a2971	OpenAI · {model}
+a2972	(sta rispondendo)
+a2973	(ora tace)
+a2974	Suggerimenti, riepiloghi e chat bot con {v0}: con la tua chiave {v1}.
+a2975	OpenAI (GPT)
+a2976	Questo mese {v0} su {v1}
+a2977	Chiave API Anthropic
+a2978	La trovi nella
+a2979	Anthropic Console
+a2980	in “API Keys”. Viene salvata cifrata e non viene più mostrata; i costi sono addebitati sul tuo account Anthropic.
+a2981	Rimuovere la chiave? L'assistente verrà disattivato.
+a2982	vuoto = usa la chiave del server
+a2983	Viene usata la chiave dell'ambiente server (PGHL_ANTHROPIC_API_KEY).
+a2984	Connessione ok: {name} raggiungibile
+a2985	Attiva assistente IA
+a2986	Modello
+a2987	Sonnet basta per quasi tutto; Opus per i casi difficili, Haiku per tante chat a basso costo.
+a2988	Informazioni sull'azienda
+a2989	Servizi, prezzi, zona, orari di apertura, referenti, link (prenota un appuntamento, listino prezzi)…
+a2990	Nome nella chat
+a2991	ad es. Paula
+a2992	Tono e personalità
+a2993	Che tono deve avere l'assistente? Tu o Lei, informale o formale, cosa è tabù?
+a2994	Suggerimento: spunta “attiva”, così l'assistente si mette al lavoro dopo il salvataggio.
+a2995	Domande e risposte
+a2996	L'assistente usa solo queste conoscenze come fatti: ciò che non è scritto qui lo passa al team.
+a2997	Domanda, ad es. Quanto costa un sito web?
+a2998	Risposta
+a2999	Rimuovi domanda
+a3000	+ Aggiungi domanda
+a3001	Altre conoscenze (testo libero)
+a3002	Procedure, condizioni, tempi di consegna, garanzia, note sulla privacy … Non inserire password o credenziali.
+a3003	Includi la scheda del progetto
+a3004	Includi i blocchi FAQ di Funnel e siti web
+a3005	Domande
+a3006	Dati di contatto, gli ultimi 20 messaggi e queste conoscenze vengono inviati a Claude a ogni richiesta; chiavi, password, numeri di carta e IBAN vengono rimossi prima. Le conoscenze vengono memorizzate nella cache (prompt caching), quindi le richieste ripetute costano solo una frazione.
+a3007	Chat del sito
+a3008	Il bot risponde nella live chat (Impostazioni → Live chat). I suoi messaggi sono evidenziati in viola nella posta in arrivo e iniziano con 🤖.
+a3009	Ora è orario di apertura
+a3010	Ora è fuori dagli orari di apertura
+a3011	Il bot risponde
+a3012	Il bot tace
+a3013	(stato all'ultimo salvataggio)
+a3014	Orari di apertura
+a3015	Stessa ora in “da” e “a” (ad es. 00:00–00:00) = 24 ore su 24.
+a3016	{l} da
+a3017	{l} a
+a3018	Passaggio al team
+a3019	Il bot passa la conversazione quando qualcuno chiede una persona, compare una parola chiave, è incerto o si raggiunge il numero massimo di risposte. Il team riceve un'email (email aziendale) e da quel momento il bot tace in quella conversazione.
+a3020	Parole chiave per il passaggio immediato
+a3021	Parola + Invio
+a3022	Testo al passaggio
+a3023	Sicurezza minima: {v0}%
+a3024	Sotto questa soglia il bot passa la conversazione invece di tirare a indovinare.
+a3025	Numero massimo di risposte del bot per conversazione
+a3026	Lead
+a3027	Chiedi nome ed email se mancano e completa il contatto
+a3028	Crea un'opportunità in caso di interesse all'acquisto
+a3029	Fase
+a3030	prima fase
+a3031	In caso di interesse all'acquisto, crea un'attività “Ricontatta il lead dalla chat”
+a3032	Crea una bozza di risposta per le email in entrata
+a3033	L'assistente non invia mai email da solo: le bozze compaiono nella conversazione per controllarle, inviarle o scartarle (al massimo 30 all'ora).
+a3034	Costi di questo mese
+a3035	su un limite di {v0}
+a3036	Token
+a3037	su {v0}
+a3038	nessun limite di token
+a3039	Chiamate IA
+a3040	dal {v0}
+a3041	Limite mensile (dollari USA)
+a3042	Una volta raggiunto, l'assistente non fa più nulla fino a fine mese; il chat bot passa allora la conversazione al team.
+a3043	Limite di token al mese (0 = nessuno)
+a3044	I costi sono stimati in base ai prezzi di listino Anthropic (incl. prompt cache); fa fede la fatturazione nella Anthropic Console.
+a3045	Scopo
+a3046	Chiamate
+a3047	di cui dalla cache
+a3048	Costi
+a3049	Ultime chiamate
+a3050	Ora
+a3051	In / Out / Cache
+a3052	Nota
+a3053	Ancora nessuna chiamata IA.
+a3054	Suggerimento inserito: controlla e invia
+a3055	Scrive una bozza con l'assistente IA
+a3056	Scrittura…
+a3057	Suggerisci risposta
+a3058	Nota per l'IA (facoltativa)
+a3059	Nota per l'IA
+a3060	Bot di nuovo attivo
+a3061	Bot in pausa
+a3062	Bot della live chat
+a3063	Risposte
+a3064	passata al team
+a3065	Metti in pausa il bot
+a3066	Riaffida al bot
+a3067	Riepilogo
+a3068	Riepilogo in corso…
+a3069	Riepiloga di nuovo
+a3070	Riepiloga
+a3071	Prossimo passo:
+a3072	L'essenziale e il prossimo passo, con un clic.
+a3073	Creato dal bot
+a3074	Opportunità
+a3075	Istruzioni per l'IA
+a3076	L'IA riceve automaticamente anche i dati di contatto e gli ultimi messaggi.
+a3077	ad es. Scrivi un'introduzione personale per {{contact.first_name}} adatta ai tag.
+a3078	Risultato
+a3079	Campo
+a3080	Poi usalo ad es. nelle email con {{contact.custom.<feld>}}.
+a3081	Oggetto (segnaposto consentiti)
+a3082	Usa l'assistente IA (Impostazioni → Assistente IA) e rientra nel limite mensile. Gli errori (ad es. limite raggiunto) compaiono nel registro del workflow.
+a3083	Copia non riuscita: seleziona il testo a mano.
+a3084	Accedi di nuovo con ChatGPT
+a3085	Accedi con ChatGPT
+a3086	Ora stai usando il tuo abbonamento ChatGPT.
+a3087	Le richieste idonee in HyperLevel passano dal tuo piano ChatGPT. Gestisci utilizzo e limiti in ChatGPT in
+a3088	Impostazioni → Utilizzo ↗
+a3089	Ho capito
+a3090	Come funziona
+a3091	Accedi direttamente a ChatGPT e consenti a HyperLevel di far passare le richieste al modello dal tuo piano (Plus, Pro, Team). HyperLevel non riceve né le tue conversazioni né una chiave API, e mai la tua password. La connessione è solo tua: altre persone, admin dell'agenzia, chiavi API, workflow ed esecuzioni automatiche non possono usarla.
+a3092	Apri l'accesso a ChatGPT
+a3093	Si apre una nuova scheda con la pagina di accesso di OpenAI. Lì scegli il tuo account e il workspace e consenti l'uso del tuo piano.
+a3094	Avvio…
+a3095	Avvia accesso
+a3096	Apri ChatGPT ↗
+a3097	Copia link
+a3098	Valido fino alle
+a3099	(ora locale).
+a3100	Copia indirizzo
+a3101	Dopo l'autorizzazione il browser mostra una pagina di errore (“Pagina non raggiungibile”): è corretto. Come reindirizzamento OpenAI consente solo
+a3102	, cioè il tuo computer. Copia
+a3103	l'indirizzo completo dalla barra degli indirizzi
+a3104	, che inizia con
+a3105	Incolla qui
+a3106	Indirizzo dopo l'accesso
+a3107	Connessione…
+a3108	Connetti
+a3109	Il codice nell'indirizzo vale una sola volta e solo insieme a una chiave segreta che resta sul server HyperLevel (PKCE). Si basa su “Sign in with ChatGPT” di OpenAI per app open source (
+a3110	Documentazione ↗
+a3111	come sopra
+a3112	ID modello
+a3113	Abbonamento ChatGPT
+a3114	Connesso
+a3115	Scaduto
+a3116	Piano non consentito
+a3117	non disponibile
+a3118	Plus, Pro o Team: l'agente IA, l'assistente e l'officina funzionano con il tuo piano ChatGPT, senza chiave API, solo per te.
+a3119	Al momento non disponibile
+a3120	Attivato
+a3121	Riattiva (agenzia)
+a3122	Account
+a3123	Piano
+a3124	gestito da ChatGPT (vedi Utilizzo)
+a3125	Accesso
+a3126	valido fino al {v0}: si rinnova a ogni utilizzo
+a3127	Accesso
+a3128	si rinnova da solo · scade {v0}
+a3129	Ultimo utilizzo
+a3130	{v0} · 30 giorni:
+a3131	richieste,
+a3132	Per cosa può essere usato il tuo abbonamento?
+a3133	Test in corso…
+a3134	Accedi di nuovo

@@ -1,0 +1,361 @@
+a1240	Obiettivo
+a1241	Pubblico
+a1242	Annuncio
+a1243	Verifica e crea
+a1244	Tedesco
+a1245	Inglese
+a1246	Francese
+a1247	Spagnolo
+a1248	Italiano
+a1249	Olandese
+a1250	Polacco
+a1251	Turco
+a1252	Confermo che i contatti di questa lista hanno acconsentito all'uso dei loro dati per la pubblicità. Vengono trasmessi solo gli hash SHA-256 di email, telefono e nome.
+a1253	Nome
+a1254	Cognome
+a1255	Città
+a1256	Via
+a1257	Professione
+a1258	Regione
+a1259	Paese
+a1260	Compleanno
+a1261	Genere
+a1262	Nome completo
+a1263	Campagne
+a1264	Pubblici
+a1265	Moduli lead
+a1266	Regole
+a1267	Connessioni
+a1268	Client MCP
+a1269	Agente IA
+a1270	Chiave API
+a1271	Chiave agenzia
+a1272	Meta
+a1273	ID account pubblicitario
+a1274	Token a lunga durata di un utente di sistema con permesso ads_read (solo report; per gestire le campagne: Marketing → Annunci)
+a1275	ID cliente
+a1276	solo se l'accesso passa da un account MCC
+a1277	Token sviluppatore
+a1278	Client ID OAuth
+a1279	Client secret OAuth
+a1280	Refresh token
+a1281	ad es. generato con OAuth 2.0 Playground (scope adwords): guida in docs/growth.md
+a1282	Costo per lead
+a1283	Costo per clic
+a1284	Spesa
+a1285	Lead
+a1286	Numero
+a1287	nuovo tentativo programmato
+a1288	già presente
+a1289	Errore
+a1290	senza consenso
+a1291	saltata
+a1292	Valore e valuta vengono dall'opportunità.
+a1293	Valore fisso per modulo (facoltativo); solo moduli specifici: ID separati da virgole.
+a1294	Valore e valuta vengono dalla fattura.
+a1295	Google Ads
+a1296	Acquisisci lead
+a1297	Richieste di contatto: modulo istantaneo su Meta, annunci di ricerca su Google
+a1298	Visitatori del sito web
+a1299	Porta le persone su una pagina (funnel, sito web)
+a1300	Conversioni
+a1301	Vendite o iscrizioni: richiede il pixel o il tracciamento delle conversioni
+a1302	Copertura
+a1303	Raggiungi il maggior numero possibile di persone (solo Meta)
+a1304	Scopri di più
+a1305	Registrati
+a1306	Richiedi preventivo
+a1307	Candidati ora
+a1308	Scarica
+a1309	Abbonati
+a1310	Prenota ora
+a1311	Acquista ora
+a1312	Ordina ora
+a1313	Ottieni l'offerta
+a1314	Creazione in corso…
+a1315	In pausa
+a1316	Attiva
+a1317	Terminata
+a1318	Dai un nome alla campagna
+a1319	Creata in pausa: non si spende nulla finché non la attivi
+a1320	Modifica campagna
+a1321	Nuova campagna
+a1322	Tutto viene creato in pausa: su Meta e Google si spende solo quando attivi la campagna.
+a1323	Passaggi
+a1324	{v0} non è ancora connesso. Puoi preparare la bozza, ma per crearla devi prima fare clic su
+a1325	Connetti
+a1326	Bozza salvata
+a1327	Salva bozza
+a1328	Prima correggi gli errori qui sopra
+a1329	Creazione in corso…
+a1330	Crea in pausa
+a1331	Modulo istantaneo (annuncio lead): modulo direttamente in Facebook/Instagram
+a1332	Link al sito web (serve il pixel)
+a1333	Annuncio con link al sito web
+a1334	Rete di ricerca: annuncio di ricerca adattabile con keyword
+a1335	Performance Max: Google distribuisce su tutti i canali
+a1336	Connesso: {v0}
+a1337	Non connesso
+a1338	Nome della campagna
+a1339	Compare nei report e come utm_campaign.
+a1340	ad es. Promo estiva yoga
+a1341	Solo su Meta
+a1342	Tipo di annuncio
+a1343	Evento per cui ottimizzare
+a1344	Pixel {pixel_id}
+a1345	Serve un pixel Meta (Connessioni).
+a1346	Acquisto
+a1347	Lead
+a1348	Registrazione
+a1349	Aggiunta al carrello
+a1350	Checkout avviato
+a1351	Budget
+a1352	Budget giornaliero
+a1353	Budget totale (con data di fine)
+a1354	Importo ({currency})
+a1355	Limite giornaliero di questo sub-account: {v0}. Si modifica in Connessioni.
+a1356	Inizio (facoltativo)
+a1357	Vuoto = appena attivi la campagna.
+a1358	Fine (obbligatoria)
+a1359	Fine (facoltativa)
+a1360	Google conosce solo budget giornalieri: il budget totale viene distribuito sui giorni fino alla fine.
+a1361	Sono circa {v0} al mese, se la campagna resta sempre attiva.
+a1362	Rimuovi {label}
+a1363	I tuoi pubblici
+a1364	Ancora nessuno. In
+a1365	trasformi una smart list in una lista clienti
+a1366	(e da lì crei pubblici lookalike)
+a1367	Includi
+a1368	(lookalike)
+a1369	Escludi
+a1370	Dove?
+a1371	Paesi
+a1372	Codici di due lettere, ad es. DE, AT, CH
+a1373	Paese + Invio
+a1374	O più nel dettaglio: città, regione, CAP
+a1375	Cerca città o CAP…
+a1376	Chi?
+a1377	Età da
+a1378	Donne
+a1379	Uomini
+a1380	Interessi e tuoi pubblici
+a1381	Interessi (facoltativo)
+a1382	Cerca un interesse, ad es. yoga…
+a1383	Dove e in quale lingua?
+a1384	Aree di destinazione
+a1385	Cerca paese, regione o città…
+a1386	Keyword
+a1387	Termini di ricerca, uno per riga
+a1388	Senza simboli o tra "virgolette" = a frase · [parentesi quadre] = esatta · +più = generica
+a1389	yoga colonia\n[corso di yoga principianti]
+a1390	Termini di ricerca esclusi, uno per riga
+a1391	gratis\nlavoro
+a1392	+ altri
+a1393	Link di destinazione
+a1394	Funnel / sito web di HyperLevel
+a1395	– nessuno (indirizzo proprio) –
+a1396	Pagina
+a1397	Home page
+a1398	Indirizzo proprio
+a1399	Inizia con https://
+a1400	Aggiungi automaticamente i parametri UTM (così HyperLevel attribuisce lead e fatturato alla campagna)
+a1401	Immagine o video
+a1402	Immagini
+a1403	La libreria media è vuota. Carica immagini in un funnel o creane una con lo Studio IA.
+a1404	Per un video scegli anche un'immagine di anteprima. Meta recupera il video tramite l'indirizzo pubblico di questa installazione.
+a1405	Testi
+a1406	Testo principale
+a1407	Dopo circa 125 caratteri viene troncato con “… altro”
+a1408	Descrizione (facoltativa)
+a1409	Pulsante
+a1410	Modulo istantaneo
+a1411	– scegli –
+a1412	+ Nuovo
+a1413	Dati UE (beneficiario e pagante dell'annuncio)
+a1414	Per i destinatari nell'UE Meta richiede questi dati. Vuoto = nome della pagina Facebook
+a1415	Beneficiario
+a1416	Pagante
+a1417	Titoli
+a1418	Almeno 3, al massimo 15, ognuno fino a 30 caratteri. Google li combina.
+a1419	Titoli lunghi
+a1420	Almeno 1, fino a 90 caratteri
+a1421	Descrizioni
+a1422	Almeno 2 (una fino a 60 caratteri, le altre fino a 90)
+a1423	Almeno 2, al massimo 4, ognuna fino a 90 caratteri
+a1424	Nome dell'azienda
+a1425	Percorso 1 (facoltativo)
+a1426	Aggiunto all'indirizzo dell'annuncio, fino a 15 caratteri
+a1427	Percorso 2 (facoltativo)
+a1428	Applica
+a1429	Suggerimenti IA
+a1430	Cosa promuovi? (vuoto = testo della pagina del funnel)
+a1431	ad es. Lezione di prova di yoga per principianti a Colonia, piccoli gruppi, prima lezione gratis
+a1432	Scrittura in corso…
+a1433	Crea suggerimenti
+a1434	Testi principali: clic per applicare
+a1435	Titoli: clic per aggiungere
+a1436	Idee di keyword:
+a1437	(da inserire in “Pubblico”)
+a1438	L'IA scrive bozze: verifica tu le affermazioni e le norme pubblicitarie. La richiesta conta nel limite IA del sub-account.
+a1439	Da correggere ancora:
+a1440	Da verificare:
+a1441	Riepilogo
+a1442	Ecco come appare l'annuncio
+a1443	Il clic porta a: {example_link}
+a1444	Pubblici da smart list
+a1445	I tuoi contatti come lista clienti su Meta (Custom Audience) o Google (Customer Match): vengono trasmessi solo hash SHA-256. Su Meta puoi ricavarne pubblici lookalike.
+a1446	+ Pubblico
+a1447	Ancora nessun pubblico. Crea una smart list (Contatti) e trasformala in un pubblico.
+a1448	Trasferiti
+a1449	Ultima volta
+a1450	· Lookalike
+a1451	da un pubblico
+a1452	Smart list “{smart_list_name}”
+a1453	({skipped} esclusi)
+a1454	Aggiorna
+a1455	Lookalike
+a1456	Eliminare il pubblico “{name}”{v0}?
+a1457	(anche sulla piattaforma)
+a1458	Meta richiede almeno 100 persone corrispondenti, Google 1.000 o più a seconda della lista, prima che una lista venga utilizzata. Su Google le nuove liste si popolano entro 48 ore. I contatti disiscritti (“Non disturbare”) non vengono mai trasmessi.
+a1459	Aggiornato
+a1460	Pubblico creato
+a1461	Aggiorna il pubblico “{name}”
+a1462	Pubblico da smart list
+a1463	Trasferimento in corso…
+a1464	Trasferisci ora
+a1465	Crea e trasferisci
+a1466	Piattaforma
+a1467	(non connesso)
+a1468	ad es. Clienti esistenti
+a1469	Smart list
+a1470	I contatti che la smart list contiene in questo momento
+a1471	contatti verranno trasferiti
+a1472	· {opted_out} disiscritti
+a1473	· {no_identifier} senza email/telefono
+a1474	Lookalike creato: Meta lo costruisce entro 24 ore
+a1475	Crea lookalike
+a1476	Crea lookalike
+a1477	Meta cerca persone simili ai contatti di
+a1478	.
+a1479	Codice di due lettere, ad es. DE
+a1480	Dimensione
+a1481	1% = i più simili, 20% = più ampio
+a1482	Grazie!
+a1483	Ti contatteremo.
+a1484	Modulo istantaneo creato su Meta
+a1485	Nuovo modulo istantaneo
+a1486	Crea su Meta
+a1487	Nome del modulo
+a1488	Visibile solo internamente
+a1489	Lezione di prova autunnale
+a1490	Link all'informativa sulla privacy (obbligatorio)
+a1491	Domande
+a1492	Intestazione (facoltativa)
+a1493	Testo breve (facoltativo)
+a1494	Domande personalizzate
+a1495	Le risposte finiscono in un campo dedicato del contatto e nella nota
+a1496	Domanda + Invio, ad es. Che esperienza hai?
+a1497	Pagina di ringraziamento
+a1498	Link (facoltativo)
+a1499	Lead dagli annunci lead di Meta
+a1500	Ogni risposta diventa un contatto (con tag, risposte come nota e campagna come fonte) e avvia le automazioni con il trigger “Nuovo lead da annuncio”.
+a1501	Importazione attiva
+a1502	Importazione disattivata
+a1503	Serve una pagina Facebook connessa: in
+a1504	connetti con l'opzione “Moduli lead” e scegli la pagina.
+a1505	Pagina:
+a1506	· nessun accesso alla pagina: riconnetti con “Moduli lead”
+a1507	· ultimo recupero {v0}
+a1508	Tag per i nuovi lead
+a1509	Attivano anche le automazioni “Tag aggiunto”
+a1510	L'importazione dei lead è attiva
+a1511	Attiva importazione lead
+a1512	Salva tag
+a1513	Recupera ora
+a1514	Disattivare l'importazione dei lead?
+a1515	Disattiva
+a1516	Configura il webhook su Meta (una volta per app Meta)
+a1517	App Meta → Webhooks → oggetto
+a1518	Page
+a1519	→ URL di callback
+a1520	, token di verifica
+a1521	, campo
+a1522	da sottoscrivere. Senza webhook, HyperLevel recupera i lead ogni 10 minuti. Dettagli in docs/ads-manager.md.
+a1523	Moduli istantanei
+a1524	+ Modulo
+a1525	Ancora nessun modulo di HyperLevel. Creane uno e sceglilo nella campagna.
+a1526	Modulo
+a1527	Archiviare il modulo “{name}”?
+a1528	Archiviato
+a1529	Archivia
+a1530	Ultimi lead importati
+a1531	Ora
+a1532	Campagna
+a1533	{v0} connesso: ora scegli l'account
+a1534	Connessione non riuscita
+a1535	Nessun accesso alle connessioni.
+a1536	Invece di accedere puoi anche inserire un token a mano (utente di sistema su Meta, refresh token su Google):
+a1537	Attribuzione → Tracking e account pubblicitari
+a1538	. La connessione serve anche per i report pubblicitari.
+a1539	scaduto
+a1540	scade tra {days} giorni (rinnovo automatico)
+a1541	scadenza: {date}
+a1542	Scegli account
+a1543	non connesso
+a1544	Meta Ads (Facebook e Instagram)
+a1545	Account pubblicitario:
+a1546	) · Pagina:
+a1547	nessuna scelta
+a1548	· Pixel {pixel_id}
+a1549	Ancora nessun account pubblicitario scelto.
+a1550	accesso effettuato come {v0}
+a1551	Login Meta
+a1552	Token a mano
+a1553	L'accesso è in sola lettura. Riconnetti e consenti “Gestisci annunci” (ads_management) per poter creare campagne.
+a1554	Per gli annunci lead riconnetti e spunta “Moduli lead”.
+a1555	Accedi con il tuo login Facebook: HyperLevel crea le campagne nel tuo account pubblicitario (in pausa) e legge i dati. HyperLevel non vede mai la password.
+a1556	L'agenzia deve prima inserire l'app Meta (in basso, “Agenzia”).
+a1557	Anche moduli lead (Lead Ads): crea moduli istantanei e recupera i lead come contatti
+a1558	Riconnetti
+a1559	Connetti con Meta
+a1560	Scegli account, pagina e pixel
+a1561	Disconnettere Meta? I dati pubblicitari di Meta salvati verranno eliminati.
+a1562	Disconnesso
+a1563	Disconnetti
+a1564	Account pubblicitario
+a1565	Pagina Facebook
+a1566	Gli annunci compaiono a nome di questa pagina; necessaria per gli annunci lead
+a1567	– nessuna –
+a1568	Pixel (facoltativo)
+a1569	Per lead e conversioni dal sito web
+a1570	– nessuno –
+a1571	Salva selezione
+a1572	Account:
+a1573	· Account di prova
+a1574	· tramite account amministratore {login_customer_id}
+a1575	Ancora nessun account scelto.
+a1576	accesso effettuato come {account_email}
+a1577	Credenziali a mano
+a1578	Accedi con l'account Google che ha accesso all'account Google Ads. HyperLevel usa per questo l'app Google e il token sviluppatore dell'agenzia.
+a1579	Manca ancora:
+a1580	l'app Google (Agenzia → Integrazioni)
+a1581	il token sviluppatore (in basso, “Agenzia”)
+a1582	Connetti con Google
+a1583	Disconnettere Google Ads? L'accesso viene revocato e i dati pubblicitari di Google salvati vengono eliminati.
+a1584	Account Google Ads
+a1585	Questo login non ha accesso ad alcun account pubblicitario (oppure il token sviluppatore può leggere solo account di prova).
+a1586	Limite giornaliero
+a1587	Nessun budget può essere più alto: vale per nuove campagne e modifiche di budget, anche quelle dell'agente IA. Protegge dagli errori di battitura.
+a1588	Budget giornaliero massimo (€)
+a1589	Attuale: {v0}
+a1590	Agenzia: accessi per tutti i sub-account
+a1591	Configura una volta, poi ogni sub-account si connette solo con il login. I secret sono salvati cifrati e non vengono mai mostrati.
+a1592	App Meta
+a1593	ID app
+a1594	developers.facebook.com → La tua app → Impostazioni → Di base
+a1595	App secret
+a1596	•••••• salvato
+a1597	URI di reindirizzamento OAuth validi (Facebook Login → Impostazioni):
+a1598	Webhook per gli annunci lead (app → Webhooks → Page →
+a1599	): URL di callback e token di verifica
+a1600	Google Ads (account amministratore) → Tools → Centro API

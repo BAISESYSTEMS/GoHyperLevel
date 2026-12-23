@@ -1,0 +1,451 @@
+a6791	Strumenti
+a6792	Seleziona
+a6793	Sposta vista
+a6794	H / Barra spaziatrice
+a6795	Lazo
+a6796	Q / Ctrl + trascina
+a6797	Forme (R, O, D): clic destro o pressione lunga per altro
+a6798	Forme
+a6799	Altre forme
+a6800	Rettangolo (R)
+a6801	Ellisse (O)
+a6802	Rombo (D)
+a6803	Freccia
+a6804	Linea
+a6805	Penna
+a6806	Riquadro / Artboard
+a6807	Dimensioni riquadro
+a6808	Immagine (I): carica, incolla, libreria media
+a6809	Immagine
+a6810	Icona
+a6811	Tabella
+a6812	Grafico
+a6813	Card CRM live: contatto, azienda, opportunità, attività, ticket, appuntamento, progetto, report, pipeline
+a6814	Card CRM
+a6815	Modelli
+a6816	Commento
+a6817	Gomma
+a6818	Altro: Mermaid, workflow, funnel
+a6819	Altro
+a6820	Inserisci diagramma Mermaid
+a6821	Workflow come diagramma
+a6822	Diagramma di flusso → bozza di workflow
+a6823	Riquadri → pagine funnel
+a6824	Impostazioni board
+a6825	Scorciatoie da tastiera
+a6826	Nessuno
+a6827	Nessun riempimento
+a6828	Colore personalizzato
+a6829	{label}: colore personalizzato
+a6830	Stile per i nuovi elementi
+a6831	Stile
+a6832	Pulito
+a6833	Disegnato a mano
+a6834	Colore linea
+a6835	Riempimento
+a6836	Suggerimento: doppio clic per scrivere, Ctrl + rotellina per lo zoom, Barra spaziatrice + trascinamento per spostare la vista.
+a6837	Card {kind}
+a6838.one	{n} elemento
+a6838.other	{n} elementi
+a6839	Mostra stile
+a6840	Comprimi stile
+a6841	Sola lettura: puoi commentare.
+a6842	Sblocca
+a6843	Dimensione
+a6844	Personalizzata ({v0}×{v1})
+a6845	Colore nota
+a6846	Tipo di riempimento
+a6847	Tratteggio
+a6848	Incrociato
+a6849	Pieno
+a6850	Spessore
+a6851	Spessore linea
+a6852	Tratto
+a6853	Tipo di tratto
+a6854	Continuo
+a6855	Tratteggiato
+a6856	Punteggiato
+a6857	Percorso
+a6858	Dritta
+a6859	Ad angolo retto
+a6860	Curva
+a6861	Punte
+a6862	Inizio
+a6863	Fine
+a6864	Angoli
+a6865	Vivi
+a6866	Poco arrotondati
+a6867	Arrotondati
+a6868	Font
+a6869	Aa
+a6870	Sans
+a6871	Serif
+a6872	Mono
+a6873	Corsivo a mano
+a6874	Tipo di font
+a6875	Dimensione font
+a6876	Allineamento
+a6877	Sinistra
+a6878	Centro
+a6879	Destra
+a6880	Colore testo
+a6881	Riempi
+a6882	Intera
+a6883	Adatta immagine
+a6884	Cambia icona
+a6885	Modifica tabella
+a6886	Modifica dati
+a6887	Opacità
+a6888	https://… o /app/…
+a6889	Porta avanti
+a6890	Porta indietro
+a6891	Duplica (Ctrl D)
+a6892	Raggruppa (Ctrl G)
+a6893	Separa gruppo
+a6894	Blocca (Ctrl L)
+a6895	Commenta
+a6896	Elimina (Canc)
+a6897	Allinea a sinistra
+a6898	Centra in orizzontale
+a6899	Allinea a destra
+a6900	Allinea in alto
+a6901	Centra in verticale
+a6902	Allinea in basso
+a6903	Distribuisci in orizzontale
+a6904	Distribuisci in verticale
+a6905	Aggiungi al CRM
+a6906	Come attività
+a6907	Come opportunità
+a6908	Esporta riquadro
+a6909	Come pagine funnel
+a6910	Dati live dal CRM
+a6911	Caricamento…
+a6912	Aggiornato
+a6913	Aggiorna
+a6914	Mostra
+a6915	Nascondi
+a6916	Blocca
+a6917	Livelli
+a6918	Ancora niente sulla board.
+a6919	Rettangolo
+a6920	Ellisse
+a6921	Rombo
+a6922	Disegno
+a6923	Riquadro
+a6924	Contatto
+a6925	Azienda
+a6926	Opportunità
+a6927	Attività
+a6928	Ticket
+a6929	Appuntamento
+a6930	Progetto
+a6931	Report
+a6932	Pipeline
+a6933	A4 (verticale)
+a6934	A4 (orizzontale)
+a6935	Slide 16:9
+a6936	Stampa
+a6937	Presentazione
+a6938	Ctrl C
+a6939	Copia
+a6940	Taglia
+a6941	Ctrl X
+a6942	Duplica
+a6943	Ctrl D
+a6944	Elimina
+a6945	Canc
+a6946	Porta in primo piano
+a6947	Ctrl ]
+a6948	Porta in secondo piano
+a6949	Ctrl [
+a6950	Raggruppa
+a6951	Ctrl G
+a6952	Ctrl ⇧ G
+a6953	Ctrl L
+a6954	Allinea al centro
+a6955	Crea come attività
+a6956	Crea come opportunità
+a6957	Esporta selezione…
+a6958	Adatta alla selezione
+a6959	Incolla
+a6960	Ctrl V
+a6961	Inserisci modello…
+a6962	Inserisci card CRM…
+a6963	Inserisci immagine…
+a6964	Seleziona tutto
+a6965	Ctrl A
+a6966	Adatta tutto
+a6967	Commenta qui
+a6968	Salvato nella libreria media
+a6969	Esporta
+a6970	Per il PDF: prima scarica
+a6971	Salva la grafica e propone post social, email e funnel
+a6972	Nella libreria media / usa…
+a6973	Scarica
+a6974	Formato
+a6975	Cosa?
+a6976	Tutta la board
+a6977	Selezione ({n})
+a6978	Un riquadro / Artboard
+a6979	Una pagina per riquadro
+a6980	Tema scuro
+a6981	Sfondo trasparente
+a6982	{length} pagine
+a6983	{w} × {h} px
+a6984	· vettoriale, il testo resta testo
+a6985	· vettoriale, pronto per la stampa
+a6986	Le card CRM mostrano i dati aggiornati al momento.
+a6987	Niente da esportare.
+a6988	Usa grafica
+a6989	Torna all'esportazione
+a6990	Ora è nella libreria media e da lì puoi usarla in post social, email e funnel.
+a6991	Link
+a6992	Post social
+a6993	Email
+a6994	Pagina funnel
+a6995	Ancora nessun canale social connesso.
+a6996	Vai al Social Planner
+a6997	– poi puoi programmare le grafiche direttamente come bozze.
+a6998	Testo del post
+a6999	ad es. Novità: {board}
+a7000	Salvato come bozza nel Social Planner
+a7001	Salva come bozza
+a7002	Crea una nuova campagna email come bozza: la grafica è già nel testo. Destinatari e invio li scegli nell'editor della campagna.
+a7003	Oggetto
+a7004	Crea bozza email
+a7005	Ancora nessun funnel. Inizia da “Funnel e siti web”, oppure progetta le pagine come riquadri e usa “Riquadri → pagine funnel”.
+a7006	Funnel
+a7007	Pagina
+a7008	Nuova pagina
+a7009	In fondo a “{name}”
+a7010	Immagine inserita nel funnel
+a7011	Condividi
+a7012	Team
+a7013	Link pubblico
+a7014	Tutti quelli con accesso a questo progetto
+a7015	Solo il proprietario può cambiarlo.
+a7016	possono modificare
+a7017	possono visualizzare e commentare
+a7018	non hanno accesso (privata)
+a7019	Il tuo ruolo:
+a7020	Modifica
+a7021	Visualizza
+a7022	Persone
+a7023	Proprietario
+a7024	Agenzia
+a7025	Ruolo di {name}
+a7026	come il team ({role})
+a7027	modifica
+a7028	sola lettura
+a7029	nessun accesso
+a7030	sola visualizzazione
+a7031	Proprietario
+a7032	Chi ha il link vede la board: solo visualizzazione, senza bisogno di accedere, con zoom e spostamento. Lì le card CRM non mostrano dati live, solo la loro forma. Puoi revocare un link in qualsiasi momento.
+a7033	Nome, ad es. “Cliente Rossi”
+a7034	Link creato
+a7035	Crea link
+a7036	I link li crea il proprietario della board.
+a7037	di {name}
+a7038	visualizzazioni
+a7039	· ultima {v0}
+a7040	revocato {when}
+a7041	Vuoi revocare questo link? Poi non funzionerà più.
+a7042	Link revocato
+a7043	Revoca
+a7044	Ancora nessun link.
+a7045	Versione salvata
+a7046	Versioni
+a7047	Mentre ci si lavora, la board salva da sola una versione ogni 30 minuti. Puoi creare le tue versioni quando vuoi e ripristinarne una vecchia senza perdere nulla (prima viene salvato lo stato attuale).
+a7048	Nome della versione, ad es. “Prima dell'incontro col cliente”
+a7049	Salva versione
+a7050	Versione
+a7051	elementi
+a7052	automatica
+a7053	Vuoi ripristinare questa versione? Prima lo stato attuale viene salvato come versione.
+a7054	Versione ripristinata
+a7055	Ripristina
+a7056	Elimina versione
+a7057	Vuoi eliminare questa versione?
+a7058	Ancora nessuna versione.
+a7059	Eliminare definitivamente la board “{name}”? Tutti gli elementi, i commenti e le versioni andranno persi.
+a7060	Board eliminata
+a7061	Nome
+a7062	Griglia
+a7063	Punti
+a7064	Linee
+a7065	Nessuna griglia
+a7066	Aggancia alla griglia
+a7067	Nuove forme “Disegnato a mano”
+a7068	Board duplicata
+a7069	Duplica board
+a7070	Sconosciuto
+a7071	completata
+a7072	scadenza {date}
+a7073.one	{n} opportunità aperta
+a7073.other	{n} opportunità aperte
+a7074	Questo progetto
+a7075	Metriche del sub-account
+a7076	Card live inserita
+a7077	{length} card live inserite
+a7078	Inserisci card CRM live
+a7079	Selezionate: {length}
+a7080	Le card mostrano sempre lo stato attuale del record.
+a7081	Inserisci {length} card
+a7082	Cerca {v0}…
+a7083	Rimuovi contatto
+a7084	Cerca contatto (facoltativo)
+a7085	Attività creata
+a7086	{n} attività create
+a7087	Crea {n} attività
+a7088	Crea attività
+a7089	La prima riga di ogni nota diventa il titolo, il resto la descrizione. La nota viene sostituita da una card live dell'attività.
+a7090	Scadenza (facoltativa)
+a7091	Mantieni la nota (oltre alla card)
+a7092	Opportunità creata
+a7093	{n} opportunità create
+a7094	Crea {n} opportunità
+a7095	Crea opportunità
+a7096	Titolo = prima riga della nota. Se contiene un importo come “5.000 €”, diventa il valore dell'opportunità. La nota viene sostituita da una card live dell'opportunità.
+a7097	Fase
+a7098	Un'opportunità è sempre legata a un contatto.
+a7099	Crea un nuovo contatto dal titolo della nota
+a7100	Disegna
+a7101	Disegna trigger, passaggi e diramazioni di un'automazione come diagramma di flusso. Il riquadro rimanda al workflow.
+a7102	Ancora nessuna automazione.
+a7103	bozza
+a7104	{name} (da Canvas)
+a7105	Bozza di workflow creata
+a7106	Apri workflow
+a7107.one	con {n} passaggio
+a7107.other	con {n} passaggi
+a7108	è salvato come
+a7109	– si avvia solo dopo che l'hai controllato nell'editor e attivato.
+a7110	Crea bozza
+a7111	L'inizio (senza freccia in entrata) diventa il trigger, ogni forma un passaggio: “Email…”, “SMS…”, “Wait 2 days”, “Tag:…”, altrimenti un'attività. I rombi diventano diramazioni se/altrimenti. Controlli tutto nell'editor dei workflow.
+a7112	Nome del workflow
+a7113	Quale parte della board?
+a7114	Un riquadro
+a7115	Pagine funnel create
+a7116	Apri funnel
+a7117.one	{n} pagina creata dai riquadri. Intestazioni, testi, immagini e pulsanti sono stati ripresi: rifinisci nell'editor del funnel.
+a7117.other	{n} pagine create dai riquadri. Intestazioni, testi, immagini e pulsanti sono stati ripresi: rifinisci nell'editor del funnel.
+a7118	Crea pagine funnel
+a7119	Sulla board non ci sono ancora riquadri. Crea un riquadro per ogni pagina (ad es. “Mobile 390” o “Desktop 1440”) e progettalo.
+a7120	Ogni riquadro scelto diventa una pagina, da sinistra a destra. I testi diventano intestazioni e paragrafi, le forme colorate con testo diventano pulsanti, le immagini restano immagini.
+a7121	Destinazione
+a7122	Nuovo funnel
+a7123	Aggiungi a “{name}”
+a7124	Nome del funnel
+a7125	Questa board è stata eliminata
+a7126	Caricamento del record…
+a7127.one	{n} attività creata: card live sulla board
+a7127.other	{n} attività create: card live sulla board
+a7128	Torna a tutte le board
+a7129	Tutte le board
+a7130	Nome della board
+a7131	Sola lettura
+a7132	Connessione assente: le modifiche verranno inviate al suo ripristino
+a7133	Salvataggio…
+a7134	Salvato, connesso in tempo reale
+a7135	Offline
+a7136	Live
+a7137	Commenti
+a7138	Esporta
+a7139	Board vuota
+a7140	Inizia a disegnare (strumenti in alto), scegli un modello o fai disegnare qualcosa all'IA.
+a7141	Scegli modello
+a7142	Fai disegnare l'IA
+a7143	Annulla modifica (Ctrl Z)
+a7144	Annulla modifica
+a7145	Ripeti (Ctrl Y)
+a7146	Ripeti
+a7147	Riduci
+a7148	Adatta tutto (⇧ 1)
+a7149	Ingrandisci
+a7150	Minimappa
+a7151	Nessuna anteprima
+a7152	Tutti
+a7153	Brainstorming
+a7154	Processi
+a7155	Strategia
+a7156	Design
+a7157	Il modello finisce al centro della vista e poi si modifica come tutto il resto (Ctrl Z lo rimuove).
+a7158	Solo PNG, JPG, GIF o WebP
+a7159	Inserisci immagine
+a7160	Carica
+a7161	Libreria media
+a7162	Immagine IA
+a7163	Trascina qui le immagini o
+a7164	scegli i file
+a7165	PNG, JPG, GIF o WebP fino a 8 MB. Puoi anche trascinare le immagini direttamente sulla board o incollarle con Ctrl V. Finiscono nella libreria media.
+a7166	Descrivi l'immagine: viene creata con il tuo provider IA (Studio IA), salvata nella libreria media e messa sulla board.
+a7167	Genera immagine IA
+a7168	Ancora nessuna immagine nella libreria media.
+a7169	Inserisci icona
+a7170	Cerca: persona, calendario, euro…
+a7171	Cerca icone
+a7172	Nessuna icona trovata.
+a7173	Applica
+a7174	Riga {v0}, colonna {v1}
+a7175	Elimina riga
+a7176	Elimina colonna
+a7177	+ Riga
+a7178	+ Colonna
+a7179	La prima riga è l'intestazione
+a7180	Suggerimento: copia le celle da Excel o Google Sheets e incollale in una cella.
+a7181	Barre
+a7182	Area
+a7183	Torta
+a7184	Anello
+a7185	Valori
+a7186	Valore {n}
+a7187	Modifica grafico
+a7188	Titolo
+a7189	ad es. Fatturato per mese
+a7190	Etichetta
+a7191	Serie {v0}
+a7192	Aggiungi serie
+a7193	Etichetta {v0}
+a7194	Suggerimento: copia una tabella da Excel o Sheets (prima riga = nomi delle serie) e incollala qui.
+a7195	Diagramma di flusso
+a7196	flowchart TD\n  A([Richiesta]) --> B{Va bene?}\n  B -->|Sì| C[Invia preventivo]\n  B -->|No| D[Rifiuto]\n  C --> E([Chiusura])
+a7197	Mappa mentale
+a7198	mindmap\n  root((Campagna d'autunno))\n    Canali\n      Email\n      Social\n    Contenuti\n      Blog\n      Video
+a7199	Sequenza
+a7200	sequenceDiagram\n  Cliente->>Modulo: Richiesta\n  Modulo->>CRM: Crea contatto\n  CRM-->>Cliente: Conferma
+a7201	Impossibile leggere
+a7202	Testo Mermaid
+a7203	Supportati: flowchart/graph, mindmap e sequenceDiagram. Le frecce restano attaccate alle forme.
+a7204	Crea board
+a7205	Nuova board
+a7206	ad es. Campagna d'autunno
+a7207	Chi nel progetto può vederla?
+a7208	Tutti possono modificare
+a7209	Tutti possono visualizzare
+a7210	Solo io (privata)
+a7211	Vuota
+a7212	Una superficie infinita per disegnare.
+a7213	Board infinite per disegnare, pianificare e progettare, con dati live dal CRM.
+a7214	Cerca board
+a7215	Nuova board con l'IA: “Percorso cliente per il nostro corso online”, “Wireframe di una landing page”…
+a7216	Fai disegnare una board all'IA
+a7217	L'IA sta disegnando…
+a7218	Fai disegnare
+a7219.one	C'è {n} commento aperto che ti menziona.
+a7219.other	Ci sono {n} commenti aperti che ti menzionano.
+a7220	Crea la prima board
+a7221	Nessuna board trovata.
+a7222	Ancora nessuna board. Parti da zero, da un modello o fai disegnare qualcosa all'IA.
+a7223	Apri {name}
+a7224.one	{n} elemento · {when}
+a7224.other	{n} elementi · {when}
+a7225	Privata
+a7226	Duplica {name}
+a7227	Elimina {name}
+a7228	Su Mac vale ⌘ al posto di Ctrl. Con il mouse: il clic destro apre il menu contestuale, il doppio clic su un punto vuoto crea un testo.
+a7229	Vista
+a7230	H o Barra spaziatrice + trascina
+a7231	Sposta la board
+a7232	Q o Ctrl + trascina
+a7233	Selezione a lazo
+a7234	Rettangolo · ellisse · rombo

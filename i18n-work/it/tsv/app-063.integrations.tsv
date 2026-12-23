@@ -1,0 +1,273 @@
+a13449	{v0} connesso
+a13450	App
+a13451	{v0}: la connessione è ancora in verifica. Clicca “Aggiorna” tra poco
+a13452	Connessione non riuscita
+a13453	Questa azione non richiede dati.
+a13454	Sì
+a13455	No
+a13456	un valore per riga o lista JSON
+a13457	come JSON
+a13458	Numero
+a13459	Altri campi ({length})
+a13460	App e integrazioni
+a13461	Integrazioni incluse, oltre 250 app tramite Composio e connessioni dirette: tutto ciò che questo sub-account ha connesso.
+a13462	Catalogo
+a13463	App Composio
+a13464	Eventi app
+a13465	IA e MCP
+a13466	Connessioni dirette
+a13467	Contabilità
+a13468	Nango
+a13469	Server MCP
+a13470	“{term}” tramite Composio
+a13471	Oltre 250 altre app tramite Composio
+a13472	Slack, Notion, HubSpot, Shopify, Google Sheets, Calendly e altre con accesso gestito:
+a13473	inserisci una chiave Composio in Agenzia → Integrazioni → Configurazione.
+a13474	l'agenzia deve configurare Composio una volta.
+a13475	Sfoglia tutte le app Composio →
+a13476	Nessuna app Composio trovata.
+a13477	{tools_count} azioni
+a13478	· {triggers_count} eventi
+a13479	senza accesso
+a13480	Riconnetti
+a13481	Connetti
+a13482	Composio
+a13483	configurato
+a13484	non configurato
+a13485	Composio connette oltre 250 app con accesso gestito (OAuth, chiavi API). Per Composio questo sub-account è l'utente
+a13486	– le sue connessioni sono separate da quelle degli altri sub-account.
+a13487	In uso:
+a13488	Inserisci la chiave una volta per l'agenzia (Agenzia → Integrazioni → Configurazione) o qui solo per questo sub-account.
+a13489	L'agenzia non ha ancora configurato Composio. Se vuoi, puoi inserire qui una tua chiave.
+a13490	Testa connessione
+a13491	Cambia chiave propria
+a13492	Chiave propria per questo sub-account
+a13493	Rimuovere la tua chiave Composio? Le app connesse con questa chiave non funzioneranno più.
+a13494	Rimosso
+a13495	Rimuovi chiave propria
+a13496.one	configurazione di autenticazione
+a13496.other	configurazioni di autenticazione
+a13497	nel progetto Composio
+a13498	· il webhook punta a HyperLevel
+a13499	· il webhook punta altrove (gli eventi app arrivano comunque)
+a13500	· il webhook viene creato al primo evento app
+a13501	Chiave API Composio
+a13502	Composio → Settings → API Keys. Viene salvata cifrata e non viene più mostrata.
+a13503	salvata {override_hint}
+a13504	App connesse
+a13505	Stato aggiornato
+a13506	Aggiorna
+a13507	dal {v0}
+a13508	Disconnettere {toolkit_name}? La connessione viene eliminata anche in Composio; i workflow con questa app daranno errore.
+a13509	Disconnesso
+a13510	Disconnetti
+a13511	Ancora nessuna app connessa: cercala qui sotto e clicca “Connetti”.
+a13512	Catalogo app
+a13513	Cerca: Shopify, HubSpot, Typeform, Calendly…
+a13514	Sfoglia le app Composio
+a13515	Carica altro
+a13516	Nessuna app corrisponde alla ricerca.
+a13517	Prima configura Composio (scheda “App Composio”).
+a13518	+ Evento app
+a13519	Un nuovo ordine Shopify, una risposta Typeform, una prenotazione Calendly o una issue GitHub crea il contatto (tramite email/telefono) e avvia i workflow con il trigger
+a13520	“Evento app (Composio)”
+a13521	. Tutti i campi sono disponibili lì come
+a13522	Prima connetti un'app (scheda “App Composio”).
+a13523	Evento
+a13524	Ricevuto
+a13525	· Tag: {v0}
+a13526	in pausa
+a13527	Errore
+a13528	· ultimo {v0}
+a13529	Registro
+a13530	Campi
+a13531	In pausa
+a13532	Attivo
+a13533	Metti in pausa
+a13534	Attiva
+a13535	Eliminare “{name}”? Il trigger viene rimosso anche in Composio.
+a13536	Ancora nessun evento app sottoscritto.
+a13537	Composio invia a
+a13538	(firmato, gli invii ripetuti vengono riconosciuti).
+a13539	Sottoscrivi evento app
+a13540	Sottoscritto: ora scegli nel workflow il trigger “Evento app (Composio)”
+a13541	Sottoscrivi
+a13542	Questa app non ha eventi in Composio.
+a13543	Tag per il contatto (facoltativo)
+a13544	Senza corrispondenza dei campi, HyperLevel cerca da sé email, telefono e nome nell'evento. Puoi impostare la corrispondenza in seguito in “Campi”.
+a13545	Registro: {name}
+a13546	Dati
+a13547	Ancora nessun evento ricevuto.
+a13548	Campo: {label}
+a13549	L'esempio non è un JSON valido
+a13550	Campi: {name}
+a13551	Vuoto = automatico (primo indirizzo email, numero di telefono e nome nell'evento). Percorsi con punti, ad es.
+a13552	Percorso nell'evento
+a13553	Campo contatto
+a13554	+ Corrispondenza
+a13555	Tag per il contatto
+a13556	Evento di esempio (facoltativo, JSON)
+a13557	Vuoto = l'ultimo evento ricevuto.
+a13558	Anteprima
+a13559	nessun contatto
+a13560	Permessi per IA e MCP
+a13561	Solo queste azioni delle app possono essere usate dall'assistente IA (passaggio “Agente IA con app”) e da un client MCP come Claude o Codex tramite
+a13562	per eseguirle. I workflow con “Esegui azione app” non richiedono permessi.
+a13563	Prima connetti un'app.
+a13564	Altri permessi:
+a13565	Rimuovi {a}
+a13566	Permessi salvati
+a13567	MCP: Claude e Codex in tutte le app
+a13568	Il server MCP di HyperLevel (
+a13569	, chiave in Impostazioni → API e webhook o Agenzia → API e MCP) ha lo strumento
+a13570	mode: "search"
+a13571	trova le azioni consentite con i relativi input,
+a13572	mode: "execute"
+a13573	ne esegue una, sempre nel sub-account della chiave o in quello indicato in
+a13574	Ultime chiamate
+a13575	tramite
+a13576	Ancora nessuna azione app eseguita.
+a13577	tutte le azioni
+a13578	Cerca azione, ad es. “invia messaggio”
+a13579	consentita
+a13580	+ Consenti
+a13581	Prova l'IA con le app
+a13582	L'assistente IA pianifica passo dopo passo, cerca le azioni consentite e le esegue. Ogni passaggio conta nel limite mensile IA; le azioni hanno effetto reale nell'app.
+a13583	ad es. Invia in Slack #vendite un breve riepilogo dei nuovi lead di oggi.
+a13584	In corso…
+a13585	Esegui
+a13586	Ricerca
+a13587	Azione {tool}
+a13588	Risposta
+a13589	Composio (oltre 250 app)
+a13590	Una chiave di progetto di
+a13591	per tutti i sub-account: Slack, Notion, HubSpot, Shopify, Google Sheets e altre con accesso gestito. Ogni sub-account connette i propri account; un sub-account può anche usare una chiave propria.
+a13592	Chiave API
+a13593	Composio → Settings → API Keys (chiave di progetto). Viene salvata cifrata.
+a13594	dall'ambiente
+a13595	salvata
+a13596	Rimuovere la chiave Composio dell'agenzia? Le app connesse dai sub-account non funzioneranno più.
+a13597	connesso
+a13598	· il webhook punta a un altro indirizzo
+a13599	· ancora nessun webhook
+a13600	app connesse in
+a13601	sub-account
+a13602	· {overrides} sub-account con chiave propria
+a13603	. Gli eventi app arrivano
+a13604	– HyperLevel configura da sé il webhook alla prima sottoscrizione.
+a13605	Ancora nessuna app connessa.
+a13606	App → App Composio
+a13607	Azione
+a13608	Cerca, ad es. “send”, “create”, “row”
+a13609	Cerca azione…
+a13610	Selezionata:
+a13611	App non connessa
+a13612	Usa il risultato (facoltativo)
+a13613	Percorso nel risultato → campo contatto, ad es.
+a13614	→ campo personalizzato. I passaggi successivi leggono il risultato come
+a13615	ad es. data.id
+a13616	Gli errori (ad es. app rifiutata) compaiono nella cronologia del contatto; in caso di brevi interruzioni di Composio si riprova automaticamente. “Interrompi in caso di errore” nelle impostazioni del workflow termina allora il workflow.
+a13617	Attività per l'IA
+a13618	L'IA può usare solo le azioni consentite in App → IA e MCP.
+a13619	ad es. Crea un'opportunità in HubSpot per {{contact.name}} ({{contact.email}}) e pubblicala in Slack #vendite.
+a13620	Salva la risposta in (facoltativo)
+a13621	non salvare
+a13622	Evento app
+a13623	qualsiasi evento app
+a13624	App → Eventi app
+a13625	– i campi dell'evento sono disponibili come
+a13626	, oltre a
+a13627	e
+a13628	Nango (app OAuth proprie)
+a13629	Centinaia di API tramite
+a13630	: cloud o self-hosted. Crei una volta per provider la tua app OAuth nella dashboard Nango; poi i sub-account cliccano solo “Connetti”. Nango è distribuito con Elastic License 2.0 (codice disponibile, non OSI); la versione gratuita self-hosted supporta accesso + proxy, esattamente ciò che usa HyperLevel.
+a13631	Indirizzo Nango
+a13632	Nango Cloud: https://api.nango.dev · self-hosted: l'indirizzo del server (ad es. https://nango.example.com o http://nango-server:3003 nella stessa rete Docker).
+a13633	Nango Cloud
+a13634	Self-hosted
+a13635	Secret key
+a13636	Nango → Environment Settings → Secret Key (per ambiente, ad es. prod). Viene salvata cifrata e non viene più mostrata.
+a13637	(dall'ambiente)
+a13638	Webhook, Connect UI, rete interna
+a13639	Chiave di firma webhook (facoltativa)
+a13640	Nango Cloud/Enterprise: Environment Settings → Webhooks → Signing key. URL webhook in Nango:
+a13641	. Senza webhook (versione gratuita self-hosted) HyperLevel sincronizza quando torni.
+a13642	•••••••• salvata
+a13643	Indirizzo Connect UI (facoltativo)
+a13644	Necessario solo se la tua versione di Nango non restituisce un connect_link (self-hosted: NANGO_PUBLIC_CONNECT_URL, ad es. https://connect.nango.example.com).
+a13645	Consenti rete interna (Nango gira nella stessa rete Docker o LAN)
+a13646	Rimuovere l'accesso Nango dell'agenzia? Le app connesse dai sub-account non funzioneranno più.
+a13647.one	integrazione
+a13647.other	integrazioni
+a13648	in Nango
+a13649	– crea la prima nella dashboard Nango
+a13650	Connessioni in
+a13651	sub-account. Chi configura cosa (l'agenzia una volta per provider, gli utenti solo “Connetti”):
+a13652	{integration} connesso
+a13653	App con accesso tramite Nango, con le app OAuth dell'agenzia. Per Nango questo sub-account è l'utente
+a13654	; le sue connessioni sono separate da quelle degli altri sub-account. “Connetti” porta direttamente all'accesso dell'app (senza popup); poi torna qui con “Indietro” o chiudendo la scheda e la connessione compare automaticamente.
+a13655	Inserisci Nango una volta in Agenzia → Integrazioni → Configurazione.
+a13656	L'agenzia non ha ancora configurato Nango.
+a13657	Accesso in corso:
+a13658	Verifica stato
+a13659	Integrazioni in Nango
+a13660	Cerca…
+a13661	In Nango non è ancora stata creata nessuna integrazione: lo fa l'agenzia una volta nella dashboard Nango (app OAuth propria per ogni provider).
+a13662	tramite Nango
+a13663	HyperLevel supporta ID integrazione con lettere, cifre e . _ - ~ @
+a13664	ID non supportato
+a13665	Connesso tramite Nango
+a13666	· dal {v0}
+a13667	Disconnettere {integration}? La connessione viene eliminata anche in Nango; i workflow che la usano daranno errore.
+a13668	Ancora niente di connesso: scegli un'integrazione qui sotto e clicca “Connetti”.
+a13669	L'agente IA e i client MCP (Claude, Codex … tramite
+a13670	) possono fare solo ciò che è indicato qui. I workflow non richiedono permessi. “Sola lettura” consente solo chiamate GET, che l'agente esegue senza chiedere conferma.
+a13671	Sola lettura (GET)
+a13672	Tutto (anche in scrittura)
+a13673	tutti i percorsi, o ad es. /repos/*
+a13674	Prima connetti un'integrazione.
+a13675	Salva permessi
+a13676	Ancora nessuna chiamata.
+a13677	“{v0}” tramite Nango
+a13678	Altre app tramite Nango (app OAuth dell'agenzia)
+a13679	Tutte le integrazioni Nango →
+a13680	Ancora nessuna connessione tramite Nango.
+a13681	App → Nango
+a13682	Integrazione
+a13683	Metodo
+a13684	Percorso API
+a13685	Inizia con /, ad es. /user, /crm/v3/objects/contacts o /repos/{{event.repo}}/issues. Nango aggiunge l'indirizzo base e l'accesso.
+a13686	Query (facoltativa)
+a13687	a=1&b={{contact.email}} o oggetto JSON
+a13688	Body (JSON)
+a13689	Segnaposto nei testi: {{contact.first_name}}…
+a13691	Percorso nella risposta → campo contatto, ad es.
+a13692	o
+a13693	. I passaggi successivi leggono la risposta come
+a13694	ad es. id
+a13695	Considera errori gli errori HTTP dell'API (4xx/5xx)
+a13696	Assegnato
+a13697	Verranno creati fino a {toCreate} nuovi progetti in Todoist{v0}. Attivare comunque?
+a13698	– il piano gratuito consente solo 5 progetti
+a13699	Sincronizzato
+a13700	Automatico: “{name}”
+a13701	{name} (In arrivo)
+a13702	Scegli progetto esistente…
+a13703	La sezione viene creata alla prossima sincronizzazione (in “{name}”)
+a13704	Il progetto viene creato alla prossima sincronizzazione
+a13705	(sotto “{name}”)
+a13706	Todoist
+a13707	Sincronizza le attività in entrambe le direzioni con il tuo Todoist: titolo, descrizione (con link di ritorno), scadenza, completamento ed eliminazione. Predefinito: un progetto “HyperLevel” con una sezione per sub-account. Modifiche ogni 3 minuti, sincronizzazione completa una volta al giorno; ciò che modifichi qui viene inviato dopo pochi secondi.
+a13708	Token API personale
+a13709	Todoist → Impostazioni → Integrazioni → Sviluppatore → copia il token API (resta cifrato qui)
+a13710	•••••••• {token_hint} (salvato)
+a13711	piano gratuito
+a13712	non connesso
+a13713	Connesso
+a13714	Salva e testa
+a13715	Disconnettere Todoist? Le attività restano in entrambi i sistemi, la sincronizzazione si ferma.
+a13716	Sincronizzazione attiva
+a13717	Con “Un progetto per sub-account” la sincronizzazione parte solo quando la attivi.
+a13718	Struttura in Todoist
+a13719	Un progetto con una sezione per sub-account: rientra anche nel piano gratuito (max 5 progetti, 20 sezioni per progetto).
+a13720	Piano gratuito: al massimo 5 progetti. Con più sub-account scegli “Un progetto con sezioni”.

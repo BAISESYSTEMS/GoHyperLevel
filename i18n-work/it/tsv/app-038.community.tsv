@@ -1,0 +1,386 @@
+a8818	Corsi: {list}
+a8819	Tag: {list}
+a8820	Nuovo gruppo
+a8821	Parte con i canali Generale, Presentazioni e Annunci (solo team). Accesso: tutti nell'area membri, modificabile.
+a8822	ad es. Mastermind
+a8823	Descrizione (facoltativa)
+a8824	Area membri
+a8825	Indirizzo della community
+a8826	I membri accedono con la loro email, come per i corsi (link di accesso). Anche chi ha accesso solo tramite un gruppo (tag o corso) può accedere.
+a8827	Riepilogo giornaliero
+a8828	Invia ai membri per email, una volta al giorno, le notifiche non lette
+a8829	Dalle ore
+a8830	Nel fuso orario del sub-account. Invio tramite Impostazioni → Email e SMS (SMTP); i membri possono disattivarlo nel profilo.
+a8831	{h}:00
+a8832	Gruppi con canali, post, appuntamenti e classifica nell'area membri
+a8833	+ Nuovo gruppo
+a8834	Gruppi
+a8835	Segnalazioni
+a8836	Impostazioni
+a8837	Attivo
+a8838	Archiviato
+a8839	membri ·
+a8840	post
+a8841	· {upcoming_events} appuntamenti
+a8842	segnalazioni aperte
+a8843	Crea il primo gruppo
+a8844	Ancora nessuna community. Crea un gruppo: i membri scrivono post, commentano, raccolgono punti e vedono i vostri appuntamenti nell'area membri.
+a8845	Eliminare definitivamente?
+a8846	Segnalazione scartata
+a8847	Nascosto
+a8848	Aperte
+a8849	Risolte
+a8850	Scartate
+a8851	I membri segnalano post e commenti nell'area membri. Raggiunto il numero di segnalazioni impostato, il contenuto viene nascosto automaticamente finché non decidi.
+a8852	{kind} in “{group}”
+a8853	Post
+a8854	Commento
+a8855	aperta
+a8856	risolta
+a8857	scartata
+a8858	nascosto
+a8859	Segnalato da
+a8860	un contatto eliminato
+a8861	· Motivo: “{reason}”
+a8862	Il contenuto nel frattempo è stato eliminato.
+a8863	Visualizza
+a8864	Tutto a posto (scarta segnalazione)
+a8865	Nascondi
+a8866	Nessuna segnalazione aperta. 🎉
+a8867	Post pubblicato
+a8868	Post come team
+a8869	Pubblica
+a8870	Canale
+a8871	@handle menziona un membro (l'handle è nella scheda Membri).
+a8872	Fissa in alto
+a8873	Notifica tutti i membri del gruppo (campanella + email giornaliera)
+a8874	Eliminare il commento (con le risposte)?
+a8875	Risposta pubblicata
+a8876	Rispondi
+a8877	Mostra
+a8878	(Team)
+a8879	· Apri contatto
+a8880	commenti
+a8881	– I membri non vedono questo post.
+a8882	Ancora nessuno.
+a8883	Risposta a {v0}
+a8884	Rispondi come team
+a8885	Risposta al post anziché commento
+a8886	Eliminare il post “{title}” con tutti i commenti? I relativi punti vengono annullati.
+a8887	+ Post come team
+a8888	Tutti i canali
+a8889	Visibile
+a8890	Fissato
+a8891	· immagini: {length}
+a8892	Non più fissato
+a8893	Stacca
+a8894	Fissa
+a8895	Di nuovo visibile
+a8896	Scrivi il primo post
+a8897	Ancora nessun post
+a8898	con questo filtro
+a8899	Canale salvato
+a8900	Eliminare il canale “{name}”? I suoi post verranno spostati in “{name2}”.
+a8901	Canale eliminato
+a8902	Canale creato
+a8903	I canali organizzano i post (ad es. Generale, Domande, Successi). Le categorie raggruppano i canali nella barra laterale. “Solo team” = i membri leggono e commentano, ma non scrivono post.
+a8904	Emoji
+a8905	Categoria
+a8906	Solo team
+a8907	Emoji canale {v0}
+a8908	Nome canale {v0}
+a8909	Categoria canale {v0}
+a8910	facoltativo
+a8911	Descrizione canale {v0}
+a8912	Solo il team scrive nel canale {v0}
+a8913	su
+a8914	giù
+a8915	Nuovo canale
+a8916	ad es. Domande
+a8917	+ Canale
+a8918	Bloccato
+a8919	Blocco rimosso
+a8920	Cerca membro…
+a8921	Importa / Esporta
+a8922	I membri compaiono qui appena aprono il gruppo per la prima volta. Chi ha accesso si decide in “Impostazioni”.
+a8923	Membro
+a8924	Livello
+a8925	Punti
+a8926	Post / commenti
+a8927	Membro dal
+a8928	Ultima visita
+a8929	bloccato
+a8930	Sblocca
+a8931	Blocca
+a8932	Ancora nessun membro.
+a8933	Blocca {v0}
+a8934	I membri bloccati non vedono più il gruppo (altri gruppi e corsi restano). Puoi rimuovere il blocco in qualsiasi momento.
+a8935	Motivo (solo per il team)
+a8936	Nascondi tutti i post e i commenti del membro
+a8937	7 giorni
+a8938	30 giorni
+a8939	Punti nel periodo
+a8940	Ancora nessun punto in questo periodo.
+a8941	Appuntamento salvato
+a8942	Modifica appuntamento
+a8943	Nuovo appuntamento
+a8944	ad es. Q&A live
+a8945	Inizio
+a8946	Fine
+a8947	vuoto = 1 ora
+a8948	Link (Zoom, Jitsi, Google Meet…)
+a8949	L'indirizzo deve iniziare con https:// e i membri vedono “Partecipa”.
+a8950	Descrizione (facoltativa, Markdown)
+a8951	Notifica i membri del gruppo
+a8952	+ Appuntamento
+a8953	In arrivo
+a8954	Passati
+a8955	Gli appuntamenti compaiono nel calendario del gruppo, con link “Partecipa” e file di calendario (.ics).
+a8956	Eliminare l'appuntamento “{title}”?
+a8957	Nessun appuntamento passato.
+a8958	Nessun appuntamento in programma.
+a8959	Gruppo
+a8960	Indirizzo
+a8961	Markdown; compare nell'area membri in “Informazioni sul gruppo”.
+a8962	Immagine di copertina
+a8963	Archiviato (invisibile ai membri)
+a8964	Accesso
+a8965	Chi vede il gruppo?
+a8966	I membri entrano dalla pagina pubblica. Piani, prezzi, domande e approvazione si impostano nella scheda “Iscrizione”.
+a8967	Partecipanti a questi corsi
+a8968	Ancora nessun corso.
+a8969	Contatti con uno di questi tag
+a8970	ad es. community, assegnato tramite modulo, acquisto o workflow. Questi contatti possono accedere all'area membri anche senza un corso.
+a8971	Chiunque possa accedere all'area membri (accesso attivo a un corso o a un altro gruppo tramite tag/corso).
+a8972	Moderazione
+a8973	Filtro parole
+a8974	Parole intere, maiuscole e minuscole indifferenti; parola* trova tutte le parole che iniziano così.
+a8975	Parola + Invio
+a8976	In caso di corrispondenza
+a8977	Sostituisci con ***
+a8978	Rifiuta il post
+a8979	Post / ora
+a8980	per membro, 0 = illimitato
+a8981	Commenti / ora
+a8982	Nascondi in automatico da
+a8983	segnalazioni, 0 = mai
+a8984	Punti e livelli
+a8985	Punti per post
+a8986	Punti per commento
+a8987	Punti per “Mi piace” ricevuto
+a8988	Nome livello {v0}
+a8989	Punti livello {v0}
+a8990	Sblocca un corso a un livello (facoltativo)
+a8991	da {name}
+a8992	Scegli corso…
+a8993	+ Sblocco
+a8994	Chi raggiunge il livello ottiene l'accesso al corso (fonte “Livello community”). Si avvia anche il trigger del workflow “Livello raggiunto”.
+a8995	Eliminare il gruppo “{name}” con tutti i post, i punti e gli appuntamenti?
+a8996	Gruppo eliminato
+a8997	Elimina gruppo
+a8998	Vai alla community
+a8999	post ·
+a9000	nell'area membri ↗
+a9001	← Community
+a9002	Canali
+a9003	Membri ({n})
+a9004	Appuntamenti
+a9005	Classifica
+a9006	Iscrizione
+a9007	Numeri
+a9008	Crescita
+a9009	Attivazione
+a9010	Messaggi
+a9011	ogni gruppo
+a9012	Livello (vuoto = tutti)
+a9014	Al momento i membri entrano così:
+a9015	La pagina di iscrizione, i piani, il pagamento e l'approvazione hanno effetto solo quando imposti l'accesso su “Iscrizione dalla pagina della community”. Chi è già dentro resta come membro gratuito.
+a9016	Cambiare l'accesso in “Iscrizione dalla pagina della community”? Chi è già nel gruppo resta come membro gratuito.
+a9017	Accesso cambiato
+a9018	Cambia ora
+a9019	Pagina pubblica
+a9020	Piani ({n})
+a9021	Richieste
+a9022	Abbonamenti
+a9023	Link di invito
+a9024	Codici sconto
+a9025	Pagina
+a9026	È la pagina che vedono i potenziali clienti: senza bisogno di accedere, con immagine di copertina o video, descrizione, prezzi e modulo di iscrizione.
+a9027	La pagina pubblica è raggiungibile
+a9028	Solo lettere minuscole, cifre e trattini.
+a9029	Link alla pagina
+a9030	Breve descrizione (una riga)
+a9031	ad es. Cresciamo insieme più in fretta
+a9032	Video (YouTube, Vimeo, Loom o link MP4)
+a9033	Chi siamo (Markdown)
+a9034	Vedi pagina ↗
+a9035	Chi può entrare, cosa chiedi e come ti tuteli?
+a9036	Approva prima le richieste (coda in “Richieste”)
+a9037	Mostra il numero di membri
+a9038	Mostra admin e moderatori
+a9039	Consenti i codici sconto anche direttamente nel checkout di Stripe
+a9040	Domande all'iscrizione (al massimo 3)
+a9041	Le risposte sono salvate sul contatto (come campo personalizzato) e nella richiesta.
+a9042	ad es. Qual è il tuo obiettivo?
+a9043	Domanda {v0}
+a9044	Obbligatorio
+a9045	Rimuovi domanda {v0}
+a9046	+ Aggiungi domanda
+a9047	Testo del consenso (casella all'iscrizione)
+a9048	ad es. Desidero ricevere novità via email.
+a9049	Link alle condizioni generali
+a9050	Link all'informativa sulla privacy
+a9051	Testo dopo l'iscrizione
+a9052	ad es. Ti diamo il benvenuto! Controlla la tua casella email.
+a9053	Motori di ricerca ed elenco
+a9054	La pagina ha titolo, descrizione, immagine di anteprima e dati strutturati per Google e i social network.
+a9055	Consenti ai motori di ricerca di indicizzare la pagina
+a9056	Titolo nei risultati di ricerca
+a9057	{name} – Community
+a9058	Descrizione nei risultati di ricerca
+a9059	Mostra nell'elenco pubblico
+a9060	Categoria nell'elenco
+a9061	ad es. Business, Fitness, Arte
+a9062	Stripe non è ancora connesso: i piani a pagamento si possono acquistare solo dopo aver inserito la tua chiave Stripe in Impostazioni → Pagamento.
+a9063	Consigliato
+a9064	Disattivato
+a9065	Gratis
+a9066	giorni di prova
+a9067	Membri
+a9068	· corsi: {length}
+a9069	· {grace_days} giorni di tolleranza in caso di problemi di pagamento
+a9070	Nuovo piano
+a9071	Un piano è un accesso con un prezzo proprio: gratuito, mensile o annuale (con periodo di prova) oppure una tantum (a vita). I prezzi vengono dai tuoi prodotti.
+a9072	+ Crea piano
+a9073	Eliminare il piano “{name}”?
+a9074	/ mese
+a9075	/ anno
+a9076	Piano “{name}”
+a9077	ad es. Pro
+a9078	Descrizione (una riga)
+a9079	Vantaggi (uno per riga, al massimo 8)
+a9080	Prezzo
+a9081	Senza prodotto il piano è gratuito. Il prodotto si crea in Vendite → Prodotti (pagamento mensile, annuale o una tantum).
+a9082	Prodotto (mensile o una tantum)
+a9083	Alternativa annuale (facoltativa)
+a9084	nessuna
+a9085	Periodo di prova gratuito (giorni)
+a9086	Solo con pagamento mensile o annuale.
+a9087	Tolleranza per problemi di pagamento (giorni)
+a9088	Per quanto tempo l'accesso resta aperto dopo un pagamento non riuscito.
+a9089	Dà accesso a questi corsi
+a9090	Tag per i membri di questo piano
+a9091	Metti in evidenza come “Consigliato”
+a9092	Proponi sulla pagina
+a9093	Piano
+a9094	· richiesta: {v0}
+a9095	· Codice {coupon_code}
+a9096	· Invito “{invite}”
+a9097	Approvata
+a9098	Approva
+a9099	Rifiuta
+a9100	in attesa di pagamento
+a9101	Nessuna richiesta aperta. Le nuove richieste compaiono qui appena qualcuno compila la pagina di iscrizione (e hai attivato “Approva prima le richieste”).
+a9102	Rifiuta la richiesta di {v0}
+a9103	Rifiutata
+a9104	Nota per la persona (inviata insieme, facoltativa)
+a9105	Nome o email…
+a9106	Tutti gli stati
+a9107	+ Aggiungi persona
+a9108	Persona
+a9109	Dal
+a9110	Piano cambiato
+a9111	fino al {v0}
+a9112	Rimuovere {v0} dalla community?
+a9113	Accesso terminato
+a9114	Termina
+a9115	Di nuovo attivo
+a9116	Riattiva
+a9117	Nessun abbonamento.
+a9118	Aggiungi persona
+a9119	Aggiunto
+a9120	Aggiungi
+a9121	La persona diventa subito membro (gratis, senza approvazione) e riceve un'email con il link alla community.
+a9122	Indirizzo email
+a9123	Nome (facoltativo)
+a9124	Primo piano attivo
+a9125	Link creato
+a9126	Nuovo link di invito
+a9127	Ogni link ti mostra chi è arrivato da lì e se ha pagato: ideale per partner, newsletter o post sui social.
+a9128	Nome (solo per te)
+a9129	ad es. Bio di Instagram
+a9130	Come scelto sulla pagina
+a9131	Periodo di prova proprio (giorni)
+a9132	Numero massimo di utilizzi
+a9133	Scade (facoltativo)
+a9134	Ammetti senza approvazione
+a9135	Crea link
+a9136	I tuoi link
+a9137	· {pending} in sospeso
+a9138	· {uses}/{max_uses} usati
+a9139	· fino al {v0}
+a9140	Disattivato
+a9141	Attivato
+a9142	Disattiva
+a9143	Attiva
+a9144	Elimina link
+a9145	Eliminare il link?
+a9146	Ancora nessun link.
+a9147	Codice creato
+a9148	Nuovo codice sconto
+a9149	Vale per i piani a pagamento mensile o annuale. Lo sconto viene detratto nel checkout di Stripe.
+a9150	Stripe non è ancora connesso: i codici sconto funzionano solo con Stripe.
+a9151	Codice
+a9152	BENVENUTO20
+a9153	Nome (facoltativo)
+a9154	Sconto
+a9155	Percentuale
+a9156	Importo in euro
+a9157	Euro
+a9158	Per quanto tempo
+a9159	Solo il primo pagamento
+a9160	Più mesi
+a9161	Per sempre
+a9162	Mesi
+a9163	Solo per questo piano
+a9164	Tutti i piani a pagamento
+a9165	Crea codice
+a9166	I tuoi codici
+a9167	{uses} usati
+a9168	Elimina codice
+a9169	Eliminare il codice {code}?
+a9170	Ancora nessun codice.
+a9171	Badge
+a9172	Vantaggi e sblocchi
+a9173	Sfide
+a9174	Live call
+a9175	Punti e classifica
+a9176	Manuale
+a9177	assegnati: {n}
+a9178	Assegna
+a9179	Nuovo badge
+a9180	I badge compaiono sul profilo. Li assegni a mano oppure li fai guadagnare con una regola (ad es. 10 post, attivo 30 giorni di fila).
+a9181	+ Crea badge
+a9182	Verificato
+a9183	Verifica ora le regole per tutti
+a9184	Badge “{name}”
+a9185	Eliminare il badge “{name}”? Scompare dai profili di tutti i membri.
+a9186	Simbolo (emoji)
+a9187	ad es. Presente fin dall'inizio
+a9188	Colore (facoltativo)
+a9189	Punti bonus
+a9190	Come si ottiene?
+a9191	A partire da quanto
+a9192	Chi soddisfa già il criterio?
+a9193	{preview} membri
+a9194	Assegna “{name}”
+a9195	Motivo (facoltativo, solo per te)
+a9196	Lo hanno già ({n})
+a9197	· automatico
+a9198	Ritirato
+a9199	Ritira
+a9200	Cosa si sblocca a ogni livello
+a9201	I corsi si impostano in Impostazioni → Livelli. Qui aggiungi codici sconto, download, link e testi, oltre ai canali bloccati (a destra).
+a9202	da {points} punti
+a9203	🎓 Corso: {c}
+a9204	💬 Canale: {c}

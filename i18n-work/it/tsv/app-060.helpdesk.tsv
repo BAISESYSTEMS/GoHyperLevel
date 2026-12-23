@@ -1,0 +1,380 @@
+a12686	Bassa
+a12687	Normale
+a12688	Alta
+a12689	Urgente
+a12690	Email
+a12691	SMS
+a12692	Live chat
+a12693	WhatsApp
+a12694	{n} min
+a12695	{n} h
+a12696	{n} g
+a12697	SLA rispettato
+a12698	SLA non rispettato
+a12699	Risposta
+a12700	SLA in pausa
+a12701	Risoluzione
+a12702	{kind} scaduta · {time}
+a12703	{kind} in scadenza · {time}
+a12704	{kind} tra {time}
+a12705	Scadenza prima risposta: {first} · scadenza risoluzione: {resolution}
+a12706	Contatto scelto
+a12707	cambia
+a12708	Nome, email o telefono…
+a12709	Ticket creato
+a12710	Nuovo ticket
+a12711	Crea ticket
+a12712	Oggetto
+a12713	vuoto = oggetto dell'ultimo messaggio
+a12714	Di cosa si tratta?
+a12715	vuoto = ultimo messaggio del contatto
+a12716	Priorità
+a12717	Categoria
+a12718	– automatico –
+a12719	Responsabile
+a12720	– secondo le regole –
+a12721	Scadenza (facoltativa)
+a12722.one	Eliminare {n} ticket?
+a12722.other	Eliminare {n} ticket?
+a12723.one	Unire {n} ticket in uno? Resta il primo scelto.
+a12723.other	Unire {n} ticket in uno? Resta il primo scelto.
+a12724	Uniti
+a12725.one	{n} ticket modificato
+a12725.other	{n} ticket modificati
+a12726	selezionati
+a12727	Imposta stato…
+a12728	Priorità…
+a12729	Assegna…
+a12730	– nessuno –
+a12731	Team…
+a12732	– nessun team –
+a12733	+ Tag
+a12734	Unisci
+a12735	Ticket
+a12736	 · SLA in pausa
+a12737	senza contatto
+a12738	Ticket #{number} “{subject}”
+a12739	Trascina qui
+a12740	Cerca: oggetto, contatto, #numero…
+a12741	Aperto
+a12742	Risolto
+a12743	Chiuso
+a12744	Qualsiasi priorità
+a12745	Tutti i responsabili
+a12746	Assegnati a me
+a12747	Non assegnato
+a12748	Tutti i team
+a12749	Senza team
+a12750	Tutte le categorie
+a12751	SLA: tutti
+a12752	A rischio
+a12753	In scadenza
+a12754	Superato
+a12755	Qualsiasi fonte
+a12756	Ultima modifica
+a12757	Ordinamento
+a12758	Ordina per SLA
+a12759	Più recenti
+a12760	Numero
+a12761	Vista
+a12762	Lista
+a12763	Kanban
+a12764	· condivisa
+a12765	Elimina la vista {name}
+a12766	Eliminare la vista “{name}”?
+a12767	Nome della vista
+a12768	Renderla visibile a tutto il team? (Annulla = solo per me)
+a12769	Vista salvata
+a12770	☆ Salva vista
+a12771	Reimposta filtri
+a12772.one	{n} ticket
+a12772.other	{n} ticket
+a12773	Seleziona tutto
+a12774	SLA
+a12775	Modificato
+a12776	Seleziona ticket {number}
+a12777	Crea il primo ticket
+a12778	Nessun ticket con questi filtri.
+a12779	Nessun ticket aperto: tutto risolto.
+a12780	Aperti (backlog)
+a12781	Nuovo
+a12782	Andamento dei ticket: aperti, nuovi e risolti al giorno
+a12783	Aperti:
+a12784	Nuovi:
+a12785	Risolti:
+a12786	Nessun ticket aperto.
+a12787	Ultimi 7 giorni
+a12788	Ultimi 30 giorni
+a12789	Ultimi 90 giorni
+a12790	Ticket aperti
+a12791	{n} non assegnati
+a12792	SLA superato
+a12793.one	{n} in scadenza
+a12793.other	{n} in scadenza
+a12794	Tasso SLA prima risposta
+a12795	{met} rispettati · {missed} non rispettati
+a12796	Tasso SLA risoluzione
+a12797	Prima risposta media
+a12798.one	{n} nuovo ticket
+a12798.other	{n} nuovi ticket
+a12799	Tempo medio di risoluzione
+a12800	{n} risolti
+a12801	Soddisfazione (CSAT)
+a12802.one	{pct} soddisfatti · {n} valutazione
+a12802.other	{pct} soddisfatti · {n} valutazioni
+a12803	ancora nessuna valutazione
+a12804	NPS
+a12805	{promoters} promotori · {detractors} detrattori
+a12806	ancora nessuna risposta
+a12807	Cronologia
+a12808	Aperti per stato
+a12809	Aperti per priorità
+a12810	Aperti per responsabile
+a12811	{urgent} priorità alta/urgente · {overdue} scaduti
+a12812	Collaboratore
+a12813	In attesa
+a12814	Alta/urgente
+a12815	Scaduti
+a12816	Risolti (7 giorni)
+a12817	Richieste dei clienti da email, chat, WhatsApp, moduli, telefono e portale clienti
+a12818	Knowledge base
+a12819	+ Ticket
+a12820	Panoramica
+a12821	Carico di lavoro
+a12822	Stato: {status}
+a12823	Assegnato a {name}
+a12824	Assegnazione rimossa
+a12825	 (team {team})
+a12826	 · automaticamente
+a12827	Valutazione: {face} {score}/5 – {label}
+a12829	Sondaggio di soddisfazione inviato
+a12830	Ticket creato ·
+a12831	Portale clienti
+a12832	Modulo
+a12833	Workflow
+a12834	Portale clienti · 
+a12835	Risposta automatica
+a12836	salvato (nessun provider di invio)
+a12837	Nota interna ·
+a12838	Automazione
+a12839	non riuscito
+a12840	inviato
+a12841	Non inviato: {error}
+a12842	Nota salvata
+a12843	Salvato (nessun provider di invio configurato)
+a12844	Inviato
+a12845	Rispondi
+a12846	Nota interna
+a12847	Risposta predefinita…
+a12848	Visibile solo al team…
+a12849	Rispondi a {name}…
+a12850	Articoli pertinenti:
+a12851	(bozza)
+a12852	Stato dopo: invariato
+a12853	dopo: {name}
+a12854	Salva nota
+a12855	Unisci in #{number}
+a12856	unisci
+a12857	Cronologia, tag e contatto dei ticket scelti passano in questo ticket; gli altri vengono chiusi.
+a12858	Cerca (oggetto, contatto, #numero)…
+a12859	Nessun ticket corrispondente.
+a12860	Vai all'elenco dei ticket
+a12861	← Ticket
+a12862	creato
+a12863	Segna come risolto
+a12864	Unito in
+a12865	Proprietà
+a12866	↻ Prossima persona del team
+a12867	Team / coda
+a12868	Scadenza
+a12869	Apri conversazione
+a12870	Prima risposta
+a12871	(in ritardo)
+a12872	scadenza {date}
+a12873	in pausa (in attesa del cliente)
+a12874	Soddisfazione
+a12875	Sondaggio inviato
+a12876	– ancora nessuna risposta.
+a12877	Inviato automaticamente dopo la risoluzione.
+a12878	Invia di nuovo il sondaggio
+a12879	Invia sondaggio
+a12880	Altri ticket del contatto
+a12881	risolto
+a12882	aperto
+a12883	Eliminare definitivamente il ticket #{number}?
+a12884	Elimina ticket
+a12885	Modifica ticket
+a12886	Ticket da questa chiamata
+a12887	Pipeline salvata
+a12888	Pipeline dei ticket
+a12889	Nuova pipeline
+a12890	In lavorazione
+a12891	In attesa del cliente
+a12892	+ Pipeline
+a12893	Ogni fase ha un significato: nelle fasi aperte lo SLA scorre, “In attesa” mette in pausa il tempo di risoluzione (se selezionato), “Risolto” invia il sondaggio di soddisfazione.
+a12894	Modifica pipeline
+a12895	Eliminare la pipeline? (possibile solo se non ha ticket)
+a12896	Fasi
+a12897	Metti in pausa SLA
+a12898	Sposta su
+a12899	Sposta giù
+a12900	Rimuovi fase
+a12901	Nuova fase
+a12902	+ Fase
+a12903	Aperto / in lavorazione
+a12904	Team salvato
+a12905	Team / code
+a12906	+ Team
+a12907	nessun membro
+a12908	Round robin
+a12909	manuale
+a12910	Importa
+a12911	Ancora nessun team. I team distribuiscono i ticket a turno (round robin) e fungono da coda.
+a12912	Modifica team
+a12913	Nuovo team
+a12914	Eliminare il team “{name}”?
+a12915	ad es. supporto di 1° livello
+a12916	Membri
+a12917	Assegna i nuovi ticket a turno (round robin)
+a12918	Risposte predefinite
+a12919	Ciao {{contact.first_name|}},\n\n…\n\nUn saluto\n{{agent.name}}
+a12920	+ Risposta predefinita
+a12921	Risposte pronte per le domande frequenti, da inserire nel ticket con un clic.
+a12922	Modifica risposta predefinita
+a12923	Nuova risposta predefinita
+a12924	Eliminare la risposta predefinita?
+a12925	Scorciatoia (facoltativa)
+a12926	grazie
+a12927	Testo
+a12928	Segnaposto: {{contact.first_name}}, {{contact.name}}, {{ticket.number}}, {{ticket.subject}}, {{ticket.status}}, {{agent.name}}, {{location.name}} – valore di riserva con {{contact.first_name|du}}
+a12929	SLA e orari
+a12930	Team e assegnazione
+a12931	Email → ticket
+a12932	Portale e centro assistenza
+a12933	Health score
+a12934	Obiettivi SLA per priorità
+a12935	Misura i tempi SLA per i nuovi ticket
+a12936	Prima risposta (h)
+a12937	Risoluzione (h)
+a12938	Conteggio
+a12939	Prima risposta {priority}
+a12940	Risoluzione {priority}
+a12941	Orario di apertura
+a12942	24 ore su 24
+a12943	“Orario di apertura”: di notte, nel weekend e nei festivi l'orologio si ferma (fuso orario
+a12944	). 8 h = un giorno lavorativo. 0 = nessun obiettivo.
+a12945	Avviso “in scadenza” al (% del tempo)
+a12946	In caso di superamento, passa al team
+a12947	– non riassegnare –
+a12948	In caso di superamento, avvisa il responsabile via email e con una notifica push
+a12949	In caso di superamento, alza la priorità di un livello
+a12950	Altre escalation con le automazioni: trigger “SLA in scadenza” / “SLA superato” con “Modifica / escalation ticket” e “Avvisa il team”.
+a12951	Orari di apertura
+a12952	{day} dalle
+a12953	alle
+a12954	{day} alle
+a12955	chiuso
+a12956	Festività / giorni di chiusura (AAAA-MM-GG, separati da virgola)
+a12957	Categorie (separate da virgola)
+a12958	Assegnazione dei nuovi ticket
+a12959	Regola
+a12960	Manuale: nessuno in automatico
+a12961	Round robin nel team predefinito
+a12962	Per categoria, altrimenti round robin
+a12963	Team predefinito
+a12964	– nessuno –
+a12965	Regole per categoria
+a12966	o persona
+a12967	Rimuovi regola
+a12968	+ Regola
+a12969	Lunedì
+a12970	Martedì
+a12971	Mercoledì
+a12972	Giovedì
+a12973	Venerdì
+a12974	Sabato
+a12975	Domenica
+a12976	Email trasformate in ticket automaticamente
+a12977	Casella di supporto
+a12978	Inoltra il tuo indirizzo di supporto (ad es. supporto@azienda.it) a questo URL (Cloudflare Email Workers, ImprovMX, Mailgun…): ogni email diventa un ticket o finisce nel ticket aperto.
+a12979	Generare un nuovo URL? Quello vecchio smetterà di funzionare.
+a12980	Nuovo URL generato
+a12981	Genera nuovo URL
+a12982	Normali email in arrivo (Impostazioni → Email e SMS)
+a12983	Solo nelle conversazioni, niente ticket
+a12984	Ticket se una regola corrisponde
+a12985	Ogni email in arrivo diventa un ticket
+a12986	A questi indirizzi (separati da virgola)
+a12987	supporto@azienda.it, aiuto@azienda.it
+a12988	…oppure l'oggetto contiene
+a12989	aiuto, problema, reclamo
+a12990	…oppure dominio del mittente
+a12991	Priorità dei nuovi ticket
+a12992	Controlla anche le email della sincronizzazione casella (IMAP): da ora, nessuna vecchia email
+a12993	Le risposte con “[Ticket #123]” nell'oggetto e i nuovi messaggi di contatti con un ticket aperto finiscono sempre nel ticket, anche via SMS, chat e WhatsApp.
+a12994	Conferma di ricezione
+a12995	Conferma automaticamente i ticket da email, modulo e portale clienti
+a12996	Segnaposto come nelle risposte predefinite, ad es. {{ticket.number}}
+a12997	Sondaggio di soddisfazione (CSAT)
+a12998	Dopo la risoluzione di un ticket invia un link di valutazione (1–5 + commento)
+a12999	Canale
+a13000	Come il ticket (email, altrimenti SMS)
+a13001	Ritardo (minuti)
+a13002	Portale clienti “Le mie richieste”
+a13003	Mostra nell'area membri (elenco, nuova richiesta, risposte, stato)
+a13004	Ogni contatto con email può accedere (altrimenti solo con un ticket o un corso)
+a13005	L'area membri si trova in /portal/… (Corsi → Area membri). Il cliente non vede mai le note interne.
+a13006	Centro assistenza pubblico
+a13007	Rendi pubblico il centro assistenza
+a13008	Indirizzo (/help/…)
+a13009	azienda
+a13010	Centro assistenza Azienda
+a13011	Messaggio di benvenuto
+a13012	Nota in fondo (“Non hai trovato nulla?”)
+a13013	Scrivici: ti aiutiamo volentieri.
+a13014	Titolo / descrizione SEO
+a13015	Titolo per Google
+a13016	Descrizione per Google
+a13017	Dominio personalizzato (facoltativo)
+a13018	ad es. aiuto.azienda.it: CNAME verso questo server. Sui domini dei siti collegati il centro assistenza compare automaticamente in /help.
+a13019	Health score dei clienti
+a13020	Calcola l'health score (colonna e filtro in Contatti, card nella pagina del contatto, trigger “Health score in calo”)
+a13021	Segnale
+a13022	Peso
+a13023	Quota
+a13024	Peso {signal}
+a13025	Ogni segnale vale da 0 a 100 punti (ad es. 0 ticket aperti = 100, −25 per ticket; CSAT 5 = 100, 1 = 0). I segnali senza dati (ancora nessun NPS, nessuna email) non contano.
+a13026	Verde da
+a13027	Giallo da (sotto: rosso)
+a13028	“In calo” da una diminuzione di
+a13029	Attività: 0 punti dopo … giorni senza attività
+a13030.one	{n} contatto ricalcolato
+a13030.other	{n} contatti ricalcolati
+a13031	Ricalcola tutto ora
+a13032	Ticket scaduti (SLA)
+a13033	Ultima soddisfazione (CSAT)
+a13034	Ultimo NPS
+a13035	Giorni dall'ultima attività
+a13036	Fatture scadute
+a13037	Stato opportunità
+a13038	Aperture/clic delle email
+a13039	Domanda di {{contact.name}}
+a13040	secondo le regole
+a13041	Modifica il ticket del trigger (altrimenti il ticket aperto più recente del contatto).
+a13042	invariato
+a13043	↑ un livello in più
+a13044	ad es. Escalation automatica
+a13045	Avvisa il responsabile via email e con una notifica push
+a13046	Solo se ora
+a13047	qualsiasi colore
+a13048	giallo
+a13049	rosso
+a13050	qualsiasi
+a13051	Nuovo stato
+a13052	qualsiasi
+a13053	Assegnato a
+a13054	Tempo
+a13055	prima risposta o risoluzione
+a13056	Suggerimento: in Impostazioni seleziona “Il contatto può entrare più volte”, così ogni ticket avvia il workflow.
+a13057	Crea un ticket per ogni invio (assistenza)
+a13058	Un campo “Subject” (o “Betreff”) diventa l'oggetto del ticket e tutte le risposte la descrizione. Il modulo richiede un campo email o telefono.

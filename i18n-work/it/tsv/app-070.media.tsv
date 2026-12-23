@@ -1,0 +1,359 @@
+a14544	Automatico (sceglie l'IA)
+a14545	Segui il volto
+a14546	Immagine intera (bordo sfocato)
+a14547	Due relatori sovrapposti
+a14548	Schermo + relatore
+a14549	Predefinito
+a14550	Parola per parola
+a14551	Riquadro viola
+a14552	Riquadro verde
+a14553	Una parola grande
+a14554	Discreto
+a14555	Nessuno
+a14556	Immagine intera (sfondo sfocato)
+a14557	Segui la persona (ritaglio)
+a14558	Automatico
+a14559	Post del blog
+a14560	Newsletter
+a14561	Post LinkedIn
+a14562	Thread X
+a14563	Didascalia Instagram
+a14564	Post Facebook
+a14565	Descrizione YouTube e 10 titoli
+a14566	Note dell'episodio podcast
+a14567	Post della community
+a14568	Teaser della lezione
+a14569	Scrittura in corso…
+a14570	Proposta
+a14571	Lun
+a14572	Mar
+a14573	Mer
+a14574	Gio
+a14575	Ven
+a14576	Sab
+a14577	Dom
+a14578	Caricamenti di file
+a14579	Doppiaggio
+a14580	Stili dei sottotitoli
+a14581	Inquadratura
+a14582	In attesa
+a14583	In corso
+a14584	Completato
+a14585	Interrotto
+a14586	Prima connetti un provider in Impostazioni → Provider IA (BYOK)
+a14587	Predefinito della connessione
+a14588	Tutti
+a14589	Modelli di testo
+a14590	Locale e proxy
+a14591	Immagini, video e audio
+a14592	Voce
+a14593	Personalizzati
+a14594	Hosting UE
+a14595	economico
+a14596	veloce
+a14597	locale
+a14598	Accesso con abbonamento
+a14599	File più grande di {maxMb} MB
+a14600	Trascina qui un video oppure
+a14601	scegli
+a14602	MP4, MOV, WebM, MKV – fino a
+a14603	{v0} GB
+a14604	{maxMb} MB
+a14605	Video Studio
+a14606	I video lunghi diventano short scelti dall'IA con sottotitoli: controllali, adattali e programmali direttamente nel Social Planner.
+a14607	Non ancora connesso
+a14608	Il Video Studio taglia i video con OpenShorts, in self-hosting accanto a HyperLevel o tramite openshorts.app.
+a14609	Connetti OpenShorts
+a14610	L'agenzia lo configura in Integrazioni.
+a14611	Short dai video
+a14612	Autopilota
+a14613	YouTube Studio
+a14614	Short IA
+a14615	OpenShorts segnala: {error}
+a14616	Job
+a14617	si aggiorna da solo
+a14618	Ancora nessuno short. Incolla un link o carica un video: OpenShorts trova i momenti migliori.
+a14619	· tramite {origin}
+a14620	Clip
+a14621	Clip
+a14622	· punteggio migliore {best_score}
+a14623	· {planned_count} in programma
+a14624	Caricato: OpenShorts si mette al lavoro
+a14625	Job avviato
+a14626	Nuovi short
+a14627	File
+a14628	Link del video
+a14629	Questa istanza di OpenShorts non accetta link di YouTube: carica il file.
+a14630	Video YouTube o file video diretto (MP4)
+a14631	Titolo (facoltativo)
+a14632	ad es. Podcast episodio 12
+a14633	Numero di clip
+a14634	Sottotitoli
+a14635	Altre opzioni
+a14636	Layout
+a14637	Durata delle clip
+a14638	Formato
+a14639	Stile dell'hook
+a14640	Mostra il testo dell'hook nei primi secondi
+a14641	Doppiaggio IA (ElevenLabs)
+a14642	OpenShorts riconosce da solo la lingua del video; poi la doppia nella lingua scelta.
+a14643	Nessuno: audio originale
+a14644	Lingua: OpenShorts la rileva automaticamente. Il doppiaggio IA è disponibile con una chiave ElevenLabs (Agenzia → Integrazioni).
+a14645	Ho i diritti su questo video
+a14646	Caricamento… {v0}%
+a14647	Caricamento…
+a14648	Avvio…
+a14649	Crea short
+a14650	Gira su openshorts.app (GPU, circa 1 minuto ogni 8 minuti di video).
+a14651	Gira sul vostro server: calcolate 5–8 minuti ogni 8 minuti di video.
+a14652	Le clip restano in OpenShorts per {v0}: programmale o scaricale in tempo.
+a14653	Torna a tutti i job
+a14654	Rimuovere il job e le clip dal Video Studio? I post programmati restano nel Social Planner.
+a14655	Avviato
+a14656	← Tutti i job
+a14657	Apri fonte
+a14658	Short IA
+a14659	· {v0} · Sottotitoli: {v1}
+a14660	· doppiato: {dub_language}
+a14661	Elabora comunque
+a14662	Verifica stato
+a14663	Riuso
+a14664	Le prime clip compaiono qui non appena OpenShorts finisce di tagliarle.
+a14665	Nessuna clip.
+a14666	Ancora nessuna clip.
+a14667	Salvato nel progetto in Documenti
+a14668	Rimuovere la clip “{title}”?
+a14669	Rimossa
+a14670	Viralità {score} su 100
+a14671	Elaborazione in corso…
+a14672	· in programma {planned}×
+a14673	· salvato come documento
+a14674	Post-produzione:
+a14675	Programma nel Social Planner
+a14676	Manca il Social Planner
+a14677	Programma
+a14678	Scarica
+a14679	Salva come documento nel progetto
+a14680	Rimuovi clip
+a14681	Modifica clip
+a14682	Salva testi
+a14683	{length}/100 caratteri per YouTube
+a14684	Hashtag
+a14685	separa con spazi
+a14686	#marketing #consigli
+a14687	Ritocca
+a14688	In corso in OpenShorts; la clip viene poi sostituita.
+a14689	Sottotitoli in aggiornamento
+a14690	Applica sottotitoli
+a14691	Scegli una lingua
+a14692	Doppiaggio in corso
+a14693	Doppia
+a14694	Inquadratura in modifica
+a14695	Cambia inquadratura
+a14696	Vuoi pubblicare ora su {v0}?
+a14697	Pubblicazione in corso
+a14698	Come bozza nel Social Planner
+a14699	Programmato
+a14700	Pubblica ora
+a14701	Salva come bozza
+a14702	Il Social Planner non è ancora connesso (Agenzia → Integrazioni → Postiz).
+a14703	Postiz preleva il video da HyperLevel: per questo HyperLevel deve essere raggiungibile pubblicamente via https (PGHL_BASE_URL).
+a14704	Canali di questo sub-account
+a14705	Ancora nessun canale: connettili nel Social Planner (YouTube, TikTok, Instagram…).
+a14706	Titolo YouTube
+a14707	/ {limit} caratteri ({label})
+a14708	caratteri
+a14709	Quando
+a14710	Programma
+a14711	Pubblica subito
+a14712	Come bozza (da approvare in Postiz)
+a14713	Data e ora
+a14714	analisi in corso…
+a14715	elaborazione in corso…
+a14716	Analisi in corso: OpenShorts sta trascrivendo il video
+a14717	Analizza video
+a14718	Idee per il titolo, descrizione con capitoli e miniature IA per un video YouTube lungo.
+a14719	Analizza
+a14720	Questa versione di OpenShorts non analizza i video di YouTube. Le descrizioni e i titoli del riuso di un job arrivano comunque qui.
+a14721	Ancora nessuna analisi.
+a14722	Eliminare l'analisi?
+a14723	OpenShorts sta scaricando e trascrivendo il video: ci vuole qualche minuto.
+a14724	Non riuscito
+a14725	Elimina analisi
+a14726	Dal riuso
+a14727	Scritto dall'assistente IA a partire dalla trascrizione.
+a14728	Vai al job
+a14729	Nuovi titoli…
+a14730	Scrittura della descrizione…
+a14731	Creazione delle miniature…
+a14732	Elaborazione in corso…
+a14733	Consigliato
+a14734	Richiesta, ad es. “più breve e con un numero”
+a14735	Nuovi titoli in arrivo
+a14736	Nuovi titoli
+a14737	Titolo scelto
+a14738	Descrizione con capitoli
+a14739	Copia descrizione
+a14740	Riscrittura in corso
+a14741	Riscrivi
+a14742	Scrittura in corso
+a14743	Genera descrizione
+a14744	Miniature
+a14745	Facoltativo: stile, colori, soggetto…
+a14746	Creazione delle miniature in corso
+a14747	Genera
+a14748	Miniatura {v0}
+a14749	Scrittura degli script in corso
+a14750	Short IA da un prodotto
+a14751	OpenShorts scrive gli script e genera un video con attore IA, voce, B-roll e sottotitoli, al momento in inglese o spagnolo.
+a14752	Link del prodotto o del sito
+a14753	… o descrizione
+a14754	Cosa offrite, per chi, cosa lo rende speciale
+a14755	Inglese
+a14756	Spagnolo
+a14757	Stile
+a14758	Autentico (UGC)
+a14759	Esplicativo
+a14760	Sorpresa
+a14761	Storia
+a14762	Prima/dopo
+a14763	Attore
+a14764	Donna
+a14765	Uomo
+a14766	Script
+a14767	Scrivi script
+a14768	Per generare il video, OpenShorts richiede chiavi fal.ai ed ElevenLabs (Agenzia → Integrazioni → OpenShorts). Gli script funzionano anche senza.
+a14769	Ancora nessuno script.
+a14770	Video in generazione: comparirà in “Short dai video”
+a14771	Scrittura degli script…
+a14772	Script {v0}
+a14773	Economico (circa 0,65 $)
+a14774	Premium (circa 2 $)
+a14775	Genera video
+a14776	Video generati:
+a14777	Video
+a14778	La connessione funziona
+a14779	OpenShorts (Video Studio)
+a14780	Ricava short con sottotitoli da video lunghi. In self-hosting accanto a HyperLevel (modello: deploy/openshorts/docker-compose.yml) o tramite l'API ospitata di openshorts.app.
+a14781	Indirizzo
+a14782	Self-hosted: il backend nella rete Docker, ad es. http://openshorts:8000 · ospitato: https://api.openshorts.app
+a14783	Chiave API (solo openshorts.app)
+a14784	openshorts.app → Account → API keys (osk_…). In self-hosting lascia vuoto il campo, e non rendere il backend raggiungibile pubblicamente.
+a14785	•••••••• {key_hint} (salvata)
+a14786	Chiavi proprie per doppiaggio e short IA (facoltativo)
+a14787	Gemini (o LLM_BASE_URL) si imposta nell'ambiente di OpenShorts stesso. OpenShorts accetta le chiavi ElevenLabs e fal.ai solo insieme a ogni richiesta: HyperLevel le salva cifrate e le invia ogni volta.
+a14788	Crea un account Gemini
+a14789	Chiave ElevenLabs
+a14790	Doppiaggio IA in altre lingue e voci per gli short IA
+a14791	•••••••• {elevenlabs_hint} (salvata)
+a14792	Chiave fal.ai
+a14793	Attori IA, video con sincronizzazione labiale e B-roll per gli short IA
+a14794	•••••••• {fal_hint} (salvata)
+a14795	Dimensione max file (MB)
+a14796	OpenShorts accetta fino a 2048 MB
+a14797	Job in corso per sub-account
+a14798	Salva e testa
+a14799	Testa connessione
+a14800	Errore
+a14801	connesso
+a14802	· piano {plan}
+a14803	· {minutes_remaining} minuti rimasti
+a14804	Self-hosted{v0}
+a14805	· LLM proprio {local_llm}
+a14806	Gli avvisi di completamento arrivano tramite webhook firmato; HyperLevel controlla anche regolarmente.
+a14807	HyperLevel non è raggiungibile pubblicamente su {base_url}: lo stato viene interrogato periodicamente (ogni 20 s) e Postiz può prelevare le clip solo con un indirizzo https.
+a14808	OpenShorts conserva i job per {v0} (JOB_RETENTION_SECONDS).
+a14809	I link di YouTube sono disattivati in questa istanza.
+a14810	Non ancora testato.
+a14811	Link del video (segnaposto consentiti)
+a14812	YouTube o indirizzo MP4 diretto
+a14813	Video di {{contact.first_name}}
+a14814	Mostra testo dell'hook
+a14815	Avvia un job nel Video Studio di questo sub-account. Al termine, per lo stesso contatto parte il trigger “Short pronti”.
+a14816	Studio IA
+a14817	Immagini, video, musica e voce, con il tuo provider IA e tutti i modelli che offre.
+a14818	Immagine
+a14819	Audio
+a14820	Provider personalizzati
+a14821	Da testo a voce
+a14822	Da voce a testo
+a14823	Musica e suoni
+a14824	ad es. Foto di prodotto di una tazza di caffè su un tavolo di legno, luce del mattino, poca profondità di campo
+a14825	ad es. Lenta carrellata in un bar al mattino, il vapore sale dalla tazza, luce calda
+a14826	ad es. Chitarra acustica allegra, 100 BPM, per un video pubblicitario, senza voce
+a14827	Il testo da pronunciare…
+a14828	Facoltativo: termini tecnici o nomi presenti
+a14829	Ancora nessun contenuto generato. Descrivi a sinistra cosa ti serve: il risultato compare qui e resta salvato.
+a14830	Impostazioni applicate: adattale e genera di nuovo
+a14831	Parametri avanzati: JSON non valido
+a14832	Task Kie: il body non è un JSON valido
+a14833	Elaborazione avviata
+a14834	Provider
+a14835	Modello
+a14836	Un suggerimento o qualsiasi ID modello del provider
+a14837	ID modello
+a14838	Modello HTTP
+a14839	Ancora nessun modello: creane uno in “Provider personalizzati”
+a14840	Modello più recente
+a14841	Task Kie: chiama il tuo endpoint con JSON
+a14842	Endpoint
+a14843	ad es. /api/v1/veo/generate o /api/v1/jobs/createTask
+a14844	/api/v1/jobs/createTask
+a14845	Body JSON
+a14846	callBackUrl lo imposta HyperLevel
+a14848	Percorso di interrogazione (facoltativo)
+a14849	Predefinito: /api/v1/jobs/recordInfo o …/record-info
+a14850	Registrazione (audio o video, max 25 MB)
+a14851	Caricamento…
+a14852	Scegli file
+a14853	Nota (facoltativa)
+a14854	Descrizione (prompt)
+a14855	Prompt negativo (facoltativo)
+a14856	ad es. testo, filigrana, sfocato
+a14857	Proporzioni
+a14858	Durata (s)
+a14859	Seed
+a14860	casuale
+a14861	Immagine iniziale (da immagine a video)
+a14862	Immagine di riferimento (modifica immagine)
+a14863	Scegli immagine
+a14864	Modelli con riferimento:
+a14865	Durata (secondi, facoltativo)
+a14866	Voce
+a14867	Elenco o tuo ID voce
+a14868	Voce predefinita
+a14869	Lingua (facoltativa)
+a14870	Parametri avanzati (JSON)
+a14872	Vengono passati tali e quali al provider e sostituiscono i campi sopra: così funziona ogni opzione che il modello conosce.
+a14873	Trascrivi
+a14874	Genera
+a14875	I costi vengono addebitati sul tuo account presso il provider.
+a14876	Variazione avviata
+a14877	Riavviato
+a14878	Salvato nella libreria media
+a14879	Link copiato: incollalo nell'editor email o funnel in “Immagine” oppure sceglilo dai caricamenti
+a14880	Scarica
+a14881	In libreria media ✓
+a14882	Salva in libreria
+a14883	Post social
+a14884	Salva nella libreria media e copia il link
+a14885	In email/funnel
+a14886	Copia testo
+a14887	Genera di nuovo con le stesse impostazioni
+a14888	Di nuovo
+a14889	Stesso prompt, nuovo seed
+a14890	Variazione
+a14891	Riporta le impostazioni nel modulo
+a14892	Eliminare il risultato? Le copie nella libreria media vengono conservate.
+a14893	Creato come bozza nel Social Planner
+a14894	Usa per un post social
+a14895	Crea come bozza
+a14896	Il Social Planner non è ancora connesso (Agenzia → Integrazioni).
+a14897	Canali
+a14898	Nessun canale adatto connesso.
+a14899	Il video viene salvato nella libreria media e programmato come bozza: approvalo nel Social Planner.
+a14900	L'immagine viene salvata nella libreria media e programmata come bozza: approvala nel Social Planner.
+a14901	Qualsiasi altro provider, senza codice
+a14902	Un modello HTTP descrive come HyperLevel chiama un servizio: indirizzo, intestazioni e un body JSON con segnaposto come
+a14903	o
+a14904	, dove si trova l'URL del file nella risposta e, per i servizi asincroni, come si interroga lo stato. La chiave va inserita come connessione “Provider personalizzato (HTTP)” in Impostazioni → Provider IA (BYOK).

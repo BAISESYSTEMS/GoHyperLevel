@@ -1,0 +1,22 @@
+a4998	Avvia chiamata di verifica
+a4999	Nome (facoltativo)
+a5000	Poi puoi scegliere il numero come mittente. Se non è arrivata nessuna chiamata, chiudi la finestra e ricomincia.
+a5001	Il tuo numero come mittente
+a5002	Verifica il tuo numero
+a5003	Primo numero Twilio ({n})
+a5004	Salvato
+a5005	Ho inserito il codice
+a5006	Nel formato +49…; il numero deve essere raggiungibile adesso.
+a5007	Verifica numero
+a5008	Numero
+a5009	Verifica
+a5010	Chiama con il tuo numero fisso o cellulare invece che con il numero Twilio: Twilio chiama il numero una volta e tu digiti il codice mostrato. Vale per telefono nel browser, power dialer, clic per chiamare e chiamate IA. Le chiamate in arrivo su quel numero funzionano come prima.
+a5011	Mittente predefinito
+a5012	Stato
+a5013	Twilio sta chiamando {n}. Rispondi e digita questo codice:
+a5014	verificato
+a5015	non riuscito
+a5016	in attesa del codice {code}
+a5017	ad es. Ufficio
+a5018	Vuoi rimuovere {n} come mittente?
+a5019	Rimuovi {n}

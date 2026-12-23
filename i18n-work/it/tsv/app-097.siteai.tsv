@@ -1,0 +1,185 @@
+a19165	Stimato
+a19166	provider tuo
+a19167	{used} di {limit} usati questo mese
+a19168	nuova
+a19169	modificata
+a19170	rimossa
+a19171	invariata
+a19172	Anteprima
+a19173	Proposte
+a19174	Forma di cortesia
+a19175	Informale (tu)
+a19176	Formale (Lei)
+a19177	Lingua
+a19178	Tedesco
+a19179	Inglese
+a19180	Spagnolo
+a19181	Tono
+a19182	Cordiale
+a19183	Professionale
+a19184	Disinvolto
+a19185	Premium
+a19186	Audace
+a19187	Costi:
+a19188	Riscrivi
+a19189	Applica
+a19190	Cos'altro è importante (facoltativo)
+a19191	L'IA non è ancora pronta per questo sub-account:
+a19192	Crea con l'IA
+a19193	Sto pensando a un piano delle pagine…
+a19194	Sto scrivendo le tue pagine: ci vuole fino a un minuto…
+a19195	Sto creando la bozza…
+a19196	Salvato come bozza, non ancora pubblico
+a19197	Landing page
+a19198	Una pagina, un obiettivo
+a19199	Funnel
+a19200	Più passaggi in sequenza
+a19201	Sito web
+a19202	Più pagine con menu
+a19203	Richieste
+a19204	Modulo
+a19205	Appuntamenti
+a19206	Calendario
+a19207	Vendita
+a19208	Prodotto e pagamento
+a19209	Informazione
+a19210	Contatto
+a19211	Hero
+a19212	Vantaggi
+a19213	Come funziona
+a19214	Numeri
+a19215	Testimonianze
+a19216	Prezzi
+a19217	FAQ
+a19218	Invito all'azione
+a19219	Prodotto
+a19220	Testo
+a19221	Chi siamo
+a19222	Grazie
+a19223	Crea piano delle pagine
+a19224	← Brief
+a19225	Scrivi le pagine
+a19226	Crea come bozza
+a19227	Attiva l'assistente in Impostazioni → Assistente IA (con la tua chiave) o scegli in Provider IA una connessione per “Funnel & Website AI”.
+a19228	Ciao! Ti creo una landing page, un funnel o un intero sito web, con il tuo design, il tuo modulo e i testi legali. Cosa offri?
+a19229	Cosa vuoi creare?
+a19230	Tipo
+a19231	Obiettivo
+a19232	Azienda
+a19233	ad es. Imbianchini Meier, Colonia
+a19234	Offerta
+a19235	ad es. tinteggiatura di interni e facciate
+a19236	Pubblico (facoltativo)
+a19237	ad es. proprietari di casa e amministratori di condominio
+a19238	Prezzi, punti di forza, pagine o passaggi che vuoi…
+a19239	Tono e forma di cortesia
+a19240	Ecco come la strutturerei. Modifica i nomi o rimuovi delle pagine, poi scrivo i contenuti.
+a19241	Nome della pagina
+a19242	Rimuovi pagina
+a19243	Piano:
+a19244	Fatto! Ecco la tua bozza: controlla le pagine in anteprima. Resta in bozza: va online solo quando fai clic su “Pubblica” nell'editor.
+a19245.one	{n} sezione
+a19245.other	{n} sezioni
+a19246	{n} tentativi (verificati rispetto ai blocchi del builder)
+a19247.one	{n} nota della verifica
+a19247.other	{n} note della verifica
+a19248	Seleziona prima una sezione nella struttura.
+a19249	Sto rielaborando la sezione…
+a19250	Sto scrivendo la pagina: ci vuole fino a un minuto…
+a19251	Non ha funzionato: vedi il messaggio. Riprova con altre parole.
+a19252	Ecco la mia proposta. Controlla le modifiche e applicale se vanno bene.
+a19253	Applicate, non ancora salvate. “Salva” nell'editor le mette online.
+a19254	Ripristinata, non ancora salvata
+a19255	Riscrivi la pagina
+a19256	Più fiducia
+a19257	Più breve e chiaro
+a19258	Dai del tu ovunque
+a19259	Accorcia
+a19260	Aggiungi FAQ
+a19261	Riscrivi dando del tu
+a19262	Riscrivi dando del Lei
+a19263	Metti in risalto i benefici
+a19264	Aggiungi invito all'azione
+a19265	Assistente IA per questa pagina
+a19266	Assistente IA
+a19267	Chiudi
+a19268	Ciao! Ti aiuto con questa pagina. Seleziona una sezione a sinistra: posso accorciarla, riscriverla o aggiungere qualcosa. Oppure dimmi cosa deve esserci in tutta la pagina.
+a19269	A cosa lavoriamo?
+a19270	Ambito
+a19271	Sezione
+a19272	senza nome
+a19273	selezionala nella struttura
+a19274	Tutta la pagina
+a19275	Questa pagina non ha ancora sezioni: convertila “in sezioni” nell'editor, poi funzionano i comandi per le singole sezioni.
+a19276	Tono, forma di cortesia e lingua
+a19277	Annulla modifica
+a19278	Controlla la proposta
+a19279	Anteprima della proposta
+a19280	{n} tentativi
+a19281.one	{n} altra sezione resta invariata.
+a19281.other	Altre {n} sezioni restano invariate.
+a19282	Scarta
+a19283	Prima di applicare salvo un punto di ripristino.
+a19284	Punti di ripristino ({n})
+a19285	Carica
+a19286	Selezionata:
+a19287	Sezione senza nome
+a19288	Istruzioni per l'IA
+a19289	ad es. “Accorcia la sezione” o “Aggiungi tre vantaggi”
+a19290	ad es. “Landing page per un primo colloquio gratuito”
+a19291	Invia
+a19292	Bozza IA, non ancora pubblica.
+a19293	Controlla i testi e i segnaposto tra [parentesi quadre]; i visitatori vedono le pagine solo dopo la pubblicazione.
+a19294	Pubblica
+a19295	Pubblicato
+a19296	Scrivi con l'IA
+a19297	Testo con l'IA
+a19298	Post del blog con l'IA
+a19299	Testo email con l'IA
+a19300	Scrivi
+a19301	Di cosa deve parlare il post? Lo scrivo con dei sottotitoli; i dati che non conosco li segno come [segnaposto].
+a19302	Di cosa parla l'email? Scrivo il testo di questo blocco; segnaposto come {{contact.first_name|du}} restano invariati.
+a19303	Argomento
+a19304	ad es. tinteggiare le pareti in autunno
+a19305	ad es. grazie per la tua richiesta
+a19306	Testo attuale
+a19307	Rielabora
+a19308	il testo attuale
+a19309	senza il testo attuale
+a19310	Lunghezza
+a19311	Breve
+a19312	circa 400 parole
+a19313	Media
+a19314	circa 800 parole
+a19315	Lunga
+a19316	circa 1500 parole
+a19317	Scrittura in corso…
+a19318	Crea un agente IA con l'IA
+a19319	Sola lettura
+a19320	Chiede prima di modificare
+a19321	Autonomo
+a19322	Conoscenze dell'agente
+a19323	Articoli di assistenza
+a19324	Documenti
+a19325	Profilo del progetto
+a19326	ogni giorno
+a19327	nei giorni feriali
+a19328	ogni settimana
+a19329	ogni mese
+a19330	Sto progettando l'agente…
+a19331	Salvato come bozza: privato, pianificazione disattivata
+a19332	Riprogetta
+a19333	Salva come bozza
+a19334	Progetta agente
+a19335	Descrivimi il tuo collaboratore IA: cosa deve fare, quando e cosa può fare? Scelgo gli strumenti adatti dal catalogo e propongo istruzioni, una modalità di sicurezza e una pianificazione.
+a19336	Descrizione dell'agente
+a19337	Istruzioni
+a19338	Strumenti ({n})
+a19339	legge
+a19340	invia/elimina
+a19341	modifica
+a19342	Modalità:
+a19343	Passaggi:
+a19344	Conoscenze:
+a19345	Modello:
+a19346	Pianificazione (salvata, ma disattivata):

@@ -1,0 +1,185 @@
+a6607	+ Aggiungi condizione…
+a6608	+ Gruppo
+a6609	· conteggio…
+a6610	Tutti i contatti
+a6611	Segmento salvato
+a6612	Modifica segmento
+a6613	Nuovo segmento
+a6614	Avvio rapido
+a6615	ad es. Potenziali clienti senza acquisti
+a6616	Descrizione (facoltativa)
+a6617	Monitora ingressi e uscite (avvia i workflow con “Il contatto entra in un segmento / ne esce”)
+a6618	L'appartenenza viene ricalcolata ogni pochi minuti. All'attivazione i membri di oggi vengono solo registrati e non attivano nulla.
+a6619	Contatti in “{name}”
+a6620	Senza nome
+a6621	Al momento nessuno soddisfa le condizioni.
+a6622	Vengono mostrati i primi {n}.
+a6623	Eliminare il segmento “{name}”?
+a6624	Segmento eliminato
+a6625	Campagna a “{name}”
+a6626	I segmenti sono pubblici basati sul comportamento: chi ha aperto, cliccato, comprato, compilato un modulo o non fa nulla da tempo? Puoi sceglierli come destinatari nelle campagne e avviano workflow quando qualcuno vi entra.
+a6627	+ Segmento
+a6628	monitorato
+a6629	aggiornato: {date}
+a6630	non ancora contati
+a6631	Visualizza contatti
+a6632	Conteggio aggiornato
+a6633	Riconta
+a6634	Avvia campagna
+a6635	Ancora nessun segmento. “+ Segmento” crea il primo, con avvii rapidi come “Clic ma nessun acquisto”.
+a6636	Salvato come modello personale (Campagne → Modelli)
+a6637	Il contenuto attuale della campagna verrà sostituito da questo modello. Vuoi continuare?
+a6638	Applicato alla campagna
+a6639	Campagna creata
+a6640	Dimensione anteprima
+a6641	Computer
+a6642	Smartphone
+a6643	Anteprima {name}
+a6644	Categoria
+a6645	Testo di anteprima
+a6646	Forma di cortesia
+a6647	Lei (formale)
+a6648	Tu (informale)
+a6649	Email di servizio per rapporti con clienti esistenti (fattura, ordine), senza pubblicità. Le aggiunte promozionali richiedono un consenso.
+a6650	L'anteprima mostra dati di esempio. I segnaposto come
+a6651	vengono sostituiti con i valori reali al momento dell'invio. Dopo puoi modificare tutto nel designer.
+a6652	Usa l'oggetto del modello
+a6653	Applica a questa campagna
+a6654	Crea una nuova campagna con il modello
+a6655	Salva come modello personale
+a6656	← Torna alla galleria
+a6657	{n} modelli pronti in tedesco
+a6658	Modelli pronti in tedesco
+a6659	per newsletter, offerte, eventi, fatture e altro, tutti ben leggibili anche su smartphone. Clicca un modello, guardalo, applicalo e adattalo nel designer.
+a6660	Cerca, ad es. Rabatt, Webinar, Mahnung, Ostern…
+a6661	Cerca modelli
+a6662	Categorie
+a6663	Visualizza {name}
+a6664	Lei
+a6665	Nessun modello trovato. Prova un altro termine di ricerca o scegli “Tutte”.
+a6666	Modello dalla galleria
+a6667	dati insufficienti
+a6668	Avviso
+a6669	critico
+a6670	Avviso da {warn}, critico da {critical}
+a6671	Misurato sulle email di campagna degli ultimi {days} giorni ({sent} inviate, dominio mittente {domain}).
+a6672	Misurato sulle email di campagna degli ultimi {days} giorni ({sent} inviate).
+a6673	Ancora nessuna email di campagna in questo periodo. Appena partono le prime, qui vedi come arrivano.
+a6674	Inviate
+a6675	Bounce
+a6676	Reclami spam
+a6677	Disiscrizioni
+a6678	Clic {pct}
+a6679	Finora meno di 100 email inviate: troppo poche per una valutazione affidabile. Le percentuali sono indicative.
+a6680	Tutti i valori sono sotto le soglie. Continua così.
+a6681	Soglie: bounce, avviso da {bw}, critico da {bc} · reclami da {cw} / {cc} · disiscrizioni da {uw} / {uc}. I grandi provider come Gmail e Yahoo si aspettano reclami sotto lo 0,3%.
+a6682	Campagna
+a6683	Dominio destinatario
+a6684	Settimana
+a6685	Ripartizione
+a6686	Scegli ripartizione
+a6687	Per campagna
+a6688	Per dominio destinatario
+a6689	Per settimana
+a6690	Reclami
+a6691	Settimana dal {date}
+a6692	Nessun dato nel periodo scelto.
+a6693	Le disiscrizioni vengono attribuite all'ultima email di campagna che il contatto ha ricevuto nei 7 giorni precedenti. Le aperture contano solo le persone, non i programmi di posta in background.
+a6694	Piano di warm-up avviato
+a6695	Piano di warm-up
+a6696	Un nuovo dominio mittente non ha ancora una reputazione presso Gmail, GMX e simili. Chi invia subito a tutti finisce nello spam. Il piano limita le email di campagna al giorno e aumenta il limite ogni giorno; le email in eccesso partono il giorno dopo.
+a6697	Scegli piano
+a6698	Limiti giornalieri dei primi giorni
+a6699	Giorno {day}: {cap}
+a6700	Dominio mittente (solo come promemoria, facoltativo)
+a6701	azienda.it
+a6702	Avvia piano di warm-up
+a6703	Warm-up completato: il piano è terminato e non c'è più un limite giornaliero. Puoi rimuoverlo.
+a6704	In pausa: al momento non c'è alcun limite giornaliero. Con “Riprendi” il piano torna attivo.
+a6705	Giorno {day} di {total}
+a6706	{n} email
+a6707	Limite di oggi
+a6708	Inviate oggi
+a6709	Ancora possibili oggi
+a6710	Il limite giornaliero è dimezzato perché i valori degli ultimi giorni sono critici (vedi Reputazione qui sopra). Risolvi prima la causa, poi risalirà.
+a6711	Prossimi giorni
+a6712	illimitato
+a6713	Piano di nuovo attivo
+a6714	Piano in pausa
+a6715	Riprendi
+a6716	Metti in pausa
+a6717	Piano cambiato
+a6718	Ricominciare il piano dal giorno 1?
+a6719	Ricomincia
+a6720	Terminare il piano di warm-up? Dopo non ci sarà più un limite giornaliero.
+a6721	Piano terminato
+a6722	Termina piano
+a6723	Avviato il {date} per {domain}.
+a6724	Avviato il {date}.
+a6725	L'invio parte dai contatti che hanno aperto email di recente: sono il modo migliore per iniziare a costruire una buona reputazione.
+a6726	Perché le email finiscano nella posta in arrivo: tieni d'occhio la reputazione, fai il warm-up dei nuovi mittenti, mantieni pulita la lista e verifica gli indirizzi prima dell'invio.
+a6727	Ultimi 30 giorni
+a6728	Ultimi 90 giorni
+a6729	Ultimi 180 giorni
+a6730	Ultimo anno
+a6731	Impostato su “Non disturbare”
+a6732	Segmento Sunset: {n} contatti, {tagged} con tag
+a6733	Segmento Sunset: {n} contatti
+a6734	Pulizia della lista
+a6735	Gli indirizzi a cui le email non arrivano mai, o che non le leggono mai, danneggiano la reputazione. Scartarli presto protegge la consegna agli altri destinatari.
+a6736	Soft bounce ripetuti
+a6737	Un soft bounce è un errore di consegna temporaneo (casella piena, server non raggiungibile).
+a6738	Da {n} errori consecutivi l'indirizzo viene impostato su “Non disturbare”: succede automaticamente ogni ora.
+a6739	Da {n} errori consecutivi l'indirizzo viene impostato su “Non disturbare”: l'automatismo è disattivato, decidi tu qui.
+a6740	Escludi
+a6741.one	Impostare {n} indirizzo su “Non disturbare”?
+a6741.other	Impostare {n} indirizzi su “Non disturbare”?
+a6742	Escludi tutti ({n})
+a6743	Nessun indirizzo con errori di consegna ripetuti.
+a6744	In totale {n} contatti hanno “Non disturbare” e non ricevono campagne.
+a6745	Contatti inattivi (Sunset)
+a6746	Chi riceve email da mesi ma non apre né clicca mai pesa sulle statistiche. Il segmento Sunset raccoglie questi contatti. Invia loro prima un'email di riattivazione e poi aggiungi quelli che non reagiscono.
+a6747	Mesi senza apertura né clic
+a6748	Assegna ai contatti anche il tag “inaktiv”
+a6749	Aggiorna segmento
+a6750	Crea segmento
+a6751	Segmento “Sunset”
+a6752	Visualizza nei segmenti
+a6753	Indirizzi verificati
+a6754	{n} contatti con il tag “{tag}”
+a6755	Controlla la grafia, se il dominio può ricevere email (MX), gli indirizzi usa e getta e quelli di ruolo come info@. I nuovi contatti vengono verificati in background; le campagne escludono gli indirizzi non validi.
+a6756	Verificati
+a6757	A posto
+a6758	A rischio
+a6759	Usa e getta {disposable} · di ruolo {role}
+a6760	Non validi
+a6761	Da verificare
+a6762	Verifica ora i prossimi indirizzi
+a6763	Tagga i non validi
+a6764	Tagga non validi e a rischio
+a6765	Scegli lista
+a6766	Indirizzi non validi
+a6767	Indirizzi a rischio
+a6768	Nessun indirizzo non valido trovato.
+a6769	Nessun indirizzo a rischio trovato.
+a6770	Verifica indirizzi manualmente
+a6771	Uno o più indirizzi (fino a 200, separati da interruzioni di riga o virgole)
+a6772	max@esempio.it
+a6773	Verifica
+a6774	Intendevi
+a6775	Il dominio non è stato cercato nel DNS.
+a6776	Impostazioni salvate
+a6777	Impostazioni
+a6778	Pulizia
+a6779	Soft bounce prima dell'esclusione (2–10)
+a6780	Imposta automaticamente “Non disturbare” (ogni ora)
+a6781	Mesi prima che un contatto risulti inattivo (1–36)
+a6782	Verifica i nuovi indirizzi in background
+a6783	Cerca il dominio nel DNS (MX)
+a6784	Le campagne escludono gli indirizzi non validi
+a6785	… anche gli indirizzi usa e getta
+a6786	… anche gli indirizzi di ruolo (info@, support@…)
+a6787	Ora di invio predefinita quando non ci sono ancora dati sulle aperture
+a6788	Per “all'ora migliore per contatto” nelle campagne
+a6789	Carrello abbandonato: crea come contatti anche gli indirizzi email sconosciuti
+a6790	Disattivato: il promemoria va solo ai contatti già noti.
