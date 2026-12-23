@@ -6,6 +6,9 @@
  * - `siteSeoIssues(pages)` adds what only shows across pages: duplicate titles and descriptions.
  * - `buildSchema(type, data, page)` turns a few form fields (and the page's FAQ blocks) into JSON-LD; `schemaScript` prints it
  *   safely for a `<script type="application/ld+json">` (no `</script>` break-out).
+ *
+ * The findings are German; the web app gets them in its language from server/i18n/data/site-checks.ts, so a new or changed
+ * message or hint needs its lines there (tests/site-checks-i18n.test.ts looks at every one).
  */
 
 export type SeoLevel = 'error' | 'warning' | 'info';
@@ -134,16 +137,16 @@ export const seoScore = (issues: SeoIssue[]) => Math.max(0, 100 - issues.reduce(
 /** Findings across pages: the same title or description on several pages. */
 export function siteSeoIssues(pages: { name: string; facts: SeoFacts }[]): SeoIssue[] {
   const out: SeoIssue[] = [];
-  const dupes = (key: 'title' | 'description', label: string) => {
+  const dupes = (key: 'title' | 'description', text: (names: string[]) => Pick<SeoIssue, 'message' | 'hint'>) => {
     const by = new Map<string, string[]>();
     for (const p of pages) {
       const v = p.facts[key].trim().toLowerCase();
       if (v) by.set(v, [...(by.get(v) ?? []), p.name]);
     }
-    for (const [, names] of by) if (names.length > 1) out.push({ rule: `${key}_duplicate`, level: 'warning', message: `Gleicher ${label} auf ${names.length} Seiten: ${names.join(', ')}.`, hint: `Jede Seite braucht einen eigenen ${label}, sonst konkurrieren die Seiten miteinander.` });
+    for (const [, names] of by) if (names.length > 1) out.push({ rule: `${key}_duplicate`, level: 'warning', ...text(names) });
   };
-  dupes('title', 'Seitentitel');
-  dupes('description', 'Beschreibung');
+  dupes('title', (names) => ({ message: `Gleicher Seitentitel auf ${names.length} Seiten: ${names.join(', ')}.`, hint: 'Jede Seite braucht einen eigenen Seitentitel, sonst konkurrieren die Seiten miteinander.' }));
+  dupes('description', (names) => ({ message: `Gleicher Beschreibung auf ${names.length} Seiten: ${names.join(', ')}.`, hint: 'Jede Seite braucht einen eigenen Beschreibung, sonst konkurrieren die Seiten miteinander.' }));
   return out;
 }
 

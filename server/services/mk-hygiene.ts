@@ -71,6 +71,7 @@ export function suppressSoftBounces(app: App, locationId: string, only?: string[
 /** Segment definition of the sunset list: mail for N months, nothing opened or clicked. */
 export const sunsetDefinition = (months: number): Group => cleanDefinition({ type: 'group', op: 'and', items: [{ type: 'engagement', state: 'inactive', days: Math.round(months * 30), min_received: 3 }, { type: 'dnd', value: false }] });
 
+/** Name (how the segment is found again) and description are stored in German; the web app gets them in its language (SUNSET_TEXTS). */
 export const SUNSET_NAME = 'Sunset: lange nicht geöffnet';
 
 /** Creates (or updates) the saved segment of contacts who have not engaged for N months. */

@@ -256,8 +256,8 @@ the kill switch, rollback and the agent chat. A few things around them are **Pro
 | The **advanced rollout**: a percentage of the sub-accounts | feature flag stage „Prozent“ |
 
 Browsing the Marktplatz, running installed plugins and everything above stays available without a license; a missing
-license is a plain German message („… ist eine Pro-Funktion – dafür ist eine HyperLevel-Pro-Lizenz nötig. Plugins bauen und
-nutzen funktioniert weiterhin ohne Lizenz.“), and the screens mark these places with a small **Pro**.
+license is a plain message in the language of the app („… ist eine Pro-Funktion – dafür ist eine HyperLevel-Pro-Lizenz nötig.
+Plugins bauen und nutzen funktioniert weiterhin ohne Lizenz.“), and the screens mark these places with a small **Pro**.
 
 **There is no license system yet.** `modules/license.ts` registers a stub whose `has()` is always `true`, so nothing is
 locked today and self-hosters change nothing. A future license module only has to assign its own

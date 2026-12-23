@@ -169,8 +169,8 @@ Launch images and icons exist for both screens (`iphone-duo-folded`, `iphone-duo
 
 - **Service worker** (`web/public/sw.js`): the app shell is served from the cache only when every file it names is cached (a half-cached shell
   would start a blank page); hashed files are cached only when they are what their name says; `/api` answers are the offline
-  fallback, **limited to 80 entries per device** and cleared on logout; a page of its own ("Du bist offline", dark mode, safe areas,
-  *Erneut versuchen*) appears when there is nothing cached yet.
+  fallback, **limited to 80 entries per device** and cleared on logout; a page of its own ("Du bist offline", in the language of the
+  app, dark mode, safe areas, *Erneut versuchen*) appears when there is nothing cached yet.
 - **Storage on iOS:** Safari deletes a site's script-written storage after 7 days without a visit; **apps added to the Home Screen are exempt from
   that cap** (WebKit's Intelligent Tracking Prevention), but iOS may still evict storage when the disk is full. The app asks for persistent
   storage (`navigator.storage.persist()`, iOS 17+), keeps the caches small and never depends on them: a missing cache is a slower first

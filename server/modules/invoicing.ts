@@ -2,7 +2,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import type { Module, App } from '../core/app.js';
 import { HttpError, bad, notFound, str, type RawResult } from '../core/http.js';
 import { sealSettings } from '../core/secrets.js';
-import { dataLang, dataText, localizeErrors, type DataLang } from '../i18n/data.js';
+import { dataLang, dataText, localizeData, localizeErrors, type DataLang } from '../i18n/data.js';
+import { INVOICE_CHECK_TEXTS } from '../i18n/data/invoices.js';
 import { STATUS_TEXTS } from '../i18n/data/status.js';
 import {
   RANGE_KEYS,
@@ -318,7 +319,7 @@ export const invoicingModule: Module = {
       const out = invoicePdfOf(app, inv);
       return attachment(out.filename, 'application/pdf', out.pdf, ctx.query.get('download') !== '1');
     });
-    router.get('/api/invoices/:id/einvoice/check', 'location', (ctx) => localizeErrors(einvoiceReport(app, mustInvoice(app, ctx.locationId, ctx.params.id), ctx.query.get('syntax') === 'ubl' ? 'ubl' : 'cii'), dataLang(ctx.req), ['problems']));
+    router.get('/api/invoices/:id/einvoice/check', 'location', (ctx) => localizeErrors(einvoiceReport(app, mustInvoice(app, ctx.locationId, ctx.params.id), ctx.query.get('syntax') === 'ubl' ? 'ubl' : 'cii'), dataLang(ctx.req), ['problems', 'message']));
     router.get('/api/invoices/:id/xrechnung', 'location', (ctx) => {
       const inv = mustInvoice(app, ctx.locationId, ctx.params.id);
       const out = einvoiceOf(app, inv, ctx.query.get('syntax') === 'ubl' ? 'ubl' : 'cii');
@@ -350,7 +351,7 @@ export const invoicingModule: Module = {
       mustInvoice(app, ctx.locationId, ctx.params.id);
       return db.all('SELECT id, at, actor, action, detail FROM invoice_audit WHERE invoice_id = ? AND location_id = ? ORDER BY at, rowid', ctx.params.id, ctx.locationId);
     });
-    router.get('/api/invoices/:id/verify', 'location', (ctx) => verifyInvoice(app, ctx.locationId, ctx.params.id));
+    router.get('/api/invoices/:id/verify', 'location', (ctx) => localizeData(verifyInvoice(app, ctx.locationId, ctx.params.id), dataLang(ctx.req), INVOICE_CHECK_TEXTS, ['name', 'detail']));
 
     // --- VAT ID ---------------------------------------------------------------------------------------------------------------------
     router.post('/api/invoices/vat-check', 'location', async (ctx) => {

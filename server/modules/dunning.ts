@@ -2,6 +2,8 @@ import type { Module } from '../core/app.js';
 import { bad, clampLimit, notFound, type Ctx } from '../core/http.js';
 import { render } from '../core/template.js';
 import { id, now } from '../core/util.js';
+import { dataLang } from '../i18n/data.js';
+import { localizeCase } from '../i18n/data/dunning.js';
 import { contactVars, getContact, logActivity } from '../services/contacts.js';
 import { auditLog, clip, json, money, purchaseTag, setPurchaseAccess, signToken, stripeCall, subscriptionOfInvoice } from '../services/creator-kit.js';
 import { cleanSettings, defaults, type DunningSettings } from '../services/dunning-model.js';
@@ -435,7 +437,7 @@ export const dunningModule: Module = {
         ...(st ? [st] : []),
         clampLimit(ctx.query.get('limit'), 100, 500),
       );
-      return rows.map(caseOut);
+      return rows.map((r) => localizeCase(caseOut(r), dataLang(ctx.req)));
     });
     const mustCase = (ctx: Ctx) => {
       const c = db.get<Case>('SELECT * FROM dunning_cases WHERE id = ? AND location_id = ?', ctx.params.id, ctx.locationId);
@@ -445,7 +447,7 @@ export const dunningModule: Module = {
     router.get('/api/dunning/cases/:id', 'location', (ctx) => {
       const c = mustCase(ctx);
       const row = db.get<any>('SELECT d.*, c.first_name, c.last_name, c.email FROM dunning_cases d LEFT JOIN contacts c ON c.id = d.contact_id WHERE d.id = ?', c.id);
-      return { ...caseOut(row), events: db.all('SELECT at, kind, detail FROM dunning_events WHERE case_id = ? ORDER BY at', c.id) };
+      return localizeCase({ ...caseOut(row), events: db.all('SELECT at, kind, detail FROM dunning_events WHERE case_id = ? ORDER BY at', c.id) }, dataLang(ctx.req));
     });
     router.post('/api/dunning/cases/:id/remind', 'location', async (ctx) => {
       const c = mustCase(ctx);

@@ -13,6 +13,7 @@ import { APP_VERSION } from '../version.js';
 import { dataLang, dataText, type DataLang } from '../i18n/data.js';
 import { VERSION_TEXTS } from '../i18n/data/status.js';
 import { catalogLang, catalogText, localizeCatalog } from '../i18n/workflow-catalog.js';
+import { localizeRunLog } from '../i18n/workflow-log.js';
 import type { Tool } from './mcp.js';
 import { cleanSteps } from './workflows.js';
 
@@ -242,8 +243,8 @@ export const wfxToolsModule: Module = {
         ['cursor', 'log', 'event', 'vars'],
       );
       if (!r) throw notFound();
-      const { event, vars, ...rest } = r as any;
-      return { ...rest, vars: Object.fromEntries(Object.entries(vars ?? {}).filter(([k]) => !k.startsWith('_'))), event_keys: Object.keys(event ?? {}).slice(0, 40) };
+      const { event, vars, log, ...rest } = r as any;
+      return { ...rest, log: localizeRunLog(Array.isArray(log) ? log : [], dataLang(ctx.req)), vars: Object.fromEntries(Object.entries(vars ?? {}).filter(([k]) => !k.startsWith('_'))), event_keys: Object.keys(event ?? {}).slice(0, 40) };
     });
 
     // --- split-test results -------------------------------------------------------------------------
@@ -309,9 +310,9 @@ export const wfxToolsModule: Module = {
         ms: Date.now() - started,
         contact: { id: contact.id, name: (contactVars(contact as any) as any).name, sample: contact.id === 'sample' },
         event: run.event,
-        log,
+        log: localizeRunLog(log, dataLang(ctx.req)),
         vars: Object.fromEntries(Object.entries(run.vars).filter(([k]) => !k.startsWith('_'))),
-        summary: { steps: log.length, skipped: log.filter((l) => l.dry && String(l.result).startsWith('Trockenlauf: nicht')).length, errors: log.filter((l) => l.error).length },
+        summary: { steps: log.length, skipped: log.filter((l) => l.not_run).length, errors: log.filter((l) => l.error).length },
       };
     });
 
@@ -402,7 +403,7 @@ export const wfxToolsModule: Module = {
       if (!v) throw notFound('Version nicht gefunden');
       db.run('DELETE FROM workflow_drafts WHERE workflow_id = ?', w.id);
       db.insert('workflow_drafts', { workflow_id: w.id, location_id: ctx.locationId, name: v.name, trigger: v.trigger, steps: v.steps, settings: v.settings, base_version: v.version, user_id: ctx.user?.id ?? null, user_name: ctx.user?.name ?? '', updated_at: now() });
-      return { ok: true, message: `Version ${v.version} liegt jetzt als Entwurf bereit – prüfen und veröffentlichen.` };
+      return { ok: true, message: dataText(`Version ${v.version} liegt jetzt als Entwurf bereit – prüfen und veröffentlichen.`, dataLang(ctx.req), VERSION_TEXTS) };
     });
 
     // --- export / import ----------------------------------------------------------------------------

@@ -3,6 +3,8 @@ import { HttpError, bad, clampLimit, html, notFound, str, type Ctx } from '../co
 import { trimHits } from '../core/limits.js';
 import { messagePage } from '../core/page.js';
 import { now } from '../core/util.js';
+import { dataLang } from '../i18n/data.js';
+import { localizeQuote } from '../i18n/data/invoices.js';
 import { SYSTEM, convertEstimate, mustInvoice } from '../services/invoice-flow.js';
 import { denyUnless, permits, resolve, scopeClause } from '../services/record-access.js';
 import { acceptQuote, createQuote, declineQuote, duplicateQuote, expireQuotes, getQuote, invoicePaid, markViewed, quoteByToken, quoteOut, quoteStats, sendQuote, updateQuote, voidQuote, type QuoteRow } from '../services/quote-engine.js';
@@ -162,6 +164,9 @@ export const quotesModule: Module = {
       return q;
     };
 
+    /** A quote for the web app: the hint and the name of what is due in its language. */
+    const out = (ctx: Ctx, q: QuoteRow) => localizeQuote(quoteOut(app, q), dataLang(ctx.req));
+
     // --- lists --------------------------------------------------------------------------------------------------------------------
     const filters = (ctx: Ctx) => {
       const where = ['q.location_id = ?'];
@@ -204,12 +209,12 @@ export const quotesModule: Module = {
       denyUnless(permits(app, resolve(app, ctx), 'deals', dealId));
       const q = asHttp(() => createQuote(app, ctx.locationId, dealId, { userId: ctx.user?.id ?? null, title: b.title, valid_days: b.valid_days, items: b.items, options: b.options }));
       const extra = ['intro', 'terms', 'payment', 'tax_mode', 'deal_on_accept', 'valid_until'].filter((k) => b[k] !== undefined);
-      return quoteOut(app, extra.length ? updateQuote(app, ctx.locationId, q, Object.fromEntries(extra.map((k) => [k, b[k]]))) : q);
+      return out(ctx, extra.length ? updateQuote(app, ctx.locationId, q, Object.fromEntries(extra.map((k) => [k, b[k]]))) : q);
     });
 
-    router.get('/api/quotes/:id', 'location', (ctx) => quoteOut(app, must(ctx)));
+    router.get('/api/quotes/:id', 'location', (ctx) => out(ctx, must(ctx)));
 
-    router.patch('/api/quotes/:id', 'location', (ctx) => quoteOut(app, asHttp(() => updateQuote(app, ctx.locationId, must(ctx), ctx.body ?? {}))));
+    router.patch('/api/quotes/:id', 'location', (ctx) => out(ctx, asHttp(() => updateQuote(app, ctx.locationId, must(ctx), ctx.body ?? {}))));
 
     router.delete('/api/quotes/:id', 'location', (ctx) => {
       const q = must(ctx);
@@ -230,12 +235,12 @@ export const quotesModule: Module = {
       const q = must(ctx);
       const b = ctx.body ?? {};
       const r = await sendQuote(app, ctx.locationId, q, { userId: ctx.user?.id, channel: b.channel === 'sms' ? 'sms' : 'email', subject: b.subject, body: b.body, deliver: b.deliver !== false });
-      return { ...quoteOut(app, r.quote), message: r.message };
+      return { ...out(ctx, r.quote), message: r.message };
     });
 
-    router.post('/api/quotes/:id/void', 'location', (ctx) => quoteOut(app, voidQuote(app, ctx.locationId, must(ctx), str(ctx.body?.reason, 'Grund', { max: 300 }))));
+    router.post('/api/quotes/:id/void', 'location', (ctx) => out(ctx, voidQuote(app, ctx.locationId, must(ctx), str(ctx.body?.reason, 'Grund', { max: 300 }))));
 
-    router.post('/api/quotes/:id/duplicate', 'location', (ctx) => quoteOut(app, duplicateQuote(app, ctx.locationId, must(ctx), ctx.user?.id ?? null)));
+    router.post('/api/quotes/:id/duplicate', 'location', (ctx) => out(ctx, duplicateQuote(app, ctx.locationId, must(ctx), ctx.user?.id ?? null)));
 
     /**
      * Accepted quote → invoice (the existing quote-to-invoice flow): the invoice draft for the whole order; after a deposit it is a
@@ -251,7 +256,7 @@ export const quotesModule: Module = {
       const inv = convertEstimate(app, ctx.locationId, q.estimate_id, actor, { inv_type: partial ? 'final' : 'standard' });
       if (partial) db.run('UPDATE invoices SET deduct_ids = ? WHERE id = ?', JSON.stringify([q.invoice_id]), inv.id);
       db.run('UPDATE deal_quotes SET final_invoice_id = ?, updated_at = ? WHERE id = ?', inv.id, now(), q.id);
-      return { invoice_id: inv.id, kind: partial ? 'final' : 'standard', invoice: mustInvoice(app, ctx.locationId, inv.id).id, quote: quoteOut(app, getQuote(app, ctx.locationId, q.id)!) };
+      return { invoice_id: inv.id, kind: partial ? 'final' : 'standard', invoice: mustInvoice(app, ctx.locationId, inv.id).id, quote: out(ctx, getQuote(app, ctx.locationId, q.id)!) };
     });
 
     // --- the customer's page ---------------------------------------------------------------------------------------------------------

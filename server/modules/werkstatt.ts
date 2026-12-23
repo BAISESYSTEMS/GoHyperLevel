@@ -58,8 +58,6 @@ const localizeGate = (g: Row | null | undefined, lang: DataLang | null) =>
   !lang || !g || typeof g !== 'object'
     ? g
     : { ...g, ...(typeof g.message === 'string' ? { message: wt(g.message, lang) } : {}), ...(typeof g.matched === 'string' ? { matched: wt(g.matched, lang) } : {}), ...(typeof g.via === 'string' ? { via: dataText(g.via, lang, AI_SETTINGS_TEXTS) } : {}), ...(g.effort ? { effort: werkstattEffort(g.effort, lang) } : {}) };
-/** The Pro features of the license info. */
-const localizeLicense = <T extends { features: { id: string; label: string }[] }>(l: T, lang: DataLang | null): T => (lang ? { ...l, features: werkstattScopes(l.features, lang) } : l);
 /** Why the AI cannot work: the Werkstatt's own texts first, then those of app.services.aiReady. */
 const aiText = (s: string | null, lang: DataLang | null) => (s && lang ? dataText(werkstattText(s, lang), lang, AI_PROBLEM_TEXTS) : s);
 /** A build as `out` returns it, in the app's language. */
@@ -673,7 +671,7 @@ export const werkstattModule: Module = {
         ai_hint: aiProblem(ctx.locationId) ? wt(AI_HINT, lang) : '',
         ai: lang ? { ...ai, label: dataText(ai.label, lang, AI_SETTINGS_TEXTS) } : ai,
         model_gate: localizeGate(gateStatus(app, ctx.locationId, u), lang),
-        license: localizeLicense(licenseInfo(app), lang),
+        license: licenseInfo(app, lang),
         budget_problem: wt(budgetProblem(app, policy, ctx.locationId, 0), lang),
         who: policy.who,
         approval: policy.approval,
@@ -751,7 +749,7 @@ export const werkstattModule: Module = {
       policy: loadPolicy(app),
       defaults: DEFAULT_POLICY,
       gate_families: GATE_FAMILIES.map((f) => ({ id: f.id, label: f.label, patterns: f.patterns })),
-      license: localizeLicense(licenseInfo(app), dataLang(ctx.req)),
+      license: licenseInfo(app, dataLang(ctx.req)),
       locations: db.all<{ id: string; name: string }>('SELECT id, name FROM locations ORDER BY name').map((l) => ({ ...l, spent_usd: Math.round(spentMicros(app, l.id)) / 1e6 })),
       users: db.all<{ id: string; name: string; email: string; role: string; locations: string }>('SELECT id, name, email, role, locations FROM users ORDER BY name LIMIT 500').map((u) => ({ id: u.id, name: u.name, email: u.email, role: u.role, locations: (JSON.parse(u.locations || '[]') as string[]).map((l) => app.location(l)?.name ?? '').filter(Boolean) })),
       sandbox: await probeSandbox().then((s) => ({ ...s, ...(s.reason ? { reason: sandboxReason(s.reason, dataLang(ctx.req)) } : {}), ...(s.probe ? { probe: sandboxProbe(s.probe, dataLang(ctx.req)) } : {}) })),

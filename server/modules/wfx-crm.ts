@@ -195,7 +195,9 @@ export function crmActions(app: App): ActionDef[] {
         n++;
         if (step.action === 'complete') app.events.emit(loc, 'task.completed', { contactId: t.contact_id ?? undefined, task: { ...t, ...patch }, viaWorkflow: run.workflow_id, wfDepth: Number(run.event?.wfDepth ?? 0) + 1 });
       }
-      return { result: `${n} Aufgabe${n === 1 ? '' : 'n'} ${step.action === 'complete' ? 'abgehakt' : step.action === 'reopen' ? 'geöffnet' : 'geändert'}` };
+      if (step.action === 'complete') return { result: n === 1 ? '1 Aufgabe abgehakt' : `${n} Aufgaben abgehakt` };
+      if (step.action === 'reopen') return { result: n === 1 ? '1 Aufgabe geöffnet' : `${n} Aufgaben geöffnet` };
+      return { result: n === 1 ? '1 Aufgabe geändert' : `${n} Aufgaben geändert` };
     },
   });
 
@@ -299,7 +301,7 @@ export function crmActions(app: App): ActionDef[] {
         else db.run('DELETE FROM wfx_dnd WHERE contact_id = ? AND channel = ?', run.contact_id, ch);
       }
       logActivity(app, run.location_id, run.contact_id, 'dnd.changed', `Nicht stören ${on ? 'an' : 'aus'}: ${chosen.join(', ')}`);
-      return { result: `Nicht stören ${on ? 'an' : 'aus'} (${chosen.join(', ')})` };
+      return { result: on ? `Nicht stören an (${chosen.join(', ')})` : `Nicht stören aus (${chosen.join(', ')})` };
     },
   });
 
@@ -329,7 +331,8 @@ export function crmActions(app: App): ActionDef[] {
       const clean = (l: unknown[]) => l.map((t) => text(t, vars).trim()).filter(Boolean);
       if (clean(addT).length) addTags(app, run.location_id, run.contact_id, clean(addT));
       if (clean(rem).length) removeTags(app, run.location_id, run.contact_id, clean(rem));
-      return { result: `${ok ? 'Bedingung erfüllt' : 'Bedingung nicht erfüllt'}: +${clean(addT).join(', ') || '–'} −${clean(rem).join(', ') || '–'}` };
+      const [added, removed] = [clean(addT).join(', ') || '–', clean(rem).join(', ') || '–'];
+      return { result: ok ? `Bedingung erfüllt: +${added} −${removed}` : `Bedingung nicht erfüllt: +${added} −${removed}` };
     },
   });
 
@@ -388,7 +391,7 @@ export function crmActions(app: App): ActionDef[] {
     run: (run, step) => {
       const keep = step.keep_current !== false;
       const r = db.run(`UPDATE workflow_runs SET status = 'stopped', updated_at = ? WHERE contact_id = ? AND location_id = ? AND status IN ('active','waiting') ${keep ? 'AND id != ?' : ''}`, now(), run.contact_id, run.location_id, ...(keep ? [run.id] : []));
-      return { result: `${r.changes} Durchlauf${r.changes === 1 ? '' : 'läufe'} gestoppt` };
+      return { result: r.changes === 1 ? '1 Durchlauf gestoppt' : `${r.changes} Durchlaufläufe gestoppt` };
     },
   });
 
@@ -530,7 +533,12 @@ export function crmActions(app: App): ActionDef[] {
       let inv: any = createInvoice(app, loc, { kind: step.kind === 'estimate' ? 'estimate' : 'invoice', contact_id: run.contact_id, title: text(step.title, vars), items, due_at: step.due_days ? new Date(Date.now() + Number(step.due_days) * 864e5).toISOString() : undefined, issued_at: issued });
       // Sending finalises the invoice (it gets its number then), so the outcome is read afterwards.
       if (step.send !== false) inv = await sendInvoice(app, loc, inv, { channel: step.channel, subject: step.subject ? text(step.subject, vars) : undefined, body: step.message ? text(step.message, vars) : undefined });
-      const out: ActionOutcome = { result: `${inv.kind === 'estimate' ? 'Angebot' : 'Rechnung'}${inv.number ? ` ${inv.number}` : ''} erstellt${step.send !== false ? ' und gesendet' : ''}`, vars: { invoice_url: invoiceUrl(inv), invoice_number: inv.number, invoice_id: inv.id }, output: { id: inv.id, number: inv.number, total_cents: inv.total_cents } };
+      const doc = inv.number ? ` ${inv.number}` : '';
+      const result =
+        inv.kind === 'estimate'
+          ? step.send !== false ? `Angebot${doc} erstellt und gesendet` : `Angebot${doc} erstellt`
+          : step.send !== false ? `Rechnung${doc} erstellt und gesendet` : `Rechnung${doc} erstellt`;
+      const out: ActionOutcome = { result, vars: { invoice_url: invoiceUrl(inv), invoice_number: inv.number, invoice_id: inv.id }, output: { id: inv.id, number: inv.number, total_cents: inv.total_cents } };
       return out;
     },
   });
@@ -582,7 +590,7 @@ export function crmActions(app: App): ActionDef[] {
         const m = await sendToContact(app, loc, { contactId: run.contact_id, channel: step.channel === 'sms' ? 'sms' : 'email', subject: 'Zahlungslink', body: render(String(step.message ?? 'Hier kannst du bezahlen: {{var.payment_url}}'), vv), source: 'Zahlungslink' });
         if (m.status === 'failed') throw new Error(m.error);
       }
-      out.result = `Zahlungslink erstellt${step.send ? ' und gesendet' : ''}`;
+      out.result = step.send ? 'Zahlungslink erstellt und gesendet' : 'Zahlungslink erstellt';
       out.output = { url };
       return out;
     },
@@ -622,7 +630,7 @@ export function crmActions(app: App): ActionDef[] {
         const m = await sendToContact(app, loc, { contactId: contact.id, channel: step.channel === 'sms' ? 'sms' : 'email', subject: render('Bitte unterschreiben: {{contract.title}}', v), body: render('Hallo {{contact.first_name|}},\n\nhier ist der Vertrag „{{contract.title}}“ zum Lesen und Unterschreiben:\n{{contract.url}}\n\nViele Grüße\n{{location.name}}', v), source: 'Vertrag' });
         if (m.status === 'failed') throw new Error(m.error);
         logActivity(app, loc, contact.id, 'contract.sent', `Vertrag „${row.title}“ gesendet`);
-        out.result += ' und gesendet';
+        out.result = `Vertrag „${row.title}“ angelegt und gesendet`;
       }
       return out;
     },

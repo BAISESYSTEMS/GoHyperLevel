@@ -9,6 +9,10 @@ import { walkBlocks } from './site-layout.js';
  * heading order, form labels, link and button names, iframes without title, contrast of text and background, focus styles removed,
  * language and page title. It cannot judge everything (is an alt text meaningful? is a video captioned?) – the report says so and
  * turns the rest into hints. `statementDoc` drafts the "Erklärung zur Barrierefreiheit" from the result.
+ *
+ * The findings are German (the statement is a German legal text and quotes them); the web app gets them in its language from
+ * server/i18n/data/site-checks.ts, so a new or changed message or hint needs its lines there (tests/site-checks-i18n.test.ts
+ * looks at every one).
  */
 
 export type Level = 'error' | 'warning' | 'info';
@@ -249,7 +253,7 @@ export function tokenContrast(t: Tokens): A11yIssue[] {
       level: r < 3 ? 'error' : 'warning',
       wcag: '1.4.3',
       message: `${what}: Kontrast ${r.toFixed(2).replace('.', ',')} : 1 (nötig: ${min} : 1).`,
-      hint: `Wähle ${fix === fg ? 'einen dunkleren/helleren Farbton' : `z. B. ${fix}`} (Design → Farben).`,
+      hint: fix === fg ? 'Wähle einen dunkleren/helleren Farbton (Design → Farben).' : `Wähle z. B. ${fix} (Design → Farben).`,
       excerpt: `${fg} auf ${bg}`,
     });
   };
@@ -271,11 +275,12 @@ export function blockContrast(blocks: Block[], t: Tokens): A11yIssue[] {
     const r = contrast(fg, bgHex);
     if (r >= 4.5) return;
     const fix = fixContrast(fg, bgHex, 4.5);
+    const ratio = r.toFixed(2).replace('.', ',');
     out.push({
       rule: 'contrast',
       level: r < 3 ? 'error' : 'warning',
       wcag: '1.4.3',
-      message: `Textfarbe ${fg} auf ${bgHex}: Kontrast ${r.toFixed(2).replace('.', ',')} : 1${r >= 3 ? ' (reicht nur für große Schrift ab 24 px)' : ''}.`,
+      message: r >= 3 ? `Textfarbe ${fg} auf ${bgHex}: Kontrast ${ratio} : 1 (reicht nur für große Schrift ab 24 px).` : `Textfarbe ${fg} auf ${bgHex}: Kontrast ${ratio} : 1.`,
       hint: `Nimm einen stärkeren Kontrast, z. B. ${fix}, oder lass die Textfarbe leer – dann wählt die Seite automatisch Weiß oder Dunkel.`,
       excerpt: `${fg} auf ${bgHex}`,
       block_id: b.id,

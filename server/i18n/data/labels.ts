@@ -4,8 +4,9 @@ import { dataText, localizeData, type DataDict, type DataLang } from '../data.js
  * Short lists of labels and hints from several areas, one group per comment below: what a member may see
  * (server/core/permissions.ts, services/record-access.ts), duplicates and merging of contacts, approval of quotes, sales quotas,
  * badges and channels of the community, consent and the services of the privacy policy, the options of the video studio and of
- * recycling, media models, campaigns (A/B test, reputation, machine hits), shop carriers, what a dashboard tile counts, workflow
- * recipes and the example requests of the AI builders. Keys: the German texts there; see server/i18n/data.ts.
+ * recycling, platforms of the social planner, media models, campaigns (A/B test, reputation, machine hits), shop carriers, what
+ * a dashboard tile counts, workflow recipes and the example requests of the AI builders. Keys: the German texts there; see
+ * server/i18n/data.ts.
  * tests/server-labels-i18n.test.ts notices a new label without an entry.
  */
 export const LABEL_TEXTS: DataDict = {
@@ -105,6 +106,9 @@ export const LABEL_TEXTS: DataDict = {
     Niederländisch: 'Dutch',
     Polnisch: 'Polish',
     Türkisch: 'Turkish',
+    // platforms of the social planner
+    'LinkedIn-Seite': 'LinkedIn page',
+    'Google Unternehmensprofil': 'Google Business Profile',
     // media models
     'Eigener Anbieter (HTTP-Vorlage)': 'Own provider (HTTP template)',
     'OpenAI-kompatibler Sprachserver': 'OpenAI-compatible speech server',
@@ -453,6 +457,9 @@ export const LABEL_TEXTS: DataDict = {
     Niederländisch: 'Neerlandés',
     Polnisch: 'Polaco',
     Türkisch: 'Turco',
+    // platforms of the social planner
+    'LinkedIn-Seite': 'Página de LinkedIn',
+    'Google Unternehmensprofil': 'Perfil de empresa de Google',
     // media models
     'Eigener Anbieter (HTTP-Vorlage)': 'Proveedor propio (plantilla HTTP)',
     'OpenAI-kompatibler Sprachserver': 'Servidor de voz compatible con OpenAI',
@@ -704,6 +711,24 @@ export const LABEL_TEXTS: DataDict = {
     'Neu, offen, gelöst …': 'Nuevo, abierto, resuelto …',
     'Eingang neuer Tickets': 'Entrada de tickets nuevos',
     'Telefonate je Mitarbeiter': 'Llamadas por persona',
+  },
+};
+
+/** Where a social post is in the approval by the client (server/modules/social-approval.ts); „Abgelehnt“ above is a consent. */
+export const APPROVAL_TEXTS: DataDict = {
+  en: {
+    'Wartet auf Freigabe': 'Awaiting approval',
+    Freigegeben: 'Approved',
+    'Änderung gewünscht': 'Changes requested',
+    Abgelehnt: 'Rejected',
+    'Freigegeben & eingeplant': 'Approved & scheduled',
+  },
+  es: {
+    'Wartet auf Freigabe': 'Pendiente de aprobación',
+    Freigegeben: 'Aprobado',
+    'Änderung gewünscht': 'Cambios solicitados',
+    Abgelehnt: 'Rechazado',
+    'Freigegeben & eingeplant': 'Aprobado y programado',
   },
 };
 

@@ -155,6 +155,7 @@ export const VERSION_TEXTS: DataDict = {
     '{v0} geändert': '{v0} changed',
     'Einstellungen geändert': 'Settings changed',
     'Keine inhaltliche Änderung': 'No change to the content',
+    'Version {v0} liegt jetzt als Entwurf bereit – prüfen und veröffentlichen.': 'Version {v0} is now ready as a draft – check it and publish it.',
   },
   es: {
     'Erste Version': 'Primera versión',
@@ -166,6 +167,7 @@ export const VERSION_TEXTS: DataDict = {
     '{v0} geändert': 'modificados: {v0}',
     'Einstellungen geändert': 'Configuración modificada',
     'Keine inhaltliche Änderung': 'Sin cambios de contenido',
+    'Version {v0} liegt jetzt als Entwurf bereit – prüfen und veröffentlichen.': 'La versión {v0} ya está lista como borrador: revísala y publícala.',
   },
 };
 

@@ -16,6 +16,16 @@ export const CALLS_TEXTS: DataDict = {
     'Anrufzeit endete um {v0} Uhr': 'Calling hours ended at {v0}',
     'Außerhalb der Anrufzeiten: {v0}.': 'Outside calling hours: {v0}.',
     'Außerhalb der Anrufzeiten: {v0}': 'Outside calling hours: {v0}',
+    // why a contact is not called (also the AI calls: server/modules/voice-outbound.ts)
+    'Der Kontakt hat keine gültige Telefonnummer': 'The contact has no valid phone number',
+    'Der Kontakt hat „Nicht stören“ – es wird nicht angerufen': 'The contact is on “Do not disturb” – no call is placed',
+    'Keine gültige Einwilligung für Anrufe': 'No valid consent for calls',
+    'Keine bestätigte Einwilligung für Anrufe (Regel „streng“)': 'No confirmed consent for calls (“strict” rule)',
+    'Das Einwilligungs-Modul fehlt – die strenge Regel erlaubt keine Anrufe': 'The consent module is missing – the strict rule allows no calls',
+    'Schon {v0} Versuche – mehr gibt es in dieser Liste nicht': 'Already {v0} attempts – this list allows no more',
+    'Der nächste Versuch ist erst später fällig': 'The next attempt is not due until later',
+    'Tageslimit erreicht ({v0} KI-Anrufe)': 'Daily limit reached ({v0} AI calls)',
+    'Für diesen Kontakt läuft schon ein KI-Anruf': 'An AI call to this contact is already running',
     // working a call list
     'Die Liste ist pausiert.': 'The list is paused.',
     'Die übrigen Kontakte sind erst später dran (Rückruf oder Pause nach einem Versuch).': 'The remaining contacts are due later (callback or pause after an attempt).',
@@ -113,6 +123,16 @@ export const CALLS_TEXTS: DataDict = {
     'Anrufzeit endete um {v0} Uhr': 'El horario de llamadas terminó a las {v0}',
     'Außerhalb der Anrufzeiten: {v0}.': 'Fuera del horario de llamadas: {v0}.',
     'Außerhalb der Anrufzeiten: {v0}': 'Fuera del horario de llamadas: {v0}',
+    // why a contact is not called (also the AI calls: server/modules/voice-outbound.ts)
+    'Der Kontakt hat keine gültige Telefonnummer': 'El contacto no tiene un número de teléfono válido',
+    'Der Kontakt hat „Nicht stören“ – es wird nicht angerufen': 'El contacto tiene «No molestar» activado: no se le llama',
+    'Keine gültige Einwilligung für Anrufe': 'Sin consentimiento válido para llamadas',
+    'Keine bestätigte Einwilligung für Anrufe (Regel „streng“)': 'Sin consentimiento confirmado para llamadas (regla «estricta»)',
+    'Das Einwilligungs-Modul fehlt – die strenge Regel erlaubt keine Anrufe': 'Falta el módulo de consentimiento: la regla estricta no permite llamadas',
+    'Schon {v0} Versuche – mehr gibt es in dieser Liste nicht': 'Ya van {v0} intentos: esta lista no permite más',
+    'Der nächste Versuch ist erst später fällig': 'El próximo intento toca más tarde',
+    'Tageslimit erreicht ({v0} KI-Anrufe)': 'Límite diario alcanzado ({v0} llamadas de IA)',
+    'Für diesen Kontakt läuft schon ein KI-Anruf': 'Ya hay una llamada de IA en curso con este contacto',
     // working a call list
     'Die Liste ist pausiert.': 'La lista está en pausa.',
     'Die übrigen Kontakte sind erst später dran (Rückruf oder Pause nach einem Versuch).': 'Los demás contactos tocan más tarde (devolución de llamada o pausa tras un intento).',

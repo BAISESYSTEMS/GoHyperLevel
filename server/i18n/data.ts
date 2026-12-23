@@ -15,6 +15,8 @@ export type DataLang = 'en' | 'es';
 
 /** One area's texts: the German text → its English and its Spanish version (same keys in both). */
 export interface DataDict {
+  /** 'data': what fills the gaps of these texts is data (a contact's name, the value of a variable) and goes in as it is. */
+  readonly values?: 'data';
   readonly en: Readonly<Record<string, string>>;
   readonly es: Readonly<Record<string, string>>;
 }
@@ -27,10 +29,11 @@ export function dataLang(req: IncomingMessage | undefined): DataLang | null {
 
 const translators = new WeakMap<object, Translator>();
 
-function translator(map: Readonly<Record<string, string>>): Translator {
+function translator(dict: DataDict, lang: DataLang): Translator {
+  const map = dict[lang];
   let t = translators.get(map);
   if (!t) {
-    t = makeTranslator(map as Record<string, string>);
+    t = makeTranslator(map as Record<string, string>, { keepValues: dict.values === 'data' });
     translators.set(map, t);
   }
   return t;
@@ -38,7 +41,7 @@ function translator(map: Readonly<Record<string, string>>): Translator {
 
 /** One text in the requested language (unchanged for German and for texts the dictionary does not know). */
 export function dataText(text: string, lang: DataLang | null, dict: DataDict): string {
-  return lang && text ? translator(dict[lang])(text) : text;
+  return lang && text ? translator(dict, lang)(text) : text;
 }
 
 /**
@@ -46,7 +49,7 @@ export function dataText(text: string, lang: DataLang | null, dict: DataDict): s
  * Other fields are walked into but left alone, so ids, stored values and user data keep their text.
  */
 export function localizeData<T>(value: T, lang: DataLang | null, dict: DataDict, fields: readonly string[]): T {
-  return lang ? mapFields(value, translator(dict[lang]), fields) : value;
+  return lang ? mapFields(value, translator(dict, lang), fields) : value;
 }
 
 /**

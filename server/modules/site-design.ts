@@ -2,6 +2,8 @@ import type { App, Module } from '../core/app.js';
 import { parseJson, parseRows } from '../core/db.js';
 import { HttpError, bad, notFound, str, type Ctx } from '../core/http.js';
 import { id, now } from '../core/util.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { A11Y_TEXTS } from '../i18n/data/site-checks.js';
 import { tokenContrast } from '../services/site-a11y.js';
 import { siteBlocks } from '../services/site-blocks.js';
 import { cleanBlocks, walkBlocks } from '../services/site-layout.js';
@@ -78,7 +80,7 @@ export const siteDesignModule: Module = {
         defaults: DEFAULT_TOKENS,
         color_names: COLOR_TOKENS,
         fonts: Object.entries(FONT_STACKS).map(([key, v]) => ({ key, label: v.label, css: v.css })),
-        contrast: tokenContrast(tokens),
+        contrast: localizeData(tokenContrast(tokens), dataLang(ctx.req), A11Y_TEXTS, ['message', 'hint', 'excerpt']),
         header: f.settings.header ?? null,
         footer: f.settings.footer ?? null,
         menus: f.settings.menus ?? {},

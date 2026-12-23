@@ -376,7 +376,7 @@ export function dataActions(app: App): ActionDef[] {
       const out: ActionOutcome = { result: '' };
       for (const r of rows) assign(out, String(r.field).trim(), resolve(r.value, vars, { json: false }));
       const names = [...Object.keys(out.fields ?? {}), ...Object.keys(out.vars ?? {}).map((k) => `var.${k}`)];
-      out.result = `${names.length} Feld${names.length === 1 ? '' : 'er'} gesetzt: ${names.join(', ')}`;
+      out.result = names.length === 1 ? `1 Feld gesetzt: ${names[0]}` : `${names.length} Felder gesetzt: ${names.join(', ')}`;
       return out;
     },
   });
@@ -516,7 +516,7 @@ export function dataActions(app: App): ActionDef[] {
         else assign(out, r.to, v);
       }
       const set = [...Object.keys(out.fields ?? {}), ...Object.keys(out.vars ?? {}).map((k) => `var.${k}`)];
-      out.result = `${set.length} Wert${set.length === 1 ? '' : 'e'} übernommen${missing.length ? ` · nicht gefunden: ${missing.join(', ')}` : ''}`;
+      out.result = [set.length === 1 ? '1 Wert übernommen' : `${set.length} Werte übernommen`, missing.length ? `nicht gefunden: ${missing.join(', ')}` : ''].filter(Boolean).join(' · ');
       return out;
     },
   });

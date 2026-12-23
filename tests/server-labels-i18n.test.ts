@@ -6,9 +6,11 @@ import { errorText } from '../server/i18n/errors-en';
 import { errorTextEs } from '../server/i18n/errors-es';
 import { CALLS_TEXTS } from '../server/i18n/data/calls';
 import { CHANNELS_TEXTS } from '../server/i18n/data/channels';
-import { LABEL_TEXTS, localizeLabels } from '../server/i18n/data/labels';
+import { APPROVAL_TEXTS, LABEL_TEXTS, localizeLabels } from '../server/i18n/data/labels';
+import { WERKSTATT_TEXTS } from '../server/i18n/data/werkstatt';
 import type { DataDict } from '../server/i18n/data';
 import { EXAMPLES as AGENT_EXAMPLES } from '../server/modules/agent-ai';
+import { LABEL as APPROVAL_LABEL } from '../server/modules/social-approval';
 import { EXAMPLES as WORKFLOW_EXAMPLES } from '../server/modules/wfai';
 import { diffSummary } from '../server/modules/wfx-tools';
 import { CHART_PRESETS, KPI_PRESETS } from '../server/services/boards-presets';
@@ -31,7 +33,9 @@ import { ENTITY_LABEL, LEVEL_LABEL } from '../server/services/record-access';
 import { SMS_PROVIDERS } from '../server/services/sms-providers';
 import { CARRIERS, countryNames } from '../server/services/store-model';
 import { LANGUAGES, RECYCLE_KINDS } from '../server/services/video-recycle';
+import { PRO_FEATURES, proProblem } from '../server/services/werkstatt/license';
 import { NAMES } from '../server/services/werkstatt/names';
+import { germanWords } from './i18n-german';
 
 /**
  * Labels the server sends in German and the web app translates where it shows them: `t(kind.label)`. The check over the source
@@ -129,6 +133,54 @@ describe('labels from the server have an entry in the web catalogs', () => {
   });
 });
 
+describe('texts the server builds, in the language of the web app', () => {
+  let t: Awaited<ReturnType<typeof startTestApp>>;
+  beforeAll(async () => {
+    t = await startTestApp();
+    await t.setup();
+  });
+  afterAll(() => t.close());
+  const HEADERS = { en: { 'x-pghl-lang': 'en' }, es: { 'x-pghl-lang': 'es' } };
+
+  it('where a social post is in the approval by the client, and why it was not scheduled', async () => {
+    const posts = Object.keys(APPROVAL_LABEL).map((status) => ({ content: `Beitrag für ${status}`, integration_ids: ['x'] }));
+    const made = await t.api.post('/api/social-approvals', { title: 'Oktober', posts }, HEADERS.en);
+    expect(made.data.approvals.map((a: any) => a.status_label)).toEqual(posts.map(() => 'Awaiting approval'));
+    for (const status of Object.keys(APPROVAL_LABEL)) t.app.db.run('UPDATE social_approvals SET status = ?, error = ? WHERE content = ?', status, status === 'approved' ? 'Social Planner nicht verfügbar' : '', `Beitrag für ${status}`);
+    const labels = async (h?: Record<string, string>) => Object.fromEntries((await t.api.get('/api/social-approvals', h)).data.map((a: any) => [a.status, a.status_label]));
+    expect(await labels()).toEqual(APPROVAL_LABEL);
+    expect(await labels(HEADERS.en)).toEqual({ pending: 'Awaiting approval', approved: 'Approved', changes: 'Changes requested', rejected: 'Rejected', scheduled: 'Approved & scheduled' });
+    expect(await labels(HEADERS.es)).toEqual({ pending: 'Pendiente de aprobación', approved: 'Aprobado', changes: 'Cambios solicitados', rejected: 'Rechazado', scheduled: 'Aprobado y programado' });
+    const row = (await t.api.get('/api/social-approvals', HEADERS.en)).data.find((a: any) => a.status === 'approved');
+    expect(row).toMatchObject({ content: 'Beitrag für approved', error: 'Social Planner not available' });
+    const again = await t.api.post(`/api/social-approvals/${row.id}/schedule`, {}, HEADERS.es);
+    expect(again.data.status_label).toBe('Aprobado');
+    expect(germanWords(again.data.error)).toEqual([]);
+  });
+
+  it('the Pro features and what a missing licence means', async () => {
+    const features = async (path: string, h?: Record<string, string>) => (await t.api.get(path, h)).data.license.features.map((f: any) => f.label);
+    for (const path of ['/api/flags', '/api/marktplatz', '/api/werkstatt/me', '/api/werkstatt/policy']) {
+      expect(await features(path), path).toEqual(Object.values(PRO_FEATURES));
+      for (const h of Object.values(HEADERS)) expect((await features(path, h)).flatMap((x: string) => germanWords(x)), path).toEqual([]);
+      expect(await features(path, HEADERS.en), path).toContain('Installing plugins signed by HyperLevel');
+    }
+    const stub = t.app.services.license;
+    t.app.services.license = { has: () => false };
+    try {
+      for (const [lang, h] of Object.entries(HEADERS)) {
+        const r = await t.api.post('/api/flags', { name: `core.pro-${lang}`, stage: 'percent', percent: 20 }, h);
+        expect(r.status).toBe(403);
+        expect(r.data.error).toMatch(lang === 'en' ? /^The advanced rollout .* is a Pro feature: it needs a HyperLevel Pro licence/ : /^El despliegue avanzado .* es una función Pro: necesita una licencia HyperLevel Pro/);
+        expect(germanWords(r.data.error)).toEqual([]);
+      }
+      for (const id of Object.keys(PRO_FEATURES) as (keyof typeof PRO_FEATURES)[]) for (const say of [errorText, errorTextEs]) expect(germanWords(say(proProblem(t.app, id)!)), id).toEqual([]);
+    } finally {
+      t.app.services.license = stub;
+    }
+  });
+});
+
 describe('lists of labels the server translates itself', () => {
   /** Names and examples that read the same in every language. */
   const SAME = new Set(['SMS', 'WhatsApp', 'WhatsApp / Facebook Messenger / Instagram (Meta)', 'Support / Tickets', 'Google Analytics / Google Tag Manager', 'LinkedIn Insight Tag', 'Hotjar / Microsoft Clarity', 'Google Maps', 'DHL', 'DPD', 'Hermes', 'GLS', 'UPS', 'Newsletter']);
@@ -151,6 +203,8 @@ describe('lists of labels the server translates itself', () => {
     ['carriers', LABEL_TEXTS, CARRIERS.map(([, name]) => name)],
     ['examples of the AI builders', LABEL_TEXTS, [...AGENT_EXAMPLES, ...WORKFLOW_EXAMPLES]],
     ['ring groups and phone menus', CALLS_TEXTS, [STRATEGY_LABEL, OVERFLOW_LABEL, NODE_LABEL].flatMap((m) => Object.values(m))],
+    ['approval of social posts', APPROVAL_TEXTS, Object.values(APPROVAL_LABEL)],
+    ['Pro features', WERKSTATT_TEXTS, Object.values(PRO_FEATURES)],
     ['fields of the mail and SMS providers', CHANNELS_TEXTS, [...fields(MAIL_PROVIDERS), ...fields(SMS_PROVIDERS)].filter((x) => german.test(x))],
   ];
   it.each(lists)('%s', (_name, dict, texts) => {

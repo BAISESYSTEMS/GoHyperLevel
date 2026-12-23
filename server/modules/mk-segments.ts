@@ -2,6 +2,8 @@ import type { Module } from '../core/app.js';
 import { parseRows } from '../core/db.js';
 import { bad, clampLimit, notFound, str } from '../core/http.js';
 import { id, now } from '../core/util.js';
+import { dataLang, dataText, localizeData, type DataLang } from '../i18n/data.js';
+import { SUNSET_TEXTS } from '../i18n/data/segments.js';
 import { contactName } from '../services/contacts.js';
 import { CONDITION_TYPES, FIELD_COLUMNS, MAX_DEPTH, MAX_NODES, cleanDefinition, countMembers, describe, getSegment, listMembers, listSegments, memberIds, type Group, type SegmentRow } from '../services/mk-segments.js';
 import { registerTriggers, type TriggerMeta } from '../services/wfx-kit.js';
@@ -123,22 +125,24 @@ export const mkSegmentsModule: Module = {
     };
 
     /** Names for the plain-language summary (one lookup per kind, only when the definition mentions it). */
-    const summarize = (locationId: string, def: Group): string => {
+    const summarize = (locationId: string, def: Group, lang: DataLang | null): string => {
       const text = JSON.stringify(def);
       const names = (table: string, col = 'name') => {
         const map = new Map(db.all<{ id: string; n: string }>(`SELECT id, ${col} AS n FROM ${table} WHERE location_id = ?`, locationId).map((r) => [r.id, r.n]));
         return (x: string) => map.get(x) ?? x;
       };
+      const segment = text.includes('"segment_id"') ? names('mk_segments') : undefined;
       return describe(def, {
         campaign: text.includes('"campaign_id"') ? names('campaigns') : undefined,
         form: text.includes('"form_id"') ? names('forms') : undefined,
         product: text.includes('"product_id"') ? names('products') : undefined,
-        segment: text.includes('"segment_id"') ? names('mk_segments') : undefined,
-      });
+        segment: segment && ((x) => dataText(segment(x), lang, SUNSET_TEXTS)),
+      }, lang);
     };
-    const out = (s: SegmentRow) => ({ ...s, summary: summarize(s.location_id, s.definition) });
+    /** A segment for the web app: the summary, and the texts of the segment the list hygiene creates, in its language. */
+    const out = (s: SegmentRow, lang: DataLang | null) => ({ ...localizeData(s, lang, SUNSET_TEXTS, ['name', 'description']), summary: summarize(s.location_id, s.definition, lang) });
 
-    router.get('/api/segments', 'location', (ctx) => listSegments(app, ctx.locationId).map(out));
+    router.get('/api/segments', 'location', (ctx) => listSegments(app, ctx.locationId).map((s) => out(s, dataLang(ctx.req))));
 
     /** What the builder needs to offer: condition types and the things a condition can point at. */
     router.get('/api/segments/meta', 'location', (ctx) => {
@@ -151,7 +155,7 @@ export const mkSegmentsModule: Module = {
         forms: db.all('SELECT id, name FROM forms WHERE location_id = ? ORDER BY name', l),
         products: db.all('SELECT id, name FROM products WHERE location_id = ? ORDER BY name', l),
         tags: db.all('SELECT name FROM tags WHERE location_id = ? ORDER BY name', l).map((t) => t.name),
-        segments: db.all('SELECT id, name FROM mk_segments WHERE location_id = ? ORDER BY name', l),
+        segments: localizeData(db.all('SELECT id, name FROM mk_segments WHERE location_id = ? ORDER BY name', l), dataLang(ctx.req), SUNSET_TEXTS, ['name']),
         limits: { depth: MAX_DEPTH, nodes: MAX_NODES },
       };
     });
@@ -160,7 +164,7 @@ export const mkSegmentsModule: Module = {
     router.post('/api/segments/count', 'location', (ctx) => {
       const def = cleanDefinition(ctx.body?.definition);
       const sample = listMembers(app, ctx.locationId, def, { limit: 5 }).map((c) => ({ id: c.id, name: contactName(c), email: c.email }));
-      return { count: countMembers(app, ctx.locationId, def), sample, summary: summarize(ctx.locationId, def) };
+      return { count: countMembers(app, ctx.locationId, def), sample, summary: summarize(ctx.locationId, def, dataLang(ctx.req)) };
     });
 
     router.post('/api/segments', 'location', (ctx) => {
@@ -169,19 +173,22 @@ export const mkSegmentsModule: Module = {
       if ((db.get<{ n: number }>('SELECT COUNT(*) AS n FROM mk_segments WHERE location_id = ?', ctx.locationId)?.n ?? 0) >= 200) throw bad('Höchstens 200 Segmente');
       const row = { id: id(), location_id: ctx.locationId, name, description: str(ctx.body?.description, 'Beschreibung', { max: 500 }), definition: def, watch: ctx.body?.watch ? 1 : 0, count: countMembers(app, ctx.locationId, def), counted_at: now(), created_at: now(), updated_at: now() };
       db.insert('mk_segments', row);
-      return out(getSegment(app, ctx.locationId, row.id)!);
+      return out(getSegment(app, ctx.locationId, row.id)!, dataLang(ctx.req));
     });
     router.get('/api/segments/:id', 'location', (ctx) => {
       const s = getSegment(app, ctx.locationId, ctx.params.id);
       if (!s) throw notFound();
-      return out(s);
+      return out(s, dataLang(ctx.req));
     });
     router.patch('/api/segments/:id', 'location', (ctx) => {
       const s = getSegment(app, ctx.locationId, ctx.params.id);
       if (!s) throw notFound();
       const patch: Record<string, any> = { updated_at: now() };
-      if (ctx.body?.name !== undefined) patch.name = str(ctx.body.name, 'Name', { required: true, max: 120 });
-      if (ctx.body?.description !== undefined) patch.description = str(ctx.body.description, 'Beschreibung', { max: 500 });
+      const lang = dataLang(ctx.req);
+      // The form got the texts of the list hygiene's segment translated: unchanged they stay as stored (its name is how it is found again).
+      const typed = (text: string, stored: string) => (text === dataText(stored, lang, SUNSET_TEXTS) ? stored : text);
+      if (ctx.body?.name !== undefined) patch.name = typed(str(ctx.body.name, 'Name', { required: true, max: 120 }), s.name);
+      if (ctx.body?.description !== undefined) patch.description = typed(str(ctx.body.description, 'Beschreibung', { max: 500 }), s.description);
       if (ctx.body?.definition !== undefined) {
         const def = cleanDefinition(ctx.body.definition);
         // A segment must not point at itself, directly or through others (checked when it is compiled).
@@ -202,7 +209,7 @@ export const mkSegmentsModule: Module = {
         }
       }
       db.update('mk_segments', s.id, patch, ctx.locationId);
-      return out(getSegment(app, ctx.locationId, s.id)!);
+      return out(getSegment(app, ctx.locationId, s.id)!, lang);
     });
     router.delete('/api/segments/:id', 'location', (ctx) => {
       const s = getSegment(app, ctx.locationId, ctx.params.id);
@@ -224,7 +231,7 @@ export const mkSegmentsModule: Module = {
       const total = countMembers(app, ctx.locationId, def, new Date(), [s.id]);
       db.run('UPDATE mk_segments SET count = ?, counted_at = ? WHERE id = ?', total, now(), s.id);
       const contacts = listMembers(app, ctx.locationId, def, { limit: clampLimit(ctx.query.get('limit'), 50, 200), offset: Math.max(0, Math.floor(Number(ctx.query.get('offset')) || 0)) });
-      return { total, summary: summarize(ctx.locationId, def), contacts: contacts.map((c) => ({ id: c.id, name: contactName(c), email: c.email, phone: c.phone, tags: c.tags })) };
+      return { total, summary: summarize(ctx.locationId, def, dataLang(ctx.req)), contacts: contacts.map((c) => ({ id: c.id, name: contactName(c), email: c.email, phone: c.phone, tags: c.tags })) };
     });
     router.post('/api/segments/:id/count', 'location', (ctx) => {
       const s = getSegment(app, ctx.locationId, ctx.params.id);

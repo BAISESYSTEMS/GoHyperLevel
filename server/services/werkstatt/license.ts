@@ -1,5 +1,7 @@
 import type { App } from '../../core/app.js';
 import { HttpError } from '../../core/http.js';
+import type { DataLang } from '../../i18n/data.js';
+import { werkstattText } from '../../i18n/data/werkstatt.js';
 
 /**
  * Licensing split. The plugin runtime and local builds with your own AI key are part of the AGPL core and never
@@ -14,6 +16,7 @@ import { HttpError } from '../../core/http.js';
  * locked today. When one exists it replaces `app.services.license`; this file is the only place that asks.
  */
 
+/** German names; the web app gets them in its language (licenseInfo), the message below has one entry per feature in the error dictionaries. */
 export const PRO_FEATURES = {
   marktplatz: 'Veröffentlichen und Installieren im Marktplatz',
   signed: 'Installieren signierter Plugins von HyperLevel',
@@ -45,4 +48,4 @@ export function requirePro(app: App, feature: ProFeature): void {
 }
 
 /** For the status screens: which Pro features there are and whether they are available. */
-export const licenseInfo = (app: App) => ({ pro: hasPro(app), stub: !!(app.services.license as LicenseService | undefined)?.stub || !app.services.license, features: Object.entries(PRO_FEATURES).map(([id, label]) => ({ id, label })) });
+export const licenseInfo = (app: App, lang: DataLang | null = null) => ({ pro: hasPro(app), stub: !!(app.services.license as LicenseService | undefined)?.stub || !app.services.license, features: Object.entries(PRO_FEATURES).map(([id, label]) => ({ id, label: werkstattText(label, lang) })) });

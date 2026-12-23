@@ -2,6 +2,8 @@ import type { App, Module } from '../core/app.js';
 import { HttpError, bad, notFound, str } from '../core/http.js';
 import { render } from '../core/template.js';
 import { id, now } from '../core/util.js';
+import { dataLang } from '../i18n/data.js';
+import { localizeLabels } from '../i18n/data/labels.js';
 import { postiz, postizBase, type PostizConfig } from '../services/postiz.js';
 
 /**
@@ -277,7 +279,8 @@ export const socialModule: Module = {
       if (!cfg) return { configured: false, channels: [], providers: PROVIDERS, connectable: CONNECTABLE };
       return {
         configured: true,
-        channels: await channelsOf(ctx.locationId, ctx.query.get('refresh') === '1'),
+        // the names of the platforms in the web app's language
+        channels: localizeLabels(await channelsOf(ctx.locationId, ctx.query.get('refresh') === '1'), dataLang(ctx.req), ['label']),
         providers: PROVIDERS,
         connectable: CONNECTABLE,
         // The Postiz address only for the agency (clients see the white-labelled planner).
