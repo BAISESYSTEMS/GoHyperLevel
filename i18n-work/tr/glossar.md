@@ -1155,8 +1155,15 @@ Stand der Übersetzung, nichts davon blockiert den Einbau.
 
 **Der Server setzt deutsche Wortteile ein** (Mehrzahl-Endung oder halbes Wort), die Sätze sind deshalb umschrieben: s432 (`server/services/wfx-http.ts`), s3024 (`server/modules/pm-costing.ts`), s3212 (`server/modules/saas.ts`), s3470 (`server/modules/telephony-numbers.ts`), s3689 und s3690 (`server/modules/werkstatt.ts`), s3790 (`server/services/ads-ops.ts`), s4013 (`server/services/contact-merge.ts`), dazu d2527, d2626, d2634, d2693.
 
-**Fest deutsch im Code, in jeder Sprache sichtbar:** einzelne Wörter in `AiTools.tsx`, `AgentsPage.tsx`, `ObjectKit.tsx`, `ChannelSettings.tsx`, `RestHooks.tsx` und die Endung „en“ in `Quizzes.tsx`; elf Namen von Push-Arten (`PUSH_KINDS` außerhalb von `push.ts`), einer davon wird in a9681 deutsch zitiert.
+**Fest deutsch im Code, in jeder Sprache sichtbar:** einzelne Wörter (oder, von, aus, bis, seit, einschalten, anlegen …) in rund 30 Dateien unter `web/src`, die Endung „en“ in `Quizzes.tsx`; elf Namen von Push-Arten (`PUSH_KINDS` außerhalb von `push.ts`), einer davon wird in a9681 deutsch zitiert; die Meta-Fehlertexte in `server/services/meta.ts`; die Auswahlwerte der Workflow-Schritte (rund 110, zum Beispiel „Selbst schreiben“, „Werktage“, „Stichpunkte“), weil `web/src/pages/WorkflowTools.tsx` sie ohne `t()` zeigt und `server/i18n/workflow-catalog.ts` sie nicht übersetzt.
 
 **Deutsch gespeicherte Werte und Vorlagen** stehen mit türkischer Erklärung in Klammern: „Per Automation“, „Per App“, die Namen der HQ-Vorlage, die Vorlagen der E-Mail-Galerie, die Befehle `/aufgabe` und `/kontakt`.
+
+**Wörter, die der Code nur auf Deutsch oder Englisch versteht.** Die Texte nennen deshalb die Wörter, die wirklich wirken:
+
+- Gesprochenes Ende im Companion (`web/src/companion/vad.ts`): „thanks“, „stop“, „bye“ (a9715). Für Türkisch ergänzen: teşekkürler, dur, bu kadar.
+- Text des Bestell-Buttons (`server/modules/checkout-law.ts`): nur mit „zahlungspflichtig“ oder „kostenpflichtig“ (a10044, s2145, h3150).
+- Platzhalter in den Rechtstexten (`server/services/legal-texts.ts`): „[bitte ergänzen: …]“ (a9815, a9829, h3148).
+- Abmelden per SMS (`server/services/messaging.ts`): STOP, STOPP, ABMELDEN.
 
 **Entscheidungen, die man anders treffen kann:** Pipeline bleibt Lehnwort. USt bleibt als Kürzel, „Umsatzsteuer“ und „MwSt.“ heißen KDV. Plugin heißt eklenti, Erweiterung (Menü) uzantı. Menüs fremder Programme stehen englisch, iPhone-Menüs türkisch.

@@ -268,7 +268,7 @@ a12946	Aşılınca devredilecek ekip
 a12947	– yeniden dağıtma –
 a12948	Aşılınca sorumluya e-posta ve anlık bildirim gönder
 a12949	Aşılınca önceliği bir seviye yükselt
-a12950	Daha fazla üst birime aktarma için otomasyonlar: “SLA süresi dolmak üzere” / “SLA aşıldı” tetikleyicileri ile “Destek talebini değiştir” ve “Ekibe haber ver” işlemleri.
+a12950	Daha fazla üst birime aktarma için otomasyonlar: “SLA süresi dolmak üzere” / “SLA aşıldı” tetikleyicileri ile “Talebi güncelle” ve “Ekibe bildir” işlemleri.
 a12951	Çalışma saatleri
 a12952	{day}: başlangıç
 a12953	–

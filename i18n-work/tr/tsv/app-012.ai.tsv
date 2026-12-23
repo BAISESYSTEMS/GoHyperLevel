@@ -98,7 +98,7 @@ a2944	Bağlantı kesildi
 a2945	Bağlantıyı kes
 a2946	Henüz OAuth ile bağlanan uygulama yok.
 a2947	Codex için GitHub
-a2948	“Codex için GitHub issue'su oluştur” iş akışı işlemi için: Kişiyle ilgili bağlamı ve şu satırı içeren bir issue açar:
+a2948	“Codex için GitHub issue oluştur” iş akışı işlemi için: Kişiyle ilgili bağlamı ve şu satırı içeren bir issue açar:
 a2949	Codex bunu görev olarak üstlenir. Depoda Codex GitHub entegrasyonu açık olmalıdır.
 a2950	GitHub token'ı
 a2951	İstediğiniz depolar için “Issues: okuma ve yazma” yetkisine sahip fine-grained token. Şifrelenmiş olarak saklanır ve bir daha gösterilmez.

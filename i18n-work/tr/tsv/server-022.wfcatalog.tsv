@@ -159,7 +159,7 @@ s5495	Oturum
 s5496	Onay e-postası gönderme
 s5497	Topluluk rozeti ver
 s5498	Üyeye bir rozet verir (bir kez; bildirim ve varsa bonus puanlarla).
-s5499	Rozet ada veya ID'ye göre seçilir. Kişi grubun üyesi olmalıdır. Rozet zaten varsa hiçbir şey olmaz. “Rozet alındı” tetikleyicisini çalıştırır.
+s5499	Rozet ada veya ID'ye göre seçilir. Kişi grubun üyesi olmalıdır. Rozet zaten varsa hiçbir şey olmaz. “Rozet kazanıldı” tetikleyicisini çalıştırır.
 s5500	Topluluk grubu
 s5501	Rozet (ad veya ID)
 s5502	Neden (isteğe bağlı)

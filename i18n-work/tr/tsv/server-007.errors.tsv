@@ -208,7 +208,7 @@ s2141	Yorum bulunamadı
 s2142	Öğe bulunamadı
 s2143	Yalnızca kendi yorumlarınızı silebilirsiniz
 s2144	“{v0}” kanalı kullanılamıyor
-s2145	Buton ödeme yükümlülüğünü açıkça belirtmeli, örn. “ödeme yükümlülüğüyle sipariş ver” (§ 312j BGB)
+s2145	Buton ödeme yükümlülüğünü açıkça belirtmeli, örn. “zahlungspflichtig bestellen” (ödeme yükümlülüğüyle sipariş ver, § 312j BGB)
 s2146	Genel şartların adresi: tam bir https adresi
 s2147	Cayma bilgilendirmesinin adresi: tam bir https adresi
 s2148	{v0} adlı alt hesap yok

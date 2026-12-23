@@ -117,7 +117,7 @@ a9711	Hayır, teşekkürler
 a9712	Proaktif
 a9713	Görüşme modu
 a9714	Yanıttan sonra dinlemeye devam et
-a9715	{name} konuştuktan sonra mikrofon bu kadar süre açık kalır; konuşmaya devam etmeniz yeterli. Sessizlik mikrofonu kapatır; “teşekkürler {name}”, “dur” veya “bu kadar” demek görüşmeyi bitirir.
+a9715	{name} konuştuktan sonra mikrofon bu kadar süre açık kalır; konuşmaya devam etmeniz yeterli. Sessizlik mikrofonu kapatır; “thanks {name}”, “stop” veya “bye” demek görüşmeyi bitirir.
 a9716	Kapalı: bir soru, bir yanıt
 a9717	{n} saniye
 a9718	Söz kesilebilir: ben konuşunca {name} susar (tıklama veya Boşluk tuşu da olur)

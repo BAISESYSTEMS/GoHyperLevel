@@ -34,7 +34,7 @@ d853	Ayarlar → E-posta ve SMS altında sağlayıcının API erişimi ve gönde
 d854	Twilio aktif
 d855	HTTP gateway aktif
 d856	Kişilere web push
-d857	Huni ziyaretçileri tarayıcı bildirimlerine izin verir; iş akışı işlemi “Kişiye push”.
+d857	Huni ziyaretçileri tarayıcı bildirimlerine izin verir; iş akışı işlemi “Kişiye push gönder”.
 d858	Gerek yok; yalnızca Ayarlar → Diğer kanallar altından açın (kendi VAPID anahtarları).
 d859	Kapalı
 d860	{v0} abonelik, {v1} kişiye bağlı
@@ -44,7 +44,7 @@ d863	Ajans: Ajans → Entegrasyonlar → Kurulum → Nango altında Nango adresi
 d864	Nango Cloud'da hesap açın veya Nango'yu kendiniz barındırın (docker compose --profile nango).
 d865	Nango Dashboard'da her sağlayıcı için kendi OAuth uygulamanızla (Client ID/Secret) bir entegrasyon oluşturun.
 d866	HyperLevel'de Ajans → Entegrasyonlar → Kurulum → Nango altına adresi ve Secret Key'i girip “Bağlantıyı test et” butonuna basın.
-d867	Alt hesapta Uygulamalar → Nango: entegrasyonu seçip “Bağla”. Ardından “Nango üzerinden API çağrısı” iş akışı adımını kullanın.
+d867	Alt hesapta Uygulamalar → Nango: entegrasyonu seçip “Bağla”. Ardından “Nango ile API çağrısı” iş akışı adımını kullanın.
 d868	Nango kurulmadı
 d869	{v0} bağlı: {v1}
 d870	Hazır: henüz bağlı bir şey yok

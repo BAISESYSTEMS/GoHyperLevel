@@ -64,7 +64,7 @@ a3197	Bu ajans için “ChatGPT ile giriş yap” özelliğine izin ver (ajans y
 a3198	MCP sunucuları bağlı
 a3199	MCP sunucuları
 a3200	+ Kendi sunucunuz
-a3201	Tüm veya seçilen alt hesaplar için harici MCP sunucuları: HyperLevel araçlarını okur, siz tek tek açarsınız. Bunlar iş akışlarında (“MCP aracı çalıştır”), AI ajanında ve isterseniz HyperLevel'in kendi /mcp adresi üzerinden Claude ve Codex için kullanılabilir.
+a3201	Tüm veya seçilen alt hesaplar için harici MCP sunucuları: HyperLevel araçlarını okur, siz tek tek açarsınız. Bunlar iş akışlarında (“MCP aracını çalıştır”), AI ajanında ve isterseniz HyperLevel'in kendi /mcp adresi üzerinden Claude ve Codex için kullanılabilir.
 a3202	Diğer MCP sunucularından bu alt hesaba gelen araçlar: kendi araçları ve ajansın paylaştıkları. Yalnızca açılan araçlar çalışır; HyperLevel onları sunucu tarafında çağırır ve yanıtları veri olarak işler.
 a3203	Ajans
 a3204	araç açık
