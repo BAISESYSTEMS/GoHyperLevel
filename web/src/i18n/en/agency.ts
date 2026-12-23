@@ -661,4 +661,5 @@ export default {
   '{amount} € je 1.000': '€{amount} per 1,000',
   '{name} ({funnels} Seiten-Projekte, {workflows} Workflows)': '{name} ({funnels} site projects, {workflows} workflows)',
   'app.deine-agentur.de': 'app.your-agency.com',
+  'crm.kunde.de': 'crm.customer.com',
 } satisfies Catalog;

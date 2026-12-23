@@ -627,4 +627,8 @@ export default {
   'Letzte 7 Tage': 'Últimos 7 días',
   'Letzte 30 Tage': 'Últimos 30 días',
   'Letzte 90 Tage': 'Últimos 90 días',
+  'Offen': 'Abiertas',
+  'Wartet auf Kontakt': 'A la espera del contacto',
+  'Erledigt': 'Hechas',
+  'Nicht zugewiesen': 'Sin asignar',
 } satisfies Catalog;

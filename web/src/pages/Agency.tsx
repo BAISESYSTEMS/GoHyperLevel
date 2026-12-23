@@ -510,7 +510,7 @@ function BrandingSettings({ locationId, onSaved }: { locationId?: string; onSave
           hint={
             locationId ? (
               <>
-                {tx('z. B.')} <code>crm.kunde.de</code> {tx('– A-Record auf')} <code>{info.data?.server_ip || tx('die Server-IP')}</code>{tx('. Die Login-Seite dort zeigt das Branding des Kunden.')}
+                {tx('z. B.')} <code>{tx('crm.kunde.de')}</code> {tx('– A-Record auf')} <code>{info.data?.server_ip || tx('die Server-IP')}</code>{tx('. Die Login-Seite dort zeigt das Branding des Kunden.')}
               </>
             ) : (
               <>

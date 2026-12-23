@@ -1023,4 +1023,13 @@ export default {
   'herbst-aktion': 'oferta-otono',
   'Anruf: {error}': 'Llamada: {error}',
   'Fortsetzen: {error}': 'Reanudar: {error}',
+  'Standard (Weiterleitung, Voicemail)': 'Predeterminado (desvío, buzón de voz)',
+  'Telefonmenü (IVR)': 'Menú telefónico (IVR)',
+  'Direkt auf die Voicemail': 'Directamente al buzón de voz',
+  'An eine feste Nummer': 'A un número fijo',
+  'An eine Person (Browser-Telefon)': 'A una persona (teléfono del navegador)',
+  '(ohne Quelle)': '(sin origen)',
+  '(direkt)': '(directo)',
+  '(keins)': '(ninguno)',
+  '(unbekannt)': '(desconocido)',
 } satisfies Catalog;

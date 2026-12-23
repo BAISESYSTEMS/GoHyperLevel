@@ -138,6 +138,7 @@ Keep German texts short and plain; the English ones too. Do not translate brand 
 | --- | --- |
 | `missing` | a `t('…')` text of a namespace declared `complete` has no translation (in its catalog or in `core`) |
 | `untranslated` | a German UI text in a file of a complete namespace that is neither wrapped in `t()` nor in a catalog – JSX text, titles, labels, placeholders, toasts, texts with German words or umlauts |
+| `raw` | a text the catalog does translate, shown without `t()` all the same (`<b>von</b>`, `toast('Gespeichert')`, a tab written out in the JSX) |
 | `placeholders` | a translation uses a `{placeholder}` the German text does not have |
 | `unused` | a catalog entry whose German text appears nowhere in its namespace any more (nor as a text the server sends) |
 | `registry` | a namespace file is missing, or a catalog file is not registered |

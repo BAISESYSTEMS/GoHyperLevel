@@ -2,7 +2,7 @@
  * A translator for texts the server builds in German, with values inside. Keys are the German texts; `{v0}`,
  * `{v1}` … stand for the values of a template literal (in order). A text matches a key exactly, or a key's fixed parts
  * with anything in the gaps (the values are translated too, when they are known texts such as field names; a value
- * that stays German prose keeps the whole text German). Lines joined
+ * that stays German prose keeps the whole text German, except in quotes „{v0}“: that is a name somebody gave). Lines joined
  * with " · " are translated part by part. Unknown texts stay as they are.
  */
 export type Translator = (de: string) => string;
@@ -14,7 +14,7 @@ const MAX_LENGTH = 2000;
 const GERMAN = /[äöüÄÖÜß]|\b(der|die|das|des|dem|den|ein|eine|einen|einer|eines|und|oder|nicht|ist|sind|für|von|vom|mit|im|zum|zur|bei|kein|keine|fehlt|ungültig)\b/i;
 
 export function makeTranslator(map: Record<string, string>): Translator {
-  let patterns: { re: RegExp; en: string; frame: number }[] | undefined;
+  let patterns: { re: RegExp; en: string; frame: number; names: boolean[] }[] | undefined;
   const compiled = () =>
     (patterns ??= Object.entries(map)
       .filter(([de]) => /\{v\d\}/.test(de))
@@ -24,6 +24,7 @@ export function makeTranslator(map: Record<string, string>): Translator {
         re: new RegExp(`^${de.split(/(\{v\d\})/).map((p) => (/^\{v\d\}$/.test(p) ? '([\\s\\S]*?)' : escape(p))).join('')}$`),
         en,
         frame: de.replace(/\{v\d\}/g, '').length,
+        names: [...de.matchAll(/(„?)\{v\d\}(“?)/g)].map((m) => !!m[1] && !!m[2]),
       }))
       // more fixed text first, so the most specific pattern wins
       .sort((x, y) => y.frame - x.frame));
@@ -36,9 +37,9 @@ export function makeTranslator(map: Record<string, string>): Translator {
     for (const p of compiled()) {
       const m = p.re.exec(de);
       if (!m) continue;
-      const vals = m.slice(1).map((v) => {
+      const vals = m.slice(1).map((v, i) => {
         const en = t(v ?? '', depth + 1);
-        return { en, german: en === v && GERMAN.test(v) };
+        return { en, german: en === v && !p.names[i] && GERMAN.test(v) };
       });
       // a value we cannot translate keeps the whole text German rather than mixing the two languages
       if (vals.some((v) => v.german)) continue;

@@ -272,4 +272,12 @@ export default {
   '{n} live': '{n} en vivo',
   'berichte.example.org': 'informes.example.org',
   '„{name}“ entfernt': '“{name}” eliminado',
+  'blau': 'azul',
+  'grün': 'verde',
+  'violett': 'morado',
+  'orange': 'naranja',
+  'rot': 'rojo',
+  'türkis': 'turquesa',
+  'rosa': 'rosa',
+  'grau': 'gris',
 } satisfies Catalog;

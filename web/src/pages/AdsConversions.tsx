@@ -136,7 +136,7 @@ export function GoogleConversions() {
                   <tr key={l.id}>
                     <td className="muted">{dt(l.created_at)}</td>
                     <td>
-                      {(s.events as Json[]).find((e) => e.key === l.event)?.label ?? l.event}
+                      {t((s.events as Json[]).find((e) => e.key === l.event)?.label ?? l.event)}
                       {l.value ? <span className="muted small"> · {Number(l.value).toLocaleString(intlLocale())} {l.currency}</span> : null}
                       {l.click_kind ? <span className="muted small"> · {l.click_kind}</span> : null}
                     </td>

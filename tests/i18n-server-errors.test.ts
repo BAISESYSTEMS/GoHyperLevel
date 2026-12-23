@@ -38,12 +38,21 @@ describe('error messages', () => {
     expect(errorText('Nicht angemeldet')).toBe('Not signed in');
     expect(errorText('Zu viele Anfragen')).toBe('Too many requests');
     expect(errorText('Tage: 1 bis 90')).toBe('Days: 1 to 90');
-    // a value that stays German keeps the whole message German
+    // a name in quotes may be in any language …
+    expect(errorText('Es gibt schon eine Sammlung mit dem Pfad „über-uns“')).toBe('There is already a collection with the path “über-uns”');
+    // … any other value that stays German keeps the whole message German
     expect(errorText('Die Hausnummer der Firma fehlt')).toBe('Die Hausnummer der Firma fehlt');
     expect(errorText('Etwas völlig Unbekanntes')).toBe('Etwas völlig Unbekanntes');
     // a very long text is not matched against the patterns (their gaps backtrack)
     const long = `Kein Zugriff auf „${'a'.repeat(3000)}“`;
     expect(errorText(long)).toBe(long);
+  });
+
+  it('translates the last error a connection kept, for the web app only', async () => {
+    t.app.db.insert('ads_accounts', { location_id: t.api.location, platform: 'meta', last_error: 'Kontakt nicht gefunden', updated_at: '2026-01-01T00:00:00.000Z' });
+    const meta = async (headers?: Record<string, string>) => (await t.api.get('/api/ads/accounts', headers)).data.find((x: any) => x.platform === 'meta').last_error;
+    expect(await meta()).toBe('Kontakt nicht gefunden');
+    expect(await meta({ 'x-pghl-lang': 'en' })).toBe('Contact not found');
   });
 
   it('names every area of the access rights in English (a new area needs its line)', () => {

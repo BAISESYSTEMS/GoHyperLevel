@@ -146,7 +146,7 @@ export function RoomTab({ form, set, w }: TabProps) {
             </Field>
             <div className="grid2">
               <Field label={tx('Führt zu')}>
-                <Select value={target.type} onChange={(v) => set('settings.offer.target', v === 'product' ? { type: 'product', product_id: '' } : v === 'form' ? { type: 'form', form_id: '' } : { type: 'url', url: '' })} options={[['product', tx('Produkt (Kaufseite)')], ['form', tx('Formular / Bestellformular')], ['url', 'Link']]} />
+                <Select value={target.type} onChange={(v) => set('settings.offer.target', v === 'product' ? { type: 'product', product_id: '' } : v === 'form' ? { type: 'form', form_id: '' } : { type: 'url', url: '' })} options={[['product', tx('Produkt (Kaufseite)')], ['form', tx('Formular / Bestellformular')], ['url', tx('Link')]]} />
               </Field>
               <Field label={target.type === 'product' ? tx('Produkt') : target.type === 'form' ? tx('Formular') : tx('Adresse')}>
                 {target.type === 'product' && <Select value={target.product_id} placeholder={tx('Produkt wählen …')} onChange={(v) => set('settings.offer.target.product_id', v)} options={(products.data ?? []).map((p: any) => [p.id, p.name] as [string, string])} />}

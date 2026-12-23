@@ -503,7 +503,7 @@ function Stats() {
             <div className="tx-stat">
               <span className="muted">{tx('Konversationen')}</span>
               <strong>{d.status.totals.v[0] ?? 0}</strong>
-              <span className="muted small">{d.status.rows.map((r: any) => `${r.l[0]}: ${r.v[0]}`).join(' · ')}</span>
+              <span className="muted small">{d.status.rows.map((r: any) => `${tx(r.l[0])}: ${r.v[0]}`).join(' · ')}</span>
             </div>
           </SortableGrid>
           <h3 className="tx-h">{tx('Antworten je Person')}</h3>
@@ -523,7 +523,7 @@ function Stats() {
                 <tbody>
                   {d.people.rows.map((r: any) => (
                     <tr key={r.l[0]}>
-                      <td>{r.l[0]}</td>
+                      <td>{r.k[0] ? r.l[0] : tx(r.l[0])}</td>
                       <td>{r.v[0]}</td>
                       <td>{fmtMin(r.v[1])}</td>
                       <td>{pct(r.v[2])}</td>
@@ -537,7 +537,7 @@ function Stats() {
           <div className="tx-bars">
             {d.volume.rows.map((r: any) => (
               <div key={r.l[0]} className="tx-bar-row">
-                <span>{r.l[0]}</span>
+                <span>{r.k[0] ? r.l[0] : tx(r.l[0])}</span>
                 <span className="tx-bar-track">
                   <span style={{ width: `${Math.max(3, (100 * r.v[0]) / Math.max(1, ...d.volume.rows.map((x: any) => x.v[0])))}%` }} />
                 </span>

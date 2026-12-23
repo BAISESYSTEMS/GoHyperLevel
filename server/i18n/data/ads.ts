@@ -118,6 +118,14 @@ export const ADS_TEXTS: DataDict = {
     'Einige Überschriften sind doppelt': 'Some headlines are duplicates',
     'Performance Max optimiert auf Conversions – für reinen Traffic ist das Suchnetzwerk besser': 'Performance Max optimises for conversions – for pure traffic the search network is better',
     'Ohne eingerichtete Conversion-Erfassung in Google Ads kann „Conversions“ nicht optimieren – dann zuerst Conversions einrichten': 'Without conversion tracking set up in Google Ads, “Conversions” cannot optimise – set up conversions first',
+    // approvals: what somebody asked for (services/ads-ops.ts, describe)
+    '„{v0}“ bei {v1} aktivieren – ab sofort wird Geld ausgegeben': 'Activate “{v0}” on {v1} – money will be spent from now on',
+    '„{v0}“ bei {v1} aktivieren – ab sofort wird Geld ausgegeben (bis zu {v2} pro Tag)': 'Activate “{v0}” on {v1} – money will be spent from now on (up to {v2} per day)',
+    '„{v0}“ bei {v1} aktivieren – ab sofort wird Geld ausgegeben (bis zu {v2} insgesamt)': 'Activate “{v0}” on {v1} – money will be spent from now on (up to {v2} in total)',
+    'Budget von „{v0}“ bei {v1}: {v2} → {v3} pro Tag': 'Budget of “{v0}” on {v1}: {v2} → {v3} per day',
+    'Budget von „{v0}“ bei {v1}: {v2} → {v3} insgesamt': 'Budget of “{v0}” on {v1}: {v2} → {v3} in total',
+    'Budget von „{v0}“ bei {v1}: neu {v2} pro Tag': 'Budget of “{v0}” on {v1}: now {v2} per day',
+    'Budget von „{v0}“ bei {v1}: neu {v2} insgesamt': 'Budget of “{v0}” on {v1}: now {v2} in total',
   },
   es: {
     // labels of the rows
@@ -230,6 +238,14 @@ export const ADS_TEXTS: DataDict = {
     'Einige Überschriften sind doppelt': 'Algunos títulos están repetidos',
     'Performance Max optimiert auf Conversions – für reinen Traffic ist das Suchnetzwerk besser': 'Performance Max optimiza para conversiones: para tráfico puro es mejor la red de búsqueda',
     'Ohne eingerichtete Conversion-Erfassung in Google Ads kann „Conversions“ nicht optimieren – dann zuerst Conversions einrichten': 'Sin el seguimiento de conversiones configurado en Google Ads, “Conversiones” no puede optimizar: configura primero las conversiones',
+    // approvals: what somebody asked for (services/ads-ops.ts, describe)
+    '„{v0}“ bei {v1} aktivieren – ab sofort wird Geld ausgegeben': 'Activar “{v0}” en {v1}: a partir de ahora se gastará dinero',
+    '„{v0}“ bei {v1} aktivieren – ab sofort wird Geld ausgegeben (bis zu {v2} pro Tag)': 'Activar “{v0}” en {v1}: a partir de ahora se gastará dinero (hasta {v2} al día)',
+    '„{v0}“ bei {v1} aktivieren – ab sofort wird Geld ausgegeben (bis zu {v2} insgesamt)': 'Activar “{v0}” en {v1}: a partir de ahora se gastará dinero (hasta {v2} en total)',
+    'Budget von „{v0}“ bei {v1}: {v2} → {v3} pro Tag': 'Presupuesto de “{v0}” en {v1}: {v2} → {v3} al día',
+    'Budget von „{v0}“ bei {v1}: {v2} → {v3} insgesamt': 'Presupuesto de “{v0}” en {v1}: {v2} → {v3} en total',
+    'Budget von „{v0}“ bei {v1}: neu {v2} pro Tag': 'Presupuesto de “{v0}” en {v1}: ahora {v2} al día',
+    'Budget von „{v0}“ bei {v1}: neu {v2} insgesamt': 'Presupuesto de “{v0}” en {v1}: ahora {v2} en total',
   },
 };
 

@@ -56,7 +56,7 @@ export function BoardSettings({ board, admin, home, autoApply, onPatch, onReload
           <div className="bd-swatches" role="radiogroup" aria-label={tx('Akzentfarbe')}>
             <button type="button" role="radio" aria-checked={!board.accent} className={`bd-swatch default${!board.accent ? ' on' : ''}`} disabled={!canEdit} onClick={() => onPatch([{ op: 'theme', accent: '' }])} title={tx('Standard')} />
             {Object.entries(ACCENTS).map(([n, hex]) => (
-              <button key={n} type="button" role="radio" aria-checked={board.accent === hex} className={`bd-swatch${board.accent === hex ? ' on' : ''}`} style={{ background: hex }} disabled={!canEdit} onClick={() => onPatch([{ op: 'theme', accent: hex }])} title={n} aria-label={n} />
+              <button key={n} type="button" role="radio" aria-checked={board.accent === hex} className={`bd-swatch${board.accent === hex ? ' on' : ''}`} style={{ background: hex }} disabled={!canEdit} onClick={() => onPatch([{ op: 'theme', accent: hex }])} title={tx(n)} aria-label={tx(n)} />
             ))}
           </div>
         </div>

@@ -627,4 +627,8 @@ export default {
   'Letzte 7 Tage': 'Last 7 days',
   'Letzte 30 Tage': 'Last 30 days',
   'Letzte 90 Tage': 'Last 90 days',
+  'Offen': 'Open',
+  'Wartet auf Kontakt': 'Waiting for contact',
+  'Erledigt': 'Done',
+  'Nicht zugewiesen': 'Unassigned',
 } satisfies Catalog;

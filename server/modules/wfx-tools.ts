@@ -10,6 +10,8 @@ import { BUILTIN_ACTION_META, BUILTIN_TRIGGER_META } from '../services/wfx-catal
 import { CATEGORIES, TRIGGER_CATEGORIES, type ActionMeta, type TriggerMeta } from '../services/wfx-kit.js';
 import { stripHttpSecrets } from '../services/wfx-http.js';
 import { APP_VERSION } from '../version.js';
+import { dataLang, dataText, type DataLang } from '../i18n/data.js';
+import { VERSION_TEXTS } from '../i18n/data/status.js';
 import { catalogLang, catalogText, localizeCatalog } from '../i18n/workflow-catalog.js';
 import type { Tool } from './mcp.js';
 import { cleanSteps } from './workflows.js';
@@ -30,8 +32,10 @@ const flat = (steps: Step[]) => new Map(walk(steps).map((f) => [f.step.id, f.ste
 const hashOf = (w: { name?: string; trigger: unknown; steps: unknown; settings: unknown }) => sha256(JSON.stringify([w.trigger, w.steps, w.settings])).slice(0, 24);
 
 /** "3 Schritte neu, 1 geändert" between two versions of a workflow. */
-export function diffSummary(prev: { trigger: any; steps: Step[]; settings?: any } | undefined, next: { trigger: any; steps: Step[]; settings?: any }): string {
-  if (!prev) return `Erste Version · ${walk(next.steps).length} Schritte`;
+export function diffSummary(prev: { trigger: any; steps: Step[]; settings?: any } | undefined, next: { trigger: any; steps: Step[]; settings?: any }, lang: DataLang | null = null): string {
+  // part by part: a pattern such as "{v0} geändert" would swallow the parts before it
+  const text = (parts: string[]) => parts.map((x) => dataText(x, lang, VERSION_TEXTS)).join(' · ');
+  if (!prev) return text(['Erste Version', `${walk(next.steps).length} Schritte`]);
   const a = flat(prev.steps);
   const b = flat(next.steps);
   let added = 0;
@@ -50,7 +54,7 @@ export function diffSummary(prev: { trigger: any; steps: Step[]; settings?: any 
     changed ? `${changed} geändert` : '',
     JSON.stringify(prev.settings ?? {}) !== JSON.stringify(next.settings ?? {}) ? 'Einstellungen geändert' : '',
   ].filter(Boolean);
-  return parts.join(' · ') || 'Keine inhaltliche Änderung';
+  return text(parts.length ? parts : ['Keine inhaltliche Änderung']);
 }
 
 const TOOLS: Tool[] = [
@@ -313,7 +317,7 @@ export const wfxToolsModule: Module = {
 
     // --- versions, draft, publish ---------------------------------------------------------------------
     const pendingNote = new Map<string, string>();
-    const versionOut = (v: any, prev?: any) => ({ id: v.id, version: v.version, name: v.name, note: v.note, user_name: v.user_name, created_at: v.created_at, hash: v.hash, steps: walk(v.steps ?? []).length, trigger: v.trigger?.type, summary: diffSummary(prev && { trigger: prev.trigger, steps: prev.steps, settings: prev.settings }, v) });
+    const versionOut = (v: any, prev?: any, lang: DataLang | null = null) => ({ id: v.id, version: v.version, name: v.name, note: v.note, user_name: v.user_name, created_at: v.created_at, hash: v.hash, steps: walk(v.steps ?? []).length, trigger: v.trigger?.type, summary: diffSummary(prev && { trigger: prev.trigger, steps: prev.steps, settings: prev.settings }, v, lang) });
     const snapshot = (locationId: string, w: any, ctx: Ctx | undefined, note = '') => {
       if (!w?.id || !Array.isArray(w.steps)) return;
       const hash = hashOf(w);
@@ -339,7 +343,7 @@ export const wfxToolsModule: Module = {
       const w = must(ctx.locationId, ctx.params.id);
       const rows = parseRows(db.all<any>('SELECT * FROM workflow_versions WHERE workflow_id = ? ORDER BY version DESC LIMIT ?', w.id, KEEP_VERSIONS), ['trigger', 'steps', 'settings']);
       const draft = db.get('SELECT updated_at, user_name, base_version FROM workflow_drafts WHERE workflow_id = ?', w.id);
-      return { current_hash: hashOf(w as any), versions: rows.map((v, i) => versionOut(v, rows[i + 1])), draft: draft ?? null };
+      return { current_hash: hashOf(w as any), versions: rows.map((v, i) => versionOut(v, rows[i + 1], dataLang(ctx.req))), draft: draft ?? null };
     });
     router.get('/api/workflows/:id/versions/:version', 'location', (ctx) => {
       const w = must(ctx.locationId, ctx.params.id);

@@ -130,7 +130,7 @@ function NewCollection({ funnel, presets, onClose, onCreated }: { funnel: any; p
         <div className="cms-presets" role="radiogroup" aria-label={t('Vorlage der Sammlung')}>
           {presets.map((x) => (
             <button key={x.key} role="radio" aria-checked={preset === x.key} className={`btn small ${preset === x.key ? '' : 'secondary'}`} onClick={() => setPreset(x.key)}>
-              {x.name}
+              {t(x.name)}
             </button>
           ))}
           <button role="radio" aria-checked={!preset} className={`btn small ${!preset ? '' : 'secondary'}`} onClick={() => setPreset('')}>
@@ -138,7 +138,7 @@ function NewCollection({ funnel, presets, onClose, onCreated }: { funnel: any; p
           </button>
         </div>
       </Field>
-      {p && <p className="muted small">{p.description} {t('Felder:')} {p.fields.map((f: any) => f.label).join(', ')}.</p>}
+      {p && <p className="muted small">{t(p.description)} {t('Felder:')} {p.fields.map((f: any) => t(f.label)).join(', ')}.</p>}
       <Field label={t('Name')} hint={t('Bestimmt auch den Pfad der Liste, z. B. /team.')}>
         <Input value={name} onChange={setName} placeholder={p?.name ?? t('z. B. Referenzen')} />
       </Field>

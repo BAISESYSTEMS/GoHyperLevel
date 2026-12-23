@@ -137,6 +137,32 @@ export const STATUS_TEXTS: DataDict = {
   },
 };
 
+/** What changed between two versions of a workflow (diffSummary in server/modules/wfx-tools.ts), joined with " · ". */
+export const VERSION_TEXTS: DataDict = {
+  en: {
+    'Erste Version': 'First version',
+    '{v0} Schritte': '{v0} steps',
+    'Auslöser geändert': 'Trigger changed',
+    '{v0} Schritt neu': '{v0} new step',
+    '{v0} Schritte neu': '{v0} new steps',
+    '{v0} entfernt': '{v0} removed',
+    '{v0} geändert': '{v0} changed',
+    'Einstellungen geändert': 'Settings changed',
+    'Keine inhaltliche Änderung': 'No change to the content',
+  },
+  es: {
+    'Erste Version': 'Primera versión',
+    '{v0} Schritte': '{v0} pasos',
+    'Auslöser geändert': 'Disparador modificado',
+    '{v0} Schritt neu': '{v0} paso nuevo',
+    '{v0} Schritte neu': '{v0} pasos nuevos',
+    '{v0} entfernt': 'eliminados: {v0}',
+    '{v0} geändert': 'modificados: {v0}',
+    'Einstellungen geändert': 'Configuración modificada',
+    'Keine inhaltliche Änderung': 'Sin cambios de contenido',
+  },
+};
+
 /**
  * Why the AI cannot work right now (app.services.aiReady in server/modules/ai-assistant.ts and the fallbacks of its
  * callers), sent as `ai_problem` to calls, reviews, werkstatt and settings/telephony. Translated once for every answer
@@ -156,6 +182,7 @@ export const AI_PROBLEM_TEXTS: DataDict = {
     'Die KI ist nicht eingerichtet.': 'AI is not set up.',
     'Du hast in der letzten Stunde schon {v0} Fragen an die KI gestellt – bis dahin antworten feste Regeln.':
       'You have already asked the AI {v0} questions in the last hour – until then, fixed rules answer.',
+    'Der KI-Agent ist nicht verfügbar.': 'The AI agent is not available.',
   },
   es: {
     'Der KI-Assistent ist aus.': 'El asistente de IA está desactivado.',
@@ -169,5 +196,6 @@ export const AI_PROBLEM_TEXTS: DataDict = {
     'Die KI ist nicht eingerichtet.': 'La IA no está configurada.',
     'Du hast in der letzten Stunde schon {v0} Fragen an die KI gestellt – bis dahin antworten feste Regeln.':
       'Ya hiciste {v0} preguntas a la IA en la última hora; mientras tanto responden reglas fijas.',
+    'Der KI-Agent ist nicht verfügbar.': 'El agente de IA no está disponible.',
   },
 };

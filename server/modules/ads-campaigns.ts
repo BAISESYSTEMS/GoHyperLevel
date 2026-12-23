@@ -4,8 +4,8 @@ import { addDaysYmd, ymdInTz } from '../core/time.js';
 import { id, now } from '../core/util.js';
 import { cleanSpec, type AdSpec } from '../services/ads-manager.js';
 import { applyStatus, campaignOut, decide, localOf, mustCampaign, publish, refreshRemote, review, spend, type CampaignRow } from '../services/ads-ops.js';
-import { dataLang } from '../i18n/data.js';
-import { localizeReview } from '../i18n/data/ads.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { ADS_TEXTS, localizeReview } from '../i18n/data/ads.js';
 import { PLATFORMS, activity, audit, canManage, connected, googleCreds, loadConnection, maxDailyBudget, metaCreds, type Platform } from '../services/ads-store.js';
 
 /**
@@ -192,7 +192,8 @@ export const adsCampaignsModule: Module = {
     router.get('/api/ads/approvals', 'location', (ctx) => {
       db.run(`UPDATE ads_approvals SET status = 'expired' WHERE location_id = ? AND status = 'pending' AND expires_at < ?`, ctx.locationId, now());
       const all = ctx.query.get('status') === 'all';
-      return db.all(`SELECT * FROM ads_approvals WHERE location_id = ? ${all ? '' : `AND status = 'pending'`} ORDER BY created_at DESC LIMIT 100`, ctx.locationId).map((a) => ({ ...a, payload: JSON.parse(a.payload || '{}') }));
+      const rows = db.all(`SELECT * FROM ads_approvals WHERE location_id = ? ${all ? '' : `AND status = 'pending'`} ORDER BY created_at DESC LIMIT 100`, ctx.locationId).map((a) => ({ ...a, payload: JSON.parse(a.payload || '{}') }));
+      return localizeData(rows, dataLang(ctx.req), ADS_TEXTS, ['summary']);
     });
     router.post('/api/ads/approvals/:id/approve', 'location', (ctx) => decide(app, ctx, ctx.locationId, ctx.params.id, true));
     router.post('/api/ads/approvals/:id/reject', 'location', (ctx) => decide(app, ctx, ctx.locationId, ctx.params.id, false));

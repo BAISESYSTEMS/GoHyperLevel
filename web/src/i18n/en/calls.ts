@@ -1023,4 +1023,13 @@ export default {
   'herbst-aktion': 'autumn-offer',
   'Anruf: {error}': 'Call: {error}',
   'Fortsetzen: {error}': 'Resuming: {error}',
+  'Standard (Weiterleitung, Voicemail)': 'Default (forwarding, voicemail)',
+  'Telefonmenü (IVR)': 'Phone menu (IVR)',
+  'Direkt auf die Voicemail': 'Straight to voicemail',
+  'An eine feste Nummer': 'To a fixed number',
+  'An eine Person (Browser-Telefon)': 'To a person (browser phone)',
+  '(ohne Quelle)': '(no source)',
+  '(direkt)': '(direct)',
+  '(keins)': '(none)',
+  '(unbekannt)': '(unknown)',
 } satisfies Catalog;

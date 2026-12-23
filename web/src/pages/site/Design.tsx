@@ -190,10 +190,10 @@ export function DesignTab({ funnel, onSaved }: { funnel: any; onSaved: () => voi
           <Section title={t('Schrift & Größen')} hint={t('Systemschriften – nichts wird nachgeladen')}>
             <div className="grid2">
               <Field label={t('Fließtext')}>
-                <Select value={tok.fonts.body} onChange={(v) => setTok(['fonts'], { ...tok.fonts, body: v })} options={d.data.fonts.map((f: any) => [f.key, f.label])} />
+                <Select value={tok.fonts.body} onChange={(v) => setTok(['fonts'], { ...tok.fonts, body: v })} options={d.data.fonts.map((f: any) => [f.key, t(f.label)])} />
               </Field>
               <Field label={t('Überschriften')}>
-                <Select value={tok.fonts.heading} onChange={(v) => setTok(['fonts'], { ...tok.fonts, heading: v })} options={d.data.fonts.map((f: any) => [f.key, f.label])} />
+                <Select value={tok.fonts.heading} onChange={(v) => setTok(['fonts'], { ...tok.fonts, heading: v })} options={d.data.fonts.map((f: any) => [f.key, t(f.label)])} />
               </Field>
               <Field label={t('Grundgröße: {n} px', { n: tok.scale.base })}>
                 <input type="range" min={14} max={22} value={tok.scale.base} onChange={(e) => setTok(['scale'], { ...tok.scale, base: Number(e.target.value) })} />
