@@ -15,7 +15,7 @@ the tools solopreneurs, agencies and small businesses rent for hundreds a month,
 <p>
   <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-2563eb?style=for-the-badge"></a>
   <a href="https://github.com/BAISESYSTEMS/GoHyperLevel/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/BAISESYSTEMS/GoHyperLevel/ci.yml?branch=main&style=for-the-badge&label=CI"></a>
-  <a href="https://github.com/BAISESYSTEMS/GoHyperLevel/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/BAISESYSTEMS/GoHyperLevel?style=for-the-badge&color=8b5cf6"></a>
+  <a href="https://github.com/BAISESYSTEMS/GoHyperLevel/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/BAISESYSTEMS/GoHyperLevel?style=for-the-badge&color=0ea5e9"></a>
   <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-22c55e?style=for-the-badge"></a>
   <a href="https://github.com/BAISESYSTEMS/GoHyperLevel/pkgs/container/hyperlevel"><img alt="Docker image" src="https://img.shields.io/badge/docker-ghcr.io-0ea5e9?style=for-the-badge&logo=docker&logoColor=white"></a>
 </p>
@@ -44,7 +44,7 @@ the tools solopreneurs, agencies and small businesses rent for hundreds a month,
 
 </div>
 
-> [!IMPORTANT]
+> [!NOTE]
 > **Not another AI OS – the business layer under yours.** Keep the agent or AIOS harness you already use and plug it in:
 > HyperLevel is the universal adapter with **one single source of truth**. Nobody types data into this CRM any more –
 > Claude, ChatGPT, Codex, Cursor, Hermes or your own harness create and maintain contacts, deals, notes, tasks and invoices
