@@ -33,7 +33,7 @@ L'assistente funziona con **Claude** (Anthropic, predefinito) o con **OpenAI** (
 ## Nella posta in arrivo (Conversazioni)
 
 - **Suggerisci risposta** (accanto alle schede dei canali, anche nella pagina del contatto): scrive nel campo di testo una bozza per il canale selezionato (email con saluto iniziale e finale, SMS breve, chat informale). Facoltativamente puoi dare un'indicazione all'IA, ad es. “Proponi un appuntamento martedì”. Non viene inviato nulla finché non clicchi su **Invia**.
-- **Barra laterale Assistente IA:** **Riepiloga** (2–4 frasi più il passo successivo, resta salvato), stato del chat bot in questa conversazione (attivo / passata al team con il motivo / in pausa) con **Metti in pausa il bot** o **Riaffida al bot**, link all'opportunità o all'attività create dal bot.
+- **Barra laterale Assistente IA:** **Riassumi** (2–4 frasi più il passo successivo, resta salvato), stato del chat bot in questa conversazione (attivo / passata al team con il motivo / in pausa) con **Metti in pausa il bot** o **Riaffida al bot**, link all'opportunità o all'attività create dal bot.
 - I messaggi del bot e le bozze dell'IA sono evidenziati in viola (“Assistente IA” / “Bozza IA”).
 
 Cosa viene inviato: dati del contatto (nome, email, telefono, azienda, città, tag, campi personalizzati), opportunità aperte, gli ultimi 20 messaggi della conversazione, le conoscenze e l'ora attuale con lo stato degli orari di apertura.
