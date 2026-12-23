@@ -19,14 +19,14 @@ s3918	Bu yoruma artık yanıt verilemez.
 s3919	Kendi gönderilerinizi beğenemezsiniz.
 s3920	Kendi gönderilerinizi bildiremezsiniz.
 s3921	{v0}: lütfen bir tarih girin (YYYY-AA-GG)
-s3922	Bir challenge en fazla {v0} gün sürer
+s3922	Bir meydan okuma en fazla {v0} gün sürer
 s3923	Grupta bu rozet yok
 s3924	Görevler: lütfen bir liste gönderin
 s3925	{v0} numaralı gün için iki görev var
-s3926	Bu challenge açık değil.
-s3927	Bu challenge sona erdi.
-s3928	Challenge henüz başlamadı.
-s3929	Challenge sona erdi.
+s3926	Bu meydan okuma açık değil.
+s3927	Bu meydan okuma sona erdi.
+s3928	Meydan okuma henüz başlamadı.
+s3929	Meydan okuma sona erdi.
 s3930	Bugün zaten giriş yaptınız, yarın görüşmek üzere!
 s3931	Mesaj çok uzun (en fazla {v0} karakter).
 s3932	Saatte en fazla {v0} mesaj yazabilirsiniz, lütfen daha sonra tekrar deneyin.

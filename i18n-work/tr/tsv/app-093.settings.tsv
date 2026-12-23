@@ -111,7 +111,7 @@ a18579	Etiket oluştur
 a18580	Yönetici
 a18581	Ekip üyesi
 a18582	tüm alt hesaplar
-a18583	Telefonunuz kaybolursa diye
+a18583	Kullanıcının telefonu kaybolduysa
 a18584	2FA sıfırlansın mı: {name}?
 a18585	2FA sıfırlandı
 a18586	2FA'yı sıfırla
@@ -149,10 +149,10 @@ a18617	son kullanım: {date}
 a18618	Anahtar iptal edilsin mi?
 a18619	AI ajanları için: anahtarı bir ekip kullanıcısına bağlayın; ajan yalnızca o kullanıcının bölümlerine erişir ve işlem günlüğünde onun adı görünür.
 a18620	Anahtarın yetkileri
-a18621	Tüm alt hesap
+a18621	Alt hesabın tamamı
 a18622	{name} gibi
 a18623	{name} ile aynı yetkiler
-a18624	tüm alt hesap
+a18624	alt hesabın tamamı
 a18625	salt okunur
 a18626	İptal et
 a18627	Giden webhook'lar
@@ -190,7 +190,7 @@ a18658	Diğer cihazlardan çıkış yapıldı
 a18659	Diğerlerinin tümünden çıkış yap
 a18660	İki faktörlü giriş
 a18661	Yedek kodlar: şimdi güvenli bir yere kaydedin!
-a18662	Telefonunuz kaybolursa diye her kod bir kez çalışır.
+a18662	Telefonunuz yanınızda değilse kullanabilirsiniz; her kod bir kez geçerlidir.
 a18663	Hesabınızı bir uygulamadaki kodla korur (Google Authenticator, Authy, 1Password …).
 a18664	2FA kur
 a18665	1. QR kodu kimlik doğrulama uygulamasıyla tarayın:
@@ -228,13 +228,13 @@ a18695	Geçiş anahtarı ekle
 a18696	Bu tarayıcı geçiş anahtarı oluşturamıyor. Güncel bir Chrome, Safari, Edge veya Firefox ile olur.
 a18697	{provider} bağlı
 a18698	Giriş yöntemleri
-a18699	Firmanız “{provider}” üzerinden giriş yaptırıyor.
+a18699	Firmanız “{provider}” ile giriş yapmanızı istiyor.
 a18700	bağlanma: {date}
 a18701	{provider} ({email}) bağlantısı kesilsin mi?
 a18702	Bağlantı kesildi
 a18703	Bağlantıyı kes
 a18704	Henüz bağlı hesap yok.
-a18705	Hesabı bağla: {provider}
+a18705	{provider} hesabını bağla
 a18706	Şu ana kadar şifresiz giriş yapıyorsunuz. İsterseniz bir şifre belirleyebilirsiniz.
 a18707	Şifre belirle
 a18708	Şifre kaydedildi
@@ -245,15 +245,15 @@ a18712	açık
 a18713	kapalı
 a18714	Talimatları göster
 a18715	Bu cihazda bildirimler
-a18716	Şunlarda bildir (tüm cihazlarınız için geçerli):
+a18716	Şu durumlarda bildir (tüm cihazlarınız için geçerli):
 a18717	Test gönderildi, birazdan ulaşır
 a18718	Test bildirimi gönder
 a18719	Bildirim alan diğer cihazlar
 a18720	son teslimat: {date}
 a18721	Uygulamayı yükle
 a18722	Yeni mesajlar
-a18723	Web sitesi erişilemiyor / yeniden çevrimiçi
-a18724	Görevler (size atanan, bugün son tarih)
+a18723	Web sitesine erişilemiyor / yeniden çevrimiçi
+a18724	Görevler (size atananlar, son tarihi bugün olanlar)
 a18725	Ödemeler ve satın almalar
 a18726	Geri bildirimlerim ve istekler (yanıtlar, durum)
 a18727	Canvas: yorumlarda bahsetmeler
@@ -289,8 +289,8 @@ a18756	Uygulama simgesindeki sayı: bildirimlere izin verilince gösterilir.
 a18757	Uygulama simgesindeki sayı: bu iOS sürümü desteklemiyor.
 a18758	iPad: kenar çubuğu, iki sütunlu görünümler, klavye kısayolları (⌘/) ve kalem (Scribble) açık.
 a18759	Yenilemek için sayfayı yukarıdan aşağı çekin.
-a18760	Ana ekrana tek dokunuşla HyperLevel uygulamaya dönüşür: bildirimler, simgede sayı ve tarayıcı çubuğu yok.
-a18761	HyperLevel, iPhone ve iPad'e App Store olmadan uygulama olarak yüklenebilir; bildirimler ve simgede sayı ile.
+a18760	Ana ekrana tek dokunuşla HyperLevel uygulamaya dönüşür: bildirimler ve simgede sayı gelir, tarayıcı çubukları kaybolur.
+a18761	HyperLevel, iPhone ve iPad'e App Store olmadan, bildirimler ve simgede sayı özelliğiyle uygulama olarak yüklenebilir.
 a18762	iPhone veya iPad'de (Safari'de) açılacak adres:
 a18763	Görselli talimatları göster
 a18764	Bu sayfayı Safari'de açın (linki kopyalayın veya bu uygulamanın menüsünden “Safari'de aç” seçin).
@@ -320,13 +320,13 @@ a18785.other	{n} dolu zaman
 a18786	{n} kayıt yeniden deneme bekliyor
 a18787	Yeniden bağla
 a18788	Şimdi senkronize et
-a18789	Bu takvimlerdeki dolu zamanları engelle
+a18789	Bu takvimlerde dolu olan saatleri kapat
 a18790	ana
 a18791	Alınan randevuları şuraya ekle
 a18792	Orada taşır veya silerseniz buraya da yansır.
 a18793	– ekleme –
 a18794	Şu randevu takvimleri için
-a18795	Dolu zamanlar bu takvimlerin randevu sayfalarını kapatır, randevuları takviminize eklenir.
+a18795	Dolu saatler bu takvimlerin randevu sayfalarında seçilemez, randevuları takviminize eklenir.
 a18796	Henüz randevu takvimi yok;
 a18797	Takvim
 a18798	bölümünden oluşturun.

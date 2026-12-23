@@ -1,0 +1,140 @@
+h2754	Sesli mesajlar sizin konuşma tanımanızla metne dönüştürülür, isterseniz kısa bir özetle. Bu durumda Twilio'nun yazıya dökmesini kapatın.
+h2755	Seslendirme ve konuşma tanıma sağlayıcılarını seçme ve sesi test etme
+h2756	AI telefon ajanını kendi sesinizle konuşturma: canlı veya kayıt turlarıyla
+h2757	AI ajanında mikrofon düğmesini ve sesli okumayı ayarlama
+h2758	Sesli mesajları otomatik olarak metin halinde alma
+h2759	Ses
+h2760	Burada belirli bir fiyat ve müşteri sayısında **tüm maliyetler, ücretler ve vergiler sonrasında** elinizde ne kalacağını, bir karar vermeden önce hesaplarsınız. Tahminidir, vergi danışmanlığı değildir.
+h2761	Şablonla başlama
+h2762	Altı şablon tipik modelleri gösterir: HyperLevel kademeleri, konum modeli, kullanıcı başına SaaS, ajans retainer'ı, kurs/topluluk ve zanaat işleri. Tüm sayılar örnektir; kendi sayılarınızla değiştirin.
+h2763	Fiyatlandırma modeli
+h2764	Her paket için: taban fiyat, dahil birimler (konumlar, koltuklar, hesaplar), ek birim başına kademe fiyatı ve üst sınır. “Müşteri oranı” olan birden fazla paket, ekip büyüklüğü kademelerini veya ajans seviyelerini yansıtır.
+h2765	“Fiyatlandırma modeli” alanı “Girdiler” sütunundadır; telefonda üstteki “Girdiler” üzerinden açılır.
+h2766	Müşteri sayısı, iptal oranı, kurumsal ve AB müşterilerinin payı ve ortalamadan daha kesin olan, müşteri başına konum dağılımı. Büyüme, tahmini besler.
+h2767	Değişken maliyetler
+h2768	Ödeme ücretleri (varsayılan: Stripe %1,5 + 0,25 €), barındırma, yapay zeka, e-posta/SMS, destek süresi, ortak komisyonu ve uygulama mağazası ücretleri. Her müşteriyle birlikte artarlar.
+h2769	Vergiler
+h2770	Hukuki yapıyı seçin: dayanışma vergisi, kilise vergisi ve ticaret vergisiyle gelir vergisi ya da kurumlar vergisiyle GmbH. Oranlar görünür ve değiştirilebilir. **Tahminidir, vergi danışmanlığı değildir.**
+h2771	Cevap
+h2772	En üstte cevap tek cümleyle yer alır, altında metrikler: ciro, değişken maliyetler sonrası, EBIT, net kâr, başabaş noktası, yinelenen ciro, müşteri değeri ve geri kazanım süresi.
+h2773	Tablo
+h2774	Her satır bir müşteri sayısı, her sütun bir fiyattır. Yeşil kâr, kırmızı zarar demektir. Bir hücreye tıklayınca tam o kombinasyonun hesabının tamamı altta görünür.
+h2775	Metrik seçme
+h2776	Tablo seçiminize göre aylık veya yıllık ciro, değişken maliyetler sonrası, EBIT, vergi sonrası net kâr ya da marj gösterir.
+h2777	Şelale
+h2778	Müşteri ödemesinden net kâra: KDV, ücretler, değişken maliyetler, sabit maliyetler, müşteri kazanımı ve vergiler adım adım bir şeyler eksiltir.
+h2779	Etkiler
+h2780	Kârı en çok hangi ayar değiştiriyor: fiyat mı, iptaller mi, sabit maliyetler mi?
+h2781	**Etkiler** butonuna tıklayın.
+h2782	En çok neyin etkilediği
+h2783	Her çubuk, tek bir değer %20 küçülür veya büyürse yıllık net kârın nasıl değiştiğini gösterir. En büyük etkiye sahip olanlar üsttedir.
+h2784	Tahmin
+h2785	Burada yeni müşteriler ve iptallerle 12, 24 ve 36 ay boyunca müşteri sayısını, yinelenen ciroyu ve kârı, ayrıca işin toplamda kâra geçtiği ayı görürsünüz.
+h2786	**Tahmin** butonuna tıklayın.
+h2787	Senaryo kaydetme
+h2788	Hesabı senaryo olarak kaydedin, örneğin “Konum modeli, 300 müşteri”. “Senaryolar” altında en fazla altı senaryoyu yan yana karşılaştırırsınız; “CSV” tabloyu Excel için dışa aktarır.
+h2789	Ajan da hesaplar
+h2790	HyperLevel ajanı ve harici AI istemcileri aynı hesaplayıcıyı kullanır: “300 müşteride elde ne kalır?” veya “Kaç müşteriden sonra kâra geçerim?”; varsayımlar ve tahmin notuyla birlikte.
+h2791	Şablon yükleyip fiyatları, müşterileri, maliyetleri ve vergileri kendi durumunuza göre ayarlama
+h2792	Tabloyu okuma: müşteri sayısı × fiyat; ciro, EBIT, net kâr veya marj olarak
+h2793	Başabaş noktası, müşteri değeri, tahmin ve en önemli etkileri anlama
+h2794	Senaryoları kaydetme, karşılaştırma ve ajana hesaplatma
+h2795	Panolar
+h2796	Pano, yapı taşlarından kendiniz kurduğunuz bir çalışma alanıdır: metrikler, listeler, pipeline, takvim, notlar ve daha fazlası. Size her zaman o an önemli olanı gösterir.
+h2797	Boş veya hazır bir panoyla başlayın: solo kokpit, satış, ajans genel bakışı, destek veya projeler. Panoyu yalnızca sizin mi yoksa tüm ekibin mi göreceğine siz karar verirsiniz.
+h2798	Başlangıç panoları, kendi şablonlarınız ve biri yayınladıysa Pazaryeri'ndeki panolar burada bulunur. Şablon yalnızca yerleşimi ve ayarları içerir, veri içermez.
+h2799	Pano açma
+h2800	Her kart panonun bir önizlemesini gösterir. Tıklayınca açılır.
+h2801	Bir panoya tıklayın.
+h2802	Önce “Yeni pano” ile bir pano oluşturun, sonra buradan devam edilir.
+h2803	Özelleştirme
+h2804	Özelleştirme modunda her kartta bir tutamaç, boyutlandırma için bir köşe ve ayarlar bulunur. Değiştirdiğiniz her şey hemen kaydedilir ve geri alınabilir.
+h2805	**Özelleştir** butonuna tıklayın.
+h2806	Bir pano açın; sağ üstte “Özelleştir” butonunu görürsünüz.
+h2807	Taşıma ve boyutlandırma
+h2808	Kartı tutamacından sürükleyin; sağ alt köşe boyutu değiştirir, diğer kartlar yer açar. Klavyeyle: tutamacı seçin, Boşluk, ok tuşları, Boşluk. Telefonda oklarla sıralarsınız.
+h2809	Widget ekleme
+h2810	Seçenekleri arayabilir ve konuya göre filtreleyebilirsiniz. Eksik bir yapı taşı varsa doğrudan atölyede yaptırabilirsiniz.
+h2811	Widget ayarları
+h2812	Simge, kenarda ayarları açar: başlık, metrik, filtre, dönem. Her widget verileri, o anda panoya bakan kişinin yetkileriyle gösterir.
+h2813	Panoya ne istediğinizi söyleyin
+h2814	Görmek istediğiniz şeyi yazın veya söyleyin, örneğin “Açık teklifleri takvimin yanında göster”. Pano isteği kontrol eder ve uygulamadan önce neyin değişeceğini gösterir.
+h2815	Geçmiş ve geri alma
+h2816	Her değişiklik bir sürümdür; istekle veya ajan tarafından yapılanlar da. Geçmişte kimin ne zaman neyi değiştirdiğini görür ve istediğiniz durumu geri getirirsiniz.
+h2817	Pano ayarları
+h2818	Ad, simge ve renk, panoyu kimin görüp değiştirebileceği, ana sayfa olarak belirleme, çoğaltma, ayrıca şablon olarak kaydetme veya Pazaryeri'nde yayınlama.
+h2819	Gerçek zamanlı birlikte çalışma
+h2820	Başka biri veya ajan panoyu değiştirirse bunu hemen görürsünüz; bir satır neyin değiştiğini söyler. Ekip, sayfayı yenilemeden aynı pano üzerinde çalışır.
+h2821	Pano oluşturma, şablondan başlama ve kimin göreceğini belirleme
+h2822	Widget'ları taşıma, boyutlandırma, ekleme ve ayarlama; klavyeyle de
+h2823	Panoya ne göstereceğini yazıyla veya sesle söyleme ve değişikliği kontrol etme
+h2824	Geçmişle her değişikliği geri getirme ve panoyu şablon olarak paylaşma
+h2825	Living Boards
+h2826	Webinarlar
+h2827	Burada **otomatik webinarlar** kurarsınız: video belirlenen saatte, kayıtlı herkes için aynı anda oynar. Odanın adı her zaman “Otomatik webinar”dır; asla canlı olduğunu öne sürmez.
+h2828	Webinar açma
+h2829	Listede durumu, sonraki oturumu, kayıtları ve kimlerin katıldığını görürsünüz. Yeni webinarlar önce kimsenin görmediği taslaklardır.
+h2830	Bir **webinara** tıklayın veya “Yeni webinar” ile bir tane oluşturun.
+h2831	Henüz webinar yok: “Yeni webinar” ile bir tane oluşturup açın, tur oradan devam eder.
+h2832	Video
+h2833	Dosya yükleyin, bir MP4 veya HLS dosyasına link verin, YouTube, Vimeo ya da Video stüdyosundan bir video kullanın. En hassas çalışan dosyalardır: sonradan gelen o anki noktadan katılır, ileri sarılamaz.
+h2834	Webinar ancak video, süre ve en az bir oturum varsa yayınlanabilir. Eksik bir şey varsa sekmelerin üstünde yazar.
+h2835	Webinarın ne zaman başlayacağını burada belirlersiniz.
+h2836	**Oturumlar** butonuna tıklayın.
+h2837	Ne zaman başlıyor?
+h2838	Sabit günler ve saatler, tek seferlik oturumlar, “Just in time” (birkaç dakika içindeki sonraki başlangıç) veya “Anında başlat”. Ayrıca kapalı günler ve isteğe bağlı olarak oturum başına kontenjan. Ziyaretçiler saatleri kendi saat dilimlerinde görür.
+h2839	Kayıt
+h2840	Kayıt sayfası sizin linkiniz olur; isterseniz bir huni sayfasına yerleştirirsiniz.
+h2841	**Kayıt** butonuna tıklayın.
+h2842	Kayıt sayfası ve rıza
+h2843	Ad, e-posta, isteğe bağlı telefon ve ayrıca rıza. Kayıt kişiyi oluşturur, etiketleri ekler ve otomasyonları başlatır. Kayıt olanlar kişisel linklerini takvim dosyasıyla birlikte e-postayla alır.
+h2844	Oda ve teklif
+h2845	İzleyicilerin odada gördüğü her şey.
+h2846	**Oda ve teklif** butonuna tıklayın.
+h2847	Oda
+h2848	Sorular posta kutusuna (Konuşmalar) gider. Sayaç ve otomatik sohbet mesajları kapalıdır; açarsanız sayaç gerçek sayıyı gösterir ve her otomatik mesaj “Otomatik mesaj” notunu taşır.
+h2849	Gerçek süreli teklif
+h2850	Ürüne, forma veya linke giden bir buton seçtiğiniz anda görünür. Süre gerçektir: dolduktan sonra buton kimse için çalışmaz. Tıklama ve ardından yapılan satın alma analize yansır.
+h2851	Hatırlatmalar
+h2852	Başlamadan önce onay ve hatırlatmalar.
+h2853	**Hatırlatmalar** butonuna tıklayın.
+h2854	Onay ve hatırlatmalar
+h2855	Varsayılan: 24 saat, 1 saat ve 15 dakika önce ve başlangıçta, e-postayla, isterseniz SMS ile. Her hatırlatma bir kez gönderilir, kayıttan önceki zamanlar için asla gönderilmez ve “Rahatsız etmeyin” geçerlidir.
+h2856	Webinarın ve her oturumun sayıları.
+h2857	**Analiz** butonuna tıklayın.
+h2858	Sayılar ne söylüyor
+h2859	Kayıtlar, katılım oranı, ortalama izleme süresi, ayrılma eğrisi, teklife tıklamalar, satın almalar ve ciro. Kimin ne kadar kaldığı kişinin zaman çizelgesinde de görünür ve otomasyonlar buna tepki verir (“Webinarı kaçırdı”, “%50 ve üzeri izlendi”).
+h2860	Bir videoyu otomatik webinar olarak kurma ve dürüstçe böyle adlandırma
+h2861	Oturumları belirleme: sabit saatler, tek seferlik oturumlar, “Just in time”, anında başlatma, kapalı günler
+h2862	Kayıt sayfası, onay ve e-posta ile SMS hatırlatmaları
+h2863	Odada sorular, anketler ve gerçek süreli bir teklif
+h2864	Analizi okuma: katılım, izleme süresi, ayrılma eğrisi, tıklamalar ve ciro
+h2865	Taksitli ödeme
+h2866	Burada **tek seferlik ürünleri taksitle** sunarsınız: “tek seferde 297 €” yerine “3 × 99 €”. Stripe taksitleri tahsil eder ve sonuncusundan sonra kendiliğinden durur; hiçbir şeyi iptal etmeniz gerekmez.
+h2867	Stripe'ı bağlama
+h2868	Taksitli ödeme Stripe abonelikleriyle çalışır. Stripe henüz bağlı değilse burada ayarlara giden yolu gösteren bir not bulunur.
+h2869	Stripe zaten bağlı, güzel. Stripe anahtarı ve webhook (Ayarlar → Stripe) olmadan taksit işlemez.
+h2870	Sayılar
+h2871	Süren, ödemesi aksayan ve tamamlanan satın almalar tek bakışta; ayrıca henüz tahsil edilmemiş tutar.
+h2872	Plan oluşturma
+h2873	Her tek seferlik ürün için hangi taksit seçenekleriyle satın alınabileceğini belirtirsiniz.
+h2874	**Planlar** butonuna tıklayın.
+h2875	Ürünleriniz ve planları
+h2876	Ürün başına en fazla altı plan sunabilirsiniz, örneğin 3 taksit ve 6 taksit. Bir plana tıklayınca açılır.
+h2877	Henüz tek seferlik ürün yok: “Ürünler” altında bir tane oluşturun, burada görünür.
+h2878	Yeni taksit planı
+h2879	Taksit sayısı, taksit başına tutar (brüt), aralık, isteğe bağlı olarak daha yüksek bir ilk taksit ve bir taksit tahsil edilemezse erişime ne olacağı. Mevcut satın almalar kendi koşullarını korur.
+h2880	Satın almalar
+h2881	Burada kimin taksitle ödediğini görürsünüz.
+h2882	**Satın almalar** butonuna tıklayın.
+h2883	Kim ne kadarını ödedi?
+h2884	Her satır ilerlemeyi ve durumu gösterir. Tıklayınca ödenen taksitler açılır; orada erişimi duraklatır veya planı sonlandırırsınız. Bir taksit ödenmezse ihtar takibi devreye girer.
+h2885	Henüz taksitli satın alma yok: biri satın alma sayfasında “taksitle” seçer seçmez burada görünür.
+h2886	Tutar, aralık ve ön ödemeli bir taksit planı oluşturma
+h2887	Stripe'ın son taksitten sonra kendiliğinden durduğunu bilme
+h2888	Satın almaları takip etme, erişimi duraklatma veya planı sonlandırma
+h2889	Bir taksit ödemesi başarısız olursa ne olur
+h2890	Burada **başarısız ödemeleri** yakalarsınız: kartı reddedilen abonelikler ve taksitler ile gecikmiş faturalar. İkisi de sabit kurallara göre işler ve sizin ayarınız olmadan hiçbir şey gönderilmez.
+h2891	Açık ve başarısız dosyalar, risk altındaki ciro ve son 30 günde geri kazanılan tutar.
+h2892	Abonelik ve taksit dosyaları
+h2893	Bir ödeme geçmezse bir dosya açılır. Kişi, kartını kendisinin yenileyebileceği bir link içeren hatırlatmalar alır. Tıklayınca geçmiş ve seçenekler görünür: hatırlat, yeniden tahsil et, erişimi duraklat, kapat.

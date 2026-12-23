@@ -1,6 +1,6 @@
 a18800	İşlem günlüğü
 a18801	Google veya Outlook takvimi
-a18802	Takviminizdeki randevular randevu sayfalarını kapatır, alınan randevular oraya otomatik eklenir; orada taşınan veya silinen randevu burada da değişir. Birkaç dakikada bir senkronize edilir.
+a18802	Takviminizdeki randevuların saatleri randevu sayfalarında seçilemez, alınan randevular takviminize otomatik eklenir; orada taşınan veya silinen randevu burada da değişir. Birkaç dakikada bir senkronize edilir.
 a18803	Ajans henüz bir Google veya Microsoft uygulaması eklemedi
 a18804	Ajans → Entegrasyonlar
 a18805	Uygulama olmadan takvimdeki iCal senkronizasyonu yine çalışır (Düzenle → Google/Outlook senkronizasyonu).

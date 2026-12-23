@@ -130,13 +130,13 @@ s4890	Bir videodan blog, bülten ve sosyal medya metinleri çıkarır.
 s4891	Videonun dökümünü ve yapay zekayı kullanır.
 s4892	AI metni oluştur
 s4893	Yapay zekaya bir metin yazdırır ve kaydeder (alan, not, e-posta taslağı).
-s4894	Yer tutuculu istem; AI asistanının aylık limitinden sayılır.
+s4894	Yer tutuculu prompt; AI asistanının aylık limitinden sayılır.
 s4895	AI ajanını çalıştır
 s4896	Bir AI ajanına tüm araçlarla bir görev yaptırır.
 s4897	Ajan alt hesabın yetkilerini kullanır; değişiklikler işlem günlüğünde görünür.
 s4898	AI görseli oluştur
 s4899	Yapay zeka stüdyosunda bir görsel üretir.
-s4900	Yer tutuculu istem; sonuç medya kitaplığına eklenir.
+s4900	Yer tutuculu prompt; sonuç medya kütüphanesine eklenir.
 s4901	AI videosu oluştur
 s4902	Yapay zeka stüdyosunda bir video üretir.
 s4903	Metinden konuşmaya

@@ -12,7 +12,7 @@ s5520	Kart güncelleme linki gönder
 s5521	Kişiye abonelik yönetimine giden imzalı linki e-posta veya SMS ile gönderir.
 s5522	Link, kişinin ödeme yöntemini değiştirebileceği, faturaları görebileceği ve (ürün ayarına göre) aboneliği duraklatıp iptal edebileceği barındırılan sayfaya gider. Metinde link için {{dunning.url}} kullanılır. Link ayrıca {{var.billing_url}} içindedir. “Rahatsız etmeyin” açıkken de gönderilir (ödeme işlemi).
 s5523	Konu (e-posta)
-s5524	Fatura için ihtar gönder
+s5524	Fatura ihtarı gönder
 s5525	Gecikmiş bir fatura için sonraki ihtar seviyesini oluşturur ve gönderir – ya da onaya bırakır.
 s5526	Fatura olaydan ({{event.invoice.id}}) veya “Fatura” alanından gelir. İhtar takibi ayarlarına göre (ücretler, faiz, süreler) sıradaki seviye uygulanır. Fatura ödenmişse veya ihtar durdurulmuşsa hiçbir şey olmaz.
 s5527	Fatura (ID, boş = olaydan)
@@ -45,8 +45,8 @@ s5555	Kişinin engelini kaldırır – mesajları ve çağrıları yeniden ulaş
 s5556	“Spam olarak işaretle ve engelle” işleminin karşılığıdır. Arşivlenmiş mesajlar arşivde kalır; yenileri yine gelen kutusuna düşer.
 s5557	AI çağrısı başlat (Voice AI)
 s5558	AI telefon ajanı kişiyi arar – nitelendirmek, randevu almak veya randevu hatırlatmak için.
-s5559	Twilio üzerinden arar; biri açarsa AI telefon ajanı görüşmeyi hedefe ve görüşme senaryosuna göre yürütür (Ses altında kuruluysa canlı akışla kendi sesiyle). Sunucu önce power dialer ile aynı kuralları denetler: rahatsız etmeyin, rıza (§ 7 Abs. 2 UWG uyarınca otomatik aramalar için onaylı telefon rızası gerekir; randevu hatırlatması hariç), arama saatleri ve resmi tatiller, ayrıca günlük limit. İzin yoksa arama yapılmaz, adım nedeni bildirir. Sonuç “AI çağrısı: yanıtlandı / randevu alındı / ulaşılamadı / telesekreter” tetikleyicilerini çalıştırır.
-s5560	Görüşme senaryosu / istem
+s5559	Twilio üzerinden arar; biri açarsa AI telefon ajanı görüşmeyi hedefe ve görüşme senaryosuna göre yürütür (Ses altında kuruluysa canlı akışla kendi sesiyle). Sunucu önce Power Dialer ile aynı kuralları denetler: rahatsız etmeyin, rıza (§ 7 Abs. 2 UWG uyarınca otomatik aramalar için onaylı telefon rızası gerekir; randevu hatırlatması hariç), arama saatleri ve resmi tatiller, ayrıca günlük limit. İzin yoksa arama yapılmaz, adım nedeni bildirir. Sonuç “AI çağrısı: yanıtlandı / randevu alındı / ulaşılamadı / telesekreter” tetikleyicilerini çalıştırır.
+s5560	Görüşme senaryosu / prompt
 s5561	örn. Dairenin büyüklüğünü ve istenen tarihi sorun; ilk danışmanlığı ücretsiz önerin.
 s5562	İlk cümle (isteğe bağlı)
 s5563	Boş = hedefe göre varsayılan. {{contact.first_name}} gibi yer tutucular kullanılabilir.
@@ -126,7 +126,7 @@ s5636	Biri puanlı, değişkenli veya sonuçlu bir form gönderdiğinde tetiklen
 s5637	{{event.values.score}} puan, {{event.ending.title}} gösterilen sonuç, {{event.ending.tag}} sonucun etiketidir. “Quiz sonucu → etiket ekle → uygun e-posta” akışı için uygundur.
 s5638	Yalnızca şu form için (ID)
 s5639	Yalnızca etiketli sonuçta
-s5640	Form ödendi
+s5640	Form ödemesi yapıldı
 s5641	Bir formun ödemesi (ödeme alanı) Stripe'a ulaştığında tetiklenir.
 s5642	{{event.amount_cents}} sent cinsinden tutar, {{event.productId}} ödenen ürün, {{event.submissionId}} form gönderimidir.
 s5643	Yalnızca şu ürün için (ID)
@@ -150,7 +150,7 @@ s5660	Çağrı sona erdi
 s5661	Bir görüşme sona erdiğinde tetiklenir (gelen veya giden).
 s5662	AI çağrısı sona erdi
 s5663	AI telefon ajanı bir görüşmeyi bitirdiğinde tetiklenir.
-s5664	Power dialer: çağrı tamamlandı
+s5664	Power Dialer: çağrı tamamlandı
 s5665	Bir arama listesindeki çağrı bir sonuçla tamamlandığında tetiklenir (ilgileniyor, geri arama, ulaşılamadı, bir daha aranmasın …).
 s5666	Power dialer'da tamamlanan her çağrıdan sonra başlar. {{event.disposition}} sonucun anahtarı, {{event.label}} adı, {{event.positive}} görüşmenin iyi geçip geçmediği, {{event.note}} nottur. Tipik kullanım: “Randevu alındı” için onay SMS'i, “İlgileniyor” için görev veya fırsat, “Yanlış numara” için etiket.
 s5667	Sonuç (anahtar)

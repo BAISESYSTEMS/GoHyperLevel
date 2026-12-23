@@ -49,12 +49,12 @@ a10394	Dil
 a10395	Tüm cihazlarınızda sizin için geçerlidir. Henüz çevrilmemiş bölümler şimdilik Almanca kalır.
 a10396	Canvas'a ekle
 a10397	Bu akışı bir Canvas panosuna diyagram olarak çiz
-a10398	Bir Canvas panosuna canlı kart olarak koy
+a10398	Bir Canvas panosuna canlı kart olarak ekle
 a10399	Yeni pano
 a10400	İş akışını Canvas'a diyagram olarak çiz
 a10401	Canvas'a ekle: {kind}
 a10402	Canvas'a ekle
-a10403	Tetikleyiciyi, adımları ve dalları akış şeması olarak çizer; çerçeve iş akışına geri bağlanır.
+a10403	Tetikleyiciyi, adımları ve dalları akış şeması olarak çizer; çerçevede iş akışına dönen bir link bulunur.
 a10404	Kart her zaman kaydın güncel durumunu gösterir ve çift tıklayınca kaydı açar.
 a10405	Hangi panoya?
 a10406	+ Yeni pano
@@ -89,9 +89,9 @@ a10434	Başlık
 a10435	Kodun altındaki metin
 a10436	Sayfayı yazdır
 a10437	Bu linki kullanarak HyperLevel'in geliştirilmesine destek olursunuz; sizin için hiçbir şey değişmez.
-a10438	Bu kurulumun işleticisine ait iş ortağı linki; sizin için hiçbir şey değişmez.
-a10439	İş ortağı linki: {hint}
-a10440	İş ortağı linki
+a10438	Bu kurulumun işleticisine ait ortaklık linki; sizin için hiçbir şey değişmez.
+a10439	Ortaklık linki: {hint}
+a10440	Ortaklık linki
 a10441	{name} sitesinde hesap oluştur
 a10442	Hesap oluştur
 a10443.one	{n} gün

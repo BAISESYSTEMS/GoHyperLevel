@@ -1,0 +1,150 @@
+h3648	Tüm fırsatlar
+h3649	Tüm pipeline'ların açık fırsatları, projeye göre gruplanmış.
+h3650	Tüm görevler
+h3651	Önce gecikenler: tüm projeler için günlük yapılacaklar listeniz.
+h3652	Tüm projelerin raporları, konseptleri ve Claude artefaktları tek yerde; Ctrl+K ile de bulunur.
+h3653	Kim, neyi, ne zaman değiştirdi: arayüz, API veya MCP üzerinden. “İşletim” altında kendi turu vardır.
+h3654	Tüm projeler bir bakışta, web sitesi durumuyla
+h3655	Tüm projelerdeki kişiler, fırsatlar ve görevler
+h3656	Belgeleri ve Claude artefaktlarını bulma
+h3657	Tek tıkla bir projeye geçme
+h3658	Kişileri, web siteleri ve girişleriyle tüm alt hesaplar. Buradan birinin içine geçer veya müşteriye kendi markasını verirsiniz.
+h3659	Yeni müşteri
+h3660	Ad, iletişim bilgileri, isterseniz başlangıç paketi olarak bir snapshot ve seçili bölümlerle müşteri için bir giriş.
+h3661	Snapshot, bir alt hesaptan alınan başlangıç paketidir: web siteleri, huniler, formlar, takvimler, iş akışları, pipeline'lar, şablonlar, ürünler, kurslar; kişiler veya gönderiler **olmadan**.
+h3662	Müşteri markalaması
+h3663	“Markalama” ile bir müşteri kendi logosunu, rengini ve isterseniz kendi giriş alan adını (örn. crm.kunde.de) alır.
+h3664	Uygulayın ve paylaşın
+h3665	Snapshot'ları mevcut alt hesaplara uygular veya örneğin şablonlarınızın yedeği olarak dosyaya aktarırsınız.
+h3666	Girişi olan yeni bir müşteri oluşturma
+h3667	Bir snapshot'ın neleri içerdiği (ve neleri içermediği)
+h3668	Snapshot oluşturma, dışa aktarma ve uygulama
+h3669	Böylece {brand} uygulamasını kendi ürününüz olarak satarsınız: müşteriler /signup adresinden kaydolur, Stripe ile öder ve bir snapshot'tan alt hesap alır.
+h3670	Aylık ciro (MRR), aktif abonelikler, deneme süreleri, iptaller ve yaklaşan yenilemeler.
+h3671	Paketler
+h3672	Ay/yıl başına fiyat, deneme süresi, açılan bölümler ve sınırlar (kişiler, kullanıcılar, e-postalar, yapay zeka …). {brand} fiyatları Stripe'ta otomatik oluşturur.
+h3673	Müşteri abonelikleri
+h3674	Kimin hangi pakette olduğu, durum (deneme, aktif, gecikmiş, duraklatıldı) ve kullanım.
+h3675	Buraya **ajansın** Stripe hesabı girilir (bir müşterininki değil!), ayrıca webhook, kayıt sayfası ve ek süre. Anahtarlar bir daha gösterilmez.
+h3676	MRR ve iptallerle genel bakışı okuma
+h3677	Bölümleri ve sınırlarıyla paket oluşturma
+h3678	Müşteri aboneliklerini yönetme
+h3679	Ajans Stripe'ını ve kayıt sayfasını ayarlama
+h3680	Barındırılan sürümü burada işletirsiniz: müşteriler /start adresinden kaydolur, Stripe ile öder ve hemen çalışmaya başlar; her biri kendine ait ayrı bir hesapta.
+h3681	Cloud modu kapalı. {brand} uygulamasını PGHL_CLOUD_MODE=1 ile başlatın (kılavuz: belgelerde bulut sürümü); o zaman burada “Cloud” sekmesi görünür.
+h3682	MRR ve ARR, ödeyen müşteriler, süren deneme süreleri, kaç denemenin aboneliğe dönüştüğü ve 30 günde kaç müşterinin ayrıldığı.
+h3683	Kurulumu kontrol edin
+h3684	Kontrol listesi neyin eksik olduğunu gösterir: Stripe, webhook, sistem e-postaları için gönderen, doldurulmuş yasal metinler ve Cloud alan adı.
+h3685	Paket, durum ve ciroyla tüm hesaplar. Bir satıra tıklamak müşteriyi açar.
+h3686	**Müşteriler** seçeneğine tıklayın.
+h3687	Müşterileri yönetin
+h3688	Arayın, duruma göre filtreleyin, CSV olarak indirin. Müşteri kaydında deneme süresini uzatır, paket hediye eder veya paketi değiştirirsiniz. Hesaba yalnızca müşteri destek erişimi vermişse girebilirsiniz.
+h3689	Hizmetle ilgili karar verdiğiniz her şey, tek bir kaydet butonlu tek bir formda.
+h3690	Fiyatlar ve deneme süresi
+h3691	Paket başına fiyatlar, yıllık indirim ve deneme süresi. Tüm özellikler her pakete dahildir, kullanıcı başına ücret yoktur. Kartın daha başlangıçta gerekip gerekmediğini burada belirlersiniz.
+h3692	Adil kullanım
+h3693	Kötüye kullanıma karşı sınırlar; özellik kilidi değil. Boş, sınırsız demektir. Müşteriler kullanımlarını hesaplarında açıkça görür.
+h3694	Ödeme başarısızlığı
+h3695	Ödeme başarısız olur; ardından uyarı ve e-postalar, ek süre, salt okunur, silme duyurusu ve silme gelir. Dışa aktarma sona kadar mümkündür; bu, sizin belirlediğiniz GDPR süresidir.
+h3696	Stripe için webhook adresi ve {brand} için gereken olaylar. Anahtarı Ajans → SaaS → Ayarlar altına girersiniz. {brand} fiyatları Stripe'ta kendisi oluşturur.
+h3697	Hukuki metinler
+h3698	Genel koşullar, AVV, gizlilik ve künye; yer tutuculu, düzenlenebilir şablonlar olarak.
+h3699	**Hukuki metinler** seçeneğine tıklayın.
+h3700	Metinleri yayınlayın
+h3701	Şablonlar **hukuki danışmanlık değildir**, kontrol ettirin. Her değişiklik müşterilerin onaylaması gereken yeni bir sürüm olur. Onay, sürüm bazında kaydedilir.
+h3702	Metrikleri ve kurulum kontrol listesini okuma
+h3703	Müşteri arama, deneme süresini uzatma, paket hediye etme
+h3704	Fiyatları, adil kullanımı ve ödeme başarısızlığı sürelerini ayarlama
+h3705	Yasal metinleri yeni sürüm olarak yayınlama
+h3706	Uygulamanın sizin ve müşterileriniz için adı böyle görünür: ad, renk, logo, favicon ve giriş sayfasının metinleri.
+h3707	Logolar ve favicon
+h3708	Bir logo yükleyin (PNG, SVG, WebP): açık renkli bir tane ve koyu kenar çubukları için bir tane, ayrıca dar çubuk için kare bir işaret. Betik içeren SVG'ler reddedilir.
+h3709	Kendi uygulama alan adınız
+h3710	Örneğin crm.deine-firma.de: alan adı sağlayıcısında sunucu IP'sine giden bir A kaydı; sertifika sonrasında kendiliğinden gelir.
+h3711	Böyle görünür. Her müşteri ayrıca kendi markalamasını alabilir (Ajans → Müşteriler).
+h3712	Varsayılan görünüm
+h3713	Girişler için temayı, vurgu rengini, bölüm renklerini, simge paketini ve görünen bölümleri belirleyin; müşterilerin değiştirmemesi gerekenleri kilitleyin. Müşteri bazında da yapılabilir (Ajans → Müşteriler).
+h3714	Web siteleri için müşteri alan adlarının nasıl yayına alındığını anlatan kılavuz.
+h3715	Alan adlarının durumu
+h3716	Kayıtlı tüm alan adları durumlarıyla. “Aktif” = DNS doğru ve sertifika hazır.
+h3717	Henüz alan adı girilmedi.
+h3718	Ajansın adını, logosunu, rengini ve giriş metinlerini ayarlama
+h3719	Kendi uygulama alan adınızı kurma
+h3720	Müşteri alan adlarının nasıl yayına alındığı (A kaydı → HTTPS otomatik)
+h3721	Ekibinizin ve müşterilerinizin {brand} uygulamasına nasıl giriş yapacağını burada belirlersiniz: ana adres, uygulama alan adınız ve müşterilerinizin giriş alan adları için.
+h3722	Giriş yöntemleri
+h3723	Şifre, **geçiş anahtarları** (parmak izi, yüz, cihaz PIN'i) ve **e-postayla link**. Ayrıca: oturumun ne kadar açık kalacağı ve yöneticilerin ikinci faktöre ihtiyaç duyup duymadığı.
+h3724	Google, Microsoft, GitHub, Apple
+h3725	Google ve Microsoft, Entegrasyonlar altında takvimler için girdiğiniz uygulamaları kullanır; yalnızca gösterilen yönlendirme URI'si oraya eklenir. GitHub ve Apple kendi anahtarlarını alır.
+h3726	Kendi SSO sağlayıcınız
+h3727	OpenID Connect ile Keycloak, Authentik, Entra ID, Okta ve benzerleri: ilk girişte hesap oluşturma, grupları rol ve alt hesaplara eşleme ve firma alan adı için **SSO'yu zorunlu kılma**.
+h3728	Yeni hesaplar
+h3729	Hesabı olmadan Google ve benzeri veya e-posta linkiyle gelenler: reddedin, yalnızca davetle kabul edin veya izin verilen alan adları için müşteri girişi oluşturun.
+h3730	Müşteri girişleri
+h3731	Bir müşterinin kendi giriş alan adında yalnızca uygun butonları gösterirsiniz; örneğin yalnızca firmasının Microsoft girişini.
+h3732	Kaydetme ve acil durum
+h3733	Kaydetmeyi unutmayın. SSO sağlayıcısı bir gün takılırsa PGHL_AUTH_BREAK_GLASS=1 (sunucu ortamı), yöneticilerin yeniden şifreyle girmesini sağlar.
+h3734	Giriş yöntemlerini açma ve kapatma, oturum süresini ve yöneticiler için 2FA zorunluluğunu ayarlama
+h3735	Google, Microsoft, GitHub ve Apple ile giriş sunma
+h3736	Grup eşlemesi ve alan adı başına SSO zorunluluğuyla kendi SSO sağlayıcınızı bağlama
+h3737	İlk girişte kimin hesap alacağını ve müşteri alan adlarının ne göstereceğini belirleme
+h3738	Giriş ve SSO
+h3739	Postiz
+h3740	Sosyal medya gönderilerini Postiz sunucusu yayınlar. Onu burada adres ve API anahtarıyla bir kez bağlarsınız.
+h3741	Kanalları atayın
+h3742	Bağlı sosyal medya kanallarını alt hesaplara atarsınız; her müşteri Social Planner'da yalnızca kendininkileri görür.
+h3743	Ajansın kendi OAuth uygulaması, takvimler ve Google profili için “Google ile bağlan” seçeneğini mümkün kılar. Client ID ve secret Google Cloud veya Microsoft Entra'dan gelir.
+h3744	IMAP ile Gmail ve benzerleri: gelen kutusu, gönderilenler ve taslaklar 5 dakikada bir; hangi projenin hangi e-postayı alacağına dair kurallarla. Şifreler (uygulama şifreleri) şifrelenmiş olarak saklanır.
+h3745	Diğer
+h3746	Altında: Supabase aynası ve Todoist; her birinin kendi turu vardır.
+h3747	Ajansın neden bir Google/Microsoft uygulamasına ihtiyacı olduğu
+h3748	Posta kutularını IMAP ile senkronize etme ve kural belirleme
+h3749	Social Planner için Postiz'i bağlama
+h3750	{brand} görevleri Todoist'inizde görünür (alt hesap başına bir proje) ve tersi de geçerlidir.
+h3751	Token
+h3752	API token'ını Todoist'te Settings → Integrations → Developer altında bulursunuz. Şifrelenmiş olarak saklanır.
+h3753	Yön ve sıklık
+h3754	İki yön birden veya yalnızca biri. Değişiklikler 3 dakikada bir, her şey ise günde bir kez alınır. Çakışmalarda sonraki değişiklik geçerli olur.
+h3755	Alt hesap başına projeler
+h3756	Her alt hesap kendi Todoist projesini alır: otomatik oluşturulan, mevcut bir proje veya hiçbiri. Görevlerde {brand} uygulamasına geri dönen bir link bulunur.
+h3757	İşlem günlüğü ve webhook
+h3758	Çakışmalar ve hatalar senkronizasyon günlüğünde yer alır. Bir Todoist webhook'u (isteğe bağlı) değişiklikleri saniyeler içinde getirir.
+h3759	Todoist token'ını girme
+h3760	Yönü ve projeleri seçme
+h3761	Ne zaman ve nasıl senkronize edildiği
+h3762	En önemli verileri Supabase'inizdeki ghl_* tablolarına kopyalar; diğer projeler veya Supabase MCP ile analizler için.
+h3763	Adresi ve service key'i girin, gösterilen tabloları Supabase'de bir kez oluşturun, açın. Key şifrelenmiş olarak saklanır.
+h3764	Tabloları oluşturun
+h3765	Tabloların SQL'i doğrudan karttadır; Supabase'in SQL düzenleyicisinde bir kez çalıştırın, test o zaman başarılı olur.
+h3766	Sıklık
+h3767	Değişiklikler 10 dakikada bir, gece bir kez de silmeler dahil tamamı.
+h3768	Durum ve kapatma
+h3769	Formun altında son çalıştırma ve hatalar yer alır. İstediğiniz zaman kapatabilirsiniz; Supabase'deki veriler kalır.
+h3770	Aynanın ne işe yaradığı
+h3771	Adresi ve service key'i girme (gizli kalır)
+h3772	Ne zaman aynalandığı
+h3773	Sunucu her gün veritabanını otomatik yedekler, son 14 yedek saklanır. Buradan birini indirir veya hemen yenisini oluşturursunuz, örn. büyük değişikliklerden önce.
+h3774	Sunucu dışında yedekler
+h3775	Düzenli olarak (örn. ayda bir) bir yedek indirip ikinci bir yere (bulut depolama) koyun. Görseller gibi yüklenen dosyalar ayrıca sunucunun veri klasöründedir.
+h3776	İşlem, kişi veya metne göre arayın ve kanala (arayüz, API, MCP) göre filtreleyin.
+h3777	Kayıtlar
+h3778	Zaman, kişi, alt hesap ve kanalıyla her değişiklik; bir şey aniden farklı göründüğünde işe yarar.
+h3779	Sunucu rutini
+h3780	Haftada bir: son yedek bugüne mi ait? Tüm web siteleri yeşil mi (Ajans → Projeler)? Sunucu panelinde (Hostinger) CPU'yu, belleği ve disk alanını kontrol edin; depolama %80'in üzerindeyse temizlik veya yükseltme gerekir.
+h3781	Web sitesi çöktü mü?
+h3782	Kırmızı, erişilemiyor demektir. 1) Tarayıcıda kendiniz açın. 2) Sağlayıcıda alan adını/DNS'i kontrol edin. 3) Sunucu paneli: container çalışıyor mu? Yeniden başlatın. 4) Hiçbiri işe yaramazsa: geliştiriciye başvurun veya projenin Claude oturumunu açın.
+h3783	Yedekleri indirme ve nerede durdukları
+h3784	Kimin neyi değiştirdiğine işlem günlüğünden bakma
+h3785	Bir web sitesine erişilemediğinde ne yapılacağı
+h3786	El kitabı: İşletim
+h3787	Her anahtar alanının yanında “Hesap oluştur ↗” yazar. Bir ortaklık linki kayıtlıysa “Ortaklık linki” etiketini taşır; kullanıcılarınız için hiçbir şey değişmez.
+h3788	Açık veya kapalı
+h3789	Bir onay kutusu tüm ortaklık linklerini kapatır; o zaman her link normal kayıt sayfasına gider. Sunucu genelinde PGHL_REFERRALS_DISABLED=1 ile de olur.
+h3790	Sağlayıcı bulun
+h3791	Kategoriye göre filtreleyin veya arayın: AI modelleri, AI medya, e-posta, SMS ve telefon, ödemeler ve daha fazlası.
+h3792	Kendi linkiniz veya hiçbiri
+h3793	Sağlayıcı başına kendi linkinizi girin (yalnızca https) veya ortaklık linkini kapatın. Boş bırakılırsa varsayılan geçerlidir. Yanında kaç kez tıklandığı yazar; yalnızca sayılar, kişiler değil.
+h3794	Değişiklikler tüm “Hesap oluştur” linkleri ve MCP üzerinden AI ajanları (ghl_provider_signup_link) için hemen geçerli olur.
+h3795	“Hesap oluştur” ve “Ortaklık linki” etiketinin ne anlama geldiği
+h3796	Kendi ortaklık linklerinizi girme veya sağlayıcı bazında kapatma
+h3797	Tüm ortaklık linklerini kapatma (ortam değişkeniyle sunucu genelinde de)

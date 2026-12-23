@@ -1,0 +1,171 @@
+h1664	E-posta alan adıyla otomatik
+h1665	…@firma.de adresli kişiler kendiliğinden firma.de firmasına eklenir; gmail.com veya web.de gibi ücretsiz e-postalarda bu asla olmaz. Bilinmeyen alan adlarından veya “Firma” alanından da firma oluşturulup oluşturulmayacağını dişli simgesinden ayarlarsınız.
+h1666	Firma açma
+h1667	Bir satıra tıklayınca firma sayfası açılır.
+h1668	Bir firmaya tıklayın.
+h1669	Henüz firma yok; alıştırma firmasında örnekler var.
+h1670	Metrikler
+h1671	Kişiler, fırsat değeri (kaybedilen fırsatlar hariç) ve açık görevler; ilişkili kişilerinkiler de dahil.
+h1672	Gruplara göre tüm alanlar: sektör, büyüklük, aşama (müşteri adayı, MQL, SQL, müşteri …), sorumlu, adres ve özel özellikler. “Düzenle” ile değiştirilir.
+h1673	Aktivite, notlar ve görevler
+h1674	Aktivite, firmadaki değişiklikleri ve kişilerinde yaşanan her şeyi gösterir. Notlar ve görevler doğrudan firmaya aittir.
+h1675	İlişkiler
+h1676	Bu firmanın kişileri, fırsatları, destek talepleri ve özel nesne kayıtları; “Karar verici” gibi etiketler ve “Birincil firma” notuyla.
+h1677	İlişkilendir
+h1678	“+ İlişkilendir” bir kayıt arar ve isterseniz bir etiketle firmaya bağlar.
+h1679	Birleştir
+h1680	Bir firma iki kez varsa burada birleştirirsiniz: kişiler, fırsatlar, notlar ve boş alanlar aktarılır, diğeri silinir.
+h1681	Firmaları arama, filtreleme ve görünüm olarak kaydetme
+h1682	Kişilerin e-posta alan adıyla firmaya otomatik eklenmesi
+h1683	Firma sayfasının gösterdikleri: metrikler, özellikler, aktivite, ilişkiler
+h1684	Yinelenen firmaları birleştirme
+h1685	Bir şey kişilere, firmalara veya fırsatlara sığmıyorsa (örn. araçlar, sözleşmeler, gayrimenkuller veya projeler) özel bir nesne oluşturursunuz: özellikleri, kayıtları ve ilişkileriyle.
+h1686	Tüm nesneler
+h1687	Standart nesneler ve sizinkiler. Özel nesneler ayrıca doğrudan kenar çubuğunda “Nesneler” altında yer alır.
+h1688	Nesne açma
+h1689	Tek tıkla nesnenin kayıtları açılır.
+h1690	Özel bir nesneye tıklayın.
+h1691	Henüz özel nesne yok; alıştırma firmasında “Projeler” var.
+h1692	Kayıtlar
+h1693	Firmalarda olduğu gibi: arama, özellik bazında filtre, sütunlar, sıralama ve kayıtlı görünümler. Üstte CSV olarak içe ve dışa aktarma.
+h1694	Yeni kayıt
+h1695	Tüm özellikleriyle bir kayıt oluşturur. Benzersiz özellikler (örn. plaka) kopyaları önler.
+h1696	Kayıt açma
+h1697	Tek tıkla kayıt sayfası açılır.
+h1698	Bir kayda tıklayın.
+h1699	Bu nesnede henüz kayıt yok.
+h1700	Özellikler ve aktivite
+h1701	Solda gruplara göre özellikler. Ortada eski → yeni biçiminde her değişiklik ve notlar.
+h1702	Kayıtları kişiler, firmalar, fırsatlar, destek talepleri veya başka nesnelerle ilişkilendirirsiniz, örn. araç ↔ kişi, “Sürücü” etiketiyle.
+h1703	Etiket atama
+h1704	Bir ilişkideki kalem simgesi etiket atar (firmalarda “birincil” de). Hangi etiketlerin olacağını her nesne için **Özellikler** altında belirlersiniz.
+h1705	Henüz ilişki yok; “+ İlişkilendir” ile bir tane oluşturun.
+h1706	Yeni nesne
+h1707	Son olarak nesne oluşturucu. Yalnızca en gereklileri sorar.
+h1708	**Yeni nesne** butonuna tıklayın.
+h1709	Tekil ve çoğul ad, örn. “Araç” ve “Araçlar”. Dahili ad her zaman p_ ile başlar.
+h1710	Bir ad yazın, örn. “Araç”.
+h1711	Gösterim özelliği ve simge
+h1712	Gösterim özelliği, bir kaydın listelerde ve ilişkilerde görünen adıdır (örn. “Plaka”, isteğe bağlı olarak benzersiz). Simge menüde görünür.
+h1713	Diğer alanları hemen burada veya sonra ekleyin: metin, sayı, para birimi, tarih, seçim, onay kutusu, URL, e-posta, telefon, kullanıcı, dosya; isterseniz zorunlu ve benzersiz.
+h1714	“Nesne oluştur” ile nesne oluşur ve kenar çubuğunda görünür. Yalnızca alıştırma mı yaptınız? O zaman pencereyi ✕ ile kapatın.
+h1715	Özel nesneler nedir ve ne işe yarar
+h1716	Kayıtları bulma, oluşturma ve açma
+h1717	Kayıtları ilişkilendirme ve etiket atama
+h1718	Oluşturucuyla yeni nesne oluşturma
+h1719	Tüm özel alanlar için tek sayfa: kişiler, firmalar, fırsatlar ve her özel nesne. Kişi alanları, bildiğiniz özel alanlardır; artık grup ve açıklamayla.
+h1720	Arama ve oluşturma
+h1721	Ada veya dahili ada göre arayın. “+ Grup” bir grup, “+ Özellik” yeni bir alan oluşturur.
+h1722	Gruplar
+h1723	Özellikler gruplar halindedir; firma ve kayıt sayfalarında da aynen bu düzenle görünür. En altta bakmak için standart özellikleri genişletirsiniz.
+h1724	Nesne
+h1725	Sağda: hangi nesne, kaç özel özellik ve grup. Kişi alanlarını {{contact.custom.…}} gibi yer tutucu olarak da kullanırsınız.
+h1726	Firmalar, fırsatlar ve özel nesneler
+h1727	Üstten nesneyi değiştirirsiniz. Firma özellikleri firma sayfasındadır; fırsat özelliklerini pipeline'ın fırsat penceresinde düzenlersiniz.
+h1728	İlişki etiketleri
+h1729	Etiketler ilişkileri tanımlar, örn. kişi ↔ firma “Karar verici” veya “Fatura alıcısı”. Silinen etiket tüm ilişkilerden kalkar.
+h1730	Yeni grup
+h1731	“Sözleşme” veya “Teknik” gibi gruplar uzun alan listelerini düzenli tutar.
+h1732	Yeni özellik
+h1733	Deneyin; yalnızca “Kaydet” ile kaydedilir.
+h1734	**+ Özellik** butonuna tıklayın.
+h1735	Ad
+h1736	Alan arayüzde bu adla görünür. Dahili ad (API ve yer tutucular için) bundan üretilir ve sonradan değiştirilemez.
+h1737	Örneğin “Sözleşme bitişi” yazın.
+h1738	Tür
+h1739	Metin, sayı, para birimi, tarih, seçim (her satıra bir seçenek), onay kutusu, e-posta, telefon, URL, kullanıcı veya dosya. Firmalarda ve nesnelerde zorunlu ve benzersiz de olabilir.
+h1740	Grup ve açıklama
+h1741	Grup, alanın nerede görüneceğini belirler. Açıklama, alanın altında yardım metni olur.
+h1742	Kaydedince özellik oluşturulur ve tüm kayıtlarda hemen görünür. Yalnızca alıştırma mı yaptınız? O zaman pencereyi ✕ ile kapatın.
+h1743	Tüm nesnelerin alanlarının yönetildiği yer
+h1744	Özellikleri gruplara ayırma
+h1745	Tür ve grubuyla yeni özellik oluşturma
+h1746	İlişki etiketleri oluşturma
+h1747	Puanlar hangi kişilerin satın almaya hazır olduğunu gösterir: uygun özellikler (uyum) ve aktivite (etkileşim) için. MQL ve SQL gibi eşikler bunları net aşamalara dönüştürür.
+h1748	Henüz model yok mu?
+h1749	Buton, şablondan bir model oluşturur (formlar, tıklamalar, randevular); sonra onu uyarlarsınız.
+h1750	Zaten bir model var, devam edelim.
+h1751	Model
+h1752	Ad, “Aktif” ve “Ana puan”: ana puan kişi listesinde sütun, filtre ve sıralama olarak görünür. Birden fazla model olabilir, örn. ürün başına.
+h1753	Önce bir model oluşturun.
+h1754	Özellikler (uyum)
+h1755	Kişi uyduğunda verilen puanlar: kaynak, etiketler, özel alanlar, ilişkilendirmeden gelen kaynak bilgisi ve ilişkili firmanın sektör veya büyüklük gibi özellikleri.
+h1756	Aktivite (etkileşim)
+h1757	Olay başına puan: e-posta açıldı, linke tıklandı, form, sayfa ziyareti, randevu alındı, mesaj …; azami puan ve dönemle birlikte. Negatif puanlar düşer, örn. ücretsiz e-postada.
+h1758	Kaydet ve yeniden hesapla
+h1759	Kaydettikten sonra {brand} tüm kişileri hemen yeniden hesaplar. Sonrasında kendiliğinden çalışır: her uygun olayda ve her gece.
+h1760	Eşikler: MQL ve SQL
+h1761	Adlandırılmış aşamalar, örn. 50'den itibaren MQL, 80'den itibaren SQL. Kişide etiket olarak görünür ve “Aday puanı eşiğe ulaştı” iş akışı tetikleyicisini başlatır; örneğin “SQL → satış için görev”.
+h1762	Puan azalması ve sınır
+h1763	Uzun süre hiçbir şey yapmayan puan kaybeder, örn. aktivitesiz her 30 gün için −%10. Azami değer (örn. 100) ölçeği anlaşılır tutar.
+h1764	Dağılım
+h1765	Hangi eşiğin üzerinde kaç kişi olduğu ve kişiye linkiyle en iyi müşteri adayları.
+h1766	Kişi listesinde puan
+h1767	“MQL ve üzeri” veya “SQL ve üzeri” ile filtreleyin; akıllı listelerde ve dolayısıyla kampanyalarda da geçerlidir. “Puan” sütunu sıralanabilir.
+h1768	Filtre, bir puanlama modeli olunca görünür.
+h1769	Kişide
+h1770	Puanını görmek için bir kişi açın.
+h1771	Bu listede kişi yok.
+h1772	Neden bu kadar puan?
+h1773	Puan, eşik ve ölçüt bazında döküm. “Geçmiş” seçeneğine tıklayınca ne zaman ve neden yükselip düştüğü görünür.
+h1774	Bu kişinin henüz puanı yok.
+h1775	Özellikler (uyum) ve aktivite (etkileşim) için kural belirleme
+h1776	MQL ve SQL gibi eşikleri tanımlama ve iş akışlarını bunlara bağlama
+h1777	Puan azalmasını ve azami değeri ayarlama
+h1778	Kişi listesinde puana göre filtreleme ve kişide puanı inceleme
+h1779	Huniler ve siteler
+h1780	**Huni**, bir sayfa dizisidir (örn. kayıt → teşekkür). **Web sitesinin** ana sayfası, künyesi, gizlilik sayfası ve bir blogu vardır.
+h1781	Sayfalarınız
+h1782	Her kart türü, sayfa sayısını, görüntülenmeyi ve varsa özel alan adını gösterir.
+h1783	Henüz sayfa yok, birazdan bir tane oluşturacaksınız.
+h1784	Yeni oluşturma
+h1785	Bir sayfa kuralım; şablonla dakikalar sürer.
+h1786	**+ Yeni** butonuna tıklayın.
+h1787	Ad, adresin de bir parçası olur (sonradan değiştirilebilir).
+h1788	Tür ve şablon
+h1789	Şablonlar zaman kazandırır: lead magnet (opt-in + teşekkür), randevu alma, web sitesi (künye ve gizlilikle) veya boş.
+h1790	Ardından editör, şablonun sayfalarıyla açılır.
+h1791	**Oluştur** butonuna tıklayın.
+h1792	Sayfalar
+h1793	Üstten sayfalar arasında geçiş yapar, yenisini oluşturursunuz. Sayı görüntülenmeyi gösterir.
+h1794	Blok ekleme
+h1795	Bir sayfa bloklardan oluşur: hero, metin, görsel, video, form, takvim, avantajlar, SSS, fiyatlar, geri sayım … Birine tıklayın veya yapıya sürükleyin. Sütunlu bölümleri “Bölümler” sekmesinde bulursunuz.
+h1796	Önce editörde bir sayfa açın.
+h1797	Yapı
+h1798	Burada sayfayı bölüm, satır, sütun ve bloklardan oluşan bir ağaç olarak görürsünüz. Sürükleyerek sırayı değiştirirsiniz; ↑↓ okları aynısını faresiz yapar. Tıklayınca seçilen öğeyi aşağıda düzenlersiniz.
+h1799	Canlı önizleme
+h1800	Sayfanın nasıl göründüğünü sağda hemen görürsünüz.
+h1801	SEO
+h1802	Google ve sosyal medya için başlık ve açıklama. “noindex” örn. teşekkür sayfalarını Google'dan gizler.
+h1803	Kaydetmek değişiklikleri yayına alır. “Canlı ↗” gerçek sayfayı açar.
+h1804	Alan adı ve ayarlar
+h1805	“Ayarlar ve alan adı” altında: yol, özel alan adı (sunucuya A kaydı; HTTPS kendiliğinden gelir), renkler, izleme kodu ve alt bilgi.
+h1806	Şablondan huni veya web sitesi oluşturma
+h1807	Sayfalar arasında geçiş ve sayfa ekleme
+h1808	Blok ekleme, sıralama ve ayarlama
+h1809	SEO bilgileri ve özel alan adı
+h1810	Özel alan adları
+h1811	Koçlar, zanaatkarlar, ajanslar, SaaS, restoranlar, muayenehaneler, gayrimenkul, hukuk büroları, webinarlar, kurs satışı, lead magnet ve link-in-bio için 23 Almanca şablon. Her biri örnek metinler, form ve gerekli yerlerde künye ve gizlilik sayfasıyla gelir.
+h1812	Web sitesi açma
+h1813	Editörü görmek için bir web sitesi açın.
+h1814	Bir karta tıklayın.
+h1815	Henüz web sitesi yok; “Şablonlara göz at” ile bir tane oluşturun.
+h1816	Bloklar ve bölümler
+h1817	“Bölümler” sekmesinde bir sütun düzeni (1, 2, ⅓ + ⅔ …), “Bloklar” sekmesinde hero, fiyatlar, ürün, koleksiyon ve daha fazlasını seçersiniz. Tıklamak ekler, sürüklemek istediğiniz yere bırakır.
+h1818	Önce bir sayfa açın.
+h1819	Yapı
+h1820	Bölüm → satır → sütunlar → bloklar. Her şey sürüklenebilir; ✕ kaldırır, kopyalama simgesi çoğaltır. Ctrl+Z ile adımları geri alırsınız.
+h1821	İçerik, stil, cihazlar
+h1822	Seçili öğe için: metin ve linkler için “İçerik”; arka plan, boşluk, kenarlık ve köşeler için “Stil”; masaüstü, tablet veya telefonda gizleme, sütun genişlikleri ve yazı boyutları için “Cihazlar”.
+h1823	Yapıda bir bölüm veya blok seçin.
+h1824	Bileşenler
+h1825	Birden fazla sayfada gereken bir bölüm (örneğin iletişim alanı) bileşene dönüşür. Onu değiştirirseniz her yerde değişir.
+h1826	Bir bölüm veya blok seçin, buton o zaman görünür.
+h1827	Masaüstü, tablet, telefon
+h1828	Önizleme sayfayı cihaz genişliğinde gösterir; böylece sütunların nasıl alta kaydığını kontrol edersiniz.
+h1829	Tasarım
+h1830	Renkleri, yazı tipini, köşeleri, üst ve alt bilgiyi, menüleri, dilleri, aramayı ve 404 sayfasını tüm web sitesi için bir kez ayarlarsınız.
+h1831	**Tasarım** seçeneğine tıklayın.
+h1832	Önce bir web sitesi açın.
+h1833	Bir kez ayarlayın, her yerde geçerli
+h1834	Bloklar sabit değerler yerine renklere (“Marka”, “Vurgu”) bağlanır. “Renkler” altında kontrast kontrolü, okunması zor renk çiftleri için sizi uyarır (BFSG/WCAG). Her değişikliği sağda hemen görürsünüz.

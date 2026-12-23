@@ -17,7 +17,7 @@ a6085	Durum
 a6086	Katmanlar
 a6087	Son tarihli görevler
 a6088	Dolu (Google/Outlook/iCal)
-a6089	Devamsızlıklar
+a6089	İzinler
 a6090	Ara süre
 a6091	Saatler alt hesabın saat dilimine göredir: {tz}
 a6092	Henüz takvim yok. “Takvimler” altında bir tane oluşturun.
@@ -40,7 +40,7 @@ a6107	onaylandı
 a6108	geldi
 a6109	gelmedi
 a6110	iptal edildi
-a6111	engellendi
+a6111	kapalı
 a6112	Taşındı, kişi bilgilendirildi
 a6113	Taşındı
 a6114	İptal edilen randevular taşınamaz
@@ -110,7 +110,7 @@ a6175	Not
 a6176	Kaydet
 a6177	Lütfen başlangıç ve bitişi girin
 a6178	Lütfen bir kişi seçin veya oluşturun
-a6179	Engellendi
+a6179	Kapalı
 a6180	Seri oluşturuldu
 a6181	Zaman kapatıldı
 a6182	Randevu eklendi

@@ -242,7 +242,7 @@ s1156	İşten ayrılma tarihi işe giriş tarihinden önce
 s1157	Yalnızca PDF, görsel (PNG, JPG, WebP), metin dosyası ve Office belgeleri
 s1158	Dönem, işe girişten önce başlıyor ({v0})
 s1159	Dönem, işten ayrılmadan sonra bitiyor ({v0})
-s1160	Yeterli izin yok {v0}: {v1} gün kaldı, {v2} gün talep edildi
+s1160	Yeterli yıllık izin yok {v0}: {v1} gün kaldı, {v2} gün talep edildi
 s1161	Lütfen önce çalışanın durumunu “Ayrıldı” yapın ve saklama sürelerini göz önünde bulundurun (bordro belgeleri: 6 ile 10 yıl)
 s1162	Yalnızca iptal edilen veya duraklatılan içe aktarmalara devam edilebilir
 s1163	Çok fazla mesaj, lütfen biraz bekleyin

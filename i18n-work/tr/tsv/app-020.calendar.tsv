@@ -13,7 +13,7 @@ a4891	onaylandı
 a4892	iptal edildi
 a4893	geldi
 a4894	gelmedi
-a4895	engellendi
+a4895	kapalı
 a4896	Takvim kaydedildi
 a4897	Oluşturuldu. Şimdi tür, ekip ve soruları ayarlayın
 a4898	Takvim: {name}
@@ -42,7 +42,7 @@ a4920	Görüşme konusunu sor
 a4921	Randevudan sonra yönlendirilecek adres (isteğe bağlı)
 a4922	https://…/danke
 a4923	Ortak müsaitlik
-a4924	Aynı grup adını taşıyan takvimler birbirini engeller (örn. tek kişi, birkaç randevu türü)
+a4924	Aynı grup adını taşıyan takvimler birbirinin saatlerini kapatır (örn. tek kişi, birkaç randevu türü)
 a4925	örn. paul
 a4926	{day}: başlangıç
 a4927	{day}: bitiş

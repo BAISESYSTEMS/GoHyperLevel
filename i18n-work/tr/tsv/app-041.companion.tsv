@@ -37,8 +37,8 @@ a9630	Boş = {name}.
 a9631	Uyandırma sözcüğü
 a9632	Bu cihazda “{phrase}” ifadesini dinle
 a9633	Boş = “Hey” ve ad.
-a9634	Uyandırma sözcüğü tarayıcınızın konuşma tanıma özelliğini kullanır; yalnızca bu cihazda ve sekme görünür olduğu sürece çalışır. Chrome ve Edge'de ses bunun için tarayıcının üreticisine (Google veya Microsoft), Safari'de Apple'a gider. HyperLevel yalnızca uyandırma sözcüğünden sonraki metni alır; hiçbir şey kaydedilmez veya saklanmaz. Dinlerken kenardaki düğmede yeşil bir kulak görünür; bir tıklamayla kapanır.
-a9635	Bu tarayıcının kendi konuşma tanıma özelliği yok (örn. Firefox), bu yüzden uyandırma sözcüğü burada kullanılamaz. Kenardaki düğme ve Alt+J yine de çalışır.
+a9634	Uyandırma sözcüğü tarayıcınızın konuşma tanıma özelliğini kullanır; yalnızca bu cihazda ve sekme görünür olduğu sürece çalışır. Chrome ve Edge'de ses bunun için tarayıcının üreticisine (Google veya Microsoft), Safari'de Apple'a gider. HyperLevel yalnızca uyandırma sözcüğünden sonraki metni alır; hiçbir şey kaydedilmez veya saklanmaz. Dinlerken kenardaki butonda yeşil bir kulak görünür; bir tıklamayla kapanır.
+a9635	Bu tarayıcının kendi konuşma tanıma özelliği yok (örn. Firefox), bu yüzden uyandırma sözcüğü burada kullanılamaz. Kenardaki buton ve Alt+J yine de çalışır.
 a9636	Klavye kısayolları
 a9637	Alt+J: konuşmak için basılı tutun, eller serbest mod için kısaca basın
 a9638	Yanıtlar

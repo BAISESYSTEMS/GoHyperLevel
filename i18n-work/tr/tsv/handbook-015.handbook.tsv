@@ -1,0 +1,154 @@
+h2323	SLA hedefleri
+h2324	Her öncelik için: ilk yanıta ve çözüme kadar geçecek saat (8 sa. = bir iş günü). Hedef süresi daralırsa {brand} uyarır ve talebi üst seviyeye taşıyabilir.
+h2325	Çalışma saatleri
+h2326	“Çalışma saatleri” yalnızca alt hesabın açık olduğu saatleri, “Kesintisiz (7/24)” ise her dakikayı sayar. Resmi tatiller ve kapalı günler sayılmaz.
+h2327	Pipeline'lar
+h2328	Kendi aşamaları olan destek talebi pipeline'ları; örneğin biri destek, biri şikayetler için.
+h2329	**Pipeline'lar** butonuna tıklayın.
+h2330	Anlamlı aşamalar
+h2331	Her aşamanın bir anlamı vardır (Yeni, Açık, Bekliyor, Çözüldü, Kapalı). “Müşteri bekleniyor” aşamasında SLA süresi durur.
+h2332	Ekipler ve atama
+h2333	Yeni destek talepleri kime gider?
+h2334	**Ekipler ve atama** butonuna tıklayın.
+h2335	Atama kuralı
+h2336	Elle, varsayılan ekipte sırayla (Round Robin) veya kategoriye göre; örneğin “Fatura” muhasebeye, “Teknik” desteğe.
+h2337	Ekipler / Kuyruklar
+h2338	Üyeli ekipler destek taleplerini sırayla dağıtır. Talepte “↻ Ekipte sıradaki” bir sonraki kişiyi elle seçer.
+h2339	E-posta → Destek talebi
+h2340	Böylece support@… adresine gelen e-postalar otomatik olarak destek talebine dönüşür.
+h2341	**E-posta → Destek talebi** butonuna tıklayın.
+h2342	Gösterilen URL'yi e-posta sağlayıcınızda yönlendirme hedefi olarak girersiniz. Alternatif: normal gelen e-postalar için kurallar (konu, gönderenin alan adı …).
+h2343	Yanıtlar ve memnuniyet
+h2344	“Yanıtlar” altında: alındı onayı ve yer tutuculu hazır yanıtlar. “Memnuniyet” altında: çözümden sonra CSAT anketinin gönderilip gönderilmeyeceği ve zamanı.
+h2345	Portal, yardım merkezi ve sağlık puanı
+h2346	“Portal ve yardım merkezi”, üye alanındaki “Taleplerim” bölümünü ve herkese açık yardım merkezini açar. “Sağlık puanı” ağırlıkları ve trafik ışığı eşiklerini belirler.
+h2347	Önceliğe göre SLA hedeflerini ve çalışma saatlerini belirleme
+h2348	Destek talebi pipeline'ları ve ekipler oluşturma
+h2349	Yeni destek taleplerini otomatik atama
+h2350	Destek e-postalarını destek talebine dönüştürme
+h2351	Hazır yanıtları, alındı onayını, CSAT'ı, müşteri portalını ve sağlık puanını ayarlama
+h2352	Destek: SLA'lar ve atama
+h2353	Üstte asistanın açık olup olmadığını, hangi modelin çalıştığını ve bu ay ne kadar kullanıldığını görürsünüz.
+h2354	Anahtar
+h2355	Anthropic API anahtarını Anthropic Console'dan alırsınız. Şifrelenmiş olarak saklanır ve **bir daha gösterilmez**; maliyet Anthropic hesabınıza yansır.
+h2356	Model
+h2357	Sonnet neredeyse her iş için yeterlidir. Zorlu durumlar için Opus, düşük maliyetle yoğun sohbet için Haiku.
+h2358	Üslup
+h2359	Hitap nasıl olsun, samimi mi resmi mi, neler yasak? Asistan böylece sizin gibi konuşur.
+h2360	Olgular
+h2361	Hizmetler, fiyatlar, bölge, çalışma saatleri, linkler. Ne kadar somut olursa yanıtlar o kadar iyi olur.
+h2362	Bilgi
+h2363	Sorular, yanıtlar ve serbest metin: burada yazmayan bir konuda asistan tahmin yürütmez, soruyu ekibe aktarır.
+h2364	**Bilgi** butonuna tıklayın.
+h2365	Sorular ve yanıtlar
+h2366	En sık gelen müşteri sorularını yanıtlarıyla girin. Şifre veya giriş bilgisi yazmayın; bunlar zaten ayıklanır.
+h2367	Canlı sohbet botu
+h2368	Asistan site sohbetinde kendisi yanıtlasın mı: her zaman, yalnızca çalışma saatleri dışında veya hiç? Ekibe devretme de vardır.
+h2369	Kullanım ve limit
+h2370	Dolar cinsinden aylık limit sürprizlerden korur. Her çağrı işlem günlüğünde görünür.
+h2371	Ardından gelen kutusunda yanıt önerileri ve özetler görünür. Hiçbir şey otomatik gönderilmez; sohbet botunu açarsanız o hariç.
+h2372	Anthropic anahtarını kaydetme (bir daha gösterilmez)
+h2373	Model, ad ve üslup seçme
+h2374	Yanıtların doğru olması için bilgiyi güncel tutma
+h2375	Sohbet botunu ve aylık limiti ayarlama
+h2376	AI telefon ajanı
+h2377	Claude, çağrıları Almanca bir sesle yanıtlar, AI asistanının bilgisiyle soruları cevaplar, boş saatlerden randevu alır ve gerektiğinde bir insana bağlar.
+h2378	Ön koşullar
+h2379	Kurulu bir telefon sistemi (Twilio) ve açık bir AI asistanı gerekir.
+h2380	Çağrıları ne zaman yanıtlar?
+h2381	Her zaman, yalnızca çalışma saatleri dışında veya kimse açmadığında. “Kapalı” onu devre dışı bırakır.
+h2382	Karşılama
+h2383	Ajanın ilk söylediği şey. Lütfen karşıdakinin bir yapay zeka olduğunu dürüstçe belirtin.
+h2384	Talimatlar
+h2385	Ne yapsın, ne yapmasın? Örn. “Fiyat söyleme, randevuyu yalnızca İlk görüşme takvimine ver.”
+h2386	Çağrıdan sonra
+h2387	Çağrıda ve kişide özet ve geçmiş, geri arama görevi, isterseniz fırsat; ekibe e-posta/push bildirimi gider. En uzun süre ve tur sayısı maliyeti sınırlar.
+h2388	Ajan çağrıyı ne zaman yanıtlar (her zaman, saatler dışında, kimse açmadığında)
+h2389	Karşılama, persona ve talimatlar
+h2390	Çağrıdan sonra neler olur (özet, görev, randevu)
+h2391	Telefon sisteminin ve AI asistanının önceden kurulmuş olması gerektiği
+h2392	AI araçları
+h2393	AI araçlarını bu alt hesaba burada bağlarsınız. Yalnızca bu alt hesabı (kişiler, fırsatlar, görevler, gelen kutusu) görürler ve her değişiklik işlem günlüğüne yazılır.
+h2394	Her araca bir anahtar
+h2395	Aracı ve cihazı seçin, örn. “Codex – Laptop”, ve **Anahtar oluştur** butonuna tıklayın. Anahtar **yalnızca bir kez gösterilir**; hemen kurun veya bir şifre yöneticisine kaydedin.
+h2396	Anahtarsız
+h2397	ChatGPT, Claude.ai ve `codex mcp login` OAuth ile giriş yapar: MCP adresini girin, ardından {brand} giriş ekranı açılır. Orada alt hesabı ve uygulamanın salt okunur olup olmayacağını seçersiniz.
+h2398	Kurulumu kopyalama
+h2399	Her araç için hazır kod parçaları vardır: Codex için `~/.codex/config.toml`, Claude Code için komut, Cursor için `mcp.json`, ChatGPT ve Claude.ai için adımlar. Yeni anahtar oluşturduğunuzda anahtar içine yerleştirilmiş olur.
+h2400	AGENTS.md
+h2401	Depolarınızdaki AGENTS.md (Codex) veya CLAUDE.md (Claude Code) dosyası için bir metin: ajana hangi {brand} araçlarının bulunduğunu ve önceden ne sorması gerektiğini anlatır.
+h2402	Anahtarlara genel bakış
+h2403	Tüm anahtarlar, aracı ve “son kullanım” bilgisiyle. Cihaz mı kayboldu, çalışan mı ayrıldı? **İptal et**; erişim hemen sona erer.
+h2404	Bağlı uygulamalar
+h2405	OAuth ile bağlanan uygulamalar: yetkileri, kimin onayladığı ve en son ne zaman eriştikleri. **Bağlantıyı kes** bağlantıyı hemen sonlandırır.
+h2406	Bağlantıyı test etme
+h2407	Bağlantı çalışıyor mu? Anahtarı yapıştırıp test edin; {brand}, Codex veya Claude Code ile aynı “initialize” ve “tools/list” işlemlerini yapar ve araçları gösterir.
+h2408	Codex için GitHub
+h2409	“Codex için GitHub issue oluştur” iş akışı işlemi, bir GitHub token'ı ile `@codex …` satırı içeren issue'lar açar. Depoda Codex entegrasyonu etkinse Codex bunları görev olarak alır.
+h2410	Tüm ajans için
+h2411	Ajans → AI araçları altında tüm alt hesaplar için ajans anahtarları (okuma veya yazma) bulunur; yalnızca yöneticiler içindir. Varsayılan AI sağlayıcısını (Claude veya OpenAI) da orada ayarlarsınız.
+h2412	Her araç ve cihaz için bir anahtar oluşturma (yalnızca bir kez gösterilir)
+h2413	Codex, Claude Code ve Cursor'ı kopyalanan kod parçasıyla kurma
+h2414	ChatGPT ve Claude.ai'ı anahtarsız, OAuth ile bağlama
+h2415	Anahtarları ve bağlı uygulamaları takip etme ve bağlantılarını kesme
+h2416	API ve MCP
+h2417	/mcp adresindeki MCP sunucusu üzerinden Claude (veya başka bir AI asistanı) projeleri, kişileri, fırsatları, görevleri, gelen kutusunu, blog taslaklarını, raporları ve çok daha fazlasını yönetebilir.
+h2418	Ajans anahtarı
+h2419	Anahtar, Claude için bir şifre gibidir. Analizler için “Okuma”, değişiklikler için “Yazma” gerekir. **Yalnızca bir kez gösterilir**; hemen bir şifre yöneticisine kaydedin.
+h2420	Claude'a ekleme
+h2421	Claude'da Ayarlar → Connectors altında MCP adresini ve bearer token olarak anahtarı girin. Ayrıntılı talimat bu kartta yazar.
+h2422	Anahtarları düzenli tutma
+h2423	Artık kullanmadığınız anahtarları silin. “Son kullanım” hangilerinin hâlâ etkin olduğunu gösterir.
+h2424	Claude bununla neler yapar
+h2425	Örnekler: faturaları muhasebeye (Norman) aktarma, blog taslağı yazma, yanıt önerisi alma, raporları Claude artifact'i olarak kaydetme. Her değişiklik işlem günlüğünde “MCP üzerinden” notuyla yer alır.
+h2426	MCP sunucusu neler yapabilir
+h2427	Ajans anahtarları (okuma veya yazma) oluşturma ve güvenle saklama
+h2428	Claude'un bununla örneğin blog taslaklarını veya muhasebe senkronizasyonunu nasıl hallettiği
+h2429	MCP sunucusu
+h2430	Ajanı buradan açarsınız; her sayfada **Ctrl + J** (Mac: ⌘ + J) ile de açılır. Geçerli alt hesapta sizin yetkilerinizle çalışır.
+h2431	**AI ajanı** butonuna tıklayın.
+h2432	Şu anda neyi görüyor
+h2433	Bağlam, neyin açık olduğunu gösterir, örn. “Kişi: Max Mustermann”. O zaman “Bu kişiyi özetle” demek yeterlidir. Tek tıkla bağlamı kapatabilirsiniz.
+h2434	Görev verme
+h2435	Yapılacak işi doğal bir dille yazın veya hazır bir başlangıç sorusu seçin. Dosya da ekleyebilirsiniz: CSV kişileri içe aktarır, görselleri ise görsel anlayan bir model okur.
+h2436	Model seçme
+h2437	Hangi AI modelinin yanıt vereceğini “AI sağlayıcıları” altında belirlersiniz. Burada bu sohbet için değiştirebilirsiniz; bridge üzerinden kendi ChatGPT veya Claude aboneliğinize de geçebilirsiniz.
+h2438	Araç kartları
+h2439	Ajanın her adımı bir kart olarak görünür: ne aradığı veya oluşturduğu, tüm girdiler ve sonuçlarla açılabilir şekilde ve kayıtlara linklerle.
+h2440	İstekleri inşa ettirme
+h2441	Bir özellik istediğinizde ajan planlama yapar ve planı kart olarak gösterir. Kartın butonuyla onaylarsınız, yapımı canlı izler ve bir önizleme görürsünüz; açma, değişiklik isteme ve silme seçenekleriyle.
+h2442	Sohbette bir özellik isteğinizi yazın (“Fırsatlar için bir trafik ışığı istiyorum”); plan burada kart olarak görünür.
+h2443	Önce sor, sonra değiştir
+h2444	**Değişiklikten önce sor** modunda ajan her değişikliği önceden tüm ayrıntılarıyla gösterir; siz “Çalıştır” veya “Reddet” butonuna tıklarsınız. Gönderme, silme ve ödemelerde her zaman sorar.
+h2445	Kendi ajanlarınız
+h2446	**AI ajanları** altında rolü, talimatları, araçları, bilgisi, zamanlamaları ve gelen kutusunda otomatik yanıtı olan kendi yapay zeka çalışanlarınızı oluşturursunuz.
+h2447	Şablonlar hazır rollerdir: satış, destek, sosyal medya, projeler, faturalar, onboarding, veri temizliği ve müşteri adayı araştırması.
+h2448	**Şablonlar** butonuna tıklayın.
+h2449	Onaylar
+h2450	Ajanlar otomatik çalıştığında (iş akışı, zamanlama, MCP) onay gerektiren hiçbir şeyi yapmaz; bu işlem burada sizi bekler.
+h2451	Ajanı her sayfada açma (Ctrl/⌘ + J)
+h2452	Bağlam, araç kartları ve onaylar nasıl çalışır
+h2453	Şablonlardan kendi ajanlarınızı oluşturma
+h2454	Güvenlik modları ne anlama gelir
+h2455	AI ajanı
+h2456	Kendi aboneliğinizle
+h2457	API anahtarı yerine ChatGPT paketiniz (“ChatGPT ile giriş yap”) veya Claude aboneliğiniz (bilgisayarınızdaki Claude Code üzerinden). Giriş size özeldir; yalnızca siz kullanabilirsiniz, iş akışları veya başkaları asla kullanamaz.
+h2458	Filtre: AB'de barındırma, ucuz, hızlı
+h2459	Bir sağlayıcı arayın veya “AB'de barındırma” (IONOS, STACKIT, OVHcloud, Scaleway, Mistral EU), ucuz, hızlı, yerel ya da abonelikle giriş filtresini kullanın. Kart, sağlayıcının beyanına göre verinin işlendiği yeri belirtir ve “Hesap oluştur ↗” ile kayıt sayfasına götürür.
+h2460	AI sağlayıcıları
+h2461	Her AI modelini burada kendi anahtarınızla bağlarsınız: ajan ve asistan için metin modelleri, medya için görsel, video ve ses sağlayıcıları.
+h2462	Sağlayıcı seçme
+h2463	Bir sağlayıcıya tıklayın, anahtarı girin, hazır. Yerel modeller (Ollama, LM Studio) ve OpenAI uyumlu her sunucu da kullanılabilir.
+h2464	Bağlı
+h2465	Bağlantılarınız; yetenekleri, varsayılan modelleri, kontrol durumu ve bu ayın maliyetiyle. Anahtarlar bir daha gösterilmez.
+h2466	Hangi iş için hangi model?
+h2467	AI ajanının, hızlı yapay zeka metinlerinin, özetlerin, görsellerin, videoların veya konuşmanın hangi bağlantıyı kullanacağını belirleyin. Seçim yapmazsanız HyperLevel uygun olan ilk bağlantıyı kullanır.
+h2468	Düşünme seviyesi
+h2469	Modellerin ne kadar derin düşüneceği: bir varsayılan (en yüksek) ve her bölüm için ayrı bir seviye. Telefon ajanı ve hızlı metinler daha düşük olabilir; atölye asla “yüksek” altında istek göndermez.
+h2470	Model serbestçe seçilebilir
+h2471	HyperLevel, model listesi sunan sağlayıcılardan listeyi canlı yükler. Yine de istediğiniz model ID'sini, yepyeni olsa bile, kendiniz yazabilirsiniz.
+h2472	Bir sağlayıcıyı kendi anahtarınızla bağlama
+h2473	Bağlantıyı test etme ve model seçme (serbest metinle de)
+h2474	Hangi modelin ne için kullanılacağını belirleme
+h2475	Canvas
+h2476	Çizim, planlama ve tasarım için sonsuz panolar: fikirler, akışlar, taslaklar ve CRM'den canlı veriler, hepsi tek yerde. Her pano bu alt hesaba aittir.

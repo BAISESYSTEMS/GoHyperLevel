@@ -116,8 +116,8 @@ s5262	Kişiyi bir topluluk grubundan çıkarır.
 s5263	Gönderiler ve puanlar saklanır; kişi yeniden eklenene kadar grubu göremez. Katılımlı gruplarda üyelik sonlandırılır (tetikleyici “Üye topluluktan ayrıldı”).
 s5264	Sosyal gönderi taslağı (AI ile)
 s5265	Social Planner'da bir gönderi taslağı oluşturur – metni siz yazarsınız veya yapay zeka yazar.
-s5266	“Yapay zeka yazar” seçiliyken AI asistanı metni isteminizden yazar (örn. “{{contact.first_name}} kişisinin 5 yıldızlı değerlendirmesi için teşekkür gönderisi: {{event.comment}}”). Taslak onay için Postiz'e düşer ve yayınlanmaz. Social Planner'da bağlı kanallar gerekir; yapay zeka aylık limitten sayılır.
-s5267	Yapay zeka için istem
+s5266	“Yapay zeka yazar” seçiliyken AI asistanı metni prompt'unuza göre yazar (örn. “{{contact.first_name}} kişisinin 5 yıldızlı değerlendirmesi için teşekkür gönderisi: {{event.comment}}”). Taslak onay için Postiz'e düşer ve yayınlanmaz. Social Planner'da bağlı kanallar gerekir; yapay zeka aylık limitten sayılır.
+s5267	Yapay zeka için prompt
 s5268	AI: metni sınıflandır
 s5269	Bir metni kategorilerinizden birine atar (örn. talep, şikayet, spam).
 s5270	Olası kategorileri kısa bir açıklamayla siz belirlersiniz; yapay zeka bunlardan tam olarak birini (veya birkaçını) seçer. Sonuç {{var.kategorie}} (adı ayarlanabilir) ve {{var.kategorie_sicherheit}} (0–1) içindedir ve Eğer / değilse adımında kullanılabilir. Dışarıdan gelen metinler veri olarak işlenir, içlerindeki talimatlar yok sayılır. Aylık yapay zeka limitinden sayılır.

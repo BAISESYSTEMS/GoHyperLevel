@@ -82,9 +82,9 @@ a18889	Kenar çubuğunu genişlet (Ctrl B)
 a18890	Kenar çubuğunu daralt (Ctrl B)
 a18891	Ajans
 a18892	Alt hesap
-a18893	Gizli bölümleri tekrar sakla
+a18893	Gizli bölümleri tekrar gizle
 a18894	Tüm bölümleri göster
-a18895	Gizlileri sakla
+a18895	Tekrar gizle
 a18896	Tüm bölümleri göster ({n} gizli)
 a18897	Tüm bölümleri göster ({n})
 a18898	Görünüm
@@ -107,7 +107,7 @@ a18914	Proje bulunamadı.
 a18915	Arşivlenenler
 a18916	Tüm projeler →
 a18917	Projeyi aç
-a18918	Gelen
+a18918	Gelen kutusu
 a18919	Sayfa
 a18920	Favori
 a18921	Favoriler
@@ -145,7 +145,7 @@ a18952	Tüm fırsatlar
 a18953	Tüm görevler
 a18954	Tüm belgeler ve artifaktlar
 a18955	Şuraya git
-a18956	Sayfa, ayar, kişi, fırsat, proje; ya da sorun: {name}…
+a18956	Sayfa, ayar, kişi, fırsat, proje arayın veya {name} asistanına sorun…
 a18957	↑↓ seç · Enter aç · ☆ favori · Esc kapat
 a18958	Ana sayfa
 a18959	Mesajlar
@@ -167,7 +167,7 @@ a18973	Geri alındı
 a18974	Değişiklik
 a18975	Yinele
 a18976	Geri al
-a18977	Notu kapat
+a18977	Bildirimi kapat
 a18978	Geçmiş: son değişikliklerim ({key}+Z sonuncuyu geri alır)
 a18979	Geçmişi aç
 a18980	Geçmiş

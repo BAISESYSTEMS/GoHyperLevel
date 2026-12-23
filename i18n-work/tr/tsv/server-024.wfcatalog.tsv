@@ -1,13 +1,13 @@
 s5681	{{event.rating}} yıldız sayısıdır (1–5), {{event.status}} pending veya published olur. “5 yıldızda Google değerlendirmesi iste” akışı için uygundur.
 s5682	En az yıldız
-s5683	Öğrenme yolu açıldı
+s5683	Öğrenme yolu erişime açıldı
 s5684	Biri bir öğrenme yoluna erişim aldığında tetiklenir (etiket, satın alma veya elle).
 s5685	{{event.path.title}} öğrenme yolunu, {{event.source}} erişimin nasıl geldiğini belirtir (tag, purchase, manual, api).
 s5686	Yalnızca şu öğrenme yolu için (ID)
 s5687	Öğrenme yolu tamamlandı
 s5688	Biri bir öğrenme yolundaki tüm kursları tamamladığında tetiklenir.
 s5689	{{event.path.title}} öğrenme yolunu belirtir. Sertifika, tebrik e-postası veya devam teklifi için uygundur.
-s5690	Kohorta katılındı
+s5690	Kohorta katıldı
 s5691	Biri bir kursun kohortuna atandığında tetiklenir (elle veya otomatik).
 s5692	{{event.cohort.name}} kohortun adı, {{event.cohort.starts_at}} başlangıç günüdür (YYYY-AA-GG).
 s5693	Topluluk gönderisi oluşturuldu
@@ -87,7 +87,7 @@ s5766	Kişideki “Doğum günü” bilgisini okur (YYYY-AA-GG veya GG.AA.YYYY).
 s5767	Gün önce (−) / sonra (+)
 s5768	Saat
 s5769	Boş = alt hesabın saat dilimi
-s5770	Yıl dönümü (müşteri olalı …)
+s5770	Yıl dönümü (müşteri olma tarihi …)
 s5771	Bir tarihin yıl dönümünde her yıl tetiklenir – varsayılan “Kişi kayıt tarihi”.
 s5772	Tarih alanı: “Kişi oluşturuldu” (varsayılan), doğum günü veya özel bir tarih alanı (custom.<alan-anahtarı>). En az N yıl (varsayılan 1), böylece oluşturulduğu gün hiçbir şey olmaz. {{event.years}} yıl sayısını verir. Kaçırılan bir gün (sunucu kapalı) 3 gün geriye kadar telafi edilir, {{event.late_days}} = gecikme günü.
 s5773	created_at  ·  date_of_birth  ·  custom.sozlesme_baslangici
@@ -136,7 +136,7 @@ s5815	“Randevu durumu değişti → iptal edildi” için kısayol, takvim fil
 s5816	Randevu yeniden planlandı
 s5817	Bir randevu yeni bir zamana alındığında tetiklenir.
 s5818	{{event.previousStart}} eski başlangıç, {{appointment.start_at}} yeni başlangıçtır.
-s5819	Randevu yakında başlıyor
+s5819	Randevu yaklaşıyor
 s5820	Onaylanmış bir randevudan X dakika önce tetiklenir – kendi hatırlatmalarınız için.
 s5821	Başlangıç ayarlanan dakika içindeyse (varsayılan 60) her randevu için bir kez çalışır. Yerleşik randevu hatırlatmasını tamamlar, örn. SMS veya WhatsApp ile.
 s5822	Başlangıçtan önceki dakika

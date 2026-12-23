@@ -30,7 +30,7 @@ d2708	Zoho pipeline'ları okunamadı; aşamalar fırsatlardan derleniyor
 d2709	SMTP (kendi sunucunuz)
 d2710	Alan adınızın DNS yönetimini açın: alan adının kayıtlı olduğu veya ad sunucularının bulunduğu yer (örn. alan adı sağlayıcısı veya Cloudflare).
 d2711	Şunu oluşturun: {v0}. Tür {v1}, Host/Ad “{v2}”, değer aşağıdan kopyalandığı gibi (sağlayıcınız alan adını otomatik ekliyorsa yalnızca kısa host'u girin).
-d2712	Kaydedip biraz bekleyin (genellikle birkaç dakika, en fazla birkaç saat), ardından burada “Yeniden kontrol et” düğmesine tıklayın.
+d2712	Kaydedip biraz bekleyin (genellikle birkaç dakika, en fazla birkaç saat), ardından burada “Yeniden kontrol et” butonuna tıklayın.
 d2713	SPF kaydı bulunamadı
 d2714	SPF olmadan alıcılar, sağlayıcınızın bu alan adı adına gönderim yapıp yapamayacağını kontrol edemez; Gmail ve Yahoo bu tür e-postaları ayıklar.
 d2715	DEIN-ANBIETER.example yerine e-posta sağlayıcınızın include değerini yazın (yardım sayfalarında “SPF” altında bulunur).
@@ -120,7 +120,7 @@ d2798	İsteğe bağlı ama önerilir: kendi dönüş yolu alan adınızla gönde
 d2799	ilgili kayıtlar
 d2800	DNS sorgusu başarısız
 d2801	Sorgu sonuçlanmadı ({v0}). Bir dakika sonra tekrar deneyin.
-d2802	“Yeniden kontrol et” düğmesine tıklayın. Birkaç kez başarısız olursa alan adının ad sunucuları şu an yanıt vermiyor demektir; alan adı sağlayıcısında ad sunucularını kontrol edin.
+d2802	“Yeniden kontrol et” butonuna tıklayın. Birkaç kez başarısız olursa alan adının ad sunucuları şu an yanıt vermiyor demektir; alan adı sağlayıcısında ad sunucularını kontrol edin.
 d2803	{v0} alan adını henüz doğrulanmış olarak göstermiyor.
 d2804	Her şey yolunda: SPF, DKIM, DMARC ve MX kuruldu.
 d2805	Onarılması gerekiyor: {v0}.

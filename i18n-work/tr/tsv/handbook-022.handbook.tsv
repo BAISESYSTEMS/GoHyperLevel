@@ -1,0 +1,145 @@
+h3363	Abonelikten çıkma linki ve rıza kontrolü olan bir **seri** olarak veya kişiler arasında **bire bir yazışma** olarak. İkincisi onaylanmış bir hukuki dayanak gerektirir; ilgili notlar kılavuzdadır.
+h3364	Düzenleyici açık değil: “Yeni dizi” butonuna tıklayın.
+h3365	Adımlar
+h3366	E-posta, görev, çağrı veya elle yapılan LinkedIn adımı; her birinin öncesinde bir bekleme süresiyle. Konu ve metin, ad gibi yer tutucular içerebilir.
+h3367	Varyantları test edin
+h3368	Bir e-posta için varyantlar (A/B) oluşturulabilir. Kişiler eşit dağıtılır, analiz hangi varyantın daha çok yanıt getirdiğini gösterir.
+h3369	Gönderim saatleri
+h3370	Yalnızca çalışma saatlerinde ve iş günlerinde gönderin, ayrıca kişi başına günlük sınır belirleyin; posta kutusunu ve teslim edilebilirliği korur.
+h3371	Ne zaman biter?
+h3372	Biri yanıt verir, randevu alır, fırsatın aşaması değişir veya kişi abonelikten çıkarsa dizi o kişi için otomatik olarak biter. Yanıttan sonra kimse takip e-postası almaz.
+h3373	Yeni bir dizi taslak olarak başlar. Kişiler ancak etkinleştirdikten sonra işlenir.
+h3374	Kişileri ekleyin
+h3375	Bir listeden, etiketten veya doğrudan kişi kaydından. Rızası olmayan veya abonelikten çıkmış olanlar gerekçesiyle atlanır.
+h3376	Listeden aktif bir dizi açın.
+h3377	Adım başına: gönderildi, açıldı, yanıtlandı. Açılma olarak yalnızca **insanlar** sayılır; e-posta programlarının otomatik ön yüklemeleri hesaptan çıkarılır.
+h3378	E-posta, görev ve çağrı adımlarından bir dizi oluşturma
+h3379	Gönderim saatlerini ve günlük sınırı belirleme
+h3380	Bir dizinin bir kişi için ne zaman bittiğini bilme
+h3381	Kişileri ekleme ve rakamları okuma (gerçek açılmalar, yanıtlar)
+h3382	Satış: diziler
+h3383	Teklifler
+h3384	Durumlarıyla tüm teklifler: taslak, gönderildi, görüntülendi, kabul edildi, reddedildi veya süresi doldu. Her teklif bir fırsata bağlıdır.
+h3385	Fırsattaki kalemler
+h3386	Fırsatta ürünleri, miktarı, indirimi ve vergiyi yönetirsiniz. Fırsat değeri net toplamdır; o zaman elle girilen değerin üzerine yazılmaz.
+h3387	Kartına tıklayarak bir fırsat açın.
+h3388	Fırsattan teklif
+h3389	Tek tıkla fırsatın kalemlerini alan bir teklif oluşur.
+h3390	Yeni teklif
+h3391	Buradan da teklif başlatırsınız: önce fırsatı seçin, sonra düzenleyiciyi açın.
+h3392	Tüm varyantların ortak kalemleri. **İsteğe bağlı** kalemleri müşteri kendisi işaretleyip kaldırabilir; fiyat anında hesaplanır.
+h3393	Listeden bir teklif açın.
+h3394	Seçenekler
+h3395	“Temel” ve “Premium” gibi alternatifler yan yana. Müşteri birini seçer ve tam olarak onu imzalar.
+h3396	Kabulde ödeme
+h3397	Geçerlilik sonu, yüzde veya tutar olarak ön ödeme ve imza sırasında hemen ödenip ödenemeyeceği. Ödeme kayıtlı Stripe hesabınız üzerinden yapılır.
+h3398	Toplamlar
+h3399	Net, vergi oranlarına göre ayrı ayrı KDV ve brüt; sonradan faturada göründüğü gibi.
+h3400	Teklif gönderilirken numarasını ve sade bir sayfaya giden kişiye özel bir link alır. Müşteri orada seçenekleri görür ve fareyle veya parmağıyla imzalar.
+h3401	Dahili onay
+h3402	İsterseniz belirli bir tutarın veya indirimin üzerindeki teklifler bir rolün, örneğin yöneticinin onayını gerektirir. Teklif ancak ondan sonra gönderilebilir; API veya AI araçlarıyla da önceden gönderilemez.
+h3403	Kutu, bir onay kuralı devreye girdiğinde teklifte görünür (kural: teklif listesinin üstündeki “Onay kuralı…”).
+h3404	Kabulden sonra
+h3405	İmzayla birlikte sözleşme ve ayarlandıysa ön ödeme faturası oluşur. Daha sonra bundan, ön ödemenin düşüldüğü kapanış faturasını oluşturursunuz.
+h3406	Buton, bir teklif kabul edildiğinde görünür.
+h3407	Fırsattaki kalemleri yönetme; fırsat değeri buna göre güncellenir
+h3408	Alternatifleri ve isteğe bağlı kalemleri olan bir teklif oluşturma
+h3409	Ön ödemeyi ve geçerlilik süresini belirleme
+h3410	Teklifi gönderme, çevrimiçi imzalatma ve faturaya dönüştürme
+h3411	Satış: teklifler
+h3412	Kotalar
+h3413	Ay veya çeyrek başına: hedef, gerçekleşen (kapanış tarihine göre kazanılan fırsatlar), geçen süre ve ne kadar eksik kaldığı.
+h3414	Kota belirle
+h3415	Her kişi ve ekip için euro veya kazanılan fırsat sayısı olarak bir hedef. “Önceki dönemden al” yazma zahmetini azaltır.
+h3416	Bu buton yalnızca düzenleme yetkisiyle görünür.
+h3417	Hedefe ulaşma
+h3418	Çubuk ulaşma oranını, etiket ise geçen süreye göre durumu gösterir: önde, planda veya geride. Ayrıca ağırlıklı pipeline.
+h3419	Sıralama
+h3420	Kimin ne kadar kazandığı. Herkesin herkesi mi yoksa yalnızca kendisini ve ekibini mi göreceğini ayarlardan belirlersiniz.
+h3421	Mükerrer kayıtları bulun
+h3422	Asistan e-postayı, telefon numarasını (her yazım biçiminde) ve aynı firmadaki adları kontrol eder. “Aynı kişi değil” seçeneği kararınızı hatırlar.
+h3423	İki kişiyi yan yana görür ve alan alan neyin kalacağını seçersiniz. Aktiviteler, fırsatlar, görevler ve mesajlar da taşınır. **Geri al** ile her şeyi geri getirirsiniz.
+h3424	Şu anda mükerrer kayıt yok.
+h3425	Erişim
+h3426	Burada kimin hangi kayıtları göreceğini belirlersiniz: tümünü, kendi ekibininkileri veya yalnızca kendisininkileri; kişiler, firmalar, fırsatlar, görevler ve konuşmalar için ayrı ayrı.
+h3427	Kuralları açın
+h3428	Bu kapalıyken herkes eskisi gibi her şeyi görür. Yöneticiler ve API anahtarları bu kurallardan hiç etkilenmez.
+h3429	Ekipler
+h3430	Ekip, birbirlerinin kayıtlarını görebilen kişileri bir araya getirir. Kotalar ve sıralama da ekipleri kullanır.
+h3431	Kurallar yalnızca görünümde değil; listelerde, aramada, raporlarda, dışa aktarmada ve mobil uygulamada hemen geçerli olur.
+h3432	Kişi ve ekip başına kota belirleme ve ulaşma oranını okuma
+h3433	Mükerrer kayıtları bulma ve geri alma imkânıyla alan alan birleştirme
+h3434	Her bölüm için kayıt erişimini ayarlama (tümü, ekip, kendi)
+h3435	Ekip oluşturma
+h3436	Satış: kotalar, mükerrer kayıtlar, erişim
+h3437	Uygulamalar ve entegrasyonlar
+h3438	Bu alt hesabın bağladığı her şey ve daha neler yapılabileceği: yerleşik entegrasyonlar, Zapier, Make, n8n, REST hook'ları, gelen webhook'lar ve HubSpot veya GoHighLevel'den veri taşıma.
+h3439	Mevcut durum
+h3440	Kaç entegrasyonun kurulu, eksik veya henüz açık olduğu. Durum ayarlardan gelir; bunun için dışarıya sorgu yapılmaz.
+h3441	Arama ve kategoriler
+h3442	Ada göre arayın veya kategoriye ve duruma göre filtreleyin, örn. hâlâ “açık” olan her şey.
+h3443	Kartlar
+h3444	Her kart entegrasyonun ne işe yaradığını ve çalışıp çalışmadığını söyler. “Kur” veya “Yönet” doğrudan ilgili ayara götürür, kılavuz adımları açıklar.
+h3445	Ajans tarafından kurulur
+h3446	Bazı şeyler tüm alt hesaplar için geçerlidir, örn. Google/Microsoft uygulaması, Postiz veya Todoist. Müşteri girişleri orada “Ajans tarafından kurulur” yazısını görür.
+h3447	Ajans kataloğu
+h3448	Tüm ajans için aynı katalog; alt hesap bazındaki entegrasyonlarda “y alt hesaptan x tanesinde kuruldu” bilgisiyle.
+h3449	Kurulum
+h3450	“Kurulum” altında ajansın ayar kartları yer alır: OAuth uygulamaları, posta kutuları, Postiz, Supabase ve Todoist; her birinin kendi turu vardır.
+h3451	Tüm entegrasyonların durumunu bir bakışta görme
+h3452	Bir entegrasyon bulma ve kurma
+h3453	Ajansın tüm alt hesaplar için neleri kurduğu
+h3454	Entegrasyonlar
+h3455	Composio ile uygulamalar
+h3456	Composio, hazır girişle 250'den fazla uygulamayı bağlar. Ajans bir anahtarı bir kez girer; bir alt hesap kendi anahtarını da kullanabilir. Her alt hesap Composio'da ayrı bir kullanıcıdır, bağlantılar ayrı kalır.
+h3457	Bağlı tüm uygulamalar durumlarıyla burada listelenir. “Yenile” Composio'ya durumu sorar, süresi dolan bağlantıları tek tıkla yeniden bağlarsınız, “Bağlantıyı kes” onları Composio'dan da siler.
+h3458	Composio henüz kurulmadı; bunu ajans Ajans → Entegrasyonlar → Kurulum altından yapar.
+h3459	Uygulama kataloğu
+h3460	Arayın veya kategoriye göre filtreleyin. “Bağla”, uygulamanın Composio'daki girişini açar; sonrasında buraya otomatik dönersiniz. Uygun Composio uygulamaları “Katalog” sekmesinde de yerleşik olanların altında görünür.
+h3461	Katalog, bir Composio anahtarı girildiğinde görünür.
+h3462	İş akışlarında
+h3463	İş akışında **Uygulama işlemi çalıştır (Composio)** adımı vardır: uygulamayı seçin, işlemi arayın, alanları doldurun. {{contact.email}} gibi yer tutucular her yerde çalışır. Sonuç geçmişte görünür ve kişi alanlarına aktarılabilir.
+h3464	Uygulama olayları
+h3465	Yeni bir Shopify siparişi, Calendly randevusu veya Typeform yanıtı kişiyi oluşturur ve “Uygulama olayı (Composio)” tetikleyicili iş akışlarını başlatır. Veriler orada {{event.…}} olarak kullanılabilir.
+h3466	Önce Composio'yu kurun ve bir uygulama bağlayın.
+h3467	AI ve MCP için onaylar
+h3468	Yapay zekanın (“Uygulamalı AI ajanı” adımı) ve Claude veya Codex gibi bir MCP istemcisinin ghl_app_action ile yalnızca onaylı işlemleri çalıştırmasına izin verilir: tüm uygulamalar veya tek tek işlemler.
+h3469	Yapay zekayı deneyin
+h3470	Yapay zekaya bir görev verin, örneğin bir özeti Slack'e göndersin. Her adımı görürsünüz: arama, çalıştırılan işlem, yanıt. Her adım AI sınırından düşer.
+h3471	Doğrudan bağlantılar
+h3472	Composio olmadan: bildirimler için Slack ve Discord webhook'ları, sayfalara ekleme için Notion token'ı ve ajansın Google uygulaması üzerinden kişi dışa ve içe aktarma için Google Sheets.
+h3473	Ajans anahtarı
+h3474	Ajans, Composio proje anahtarını buraya girip test eder. Uygulama olaylarının webhook'unu ilk abonelikte HyperLevel Composio'da kendisi oluşturur.
+h3475	Composio ile bir uygulama bağlama ve durumunu kontrol etme
+h3476	Uygulama olaylarına iş akışı tetikleyicisi olarak abone olma
+h3477	Yapay zeka ve MCP'nin hangi uygulama işlemlerini kullanabileceğini belirleme
+h3478	Slack, Discord, Notion ve Google Sheets'i doğrudan bağlama
+h3479	Connectors ve Composio
+h3480	Nango'yu kurun
+h3481	Ajans, Nango adresini (bulut veya kendi barındırdığı) ve secret key'i buraya girer. Nango panelinde her sağlayıcı için bir kez kendi OAuth uygulamasını oluşturur; Nango hazır uygulama sunmaz.
+h3482	Nango ile uygulamalar
+h3483	Her alt hesap Nango'da ayrı bir kullanıcıdır, bağlantılar ayrı kalır. “Bağla”, açılır pencere olmadan yönlendirmeyle uygulamanın girişine götürür; sonrasında bağlantı burada görünür.
+h3484	“Nango üzerinden” entegrasyonlar
+h3485	Ajansın Nango'da oluşturduğu her şey. Bu uygulamalar katalogda da Composio uygulamalarının yanında “Nango üzerinden” notuyla yer alır.
+h3486	Önce ajans Nango'yu kurar.
+h3487	Bağlantılar
+h3488	“Yenile” Nango'ya durumu sorar. Süresi dolan girişleri tek tıkla yeniden bağlarsınız; “Bağlantıyı kes” bağlantıyı Nango'dan da siler.
+h3489	AI ajanı ve Claude gibi MCP istemcileri yalnızca onaylı çağrıları yapabilir: uygulama başına her şey veya yalnızca okuma (GET), isterseniz belirli yollarla sınırlı.
+h3490	Bir uygulama bağlandığında görünür.
+h3491	Son çağrılar
+h3492	Yöntem, yol, durum ve kaynağıyla (iş akışı, AI, MCP) her çağrı; hata ararken işe yarar.
+h3493	İş akışında
+h3494	**Nango ile API çağrısı** adımı, uygulamanın bir yolunu çağırır; yol, sorgu ve gövdede {{contact.email}} gibi yer tutucular kullanılabilir. Yanıttaki değerleri kişi alanlarına aktarırsınız.
+h3495	Kim neyi kurar: ajans bir kez, kullanıcılar yalnızca “Bağla”
+h3496	Nango ile bir uygulama bağlama ve durumunu kontrol etme
+h3497	İş akışlarında Nango ile API çağrıları kullanma
+h3498	Yapay zeka ve MCP'nin Nango üzerinden neler yapabileceğini belirleme
+h3499	Nango
+h3500	Burada bu alt hesabın MCP sunucuları ve ajansın onayladıkları yer alır. HyperLevel onların araçlarını kendisi çağırır, yalnızca onaylı olanları.
+h3501	Kılavuzu olan bilinen sunucular: GitHub, Notion, Linear, Atlassian, Zapier, Make, Stripe, Supabase, Sentry, Cloudflare ve kendi barındırılan AnythingMCP. “OAuth”, sağlayıcıda giriş yaparak bağlanmak demektir.
+h3502	Kendi sunucunuz
+h3503	Adresi olan her MCP sunucusu olur: girişsiz, token ile veya OAuth 2.1 ile. Token'lar ve adresler şifrelenmiş olarak saklanır.
+h3504	Test edin ve onaylayın
+h3505	Açılan sunucuda **Test et** araçları okur. Tek tek işaretlersiniz; yalnızca onlar çalışır. Sunucu sonradan bir aracın açıklamasını değiştirirse HyperLevel güvenlik için onu kapatır.
+h3506	OAuth ile bağlanma
+h3507	OAuth sunucularında HyperLevel çoğunlukla kendini otomatik kaydeder ve açılır pencere olmadan sizi girişe yönlendirir. Erişim ayara göre herkes, alt hesap veya kullanıcı için geçerlidir ve otomatik yenilenir.

@@ -169,10 +169,10 @@ a22949	Çağrı cevapsız kaldı
 a22950	Sesli mesaj alındı
 a22951	Çağrı sona erdi
 a22952	AI çağrısı sona erdi
-a22953	Power-Dialer: çağrı tamamlandı
+a22953	Power Dialer: çağrı tamamlandı
 a22954	Görüşme analiz edildi
 a22955	Yeni Google değerlendirmesi
-a22956	Derste yorum yapıldı
+a22956	Derse yorum yapıldı
 a22957	Kurs değerlendirildi
 a22958	Öğrenme yolu erişime açıldı
 a22959	Öğrenme yolu tamamlandı
@@ -200,16 +200,16 @@ a22980	Webhook alındı (alan eşleştirmeli)
 a22981	Shorts hazır (Video stüdyosu)
 a22982	Uygulama olayı (Composio)
 a22983	Telegram botu başlatıldı
-a22984	E-posta teslim edilemedi (Bounce)
+a22984	E-posta teslim edilemedi (bounce)
 a22985	E-posta spam olarak bildirildi
 a22986	AI medyası hazır (Yapay zeka stüdyosu)
 a22987	Reklamdan yeni müşteri adayı (Meta Lead Ads)
 a22988	Alan değişti (eski → yeni)
 a22989	Sorumlu değişti
-a22990	Yıl dönümü (müşterilik başlangıcı …)
-a22991	Zamanlama (Cron)
+a22990	Yıl dönümü (müşteri olma tarihi …)
+a22991	Zamanlama (cron)
 a22992	Form yarıda bırakıldı
-a22993	Sayfa ziyareti
+a22993	Sayfa ziyaret edildi
 a22994	Ödeme başarısız
 a22995	Ödeme iade edildi
 a22996	Abonelik iptal edildi / sona erdi
@@ -228,19 +228,19 @@ a23008	NPS yanıtı alındı
 a23009	Kurs erişimi kaldırıldı
 a23010	Belge muhasebeleştirildi (Muhasebe)
 a23011	Belge geldi (Muhasebe)
-a23012	Stok asgari düzeyin altına indi (Stok)
-a23013	Sipariş ulaştı (Satın alma)
+a23012	Stok asgari seviyenin altında (Stok)
+a23013	Sipariş teslim alındı (Satın alma)
 a23014	Sipariş tamamen teslim edildi (Stok)
-a23015	Devamsızlık talep edildi (Personel)
-a23016	Devamsızlık onaylandı (Personel)
-a23017	Devamsızlık reddedildi (Personel)
+a23015	İzin talep edildi (Personel)
+a23016	İzin onaylandı (Personel)
+a23017	İzin reddedildi (Personel)
 a23018	Görev oluşturuldu (Proje planlama)
 a23019	Görev durumu değişti (Proje planlama)
 a23020	Görev gecikti (Proje planlama)
 a23021	Görev atandı (Proje planlama)
-a23022	Webinara kayıt olundu
-a23023	Webinara katılım
-a23024	Webinar kaçırıldı
+a23022	Webinara kaydoldu
+a23023	Webinara katıldı
+a23024	Webinarı kaçırdı
 a23025	Webinar izlendi (oran)
 a23026	Webinardaki teklife tıklandı
 a23027	Webinar kaydı izlendi
@@ -248,7 +248,7 @@ a23028	Üye topluluktan ayrıldı
 a23029	Toplulukta deneme süresi başladı
 a23030	Deneme süresi aboneliğe dönüştü
 a23031	Katılım isteği gönderildi
-a23032	Meydan okuma başlatıldı
+a23032	Meydan okuma başladı
 a23033	Meydan okuma tamamlandı
 a23034	Rozet kazanıldı
 a23035	Topluluk mesajı alındı
@@ -262,13 +262,13 @@ a23042	Fatura ihtarı gönderildi
 a23043	Quiz geçildi
 a23044	Quiz geçilemedi
 a23045	Ödev teslim edildi
-a23046	Ödev incelendi
+a23046	Ödev değerlendirildi
 a23047	Sertifika verildi
-a23048	Yorumda anahtar sözcük yakalandı (Instagram/Facebook)
+a23048	Yorum anahtar kelimesi eşleşti (Instagram/Facebook)
 a23049	Rıza onaylandı
 a23050	Rıza geri çekildi
 a23051	Teklif gönderildi
-a23052	Teklif açıldı
+a23052	Teklif görüntülendi
 a23053	Teklif kabul edilip imzalandı
 a23054	Teklif reddedildi
 a23055	Teklifin süresi doldu
@@ -279,7 +279,7 @@ a23059	Dizi sona erdi
 a23060	Görüşme notu oluşturuldu
 a23061	Kişi bir segmente katıldı
 a23062	Kişi bir segmentten ayrıldı
-a23063	Ödeme sayfası yarıda bırakıldı (terk edilen sepet)
+a23063	Ödeme sayfası terk edildi (terk edilen sepet)
 a23064	Proje bütçesi: eşiğe ulaşıldı
 a23065	Teklif: onay istendi
 a23066	Teklif: onay kararı verildi

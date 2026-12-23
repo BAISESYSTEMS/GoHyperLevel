@@ -169,7 +169,7 @@ d2071	Kişiler
 d2072	Etiket ve alanlarıyla kişiler, ürünler, kurslar, erişimler, bültenler, e-posta dizileri, kurallar ve huni listesi
 d2073	systeme.io → profil resmi → Settings → “MCP & API keys” → “Create”
 d2074	systeme.io'da sağ üstte profil resminize tıklayın → “Settings” → “MCP & API keys”.
-d2075	“Public API keys” altında “Create” düğmesine tıklayın, bir ad verin ve anahtarı buraya yapıştırın (hesap başına üç anahtar olabilir).
+d2075	“Public API keys” altında “Create” butonuna tıklayın, bir ad verin ve anahtarı buraya yapıştırın (hesap başına üç anahtar olabilir).
 d2076	Taşımadan sonra anahtarı oradan silin. Yalnızca okuma yapılır; HyperLevel systeme.io hesabınızda hiçbir şeyi değiştirmez.
 d2077	Huni sayfaları ve tasarımları: API yalnızca adları, adımları ve adresleri veriyor (bunlar wiki'ye referans listesi olarak gelir)
 d2078	Derslerin içerikleri (videolar, metinler, dosyalar): API yalnızca yapıyı veriyor

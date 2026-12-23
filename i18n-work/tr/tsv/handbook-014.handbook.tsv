@@ -1,0 +1,154 @@
+h2169	Hesap ekstrelerini içe aktarma ve ödemeleri faturalarla eşleştirme
+h2170	Mali müşavir için EÜR, KDV ön beyannamesi ve DATEV dışa aktarımı oluşturma, ayları kesinleştirme
+h2171	Back office: Muhasebe
+h2172	Burada ürün ve faturalarınızla bağlantılı olarak stok kalemlerini ve stok miktarlarını yönetirsiniz. Her hareket kaydedilir; böylece stok değeri geçmişe dönük olarak da hesaplanabilir.
+h2173	Genel bakış
+h2174	Stok kalemleri, asgari stokun altındaki kalemler, stok değeri (hareketli ortalama fiyat) ve açık siparişler tek bakışta.
+h2175	Stok kalemi oluşturma
+h2176	Her stok kaleminin bir numarası (SKU), adı ve birimi vardır; isteğe bağlı olarak EAN, asgari stok, tedarikçi ve otomatik stok çıkışı için ilişkili bir ürün eklenebilir. L beden gibi varyantları bir ana kaleme bağlarsınız.
+h2177	Stok
+h2178	Kırmızı işaretli kalemler asgari stoka inmiş veya altındadır. Bu durumda depoya erişimi olan herkese bildirim gider ve “Stok asgari seviyenin altında” iş akışı tetikleyicisi çalışır.
+h2179	Henüz stok kalemi yok. Bir tane oluşturun, liste burada görünür.
+h2180	Stok hareketi kaydetme
+h2181	Stok girişi (alış fiyatıyla), stok çıkışı, düzeltme veya depolar arası transfer. Alttaki işlem günlüğü sonradan değiştirilemez.
+h2182	Sipariş yazma
+h2183	Her sipariş, kişilerinizdeki bir tedarikçiye aittir. “Asgari stoka göre öneri” kalemleri sizin için doldurur. E-posta adresi varsa siparişi doğrudan {brand} üzerinden gönderirsiniz.
+h2184	Stok girişi
+h2185	Sipariş edilmiş bir siparişe tıklayın ve stok girişini, kısmi olsa bile, kaydedin. Miktar stoka eklenir, ortalama fiyat yeniden hesaplanır.
+h2186	Henüz sipariş yok. Bir sipariş yazın, burada görünür.
+h2187	Sayım
+h2188	Sayım başlatıldığında beklenen stok dondurulur. Saydığınız miktarları girersiniz; sayımı tamamlayınca yalnızca farklar düzeltme kaydı olarak işlenir.
+h2189	Stok değerlemesi
+h2190	Bugünkü veya geçmişteki belirli bir tarihteki stok değeri, CSV olarak da alınabilir. Bu, sayım için bir yardımcıdır; bilanço değerlemesini mali müşaviriniz belirler.
+h2191	Depolar
+h2192	Raflar, servis araçları, dış depolar: depoları oluşturun ve birini varsayılan yapın. İçinde mal bulunan bir depo, ancak mallar taşındıktan sonra devre dışı bırakılabilir.
+h2193	Otomatik stok çıkışı
+h2194	Bir fatura ödendiğinde (veya gönderildiğinde) {brand} ilgili kalemleri stoktan düşer. Eşleştirme metindeki stok numarasına, ürüne veya ada göre yapılır; şüphe varsa tahmin yürütülmez.
+h2195	Varyantlı, numaralı ve EAN'lı stok kalemleri oluşturma ve stoku depolara dağıtma
+h2196	Stok girişi, stok çıkışı ve depo transferi kaydetme ve asgari stokun neyi tetiklediği
+h2197	Sipariş yazıp gönderme ve stok girişini kaydetme
+h2198	Sayım yapma ve belirli bir tarihteki stok değerini görüntüleme
+h2199	Back office: Stok
+h2200	Personel
+h2201	Herkes burada yalnızca **kendi** kaydını görür: yıllık izin, diğer izinler ve kendi belgeleri. İnsan kaynakları ayrıca tüm çalışanları görür; maaş ve banka bilgileri yalnızca özel yetkiyle görülür.
+h2202	İzin bakiyeniz
+h2203	Hak edilen izin, devreden izin (ayarlanan son tarihte yanar), onaylanan ve talep edilen günler ile kalan günler. Hafta sonları ve eyaletinizin resmi tatilleri sayılmaz.
+h2204	Girişiniz hiçbir çalışanla ilişkili değil. Lütfen insan kaynaklarına bildirin.
+h2205	İzin talep etme
+h2206	Yıllık izin, hastalık bildirimi veya başka bir izin; yarım gün de olabilir. Yıllık izin onay gerektirir; hastalık bildiriminde neden asla saklanmaz, yalnızca olmadığınız kaydedilir.
+h2207	İzinleriniz
+h2208	Her talebin durumu ve karar verenin notu. Açık talepleri ve ileri tarihli izinleri buradan geri çekebilirsiniz.
+h2209	Ekip takvimi
+h2210	Kim ne zaman yok? İş arkadaşları onaylanan yıllık izinleri görür; hastalık ve diğer izinler yalnızca “izinli” olarak görünür. Resmi tatiller işaretlidir.
+h2211	İnsan kaynakları için genel bakış
+h2212	Aktif çalışanlar, açık talepler, bugün kimin olmadığı ve hangi kontrol listelerinin sürdüğü.
+h2213	Bu görünüm insan kaynakları içindir; siz burada kendi bölümünüzü görürsünüz.
+h2214	Talepleri karara bağlama
+h2215	İnsan kaynakları ve yöneticiler onaylar veya reddeder. Kimse kendi talebini onaylayamaz. Onay sırasında izin hakkı bir kez daha kontrol edilir.
+h2216	Çalışanlar
+h2217	Çalışanlar HyperLevel girişi olan kişiler veya girişi olmayan kişiler olabilir. Kişi başına: sözleşme bilgileri, çalışma günleri, izin, belgeler ve korumalı alanlar.
+h2218	Henüz çalışan oluşturulmadı.
+h2219	Çalışan oluşturma
+h2220	Kişinin kendi iznini talep edebilmesi için HyperLevel girişini ilişkilendirin ve talepleri onaylayabilecek yöneticileri seçin. Resmi tatilleri eyalet belirler.
+h2221	İzinleri yönetme
+h2222	Duruma, kişiye ve türe göre filtrelenebilen tüm talepler. İnsan kaynakları izin kaydı ekleyebilir, değiştirebilir ve geri çekebilir; geçmişe dönük olarak da.
+h2223	Çalışma süresi genel bakışı
+h2224	Kişi başına hedef saatler, izin, hastalık ve resmi tatil günleri. Zaman takibi bağlanır bağlanmaz yanlarında kaydedilen saatler ve bakiye de görünür.
+h2225	İşe giriş ve ayrılış
+h2226	Sorumluları ve işe giriş veya ayrılış tarihinden itibaren sayılan son tarihleri olan onboarding ve offboarding şablonları. Bunları çalışan penceresindeki “Kontrol listeleri” bölümünden başlatın.
+h2227	Maaşları kim görür
+h2228	Maaş, IBAN, vergi kimlik numarası gibi bilgileri yalnızca yöneticiler ve burada işaretlenen kişiler görür; sadece arayüzde görülür ve her erişim kaydedilir.
+h2229	İzin talep etme, izin bakiyesini okuma ve ekip takvimini kullanma
+h2230	Talepleri kim onaylar ve neden kimse kendi talebini onaylayamaz
+h2231	Maaş, banka bilgileri ve hastalık nedenleri neden özellikle korunur
+h2232	Çalışan oluşturma, giriş ve ayrılış kontrol listelerini başlatma
+h2233	Back office: Personel
+h2234	Destek gelen kutusu
+h2235	Her müşteri talebi; numarası, durumu, önceliği ve sorumlusu olan bir destek talebine dönüşür. E-posta, sohbet, WhatsApp, form, telefon veya müşteri portalından gelmesi fark etmez.
+h2236	Filtreleme ve sıralama
+h2237	Konuya, kişiye veya #numaraya göre arayın. Yanında durum, öncelik, sorumlu (“Bana atananlar”, “Atanmadı”), ekip, kategori, SLA durumu ve kaynak bulunur. “Önce SLA” en yakın son tarihe göre sıralar.
+h2238	Liste, Kanban ve görünümler
+h2239	Liste veya pipeline aşamalarına göre Kanban. Bir filtre işinize yaradıysa “☆ Görünümü kaydet” ile yalnızca kendiniz veya tüm ekip için kaydedin.
+h2240	Destek talepleri
+h2241	Her satırda konu, kişi, durum, öncelik, sorumlu ve SLA trafik ışığı görünür. Soldaki kutularla birden fazla talebi aynı anda değiştirirsiniz.
+h2242	Henüz destek talebi yok. Alıştırma firmasında iki örnek bulunur.
+h2243	Yeni destek talebi
+h2244	Destek talepleri çoğunlukla kendiliğinden oluşur (e-posta, form, portal). Biri telefonla ararsa burada veya doğrudan gelen kutusundan ve çağrı listesinden oluşturursunuz.
+h2245	**+ Destek talebi** butonuna tıklayın.
+h2246	Konu nedir?
+h2247	Kısa bir konu, altında da açıklama. Öncelik ve kategori, SLA sürelerini ve otomatik atamayı belirler.
+h2248	Bir konu yazın, örn. “Giriş yapılamıyor”.
+h2249	Ekip ve sorumlu
+h2250	İkisini de boş bırakırsanız {brand} talebi destek ayarlarındaki kurallara göre dağıtır, örneğin ekipte sırayla.
+h2251	“Destek talebi oluştur” ile yeni talep açılır.
+h2252	**Destek talebi oluştur** butonuna tıklayın.
+h2253	Bu talebe dair her şey sırasıyla: mesajlar, dahili notlar, durum değişiklikleri, atamalar ve SLA uyarıları.
+h2254	Yanıt veya not
+h2255	“Yanıtla” müşteriye gider (e-posta, SMS, WhatsApp …), “Dahili not” ise yalnızca ekibe görünür. Hazır yanıtlar ve ilgili yardım makaleleri de hemen yanındadır.
+h2256	Durum, öncelik, kategori, sorumlu, ekip, etiketler ve son tarih. Her değişiklik hemen kaydedilir ve geçmişte görünür.
+h2257	SLA
+h2258	İlk yanıtın ve çözümün ne zamana kadar verilmesi gerektiği. Müşteriden yanıt bekliyorsanız süre durur.
+h2259	Çözme
+h2260	Her şey tamamlandıysa “Çözüldü olarak işaretle”. Ardından, açıksa, memnuniyet anketi (CSAT) müşteriye otomatik gider.
+h2261	Bu destek talebi zaten çözüldü.
+h2262	Genel bakış ve iş yükü
+h2263	Açık destek talepleri, SLA oranları, yanıt ve çözüm süreleri, CSAT ve NPS. “İş yükü” sekmesi kimde kaç açık talep olduğunu gösterir.
+h2264	Destek taleplerini filtreleme, sıralama ve görünüm olarak kaydetme
+h2265	Elle destek talebi oluşturma
+h2266	Müşteriye yanıt verme veya dahili not yazma
+h2267	Durumu, sorumluyu ve SLA sürelerini takip etme
+h2268	Ekibin genel bakışını ve iş yükünü okuma
+h2269	Destek: Destek talepleri
+h2270	Müşterinin kendi okuyacağı yanıtlar
+h2271	Yardım makalelerini burada yazarsınız. Müşteriler bunları herkese açık yardım merkezinde bulur, ekibe de destek taleplerini yanıtlarken önerilir.
+h2272	Henüz herkese açık değil mi?
+h2273	Yardım merkezini Ayarlar → Destek → Portal ve yardım merkezi altından açarsınız; adres, başlık, renk ve SEO ile.
+h2274	Yardım merkezi zaten herkese açık.
+h2275	Yardım merkezini görüntüleme
+h2276	Yardım merkezini müşterilerin gördüğü gibi açar: arama, kategoriler ve her makalenin altında “Bu yardımcı oldu mu?”.
+h2277	Kategoriler makaleleri gruplar, örn. “İlk adımlar”, “Faturalar”, “Teknik”. Tıklamak listeyi filtreler, kalem simgesi yeniden adlandırır.
+h2278	Arama ve filtreleme
+h2279	Makaleleri başlığa veya metne göre bulun; yalnızca taslakları veya yalnızca yayınlananları gösterin.
+h2280	Makaleler
+h2281	Durumu, görüntülenmesi ve kaç okurun makaleyi yararlı bulduğuyla birlikte. Tıklayınca düzenlemeye açılır.
+h2282	Henüz makale yok, birazdan bir tane yazacaksınız.
+h2283	Yeni makale
+h2284	Sürekli gelen sorular için makale yazın; her hafta birçok yanıttan tasarruf edersiniz.
+h2285	**+ Makale** butonuna tıklayın.
+h2286	Başlığı müşterilerin soracağı gibi yazın, örn. “Fatura adresimi nasıl değiştiririm?”.
+h2287	Kategori ve arama terimleri
+h2288	Makaleyi bir kategoriye atayın. Etiketler ek arama terimleridir; metinde geçmeyen kelimeler de olabilir.
+h2289	Metin ve önizleme
+h2290	Yazım Markdown ile yapılır: ## Başlık, **kalın**, listeler, linkler, görseller; tek başına bir satırdaki YouTube linki videoya dönüşür. “Önizleme” sonucu, “SEO ve adres” ise Google için başlık ve açıklamayı gösterir.
+h2291	“Taslak olarak kaydet” makaleyi içeride tutar. “Yayınla” ise yardım merkezine koyar; AI asistanı da o andan itibaren makaleyi bilir.
+h2292	Kategori ve makale oluşturma
+h2293	Markdown ile makale yazma, önizleme ve yayınlama
+h2294	Herkese açık yardım merkezinin nerede olduğu ve nasıl açıldığı
+h2295	Yayınlanan makalelerin AI asistanına da yardımcı olduğu
+h2296	Müşteriler ne kadar memnun?
+h2297	İki anket: **CSAT** her çözülen talepten sonra “Ne kadar memnun kaldınız?” (1–5), **NPS** ise “Bizi tavsiye eder misiniz?” (0–10) diye sorar.
+h2298	Tek bakışta CSAT
+h2299	Ortalama, memnun müşteri oranı ve yanıt oranı. Anket, bir destek talebi çözülünce otomatik olarak gönderilir.
+h2300	Hangi yüz ifadesinin kaç kez seçildiği. Çok sayıda 1 ve 2 mi var? O zaman alttaki yorumları okuyun.
+h2301	Henüz değerlendirme yok; ilk çözülen destek taleplerinden sonra gelir.
+h2302	Yanıtlar
+h2303	Yorumu ve destek talebiyle her değerlendirme. Tıklayınca talep açılır; kötü değerlendirmelerde kısa bir telefon görüşmesine değer.
+h2304	Henüz yanıt yok.
+h2305	Tavsiye (NPS)
+h2306	NPS = destekleyenlerin oranı (9–10) eksi kötüleyenlerin oranı (0–6). 30'un üzeri iyi bir değerdir.
+h2307	NPS anketleri
+h2308	Her anket kanalı (e-posta veya SMS), hedef kitlesi (etiketler veya akıllı liste), NPS değeri ve yanıtlarıyla. “Gönder” uygun tüm kişilere yollar, “Yeni kişilere gönder” ise sonradan yalnızca yeni kişilere.
+h2309	Henüz NPS anketi yok. Sağ üstten bir tane oluşturabilirsiniz.
+h2310	Kişi listesinde sağlık puanı
+h2311	Her kişi; açık ve gecikmiş destek talepleri, CSAT, NPS, aktivite, açık faturalar, fırsatlar ve e-posta etkileşimine göre 0–100 arası bir trafik ışığı alır. Risk altındaki müşterileri bulmak için “kritik” filtresini kullanın.
+h2312	Destek kartını görmek için bir kişi açın.
+h2313	Destek kartı
+h2314	Her sinyalin gerekçesiyle sağlık puanı, açık destek talepleri, son CSAT ve NPS yanıtı. Ağırlıkları ve eşikleri Ayarlar → Destek → Sağlık puanı altında belirlersiniz.
+h2315	Bu kişi için henüz destek verisi yok.
+h2316	CSAT sonuçlarını okuma: ortalama, dağılım ve yorumlar
+h2317	NPS anketi oluşturup gönderme
+h2318	Kişi listesinde sağlık puanını filtreleme
+h2319	Trafik ışığının neden kırmızı olduğunu kişide görme
+h2320	Memnuniyet (CSAT) ve NPS
+h2321	Destek ayarları
+h2322	Destek taleplerine dair her şeyi burada, alt hesap başına ayarlarsınız. Sekmeler SLA'dan sağlık puanına kadar uzanır.

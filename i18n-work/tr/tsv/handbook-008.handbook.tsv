@@ -1,0 +1,156 @@
+h1168	Numara arama, satın alma ve serbest bırakma
+h1169	Twilio'nun Alman numaraları için ne istediğini bilme
+h1170	Bir numaraya menü, grup veya kişi atama
+h1171	Çağrıları bir kampanyayla veya kaynakla ilişkilendirme
+h1172	Telefon sistemi: numaralar ve takip
+h1173	Power Dialer
+h1174	Her liste kaç kişinin açık, geri aranmış veya engelli olduğunu gösterir. Aranmaması gereken kişiler otomatik olarak atlanır ve nedeniyle işaretlenir.
+h1175	Henüz liste yok, hemen bir tane oluşturun.
+h1176	Yeni liste
+h1177	Bir akıllı liste veya etiket seçin; listeye yalnızca telefon numarası olan kişiler girer. İsterseniz telesekreterler için bir mesaj ekleyin.
+h1178	“Yeni liste” butonu çağrı listelerinin üstündedir.
+h1179	Geri aramalarım
+h1180	Size ait olan veya kimseye atanmamış, kararlaştırılmış geri aramalar. Vadesi gelenler öndedir; her geri arama için ayrıca bir görev de vardır.
+h1181	Bir geri arama kararlaştırılınca burada görünür.
+h1182	Geçerli kişi
+h1183	Ad, firma, numara, etiketler, son notlar ve önceki çağrılar bir bakışta. **Ara**, tarayıcı telefonundan arar (yoksa önce cep telefonunuz çalar). Sunucu öncesinde tüm kuralları bir kez daha kontrol eder.
+h1184	İlk kişiyi görmek için bir listeyi “Başlat” ile açın.
+h1185	Sonucu girme
+h1186	İlgileniyor, randevu, geri arama (tarihli), ulaşılamadı, telesekreter, ilgilenmiyor veya **Bir daha arama**: sonuncusu telefon rızasını geri çeker ve bu kişinin tüm açık kayıtlarını durdurur.
+h1187	Sonucu çağrıdan sonra girersiniz.
+h1188	Otomatik devam et
+h1189	Sonuçtan sonra kısa bir aranın ardından sıradaki kişi gelir, böylece not almaya vaktiniz olur. Kendiniz ilerlemek isterseniz kapatın.
+h1190	Bu ayar açık bir listede bulunur.
+h1191	Telesekretere mesaj
+h1192	Telesekreter devreye girerse dialer hazırladığınız mesajı çalar ve kapatır; kayıt “Mesaj bırakıldı” sayılır ve sonra yeniden sıraya gelir.
+h1193	Buton, listede bir mesaj varsa ve çağrı sürüyorsa görünür.
+h1194	Akıllı listeden veya etiketten çağrı listesi oluşturma
+h1195	Kişileri sırayla arama ve sonucu girme
+h1196	Geri aramaları görev olarak kararlaştırma
+h1197	Dialer'ın kimleri aramadığını bilme
+h1198	Telefon sistemi: Power Dialer
+h1199	Görüşmeler
+h1200	Son 30 günün rakamları: analiz edilen görüşmeler, çalışanların konuşma payı, dolgu sözcükleri ve duygu durumu. Her çağrının analizi varsayılan olarak **kapalı**, çünkü bunun için ses kaydı ses sağlayıcınıza gider.
+h1201	Görüşmeler analiz edildikçe rakamlar burada görünür.
+h1202	Ses kaydı veya transkript
+h1203	Bir toplantı kaydı yükleyin (yalnızca tüm katılımcıların onay verdiğini teyit ederek) veya Teams, Zoom ya da Meet'ten hazır bir transkript yapıştırın. Ses kayıtları transkriptten sonra silinir.
+h1204	Buton sayfanın üstündedir.
+h1205	Başlıkta, özette ve transkriptte arayın; duyguya veya kaynağa göre filtreleyin. Kaydedilen çağrıları çağrı listesinde ✨ ile analiz edersiniz.
+h1206	Arama sayfanın üstündedir.
+h1207	Her satır: başlık, kişi, süre, duygu durumu ve özetten bir alıntı. Özeti, görevleri, metrikleri, puanı ve transkripti görmek için bir görüşmeye tıklayın.
+h1208	Henüz analiz edilen görüşme yok.
+h1209	Özet
+h1210	Kısa özet, sonraki adım, konular ve itirazlar. Kişinin geçmişinde de yer alır.
+h1211	Analiz edilmiş bir görüşme açın.
+h1212	Görüşmedeki rakamlar
+h1213	Konuşma payı (her taraf için ayrı ses izi olan kayıtlarda), en uzun monolog, sorular, 100 sözcük başına dolgu sözcükleri ve konuşma hızı.
+h1214	Görüşmede verilen somut sözler: kim, ne zamana kadar. Tek tıkla göreve dönüşür; ayarlardan sizin tarafınız için otomatik de yapılabilir.
+h1215	Scorecard
+h1216	Yapay zeka her ölçüt için gerekçe ve alıntıyla bir not önerir; bir yönetici kontrol edip düzeltir. Genel notta her ölçüt için yöneticinin notu, yoksa yapay zekanınki sayılır.
+h1217	Scorecard'ları yönetme
+h1218	Ağırlıklı ölçütler, satış ve müşteri hizmetleri için şablonlar, ölçüt ve kişi bazında analiz: sıralama için değil, koçluk için.
+h1219	Bir görüşmeyi otomatik veya elle analiz ettirme
+h1220	Özeti, görevleri ve metrikleri okuma
+h1221	Ses kaydı veya transkript yükleme
+h1222	Görüşmeleri scorecard ile puanlama ve inceleme
+h1223	Telefon sistemi: görüşme analizi
+h1224	Rakamlı görünümler
+h1225	Solda her görünümde kaç konuşmanın beklediğini görürsünüz: “Bana atananlar”, “Atanmadı”, “Ertelendi”, “SLA riskte” ve “Bahsetmeler”. Tek tıkla liste filtrelenir.
+h1226	Sorumlular bir bakışta
+h1227	Her satır kimin sorumlu olduğunu gösterir; yanıt süresi daraldığında veya kaçırıldığında kırmızı ya da sarı olur. Soldaki kutularla birden fazla konuşmayı aynı anda düzenlersiniz.
+h1228	Atama ve durum
+h1229	Her konuşmanın üstünde: sorumlu kişi, durum (Açık, Bekliyor, Tamamlandı), erteleme ve öncelik. Her değişiklik geçmişte gri bir satır olarak görünür.
+h1230	Önce listeden bir konuşma açın.
+h1231	Bana ata
+h1232	Bir kişi, bir ekip veya “Ben” seçin. Kişi anlık bildirim alır. Uzakta olmadığı sürece yeni mesajlar da ona gider.
+h1233	Ertele
+h1234	Şimdi değil mi? Konuşmayı sonraya bırakın: bu akşam, yarın sabah veya kendi seçtiğiniz bir zaman. Kendiliğinden geri gelir; kişi yeniden yazarsa da hemen döner.
+h1235	Dahili not
+h1236	Notlar sarıdır ve yalnızca ekip içindir. @Name ile bir iş arkadaşınıza haber verirsiniz; konuşmayı “Bahsetmeler” altında bulur. Kişi bunların hiçbirini görmez.
+h1237	Şu anda kim yazıyor?
+h1238	Bir iş arkadaşınız aynı konuşmayı açarsa burada “Anna şu anda bu konuşmaya bakıyor” yazar; yazmaya başlayınca da “şu anda yazıyor…”. Böylece iki kişi aynı mesajı yanıtlamaz.
+h1239	Bu not yalnızca başka biri aynı konuşmayı açtığında görünür.
+h1240	Müsaitliğim
+h1241	Yeni atamaları duraklatın, çalışma saatlerinizi veya bir izin girin. Duraklatmış veya izinli olanlara hiçbir şey atanmaz, sırayla dağıtılan randevular da.
+h1242	Kurallar ve süreler
+h1243	Yeni konuşmaların nasıl dağıtılacağını, ne zamana kadar yanıtlanması gerektiğini ve konuşmaların ne zaman kendiliğinden kapanacağını buradan ayarlarsınız.
+h1244	Otomatik atama
+h1245	Elle, sırayla veya en düşük iş yüküne göre: tüm ekipte, tek bir ekipte veya seçilen kişiler arasında. Alttaki kurallar örn. WhatsApp'ı Anna'ya veya VIP kişileri Ben adlı ekip üyesine yönlendirir.
+h1246	Yanıt süreleri
+h1247	İlk ve sonraki her yanıt için süreleri açın; süreler çalışma saatlerine göre sayılır. Uyarı ve aşım durumunda sorumlu kişiye haber verilir, bir iş akışı da üst kademeye taşıyabilir.
+h1248	Ekibin müsaitliği
+h1249	Kim ulaşılabilir, kim duraklatmış, kim izinli? Personel bölümünden onaylanmış izinler otomatik olarak hesaba katılır.
+h1250	Sayılar
+h1251	Kişi başına yanıtlar, ortalama yanıt süresi ve süreye ne sıklıkla uyulduğu, istediğiniz dönem için. Daha fazlası raporlarda.
+h1252	“Bana atananlar” ve “SLA riskte” gibi görünümleri kullanma
+h1253	Konuşma atama, “Bekliyor” yapma veya erteleme
+h1254	@bahsetme ile dahili not yazma; kişi bunları asla görmez
+h1255	Kuralları, yanıt sürelerini ve müsaitliği ayarlama
+h1256	Ekip gelen kutusu
+h1257	Birden fazla kişi
+h1258	Artık her takvimin bir türü var: **Sırayla dağıtım** randevuları sırayla dağıtır, **Toplu** tüm ekibe birlikte randevu yazar, **Grup** ise kontenjan ve bekleme listesi sunar. Ayrıca sorular, ödeme ve video linki.
+h1259	Takvimlere git
+h1260	Tür, ekip ve ödemeyi doğrudan takvimde ayarlarsınız.
+h1261	Bildiğiniz sekmelerin yanında **Tür ve ekip**, **Sorular**, **Ödeme** ve **Video ve kurallar** var.
+h1262	Önce bir takvim oluşturun; kaydedilince yeni sekmeler görünür.
+h1263	Tür seçme
+h1264	Bir karta dokunun. Sırayla dağıtımda ayrıca her boş saatin mi sunulacağına yoksa eşit mi dağıtılacağına ve kişilerin farklı pay alıp almayacağına karar verirsiniz.
+h1265	Önce düzenlemek için bir takvim açın.
+h1266	Randevularda kim yer alacak? Kişi başına ağırlık, kendi saatleri ve takvim bağlantısı: Google veya Outlook takvimindeki etkinlikler, özel olanlar da, o saati randevuya kapatır.
+h1267	Ekip; sırayla dağıtım, toplu ve grup türlerinde vardır.
+h1268	Sorular
+h1269	Randevudan önce bilmeniz gerekenleri sorun: metin, seçim, onay kutusu; isterseniz zorunlu olarak.
+h1270	**Sorular** seçeneğine tıklayın.
+h1271	Sorularınız
+h1272	Yanıtlar randevuda yer alır ve e-postalarda ve iş akışlarında kullanılabilir. Sırayı oklarla değiştirirsiniz.
+h1273	Ödeme
+h1274	Randevu ancak ödemeden sonra geçerli olabilir: Stripe üzerinden tam ücret veya ön ödeme.
+h1275	**Ödeme** seçeneğine tıklayın.
+h1276	Fiyat ve iade
+h1277	Randevu ödeme sırasında ayrılır, ardından ödenmiş faturayla onaylanır. İptal halinde {brand} otomatik olarak iade eder veya ekibe haber verir.
+h1278	Video ve kurallar
+h1279	Google Meet, Teams veya Zoom linkleri otomatik oluşur; aksi halde sabit yeriniz geçerlidir.
+h1280	**Video ve kurallar** seçeneğine tıklayın.
+h1281	Video linki ve süreler
+h1282	Altında müşterilerin ne zamana kadar online iptal edebileceğini veya yeniden planlayabileceğini belirler, randevu sayfasında görünen iptal ve iade metnini yazarsınız.
+h1283	“Kaydet” ile her şey randevu sayfasında hemen geçerli olur. Yeni ayarı olmayan takvimlerin sayfası eskisi gibi kalır.
+h1284	Yönlendirme formları
+h1285	“Size nasıl yardımcı olabiliriz?” gibi bir soru ziyaretçileri uygun takvime götürür. Yanıt sonra randevuda görünür.
+h1286	Pencereyi kapatın ve **Yönlendirme formları** seçeneğine tıklayın.
+h1287	Takvim türünü seçme: Tekil, Sırayla dağıtım, Toplu veya Grup
+h1288	Randevu alırken sorulacak soruları ve ödemeyi ayarlama
+h1289	Otomatik video linklerini ve iptal kurallarını belirleme
+h1290	Doğru takvime götüren bir yönlendirme formu oluşturma
+h1291	Ekip takvimleri
+h1292	Proje planlama
+h1293	Burada kendiniz ve ekibiniz için görevleri, alt görevleri, tarihleri ve bağımlılıklarıyla projeler planlarsınız. Her proje bu alt hesaba aittir ve bir müşteriye atanabilir.
+h1294	Projeleriniz
+h1295	Her kutucuk ilerlemeyi, gecikmiş görevleri, sıradaki son tarihi ve kaydedilen süreyi gösterir. “Genel”, basit görev listesindekiler dahil, kendi projesi olmayan tüm görevleri toplar.
+h1296	Burada henüz proje yok, birazdan bir tane oluşturacaksınız.
+h1297	Yeni proje
+h1298	Bir projeye boş veya şablondan başlarsınız. “Müşteri onboarding” ve “Web sitesi projesi” hazır gelir; kendi şablonlarınızı herhangi bir projeden kaydedersiniz.
+h1299	**+ Yeni proje** butonuna tıklayın.
+h1300	Şablon seç
+h1301	Şablon; görevleri, alt görevleri, bağımlılıkları, durumları ve tarihleri getirir. Tarihler, altta görünen başlangıç tarihinden itibaren hesaplanır.
+h1302	Projeye bir ad verin, örneğin müşterinin veya kampanyanın adını.
+h1303	Bir ad yazın.
+h1304	Oluştur
+h1305	Kişi, firma ve fırsat isteğe bağlıdır; böylece proje sonra onlarda ve müşteri portalında görünür.
+h1306	**Proje oluştur** butonuna tıklayın.
+h1307	Tek plan, beş görünüm
+h1308	Liste, Pano, Takvim, Gantt ve İş yükü aynı görevleri o an nasıl gerekiyorsa öyle gösterir. “Ayarlar” sekmesinde durumlar, bölümler, özel alanlar ve otomasyonlar bulunur.
+h1309	Filtreleme ve kaydetme
+h1310	Kişiye, duruma, önceliğe, son tarihe veya etikete göre filtreleyin. “Görünümü kaydet” ile bir kombinasyonu kendiniz için veya yöneticiyseniz tüm ekip için saklarsınız.
+h1311	Pano
+h1312	Panoda her durum için bir sütun vardır. Kartları başka bir sütuna veya başka bir yere sürüklersiniz.
+h1313	**Pano** seçeneğine tıklayın.
+h1314	Kartları sürükleme
+h1315	Her kart son tarihi, önceliği, alt görevleri, kontrol listesini ve sorumluları gösterir. Tek tıkla görev; yorumlar, ekler, bağımlılıklar ve süreyle birlikte açılır. Alt + ok tuşu ile klavyeden de yapılabilir.
+h1316	Gantt grafiği
+h1317	Gantt neyin ne zaman yürüdüğünü ve neyin neye bağlı olduğunu bölümler, alt görevler ve kilometre taşlarıyla gösterir.
+h1318	**Gantt** seçeneğine tıklayın.
+h1319	Çubukları sürükleme
+h1320	Çubukları taşıyın, kenarlarından süreyi değiştirin, uçtaki noktayı başka bir göreve sürükleyin: artık ona bağlıdır. Bağlı olanlar otomatik olarak kayar.
+h1321	Kritik yol
+h1322	Kırmızı, hiç boşluk olmadan birbirini izleyen görevleri işaretler: biri gecikirse projenin bitişi kayar. “Referans plan” ile bugünkü tarihleri karşılaştırma için saklarsınız.
+h1323	Yakınlaştırma

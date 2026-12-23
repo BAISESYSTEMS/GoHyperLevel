@@ -15,14 +15,14 @@ s5872	Bir göreve yeni bir sorumlu atandığında tetiklenir.
 s5873	Takip zamanı geldi
 s5874	Ertelenen bir kişi geri döndüğünde tetiklenir: takip tarihi geldi veya kişi yanıt verdi.
 s5875	Tarih geldiğinde (veya kişi daha önce yazdığında) her takip için bir kez tetiklenir. {{event.note}} takibin nedeni, {{event.due_at}} zamanıdır.
-s5876	Webinara kaydolundu
+s5876	Webinara kaydoldu
 s5877	Biri bir webinara kaydolduğunda tetiklenir (kayıt sayfası, form, iş akışı veya ekip).
 s5878	Her yeni kayıtta başlar – kişi ve oturum başına bir kez. {{event.webinar.title}}, {{event.session.start}}, {{event.join_url}} (odaya kişisel link) ve {{event.replay_url}} kullanılabilir. Takvim dosyalı onayı ve hatırlatmaları webinarın kendisi gönderir (“Hatırlatmalar” sekmesi); burada örneğin etiket ekleyebilir, görev oluşturabilir veya karşılama iş akışı başlatabilirsiniz.
 s5879	Boş = her webinar
-s5880	Webinara katılındı
+s5880	Webinara katıldı
 s5881	Kayıtlı biri webinar sürerken odaya girdiğinde tetiklenir.
 s5882	Yalnızca video oynarken sayılır; sadece bekleme odasında duran henüz “katılmış” değildir. Kayıt başına bir kez. {{event.offset_s}} kişinin videonun kaçıncı saniyesinde katıldığını söyler (geç katılanlar ortadan başlar).
-s5883	Webinar kaçırıldı
+s5883	Webinarı kaçırdı
 s5884	Kayıtlı biri oturum sırasında odada olmadığında tetiklenir.
 s5885	Oturum bittikten kısa süre sonra (yaklaşık 5 dakika), kayıt başına bir kez çalışır. {{event.replay_url}} doğrudan kayda götürür; “Kaçırdınız, kaydı burada” e-postası için idealdir.
 s5886	Webinar izlendi (oran)
@@ -40,12 +40,12 @@ s5897	Üye topluluktan ayrıldı
 s5898	Bir üyelik bittiğinde tetiklenir: iptal, başarısız ödeme, çıkarılma veya iade.
 s5899	Erişim kalkar kalkmaz başlar. {{event.reason}} nedenini söyler (örn. canceled, payment_failed, removed, refunded). Veda e-postası, anket veya “geri dön” teklifi için uygundur.
 s5900	Boş = her grup
-s5901	Toplulukta deneme başladı
+s5901	Toplulukta deneme süresi başladı
 s5902	Biri bir kademenin ücretsiz deneme süresini başlattığında tetiklenir.
 s5903	Deneme süresi başladığında başlar. {{event.trial_ends_at}} bitiş zamanıdır; bitişten kısa süre önceye bir hatırlatma kurabilirsiniz.
 s5904	Kademe (ID)
 s5905	boş = herhangi biri
-s5906	Deneme aboneliğe dönüştü
+s5906	Deneme süresi aboneliğe dönüştü
 s5907	Deneme süresinden sonraki ilk ödeme gerçekleştiğinde tetiklenir.
 s5908	Denemeden sonra ilk kez ödeme yapılır yapılmaz kişi başına bir kez başlar.
 s5909	Katılım isteği gönderildi
@@ -58,8 +58,8 @@ s5915	Meydan okuma (ID)
 s5916	Meydan okuma tamamlandı
 s5917	Bir üye bir meydan okumanın hedefine ulaştığında tetiklenir.
 s5918	Gereken son check-in'de başlar. {{event.checkins}} check-in sayısıdır.
-s5919	Rozet alındı
-s5920	Bir üye rozet aldığında tetiklenir – elle veya kurala göre.
+s5919	Rozet kazanıldı
+s5920	Bir üye rozet kazandığında tetiklenir – elle veya kurala göre.
 s5921	{{event.badge.name}} rozetin adı, {{event.by}} kimin verdiğidir (boş = otomatik).
 s5922	Rozet (ID)
 s5923	boş = herhangi biri
@@ -88,7 +88,7 @@ s5945	{{event.access}} erişimin duraklatılıp duraklatılmadığını (paused,
 s5946	İhtar takibi: ödeme sonradan geldi
 s5947	Başarısız bir denemeden sonra ödeme yine de gerçekleştiğinde tetiklenir.
 s5948	Duraklatılan erişim yeniden açıldıysa {{event.access_restored}} doğrudur. “Teşekkürler” demek için iyi bir an.
-s5949	Fatura için ihtar gönderildi
+s5949	Fatura ihtarı gönderildi
 s5950	Gecikmiş bir fatura için ödeme hatırlatması veya ihtar gönderildiğinde tetiklenir.
 s5951	Filtre: ihtar seviyesi (ad). {{event.label}}, {{event.level}}, {{event.total_cents}} (ücret ve faiz dahil alacak), {{event.deadline_at}} ve {{event.invoice.number}} hazırdır; örn. 2. ihtardan sonra “Ara” görevi için.
 s5952	Yalnızca şu ihtar seviyesi (anahtar, örn. dunning2)
@@ -140,12 +140,12 @@ s5997	{{event.sequenceId}} ve {{event.enrollmentId}} diziyi belirtir. Tipik kull
 s5998	Dizi tamamlandı
 s5999	Bir kişi yanıt vermeden bir satış dizisinin tüm adımlarını aldığında tetiklenir.
 s6000	{{event.sequenceId}} diziyi belirtir. Tipik kullanım: kişiyi bir besleme iş akışına almak veya fırsatı “geri dönüş yok” olarak işaretlemek.
-s6001	Dizi sonlandırıldı
+s6001	Dizi sona erdi
 s6002	Bir diziye dahil edilme erken bittiğinde tetiklenir (yanıt, randevu, fırsat değişikliği, abonelikten çıkma, hata …).
 s6003	{{event.reason}} nedeni belirtir: reply, meeting, stage_change, deal_closed, unsubscribed, consent, manual, send_failed, contact_removed veya paused_user.
-s6004	Görüşme notu eklendi
+s6004	Görüşme notu oluşturuldu
 s6005	Bir görüşmenin özeti bir fırsata eklendiğinde tetiklenir (elle veya çağrı analiziyle).
 s6006	{{event.note.summary}}, {{event.note.title}}, {{event.note.action_items}} ve {{event.dealId}} kullanılabilir. Tipik kullanım: takip görevi, sorumluya mesaj veya fırsat aşamasını değiştirme.
-s6007	Kişi bir segmente girdi
+s6007	Kişi bir segmente katıldı
 s6008	Bir kişi bir segmentin koşullarını yeni karşıladığında tetiklenir (örn. e-postaya tıkladı ama satın almadı).
 s6009	“Katılma ve ayrılmaları izle” açık segmentler için geçerlidir. Üyelik birkaç dakikada bir yeniden hesaplanır; yeni eklenen iş akışını başlatır. Açıldığında mevcut üyeler yalnızca kaydedilir, hiçbir şeyi tetiklemez. Segment ID boş = izlenen her segment. {{event.segmentName}} segmenti belirtir.

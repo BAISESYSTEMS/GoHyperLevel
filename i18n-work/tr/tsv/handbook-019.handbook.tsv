@@ -1,0 +1,154 @@
+h2894	Abonelik yönetimi linki
+h2895	İstediğiniz zaman kişiye özel bir link oluşturup e-posta veya SMS ile gönderebilirsiniz. Kişi oradan ödeme yöntemini değiştirir, faturalarını görür ve aboneliğini yönetir.
+h2896	Gecikmiş faturalar için ihtar takibi.
+h2897	**Faturalar** seçeneğine tıklayın.
+h2898	Çalışma modu: kapalı, onaylı, otomatik
+h2899	Başlangıçta **kapalıdır**. **Onay** modu ile başlayın: vadesi gelen ihtarlar o zaman sizi bekler. Deneme ile hiçbir şey göndermeden neyin vadesinin geleceğini önceden görürsünüz.
+h2900	Onaya sunulanlar
+h2901	Tutarı, ücreti ve faizi kontrol edin, metni düzenleyip gönderin ya da ihtarı silin. PDF de yanındadır.
+h2902	Gecikmiş faturalar
+h2903	Burada her faturanın hangi seviyeye ulaştığını görür, sonraki adımı kendiniz başlatabilir veya örneğin bir ödeme anlaşmasında **ihtarı durdurabilirsiniz**.
+h2904	Abonelik yönetimi
+h2905	Müşterilerin abonelik sayfasında neler yapabileceği.
+h2906	**Abonelik yönetimi** seçeneğine tıklayın.
+h2907	Müşteriler neler yapabilir?
+h2908	Her abonelik için iptale veya duraklatmaya izin verilip verilmeyeceğini, iptalin hemen mi yoksa ödenen sürenin sonunda mı geçerli olacağını ve hangi paketlere geçilebileceğini belirlersiniz.
+h2909	Henüz abonelik ürünü yok: “Ürünler” altında aylık veya yıllık ödemeli bir ürün oluşturun.
+h2910	Süreler, ücretler, faizler ve metinler.
+h2911	**Ayarlar** seçeneğine tıklayın.
+h2912	Abonelik ve taksit ödemeleri
+h2913	Ne zaman hatırlatılacağı, erişimin ne zaman duraklatılacağı ve ödemeyi kimin yeniden deneyeceği: Stripe'ın kendisi (Smart Retries, Stripe panelinden ayarlanır) veya sabit günlerde HyperLevel.
+h2914	Faturalar için ihtar seviyeleri
+h2915	Hatırlatma, 1. ve 2. ihtar: ihtar ücreti, süre ve metinle. Gecikme faizi Bundesbank'ın baz faiz oranıyla hesaplanır, **bu oranı ocak ve temmuzda güncel tutun**. Bu hukuki danışmanlık değildir.
+h2916	Değişiklikler ancak “Ayarları kaydet” ile geçerli olur.
+h2917	Abonelik ve taksitlerde ödeme sorunlarını anlama ve müdahale etme
+h2918	Faturalar için ihtar seviyelerini kurma ve onaylı modda başlatma
+h2919	Ücretleri ve gecikme faizini (§ 288 BGB) doğru ayarlama
+h2920	Müşterilere abonelik yönetimi linki verme
+h2921	Stripe'ın ödeme denemelerini nereden ayarladığını bilme
+h2922	Quiz ve sertifikalar
+h2923	Burada kurslarınızı **sınavlı öğrenme yollarına** dönüştürürsünüz: ders türü olarak quiz ve ödevler, inceleme listesi ve kurs sonunda sertifikalar.
+h2924	Quizler
+h2925	Bir quiz bir derse bağlıdır. Kendisi değerlendirir, denemeleri sayar ve isterseniz geçilene kadar sonraki dersi kilitler.
+h2926	Yeni bir quiz
+h2927	Kurs ve dersi seçin, geçme sınırını ve deneme sayısını belirleyin, soruları yazın: tek veya çok doğru yanıtlı, doğru/yanlış ya da kısa yanıtlı.
+h2928	Ödevler, teslim istenen derslerdir.
+h2929	**Ödevler** seçeneğine tıklayın.
+h2930	Teslimleri toplama
+h2931	Katılımcılar metin veya dosya teslim eder. Her ödevde kaç kişinin geçtiğini ve kaç kişinin sizi beklediğini görürsünüz. Dosyalar gizlidir, yalnızca siz açabilirsiniz.
+h2932	İncele
+h2933	Sizi bekleyen her şey tek yerde.
+h2934	**İncele** seçeneğine tıklayın.
+h2935	İnceleme listeniz
+h2936	Kısa yanıtları “doğru” veya “yanlış” olarak, teslimleri ise “geçti”, “lütfen düzeltin” veya “geçemedi” olarak bir geri bildirimle değerlendirirsiniz. Kişiye haber verilir, kurs devam eder.
+h2937	Sertifikalar
+h2938	Tasarım ve düzenleme.
+h2939	**Sertifikalar** seçeneğine tıklayın.
+h2940	Şablon, görünümü ve zamanı belirler: kurs tamamlanınca, belirli bir quizden sonra veya yalnızca elle. Şablon yoksa kurs sertifika vermez.
+h2941	Düzenlenen sertifikalar
+h2942	Her sertifikanın bir numarası, bir PDF'i ve herkesin gerçekliğini görebileceği açık bir doğrulama sayfası vardır. Yeniden gönderebilir veya iptal edebilirsiniz.
+h2943	Bir derse farklı soru türleri içeren quiz ekleme
+h2944	Metin veya dosya teslimli ödevler verme ve inceleme
+h2945	Kısa yanıtları ve teslimleri inceleme listesinde değerlendirme
+h2946	Sertifika şablonu tasarlama ve ne zaman verildiğini kontrol etme
+h2947	Sertifikaları doğrulama, yeniden gönderme ve iptal etme
+h2948	Yorumdan DM'e
+h2949	Biri gönderinizin altına “Guide” yazar: HyperLevel herkese açık yanıt verir, **linki özelden gönderir**, kişiyi oluşturur ve isterseniz bir iş akışı başlatır.
+h2950	Bağlantı
+h2951	Bunun için Ayarlar → Kanallar altında Instagram veya bir Facebook sayfası gerekir. Bağlantı olmadan kural ve test kilitli kalır.
+h2952	Instagram veya Facebook hesabınız zaten bağlı, güzel.
+h2953	Haftanın rakamları
+h2954	Eşleşmeler, gönderilen direkt mesajlar, hatalar ve sınırın kaç kez yavaşlattığı.
+h2955	Yeni kural
+h2956	Anahtar kelimeleri, isterseniz belirli bir gönderiyi, sırayla kullanılan birkaç herkese açık yanıtı ve link ile en fazla üç butonlu direkt mesajı belirleyin.
+h2957	Kurallarınız
+h2958	Uyan ilk kural geçerlidir; belirli bir gönderiye ait kural, tüm gönderiler için olanın önüne geçer. Her kural kaç kez eşleştiğini gösterir.
+h2959	Kuralı test edin
+h2960	Örnek bir yorum yazın, hangi kuralın uyduğunu ve ne gönderileceğini görün. Hiçbir şey gönderilmez.
+h2961	Meta bağlantısı
+h2962	Burada neyin bağlı olduğunu görür; webhook'u, yetkileri ve Meta'nın kurallarını bulursunuz: **yorum başına tek özel yanıt**, yalnızca kendi gönderilerinizde ve saatlik sınırla.
+h2963	Yorumlara abone ol
+h2964	Tek tıkla sayfanızın ve Instagram hesabınızın yorumlarına webhook üzerinden abone olunur. Instagram'da işe yaramazsa “comments” alanını Meta uygulamasından ayarlarsınız.
+h2965	Son eşleşmeler
+h2966	Son yorumlara ne olduğu: gönderildi, atlandı, yavaşlatıldı veya başarısız oldu, Meta'nın hata mesajıyla birlikte.
+h2967	Anahtar kelime, yanıtlar ve direkt mesaj içeren bir kural oluşturma
+h2968	Bir kuralı tek gönderi veya tüm gönderiler için geçerli kılma
+h2969	Meta'nın kurallarını bilme: yorum başına tek özel yanıt ve saatlik sınırlar
+h2970	Hiçbir şey göndermeden kural test etme
+h2971	Eşleşmeleri ve hataları takip etme
+h2972	Oluşturucunun yanında bir de **yapay zeka** vardır: ne olmasını istediğinizi anlatırsınız, o da akışı HyperLevel'in gerçek yapı taşlarından kurar.
+h2973	AI ile oluştur
+h2974	İsteğinizi yazacağınız pencereyi açar.
+h2975	**AI ile oluştur** seçeneğine tıklayın.
+h2976	İsteğiniz
+h2977	Bir iki cümle yazın: ne zaman başlayacağı ve sonra ne olacağı. Ne kadar ayrıntılıysa o kadar iyi, örneğin bekleme süreleri ve koşullarla.
+h2978	Örnekler
+h2979	Bir örneğe tıklamak alanı doldurur. Sonra dilediğiniz gibi değiştirebilirsiniz.
+h2980	Taslak oluştur
+h2981	Yapay zeka yalnızca var olan tetikleyici ve adımları, yalnızca alt hesabınızın pipeline, form ve kurslarını kullanır. Taslağı uymazsa kendisini en fazla iki kez düzeltir. Hiçbir kişi verisi gönderilmez.
+h2982	Öneri
+h2983	Üstte yapay zekanın ne kurduğu ve önceden kurmanız gerekenlerle ilgili notlar yer alır.
+h2984	Öneri “Taslak oluştur” sonrasında görünür. Çekinmeden deneyin, hiçbir şey bozulmaz.
+h2985	Ne yeni, ne değişti?
+h2986	Her adım işaretlidir: yeni, değiştirildi, kaldırıldı veya taşındı. Değişikliklerde öncesini ve sonrasını görürsünüz.
+h2987	Taslak olarak kaydet
+h2988	Yeni iş akışı **pasif** olarak oluşur, değişiklik ise iş akışının taslağına kaydedilir. Yapay zeka asla yayınlamaz: siz kontrol eder, test çalıştırmasını dener ve kendiniz etkinleştirirsiniz.
+h2989	Bir iş akışını günlük dille anlatma
+h2990	Öneriyi değişiklik listesiyle inceleme
+h2991	Yapay zekanın yalnızca taslak kaydettiğini ve asla yayınlamadığını bilme
+h2992	Mevcut bir iş akışını AI ile değiştirme
+h2993	“İş akışları” için kendi AI sağlayıcınızı seçme
+h2994	AI iş akışı oluşturucu
+h2995	SEPA
+h2996	Burada açık faturaları kendi talimatınızla, Stripe olmadan **doğrudan borçlandırmayla** tahsil edersiniz. HyperLevel internet bankacılığına yükleyeceğiniz dosyayı yazar; bankaya hiçbir zaman bağlanmaz.
+h2997	Aktif talimatlar, şu an tahsil edilebilecekler, bankada bekleyenler ve son dönemde kaç borçlandırmanın iade edildiği.
+h2998	Önce ayarlar
+h2999	Alacaklı kimliği (Gläubiger-ID) olmadan doğrudan borçlandırma yapılamaz.
+h3000	Alacaklı kimliği ve hesap
+h3001	**Alacaklı kimliği** (Gläubiger-ID) Bundesbank'tan ücretsiz alınır; HyperLevel kontrol basamaklarını doğrular. Buraya hesap girmezseniz hesap, fatura ayarlarından alınır.
+h3002	Ön bildirim
+h3003	Varsayılan süre tahsilattan **14 gün** öncedir. Daha kısa süre (en az 1 gün) ancak talimatta yazıyorsa mümkündür; bu yüzden HyperLevel süreyi talimat metnine yazar.
+h3004	Talimatlar
+h3005	Her doğrudan borçlandırma için hesap sahibinin talimatı gerekir.
+h3006	**Talimatlar** seçeneğine tıklayın.
+h3007	Çevrimiçi talimat
+h3008	Kişi bir link alır, talimat metnini okur ve hesabını kendisi girer. Zaman, IP ağı, tarayıcı parmak izi ve metnin sağlama toplamı kaydedilir.
+h3009	Kağıt talimat
+h3010	İmzalı bir talimat varsa buraya girersiniz. Talimat referansı kağıttakiyle birebir aynı olmalıdır.
+h3011	Tahsilat
+h3012	Burada bir doğrudan borçlandırma çalıştırması oluşturulur.
+h3013	**Tahsilat** seçeneğine tıklayın.
+h3014	Faturaları seçin
+h3015	Talimatı olan kişilerin kesinleştirilmiş, açık faturaları. **FRST** bir talimatın ilk borçlandırmasıdır, sonrakiler **RCUR** olur.
+h3016	Henüz tahsil edilebilecek fatura yok: bir fatura kesinleştirilmiş ve açıksa, kişinin de aktif bir talimatı varsa burada görünür.
+h3017	Önizleme ve tarih
+h3018	Tarih, sıra türüne göre bloklar ve toplamlar. Çalıştırma ön bildirimleri gönderir; bankaya iletme daha sonra **Çalıştırmalar** altında yapılır. Orada dosyayı indirir, ödenen ve iade edilen borçlandırmaları girersiniz.
+h3019	Havaleler
+h3020	Ters yön de var: kaydedilmiş gelen faturalar için bir havale dosyası veya bir ödeme listesi. Yükleyin, onaylayın, tamam.
+h3021	**Havaleler** seçeneğine tıklayın.
+h3022	Alacaklı kimliğini ve ön bildirim süresini ayarlama
+h3023	Talimatları kağıttan girme veya çevrimiçi olarak kanıtıyla alma
+h3024	Önizlemeli bir doğrudan borçlandırma çalıştırması oluşturma, iletme ve dosyayı yükleme
+h3025	Ödenen ve iade edilen borçlandırmaları girme; fatura buna göre güncellenir
+h3026	Gelen faturalar için havale dosyası oluşturma
+h3027	Uzamsal mod
+h3028	Başlıklar ve gözlükler için: her şey en az 60 px boyutundadır, yazı daha büyüktür, butonlara baktığınızda hafifçe parlar ve hiçbir şey yalnızca üzerine gelince erişilir değildir. Cam yüzeyler okunaklı kalır (AA kontrastı).
+h3029	Otomatik veya elle
+h3030	“Otomatik”, bir XR cihazı (Apple Vision Pro, Meta Quest, Android XR) algılandığında uzamsal modu açar. “Açık” seçeneğiyle onu ekranlı gözlükte veya telefonu dokunmatik yüzey yaparak uzaktan da kullanırsınız.
+h3031	Çalışma alanını açın
+h3032	21:9 ve 32:9 ekranlar için, örneğin Xreal veya Viture'da: yan yana iki ila dört sayfa. Buton sizi doğrudan oraya götürür; menüde “Çalışma alanı” altındadır.
+h3033	Yan yana sayfalar
+h3034	Varsayılan dizilim: Gelen kutusu | Kişi | Pano | AI ajanı. Her panel uygulamanın gerçek bir sayfasıdır; başlığından başka bir sayfa seçersiniz. 1000 px'ten dar ekranlarda sayfaları her zamanki gibi tek tek görürsünüz.
+h3035	Sayı ve genişlik
+h3036	İki, üç veya dört panel. Aradaki ayırıcıları imleçle sürükler veya ok tuşlarıyla taşırsınız (Shift: daha büyük adımlar, çift tıklama: eşit genişlik). Dizilim sizin için kaydedilir.
+h3037	Seçimi ilişkilendirin
+h3038	Gelen kutusunda veya pipeline'da bir tıklama, kişiyi hemen kişi panelinde gösterir. Bir paneldeki link, o tür sayfanın zaten açık olduğu yerde açılır.
+h3039	XR'de aç
+h3040	Bir panonun widget'ları çevrenizde yay şeklinde panel olarak durur, bir Canvas odada büyük bir yüzey olarak asılı kalır. Kumandayla veya elinizle bir paneli tutup taşırsınız; dizilim kaydedilir.
+h3041	Bir pano veya Canvas açın: üstte “XR'de aç” (WebXR yoksa “3D önizleme”) yazar.
+h3042	Başlıkta konuşma
+h3043	Başlıkta “Konuş” butonunu basılı tutup örneğin “Bana açık teklifleri göster” dersiniz. İstek panoya yazılmış gibi gider; değişiklikleri “Uygula” ile onaylarsınız, hiçbir şey sesle onaylanmaz. Önceden sayfada mikrofona izin verin.
+h3044	Uygulamayı yükleyin
+h3045	Quest, Vision Pro ve Android XR'de {brand} yüklendiğinde kendi penceresinde, tarayıcı çubukları olmadan açılır. Her cihaz için adımlar “Uzamsal mod” kartındaki “Uygulamayı başlığa yükle” altındadır.
+h3046	Bakış ve çimdikleme için uzamsal modu açma (veya otomatik algılatma)
+h3047	Çalışma alanında gelen kutusu, kişi, pano ve ajanı yan yana görme

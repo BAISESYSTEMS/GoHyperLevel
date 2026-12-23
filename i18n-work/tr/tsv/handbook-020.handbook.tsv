@@ -1,0 +1,161 @@
+h3048	Bir panoyu veya Canvas'ı “XR'de aç” ile yüzen paneller olarak deneyimleme ve panoya ne görmek istediğinizi sesle söyleme
+h3049	XR: uzamsal mod, çalışma alanı, başlıkta panolar
+h3050	Hesabım
+h3051	Burada kendi erişiminizi yönetirsiniz. İyi bir şifre uzundur ve yalnızca burada kullanılır; en iyisi şifre yöneticisinden alınır.
+h3052	2FA ile çalınan bir şifre yetmez: {brand} giriş sırasında ayrıca bir uygulamadan (Google Authenticator, Authy, 1Password) kod ister.
+h3053	Yedek kodlar
+h3054	Açtıktan sonra yedek kodlar alırsınız. Bunları yazdırın veya şifre yöneticisine kaydedin; telefonunuz kaybolursa sizi kurtarır.
+h3055	Şununla giriş yap: …
+h3056	Google, Microsoft, GitHub, Apple veya firmanızın SSO'sunu girişinize bağlayın; bundan sonra tek tık yeter. Bağlantıyı istediğiniz zaman buradan kesebilirsiniz.
+h3057	Geçiş anahtarları
+h3058	Geçiş anahtarı şifrenin yerini alır: parmak izi, yüz veya cihaz PIN'i ile giriş yaparsınız. İkinci faktör de sayılır.
+h3059	Şu an giriş yapmış tüm tarayıcılar ve telefonlar. Tanımadığınız bir cihaz mı var? Hemen çıkış yaptırın ve şifreyi değiştirin.
+h3060	Şifreyi değiştirme
+h3061	Kimlik doğrulama uygulamasıyla iki faktörlü girişi açma ve yedek kodları saklama
+h3062	Yabancı veya eski cihazlardan çıkış yapma
+h3063	Görünüme (tema, açık/koyu) geçme
+h3064	El kitabı: erişim ve güvenlik
+h3065	Görünüm
+h3066	Buradaki her şey hemen uygulanır ve hesabınız için her cihazda geçerlidir. Ajansınızın belirlediği ayarlar “Sabit” olarak işaretli ve kilitlidir.
+h3067	Açık, koyu veya sistem
+h3068	“Sisteme göre” cihazınızı izler: akşam koyu, gündüz açık. Her temanın iki hali vardır; kartlarda solda açık, sağda koyu olan.
+h3069	Vurgu rengi
+h3070	Butonlar, linkler, seçim ve odak bu rengi alır. Üzerine gelme rengi ve renk üzerindeki yazı (siyah veya beyaz) okunaklı kalacak şekilde otomatik seçilir.
+h3071	Bölüm renkleri
+h3072	Her bölüm (Kişiler, Pazarlama, Destek, Ciro …) kendi rengini alır. “Hafif” (renkli simgeler, şeritler), “Belirgin” (renk tonlu) ve “Canlı” (renk geçişleri) seçenekleri vardır.
+h3073	Kenar çubuğu
+h3074	“Yalnızca simgeler” çubuğu daraltır; adlar üzerine gelince, alt menüler açılır pencerede görünür. **Ctrl B** (⌘ B) ile istediğiniz zaman, bu sayfaya gelmeden de geçiş yaparsınız.
+h3075	Simge paketi
+h3076	Çizgi, ince, kalın, köşeli, iki tonlu veya dolu: aynı simgeler farklı stilde. Dolu paket yalnızca seçtiğinizde yüklenir.
+h3077	Yoğunluk ve yazı
+h3078	Sıkışık görünüm bir arada daha çok şey gösterir, rahat görünüm ferahlık verir. Yazı boyutu tüm uygulamanın gövde metni için geçerlidir.
+h3079	Gözlükler ve başlıklar (Vision Pro, Quest, Android XR) için: büyük hedefler, daha geniş boşluk, bakınca hafif parlama. “Otomatik” cihazı algılar, “Açık” ekranlı gözlükte de çalışır.
+h3080	Görünen bölümler
+h3081	Bir başlangıç profili (Ajans, Koç ve kurslar, Zanaat, E-ticaret, Satış) seçin veya bölümleri tek tek gizleyin. Bu yalnızca bir görünümdür: hiçbir şey silinmez, yetkiler aynı kalır, menünün altındaki “Tüm bölümleri göster” her şeyi geri getirir.
+h3082	Sıfırla
+h3083	Tek tıkla varsayılana veya ajansınızın varsayılan olarak ayarladığına dönün.
+h3084	Hızlı erişim
+h3085	Kenar çubuğunun altındaki palet simgesi sizi her zaman buraya getirir.
+h3086	Dar kenar çubuğunda palet simgesi alttadır.
+h3087	Başlıklar ve gözlükler için uzamsal modu açma (büyük hedefler, bakış ve çimdikleme)
+h3088	Tema seçme: açık, koyu veya sisteme göre
+h3089	Vurgu rengini değiştirme; renk üzerindeki yazı otomatik olarak okunaklı kalır
+h3090	Yönünüzü daha hızlı bulmak için bölüm renklerini (hafiften canlıya) açma
+h3091	Kenar çubuğunu simgelere daraltma (Ctrl B) ve simge paketi seçme
+h3092	Kullanılmayan bölümleri gizleme: yalnızca görünüm, yetki değil
+h3093	Görünüm ve temalar
+h3094	Uygulama olarak yükleyin
+h3095	Tarayıcıda: menü → “Uygulamayı yükle”, iPhone'da ise “Paylaş → Ana Ekrana Ekle”. Sonrasında {brand} normal bir uygulama gibi açılır.
+h3096	Push bildirimi cihaza özeldir: bildirim almak istediğiniz her telefonda ve bilgisayarda açın.
+h3097	Ne hakkında?
+h3098	Yeni mesajlar, erişilemeyen web sitesi, size atanan veya bugün yapılması gereken görevler, ödemeler ve satın almalar; her biri ayrı ayrı kapatılabilir.
+h3099	Birden çok cihaz
+h3100	Açık olan her cihaz listede görünür. Eski telefon veya bilgisayarları oradan kaldırırsınız.
+h3101	iPhone'da
+h3102	iPhone/iPad'de push yalnızca yüklenmiş uygulamada (ana ekrandan açılan) çalışır.
+h3103	Uygulamayı telefona veya bilgisayara yükleme
+h3104	Her cihazda push'u açma
+h3105	Hangi konularda bildirim alacağınızı seçme
+h3106	Mobil uygulama ve push
+h3107	Firma
+h3108	Ad, saat dilimi, ekip bildirimleri için e-posta, telefon, web sitesi, logo ve adres; faturalarda, künyede ve e-posta alt bilgisinde görünür.
+h3109	Önemli: Burada “Yalnızca kaydet” yazıyorsa **hiçbir** e-posta gönderilmez. SMTP ile kendi posta kutunuzdan gönderirsiniz (örn. Hostinger, uygulama şifresiyle Gmail).
+h3110	SMS gönderimi
+h3111	Eski bir Android telefon (SMS ağ geçidi uygulaması) üzerinden ücretsiz veya Twilio üzerinden ücretli. Şifreler bir daha gösterilmez.
+h3112	Gelen mesajlar
+h3113	SMS ağ geçitlerinin ve e-posta yönlendirmelerinin yanıtları gönderdiği adresler; yanıtlar böylece gelen kutusuna düşer.
+h3114	Gönderen bilgileri (adres, vergi numarası, USt-IdNr.), belge türüne göre numara aralıkları, varsayılan KDV, ödeme vadesi, küçük işletme kuralı, e-fatura ve alt bilgi.
+h3115	Banka bilgileri
+h3116	IBAN ve BIC her faturada yer alır. Bunlar olmadan müşteriler havaleyi nereye yapacağını bilemez.
+h3117	Özel alanlar
+h3118	Ek kişi alanları, örn. “Sektör” veya “Sözleşme bitişi”; formlarda, filtrelerde ve iş akışlarında kullanılır.
+h3119	Tüm etiketler tek yerde. İyi etiketler kısa ve nettir (“Müşteri”, “Bülten”, “satın:kurs”).
+h3120	API anahtarları
+h3121	Bu alt hesaba erişen diğer programlar için. Bir anahtar yalnızca bir kez gösterilir.
+h3122	Webhook'lar
+h3123	Olayları (yeni kişi, randevu, ödeme …) Make veya Zapier gibi diğer hizmetlere gönderir.
+h3124	GoHighLevel'den veri taşıma
+h3125	Bir GHL alt hesabından kişileri, alanları, etiketleri, pipeline'ları ve fırsatları aktarır.
+h3126	Firma bilgilerini güncel tutma (künye, faturalar, e-posta alt bilgisi)
+h3127	E-postayı SMTP ile ve SMS'i kurma; aksi halde yalnızca kaydedilir
+h3128	Fatura numaraları, KDV ve banka bilgileri
+h3129	Özel alanlar, etiketler, API anahtarları ve webhook'lar
+h3130	Ücretsiz e-posta ve SMS gönderme
+h3131	Hukuki danışmanlık değildir
+h3132	Tüm metinler ve hazır ayarlar Alman hukukuna göre şablondur. Onlara güvenmeden önce kontrol ettirin; bu, bu bölümdeki her sayfa için geçerlidir.
+h3133	Reklamı kim alır?
+h3134	Kampanyalar ve otomasyonlar her gönderimden önce rıza durumunu kontrol eder. “Yalnızca onaylanmış” güvenli seçimdir; “Eski kayıtlar” kanıtı olmayan kişilere de izin vermeyi sürdürür. Hizmet mesajları bunun dışındadır.
+h3135	Çift onay (double opt-in)
+h3136	Formlar, huniler, webinarlar, topluluk, içe aktarmalar ve API bir onay e-postasıyla güvenceye alınabilir. Hatırlatmayı, süre sonunu, e-posta metnini ve onay sayfasını siz belirlersiniz.
+h3137	Kaç kişinin onayladığı, beklediği veya rızasını geri çektiği ve kaçının kanıtsız, yalnızca eski kayıt sayıldığı.
+h3138	Olaylar
+h3139	Her rıza, onay ve geri çekme, zamanı ve kaynağıyla. Kanıtın tamamı kişi kaydındadır.
+h3140	Çerez bandı
+h3141	Huniler, web siteleri, randevu sayfaları ve portallar için kendi bandınız, üçüncü taraf olmadan. Betikler ancak onaydan sonra çalışır, Google Consent Mode v2 dahildir.
+h3142	**Çerez bandı** seçeneğine tıklayın.
+h3143	Bandı tasarlayın
+h3144	Solda metinler, kategoriler, renkler ve konum, sağda önizleme. Metin değişirse tüm ziyaretçilere yeniden sorulur.
+h3145	Yasal metinler
+h3146	Firma bilgilerinizden künye, gizlilik politikası (kullanılan modüllere uygun), cayma bilgilendirmesi, veri işleme sözleşmesi (AVV) ve işleme faaliyetleri kaydı (VVT) taslak olarak oluşturulur.
+h3147	**Yasal metinler** seçeneğine tıklayın.
+h3148	Boş bıraktıklarınız metinde “[lütfen tamamlayın: …]” olarak görünür; hiçbir şey uydurulmaz. Gizlilik politikası yalnızca gerçekten kullandığınız hizmetleri anar.
+h3149	Sipariş sayfası
+h3150	“Ödeme yükümlülüğü doğuran sipariş” butonu, genel koşullar onay kutusu ve dijital içeriklerde cayma hakkından feragat; kanıtı siparişle birlikte saklanır.
+h3151	**Ödeme sayfası** seçeneğine tıklayın.
+h3152	Kişideki kanıt
+h3153	Bir kişiyi açıp “Rıza” sekmesine geçin: kanal başına durum, kaynak ve metin sürümüyle geçmiş, PDF veya CSV dışa aktarma ve kişinin tercih sayfasının linki.
+h3154	Reklamı kimin alacağı: gönderim kuralı ve rıza durumu
+h3155	Çift onayı açma ve onay e-postasını uyarlama
+h3156	Her kişinin kanıtını görüntüleme ve dışa aktarma
+h3157	Çerez bandını, künyeyi, gizlilik politikasını ve sipariş sayfasını kurma
+h3158	Mesajların ulaşması için bu geri çağırma URL'sini ve doğrulama token'ını Meta uygulamanıza girin. App secret her mesajı doğrular.
+h3159	WhatsApp Business
+h3160	Telefon numarası ID'si, WhatsApp Business hesap ID'si (şablonlar için) ve kalıcı bir erişim token'ı. Token'lar şifrelenmiş olarak saklanır ve bir daha gösterilmez.
+h3161	Messenger ve Instagram
+h3162	Sayfa ID'si, sayfa erişim token'ı ve isteğe bağlı olarak Instagram hesap ID'si; böylece Instagram direkt mesajları da gelir.
+h3163	Test edin ve abone olun
+h3164	Kaydedin, “Bağlantıyı test et” ve “Webhook'lara abone ol” butonlarına basın. Yeşil işaretler her şeyin yolunda olduğunu gösterir.
+h3165	24 saatlik süre
+h3166	WhatsApp'ta müşteri son 24 saat içinde yazdıysa serbestçe yanıt verebilirsiniz. Sonrasında yalnızca onaylı şablonlarla; gelen kutusu bunu gösterir.
+h3167	Meta uygulamasındaki hangi verinin nereye yazılacağı
+h3168	Webhook ve app secret neden gereklidir
+h3169	Bağlantıyı test etme ve abone olma
+h3170	24 saatlik süre ve WhatsApp şablonları
+h3171	Diğer kanallar
+h3172	Burada Meta dışındaki kanalları bağlarsınız. Tüm token'lar şifrelenmiş olarak saklanır; mesajlar her zamanki gibi Konuşmalar'a düşer.
+h3173	Telegram botu
+h3174	@BotFather'da /newbot ile bir bot oluşturun ve token'ı buraya girin. Kaydettikten sonra {brand} botun adını gösterir.
+h3175	Webhook ayarla
+h3176	“Webhook ayarla”, Telegram'a mesajların nereye gideceğini söyler; {brand} her mesajda kontrol ettiği gizli bir anahtarla.
+h3177	Kampanya linkleri
+h3178	t.me/dein_bot?start=messe gibi bir link, “Start” butonuna basan herkesi kişi yapar; ilişkilendirmede kaynak olarak kampanya görünür.
+h3179	Bir bot bağlanır bağlanmaz görünür.
+h3180	Discord
+h3181	Topluluk sunucunuz için bir bot: direkt mesajlar ve seçilen kanallar konuşmaya dönüşür, /support soruları ekibe iletir.
+h3182	Ekip için Slack
+h3183	Yeni müşteri mesajları Slack'te başlık olarak görünür. Başlıktaki yanıt müşterinin kanalından gider; başında // olan içeride kalır.
+h3184	Kişilere push
+h3185	Hunilerinizin ziyaretçileri zil simgesinden bildirimlere izin verir. “Kişiye push gönder” iş akışı işlemi onlara doğrudan tarayıcıda ulaşır.
+h3186	Telegram botu bağlama ve kampanya linkleri oluşturma
+h3187	Discord sunucusunu ve /support komutunu bağlama
+h3188	Müşteri mesajlarını Slack'te yanıtlama
+h3189	Kişilere push bildirimi gönderme
+h3190	Kanallar ve sağlayıcılar
+h3191	Twilio erişimi
+h3192	Account SID, Auth Token ve Twilio numaranız. Token şifrelenmiş olarak saklanır ve bir daha gösterilmez. Altında Twilio konsolu için webhook adresleri yer alır.
+h3193	Gelen çağrılar
+h3194	Çağrıların nereye (telefonunuza) yönlendirileceği, ne kadar süre çalacağı ve hangi saatlerde ulaşılabileceğiniz.
+h3195	Anons ve sesli mesaj
+h3196	Kimse açmadığında arayanların ne duyacağı ve sesli mesajların kaydedilip yazıya dökülüp dökülmeyeceği.
+h3197	API key, secret ve TwiML app ile doğrudan tarayıcıda görüşürsünüz. Gelen çağrılar o zaman tarayıcıda ve/veya telefonunuzda çalar.
+h3198	Altında: AI telefon ajanı; kendine ait “AI telefon ajanı” turu vardır.
+h3199	Twilio erişimini ve numarayı girme
+h3200	Telefona yönlendirme ve ulaşılabilirlik
+h3201	Anons, sesli mesaj ve kayıt
+h3202	Tarayıcı telefonunu kurma
+h3203	Canlı sohbet
+h3204	Açma, başlık, karşılama, renk ve ilk mesajdan önce ad ile e-postanın sorulup sorulmayacağı.
+h3205	Ekleme kodu
+h3206	Başka web siteleri için: bu kodu </body> etiketinden önce ekleyin. Kendi hunilerinizde huni ayarlarındaki bir onay kutusu yeterlidir.
+h3207	Tasarım
+h3208	Web sitesine uyan bir renk ve karşılama seçin. Ad ve e-postanın sorulması sonradan yanıt verebilmenizi sağlar.

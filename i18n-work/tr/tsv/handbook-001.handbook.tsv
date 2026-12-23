@@ -1,0 +1,175 @@
+h1	Erişim ve güvenlik
+h2	Şifre, iki faktörlü giriş, cihazlar, kimin erişimi olduğu ve giriş bilgilerinin nerede durduğu (asla düz metin olarak).
+h3	Devralmaya hoş geldiniz
+h4	Bu kılavuz, firmayı {brand} ile yönetmek için ihtiyacınız olan her şeyi 14 bölümde anlatır. Her bölüm 10–35 dakika sürer. İstediğiniz zaman ✕ ile ara verin, Akademi'de tam kaldığınız yerden devam edersiniz.
+h5	Giriş bilgileri için temel kural
+h6	Şifreler, API anahtarları ve token'lar bir **şifre yöneticisinde** (örn. 1Password veya Bitwarden) durur; asla notlarda, e-postalarda, sohbetlerde veya proje künyesinde değil. {brand} kaydedilen gizli bilgileri bir daha göstermez, yalnızca “kayıtlı” yazar.
+h7	Şifreniz
+h8	Şifrenizi başka birinden mi aldınız? O zaman şimdi değiştirin: uzun, benzersiz ve şifre yöneticisinden.
+h9	İki faktörlü girişi açın
+h10	2FA açıkken çalınan bir şifre tek başına yetmez. {brand} giriş sırasında kimlik doğrulama uygulamanızdaki 6 haneli kodu da sorar.
+h11	**2FA kur** seçeneğine tıklayın, QR kodu uygulamayla tarayın ve kodu girin.
+h12	Yedek kodları saklayın
+h13	2FA açıldıktan sonra yedek kodlar görünür. Bunları şifre yöneticisine kaydedin veya yazdırın; telefonunuz kaybolursa işe yarar.
+h14	Giriş yapılmış cihazlar
+h15	Devir sırasında diğer tüm cihazlardan çıkış yapın. Sonrasında yalnızca siz giriş yapmış olursunuz.
+h16	Kimlerin erişimi var?
+h17	Eski çalışanların erişimlerini silin ve kimin **Yönetici** olduğunu kontrol edin. Her yöneticide yeşil 2FA işareti olmalı. Yoksa “2FA'yı sıfırla” seçeneğini kullanın ve yeniden kurmasını isteyin.
+h18	Devir durumu
+h19	Burada kimin hâlâ 2FA'sız olduğunu, nelerin kurulduğunu ve neyin eksik olduğunu bir bakışta görürsünüz. Sonda buraya geri döneceğiz.
+h20	Claude ve benzerleri için anahtarlar
+h21	Ajans anahtarları Claude'a (MCP) ve diğer programlara erişim verir. Tanımadığınız veya eski anahtarları silin. Yeni anahtarlar yalnızca bir kez gösterilir, hemen şifre yöneticisine kaydedin.
+h22	Alt hesabın API anahtarları
+h23	Her alt hesapta aynısını yapın: tanımadığınızı silin. “Son kullanım” neyin hâlâ gerekli olduğunu gösterir.
+h24	{brand} dışındaki hesaplar
+h25	Firmaya ait tüm hesapları listeleyin: alan adı sağlayıcısı, sunucu (örn. Hostinger), Stripe, Twilio, Meta, Google, Anthropic, e-posta kutusu. Her biri için: giriş bilgileri şifre yöneticisinde, 2FA açık, fatura ve iletişim e-postası güncel olmalı.
+h26	Giriş bilgilerinin yeri: şifre yöneticisi, asla notlar veya e-postalar değil
+h27	Kendi erişiminizi 2FA ve yedek kodlarla güvene alma
+h28	Yabancı cihazlardan çıkış yapma
+h29	Erişimleri, yöneticileri ve anahtarları kontrol etme
+h30	Özellikler: güvenlik
+h31	Ajansa genel bakış
+h32	Projeler ve müşteriler, proje değiştirici, Ctrl+K ve her projenin Claude oturumları.
+h33	Tüm projeler
+h34	Her kart bir proje veya müşteridir (alt hesap): durum, web sitesine erişilebilirlik, açık fırsatlar, görevler ve mesajlar. Tek tıkla içine geçersiniz.
+h35	Projeniz
+h36	Her projenin bir künyesi vardır: bu nedir, işler nasıl gidiyor, ne nerede.
+h37	Proje değiştirici
+h38	Sol üstten projeler arasında geçiş yaparsınız, arama da vardır. Son kullanılanlar üsttedir.
+h39	Ctrl+K
+h40	Komut çubuğu projeleri, sayfaları, belgeleri ve Claude oturumlarını bulur.
+h41	**Git** seçeneğine tıklayın veya Ctrl+K tuşlarına basın.
+h42	Deneyin
+h43	Bir projenin adını yazın ve Enter'a basın. Esc çubuğu kapatır.
+h44	Claude oturumları
+h45	Birçok projenin, üzerinde çalışılan bir Claude oturumu (claude.ai/code) vardır. Linki burada ve Claude butonunda bulunur; böylece süren geliştirmeyi de devralırsınız.
+h46	Belgeler ve artefaktlar
+h47	Projeye ait raporlar, konseptler ve Claude artefaktları. Devralırken hepsini bir kez okuyun.
+h48	Müşteriler
+h49	Kişileri, web siteleri ve giriş bilgileriyle tüm müşteriler. Yeni müşterileri de burada oluşturursunuz.
+h50	Tüm projelerde
+h51	Kişiler, fırsatlar, görevler ve belgeler tüm projeleri kapsayan listelerde de bulunur; sabah genel bakışı için pratiktir.
+h52	Yardım hep yanınızda
+h53	Bir sayfada takıldınız mı? Sağ üstteki **?** simgesine tıklayın, ilgili tur oradan başlar.
+h54	Tüm projeleri ve müşterileri bulma
+h55	Proje değiştirici ve Ctrl+K ile hızlıca geçiş yapma
+h56	Bir projenin Claude oturumlarının ve belgelerinin yeri
+h57	Projeler arası listeleri kullanma
+h58	Ajans olarak
+h59	Günlük rutin
+h60	Her sabah 15 dakikalık tur: gelen kutusu (WhatsApp ve çağrılar dahil), görevler, randevular, pipeline, destek talepleri ve kendi gösterge paneliniz.
+h61	Sabah turu
+h62	Her sabah aynı tur, yaklaşık 15 dakika: 1. gösterge paneli, 2. gelen kutusu, 3. cevapsız çağrılar, 4. görevler, 5. randevular, 6. pipeline ve müşteri hizmeti veriyorsanız 7. destek talepleri. Birden fazla projede önce ajans genel bakışı.
+h63	1. Gösterge paneli
+h64	Bir bakış yeter: yeni kişiler, mesajlar, randevular, ciro. Sıra dışı rakamlar mı var? Peşine düşün.
+h65	2. Gelen kutusu: yalnızca yeniler
+h66	E-posta, SMS, WhatsApp, Messenger, Instagram, sohbet ve çağrıların hepsi buraya düşer.
+h67	**Yeni** seçeneğine tıklayın.
+h68	Sırayla halledin
+h69	Yukarıdan aşağıya: açın, yanıtlayın veya görev olarak not edin. “Taslaklar” altında AI asistanının yanıtları ve içe aktarılan e-posta taslakları onayınızı bekler.
+h70	Yanıtlama
+h71	Konuşmanın altında kanalı seçin ve yazın. WhatsApp'ta 24 saatlik pencere geçerlidir, sonrasında yalnızca şablonla yazabilirsiniz.
+h72	3. Cevapsız çağrılar
+h73	Arayıp kimseye ulaşamayanlar; sesli mesajlarını dinleyebilirsiniz.
+h74	**Cevapsız** seçeneğine tıklayın.
+h75	Geri arama
+h76	“Geri ara” önce sizi (telefon veya tarayıcı) çaldırır, sonra bağlar.
+h77	4. Görevler
+h78	Bugün hangi görevin son günü, hangisi gecikmiş (kırmızı)? Biteni işaretleyin, yenisini tarihle oluşturun.
+h79	5. Randevular
+h80	Yaklaşan randevular. Randevudan sonra durumunu ayarlayın (geldi / gelmedi); bu gösterge paneline yansır ve iş akışı başlatabilir.
+h81	6. Pipeline
+h82	Fırsatları ilerletin, değerleri güncelleyin, kazanılanları ve kaybedilenleri işaretleyin. Bakımlı bir pipeline ciro tahmininizdir.
+h83	7. Destek talepleri
+h84	Destek veriyorsanız “Önce SLA” ile sıralayın ve “Atanmadı” ile filtreleyin; risk altındakiler önce ele alınır. Ayrıntılar “Müşteri hizmeti ve destek” bölümünde.
+h85	Sabah gösterge paneliniz
+h86	**Raporlar** altında tek tıkla şablondan bir gösterge paneli oluşturur (örn. “Satış” veya “Aktivite”) ve “E-postayla” ile her sabah size gönderilmesini sağlarsınız.
+h87	Tüm projeler bir arada
+h88	Birden fazla projede: Ajans → Görevler tüm projelerin açık görevlerini gösterir, gecikmişler en üsttedir.
+h89	İpucu: telefona anlık bildirim
+h90	Anlık bildirimleri açın, böylece sürekli bakmanız gerekmez: yeni mesajlar, günü gelen görevler, ödemeler.
+h91	Sabah turunun sabit sırası
+h92	Okunmamış mesajları ve cevapsız çağrıları halletme
+h93	Görev ve randevuları takip etme
+h94	Pipeline'ı güncel tutma
+h95	Raporlar altında kendi gösterge panelinizi kullanma
+h96	Özelliklere genel bakış
+h97	Müşteriler ve projeler
+h98	Kişi ve firma profilleri, özel nesneler ve özellikler, proje künyesi, web sitesi izleme, belgeler ve Claude artefaktları.
+h99	Müşteri bulma
+h100	Ad, e-posta, telefon veya firma: arama hepsini bulur.
+h101	Bir müşteri arayın, örn. “Anna”.
+h102	Aç
+h103	Satıra tıklayınca tüm verileri ve geçmişiyle kişi profili açılır.
+h104	Bir kişiye tıklayın.
+h105	Profil
+h106	Tüm veriler, özel alanlar, etiketler, “Rahatsız etmeyin” ve işlemler: arama, değerlendirme isteme, fatura yazma.
+h107	Geçmiş
+h108	Müşteriyle yaşanan her şey: mesajlar, randevular, formlar, satın almalar, notlar, görevler. Önemli müşterilerde hepsini bir kez okuyun.
+h109	Etiketler
+h110	Etiketler bültenleri, iş akışlarını ve kurs erişimlerini yönetir. Bilinçli değiştirin; örneğin kaldırılan bir etiket kurs erişimini iptal edebilir.
+h111	Firmalar
+h112	Kişiler firmalara bağlıdır; bu, “Firma” alanı veya e-posta alan adı üzerinden otomatik olur. Firma sayfası bir firmanın tüm kişilerini, fırsatlarını, destek taleplerini ve görevlerini gösterir.
+h113	Yinelenen firmalar
+h114	Devralmadan sonra firmalar sık sık iki kez görünür (“Örnek Ticaret” ve “Örnek”). Adını arayın ve firma sayfasında “Birleştir” ile birleştirin.
+h115	Özel nesneler
+h116	Projeler, sözleşmeler veya araçlar gibi özel nesneler var mı? Burada ve kenar çubuğunda bulunurlar; kayıtları ve kişi ile firma ilişkileriyle birlikte.
+h117	Proje künyesi
+h118	Proje nedir, hedefleri, linkleri, sunucuları hangileri? Güncel tutun; firmanın belleğidir.
+h119	Web sitesi izleme
+h120	Yeşil = web sitesi yanıt veriyor. Her 10 dakikada bir kontrol edilir; site çökerse uyarı alırsınız.
+h121	Web sitesini girin
+h122	Adres eksikse izleme de kapalıdır.
+h123	Konseptler, raporlar ve Claude artefaktları. Claude raporları MCP araçlarıyla doğrudan buraya bırakır.
+h124	Tüm belgeler
+h125	Tüm projelerin tüm belgeleri tek yerde; Ctrl+K ile de bulunur.
+h126	Özellikler
+h127	Bir bilgi mi eksik (örn. “Sözleşme bitişi”)? Özellikler altında kişiler, firmalar, fırsatlar ve özel nesneler için gruplar ve yardım metniyle kendi alanlarınızı oluşturursunuz.
+h128	Müşteri bulup hakkındaki her şeyi görme
+h129	Etiket ve notları doğru kullanma
+h130	Firmalar, özel nesneler ve özellikler
+h131	Proje künyesini güncel tutma
+h132	Web sitesi izleme, belgeler ve Claude artefaktları
+h133	Özellikler: kişiler ve projeler
+h134	Pazarlama
+h135	E-posta tasarımcılı kampanyalar, Social Planner, iş akışları, ilişkilendirme, satış ortakları, reklam, aday puanlama ve pazarlama raporları.
+h136	Şu anda neler çalışıyor?
+h137	Devralırken önce otomatik olarak neler olduğuna bakın: aktif iş akışları, planlanmış kampanyalar, planlanmış sosyal medya gönderileri. Önce anlayın, sonra değiştirin.
+h138	Kampanyalar
+h139	E-posta veya SMS ile bültenler. Planlanmış kampanyalar kendiliğinden gönderilir; hâlâ uygun olup olmadıklarını kontrol edin.
+h140	Şablonlar ve tasarımcı
+h141	Gelen kutusu ve her iş akışı şablonları kullanır. Şablonlar e-posta tasarımcısıyla hazırlanır (kendi turu vardır).
+h142	Otomasyonlar
+h143	İş akışları arka planda çalışır: örn. karşılama e-postaları, hatırlatmalar, “Cevapsız çağrı → SMS”. Durumu “aktif” olan gerçekten çalışıyordur.
+h144	Listeyi kontrol edin
+h145	Her aktif iş akışını bir kez açın: tetikleyici, adımlar, geçmiş. Artık kimsenin ihtiyaç duymadığını silmek yerine duraklatın.
+h146	Social Planner
+h147	Instagram, Facebook, LinkedIn ve benzerleri için planlanmış gönderiler aylık takvimde.
+h148	Müşteriler nereden geliyor?
+h149	İlişkilendirme, kaynağa, kampanyaya veya huniye göre müşteri adaylarını, fırsatları ve ciroyu gösterir; üçüncü taraf takibi olmadan.
+h150	Reklam
+h151	Meta veya Google reklamları bağlıysa: her kampanya için aday başına maliyet ve reklama harcanan her euro başına ciro. Böylece hangi reklamın değdiğini görürsünüz.
+h152	Satış ortakları
+h153	Sizi tavsiye eden iş ortakları komisyon alır. Ayda bir komisyonları onaylayıp ödeyin.
+h154	Aday puanlama
+h155	Uygun özellikler ve aktivite için verilen puanlar kimin satın almaya hazır olduğunu gösterir. MQL veya SQL gibi bir eşikten itibaren bir iş akışı satış ekibini bilgilendirebilir; kuralların ve eşiklerin hâlâ doğru olduğunu kontrol edin.
+h156	Pazarlama gösterge paneli
+h157	“Pazarlama” şablonu yeni müşteri adaylarını, aday → fırsat oranını, kaynağa göre adayları ve kampanya performansını gösterir; tek tıkla kendi gösterge paneliniz olur.
+h158	Daha derine inin
+h159	Her bölüm için alıştırmalı bir modül turu vardır: Kampanyalar, E-posta tasarımcısı, İş akışları, “Webhook alındı”, Social Planner, İlişkilendirme, Satış ortakları, Aday puanlama ve Raporlar.
+h160	Kampanya ve iş akışlarında şu anda çalışanlar
+h161	Bülten ve şablonların hazırlandığı yer
+h162	Sosyal medya gönderilerini planlama
+h163	Müşterilerin nereden geldiği ve reklamın maliyeti
+h164	Hangi adayların satın almaya hazır olduğu (aday puanlama)
+h165	İlişkilendirme, satış ortakları ve reklam
+h166	Siteler ve huniler
+h167	Sayfa oluşturucu, blog, A/B testleri, formlar, takvimden randevu alma ve özel alan adları.
+h168	Tüm sayfalar
+h169	Huniler (kayıt → teşekkür gibi sıralı sayfalar) ve eksiksiz web siteleri. Her kart görüntülenmeyi ve alan adını gösterir.
+h170	Liste
+h171	Her web sitesini bir kez açıp “Canlı ↗” seçeneğine tıklayın: her şey doğru görünüyor mu, künye ve gizlilik metni doğru mu?
+h172	Düzenleme
+h173	Sayfalar canlı önizlemeli bloklardan oluşur (hero, metin, görsel, form, takvim, SSS, fiyatlar …). “Huniler ve siteler” turu bunu adım adım gösterir.
+h174	Blog
+h175	Her web sitesinin bir blogu vardır (editörde “Blog” sekmesi). Yazılar planlanabilir; Claude taslak yazabilir.

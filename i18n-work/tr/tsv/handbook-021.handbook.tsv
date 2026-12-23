@@ -1,0 +1,154 @@
+h3209	Sohbetler **Konuşmalar**'a, kendi kanal simgesiyle düşer. Yanıtlar ziyaretçinin sohbet balonunda hemen görünür.
+h3210	Geceleri yapay zeka yanıtlar
+h3211	Çalışma saatleri dışında AI asistanı yanıt versin istiyorsanız bunu burada, “Canlı sohbet botu” altında, ekibe devretme seçeneğiyle ayarlarsınız.
+h3212	Sohbeti açma ve tasarlama
+h3213	Başka web siteleri için ekleme kodu
+h3214	Sohbetlerin düştüğü yer (gelen kutusu)
+h3215	Canlı sohbette AI asistanı
+h3216	Rolü, 2FA durumu ve alt hesaplarıyla tüm erişimler. **Yöneticiler** her şeyi görür, bu yetkiyi idareli verin.
+h3217	Yeni erişim
+h3218	Çalışanlar veya müşteriler için bir erişim; herkes kendi erişimini alır.
+h3219	**+ Kullanıcı** seçeneğine tıklayın.
+h3220	Rol
+h3221	“Ekip üyesi” yalnızca seçilen alt hesapları ve bölümleri görür. “Yönetici” ajans dahil her şeyi görür.
+h3222	Bölümler
+h3223	Erişimin hangi bölümleri kullanabileceği, örn. yalnızca Kişiler, Takvim ve Gelen kutusu. Geri kalan her şey gizlenir.
+h3224	Şifrelerle ilgili bir not
+h3225	Şifreleri asla e-postayla düz metin olarak göndermeyin. Daha iyisi: şifre yöneticisinden paylaşın veya telefonda söyleyin ve değiştirmesini isteyin.
+h3226	Alt hesaplar
+h3227	Kendi verileri olan ayrı firmalar veya müşteriler. Silmek alt hesabın **tüm** verilerini kaldırır; önce yedek alın.
+h3228	Kimin yönetici, kimin ekip üyesi olduğu
+h3229	Alt hesapları ve bölümleriyle yeni erişimler oluşturma
+h3230	Bir ekip üyesinin 2FA'sını sıfırlama
+h3231	Alt hesap oluşturma ve silme
+h3232	Bulut hesabı
+h3233	Aboneliğiniz ve verilerinizle ilgili her şey burada. Tüm özellikler her pakete dahildir.
+h3234	Bulut hesabı yalnızca barındırılan sürümde vardır. Kendiniz barındırıyorsanız her şeyi abonelik olmadan kendiniz yönetirsiniz.
+h3235	Paketiniz
+h3236	Paket, durum, yenileme ve kullanımınız. Adil kullanım sınırları açıkça görünür; özellikler asla kilitlenmez.
+h3237	Başlayalım
+h3238	Kontrol listesi ilk adımlarda size yol gösterir: firma bilgileri, e-posta gönderimi ve gerekirse ödeme.
+h3239	Her şey tamamlandığı için kontrol listesi kalktı.
+h3240	Paket ve faturalar
+h3241	Burada paket değiştirir, aylık veya yıllık ödeme yapar ve faturaları indirirsiniz.
+h3242	**Paket ve faturalar** seçeneğine tıklayın.
+h3243	Paketleri karşılaştırın
+h3244	Paket değiştirince Stripe ücreti orantılı hesaplar. Dönem sonu için istediğiniz zaman iptal edebilirsiniz; neden belirtmeniz bize yardımcı olur ama zorunlu değildir.
+h3245	Ekip
+h3246	Hesabınızda kimlerin çalıştığı.
+h3247	**Ekip** seçeneğine tıklayın.
+h3248	Kullanıcı davet edin
+h3249	Team paketinden itibaren kullanıcı başına ücret yoktur. Davet e-postayla gelir; isterseniz bir üye Personel bölümünü de görebilir.
+h3250	Veriler ve hesap
+h3251	Dışa aktarma, destek erişimi, sözleşmeler ve silme.
+h3252	**Veriler ve hesap** seçeneğine tıklayın.
+h3253	Dışa aktarma
+h3254	Tüm verileriniz JSON ve CSV içeren bir ZIP olarak; hesap salt okunur olsa bile her zaman. Şifreler ve anahtarlar asla dahil edilmez.
+h3255	Destek erişimi
+h3256	Varsayılan olarak sağlayıcıdan kimse hesabınıza giremez. Erişimi yalnızca yardıma ihtiyaç duyduğunuz süre için açın. Her erişim işlem günlüğünüzde yer alır.
+h3257	Hesabı silme
+h3258	Abonelik hemen sona erer, bir süre sonra tüm veriler kalıcı olarak silinir. O zamana kadar silmeyi geri alabilirsiniz. Saklamak istediklerinizi önceden dışa aktarın.
+h3259	Paketi, kullanımı ve faturaları bulma
+h3260	Ek ücret olmadan ekip üyesi davet etme
+h3261	Tüm verilerinizi dışa aktarma
+h3262	Destek erişimi verme ve hesabı silme
+h3263	Barındırılan bulut sürümü
+h3264	Veri taşıma asistanı
+h3265	Burada verilerinizi eski aracınızdan {brand} ortamına getirirsiniz: etiket ve alanlarıyla kişiler, listeler, fırsatlar, şablonlar veya kurslar; kaynağın sunduklarına göre. Siz onaylamadan hiçbir şey aktarılmaz.
+h3266	Hedef alt hesap
+h3267	Her veri taşıma tam olarak bir alt hesaba gider. Birden çok müşteriniz varsa verilerin nereye gideceğini burada seçersiniz; bağlantılar ve veri taşımaları alt hesap bazında ayrıdır.
+h3268	Hedefi yalnızca birden çok alt hesap varsa görürsünüz; yoksa her şey tek hesabınıza gider.
+h3269	Dört adım
+h3270	Kaynağı seçin, bağlayın veya dosya yükleyin, önizlemeyi kontrol edin, taşımayı başlatın. Üstteki adımlardan istediğiniz zaman geri dönebilirsiniz.
+h3271	Kaynağı seçin
+h3272	24 araç arayüzü üzerinden bağlıdır: Mailchimp, Klaviyo, Brevo ve KlickTipp'ten Zendesk, Salesforce ve Zoho'ya, monday.com, ClickUp, Notion, Airtable, Typeform, Calendly, Lexware Office ve sevDesk'e kadar. Birçoğunda erişim olmadan da olur: dışa aktarma dosyasını yükleyerek (CSV, JSON, HTML veya ZIP).
+h3273	“Yeni veri taşıma” ile kaynak listesini yeniden açın.
+h3274	Bağlayın veya yükleyin
+h3275	API anahtarıyla (şifrelenmiş saklanır ve yalnızca taşıma için okunur) veya dışa aktarma dosyasıyla. Sağda anahtarı nerede bulacağınız, altta ise nelerin taşınmayacağı yazar.
+h3276	Önce bir kaynak seçin.
+h3277	Dışa aktarma dosyaları
+h3278	Dosyanın türü algılanır, isterseniz değiştirebilirsiniz. Dosyalar kişisel veri içerdiği için yalnızca sunucunuzda durur ve içe aktarmadan sonra silinir.
+h3279	Bunu görmek için “Dışa aktarma dosyası yükle” seçeneğine geçin.
+h3280	Neler taşınsın?
+h3281	Aktarmak istediklerinizi işaretleyin. Her bölümde ne olacağı yazar; örneğin abonelikten çıkanlar “Rahatsız etmeyin” olur. Otomasyonlar her zaman yalnızca “lütfen kontrol edin” notlu taslak olarak gelir.
+h3282	Önizleme bağlantı kurulduktan sonra görünür.
+h3283	Hiçbir şey gönderilmez
+h3284	Görevler, randevular, form yanıtları, destek talepleri ve sayfalar doğrudan kaydedilir: e-posta, bildirim veya iş akışı başlamadan. Takvimler pasif gelir, muhasebe belgeleri yalnızca kişinin geçmişinde kayıt olarak görünür. O zamandan beri kendiniz değiştirdikleriniz, ikinci çalıştırmada bıraktığınız gibi kalır.
+h3285	Kaynaktaki sayılar
+h3286	Eski araçta bu kadar kayıt var. Önceki bir taşımadan bilinenler ikinci kez oluşturulmak yerine güncellenir; {brand} kişileri e-posta veya telefon numarasından tanır.
+h3287	Alanları eşleştir
+h3288	Kaynaktaki her alan bir hedef alır: standart alan, mevcut özel alan, etiket, not veya “Yeni özel alan oluştur”. Otomatik eşleştirme hazır gelir, yalnızca uymayanları değiştirirsiniz.
+h3289	Eşleştirme, kişiler dahil olduğunda önizlemede görünür.
+h3290	Kişi zaten varsa taşıma varsayılan olarak yalnızca boş alanları doldurur. İsterseniz aktarılan tüm kişilere, sonradan bulabilmeniz için bir etiket eklenir.
+h3291	Ayarlar önizlemede görünür.
+h3292	Deneme
+h3293	Deneme kaynağı okur ve ne olacağını gösterir; hiçbir şey yazılmaz. İlk gerçek içe aktarmadan önce iyi bir fikirdir.
+h3294	Deneme önizlemededir.
+h3295	İçe aktarın ve izleyin
+h3296	İçe aktarma arka planda ilerleme göstergesiyle çalışır. Duraklatıp daha sonra tam kaldığı yerden devam edebilirsiniz; sunucunun yeniden başlaması onu yalnızca keser. Sonrasında notlarla birlikte rapor hazır olur.
+h3297	İçe aktarma önizlemeden başlatılır.
+h3298	Geri al
+h3299	Tüm veri taşımaları listededir. Bir taşıma tek adımda geri alınabilir: yeni oluşturulanlar silinir, tamamlanan kişiler eski değerlerine döner.
+h3300	Bir veri taşıma yapıldığında geçmiş burada görünür.
+h3301	Bir aracı anahtarla bağlama veya dışa aktarma dosyası yükleme
+h3302	Önizlemede nelerin taşınacağını görme ve alanları eşleştirme, yenilerini de oluşturma
+h3303	Deneme ile hiçbir şey yazmadan kontrol etme
+h3304	Veri taşımayı duraklatma, sürdürme ve gerekirse tamamen geri alma
+h3305	HyperLevel'e veri taşıma
+h3306	E-posta teslimatı
+h3307	Gmail, Yahoo ve benzerleri, düzgün kurulmamış alan adlarından gelen e-postaları ayıklar. Burada bunu uzmanlık bilgisi olmadan, Almanca talimatlarla kontrol edersiniz.
+h3308	Göndereniniz
+h3309	Gönderen adresi ve gönderim sağlayıcısı Ayarlar → E-posta ve SMS'ten gelir. Kontrol edilen, @ işaretinden sonraki alan adıdır.
+h3310	Alan adını kontrol edin
+h3311	Tek tıkla SPF, DKIM, DMARC ve MX, DNS sorgusuyla kontrol edilir. Hiçbir şey değiştirilmez; şifre veya anahtar da gerekmez.
+h3312	Gönderen alan adı zaten listede, devam edelim.
+h3313	Sonuç
+h3314	Her alan adı için genel durumu ve her kontrol için bir trafik ışığı görürsünüz. “Hata” bunun düzeltilmesi gerektiği, “Kontrol et” ise bir öneri veya küçük bir ayrıntı demektir.
+h3315	Önce bir alan adını kontrol edin.
+h3316	Trafik ışıkları
+h3317	SPF gönderim sağlayıcınızın göndermesine izin verir, DKIM e-postaları imzalar, DMARC posta kutularına sahte iletilerde ne yapılacağını söyler, MX alan adının e-posta alabildiğini gösterir.
+h3318	Kayıtları kopyalayın
+h3319	Eksik olan, hazır bir DNS kaydı olarak gösterilir: “Kopyala” ile tür, ad ve değer. Bunu alan adınızın bulunduğu sağlayıcıda oluşturun; geçerli olması çoğu zaman yalnızca birkaç dakika sürer.
+h3320	Her şey yolunda, kopyalanacak bir şey yok.
+h3321	Yeniden kontrol et
+h3322	Kayıtları ekledikten sonra yeniden kontrol edin. Kırmızı kalırsa notları okuyun: çoğunlukla kayıt henüz DNS'te yoktur veya ada alan adı iki kez eklenmiştir.
+h3323	Başka bir alan adı
+h3324	Başka bir alan adından da gönderiyorsanız buraya girin. Gönderim sağlayıcısını ve gerekirse DKIM seçicisini de belirtebilirsiniz.
+h3325	Sağlayıcıların istedikleri
+h3326	Kampanyalarda {brand}, e-posta başlığındaki tek tıkla abonelikten çıkma linkini (RFC 8058) otomatik ekler. Alan adında hâlâ sorun varsa kampanyaların gönderim penceresinde de bir uyarı görürsünüz.
+h3327	Alan adınızın SPF, DKIM, DMARC ve MX ayarlarının doğru olup olmadığını kontrol etme
+h3328	DNS kayıtlarını kopyalayıp alan adı sağlayıcısına girme
+h3329	Her şey yeşil olana kadar yeniden kontrol etme
+h3330	Gmail ve Yahoo'nun ne istediğini anlama
+h3331	Ajans sunucusu
+h3332	Ajans, kendi barındırdığı Cognee sunucusunun adresini ve erişim bilgilerini buraya girer; en iyisi HyperLevel için ayrı bir Cognee kullanıcısıdır. Şifre şifrelenmiş olarak saklanır ve bir daha gösterilmez.
+h3333	Test; erişilebilirliği, erişim denetimini (ENABLE_BACKEND_ACCESS_CONTROL), girişi ve dataset listesini kontrol eder ve sorunun nerede olduğunu söyler. Erişim denetimi yoksa HyperLevel hiçbir şey göndermez.
+h3334	Önce adresi ve erişim bilgilerini kaydedin.
+h3335	Tüm alt hesaplar bir bakışta
+h3336	Kim neyi paylaşıyor, kaç kayıt var, son senkronizasyon ve hatalar. Kapatabilir, Cognee'deki verileri silebilir ve bir alt hesaba kendi Cognee erişimini verebilirsiniz.
+h3337	Bağlantı kurulduğunda görünür.
+h3338	Bu alt hesabın belleği
+h3339	Varsayılan olarak kapalıdır. Siz açıp veri türlerini seçmeden hiçbir şey aktarılmaz; aktarılanlar bu alt hesabın kendi dataset'lerine gider, asla başkasınınkine değil.
+h3340	Neler paylaşılıyor
+h3341	Yalnızca wiki önceden seçilidir. Notları, destek taleplerini, kurs içeriklerini, görüşmeleri ve kişileri tek tek açarsınız; kişisel veri içeren türler işaretlidir. E-posta adresleri, telefon numaraları ve IBAN'lar gönderilmeden önce karartılabilir.
+h3342	Paylaşımlar ancak “Kaydet” ile değişir. Bir paylaşımı sonlandırırsanız HyperLevel, Cognee'ye aktarılmış verileri silmeyi önerir.
+h3343	Belleğe sor
+h3344	Tek cümleyle bir soru sorun. Kaynak ve linkiyle birlikte kısa metin parçaları alırsınız. “Yanıt oluştur” seçeneği ayrıca Cognee sunucusundaki modelin yanıtlamasını sağlar.
+h3345	Ajans Cognee'yi kurduğunda ve siz belleği açtığınızda görünür.
+h3346	Durum ve işlem günlüğü
+h3347	Veri türü başına durum, sayı, son senkronizasyon, hatalar ve sunucuda erişim denetimi yoksa bir uyarı. Altında son işlemler; yalnızca sayılar, asla içerik.
+h3348	Belleğe alınan notlar
+h3349	Özellikle belleğe alınmasını istediğiniz kısa notlar; AI ajanı da bunu yapabilir. Ayrıca HyperLevel'de de durur ve buradan silinebilir; silindiğinde Cognee'den de kaybolur.
+h3350	Bunun için “Belleğe alınan notlar (elle)” seçeneğini paylaşıma açın.
+h3351	Bir alt hesabın neler paylaştığı ve varsayılan olarak hiçbir şey paylaşmadığı
+h3352	Veri türlerini paylaşıma açma, karartmayı ve “Cognee'deki verileri sil” seçeneğini kullanma
+h3353	Belleğe soru sorma ve kaynakları açma
+h3354	Durumu ve işlem günlüğünü okuma
+h3355	Satış
+h3356	**Satış** altında diziler, teklifler, kotalar, mükerrer kayıt asistanı ve erişim kuralları yer alır. Dizilerle başlıyoruz.
+h3357	Dizileriniz
+h3358	Her kart bir adım dizisidir. Gönderim, sorumlu kişinin **kişisel posta kutusundan** yapılır; böylece mesajlar normal e-posta gibi gelen kutusuna düşer.
+h3359	Yeni dizi
+h3360	Bir ad verin ve adımları belirleyin.
+h3361	**Yeni dizi** seçeneğine tıklayın.
+h3362	Mesajların türü

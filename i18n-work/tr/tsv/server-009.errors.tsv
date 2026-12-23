@@ -186,7 +186,7 @@ s2597	Bu şablon bu alt hesapta zaten yüklendi
 s2598	Geçersiz maaş (sent cinsinden)
 s2599	IBAN geçersiz
 s2600	Çalışan bulunamadı
-s2601	“Personel (çalışanlar, devamsızlıklar)” için erişim yok. Bu bölüm bu giriş için ayrıca açılmalı
+s2601	“Personel (çalışanlar, izinler)” için erişim yok. Bu bölüm bu giriş için ayrıca açılmalı
 s2602	Geçersiz eyalet
 s2603	Devredilebilecek en fazla gün sayısı: 0 ile 60 arası
 s2604	Hassas verilere erişebilen kişilerin listesini yalnızca yöneticiler ve halihazırda yetkili olanlar değiştirebilir
@@ -202,21 +202,21 @@ s2613	Lütfen hassas alanları PUT /api/hr/employees/:id/sensitive üzerinden de
 s2614	Dosya sunucuda eksik
 s2615	Belge bulunamadı
 s2616	Talep bulunamadı
-s2617	Devamsızlık türü: {v0}
+s2617	İzin türü: {v0}
 s2618	Lütfen dönemi YYYY-AA-GG biçiminde belirtin
 s2619	Bir talep en fazla bir yılı kapsayabilir
 s2620	Çalışan aktif değil
-s2621	Geçmişteki izni yalnızca İK girebilir
+s2621	Geçmişteki yıllık izni yalnızca İK girebilir
 s2622	Bu dönemde iş günü yok (hafta sonu, resmi tatil veya çalışılmayan gün)
-s2623	{v0} tarihinde zaten bir devamsızlık var
+s2623	{v0} tarihinde zaten bir izin kaydı var
 s2624	Bu talep için karar zaten verildi
 s2625	Kendi taleplerinizi onaylayamazsınız
 s2626	Talepler hakkında yalnızca İK ve yöneticiler karar verebilir
 s2627	Bu talep artık aktif değil
 s2628	Yalnızca kendi talepleriniz geri çekilebilir
-s2629	Başlamış veya geçmiş devamsızlıkları yalnızca İK değiştirebilir
+s2629	Başlamış veya geçmiş izinleri yalnızca İK değiştirebilir
 s2630	Yalnızca açık veya onaylanmış talepler değiştirilebilir
-s2631	Kendi onaylanmış devamsızlıklarınızı değiştiremezsiniz
+s2631	Kendi onaylanmış izinlerinizi değiştiremezsiniz
 s2632	Geçersiz dönem (from/to, YYYY-AA-GG biçiminde)
 s2633	Tek seferde en fazla bir yıl
 s2634	En az bir madde gerekli

@@ -1,0 +1,166 @@
+h818	**Raporlar** bölümünü açın ve **CEO-Cockpit (SaaS)** panelini seçin.
+h819	En önemli SaaS metriklerini okuma
+h820	Sabit sorularla 30 dakikalık haftalık değerlendirme yapma
+h821	Raporu e-postayla otomatik alma
+h822	Çift onay (double opt-in), sürümlü rıza metinleri, çerez bandı, künye ve gizlilik metni. Her rıza, zamanı ve metniyle kanıtlanabilir şekilde saklanır.
+h823	Veri işleme sözleşmesi (AVV)
+h824	Müşteri verilerini sizin adınıza işleyen her hizmet (barındırma, e-posta gönderimi, AI sağlayıcıları) için bir AVV gerekir. Wiki'de veya yardım makalesi olarak bir liste tutun.
+h825	Saklama
+h826	Faturalar ve muhasebe belgeleri: genellikle 8 veya 10 yıl, ticari yazışmalar 6 yıl. Rızası olmayan reklam kişileri: silin. Kesin süreleri mali müşaviriniz netleştirir.
+h827	GoBD
+h828	Kesinleştirilen faturalar ve muhasebe kayıtları değiştirilemez; düzeltmeler iptal ve alacak dekontuyla yapılır, her değişiklik işlem günlüğünde yer alır. Yine de süreç dokümantasyonunu kendiniz yazarsınız.
+h829	Bu kursun sınırları
+h830	Bu kurs danışmanlığın yerini tutmaz. Vergi soruları mali müşavire, hukuk soruları avukata sorulmalıdır.
+h831	Çift onay metnini kontrol edin, künye ve gizlilik bilgilerini girin ve AVV listenizi (barındırma, e-posta, yapay zeka, ödeme) Wiki'ye yazın.
+h832	**Ayarlar → Rıza ve hukuk** bölümünü açın.
+h833	Rızaları ve çift onayı kanıtlanabilir hale getirme
+h834	AVV'nin ne zaman gerektiğini bilme
+h835	Saklama sürelerini ve GoBD ilkelerini bilme
+h836	Mali müşavire veya avukata ne zaman danışılacağı
+h837	Tek tek yetkiler yerine roller
+h838	Roller halinde düşünün: Destek (gelen kutusu, destek talepleri, bilgi bankası), Satış (kişiler, fırsatlar), Muhasebe (faturalar, muhasebe). Her yeni kişi bir rol alır, özel yetki almaz.
+h839	{brand} şablonları
+h840	Burada **Software- & SaaS-Firma (HQ)** (yazılım ve SaaS firması) şablonu bulunur; tek tıkla bir alt hesaba yüklenir. Kendi geliştirdiğiniz hali altında snapshot olarak kaydedersiniz.
+h841	Ajans modu
+h842	Ajans iş ortakları kendi alt hesaplarını alır: bir snapshot'tan, kendi girişleriyle ve isterlerse kendi markalarıyla.
+h843	İşe alım mı, otomasyon mu?
+h844	Pratik kural: bir iş haftada 10 saatten fazla zamanınızı alıyor ve otomatikleştirilemiyorsa bir kişiye ihtiyaç vardır. Çoğunlukla önce destek, sonra satış.
+h845	İşe yarayanı belgeleyin
+h846	İyi yürüyen her rutin Wiki'ye girmelidir; böylece başka biri devralabilir. Company playbook bunun başlangıç noktasıdır.
+h847	HQ alt hesabınızı “HQ – bugünkü durum” adlı bir snapshot olarak kaydedin ve ilk hangi rol için işe alım yapacağınızı Wiki'ye yazın.
+h848	**Ajans → Snapshot'lar** bölümünü açın ve **Snapshot oluştur** seçeneğine tıklayın.
+h849	Yetkileri rollere göre verme
+h850	Snapshot ve şablonlarla tekrarlanabilir çalışma
+h851	Ajans iş ortaklarını kendi alt hesaplarıyla destekleme
+h852	İşe mi alacağınıza, otomatikleştireceğinize mi karar verme
+h853	Artık hiçbir şey kaybolmuyor
+h854	{brand} yaptığınız her değişikliği hatırlar: görev işaretlemek, kişi silmek, fırsat taşımak. Günler sonra bile geri alabilirsiniz.
+h855	Her değişiklikten sonraki bildirim
+h856	Altta örneğin “Görev … tamamlandı · Geri al” yazar. 8 saniye kalır; fare veya klavye üzerindeyken süre işlemez.
+h857	Bildirim her değişiklikten sonra altta görünür, örneğin bir görevi işaretlediğinizde, ve 8 saniye sonra kaybolur.
+h858	Ctrl+Z
+h859	Ctrl+Z (Mac'te ⌘+Z) son değişikliğinizi geri alır; o sırada bir metin alanına yazmıyorsanız her yerde çalışır. Ctrl+Shift+Z değişikliği yineler.
+h860	Son değişiklikleriniz burada günlere göre sıralıdır: “önce → sonra” ile birlikte.
+h861	**Geçmiş** seçeneğine tıklayın.
+h862	Arama ve filtreleme
+h863	Bir ad arayın veya türe göre filtreleyin: görevler, kişiler, fırsatlar, randevular ve dahası. Yöneticiler isterse herkesin değişikliklerini görür.
+h864	Geçmiş yeniden kapandı. Üstteki **Geçmiş** butonuyla istediğiniz zaman açabilirsiniz.
+h865	Geri yükle
+h866	Tek tıkla eski hal geri gelir. Kayıt o zamandan beri yeniden değiştirildiyse {brand} farkı gösterir ve yine de geri dönmek isteyip istemediğinizi sorar.
+h867	Bir şey değiştirir değiştirmez burada “Geri yükle” görünür.
+h868	Çöp kutusu
+h869	Silinenler (notları, görevleri ve fırsatlarıyla bir kişi, bir form, bir otomasyon) 30 gün çöp kutusunda kalır. Yöneticiler oradan kalıcı olarak da silebilir.
+h870	Geri gelmeyenler
+h871	Gönderilmiş olanlar geri alınamaz: e-postalar, SMS'ler, ödemeler ve yayınlanmış reklamlar. {brand} bu durumda yalnızca durumu sıfırlar ve bunu size bildirir.
+h872	Bir değişikliği alttaki bildirimle veya **Ctrl+Z** ile geri alma
+h873	**Geçmiş** bölümünde neyin ne zaman değiştiğini görme ve geri yükleme
+h874	Silinenleri **Çöp kutusu** bölümünden 30 gün boyunca geri getirme
+h875	Geri getirilemeyenler (gönderilmiş olanlar)
+h876	Bir şey çalışmıyor mu?
+h877	Sağ üstteki **Geri bildirim** ile hata bildirir, soru sorar ve istek iletirsiniz. Kırmızı nokta, ekibin yanıtlarını ve “Yenilikler” bölümündeki haberleri gösterir.
+h878	Buradan “Geri bildirimlerim”, istek listesi ve “Yenilikler” bölümlerine de gidilir.
+h879	**Geri bildirim** seçeneğine tıklayın.
+h880	Bana gösterin
+h881	Hata bildir
+h882	**Ctrl + Shift + F** kısayoluyla daha hızlı olur; her sayfada çalışır.
+h883	**Hata bildir** seçeneğine tıklayın.
+h884	Hata, istek veya soru
+h885	Hataları ve soruları yalnızca ekip görür. İyileştirme isteği ise adınız olmadan istek listesine girer ve başkaları ona oy verir.
+h886	Ne oldu?
+h887	Bir iki cümle yeter. Altına ne beklediğinizi ve hatanın nasıl yeniden oluşturulacağını ekleyebilirsiniz.
+h888	Ne olduğunu kısaca anlatın.
+h889	Ne kadar kötü?
+h890	Önem derecesi ekipteki önceliği belirler; “Beni engelliyor” küçük bir pürüzden daha hızlı ele alınır.
+h891	Ekran görüntüsü
+h892	Bir görsel birçok sözden fazlasını anlatır: **Ctrl + V** ile panodan yapıştırın, bir dosya seçin veya “Ekranı yakala” ile doğrudan bu sayfanın görüntüsünü alın.
+h893	Tanılama verileri
+h894	Sayfa, sürüm, tarayıcı ve son teknik hatalar otomatik olarak gider; form içerikleri veya şifreler asla gitmez. “Görüntüle” ile her şeyi görür, ✕ ile tek tek bilgileri kaldırırsınız.
+h895	Gönder
+h896	Gönderdikten sonra destek talebi numarasını alırsınız. Bu alıştırmada pencereyi sağ üstteki ✕ ile kapatmanız yeterli.
+h897	Geri bildirimlerim
+h898	Tüm geri bildirimleriniz durumlarıyla (Yeni, Onaylandı, Devam ediyor, Çözüldü, Yayınlandı) ve ekibin yanıtlarıyla. Ek bilgi iletebilir veya çözülmüş bir bildirimi yeniden açabilirsiniz.
+h899	Bildirimler
+h900	Durum değişirse veya ekip yanıt verirse bunu burada, anlık bildirimle ve e-postayla görürsünüz. “Hataları otomatik bildir” teknik hataları içerik olmadan ekibe gönderir.
+h901	İstek listesi
+h902	Tüm kullanıcıların tüm istekleri: arayın, bölüme göre filtreleyin, oylara, yeniliğe veya duruma göre sıralayın. ▲ ile oy verirsiniz (bir tık daha oyu geri alır).
+h903	Kendi isteğiniz
+h904	Bir özellik mi eksik? Başlık, kısa açıklama, bölüm ve isterseniz ekran görüntüsü. İsteğin planlandığını veya tamamlandığını siz ve oy veren herkes öğrenir.
+h905	Yol haritası ve Yenilikler
+h906	Yol haritası Fikir → Planlandı → Devam ediyor → Bitti aşamalarını gösterir. “Yenilikler” altında hayata geçirilen istekler ve çözülen hatalar sürüm numarasıyla yer alır.
+h907	Ajans için
+h908	Tüm bildirimler destek alt hesabına destek talebi olarak düşer (“Hatalar ve istekler” pipeline'ı). Talepte bir alan tanılamayı, ekran görüntülerini ve etkilenenleri gösterir; “Mükerrer olarak, aslı …” ve “Çözüldüğü sürüm …” ile.
+h909	Ekran görüntüsü ve tanılama verileriyle hata bildirme
+h910	Tanılama verilerini görüntüleme ve tek tek kaldırma
+h911	Yanıtları ve durumu “Geri bildirimlerim” altında takip etme
+h912	İsteklere oy verme ve kendi isteğinizi iletme
+h913	Yol haritasını ve “Yenilikler” bölümünü okuma
+h914	Hatalar ve istekler
+h915	Her şey bir bakışta
+h916	Gösterge paneli seçili alt hesapta işlerin nasıl gittiğini gösterir; sabah ilk bakış için idealdir.
+h917	Dönem
+h918	Sağ üstte son 7, 30 veya 90 günü mü yoksa tüm yılı mı göreceğinizi seçersiniz.
+h919	Metrikler
+h920	Yeni kişiler, açık pipeline, kazanılanlar, alınan randevular, form gönderimleri, mesajlar, ödenen ciro ve değerlendirmeler.
+h921	Günlük yeni kişiler
+h922	Burada bir düşüş görüyorsanız pazarlama şu sıralar işe yaramıyor ya da bir form bozuk demektir.
+h923	Sıradaki randevular
+h924	Sıradaki randevular ve varsa açık veya gecikmiş görevler. Tek tıkla doğrudan oraya gidersiniz.
+h925	Pipeline
+h926	Hangi aşamada kaç fırsat olduğu ve değerleri.
+h927	Burada henüz fırsat içeren bir pipeline yok.
+h928	Aday kaynakları
+h929	Dönem içindeki kişilerin nereden geldiği (form, web sitesi, tavsiye …). Daha ayrıntılısı **İlişkilendirme** altında.
+h930	Dönemi seçme
+h931	Sekiz metriği yorumlama
+h932	Randevuları, görevleri ve pipeline'ı takip etme
+h933	Kişilerin nereden geldiğini görme
+h934	Her alt hesap bir proje olabilir. Proje hakkında bilinmesi gereken her şey burada yazar; devir için özellikle önemlidir.
+h935	Projenin metrikleri
+h936	Kişiler, açık fırsatlar, açık ve gecikmiş görevler, okunmamışlar ve taslaklar.
+h937	Kayıtlı web sitesi 10 dakikada bir kontrol edilir. Yeşil = erişilebilir. Çökerse uyarı alırsınız; telefona anlık bildirim olarak da.
+h938	Durum
+h939	Fikir, Geliştiriliyor, Beta, Canlı, Duraklatıldı veya Arşivlendi. Arşivlenen projeler listelerden ve değiştiriciden kaybolur.
+h940	Adresi girdiğinizde izleme otomatik başlar.
+h941	Hedefler ve notlar
+h942	Ne zamana kadar neye ulaşılmalı? Altında: açıklama ve serbest notlar.
+h943	Bu projeye ait raporlar, konseptler ve Claude artefaktları. Tek tıkla açılır.
+h944	Projenin claude.ai/code oturumlarının linkleri. Claude butonu veya Ctrl+K ile tek tıkla içindesiniz.
+h945	Hedefli metrikler
+h946	Gerçekleşen ve hedef değerli kendi metrikleriniz, örn. kullanıcı, ciro veya abone sayısı.
+h947	Kod ve sunucular
+h948	Kodun nerede durduğu ve projenin hangi sunucuda çalıştığı. **Asla şifre yazmayın**; yalnızca nerede bulunacaklarını yazın (örn. şifre yöneticisinde).
+h949	Kaydet
+h950	Künyedeki değişiklikler ancak “Kaydet” sonrasında geçerli olur.
+h951	Bir projenin künyesinde neler yazar
+h952	Web sitesi izlemenin işleyişi
+h953	Belgelerin, Claude artefaktlarının ve Claude oturumlarının yeri
+h954	Giriş bilgilerinin künyeye asla yazılmadığı, yalnızca nerede durduklarının not edildiği
+h955	El kitabı: Müşteriler ve projeler
+h956	Tüm kişilerin e-postaları, SMS'leri, site sohbeti, WhatsApp, Messenger ve Instagram mesajları ve çağrıları buraya düşer; en yeni mesaja göre sıralıdır.
+h957	Filtreleme
+h958	Arama, “Yeni” (okunmamış), ★ yıldızlı, **Taslaklar** (örn. AI asistanından veya e-posta içe aktarmadan) ve altında kanal filtresi.
+h959	Her satır bir kişidir. Simge son kanalı, mavi sayı okunmamış mesajları gösterir.
+h960	Bir konuşma açın
+h961	Geçmişi görmek için bir kayda tıklayın.
+h962	Listede bir konuşmaya tıklayın.
+h963	Henüz konuşma yok; alıştırma firmasında örnekler var.
+h964	Üstte kişi, “Ara” butonu, “Yıldızla” ve “Okunmamış”. Altında tüm mesajlar: gelenler solda, gidenler sağda.
+h965	Kanalı seçin (E-posta, SMS, WhatsApp …) ve yanıtınızı yazın. {{contact.first_name}} gibi yer tutucular doldurulur.
+h966	Önce bir konuşma açın, yanıt alanı o zaman burada görünür.
+h967	AI asistanı açıksa yanıt önerir ve uzun yazışmaları özetler. Hiçbir şey otomatik gönderilmez, karar sizindir.
+h968	AI asistanı bu alt hesapta (henüz) kapalı. Açmak için: Ayarlar → AI asistanı.
+h969	Konuşmaları filtreleme (yeni, yıldızlı, taslaklar, kanal)
+h970	Bir konuşmayı açıp yanıtlama
+h971	AI asistanının yanıt önerilerini kullanma
+h972	E-posta taslaklarının nereye düştüğü
+h973	WhatsApp, Messenger ve Instagram
+h974	Çağrı listesi
+h975	Twilio numaranız üzerinden gelen ve giden tüm çağrılar: kişi, süre, sesli mesaj ve kayıtla.
+h976	Henüz kurulmadı mı?
+h977	Twilio eksik olduğu sürece yapılması gerekenler burada yazar. Kurulum **Ayarlar → Telefon sistemi** altındadır.
+h978	Telefon sistemi kurulu, çok iyi.
+h979	Son günlerin rakamları
+h980	Toplam, cevapsız ve yanıtlanan çağrılar ile konuşma süresi.
+h981	Çağrı gelir gelmez rakamlar burada görünür.
+h982	Cevapsız çağrılar
+h983	En önemli sekme: arayıp kimseye ulaşamayanlar, sesli mesajlı veya mesajsız.

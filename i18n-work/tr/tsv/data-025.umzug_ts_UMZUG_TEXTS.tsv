@@ -61,7 +61,7 @@ d2285	Kişisel API token'ı
 d2286	ClickUp → avatar → Settings → Apps → “API Token” → Generate
 d2287	Workspace ID (isteğe bağlı)
 d2288	Yalnızca birden çok Workspace'ten tek birini taşımak istiyorsanız gerekir: adresteki sayı (app.clickup.com/<Zahl>/…)
-d2289	ClickUp'ta sol altta avatarınıza tıklayın → “Settings” → “Apps” → “API Token” altında “Generate” düğmesine tıklayın ve token'ı (pk_ ile başlar) kopyalayın.
+d2289	ClickUp'ta sol altta avatarınıza tıklayın → “Settings” → “Apps” → “API Token” altında “Generate” butonuna tıklayın ve token'ı (pk_ ile başlar) kopyalayın.
 d2290	Token'ı buraya yapıştırın. ClickUp'ta gördüğünüz her şeyi görür; HyperLevel yalnızca okur ve orada hiçbir şeyi değiştirmez.
 d2291	Taşımadan sonra token'ı ClickUp'ta yeniden oluşturun (böylece eskisi geçersiz olur).
 d2292	Görev ve yorumlardaki dosyalar ve ekler (ClickUp'ta kalır), Docs'taki görseller hâlâ oraya işaret eder

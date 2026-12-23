@@ -4,7 +4,7 @@ d2103	Özellikleri ve rızasıyla (e-posta ve SMS) profiller, listeler, segmentl
 d2104	Özel (private) API anahtarı
 d2105	Klaviyo → Settings → API Keys → “Create Private API Key” (okuma erişimi yeterli)
 d2106	Klaviyo'da sol altta hesabınıza tıklayın → “Settings” → “API keys”.
-d2107	“Private API Keys” altında “Create Private API Key” düğmesine tıklayın, bir ad verin (örn. “Taşıma”) ve “Custom Key” seçin: Accounts, Profiles, Lists, Segments, Flows ve Templates için okuma (Read) erişimi yeterli.
+d2107	“Private API Keys” altında “Create Private API Key” butonuna tıklayın, bir ad verin (örn. “Taşıma”) ve “Custom Key” seçin: Accounts, Profiles, Lists, Segments, Flows ve Templates için okuma (Read) erişimi yeterli.
 d2108	Anahtarı (pk_ ile başlar) buraya yapıştırın. “Public API Key” değil; o yalnızca altı karakterdir. Taşımadan sonra anahtarı Klaviyo'dan silin.
 d2109	Flow'lar: wiki'ye referans listesi olarak gelir (tetikleyici, kapsam, akış), yeniden kurmayı siz yaparsınız
 d2110	Olaylar ve metrikler (satın almalar, tıklamalar, açılmalar), tahminler ve müşteri değeri
@@ -26,7 +26,7 @@ d2125	Öznitelikleriyle kişiler, listeler, engel listesi ve çift onay (double 
 d2126	API anahtarı (v3)
 d2127	Brevo → hesap (sağ üstte) → “SMTP & API” → “API keys” → “Generate a new API key”
 d2128	Brevo'da sağ üstte adınıza tıklayın → “SMTP & API” → “API keys” sekmesi.
-d2129	“Generate a new API key” düğmesine tıklayın, bir ad verin (örn. “Taşıma”) ve anahtarı (xkeysib- ile başlar) buraya yapıştırın.
+d2129	“Generate a new API key” butonuna tıklayın, bir ad verin (örn. “Taşıma”) ve anahtarı (xkeysib- ile başlar) buraya yapıştırın.
 d2130	Taşımadan sonra anahtarı oradan silin. Yalnızca okuma yapılır; HyperLevel Brevo hesabınızda hiçbir şeyi değiştirmez.
 d2131	Gönderilmiş kampanyalar, istatistikler ve raporlar
 d2132	Otomasyonlar (Workflows) ve işlem e-postaları: API bunları yeniden kurulabilecek bir biçimde vermiyor
@@ -73,7 +73,7 @@ d2172	Yöneticinin e-postası
 d2173	Erişim bir yöneticiye aittir; API token'ı bu kullanıcı için verilir
 d2174	admin@firmam.com
 d2175	Zendesk → Admin Center → Apps and integrations → APIs → Zendesk API → “Enable token access” → “Add API token”
-d2176	Zendesk Admin Center'da: Apps and integrations → APIs → “Zendesk API”. Orada “Enable token access” seçeneğini açın ve “Add API token” düğmesine tıklayın.
+d2176	Zendesk Admin Center'da: Apps and integrations → APIs → “Zendesk API”. Orada “Enable token access” seçeneğini açın ve “Add API token” butonuna tıklayın.
 d2177	Alt alan adını (.zendesk.com'dan önceki kısım), yöneticinin e-postasını ve token'ı buraya girin. Token, bu yöneticinin gördüklerini görür.
 d2178	Taşımadan sonra token'ı Zendesk'te devre dışı bırakın. Yalnızca okuma yapılır; HyperLevel Zendesk'te hiçbir şeyi değiştirmez.
 d2179	Ekler ve görseller (dosyalar Zendesk'te kalır; adları destek talebinde yazar, makaleler hâlâ oraya link verir)

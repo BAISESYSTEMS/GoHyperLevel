@@ -1,10 +1,10 @@
 s6010	Segment ID'si
 s6011	Kampanyalar → Segmentler'den; boş = izlenen her segment
-s6012	Kişi bir segmentten çıktı
+s6012	Kişi bir segmentten ayrıldı
 s6013	Bir kişi bir segmentin koşullarını artık karşılamadığında tetiklenir (örn. satın aldı).
-s6014	“Katılma ve ayrılmaları izle” açık segmentlerde “Kişi bir segmente girdi” tetikleyicisinin karşılığıdır. Tipik kullanım: biri artık hedef kitleye dahil değilse bekleme döngüsünü bitirmek.
+s6014	“Katılma ve ayrılmaları izle” açık segmentlerde “Kişi bir segmente katıldı” tetikleyicisinin karşılığıdır. Tipik kullanım: biri artık hedef kitleye dahil değilse bekleme döngüsünü bitirmek.
 s6015	Boş = izlenen her segment
-s6016	Ödeme sayfası terk edildi (sepet terk etme)
+s6016	Ödeme sayfası terk edildi (terk edilen sepet)
 s6017	Biri bir ürünün Stripe ödeme sayfasını açıp ödemediğinde tetiklenir – oturumun süresi dolmuştur.
 s6018	Stripe, ödenmeyen bir ödeme sayfasını 24 saat sonra kapatır ve “checkout.session.expired” bildirir (olay Stripe webhook'unda etkin olmalıdır). Kişi e-posta adresinden tanınır; adres, ödeme sayfasında girildiyse veya satın alma linki bir kişiye aitse bilinir. Bilinmeyen adresler yalnızca Kampanyalar → Teslim edilebilirlik → Ayarlar altında izin verilmişse kişi oluşturur. Kişiye “warenkorbabbruch” etiketi eklenir (satın alınca kaldırılır). Reklam e-postaları için burada da geçerli rıza gerekir. {{event.product_name}}, {{event.recovery_url}} (satın alma sayfasının linki), {{event.amount_cents}} ve {{event.currency}} olaydadır.
 s6019	Proje bütçesi: eşiğe ulaşıldı

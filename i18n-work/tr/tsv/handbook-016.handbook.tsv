@@ -1,0 +1,145 @@
+h2477	Yapay zekaya çizdirme
+h2478	Neye ihtiyacınız olduğunu tek cümleyle anlatın, örn. “online kursumuz için müşteri yolculuğu”. Yapay zeka; akış şeması, zihin haritası veya wireframe içeren yeni bir pano oluşturur.
+h2479	Yeni pano
+h2480	Ya da kendiniz başlayın: boş veya zihin haritası, akış şeması, SWOT, Kanban, wireframe ya da sosyal medya gönderisi gibi bir şablonla.
+h2481	**Yeni pano** butonuna tıklayın.
+h2482	Ad ve şablon
+h2483	Panoya bir ad verin. Altında bir şablon seçer, yanında da projede panoyu kimin görebileceğini veya düzenleyebileceğini ayarlarsınız.
+h2484	Bir ad yazın, örn. “Sonbahar kampanyası”.
+h2485	“Pano oluştur” boş ve sonsuz çalışma yüzeyini açar.
+h2486	**Pano oluştur** butonuna tıklayın.
+h2487	Çalışma yüzeyi
+h2488	Fare tekerleği veya iki parmak yüzeyi kaydırır, Ctrl + fare tekerleği veya parmakları açmak yakınlaştırır, Boşluk + sürükleme yüzeyi tutup taşır. Çift tıklama metin yazar, sağ tıklama menüyü açar.
+h2489	Araçlar
+h2490	Seçme, şekiller, oklar, kalem, metin, notlar, çerçeveler, görseller, simgeler, tablolar ve grafikler. Oklar şekillere yapışır ve şekilleri taşıdığınızda onları izler. **?** tuşu tüm kısayolları gösterir.
+h2491	Hazır başlangıç noktaları: zihin haritası, akış şeması, Customer Journey, huni planı, satış süreci, organizasyon şeması, SWOT, Kanban, wireframe kiti ve sosyal medya gönderisi düzenleri.
+h2492	CRM'den canlı kartlar
+h2493	Kişiler, firmalar, fırsatlar, görevler, destek talepleri, randevular, raporlar ve pipeline'ların tamamı kart olarak; her zaman güncel haliyle. Çift tıklama kaydı açar.
+h2494	Yapay zekaya çizdirme
+h2495	Burada bir açıklamadan diyagramlar, zihin haritaları ve wireframe'ler oluşur. Seçim varken: **Seçimi açıkla**, **Görevlere dönüştür** ve **Düzeni toparla**.
+h2496	Stil ve dönüştürme
+h2497	Renk, çizgi, yazı tipi, köşeler ve eskiz görünümü için “El çizimi”. Bir notta buradan tek tıkla CRM'de görev veya fırsat oluşturursunuz.
+h2498	Birlikte çalışma
+h2499	O anda panoda kimin olduğunu burada ve yüzeydeki imleçlerden görürsünüz. AI ajanları da (HyperLevel ajanı, Claude, ChatGPT) kendi etiketli imleçleriyle canlı olarak çizer.
+h2500	Dışa aktarma ve kullanma
+h2501	PNG, SVG veya PDF: tüm pano, seçim ya da bir çerçeve. İsterseniz doğrudan sosyal medya gönderisi, e-posta taslağı veya huni görseli olarak kullanın.
+h2502	Ekip erişimi, tek tek kişiler ve herkese açık görüntüleme linki: giriş gerekmez, canlı veri içermez, istediğiniz zaman iptal edilebilir.
+h2503	Pano kendi sürümlerini kaydeder. Siz de sürüm oluşturabilir ve eski bir sürümü geri getirebilirsiniz; önce güncel durum kaydedilir.
+h2504	Pano oluşturma: boş, şablondan veya yapay zekaya çizdirerek
+h2505	Çizme, okları şekillere bağlama ve tasarımlar için çerçeve kullanma
+h2506	CRM'den canlı kartları panoya koyma ve notları göreve dönüştürme
+h2507	Birlikte çalışma, yorum yapma ve panoyu dışa aktarma veya paylaşma
+h2508	Wiki
+h2509	Solda alanlarınız ve sayfalarınız ağaç yapısında görünür. Sayfalar iç içe yerleştirilebilir, sürükleyerek yeniden sıralanabilir veya başka bir alana taşınabilir.
+h2510	Arama, okuyabildiğiniz tüm sayfaların başlıklarını ve metinlerini tarar; bulunan yeri işaretleyerek gösterir.
+h2511	Yeni sayfa
+h2512	Yeni sayfayı buradan oluşturursunuz. Henüz alanınız yoksa bu sırada “Ekip wiki'si” de oluşur. Toplantı notları, süreç (SOP) veya işe alıştırma el kitabı gibi şablonları “…” altında bulursunuz.
+h2513	**Yeni sayfa** butonuna tıklayın.
+h2514	Sayfaya bir başlık verin. Önündeki simge, ağaçta yolunuzu bulmanıza yardımcı olan bir emojidir.
+h2515	Bir başlık yazın, örn. “Ekibe hoş geldiniz”.
+h2516	Yazma
+h2517	Markdown ile yazarsınız. “/” blok menüsünü açar (başlıklar, kontrol listesi, tablo, not), “@” bir kişiden bahseder; görselleri veya dosyaları sürükleyip bırakmanız yeterli. Sağda sayfanın son halini görürsünüz.
+h2518	Araç çubuğu
+h2519	Kalın yazı, listeler, kontrol listeleri, tablolar, not kutuları ve kod; söz dizimi yerine tıklayarak da eklenir. Metin otomatik kaydedilir, durumu üstte görürsünüz.
+h2520	Canlı kartlar
+h2521	Kişileri, firmaları, fırsatları, görevleri, destek taleplerini veya Canvas panolarını kart olarak yerleştirin. Kart her zaman güncel durumu ve yalnızca okuyanın CRM'de görebileceklerini gösterir.
+h2522	AI yazma yardımcısı
+h2523	Özetleme, yeniden yazma, devamını yazma, çevirme veya görevleri bulma. Yapay zeka yalnızca öneri sunar; sayfaya eklenip eklenmeyeceğine siz karar verirsiniz.
+h2524	AI yazma yardımcısı için bir AI bağlantısı gerekir (Ayarlar → AI asistanı).
+h2525	Bitti
+h2526	“Bitti” ile okuma görünümüne dönersiniz. Kontrol listelerini orada doğrudan işaretleyebilirsiniz; hemen kaydedilir.
+h2527	**Bitti** butonuna tıklayın.
+h2528	Yorumlar
+h2529	Sayfayla ilgili sorular ve notlar yorumlara yazılır. @ ile birinden bahsedersiniz; yorum çözüldü olarak işaretlenebilir.
+h2530	Giriş yapmadan okumaya yarayan bir link: kartlar ve dahili referanslar olmadan, istediğiniz zaman iptal edilebilir. Ya da sayfayı yardım merkezinde makale olarak yayınlayın.
+h2531	Geçmiş, dışa aktarma, çöp kutusu
+h2532	Her değişiklik geçmişte durur; eski bir sürümü tek tıkla geri getirirsiniz. Buradan Markdown veya PDF olarak dışa aktarır, çoğaltır, taşır veya sayfayı çöp kutusuna atarsınız (30 gün).
+h2533	Sayfa oluşturma, düzenleme ve Markdown, kontrol listeleri ve tablolarla doldurma
+h2534	Müşterileri, görevleri ve panoları sayfaya canlı kart olarak ekleme
+h2535	İş arkadaşlarından bahsetme, yorum yapma ve eski sürümleri geri getirme
+h2536	Bir sayfayı linkle paylaşma veya yardım merkezinde yayınlama
+h2537	Wiki
+h2538	Ekip sohbeti
+h2539	Kanallar, tüm ekip için konu odalarıdır (“#satis”). Herkese açık kanallara herkes katılabilir, özel kanallara yalnızca davetliler. Kalın adlar ve sayaçlar okunmamışları gösterir.
+h2540	Doğrudan mesajlar
+h2541	Bire bir veya en fazla sekiz kişilik küçük bir grupta. Doğrudan mesajları yalnızca katılanlar okur; ajans bile okuyamaz.
+h2542	Kanalları ve doğrudan mesajları burada oluşturur, mesajların ne kadar süre saklanacağı gibi sohbet ayarlarını da burada bulursunuz.
+h2543	Arama, erişiminiz olan tüm kanal ve konuşmalardaki mesajları bulur. Bir sonuca tıklayınca o mesaja gidersiniz.
+h2544	Fareyi bir mesajın üzerine getirin: tepki verin, thread'de yanıtlayın, sabitleyin, düzenleyin. Thread, yanıtları kanalı doldurmadan bir arada tutar.
+h2545	Yazma ve komutlar
+h2546	Enter gönderir, Shift + Enter satır atlar, @ birinden bahseder. “/aufgabe Teklifi yarın gönder @Anna” görev oluşturur, “/kontakt Müller” bir kişi paylaşır, “/agent …” AI ajanına sorar.
+h2547	Dosyalar ve kartlar
+h2548	Görsel ve belge ekleyin (yapıştırarak veya sürükleyerek de olur). Yanındaki simge bir kişiyi, panoyu veya wiki sayfasını kart olarak paylaşır.
+h2549	Sabitlenenler
+h2550	Önemli şeyler üstte elinizin altında kalır: bir kanalın sabitlenen mesajlarını burada görürsünüz.
+h2551	Üyeler ve ayarlar
+h2552	Kanalda kimler var, sizin için ne kadar sesli olsun (tüm mesajlar, yalnızca bahsetmeler, sessiz); sorumlular için ise ad, konu, arşivleme ve isteğe bağlı olarak Slack'e kopyalama.
+h2553	Kanalları ve doğrudan mesajları kullanma, yanıtlar için thread açma
+h2554	Kişilerden bahsetme, dosya paylaşma ve mesaj sabitleme
+h2555	/aufgabe, /kontakt ve /agent ile doğrudan sohbette çalışma
+h2556	Bildirimleri ve saklama süresini ayarlama
+h2557	Ekip sohbeti
+h2558	AI Studio
+h2559	Burada ne istediğinizi sohbette anlatarak küçük uygulamalar ve web siteleri oluşturursunuz. Ajan dosyaları yazar, derler ve bir önizleme gösterir.
+h2560	Anahtar bağlama
+h2561	Anahtar olmadan hiçbir şey çalışmaz: Ayarlar → AI sağlayıcıları (BYOK) altına Claude, OpenAI veya OpenRouter anahtarınızı girin. Ödemeyi doğrudan sağlayıcıya yaparsınız.
+h2562	Zaten bir AI sağlayıcısı bağlamışsınız, devam edelim.
+h2563	Bir örnekle başlama
+h2564	Açılış sayfası, randevu widget'ı veya hesaplayıcı uygulaması: tek tıkla proje oluşturulur ve sohbete prompt yazılır.
+h2565	Ya da şablon olarak React veya düz HTML ile boş bir proje oluşturun.
+h2566	Projede **Yayınla**, herkese açık `/apps/<adresse>/` adresini gösterir. Yeniden yayınlamak sürümü değiştirir, “Yayından al” uygulamayı internetten kaldırır; ikisi de işlem günlüğüne yazılır.
+h2567	Kendi AI anahtarınızı bağlama (BYOK)
+h2568	Örnek bir prompt'tan proje başlatma
+h2569	Önizleme, sürümler ve ZIP dışa aktarımını kullanma
+h2570	Uygulamayı /apps/<adresse>/ adresinde yayınlama ve yayından alma
+h2571	AI Studio
+h2572	Yapay zeka stüdyosu
+h2573	Burada **kendi** AI sağlayıcınızla görsel, video, müzik ve konuşma üretirsiniz. Maliyet doğrudan oradaki hesabınıza yansır; {brand} sonuçları kalıcı olarak saklar.
+h2574	Ne üretmek istiyorsunuz?
+h2575	Görsel, video, ses (müzik ve efekt) ve konuşma (metinden konuşmaya veya yazıya dökme). Her sekme yalnızca o işi yapabilen sağlayıcıları gösterir.
+h2576	Sağlayıcı bağlama
+h2577	Bağlantı olmadan hiçbir şey çalışmaz: Ayarlar → AI sağlayıcıları (BYOK) altına fal.ai, kie.ai, Replicate, OpenAI, Gemini, Stability, ElevenLabs, Runway veya Luma anahtarını girin.
+h2578	Zaten bir sağlayıcı bağlamışsınız, devam edelim.
+h2579	Sağlayıcı ve model
+h2580	Bağlantıyı ve önerilerden bir modeli seçin ya da sağlayıcının **istediğiniz model ID'sini** girin, örn. fal-ai/veo3 veya google/nano-banana.
+h2581	Tarif etme
+h2582	Olabildiğince somut tarif edin: konu, stil, ışık, atmosfer. Negatif prompt, en-boy oranı, süre ve seed altında yer alır.
+h2583	Referans görsel
+h2584	Referans görselle bir fotoğrafı düzenler (görselden görsele) veya canlandırırsınız (görselden videoya).
+h2585	Gelişmiş parametreler
+h2586	Modelin tanıdığı her seçenek JSON olarak girilir; sağlayıcıya birebir iletilir ve yukarıdaki alanlardan önceliklidir.
+h2587	Üretme
+h2588	İş arka planda çalışır. Videolar genellikle birkaç dakika sürer; sayfadan ayrılabilirsiniz.
+h2589	Sonuçlarınız
+h2590	Tüm sonuçlar, sağlayıcının maliyet notuyla burada durur: indirme, kütüphaneye ekleme, sosyal gönderide kullanma, e-postaya veya huniye ekleme, yeniden üretme ve varyasyon.
+h2591	Konuşma
+h2592	Ses seçimiyle metinden konuşmaya (örn. ElevenLabs, OpenAI, Gemini) veya kayıtları yazıya dökme.
+h2593	Kendi sağlayıcılarınız
+h2594	Bir hizmet mi eksik? Bir HTTP şablonuyla (adres, yer tutuculu JSON body, sonuç yolu, isteğe bağlı durum sorgusu) onu kod yazmadan bağlarsınız.
+h2595	Her yerde kullanımda
+h2596	E-posta düzenleyicide, huni düzenleyicide, Social Planner'da ve blogda **AI görseli oluştur** butonu vardır. Otomasyonlarda “AI görseli oluştur”, “AI videosu oluştur” ve “Metinden konuşmaya” kişiler için medya üretir.
+h2597	Kendi sağlayıcı anahtarınızı (BYOK) bağlayıp ödemeyi doğrudan sağlayıcıya yaptığınız
+h2598	Bağlantı ve istediğiniz modeli seçme, prompt ve seçenekleri belirleme
+h2599	Sonuçları medya kütüphanesine, sosyal medya gönderilerine, e-postalara ve hunilere aktarma
+h2600	Başka herhangi bir hizmeti HTTP şablonuyla bağlama
+h2601	Yapay zeka stüdyosu
+h2602	Atölye
+h2603	İstekler burada inşa edilir. Ne istediğinizi anlatırsınız, yapay zeka bir plan önerir, siz onaylarsınız, sonra yapılır. Her şey önce yalnızca sizin ve alt hesabınız için geçerlidir.
+h2604	Yaptırma
+h2605	Bir işi buradan başlatırsınız. İstek listesindeki bir istekte doğrudan “Yaptır” butonuna veya gönderdikten hemen sonra açılan “Teşekkürler!” penceresine de tıklayabilirsiniz.
+h2606	Bütçe ve kurallar
+h2607	Her alt hesabın aylık bir AI bütçesi vardır. Burada ne kadarının kullanıldığını, kimlerin yaptırabileceğini ve önce bir yöneticinin onayının gerekip gerekmediğini görürsünüz. Bütçe tükenince yeni iş başlamaz.
+h2608	Üst düzey model ve düşünme seviyesi
+h2609	Kod yazıp kontrol etmeyi yalnızca üst düzey bir model yapabilir (örn. GPT-6 Sol, Astra, Claude Opus 5.5 veya Fable 5.5). Daha zayıf bir model bağlıysa ne yapılacağı burada yazar; kod gerektirmeyen kurulumlar yine çalışır.
+h2610	Bir yapay zeka bağlanır bağlanmaz, hangi modelin hangi düşünme seviyesiyle yaptığı burada görünür.
+h2611	Sizin için yeni
+h2612	Planınız hazır olduğunda, bir yönetici onayladığında veya reddettiğinde ya da yapım bittiğinde gelen bildirimler.
+h2613	Planınız hazır olur olmaz veya bir yönetici karar verince burada bir bildirim görünür; push ve e-posta olarak da gelir.
+h2614	İşleriniz
+h2615	Tüm işler durumlarıyla: plan hazır, onay bekliyor, yapılıyor, tamamlandı. Tıklayınca plan, izinler, maliyet ve işlem günlüğü açılır; yapım sırasında adımlar canlı görünür.
+h2616	Henüz iş yok. Üstteki “Yaptır” butonuna tıklayın.
+h2617	Eklentilerim
+h2618	Hazır mini uygulamalar: izinleri, sürümleri, sağlık durumu ve puanıyla. Denemelik örnekleri ve içe/dışa aktarmayı da burada bulursunuz.
+h2619	**Eklentilerim** butonuna tıklayın.
+h2620	Örnekleri deneme
+h2621	Hazır eklentiler: bir sonucun nasıl göründüğünü gösterir. Kurmadan önce izinleri görür ve onaylarsınız. Önce yalnızca sizin için çalışırlar ve istediğiniz zaman kaldırılabilirler.
