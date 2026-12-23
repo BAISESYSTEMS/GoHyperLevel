@@ -40,7 +40,7 @@ the tools solopreneurs, agencies and small businesses rent for hundreds a month,
 
 <br><br>
 
-<img src="docs/assets/tour.gif" alt="A quick tour through HyperLevel: dashboard, pipeline, inbox, calendar, reports" width="100%">
+<img src="docs/assets/tour.gif" alt="A quick tour through HyperLevel: dashboard, pipeline, contacts, calendar, invoices" width="100%">
 
 </div>
 
