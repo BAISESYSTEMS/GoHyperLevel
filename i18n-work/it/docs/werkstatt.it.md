@@ -48,11 +48,11 @@ lì, i messaggi del server e l'app web si adeguano. L'interfaccia originale è i
 | Un plugin in funzione (Semaforo opportunità, iframe in sandbox) | [![Plugin](assets/werkstatt-plugin.png)](assets/werkstatt-plugin.png) | [![Plugin, scuro](assets/werkstatt-plugin-dark.png)](assets/werkstatt-plugin-dark.png) | [![Plugin, telefono](assets/werkstatt-plugin-phone.png)](assets/werkstatt-plugin-phone.png) |
 | Il Marketplace | [![Marketplace](assets/marktplatz.png)](assets/marktplatz.png) | [![Marketplace, scuro](assets/marktplatz-dark.png)](assets/marktplatz-dark.png) | [![Marketplace, telefono](assets/marktplatz-phone.png)](assets/marktplatz-phone.png) |
 
-La rete di sicurezza e la chat con l'agente (realizzati con `scripts/werkstatt-safety-screenshots.ts`, IA con risposte predefinite, dati dimostrativi fittizi):
+La rete di sicurezza e la chat con l'agente (screenshot realizzati con `scripts/werkstatt-safety-screenshots.ts`, IA con risposte predefinite, dati dimostrativi fittizi):
 
 | | Chiaro | Scuro | Telefono |
 | --- | --- | --- | --- |
-| Chat con l'agente: il piano come card, confermato dalla persona con il proprio pulsante | [![Piano in chat](assets/werkstatt-chat-plan.png)](assets/werkstatt-chat-plan.png) | [![Piano in chat, scuro](assets/werkstatt-chat-plan-dark.png)](assets/werkstatt-chat-plan-dark.png) | [![Piano in chat, telefono](assets/werkstatt-chat-plan-phone.png)](assets/werkstatt-chat-plan-phone.png) |
+| Chat con l'agente: il piano come card, confermato dalla persona stessa con un pulsante | [![Piano in chat](assets/werkstatt-chat-plan.png)](assets/werkstatt-chat-plan.png) | [![Piano in chat, scuro](assets/werkstatt-chat-plan-dark.png)](assets/werkstatt-chat-plan-dark.png) | [![Piano in chat, telefono](assets/werkstatt-chat-plan-phone.png)](assets/werkstatt-chat-plan-phone.png) |
 | Chat con l'agente: finito, con l'anteprima in sandbox, Apri / Fai modificare / Scarta | [![Finito in chat](assets/werkstatt-chat-done.png)](assets/werkstatt-chat-done.png) | [![Finito in chat, scuro](assets/werkstatt-chat-done-dark.png)](assets/werkstatt-chat-done-dark.png) | [![Finito in chat, telefono](assets/werkstatt-chat-done-phone.png)](assets/werkstatt-chat-done-phone.png) |
 | Chat con l'agente: “rendi le card più marcate” → versione 2 con il riepilogo delle differenze | [![Modifica in chat](assets/werkstatt-chat-change.png)](assets/werkstatt-chat-change.png) | [![Modifica in chat, scuro](assets/werkstatt-chat-change-dark.png)](assets/werkstatt-chat-change-dark.png) | [![Modifica in chat, telefono](assets/werkstatt-chat-change-phone.png)](assets/werkstatt-chat-change-phone.png) |
 | Finestra di pubblicazione: verifica e secondo parere affiancati | [![Pubblicazione](assets/werkstatt-publish.png)](assets/werkstatt-publish.png) | [![Pubblicazione, scuro](assets/werkstatt-publish-dark.png)](assets/werkstatt-publish-dark.png) | [![Pubblicazione, telefono](assets/werkstatt-publish-phone.png)](assets/werkstatt-publish-phone.png) |
@@ -94,7 +94,7 @@ connessione compatibile con OpenAI, come OpenRouter; output strutturato) decide 
    report, dashboard, agenti IA personalizzati (privati), modelli, moduli, pipeline, tag. Tutto si può annullare.
 2. **Livello 2 “Mini app”**: un plugin, cioè manifest + interfaccia + logica server facoltativa. L'IA è trattata come un autore non attendibile:
    il suo output viene letto, validato, controllato in modo statico e sottoposto ad autotest nella sandbox; i problemi tornano al modello
-   (fino al numero di *Cicli di correzione dell'IA* delle regole, predefinito 2) prima che la creazione si interrompa con un messaggio leggibile. Il registro resta.
+   (fino al numero di *Cicli di correzione dell'IA* previsto dalle regole, 2 per impostazione predefinita) prima che la creazione si interrompa con un messaggio leggibile. Il registro resta.
 
 **Il ciclo di vita di una richiesta nell'Officina:** `planning` → `planned` (il piano: cosa viene creato, permessi, costi stimati) →
 `awaiting_approval` (solo se le regole lo prevedono) → `building` → `done` | `failed`; `cancelled`, `rejected` e `undone`
@@ -126,7 +126,7 @@ diventare attiva. Ambiti di rollout: `private` → `location` (il sub-account) �
 | Chi può far creare plugin (`who`) | `admins` | `admins`, `team` (persone con il permesso “Impostazioni”) o `everyone` di un sub-account |
 | Altre persone autorizzate / altri sub-account autorizzati (`allow_users`, `allow_locations`) | vuoto | Solo concessioni: queste persone (o tutti gli utenti di questi sub-account) possono far creare plugin anche quando `who` è `admins`. Non limita mai un `who` più ampio. |
 | Approvazione (`approval`) | attiva | Le creazioni di chi non è admin aspettano l'approvazione di un admin |
-| Budget (`budget_usd`, `budgets`) | 5 $ per sub-account e mese | Contano tutti i costi IA dell'Officina (piani, creazioni, modifiche, verifiche, specifiche); quando è esaurito non parte nulla di nuovo. È possibile un importo proprio per ogni sub-account. |
+| Budget (`budget_usd`, `budgets`) | 5 $ al mese per sub-account | Contano tutti i costi IA dell'Officina (piani, creazioni, modifiche, verifiche, specifiche); quando è esaurito non parte nulla di nuovo. È possibile un importo proprio per ogni sub-account. |
 | Cicli di correzione dell'IA (`repair_rounds`) | 2 | Quante volte il modello può correggere una risposta inutilizzabile o un controllo non superato (0–4) |
 | Logica server (`server_logic`) | `script` | `script` (sandbox), `declarative` (solo passaggi) oppure `off` |
 | Host esterni (`allowed_hosts`) | nessuno | Host che un plugin può dichiarare per immagini/font/script/connessioni |
@@ -148,9 +148,9 @@ sub-account** (Impostazioni → Assistente IA): se non lo è, l'Officina lo segn
 <a id="model-gate-mindest-modell"></a>
 ### Controllo del modello (modello minimo)
 
-Scrivere e valutare codice riesce solo quanto lo permette il modello che c'è dietro. Per questo l'Officina lavora solo con un **modello di
-punta**: *Officina → Regole → Modello minimo per l'Officina*. Quattro famiglie sono integrate e vengono riconosciute senza distinzione tra maiuscole e minuscole, anche dietro
-un prefisso del vendor di OpenRouter (`anthropic/claude-opus-5.5`):
+Quando si tratta di scrivere e valutare codice, il risultato vale quanto il modello che c'è dietro. Per questo l'Officina lavora solo con un **modello di
+punta**: *Officina → Regole → Modello minimo per l'Officina*. Quattro famiglie sono integrate e vengono riconosciute senza distinzione tra maiuscole e minuscole, anche quando sono precedute
+dal prefisso del vendor di OpenRouter (`anthropic/claude-opus-5.5`):
 
 | Famiglia | Schemi |
 | --- | --- |
@@ -159,7 +159,7 @@ un prefisso del vendor di OpenRouter (`anthropic/claude-opus-5.5`):
 | Claude Opus 5.5 | `*opus-5-5*`, `*opus-5.5*` |
 | Claude Fable 5.5 | `*fable-5-5*`, `*fable-5.5*` |
 
-- Valgono anche le **versioni più recenti di queste famiglie** (GPT-7 Sol, Claude Opus 5.6, Fable 6…) (interruttore, attivo per impostazione predefinita). Le versioni
+- Valgono anche le **versioni più recenti di queste famiglie**, come GPT-7 Sol, Claude Opus 5.6, Fable 6… (interruttore, attivo per impostazione predefinita). Le versioni
   vengono confrontate, non indovinate: `claude-opus-4-20250514` non è più recente.
 - Gli admin possono disattivare le famiglie una per una e aggiungere **schemi personalizzati** (`*my-model*`; glob con almeno tre caratteri
   fissi, quindi nessun `*` generico).
@@ -180,10 +180,10 @@ secondo revisore, vedi [Rete di sicurezza](#sicherheitsnetz)). Per entrambe puoi
 <a id="denkstufe-reasoning-effort"></a>
 ### Livello di ragionamento (reasoning effort)
 
-*Impostazioni → Provider IA → Livello di ragionamento*: quanto a fondo ragionano i modelli. Un **Livello di ragionamento (predefinito)**, integrato su
+*Impostazioni → Provider IA → Livello di ragionamento*: quanto a fondo ragionano i modelli. Un **Livello di ragionamento (predefinito)**, già impostato su
 **massimo (`xhigh`)**, e un livello facoltativo per ogni funzione: agente IA, Officina (creazione, modifiche, specifiche), Officina
 (verifica, secondo parere), testi IA rapidi, riepiloghi, agente telefonico. Si può impostare per tutta l'agenzia e, facoltativamente,
-per ogni sub-account (vince il valore proprio del sub-account). Un livello più alto consuma più token e richiede più tempo; per l'agente telefonico e
+per ogni sub-account (prevale il valore del sub-account). Un livello più alto consuma più token e richiede più tempo; per l'agente telefonico e
 i testi rapidi di solito ne basta uno più basso. **L'Officina non scende mai sotto “alto”**: un'impostazione più bassa viene alzata.
 
 Cosa riceve un provider:
@@ -233,7 +233,7 @@ L'agente HyperLevel gestisce l'intero ciclo di vita nella conversazione (*Realti
 2. **Il piano come card** in chat: cosa viene creato, permessi con il rischio, costi stimati, modello e livello di ragionamento, più il
    messaggio del controllo del modello se quello connesso è troppo debole. La persona conferma con il **pulsante della card** (stessa
    route dell'Officina, stesso consenso: la conferma deve elencare esattamente i permessi del piano). L'agente da solo non
-   conferma mai un piano, a meno che la persona non scriva “sì, crea” in chat; e anche allora la conferma dell'agente chiede prima il permesso (classe
+   conferma mai un piano, a meno che la persona non scriva “sì, crea” in chat; e anche allora l'agente chiede prima un'ulteriore conferma (classe
    *sensitive*, anche in “Autonomo”).
 3. **Avanzamento dal vivo:** la stessa card mostra i nomi dei passaggi mentre la creazione è in corso (polling) e “In attesa di approvazione” quando le
    regole richiedono l'approvazione di un admin.
@@ -255,7 +255,7 @@ solo quando sullo schermo c'è un risultato di questi strumenti.
 
 L'esecuzione dei plugin e le **creazioni locali con la tua chiave IA** restano nel core AGPL e non chiedono mai una licenza: creazione,
 sandbox, rollout privato / per sub-account / per tutta l'agenzia, esportazione/importazione di pacchetti non firmati, la singola verifica di sicurezza IA,
-l'arresto di emergenza, il ripristino e la chat con l'agente. Alcune cose intorno sono **Pro** e si trovano dietro un controllo della licenza
+l'arresto di emergenza, il ripristino e la chat con l'agente. Alcune funzioni collegate sono **Pro** e sono soggette a un controllo della licenza
 (`app.services.license.has('pro')`, `services/werkstatt/license.ts`):
 
 | Funzione Pro | Dove |
@@ -265,7 +265,7 @@ l'arresto di emergenza, il ripristino e la chat con l'agente. Alcune cose intorn
 | Il **secondo parere** di un altro modello di punta | finestra di pubblicazione |
 | Il **rollout avanzato**: una percentuale dei sub-account | fase “Percentuale” del feature flag |
 
-Sfogliare il Marketplace, eseguire i plugin installati e tutto quanto sopra resta disponibile senza licenza; se manca
+Sfogliare il Marketplace, eseguire i plugin installati e tutto quanto descritto sopra resta disponibile senza licenza; se manca
 la licenza compare un messaggio semplice (“…: funzione Pro, per cui serve una licenza HyperLevel Pro. Creare e
 usare plugin continua a funzionare senza licenza.”) e le schermate segnalano questi punti con un piccolo **Pro**.
 
@@ -638,14 +638,14 @@ come admin dell'agenzia.
    **Importante:** le mini app vengono scritte e verificate solo da un **modello di punta** (GPT-6 Sol, Astra, Claude Opus 5.5 o
    Fable 5.5; tramite OpenRouter ad es. `anthropic/claude-opus-5.5`). Scegli questo modello nella stessa sezione per
    **Officina**: altrimenti l'Officina pianifica sì le configurazioni, ma rifiuta le mini app con un messaggio chiaro e
-   un link a questa pagina. *Officina → Regole → Modello minimo per l'Officina* mostra e cambia la regola.
+   un link a queste impostazioni. *Officina → Regole → Modello minimo per l'Officina* mostra e cambia la regola.
    *Facoltativo:* per **Officina: secondo parere** scegli un **altro** modello di punta (Pro): così, prima della
    pubblicazione, un secondo modello verifica in modo indipendente dal primo.
 2. **Attiva l'assistente IA** in ogni sub-account in cui si creano plugin (*Impostazioni → Assistente IA*, interruttore attivo).
    Anche nel sub-account in cui, da admin, esegui la verifica di sicurezza.
 3. **Abilita l'Officina.** *Officina → Regole*: “Chi può far creare plugin?” resta su *Solo admin (predefinito)*; in **Altre
    persone autorizzate** spunta il tester (ad es. Mia) o il suo sub-account. Lascia attiva l'**approvazione di un admin**
-   e controlla il **budget** (predefinito 5 $ per sub-account e mese). Salva.
+   e controlla il **budget** (predefinito: 5 $ al mese per sub-account). Salva.
 4. *Facoltativo per il passaggio 10:* in *Impostazioni → Strumenti IA → GitHub per Codex* inserisci un token GitHub e
    imposta il repository (`besitzer/name`) nelle regole, in *Funzioni core*.
 5. **Guarda il livello di ragionamento:** *Impostazioni → Provider IA → Livello di ragionamento*. Il valore predefinito è “massimo (xhigh)”; l'Officina non scende
@@ -716,12 +716,12 @@ come admin dell'agenzia.
 
 | Messaggio | Significato / soluzione |
 | --- | --- |
-| “Nell'Officina possono creare solo gli admin…” | Il tester non è autorizzato: Regole → *Altre persone autorizzate* |
+| “In Officina possono creare solo gli admin…” | Il tester non è autorizzato: Regole → *Altre persone autorizzate* |
 | “L'assistente IA è disattivato.” | Attiva Impostazioni → Assistente IA (nel sub-account del tester) |
 | “Nessuna chiave API … salvata” | La connessione manca o è disattivata: controlla i provider IA e imposta l'assegnazione per *Testo* |
-| “Il budget mensile dell'Officina è esaurito” | Regole → aumenta il budget (possibile per ogni sub-account) |
-| “Neanche dopo … tentativi l'IA ha fornito un piano/plugin utilizzabile” | Il modello non sa fornire risposte strutturate (JSON): scegli un modello più potente, descrivi la richiesta con più precisione o aumenta i cicli di correzione |
-| “Neanche dopo … tentativi il plugin ha superato la verifica automatica” | Le verifiche (accessi vietati, autotest) sono elencate nel registro; di solito basta un nuovo tentativo o *Fai modificare* |
+| “Il budget mensile di Officina è esaurito” | Regole → aumenta il budget (possibile per ogni sub-account) |
+| “L'IA non ha fornito un piano/plugin utilizzabile neanche dopo … tentativi” | Il modello non sa fornire risposte strutturate (JSON): scegli un modello più potente, descrivi la richiesta con più precisione o aumenta i cicli di correzione |
+| “Il plugin non ha superato la verifica automatica…” | Le verifiche (accessi vietati, autotest) sono elencate nel registro; di solito basta un nuovo tentativo o *Fai modificare* |
 | “La sandbox per script non è disponibile su questo server” | Funzionano solo i plugin dichiarativi (vedi [Perché due tipi di logica server](#why-two-kinds-of-server-logic)) |
 | “Non è ancora stato salvato nessun token GitHub” | Impostazioni → Strumenti IA → GitHub per Codex; repository nelle regole |
 | “Per l'Officina serve un modello di punta (ad es. GPT-6 Sol, Astra, Claude Opus 5.5 o Fable 5.5)…” | Impostazioni → Provider IA → per **Officina** scegli un modello di punta; oppure aggiungi schemi personalizzati in *Regole → Modello minimo per l'Officina*. Le configurazioni (livello 1) funzionano anche senza |

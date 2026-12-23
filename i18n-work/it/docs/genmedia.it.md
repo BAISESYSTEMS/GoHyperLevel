@@ -3,7 +3,7 @@
 <a id="ai-media-generation-ki-studio"></a>
 # Generazione di contenuti multimediali con l'IA (Studio IA)
 
-Crea **immagini, video, musica, sintesi vocale e trascrizioni** con il tuo provider IA: qualsiasi modello offra. HyperLevel non rivende mai l'IA: colleghi la tua chiave (BYOK, *bring your own key*) e paghi direttamente il provider. I risultati vengono scaricati e conservati in HyperLevel, così i link del provider possono scadere senza compromettere le tue email, i tuoi funnel o i tuoi post.
+Crea **immagini, video, musica, sintesi vocale e trascrizioni** con il tuo provider IA e con qualsiasi modello offra. HyperLevel non rivende mai l'IA: colleghi la tua chiave (BYOK, *bring your own key*) e paghi direttamente il provider. I risultati vengono scaricati e conservati in HyperLevel, così i link del provider possono scadere senza compromettere le tue email, i tuoi funnel o i tuoi post.
 
 Dove: **Marketing → Studio IA** (schede *Immagine*, *Video*, *Audio*, *Voce*, *Provider personalizzati*), il pulsante **Genera immagine IA** nell'editor email, nell'editor funnel, nella finestra di composizione del social planner e nei campi immagine di blog, corsi e community, tre azioni dei workflow, cinque strumenti MCP e l'API mobile.
 
@@ -30,26 +30,26 @@ Capacità: `image`, `video`, `audio_tts` (da testo a voce), `audio_music` (music
 | **Luma Dream Machine** (`luma`) | immagini, video | `Bearer` | `POST /dream-machine/v1/generations` (+ `callback_url`), `POST …/generations/image`, `GET …/generations/{id}` | `ray-2`, `ray-flash-2`, `photon-1`, `photon-flash-1` |
 | **HTTP personalizzato** (`custom_http`) | tutto | dalla connessione | il tuo modello HTTP | qualsiasi cosa: vedi sotto |
 
-Gli URL di base arrivano dalla connessione (funzionano anche un endpoint UE o un proxy); quelli predefiniti sono gli ufficiali. Un ID preimpostazione sconosciuto ripiega sul modello HTTP, così le nuove preimpostazioni continuano a funzionare.
+Gli URL di base arrivano dalla connessione (funzionano anche un endpoint UE o un proxy); quelli predefiniti sono quelli ufficiali. Un ID preimpostazione sconosciuto ripiega sul modello HTTP, così le nuove preimpostazioni continuano a funzionare.
 
 <a id="input-mapping"></a>
 ### Corrispondenza degli input
 
-I campi del modulo (prompt, prompt negativo, proporzioni, durata, seed, voce, lingua, immagine o audio di riferimento) vengono fatti corrispondere ai nomi dei campi di ciascun provider: ad es. `image_size: "landscape_16_9"` per FLUX su fal, `size: "1536x1024"` per OpenAI, `ratio: "1280:720"` per Runway, `aspectRatio` per Veo. I modelli sono molto diversi tra loro, perciò **Parametri avanzati (JSON)** viene passato senza modifiche e prevale sui campi generati: così puoi usare ogni opzione di un modello (step, guidance, LoRA, controllo della camera, `generate_audio`, risoluzione…).
+I campi del modulo (prompt, prompt negativo, proporzioni, durata, seed, voce, lingua, immagine o audio di riferimento) vengono fatti corrispondere ai nomi dei campi di ciascun provider: ad es. `image_size: "landscape_16_9"` per FLUX su fal, `size: "1536x1024"` per OpenAI, `ratio: "1280:720"` per Runway, `aspectRatio` per Veo. I modelli sono molto diversi tra loro, perciò **Parametri avanzati (JSON)** viene passato senza modifiche e prevale sui campi generati: così puoi usare ogni opzione di un modello (step, guidance, LoRA, controllo della telecamera, `generate_audio`, risoluzione…).
 
 <a id="pricing-notes"></a>
 ### Note sui prezzi
 
 HyperLevel mostra il costo quando il provider lo comunica (crediti kie.ai, token immagine di OpenAI, caratteri di ElevenLabs, secondi di calcolo di fal/Replicate); per Stability mostra il prezzo di listino come stima (≈). Ordini di grandezza tipici (controlla sempre il listino aggiornato del provider):
 
-- **fal.ai**: a risultato (immagini da pochi decimi di centesimo a pochi centesimi ciascuna circa, video al secondo); credito prepagato.
+- **fal.ai**: si paga per risultato (immagini: circa da pochi decimi di centesimo a pochi centesimi l'una; video: al secondo); credito prepagato.
 - **kie.ai**: crediti per task (secondo la loro documentazione: immagini di solito 10–50 crediti, video 100–500).
-- **Replicate**: i modelli ufficiali a risultato, gli altri al secondo di tempo GPU.
-- **OpenAI**: immagini in base a qualità e dimensione (a token), TTS a carattere, trascrizione al minuto, Sora al secondo di video.
-- **Gemini**: Nano Banana a immagine, Veo al secondo di video, TTS a token; piano gratuito per alcuni modelli.
+- **Replicate**: i modelli ufficiali per risultato, gli altri al secondo di tempo GPU.
+- **OpenAI**: immagini in base a qualità e dimensione (a token), TTS per carattere, trascrizione al minuto, Sora al secondo di video.
+- **Gemini**: Nano Banana per immagine, Veo al secondo di video, TTS in base ai token; piano gratuito per alcuni modelli.
 - **Stability AI**: crediti (0,01 $ ciascuno): Ultra 8, Core 3, SD 3.5 Large 6,5.
-- **ElevenLabs**: caratteri inclusi nel tuo piano; musica a generazione.
-- **Runway / Luma**: crediti al secondo di video o a generazione.
+- **ElevenLabs**: caratteri inclusi nel tuo piano; musica per ogni generazione.
+- **Runway / Luma**: crediti al secondo di video o per generazione.
 
 <a id="how-a-job-runs"></a>
 ## Come si svolge un'elaborazione
@@ -77,8 +77,8 @@ Quando un'elaborazione termina, scatta l'evento `genmedia.completed` (`{contactI
 | Azione | Campi | Il risultato va in |
 | --- | --- | --- |
 | **Genera immagine IA** (`genmedia_image`) | connessione (facoltativa), modello, prompt con campi unione, proporzioni | campo personalizzato (link), nota sul contatto (con link), bozza di post social o solo Studio IA |
-| **Genera video IA** (`genmedia_video`) | + durata | come sopra |
-| **Da testo a voce** (`genmedia_tts`) | testo con campi unione, voce | campo personalizzato o nota |
+| **Genera video con l'IA** (`genmedia_video`) | + durata | come sopra |
+| **Sintesi vocale** (`genmedia_tts`) | testo con campi unione, voce | campo personalizzato o nota |
 
 L'azione avvia l'elaborazione e il workflow prosegue; il risultato arriva quando il provider ha finito (sempre anche nella libreria media). Concatena i passaggi successivi con il trigger **Contenuto IA pronto**: ad es. invia al contatto un'email con `{{event.url}}`.
 
@@ -100,7 +100,7 @@ Studio IA → **Provider personalizzati** → *+ Modello*. Nelle impostazioni BY
 
 | Campo | Significato |
 | --- | --- |
-| Indirizzo | `https://…` o un percorso dopo l'URL di base della connessione; `{{api_key}}` è consentito qui e nelle intestazioni (da nessun'altra parte) |
+| Indirizzo | `https://…` o un percorso dopo l'URL di base della connessione; `{{api_key}}` è consentito qui e nelle intestazioni (e da nessun'altra parte) |
 | Metodo, Intestazioni | `POST`/`GET`/`PUT`, intestazioni aggiuntive in JSON |
 | Body JSON | segnaposto `{{prompt}}`, `{{negative_prompt}}`, `{{aspect_ratio}}`, `{{duration}}`, `{{seed}}`, `{{voice}}`, `{{language}}`, `{{model}}`, `{{image_url}}`, `{{audio_url}}`, `{{params.<field>}}`, `{{params}}`. All'interno di una stringa vengono sottoposti a escape; `"{{seed}}"` come stringa intera mantiene il tipo JSON (numero, oggetto, `null` se vuoto) |
 | Percorso del risultato | dove si trova il file: `images[0].url`, `output`, `data[*].url`, `$.result.video` (un URL, un elenco di URL o di oggetti con `url`) oppure dati **Base64**. Da voce a testo: *Percorso del testo (trascrizione)* |
@@ -144,4 +144,4 @@ Vedi [docs/api.md → Studio IA](api.md#ai-studio-media-generation) per gli endp
 <a id="to-verify-with-real-keys"></a>
 ## Da verificare con chiavi reali
 
-Gli adattatori seguono la documentazione pubblica dei provider (ottobre 2026) e sono testati con simulazioni che riproducono il formato registrato, non con account reali. Vale la pena controllare con chiavi reali: i nomi dei campi di input di fal per ciascun modello (`image_size` rispetto a `aspect_ratio`, formati della durata), gli ID dei modelli del market di kie.ai e gli endpoint legacy di Suno/Midjourney, i tipi di `imageConfig` di Gemini e di `durationSeconds` di Veo, il JSON di `images/edits` di OpenAI con data URL, i nomi dei campi multipart di Stability, il nome dell'header dei costi di ElevenLabs, gli URL dei file di Replicate che richiedono il token e le firme dei webhook di fal/Replicate.
+Gli adattatori seguono la documentazione pubblica dei provider (ottobre 2026) e sono testati con finti provider che riproducono il formato delle risposte registrate, non con account reali. Vale la pena controllare con chiavi reali: i nomi dei campi di input di fal per ciascun modello (`image_size` o `aspect_ratio`, formati della durata), gli ID dei modelli del market di kie.ai e gli endpoint legacy di Suno/Midjourney, i tipi di `imageConfig` di Gemini e di `durationSeconds` di Veo, il JSON di `images/edits` di OpenAI con data URL, i nomi dei campi multipart di Stability, il nome dell'header dei costi di ElevenLabs, gli URL dei file di Replicate che richiedono il token e le firme dei webhook di fal/Replicate.

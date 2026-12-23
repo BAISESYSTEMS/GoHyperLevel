@@ -6,7 +6,7 @@ WhatsApp Business (Cloud API), Facebook Messenger e Instagram Direct arrivano di
 
 - **Posta in arrivo:** un'icona del canale su ogni conversazione e messaggio, un filtro per canale, immagini/messaggi vocali/video/documenti direttamente nel messaggio, le posizioni come link alla mappa, lo stato *inviato → consegnato → letto* (o *non riuscito* con il motivo).
 - **Risposte:** il campo di inserimento mostra le schede *WhatsApp*, *Messenger* o *Instagram*. Il campo indica se la finestra di 24 ore è aperta. Fuori dalla finestra, WhatsApp propone i **modelli** approvati (anteprima, compilazione dei segnaposto).
-- **Contatti:** i mittenti WhatsApp vengono abbinati tramite il numero di telefono (E.164, come nel modulo contatti): i contatti esistenti vengono riutilizzati e non rinominati. I mittenti Messenger/Instagram ricevono un contatto con il nome del profilo Meta (per quanto Meta lo rilascia) e il tag `messenger` o `instagram`; l'app memorizza la corrispondenza PSID/IGSID → contatto.
+- **Contatti:** i mittenti WhatsApp vengono abbinati tramite il numero di telefono (E.164, come nel modulo contatti): i contatti esistenti vengono riutilizzati e non rinominati. I mittenti Messenger/Instagram ricevono un contatto con il nome del profilo Meta (per quanto Meta lo renda disponibile) e il tag `messenger` o `instagram`; l'app memorizza la corrispondenza PSID/IGSID → contatto.
 - **Automazioni:** trigger “Messaggio ricevuto” con canale *WhatsApp/Messenger/Instagram*; azione **“Invia WhatsApp”** (testo entro la finestra di 24 ore, altrimenti un modello, oppure sempre uno dei due; funzionano i segnaposto come `{{contact.first_name}}`). “STOP” imposta “Non disturbare”.
 - **API e MCP:** `POST /api/messages` con `channel: whatsapp|messenger|instagram`, modelli tramite `POST /api/messages/meta`; strumenti MCP `ghl_send_message` (tutti i canali), `ghl_list_whatsapp_templates`, `ghl_send_whatsapp`.
 
@@ -15,7 +15,7 @@ Prerequisito: HyperLevel è raggiungibile a un indirizzo **https** pubblico (`PG
 <a id="1-create-the-meta-app"></a>
 ## 1. Crea l'app Meta
 
-1. Disponi di un business portfolio su [business.facebook.com](https://business.facebook.com) (verificalo in seguito per avere limiti più alti).
+1. Devi avere un business portfolio su [business.facebook.com](https://business.facebook.com) (verificalo in seguito per avere limiti più alti).
 2. Su [developers.facebook.com](https://developers.facebook.com/apps) → **Create app** → caso d'uso *Other* → tipo **Business** → collegala al business portfolio.
 3. **App settings → Basic:** copia l'**app secret**. Va inserito in HyperLevel in **Impostazioni → Canali → App Secret**. Senza, HyperLevel non accetta messaggi: ogni consegna viene verificata con la firma `X-Hub-Signature-256`.
 
@@ -40,11 +40,11 @@ Prerequisito: HyperLevel è raggiungibile a un indirizzo **https** pubblico (`PG
 2. Nell'app, **Add product → Messenger** (per Instagram anche **Instagram** con *Facebook Login*).
 3. **Token della pagina:** assegna la pagina come asset all'utente di sistema e genera un token (scadenza *Never*) con `pages_messaging`, `pages_manage_metadata`, `pages_show_list` e, per Instagram, `instagram_basic` e `instagram_manage_messages`.
 4. Inserisci in HyperLevel l'**ID pagina** (pagina → About → Page transparency) e l'**ID account Instagram** (nel Graph API Explorer: `GET /<page-id>?fields=instagram_business_account`), più il token → Salva → Testa connessione.
-5. **Webhook:** in **Messenger → Settings → Webhooks** (oggetto *Page*) e per l'oggetto **Instagram**, inserisci lo stesso URL di callback e lo stesso token di verifica. Campi: `messages`, `messaging_postbacks`, `message_deliveries`, `message_reads` (facoltativo `message_reactions`).
+5. **Webhook:** in **Messenger → Settings → Webhooks** (oggetto *Page*) e per l'oggetto **Instagram**, inserisci lo stesso URL di callback e lo stesso token di verifica. Campi: `messages`, `messaging_postbacks`, `message_deliveries`, `message_reads` (facoltativamente `message_reactions`).
 6. La pagina deve sottoscrivere l'app: lo fa **“Sottoscrivi i webhook su Meta”** in HyperLevel (`POST /<page-id>/subscribed_apps`); in alternativa usa “Add page” nelle impostazioni di Messenger dell'app.
 7. Per i messaggi di persone qualsiasi, l'app ha bisogno dell'**app review** (Advanced Access) per `pages_messaging` e `instagram_manage_messages`. Fino ad allora funziona solo con le persone che hanno un ruolo nell'app.
 
-I nomi arrivano dal profilo Meta (`first_name/last_name` o `name/username`). Se manca il permesso, il contatto si chiama “Contatto Messenger” o “Contatto Instagram” e può essere rinominato.
+I nomi arrivano dal profilo Meta (`first_name/last_name` o `name/username`). Se manca il permesso, il contatto si chiama “Messenger-Kontakt” o “Instagram-Kontakt” e può essere rinominato.
 
 <a id="multiple-pages-and-instagram-accounts"></a>
 ## Più pagine e account Instagram
@@ -53,14 +53,14 @@ Un sub-account può connettere **più pagine Facebook** (ognuna con un account I
 
 - **In entrata:** ogni messaggio viene assegnato alla pagina giusta tramite l'ID pagina o l'ID account Instagram (`entry.id` del webhook), anche tra sub-account con lo stesso app secret.
 - **Posta in arrivo:** con più di una pagina, la pagina compare come sottocanale sul messaggio (“Messenger · Sede Nord”, “Instagram · @brand”) e il campo di inserimento mostra da quale pagina parte la risposta.
-- **Risposte:** Facebook assegna ID persona distinti (PSID/IGSID) per ogni pagina. HyperLevel ricorda a quale pagina ha scritto una persona e risponde con il **token di quella pagina**. Se una pagina viene rimossa, ai suoi contatti non si può più rispondere (errore “… non è più connesso”).
+- **Risposte:** Facebook assegna ID persona distinti (PSID/IGSID) per ogni pagina. HyperLevel ricorda a quale pagina ha scritto una persona e risponde con il **token di quella pagina**. Se una pagina viene rimossa, ai suoi contatti non si può più rispondere (errore “… non è più connessa”).
 - **Migrazione:** con l'aggiornamento, la precedente pagina singola è diventata automaticamente la prima pagina dell'elenco (migrazione `002-pages`) e i suoi contatti restano assegnati a essa. I campi `page_id`, `page_token`, `ig_account_id` di `PUT /api/settings/meta` modificano ancora questa prima pagina.
 - Le [recensioni di Facebook](reputation.md) scelgono una delle pagine, i [commenti nella posta in arrivo](social-comments.md) rispondono con il token della pagina il cui post è stato commentato. [Da commento a DM](comment-to-dm.md) funziona con la prima pagina.
 
 <a id="comments-under-posts-comment-to-dm"></a>
 ## Commenti sotto i post (da commento a DM)
 
-La stessa connessione serve anche [Da commento a DM](comment-to-dm.md): quando una parola chiave compare in un commento sotto un post Instagram, un Reel o un post Facebook, HyperLevel risponde pubblicamente e invia in privato un messaggio con un link. Per questo, nel webhook sottoscrivi inoltre: Instagram `comments`, pagina `feed` (il pulsante *Sottoscrivi commenti* nella pagina *Da commento a DM* lo fa via API) e i permessi `instagram_manage_comments`, `pages_manage_engagement`, `pages_read_engagement`, `pages_manage_metadata`; per gli account di altre persone l'app ha bisogno di Advanced Access (app review): i dettagli sono nella guida.
+La stessa connessione è usata anche da [Da commento a DM](comment-to-dm.md): quando una parola chiave compare in un commento sotto un post Instagram, un Reel o un post Facebook, HyperLevel risponde pubblicamente e invia in privato un messaggio con un link. Per questo, nel webhook sottoscrivi inoltre: Instagram `comments`, pagina `feed` (il pulsante *Sottoscrivi commenti* nella pagina *Da commento a DM* lo fa via API) e i permessi `instagram_manage_comments`, `pages_manage_engagement`, `pages_read_engagement`, `pages_manage_metadata`; per gli account di altre persone l'app ha bisogno di Advanced Access (app review): i dettagli sono nella guida.
 
 <a id="one-meta-app-for-several-sub-accounts"></a>
 ## Un'app Meta per più sub-account
@@ -70,13 +70,13 @@ Un'app Meta ha **un solo** URL di callback per prodotto. Ci sono due strade:
 - **Un'app separata per cliente**: ognuno inserisce il proprio `…/hooks/meta/<locationId>`.
 - **Un'unica app dell'agenzia**: inserisci **lo stesso app secret** in tutti i sub-account e usa nell'app l'URL di callback di uno qualsiasi di questi sub-account. HyperLevel assegna ogni messaggio al sub-account giusto tramite l'ID numero di telefono, l'ID pagina o l'ID Instagram (solo tra sub-account con lo stesso app secret). Per WhatsApp, “Sottoscrivi i webhook su Meta” imposta comunque un indirizzo proprio per ogni account WhatsApp.
 
-I messaggi diretti a ID che non appartengono a nessun sub-account vengono ignorati; la nota è visibile in **Impostazioni → Canali**.
+I messaggi destinati a ID che non appartengono a nessun sub-account vengono ignorati; la nota è visibile in **Impostazioni → Canali**.
 
 <a id="24-hour-window-and-costs"></a>
 ## Finestra di 24 ore e costi
 
 - **Finestra:** puoi inviare testo libero solo entro 24 ore dall'ultimo messaggio del contatto. Su WhatsApp, fuori dalla finestra (e per il primissimo messaggio) funziona solo un **modello approvato**; Messenger e Instagram non consentono nulla fuori dalla finestra (i message tag qui non sono supportati). HyperLevel lo verifica prima dell'invio e mostra lo stato nel campo di inserimento.
-- **WhatsApp costa:** Meta addebita i modelli in base alla categoria (Marketing, Utility, Authentication) e al paese del destinatario: in passato per conversazione di 24 ore, ora per messaggio modello. Le risposte entro la finestra al momento sono gratis. Prezzi aggiornati: [WhatsApp Business Platform Pricing](https://developers.facebook.com/docs/whatsapp/pricing). Messenger e Instagram sono gratis.
+- **WhatsApp è a pagamento:** Meta addebita i modelli in base alla categoria (Marketing, Utility, Authentication) e al paese del destinatario: in passato per conversazione di 24 ore, ora per messaggio modello. Le risposte entro la finestra al momento sono gratis. Prezzi aggiornati: [WhatsApp Business Platform Pricing](https://developers.facebook.com/docs/whatsapp/pricing). Messenger e Instagram sono gratis.
 
 <a id="what-the-app-stores"></a>
 ## Cosa memorizza l'app

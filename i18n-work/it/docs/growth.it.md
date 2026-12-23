@@ -5,10 +5,10 @@
 
 Tre moduli che lavorano insieme:
 
-- **Attribuzione** – da dove arrivano lead, clienti e fatturato (UTM, gclid/fbclid, referrer, pagina di ingresso), primo e ultimo punto di contatto sul contatto, report per fonte/campagna/funnel. Senza Google Analytics, senza Meta Pixel: tutto passa dal tuo server.
+- **Attribuzione** – da dove arrivano lead, clienti e fatturato (UTM, gclid/fbclid, referrer, pagina di ingresso), primo e ultimo touchpoint sul contatto, report per fonte/campagna/funnel. Senza Google Analytics, senza Meta Pixel: tutto passa dal tuo server.
 - **Gestione affiliati** – i partner promuovono con un proprio link (`?ref=<code>`), guadagnano una provvigione sulle vendite e vedono i loro numeri in una piccola area partner.
 - **Report degli annunci** – spesa, clic e lead da Meta Ads e Google Ads (in sola lettura, ogni giorno), collegati all'attribuzione per ottenere il costo per lead (CPL) e il ROAS. Facoltativamente la Conversions API segnala a Meta lead e acquisti.
-- **Gestione annunci** – crea campagne per Meta e Google Ads direttamente in HyperLevel (in pausa, con verifica e conferma), gestiscile e recupera come contatti i lead dagli annunci per la generazione di contatti. La gestione annunci imposta automaticamente i parametri UTM, i numeri compaiono nello stesso report degli annunci: vedi [docs/ads-manager.md](ads-manager.md).
+- **Gestione annunci** – crea campagne per Meta e Google Ads direttamente in HyperLevel (in pausa, con verifica e conferma), gestiscile e importa come contatti i lead raccolti dagli annunci per l'acquisizione contatti. La gestione annunci imposta automaticamente i parametri UTM e i numeri compaiono nello stesso report degli annunci: vedi [docs/ads-manager.md](ads-manager.md).
 
 Menu: **Attribuzione** (sotto *Marketing*) e **Affiliati** (sotto *Fatturato*). Permessi: il report appartiene all'area *Dashboard*, le impostazioni di tracciamento e degli account pubblicitari a *Impostazioni*, gli affiliati a *Fatture e prodotti*.
 
@@ -28,7 +28,7 @@ Menu: **Attribuzione** (sotto *Marketing*) e **Affiliati** (sotto *Fatturato*). 
 
 Senza UTM: ID di clic → fonte della piattaforma pubblicitaria (`google / cpc`, `facebook / social` …), motore di ricerca noto → `organic`, social network → `social`, altro sito web → `referral`, niente di niente → `(direkt)`. Un link di affiliazione senza UTM compare come `affiliate / affiliate`.
 
-Sul **contatto** (card *Origine*) trovi il primo e l'ultimo punto di contatto con campagna, funnel e orario, e sotto l'intera cronologia. “Ultimo contatto” è l'ultima visita *non diretta* prima della conversione (chi arriva prima tramite Google e in seguito digita l'indirizzo resta attribuito a Google).
+Sul **contatto** (card *Origine*) trovi il primo e l'ultimo touchpoint con campagna, funnel e orario, e sotto l'intera cronologia. “Ultimo contatto” è l'ultima visita *non diretta* prima della conversione (chi arriva prima tramite Google e in seguito digita l'indirizzo resta attribuito a Google).
 
 ### Report
 
@@ -124,11 +124,11 @@ Nell'area partner: link e codice personali, clic, lead, vendite, provvigioni in 
 <a id="how-counting-works"></a>
 ### Come funziona il conteggio
 
-- **Clic:** una richiesta a una pagina di funnel o sito web, a un link di acquisto o a una pagina con lo script di tracciamento con `?ref=<code>` di un partner attivo. Lo stesso visitatore o la stessa connessione conta al massimo una volta in 24 ore; i clic dalla connessione con cui il partner ha effettuato l'ultimo accesso non contano. L'ID visitatore e l'hash della connessione di un clic vengono eliminati dopo due giorni; il clic in sé (pagina, referrer, conteggiato) resta per le statistiche.
+- **Clic:** una richiesta a una pagina di funnel o sito web, a un link di acquisto o a una pagina con lo script di tracciamento con `?ref=<code>` di un partner attivo. Lo stesso visitatore o la stessa connessione conta al massimo una volta in 24 ore; i clic dalla connessione con cui il partner ha effettuato l'ultimo accesso non contano. L'ID visitatore e l'hash della connessione di un clic vengono eliminati dopo due giorni; il clic in sé (pagina, referrer, se è stato conteggiato) resta per le statistiche.
 - **Lead:** il visitatore diventa un contatto (modulo, appuntamento, chat, acquisto) e ha un clic di un partner entro la durata del cookie. Una volta portato da un partner, lo resta.
 - **L'autosegnalazione** (stesso contatto o stessa email del partner) non viene conteggiata e compare nelle attività.
 - **Provvigione:** ogni fattura pagata di un cliente portato da un partner (impostata come pagata a mano, pagata tramite Stripe o acquistata con un link di acquisto) genera una provvigione (stato *in sospeso*). I rinnovi degli abbonamenti (abbonamento Stripe, fatture ricorrenti) solo se il programma lo consente. Ogni fattura conta una sola volta.
-- **Storno, rimborso, nota di credito:** un rimborso Stripe (`charge.refunded`, da sottoscrivere in più nel webhook di Stripe), una fattura stornata o una **nota di credito / rettifica di fattura** relativa alla fattura → la provvigione in sospeso o approvata viene stornata, e in caso di rimborso parziale o nota di credito parziale viene ridotta in proporzione (per le note di credito in rapporto all'importo netto accreditato; una nota di credito già emessa prima del pagamento viene considerata subito alla creazione della provvigione). Se la provvigione è già stata versata o si trova in un versamento ancora aperto, resta com'era e viene creato uno **storno** negativo che viene compensato con il versamento successivo, mai più di quanto è stato versato. Un rimborso e una nota di credito per lo stesso denaro non contano due volte (si applica la riduzione maggiore). La disdetta di un abbonamento termina solo le provvigioni future.
+- **Storno, rimborso, nota di credito:** un rimborso Stripe (`charge.refunded`, da aggiungere agli eventi del webhook di Stripe), una fattura stornata o una **nota di credito / rettifica di fattura** relativa alla fattura → la provvigione in sospeso o approvata viene stornata, e in caso di rimborso parziale o nota di credito parziale viene ridotta in proporzione (per le note di credito in rapporto all'importo netto accreditato; una nota di credito già emessa prima del pagamento viene considerata subito alla creazione della provvigione). Se la provvigione è già stata versata o si trova in un versamento ancora aperto, resta com'era e viene creato uno **storno** negativo che viene compensato con il versamento successivo, mai più di quanto è stato versato. Un rimborso e una nota di credito per lo stesso denaro non contano due volte (si applica la riduzione maggiore). La disdetta di un abbonamento termina solo le provvigioni future.
 
 <a id="approving-and-paying-out"></a>
 ### Approvare e versare
@@ -158,7 +158,7 @@ Trigger **“Nuovo affiliato”** (`affiliate.created`) e **“Provvigione creat
 
 Viene letto `GET /v23.0/act_<id>/insights` (livello campagna, per giorno): spesa, impressioni, clic e lead (azione `lead`). Se necessario, la versione dell'API si può cambiare con `api_version` in `PUT /api/ads/accounts/meta`.
 
-**Conversions API (facoltativa):** inserisci l'ID del pixel o del dataset dall'Events Manager e spunta la casella; il token di cui sopra deve allora avere accesso anche al dataset (oppure inserisci un token CAPI separato, Events Manager → Settings → *Generate access token*). Vengono inviati `Lead` (primo contatto da modulo, appuntamento o chat) e `Purchase` (ogni fattura pagata, con importo) come `action_source: system_generated` con email/telefono/nome sottoposti ad hash, `external_id` e – se presente – `fbc` ricavato dal `fbclid`. Ogni conversione viene inviata esattamente una volta (`event_id` `lead_<contact>` / `purchase_<invoice>`); con il **codice di prova** compaiono in *Test events*. La lista “Conversioni inviate” mostra stato ed errori. Privacy: vedi sopra.
+**Conversions API (facoltativa):** inserisci l'ID del pixel o del dataset dall'Events Manager e spunta la casella; il token di cui sopra deve allora avere accesso anche al dataset (oppure inserisci un token CAPI separato, Events Manager → Settings → *Generate access token*). Vengono inviati `Lead` (primo contatto da modulo, appuntamento o chat) e `Purchase` (ogni fattura pagata, con importo) come `action_source: system_generated` con email/telefono/nome sottoposti ad hash, `external_id` e – se presente – `fbc` ricavato dal `fbclid`. Ogni conversione viene inviata esattamente una volta (`event_id` `lead_<contact>` / `purchase_<invoice>`); con il **codice di test** compaiono in *Test events*. La lista “Conversioni inviate” mostra stato ed errori. Privacy: vedi sopra.
 
 ### Google Ads
 
@@ -174,7 +174,7 @@ Viene letto `googleAds:searchStream` (API `v21`, modificabile con `api_version`)
 <a id="cpl-and-roas"></a>
 ### CPL e ROAS
 
-*Attribuzione → Annunci: CPL e ROAS*: per ogni campagna spesa, clic, CTR, lead secondo la piattaforma, **lead nel CRM** (contatti il cui `utm_campaign` corrisponde al nome o all'ID della campagna; per le campagne Meta con fonte facebook/instagram, per Google con fonte google), **costo per lead** (spesa ÷ lead nel CRM), **fatturato** (fatture pagate di questi lead nel periodo) e **ROAS** (fatturato ÷ spesa). Sopra, la spesa giornaliera. I lead si contano in base all'ultimo (predefinito) o al primo contatto, a tua scelta.
+*Attribuzione → Pubblicità: CPL e ROAS*: per ogni campagna spesa, clic, CTR, lead secondo la piattaforma, **lead nel CRM** (contatti il cui `utm_campaign` corrisponde al nome o all'ID della campagna; per le campagne Meta con fonte facebook/instagram, per Google con fonte google), **costo per lead** (spesa ÷ lead nel CRM), **fatturato** (fatture pagate di questi lead nel periodo) e **ROAS** (fatturato ÷ spesa). Sopra, la spesa giornaliera. I lead si contano in base all'ultimo (predefinito) o al primo contatto, a tua scelta.
 
 ## API
 
