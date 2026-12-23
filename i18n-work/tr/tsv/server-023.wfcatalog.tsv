@@ -157,7 +157,7 @@ s5667	Sonuç (anahtar)
 s5668	örn. booked – boş = herhangi biri
 s5669	Görüşme analiz edildi
 s5670	Kaydedilen bir görüşme yazıya döküldüğünde ve analiz edildiğinde tetiklenir (özet, görevler, ruh hali).
-s5671	Görüşme zekası bir görüşmenin analizini bitirdiğinde başlar. {{event.summary}} özet, {{event.next_step}} sonraki adım, {{event.sentiment}} ruh hali (olumlu, nötr, olumsuz, karışık), {{event.action_items}} görev listesidir. Tipik kullanım: olumsuz havada yöneticiyi bilgilendirmek, konu “fiyat” ise görev oluşturmak.
+s5671	Görüşme zekası bir görüşmenin analizini bitirdiğinde başlar. {{event.summary}} özet, {{event.next_step}} sonraki adım, {{event.sentiment}} ruh hali (olumlu, nötr, olumsuz, karışık), {{event.action_items}} görev listesidir. Tipik kullanım: ruh hali olumsuzsa yöneticiyi bilgilendirmek, konu “fiyat” ise görev oluşturmak.
 s5672	Ruh hali
 s5673	Yeni Google değerlendirmesi
 s5674	Yeni bir Google değerlendirmesi geldiğinde tetiklenir.

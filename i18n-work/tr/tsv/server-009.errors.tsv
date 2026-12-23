@@ -206,15 +206,15 @@ s2617	İzin türü: {v0}
 s2618	Lütfen dönemi YYYY-AA-GG biçiminde belirtin
 s2619	Bir talep en fazla bir yılı kapsayabilir
 s2620	Çalışan aktif değil
-s2621	Geçmişteki yıllık izni yalnızca İK girebilir
+s2621	Geçmişteki yıllık izni yalnızca insan kaynakları girebilir
 s2622	Bu dönemde iş günü yok (hafta sonu, resmi tatil veya çalışılmayan gün)
 s2623	{v0} tarihinde zaten bir izin kaydı var
 s2624	Bu talep için karar zaten verildi
 s2625	Kendi taleplerinizi onaylayamazsınız
-s2626	Talepler hakkında yalnızca İK ve yöneticiler karar verebilir
+s2626	Talepler hakkında yalnızca insan kaynakları ve yöneticiler karar verebilir
 s2627	Bu talep artık aktif değil
 s2628	Yalnızca kendi talepleriniz geri çekilebilir
-s2629	Başlamış veya geçmiş izinleri yalnızca İK değiştirebilir
+s2629	Başlamış veya geçmiş izinleri yalnızca insan kaynakları değiştirebilir
 s2630	Yalnızca açık veya onaylanmış talepler değiştirilebilir
 s2631	Kendi onaylanmış izinlerinizi değiştiremezsiniz
 s2632	Geçersiz dönem (from/to, YYYY-AA-GG biçiminde)
@@ -227,7 +227,7 @@ s2638	Madde bulunamadı
 s2639	Kontrol listesi bulunamadı
 s2640	Çalışan verilerini yalnızca yöneticiler ve hassas veriler için yetkilendirilmiş kişiler silebilir
 s2641	Girişiniz henüz bir çalışanla eşleştirilmedi
-s2642	Girişiniz henüz bir çalışanla eşleştirilmedi, lütfen İK'ya başvurun
+s2642	Girişiniz henüz bir çalışanla eşleştirilmedi, lütfen insan kaynaklarına başvurun
 s2643	Bu madde size ait değil
 s2644	En az bir bölüm seçin
 s2645	Kayıtlı token okunamıyor, lütfen yeniden girin

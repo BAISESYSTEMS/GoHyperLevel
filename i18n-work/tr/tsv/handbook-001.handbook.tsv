@@ -43,8 +43,8 @@ h42	Deneyin
 h43	Bir projenin adını yazın ve Enter'a basın. Esc çubuğu kapatır.
 h44	Claude oturumları
 h45	Birçok projenin, üzerinde çalışılan bir Claude oturumu (claude.ai/code) vardır. Linki burada ve Claude butonunda bulunur; böylece süren geliştirmeyi de devralırsınız.
-h46	Belgeler ve artefaktlar
-h47	Projeye ait raporlar, konseptler ve Claude artefaktları. Devralırken hepsini bir kez okuyun.
+h46	Belgeler ve artifact'ler
+h47	Projeye ait raporlar, konseptler ve Claude artifact'leri. Devralırken hepsini bir kez okuyun.
 h48	Müşteriler
 h49	Kişileri, web siteleri ve giriş bilgileriyle tüm müşteriler. Yeni müşterileri de burada oluşturursunuz.
 h50	Tüm projelerde
@@ -95,7 +95,7 @@ h94	Pipeline'ı güncel tutma
 h95	Raporlar altında kendi gösterge panelinizi kullanma
 h96	Özelliklere genel bakış
 h97	Müşteriler ve projeler
-h98	Kişi ve firma profilleri, özel nesneler ve özellikler, proje künyesi, web sitesi izleme, belgeler ve Claude artefaktları.
+h98	Kişi ve firma profilleri, özel nesneler ve özellikler, proje künyesi, web sitesi izleme, belgeler ve Claude artifact'leri.
 h99	Müşteri bulma
 h100	Ad, e-posta, telefon veya firma: arama hepsini bulur.
 h101	Bir müşteri arayın, örn. “Anna”.
@@ -120,7 +120,7 @@ h119	Web sitesi izleme
 h120	Yeşil = web sitesi yanıt veriyor. Her 10 dakikada bir kontrol edilir; site çökerse uyarı alırsınız.
 h121	Web sitesini girin
 h122	Adres eksikse izleme de kapalıdır.
-h123	Konseptler, raporlar ve Claude artefaktları. Claude raporları MCP araçlarıyla doğrudan buraya bırakır.
+h123	Konseptler, raporlar ve Claude artifact'leri. Claude raporları MCP araçlarıyla doğrudan buraya bırakır.
 h124	Tüm belgeler
 h125	Tüm projelerin tüm belgeleri tek yerde; Ctrl+K ile de bulunur.
 h126	Özellikler
@@ -129,7 +129,7 @@ h128	Müşteri bulup hakkındaki her şeyi görme
 h129	Etiket ve notları doğru kullanma
 h130	Firmalar, özel nesneler ve özellikler
 h131	Proje künyesini güncel tutma
-h132	Web sitesi izleme, belgeler ve Claude artefaktları
+h132	Web sitesi izleme, belgeler ve Claude artifact'leri
 h133	Özellikler: kişiler ve projeler
 h134	Pazarlama
 h135	E-posta tasarımcılı kampanyalar, Social Planner, iş akışları, ilişkilendirme, satış ortakları, reklam, aday puanlama ve pazarlama raporları.
