@@ -55,7 +55,7 @@ a3725	{v0} tarihinden beri ·
 a3726.one	{n} deneme
 a3726.other	{n} deneme
 a3727	· sonraki: {v0}
-a3728	Açık başarısız ödeme yok – her şey yolunda.
+a3728	Açık başarısız ödeme yok, her şey yolunda.
 a3729	Bu görünümde dosya yok.
 a3730	İhtar gönderildi
 a3731	{label} · Fatura {invoice_number}
@@ -109,11 +109,11 @@ a3778	Gecikmiş fatura yok.
 a3779	Son gönderilenler
 a3780	Henüz ihtar gönderilmedi.
 a3781	Deneme çalıştırması
-a3782	İhtar takibi şu anda böyle çalışırdı – hiçbir şey gönderilmedi veya oluşturulmadı.
+a3782	İhtar takibi şu anda böyle çalışırdı. Hiçbir şey gönderilmedi veya oluşturulmadı.
 a3783	gün gecikme · {v0}
-a3784	· ihtar durduruldu – atlanır
+a3784	· ihtar durduruldu, atlanır
 a3785	Şu anda zamanı gelmiş ihtar yok.
-a3786	Müşteriler aboneliklerini kendilerine ait bir sayfada yönetir: ödeme yöntemini değiştirir, faturaları görüntüler, aboneliği duraklatır, iptal eder veya paketi değiştirir – giriş yapmadan, kişisel bir link üzerinden. Link, ihtar e-postalarında ve üye alanında (“Aboneliğim” bölümü) yer alır; tek tıkla siz de gönderebilirsiniz. Burada her abonelik için nelere izin verildiğini belirlersiniz.
+a3786	Müşteriler aboneliklerini giriş yapmadan, kişisel bir link üzerinden kendilerine ait bir sayfada yönetir: ödeme yöntemini değiştirir, faturaları görüntüler, aboneliği duraklatır, iptal eder veya paketi değiştirir. Link, ihtar e-postalarında ve üye alanında (“Aboneliğim” bölümü) yer alır; tek tıkla siz de gönderebilirsiniz. Burada her abonelik için nelere izin verildiğini belirlersiniz.
 a3787	Abonelikler ve müşterilerin yapabilecekleri
 a3788	yıl
 a3789	ay
@@ -166,7 +166,7 @@ a3835	Onaylı
 a3836	Otomatik gönder
 a3837	İki yazı arasındaki en az süre (gün)
 a3838	En düşük fatura tutarı (€)
-a3839	Küçük tutarlar için ihtar gönderilmez – esas alınan, henüz açık olan tutardır
+a3839	Küçük tutarlar için ihtar gönderilmez; henüz açık olan tutar esas alınır
 a3840	Ayrıca SMS ile bilgilendir
 a3841	Seviyeler
 a3842	{v0}. {label} – vadeden {days} gün sonra{v1}
@@ -181,7 +181,7 @@ a3850	Bu durumda 2. ihtar, 1. ihtarın henüz ödenmemiş ücretini belirtir ve 
 a3851	Gecikme faizi (§ 288 BGB)
 a3852	Gecikme faizi uygula
 a3853	Baz faiz oranı (yıllık %)
-a3854	Bundesbank – 1 Ocak ve 1 Temmuz'da değişir. Lütfen güncel tutun.
+a3854	Bundesbank: 1 Ocak ve 1 Temmuz'da değişir. Lütfen güncel tutun.
 a3855	Tüketiciler için ek oran (%)
 a3856	yasal: 5
 a3857	İşletmeler için ek oran (%)
@@ -295,7 +295,7 @@ a3964	Ücret: lütfen 3,50 gibi bir tutar girin
 a3965	Ödeme alıcısı
 a3966	Alacaklı kimliğini (Gläubiger-ID) Deutsche Bundesbank'tan ücretsiz alırsınız (online başvuru).
 a3967	Alacaklı kimlik numarası (Gläubiger-ID)
-a3968	örn. DE98ZZZ09999999999 – kontrol basamaklarıyla denetlenir
+a3968	örn. DE98ZZZ09999999999 (kontrol basamaklarıyla denetlenir)
 a3969	Ödeme alıcısının adı
 a3970	Boş: {v0}
 a3971	Fatura ayarlarındaki ad
@@ -304,23 +304,23 @@ a3973	Boş: {iban} (fatura ayarları)
 a3974	Doğrudan borçlandırmaların geldiği ve havalelerin çıktığı hesap
 a3975	Kendi BIC'iniz (isteğe bağlı)
 a3976	Varsayılan doğrudan borçlandırma türü
-a3977	Temel doğrudan borçlandırma (CORE) – tüketiciler ve firmalar
-a3978	Ticari doğrudan borçlandırma (B2B) – yalnızca firmalar, itiraz hakkı yok
+a3977	Temel doğrudan borçlandırma (CORE): tüketiciler ve firmalar
+a3978	Ticari doğrudan borçlandırma (B2B): yalnızca firmalar, itiraz hakkı yok
 a3979	Ön bildirim
-a3980	Müşteri her tahsilattan önce tutarı ve tarihi öğrenir. Varsayılan süre 14 gündür; daha kısa bir süre (en az 1 gün) ancak talimatta yazıyorsa mümkündür – HyperLevel süreyi talimat metnine yazar.
+a3980	Müşteri her tahsilattan önce tutarı ve tarihi öğrenir. Varsayılan süre 14 gündür; daha kısa bir süre (en az 1 gün) ancak talimatta yazıyorsa mümkündür. HyperLevel süreyi talimat metnine yazar.
 a3981	Ön süre (gün)
 a3982	Çalıştırma oluşturulurken ön bildirimi e-postayla gönder
 a3983	Yer tutucular: {{due_date}}, {{total}}, {{items}}, {{iban}} (maskelenmiş), {{mandate_reference}}, {{creditor_id}}, {{creditor_name}}, {{contact.first_name}}, {{location.name}}
 a3984	Talimatlar ve dosyalar
 a3985	Talimat referansının ön eki
 a3987	Talimat linki geçerliliği (gün)
-a3988	Toplu kayıt: hesap ekstresinde çalıştırma başına tek tutar (aksi halde her doğrudan borçlandırma ayrı ayrı – eşleştirmesi daha kolay)
+a3988	Toplu kayıt: hesap ekstresinde çalıştırma başına tek tutar (aksi halde her doğrudan borçlandırma ayrı ayrı, eşleştirmesi daha kolay)
 a3989	İade edilen borçlandırma için önerilen ücret (€)
 a3990	İade penceresinde önceden doldurulur; yalnızca gerçek banka masraflarını yansıtın.
 a3991	Tahsilat
 a3992	Çalıştırmalar
 a3993	Havaleler
-a3994	Kendi talimatınızla doğrudan borçlandırma yapın ve havale dosyaları oluşturun – ödeme sağlayıcısı olmadan. Dosyaları internet bankacılığında siz yüklersiniz.
+a3994	Ödeme sağlayıcısı olmadan, kendi talimatınızla doğrudan borçlandırma yapın ve havale dosyaları oluşturun. Dosyaları internet bankacılığında siz yüklersiniz.
 a3995	Aktif talimatlar
 a3996	{pending} imza bekliyor
 a3997	Tahsil edilebilir

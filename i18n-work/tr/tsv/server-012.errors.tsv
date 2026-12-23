@@ -67,7 +67,7 @@ s3223	Geçersiz Stripe imzası: {v0}
 s3224	Kişinin e-posta adresi yok, lütfen linki kendiniz iletin
 s3225	Dosya gönderim sırasında oluşur, lütfen önce çalıştırmayı gönderin
 s3226	Dizi bulunamadı
-s3227	Lütfen “birebir yazışma” durumunu açıkça onaylayın (legal_ack): E-postaların kişisel 1:1 yazışma olduğunu garanti eder ve hukuki sorumluluğunu üstlenirsiniz
+s3227	Lütfen “Bire bir yazışma” türünü açıkça onaylayın (legal_ack): E-postaların kişisel 1:1 yazışma olduğunu garanti eder ve hukuki sorumluluğunu üstlenirsiniz
 s3228	Kişileri yalnızca kendiniz için ekleyebilirsiniz
 s3229	user_id eksik: anahtarla çalışırken, posta kutusundan gönderim yapılacak kişi belirtilmelidir
 s3230	Böyle bir liste yok

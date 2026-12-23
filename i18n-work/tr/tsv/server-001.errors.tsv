@@ -4,7 +4,7 @@ s3	Yapay zeka kurulmadı.
 s4	{v0} API anahtarı kayıtlı değil.
 s5	Lütfen önce Ayarlar → AI sağlayıcıları (BYOK) altından bir sağlayıcı bağlayın
 s6	Dosya geçersiz
-s7	İptal talebi sonrası geri arama
+s7	İptal talebi sonrası geri çağırma
 s8	Alacaklı kimliği (Gläubiger-ID) eksik (SEPA → Ayarlar)
 s9	Alacaklı kimliği (Gläubiger-ID) geçersiz
 s10	Alacaklı IBAN'ı eksik (SEPA → Ayarlar veya fatura ayarları)

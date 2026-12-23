@@ -78,7 +78,7 @@ s2992	Geçersiz fatura tarihi
 s2993	Yalnızca faturalar yinelenebilir
 s2994	Bu otomatik oluşturulmuş bir fatura, abonelik şablonda yer alır
 s2995	Kesinleştirilmiş faturalar silinmez (saklama yükümlülüğü). Bunun yerine iptal edin: {v0}
-s2996	Yalnızca taslaklar silinebilir, diğerlerini iptal edin veya reddedin
+s2996	Yalnızca taslaklar silinebilir, diğerlerini iptal edin veya geçersiz kılın
 s2997	ids: pipeline listesini yeni sırasıyla belirtin
 s2998	Fırsat değeri fırsatın kalemlerinden hesaplanır, lütfen orada değiştirin
 s2999	Eklentiler giriş gerektirir (API anahtarı yeterli değil).

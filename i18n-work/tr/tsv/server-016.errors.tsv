@@ -13,7 +13,7 @@ s4143	{v0} ara faturası zaten {v1} numaralı nihai faturada düşüldü
 s4144	Boş numara bulunamadı, lütfen numara aralığını kontrol edin (Ayarlar → Faturalar)
 s4145	Teklifler kesinleştirilmez, onları faturaya dönüştürün
 s4146	Fatura zaten kesinleştirildi
-s4147	Silinen bir taslak kesinleştirilemez
+s4147	Geçersiz kılınan bir taslak kesinleştirilemez
 s4148	Düşülen ara faturalar nihai faturadan yüksek
 s4149	Alacak dekontunun ait olduğu fatura kesinleştirilmiş değil (artık)
 s4150	Fatura için zaten tam alacak dekontu düzenlendi, açık tutar kalmadı
@@ -22,7 +22,7 @@ s4152	Alacak dekontları {v0} faturasını aşar (fatura tutarı {v1}, daha önc
 s4153	Fatura henüz kesinleştirilemiyor: {v0}
 s4154	Fatura az önce başka bir yerden kesinleştirildi
 s4155	İptal faturaları ve alacak dekontları iptal edilemez, gerekirse yeni bir fatura yazın
-s4156	Teklifler iptal edilmez, silinir
+s4156	Teklifler iptal edilmez, geçersiz kılınır
 s4157	Fatura zaten iptal edildi
 s4158	Taslaklar iptal edilmez, silinir
 s4159	{v0} için zaten toplam {v1} tutarında alacak dekontu var. İptal faturası her zaman faturanın tamamını iptal eder ve dekontlarla birlikte fatura değerinden fazlasını iade ederdi. {v2}
@@ -34,7 +34,7 @@ s4164	Lütfen alacak dekontuna girecek kalemleri belirtin
 s4165	{v0} numaralı kalem: miktar 0'dan büyük olmalı
 s4166	{v0} numaralı kalem: fiyat negatif olamaz (alacak dekontu onu kesintiye dönüştürür)
 s4167	Alacak dekontları faturayı aşar (fatura tutarı {v0}, daha önce düzenlenen dekontlar {v1})
-s4168	Teklif silindi
+s4168	Teklif geçersiz kılındı
 s4169	Teklif hâlâ taslak, önce gönderin veya kabul edildi olarak işaretleyin
 s4170	Ödemeler yalnızca faturalar için kaydedilir
 s4171	Fatura iptal edildi

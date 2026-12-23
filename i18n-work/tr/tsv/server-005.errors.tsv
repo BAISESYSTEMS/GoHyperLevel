@@ -454,14 +454,14 @@ s1663	XML dosyası geçerli bir fatura değil
 s1664	Dosyanın içeriği dosya türüyle uyuşmuyor
 s1665	Arşivlenen dosya sunucuda yok
 s1666	Belge muhasebeleştirilmiş, değiştirmek için lütfen muhasebe kaydını iptal edin
-s1667	Belge silindi
+s1667	Belge yok sayıldı
 s1668	Geçersiz tutar
 s1669	{v0} numaralı hesap yok
 s1670	Kalemler: en fazla 20
 s1671	Bu belge tamamlanmış
-s1672	Muhasebeleştirilmiş belgeler silinemez, lütfen muhasebe kaydını iptal edin
+s1672	Muhasebeleştirilmiş belgeler yok sayılamaz, lütfen muhasebe kaydını iptal edin
 s1673	Bu belge zaten muhasebeleştirildi
-s1674	Bu belge silinmiş
+s1674	Bu belge yok sayıldı
 s1675	Lütfen bir hesap seçin (gider veya duran varlık)
 s1676	{v0} numaralı hesap bir gider veya duran varlık hesabı değil
 s1677	Fatura tarihi eksik

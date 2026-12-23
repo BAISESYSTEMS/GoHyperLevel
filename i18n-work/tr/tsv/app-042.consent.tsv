@@ -20,7 +20,7 @@ a9822	Huni / web sitesi seçin …
 a9823	Uygulandı: {v0}
 a9824	oluşturuldu
 a9825	güncellendi
-a9826	Hiçbir şey değişmedi – sayfanın zaten kendi metni var
+a9826	Hiçbir şey değişmedi, sayfanın zaten kendi metni var
 a9827	Uygula
 a9828	Firma bilgileri
 a9829	Künye, gizlilik politikası, cayma bilgilendirmesi ve veri işleme sözleşmesi (AVV) bu bilgilerden oluşturulur. Boş bıraktığınız alanlar metinde “[bitte ergänzen: …]” (lütfen tamamlayın) olarak görünür; hiçbir şey uydurulmaz.
@@ -73,7 +73,7 @@ a9875	Hiç belirtme
 a9876	Web sitesi kodunda algılanan izleyiciler:
 a9877	Algılanan gömülü içerikler:
 a9878	Belgeler
-a9879	Yukarıya en az firma adını ve e-postayı veya adresi girip kaydedin – bundan sonra barındırılan sayfalar ve web sitelerine uygulama açılır. Taslakları istediğiniz zaman görüntüleyebilirsiniz.
+a9879	Yukarıya en az firma adını ve e-postayı veya adresi girip kaydedin; bundan sonra barındırılan sayfalar ve web sitelerine uygulama açılır. Taslakları istediğiniz zaman görüntüleyebilirsiniz.
 a9880	Taslağı görüntüle
 a9881	Harici metin kaynağı (isteğe bağlı)
 a9882	eRecht24 gibi hizmetler için yer tutucu. Bir API bağlantısı kurulmadığı sürece hiçbir şey alınmaz ve HyperLevel'in şablonları kullanılır.
@@ -108,7 +108,7 @@ a9910	onaylanmış kişiler ve kanıtsız eski kayıtlar
 a9911	Bu kişi için kanıt yok (kaynak:
 a9912	bilinmiyor
 a9913	{v0}{v1} tarihinden beri
-a9914	“Rahatsız etmeyin” açık – bu, tüm kanallar için rızanın geri çekilmesi sayılır.
+a9914	“Rahatsız etmeyin” açık; bu, tüm kanallar için rızanın geri çekilmesi sayılır.
 a9915	Engel kaldırıldı
 a9916	Engeli kaldır (durum: bilinmiyor)
 a9917	E-posta onayı {v0} tarihinden beri bekleniyor
@@ -138,12 +138,12 @@ a9940	onay e-postası tıklanmayı bekliyor.
 a9941	Reklam için gönderim kuralı
 a9942	Kampanyalar ve otomasyonlar her reklam gönderiminden önce rızayı kontrol eder; hizmet mesajları (fatura, randevu) bunun dışındadır.
 a9943	Reklamı kim alır?
-a9944	Onaylanmış kişiler ve kanıtsız eski kayıtlar (varsayılan – mevcut listeler için hiçbir şey değişmez)
+a9944	Onaylanmış kişiler ve kanıtsız eski kayıtlar (varsayılan, mevcut listeler için hiçbir şey değişmez)
 a9945	Yalnızca rızası onaylanmış kişiler (önerilir)
 a9946	Not: Kanıtsız eski kayıtların riskini siz taşırsınız. Bir form üzerinden yeni gelenler çift onay (double opt-in) ile onay vermelidir; listeleriniz temiz olur olmaz “yalnızca onaylanmış” seçeneğine geçin.
 a9947	Son değişiklik: {v0}
 a9948	Çift onay (double opt-in)
-a9949	Kişi, onay linki içeren bir e-posta alır; rıza ancak kişinin tıklamasıyla geçerli olur. Link, butonlu bir sayfa açar – linkleri açan e-posta güvenlik tarayıcıları hiçbir şeyi onaylamaz.
+a9949	Kişi, onay linki içeren bir e-posta alır; rıza ancak kişinin tıklamasıyla geçerli olur. Link, butonlu bir sayfa açar; linkleri açan e-posta güvenlik tarayıcıları hiçbir şeyi onaylamaz.
 a9950	Çift onay (double opt-in) istenecek yerler
 a9951	Bunu her form için ayrı ayarlayabilirsiniz (Formlar → Ayarlar → Rıza).
 a9952	Onay e-postası, onay sayfası ve süreler
@@ -179,19 +179,19 @@ a9981	Yasal metinler
 a9982	Ödeme sayfası
 a9983	Önizleme (ziyaretçi bandı böyle görür)
 a9984	Çerez bandı önizlemesi
-a9985	Kaydedildi – metin değişti, tüm ziyaretçilere yeniden sorulacak
+a9985	Kaydedildi: metin değişti, tüm ziyaretçilere yeniden sorulacak
 a9986	Tüm ziyaretçilere bir sonraki ziyaretlerinde seçimleri yeniden sorulsun mu?
 a9987	Herkese yeniden sorulacak
 a9988	Çerez bandı (rıza yönetimi)
-a9989	Huniler, web siteleri, randevu sayfaları, müşteri ve topluluk portalları için yerleşik rıza yönetimi – üçüncü taraf sağlayıcı olmadan. Betiklerden
+a9989	Huniler, web siteleri, randevu sayfaları, müşteri ve topluluk portalları için yerleşik rıza yönetimi, üçüncü taraf sağlayıcı olmadan. Betiklerden
 a9990	type="text/plain"
-a9991	içerenler ancak onaydan sonra çalışır; gömülü videolar ve haritalar o zamana kadar bir yer tutucuyla değiştirilir. Bant, ziyaretçi istatistiğinin şimdiye kadarki bildiriminin yerini alır – her zaman yalnızca bir tane vardır.
+a9991	içerenler ancak onaydan sonra çalışır; gömülü videolar ve haritalar o zamana kadar bir yer tutucuyla değiştirilir. Bant, ziyaretçi istatistiğinin şimdiye kadarki bildiriminin yerini alır; her zaman yalnızca bir tane vardır.
 a9992	Çerez bandını herkese açık tüm sayfalarda göster
 a9993	· Metin veya kategoriler değişirse yeni bir sürüm oluşur ve tüm ziyaretçilere yeniden sorulur.
 a9994	Metinler
 a9995	“Tümünü kabul et” butonu
 a9996	“Yalnızca zorunlu olanlar” butonu
-a9997	Kabul butonuyla eşdeğerdir – reddetmek de aynı derecede kolay olmalıdır.
+a9997	Kabul butonuyla eşdeğerdir; reddetmek de aynı derecede kolay olmalıdır.
 a9998	“Ayarlar” butonu
 a9999	“Seçimi kaydet” butonu
 a10000	Gizlilik politikası (adres)
@@ -216,7 +216,7 @@ a10018	Alt orta
 a10019	Bandı yeniden açmak için küçük bir buton göster (rıza her zaman geri çekilebilmelidir)
 a10020	Butonun yazısı
 a10021	Teknik
-a10022	Google Consent Mode v2 – her şey “denied” olarak başlar ve seçimden sonra güncellenir
+a10022	Google Consent Mode v2: her şey “denied” olarak başlar ve seçimden sonra güncellenir
 a10023	Kategorisi olmayan betikler
 a10024	data-category ile işaretlenmemiş, bilinmeyen üçüncü taraf betikleri.
 a10025	“Pazarlama” izni verilene kadar engelle (önerilir)
@@ -256,10 +256,10 @@ a10058	Kayıtlı onaylar
 a10059	Henüz onay içeren sipariş yok.
 a10060	Genel şartlar (AGB)
 a10061	Cayma hakkından feragat
-a10062	Hizmet mesajı (reklam değil) – reklam rızası olmadan da iletilir ve hizmet mesajı olarak işaretlenir
+a10062	Hizmet mesajı (reklam değil): reklam rızası olmadan da iletilir ve hizmet mesajı olarak işaretlenir
 a10063	Kişilerin rızası
 a10064	Rıza hakkında ne biliyorsunuz?
-a10065	Eski kayıtlar – kanıt yok (durum “bilinmiyor”, yalnızca kaynak notu)
+a10065	Eski kayıtlar: kanıt yok (durum “bilinmiyor”, yalnızca kaynak notu)
 a10066	Rıza, başka bir yolla kanıtlanabilir biçimde elimde mevcut
 a10067	Çift onay (double opt-in) ile onaylat (her kişi bir onay e-postası alır)
 a10068	Listenin kaynağı
@@ -267,7 +267,7 @@ a10069	örn. fuar listesi 2026 veya eski CRM'den dışa aktarım
 a10070	Rıza nasıl verildi? (kanıt için zorunlu)
 a10071	Not (isteğe bağlı)
 a10072	örn. eski web sitesinin kayıt formu, eski sistemde çift onay (double opt-in)
-a10073	Bunu yalnızca belgeleyebiliyorsanız seçin – not, her kişinin kanıtında yer alır. Belgeniz yoksa “Eski kayıtlar” seçeneğini seçin.
+a10073	Bunu yalnızca belgeleyebiliyorsanız seçin; not, her kişinin kanıtında yer alır. Belgeniz yoksa “Eski kayıtlar” seçeneğini seçin.
 a10074	Dikkat: Daha önce iletişim kurulmamış adreslere gönderilen bir onay e-postası bile izinsiz reklam sayılabilir. Bunu yalnızca hukuki bir dayanağı varsa kullanın.
 a10075	Künye
 a10076	§ 5 DDG uyarınca hizmet sağlayıcı bilgileri.

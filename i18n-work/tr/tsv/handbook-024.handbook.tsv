@@ -32,7 +32,7 @@ h3678	Müşteri aboneliklerini yönetme
 h3679	Ajans Stripe'ını ve kayıt sayfasını ayarlama
 h3680	Barındırılan sürümü burada işletirsiniz: müşteriler /start adresinden kaydolur, Stripe ile öder ve hemen çalışmaya başlar; her biri kendine ait ayrı bir hesapta.
 h3681	Cloud modu kapalı. {brand} uygulamasını PGHL_CLOUD_MODE=1 ile başlatın (kılavuz: belgelerde bulut sürümü); o zaman burada “Cloud” sekmesi görünür.
-h3682	MRR ve ARR, ödeyen müşteriler, süren deneme süreleri, kaç denemenin aboneliğe dönüştüğü ve 30 günde kaç müşterinin ayrıldığı.
+h3682	MRR ve ARR, ödeme yapan müşteriler, süren denemeler, kaç denemenin aboneliğe dönüştüğü ve 30 günde kaç müşterinin ayrıldığı.
 h3683	Kurulumu kontrol etme
 h3684	Kontrol listesi neyin eksik olduğunu gösterir: Stripe, webhook, sistem e-postaları için gönderen, doldurulmuş yasal metinler ve Cloud alan adı.
 h3685	Paket, durum ve ciroyla tüm hesaplar. Bir satıra tıklamak müşteriyi açar.
@@ -48,7 +48,7 @@ h3694	Başarısız ödeme
 h3695	Ödeme başarısız olur; ardından uyarı ve e-postalar, ek süre, salt okunur, silme duyurusu ve silme gelir. Dışa aktarma sona kadar mümkündür; bu, sizin belirlediğiniz GDPR süresidir.
 h3696	Stripe için webhook adresi ve {brand} için gereken olaylar. Anahtarı Ajans → SaaS → Ayarlar altına girersiniz. {brand} fiyatları Stripe'ta kendisi oluşturur.
 h3697	Yasal metinler
-h3698	Genel şartlar, AVV, gizlilik ve künye; yer tutuculu, düzenlenebilir şablonlar olarak.
+h3698	Genel şartlar (AGB), AVV, gizlilik ve künye; yer tutuculu, düzenlenebilir şablonlar olarak.
 h3699	**Yasal metinler** seçeneğine tıklayın.
 h3700	Metinleri yayınlama
 h3701	Şablonlar **hukuki danışmanlık değildir**, kontrol ettirin. Her değişiklik müşterilerin onaylaması gereken yeni bir sürüm olur. Onay, sürüm bazında kaydedilir.

@@ -62,7 +62,7 @@ Endungen an Eigennamen: HyperLevel'e/'i/'in/'de/'den · Stripe'a/'ı/'ın/'ta/'t
 | Angebot(e) | Teklif(ler) | |
 | Vertrag, Verträge | Sözleşme(ler) | |
 | Produkt(e) | Ürün(ler) | |
-| Bewertung(en) (Rezension) | Değerlendirme(ler) | Bewertung als Punktzahl → puan |
+| Bewertung(en) | Değerlendirme(ler) | Bewertung als Punktzahl → puan; Google-Rezension(en) → Google yorumu, yorumlar (so heißen sie bei Google) |
 | Buchhaltung | Muhasebe | |
 | Personal | Personel | Mitarbeiter → çalışan, als CRM-Nutzer: ekip üyesi |
 | KI allein im Satz oder als Label | yapay zeka | „Die KI schreibt …“ → „Yapay zeka … yazar“ |
@@ -138,7 +138,7 @@ Endungen an Eigennamen: HyperLevel'e/'i/'in/'de/'den · Stripe'a/'ı/'ın/'ta/'t
 - **Kurse und Community:** Aufgabe (im Kurs) → ödev · Einreichung → teslim · Teilnehmer → katılımcı · Stufe → kademe · Abzeichen → rozet · Challenge → meydan okuma · Live-Call → canlı görüşme.
 - **Aufgaben:** Fällig/Fälligkeit einer Aufgabe → son tarih (bei Rechnungen: vade).
 - **Lager:** Artikel → stok kalemi · Artikelnummer → stok kodu · Hauptartikel → ana kalem · Mindestbestand → asgari stok · Lagerort → depo · Wareneingang/Warenausgang → stok girişi/stok çıkışı.
-- **Rechnung und Steuer:** Abschlagsrechnung → ara fatura · Schlussrechnung → nihai fatura · Anzahlungsrechnung → ön ödeme faturası · steuerfrei → KDV'den istisna · innergemeinschaftliche Lieferung → AB içi teslim · USt-Voranmeldung → KDV ön beyannamesi (UStVA) · Beraternummer/Mandantennummer → danışman numarası/müşteri numarası.
+- **Rechnung und Steuer:** Abschlagsrechnung → ara fatura · Schlussrechnung → nihai fatura · Anzahlungsrechnung → ön ödeme faturası · steuerfrei → KDV'den istisna · innergemeinschaftliche Lieferung → AB içi teslim · USt-Voranmeldung → KDV ön beyannamesi (UStVA) · Beraternummer/Mandantennummer → danışman numarası/müşteri numarası · Rückruf (Lastschrift) → geri çağırma · Ratenzahlung ausgefallen → taksitli ödeme aksadı.
 - **Recht:** AGB → genel şartlar (AGB) · Rechtstexte → yasal metinler · Cookie-Banner → çerez bandı · Einwilligung widerrufen → rızayı geri çekmek, Widerrufsrecht → cayma hakkı, Schlüssel oder Link widerrufen → iptal et · Altbestand → eski kayıtlar.
 - **Werkstatt:** Auftrag → talep · Berechtigung → yetki · Sicherheitsprüfung → güvenlik incelemesi (Captcha: güvenlik kontrolü) · Bau → yapım · Stufe → seviye · Spezifikation → tanım · Mindest-Modell → en düşük model.
 - **Menschen, Ergänzung:** Personalbüro → insan kaynakları · Kursleitung → eğitmen · Gastgeber → görüşme sahibi (Zoom: toplantı sahibi) · Bearbeiter → sorumlu.
@@ -350,7 +350,7 @@ Tag = Etiket [Tag] / Gün [Day]
 Tags = Etiketler
 Gespeichert = Kaydedildi
 Gespeichert ✓ = Kaydedildi ✓
-Verwerfen = Sil [Entwurf, Änderungen] / Reddet [Vorschlag] / Yok say [Hinweis]
+Verwerfen = Sil [Entwurf, Änderungen] / Geçersiz kıl [Rechnungsentwurf, Angebot] / Reddet [Vorschlag] / Yok say [Hinweis, Beleg]
 Hinzufügen = Ekle
 Verlauf = Geçmiş / Renk geçişi [Farbe] / Yönlendirme [Routing]
 Ablehnen = Reddet
@@ -863,7 +863,7 @@ nicht eingerichtet = kurulmadı
 Nicht eingerichtet = Kurulmadı
 Die KI ist nicht eingerichtet. = Yapay zeka kurulmadı.
 Verworfen = Silindi [Entwurf] / Reddedildi [Vorschlag] / Yok sayıldı [Hinweis]
-verworfen = silindi [Entwurf] / reddedildi [Vorschlag] / yok sayıldı [Hinweis]
+verworfen = silindi [Entwurf] / geçersiz kılındı [Rechnungsentwurf, Angebot] / reddedildi [Vorschlag] / yok sayıldı [Hinweis, Beleg]
 Grund = Neden
 Begründung = Gerekçe
 Testen = Test et
@@ -1161,7 +1161,21 @@ Stand der Übersetzung, nichts davon blockiert den Einbau.
 
 **Der Server setzt deutsche Wortteile ein** (Mehrzahl-Endung oder halbes Wort), die Sätze sind deshalb umschrieben: s432 (`server/services/wfx-http.ts`), s3024 (`server/modules/pm-costing.ts`), s3212 (`server/modules/saas.ts`), s3470 (`server/modules/telephony-numbers.ts`), s3689 und s3690 (`server/modules/werkstatt.ts`), s3790 (`server/services/ads-ops.ts`), s4013 (`server/services/contact-merge.ts`), dazu d2527, d2626, d2634, d2693.
 
-**Fest deutsch im Code, in jeder Sprache sichtbar:** einzelne Wörter (oder, von, aus, bis, seit, einschalten, anlegen …) in rund 30 Dateien unter `web/src`, die Endung „en“ in `Quizzes.tsx`; elf Namen von Push-Arten (`PUSH_KINDS` außerhalb von `push.ts`), einer davon wird in a9681 deutsch zitiert; die Meta-Fehlertexte in `server/services/meta.ts`; die Auswahlwerte der Workflow-Schritte (rund 110, zum Beispiel „Selbst schreiben“, „Werktage“, „Stichpunkte“), weil `web/src/pages/WorkflowTools.tsx` sie ohne `t()` zeigt und `server/i18n/workflow-catalog.ts` sie nicht übersetzt. Dazu die Stufen der Feature-Flags (`server/services/flags.ts`), der Hinweis auf den fehlenden GitHub-Token (`server/modules/werkstatt-core.ts`), die Meldung zur abgelehnten Denkstufe (`server/services/openai.ts`, `anthropic.ts`, `agent-llm.ts`), das erste Lager „Hauptlager“ (`server/services/inv-stock.ts`) und die öffentlichen Kundenseiten für Rechnung, Kauf und Bestellung (`/i/…`, `/buy/…`, `server/modules/stripe.ts`, `store-public.ts`).
+**Fest deutsch im Code, in jeder Sprache sichtbar:** einzelne Wörter (oder, von, aus, bis, seit, einschalten, anlegen …) in rund 30 Dateien unter `web/src`, die Endung „en“ in `Quizzes.tsx`; elf Namen von Push-Arten (`PUSH_KINDS` außerhalb von `push.ts`), einer davon wird in a9681 deutsch zitiert; die Meta-Fehlertexte in `server/services/meta.ts`; die Auswahlwerte der Workflow-Schritte (rund 110, zum Beispiel „Selbst schreiben“, „Werktage“, „Stichpunkte“), weil `web/src/pages/WorkflowTools.tsx` sie ohne `t()` zeigt und `server/i18n/workflow-catalog.ts` sie nicht übersetzt. Dazu die Stufen der Feature-Flags (`server/services/flags.ts`), der Hinweis auf den fehlenden GitHub-Token (`server/modules/werkstatt-core.ts`), die Meldung zur abgelehnten Denkstufe (`server/services/openai.ts`, `anthropic.ts`, `agent-llm.ts`), das erste Lager „Hauptlager“ (`server/services/inv-stock.ts`) und die öffentlichen Kundenseiten für Rechnung, Kauf und Bestellung (`/i/…`, `/buy/…`, `server/modules/stripe.ts`, `store-public.ts`). Einzelne Wörter mitten im Satz auch in `SepaRuns.tsx:334` (angelegt), `SalesSequences.tsx:303` (aufgenommen), `QuoteApproval.tsx:97` (am), `InvoiceLegal.tsx:96` (festschreiben) und `Accounting.tsx:515` (von).
+
+**31 Kurztexte kopiert `kit.mjs` auf Deutsch**, weil neben Platzhaltern keine zwei Buchstaben am Stück stehen. In `texts.json` sind sie nach dem `build` von Hand türkisch eingetragen; ein neuer `build` setzt sie wieder auf Deutsch. Das betrifft jede Sprache, Englisch und Spanisch haben hier eigene Texte.
+
+| ID | Deutsch | Türkisch |
+| --- | --- | --- |
+| a270, a1770, a2085, a3986, a5394, a6476, a7813, a7816, a7826, a7831, a7862, a8053, a9013, a12540, a15955, a16572, a16575, a18277, a18280, a21043, a21797, a22644 | `z. B. …` | `örn. …` |
+| a9692, a11780, a12828, a22698 | `„{…}“` | `“{…}”` |
+| a12612 | `(7 T.)` | `(7 gün)` |
+| a13366 | `{n} T.` | `{n} gün` |
+| a13690 | `Neuer Lead: {{contact.name}}` | `Yeni müşteri adayı: {{contact.name}}` |
+| a17271 | `Ø {label}` | `Ort. {label}` |
+| d526 | `{v0} % ({v1})` | `%{v0} ({v1})` |
+
+**Fehler im Code, der den Titel „Angebot … senden“ trifft:** `web/src/pages/SalesQuotes.tsx:70` ersetzt mit `/s+/g` jedes „s“ statt der Leerzeichen (gemeint ist `/\s+/g`), auf Deutsch steht dort „Angebot 2026-001 enden“. Der türkische Text a18149 enthält deshalb kein „s“.
 
 **Fehler in den Original-Anleitungen:** `docs/werkstatt.md` und `docs/werkstatt.es.md` verweisen beim Kernfeature auf Schritt 9, richtig ist Schritt 10 (so steht es im Türkischen). `docs/backoffice.md` nennt im Bereich Personal einen Reiter „Vacation accounts“, den `web/src/pages/Hr.tsx` nicht hat (im Türkischen wie im Original).
 

@@ -50,7 +50,7 @@ a7958	Aylık e-posta
 a7959	Pakete dahil aylık SMS
 a7960	0 = yalnızca maliyet fiyatına
 a7961	Pakete dahil aylık AI çağrısı
-a7962	sizin anahtarınızla – müşterinin kendi anahtarında sınır yok
+a7962	sizin anahtarınızla; müşterinin kendi anahtarında sınır yok
 a7963	Medya depolama alanı (MB)
 a7964	AI çağrısı
 a7965	Temsile yetkili
@@ -69,9 +69,9 @@ a7977	Uygulamanın adı
 a7978	Giriş sayfasındaki başlık
 a7979	Giriş sayfasındaki metin
 a7980	Destek e-postası
-a7981	Kapalı – destek ekibinden kimse hesabımı açamaz
+a7981	Kapalı: destek ekibinden kimse hesabımı açamaz
 a7982	PGHL_CLOUD_WAITLIST=1 ayarlı.
-a7983	Stripe kurulu değil – faturalandırma olmadan Cloud otomatik olarak bekleme listesi modunda kalır.
+a7983	Stripe kurulu değil. Faturalandırma olmadan Cloud otomatik olarak bekleme listesi modunda kalır.
 a7984	Çok pahalı
 a7985	Bir özellik eksik
 a7986	Başka bir sağlayıcıya geçtim
@@ -90,13 +90,13 @@ a7998	Yasal metinler eksiksiz dolduruldu
 a7999.one	{n} belgede açık yer tutucu var
 a7999.other	{n} belgede açık yer tutucu var
 a8000	<name>.domain için Cloud alan adı ayarlandı
-a8001	isteğe bağlı – yoksa yol tabanlı
+a8001	isteğe bağlı, yoksa yol tabanlı
 a8002	SaaS kayıt sayfası (/signup) kapalı
 a8003	Cloud modunda kayıtlar /start üzerinden yapılır
 a8004	Müşteri web siteleri için ayrı alan adı ayarlandı (PGHL_CLOUD_SITES_DOMAIN)
-a8005	yoksa müşteri web sitelerine yalnızca kendi onaylanmış alan adlarından ulaşılır – asla giriş adresinden değil
+a8005	yoksa müşteri web sitelerine yalnızca kendi onaylanmış alan adlarından ulaşılır, asla giriş adresinden değil
 a8006	Off-site yedek kuruldu
-a8007	PGHL_BACKUP_S3_* ve PGHL_BACKUP_KEY – durum: Ajans → Sistem
+a8007	PGHL_BACKUP_S3_* ve PGHL_BACKUP_KEY (durum: Ajans → Sistem)
 a8008	MRR
 a8009	ARR {v0}
 a8010	Ödeme yapan müşteriler
@@ -193,7 +193,7 @@ a8101	Yeni kayıtlara izin ver
 a8102	Ajans paketindeki müşteri hesapları (0 = sınırsız)
 a8103	Adil kullanım: Bir ajansın müşteri hesapları kendi müşterileri içindir, yazılımın yeniden satışı için değildir.
 a8104	Adil kullanım
-a8105	Kötüye kullanıma karşı sınırlar, özellik kilidi değil – müşteriler kullanımlarını Bulut hesabı altında açıkça görür. Boş bırakmak sınırsız demektir. Kişiler, kullanıcılar (Solo hariç) ve özellikler sınırlanmaz.
+a8105	Kötüye kullanıma karşı sınırlar, özellik kilidi değil. Müşteriler kullanımlarını Bulut hesabı altında açıkça görür. Boş bırakmak sınırsız demektir. Kişiler, kullanıcılar (Solo hariç) ve özellikler sınırlanmaz.
 a8106	Sınır
 a8107	sınırsız
 a8108	Sınıra ulaşıldığında
@@ -217,12 +217,12 @@ a8125	bağlı değil
 a8126	Gizli anahtarı ve webhook secret'ı Ajans → SaaS → Ayarlar altına girersiniz veya ortam değişkeni olarak ayarlarsınız (
 a8127	PGHL_CLOUD_STRIPE_SECRET_KEY
 a8128	PGHL_CLOUD_STRIPE_WEBHOOK_SECRET
-a8129	). HyperLevel fiyatları Stripe'ta kendisi oluşturur – ürün hazırlamanız gerekmez.
+a8129	). HyperLevel fiyatları Stripe'ta kendisi oluşturur, ürün hazırlamanız gerekmez.
 a8130	Stripe'taki webhook adresi
 a8131	Olaylar:
 a8132	Stripe Tax KDV'yi otomatik hesaplar (Stripe'ta Tax altında etkinleştirin)
 a8133	USt-IdNr. bilgisini iste (diğer AB ülkelerindeki kurumsal müşterilerde reverse charge)
-a8134	Yalnızca işletmeler (B2B): kayıtta firma adını ve buna ek olarak USt-IdNr. bilgisini ya da “İşletme olarak sipariş veriyorum” onayını zorunlu tut – genel şartlar (AGB) şablonunda “yalnızca B2B” yazar
+a8134	Yalnızca işletmeler (B2B): kayıtta firma adını ve buna ek olarak USt-IdNr. bilgisini ya da “İşletme olarak sipariş veriyorum” onayını zorunlu tut; genel şartlar (AGB) şablonunda “yalnızca B2B” yazar
 a8135	Kötüye kullanıma karşı koruma
 a8136	Captcha yok: gizli alan, asgari doldurma süresi, adres başına sınır ve e-posta onayı.
 a8137	Saat ve adres başına kayıt sayısı
@@ -231,10 +231,10 @@ a8139	Diğer engellenen alan adları
 a8140	Her satıra bir tane, örn. wegwerf-mail.de
 a8141	Google ile giriş
 a8142	Aktif. Google konsolundaki yönlendirme URI'si:
-a8143	Henüz kurulmadı – bunun için Ayarlar → Giriş (SSO) altında Google ile girişi kurun. Yönlendirme URI'si:
+a8143	Henüz kurulmadı. Bunun için Ayarlar → Giriş (SSO) altında Google ile girişi kurun. Yönlendirme URI'si:
 a8144	Alan adı, gönderen ve başlangıç içerikleri
 a8145	Cloud alan adı
-a8146	İsteğe bağlı: Müşteriler <name>.<domain> adresini alır. Bunun için *.<domain> DNS kaydını bu sunucuya yönlendirin – Caddy profiliyle her sertifika ilk açılışta kendiliğinden gelir. Boş = herkes ana adresten giriş yapar.
+a8146	İsteğe bağlı: Müşteriler <name>.<domain> adresini alır. Bunun için *.<domain> DNS kaydını bu sunucuya yönlendirin. Caddy profiliyle her sertifika ilk açılışta kendiliğinden gelir. Boş = herkes ana adresten giriş yapar.
 a8147	Sistem e-postalarının göndereni
 a8148	Onay, karşılama ve ödeme e-postaları bu alt hesaptan gönderilir.
 a8149	Otomatik
@@ -261,7 +261,7 @@ a8169	– sonrasında paket seçilene kadar salt okunur
 a8170	Bitiş tarihi: {v0}
 a8171	Sonraki yenileme: {v0}
 a8172	{v0} tarihine kadar hediye
-a8173	Lütfen ödemeyi {v0} tarihine kadar yapın – sonrasında hesap salt okunur olur.
+a8173	Lütfen ödemeyi {v0} tarihine kadar yapın. Sonrasında hesap salt okunur olur.
 a8174	Hesap salt okunur: her şey okunabilir ve dışa aktarılabilir kalır.
 a8175	Planlanan silme tarihi: {v0}.
 a8176	Sınırsız kullanıcı
@@ -270,7 +270,7 @@ a8178	· {clients} müşteri hesabı
 a8179	Adresiniz:
 a8180	Paket ve faturalar
 a8181	Adil kullanım – tüketiminiz
-a8182	Her pakette tüm özellikler açıktır. Yalnızca pahalı kaynakların sınırı vardır, alt hesap ve ay başına.
+a8182	Her pakette tüm özellikler açıktır. Yalnızca pahalı kaynaklarda alt hesap ve ay başına sınır vardır.
 a8183	Kendi AI anahtarınızla (Ayarlar → AI sağlayıcıları) AI ücretini doğrudan sağlayıcınıza ödersiniz.
 a8184	Paket veya fatura hakkında sorunuz mu var?
 a8185	Aboneliği iptal et
@@ -283,7 +283,7 @@ a8191	Eklemek istediğiniz bir şey var mı? (isteğe bağlı)
 a8192	USt hariç
 a8193	USt dahil
 a8194	“{name}” ({v0}) paketine geçilsin mi? Fiyat orantılı olarak hesaplanır.
-a8195	Paketiniz hediye – değişiklikleri sağlayıcı yapar.
+a8195	Paketiniz hediye, değişiklikleri sağlayıcı yapar.
 a8196	Faturalandırma
 a8197	Aylık
 a8198	Yıllık
@@ -301,14 +301,14 @@ a8209	Faturalar
 a8210	Numara
 a8211	ödendi
 a8212	açık
-a8213	Henüz fatura yok – ilki deneme süresinden sonra gelir.
+a8213	Henüz fatura yok, ilki deneme süresinden sonra gelir.
 a8214	Bir abonelik başlattığınızda faturalarınız burada görünür.
 a8215	Bu hesap bir bulut paketine ait değil.
 a8216	Bu müşteri hesabı salt okunur.
 a8217	Müşteri hesabınızı ajansınız yönetir.
 a8218	Hesabınız {v0} tarihinde silinecek.
 a8219	Silme talebinde bulundunuz.
-a8220	Öncesinde verilerinizi dışa aktarın – veya bir abonelik başlatın.
+a8220	Öncesinde verilerinizi dışa aktarın veya bir abonelik başlatın.
 a8221	Silmeyi geri al
 a8222	Verileri dışa aktar
 a8223	Koşullarımız güncellendi (
@@ -317,7 +317,7 @@ a8225	Oku
 a8226	Teşekkürler
 a8227	Onayla
 a8228	Davet gönderildi
-a8229	Kullanıcı oluşturuldu – davet linkini kopyalayın
+a8229	Kullanıcı oluşturuldu, davet linkini kopyalayın
 a8230	Kullanıcı davet et
 a8231	Daveti gönder
 a8232	Ad (isteğe bağlı)
@@ -326,8 +326,8 @@ a8234	Erişim
 a8235	Boş = tüm alt hesaplar. Yalnızca tek bir müşteriye ait giriş, olağan müşteri bölümlerini görür.
 a8236	(ana hesap)
 a8237	Ekip
-a8238	Sınırsız kullanıcı – koltuk başına ücret yok.
-a8239	Paketiniz {limit} kullanıcı içindir. Daha fazlası için Cloud Team & Company paketine geçin – kullanıcı başına ücret yoktur.
+a8238	Sınırsız kullanıcı, kullanıcı başına ücret yok.
+a8239	Paketiniz {limit} kullanıcı içindir. Daha fazlası için Cloud Team & Company paketine geçin; kullanıcı başına ücret yoktur.
 a8240	Rol
 a8241	Hesap sahibi
 a8242	Üye
@@ -341,7 +341,7 @@ a8249	{v0} kaldırılsın mı? Girişi silinir.
 a8250	Kaldırıldı
 a8251	Yeni müşteri hesabı
 a8252	Müşterinin adı
-a8253	Her müşteri, pipeline ve şablonlarıyla kendine ait ayrı bir hesap alır – ek ücret olmadan.
+a8253	Her müşteri ek ücret olmadan, pipeline ve şablonlarıyla kendine ait ayrı bir hesap alır.
 a8254	Müşteri hesabını sil
 a8255	Kalıcı olarak sil
 a8256	“{name}”, {contacts} kişi ve tüm veriler dahil,

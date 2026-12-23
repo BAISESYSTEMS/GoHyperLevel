@@ -62,7 +62,7 @@ d1137	Talimatta imza tarihi yok
 d1138	Talimattaki IBAN geçersiz
 d1139	Tek seferlik talimat: yalnızca bir doğrudan borçlandırma yapılabilir
 d1140	Vade en erken {v0} ({v1} gün ön bildirim, bir banka iş günü ön süre)
-d1141	{v0} banka iş günü değil (TARGET2) – sonraki: {v1}
+d1141	{v0} banka iş günü değil (TARGET2), sonraki: {v1}
 d1142	{v0} numaralı fatura tahsil edilemez (aktif talimat yok, zaten bir çalıştırmada veya açık değil)
 d1143	Fatura {v0}: {v1}
 d1144	Lütfen en az bir fatura seçin

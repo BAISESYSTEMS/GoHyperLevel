@@ -1,0 +1,94 @@
+a18377	. İki konuşma tek konuşma olur.
+a18378	Onaylıyorum: {frozen_invoices} kesinleştirilmiş faturanın kişiyle ilişkisi kopar (fatura içeriği değişmez).
+a18379.one	{scanned} kişi kontrol edildi · {n} olası mükerrer kayıt
+a18379.other	{scanned} kişi kontrol edildi · {n} olası mükerrer kayıt
+a18380	Yalnızca kesin olanlar (e-posta, telefon, ad + firma)
+a18381	Mükerrer kayıt bulunamadı. Asistan e-posta adreslerini, telefon numaralarını (her yazım biçiminde) ve aynı firmadaki adları kontrol eder.
+a18382	Artık önerilmeyecek
+a18383	Aynı kişi değil
+a18384	Tutulan kişiye aktar…
+a18385	Olası mükerrer kayıt:
+a18386	ve {v0} kişi daha
+a18387	Birleştir…
+a18388	Kalemler kaydedildi, fırsat değeri buna göre güncellenir
+a18389	Kalemler kaldırıldı
+a18390	Kalemler
+a18391	Kalemlerle (ürünler, miktar, indirim, vergi) fırsat değeri net toplam olarak kendiliğinden oluşur.
+a18392	Girilenlere göre net:
+a18393	Kaydedilen: net {v0} · USt {v1} · brüt {v2}. Fırsat değeri (
+a18394	) küsuratsız net toplamdır.
+a18395	Kalemleri kaydet
+a18396	Teklifler
+a18397	· sürüm
+a18398	+ Teklif oluştur
+a18399	Görüşme notu kaydedildi
+a18400	Görüşme notları
+a18401	Notu sil
+a18402	Görüşme notu silinsin mi?
+a18403	+ Görüşme notu
+a18404	Ön görüşme
+a18405	Özet
+a18406	Sonraki adımlar (her satıra bir tane)
+a18407	Sorumlu için görev olarak oluştur
+a18408	Katalogdan ürün
+a18409	Serbest {label}
+a18410	{label}: ad
+a18411	Miktar
+a18412	Fiyat ({currency})
+a18413	İndirim
+a18414	İndirim türü
+a18415	USt %
+a18416	İndirim sonrası net
+a18417	Net
+a18418	İsteğe bağlı (müşteri seçer)
+a18419	Önceden işaretli
+a18420	Yukarı taşı
+a18421	Aşağı taşı
+a18422	Kaldır: {label}
+a18423	Diziler
+a18424	Adım {v0}{v1}
+a18425	· devam: {v0}
+a18426	{v0} tarihinden beri
+a18427	Diziyi bu kişi için bitir
+a18428	Dizi bu kişi için bitirilsin mi?
+a18429	Satış
+a18430	Diziler, teklifler, kotalar, mükerrer kayıtlar ve kimin hangi kayıtları gördüğü
+a18431	Pzt
+a18432	Sal
+a18433	Çar
+a18434	Per
+a18435	Cum
+a18436	Cmt
+a18437	Paz
+a18438	Çağrı
+a18439	Aktif
+a18440	Duraklatıldı
+a18441	Sürüyor
+a18442	Görev bekliyor
+a18443	Tamamlandı
+a18444	Reklam (rızayla)
+a18445	Rıza kontrolünden geçer: rıza vermemiş kişiler eklenmez. Her e-postada abonelikten çıkma linki bulunur.
+a18446	Zaten iletişimde olduğunuz kişilere, elle yazılmış gibi kişisel 1:1 e-postalar.
+a18447	Kabulde ödeme yok
+a18448	Faturayı daha sonra oluşturursunuz (kabul edilen tekliften).
+a18449	Ön ödeme
+a18450	Kabul edildiğinde müşteriye hemen ödeme linkli bir ön ödeme faturası gönderilir.
+a18451	Tutarın tamamı
+a18452	Kabul edildiğinde tutarın tamamı için ödeme linkli fatura hemen gönderilir.
+a18453	Onay bekliyor
+a18454	Kazanılan ciro
+a18455	Kazanılan fırsatlar
+a18456	Kesin
+a18457	Muhtemel
+a18458	Mükerrer kayıtlar
+a18459	Kotalar ve sıralama
+a18460	Erişim ve ekipler
+a18461	E-posta
+a18462	Görev
+a18463	LinkedIn (elle)
+a18464	Taslak
+a18465	gönderildi
+a18466	açıldı
+a18467	imzalandı
+a18468	reddedildi
+a18469	iptal edildi

@@ -18,7 +18,7 @@ a86	Eşleştir
 a87	Muhasebeleştir
 a88	Yok say
 a89	Sıfırla
-a90	Her şey tamam – veya henüz hesap ekstresi içe aktarılmadı.
+a90	Her şey tamam veya henüz hesap ekstresi içe aktarılmadı.
 a91	Hareket yok.
 a92	Fatura eşleştir
 a93	Belge eşleştir
@@ -36,7 +36,7 @@ a104	Hesaplanan ve indirilecek KDV kodlarında banka tutarı brüttür; vergi bu
 a105	Kayıt açıklaması (isteğe bağlı)
 a106	Başlangıç
 a107	Bitiş
-a108	Mali müşavir için hazırlık amaçlı genel bakış – vergi beyannamesi değildir, vergi dairesine iletim yapılmaz.
+a108	Mali müşavir için hazırlık amaçlı genel bakış. Vergi beyannamesi değildir, vergi dairesine iletim yapılmaz.
 a109	Toplam {v0}
 a110	Küçük işletme (KDV'siz)
 a111	Standart vergilendirme: hesaplanan KDV gelir, indirilecek KDV gider sayılır
@@ -66,7 +66,7 @@ a134	Bakiye
 a135	Bakiye: borç pozitif, alacak negatif. Bilanço hesapları devredilir, sonuç hesapları (gelir-gider) mali yıla sıfırdan başlar.
 a136	Brüt kâr
 a137	Faaliyet sonucu
-a138	Giderler negatif gösterilir. Hesap gruplarına göre basit BWA – sektöre özel BWA değildir.
+a138	Giderler negatif gösterilir. Hesap gruplarına göre basit bir BWA'dır, sektöre özel BWA değildir.
 a139	Tür
 a140	Rapor tarihi
 a141	Toplam açık
@@ -117,7 +117,7 @@ a185	Vergilendirme yöntemi
 a186	Tahakkuk (Soll): fatura tarihine göre. Tahsilat (Ist): ancak ödeme alındığında.
 a187	Mali yılın başladığı ay
 a188	Otomatik muhasebeleştirme
-a189	HyperLevel'in kendiliğinden muhasebeleştirdikleri – her kaydın benzersiz bir anahtarı vardır ve hiçbir kayıt iki kez oluşmaz.
+a189	HyperLevel'in kendiliğinden muhasebeleştirdikleri. Her kaydın benzersiz bir anahtarı vardır ve hiçbir kayıt iki kez oluşmaz.
 a190	Faturalar, gönderildiğinde (alacak, hasılat, KDV; iptal edilen faturalarda ters kayıt)
 a191	Fatura ödemeleri (banka veya Stripe mahsup hesabı)
 a192	Stripe: banka hesabına aktarımlar, ücretler ve iadeler
@@ -174,7 +174,7 @@ a242	Sorun yok: {checked} kayıt ve {documents} arşivlenmiş belge kontrol edil
 a243	Zincirde kopukluk, kayıt {broken_at}: {reason}
 a244	{year} yılının en büyük gider türleri
 a245	Değişiklik günlüğü
-a246	Kim, neyi, ne zaman yaptı – değiştirilemez, hiçbir zaman silinmez.
+a246	Kim, neyi, ne zaman yaptı: değiştirilemez, hiçbir zaman silinmez.
 a247	Henüz kayıt yok.
 a248	Belge yükle
 a249	PDF, fotoğraf (telefondan da olur), XRechnung veya ZUGFeRD. Her dosya sağlama toplamıyla birlikte hemen arşivlenir ve asla değiştirilmez. E-faturalar birebir okunur, fotoğrafları ve PDF'leri yapay zeka okur (görüntü tanımalı bir bağlantı kuruluysa); aksi halde değerleri elle girersiniz.
@@ -199,7 +199,7 @@ a267	Brüt (€)
 a268	Vergi oranı
 a269	Hesap (gider / duran varlık)
 a271	Ödendi
-a272	Reverse charge (§ 13b UStG) – tutar nettir, verginin borçlusu alıcıdır
+a272	Reverse charge (§ 13b UStG): tutar nettir, verginin borçlusu alıcıdır
 a273	Tedarikçinin alacak dekontu
 a274	Metin, belge, numara
 a275	Yevmiye defteri (CSV)
@@ -207,7 +207,7 @@ a276	Yeni kayıt
 a277	No
 a278	Borç / Alacak
 a279	Ters kayıt
-a280	kayıt – dönemi veya aramayı daraltın.
+a280	kayıt. Dönemi veya aramayı daraltın.
 a281	Kayıt sonradan değiştirilemez; hataları ters kayıtla düzeltirsiniz.
 a282	{v0}/{v1} sonuna kadar kesinleştirilmiştir.
 a283	Kayıt tarihi
@@ -247,7 +247,7 @@ a316	Kalemler, tutarlar ve müşteri bilgileri kilitlidir. Not metni, vade ve ö
 a317	Düzeltme yalnızca iptal faturası veya alacak dekontuyla yapılabilir.
 a318	İptal eden belge:
 a319	İptal faturası
-a320	Tamamı için alacak dekontu düzenlendi – fatura kapalıdır, alacak dekontları yanında yer alır.
+a320	Tamamı için alacak dekontu düzenlendi. Fatura kapalıdır, alacak dekontları yanında yer alır.
 a321	İlgili belge:
 a322	Sağlama toplamını kontrol et
 a323	Kesinleştirildi ve gönderildi
@@ -273,12 +273,12 @@ a342	İptal faturası oluştur
 a343	Neden (belgede yer alır)
 a344	örn. yanlış alıcı, hizmet verilmedi
 a345	İptal faturasını hemen e-postayla müşteriye gönder
-a346	Bu fatura için {v0} ödenmiş – iadeyi ayrıca siz yaparsınız.
+a346	Bu fatura için {v0} ödenmiş. İadeyi ayrıca siz yaparsınız.
 a347	Alacak dekontu taslak olarak oluşturuldu
 a348	{number} için alacak dekontu
 a349	Kalan tutar için dekont oluştur
 a350	Alacak dekontunu taslak olarak oluştur
-a351	Alacak dekontuna alınacak kalemleri seçin, miktarı ve fiyatı ayarlayın (pozitif girin – alacak dekontu bunu kesintiye dönüştürür). Alacak dekontunu daha sonra düzenleyebilir, ardından kesinleştirirsiniz. Alacak dekontuna alınabilecek kalan tutar: {v0}.
+a351	Alacak dekontuna alınacak kalemleri seçin, miktarı ve fiyatı ayarlayın (pozitif girin; alacak dekontu bunu kesintiye dönüştürür). Alacak dekontunu daha sonra düzenleyebilir, ardından kesinleştirirsiniz. Alacak dekontuna alınabilecek kalan tutar: {v0}.
 a352	Kalem
 a353	Miktar
 a354	Net fiyat (€)
@@ -293,7 +293,7 @@ a362	Açık:
 a363	. Daha küçük bir tutar kısmi ödemedir; fatura bu durumda “kısmen ödendi” olarak kalır.
 a364	Tutar (€)
 a365	Ödeme tarihi
-a366	Müşteri erken ödeme indirimini düştü ({skonto_days} gün içinde ödemede %{v0}) – kalan tutar erken ödeme indirimi sayılır
+a366	Müşteri erken ödeme indirimini düştü ({skonto_days} gün içinde ödemede %{v0}); kalan tutar erken ödeme indirimi sayılır
 a367	Ödemeler
 a368	{v0} tarihinde ödendi.
 a369	Erken ödeme indirimi

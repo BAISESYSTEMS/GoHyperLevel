@@ -3,8 +3,8 @@ a387	Standart vergilendirme
 a388	– faturadan alınmıştır, alacak dekontu bunu değiştirmez.
 a389	Vergi uygulaması
 a390	Faturadaki zorunlu metin
-a391	Zorunlu – ayrıca sizin ve müşterinin USt-IdNr. bilgisi gerekir.
-a392	Zorunlu – bu ibare olmadan fatura düzenlenemez.
+a391	Zorunlu. Ayrıca sizin ve müşterinin USt-IdNr. bilgisi gerekir.
+a392	Zorunlu: bu ibare olmadan fatura düzenlenemez.
 a393	Müşterinin USt-IdNr. bilgisi
 a394	Bu vergi uygulamasında zorunlu
 a395	DE123456789
@@ -35,13 +35,13 @@ a419	UBL
 a420	CII
 a421	Tüm zorunlu bilgiler mevcut, EN 16931 / XRechnung 3.0 kuralları (kendi kontrolümüz) karşılanıyor.
 a422	henüz hazır değil
-a423	Önce taslak kesinleştirilir – bu önizleme, o aşamada nelerin eksik olacağını gösterir.
+a423	Önce taslak kesinleştirilir. Bu önizleme, o aşamada nelerin eksik olacağını gösterir.
 a424	Eksik olanlar:
 a425	Kural ihlalleri:
-a426	Kontrol en önemli kuralları kapsar (zorunlu alanlar, toplamlar, vergi dökümü, kodlar) – ilk gerçek gönderimden önce resmî KoSIT doğrulayıcısının yerini tutmaz.
+a426	Kontrol en önemli kuralları kapsar (zorunlu alanlar, toplamlar, vergi dökümü, kodlar); ilk gerçek gönderimden önce resmi KoSIT doğrulayıcısının yerini tutmaz.
 a427	İşlem günlüğü
 a428	Bağlanamadı
-a429	Banka bağlandı – hareketler alınıyor
+a429	Banka bağlandı, hareketler alınıyor
 a430	{added} yeni hareket, {matched} eşleştirildi
 a431	Yeni hareket yok
 a432	{bank} bağlantısı kesilsin mi? Bankadaki onay sona erdirilir. Daha önce alınan hareketler listede kalır.
@@ -53,8 +53,8 @@ a437	Dosya yüklemek yerine hareketleri otomatik alın:
 a438	Enable Banking
 a439	(lisanslı PSD2 hizmeti, salt okunur, neredeyse tüm Alman bankaları ve Sparkasse'ler) üzerinden.
 a440	Bunun için “Ajans erişimi” altında uygulama kimliğini ve özel anahtarı bir kez girin.
-a441	Bunu ajans bir kez kurar – lütfen ajansa sorun.
-a442	Ticari hesabınızı bankanızın girişiyle bağlayın: Hesaba işlenen hareketler bundan sonra 8 saatte bir kendiliğinden gelir ve açık faturalar ve belgelerle eşleştirilir. Erişim salt okunurdur – bu yolla havale yapılamaz. Onay en fazla 180 gün geçerlidir.
+a441	Bunu ajans bir kez kurar, lütfen ajansa sorun.
+a442	Ticari hesabınızı bankanızın girişiyle bağlayın: Hesaba işlenen hareketler bundan sonra 8 saatte bir kendiliğinden gelir ve açık faturalar ve belgelerle eşleştirilir. Erişim salt okunurdur, bu yolla havale yapılamaz. Onay en fazla 180 gün geçerlidir.
 a443	Bağlantıyı yöneticiler ve “Ayarlar” yetkisi olan kişiler kurabilir.
 a444	Onayın süresi doldu
 a445	Onay
@@ -77,24 +77,24 @@ a461	Bankalar
 a462	Beta
 a463	Banka bulunamadı.
 a464	Hesap türü
-a465	Birazdan doğrudan bankanızda giriş yapıp hareketlere erişimi onaylayacaksınız – HyperLevel banka şifrenizi hiçbir zaman görmez. Erişim salt okunurdur (bakiye ve hesaba işlenmiş hareketler) ve en geç
-a466	gün sonra sona erer. İlk alım, bu hesabın daha önce içe aktarılmış son hareketinden sonra başlar (yoksa 90 gün geriye gider) – böylece mükerrer kayıt oluşmaz.
-a467	Enable Banking – Ajans erişimi
+a465	Birazdan doğrudan bankanızda giriş yapıp hareketlere erişimi onaylayacaksınız. HyperLevel banka şifrenizi hiçbir zaman görmez. Erişim salt okunurdur (bakiye ve hesaba işlenmiş hareketler) ve en geç
+a466	gün sonra sona erer. İlk alım, bu hesabın daha önce içe aktarılmış son hareketinden sonra başlar (yoksa 90 gün geriye gider); böylece mükerrer kayıt oluşmaz.
+a467	Enable Banking – ajans erişimi
 a468	Kurulum başına bir kez:
 a469	adresinde bir uygulama oluşturun (ortam:
 a470	Production
-a471	, kendi hesaplarınız için ücretsiz “restricted”) ve Redirect URL olarak aşağıdaki adresi girin. Enable Banking bu sırada bir özel anahtar (.pem) oluşturur – onu buraya yapıştırın; şifrelenmiş olarak saklanır ve bir daha gösterilmez.
+a471	, kendi hesaplarınız için ücretsiz “restricted”) ve Redirect URL olarak aşağıdaki adresi girin. Enable Banking bu sırada bir özel anahtar (.pem) oluşturur. Onu buraya yapıştırın; şifrelenmiş olarak saklanır ve bir daha gösterilmez.
 a472	Redirect URL (Enable Banking'e girin)
 a473	Uygulama kimliği (Application ID)
 a474	Özel anahtar (.pem)
-a475	Kayıtlı – yalnızca değiştirmek için doldurun.
+a475	Kayıtlı. Yalnızca değiştirmek için doldurun.
 a476	•••••••• (kayıtlı)
 a477	Kuruldu
 a478	Henüz kurulmadı
 a479	Özel anahtar kaldırılsın mı? Bundan sonra hiçbir banka bağlantısı hareket alamaz.
 a480	Anahtarı kaldır
 a481	Faturalardaki gönderen
-a482	Bunlar § 14 UStG uyarınca zorunlu bilgilerdir – XRechnung için de gereklidir. Firma adı, e-posta ve telefon “Firma” bölümünden gelir.
+a482	Bunlar § 14 UStG uyarınca ve XRechnung için zorunlu bilgilerdir. Firma adı, e-posta ve telefon “Firma” bölümünden gelir.
 a483	Cadde/sokak ve numara
 a484	Posta kodu
 a485	Şehir
@@ -115,7 +115,7 @@ a499	PayPal.me adı (isteğe bağlı)
 a500	Vergi ve ödeme
 a501	Varsayılan USt (%)
 a502	Ödeme vadesi (gün)
-a503	Küçük işletme (§ 19 UStG) – KDV'siz, zorunlu ibareyle
+a503	Küçük işletme (§ 19 UStG): KDV'siz, zorunlu ibareyle
 a504	Yeni faturalarda vergi uygulaması
 a505	Her fatura tek tek değiştirilebilir; zorunlu metin otomatik eklenir.
 a506	Kesinleştirme ve gönderme sırasında
@@ -129,7 +129,7 @@ a513	XRechnung biçimi
 a514	CII (ZUGFeRD / Factur-X gibi)
 a515	Kesinleştirilen faturalar ve bunların XRechnung'u veya ZUGFeRD PDF'i değiştirilemez biçimde arşivlenir (SHA-256), saklama süresi 8 yıldır.
 a516	Numara aralıkları
-a517	Numara ancak kesinleştirme sırasında verilir – sıralı ve boşluksuz olarak. Sonraki numara yalnızca artırılabilir.
+a517	Numara ancak kesinleştirme sırasında, sıralı ve boşluksuz olarak verilir. Sonraki numara yalnızca artırılabilir.
 a518	Numara aralıklarını özelleştir
 a519	· sonraki numara: {v0}
 a520	Ön ek
@@ -140,9 +140,9 @@ a524	henüz verilmedi
 a525	Numaraya yılı ekle (RE-2026-1001)
 a526	Her yıl başlangıç numarasından yeniden başla
 a527	Başlangıç numarası (her yıl)
-a528	Bir “sonraki numara” değerini değiştirdiniz. Atlanan numaralar kullanılmadan kalır – bu geri alınamaz. Kaydedilsin mi?
-a529	Mali müşavir için hazırlık amaçlı basit muhasebe – sertifikalı bir muhasebe yazılımı değildir, GoBD sertifikası yoktur, vergi danışmanlığı değildir ve vergi dairesine (ELSTER) iletim yapmaz. Lütfen tüm raporları ve dışa aktarımları mali müşavirinizle netleştirin.
-a530	Basit muhasebe – mali müşavir için hazırlık. Sertifikalı yazılım değildir, GoBD sertifikası yoktur, ELSTER yoktur.
+a528	Bir “sonraki numara” değerini değiştirdiniz. Atlanan numaralar kullanılmadan kalır, bu geri alınamaz. Kaydedilsin mi?
+a529	Mali müşavir için hazırlık amaçlı basit muhasebe. Sertifikalı bir muhasebe yazılımı değildir, GoBD sertifikası yoktur, vergi danışmanlığı değildir ve vergi dairesine (ELSTER) iletim yapmaz. Lütfen tüm raporları ve dışa aktarımları mali müşavirinizle netleştirin.
+a530	Basit muhasebe, mali müşavir için hazırlık. Sertifikalı yazılım değildir, GoBD sertifikası yoktur, ELSTER yoktur.
 a531	Dosya okunamadı
 a532	Yükleniyor …
 a533	Kişiyi kaldır
@@ -184,7 +184,7 @@ a568	SKR03 (iş süreçlerine göre)
 a569	SKR04 (mali tablolara göre)
 a570	E-fatura (birebir okundu)
 a571	ZUGFeRD (birebir okundu)
-a572	Yapay zeka okudu – lütfen kontrol edin
+a572	Yapay zeka okudu, lütfen kontrol edin
 a573	elle
 a574	Elle
 a575	Yükleme
