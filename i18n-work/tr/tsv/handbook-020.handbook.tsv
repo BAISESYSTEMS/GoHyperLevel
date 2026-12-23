@@ -133,7 +133,7 @@ h3179	Bir bot bağlanır bağlanmaz görünür.
 h3180	Discord
 h3181	Topluluk sunucunuz için bir bot: direkt mesajlar ve seçilen kanallar konuşmaya dönüşür, /support soruları ekibe iletir.
 h3182	Ekip için Slack
-h3183	Yeni müşteri mesajları Slack'te başlık olarak görünür. Başlıktaki yanıt müşterinin kanalından gider; başında // olan içeride kalır.
+h3183	Yeni müşteri mesajları Slack'te ileti dizisi olarak görünür. Dizideki yanıt müşterinin kanalından gider; başında // olan içeride kalır.
 h3184	Kişilere push
 h3185	Hunilerinizin ziyaretçileri zil simgesinden bildirimlere izin verir. “Kişiye push gönder” iş akışı işlemi onlara doğrudan tarayıcıda ulaşır.
 h3186	Telegram botu bağlama ve kampanya linkleri oluşturma

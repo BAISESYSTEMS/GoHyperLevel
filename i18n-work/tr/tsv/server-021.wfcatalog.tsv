@@ -170,10 +170,10 @@ s5316	Yanıttaki yol
 s5317	data.id  ·  $status
 s5318	Slack: kanala mesaj
 s5319	Bir Slack kanalına mesaj gönderir (bot token).
-s5320	#ad veya ID olarak kanal (boş = bağlantının varsayılan kanalı). Yer tutuculu metin, isteğe bağlı kalın başlık; “Thread zaman damgası” ile bir thread içinde yanıt verirsiniz (önceki bir mesajdan {{var.slack_ts}}). Botun kanalda olması (veya chat:write.public yetkisi) gerekir. Basit bildirimler için “Slack/Discord'a bildirim” webhook adımı da yeterlidir.
+s5320	#ad veya ID olarak kanal (boş = bağlantının varsayılan kanalı). Yer tutuculu metin, isteğe bağlı kalın başlık; “İleti dizisi zaman damgası” ile bir ileti dizisinde yanıt verirsiniz (önceki bir mesajdan {{var.slack_ts}}). Botun kanalda olması (veya chat:write.public yetkisi) gerekir. Basit bildirimler için “Slack/Discord'a bildirim” webhook adımı da yeterlidir.
 s5321	#satis
 s5322	Başlık (kalın)
-s5323	Thread içinde yanıtla (ts)
+s5323	İleti dizisinde yanıtla (ts)
 s5325	Link önizlemesini göster
 s5326	Teams: kanala mesaj
 s5327	Bir Teams kanalına başlık, metin ve isteğe bağlı link içeren bir kart gönderir.

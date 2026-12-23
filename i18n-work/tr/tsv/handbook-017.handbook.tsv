@@ -61,14 +61,14 @@ h2681	Gelen kutusunda filtreleme
 h2682	Bir posta kutusu ve klasör seçin (gelen kutusu, arşiv, gönderilenler, taslaklar). Klasör ve etiket işaretleri listede bir konuşmanın nerede durduğunu gösterir.
 h2683	Filtre, bir posta kutusu bağlanır bağlanmaz görünür.
 h2684	Arşivleme, etiketler, yanıtlar
-h2685	Arşivleme ve etiketler iki yönlü çalışır; okundu/okunmadı ve yıldız da öyle. “Posta kutusundan yanıtla” yanıtı aynı thread içinde imza, ekler, taslak veya planlı gönderimle yollar.
+h2685	Arşivleme ve etiketler iki yönlü çalışır; okundu/okunmadı ve yıldız da öyle. “Posta kutusundan yanıtla” yanıtı aynı ileti dizisinde imza, ekler, taslak veya planlı gönderimle yollar.
 h2686	Posta kutusu e-postası içeren bir konuşma açın.
 h2687	Saniyeler içinde push
 h2688	Push olmadan HyperLevel her 3 dakikada bir kontrol eder. Bir Pub/Sub konusu (Gmail) veya herkese açık bir web adresi (Outlook, https-Adresse) ile yeni e-postalar saniyeler içinde görünür.
 h2689	Push kartı Ajans → Entegrasyonlar → Kurulum altında bulunur.
 h2690	Gmail veya Outlook posta kutusunu şifresiz bağlama
 h2691	Hangi klasör ve etiketlerin, kaç günlük geçmişin senkronize edileceğini seçme
-h2692	Gelen kutusunda posta kutusuna göre filtreleme, arşivleme, etiketleme ve thread içinde yanıtlama
+h2692	Gelen kutusunda posta kutusuna göre filtreleme, arşivleme, etiketleme ve ileti dizisinde yanıtlama
 h2693	İş akışı e-postalarını posta kutusundan gönderme ve push kurma
 h2694	Posta kutusu senkronizasyonu
 h2695	Reklamlar

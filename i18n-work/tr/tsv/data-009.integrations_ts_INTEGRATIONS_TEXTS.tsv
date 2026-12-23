@@ -14,7 +14,7 @@ d833	Webhook henüz ayarlanmadı
 d834	Topluluk sunucunuz için bot: doğrudan mesajlar, seçilen kanallar ve /support gelen kutusuna düşer, yanıtlar geri gider.
 d835	Ayarlar → Diğer kanallar altında Discord Developer Portal'dan alınan bot token'ı (Message Content Intent açık).
 d836	Slack (ekip)
-d837	Yeni müşteri mesajları bir Slack kanalında konu dizisi olarak görünür; dizideki yanıtlar müşteriye geri gider.
+d837	Yeni müşteri mesajları bir Slack kanalında ileti dizisi olarak görünür; dizideki yanıtlar müşteriye geri gider.
 d838	Ayarlar → Diğer kanallar altında bot token'ı (xoxb-…), kanal ID'si ve Signing Secret; veya yalnızca bir Incoming Webhook adresi.
 d839	Kurulmadı
 d840	Webhook ile bildirimler

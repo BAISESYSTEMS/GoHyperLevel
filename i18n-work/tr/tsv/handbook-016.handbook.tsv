@@ -65,7 +65,7 @@ h2540	Doğrudan mesajlar
 h2541	Bire bir veya en fazla sekiz kişilik küçük bir grupta. Doğrudan mesajları yalnızca katılanlar okur; ajans bile okuyamaz.
 h2542	Kanalları ve doğrudan mesajları burada oluşturur, mesajların ne kadar süre saklanacağı gibi sohbet ayarlarını da burada bulursunuz.
 h2543	Arama, erişiminiz olan tüm kanal ve konuşmalardaki mesajları bulur. Bir sonuca tıklayınca o mesaja gidersiniz.
-h2544	Fareyi bir mesajın üzerine getirin: tepki verin, thread'de yanıtlayın, sabitleyin, düzenleyin. Thread, yanıtları kanalı doldurmadan bir arada tutar.
+h2544	Fareyi bir mesajın üzerine getirin: tepki verin, ileti dizisinde yanıtlayın, sabitleyin, düzenleyin. İleti dizisi, yanıtları kanalı doldurmadan bir arada tutar.
 h2545	Yazma ve komutlar
 h2546	Enter gönderir, Shift + Enter satır atlar, @ birinden bahseder. “/aufgabe Teklifi yarın gönder @Anna” görev oluşturur, “/kontakt Müller” bir kişi paylaşır, “/agent …” AI ajanına sorar.
 h2547	Dosyalar ve kartlar
@@ -74,7 +74,7 @@ h2549	Sabitlenenler
 h2550	Önemli şeyler üstte elinizin altında kalır: bir kanalın sabitlenen mesajlarını burada görürsünüz.
 h2551	Üyeler ve ayarlar
 h2552	Kanalda kimler var, sizin için ne kadar sesli olsun (tüm mesajlar, yalnızca bahsetmeler, sessiz); sorumlular için ise ad, konu, arşivleme ve isteğe bağlı olarak Slack'e kopyalama.
-h2553	Kanalları ve doğrudan mesajları kullanma, yanıtlar için thread açma
+h2553	Kanalları ve doğrudan mesajları kullanma, yanıtlar için ileti dizisi açma
 h2554	Kişilerden bahsetme, dosya paylaşma ve mesaj sabitleme
 h2555	/aufgabe, /kontakt ve /agent ile doğrudan sohbette çalışma
 h2556	Bildirimleri ve saklama süresini ayarlama
