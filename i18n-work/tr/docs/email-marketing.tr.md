@@ -147,7 +147,7 @@ Gönderilen e-posta 100'ün altındaysa oranlar pek anlamlı değildir (“veri 
 <a id="preference-center-in-the-footer"></a>
 ## Alt bilgideki tercih merkezi
 
-*Ayarlar → Rıza ve hukuk → Reklam e-postaları tercih sayfasına link versin* seçeneği açık olduğu sürece [tercih merkezi](consent.md) (aboneliği tamamen bırakmak yerine konu ve kanal seçme) kampanya e-postalarında **“Abonelikten çık” linkinin yanında** otomatik olarak yer alır. Tasarımcıda link metni alt bilgi bloğunda değiştirilebilir (*Tercih linki*). `{{preferences_url}}` ile kendi linkinizi koyarsanız ikinci bir link eklenmez. Abonelikten çıkma linki her durumda kalır. İzleme, iki linki de yönlendirmeden geçirmez.
+*Ayarlar → Rıza ve hukuk → Reklam e-postalarında … tercih sayfasının linki de yer alır* seçeneği açık olduğu sürece [tercih merkezi](consent.md) (aboneliği tamamen bırakmak yerine konu ve kanal seçme) kampanya e-postalarında **“Abonelikten çık” linkinin yanında** otomatik olarak yer alır. Tasarımcıda link metni alt bilgi bloğunda değiştirilebilir (*Tercih linki*). `{{preferences_url}}` ile kendi linkinizi koyarsanız ikinci bir link eklenmez. Abonelikten çıkma linki her durumda kalır. İzleme, iki linki de yönlendirmeden geçirmez.
 
 <a id="conditional-content"></a>
 ## Koşullu içerik

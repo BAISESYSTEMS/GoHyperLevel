@@ -142,7 +142,7 @@ a12596	Huni sayfalarında “Kabul ediyorum / Hayır” seçenekli küçük bir 
 a12597	Bildirim metni
 a12598	Diğer web siteleri (WordPress vb.)
 a12599	Bu script kaynağı oralarda da kaydeder ve gömülü formlara, randevu alımlarına, satın alma linklerine ve canlı sohbete aktarır:
-a12600	Rıza: Çerez banner'ınız şunu ayarlar:
+a12600	Rıza: Çerez bandınız şunu ayarlar:
 a12601	window.pghlConsent = true
 a12602	(veya şunu çağırır:
 a12603	pghl.consent(true)

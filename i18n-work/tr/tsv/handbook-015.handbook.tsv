@@ -84,7 +84,7 @@ h2405	OAuth ile bağlanan uygulamalar: yetkileri, kimin onayladığı ve en son 
 h2406	Bağlantıyı test etme
 h2407	Bağlantı çalışıyor mu? Anahtarı yapıştırıp test edin; {brand}, Codex veya Claude Code ile aynı “initialize” ve “tools/list” işlemlerini yapar ve araçları gösterir.
 h2408	Codex için GitHub
-h2409	“Codex için GitHub issue oluştur” iş akışı işlemi, bir GitHub token'ı ile `@codex …` satırı içeren issue'lar açar. Depoda Codex entegrasyonu etkinse Codex bunları görev olarak alır.
+h2409	“Codex için GitHub issue'su oluştur” iş akışı işlemi, bir GitHub token'ı ile `@codex …` satırı içeren issue'lar açar. Depoda Codex entegrasyonu etkinse Codex bunları görev olarak alır.
 h2410	Tüm ajans için
 h2411	Ajans → AI araçları altında tüm alt hesaplar için ajans anahtarları (okuma veya yazma) bulunur; yalnızca yöneticiler içindir. Varsayılan AI sağlayıcısını (Claude veya OpenAI) da orada ayarlarsınız.
 h2412	Her araç ve cihaz için bir anahtar oluşturma (yalnızca bir kez gösterilir)

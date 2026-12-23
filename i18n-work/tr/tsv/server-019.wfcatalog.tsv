@@ -107,8 +107,8 @@ s4867	İstenirse yalnızca belirli bir pipeline'da.
 s4868	Webhook çağır
 s4869	Kişi ve olay verilerini HTTP ile bir URL'ye gönderir.
 s4870	JSON {contact, event, location} ile POST veya GET. Özel üst bilgi, body, yanıt eşleştirme ve tekrar denemeleri için: “HTTP isteği”.
-s4871	Codex için GitHub issue oluştur
-s4872	Codex'in görev olarak üstleneceği bir GitHub issue oluşturur.
+s4871	Codex için GitHub issue'su oluştur
+s4872	Codex'in görev olarak üstleneceği bir GitHub issue'su oluşturur.
 s4873	Repository, başlık, açıklama ve Codex'e talimat.
 s4874	Sosyal gönderi oluştur
 s4875	Social Planner'da bir gönderi oluşturur (taslak olarak veya hemen).

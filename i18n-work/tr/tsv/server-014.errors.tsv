@@ -34,8 +34,8 @@ s3676	Eklenti zaten çekirdeğe dahil.
 s3677	Eklentinin sürümü yok.
 s3678	Bu eklenti için zaten devam eden bir öneri var.
 s3679	Lütfen hedef sürümü 0.0.25 biçiminde girin.
-s3680	Teknik tanım için yapay zeka gerekiyor: {v0}
-s3681	Yapay zeka kullanılabilir bir teknik tanım üretemedi ({v0}).
+s3680	Tanım için yapay zeka gerekiyor: {v0}
+s3681	Yapay zeka kullanılabilir bir tanım üretemedi ({v0}).
 s3682	Bu issue zaten var.
 s3683	Lütfen sürümü 0.0.25 biçiminde girin.
 s3684	wish_id veya text eksik.

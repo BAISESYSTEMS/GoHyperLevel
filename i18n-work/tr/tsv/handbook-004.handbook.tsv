@@ -82,7 +82,7 @@ h588	{brand} uygulamasını yükleyin; mesajlar, web sitesi kesintileri, görevl
 h589	Ayarlar: temel bilgiler
 h590	Firma bilgileri, e-posta ve SMS gönderimi, fatura bilgileri, özel alanlar ve etiketler, API.
 h591	Rıza ve hukuk
-h592	Kanıtlanabilir rıza alma, çerez bandı, hukuki metinler ve Alman hukukuna göre sipariş sayfası: taslak niteliğindedir, hukuki danışmanlık değildir.
+h592	Kanıtlanabilir rıza alma, çerez bandı, yasal metinler ve Alman hukukuna göre sipariş sayfası: taslak niteliğindedir, hukuki danışmanlık değildir.
 h593	Kanallar: WhatsApp, Messenger, Instagram
 h594	WhatsApp, Messenger ve Instagram mesajları gelen kutusuna düşsün diye Meta uygulamasını bağlayın.
 h595	Diğer kanallar: Telegram, Discord, Slack, anlık bildirim
@@ -124,7 +124,7 @@ h630	Müşteriler ve snapshot'lar
 h631	Saniyeler içinde yeni müşteri: başlangıç paketinden alt hesap, müşteri girişi, kendi markanız.
 h632	Alt hesapları abonelik olarak satın: paketler, kayıt sayfası, limitler, ajansın Stripe hesabı üzerinden ödemeler.
 h633	Bulut işletimi
-h634	Barındırılan sürümü işletme: metrikler, müşteriler, fiyatlar, adil kullanım, ödenemeyen faturalar, Stripe ve hukuki metinler.
+h634	Barındırılan sürümü işletme: metrikler, müşteriler, fiyatlar, adil kullanım, ödenemeyen faturalar, Stripe ve yasal metinler.
 h635	White label ve alan adları
 h636	Kendi adınız, logonuz, renginiz ve uygulama alan adınız; müşteri web siteleri için alan adları.
 h637	Giriş: SSO, geçiş anahtarları ve kurallar
