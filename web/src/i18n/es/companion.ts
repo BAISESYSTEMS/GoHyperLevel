@@ -93,7 +93,7 @@ export default {
   'Zeitzone: {tz}': 'Zona horaria: {tz}',
   '{tz} übernehmen': 'Usar {tz}',
   'Nächster Check-in frühestens: {when}': 'Próximo check-in, como pronto: {when}',
-  'Aufs Handy: Push unter Einstellungen → Mein Konto einschalten (Art „Check-ins des Companions“).': 'En el móvil: activa las notificaciones push en Configuración → Mi cuenta (tipo “Check-ins del companion”).',
+  'Aufs Handy: Push unter Einstellungen → Mein Konto einschalten (Art „Check-ins des Companions“).': 'En el móvil: activa las notificaciones push en Configuración → Mi cuenta (tipo “Check-ins del Companion”).',
   'Wird erstellt …': 'Creando …',
   'Check-in jetzt ausprobieren': 'Probar un check-in ahora',
   'Verlauf (30 Tage)': 'Historial (30 días)',
