@@ -436,7 +436,7 @@ export function BridgeConnect({ cli, onClose }: { cli: 'claude' | 'codex'; onClo
                       {code.code}
                     </div>
                     <div className="aisub-note">
-                      noch {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')} {tx('gültig · nur einmal benutzbar')}
+                      {tx('noch {time} gültig · nur einmal benutzbar', { time: `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` })}
                     </div>
                   </div>
                   <img alt={tx('QR-Code des Koppel-Befehls')} src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(code.qr_svg)}`} />
@@ -459,7 +459,7 @@ export function BridgeConnect({ cli, onClose }: { cli: 'claude' | 'codex'; onClo
         </li>
         <li className={devices.some((d) => d.online) ? 'done' : ''}>
           <div>
-            <h4>Status</h4>
+            <h4>{tx('Status')}</h4>
             {st.loading && !st.data ? (
               <Spinner />
             ) : !devices.length ? (

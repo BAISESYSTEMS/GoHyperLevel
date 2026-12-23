@@ -409,8 +409,8 @@ function InvoicesTab({ overview, reloadOverview, goSettings }: { overview: any; 
                   <div className="cr-sub">
                     {inv.days_overdue} {tx('Tage überfällig ·')}{' '}
                     {inv.last_status === 'pending'
-                      ? tx('{level_label} wartet auf Freigabe', { level_label: String(inv.level_label) })
-                      : tx('Stand: {level_label}{v0}', { level_label: String(inv.level_label), v0: inv.next_label ? (' ' + tx('· als Nächstes {next_label} ({v0})', { next_label: String(inv.next_label), v0: money(inv.next_total_cents, inv.currency) })) : (' ' + tx('· alle Stufen durch')) })}
+                      ? tx('{level_label} wartet auf Freigabe', { level_label: inv.level ? String(inv.level_label) : tx('noch keine') })
+                      : tx('Stand: {level_label}{v0}', { level_label: inv.level ? String(inv.level_label) : tx('noch keine'), v0: inv.next_label ? (' ' + tx('· als Nächstes {next_label} ({v0})', { next_label: String(inv.next_label), v0: money(inv.next_total_cents, inv.currency) })) : (' ' + tx('· alle Stufen durch')) })}
                     {inv.held ? (' ' + tx('· Mahnstopp')) : ''}
                   </div>
                 </Item>

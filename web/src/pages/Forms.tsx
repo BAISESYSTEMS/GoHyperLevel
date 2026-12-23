@@ -142,7 +142,7 @@ export function Forms() {
           <table className="t">
             <thead>
               <tr>
-                <th>Name</th>
+                <th>{t('Name')}</th>
                 <th>{t('Typ')}</th>
                 <th>{t('Felder')}</th>
                 <th>{t('Einsendungen')}</th>
@@ -194,7 +194,7 @@ export function Forms() {
             </button>
           }
         >
-          <Field label="Name" tour="form-name">
+          <Field label={t('Name')} tour="form-name">
             <Input value={n} onChange={setN} placeholder={t('Kontaktformular')} autoFocus />
           </Field>
           <Field label={t('Typ')} tour="form-kind">

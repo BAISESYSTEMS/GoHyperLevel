@@ -251,7 +251,7 @@ export function GooglePostsPanel() {
       </Field>
       <div className="grid3">
         <Field label={tx('Bild-URL (optional)')} hint={tx('öffentlich erreichbar, https://')}>
-          <Input value={f.image_url} onChange={(v) => setF({ ...f, image_url: v })} placeholder="https://…/bild.jpg" />
+          <Input value={f.image_url} onChange={(v) => setF({ ...f, image_url: v })} placeholder={tx('https://…/bild.jpg')} />
         </Field>
         <Field label={tx('Button')}>
           <Select value={f.cta_type} onChange={(v) => setF({ ...f, cta_type: v })} placeholder={tx('kein Button')} options={CTA.map(([k, l]) => [k, tx(l)] as [string, string])} />
@@ -282,7 +282,7 @@ export function GooglePostsPanel() {
                   </div>
                 </td>
                 <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
-                  <Badge tone={p.state === 'LIVE' ? 'green' : p.state === 'REJECTED' ? 'red' : 'gray'}>{p.state === 'LIVE' ? 'online' : p.state === 'REJECTED' ? 'abgelehnt' : p.state || 'gesendet'}</Badge>{' '}
+                  <Badge tone={p.state === 'LIVE' ? 'green' : p.state === 'REJECTED' ? 'red' : 'gray'}>{p.state === 'LIVE' ? tx('online') : p.state === 'REJECTED' ? tx('abgelehnt') : p.state || tx('gesendet')}</Badge>{' '}
                   {p.search_url && (
                     <a className="btn small ghost" href={p.search_url} target="_blank" rel="noopener noreferrer" aria-label={tx('Auf Google ansehen')}>
                       <Icon name="external" size={14} />
@@ -312,7 +312,7 @@ export function GooglePostStep({ step, set }: { step: any; set: (patch: any) => 
         <Textarea value={step.body} onChange={(v) => set({ body: v })} rows={6} />
       </Field>
       <Field label={tx('Bild-URL (optional)')} hint={tx('öffentlich erreichbar, https://')}>
-        <Input value={step.image_url} onChange={(v) => set({ image_url: v })} placeholder="https://…/bild.jpg" />
+        <Input value={step.image_url} onChange={(v) => set({ image_url: v })} placeholder={tx('https://…/bild.jpg')} />
       </Field>
       <div className="grid2">
         <Field label={tx('Button')}>

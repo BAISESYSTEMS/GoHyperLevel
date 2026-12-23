@@ -77,4 +77,5 @@ export default {
   'Weiter zur Anmeldung': 'Continue to sign-in',
   Plattform: 'Platform',
   'Du meldest dich direkt bei der Plattform an. Der neue Kanal gehört danach automatisch zu diesem Sub-Account.': 'You sign in directly with the platform. The new channel then belongs to this sub-account automatically.',
+  'Social Planner': 'Social Planner',
 } satisfies Catalog;

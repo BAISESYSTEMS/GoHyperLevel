@@ -147,7 +147,7 @@ function SaveModal({ initial, onClose, onSave }: { initial: { name: string; desc
         </>
       }
     >
-      <Field label="Name">
+      <Field label={t('Name')}>
         <Input value={v.name} onChange={(name) => setV({ ...v, name })} autoFocus />
       </Field>
       <Field label={t('Beschreibung')}>
@@ -195,7 +195,7 @@ function AddToDashboard({ cfg, title, onClose, preset }: { cfg: Config; title: s
         <Spinner />
       ) : (
         <>
-          <Field label="Dashboard">
+          <Field label={t('Dashboard')}>
             <Select value={target} onChange={setTarget} options={[...list.map((d) => [d.id, d.name] as [string, string]), ['new', t('+ Neues Dashboard')]]} />
           </Field>
           {target === 'new' && (

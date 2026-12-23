@@ -749,4 +749,5 @@ export default {
   'Angebot: Genehmigung entschieden': 'Presupuesto: aprobación resuelta',
   'SEPA-Mandat erteilt': 'Mandato SEPA firmado',
   'SEPA-Lastschrift zurückgegeben': 'Domiciliación SEPA devuelta',
+  '/angebot': '/oferta',
 } satisfies Catalog;

@@ -378,11 +378,12 @@ export function PeoplePicker({ team, value, onChange, label: labelProp, single, 
 // --- status and priority controls ----------------------------------------------------------------------------------
 
 export function StatusSelect({ statuses, value, onChange, compact, disabled }: { statuses: Status[]; value: string | null; onChange: (id: string) => void; compact?: boolean; disabled?: boolean }) {
+  const t = useT('pm');
   const cur = statuses.find((s) => s.id === value) ?? statuses[0];
   return (
     <span className={`pm-status${compact ? ' compact' : ''}`} style={{ '--c': cur?.color ?? '#94a3b8' } as CSSProperties}>
       <i aria-hidden="true" />
-      <select value={cur?.id ?? ''} disabled={disabled} onChange={(e) => onChange(e.target.value)} aria-label="Status">
+      <select value={cur?.id ?? ''} disabled={disabled} onChange={(e) => onChange(e.target.value)} aria-label={t('Status')}>
         {statuses.map((s) => (
           <option key={s.id} value={s.id}>
             {s.name}
@@ -644,7 +645,7 @@ export function FilterBar({ value, onChange, team, statuses, tags, tour }: { val
               </option>
             ))}
           </select>
-          <select value={value.status} onChange={(e) => set({ status: e.target.value })} aria-label="Status">
+          <select value={value.status} onChange={(e) => set({ status: e.target.value })} aria-label={t('Status')}>
             <option value="">{t('Alle Status')}</option>
             <option value="todo">{t('Zu erledigen')}</option>
             <option value="active">{t('In Arbeit')}</option>

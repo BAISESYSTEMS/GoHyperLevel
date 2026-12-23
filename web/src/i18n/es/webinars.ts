@@ -271,4 +271,11 @@ export default {
   "Das Video und die Termine speicherst du in den Tabs „Grunddaten“ und „Termine“.": "El vídeo y las sesiones se guardan en las pestañas «Datos básicos» y «Sesiones».",
   "Diesen Reiter gibt es nicht.": "Esta pestaña no existe.",
   "Ungespeicherte Änderungen": "Cambios sin guardar",
+  "+ Uhrzeit": "+ Hora",
+  "+ Termin": "+ Fecha",
+  "+ Sperrtag": "+ Día bloqueado",
+  "https://…/foto.jpg": "https://…/foto.jpg",
+  "{n} Minuten": "{n} minutos",
+  "Produkt (Kaufseite)": "Producto (página de compra)",
+  "Formular / Bestellformular": "Formulario / formulario de pedido",
 } satisfies Catalog;

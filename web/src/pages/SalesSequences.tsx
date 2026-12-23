@@ -164,7 +164,7 @@ function SequenceEditor({ seq, tokens, onClose, onSaved }: { seq?: any; tokens: 
       }
     >
       <div onFocusCapture={tk.track}>
-        <Field label="Name">
+        <Field label={tx('Name')}>
           <Input value={s.name} onChange={(v) => setS({ ...s, name: v })} maxLength={120} placeholder={tx('Neukunden nach Messe')} />
         </Field>
 
@@ -300,7 +300,7 @@ function EnrollDialog({ seq, onClose, onDone }: { seq: any; onClose: () => void;
       ) : (
         <>
           <p>
-            <b>{res.enrolled}</b> aufgenommen{res.skipped?.length ? tx(', {length} übersprungen', { length: String(res.skipped.length) }) : ''}.
+            <b>{res.enrolled}</b> {tx('aufgenommen')}{res.skipped?.length ? tx(', {length} übersprungen', { length: String(res.skipped.length) }) : ''}.
           </p>
           {res.skipped?.slice(0, 20).map((x: any) => (
             <div key={x.contact_id} className="small muted">
@@ -413,7 +413,7 @@ function SequenceDetail({ id, tokens, onClose, onChanged }: { id: string; tokens
         {s.mode === 'individual' && s.legal_ack_at && <span className="muted small">{tx('bestätigt am {v0}', { v0: d(s.legal_ack_at) })}</span>}
       </div>
       <SortableGrid id="seq-stats" className="sales-stats" data-tour="seq-stats">
-        <div><b>{st.enrolled}</b><span>{tx('Aufgenommen ·')} {st.active + st.waiting} aktiv</span></div>
+        <div><b>{st.enrolled}</b><span>{tx('Aufgenommen · {n} aktiv', { n: st.active + st.waiting })}</span></div>
         <div><b>{st.sent}</b><span>{tx('E-Mails gesendet')}</span></div>
         <div><b>{rate(st.open_rate)}</b><span>{tx('Öffnungen (nur echte Personen)')}</span></div>
         <div><b>{rate(st.reply_rate)}</b><span>{tx('Antworten ·')} {st.replied}</span></div>
@@ -446,7 +446,7 @@ function SequenceDetail({ id, tokens, onClose, onChanged }: { id: string; tokens
               <thead>
                 <tr>
                   <th>{tx('Kontakt')}</th>
-                  <th>Status</th>
+                  <th>{tx('Status')}</th>
                   <th>{tx('Nächster Schritt')}</th>
                   <th>{tx('Absender')}</th>
                   <th />
@@ -455,16 +455,16 @@ function SequenceDetail({ id, tokens, onClose, onChanged }: { id: string; tokens
               <tbody>
                 {enr.data.map((e: any) => (
                   <tr key={e.id}>
-                    <td data-label="Kontakt">
+                    <td data-label={tx('Kontakt')}>
                       <a href={`/app/contacts/${e.contact_id}`}>{name(e)}</a>
                       <div className="muted small">{e.email}</div>
                     </td>
-                    <td data-label="Status">
+                    <td data-label={tx('Status')}>
                       <Badge tone={ENROLL_TONE[e.status]}>{tx(ENROLL_LABEL[e.status])}</Badge>
                       {e.stop_label && <div className="muted small">{e.stop_label}</div>}
                     </td>
-                    <td data-label="Nächster Schritt">{e.status === 'active' ? tx('Schritt {v0} von {step_total} · {v1}', { v0: String(e.step_index + 1), step_total: String(e.step_total), v1: dt(e.next_at) }) : e.status === 'waiting' ? e.note : '–'}</td>
-                    <td data-label="Absender">{e.user_name ?? '–'}</td>
+                    <td data-label={tx('Nächster Schritt')}>{e.status === 'active' ? tx('Schritt {v0} von {step_total} · {v1}', { v0: String(e.step_index + 1), step_total: String(e.step_total), v1: dt(e.next_at) }) : e.status === 'waiting' ? e.note : '–'}</td>
+                    <td data-label={tx('Absender')}>{e.user_name ?? '–'}</td>
                     <td className="r">
                       {(e.status === 'active' || e.status === 'waiting') && (
                         <button className="btn small secondary" onClick={async () => (await act(() => api.post(`/api/sequence-enrollments/${e.id}/stop`, {}), tx('Beendet'))) && (enr.reload(), seq.reload())}>
@@ -534,7 +534,7 @@ export function SalesSequences() {
             <thead>
               <tr>
                 <th>{tx('Sequenz')}</th>
-                <th>Status</th>
+                <th>{tx('Status')}</th>
                 <th className="r">{tx('Schritte')}</th>
                 <th className="r">{tx('Aufgenommen')}</th>
                 <th className="r">{tx('Gesendet')}</th>
@@ -545,20 +545,20 @@ export function SalesSequences() {
             <tbody>
               {list.data.map((s) => (
                 <tr key={s.id} className="click" onClick={() => setOpen(s.id)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && setOpen(s.id)}>
-                  <td data-label="Sequenz">
+                  <td data-label={tx('Sequenz')}>
                     <b>{s.name}</b>
                     {s.mode === 'individual' && <span className="muted small"> {tx('· Einzelkorrespondenz')}</span>}
                   </td>
-                  <td data-label="Status">
+                  <td data-label={tx('Status')}>
                     <Badge tone={STATUS[s.status]?.[1] ?? 'gray'}>{tx(STATUS[s.status]?.[0] ?? '')}</Badge>
                   </td>
-                  <td className="r" data-label="Schritte">{s.steps}</td>
-                  <td className="r" data-label="Aufgenommen">
+                  <td className="r" data-label={tx('Schritte')}>{s.steps}</td>
+                  <td className="r" data-label={tx('Aufgenommen')}>
                     {s.enrolled} <span className="muted small">({s.active} {tx('aktiv)')}</span>
                   </td>
-                  <td className="r" data-label="Gesendet">{s.sent}</td>
-                  <td className="r" data-label="Antworten">{s.replied}</td>
-                  <td className="r" data-label="Termine">{s.meetings}</td>
+                  <td className="r" data-label={tx('Gesendet')}>{s.sent}</td>
+                  <td className="r" data-label={tx('Antworten')}>{s.replied}</td>
+                  <td className="r" data-label={tx('Termine')}>{s.meetings}</td>
                 </tr>
               ))}
             </tbody>
@@ -581,7 +581,7 @@ export function EnrollContact({ contactId, onClose, onDone }: { contactId: strin
     const r = await act(() => api.post(`/api/sequences/${sid}/enroll`, { contact_ids: [contactId], source: 'Kontaktseite' /* i18n-ignore (stored value) */ }));
     if (!r) return;
     if (r.enrolled) toast(tx('In die Sequenz aufgenommen'));
-    else toast(tx('Nicht aufgenommen: {v0}', { v0: String(r.skipped?.[0]?.reason ?? 'unbekannt') }));
+    else toast(tx('Nicht aufgenommen: {v0}', { v0: String(r.skipped?.[0]?.reason ?? tx('unbekannt')) }));
     onDone();
   };
   return (

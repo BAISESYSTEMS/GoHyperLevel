@@ -120,7 +120,7 @@ async function register() {
     setState({ registered: true });
   } catch (e) {
     setState({ registered: false });
-    phoneError(`Telefon: ${message(e)}`);
+    phoneError(tr('calls')('Telefon: {error}', { error: message(e) }));
   }
 }
 
@@ -155,7 +155,7 @@ export async function startPhone() {
     });
     d.on('registered', () => setState({ registered: true }));
     d.on('unregistered', () => setState({ registered: false }));
-    d.on('error', (e: any) => phoneError(`Telefon: ${e?.message ?? 'Fehler'}`));
+    d.on('error', (e: any) => phoneError(tr('calls')('Telefon: {error}', { error: e?.message ?? tr('calls')('Fehler') })));
     d.on('incoming', onIncoming);
     void applySavedDevices(d);
     setState({ status: 'ready', available: st.available, incomingAllowed: !!tok.incoming, number: tok.number });
@@ -230,7 +230,7 @@ function track(call: Call, info: Omit<ActiveCall, 'muted'>) {
   call.on('cancel', end);
   call.on('reject', end);
   call.on('error', (e: any) => {
-    toastError(`Anruf: ${e?.message ?? 'Fehler'}`);
+    toastError(tr('calls')('Anruf: {error}', { error: e?.message ?? tr('calls')('Fehler') }));
     end();
   });
 }
@@ -239,7 +239,7 @@ function onIncoming(call: Call) {
   if (current || ringing) return call.reject();
   ringing = call;
   const p = call.customParameters;
-  setState({ incoming: { number: p.get('from') || call.parameters?.From || 'Unbekannt', name: p.get('name') || '', callId: p.get('callId') || '', transfer: p.get('transfer') || undefined } });
+  setState({ incoming: { number: p.get('from') || call.parameters?.From || tr('calls')('Unbekannt'), name: p.get('name') || '', callId: p.get('callId') || '', transfer: p.get('transfer') || undefined } });
   const clear = () => {
     if (ringing !== call) return;
     ringing = null;
@@ -287,7 +287,7 @@ export async function phoneDial(number: string, opts: { contactId?: string; name
     const call = await device.connect({ params: { To: to, ...(opts.contactId ? { contactId: opts.contactId } : {}), ...(opts.dialerItem ? { dialerItem: opts.dialerItem } : {}) } });
     track(call, { direction: 'out', number: to, name: opts.name ?? '', callId: '', contactId: opts.contactId, state: 'connecting' });
   } catch (e) {
-    toastError(`Anruf: ${message(e)}`);
+    toastError(tx('Anruf: {error}', { error: message(e) }));
   }
   return true;
 }
@@ -322,7 +322,7 @@ export async function resumeCall(callId: string) {
     const call = await device.connect({ params: { resume: callId } });
     track(call, { direction: 'out', number: h.number, name: h.name, callId, state: 'connecting' });
   } catch (e) {
-    toastError(`Fortsetzen: ${message(e)}`);
+    toastError(tx('Fortsetzen: {error}', { error: message(e) }));
     setState({ held: [...state.held, h] });
   }
 }

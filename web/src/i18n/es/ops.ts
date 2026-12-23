@@ -139,4 +139,12 @@ export default {
   'Noch keine Meldungen.': 'Aún no hay avisos.',
   Eingang: 'Recibido',
   Adresse: 'Dirección',
+  'Phishing / Abgreifen von Zugangsdaten': 'Phishing / robo de datos de acceso',
+  'Spam / unerwünschte Werbung': 'Spam / publicidad no deseada',
+  'Schadsoftware': 'Software malicioso',
+  'Betrug / Fake-Shop': 'Fraude / tienda falsa',
+  'Urheber- oder Markenrecht': 'Derechos de autor o de marca',
+  'Persönlichkeitsrecht / Datenschutz': 'Derechos de la personalidad / protección de datos',
+  'Hassrede / strafbare Inhalte': 'Discurso de odio / contenido ilícito',
+  'Darstellung von Kindesmissbrauch': 'Material de abuso sexual infantil',
 } satisfies Catalog;

@@ -362,7 +362,7 @@ export function TelephonySettings() {
                   </td>
                   <td style={{ textAlign: 'right' }}>
                     {n.connected ? (
-                      <Badge tone="green">verbunden</Badge>
+                      <Badge tone="green">{tx('verbunden')}</Badge>
                     ) : (
                       <button
                         className="btn small"

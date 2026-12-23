@@ -6,7 +6,7 @@ import { Badge, Check, Copy, Empty, Field, Input, Link, MergeHint, Modal, PageHe
 import { ChannelAvatar } from './Social';
 import { Autopilot, Recycling, captureThumb } from './VideoRecycle';
 import { SignupLink } from '../referrals';
-import { useT } from '../i18n';
+import { tr, useT } from '../i18n';
 
 /**
  * Video-Studio (Marketing): long video → AI-picked 9:16 shorts via OpenShorts → review → Social
@@ -66,7 +66,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const localInput = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 const mediaSrc = (url: string, extra = '') => `${url}?locationId=${encodeURIComponent(currentLocation())}${extra}`;
 const scoreTone = (s: number | null) => (s === null ? 'none' : s >= 80 ? 'hot' : s >= 60 ? 'good' : 'low');
-const hours = (h: number) => (h >= 48 && h % 24 === 0 ? `${h / 24} Tage` : `${h} Std.`);
+const hours = (h: number) => (h >= 48 && h % 24 === 0 ? tr('media').plural(h / 24, { one: '{n} Tag', other: '{n} Tage' }) : tr('media')('{n} Std.', { n: h }));
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** Re-load while something runs on the OpenShorts side. */
@@ -97,7 +97,7 @@ function putChunk(uploadId: string, offset: number, part: Blob, onLoaded: (n: nu
       if (x.status >= 200 && x.status < 300) resolve(data);
       else reject(new ApiError(x.status, data?.error ?? `Fehler ${x.status}`));
     };
-    x.onerror = () => reject(new ApiError(0, 'Verbindung unterbrochen'));
+    x.onerror = () => reject(new ApiError(0, tr('media')('Verbindung unterbrochen')));
     x.send(part);
   });
 }
@@ -274,7 +274,7 @@ function JobRow({ j }: { j: any }) {
         {j.status === 'confirm' && <span className="small vs-warn-text">{j.stage}</span>}
         {j.status === 'failed' && j.error && <span className="small vs-error-text">{j.error}</span>}
       </span>
-      <Badge tone={STATUS_TONE[j.status] ?? 'gray'}>{j.status_label}</Badge>
+      <Badge tone={STATUS_TONE[j.status] ?? 'gray'}>{tx(j.status_label)}</Badge>
     </button>
   );
 }
@@ -339,7 +339,7 @@ function NewJob({ studio, onCreated }: { studio: Studio; onCreated: () => void }
       </Field>
       <div className="grid2">
         <Field label={tx('Anzahl Clips')}>
-          <Select value={o.clips} onChange={(v) => set({ clips: v })} options={[['', 'KI entscheidet'], ...Array.from({ length: 10 }, (_, i) => [String(i + 1), String(i + 1)] as [string, string])]} />
+          <Select value={o.clips} onChange={(v) => set({ clips: v })} options={[['', tx('KI entscheidet')], ...Array.from({ length: 10 }, (_, i) => [String(i + 1), String(i + 1)] as [string, string])]} />
         </Field>
         <Field label={tx('Untertitel')}>
           <Select value={o.subtitles} onChange={(v) => set({ subtitles: v })} options={Object.entries(studio.subtitle_styles).map(([k, l]) => [k, l])} />
@@ -355,7 +355,7 @@ function NewJob({ studio, onCreated }: { studio: Studio; onCreated: () => void }
               <Select value={o.layout} onChange={(v) => set({ layout: v })} options={Object.entries(studio.layouts).map(([k, l]) => [k, l])} />
             </Field>
             <Field label={tx('Clip-Länge')}>
-              <Select value={o.length} onChange={(v) => set({ length: v })} options={[['', 'Standard (15–60 s)'], ['15-30', '15–30 s'], ['30-60', '30–60 s'], ['45-90', '45–90 s'], ['60-180', '1–3 Min.']]} />
+              <Select value={o.length} onChange={(v) => set({ length: v })} options={[['', tx('Standard (15–60 s)')], ['15-30', '15–30 s'], ['30-60', '30–60 s'], ['45-90', '45–90 s'], ['60-180', tx('1–3 Min.')]]} />
             </Field>
           </div>
           <div className="grid2">
@@ -448,7 +448,7 @@ function JobDetail({ id, studio }: { id: string; studio: Studio }) {
               {opts.dub_language ? (' ' + tx('· vertont: {dub_language}', { dub_language: String(opts.dub_language) })) : ''}
             </div>
           </div>
-          <Badge tone={STATUS_TONE[j.status] ?? 'gray'}>{j.status_label}</Badge>
+          <Badge tone={STATUS_TONE[j.status] ?? 'gray'}>{tx(j.status_label)}</Badge>
         </div>
         {ACTIVE.includes(j.status) && <Progress value={j.progress} label={j.stage} />}
         {j.status === 'confirm' && (
@@ -777,7 +777,7 @@ function TaskList({ tasks, sel, onSel }: { tasks: any[]; sel?: string; onSel: (i
         <button key={t.id} type="button" className={`vs-task${sel === t.id ? ' on' : ''}`} onClick={() => onSel(t.id)}>
           <span className="vs-task-title">{t.title}</span>
           <span className="muted small">
-            {ago(t.created_at)} · {t.status === 'analyzing' ? tx('analysiert …') : t.status === 'failed' ? 'fehlgeschlagen' : t.busy ? tx('arbeitet …') : 'fertig'}
+            {ago(t.created_at)} · {t.status === 'analyzing' ? tx('analysiert …') : t.status === 'failed' ? tx('fehlgeschlagen') : t.busy ? tx('arbeitet …') : tx('fertig')}
           </span>
         </button>
       ))}
@@ -999,7 +999,7 @@ function UgcTask({ t, studio, reload }: { t: any; studio: Studio; reload: () => 
         <div key={i} className="vs-script">
           <div className="vs-head-row">
             <strong>{s.title || tx('Skript {v0}', { v0: i + 1 })}</strong>
-            {s.duration_seconds && <span className="muted small">ca. {s.duration_seconds} s</span>}
+            {s.duration_seconds && <span className="muted small">{tx('ca. {n} s', { n: s.duration_seconds })}</span>}
           </div>
           {s.hook_text && <p className="vs-hook">„{s.hook_text}“</p>}
           {s.full_narration && <p className="small">{s.full_narration}</p>}
@@ -1198,7 +1198,7 @@ export function ShortsStep({ step, set }: { step: any; set: (patch: any) => void
       </Field>
       <div className="grid2">
         <Field label={tx('Anzahl Clips')}>
-          <Select value={String(step.clips ?? '')} onChange={(v) => set({ clips: v ? Number(v) : undefined })} options={[['', 'KI entscheidet'], ...Array.from({ length: 10 }, (_, i) => [String(i + 1), String(i + 1)] as [string, string])]} />
+          <Select value={String(step.clips ?? '')} onChange={(v) => set({ clips: v ? Number(v) : undefined })} options={[['', tx('KI entscheidet')], ...Array.from({ length: 10 }, (_, i) => [String(i + 1), String(i + 1)] as [string, string])]} />
         </Field>
         <Field label={tx('Layout')}>
           <Select value={step.layout ?? 'auto'} onChange={(v) => set({ layout: v })} options={labelled(tx, LAYOUTS)} />

@@ -61,7 +61,7 @@ export function WerkstattNav() {
       )}
       {unread > 0 && (
         <Link to="werkstatt">
-          <Icon name="notify" size={15} /> {unread} neu
+          <Icon name="notify" size={15} /> {tx('{n} neu', { n: unread })}
         </Link>
       )}
     </div>

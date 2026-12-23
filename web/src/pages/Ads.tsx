@@ -233,7 +233,7 @@ function AccountCard({ a, onChange }: { a: any; onChange: () => void }) {
     <div className="card" data-tour="ads-account">
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
         <h2 style={{ margin: 0 }}>{a.platform === 'meta' ? t('Meta Ads (Facebook & Instagram)') : t('Google Ads')} {a.platform === 'meta' && <SignupLink id="meta" />}</h2>
-        {a.connected ? <Badge tone={a.last_error ? 'red' : 'green'}>{a.last_error ? t('Fehler') : 'verbunden'}</Badge> : <Badge>{t('nicht verbunden')}</Badge>}
+        {a.connected ? <Badge tone={a.last_error ? 'red' : 'green'}>{a.last_error ? t('Fehler') : t('verbunden')}</Badge> : <Badge>{t('nicht verbunden')}</Badge>}
       </div>
       <p className="muted small">
         {a.last_sync_at ? t('Zuletzt abgerufen {v0} · {campaigns} Kampagnen', { v0: dt(a.last_sync_at), campaigns: String(a.campaigns) }) : t('Nur lesender Zugriff: Ausgaben, Impressionen, Klicks und Leads je Kampagne, täglich.')}
@@ -270,18 +270,18 @@ function AccountCard({ a, onChange }: { a: any; onChange: () => void }) {
         </details>
       )}
       <div className="actions" style={{ marginTop: 12 }}>
-        <button className="btn" disabled={busy} onClick={() => run(() => api.put(`/api/ads/accounts/${a.platform}`, f), 'Gespeichert')}>
+        <button className="btn" disabled={busy} onClick={() => run(() => api.put(`/api/ads/accounts/${a.platform}`, f), t('Gespeichert'))}>
           {t('Speichern')}
         </button>
         {a.connected && (
           <>
-            <button className="btn secondary" disabled={busy} onClick={() => run(() => api.post(`/api/ads/accounts/${a.platform}/test`, {}).then((r) => (r ? { ...r, ok: true } : r)), 'Verbindung klappt')}>
+            <button className="btn secondary" disabled={busy} onClick={() => run(() => api.post(`/api/ads/accounts/${a.platform}/test`, {}).then((r) => (r ? { ...r, ok: true } : r)), t('Verbindung klappt'))}>
               {t('Verbindung testen')}
             </button>
-            <button className="btn secondary" disabled={busy} onClick={() => run(() => api.post('/api/ads/sync', { platform: a.platform, days: 30 }), 'Letzte 30 Tage abgerufen')}>
+            <button className="btn secondary" disabled={busy} onClick={() => run(() => api.post('/api/ads/sync', { platform: a.platform, days: 30 }), t('Letzte 30 Tage abgerufen'))}>
               <Icon name="refresh" /> {t('30 Tage abrufen')}
             </button>
-            <button className="btn ghost" disabled={busy} onClick={() => confirmAsk(t('Verbindung trennen und gespeicherte Werbezahlen löschen?')) && run(() => api.del(`/api/ads/accounts/${a.platform}`), 'Getrennt')}>
+            <button className="btn ghost" disabled={busy} onClick={() => confirmAsk(t('Verbindung trennen und gespeicherte Werbezahlen löschen?')) && run(() => api.del(`/api/ads/accounts/${a.platform}`), t('Getrennt'))}>
               {t('Trennen')}
             </button>
           </>
@@ -310,7 +310,7 @@ export function AdsAccounts() {
                 <tr>
                   <th>{t('Zeit')}</th>
                   <th>{t('Ereignis')}</th>
-                  <th>Status</th>
+                  <th>{t('Status')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -319,7 +319,7 @@ export function AdsAccounts() {
                     <td className="muted">{dt(l.created_at)}</td>
                     <td>{l.event_name}</td>
                     <td>
-                      <Badge tone={l.status === 'sent' ? 'green' : l.status === 'failed' ? 'red' : l.status === 'blocked' ? 'yellow' : 'gray'}>{l.status === 'sent' ? 'gesendet' : l.status === 'failed' ? t('Fehler') : l.status === 'blocked' ? 'blockiert' : t('läuft')}</Badge> <span className="muted small">{l.error}</span>
+                      <Badge tone={l.status === 'sent' ? 'green' : l.status === 'failed' ? 'red' : l.status === 'blocked' ? 'yellow' : 'gray'}>{l.status === 'sent' ? t('gesendet') : l.status === 'failed' ? t('Fehler') : l.status === 'blocked' ? t('blockiert') : t('läuft')}</Badge> <span className="muted small">{l.error}</span>
                     </td>
                   </tr>
                 ))}

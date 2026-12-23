@@ -88,7 +88,7 @@ export function PmWorkload({ project, meta, version }: { project: ProjectDetail;
                 </th>
                 {weeks.map((wk) => (
                   <th key={wk[0]} colSpan={7} className="pm-wl-week">
-                    ab {fmtShort(wk[0])}
+                    {t('ab {date}', { date: fmtShort(wk[0]) })}
                   </th>
                 ))}
                 <th rowSpan={2} className="pm-wl-sum">

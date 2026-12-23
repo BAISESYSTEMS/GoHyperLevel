@@ -200,7 +200,7 @@ export function FunnelEditor({ id }: { id: string }) {
       )}
       {tab === 'settings' && (
         <div className="card" style={{ maxWidth: 760 }}>
-          <Field label="Name">
+          <Field label={t('Name')}>
             <Input value={f.name} onChange={(v) => funnel.setData({ ...f, name: v })} onBlur={() => saveSettings({ name: f.name })} />
           </Field>
           <Field label={t('Pfad')} hint={`${location.origin}/p/${f.slug}`}>
@@ -381,7 +381,7 @@ export function Funnels() {
             </button>
           }
         >
-          <Field label="Name" tour="funnel-name">
+          <Field label={t('Name')} tour="funnel-name">
             <Input value={f.name} onChange={(v) => setF({ ...f, name: v })} autoFocus />
           </Field>
           <Field label={t('Art')} tour="funnel-kind">

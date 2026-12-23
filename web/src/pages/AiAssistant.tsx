@@ -91,7 +91,7 @@ export function AiSettings() {
       <div className="card ai-status" data-tour="ai-status">
         <Icon name="ai" size={20} />
         <div className="grow">
-          <strong>{t('KI-Assistent')} {d.settings.enabled ? <Badge tone="green">an</Badge> : <Badge>aus</Badge>}</strong>
+          <strong>{t('KI-Assistent')} {d.settings.enabled ? <Badge tone="green">{t('an')}</Badge> : <Badge>{t('aus')}</Badge>}</strong>
           <div className="muted small">
             {d.settings.enabled
               ? t('{v0} · Live-Chat-Bot: {v1}{v2}', { v0: String(savedOpenai ? t('OpenAI · {model}', { model: String(d.provider.model) }) : (d.models.find((m: any) => m.id === d.settings.model)?.label ?? d.settings.model)), v1: t(MODES.find(([k]) => k === d.settings.bot_mode)?.[1] ?? ''), v2: d.settings.bot_mode !== 'off' ? (d.bot_active_now ? (' ' + t('(antwortet gerade)')) : (' ' + t('(schweigt gerade)'))) : '' })
@@ -204,7 +204,7 @@ export function AiSettings() {
           <Field label={t('Weiteres Wissen (Freitext)')} hint={t('Abläufe, Bedingungen, Lieferzeiten, Garantie, Datenschutz-Hinweise … Keine Passwörter oder Zugangsdaten eintragen.')}>
             <Textarea value={s.knowledge_text} onChange={(v) => set({ knowledge_text: v })} rows={8} />
           </Field>
-          <Check checked={s.use_project_profile} onChange={(v) => set({ use_project_profile: v })} label={<>{t('Projekt-Steckbrief mitschicken')} {d.sources.profile ? <Badge tone="green">vorhanden</Badge> : <Badge>leer</Badge>}</>} />
+          <Check checked={s.use_project_profile} onChange={(v) => set({ use_project_profile: v })} label={<>{t('Projekt-Steckbrief mitschicken')} {d.sources.profile ? <Badge tone="green">{t('vorhanden')}</Badge> : <Badge>{t('leer')}</Badge>}</>} />
           <Check checked={s.use_faq_blocks} onChange={(v) => set({ use_faq_blocks: v })} label={<>{t('FAQ-Blöcke aus Funnels & Websites mitschicken')} <Badge tone={d.sources.faq_count ? 'green' : 'gray'}>{d.sources.faq_count} {t('Fragen')}</Badge></>} />
           <p className="muted small">{t('Kontaktdaten, die letzten 20 Nachrichten und dieses Wissen gehen bei jeder Anfrage an Claude; Schlüssel, Passwörter, Kartennummern und IBANs werden vorher entfernt. Das Wissen wird zwischengespeichert (Prompt-Caching), wiederholte Anfragen kosten dafür nur einen Bruchteil.')}</p>
           {saveBtn}
@@ -269,7 +269,7 @@ function BotSettings({ s, set, d, saveBtn }: { s: any; set: (p: any) => void; d:
       <Check checked={s.create_opportunity} onChange={(v) => set({ create_opportunity: v })} label={t('Bei Kaufinteresse eine Opportunity anlegen')} />
       {s.create_opportunity && (
         <div className="grid2">
-          <Field label="Pipeline">
+          <Field label={t('Pipeline')}>
             <Select value={s.pipeline_id} onChange={(v) => set({ pipeline_id: v, stage_id: '' })} placeholder={t('wählen…')} options={(pipelines.data ?? []).map((p) => [p.id, p.name])} />
           </Field>
           {pipe && (
@@ -280,7 +280,7 @@ function BotSettings({ s, set, d, saveBtn }: { s: any; set: (p: any) => void; d:
         </div>
       )}
       <Check checked={s.create_task} onChange={(v) => set({ create_task: v })} label={t('Bei Kaufinteresse eine Aufgabe „Chat-Lead nachfassen“ anlegen')} />
-      <h2 style={{ marginTop: 16 }}>E-Mail</h2>
+      <h2 style={{ marginTop: 16 }}>{t('E-Mail')}</h2>
       <Check checked={s.email_drafts} onChange={(v) => set({ email_drafts: v })} label={t('Für eingehende E-Mails einen Antwort-Entwurf anlegen')} />
       <p className="muted small">{t('E-Mails verschickt der Assistent nie selbst – Entwürfe erscheinen in der Konversation zum Prüfen, Senden oder Verwerfen (höchstens 30 pro Stunde).')}</p>
       {saveBtn}
@@ -352,7 +352,7 @@ function Usage({ s, set, saveBtn }: { s: any; set: (p: any) => void; saveBtn: Re
                 <th>{t('Zeit')}</th>
                 <th>{t('Zweck')}</th>
                 <th>{t('Modell')}</th>
-                <th>Status</th>
+                <th>{t('Status')}</th>
                 <th>{t('Ein / Aus / Cache')}</th>
                 <th>{t('Kosten')}</th>
                 <th>{t('Hinweis')}</th>
@@ -445,7 +445,7 @@ export function AiPanel({ conversationId, refreshKey }: { conversationId: string
           <div className="muted small">{t('Live-Chat-Bot')}</div>
           {d.bot_status === 'active' && (
             <p>
-              <Badge tone="green">aktiv</Badge> <span className="small muted">{d.bot_replies} {t('Antworten')}</span>
+              <Badge tone="green">{t('aktiv')}</Badge> <span className="small muted">{d.bot_replies} {t('Antworten')}</span>
             </p>
           )}
           {d.bot_status === 'handoff' && (
@@ -459,7 +459,7 @@ export function AiPanel({ conversationId, refreshKey }: { conversationId: string
           )}
           {d.bot_status === 'paused' && (
             <p>
-              <Badge>pausiert</Badge>
+              <Badge>{t('pausiert')}</Badge>
             </p>
           )}
           {d.bot_status === 'active' ? (

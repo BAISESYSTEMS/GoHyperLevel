@@ -51,10 +51,11 @@ interface Overview {
   rules: { label: string; key: string }[];
 }
 
-const statusBadge = (s: string) => {
-  const [text, tone] = DOMAIN_STATUS[s] ?? [s, 'gray' as const];
-  return <Badge tone={tone}>{text}</Badge>;
-};
+function DomainBadge({ status }: { status: string }) {
+  const t = useT('umzug');
+  const [text, tone] = DOMAIN_STATUS[status] ?? [status, 'gray' as const];
+  return <Badge tone={tone}>{t(text)}</Badge>;
+}
 
 function Records({ records }: { records: DnsRec[] }) {
   const t = useT('umzug');
@@ -90,7 +91,7 @@ function CheckView({ c }: { c: CheckFull }) {
   return (
     <div className={`um-check ${c.status}`}>
       <div className="um-check-head">
-        <strong>{c.label}</strong> {statusBadge(c.status)}
+        <strong>{c.label}</strong> <DomainBadge status={c.status} />
         {c.optional && <span className="muted small">{t('Empfehlung')}</span>}
       </div>
       <p>{c.summary}</p>
@@ -159,7 +160,7 @@ function SetupModal({ d, providers, onClose, onSaved }: { d: DomainBrief; provid
     >
       <p className="muted small">{t('Der Anbieter bestimmt, welchen DKIM-Eintrag und welchen SPF-Teil ich suche. „Automatisch“ nimmt den Anbieter aus Einstellungen → E-Mail & SMS.')}</p>
       <Field label={t('Versand-Anbieter')}>
-        <Select value={provider} onChange={setProvider} placeholder={t('Automatisch')} options={providers.map((p) => [p.key, p.configured ? `${p.label} (eingerichtet)` : p.label] as [string, string])} />
+        <Select value={provider} onChange={setProvider} placeholder={t('Automatisch')} options={providers.map((p) => [p.key, p.configured ? t('{label} (eingerichtet)', { label: p.label }) : p.label] as [string, string])} />
       </Field>
       <Field label={t('DKIM-Selektor (optional)')} hint={t('Nur nötig, wenn dein Anbieter einen eigenen Selektor vergeben hat, z. B. „s1“ oder „mail“. Er steht in der DKIM-Anleitung deines Anbieters vor „._domainkey“.')}>
         <Input value={selector} onChange={setSelector} maxLength={80} placeholder={t('z. B. s1')} />
@@ -201,7 +202,7 @@ function DomainCard({ d, providers, onChanged }: { d: DomainBrief; providers: Ov
       <div className="um-domain-head">
         <div>
           <h3>
-            {d.domain} {statusBadge(d.status)}
+            {d.domain} <DomainBadge status={d.status} />
           </h3>
           <div className="muted small">
             {d.provider_label || t('Anbieter automatisch')}
@@ -225,7 +226,7 @@ function DomainCard({ d, providers, onChanged }: { d: DomainBrief; providers: Ov
         <div className="um-pills" data-tour="dl-badges">
           {d.checks.map((c) => (
             <span key={c.key} className={`um-pill ${c.status}`} title={c.summary}>
-              {c.label}: {(DOMAIN_STATUS[c.status] ?? [c.status])[0]}
+              {c.label}: {t((DOMAIN_STATUS[c.status] ?? [c.status])[0])}
             </span>
           ))}
         </div>
@@ -344,10 +345,10 @@ export function UmzugZustellung({ embedded }: { embedded?: boolean }) {
         >
           <div className="grid2">
             <Field label={t('Domain')} hint={t('Nur der Teil hinter dem @, z. B. meinefirma.de')}>
-              <Input value={domain} onChange={setDomain} placeholder="meinefirma.de" autoComplete="off" spellCheck={false} />
+              <Input value={domain} onChange={setDomain} placeholder={t('meinefirma.de')} autoComplete="off" spellCheck={false} />
             </Field>
             <Field label={t('Versand-Anbieter')}>
-              <Select value={provider} onChange={setProvider} placeholder={t('Automatisch')} options={o.providers.map((p) => [p.key, p.configured ? `${p.label} (eingerichtet)` : p.label] as [string, string])} />
+              <Select value={provider} onChange={setProvider} placeholder={t('Automatisch')} options={o.providers.map((p) => [p.key, p.configured ? t('{label} (eingerichtet)', { label: p.label }) : p.label] as [string, string])} />
             </Field>
           </div>
           <Field label={t('DKIM-Selektor (optional)')} hint={t('Nur wenn dein Anbieter einen eigenen vergeben hat.')}>

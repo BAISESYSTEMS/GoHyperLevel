@@ -139,7 +139,7 @@ function NewCollection({ funnel, presets, onClose, onCreated }: { funnel: any; p
         </div>
       </Field>
       {p && <p className="muted small">{p.description} {t('Felder:')} {p.fields.map((f: any) => f.label).join(', ')}.</p>}
-      <Field label="Name" hint={t('Bestimmt auch den Pfad der Liste, z. B. /team.')}>
+      <Field label={t('Name')} hint={t('Bestimmt auch den Pfad der Liste, z. B. /team.')}>
         <Input value={name} onChange={setName} placeholder={p?.name ?? t('z. B. Referenzen')} />
       </Field>
       {p && <Check checked={samples} onChange={setSamples} label={t('Beispieleinträge anlegen (zum Ansehen – ersetze sie mit deinen Daten)')} />}

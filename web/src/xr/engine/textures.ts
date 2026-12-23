@@ -109,9 +109,9 @@ export function formatValue(v: string | number | null | undefined, format?: Numb
     case 'percent':
       return `${nf(1).format(v)} %`;
     case 'days':
-      return `${nf(1).format(v)} Tage`;
+      return tl.plural(v, { one: '{n} Tag', other: '{n} Tage' }, { n: nf(1).format(v) });
     case 'minutes':
-      return `${nf(1).format(v)} Min.`;
+      return tl('{n} Min.', { n: nf(1).format(v) });
     default:
       return nf(Number.isInteger(v) ? 0 : 2).format(v);
   }

@@ -197,7 +197,7 @@ function PlanEditor({ plan, settings, onClose, onSaved }: { plan?: any; settings
   const markup = f.markup_percent === '' ? settings.markup_percent : Number(f.markup_percent);
   const resale = (k: string) => {
     const c = (settings.unit_cost?.[k] ?? 0) * (1 + markup / 100);
-    return c >= 1 ? `${c.toFixed(2).replace('.', ',')} ct` : `${(c * 10).toFixed(2).replace('.', ',')} € je 1.000`;
+    return c >= 1 ? `${c.toFixed(2).replace('.', ',')} ct` : t('{amount} € je 1.000', { amount: (c * 10).toFixed(2).replace('.', ',') });
   };
   return (
     <Modal
@@ -437,7 +437,7 @@ function AccountEditor({ row, plans, onClose, onSaved }: { row: any; plans: any[
           </div>
           {f.mode === 'manual' ? (
             <>
-              <Field label="Status" hint={t('z. B. „pausiert“ sperrt das Konto auf nur lesen')}>
+              <Field label={t('Status')} hint={t('z. B. „pausiert“ sperrt das Konto auf nur lesen')}>
                 <Select value={f.status} onChange={(v) => setF({ ...f, status: v })} options={Object.entries(SAAS_STATUS).map(([k, [l]]) => [k, t(l)] as [string, string])} />
               </Field>
               <div className="actions">
@@ -445,7 +445,7 @@ function AccountEditor({ row, plans, onClose, onSaved }: { row: any; plans: any[
                   {t('Speichern')}
                 </button>
                 {sub && (
-                  <button className="btn ghost" disabled={busy} onClick={() => confirmAsk(t('Tarif entfernen? Dann gelten keine Limits mehr.')) && run(() => api.del(`/api/saas/locations/${row.location_id}`), 'Tarif entfernt')}>
+                  <button className="btn ghost" disabled={busy} onClick={() => confirmAsk(t('Tarif entfernen? Dann gelten keine Limits mehr.')) && run(() => api.del(`/api/saas/locations/${row.location_id}`), t('Tarif entfernt'))}>
                     {t('Tarif entfernen')}
                   </button>
                 )}
@@ -454,13 +454,13 @@ function AccountEditor({ row, plans, onClose, onSaved }: { row: any; plans: any[
           ) : (
             <>
               <Field label={t('E-Mail des Kunden')} hint={t('füllt Stripe Checkout vor')}>
-                <Input type="email" value={f.email} onChange={(v) => setF({ ...f, email: v })} placeholder="kunde@firma.de" />
+                <Input type="email" value={f.email} onChange={(v) => setF({ ...f, email: v })} placeholder={t('kunde@firma.de')} />
               </Field>
               <button
                 className="btn"
                 disabled={busy || !f.plan_id}
                 onClick={async () => {
-                  const r = await run(() => api.post(`/api/saas/locations/${row.location_id}/checkout`, { plan_id: f.plan_id, interval: iv, email: f.email }), 'Link erstellt', false);
+                  const r = await run(() => api.post(`/api/saas/locations/${row.location_id}/checkout`, { plan_id: f.plan_id, interval: iv, email: f.email }), t('Link erstellt'), false);
                   if (r?.url) setLink(r.url);
                 }}
               >
@@ -501,11 +501,11 @@ function Accounts() {
             <tr>
               <th>{t('Sub-Account')}</th>
               <th>{t('Tarif')}</th>
-              <th>Status</th>
+              <th>{t('Status')}</th>
               <th>{t('Verlängerung')}</th>
               <th>{t('E-Mails')}</th>
               <th>SMS</th>
-              <th>KI</th>
+              <th>{t('KI')}</th>
               <th>{t('MRR')}</th>
               <th />
             </tr>
@@ -556,7 +556,7 @@ function Accounts() {
                   </td>
                   <td>{s.plan_name}</td>
                   <td>
-                    <Badge tone={s.status === 'done' ? 'green' : s.status === 'failed' ? 'red' : 'gray'}>{s.status === 'done' ? 'angelegt' : s.status === 'failed' ? t('Fehler') : t('wartet auf Zahlung')}</Badge>
+                    <Badge tone={s.status === 'done' ? 'green' : s.status === 'failed' ? 'red' : 'gray'}>{s.status === 'done' ? t('angelegt') : s.status === 'failed' ? t('Fehler') : t('wartet auf Zahlung')}</Badge>
                     {s.error && <div className="muted small">{s.error}</div>}
                   </td>
                   <td>

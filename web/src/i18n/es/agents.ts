@@ -280,4 +280,7 @@ export default {
   'Lager & Einkauf': 'Inventario y compras',
   'versendet': 'envía',
   'Tag': 'Día',
+  'keine': 'ninguna',
+  'alle': 'todas',
+  'zuletzt {v0}': 'última vez {v0}',
 } satisfies Catalog;

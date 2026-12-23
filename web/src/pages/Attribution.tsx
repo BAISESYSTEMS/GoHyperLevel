@@ -4,7 +4,7 @@ import { Icon } from '../icons';
 import { Badge, Check, CodeBox, Empty, Field, Input, PageHead, Select, Spinner, Stat, Tabs, Textarea, act, navigate, useLoad } from '../ui';
 import { AdsAccounts, AdsReport, RangePicker, ymd } from './Ads';
 import { PageSuspense, lazyPages } from '../lazy';
-import { useT } from '../i18n';
+import { useT, type TFn } from '../i18n';
 import { SortableGrid } from '../sortable/Sortable';
 
 const { GoogleConversions } = lazyPages(() => import('./AdsConversions'), 'GoogleConversions');
@@ -12,6 +12,8 @@ const { GoogleConversions } = lazyPages(() => import('./AdsConversions'), 'Googl
 /** Attribution: where leads, deals and revenue come from (report, ads, tracking settings), plus the contact card and list filter. */
 
 export const srcLabel = (v: string | null | undefined) => (v === 'direct' ? '(direkt)' : v === '(none)' ? '(keins)' : v || '(unbekannt)');
+/** A row's name: only stand-ins like (direkt) are translated, sources and campaigns are the user's own words. */
+const rowLabel = (t: TFn, label: string) => label.split(' / ').map((x) => (/^\(.+\)$/.test(x) ? t(x) : x)).join(' / ');
 const KIND: Record<string, string> = { visit: 'Besuch', form: 'Formular', booking: 'Termin', chat: 'Chat', purchase: 'Kauf', buy: 'Kauf' };
 const GROUPS: [string, string][] = [
   ['source', 'Quelle'],
@@ -30,12 +32,12 @@ export function Attribution({ tab }: { tab?: string }) {
   const [range, setRange] = useState({ from: ymd(new Date(Date.now() - 29 * 864e5)), to: ymd(new Date()) });
   return (
     <>
-      <PageHead title="Attribution" sub={tx('Woher Leads, Kunden und Umsatz kommen – erster und letzter Kontaktpunkt, ganz ohne Fremd-Tracking.')} />
+      <PageHead title={tx('Attribution')} sub={tx('Woher Leads, Kunden und Umsatz kommen – erster und letzter Kontaktpunkt, ganz ohne Fremd-Tracking.')} />
       <Tabs
         tabs={[
-          ['report', 'Bericht'],
-          ['ads', 'Werbung: CPL & ROAS'],
-          ['settings', 'Tracking & Werbekonten'],
+          ['report', tx('Bericht')],
+          ['ads', tx('Werbung: CPL & ROAS')],
+          ['settings', tx('Tracking & Werbekonten')],
         ]}
         value={t}
         onChange={(v) => navigate(`attribution/${v}`)}
@@ -66,7 +68,7 @@ function Report({ range, setRange }: { range: { from: string; to: string }; setR
   // One series: revenue when there is any, else leads.
   const metric: 'revenue_cents' | 'leads' = tot?.revenue_cents ? 'revenue_cents' : 'leads';
   const max = Math.max(1, ...rows.map((r) => r[metric]));
-  const fmt = (r: any) => (metric === 'revenue_cents' ? money(r.revenue_cents) : `${r.leads} Leads`);
+  const fmt = (r: any) => (metric === 'revenue_cents' ? money(r.revenue_cents) : tx.plural(r.leads, { one: '{n} Lead', other: '{n} Leads' }));
   return (
     <>
       <RangePicker from={range.from} to={range.to} onChange={setRange}>
@@ -115,7 +117,7 @@ function Report({ range, setRange }: { range: { from: string; to: string }; setR
                     return (
                       <tr key={r.key}>
                         <td>
-                          <strong>{r.label}</strong>
+                          <strong>{rowLabel(tx, r.label)}</strong>
                         </td>
                         <td className="num">{r.leads}</td>
                         <td className="num">{r.deals_won}</td>
@@ -123,7 +125,7 @@ function Report({ range, setRange }: { range: { from: string; to: string }; setR
                         <td className="num">{r.customers}</td>
                         <td className="num">{money(r.revenue_cents)}</td>
                         <td>
-                          <div className="hbar" title={`${r.label}: ${fmt(r)} (${share} %)`}>
+                          <div className="hbar" title={`${rowLabel(tx, r.label)}: ${fmt(r)} (${share} %)`}>
                             <i style={{ width: `${(r[metric] / max) * 100}%` }} />
                             <span>{share} %</span>
                           </div>

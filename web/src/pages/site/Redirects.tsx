@@ -118,7 +118,7 @@ export function RedirectsTab({ funnel }: { funnel: any }) {
         <div className="row" style={{ alignItems: 'end' }}>
           <div style={{ width: 320, maxWidth: '100%' }}>
             <Field label={t('Pfad eingeben')}>
-              <Input value={test.path} onChange={(v) => setTest({ path: v, out: null })} placeholder="/blog/mein-beitrag" onKeyDown={(e) => e.key === 'Enter' && test.path && act(() => api.post(`/api/funnels/${funnel.id}/redirects/test`, { path: test.path })).then((o) => o && setTest({ ...test, out: o }))} />
+              <Input value={test.path} onChange={(v) => setTest({ path: v, out: null })} placeholder={t('/blog/mein-beitrag')} onKeyDown={(e) => e.key === 'Enter' && test.path && act(() => api.post(`/api/funnels/${funnel.id}/redirects/test`, { path: test.path })).then((o) => o && setTest({ ...test, out: o }))} />
             </Field>
           </div>
           <button className="btn secondary" disabled={!test.path} onClick={async () => setTest({ ...test, out: await act(() => api.post(`/api/funnels/${funnel.id}/redirects/test`, { path: test.path })) })}>

@@ -148,7 +148,7 @@ export function LegalWizard() {
           <Field label={t('PLZ')}><Input value={p.zip} onChange={(v) => set({ zip: v })} /></Field>
           <Field label={t('Ort')}><Input value={p.city} onChange={(v) => set({ city: v })} /></Field>
           <Field label={t('Land')}><Input value={p.country} onChange={(v) => set({ country: v })} /></Field>
-          <Field label="E-Mail"><Input value={p.email} onChange={(v) => set({ email: v })} /></Field>
+          <Field label={t('E-Mail')}><Input value={p.email} onChange={(v) => set({ email: v })} /></Field>
           <Field label={t('Telefon')}><Input value={p.phone} onChange={(v) => set({ phone: v })} /></Field>
           <Field label={t('Website')}><Input value={p.website} onChange={(v) => set({ website: v })} placeholder="https://…" /></Field>
           {registered && <Field label={t('Registergericht')}><Input value={p.register_court} onChange={(v) => set({ register_court: v })} placeholder={t('z. B. Amtsgericht München')} /></Field>}

@@ -114,7 +114,7 @@ function Campaigns() {
                 <button className="btn small" onClick={() => setDialog({ kind: 'approve', approval: a })}>
                   {t('Prüfen & freigeben')}
                 </button>
-                <button className="btn small secondary" onClick={() => confirmAsk(t('Anfrage ablehnen? Es wird nichts geändert.')) && run(() => api.post(`/api/ads/approvals/${a.id}/reject`, {}), 'Abgelehnt')}>
+                <button className="btn small secondary" onClick={() => confirmAsk(t('Anfrage ablehnen? Es wird nichts geändert.')) && run(() => api.post(`/api/ads/approvals/${a.id}/reject`, {}), t('Abgelehnt'))}>
                   {t('Ablehnen')}
                 </button>
               </div>
@@ -160,7 +160,7 @@ function Campaigns() {
                 <thead>
                   <tr>
                     <th>{t('Kampagne')}</th>
-                    <th>Status</th>
+                    <th>{t('Status')}</th>
                     <th className="num">{t('Budget')}</th>
                     <th className="num">{t('Ausgaben')}</th>
                     <th className="num">{t('Klicks')}</th>
@@ -184,7 +184,7 @@ function Campaigns() {
                         <td>
                           <StatusBadge status={r.status} />
                         </td>
-                        <td className="num">{r.budget_cents ? `${money(r.budget_cents, r.currency)}${r.budget_type === 'lifetime' ? ' ges.' : (' ' + t('/ Tag'))}` : '–'}</td>
+                        <td className="num">{r.budget_cents ? `${money(r.budget_cents, r.currency)}${r.budget_type === 'lifetime' ? (' ' + t('ges.')) : (' ' + t('/ Tag'))}` : '–'}</td>
                         <td className="num">{m ? money(m.spend_cents, m.currency) : '–'}</td>
                         <td className="num">{m ? int(m.clicks) : '–'}</td>
                         <td className="num">{m ? pct(m.ctr) : '–'}</td>
@@ -196,14 +196,14 @@ function Campaigns() {
                               <button className="btn small secondary" onClick={() => navigate(`ads/edit/${r.id}`)}>
                                 {r.status === 'error' ? t('Korrigieren') : t('Weiter')}
                               </button>
-                              <button className="btn small ghost" onClick={() => confirmAsk(t('Entwurf „{name}“ löschen?', { name: r.name })) && run(() => api.del(`/api/ads/campaigns/${r.id}`), 'Gelöscht')}>
+                              <button className="btn small ghost" onClick={() => confirmAsk(t('Entwurf „{name}“ löschen?', { name: r.name })) && run(() => api.del(`/api/ads/campaigns/${r.id}`), t('Gelöscht'))}>
                                 {t('Löschen')}
                               </button>
                             </>
                           ) : r.status === 'ended' ? null : (
                             <>
                               {r.status === 'active' ? (
-                                <button className="btn small secondary" onClick={() => run(() => api.post(`/api/ads/campaigns/${encodeURIComponent(ref(r))}/status`, { status: 'paused' }), 'Pausiert')}>
+                                <button className="btn small secondary" onClick={() => run(() => api.post(`/api/ads/campaigns/${encodeURIComponent(ref(r))}/status`, { status: 'paused' }), t('Pausiert'))}>
                                   {t('Pausieren')}
                                 </button>
                               ) : (
@@ -240,7 +240,7 @@ function Campaigns() {
           onDone={async () => {
             const r = dialog.row!;
             setDialog(null);
-            await run(() => api.post(`/api/ads/campaigns/${encodeURIComponent(r.id ?? `${r.platform}:${r.remote_id}`)}/status`, { status: 'active', confirm: true }), 'Aktiviert');
+            await run(() => api.post(`/api/ads/campaigns/${encodeURIComponent(r.id ?? `${r.platform}:${r.remote_id}`)}/status`, { status: 'active', confirm: true }), t('Aktiviert'));
           }}
         />
       )}
@@ -322,7 +322,7 @@ function BudgetDialog({ row, onClose, onDone }: { row: Row; onClose: () => void;
   const t = useT('ads');
   const [v, setV] = useState(fromCents(row.budget_cents));
   const cents = toCents(v);
-  const unit = row.budget_type === 'lifetime' ? 'insgesamt' : 'pro Tag';
+  const unit = row.budget_type === 'lifetime' ? t('insgesamt') : t('pro Tag');
   return (
     <AdsModal
       title={t('Budget ändern')}

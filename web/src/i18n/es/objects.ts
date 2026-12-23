@@ -287,4 +287,12 @@ export default {
   'Kontakt': 'Contacto',
   'Firma': 'Empresa',
   'Deal': 'Deal',
+  'hochgeladen': 'subido',
+  'Seite {page} von {pages}': 'Página {page} de {pages}',
+  ' anlegen.': ' puedes crearlas.',
+  'schlüssel': 'clave',
+  'interner name': 'nombre interno',
+  'muster.de': 'ejemplo.com',
+  'vertragsende': 'fin_contrato',
+  '{n} Kontakte': { one: '{n} contacto', other: '{n} contactos' },
 } satisfies Catalog;

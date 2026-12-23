@@ -292,7 +292,7 @@ export function DealDialog({ api: ed, data, onClose }: DialogProps) {
     >
       <p className="muted">{tx('Titel = erste Zeile der Notiz. Steht darin ein Betrag wie „5.000 €“, wird er der Dealwert. Die Notiz wird durch eine Live-Karte des Deals ersetzt.')}</p>
       <div className="grid2">
-        <Field label="Pipeline">
+        <Field label={tx('Pipeline')}>
           <Select
             value={pl?.id ?? ''}
             onChange={(v) => {

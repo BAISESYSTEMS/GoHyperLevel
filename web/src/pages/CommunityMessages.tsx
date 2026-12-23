@@ -151,7 +151,7 @@ function Reports({ list }: { list: ReturnType<typeof useLoad<any[]>> }) {
             ))}
           </div>
           <p className="small" style={{ marginBottom: 0 }}>
-            {tx('Gemeldet wurde die Nachricht von')} <strong>{r.sender.name}</strong> ({r.sender.email || 'Team'}).
+            {tx('Gemeldet wurde die Nachricht von')} <strong>{r.sender.name}</strong> ({r.sender.email || tx('Team')}).
           </p>
           <div className="cma-actions">
             <button className="btn secondary" onClick={() => settle(r, 'dismiss', tx('In Ordnung'))}>
@@ -189,7 +189,7 @@ function Staff({ group, onChange }: { group: any; onChange: () => void }) {
               {list.data.map((s) => (
                 <li key={s.contact_id}>
                   <div className="grow">
-                    <strong>{s.name}</strong> <Badge tone={s.role === 'admin' ? 'purple' : 'blue'}>{s.role === 'admin' ? 'Admin' : tx('Moderator')}</Badge>
+                    <strong>{s.name}</strong> <Badge tone={s.role === 'admin' ? 'purple' : 'blue'}>{s.role === 'admin' ? tx('Admin') : tx('Moderator')}</Badge>
                     <div className="muted small">{s.email}</div>
                   </div>
                   <button className="btn small ghost" onClick={async () => (await confirmAsk(tx('{name} die Rolle nehmen?', { name: String(s.name) }))) && run(() => api.del(`/api/community/groups/${group.id}/staff/${s.contact_id}`), tx('Rolle entfernt'), () => (void list.reload(), onChange()))}>

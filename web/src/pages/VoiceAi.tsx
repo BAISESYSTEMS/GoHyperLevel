@@ -62,7 +62,7 @@ export function VoiceAiSettings() {
         <h2>
           <Icon name="bot" size={18} /> {t('KI-Telefonagent')}
         </h2>
-        {d.settings.mode === 'off' ? <Badge>aus</Badge> : d.active_now ? <Badge tone="green">{t('nimmt Anrufe an')}</Badge> : <Badge tone="yellow">wartet</Badge>}
+        {d.settings.mode === 'off' ? <Badge>{t('aus')}</Badge> : d.active_now ? <Badge tone="green">{t('nimmt Anrufe an')}</Badge> : <Badge tone="yellow">{t('wartet')}</Badge>}
       </div>
       <p className="muted small">
         {t('Claude nimmt Anrufe an, beantwortet Fragen aus dem Wissen des KI-Assistenten, bucht Termine, nimmt Nachrichten auf oder verbindet weiter. Danach liegen Zusammenfassung und Verlauf am Anruf und beim Kontakt.')}
@@ -231,7 +231,7 @@ function AiCallModal({ callId, onClose }: { callId: string; onClose: () => void 
           <div className="voice-transcript">
             {v.transcript.map((x: any, i: number) => (
               <div key={i} className={`vt ${x.role}`}>
-                <span className="who">{x.role === 'caller' ? t('Anrufer') : x.role === 'agent' ? 'KI' : t('System')}</span>
+                <span className="who">{x.role === 'caller' ? t('Anrufer') : x.role === 'agent' ? t('KI') : t('System')}</span>
                 <span>{x.text}</span>
               </div>
             ))}

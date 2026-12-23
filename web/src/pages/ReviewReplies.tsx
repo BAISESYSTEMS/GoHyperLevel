@@ -46,7 +46,7 @@ export function SuggestBar({ review, cfg, hasText, onText, label }: { review: an
       <select value={tone || cfg.tone} onChange={(e) => setTone(e.target.value)} aria-label={tx('Tonfall des Vorschlags')} title={tx('Tonfall dieses Vorschlags')}>
         {cfg.tones.map((t) => (
           <option key={t.id} value={t.id}>
-            {t.label}
+            {tx(t.label)}
           </option>
         ))}
       </select>
@@ -135,7 +135,7 @@ export function ReplySettingsPanel({ cfg, onSaved }: { cfg: ReplyCfg | null | un
       </p>
       <div className="grid2">
         <Field label={tx('Tonfall')}>
-          <Select value={v.tone} onChange={(x) => set({ tone: x })} options={cfg.tones.map((t) => [t.id, `${t.label} – ${t.hint}`] as [string, string])} />
+          <Select value={v.tone} onChange={(x) => set({ tone: x })} options={cfg.tones.map((t) => [t.id, `${tx(t.label)} – ${tx(t.hint)}`] as [string, string])} />
         </Field>
         <Field label={tx('Anrede')}>
           <Select value={v.formality} onChange={(x) => set({ formality: x as 'sie' | 'du' })} options={[['sie', tx('Sie (förmlich)')], ['du', tx('du (persönlich)')]]} />

@@ -181,7 +181,7 @@ function TimerTab({ meta }: { meta: Meta }) {
               </div>
               <div>
                 <strong>{run.task_title || run.project_name || t('Zeiterfassung')}</strong> {run.project_name && run.task_title && <span className="muted">· {run.project_name}</span>}
-                {run.other_location && <span className="badge yellow"> in {run.location_name}</span>}
+                {run.other_location && <span className="badge yellow"> {t('in {name}', { name: run.location_name })}</span>}
               </div>
               <input className="pm-timer-note" value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('Notiz zur Zeit (optional)')} aria-label={t('Notiz')} />
             </div>
@@ -292,7 +292,7 @@ function EntryRow({ e, tz, showUser, onChange }: { e: Entry; tz: string; showUse
           {t('automatisch gestoppt')}
         </span>
       )}
-      {e.invoice_number ? <Badge tone="green">{e.invoice_number}</Badge> : e.approval !== 'open' ? <Badge tone="blue">{{ submitted: 'abgegeben', approved: 'freigegeben', rejected: 'abgelehnt' }[e.approval] ?? e.approval}</Badge> : null}
+      {e.invoice_number ? <Badge tone="green">{e.invoice_number}</Badge> : e.approval !== 'open' ? <Badge tone="blue">{{ submitted: t('abgegeben'), approved: t('freigegeben'), rejected: t('abgelehnt') }[e.approval] ?? e.approval}</Badge> : null}
       <label className="check pm-entry-bill" title={t('Abrechenbar')}>
         <input
           type="checkbox"
@@ -806,7 +806,7 @@ function BillingTab({ meta }: { meta: Meta }) {
             <div className="stat card">
               <div className="muted">{t('Offen')}</div>
               <div className="stat-value">{money(u.data.amount_cents)}</div>
-              <div className="muted small">{fmtHours(u.data.seconds)} in {u.data.entries} {t('Einträgen')}</div>
+              <div className="muted small">{t('{time} in {n} Einträgen', { time: fmtHours(u.data.seconds), n: u.data.entries })}</div>
             </div>
           </SortableGrid>
           {u.data.projects.map((p) => (

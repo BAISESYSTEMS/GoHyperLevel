@@ -33,7 +33,7 @@ function useMcpReturn(open: (id: string) => void) {
     const st = q.get('mcp');
     if (!st) return;
     if (st === 'ok') toast(tx('MCP-Server verbunden'));
-    else toastError(q.get('msg') || 'Verbinden fehlgeschlagen');
+    else toastError(q.get('msg') || tx('Verbinden fehlgeschlagen'));
     history.replaceState(null, '', location.pathname);
     const sid = q.get('server');
     if (sid) open(sid);
@@ -249,7 +249,7 @@ function ServerForm({ agency, base, initial, canInternal, locations, callbackUrl
               </div>
               <div className="grow">
                 <Field label={tx('Client-Secret')}>
-                  <Input type="password" value={f.oauth_client_secret} onChange={(v) => set({ oauth_client_secret: v })} autoComplete="off" placeholder={f.oauth?.client?.secret_set ? 'gespeichert' : ''} />
+                  <Input type="password" value={f.oauth_client_secret} onChange={(v) => set({ oauth_client_secret: v })} autoComplete="off" placeholder={f.oauth?.client?.secret_set ? tx('gespeichert') : ''} />
                 </Field>
               </div>
             </div>
@@ -311,7 +311,7 @@ function ServerDetail({ agency, base, id, onClose, onEdit }: { agency: boolean; 
         {v.last_error && <p className="small" style={{ color: 'var(--red)' }}>{v.last_error}</p>}
         {v.auth === 'oauth' && (
           <p className="small">
-            {conn.connected ? <Badge tone="green">verbunden</Badge> : <Badge tone="yellow">{tx('nicht verbunden')}</Badge>}{' '}
+            {conn.connected ? <Badge tone="green">{tx('verbunden')}</Badge> : <Badge tone="yellow">{tx('nicht verbunden')}</Badge>}{' '}
             {conn.per === 'location' ? tx('Jeder Sub-Account verbindet selbst.') : conn.per === 'user' ? tx('Jeder Nutzer verbindet sein eigenes Konto (nicht in Workflows).') : tx('Ein Zugang für alle.')}
             {conn.expires_at ? (' ' + tx('Token bis {v0} (wird automatisch erneuert).', { v0: dt(conn.expires_at) })) : ''}
           </p>
@@ -331,7 +331,7 @@ function ServerDetail({ agency, base, id, onClose, onEdit }: { agency: boolean; 
             </button>
           )}
           {ownOAuth && conn.connected && (
-            <button className="btn small ghost" onClick={async () => (await run('disc', () => api.del(`${base}/${id}/oauth`), 'Getrennt')) && s.reload()}>
+            <button className="btn small ghost" onClick={async () => (await run('disc', () => api.del(`${base}/${id}/oauth`), tx('Getrennt'))) && s.reload()}>
               {tx('Trennen')}
             </button>
           )}
@@ -505,7 +505,7 @@ export function McpToolStep({ step, set, customFields }: { step: Json; set: (p: 
       <div className="row">
         <div className="grow">
           <Field label={tx('MCP-Server')}>
-            <Select value={step.server_id} onChange={(v) => set({ server_id: v, tool: '', arguments: {} })} placeholder={tx('wählen…')} options={servers.map((s) => [s.id, `${s.name}${s.scope === 'agency' ? ' (Agentur)' : ''}`] as [string, string])} />
+            <Select value={step.server_id} onChange={(v) => set({ server_id: v, tool: '', arguments: {} })} placeholder={tx('wählen…')} options={servers.map((s) => [s.id, `${s.name}${s.scope === 'agency' ? ` (${tx('Agentur')})` : ''}`] as [string, string])} />
           </Field>
         </div>
         <div className="grow">
@@ -521,7 +521,7 @@ export function McpToolStep({ step, set, customFields }: { step: Json; set: (p: 
           <SchemaForm schema={tool.input_schema} values={step.arguments ?? {}} onChange={(v) => set({ arguments: v })} />
           <h4 className="integ-h">{tx('Ergebnis übernehmen (optional)')}</h4>
           <p className="muted small">
-            {tx('Pfad im Ergebnis → Kontaktfeld (strukturierte Antwort oder JSON-Text). Spätere Schritte lesen es als')} <code>{'{{event.mcp_result.data.<pfad>}}'}</code>.
+            {tx('Pfad im Ergebnis → Kontaktfeld (strukturierte Antwort oder JSON-Text). Spätere Schritte lesen es als')} <code>{`{{event.mcp_result.data.<${tx('pfad')}>}}`}</code>.
           </p>
           {map.map((m, i) => (
             <div key={i} className="row" style={{ marginBottom: 6 }}>

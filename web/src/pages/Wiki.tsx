@@ -450,7 +450,7 @@ function Start({ spaces, pages, loading, openDrawer, onTemplates, onImport, onSp
         </button>
       </div>
       <h1 style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-        <BookText size={26} /> Wiki
+        <BookText size={26} /> {t('Wiki')}
       </h1>
       <p className="muted" style={{ maxWidth: 640 }}>
         {t('Das Wissen deines Teams an einem Ort: Prozesse, Checklisten, Projektnotizen und Einarbeitung – mit Live-Karten aus dem CRM, Kommentaren und Versionsverlauf.')}
@@ -758,7 +758,7 @@ function PageView({ id, spaces, pages, people, store, refresh, newChild, openDra
           <PanelLeft size={15} /> {t('Seiten')}
         </button>
         <nav className="wkp-crumbs" aria-label={t('Pfad')}>
-          <Link to="wiki">{space ? `${space.icon} ${space.name}`.trim() : 'Wiki'}</Link>
+          <Link to="wiki">{space ? `${space.icon} ${space.name}`.trim() : t('Wiki')}</Link>
           {page.path.map((p: any) => (
             <span key={p.id} className="ck-row" style={{ gap: 4 }}>
               <ChevronRight size={12} />

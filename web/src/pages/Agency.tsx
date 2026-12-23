@@ -106,7 +106,7 @@ function NewClient({ snapshots, onClose, onDone }: { snapshots: any[]; onClose: 
         </div>
       </MoreFields>
       <Field label={tx('Startpaket (Snapshot)')} hint={tx('Kopiert Websites (mit Blog), Funnels, Formulare, Kalender, Workflows, Pipelines, Vorlagen, Kurse und Community-Gruppen – keine Kontakte, Teilnehmer oder Beiträge.')}>
-        <Select value={f.snapshot_id} onChange={(v) => setF({ ...f, snapshot_id: v })} placeholder={tx('– leer starten –')} options={snapshots.map((s) => [s.id, `${s.name} (${s.summary.funnels} Seiten-Projekte, ${s.summary.workflows} Workflows)`])} />
+        <Select value={f.snapshot_id} onChange={(v) => setF({ ...f, snapshot_id: v })} placeholder={tx('– leer starten –')} options={snapshots.map((s) => [s.id, tx('{name} ({funnels} Seiten-Projekte, {workflows} Workflows)', { name: s.name, funnels: s.summary.funnels, workflows: s.summary.workflows })])} />
       </Field>
       {f.snapshot_id && <Check checked={f.activate_workflows} onChange={(v) => setF({ ...f, activate_workflows: v })} label={tx('Workflows gleich aktivieren (sonst als Entwurf)')} />}
       <hr />
@@ -114,10 +114,10 @@ function NewClient({ snapshots, onClose, onDone }: { snapshots: any[]; onClose: 
       {login && (
         <>
           <div className="grid3">
-            <Field label="E-Mail">
+            <Field label={tx('E-Mail')}>
               <Input value={u.email} onChange={(v) => setU({ ...u, email: v })} />
             </Field>
-            <Field label="Name">
+            <Field label={tx('Name')}>
               <Input value={u.name} onChange={(v) => setU({ ...u, name: v })} />
             </Field>
             <Field label={tx('Passwort')}>
@@ -163,7 +163,7 @@ function Clients() {
               <th>{tx('Kunde')}</th>
               <th>{tx('Kontakte')}</th>
               <th>{tx('Leads (30 T.)')}</th>
-              <th>Pipeline</th>
+              <th>{tx('Pipeline')}</th>
               <th>{tx('Termine')}</th>
               <th>{tx('Websites & Funnels')}</th>
               <th>{tx('Logins')}</th>
@@ -179,10 +179,10 @@ function Clients() {
                   {l.unread > 0 && (
                     <>
                       {' '}
-                      <Badge tone="blue">{l.unread} ungelesen</Badge>
+                      <Badge tone="blue">{tx('{n} ungelesen', { n: l.unread })}</Badge>
                     </>
                   )}
-                  <div className="muted small">seit {d(l.created_at)}</div>
+                  <div className="muted small">{tx('seit {date}', { date: d(l.created_at) })}</div>
                 </td>
                 <td>{l.contacts}</td>
                 <td>
@@ -299,7 +299,7 @@ function Snapshots() {
           <Select value={src} onChange={setSrc} options={session.locations.map((l) => [l.id, l.name])} />
         </Field>
         <div className="grow">
-          <Field label="Name">
+          <Field label={tx('Name')}>
             <Input value={nameV} onChange={setName} placeholder={tx('z. B. Handwerker-Website')} />
           </Field>
         </div>
@@ -319,7 +319,7 @@ function Snapshots() {
           <table className="t">
             <thead>
               <tr>
-                <th>Name</th>
+                <th>{tx('Name')}</th>
                 <th>{tx('Inhalt')}</th>
                 <th>{tx('Erstellt')}</th>
                 <th></th>
@@ -425,7 +425,7 @@ function Domains() {
               <th>{tx('Domain')}</th>
               <th>{tx('Art')}</th>
               <th>{tx('Kunde')}</th>
-              <th>Status</th>
+              <th>{tx('Status')}</th>
               <th>{tx('Geprüft')}</th>
             </tr>
           </thead>
@@ -563,7 +563,7 @@ function Integrations() {
         <h2>{tx('Postiz (Social Planner)')} <SignupLink id="postiz" /></h2>
         <p className="muted small">{tx('Postiz veröffentlicht die Posts. Deine Kunden planen im Social Planner, ohne Postiz zu sehen.')}</p>
         <Field label={tx('Adresse')}>
-          <Input value={url ?? v.url} onChange={setUrl} placeholder="https://postiz.deine-domain.de" />
+          <Input value={url ?? v.url} onChange={setUrl} placeholder={tx('https://postiz.deine-domain.de')} />
         </Field>
         <Field label={tx('API-Schlüssel')} hint={tx('Postiz → Einstellungen → Public API')}>
           <Input type="password" value={key} onChange={setKey} placeholder={v.key_set ? tx('•••••••• (gespeichert)') : ''} autoComplete="off" />

@@ -209,7 +209,7 @@ function ModelEditor({ model, meta, onSaved, onDeleted }: { model: any; meta: an
             </div>
           ))}
           <div className="ls-dist">
-            <span className="muted">darunter</span>
+            <span className="muted">{tx('darunter')}</span>
             <div className="bar">
               <div style={{ width: `${((stats.labels[''] ?? 0) / maxCount) * 100}%`, opacity: 0.45 }} />
             </div>
@@ -261,7 +261,7 @@ export function LeadScoring() {
   };
   return (
     <>
-      <PageHead title="Lead-Scoring" sub={tx('Punkte für passende Eigenschaften und Aktivität – Schwellen wie MQL und SQL starten Workflows')}>
+      <PageHead title={tx('Lead-Scoring')} sub={tx('Punkte für passende Eigenschaften und Aktivität – Schwellen wie MQL und SQL starten Workflows')}>
         <button className="btn" data-tour="ls-new" onClick={create}>
           {tx('+ Modell')}
         </button>
@@ -413,7 +413,7 @@ export function LeadScoreTriggerFilter({ type, config, set }: { type: string; co
   const tx = useT('growth');
   const models = useLoad(() => api.get<any[]>('/api/lead-scoring/models'), []);
   const model = (models.data ?? []).find((m) => m.id === config.model_id) ?? (models.data ?? []).find((m) => m.is_primary);
-  if (models.data && !models.data.length) return <p className="muted small">{tx('Erst unter')} <Link to="lead-scoring">Lead-Scoring</Link> {tx('ein Modell anlegen.')}</p>;
+  if (models.data && !models.data.length) return <p className="muted small">{tx('Erst unter')} <Link to="lead-scoring">{tx('Lead-Scoring')}</Link> {tx('ein Modell anlegen.')}</p>;
   return (
     <>
       <Field label={tx('Modell')}>

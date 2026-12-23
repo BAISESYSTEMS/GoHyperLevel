@@ -107,7 +107,7 @@ function SetupGuide({ mcpUrl, apiKey, agency, tour }: { mcpUrl: string; apiKey?:
       )}
       {tab === 'chatgpt' && (
         <ol className="steps small">
-          <li>{t('ChatGPT → Einstellungen →')} <strong>{t('Apps & Konnektoren')}</strong> {t('→ Erweitert →')} <strong>{t('Entwicklermodus')}</strong> einschalten.</li>
+          <li>{t('ChatGPT → Einstellungen →')} <strong>{t('Apps & Konnektoren')}</strong> {t('→ Erweitert →')} <strong>{t('Entwicklermodus')}</strong>{t(' einschalten.')}</li>
           <li>
             {t('„Erstellen“ (Konnektor/App): Name')} <strong>{brand}</strong>{t(', MCP-Server-URL')} <code>{mcpUrl}</code>{t(', Authentifizierung')} <strong>OAuth</strong>.
           </li>
@@ -119,7 +119,7 @@ function SetupGuide({ mcpUrl, apiKey, agency, tour }: { mcpUrl: string; apiKey?:
         <ol className="steps small">
           <li>{t('Claude.ai (oder Claude Desktop) → Einstellungen →')} <strong>{t('Konnektoren')}</strong> {t('→ „Benutzerdefinierten Konnektor hinzufügen“.')}</li>
           <li>
-            Name <strong>{brand}</strong>{t(', URL')} <code>{mcpUrl}</code> {t('– ohne Client-ID/Secret (die App registriert sich selbst).')}
+            {t('Name')} <strong>{brand}</strong>{t(', URL')} <code>{mcpUrl}</code> {t('– ohne Client-ID/Secret (die App registriert sich selbst).')}
           </li>
           <li>{t('„Verbinden“ → {brand}-Anmeldung →', { brand })} {agency ? t('Agentur oder Sub-Account') : t('Sub-Account')} {t('wählen → „Zulassen“.')}</li>
           <li>{t('Im Chat unter „Suchen und Werkzeuge“ den Konnektor einschalten.')}</li>
@@ -297,7 +297,7 @@ export function AiTools({ agency = false }: { agency?: boolean }) {
                       <td>
                         <strong>{k.name}</strong> {k.tool && <Badge tone="blue">{t(TOOL_LABEL[k.tool] ?? k.tool)}</Badge>} {agency && <Badge tone={k.scope === 'read' ? 'gray' : 'purple'}>{k.scope === 'read' ? t('lesen') : t('schreiben')}</Badge>}
                         <div className="muted small">
-                          <span className="mono">{k.prefix}…</span> {t('· angelegt {v0} · zuletzt benutzt', { v0: dt(k.created_at) })} {k.last_used_at ? ago(k.last_used_at) : 'nie'}
+                          <span className="mono">{k.prefix}…</span> {t('· angelegt {v0} · zuletzt benutzt', { v0: dt(k.created_at) })} {k.last_used_at ? ago(k.last_used_at) : t('nie')}
                         </div>
                       </td>
                       <td className="actions">
@@ -325,7 +325,7 @@ export function AiTools({ agency = false }: { agency?: boolean }) {
                       <td>
                         <strong>{a.client_name}</strong> <Badge tone={a.access === 'read' ? 'gray' : 'purple'}>{a.access === 'read' ? t('nur lesen') : t('lesen & schreiben')}</Badge>
                         <div className="muted small">
-                          {a.known ?? a.redirect_host} {t('· freigegeben von')} {a.user_name} {t('{v0} · zuletzt benutzt', { v0: ago(a.created_at) })} {a.last_used_at ? ago(a.last_used_at) : 'nie'}
+                          {a.known ?? a.redirect_host} {t('· freigegeben von')} {a.user_name} {t('{v0} · zuletzt benutzt', { v0: ago(a.created_at) })} {a.last_used_at ? ago(a.last_used_at) : t('nie')}
                         </div>
                       </td>
                       <td className="actions">
@@ -379,7 +379,7 @@ export function GithubCodex() {
       <Field label={t('GitHub-Token')} hint={t('Fein granularer Token mit „Issues: lesen & schreiben“ für die gewünschten Repositories. Wird verschlüsselt gespeichert und nie wieder angezeigt.')}>
         {s.data.token_set && !token ? (
           <div className="row" style={{ alignItems: 'center' }}>
-            <Badge tone="green">hinterlegt {s.data.token_hint}</Badge>
+            <Badge tone="green">{t('hinterlegt {hint}', { hint: s.data.token_hint ?? '' })}</Badge>
             <button className="btn small secondary" onClick={() => setToken(' ')}>
               {t('Ersetzen')}
             </button>
@@ -392,7 +392,7 @@ export function GithubCodex() {
         )}
       </Field>
       <Field label={t('Standard-Repository')}>
-        <Input value={repo ?? s.data.default_repo} onChange={setRepo} placeholder="besitzer/repository" />
+        <Input value={repo ?? s.data.default_repo} onChange={setRepo} placeholder={t('besitzer/repository')} />
       </Field>
       <div className="row">
         <button className="btn" onClick={() => save({ ...(token.trim() ? { token: token.trim() } : {}), ...(repo !== null ? { default_repo: repo } : {}) })}>

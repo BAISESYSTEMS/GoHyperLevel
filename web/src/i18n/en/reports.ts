@@ -766,4 +766,6 @@ export default {
   Kanäle: 'Channels',
   'Viralität des Clips': 'Virality of the clip',
   'alle Daten': 'all data',
+  'Dashboard': 'Dashboard',
+  '{hour}:00 Uhr': '{hour}:00',
 } satisfies Catalog;

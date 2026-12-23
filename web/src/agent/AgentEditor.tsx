@@ -190,7 +190,7 @@ export function AgentEditor({ agent, onClose, onSaved }: { agent: any; onClose: 
                   <div className="agent-tool-group-head">
                     <span>{g}</span>
                     <button className="btn small ghost" onClick={() => list.forEach((t) => toggleTool(t.name, !list.every((x) => has(x.name))))}>
-                      {list.every((x) => has(x.name)) ? 'keine' : 'alle'}
+                      {list.every((x) => has(x.name)) ? tx('keine') : tx('alle')}
                     </button>
                   </div>
                   {list.map((t) => (

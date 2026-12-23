@@ -115,7 +115,7 @@ function CampaignModal({ c, onClose, onSaved }: { c?: any; onClose: () => void; 
           <Input value={f.name} onChange={(v) => setF({ ...f, name: v })} placeholder={t('NPS Herbst')} autoFocus />
         </Field>
         <Field label={t('Kanal')}>
-          <Select value={f.channel} onChange={(v) => setF({ ...f, channel: v })} options={[['email', 'E-Mail'], ['sms', 'SMS']]} />
+          <Select value={f.channel} onChange={(v) => setF({ ...f, channel: v })} options={[['email', t('E-Mail')], ['sms', 'SMS']]} />
         </Field>
       </div>
       <Field label={t('An Kontakte mit einem dieser Tags')}>
@@ -201,7 +201,7 @@ function Nps() {
                 <div>
                   <h2 style={{ margin: 0 }}>{c.name}</h2>
                   <div className="muted small">
-                    {c.channel === 'sms' ? 'SMS' : 'E-Mail'} · {c.tags.length ? t('Tags: {v0}', { v0: String(c.tags.join(', ')) }) : c.smart_list_id ? t('Smart List') : t('keine Zielgruppe')}
+                    {c.channel === 'sms' ? 'SMS' : t('E-Mail')} · {c.tags.length ? t('Tags: {v0}', { v0: String(c.tags.join(', ')) }) : c.smart_list_id ? t('Smart List') : t('keine Zielgruppe')}
                   </div>
                 </div>
                 <Badge tone={c.status === 'sent' ? 'green' : c.status === 'sending' ? 'blue' : 'gray'}>{c.status === 'sent' ? t('gesendet') : c.status === 'sending' ? t('wird gesendet') : t('Entwurf')}</Badge>
@@ -220,7 +220,7 @@ function Nps() {
                 )}
               </div>
               <div className="muted small">
-                {c.stats.promoters} {t('Promotoren (9–10) ·')} {c.stats.passives} {t('Passive ·')} {c.stats.detractors} {t('Kritiker (0–6) ·')} {c.stats.count} von {c.sends?.total ?? 0} geantwortet
+                {t('{promoters} Promotoren (9–10) · {passives} Passive · {detractors} Kritiker (0–6) · {n} von {total} geantwortet', { promoters: c.stats.promoters, passives: c.stats.passives, detractors: c.stats.detractors, n: c.stats.count, total: c.sends?.total ?? 0 })}
               </div>
               <div className="actions" style={{ marginTop: 10 }}>
                 <button className="btn small" onClick={() => send(c)}>
@@ -254,7 +254,7 @@ export function Surveys({ tab }: { tab?: string }) {
   return (
     <>
       <PageHead title={t('Umfragen')} sub={t('Zufriedenheit nach gelösten Tickets (CSAT) und Weiterempfehlung (NPS)')} />
-      <Tabs tabs={[['csat', 'Zufriedenheit (CSAT)'], ['nps', 'Weiterempfehlung (NPS)']]} value={cur} onChange={(v) => navigate(`surveys/${v}`)} />
+      <Tabs tabs={[['csat', t('Zufriedenheit (CSAT)')], ['nps', t('Weiterempfehlung (NPS)')]]} value={cur} onChange={(v) => navigate(`surveys/${v}`)} />
       <div style={{ marginTop: 14 }}>{cur === 'csat' ? <Csat /> : <Nps />}</div>
     </>
   );

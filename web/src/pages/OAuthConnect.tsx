@@ -24,7 +24,7 @@ export function useOAuthReturn(onOk?: () => void) {
     if (state === 'ok') {
       toast(tx('{v0} verbunden', { v0: LABEL[q.get('provider') ?? ''] ?? tx('Konto') }));
       onOk?.();
-    } else toastError(q.get('msg') || 'Verbinden fehlgeschlagen');
+    } else toastError(q.get('msg') || tx('Verbinden fehlgeschlagen'));
     history.replaceState(null, '', location.pathname);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -55,7 +55,7 @@ export function OAuthApps() {
   const count = (p: string, purpose: string) => s.data.connections.find((c: any) => c.provider === p && c.purpose === purpose)?.n ?? 0;
   const status = (p: string) =>
     s.data[p].configured ? (
-      <Badge tone="green">eingerichtet{s.data[p].from_env ? (' ' + tx('(Umgebung)')) : ''}</Badge>
+      <Badge tone="green">{tx('eingerichtet')}{s.data[p].from_env ? (' ' + tx('(Umgebung)')) : ''}</Badge>
     ) : (
       <Badge>{tx('nicht eingerichtet')}</Badge>
     );

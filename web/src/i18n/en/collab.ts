@@ -492,4 +492,5 @@ export default {
   'Canvas-Boards': 'Canvas boards',
   Dokumente: 'Documents',
   'Wiki-Seiten': 'Wiki pages',
+  'Wiki': 'Wiki',
 } satisfies Catalog;

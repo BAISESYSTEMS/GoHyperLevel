@@ -50,8 +50,8 @@ export function OverridesEditor({ s, setS }: { s: any; setS: SetS }) {
               <span className="override-windows">
                 {w.map((win, i) => (
                   <span className="row" key={i} style={{ alignItems: 'center', gap: 4 }}>
-                    <input type="time" value={win[0]} aria-label="von" onChange={(e) => set({ ...ov, [d]: w.map((x, j) => (j === i ? [e.target.value, x[1]] : x)) })} />–
-                    <input type="time" value={win[1]} aria-label="bis" onChange={(e) => set({ ...ov, [d]: w.map((x, j) => (j === i ? [x[0], e.target.value] : x)) })} />
+                    <input type="time" value={win[0]} aria-label={t('von')} onChange={(e) => set({ ...ov, [d]: w.map((x, j) => (j === i ? [e.target.value, x[1]] : x)) })} />–
+                    <input type="time" value={win[1]} aria-label={t('bis')} onChange={(e) => set({ ...ov, [d]: w.map((x, j) => (j === i ? [x[0], e.target.value] : x)) })} />
                     <button type="button" className="icon-btn" disabled={w.length < 2} aria-label={t('Zeitfenster entfernen')} onClick={() => set({ ...ov, [d]: w.filter((_, j) => j !== i) })}>
                       ✕
                     </button>
@@ -105,7 +105,7 @@ export function RemindersEditor({ s, setS }: { s: any; setS: SetS }) {
             <input type="number" min={0.25} max={720} step={0.25} value={r.hours} aria-label={t('Stunden vorher')} onChange={(e) => set(list.map((x, j) => (j === i ? { ...x, hours: Number(e.target.value) } : x)))} />
             <span>{t('Std. vorher')}</span>
           </span>
-          <Check checked={!!r.email} onChange={(v) => set(list.map((x, j) => (j === i ? { ...x, email: v } : x)))} label="E-Mail" />
+          <Check checked={!!r.email} onChange={(v) => set(list.map((x, j) => (j === i ? { ...x, email: v } : x)))} label={t('E-Mail')} />
           <Check checked={!!r.sms} onChange={(v) => set(list.map((x, j) => (j === i ? { ...x, sms: v } : x)))} label={smsReady ? 'SMS' : t('SMS (kein Anbieter)')} />
           <button type="button" className="icon-btn" aria-label={t('Erinnerung entfernen')} onClick={() => set(list.filter((_, j) => j !== i))}>
             ✕
@@ -170,7 +170,7 @@ export function AfterEditor({ kind, s, setS }: { kind: 'followup' | 'noshow'; s:
             </Field>
           )}
           <div className="row" style={{ gap: 16 }}>
-            <Check checked={v.email !== false} onChange={(x) => set({ email: x })} label="E-Mail" />
+            <Check checked={v.email !== false} onChange={(x) => set({ email: x })} label={t('E-Mail')} />
             <Check checked={!!v.sms} onChange={(x) => set({ sms: x })} label={t('SMS (nur mit eingerichtetem SMS-Anbieter und Telefonnummer)')} />
           </div>
           <Field label={t('E-Mail: Betreff')}>

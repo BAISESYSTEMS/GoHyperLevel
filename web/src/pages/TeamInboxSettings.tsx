@@ -8,7 +8,7 @@ import { Badge, Check, Empty, Field, Input, Modal, Select, Spinner, TagInput, Ta
 import { when } from './TeamInboxKit';
 import { MoreFields } from '../areas/fields';
 import { SortableGrid } from '../sortable/Sortable';
-import { intlLocale, useT } from '../i18n';
+import { intlLocale, tr, useT } from '../i18n';
 
 /**
  * Settings of the Team-Posteingang (Einstellungen → Team-Posteingang, and from the conversation page as a dialog):
@@ -35,7 +35,11 @@ const CHANNELS: [string, string][] = [
   ['telegram', 'Telegram'],
   ['discord', 'Discord'],
 ];
-const fmtMin = (v: number | null | undefined) => (v == null ? '–' : v < 60 ? `${Math.round(v)} Min.` : v < 1440 ? `${(v / 60).toLocaleString(intlLocale(), { maximumFractionDigits: 1 })} Std.` : `${(v / 1440).toLocaleString(intlLocale(), { maximumFractionDigits: 1 })} T.`);
+const fmtMin = (v: number | null | undefined) => {
+  const t = tr('admin');
+  const num = (x: number) => x.toLocaleString(intlLocale(), { maximumFractionDigits: 1 });
+  return v == null ? '–' : v < 60 ? t('{n} Min.', { n: Math.round(v) }) : v < 1440 ? t('{n} Std.', { n: num(v / 60) }) : t('{n} T.', { n: num(v / 1440) });
+};
 const pct = (v: number | null | undefined) => (v == null ? '–' : `${Math.round(v)} %`);
 const localInput = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 
@@ -110,7 +114,7 @@ function Rules({ tab }: { tab: string }) {
             </Field>
           </div>
           {a.pool === 'team' && (
-            <Field label="Team">
+            <Field label={tx('Team')}>
               <Select value={a.team_id} onChange={(v) => edit((d) => (d.assignment.team_id = v))} placeholder={tx('– Team wählen –')} options={teams.map((t) => [t.id, t.name])} />
             </Field>
           )}
@@ -166,7 +170,7 @@ function Rules({ tab }: { tab: string }) {
                     <Select value={r.target.type} onChange={(v) => edit((d) => (d.assignment.rules[i].target = { type: v, id: '' }))} options={[['user', tx('Eine Person')], ['team', tx('Ein Team')], ['pool', tx('Den Topf (reihum)')]]} />
                   </Field>
                   {r.target.type !== 'pool' && (
-                    <Field label={r.target.type === 'user' ? tx('Person') : 'Team'}>
+                    <Field label={r.target.type === 'user' ? tx('Person') : tx('Team')}>
                       <Select value={r.target.id} onChange={(v) => edit((d) => (d.assignment.rules[i].target.id = v))} placeholder={tx('– wählen –')} options={(r.target.type === 'user' ? people : teams).map((x) => [x.id, x.name])} />
                     </Field>
                   )}
@@ -297,7 +301,7 @@ function People() {
         <h3>{tx('Meine Verfügbarkeit')}</h3>
         <Availability userId="me" onChanged={list.reload} />
       </div>
-      <h3 className="tx-h">Team</h3>
+      <h3 className="tx-h">{tx('Team')}</h3>
       {!list.data ? (
         <Spinner />
       ) : (
@@ -420,7 +424,7 @@ function Availability({ userId, onChanged }: { userId: string; onChanged: () => 
         checked={hoursOn}
         onChange={(v) => {
           setHours(v ? (data.hours ?? DEFAULT_HOURS) : null);
-          if (!v && data.hours) void put({ hours: null }, 'Immer erreichbar');
+          if (!v && data.hours) void put({ hours: null }, tx('Immer erreichbar'));
         }}
         label={tx('Feste Arbeitszeiten – außerhalb davon bekomme ich nichts zugewiesen')}
       />
@@ -439,7 +443,7 @@ function Availability({ userId, onChanged }: { userId: string; onChanged: () => 
               );
             })}
           </div>
-          <button type="button" className="tx-btn primary" onClick={() => put({ hours }, 'Arbeitszeiten gespeichert')}>
+          <button type="button" className="tx-btn primary" onClick={() => put({ hours }, tx('Arbeitszeiten gespeichert'))}>
             {tx('Arbeitszeiten speichern')}
           </button>
         </>

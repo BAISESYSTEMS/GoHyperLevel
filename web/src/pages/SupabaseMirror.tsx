@@ -23,7 +23,7 @@ export function SupabaseMirror() {
       </p>
       <div className="grid2">
         <Field label={t('Supabase-Adresse')}>
-          <Input value={url ?? v.url} onChange={setUrl} placeholder="https://db.deine-domain.de" />
+          <Input value={url ?? v.url} onChange={setUrl} placeholder={t('https://db.deine-domain.de')} />
         </Field>
         <Field label={t('Service-Role-Key')} hint={t('Supabase → Einstellungen → API (bleibt verschlüsselt hier)')}>
           <Input type="password" value={key} onChange={setKey} placeholder={v.key_set ? t('•••••••• (gespeichert)') : ''} autoComplete="off" />

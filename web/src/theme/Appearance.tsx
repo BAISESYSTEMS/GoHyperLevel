@@ -164,7 +164,7 @@ function AccentPicker({ p, lock }: { p: Prefs; lock: boolean }) {
           {tx('Ein Link')}
         </a>
         <span className="tag">Tag</span>
-        <input type="text" defaultValue="Fokus-Ring" style={{ width: 150 }} aria-label={tx('Beispiel-Eingabefeld')} />
+        <input type="text" defaultValue={tx('Fokus-Ring')} style={{ width: 150 }} aria-label={tx('Beispiel-Eingabefeld')} />
         <span className="muted small">
           {tx('Text auf der Farbe:')} {a.on === '#ffffff' ? tx('Weiß') : tx('Schwarz')} {tx('({v0}:1) – Links {v1}:1', { v0: contrast(a.on, a.brand).toFixed(1), v1: contrast(a.text, k.panel).toFixed(1) })}
         </span>

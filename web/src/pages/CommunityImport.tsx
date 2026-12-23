@@ -150,11 +150,11 @@ function Members({ group, onDone }: { group: any; onDone: () => void }) {
               <thead>
                 <tr>
                   <th>{tx('Zeile')}</th>
-                  <th>Name</th>
-                  <th>E-Mail</th>
+                  <th>{tx('Name')}</th>
+                  <th>{tx('E-Mail')}</th>
                   <th>{tx('Seit')}</th>
                   <th>{tx('Stufe')}</th>
-                  <th>Status</th>
+                  <th>{tx('Status')}</th>
                 </tr>
               </thead>
               <tbody>

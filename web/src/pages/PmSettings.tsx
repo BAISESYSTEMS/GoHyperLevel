@@ -69,7 +69,7 @@ function General({ project, meta, reload }: { project: ProjectDetail; meta: Meta
   return (
     <Card title={t('Allgemein')} tour="pm-set-general">
       <div className="grid2">
-        <Field label="Name">
+        <Field label={t('Name')}>
           <input value={f.name} onChange={(e) => set({ name: e.target.value })} />
         </Field>
         <Field label={t('Verantwortlich')}>
@@ -94,7 +94,7 @@ function General({ project, meta, reload }: { project: ProjectDetail; meta: Meta
             ))}
           </div>
         </Field>
-        <Field label="Status">
+        <Field label={t('Status')}>
           <select value={f.status} onChange={(e) => set({ status: e.target.value as ProjectDetail['status'] })}>
             <option value="active">{t('Aktiv')}</option>
             <option value="paused">{t('Pausiert')}</option>
@@ -195,7 +195,7 @@ function Statuses({ project, reload }: { project: ProjectDetail; reload: () => P
     await done(await act(() => api.put(`/api/pm/projects/${project.id}/statuses/order`, { ids })));
   };
   return (
-    <Card title="Status" hint={t('Jedes Projekt hat eigene Status – die Spalten im Board. Die Kategorie sagt, ob eine Aufgabe als offen, in Arbeit oder erledigt zählt.')} tour="pm-set-statuses">
+    <Card title={t('Status')} hint={t('Jedes Projekt hat eigene Status – die Spalten im Board. Die Kategorie sagt, ob eine Aufgabe als offen, in Arbeit oder erledigt zählt.')} tour="pm-set-statuses">
       {list.map((s, i) => (
         <div key={s.id} className="pm-set-row">
           <input type="color" value={s.color} aria-label={t('Farbe von {name}', { name: s.name })} onChange={async (e) => done(await act(() => api.patch(`/api/pm/statuses/${s.id}`, { color: e.target.value })))} />
@@ -507,7 +507,7 @@ function RuleEditor({ rule, project, meta, templates, onClose, onSaved }: { rule
   const team: Person[] = meta.team;
   return (
     <Modal title={r.id ? t('Automation bearbeiten') : t('Neue Automation')} onClose={onClose} wide>
-      <Field label="Name">
+      <Field label={t('Name')}>
         <input value={r.name ?? ''} placeholder={t('z. B. Nach Erledigung abrechnen')} onChange={(e) => setR({ ...r, name: e.target.value })} />
       </Field>
       <div className="grid2">
@@ -626,7 +626,7 @@ function RuleEditor({ rule, project, meta, templates, onClose, onSaved }: { rule
             </div>
           )}
           {a.type === 'move_status' && (
-            <Field label="Status">
+            <Field label={t('Status')}>
               <select
                 value={a.status_id ?? (a.category ? `cat:${a.category}` : '')}
                 onChange={(e) => setAction(i, e.target.value.startsWith('cat:') ? { status_id: undefined, category: e.target.value.slice(4) } : { category: undefined, status_id: e.target.value })}

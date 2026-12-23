@@ -67,7 +67,7 @@ function Templates() {
       {edit && (
         <Modal title={t('Vorlage')} onClose={() => setEdit(null)} footer={<button className="btn" onClick={save}>{t('Speichern')}</button>}>
           <div className="grid2">
-            <Field label="Name" tour="template-name">
+            <Field label={t('Name')} tour="template-name">
               <Input value={edit.name} onChange={(v) => setEdit({ ...edit, name: v })} />
             </Field>
             <Field label={t('Kanal')}>
@@ -178,7 +178,7 @@ function TriggerLinks() {
       </p>
       <div className="card row" style={{ alignItems: 'flex-end' }}>
         <div className="grow">
-          <Field label="Name">
+          <Field label={t('Name')}>
             <Input value={f.name} onChange={(v) => setF({ ...f, name: v })} placeholder={t('Webinar-Anmeldung')} />
           </Field>
         </div>
@@ -261,9 +261,9 @@ export function Campaigns({ tab: initial }: { tab?: string }) {
           <table className="t">
             <thead>
               <tr>
-                <th>Name</th>
+                <th>{t('Name')}</th>
                 <th>{t('Kanal')}</th>
-                <th>Status</th>
+                <th>{t('Status')}</th>
                 <th>{t('Gesendet / Fehler')}</th>
                 <th>{t('Datum')}</th>
               </tr>
@@ -388,7 +388,7 @@ export function CampaignEditor({ id }: { id: string }) {
         <div style={{ flex: '2 1 420px', minWidth: 0 }}>
           <div className="card">
             <div className="grid2">
-              <Field label="Name" tour="campaign-name">
+              <Field label={t('Name')} tour="campaign-name">
                 <Input value={data.name} onChange={(v) => set({ name: v })} disabled={locked} />
               </Field>
               <Field label={t('Kanal')} tour="campaign-channel">
@@ -586,7 +586,7 @@ export function CampaignEditor({ id }: { id: string }) {
               <tr>
                 <th>{t('Empfänger')}</th>
                 {data.ab?.enabled && <th>{t('Variante')}</th>}
-                <th>Status</th>
+                <th>{t('Status')}</th>
                 <th>{t('Zeit')}</th>
               </tr>
             </thead>

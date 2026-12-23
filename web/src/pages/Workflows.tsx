@@ -480,7 +480,7 @@ function StepConfig({ step, set, ctx }: { step: Step; set: (p: any) => void; ctx
   const pipe = ctx.pipelines.find((p: any) => p.id === step.pipeline_id);
   const pipeFields = (
     <>
-      <Field label="Pipeline">
+      <Field label={t('Pipeline')}>
         <Select value={step.pipeline_id} onChange={(v) => set({ pipeline_id: v, stage_id: '' })} placeholder={t('wählen…')} options={ctx.pipelines.map((p: any) => [p.id, p.name])} />
       </Field>
       {pipe && (
@@ -584,7 +584,7 @@ function StepConfig({ step, set, ctx }: { step: Step; set: (p: any) => void; ctx
     case 'add_tag':
     case 'remove_tag':
       return (
-        <Field label="Tags">
+        <Field label={t('Tags')}>
           <TagInput value={step.tags ?? []} onChange={(v) => set({ tags: v })} suggestions={ctx.tags} />
         </Field>
       );
@@ -615,7 +615,7 @@ function StepConfig({ step, set, ctx }: { step: Step; set: (p: any) => void; ctx
     case 'set_opportunity_status':
       return (
         <>
-          <Field label="Status">
+          <Field label={t('Status')}>
             <Select value={step.status} onChange={(v) => set({ status: v })} options={[['won', t('Gewonnen')], ['lost', t('Verloren')], ['abandoned', t('Aufgegeben')], ['open', t('Offen')]]} />
           </Field>
           {step.status === 'lost' && (
@@ -772,7 +772,7 @@ function TriggerConfig({ wf, set, ctx }: { wf: any; set: (trigger: any) => void;
         </Field>
       )}
       {trig.type.startsWith('opportunity.') && (
-        <Field label="Pipeline">
+        <Field label={t('Pipeline')}>
           <Select value={c.pipeline_id} onChange={(v) => setC({ pipeline_id: v, stage_id: '' })} placeholder={t('jede')} options={ctx.pipelines.map((p: any) => [p.id, p.name])} />
         </Field>
       )}
@@ -782,7 +782,7 @@ function TriggerConfig({ wf, set, ctx }: { wf: any; set: (trigger: any) => void;
         </Field>
       )}
       {trig.type === 'opportunity.status_changed' && (
-        <Field label="Status">
+        <Field label={t('Status')}>
           <Select value={c.status} onChange={(v) => setC({ status: v })} placeholder={t('jeder')} options={[['won', t('Gewonnen')], ['lost', t('Verloren')], ['abandoned', t('Aufgegeben')], ['open', t('Offen')]]} />
         </Field>
       )}
@@ -829,7 +829,7 @@ function TriggerConfig({ wf, set, ctx }: { wf: any; set: (trigger: any) => void;
       {(trig.type.startsWith('ticket.') || trig.type.startsWith('sla.') || trig.type === 'health_score.dropped') && <TicketTriggerFilter type={trig.type} config={c} set={setC} />}
       {trig.type === 'email.clicked' && (
         <Field label={t('Nur wenn die URL enthält (optional)')}>
-          <Input value={c.url_contains} onChange={(v) => setC({ url_contains: v })} placeholder="/angebot" />
+          <Input value={c.url_contains} onChange={(v) => setC({ url_contains: v })} placeholder={t('/angebot')} />
         </Field>
       )}
       {trig.type.startsWith('task.') && <PmTriggerFilter type={trig.type} config={c} set={setC} />}
@@ -1022,7 +1022,7 @@ export function WorkflowEditor({ id }: { id: string }) {
             <thead>
               <tr>
                 <th>{t('Kontakt')}</th>
-                <th>Status</th>
+                <th>{t('Status')}</th>
                 <th>{t('Gestartet')}</th>
                 <th>{t('Weiter am')}</th>
                 <th></th>
@@ -1059,7 +1059,7 @@ export function WorkflowEditor({ id }: { id: string }) {
       )}
       {tab === 'settings' && (
         <div className="card" style={{ maxWidth: 640 }}>
-          <Field label="Name">
+          <Field label={t('Name')}>
             <Input value={w.name} onChange={(v) => update({ name: v })} />
           </Field>
           <Check checked={!!w.settings?.allow_reentry} onChange={(v) => update({ settings: { ...w.settings, allow_reentry: v } })} label={t('Kontakte dürfen den Workflow mehrfach durchlaufen')} />
@@ -1138,9 +1138,9 @@ export function Workflows() {
           <table className="t">
             <thead>
               <tr>
-                <th>Name</th>
+                <th>{t('Name')}</th>
                 <th>{t('Auslöser')}</th>
-                <th>Status</th>
+                <th>{t('Status')}</th>
                 <th>{t('Aktiv / Gesamt')}</th>
                 <th>{t('Geändert')}</th>
               </tr>

@@ -54,7 +54,7 @@ export function GoogleConversions() {
     <div className="card gconv" data-tour="ads-gconv">
       <div className="gconv-head">
         <h2 style={{ margin: 0 }}>{t('Google Ads: Offline-Conversions')}</h2>
-        {!s.google.connected ? <Badge>{t('Google Ads nicht verbunden')}</Badge> : s.enabled ? <Badge tone={s.last_error ? 'red' : 'green'}>{s.last_error ? t('Fehler') : 'aktiv'}</Badge> : <Badge>aus</Badge>}
+        {!s.google.connected ? <Badge>{t('Google Ads nicht verbunden')}</Badge> : s.enabled ? <Badge tone={s.last_error ? 'red' : 'green'}>{s.last_error ? t('Fehler') : t('aktiv')}</Badge> : <Badge>{t('aus')}</Badge>}
       </div>
       <p className="muted small">
         {t('Gewonnene Deals, Formulare, Termine und bezahlte Rechnungen gehen als Conversion an Google zurück – mit der Klick-ID (gclid, gbraid, wbraid) des Kontakts und auf Wunsch als erweiterte Conversions für Leads (E-Mail und Telefon nur als SHA-256-Hash).')} <strong>{t('Nur Kontakte mit Einwilligung für Marketing')}</strong> {t('(Einwilligungen → Tracking & Cookies) werden hochgeladen.')}
@@ -71,7 +71,7 @@ export function GoogleConversions() {
           const ev = f.events[e.key];
           return (
             <div key={e.key} className="gconv-event">
-              <Check checked={!!ev.enabled} onChange={(v) => setEvent(e.key, { enabled: v })} label={e.label} />
+              <Check checked={!!ev.enabled} onChange={(v) => setEvent(e.key, { enabled: v })} label={t(e.label)} />
               <div className="grid2">
                 <Field label={t('Conversion-Aktion')} hint={t('customers/{v0}/conversionActions/… oder nur die ID', { v0: String(s.google.customer_id || '1234567890') })}>
                   <Input value={ev.action} onChange={(v) => setEvent(e.key, { action: v })} placeholder={t('z. B. 987654321')} />
@@ -99,7 +99,7 @@ export function GoogleConversions() {
         </Field>
       </div>
       <div className="actions gconv-actions">
-        <button className="btn" disabled={!!busy} onClick={async () => (await run('save', () => api.put('/api/ads/conversions', { enabled, config: f }), 'Gespeichert')) && (st.reload(), log.reload())}>
+        <button className="btn" disabled={!!busy} onClick={async () => (await run('save', () => api.put('/api/ads/conversions', { enabled, config: f }), t('Gespeichert'))) && (st.reload(), log.reload())}>
           {t('Speichern')}
         </button>
         <button className="btn secondary" disabled={!!busy || !s.google.connected} onClick={async () => {
@@ -109,7 +109,7 @@ export function GoogleConversions() {
           {t('Prüflauf (validate_only)')}
         </button>
         {s.enabled && (
-          <button className="btn secondary" disabled={!!busy} onClick={async () => (await run('run', () => api.post('/api/ads/conversions/run'), 'Warteschlange abgearbeitet')) && (st.reload(), log.reload())}>
+          <button className="btn secondary" disabled={!!busy} onClick={async () => (await run('run', () => api.post('/api/ads/conversions/run'), t('Warteschlange abgearbeitet'))) && (st.reload(), log.reload())}>
             {t('Jetzt hochladen')}
           </button>
         )}
@@ -127,7 +127,7 @@ export function GoogleConversions() {
                   <th>{t('Zeit')}</th>
                   <th>{t('Ereignis')}</th>
                   <th>{t('Kontakt')}</th>
-                  <th>Status</th>
+                  <th>{t('Status')}</th>
                   <th />
                 </tr>
               </thead>

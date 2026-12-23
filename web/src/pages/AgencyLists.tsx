@@ -44,7 +44,7 @@ export function AllContacts() {
             <table className="t">
               <thead>
                 <tr>
-                  <th>Name</th>
+                  <th>{tx('Name')}</th>
                   <th>{tx('E-Mail / Telefon')}</th>
                   <th>{tx('Projekt')}</th>
                   <th>{tx('Deals')}</th>

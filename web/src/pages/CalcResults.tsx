@@ -222,11 +222,11 @@ export function Detail({ input, res, period, focusLabel, onReset, isCell }: { in
       </div>
       <Tabs
         tabs={[
-          ['waterfall', 'Wasserfall'],
-          ['levers', 'Hebel'],
-          ['projection', 'Prognose'],
-          ['unit', 'Pro Kunde'],
-          ['tax', 'Steuern'],
+          ['waterfall', tx('Wasserfall')],
+          ['levers', tx('Hebel')],
+          ['projection', tx('Prognose')],
+          ['unit', tx('Pro Kunde')],
+          ['tax', tx('Steuern')],
         ]}
         value={tab}
         onChange={setTab}

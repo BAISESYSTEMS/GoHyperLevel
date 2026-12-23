@@ -123,7 +123,7 @@ export function BasicsTab({ form, set, w, reload }: TabProps & { reload: () => v
         </Field>
         <MoreFields id="webinar-basics" values={webinarMoreValues(form, DEFAULT_SCHEDULE).basics}>
           <Field label={tx('Foto (Link)')} hint={tx('https-Adresse eines Bildes, z. B. aus der Mediathek.')}>
-            <Input value={form.presenter_photo} onChange={(v) => set('presenter_photo', v)} placeholder="https://…/foto.jpg" />
+            <Input value={form.presenter_photo} onChange={(v) => set('presenter_photo', v)} placeholder={tx('https://…/foto.jpg')} />
           </Field>
           <Field label={tx('Adresse der Anmeldeseite')} hint={tx('Nur Kleinbuchstaben, Ziffern und Bindestriche.')}>
             <div className="row" style={{ alignItems: 'center', flexWrap: 'nowrap' }}>
@@ -213,7 +213,7 @@ export function ScheduleTab({ form, set, w }: TabProps) {
                 <WeekdayChips value={s.fixed.weekdays} onChange={(v) => set('schedule.fixed.weekdays', v)} />
               </Field>
               <Field label={tx('Uhrzeiten')}>
-                <ListEditor items={s.fixed.times} onChange={(v) => set('schedule.fixed.times', v)} blank="19:00" add="+ Uhrzeit" render={(v, c) => <input type="time" value={v} onChange={(e) => c(e.target.value)} aria-label={tx('Uhrzeit')} />} />
+                <ListEditor items={s.fixed.times} onChange={(v) => set('schedule.fixed.times', v)} blank="19:00" add={tx('+ Uhrzeit')} render={(v, c) => <input type="time" value={v} onChange={(e) => c(e.target.value)} aria-label={tx('Uhrzeit')} />} />
               </Field>
               <Field label={tx('Wie weit im Voraus (Tage)')}>
                 <Input type="number" min={1} max={90} value={s.horizon_days} onChange={(v) => set('schedule.horizon_days', Number(v) || 14)} />
@@ -222,7 +222,7 @@ export function ScheduleTab({ form, set, w }: TabProps) {
           )}
         </Section>
         <Section title={tx('Einzeltermine')} hint={tx('Bestimmte Tage, zusätzlich oder statt fester Zeiten.')}>
-          <ListEditor items={s.dates} onChange={(v) => set('schedule.dates', v)} blank={`${new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10)}T19:00`} add="+ Termin" render={(v, c) => <input type="datetime-local" value={v} onChange={(e) => c(e.target.value)} aria-label={tx('Datum und Uhrzeit')} />} />
+          <ListEditor items={s.dates} onChange={(v) => set('schedule.dates', v)} blank={`${new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10)}T19:00`} add={tx('+ Termin')} render={(v, c) => <input type="datetime-local" value={v} onChange={(e) => c(e.target.value)} aria-label={tx('Datum und Uhrzeit')} />} />
         </Section>
       </div>
       {/* Einfach-Modus: further kinds of dates, time zone, blackout days and seats behind one toggle */}
@@ -238,7 +238,7 @@ export function ScheduleTab({ form, set, w }: TabProps) {
             <>
               <div className="grid3">
                 <Field label={tx('Alle … Minuten')}>
-                  <Select value={String(s.jit.every_min)} onChange={(v) => set('schedule.jit.every_min', Number(v))} options={['5', '10', '15', '20', '30', '45', '60', '90', '120'].map((m) => [m, `${m} Minuten`] as [string, string])} />
+                  <Select value={String(s.jit.every_min)} onChange={(v) => set('schedule.jit.every_min', Number(v))} options={['5', '10', '15', '20', '30', '45', '60', '90', '120'].map((m) => [m, tx('{n} Minuten', { n: m })] as [string, string])} />
                 </Field>
                 <Field label={tx('Von')}>
                   <input type="time" value={s.jit.from} onChange={(e) => set('schedule.jit.from', e.target.value)} />
@@ -261,7 +261,7 @@ export function ScheduleTab({ form, set, w }: TabProps) {
             items={s.blackout}
             onChange={(v) => set('schedule.blackout', v)}
             blank={new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10)}
-            add="+ Sperrtag"
+            add={tx('+ Sperrtag')}
             render={(v, c) => {
               const [a, z] = v.split('..');
               return (
@@ -360,7 +360,7 @@ export function RegistrationTab({ form, set, w }: TabProps) {
           </Field>
         </MoreFields>
       </Section>
-      <Section title="Tags" hint={tx('Tags landen am Kontakt und lösen Automationen aus („Tag hinzugefügt“).')}>
+      <Section title={tx('Tags')} hint={tx('Tags landen am Kontakt und lösen Automationen aus („Tag hinzugefügt“).')}>
         <Field label={tx('Bei der Anmeldung')}>
           <TagInput value={r.tags} onChange={(v) => set('settings.registration.tags', v)} suggestions={tags} />
         </Field>

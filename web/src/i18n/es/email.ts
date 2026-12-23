@@ -32,7 +32,7 @@ export default {
   'Platzhalter einfügen': 'Insertar marcador',
   'Platzhalter einfügen…': 'Insertar marcador…',
   'Eigene Felder': 'Campos personalizados',
-  'Vorname (sonst „du“)': 'Nombre (si no, “hola”)',
+  'Vorname (sonst „du“)': 'Nombre (si no, “ahí”)',
   Vorname: 'Nombre',
   Nachname: 'Apellido',
   Adresse: 'Dirección',

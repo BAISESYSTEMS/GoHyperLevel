@@ -27,7 +27,7 @@ function CategoryModal({ cat, onClose, onSaved }: { cat?: any; onClose: () => vo
         </>
       }
     >
-      <Field label="Name">
+      <Field label={t('Name')}>
         <Input value={c.name} onChange={(v) => setC({ ...c, name: v })} autoFocus />
       </Field>
       <Field label={t('Beschreibung (öffentlich)')}>
@@ -102,7 +102,7 @@ function ArticleEditor({ id, cats, onClose, onSaved }: { id?: string; cats: any[
           <Textarea value={a.body} onChange={(v) => setA({ ...a, body: v })} rows={16} className="mono" />
         </Field>
       )}
-      {tab === 'preview' && <div className="card kb-preview prose" dangerouslySetInnerHTML={{ __html: preview || '<p class="muted">Kein Text.</p>' }} />}
+      {tab === 'preview' && <div className="card kb-preview prose" dangerouslySetInnerHTML={{ __html: preview || `<p class="muted">${t('Kein Text.')}</p>` }} />}
       {tab === 'seo' && (
         <>
           <Field label={t('Kurzbeschreibung')} hint={t('Erscheint in Listen und Suchergebnissen – leer = Anfang des Textes')}>
@@ -192,7 +192,7 @@ export function KnowledgeBase() {
                 <thead>
                   <tr>
                     <th>{t('Artikel')}</th>
-                    <th>Status</th>
+                    <th>{t('Status')}</th>
                     <th>{t('Aufrufe')}</th>
                     <th>{t('Hilfreich')}</th>
                     <th>{t('Geändert')}</th>
@@ -211,7 +211,7 @@ export function KnowledgeBase() {
                               <>
                                 {' · '}
                                 <a href={a.url} target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()}>
-                                  ansehen
+                                  {t('ansehen')}
                                 </a>
                               </>
                             )}

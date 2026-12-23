@@ -749,4 +749,5 @@ export default {
   'Angebot: Genehmigung entschieden': 'Quote: approval decided',
   'SEPA-Mandat erteilt': 'SEPA mandate signed',
   'SEPA-Lastschrift zurückgegeben': 'SEPA direct debit returned',
+  '/angebot': '/offer',
 } satisfies Catalog;

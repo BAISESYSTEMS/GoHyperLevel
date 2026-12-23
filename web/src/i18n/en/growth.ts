@@ -233,4 +233,12 @@ export default {
   'Docker-Projekt, Port …': 'Docker project, port …',
   'Alle Quellen': 'All sources',
   '(ohne Herkunft)': '(no origin)',
+  'Attribution': 'Attribution',
+  'Lead-Scoring': 'Lead scoring',
+  'darunter': 'below',
+  'Werbung: CPL & ROAS': 'Ads: CPL & ROAS',
+  'Tracking & Werbekonten': 'Tracking & ad accounts',
+  '{n} Leads': { one: '{n} lead', other: '{n} leads' },
+  '(gelöscht)': '(deleted)',
+  '(kein Funnel)': '(no funnel)',
 } satisfies Catalog;

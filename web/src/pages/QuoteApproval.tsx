@@ -4,7 +4,7 @@ import { Icon } from '../icons';
 import { Badge, Check, Field, Input, Modal, Select, Spinner, Textarea, act, useLoad } from '../ui';
 import { centsToEuros, eurosToCents } from './pm-format';
 import './costing.css';
-import { useT } from '../i18n';
+import { useT, type TFn } from '../i18n';
 
 /**
  * Internal approval of quotes (docs/sales.md#internal-approval): the box in the quote editor (why approval is needed, request,
@@ -45,6 +45,14 @@ const STATUS: Record<Approval['status'], [string, 'yellow' | 'green' | 'red' | '
   rejected: ['Abgelehnt', 'red'],
   withdrawn: ['Zurückgezogen', 'gray'],
 };
+
+/** "ab 5.000 € netto oder ab 10 % Rabatt" – one sentence per case, so each language can phrase it on its own. */
+function ruleText(tx: TFn, rule: { min_net_cents: number | null; max_discount_percent: number | null }): string {
+  const amount = rule.min_net_cents === null ? '' : money(rule.min_net_cents);
+  const percent = rule.max_discount_percent === null ? '' : String(rule.max_discount_percent).replace('.', ',');
+  if (amount && percent) return tx('ab {amount} netto oder ab {percent} % Rabatt', { amount, percent });
+  return amount ? tx('ab {amount} netto', { amount }) : percent ? tx('ab {percent} % Rabatt', { percent }) : '';
+}
 
 /** Inline, not a second window: the panel already sits in the quote editor's window (Esc there closes the editor). */
 function CommentBox({ label, button, required, onCancel, onGo }: { label: string; button: string; required?: boolean; onCancel: () => void; onGo: (comment: string) => Promise<unknown> }) {
@@ -94,12 +102,12 @@ export function QuoteApprovalPanel({ quoteId, version, onChanged }: { quoteId: s
       )}
       {cur && (
         <p className="small" style={{ margin: 0 }}>
-          {tx('Angefragt von')} {cur.requested_by_name || tx('API-Schlüssel')} am {dateText(cur.requested_at)}
+          {tx('Angefragt von {name} am {date}', { name: cur.requested_by_name || tx('API-Schlüssel'), date: dateText(cur.requested_at) })}
           {cur.request_comment && <> – „{cur.request_comment}“</>}
           {cur.decided_by_name && (
             <>
               <br />
-              {cur.status === 'approved' ? tx('Genehmigt') : tx('Abgelehnt')} von {cur.decided_by_name}
+              {cur.status === 'approved' ? tx('Genehmigt von {name}', { name: cur.decided_by_name }) : tx('Abgelehnt von {name}', { name: cur.decided_by_name })}
               {cur.decision_comment && <> – „{cur.decision_comment}“</>}
             </>
           )}
@@ -137,7 +145,7 @@ export function QuoteApprovalPanel({ quoteId, version, onChanged }: { quoteId: s
       {dialog === 'request' && (
         <CommentBox
           label={tx('Genehmigung anfordern')}
-          button="Anfordern"
+          button={tx('Anfordern')}
           onCancel={() => setDialog(null)}
           onGo={async (c) =>
             (await act(
@@ -153,7 +161,7 @@ export function QuoteApprovalPanel({ quoteId, version, onChanged }: { quoteId: s
       {dialog === 'approve' && (
         <CommentBox
           label={tx('Genehmigen')}
-          button="Genehmigen"
+          button={tx('Genehmigen')}
           onCancel={() => setDialog(null)}
           onGo={async (c) =>
             (await act(
@@ -169,7 +177,7 @@ export function QuoteApprovalPanel({ quoteId, version, onChanged }: { quoteId: s
       {dialog === 'reject' && (
         <CommentBox
           label={tx('Ablehnen')}
-          button="Ablehnen"
+          button={tx('Ablehnen')}
           required
           onCancel={() => setDialog(null)}
           onGo={async (c) =>
@@ -278,12 +286,7 @@ export function QuoteApprovalInbox({ onOpen }: { onOpen: (quoteId: string) => vo
         </b>
         {s.data.rule.enabled && (
           <span className="muted small">
-            {[
-              s.data.rule.min_net_cents !== null ? `ab ${money(s.data.rule.min_net_cents)} netto` : '',
-              s.data.rule.max_discount_percent !== null ? `ab ${String(s.data.rule.max_discount_percent).replace('.', ',')} % Rabatt` : '',
-            ]
-              .filter(Boolean)
-              .join(' oder ')}
+            {ruleText(tx, s.data.rule)}
           </span>
         )}
         {s.data.can_configure && (

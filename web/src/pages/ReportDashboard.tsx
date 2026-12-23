@@ -247,7 +247,7 @@ export function ScheduleForm({ title, s, setS, onClose, onSave }: { title: strin
           </Field>
         )}
         <Field label={t('Uhrzeit')}>
-          <Select value={String(s.hour)} onChange={(hour) => setS({ ...s, hour })} options={Array.from({ length: 24 }, (_, i) => [String(i), `${i}:00 Uhr`])} />
+          <Select value={String(s.hour)} onChange={(hour) => setS({ ...s, hour })} options={Array.from({ length: 24 }, (_, i) => [String(i), t('{hour}:00 Uhr', { hour: String(i) })])} />
         </Field>
         <Field label={t('Zeitraum im Bericht')}>
           <Select value={s.range} onChange={(range) => setS({ ...s, range })} options={[['', t('Passend (gestern / letzte Woche / letzter Monat)')], ['last_7_days', t('Letzte 7 Tage')], ['last_30_days', t('Letzte 30 Tage')], ['this_month', t('Dieser Monat')], ['last_month', t('Letzter Monat')], ['this_quarter', t('Dieses Quartal')], ['this_year', t('Dieses Jahr')]]} />
@@ -409,7 +409,7 @@ export function DashboardView({ id, meta, defaultId, onListChange, switcher }: {
         <div className="rpt-dash-title">
           {switcher}
           {defaultId === dash.id && <span className="badge blue">{t('Standard')}</span>}
-          {dash.visibility !== 'private' && <span className="badge gray">{dash.visibility === 'team' ? 'Team' : t('Admins')}</span>}
+          {dash.visibility !== 'private' && <span className="badge gray">{dash.visibility === 'team' ? t('Team') : t('Admins')}</span>}
         </div>
         <div className="actions">
           {dash.can_edit && (

@@ -23,14 +23,14 @@ function Card({ b, catalogue, first }: { b: BoardItem; catalogue: ReturnType<typ
           <Icon name={(b.icon || 'boards') as IconName} size={15} /> {b.name}
         </b>
         <span className="bd-card-badges">
-          {b.scope === 'shared' ? <span className="bd-badge tone-blue">Team</span> : <span className="bd-badge">{t('Persönlich')}</span>}
+          {b.scope === 'shared' ? <span className="bd-badge tone-blue">{t('Team')}</span> : <span className="bd-badge">{t('Persönlich')}</span>}
           {b.home && (
             <span className="bd-badge tone-green">
               <Icon name="house" size={11} /> {t('Startseite')}
             </span>
           )}
           {b.access === 'view' && <span className="bd-badge">{t('Nur Ansicht')}</span>}
-          {b.viewers.length > 0 && <span className="bd-badge tone-purple">{b.viewers.length} live</span>}
+          {b.viewers.length > 0 && <span className="bd-badge tone-purple">{t('{n} live', { n: b.viewers.length })}</span>}
         </span>
         <span className="muted small">
           {b.mine ? t('{widgets} Widgets · von dir', { widgets: b.widgets }) : t('{widgets} Widgets · von {owner}', { widgets: b.widgets, owner: b.owner_name || t('unbekannt') })} · {ago(b.updated_at)}
@@ -60,7 +60,7 @@ export function BoardList({ tab }: { tab: 'boards' | 'vorlagen' }) {
   return (
     <div className="bd-list-page" data-tour="boards-page">
       <PageHead
-        title="Boards"
+        title={t('Boards')}
         sub={t('Software, die sich an dich anpasst. Nicht andersrum. Setze dir aus Bausteinen deine Arbeitsfläche zusammen – per Ziehen oder per Wunsch.')}
       >
         <button type="button" className="btn" onClick={() => setCreating(true)} data-tour="board-new">

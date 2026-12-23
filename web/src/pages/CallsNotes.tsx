@@ -36,7 +36,7 @@ export function CallNotes({ callId, compact }: { callId: string; compact?: boole
                 {n.body}
                 <span className="muted small">
                   {' '}
-                  · {n.user_name || 'Team'}
+                  · {n.user_name || t('Team')}
                   {n.at_second !== null && n.at_second !== undefined ? ` · ${dur(n.at_second)}` : ` · ${dt(n.created_at)}`}
                 </span>
               </span>
@@ -83,7 +83,7 @@ export function CallMeta({ c }: { c: any }) {
           <Icon name="attribution" size={12} /> {attr}
         </div>
       )}
-      {c.wait_seconds > 0 && <div>wartete {dur(c.wait_seconds)}</div>}
+      {c.wait_seconds > 0 && <div>{t('wartete {time}', { time: dur(c.wait_seconds) })}</div>}
       {c.consent_announced ? <div title={t('Vor der Aufzeichnung wurde der Hinweis gesprochen')}>{t('Aufzeichnungshinweis gespielt')}</div> : null}
     </div>
   );
@@ -112,7 +112,7 @@ export function CallActions({ c, onChanged }: { c: any; onChanged: () => void })
         {c.notes_count > 0 && <span className="small"> {c.notes_count}</span>}
       </button>
       {c.intel_id ? (
-        <button className="icon-btn" title={t('Auswertung öffnen ({v0})', { v0: c.intel_status === 'done' ? 'fertig' : c.intel_status === 'failed' ? 'fehlgeschlagen' : t('läuft') })} aria-label={t('Auswertung öffnen')} onClick={() => navigate(`calls/intel/${c.intel_id}`)}>
+        <button className="icon-btn" title={t('Auswertung öffnen ({v0})', { v0: c.intel_status === 'done' ? t('fertig') : c.intel_status === 'failed' ? t('fehlgeschlagen') : t('läuft') })} aria-label={t('Auswertung öffnen')} onClick={() => navigate(`calls/intel/${c.intel_id}`)}>
           <Icon name="sparkles" size={16} />
           {c.intel_status !== 'done' && <Badge tone={c.intel_status === 'failed' ? 'red' : 'blue'}>{c.intel_status === 'failed' ? '!' : '…'}</Badge>}
         </button>

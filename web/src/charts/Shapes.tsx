@@ -127,7 +127,7 @@ export function Heatmap({ r, height }: { r: ReportResult; height: number }) {
   const cw = Math.max(6, (width - left) / Math.max(1, cols.length));
   const ch = Math.max(10, Math.min(30, (height - 20 - legendH) / Math.max(1, rowsK.length)));
   const labelEvery = Math.max(1, Math.ceil(28 / cw));
-  const tip: Tip | null = hover === null ? null : { x: left + hover.j * cw, y: hover.i * ch, title: `${rowsK[hover.i].l} · ${r.dims[1].bucket === 'hour' ? `${cols[hover.j].l} Uhr` : cols[hover.j].l}`, rows: [{ label: r.measures[0].label, value: fmt(val.get(`${rowsK[hover.i].k}|${cols[hover.j].k}`) ?? 0, format) }] };
+  const tip: Tip | null = hover === null ? null : { x: left + hover.j * cw, y: hover.i * ch, title: `${rowsK[hover.i].l} · ${r.dims[1].bucket === 'hour' ? tc('{time} Uhr', { time: cols[hover.j].l }) : cols[hover.j].l}`, rows: [{ label: r.measures[0].label, value: fmt(val.get(`${rowsK[hover.i].k}|${cols[hover.j].k}`) ?? 0, format) }] };
   return (
     <div ref={ref} className="viz" style={{ height }}>
       {width > 0 && (

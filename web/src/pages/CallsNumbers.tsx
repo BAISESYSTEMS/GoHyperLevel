@@ -179,7 +179,7 @@ function BuyDialog({ reg, onClose, onBought }: { reg: any; onClose: () => void; 
       {pick && (
         <div style={{ marginTop: 8 }}>
           <h4 style={{ margin: '4px 0 8px' }}>
-            {phoneText(pick.phone_number)} einrichten
+            {t('{number} einrichten', { number: phoneText(pick.phone_number) })}
           </h4>
           {!regu ? (
             <Spinner />
@@ -240,7 +240,7 @@ function BuyDialog({ reg, onClose, onBought }: { reg: any; onClose: () => void; 
                 <Input value={f.medium} onChange={(v) => set({ medium: v })} placeholder="cpc" />
               </Field>
               <Field label={t('Kampagne')}>
-                <Input value={f.campaign} onChange={(v) => set({ campaign: v })} placeholder="herbst-aktion" />
+                <Input value={f.campaign} onChange={(v) => set({ campaign: v })} placeholder={t('herbst-aktion')} />
               </Field>
             </div>
           )}
@@ -358,8 +358,8 @@ function Pools({ reg, reload }: { reg: any; reload: () => void }) {
                 onClick={() => setEdit(p)}
                 side={
                   <>
-                    {!p.enabled && <Badge>aus</Badge>}
-                    <Badge tone="blue">{p.numbers.length} {t('Nummer')}{p.numbers.length === 1 ? '' : 'n'}</Badge>
+                    {!p.enabled && <Badge>{t('aus')}</Badge>}
+                    <Badge tone="blue">{t.plural(p.numbers.length, { one: '{n} Nummer', other: '{n} Nummern' })}</Badge>
                     <button
                       className="icon-btn"
                       aria-label={t('{name} löschen', { name: String(p.name) })}
@@ -507,7 +507,7 @@ export function CallsNumbers() {
                   onClick={() => setEdit(n)}
                   side={
                     <>
-                      <Badge tone={n.kind === 'main' ? 'blue' : 'purple'}>{KIND[n.kind] ?? n.kind}</Badge>
+                      <Badge tone={n.kind === 'main' ? 'blue' : 'purple'}>{KIND[n.kind] ? t(KIND[n.kind]) : n.kind}</Badge>
                       {n.calls_30d > 0 && <Badge>{n.calls_30d} {t('Anrufe / 30 Tage')}</Badge>}
                       {n.managed && (
                         <button className="icon-btn" aria-label={t('{number} freigeben', { number: String(n.number) })} title={t('An Twilio zurückgeben')} onClick={(e) => (e.stopPropagation(), void release(n))}>

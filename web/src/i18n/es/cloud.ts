@@ -448,4 +448,5 @@ export default {
   'Erst den Mailversand einrichten': 'Configura primero el envío de correo',
   'Test an mich senden': 'Enviarme una prueba',
   'An {n} Einträge senden': 'Enviar a {n} entradas',
+  'crm.kunde.de': 'crm.cliente.com',
 } satisfies Catalog;

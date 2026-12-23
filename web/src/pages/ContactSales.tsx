@@ -34,10 +34,10 @@ export function ContactSequences({ contactId }: { contactId: string }) {
           <div className="grow">
             <b>{e.sequence_name}</b>
             <div className="muted small">
-              {e.status === 'active' ? t('Schritt {v0}{v1}', { v0: String(e.step_index + 1), v1: e.next_at ? (' ' + t('· weiter am {v0}', { v0: d(e.next_at) })) : '' }) : e.stop_label || t('seit {v0}', { v0: d(e.enrolled_at) })} · {e.sent} gesendet
+              {e.status === 'active' ? t('Schritt {v0}{v1}', { v0: String(e.step_index + 1), v1: e.next_at ? (' ' + t('· weiter am {v0}', { v0: d(e.next_at) })) : '' }) : e.stop_label || t('seit {v0}', { v0: d(e.enrolled_at) })} · {t('{n} gesendet', { n: e.sent })}
             </div>
           </div>
-          <Badge tone={TONE[e.status] ?? 'gray'}>{LABEL[e.status] ?? e.status}</Badge>
+          <Badge tone={TONE[e.status] ?? 'gray'}>{LABEL[e.status] ? t(LABEL[e.status]) : e.status}</Badge>
           {(e.status === 'active' || e.status === 'paused') && (
             <button className="icon-btn" aria-label={t('Sequenz für diese Person beenden')} title={t('Beenden')} onClick={async () => confirmAsk(t('Sequenz für diese Person beenden?')) && (await act(() => api.post(`/api/sequence-enrollments/${e.id}/stop`, {}), t('Beendet'))) && list.reload()}>
               ✕

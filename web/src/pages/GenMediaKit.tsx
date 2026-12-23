@@ -128,12 +128,13 @@ export function ResultPreview({ r, alt = '' }: { r: GenResult; alt?: string }) {
 export interface PickedUpload { id: string; url: string; name: string; mime: string; size: number }
 
 /** Button + modal: prompt → image → into the media library → `onPick(upload)`. */
-export function GenImageButton({ onPick, label = 'KI-Bild generieren', small = true, aspect }: { onPick: (u: PickedUpload) => void; label?: string; small?: boolean; aspect?: string }) {
+export function GenImageButton({ onPick, label, small = true, aspect }: { onPick: (u: PickedUpload) => void; label?: string; small?: boolean; aspect?: string }) {
+  const tx = useT('media');
   const [open, setOpen] = useState(false);
   return (
     <>
       <button type="button" className={`btn secondary${small ? ' small' : ''} gm-gen-btn`} onClick={() => setOpen(true)} data-tour="gm-gen-button">
-        <Icon name="sparkles" size={14} /> {label}
+        <Icon name="sparkles" size={14} /> {label ?? tx('KI-Bild generieren')}
       </button>
       {open && (
         <GenImageModal

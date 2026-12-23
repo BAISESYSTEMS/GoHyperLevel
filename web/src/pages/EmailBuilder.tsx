@@ -240,7 +240,7 @@ function MergeSelect({ customFields, onPick }: { customFields: any[]; onPick: (t
       {MERGE_FIELDS.map(([group, list]) => (
         <optgroup key={group} label={t(group)}>
           {list.map(([v, l]) => (
-            <option key={v} value={v}>
+            <option key={v} value={v.replace('|du}}', `|${t('du')}}}`)}>
               {t(l)}
             </option>
           ))}
@@ -515,7 +515,7 @@ function SaveSection({ onSave, onClose }: { onSave: (name: string) => void; onCl
         </button>
       }
     >
-      <Row label="Name" hint={t('Gespeicherte Abschnitte (z. B. Kopfzeile mit Logo) findest du links unter „Meine Abschnitte“ – in allen E-Mails dieses Sub-Accounts.')}>
+      <Row label={t('Name')} hint={t('Gespeicherte Abschnitte (z. B. Kopfzeile mit Logo) findest du links unter „Meine Abschnitte“ – in allen E-Mails dieses Sub-Accounts.')}>
         <input value={name} autoFocus onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && name.trim() && onSave(name.trim())} />
       </Row>
     </Modal>

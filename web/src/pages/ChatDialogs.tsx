@@ -71,7 +71,7 @@ export function NewChannelDialog({ me, people, onCreated, onClose }: { me: Me; p
         </>
       }
     >
-      <Field label="Name" hint={t('Kleinbuchstaben, Ziffern und Bindestriche – z. B. vertrieb oder projekt-müller.')}>
+      <Field label={t('Name')} hint={t('Kleinbuchstaben, Ziffern und Bindestriche – z. B. vertrieb oder projekt-müller.')}>
         <Input value={name} onChange={setName} maxLength={40} placeholder={t('z. B. vertrieb')} />
       </Field>
       <Field label={t('Thema (optional)')}>
@@ -216,7 +216,7 @@ export function ChannelSettingsDialog({ ch, me, people, slack, onChanged, onLeft
       )}
       {manage && (
         <>
-          <Field label="Name">
+          <Field label={t('Name')}>
             <Input value={name} onChange={setName} maxLength={40} />
           </Field>
           <Field label={t('Thema')}>
@@ -372,7 +372,7 @@ export function NoteDialog({ msg, onClose }: { msg: Msg; onClose: () => void }) 
       live = false;
     };
   }, [dq]);
-  const nm = (c: any) => [c.first_name, c.last_name].filter(Boolean).join(' ') || c.email || c.phone || 'Kontakt';
+  const nm = (c: any) => [c.first_name, c.last_name].filter(Boolean).join(' ') || c.email || c.phone || t('Kontakt');
   return (
     <Dialog title={t('Als Notiz an einem Kontakt speichern')} onClose={onClose}>
       <p className="muted small" style={{ marginTop: 0 }}>

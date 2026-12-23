@@ -268,4 +268,8 @@ export default {
   'Dieses Board wurde gelöscht.': 'This board has been deleted.',
   'Alle {n} ansehen': 'View all {n}',
   '+ {n} weitere': '+ {n} more',
+  'Boards': 'Boards',
+  '{n} live': '{n} live',
+  'berichte.example.org': 'reports.example.org',
+  '„{name}“ entfernt': '“{name}” removed',
 } satisfies Catalog;

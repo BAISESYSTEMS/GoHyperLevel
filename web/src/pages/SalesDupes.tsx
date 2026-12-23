@@ -16,13 +16,13 @@ function Person({ c, keep, onKeep, others }: { c: any; keep: boolean; onKeep?: (
   return (
     <div className={`dupe-person${keep ? ' keep' : ''}`}>
       <h4>
-        <a href={`/app/contacts/${c.id}`}>{c.name}</a> {keep && <Badge tone="blue">behalten</Badge>}
+        <a href={`/app/contacts/${c.id}`}>{c.name}</a> {keep && <Badge tone="blue">{t('behalten')}</Badge>}
       </h4>
       <div className="small">{show(c.email)}</div>
       <div className="small">{show(c.phone)}</div>
       <div className="small muted">{[c.company, c.city].filter(Boolean).join(' · ') || '–'}</div>
       <div className="small muted">
-        angelegt {d(c.created_at)}
+        {t('angelegt {date}', { date: d(c.created_at) })}
         {c.owner_name ? ` · ${c.owner_name}` : ''}
       </div>
       <div className="chips">

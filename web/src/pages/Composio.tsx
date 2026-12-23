@@ -518,7 +518,7 @@ function ComposioEvents() {
         </div>
         <p className="muted small">
           {tx('Eine neue Shopify-Bestellung, eine Typeform-Antwort, eine Calendly-Buchung oder ein GitHub-Issue legt den Kontakt an (per E-Mail/Telefon) und startet Workflows mit dem Auslöser')} <strong>{tx('„App-Ereignis (Composio)“')}</strong>{tx('. Alle Felder stehen dort als')}{' '}
-          <code>{'{{event.<feld>}}'}</code> bereit.
+          <code>{`{{event.<${tx('feld')}>}}`}</code>{tx(' bereit.')}
         </p>
         {!active.length && <p className="small">{tx('Erst eine App verbinden (Reiter „Composio-Apps“).')}</p>}
         {list.data.items.length ? (
@@ -710,7 +710,7 @@ function TriggerMapping({ row, onClose, onDone }: { row: Json; onClose: () => vo
         </button>
       }
     >
-      <p className="muted small">{tx('Leer = automatisch (erste E-Mail-Adresse, Telefonnummer und Name im Ereignis). Pfade mit Punkten, z. B.')} <code>customer.email</code> oder <code>answers.0.email</code>.</p>
+      <p className="muted small">{tx('Leer = automatisch (erste E-Mail-Adresse, Telefonnummer und Name im Ereignis). Pfade mit Punkten, z. B.')} <code>customer.email</code> {tx('oder')} <code>answers.0.email</code>.</p>
       {map.map((m, i) => (
         <div key={i} className="row" style={{ marginBottom: 6 }}>
           <div className="grow">
@@ -805,7 +805,7 @@ function ComposioAi() {
         <p className="muted small">
           {tx('Der MCP-Server von HyperLevel (')}<code>{location.origin}/mcp</code>{tx(', Schlüssel unter Einstellungen → API & Webhooks oder Agentur → API & MCP) hat das Werkzeug')} <code>ghl_app_action</code>: <code>{tx('mode: "search"')}</code> {tx('findet freigegebene Aktionen samt Eingaben,')} <code>{tx('mode: "execute"')}</code> {tx('führt eine aus – immer im Sub-Account des Schlüssels bzw. der übergebenen')} <code>location_id</code>.
         </p>
-        <CodeBox text={`{"location_id": "${session.locationId}", "mode": "execute", "tool": "SLACK_SEND_MESSAGE", "arguments": {"channel": "#vertrieb", "text": "Neuer Lead!"}}`} />
+        <CodeBox text={`{"location_id": "${session.locationId}", "mode": "execute", "tool": "SLACK_SEND_MESSAGE", "arguments": {"channel": "${tx('#vertrieb')}", "text": "${tx('Neuer Lead!')}"}}`} />
       </div>
       <div className="card">
         <h2>{tx('Letzte Aufrufe')}</h2>
@@ -1040,7 +1040,7 @@ export function ComposioActionStep({ step, set, customFields }: { step: Json; se
           {tool.error ? <p className="muted small">{tool.error}</p> : !tool.data ? <Spinner /> : <SchemaForm schema={tool.data.input_parameters} values={step.arguments ?? {}} onChange={(v) => set({ arguments: v })} />}
           <h4 className="integ-h">{tx('Ergebnis übernehmen (optional)')}</h4>
           <p className="muted small">
-            {tx('Pfad im Ergebnis → Kontaktfeld, z. B.')} <code>id</code> {tx('→ eigenes Feld. Spätere Schritte lesen das Ergebnis als')} <code>{'{{event.app_result.<pfad>}}'}</code>.
+            {tx('Pfad im Ergebnis → Kontaktfeld, z. B.')} <code>id</code> {tx('→ eigenes Feld. Spätere Schritte lesen das Ergebnis als')} <code>{`{{event.app_result.<${tx('pfad')}>}}`}</code>.
           </p>
           {map.map((m, i) => (
             <div key={i} className="row" style={{ marginBottom: 6 }}>
@@ -1097,7 +1097,7 @@ export function ComposioTriggerFilter({ config, set }: { config: Json; set: (p: 
         <a href="/app/apps/events" onClick={(e) => (e.preventDefault(), navigate('apps/events'))}>
           {tx('Apps → App-Ereignisse')}
         </a>{' '}
-        {tx('– Felder des Ereignisses stehen als')} <code>{'{{event.<feld>}}'}</code> {tx('bereit, dazu')} <code>{'{{event.app}}'}</code> {tx('und')} <code>{'{{event.trigger}}'}</code>.
+        {tx('– Felder des Ereignisses stehen als')} <code>{`{{event.<${tx('feld')}>}}`}</code> {tx('bereit, dazu')} <code>{'{{event.app}}'}</code> {tx('und')} <code>{'{{event.trigger}}'}</code>.
       </p>
     </>
   );

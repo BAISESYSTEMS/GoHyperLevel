@@ -204,7 +204,7 @@ export function TaskModal({ id, onClose, onChanged, openTask }: { id: string; on
         </div>
 
         <aside className="pm-task-side" aria-label={t('Eigenschaften')}>
-          <Prop label="Status" tour="pm-task-status">
+          <Prop label={t('Status')} tour="pm-task-status">
             <StatusSelect statuses={statuses} value={tk.status_id} onChange={(sid) => save({ status_id: sid })} />
           </Prop>
           <Prop label={t('Zuständig')} tour="pm-task-assignees">
@@ -266,7 +266,7 @@ export function TaskModal({ id, onClose, onChanged, openTask }: { id: string; on
               ))}
             </select>
           </Prop>
-          <Prop label="Tags">
+          <Prop label={t('Tags')}>
             <TagInput value={tk.tags} onChange={(v) => save({ tags: v })} />
           </Prop>
           <Prop label={t('Wiederholung')}>

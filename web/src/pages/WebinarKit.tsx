@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { api } from '../api';
 import { Select } from '../ui';
+import { useT } from '../i18n';
 
 /** Shared pieces of the Webinare pages: re-exports of the pure helpers (webinar-format.ts), the video length reader, the workflow picker. */
 export * from './webinar-format';
@@ -22,7 +23,8 @@ export function fileDuration(file: File): Promise<number> {
 }
 
 /** A webinar for the workflow editor's step and trigger forms (field type "webinar"). */
-export function WebinarPicker({ value, onChange, placeholder = 'jedes Webinar' }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
+export function WebinarPicker({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
+  const tx = useT('workflows');
   const [list, setList] = useState<{ id: string; title: string; status: string }[]>([]);
   useEffect(() => {
     let on = true;
@@ -31,7 +33,7 @@ export function WebinarPicker({ value, onChange, placeholder = 'jedes Webinar' }
       on = false;
     };
   }, []);
-  return <Select value={value} onChange={onChange} placeholder={placeholder} options={list.map((w) => [w.id, `${w.title}${w.status === 'draft' ? ' (Entwurf)' : ''}`] as [string, string])} />;
+  return <Select value={value} onChange={onChange} placeholder={placeholder ?? tx('jedes Webinar')} options={list.map((w) => [w.id, `${w.title}${w.status === 'draft' ? ` (${tx('Entwurf')})` : ''}`] as [string, string])} />;
 }
 
 /** A section with a heading in the editor tabs. */

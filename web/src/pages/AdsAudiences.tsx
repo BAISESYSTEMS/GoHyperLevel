@@ -41,7 +41,7 @@ export function AdsAudiences() {
               <tr>
                 <th>{t('Zielgruppe')}</th>
                 <th>{t('Quelle')}</th>
-                <th>Status</th>
+                <th>{t('Status')}</th>
                 <th className="num">{t('Übertragen')}</th>
                 <th>{t('Zuletzt')}</th>
                 <th />
@@ -56,7 +56,7 @@ export function AdsAudiences() {
                   </td>
                   <td className="muted">{a.kind === 'lookalike' ? t('aus einer Zielgruppe') : a.smart_list_name ? t('Smart List „{smart_list_name}“', { smart_list_name: String(a.smart_list_name) }) : '–'}</td>
                   <td>
-                    <Badge tone={a.status === 'ready' ? 'green' : a.status === 'error' ? 'red' : 'gray'}>{a.status === 'ready' ? 'bereit' : a.status === 'error' ? t('Fehler') : t('läuft')}</Badge>
+                    <Badge tone={a.status === 'ready' ? 'green' : a.status === 'error' ? 'red' : 'gray'}>{a.status === 'ready' ? t('bereit') : a.status === 'error' ? t('Fehler') : t('läuft')}</Badge>
                     {a.last_error && <div className="small" style={{ color: 'var(--red)' }}>{a.last_error}</div>}
                   </td>
                   <td className="num">{a.kind === 'lookalike' ? '–' : `${a.sent}${a.skipped ? (' ' + t('({skipped} ausgelassen)', { skipped: String(a.skipped) })) : ''}`}</td>
@@ -134,7 +134,7 @@ function AudienceModal({ sync, onClose, onDone }: { sync?: any; onClose: () => v
           <Field label={t('Plattform')}>
             <Select value={platform} onChange={(v) => setPlatform(v as Platform)} options={[['meta', 'Meta' + (conns.data && !conns.data.connected.meta ? ' ' + t('(nicht verbunden)') : '')], ['google', 'Google Ads' + (conns.data && !conns.data.connected.google ? ' ' + t('(nicht verbunden)') : '')]]} />
           </Field>
-          <Field label="Name">
+          <Field label={t('Name')}>
             <Input value={name} onChange={setName} placeholder={t('z. B. Bestandskunden')} />
           </Field>
         </>
@@ -144,7 +144,7 @@ function AudienceModal({ sync, onClose, onDone }: { sync?: any; onClose: () => v
       </Field>
       {preview && (
         <p className="small">
-          <strong>{preview.usable}</strong> von {preview.total} {t('Kontakten werden übertragen')}
+          <strong>{preview.usable}</strong> {t('von {total} Kontakten werden übertragen', { total: preview.total })}
           {preview.skipped.opted_out > 0 && (' ' + t('· {opted_out} abgemeldet', { opted_out: String(preview.skipped.opted_out) }))}
           {preview.skipped.no_identifier > 0 && (' ' + t('· {no_identifier} ohne E-Mail/Telefon', { no_identifier: String(preview.skipped.no_identifier) }))}.
         </p>
@@ -335,13 +335,13 @@ export function AdsLeads() {
                 </button>
               ) : (
                 <>
-                  <button className="btn secondary" disabled={busy || !tags} onClick={() => run(() => api.put('/api/ads/leads/settings', { tags }), 'Gespeichert')}>
+                  <button className="btn secondary" disabled={busy || !tags} onClick={() => run(() => api.put('/api/ads/leads/settings', { tags }), t('Gespeichert'))}>
                     {t('Tags speichern')}
                   </button>
-                  <button className="btn secondary" disabled={busy} onClick={() => run(() => api.post('/api/ads/leads/poll', {}), 'Abgeholt')}>
+                  <button className="btn secondary" disabled={busy} onClick={() => run(() => api.post('/api/ads/leads/poll', {}), t('Abgeholt'))}>
                     <Icon name="refresh" /> {t('Jetzt abholen')}
                   </button>
-                  <button className="btn ghost" disabled={busy} onClick={() => confirmAsk(t('Lead-Import ausschalten?')) && run(() => api.post('/api/ads/leads/disable', {}), 'Ausgeschaltet')}>
+                  <button className="btn ghost" disabled={busy} onClick={() => confirmAsk(t('Lead-Import ausschalten?')) && run(() => api.post('/api/ads/leads/disable', {}), t('Ausgeschaltet'))}>
                     {t('Ausschalten')}
                   </button>
                 </>
@@ -408,7 +408,7 @@ export function AdsLeads() {
                   <th>{t('Zeit')}</th>
                   <th>{t('Kontakt')}</th>
                   <th>{t('Kampagne')}</th>
-                  <th>Status</th>
+                  <th>{t('Status')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -418,7 +418,7 @@ export function AdsLeads() {
                     <td>{l.contact_id ? <Link to={`contacts/${l.contact_id}`}>{[l.first_name, l.last_name].filter(Boolean).join(' ') || l.email || t('Kontakt')}</Link> : '–'}</td>
                     <td className="muted">{l.campaign_name || '–'}</td>
                     <td>
-                      <Badge tone={l.status === 'imported' ? 'green' : l.status === 'failed' ? 'red' : 'gray'}>{l.status === 'imported' ? 'importiert' : l.status === 'failed' ? t('Fehler') : t('übersprungen')}</Badge>
+                      <Badge tone={l.status === 'imported' ? 'green' : l.status === 'failed' ? 'red' : 'gray'}>{l.status === 'imported' ? t('importiert') : l.status === 'failed' ? t('Fehler') : t('übersprungen')}</Badge>
                       {l.error && <span className="muted small"> {l.error}</span>}
                     </td>
                   </tr>

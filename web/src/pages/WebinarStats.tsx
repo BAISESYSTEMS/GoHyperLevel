@@ -151,7 +151,7 @@ export function StatsTab({ form, w }: TabProps) {
               <tr>
                 <th>{tx('Kontakt')}</th>
                 <th>{tx('Termin')}</th>
-                <th>Status</th>
+                <th>{tx('Status')}</th>
                 <th className="num">{tx('Gesehen')}</th>
                 <th>{tx('Angebot')}</th>
                 <th>{tx('Aufzeichnung')}</th>

@@ -954,4 +954,5 @@ export default {
   'besser ✓': 'mejor ✓',
   schlechter: 'peor',
   'kein klarer Unterschied': 'sin diferencia clara',
+  '/blog/mein-beitrag': '/blog/mi-entrada',
 } satisfies Catalog;

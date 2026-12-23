@@ -78,6 +78,7 @@ export function useBuild(id: string | undefined) {
 
 /** What the build is doing right now – with step names, updated by polling. */
 export function Progress({ b }: { b: Pick<Build, 'progress' | 'status'> }) {
+  const tx = useT('werkstatt');
   const p = b.progress;
   if (!p?.label || !['planning', 'building'].includes(b.status)) return null;
   const pct = p.total && p.total > 1 ? Math.round(((p.current ?? 0) / p.total) * 100) : 0;
@@ -85,7 +86,7 @@ export function Progress({ b }: { b: Pick<Build, 'progress' | 'status'> }) {
     <div className="wk-progress" role="status" aria-live="polite" data-tour="wk-progress">
       <div className="row" style={{ gap: 8, alignItems: 'center' }}>
         <Spinner /> <strong>{p.label}</strong>
-        {p.total && p.total > 1 ? <span className="muted small">{p.current} von {p.total}</span> : null}
+        {p.total && p.total > 1 ? <span className="muted small">{tx('{n} von {total}', { n: p.current ?? 0, total: p.total })}</span> : null}
       </div>
       {pct > 0 && (
         <div className="wk-meter" aria-hidden>

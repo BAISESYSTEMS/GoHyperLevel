@@ -53,7 +53,7 @@ export default {
   // URL parameters
   'Text aus dem Link (URL-Parameter)': 'Texto del enlace (parámetros de URL)',
   'Schreib in einen Text': 'Escribe en cualquier texto',
-  'wer …/seite?name=Anna öffnet, liest „Anna“, alle anderen „Freund“.': 'quien abra …/pagina?name=Anna lee “Anna”, todos los demás “Freund”.',
+  'wer …/seite?name=Anna öffnet, liest „Anna“, alle anderen „Freund“.': 'quien abra …/pagina?name=Anna lee “Anna”, todos los demás “amigo”.',
   'Text je nach Link zeigen:': 'Mostrar texto según el enlace:',
   'Beliebige Website prüfen': 'Revisar cualquier sitio web',
   'Website eines Interessenten oder die alte Seite prüfen': 'Revisar el sitio web de un interesado o tu sitio antiguo',
@@ -297,4 +297,14 @@ export default {
   'Lektionen je Modul': 'Lecciones por módulo',
   'Die KI schreibt Gliederung und Lektionstexte. Angelegt wird erst nach deinem Klick – als Entwurf mit unveröffentlichten Lektionen.': 'La IA escribe el esquema y los textos de las lecciones. No se crea nada hasta que hagas clic, como borrador con lecciones sin publicar.',
   'Min.': 'min',
+  'Freund': 'amigo',
+  'Vertrieb': 'Ventas',
+  'Marketing': 'Marketing',
+  'Kundenservice': 'Atención al cliente',
+  'Buchhaltung': 'Contabilidad',
+  'Assistenz (nur lesen)': 'Asistente (solo lectura)',
+  'Einladung (Anmelde-Link)': 'Invitación (enlace de acceso)',
+  'Anmelde-Link per E-Mail': 'Enlace de acceso por correo',
+  'SaaS: Willkommen & Passwort festlegen': 'SaaS: bienvenida y establecer contraseña',
+  'SaaS: weiteres Konto für bestehende Person': 'SaaS: otra cuenta para una persona existente',
 } satisfies Catalog;

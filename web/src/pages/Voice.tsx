@@ -208,7 +208,7 @@ function Latency({ l }: { l: any }) {
         </div>
         <div>
           <strong>{l.interrupted}</strong>
-          <span className="muted small">von {l.turns} {tx('Runden unterbrochen')}</span>
+          <span className="muted small">{tx('von {n} Runden unterbrochen', { n: l.turns })}</span>
         </div>
       </SortableGrid>
       {data.data?.turns?.length > 0 && (

@@ -411,4 +411,9 @@ export default {
   'Jede Einsendung als Ticket anlegen (Service)': 'Create a ticket for every submission (service)',
   'Ein Feld „Betreff“ (oder „Anliegen“) wird zum Ticket-Betreff, alle Antworten zur Beschreibung. Das Formular braucht ein E-Mail- oder Telefon-Feld.':
     'A field “Subject” (or “Request”) becomes the ticket subject, all answers the description. The form needs an email or phone field.',
+  '{{csat_link}} ist Pflicht – per E-Mail erscheinen dort fünf Smiley-Knöpfe. Der Link ist signiert und gilt nur für dieses Ticket.': '{{csat_link}} is required – in emails it becomes five smiley buttons. The link is signed and only valid for this ticket.',
+  'jede/n': 'anyone',
+  'Teams': 'Teams',
+  'kunde.de': 'customer.com',
+  'hilfe.firma.de': 'help.company.com',
 } satisfies Catalog;

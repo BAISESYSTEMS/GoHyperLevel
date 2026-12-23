@@ -49,7 +49,7 @@ function ScoreView({ score, onChanged }: { score: any; onChanged: () => void }) 
         <strong>{score.scorecard_name}</strong>
         <span className="cr-line">
           <span className="tl-big">{score.final_total === null ? '–' : Math.round(score.final_total)}</span>
-          <span className="muted small">{tx('von 100')}{score.status === 'reviewed' ? (' ' + tx('· geprüft von {v0}', { v0: String(score.reviewer_name || 'Team') })) : (' ' + tx('· KI-Vorschlag, noch nicht geprüft'))}</span>
+          <span className="muted small">{tx('von 100')}{score.status === 'reviewed' ? (' ' + tx('· geprüft von {v0}', { v0: String(score.reviewer_name || tx('Team')) })) : (' ' + tx('· KI-Vorschlag, noch nicht geprüft'))}</span>
         </span>
       </div>
       {score.ai_error && <p className="cr-err">{score.ai_error}</p>}
@@ -340,8 +340,8 @@ export function ScorecardsDialog({ onClose }: { onClose: () => void }) {
               onClick={() => (can ? setEdit(c) : setReport(c))}
               side={
                 <>
-                  {!c.active && <Badge>aus</Badge>}
-                  <Badge tone="blue">{c.scored} bewertet</Badge>
+                  {!c.active && <Badge>{tx('aus')}</Badge>}
+                  <Badge tone="blue">{tx('{n} bewertet', { n: c.scored })}</Badge>
                   <button className="btn small secondary" onClick={(e) => (e.stopPropagation(), setReport(c))}>
                     <Icon name="gauge" size={14} /> {tx('Auswertung')}
                   </button>

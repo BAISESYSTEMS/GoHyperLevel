@@ -76,7 +76,7 @@ function Projects() {
       )}
       {open && (
         <Modal title={t('Neues Projekt')} onClose={() => setOpen(false)} footer={<button className="primary" disabled={!name.trim()} onClick={() => void create()}>{t('Anlegen')}</button>}>
-          <Field label="Name">
+          <Field label={t('Name')}>
             <Input value={name} onChange={setName} autoFocus />
           </Field>
           <Field label={t('Vorlage')}>

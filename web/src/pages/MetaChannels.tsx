@@ -32,7 +32,7 @@ export function MetaSettings() {
   const d = s.data;
   const set = (patch: Partial<typeof EMPTY_FORM>) => setF({ ...f, ...patch });
 
-  const save = async (extra: Record<string, any> = {}, ok = 'Gespeichert') => {
+  const save = async (extra: Record<string, any> = {}, ok = tx('Gespeichert')) => {
     // Empty secret fields keep what is stored.
     const body: Record<string, any> = { ...f, ...extra };
     for (const k of ['wa_token', 'page_token', 'app_secret']) if (body[k] === '') delete body[k];
@@ -60,7 +60,7 @@ export function MetaSettings() {
     const r = await act(() => api.put('/api/settings/meta', patch), tx('Getrennt'));
     if (r) (s.setData(r), setResults({}));
   };
-  const status = (on: boolean, label?: string) => (on ? <Badge tone="green">verbunden{label ? ` · ${label}` : ''}</Badge> : <Badge>{tx('nicht eingerichtet')}</Badge>);
+  const status = (on: boolean, label?: string) => (on ? <Badge tone="green">{tx('verbunden')}{label ? ` · ${label}` : ''}</Badge> : <Badge>{tx('nicht eingerichtet')}</Badge>);
 
   return (
     <div className="meta-settings">

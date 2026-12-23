@@ -115,7 +115,7 @@ function BoardList() {
 
   return (
     <>
-      <PageHead title="Canvas" sub={tx('Unendliche Boards zum Zeichnen, Planen und Gestalten – mit Live-Daten aus dem CRM.')}>
+      <PageHead title={tx('Canvas')} sub={tx('Unendliche Boards zum Zeichnen, Planen und Gestalten – mit Live-Daten aus dem CRM.')}>
         <input className="cv-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx('Boards suchen')} aria-label={tx('Boards suchen')} />
         <button className="btn" onClick={() => setCreating(true)} data-tour="canvas-new">
           <Icon name="canvas" /> {tx('Neues Board')}
@@ -178,7 +178,7 @@ function BoardList() {
                 <span className="cv-board-tags">
                   <Badge tone={b.access === 'owner' ? 'blue' : b.access === 'edit' ? 'green' : 'gray'}>{tx(ACCESS_LABEL[b.access])}</Badge>
                   {b.team_access === 'none' && <Badge tone="purple">{tx('Privat')}</Badge>}
-                  {b.watching > 0 && <Badge tone="green">{b.watching} live</Badge>}
+                  {b.watching > 0 && <Badge tone="green">{tx('{n} live', { n: b.watching })}</Badge>}
                 </span>
               </div>
               <div className="cv-board-actions" onClick={(e) => e.stopPropagation()}>

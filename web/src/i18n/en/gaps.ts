@@ -53,7 +53,7 @@ export default {
   // URL parameters
   'Text aus dem Link (URL-Parameter)': 'Text from the link (URL parameters)',
   'Schreib in einen Text': 'Write in any text',
-  'wer …/seite?name=Anna öffnet, liest „Anna“, alle anderen „Freund“.': 'whoever opens …/page?name=Anna reads “Anna”, everyone else “Freund”.',
+  'wer …/seite?name=Anna öffnet, liest „Anna“, alle anderen „Freund“.': 'whoever opens …/page?name=Anna reads “Anna”, everyone else “friend”.',
   'Text je nach Link zeigen:': 'Show text depending on the link:',
   'Beliebige Website prüfen': 'Check any website',
   'Website eines Interessenten oder die alte Seite prüfen': 'Check a prospect’s website or your old site',
@@ -297,4 +297,14 @@ export default {
   'Lektionen je Modul': 'Lessons per module',
   'Die KI schreibt Gliederung und Lektionstexte. Angelegt wird erst nach deinem Klick – als Entwurf mit unveröffentlichten Lektionen.': 'The AI writes the outline and lesson texts. Nothing is created until you click – as a draft with unpublished lessons.',
   'Min.': 'min',
+  'Freund': 'friend',
+  'Vertrieb': 'Sales',
+  'Marketing': 'Marketing',
+  'Kundenservice': 'Customer service',
+  'Buchhaltung': 'Accounting',
+  'Assistenz (nur lesen)': 'Assistant (read only)',
+  'Einladung (Anmelde-Link)': 'Invitation (sign-in link)',
+  'Anmelde-Link per E-Mail': 'Sign-in link by email',
+  'SaaS: Willkommen & Passwort festlegen': 'SaaS: welcome & set password',
+  'SaaS: weiteres Konto für bestehende Person': 'SaaS: another account for an existing person',
 } satisfies Catalog;

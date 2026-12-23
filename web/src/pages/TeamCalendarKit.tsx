@@ -161,7 +161,7 @@ export function MoveModal({ a, onClose, onDone }: { a: any; onClose: () => void;
         <br />
         <span className="muted">{tx('Jetzt: {v0}', { v0: when(a.start_at) })}</span>
       </p>
-      <Field label="Tag" hint={tz ? tx('Zeiten in {tz}', { tz: String(tz) }) : undefined}>
+      <Field label={tx('Tag')} hint={tz ? tx('Zeiten in {tz}', { tz: String(tz) }) : undefined}>
         <input type="date" value={day} min={new Date().toISOString().slice(0, 10)} onChange={(e) => setDay(e.target.value)} />
       </Field>
       {slots.loading && !slots.data ? (

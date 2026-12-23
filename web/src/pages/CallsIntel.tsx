@@ -307,7 +307,7 @@ function Detail({ id, onClose, ready }: { id: string; onClose: () => void; ready
                 <div className="tl-action" key={i}>
                   <Check checked={a.done} onChange={(on) => done(i, on)} label="" />
                   <span className="grow" style={a.done ? { textDecoration: 'line-through' } : undefined}>
-                    {a.title} <span className="muted small">· {a.owner === 'agent' ? 'wir' : a.owner === 'customer' ? tx('Gegenüber') : 'andere'}{a.due ? (' ' + tx('· bis {v0}.{v1}.', { v0: String(a.due.slice(8)), v1: String(a.due.slice(5, 7)) })) : ''}</span>
+                    {a.title} <span className="muted small">· {a.owner === 'agent' ? tx('wir') : a.owner === 'customer' ? tx('Gegenüber') : tx('andere')}{a.due ? (' ' + tx('· bis {v0}.{v1}.', { v0: String(a.due.slice(8)), v1: String(a.due.slice(5, 7)) })) : ''}</span>
                   </span>
                   {a.task_id ? (
                     <Badge tone="green">{tx('als Aufgabe angelegt')}</Badge>

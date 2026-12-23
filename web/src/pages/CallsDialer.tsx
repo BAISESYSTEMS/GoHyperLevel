@@ -301,7 +301,7 @@ function Session({ list, onBack }: { list: any; onBack: () => void }) {
                   </div>
                 )}
                 <div className="muted small">
-                  {t('Versuch')} {item.attempts + 1} von {item.max_attempts}
+                  {t('Versuch {n} von {max}', { n: item.attempts + 1, max: item.max_attempts })}
                   {item.next_at && (' ' + t('· Rückruf fällig {v0}', { v0: dt(item.next_at) }))}
                 </div>
               </div>
@@ -452,9 +452,9 @@ export function CallsDialer() {
                   onClick={() => setOpen(l)}
                   side={
                     <>
-                      {l.status === 'paused' && <Badge tone="yellow">pausiert</Badge>}
-                      {l.counts.callback > 0 && <Badge tone="blue">{l.counts.callback} {t('Rückruf')}{l.counts.callback > 1 ? 'e' : ''}</Badge>}
-                      {l.counts.blocked > 0 && <Badge>{l.counts.blocked} gesperrt</Badge>}
+                      {l.status === 'paused' && <Badge tone="yellow">{t('pausiert')}</Badge>}
+                      {l.counts.callback > 0 && <Badge tone="blue">{t.plural(l.counts.callback, { one: '{n} Rückruf', other: '{n} Rückrufe' })}</Badge>}
+                      {l.counts.blocked > 0 && <Badge>{t('{n} gesperrt', { n: l.counts.blocked })}</Badge>}
                       <button
                         className="icon-btn"
                         aria-label={l.status === 'paused' ? t('Liste fortsetzen') : t('Liste pausieren')}
@@ -496,7 +496,7 @@ export function CallsDialer() {
                 >
                   <strong>{l.name}</strong>
                   <div className="cr-sub">
-                    {l.source === 'smart_list' ? t('Smart List „{smart_list_name}“', { smart_list_name: String(l.smart_list_name) }) : t('Tag {v0}', { v0: String(l.tags.join(', ')) })} · {l.counts.pending} {t('offen ·')} {l.counts.done}/{l.counts.total} erledigt
+                    {l.source === 'smart_list' ? t('Smart List „{smart_list_name}“', { smart_list_name: String(l.smart_list_name) }) : t('Tag {v0}', { v0: String(l.tags.join(', ')) })} · {t('{open} offen · {done}/{total} erledigt', { open: l.counts.pending, done: l.counts.done, total: l.counts.total })}
                   </div>
                 </Item>
               ))}
