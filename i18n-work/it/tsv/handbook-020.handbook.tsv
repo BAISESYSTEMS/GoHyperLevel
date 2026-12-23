@@ -1,0 +1,161 @@
+h3048	Vivere una board o un canvas come pannelli fluttuanti con “Apri in XR” e dire a voce alla board che cosa vuoi vedere
+h3049	XR: modalità spaziale, area di lavoro, board nel visore
+h3050	Il mio account
+h3051	Qui gestisci il tuo accesso. Una buona password è lunga e si usa solo qui: meglio se presa dal gestore di password.
+h3052	Con la 2FA una password rubata non basta: all'accesso {brand} chiede anche un codice di un'app (Google Authenticator, Authy, 1Password).
+h3053	Codici di backup
+h3054	Dopo l'attivazione ricevi i codici di backup. Stampali o salvali nel gestore di password: ti salvano se perdi il telefono.
+h3055	Accedi con…
+h3056	Collega Google, Microsoft, GitHub, Apple o l'SSO della tua azienda al tuo login: poi basta un clic. Qui puoi scollegarli in qualsiasi momento.
+h3057	Passkey
+h3058	Una passkey sostituisce la password: accedi con impronta, volto o PIN del dispositivo. Vale anche come secondo fattore.
+h3059	Tutti i browser e i telefoni che hanno l'accesso in questo momento. Un dispositivo sconosciuto? Disconnettilo subito e cambia la password.
+h3060	Cambiare la password
+h3061	Attivare l'accesso a due fattori con un'app di autenticazione e mettere al sicuro i codici di backup
+h3062	Disconnettere dispositivi sconosciuti o vecchi
+h3063	Passare all'aspetto (tema, chiaro/scuro)
+h3064	Manuale: accesso e sicurezza
+h3065	Aspetto
+h3066	Tutto quello che trovi qui ha effetto subito e vale per il tuo account su ogni dispositivo. Ciò che la tua agenzia ha stabilito è contrassegnato con “Fissato” e bloccato.
+h3067	Chiaro, scuro o sistema
+h3068	“Come il sistema” segue il tuo dispositivo: scuro la sera, chiaro di giorno. Ogni tema ha entrambe le varianti: nelle card a sinistra quella chiara, a destra quella scura.
+h3069	Colore d'accento
+h3070	Pulsanti, link, selezione e focus prendono questo colore. Il colore al passaggio del mouse e il testo sul colore (nero o bianco) vengono scelti automaticamente in modo che resti leggibile.
+h3071	Colori delle aree
+h3072	Ogni area (Contatti, Marketing, Assistenza, Fatturato…) riceve un colore proprio. Da “Tenue” (icone colorate, strisce) a “Netta” (sfondo tinto) fino a “Vibrante” (sfumature).
+h3073	Barra laterale
+h3074	“Solo icone” restringe la barra; i nomi compaiono al passaggio del mouse, i sottomenu come flyout. Con **Ctrl B** (⌘ B) cambi quando vuoi, anche senza questa pagina.
+h3075	Pacchetto icone
+h3076	Linee, sottile, marcato, squadrato, duotone o pieno: le stesse icone in un altro stile. Il pacchetto pieno si carica solo quando lo scegli.
+h3077	Densità e font
+h3078	Compatta mostra di più in una volta, comoda dà respiro. La dimensione del font vale per il testo di tutta l'app.
+h3079	Per occhiali e visori (Vision Pro, Quest, Android XR): bersagli grandi, più spazio, un bagliore delicato quando guardi un elemento. “Automatico” riconosce il dispositivo, “Attivo” funziona anche su occhiali con display.
+h3080	Aree visibili
+h3081	Scegli un profilo iniziale (Agenzia, Coach e corsi, Artigianato, E-commerce, Vendite) o nascondi singole aree. È solo una vista: non viene eliminato nulla, i permessi restano uguali e “Mostra tutte le aree” in fondo al menu riporta tutto.
+h3082	Reimposta
+h3083	Con un clic torni ai valori predefiniti, o a quelli impostati dalla tua agenzia.
+h3084	Accesso rapido
+h3085	L'icona della tavolozza in fondo alla barra laterale ti porta sempre qui.
+h3086	Nella barra laterale stretta l'icona della tavolozza è in basso.
+h3087	Attivare la modalità spaziale per visori e occhiali (bersagli grandi, sguardo e pinch)
+h3088	Scegliere un tema: chiaro, scuro o come il sistema
+h3089	Cambiare il colore d'accento; il testo sul colore resta leggibile automaticamente
+h3090	Attivare i colori delle aree (da tenue a vibrante) per orientarti più velocemente
+h3091	Ridurre la barra laterale alle icone (Ctrl B) e scegliere un pacchetto icone
+h3092	Nascondere le aree inutilizzate: è solo una vista, non un permesso
+h3093	Aspetto e temi
+h3094	Installare come app
+h3095	Nel browser: menu → “Installa app”, oppure su iPhone “Condividi → Aggiungi alla schermata Home”. Poi {brand} si avvia come una normale app.
+h3096	Le notifiche push valgono per singolo dispositivo: attivale su ogni telefono e computer su cui vuoi riceverle.
+h3097	Su che cosa?
+h3098	Nuovi messaggi, sito web non raggiungibile, attività assegnate a te o in scadenza oggi, pagamenti e acquisti: ognuna si può disattivare singolarmente.
+h3099	Più dispositivi
+h3100	Ogni dispositivo attivato compare nell'elenco. Lì rimuovi vecchi telefoni o computer.
+h3101	Su iPhone
+h3102	Su iPhone/iPad le notifiche push funzionano solo nell'app installata (aperta dalla schermata Home).
+h3103	Installare l'app su telefono o computer
+h3104	Attivare le notifiche push per ogni dispositivo
+h3105	Scegliere per che cosa ricevere notifiche
+h3106	App per telefono e push
+h3107	Azienda
+h3108	Nome, fuso orario, email per le notifiche al team, telefono, sito web, logo e indirizzo: compaiono nelle fatture, nelle note legali e nel piè di pagina delle email.
+h3109	Importante: se qui c'è “Solo salvataggio”, non parte **nessuna** email. Con SMTP invii dalla tua casella (ad es. Hostinger, Gmail con password per le app).
+h3110	Invio SMS
+h3111	Gratis con un vecchio telefono Android (app SMS gateway) o a pagamento con Twilio. Le password non vengono mai più mostrate.
+h3112	Messaggi in arrivo
+h3113	Indirizzi a cui gli SMS gateway e gli inoltri di posta inviano le risposte: così arrivano nella posta in arrivo.
+h3114	Dati del mittente (indirizzo, codice fiscale, partita IVA (USt-IdNr.)), numerazioni per tipo di documento, IVA predefinita, termine di pagamento, regola per piccole imprese, fattura elettronica e piè di pagina.
+h3115	Dati bancari
+h3116	IBAN e BIC compaiono su ogni fattura. Senza, i clienti non sanno dove fare il bonifico.
+h3117	Campi personalizzati
+h3118	Campi aggiuntivi per i contatti, ad es. “Settore” o “Fine contratto”, utilizzabili in moduli, filtri e workflow.
+h3119	Tutti i tag in un unico posto. I tag buoni sono brevi e chiari (“Cliente”, “Newsletter”, “kauf:kurs”).
+h3120	Chiavi API
+h3121	Per altri programmi che accedono a questo sub-account. Una chiave viene mostrata una sola volta.
+h3122	Webhook
+h3123	Invia eventi (nuovo contatto, appuntamento, pagamento…) ad altri servizi come Make o Zapier.
+h3124	Migrazione da GoHighLevel
+h3125	Porta qui contatti, campi, tag, pipeline e opportunità da un sub-account GHL.
+h3126	Gestire i dati aziendali (note legali, fatture, piè di pagina delle email)
+h3127	Configurare email via SMTP e SMS, altrimenti viene solo salvato
+h3128	Numeri di fattura, IVA (USt) e dati bancari
+h3129	Campi personalizzati, tag, chiavi API e webhook
+h3130	Inviare email e SMS gratis
+h3131	Non è consulenza legale
+h3132	Tutti i testi e le impostazioni predefinite sono modelli secondo il diritto tedesco. Falli verificare prima di affidarti a essi: vale per ogni pagina di quest'area.
+h3133	Chi riceve la pubblicità?
+h3134	Campagne e automazioni controllano lo stato del consenso prima di ogni invio. “Solo confermati” è la scelta sicura; “Contatti preesistenti” lascia passare anche i contatti senza prova. I messaggi di servizio sono esclusi.
+h3135	Double opt-in
+h3136	Moduli, funnel, webinar, community, importazioni e API possono essere protetti con un'email di conferma. Decidi tu promemoria, scadenza, testo dell'email e pagina di conferma.
+h3137	Quanti contatti hanno confermato, sono in attesa o hanno revocato, e quanti valgono solo come contatti preesistenti senza prova.
+h3138	Eventi
+h3139	Ogni consenso, conferma e revoca con data, ora e fonte. La prova completa si trova sul contatto.
+h3140	Banner cookie
+h3141	Il tuo banner per funnel, siti web, pagine di prenotazione e portali, senza terze parti. Gli script partono solo dopo il consenso, Google Consent Mode v2 è integrato.
+h3142	Clicca su **Banner cookie**.
+h3143	Personalizzare il banner
+h3144	A sinistra testi, categorie, colori e posizione, a destra l'anteprima. Se il testo cambia, il consenso viene chiesto di nuovo a tutti i visitatori.
+h3145	Testi legali
+h3146	Dai dati della tua azienda vengono create le bozze di note legali, informativa sulla privacy (adatta ai moduli utilizzati), informativa sul recesso, accordo sul trattamento dei dati (DPA) e registro dei trattamenti (VVT).
+h3147	Clicca su **Testi legali**.
+h3148	Ciò che lasci vuoto compare nel testo come “[da completare: …]”: non viene inventato nulla. L'informativa sulla privacy cita solo i servizi che usi davvero.
+h3149	Pagina d'ordine
+h3150	Pulsante “Ordina con obbligo di pagamento”, casella per le condizioni generali e rinuncia al diritto di recesso per i contenuti digitali, con la prova salvata insieme all'ordine.
+h3151	Clicca su **Checkout**.
+h3152	La prova sul contatto
+h3153	Apri un contatto e poi la scheda “Consenso”: stato per canale, cronologia con fonte e versione del testo, esportazione in PDF o CSV e il link alla pagina delle preferenze del contatto.
+h3154	Chi riceve la pubblicità: la regola di invio e lo stato del consenso
+h3155	Attivare il double opt-in e adattare l'email di conferma
+h3156	Visualizzare ed esportare la prova per ogni contatto
+h3157	Configurare banner cookie, note legali, informativa sulla privacy e pagina d'ordine
+h3158	Perché i messaggi arrivino, inserisci questo URL di callback e il verify token nella tua app Meta. L'app secret verifica ogni messaggio.
+h3159	WhatsApp Business
+h3160	ID del numero di telefono, ID dell'account WhatsApp Business (per i modelli) e un token di accesso permanente. I token vengono salvati cifrati e non vengono mai più mostrati.
+h3161	Messenger e Instagram
+h3162	ID della pagina, token di accesso della pagina e, facoltativamente, l'ID dell'account Instagram: così arrivano anche i messaggi diretti di Instagram.
+h3163	Testare e sottoscrivere
+h3164	Salva, “Testa connessione” e “Sottoscrivi webhook”. Spunte verdi = tutto a posto.
+h3165	Finestra di 24 ore
+h3166	Su WhatsApp puoi rispondere liberamente finché il cliente ha scritto nelle ultime 24 ore. Dopo, solo con modelli approvati: la posta in arrivo lo segnala.
+h3167	Quali dati dell'app Meta vanno dove
+h3168	Perché servono webhook e app secret
+h3169	Testare la connessione e sottoscrivere
+h3170	La finestra di 24 ore e i modelli WhatsApp
+h3171	Altri canali
+h3172	Qui connetti canali oltre a Meta. Tutti i token vengono salvati cifrati; i messaggi arrivano come sempre in Conversazioni.
+h3173	Bot di Telegram
+h3174	Crea un bot con /newbot da @BotFather e inserisci qui il token. Dopo il salvataggio, {brand} mostra il nome del bot.
+h3175	Imposta webhook
+h3176	“Imposta webhook” dice a Telegram dove mandare i messaggi, con una chiave segreta che {brand} verifica a ogni messaggio.
+h3177	Link di campagna
+h3178	Un link come t.me/tuo_bot?start=fiera trasforma in contatto chiunque prema “Avvia”, con la campagna come fonte nell'attribuzione.
+h3179	Compare non appena è connesso un bot.
+h3180	Discord
+h3181	Un bot per il server della tua community: i messaggi diretti e i canali scelti diventano conversazioni, /support invia le domande al team.
+h3182	Slack per il team
+h3183	I nuovi messaggi dei clienti compaiono come thread in Slack. Una risposta nel thread parte dal canale del cliente; con // all'inizio resta interna.
+h3184	Push ai contatti
+h3185	I visitatori dei tuoi funnel consentono le notifiche tramite la campanella. L'azione del workflow “Push al contatto” li raggiunge poi direttamente nel browser.
+h3186	Connettere un bot di Telegram e creare link di campagna
+h3187	Collegare un server Discord e /support
+h3188	Rispondere in Slack ai messaggi dei clienti
+h3189	Inviare notifiche push ai contatti
+h3190	Canali e provider
+h3191	Accesso Twilio
+h3192	Account SID, Auth Token e il tuo numero Twilio. Il token viene salvato cifrato e non viene mai più mostrato. Sotto trovi gli indirizzi webhook per la console di Twilio.
+h3193	Chiamate in entrata
+h3194	Dove inoltrare le chiamate (il tuo cellulare), per quanto tempo squilla e in quali orari sei raggiungibile.
+h3195	Annuncio e segreteria
+h3196	Che cosa sente chi chiama se nessuno risponde, e se i messaggi in segreteria vengono registrati e trascritti.
+h3197	Con chiave API, secret e app TwiML telefoni direttamente nel browser. Le chiamate in entrata squillano allora nel browser e/o sul cellulare.
+h3198	Sotto: l'agente telefonico IA, con un tour a sé, “Agente telefonico IA”.
+h3199	Inserire l'accesso Twilio e il numero
+h3200	Inoltro al cellulare e raggiungibilità
+h3201	Annuncio, segreteria e registrazione
+h3202	Configurare il telefono nel browser
+h3203	Live chat
+h3204	Attivazione, titolo, messaggio di benvenuto, colore e se chiedere nome ed email prima del primo messaggio.
+h3205	Codice da incorporare
+h3206	Per siti web esterni: incolla questo codice prima di </body>. Per i tuoi funnel basta una spunta nelle impostazioni del funnel.
+h3207	Aspetto
+h3208	Scegli un colore e un messaggio di benvenuto adatti al sito web. Chiedere nome ed email ti permette di rispondere più tardi.

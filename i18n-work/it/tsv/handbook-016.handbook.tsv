@@ -1,0 +1,145 @@
+h2477	Fallo disegnare all'IA
+h2478	Descrivi in una frase cosa ti serve, ad es. “Customer journey per il nostro corso online”. L'IA crea una nuova board con un diagramma di flusso, una mappa mentale o un wireframe.
+h2479	Nuova board
+h2480	Oppure inizia da te: da zero o con un modello come mappa mentale, diagramma di flusso, SWOT, Kanban, wireframe o post social.
+h2481	Clicca su **Nuova board**.
+h2482	Nome e modello
+h2483	Dai un nome alla board. Sotto scegli un modello, accanto imposti chi nel progetto può vederla o modificarla.
+h2484	Digita un nome, ad es. “Campagna d'autunno”.
+h2485	“Crea board” apre l'area vuota e infinita.
+h2486	Clicca su **Crea board**.
+h2487	L'area
+h2488	La rotellina o due dita spostano la vista, Ctrl + rotellina o il pizzico fanno lo zoom, Barra spaziatrice + trascinamento afferra l'area. Il doppio clic scrive del testo, il clic destro apre il menu.
+h2489	Gli strumenti
+h2490	Selezione, forme, frecce, penna, testo, note, riquadri, immagini, icone, tabelle e grafici. Le frecce restano agganciate alle forme e le seguono quando le sposti. Il tasto **?** mostra tutte le scorciatoie.
+h2491	Punti di partenza pronti: mappa mentale, diagramma di flusso, customer journey, piano del funnel, processo di vendita, organigramma, SWOT, Kanban, kit wireframe e layout per post social.
+h2492	Card live dal CRM
+h2493	Contatti, aziende, opportunità, attività, ticket, appuntamenti, report e intere pipeline come card, sempre aggiornati. Un doppio clic apre il record.
+h2494	Fai disegnare l'IA
+h2495	Qui nascono diagrammi, mappe mentali e wireframe da una descrizione. Con una selezione: **Spiega selezione**, **Trasforma in attività** e **Riordina layout**.
+h2496	Stile e conversione
+h2497	Colore, linea, font, angoli e “Disegnato a mano” per l'effetto schizzo. Su una nota, qui crei con un clic un'attività o un'opportunità nel CRM.
+h2498	Lavorare insieme
+h2499	Chi è nella board in questo momento lo vedi qui e, con il cursore, nell'area. Anche gli agenti IA (l'agente HyperLevel, Claude, ChatGPT) disegnano in diretta, con un proprio cursore con etichetta.
+h2500	Esporta e riutilizza
+h2501	PNG, SVG o PDF: tutta la board, la selezione o un riquadro. Oppure riutilizzala direttamente come post social, bozza di email o immagine per un funnel.
+h2502	Accesso per il team, singole persone e un link pubblico di sola visualizzazione: senza accesso, senza dati live, revocabile in qualsiasi momento.
+h2503	La board salva da sé le proprie versioni. Puoi crearne di tue e ripristinarne una precedente: prima viene salvato lo stato attuale.
+h2504	Creare una board: da zero, da un modello o disegnata dall'IA
+h2505	Disegnare, agganciare frecce alle forme e usare i riquadri per i design
+h2506	Mettere card live del CRM sulla board e trasformare le note in attività
+h2507	Collaborare, commentare ed esportare o condividere la board
+h2508	Il wiki
+h2509	A sinistra trovi i tuoi spazi e le pagine come albero. Le pagine si possono annidare, riordinare trascinandole o spostare in un altro spazio.
+h2510	La ricerca esamina titolo e testo di tutte le pagine che puoi leggere e mostra il punto trovato, evidenziato.
+h2511	Nuova pagina
+h2512	Qui crei una nuova pagina. Se non hai ancora uno spazio, viene creato il tuo “Wiki del team”. Modelli come note di riunione, processo (SOP) o manuale di onboarding li trovi sotto “…”.
+h2513	Clicca su **Nuova pagina**.
+h2514	Dai un titolo alla pagina. L'icona davanti è un'emoji che ti aiuta nell'albero.
+h2515	Digita un titolo, ad es. “Benvenuti nel team”.
+h2516	Scrivere
+h2517	Scrivi in Markdown. “/” apre il menu dei blocchi (intestazioni, checklist, tabella, riquadro di nota), “@” menziona una persona, e immagini o file li trascini semplicemente dentro. A destra vedi la pagina finita.
+h2518	Barra degli strumenti
+h2519	Grassetto, elenchi, checklist, tabelle, riquadri di nota e codice: anche con un clic invece della sintassi. Il testo si salva automaticamente; in alto vedi lo stato.
+h2520	Card live
+h2521	Incorpora contatti, aziende, opportunità, attività, ticket o board Canvas come card. Mostra sempre lo stato attuale, e solo ciò che chi legge può vedere nel CRM.
+h2522	Assistente di scrittura IA
+h2523	Riassumi, riscrivi, continua a scrivere, traduci o trova attività. L'IA fa solo una proposta: decidi tu se inserirla nella pagina.
+h2524	L'assistente di scrittura IA richiede una connessione IA (Impostazioni → Assistente IA).
+h2525	Fatto
+h2526	Con “Fatto” torni alla vista di lettura. Lì puoi spuntare direttamente le checklist: viene salvato subito.
+h2527	Clicca su **Fatto**.
+h2528	Commenti
+h2529	Domande e note sulla pagina vanno nei commenti. Con @ menzioni qualcuno; il commento si può segnare come risolto.
+h2530	Un link per leggere senza accesso: senza card né rimandi interni, revocabile in qualsiasi momento. Oppure pubblica la pagina come articolo nel Centro assistenza.
+h2531	Cronologia, esportazione, cestino
+h2532	Ogni modifica è nella cronologia; una versione precedente si ripristina con un clic. Qui esporti in Markdown o PDF, duplichi, sposti o metti la pagina nel cestino (30 giorni).
+h2533	Creare una pagina, ordinarla e riempirla con Markdown, checklist e tabelle
+h2534	Inserire clienti, attività e board in una pagina come card live
+h2535	Menzionare i colleghi, commentare e ripristinare versioni precedenti
+h2536	Condividere una pagina con un link o pubblicarla nel Centro assistenza
+h2537	Wiki
+h2538	La chat del team
+h2539	I canali sono stanze tematiche per tutto il team (“#vendite”). In quelli pubblici entra chiunque, in quelli privati solo chi è invitato. Nomi in grassetto e contatori indicano i messaggi non letti.
+h2540	Messaggi diretti
+h2541	A tu per tu o in un piccolo gruppo fino a otto persone. Un messaggio diretto lo leggono solo i partecipanti, nemmeno l'agenzia.
+h2542	Qui crei canali e messaggi diretti e trovi le impostazioni della chat, ad es. per quanto tempo vengono conservati i messaggi.
+h2543	La ricerca trova i messaggi in tutti i canali e le conversazioni a cui hai accesso. Un clic su un risultato ti porta in quel punto.
+h2544	Passa con il mouse su un messaggio: reagisci, rispondi nel thread, fissa, modifica. Un thread tiene insieme le risposte senza riempire il canale.
+h2545	Scrittura e comandi
+h2546	Invio spedisce, Maiusc + Invio va a capo, @ menziona qualcuno. “/aufgabe Inviare preventivo domani @Anna” crea un'attività, “/kontakt Rossi” condivide un contatto, “/agent…” interpella l'agente IA.
+h2547	File e card
+h2548	Allega immagini e documenti (anche incollandoli o trascinandoli). L'icona accanto condivide un contatto, una board o una pagina wiki come card.
+h2549	Fissati
+h2550	Le cose importanti restano in alto a portata di mano: qui vedi i messaggi fissati di un canale.
+h2551	Membri e impostazioni
+h2552	Chi è nel canale, quanto deve farsi sentire da te (tutti i messaggi, solo menzioni, silenziato) e, per i responsabili: nome, argomento, archiviazione e, se vuoi, la copia su Slack.
+h2553	Usare canali e messaggi diretti e aprire thread per le risposte
+h2554	Menzionare persone, condividere file e fissare messaggi
+h2555	Lavorare direttamente in chat con /aufgabe, /kontakt e /agent
+h2556	Impostare notifiche e conservazione
+h2557	Chat del team
+h2558	AI Studio
+h2559	Qui costruisci piccole app e siti web descrivendo in chat cosa vuoi. L'agente scrive i file, li compila e mostra un'anteprima.
+h2560	Collega una chiave
+h2561	Senza chiave non funziona nulla: in Impostazioni → Provider IA (BYOK) inserisci la tua chiave Claude, OpenAI o OpenRouter. Paghi direttamente il provider.
+h2562	Hai già collegato un provider IA: si va avanti.
+h2563	Inizia con un esempio
+h2564	Landing page, widget di prenotazione o app calcolatrice: un clic crea il progetto e riempie la chat con il prompt.
+h2565	Oppure crea un progetto vuoto, con React o semplice HTML come modello.
+h2566	Nel progetto, **Pubblica** mostra l'indirizzo pubblico `/apps/<adresse>/`. Ripubblicare sostituisce la versione, “Metti offline” la toglie dalla rete: entrambe le operazioni finiscono nel registro.
+h2567	Collegare una propria chiave IA (BYOK)
+h2568	Avviare un progetto da un prompt di esempio
+h2569	Usare anteprima, versioni ed esportazione ZIP
+h2570	Pubblicare l'app in /apps/<adresse>/ e rimetterla offline
+h2571	AI Studio
+h2572	Lo Studio IA
+h2573	Qui generi immagini, video, musica e voce con **il tuo** provider IA. I costi passano direttamente dal tuo account presso il provider; {brand} conserva i risultati in modo permanente.
+h2574	Cosa vuoi generare?
+h2575	Immagine, video, audio (musica e suoni) e voce (da testo a voce o trascrizione). Ogni scheda mostra solo i provider in grado di farlo.
+h2576	Collega un provider
+h2577	Senza connessione non funziona nulla: in Impostazioni → Provider IA (BYOK) inserisci la chiave di fal.ai, kie.ai, Replicate, OpenAI, Gemini, Stability, ElevenLabs, Runway o Luma.
+h2578	Hai già collegato un provider: si va avanti.
+h2579	Provider e modello
+h2580	Scegli la connessione e un modello tra le proposte, oppure inserisci **qualsiasi ID modello** del provider, ad es. fal-ai/veo3 o google/nano-banana.
+h2581	Descrivi
+h2582	Descrivi nel modo più concreto possibile: soggetto, stile, luce, atmosfera. Sotto trovi prompt negativo, proporzioni, durata e seed.
+h2583	Immagine di riferimento
+h2584	Con un'immagine di riferimento modifichi una foto (da immagine a immagine) o le dai vita (da immagine a video).
+h2585	Parametri avanzati
+h2586	Ogni opzione che il modello conosce, in JSON: viene passata al provider 1:1 e prevale sui campi qui sopra.
+h2587	Genera
+h2588	L'elaborazione avviene in background. I video di solito richiedono qualche minuto: puoi lasciare la pagina.
+h2589	I tuoi risultati
+h2590	Qui trovi tutti i risultati con l'indicazione dei costi del provider: Scarica, Salva in libreria, Usa per un post social, Inserisci in email/funnel, Di nuovo e Variazione.
+h2591	Voce
+h2592	Trasforma il testo in voce con scelta delle voci (ad es. ElevenLabs, OpenAI, Gemini) o le registrazioni in testo.
+h2593	Provider personalizzati
+h2594	Manca un servizio? Con un modello HTTP (indirizzo, corpo JSON con segnaposto, percorso del risultato e, se vuoi, richiesta di stato) lo colleghi senza codice.
+h2595	Usato ovunque
+h2596	Nell'editor email, nel builder di funnel, nel Social Planner e nel blog c'è il pulsante **Genera immagine IA**. Nelle automazioni, “Genera immagine IA”, “Genera video con l'IA” e “Sintesi vocale” creano contenuti multimediali per i contatti.
+h2597	Che colleghi una tua chiave del provider (BYOK) e paghi direttamente lui
+h2598	Scegliere la connessione e qualsiasi modello, impostare prompt e opzioni
+h2599	Portare i risultati nella libreria media, nei post social, nelle email e nei funnel
+h2600	Collegare qualsiasi altro servizio con un modello HTTP
+h2601	Studio IA
+h2602	L'Officina
+h2603	Qui si realizzano le richieste. Descrivi cosa desideri, l'IA propone un piano, tu confermi e poi si costruisce. All'inizio tutto vale solo per te e il tuo sub-account.
+h2604	Fai creare
+h2605	Qui avvii un'elaborazione. Puoi anche cliccare su “Fai creare” direttamente su una richiesta nella lista dei desideri, oppure nella finestra “Grazie!” subito dopo l'invio.
+h2606	Budget e regole
+h2607	Ogni sub-account ha un budget IA mensile. Qui vedi quanto è stato usato, chi può costruire e se un admin deve prima approvare. Quando il budget è esaurito, non parte nulla di nuovo.
+h2608	Modello di punta e livello di ragionamento
+h2609	Solo un modello di punta (ad es. GPT-6 Sol, Astra, Claude Opus 5.5 o Fable 5.5) può scrivere e verificare codice. Se ne è collegato uno più debole, qui c'è scritto cosa fare; le configurazioni senza codice funzionano comunque.
+h2610	Appena è collegata un'IA, qui vedi quale modello costruisce e con quale livello di ragionamento.
+h2611	Novità per te
+h2612	Avvisi quando il tuo piano è pronto, un admin ha approvato o rifiutato o la costruzione è finita.
+h2613	Appena il tuo piano è pronto o un admin decide, qui compare un avviso, anche come notifica push ed email.
+h2614	Le tue elaborazioni
+h2615	Tutte le elaborazioni con il loro stato: piano pronto, in attesa di approvazione, in costruzione, completata. Un clic apre piano, permessi, costi e registro, con i passaggi in diretta durante la costruzione.
+h2616	Ancora nessuna elaborazione: clicca su “Fai creare” in alto.
+h2617	I miei plugin
+h2618	Mini app pronte: con permessi, versioni, stato di salute e valutazione. Qui trovi anche esempi da provare e l'importazione/esportazione.
+h2619	Clicca su **I miei plugin**.
+h2620	Prova gli esempi
+h2621	Plugin pronti: ecco che aspetto ha un risultato. Prima di configurarli vedi i permessi e dai il consenso. All'inizio funzionano solo per te e puoi rimuoverli in qualsiasi momento.

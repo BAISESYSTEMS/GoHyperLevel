@@ -1,0 +1,180 @@
+s5142	Canale
+s5143	Attendi al massimo
+s5144	In caso di risposta
+s5145	Modifica opportunità
+s5146	Cambia nome, valore, fase, stato o proprietario dell'opportunità di un contatto.
+s5147	Trova l'opportunità aperta più recente del contatto (facoltativamente in una pipeline) oppure usa un ID opportunità (ad es. {{var.deal.id}} dopo “Cerca opportunità”). Il valore si può impostare, aumentare o moltiplicare per un fattore. I cambi di fase e di stato attivano i consueti trigger.
+s5148	Quale opportunità
+s5149	ID opportunità
+s5151	Nuova fase
+s5152	Nuovo stato
+s5153	Motivo della perdita
+s5154	Prezzo troppo alto
+s5155	Nuovo nome
+s5157	Chiusura prevista (AAAA-MM-GG)
+s5159	Proprietario
+s5160	Se non c'è un'opportunità
+s5161	Modifica / completa attività
+s5162	Completa le attività del contatto, le riapre o cambia titolo, scadenza, responsabile.
+s5163	Seleziona le attività del contatto: tutte quelle aperte, solo quelle il cui titolo contiene un testo oppure quella con un ID attività specifico. Il completamento attiva il trigger “Attività completata”.
+s5164	Quali attività
+s5165	Il titolo contiene
+s5166	ID attività
+s5167	Nuovo titolo
+s5168	Nuova scadenza in giorni
+s5169	Responsabile
+s5170	Crea appuntamento
+s5171	Prenota un appuntamento per il contatto in un calendario.
+s5172	Data e ora: tra X ore/giorni/giorni lavorativi o in una data (ad es. {{var.slot}}), con l'orario nel fuso orario del sub-account. La durata è quella del calendario. Senza “Verifica disponibilità” l'appuntamento viene fissato anche fuori dagli orari di prenotazione. Email di conferma e tag del calendario si applicano come per una prenotazione normale; {{var.appointment_id}} memorizza l'appuntamento.
+s5173	Calendario
+s5174	Data e ora
+s5176	Viene impostato sul giorno calcolato (fuso orario del sub-account).
+s5177	Note
+s5178	Verifica disponibilità (altrimenti prenota sempre)
+s5179	Modifica / annulla appuntamento
+s5180	Annulla, conferma, contrassegna o sposta il prossimo appuntamento del contatto.
+s5181	Seleziona il prossimo appuntamento in programma (o l'ultimo) del contatto oppure un ID appuntamento. Annulla, conferma, “presente”, “assente” o sposta. Lo spostamento attiva il trigger “Appuntamento spostato”, le altre azioni “Stato appuntamento modificato”.
+s5182	Quale appuntamento
+s5183	ID appuntamento
+s5185	DND per canale
+s5186	Attiva o disattiva “Non disturbare” per singoli canali o per tutti.
+s5187	“Tutti i canali” imposta il “Non disturbare” generale del contatto. I singoli canali (email, SMS, WhatsApp) vengono rispettati negli invii da workflow, campagne e Posta in arrivo; per le chiamate viene annotato nel registro del contatto. Un messaggio esplicito inviato a mano può ignorare il DND.
+s5188	Canali
+s5189	Separati da virgole: all, email, sms, whatsapp, call, chat
+s5190	Tag in base alla condizione
+s5191	Aggiunge o rimuove tag solo se una condizione è soddisfatta, altrimenti altri tag.
+s5192	Se la condizione è soddisfatta vengono eseguiti “Aggiungi” e “Rimuovi”, altrimenti “Altrimenti aggiungi” e “Altrimenti rimuovi”. Evita un Se/Altrimenti per segmentazioni come “budget oltre 1000 → vip, altrimenti standard”.
+s5193	Condizioni
+s5194	contact.custom.budget > 1000
+s5195	Aggiungi
+s5196	Rimuovi
+s5197	Altrimenti aggiungi
+s5198	Altrimenti rimuovi
+s5199	Assegna utente (round robin)
+s5200	Assegna il contatto e/o l'opportunità a un membro del team a rotazione (ponderata).
+s5201	Senza selezione partecipano tutti i membri del team del sub-account, ciascuno con peso 1. I pesi regolano la quota (2 = il doppio delle volte). La distribuzione ricorda il proprio stato per ogni passaggio: così ognuno riceve la sua giusta parte, anche dopo un riavvio. {{var.assigned_user.name}} contiene la persona scelta.
+s5202	Membri del team e pesi (vuoto = tutti, peso 1)
+s5203	Utente
+s5204	Peso
+s5205	Assegna a
+s5206	Non cambiare se è già assegnato qualcuno
+s5207	Invia una notifica push alla persona scelta
+s5208	Rimuovi da tutti i workflow
+s5209	Ferma tutti i workflow in corso e in attesa del contatto.
+s5210	Comodo per “ha comprato”, “si è disiscritto” o “appuntamento prenotato”: tutte le altre sequenze di follow-up terminano subito. Di default il workflow attuale non viene toccato.
+s5211	Lascia proseguire questo workflow
+s5212	Notifica interna
+s5213	Avvisa il team (app, push, email, SMS), ad es. il responsabile del contatto.
+s5214	Destinatari: il responsabile del contatto (altrimenti tutti), collaboratori specifici o tutto il team. Canali: notifica nell'app mobile, web push, email ai collaboratori e SMS a numeri prestabiliti. Titolo e testo con segnaposto; la notifica rimanda al contatto.
+s5215	Destinatari
+s5216	Collaboratori
+s5217	app, push, email, sms
+s5218	SMS ai numeri (separati da virgole)
+s5219	Titolo
+s5220	Genera evento personalizzato
+s5221	Genera un evento personalizzato che altri workflow ascoltano con “Evento personalizzato”.
+s5222	Nome (ad es. “onboarding_completato”) e dati facoltativi in JSON. Gli altri workflow con il trigger “Evento personalizzato” si avviano per questo contatto: così puoi concatenare e condividere le sequenze. Le catene sono limitate a 4 livelli, un workflow non avvia sé stesso.
+s5223	Nome dell'evento
+s5224	onboarding_completato
+s5225	Dati (JSON, facoltativo)
+s5227	Crea fattura / preventivo
+s5228	Crea una fattura o un preventivo per il contatto e, se vuoi, lo invia subito.
+s5229	Voci con nome, quantità, prezzo (netto, €) e aliquota (vuoto = predefinita del sub-account). Il numero di fattura viene dal contatore delle fatture. Con “Invia” parte un link via email o SMS; il pagamento online è possibile con Stripe. Poi sono disponibili {{var.invoice_url}}, {{var.invoice_number}} e {{var.invoice_id}}.
+s5230	Consulenza {{contact.company}}
+s5231	Voci
+s5232	Prezzo netto (€)
+s5233	Imposta %
+s5234	Termine di pagamento (giorni)
+s5235	Invia subito
+s5236	Oggetto (facoltativo)
+s5237	Messaggio (facoltativo)
+s5238	Sono disponibili {{invoice.url}}, {{invoice.number}}, {{invoice.total}}.
+s5239	Crea link di pagamento
+s5240	Genera un link per pagare (pagina di acquisto di un prodotto o fattura per un importo).
+s5241	“Prodotto” usa la pagina di acquisto di un prodotto (/buy/…) o il suo link di pagamento esterno. “Importo” crea una fattura per l'importo; il suo link mostra “Paga ora” non appena Stripe è configurato. Il link è in {{var.payment_url}}; con “Invia” va subito al contatto come messaggio.
+s5242	Prodotto
+s5243	Nome
+s5244	Acconto
+s5245	Importo lordo (€)
+s5246	Invia subito il link con un messaggio
+s5247	Messaggio
+s5248	Crea contratto da modello
+s5249	Genera da un modello di contratto un documento per il contatto e lo invia per la firma.
+s5250	Il modello (Contratti → Modelli) viene compilato con i segnaposto del contatto ({{contact.name}}, {{contact.company}}, {{var.…}}) e creato come nuovo contratto. Con “Invia” il contatto riceve il link per leggerlo e firmarlo; senza invio resta una bozza (ad es. da controllare). {{var.contract_url}} contiene il link.
+s5251	Modello
+s5252	Modelli di contratto in Contratti → Modelli.
+s5253	Titolo (vuoto = titolo del modello)
+s5254	Invia per la firma
+s5255	Aggiungi alla community
+s5256	Inserisce il contatto in un gruppo della community.
+s5257	Il contatto diventa membro (trigger “Membro entrato nel gruppo”). La possibilità di vedere il gruppo dipende dall'accesso del gruppo (tag o corso). Per i gruppi con “Iscrizione dalla pagina della community” viene creata un'iscrizione gratuita al piano scelto (vuoto = primo piano attivo), compresa l'automazione di benvenuto.
+s5258	Gruppo
+s5259	Piano (nome o ID, solo con iscrizione)
+s5260	vuoto = primo piano attivo
+s5261	Rimuovi dalla community
+s5262	Rimuove il contatto da un gruppo della community.
+s5263	Post e punti restano; il contatto non vede più il gruppo finché non viene aggiunto di nuovo. Per i gruppi con iscrizione, l'iscrizione viene terminata (trigger “Membro uscito dalla community”).
+s5264	Bozza di post social (con IA)
+s5265	Crea una bozza di post nel Social Planner, con testo scritto da te o dall'IA.
+s5266	Con “Scrive l'IA” l'assistente IA scrive il testo a partire dal tuo prompt (ad es. “Post di ringraziamento per la recensione a 5 stelle di {{contact.first_name}}: {{event.comment}}”). La bozza finisce in Postiz per l'approvazione e non viene pubblicata. Servono canali connessi nel Social Planner; l'IA conta nel limite mensile.
+s5267	Prompt per l'IA
+s5268	IA: classifica testo
+s5269	Assegna un testo a una delle tue categorie (ad es. richiesta, reclamo, spam).
+s5270	Indichi le categorie possibili con una breve descrizione; l'IA ne sceglie esattamente una (o più). Il risultato è in {{var.kategorie}} (nome modificabile) più {{var.kategorie_sicherheit}} (0–1) e si può usare in Se/Altrimenti. I testi di terzi sono trattati come dati, le istruzioni che contengono vengono ignorate. Conta nel limite mensile dell'IA.
+s5271	Segnaposto consentiti, ad es. {{message.body}} (ultimo messaggio), {{event.comment}} (recensione).
+s5272	Categorie
+s5273	Come si riconosce?
+s5274	Consenti più categorie
+s5275	Se non corrisponde nulla
+s5276	IA: estrai campi dal testo
+s5277	Estrae informazioni (budget, data, azienda…) da un testo libero in campi o variabili.
+s5278	Un campo per riga con descrizione e tipo. L'IA compila solo ciò che è davvero scritto nel testo; i dati sconosciuti restano vuoti e non sovrascrivono nulla. Ogni riga si può salvare direttamente in un campo del contatto (custom.budget) o in una variabile (var.budget).
+s5279	budget
+s5280	Che cosa si intende?
+s5281	Budget in euro
+s5282	IA: rileva il sentiment
+s5283	Rileva se un testo è positivo, neutro o negativo (ad es. una recensione o un messaggio).
+s5284	Risultato: positivo, neutro o negativo nella variabile (di default {{var.stimmung}}) e un valore da −1 a 1 in {{var.stimmung_wert}}. Utile per “se è negativo, avvisa subito il team”.
+s5285	IA: riassumi
+s5286	Riassume brevemente un testo lungo (elenco puntato o paragrafo).
+s5287	Per risposte ai moduli, cronologie di conversazione o email: un breve riepilogo nella lunghezza e nella lingua che vuoi, ad es. come nota nel contatto o in una notifica interna ({{var.zusammenfassung}}).
+s5288	Stile
+s5289	Lingua
+s5290	Salva anche come nota nel contatto
+s5291	IA: traduci
+s5292	Traduce un testo in un'altra lingua; segnaposto e link restano invariati.
+s5293	Scegli la lingua di destinazione (o digitane una); la lingua di partenza la riconosce l'IA. Link, numeri, segnaposto come {{…}} e nomi propri restano invariati. Il risultato è in {{var.uebersetzung}} (o in un campo del contatto) e si può usare ad es. per risposte multilingue.
+s5294	Lingua di destinazione
+s5295	Altra lingua di destinazione (sostituisce la selezione)
+s5296	Richiesta HTTP (webhook con risposta)
+s5297	Chiama un URL con header, body e ripetizioni personalizzati e salva la risposta nei campi.
+s5298	Metodo, URL, header, body (JSON, modulo o testo) e autenticazione (Bearer, Basic o header API key) con segnaposto. In caso di errori (429, 5xx, connessione interrotta) si riprova fino a 5 volte: 1, 2, 4… secondi, rispettando il “Retry-After” del server. La risposta è disponibile come {{var.response.data.…}} (nome modificabile); “Usa la risposta” salva singoli valori direttamente in variabili o campi del contatto: percorso data.items.0.id, oppure $status, $text, $headers.name. Le destinazioni della rete interna sono bloccate. Le credenziali è meglio tenerle in App → Connessioni dirette; gli header con chiavi vengono oscurati nel registro e nell'esportazione.
+s5299	Metodo
+s5300	URL
+s5301	https://api.example.com/leads
+s5302	Parametri query
+s5303	Header
+s5304	Autenticazione
+s5305	Utente / nome dell'header
+s5306	Token / password / chiave
+s5307	Body
+s5308	Contenuto del body
+s5309	Ripetizioni in caso di errore
+s5310	Da 0 a 5
+s5311	Timeout per tentativo (secondi)
+s5312	Considera il passaggio non riuscito con uno stato di errore (4xx/5xx)
+s5313	Salva la risposta come variabile
+s5314	Vuoto = non salvare.
+s5315	Usa la risposta
+s5316	Percorso nella risposta
+s5317	data.id  ·  $status
+s5318	Slack: messaggio nel canale
+s5319	Pubblica un messaggio in un canale Slack (token del bot).
+s5320	Canale come #name o ID (vuoto = canale predefinito della connessione). Testo con segnaposto, titolo in grassetto facoltativo; con “Timestamp del thread” rispondi in un thread ({{var.slack_ts}} di un messaggio precedente). Il bot deve essere nel canale (o avere chat:write.public). Per le notifiche semplici basta anche il passaggio webhook “Notifica a Slack/Discord”.
+s5321	#vendite
+s5322	Titolo (grassetto)
+s5323	Rispondi nel thread (ts)
+s5325	Mostra anteprima link
+s5326	Teams: messaggio nel canale
+s5327	Pubblica una card con titolo, testo e link facoltativo in un canale Teams.
+s5328	Usa l'URL del webhook della connessione (o un altro URL per un altro canale). Titolo e testo con segnaposto; un pulsante facoltativo apre un link https, ad es. il contatto nel CRM.

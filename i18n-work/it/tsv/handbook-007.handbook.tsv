@@ -1,0 +1,184 @@
+h984	Per numero, nome o persino parole della trascrizione della segreteria.
+h985	In ogni riga: contatto, stato, messaggio in segreteria da ascoltare e **Richiama**. Prima squilla il tuo cellulare (o il browser), poi parte il collegamento.
+h986	Ancora nessuna chiamata in questa vista.
+h987	Telefono nel browser
+h988	Se il telefono nel browser è configurato, con questo pulsante telefoni direttamente dal browser, con tastierino, muto, attesa e inoltro.
+h989	Il telefono nel browser non è ancora configurato (Impostazioni → Telefonia → Telefono nel browser).
+h990	Trovare chiamate perse e messaggi in segreteria
+h991	Ascoltare registrazioni e trascrizioni
+h992	Richiamare: dal cellulare o nel browser
+h993	Dove si configura la telefonia
+h994	Configura la telefonia
+h995	Appuntamenti
+h996	Qui trovi tutti gli appuntamenti prenotati, ordinati per giorno. Lo stato (confermato, presente, assente, annullato) lo imposti per ogni appuntamento.
+h997	Inserisci un appuntamento a mano
+h998	Per gli appuntamenti fissati per telefono, o per bloccare degli orari.
+h999	Appena c'è un calendario, qui puoi inserire appuntamenti.
+h1000	I calendari
+h1001	Un calendario è un tipo di appuntamento con la sua pagina di prenotazione, ad es. “Primo colloquio 30 min”.
+h1002	Clicca sulla scheda **Calendari**.
+h1003	Questo link lo invii ai clienti o lo metti sul sito web. Con “Codice QR” lo scarichi come PNG o SVG oppure stampi un foglio da affiggere. Sotto c'è il codice da incorporare.
+h1004	Ancora nessun calendario: ne creiamo uno adesso.
+h1005	Crea un nuovo calendario
+h1006	Creiamo un calendario: riceve subito la sua pagina di prenotazione.
+h1007	Clicca su **+ Calendario**.
+h1008	Nome
+h1009	Il nome compare sulla pagina di prenotazione. Sotto: descrizione, luogo o link della riunione, durata e intervallo.
+h1010	Scrivi ad es. “Primo colloquio”.
+h1011	Disponibilità
+h1012	Quando si può prenotare: orari per ogni giorno della settimana, margini e preavviso. Sotto, festività e orari speciali per singoli giorni, oltre ai limiti giornalieri e settimanali.
+h1013	Clicca su **Disponibilità**.
+h1014	Conferma e promemoria
+h1015	Quale email riceve il cliente dopo la prenotazione e quali promemoria (ad es. 24 h e 1 h prima, via email e SMS) arrivano prima dell'appuntamento. In “Follow-up” trovi il messaggio di ringraziamento successivo e quello per chi risulta “assente”; in “CRM” stabilisci quali tag e quale opportunità nascono con una prenotazione.
+h1016	Con il salvataggio il calendario viene creato: poi lo vedi nell'elenco con il suo link di prenotazione.
+h1017	Clicca su **Salva**.
+h1018	Vedere i prossimi appuntamenti e impostare lo stato
+h1019	Creare un calendario con pagina di prenotazione
+h1020	Impostare disponibilità, conferma e promemoria
+h1021	Condividere o incorporare il link di prenotazione
+h1022	Funzioni: Calendari
+h1023	Connesso per ogni persona
+h1024	Ogni persona connette il proprio calendario in **Il mio account**. Gli appuntamenti presenti lì bloccano le pagine di prenotazione e quelli prenotati finiscono automaticamente nel calendario.
+h1025	Connetti
+h1026	Con “Connetti con Google” o “Connetti con Microsoft” accedi al provider. Poi scegli quali calendari forniscono gli orari occupati e in quali vengono scritti i nuovi appuntamenti.
+h1027	Non vedi nessun pulsante?
+h1028	Allora manca ancora l'app Google o Microsoft dell'agenzia. La configura un admin in **Agenzia → Integrazioni**.
+h1029	Alternativa: iCal
+h1030	Senza app OAuth si fa con un link iCal: modifica il calendario → scheda “Sync Google/Outlook”.
+h1031	Modifica un calendario
+h1032	Apri un calendario: lì si trova la scheda per la sincronizzazione.
+h1033	Clicca su **Modifica** in un calendario.
+h1034	Ancora nessun calendario: creane prima uno (tour “Calendari e prenotazione online”).
+h1035	La scheda di sincronizzazione
+h1036	Qui vedi i calendari connessi e puoi inserire indirizzi iCal (sincronizzazione ogni 10 minuti).
+h1037	Clicca su **Sync Google/Outlook**.
+h1038	Indirizzi iCal
+h1039	Google: Impostazioni → il tuo calendario → “Indirizzo segreto in formato iCal”. Outlook: pubblica il calendario → link ICS. Un indirizzo per riga.
+h1040	Connettere con un clic il proprio calendario Google/Outlook
+h1041	Quali calendari bloccano le prenotazioni e dove vengono scritti i nuovi appuntamenti
+h1042	L'alternativa iCal senza app OAuth
+h1043	Connetti Google e Microsoft
+h1044	Il cuore del CRM
+h1045	Ogni persona con dati di contatto, tag, note, attività e tutta la sua cronologia: messaggi, appuntamenti, acquisti.
+h1046	La ricerca trova nome, email, telefono o azienda.
+h1047	Scrivi ad es. “Anna”.
+h1048	Filtra per tag
+h1049	Mostra ad es. solo i clienti “VIP”. Con “☆ Salva filtro” un filtro diventa una smart list che compare in alto come pulsante.
+h1050	Un clic apre il contatto. Con le caselle di spunta ne selezioni diversi e assegni tag, li inserisci in un workflow o li elimini.
+h1051	Nessun risultato: svuota il campo di ricerca.
+h1052	Crea un contatto
+h1053	Ora ne crei uno tu: nell'azienda di prova non corri alcun rischio.
+h1054	Clicca su **+ Contatto**.
+h1055	Nome
+h1056	Nome, email o telefono: ne basta uno.
+h1057	Scrivi un nome.
+h1058	Email
+h1059	Se l'email o il numero di telefono esistono già, il contatto esistente viene completato invece di essere duplicato.
+h1060	Scrivi un'email.
+h1061	Dopo il salvataggio si apre il nuovo contatto.
+h1062	La scheda del contatto
+h1063	Tutti i dati a colpo d'occhio. Con **Modifica** li cambi; i campi personalizzati sono più sotto.
+h1064	I tag guidano campagne, workflow e accessi ai corsi. Un nuovo tag viene salvato subito.
+h1065	Scrivi ad es. “Potenziale cliente” e premi Invio.
+h1066	Azioni
+h1067	Chiamare, chiedere una recensione o fare subito una fattura: tutto dal contatto.
+h1068	Cronologia e messaggi
+h1069	Schede per attività recenti, messaggi, note e attività. Nella scheda Messaggi scrivi email, SMS o WhatsApp direttamente al contatto.
+h1070	Import ed export
+h1071	Qui importi file CSV (anche esportazioni da GoHighLevel). “Esporta” scarica la vista attuale in CSV.
+h1072	Cercare contatti e filtrarli per tag
+h1073	Creare un contatto
+h1074	Assegnare tag e avviare azioni dal contatto
+h1075	Leggere cronologia, note e attività
+h1076	Importare ed esportare contatti
+h1077	Funzioni: Contatti
+h1078	La pipeline
+h1079	Ogni colonna è una fase della tua vendita, ogni card un'opportunità con un valore. Trascina le card con il mouse nella fase successiva.
+h1080	Più pipeline
+h1081	Puoi avere più pipeline, ad es. “Vendite” e “Progetti”. Qui passi dall'una all'altra.
+h1082	Aperte, vinte, perse
+h1083	Per impostazione predefinita vedi le opportunità aperte. Le schede mostrano quelle vinte, perse o tutte.
+h1084	Nuova opportunità
+h1085	Crea un'opportunità con contatto, valore e fase.
+h1086	Clicca su **+ Opportunità**.
+h1087	Contatto
+h1088	Cerca un contatto esistente o creane subito uno nuovo qui sotto (nome + email).
+h1089	Valore
+h1090	Il fatturato previsto in euro: da questo la Dashboard calcola il valore della pipeline.
+h1091	Inserisci un importo.
+h1092	Fase
+h1093	La fase da cui parte l'opportunità. In seguito basta trascinarla avanti.
+h1094	Valuta e chiusura prevista
+h1095	La data in cui prevedi la chiusura alimenta la previsione di fatturato per mese nei report. Quando imposti “Persa”, l'app chiede il motivo: in seguito ti mostra perché le opportunità non vanno a buon fine.
+h1096	Poi la card compare nella colonna. Un clic sulla card la riapre: lì imposti anche “Vinta” o “Persa”.
+h1097	Adatta le fasi
+h1098	Con “Modifica pipeline” rinomini, riordini o aggiungi fasi.
+h1099	Leggere la pipeline come kanban
+h1100	Creare un'opportunità e spostarla con il drag & drop
+h1101	Impostare vinta o persa
+h1102	Adattare le fasi di una pipeline
+h1103	Funzioni: Opportunità
+h1104	Le tue attività
+h1105	Tutte le attività aperte di questo sub-account, comprese quelle legate ai contatti o create dai workflow.
+h1106	Nuova attività
+h1107	Cosa c'è da fare? Basta una frase breve e chiara.
+h1108	Scrivi un'attività, ad es. “Follow-up sul preventivo”.
+h1109	Scadenza
+h1110	Lì a destra puoi scegliere una data, facoltativa. Le attività scadute diventano rosse e compaiono nella Dashboard.
+h1111	Aggiungi
+h1112	Un clic e l'attività è nell'elenco.
+h1113	Clicca su **Aggiungi**.
+h1114	Spunta
+h1115	Una spunta segna l'attività come completata: in basso compare un avviso con **Annulla modifica**, in caso di errore (vale anche Ctrl+Z).
+h1116	Completate oggi
+h1117	La scheda “Completate oggi” mostra cosa hai spuntato oggi: basta un clic per togliere la spunta, se vuoi riaprire qualcosa.
+h1118	Completate
+h1119	Qui trovi tutto ciò che è già completato. Con Todoist le attività si possono persino sincronizzare in entrambe le direzioni (Agenzia → Integrazioni).
+h1120	Creare un'attività con scadenza
+h1121	Spuntare, riaprire e rivedere le attività completate
+h1122	Che le attività scadute compaiono in rosso e si vedono nella Dashboard
+h1123	Schede accanto a “Chiamate”
+h1124	In **Chiamate**, oltre al registro chiamate, ci sono il **Power dialer**, le **Chiamate** (analisi), il **Menu telefonico** e i **Numeri**. Menu telefonico e Numeri sono visibili a chiunque abbia accesso alle impostazioni.
+h1125	Apri il menu telefonico
+h1126	Qui costruisci ciò che chi chiama ascolta e preme: messaggio di benvenuto, tasti, orari di apertura, gruppi, segreteria.
+h1127	Clicca su **Menu telefonico**.
+h1128	Menu, orari, gruppi, audio
+h1129	Quattro aree: **Menu** (il flusso), **Orari** (quando è aperto), **Gruppi e code** (chi squilla) e **Audio** (i tuoi annunci e la musica d'attesa).
+h1130	Apri prima il menu telefonico.
+h1131	Un nuovo menu
+h1132	Parti da un menu di benvenuto e da lì prosegui. In seguito assegni ogni menu a un numero di telefono in **Numeri**.
+h1133	L'elenco dei menu è nella scheda “Menu”.
+h1134	Il flusso ad albero
+h1135	Ogni passaggio è una card; le linee mostrano dove porta ogni tasto o condizione. Clicca su un passaggio per modificarlo e scegli lì come si prosegue, oppure crea subito un nuovo passaggio.
+h1136	Apri un menu per vederne il flusso.
+h1137	Il passaggio iniziale
+h1138	Ogni chiamata inizia da qui, di solito con un controllo degli orari o un menu. Nella finestra di un passaggio puoi impostarlo come iniziale al posto di questo.
+h1139	Apri un menu per vedere l'inizio.
+h1140	Esecuzione di prova
+h1141	Inserisci dei tasti (ad es. 1) e una data e ora: l'esecuzione di prova percorre il flusso **salvato** e mostra ogni passaggio. Così verifichi festività e serate senza che nessuno venga chiamato.
+h1142	L'esecuzione di prova si trova nel menu aperto.
+h1143	Il flusso vale per le chiamate solo dopo il salvataggio. Gli avvisi in alto nel menu segnalano passaggi irraggiungibili e menu senza tasti.
+h1144	Il pulsante Salva si trova nel menu aperto.
+h1145	Crea una coda
+h1146	Una **coda** lascia in attesa chi chiama, con musica e annuncio della posizione, finché qualcuno è libero; un **gruppo di squillo** squilla una sola volta. Distribuzione, tempo di attesa e overflow si impostano per ogni gruppo.
+h1147	Passa alla scheda “Gruppi e code”.
+h1148	Costruire un menu telefonico come albero di passaggi
+h1149	Stabilire orari di apertura, festività e orari speciali
+h1150	Configurare un gruppo di squillo o una coda con overflow
+h1151	Verificare il flusso con l'esecuzione di prova senza chiamare nessuno
+h1152	Telefonia: menu, numeri, dialer, analisi
+h1153	Numeri
+h1154	Ogni numero del progetto con nome, tipo e destinazione: flusso normale, menu telefonico, gruppo, agente telefonico IA, segreteria, inoltro o una persona. Clicca su un numero per impostarlo.
+h1155	Inserisci prima Account SID e Auth Token (Impostazioni → Telefonia).
+h1156	Cerca un numero
+h1157	Paese, tipo (numero fisso, mobile o gratuito), prefisso e cifre desiderate: Twilio mostra cosa è disponibile, con il prezzo mensile. Per la Germania la finestra indica quale indirizzo e quale Regulatory Bundle approvato richiede Twilio.
+h1158	Con “Acquista numero” apri la ricerca.
+h1159	Acquisto solo con conferma
+h1160	L'acquisto avviene solo dopo la tua conferma esplicita: il numero ha un costo mensile presso Twilio. I webhook vengono impostati automaticamente. Se lo liberi (cestino), il numero torna a Twilio.
+h1161	Scegli prima un numero nella ricerca.
+h1162	Pool per il sito web
+h1163	Un pool mostra a ogni visitatore un numero diverso in base alla provenienza. Inserisci il piccolo snippet nell'head del tuo sito web; i funnel di questo progetto lo ricevono automaticamente.
+h1164	I pool si trovano in Numeri.
+h1165	Chiamate per fonte
+h1166	Chiamate, risposte, perse e durata: per fonte, campagna o numero, con esportazione CSV. La provenienza viene dall'attribuzione dell'app e compare anche nel contatto.
+h1167	Il report si riempie appena arrivano chiamate ai numeri di tracciamento o dei pool.

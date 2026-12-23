@@ -1,0 +1,295 @@
+s916	Il mittente non esiste più
+s917	Indirizzo mancante o troppo lungo
+s918	Indirizzo non valido (ad es. https://mcp.example.com/mcp)
+s919	Solo indirizzi http(s)
+s920	Le credenziali non vanno nell'indirizzo: inseriscile come token
+s921	Indirizzo senza #
+s922	Il provider {v0} “{v1}” non è disponibile
+s923	“{v0}” deve essere un link https
+s924	Modello di riserva “{v0}”: usa l'ID modello del provider.
+s925	Al massimo {v0} modelli di riserva
+s926	I permessi devono essere una lista
+s927	Al massimo 100 permessi
+s928	Schema di percorso non valido: {v0} (inizia con /, senza spazi né ?)
+s929	Manca il percorso (ad es. /user)
+s930	Percorso troppo lungo
+s931	Percorso non valido: inizia con / e non contiene spazi, ? o #
+s932	Percorso non valido (.. non consentito)
+s933	Percorso non valido
+s934	Il metodo deve essere GET, POST, PUT, PATCH o DELETE
+s935	Query non valida come JSON
+s936	La query deve essere un oggetto
+s937	Gli header devono essere un oggetto
+s938	Nome header non valido: {v0}
+s939	L'header {v0} non è consentito: all'accesso pensa Nango
+s940	Header {v0}: valore non valido
+s941	Indirizzo non valido (ad es. https://api.nango.dev)
+s942	Indirizzo senza credenziali, ? o #
+s943	URL non valido
+s944	La destinazione si trova in una rete interna ed è bloccata
+s945	Richiesta non valida (manca state)
+s946	Richiesta non valida (state illeggibile)
+s947	L'accesso ha richiesto troppo tempo: connetti di nuovo
+s948	L'accesso appartiene a un'altra sessione: connetti di nuovo
+s949	{v0}: parametri annidati troppo in profondità
+s950	{v0}: troppi valori
+s951	{v0}: il parametro “{v1}” non è consentito (file e indirizzi li imposta il server)
+s952	{v0}: testo troppo lungo
+s953	commands deve essere una lista
+s954	Al massimo {v0} comandi alla volta
+s955	{v0}: nome del comando non valido
+s956	{v0}: “{v1}” qui non è consentito: apertura, salvataggio ed esportazione li gestisce HyperLevel
+s957	{v0}: params deve essere un oggetto
+s958	writes deve essere una lista
+s959	Al massimo {v0} intervalli alla volta
+s960	{v0}: intervallo di celle non valido (ad es. A1 o A1:C3)
+s961	{v0}: values deve essere una lista di righe
+s962	{v0}: i valori delle celle devono essere testo, numero, valore vero/falso o vuoti
+s963	{v0}: nome del foglio non valido
+s964	Motivi della perdita: serve una lista
+s965	Al massimo 20 motivi della perdita
+s966	Chiusura prevista: indica la data come AAAA-MM-GG
+s967	Valuta: indica un codice di tre lettere come EUR, USD o CHF
+s968	Manca il motivo della perdita
+s969	Manca il motivo della perdita: indica perché l'opportunità è stata persa
+s970	Il modello di attività non esiste più
+s971	Al massimo cinque soglie
+s972	Data non valida: {v0}
+s973	{v0} deve essere vero o falso
+s974	cursors deve essere boards, all o off
+s975	Indica la data di arrivo (AAAA-MM-GG)
+s976	Indica il primo giorno (AAAA-MM-GG)
+s977	Data di partenza non valida
+s978	Ultimo giorno non valido
+s979	La partenza deve essere successiva all'arrivo
+s980	L'ultimo giorno non può precedere il primo
+s981	Indica il numero di notti
+s982	Indica il numero di giorni
+s983	Al massimo {v0} {v1} di fila
+s984	La pagina Facebook non è connessa (Impostazioni → Canali)
+s985	La pagina Facebook non è connessa
+s986	Trustpilot: manca l'ID business unit o il dominio
+s987	Trustpilot: nessuna azienda trovata per questo dominio
+s988	Accesso a Trustpilot: nessun token di accesso
+s989	Impossibile caricare il feed
+s990	Richiesta di recensione non inviata
+s991	S3: nessun UploadId ricevuto
+s992	Completamento dell'upload S3 {v0}: {v1}
+s993	{v0}: indica un importo tra 0 e 100.000
+s994	{v0}: indica un numero intero da 0 in su (vuoto = illimitato)
+s995	Manca il nome del piano
+s996	Prezzo non valido
+s997	Valuta come codice ISO, ad es. EUR
+s998	{v0}: indica un numero intero
+s999	Conto del beneficiario: {v0}
+s1000	Manca l'origine, ad es. /vecchia-pagina
+s1001	Origine: solo un percorso senza spazi, ? e # (ad es. /vecchia-pagina o /blog/*)
+s1002	La home page non può essere reindirizzata
+s1003	Questo percorso appartiene all'app e non può essere reindirizzato
+s1004	Manca la destinazione: un percorso come /nuova-pagina o un indirizzo https
+s1005	Destinazione: niente spazi né caratteri speciali
+s1006	La destinazione non è un indirizzo valido
+s1007	Destinazione: un percorso che inizia con / (ad es. /nuova-pagina) o un indirizzo https
+s1008	Slack non raggiungibile: {v0}
+s1009	Numero di telefono non valido
+s1010	File snapshot non valido (version 1)
+s1011	Snapshot: {v0} deve essere una lista
+s1012	GitHub: account illeggibile
+s1013	Ordine dei riquadri come oggetto { Raster: [Schlüssel …] } (griglia: chiavi)
+s1014	Al massimo {v0} ordinamenti dei riquadri
+s1015	ID griglia non valido per l'ordine dei riquadri
+s1016	Ordine dei riquadri come lista di chiavi
+s1017	Al massimo {v0} riquadri per ordinamento
+s1018	Chiave del riquadro non valida
+s1019	Ordinamenti dei riquadri troppo grandi
+s1020	Base32 non valido
+s1021	Più di {v0} righe: dividi il file
+s1022	“{v0}” non è un JSON valido
+s1023	Gli archivi ZIP annidati non sono supportati
+s1024	L'archivio non contiene file CSV, JSON o HTML
+s1025	Impossibile leggere i file Excel: in Excel scegli “Salva con nome → CSV UTF-8”
+s1026	Sembra un file binario: serve un file CSV, JSON, HTML o ZIP
+s1027	“{v0}” è vuoto
+s1028	Al massimo {v0} oggetti personalizzati: “{v1}” non ci sta più
+s1029	Tipo di record sconosciuto: {v0}
+s1030	Non è un file ZIP valido
+s1031	Gli archivi ZIP64 non sono supportati: carica i file uno alla volta
+s1032	L'archivio contiene più di {v0} file
+s1033	Indice dello ZIP danneggiato
+s1034	L'archivio è protetto da password
+s1035	“{v0}” supera {v1} MB
+s1036	Voce dello ZIP danneggiata
+s1037	File ZIP troncato
+s1038	Impossibile decomprimere “{v0}” (danneggiato o troppo grande)
+s1039	“{v0}” usa un metodo di compressione non supportato
+s1040	L'archivio decompresso è troppo grande
+s1041	L'IA non ha restituito un JSON valido
+s1042	Le frequenze di campionamento devono essere positive
+s1043	Formato WAV non supportato (formato {v0}, {v1} bit)
+s1044	Questo formato audio non si può riprodurre in diretta: fornisci WAV/PCM o usa i turni di registrazione
+s1045	Non è un file WAV
+s1046	Chiave VAPID non valida
+s1047	Chiave del dispositivo non valida (p256dh)
+s1048	Secret del dispositivo non valido (auth)
+s1049	Messaggio troppo lungo per Web Push
+s1050	Nessun passaggio per “{v0}”.
+s1051	Troppe chiamate (al massimo {v0}).
+s1052	La chiave non è una chiave Ed25519.
+s1053	L'assistente IA non è disponibile (Impostazioni → Assistente IA).
+s1054	Indica almeno un campo
+s1055	L'IA non ha restituito un riepilogo
+s1056	L'IA non ha restituito una traduzione
+s1057	Nessuna variabile indicata
+s1058	“{v0}”: “{v1}” non è un numero
+s1059	“{v0}”: JSON non valido
+s1060	A (“{v0}”) non è un numero
+s1061	B (“{v0}”) non è un numero
+s1062	La variazione rispetto a 0 non è definita
+s1063	Il risultato non è un numero
+s1064	Email e telefono non possono restare entrambi vuoti
+s1065	La fonte non è un JSON valido
+s1066	Nessun percorso indicato
+s1067	Nessuna voce indicata
+s1068	Chiave del campo non valida
+s1069	Mancano dati per la creazione (email, telefono o nome)
+s1070	Destinazione del salto non trovata: scegli di nuovo il passaggio
+s1071	Indica una condizione per la destinazione
+s1072	La lista è troppo grande (oltre 100 KB)
+s1073	Indica una condizione
+s1074	Nella fascia oraria non c'è nessun giorno consentito nelle prossime 8 settimane
+s1075	Nessuna data in {v0}
+s1076	L'URL non è valido
+s1077	Il body non è un JSON valido (dopo l'inserimento dei segnaposto)
+s1078	Body troppo grande (oltre 1 MB)
+s1079	Nome di variabile non valido “{v0}” (lettere, cifre, _)
+s1080	{v0}: “{v1}” non è valido ({v2}–{v3})
+s1081	{v0}: il passo “{v1}” non è valido
+s1082	{v0}: l'intervallo “{v1}” è invertito
+s1083	Pianificazione: servono cinque campi (minuto, ora, giorno, mese, giorno della settimana), ad es. 0 9 * * 1-5
+s1084	Campo non valido {v0}
+s1085	Campo sconosciuto {v0}
+s1086	Nessun campo scelto
+s1087	Email senza oggetto e testo: non è stato inviato nulla
+s1088	SMS senza testo: non è stato inviato nulla
+s1089	Manca l'URL del webhook
+s1090	Workflow di destinazione non attivo
+s1091	XML non valido
+s1092	XML troppo grande
+s1093	XML annidato troppo in profondità
+s1094	{v0} deve essere un numero
+s1095	{v0}: serve un oggetto con x, y, z
+s1096	Troppi pannelli nel layout
+s1097	Al massimo {v0} pannelli affiancati
+s1098	Pannello {v0}: pagina non valida
+s1099	I PDF con stream di riferimenti incrociati non sono supportati
+s1100	I PDF con più revisioni o crittografia non sono supportati
+s1101	Trailer del PDF incompleto
+s1102	L'oggetto PDF {v0} non si trova al suo indirizzo
+s1103	Manca l'oggetto PDF {v0}
+s1104	L'oggetto PDF {v0} non è uno stream
+s1105	Il PDF ha già allegati o metadati
+s1106	Accesso non effettuato
+s1107	Troppi tour
+s1108	Sono accettati solo PDF, foto (JPG, PNG, WebP, HEIC) e fatture XML (XRechnung, ZUGFeRD)
+s1109	Inserisci prima il numero del commercialista e il numero cliente (Contabilità → Impostazioni → DATEV)
+s1110	Si possono aggiornare solo le liste clienti create da una smart list
+s1111	La data “Dal” è successiva alla data “Al”
+s1112	Già caricato
+s1113	Il modulo richiede almeno email, telefono o nome
+s1114	La fine è precedente all'inizio
+s1115	Nessun Bridge associato: vai su Agenti IA → Con il tuo abbonamento e associane uno.
+s1116	Già deciso.
+s1117	L'agente sta ancora lavorando in questa conversazione.
+s1118	Già deciso o scaduto.
+s1119	Solo in modalità relay (PGHL_PUSH_MODE=relay)
+s1120	Niente da condividere (url, text o file)
+s1121	Il modello non ha un nome.
+s1122	Nessun sub-account disponibile
+s1123	Già inviato
+s1124	Solo PNG, JPG, GIF o WebP
+s1125	Puoi modificare solo i tuoi commenti
+s1126	Accesso in sola lettura a questa board
+s1127	Fai una domanda (q).
+s1128	Nessun accesso
+s1129	Indica un link video (YouTube, Vimeo, Loom o MP4) o un file caricato
+s1130	Accedi di nuovo
+s1131	Il gruppo non ha un canale
+s1132	Manca: {v0}
+s1133	Troppe iscrizioni
+s1134	Mancano from/text
+s1135	Già configurato
+s1136	Solo PNG, JPG, GIF, WebP o PDF
+s1137	Nessun accesso al percorso formativo
+s1138	La fine è precedente all'inizio
+s1139	Non in questa cohort
+s1140	Nessuna immagine di copertina
+s1141	Invia un'immagine JPEG, PNG o WebP
+s1142	Troppe segnalazioni
+s1143	Nessun accesso attivo
+s1144	Il sondaggio è in fase di invio
+s1145	Non inviato: {v0}
+s1146	Si possono inviare di nuovo solo i solleciti già inviati
+s1147	La fattura non ha un contatto
+s1148	Attendi un momento
+s1149	Troppe richieste
+s1150	Inserisci anche la Secret Key
+s1151	Indica un numero
+s1152	Nessun risultato pronto
+s1153	Solo immagini (PNG, JPG, WebP, GIF), audio (MP3, WAV, M4A, OGG, FLAC) o video (MP4, MOV, WebM)
+s1154	Salva prima un token GitHub.
+s1155	Indica un repository.
+s1156	La data di uscita è precedente alla data di assunzione
+s1157	Solo PDF, immagini (PNG, JPG, WebP), file di testo e documenti Office
+s1158	Il periodo inizia prima dell'assunzione ({v0})
+s1159	Il periodo termina dopo l'uscita ({v0})
+s1160	Ferie insufficienti {v0}: {v1} giorni disponibili, {v2} richiesti
+s1161	Imposta prima il dipendente su “Cessato” e rispetta i termini di conservazione (documenti paga: da 6 a 10 anni)
+s1162	Si possono riprendere solo le importazioni interrotte o in pausa
+s1163	Troppi messaggi: attendi un momento
+s1164	Punti insufficienti (saldo {v0})
+s1165	Punti insufficienti: per {v0} ne servono {v1}
+s1166	Nessuna casella connessa per l'invio (Impostazioni → Email e SMS → Connetti casella)
+s1167	Non autorizzato
+s1168	Nessun indirizzo indicato
+s1169	Il segmento avvia il workflow “{v0}”
+s1170	Non è un JSON
+s1171	Non univoco: “{v0}” compare {v1}×
+s1172	mode: both, text o structure
+s1173	Solo file Word (.docx), Excel (.xlsx), PowerPoint (.pptx) o PDF
+s1174	Inserisci Client ID e Secret
+s1175	Non è un evento PayPal
+s1176	Nessun ID di pagamento Mollie
+s1177	L'ultima pipeline resta
+s1178	Consegna: text, file o both
+s1179	Valuta “{v0}” come giusto o sbagliato
+s1180	Già valutato
+s1181	Nessuna pipeline disponibile
+s1182	Nessuna recensione nel body (campi: author, rating, text, date, link, id)
+s1183	Accesso in sola lettura a “{v0}”
+s1184	Nessun piano impostato
+s1185	Non è un evento Stripe
+s1186	Nessun contatto
+s1187	Nessun contatto indicato (contact_ids, tag o smart_list_id)
+s1188	Nessuna bozza salvata.
+s1189	Solo WOFF2, WOFF, TTF o OTF
+s1190	La password deve avere almeno 4 caratteri
+s1191	Nessuna protezione con password
+s1192	Si possono programmare solo i post approvati
+s1193	Nessun ordine da imballare
+s1194	Si possono rimborsare solo gli ordini pagati
+s1195	Inserisci prima la Secret Key
+s1196	Fai una domanda, ad es. “/agent Quante attività aperte abbiamo?”
+s1197	Sei tu
+s1198	Nessuna registrazione
+s1199	La chiamata non ha un contatto
+s1200	Inserisci prima il token API
+s1201	L'elaborazione non ha nessun clip
+s1202	Solo le elaborazioni da link fanno domande
+s1203	Solo file video ({v0})
+s1204	Si possono rielaborare solo i clip pronti ricavati da video
+s1205	Indica il tuo nome
+s1206	Invia un video (MP4, MOV o WebM)
+s1207	Non è una chiamata IA
+s1208	Indica upload_id o url
+s1209	Indica il tuo numero di telefono
+s1210	Nessuna bozza disponibile: prima “Salva come bozza”

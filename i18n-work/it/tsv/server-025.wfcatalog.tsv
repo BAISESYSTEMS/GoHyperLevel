@@ -1,0 +1,151 @@
+s5859	Ordine ricevuto (acquisti)
+s5860	Un ordine d'acquisto è arrivato per intero in magazzino.
+s5861	Assenza richiesta (personale)
+s5862	Un dipendente richiede ferie o un'altra assenza.
+s5863	Assenza approvata (personale)
+s5864	Un'assenza viene approvata.
+s5865	Assenza rifiutata (personale)
+s5866	Un'assenza viene rifiutata.
+s5867	Attività creata (pianificazione progetti)
+s5868	Viene creata un'attività in un progetto: solo le attività con un contatto avviano il workflow.
+s5869	Stato attività modificato (pianificazione progetti)
+s5870	Un'attività cambia stato; filtri per progetto, stato e categoria.
+s5871	Attività assegnata (pianificazione progetti)
+s5872	Un'attività riceve un nuovo responsabile.
+s5873	Follow-up in scadenza
+s5874	Un contatto rimandato torna in primo piano: la data del follow-up è arrivata oppure ha risposto.
+s5875	Scatta una volta per ogni follow-up, non appena arriva la data (o se il contatto scrive prima). {{event.note}} è il motivo del follow-up, {{event.due_at}} la data e ora.
+s5876	Iscrizione al webinar
+s5877	Qualcuno si iscrive a un webinar (pagina di iscrizione, modulo, workflow o team).
+s5878	Si avvia a ogni nuova iscrizione, una volta per contatto e sessione. Sono disponibili {{event.webinar.title}}, {{event.session.start}}, {{event.join_url}} (link personale alla sala) e {{event.replay_url}}. La conferma con il file di calendario e i promemoria li invia il webinar stesso (scheda “Promemoria”); qui puoi ad es. assegnare un tag, creare un'attività o avviare un workflow di benvenuto.
+s5879	Vuoto = qualsiasi webinar
+s5880	Presenza al webinar
+s5881	Un iscritto entra nella sala mentre il webinar è in corso.
+s5882	Conta solo quando il video è partito: chi è fermo in sala d'attesa non risulta ancora “presente”. Una volta per iscrizione. {{event.offset_s}} indica a quale secondo del video la persona è entrata (chi arriva tardi parte a metà).
+s5883	Webinar perso
+s5884	Un iscritto non era in sala durante la sessione.
+s5885	Si esegue poco dopo la fine della sessione (circa 5 minuti), una volta per iscrizione. {{event.replay_url}} porta direttamente alla registrazione: ideale per un'email “Te lo sei perso, ecco la registrazione”.
+s5886	Webinar guardato (percentuale)
+s5887	Dopo la sessione: la percentuale che una persona ha guardato, con un valore minimo come filtro.
+s5888	Si esegue poco dopo la fine della sessione per chiunque fosse in sala. {{event.percent}} è la quota della durata del video (0–100), {{event.watched_s}} i secondi guardati, {{event.left_at}} il momento dell'uscita. Filtra con “Almeno … %”: un workflow dal 50% per gli interessati, uno dal 90% per l'offerta.
+s5889	Almeno … % guardato
+s5890	0 = chiunque fosse in sala
+s5891	Clic sull'offerta nel webinar
+s5892	Qualcuno clicca sul pulsante dell'offerta nella sala del webinar.
+s5893	Una volta per iscrizione al primo clic (nell'analisi viene contato ogni clic). {{event.offer.title}} e {{event.offer.url}} indicano l'offerta. Un acquisto successivo viene attribuito al webinar se la destinazione è un prodotto.
+s5894	Registrazione del webinar guardata
+s5895	Qualcuno riproduce la registrazione.
+s5896	Una volta per iscrizione, non appena la registrazione è davvero in riproduzione. {{event.percent}} è il punto del video in cui si trovava la persona al primo segnale.
+s5897	Membro uscito dalla community
+s5898	Un'iscrizione alla community termina: disdetta, pagamento non riuscito, rimozione o rimborso.
+s5899	Si avvia non appena l'accesso viene meno. {{event.reason}} indica il motivo (ad es. canceled, payment_failed, removed, refunded). Utile per un'email di saluto, un sondaggio o un'offerta per riconquistare il membro.
+s5900	Vuoto = qualsiasi gruppo
+s5901	Periodo di prova nella community iniziato
+s5902	Qualcuno avvia il periodo di prova gratuito di un piano.
+s5903	Si avvia all'inizio del periodo di prova. {{event.trial_ends_at}} è la fine: puoi così creare un promemoria poco prima.
+s5904	Piano (ID)
+s5905	vuoto = tutti
+s5906	Periodo di prova diventato abbonamento
+s5907	Il primo pagamento dopo il periodo di prova è andato a buon fine.
+s5908	Si avvia una volta per persona, non appena arriva il primo pagamento dopo la prova.
+s5909	Richiesta di adesione inviata
+s5910	Qualcuno chiede di entrare in una community che richiede l'approvazione.
+s5911	Si avvia quando la richiesta finisce in coda. {{event.answers}} contiene le risposte alle tue domande di adesione.
+s5912	Sfida avviata
+s5913	Un membro partecipa a una sfida.
+s5914	Si avvia alla prima partecipazione o al primo check-in.
+s5915	Sfida (ID)
+s5916	Sfida completata
+s5917	Un membro raggiunge l'obiettivo di una sfida.
+s5918	Si avvia all'ultimo check-in necessario. {{event.checkins}} è il numero di check-in.
+s5919	Badge ottenuto
+s5920	Un membro riceve un badge, a mano o in base a una regola.
+s5921	{{event.badge.name}} è il nome, {{event.by}} chi lo ha assegnato (vuoto = automatico).
+s5922	Badge (ID)
+s5923	vuoto = tutti
+s5924	Messaggio community ricevuto
+s5925	Un membro riceve un messaggio oppure scrive al team.
+s5926	Con “Direzione” distingui: “al team” si avvia quando un membro scrive al team (il contatto è allora il mittente), “a un membro” quando qualcuno scrive a lui. {{event.message.text}} è l'inizio del messaggio.
+s5927	Direzione
+s5928	Live call seguita
+s5929	Un membro entra nella sala di una live call.
+s5930	Si avvia una volta per persona e call. {{event.event.title}} è il titolo dell'evento.
+s5931	Evento (ID)
+s5932	vuoto = tutti
+s5933	Pagamento a rate completato
+s5934	L'ultima rata di un piano di pagamento a rate è stata pagata.
+s5935	Si esegue una volta per acquisto, non appena tutte le rate sono pagate. Sono disponibili {{event.plan.name}}, {{event.paid_cents}}, {{event.installments}} e {{event.product.name}}. L'accesso resta permanente: un buon momento per un'email di ringraziamento o un upsell.
+s5936	Solo per il prodotto
+s5937	Pagamento a rate in mora
+s5938	Non è stato possibile addebitare una rata e il piano è andato in mora o è stato disdetto.
+s5939	Si esegue quando Stripe non è riuscito ad addebitare la rata dopo tutti i tentativi (o il cliente termina il piano). {{event.reason}} indica il motivo (payment_failed, unpaid, canceled), {{event.access}} cosa è successo all'accesso (paused, revoked, active), {{event.open_cents}} l'importo residuo ancora aperto.
+s5940	Pagamento non riuscito (abbonamento/rata)
+s5941	Un pagamento di abbonamento o di una rata non è andato a buon fine: è stata aperta una pratica di sollecito.
+s5942	Si esegue una volta per pratica. {{event.billing_url}} è il link firmato alla gestione dell'abbonamento (aggiornare la carta), {{event.product.name}} il prodotto, {{event.amount_cents}} l'importo. La funzione Solleciti invia già da sé un'email: qui puoi in più, ad es., creare un'attività o inviare un promemoria via WhatsApp.
+s5943	Solleciti: pagamento definitivamente non riuscito
+s5944	Stripe non ritenta più o il termine è scaduto: l'accesso è stato sospeso (a seconda dell'impostazione).
+s5945	{{event.access}} indica se l'accesso è stato sospeso (paused, revoked) o è rimasto attivo, {{event.why}} il motivo.
+s5946	Solleciti: pagamento arrivato in seguito
+s5947	Dopo un tentativo non riuscito, il pagamento è poi andato a buon fine.
+s5948	{{event.access_restored}} è vero se un accesso sospeso è stato riattivato. Un buon momento per un “Grazie”.
+s5949	Sollecito per fattura inviato
+s5950	È stato inviato un promemoria di pagamento o un sollecito per una fattura scaduta.
+s5951	Filtro: livello di sollecito (nome). Sono disponibili {{event.label}}, {{event.level}}, {{event.total_cents}} (credito incl. commissioni e interessi), {{event.deadline_at}} e {{event.invoice.number}}: ad es. per un'attività “Chiama” dopo il 2° sollecito.
+s5952	Solo livello di sollecito (chiave, ad es. dunning2)
+s5953	Quiz superato
+s5954	Una persona supera un quiz (anche dopo la verifica di una risposta breve).
+s5955	{{event.percent}} è il risultato, {{event.quiz.title}} il quiz, {{event.attempt}} il numero del tentativo. Con il filtro puoi limitarti a un solo quiz o corso.
+s5956	Solo per il quiz (ID)
+s5957	Quiz non superato
+s5958	Un tentativo è al di sotto della soglia di superamento.
+s5959	{{event.percent}} è il risultato, {{event.attempts_left}} i tentativi rimanenti (vuoto = illimitati). Utile per un'email con consigli di studio.
+s5960	Compito consegnato
+s5961	Qualcuno consegna un compito del corso.
+s5962	{{event.assignment.title}} indica il compito, {{event.attempt}} il numero della consegna. Adatto per una notifica al docente o un'attività per il team.
+s5963	Compito valutato
+s5964	Il docente ha valutato una consegna (superato, non superato, da rivedere).
+s5965	{{event.status}} è passed, failed o revision; {{event.feedback}} il riscontro.
+s5966	Solo il risultato
+s5967	Certificato rilasciato
+s5968	È stato rilasciato un certificato del corso a una persona.
+s5969	{{event.certificate.url}} è la pagina pubblica di verifica, {{event.certificate.pdf_url}} il PDF, {{event.certificate.number}} il numero. Adatto per un'email di congratulazioni, una segnalazione su LinkedIn o un tag “diplomato”.
+s5970	Parola chiave in un commento (Instagram/Facebook)
+s5971	Un commento o una risposta a una storia corrisponde a una regola in Da commento a DM.
+s5972	Il contatto è chi ha commentato (viene creato o riconosciuto). {{event.text}} è il commento, {{event.keyword}} la parola chiave trovata, {{event.dm_sent}} se il messaggio privato è partito, {{event.platform}} instagram o facebook. La regola avvia da sé il modello di workflow scelto: questo trigger serve per flussi aggiuntivi.
+s5973	Solo regola (ID)
+s5974	Solo piattaforma
+s5975	Consenso confermato
+s5976	Un contatto ha dato il consenso: con il double opt-in solo dopo il clic sul link di conferma.
+s5977	Si avvia non appena un consenso è valido: subito con un modulo senza double opt-in, altrimenti solo dopo la conferma. Sono disponibili {{event.channel}}, {{event.purposes}} (lista), {{event.source}} (form, funnel, webinar, community, doi, preferences, manual…) e {{event.doi}} (true con double opt-in). Uso tipico: avviare solo ora la serie di email di benvenuto, assegnare il tag “newsletter”, consegnare il lead magnet.
+s5978	Finalità
+s5979	Consenso revocato
+s5980	Un contatto revoca il consenso: tramite il link di disiscrizione, la pagina delle preferenze o il team.
+s5981	Si avvia a ogni revoca. {{event.channel}} è un canale o “all”, {{event.purposes}} le finalità (vuoto = tutte), {{event.source}} indica come (unsubscribe, preferences, manual…). Uso tipico: informare il team, assegnare il tag “disiscritto”. Gli altri messaggi promozionali non vengono comunque più consegnati.
+s5982	Preventivo inviato
+s5983	Un preventivo viene inviato al contatto.
+s5984	Sono disponibili {{event.quote.number}}, {{event.quote.title}}, {{event.quote.total_cents}} (dopo l'accettazione) e {{event.quote.deal_id}}. Per il follow-up, ad es. con “Attendi” e un'attività per il responsabile.
+s5985	Preventivo aperto
+s5986	Il contatto apre la pagina del preventivo per la prima volta.
+s5987	Preventivo accettato e firmato
+s5988	Il contatto accetta un preventivo sulla pagina del preventivo e lo firma.
+s5989	Preventivo rifiutato
+s5990	Il contatto rifiuta un preventivo.
+s5991	Preventivo scaduto
+s5992	La validità di un preventivo termina senza che il contatto abbia risposto.
+s5993	Fattura del preventivo pagata
+s5994	Viene pagata la fattura di acconto o la fattura creata al momento dell'accettazione.
+s5995	Risposta a una sequenza
+s5996	Un contatto risponde a un'email o a un messaggio di una sequenza di vendita (di solito la sequenza termina da sé).
+s5997	{{event.sequenceId}} e {{event.enrollmentId}} identificano la sequenza. Uso tipico: dare al responsabile un'attività “Leggi la risposta” o far avanzare l'opportunità.
+s5998	Sequenza completata
+s5999	Un contatto ha ricevuto tutti i passaggi di una sequenza di vendita senza rispondere.
+s6000	{{event.sequenceId}} identifica la sequenza. Uso tipico: spostare il contatto in un workflow di nurturing o contrassegnare l'opportunità come “nessun riscontro”.
+s6001	Sequenza terminata
+s6002	L'inserimento in una sequenza termina in anticipo (risposta, appuntamento, opportunità modificata, disiscrizione, errore…).
+s6003	{{event.reason}} indica il motivo: reply, meeting, stage_change, deal_closed, unsubscribed, consent, manual, send_failed, contact_removed o paused_user.
+s6004	Nota di conversazione aggiunta
+s6005	Il riepilogo di una conversazione viene collegato a un'opportunità (a mano o dall'analisi della chiamata).
+s6006	Sono disponibili {{event.note.summary}}, {{event.note.title}}, {{event.note.action_items}} e {{event.dealId}}. Uso tipico: attività di follow-up, messaggio al responsabile o cambio di fase dell'opportunità.
+s6007	Il contatto entra in un segmento
+s6008	Un contatto inizia a soddisfare le condizioni di un segmento (ad es. ha cliccato l'email ma non ha acquistato).
+s6009	Vale per i segmenti con “Monitora ingressi e uscite”. L'appartenenza viene ricalcolata ogni pochi minuti; ogni nuovo ingresso avvia il workflow. All'attivazione i membri già presenti vengono solo memorizzati: non attivano nulla. ID segmento vuoto = qualsiasi segmento monitorato. {{event.segmentName}} indica il segmento.

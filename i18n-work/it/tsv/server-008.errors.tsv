@@ -1,0 +1,229 @@
+s2184	Stripe non ha restituito una pagina di pagamento
+s2185	Sessione non valida
+s2186	Non c'è ancora un account di pagamento: sottoscrivi prima un abbonamento.
+s2187	L'abbonamento è già terminato
+s2188	L'abbonamento è già attivo: il periodo di prova si può prolungare solo mentre è in corso.
+s2189	C'è un abbonamento Stripe attivo: termina prima l'abbonamento (cliente: Disdici, o nella dashboard di Stripe), poi regala il piano.
+s2190	Il cliente non ha autorizzato l'accesso dell'assistenza (Impostazioni → Account cloud → Accesso assistenza).
+s2191	Per confermare, digita esattamente il nome dell'azienda
+s2192	Sub-account mittente non trovato
+s2193	Il testo è troppo breve
+s2194	Il testo è troppo lungo
+s2195	Iscrizione non trovata
+s2196	Si possono ripetere solo le iscrizioni non riuscite con pagamento
+s2197	Questo dominio non è assegnato a un sito web di questo sub-account
+s2198	Modalità lista d'attesa: i piani cloud sono disponibili solo per i clienti cloud esistenti. Nuovi account cloud e nuovi pagamenti sono bloccati.
+s2199	Questo account non appartiene a nessun piano cloud
+s2200	Questo login appartiene a un singolo account cliente: la gestione spetta alla tua agenzia.
+s2201	Solo chi è titolare dell'account può farlo
+s2202	Limite di spazio raggiunto: il tuo piano include {v0} MB per i media (fair use). Elimina dei file o scrivici per averne di più.
+s2203	Questo account cliente non è abilitato per l'assistenza. Il cliente attiva l'accesso in Impostazioni → Account cloud.
+s2204	In modalità cloud questa lista mostra un solo sub-account: scegline uno (i dati dei clienti sono separati).
+s2205	Funziona solo effettuando l'accesso all'interfaccia, non con una chiave.
+s2206	La memoria delle conoscenze viene attivata dall'agenzia: chiedi a loro.
+s2207	Manca l'indirizzo email dell'utente Cognee
+s2208	Manca la password dell'utente Cognee
+s2209	{v0} sub-account condividono ancora dati e {v1} voci/cancellazioni sono in sospeso. Disattiva prima lì la memoria e scegli “Elimina i dati in Cognee”, altrimenti i dati restano sul server e non si possono più eliminare.
+s2210	Inserisci prima l'indirizzo e l'accesso del server Cognee.
+s2211	Configura prima il server Cognee dell'agenzia.
+s2212	In Cognee ci sono ancora dati di questo sub-account. Scegli prima “Elimina i dati in Cognee”, poi cambia l'accesso: i dati appartengono all'utente Cognee precedente.
+s2213	In Cognee ci sono ancora dati di questo sub-account. Scegli prima “Elimina i dati in Cognee”, poi rimuovi l'accesso.
+s2214	La memoria delle conoscenze non è attiva per questo sub-account (Impostazioni → Memoria).
+s2215	In questo sub-account i membri non possono interrogare la memoria.
+s2216	Per questa selezione non ci sono dati condivisi in memoria (o le tue aree non lo consentono).
+s2217	Il server Cognee non è ancora configurato (Agenzia → Integrazioni → Configurazione).
+s2218	Il server Cognee non ha un controllo degli accessi: la ricerca è bloccata finché il problema non viene risolto.
+s2219	Troppe domande alla memoria: attendi un momento.
+s2220	Le “Note memorizzate” non sono abilitate in questo sub-account (Impostazioni → Memoria).
+s2221	Non hai il permesso di memorizzare (Impostazioni o Wiki).
+s2222	Nessun accesso alle note memorizzate.
+s2223	Nota non trovata
+s2224	La memoria delle conoscenze non è attiva.
+s2225	Il server Cognee non è ancora configurato.
+s2226	Conferma (confirm: true): i dati in Cognee verranno eliminati definitivamente.
+s2227	Termina prima la condivisione: {v0}
+s2228	Quest'area non è abilitata per te o per il tuo piano
+s2229	Canale non trovato
+s2230	Messaggio non trovato
+s2231	Pagina non trovata
+s2232	Gruppo non trovato
+s2233	Sfida non trovata
+s2234	Canale per il post di benvenuto non trovato
+s2235	Post per “Inizia da qui” non trovato
+s2236	Programma partner non trovato
+s2237	Solo i membri del gruppo possono diventare admin o moderatori
+s2238	Video: il caricamento non è completato o non ti appartiene
+s2239	Video: un link oppure un file
+s2240	In questo gruppo il caricamento di video è disattivato: inserisci un link.
+s2241	Sondaggio non trovato
+s2242	In questo gruppo il caricamento è disattivato
+s2243	La pagina è rimasta aperta troppo a lungo. Ricaricala.
+s2244	Caricamento non trovato
+s2245	Badge non trovato
+s2246	Sono possibili al massimo 60 badge per gruppo
+s2247	Punti: un numero tra -10000 e 10000 (non 0)
+s2248	Questa persona non è membro del gruppo
+s2249	Vantaggio non trovato
+s2250	Sono possibili al massimo 100 vantaggi per gruppo
+s2251	Questo vantaggio non è un download
+s2252	Comunicazione non trovata
+s2253	Si possono ritirare solo le comunicazioni programmate
+s2254	Conferma di poter contattare e salvare le persone della lista (ad es. perché si sono unite spontaneamente alla tua community)
+s2255	Non c'è nulla da importare: tutte le righe sono non valide, duplicate o già membri
+s2256	Questa richiesta non è più aperta
+s2257	Questo link di adesione non è valido o è scaduto: ricomincia l'adesione
+s2258	Questo prodotto non appartiene all'abbonamento scelto
+s2259	Questa adesione non è più aperta
+s2260	Questo link di invito è già esaurito: aderisci senza usarlo
+s2261	Questo piano ha ancora {v0} membri o richieste aperte: disattivalo invece di eliminarlo
+s2262	Indica un contatto o un indirizzo email
+s2263	Abbonamento non trovato
+s2264	Questo abbonamento non è attivo
+s2265	Questo abbonamento è già attivo
+s2266	Invito non trovato
+s2267	Codice sconto non trovato
+s2268	Area membri non disponibile
+s2269	Scegli un canale.
+s2270	Questo canale è ancora bloccato per te.
+s2271	Questa area membri non esiste
+s2272	Icona non trovata
+s2273	Le notifiche non sono configurate su questo server
+s2274	Il link deve iniziare con https:// (ad es. Zoom o Jitsi)
+s2275	{v0}: data non valida
+s2276	Corso non trovato
+s2277	Il canale non appartiene a questo gruppo
+s2278	Manca l'inizio
+s2279	Dimensione: {v0} o un numero
+s2280	Responsabile: l'utente non ha accesso a questo sub-account
+s2281	Indica un nome o un dominio
+s2282	Il dominio {v0} appartiene già a “{v1}”
+s2283	Azienda non trovata
+s2284	Il nome non può essere vuoto
+s2285	Il dominio {v0} appartiene già a “{v1}”: unire le aziende?
+s2286	Al massimo 20.000 righe alla volta
+s2287	Manca la colonna per nome, dominio o sito web
+s2288	Il Companion appartiene a una persona: effettua l'accesso.
+s2289	Per la voce in tempo reale crea una connessione “Google Gemini” con chiave API (Impostazioni → Provider IA).
+s2290	È già in corso una conversazione in tempo reale.
+s2291	Al momento ci sono troppe conversazioni in tempo reale: riprova tra poco.
+s2292	Questa connessione non esiste o non supporta la sintesi vocale
+s2293	Check-in non trovato
+s2294	ids: indica le aziende scelte
+s2295	Il modulo Composio non è installato.
+s2296	L'assistente IA non è installato.
+s2297	Nessuna azione delle app è ancora autorizzata per l'IA (App → Composio → IA e MCP).
+s2298	Manca tool (slug da mode=search)
+s2299	mode deve essere connections, search o execute
+s2300	Trigger non trovato
+s2301	Questa app non è connessa in questo sub-account (App → Composio → Connetti).
+s2302	L'evento appartiene a un'altra app.
+s2303	Le impostazioni non sono compatibili: {v0}
+s2304	La chiave API di Composio non sembra corretta (Composio → Settings → API Keys).
+s2305	L'azione {v0} non è autorizzata per IA e MCP (App → Composio → IA e MCP).
+s2306	{v0} non è connesso in questo sub-account (App → Composio → Connetti).
+s2307	I dati per {v0} non sono compatibili: {v1}
+s2308	Composio non ha restituito un webhook secret.
+s2309	Non è ancora stata inserita una chiave API di Composio.
+s2310	Le app si possono connettere solo dopo aver effettuato l'accesso nel browser.
+s2311	{v0} non richiede una connessione: le azioni funzionano subito.
+s2312	Composio non offre un accesso già pronto per {v0}. Creane uno nella dashboard di Composio in “Auth Configs” (ad es. con una tua app OAuth) e riprova.
+s2313	L'azione {v0} non è autorizzata per IA e MCP.
+s2314	Google Sheets non è connesso (App → Connessioni dirette).
+s2315	Manca l'app Google OAuth dell'agenzia (Agenzia → Integrazioni).
+s2316	Accesso Google scaduto o revocato: riconnetti Google Sheets.
+s2317	La connessione è possibile solo dopo aver effettuato l'accesso nel browser.
+s2318	L'agenzia non ha ancora inserito un'app Google OAuth (Agenzia → Integrazioni).
+s2319	Link o ID del foglio non valido
+s2320	Google non ha creato alcun foglio.
+s2321	Nella prima riga non è stata trovata una colonna “Email” o “Telefono”.
+s2322	Salva prima le credenziali.
+s2323	Chiave: lettere, cifre e : _ . - /
+s2324	Indica la prova (ad es. “consenso dato al telefono il 12.03.”): senza prova un consenso non ha valore
+s2325	Questa conferma non è più aperta
+s2326	Impossibile inviare l'email (contatto senza indirizzo email o invio non configurato)
+s2327	ids: indica i contatti scelti
+s2328	name: manca il nome del file
+s2329	Tipo di file non consentito (immagini, PDF, testo, CSV, Word, Excel, PowerPoint, OpenDocument)
+s2330	Il file è troppo grande (al massimo {v0} MB)
+s2331	Il contenuto non corrisponde al tipo di file
+s2332	La nota non appartiene a questo contatto
+s2333	Al massimo {v0} file per contatto
+s2334	Lo spazio per i documenti dei contatti è pieno
+s2335	Solo chi ha caricato il file può modificarlo
+s2336	Solo chi ha caricato il file può eliminarlo
+s2337	Il campo “{v0}” è nascosto per te: non puoi modificarlo
+s2338	Chiavi non valide
+s2339	Il contatto non ha consentito le notifiche
+s2340	Il link deve iniziare con https://
+s2341	Nessun dispositivo raggiungibile (notifiche disattivate)
+s2342	Indica nome, email o telefono
+s2343	Chiave: solo a-z, 0-9 e _
+s2344	La chiave esiste già
+s2345	Link di disiscrizione non valido
+s2346	Dopo l'invio i firmatari non si possono più modificare
+s2347	Al massimo {v0} firmatari
+s2348	Firmatario {v0}: non valido
+s2349	Firmatario {v0}: l'indirizzo email manca o non è valido
+s2350	Firmatario {v0}: questo indirizzo email è già nella lista
+s2351	Firmatario non trovato
+s2352	In questo momento non è il turno di firma di questa persona
+s2353	Questo contratto è completato
+s2354	I contratti con più firmatari vengono inviati via email
+s2355	Questo contratto si firma tramite i link personali dei firmatari
+s2356	Questo contratto è già completato
+s2357	Non è ancora il tuo turno: ti invieremo un'email appena potrai firmare
+s2358	Hai già risposto
+s2359	Acconsenti alla firma
+s2360	Manca la firma
+s2361	I contratti firmati restano invariati
+s2362	Dopo l'invio il testo non si può più modificare: crea un nuovo contratto o stornalo
+s2363	Si possono eliminare solo bozze o contratti stornati
+s2364	Scegli prima un contatto
+s2365	La password è troppo lunga
+s2366	Troppi tentativi, attendi un momento
+s2367	Troppi tentativi non riusciti per questo account: riprova tra 15 minuti
+s2368	Troppi tentativi non riusciti: riprova tra 15 minuti
+s2369	Email già in uso
+s2370	Non puoi rimuovere il tuo ruolo di admin
+s2371	Non puoi eliminare il tuo stesso account
+s2372	Impossibile eliminare l'ultimo sub-account
+s2373	Le chiavi API non possono creare chiavi
+s2374	L'URL deve iniziare con http(s)://
+s2375	I codici sconto funzionano solo per i prodotti una tantum
+s2376	Sconto: manca l'importo in centesimi
+s2377	Quantità: da 1 a {v0}
+s2378	Validità: da 0 (illimitata) a 3650 giorni
+s2379	L'IA non ha restituito una bozza di corso utilizzabile: riprova
+s2380	La bozza del corso manca o è vuota
+s2381	Cohort non trovata
+s2382	Lezione non trovata
+s2383	Si possono modificare solo le risposte del team
+s2384	Percorso formativo non trovato
+s2385	Indica un contatto o un'email valida
+s2386	Il percorso formativo non ha ancora corsi
+s2387	Gruppo della community non trovato
+s2388	Questa cohort è al completo
+s2389	Video non trovato
+s2390	Durata non valida
+s2391	L'immagine supera 2 MB
+s2392	Il contenuto del file non corrisponde al tipo di immagine
+s2393	Senza ffmpeg non si può estrarre l'immagine di copertina dal video: carica un'immagine.
+s2394	ffmpeg non è riuscito a estrarre un'immagine dal video
+s2395	Il file dei sottotitoli supera {v0} KB
+s2396	Sottotitoli non trovati
+s2397	File da scaricare non trovato
+s2398	L'URL del video deve iniziare con https://
+s2399	Video non trovato o caricamento non ancora completato
+s2400	Questo indirizzo è già in uso
+s2401	Modulo non trovato
+s2402	Il modulo non appartiene a questo corso
+s2403	La lezione non appartiene a questo corso
+s2404	Anteprima non disponibile
+s2405	Il pagamento a rate è disponibile solo per i prodotti una tantum (nessun abbonamento)
+s2406	Al massimo 6 piani per prodotto
+s2407	Piano non trovato
+s2408	Acquisto non trovato
+s2409	All'acquisto non è ancora assegnato un contatto
+s2410	Questo piano è già terminato
+s2411	Questo piano di pagamento non esiste (più)
+s2412	Il pagamento a rate è disponibile solo per i prodotti una tantum

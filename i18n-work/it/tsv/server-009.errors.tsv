@@ -1,0 +1,264 @@
+s2413	I codici sconto non valgono con il pagamento a rate: scegli “una tantum” o togli il codice
+s2414	Ticket non trovato
+s2415	Il testo richiede il segnaposto {{nps_link}}
+s2416	Scegli dei tag o una smart list
+s2417	Tipo di oggetto non trovato
+s2418	Icona non valida
+s2419	Nome interno: p_ seguito da a-z, 0-9, _
+s2420	Esiste già un oggetto “{v0}”
+s2421	Al massimo {v0} oggetti personalizzati
+s2422	Proprietà di visualizzazione: scegli una proprietà di tipo testo, email, telefono, URL, numero o data
+s2423	{v0} ha ancora {v1} record: conferma per eliminare (force=1)
+s2424	Nessuna colonna corrisponde alle proprietà ({v0})
+s2425	Valore personalizzato non trovato
+s2426	{v0}: inserisci un testo
+s2427	{v0} è troppo lungo (al massimo {v1} caratteri)
+s2428	Manca il nome
+s2429	Chiave: solo lettere minuscole, cifre e trattino basso; deve iniziare con una lettera (ad es. telefon_hotline)
+s2430	La chiave “{v0}” esiste già
+s2431	Al massimo {v0} valori personalizzati per sub-account
+s2432	Chiave: solo lettere minuscole, cifre e trattino basso; deve iniziare con una lettera
+s2433	Manca il valore
+s2434	Campo non trovato
+s2435	Questo campo non fornisce testo
+s2436	Valore personalizzato non trovato: crealo prima, poi sceglilo come destinazione
+s2437	Questa destinazione esiste già
+s2438	Destinazione non trovata
+s2439	Opportunità non trovata
+s2440	ids: indica le opportunità scelte
+s2441	La fase non appartiene alla pipeline
+s2442	Manca stage_id
+s2443	Al massimo {v0} smart tag
+s2444	Smart tag non trovato
+s2445	La demo è in preparazione: riprova tra qualche secondo.
+s2446	Caricamento possibile solo nel browser o con una chiave dell'agenzia
+s2447	Manca il file (pacchetto di aggiornamento come dati grezzi nel body)
+s2448	Manca x-version (ad es. 1.2.0)
+s2449	x-signature: contenuto del file .sig (Base64)
+s2450	Invia x-notes con codifica URL
+s2451	Fonte: smart list, tag o contatti selezionati
+s2452	Scegli almeno un tag
+s2453	Scegli almeno un contatto
+s2454	Messaggio per la segreteria non trovato
+s2455	Lista chiamate non trovata
+s2456	Indica data e ora della richiamata
+s2457	La richiamata è nel passato
+s2458	La richiamata è tra più di un anno
+s2459	Persona non trovata
+s2460	Un messaggio si può lasciare solo nelle chiamate in uscita
+s2461	Scegli un messaggio per la segreteria (Chiamate → Audio, tipo “Voicemail drop”)
+s2462	L'ID del canale “{v0}” non è valido (clic destro sul canale → Copia ID)
+s2463	Il token del bot non sembra valido (Developer Portal → Bot → Reset Token)
+s2464	Il contatto non ha ancora scritto tramite Discord
+s2465	Troppo lungo per Discord: {v0} caratteri su max {v1}
+s2466	Il contatto ha attivato “Non disturbare”
+s2467	Link: inseriscilo con https://
+s2468	Il progetto {v0} non esiste
+s2469	Questo link è già assegnato a un altro progetto
+s2470	Il progetto non esiste
+s2471	Questo sollecito è già stato gestito
+s2472	Sollecito non trovato
+s2473	Si possono modificare solo le bozze
+s2474	La fattura non è in sospeso
+s2475	Per questa fattura è attivo il blocco solleciti
+s2476	Un sollecito per questa fattura è già in attesa di approvazione
+s2477	Tutti i livelli di sollecito sono già stati usati
+s2478	Non è ancora necessario alcun sollecito
+s2479	Caso non trovato
+s2480	Questo caso è chiuso
+s2481	Impossibile inviare il messaggio
+s2482	Per questo caso non si può riprovare
+s2483	Questo caso è già chiuso
+s2484	Al caso manca il contatto o il prodotto
+s2485	Si possono gestire solo i prodotti in abbonamento (mensili/annuali)
+s2486	Si può passare solo ad altri prodotti in abbonamento attivi di questo sub-account
+s2487	Si può passare solo a prodotti nella stessa valuta
+s2488	Indirizzo email non valido
+s2489	Troppe email di prova: riprova tra qualche minuto
+s2490	Manca la sezione
+s2491	Al massimo 200 sezioni salvate
+s2492	Manca external_id
+s2493	Manca messages
+s2494	Al massimo 500 messaggi per chiamata
+s2495	Si possono eliminare solo le bozze
+s2496	{v0} non sembra valido{v1}
+s2497	{v0}: indirizzo email non valido
+s2498	{v0}: compila tutti i campi obbligatori
+s2499	Manca l'email del mittente: deve essere confermata presso il provider
+s2500	La configurazione di {v0} non è ancora completa
+s2501	Firma SNS non valida
+s2502	Indirizzo di conferma imprevisto
+s2503	Sottoscrizione SNS non confermata
+s2504	Nessun ticket con questo codice
+s2505	Data nel formato AAAA-MM-GG
+s2506	Stato sconosciuto. Consentiti: neu, bestaetigt, in_arbeit, behoben, ausgeliefert, abgelehnt (richieste: {v0})
+s2507	Manca duplicate_of (ID o numero del ticket originale)
+s2508	Troppe segnalazioni di errori: attendi un momento
+s2509	Richiesta non trovata
+s2510	Hai appena inviato moltissime segnalazioni: attendi un momento
+s2511	Qui non puoi rispondere
+s2512	Questa segnalazione non si può riaprire
+s2513	Questa richiesta è stata unita a un'altra: vota quella di destinazione
+s2514	Questa richiesta è stata unita a un'altra
+s2515	ids: indica i campi scelti
+s2516	Campo sconosciuto
+s2517	Nome: a-z, 0-9 e . _ -, deve iniziare con una lettera (2–60 caratteri).
+s2518	Questo flag esiste già.
+s2519	Flag non trovato
+s2520	Troppe domande in poco tempo: attendi un minuto
+s2521	Di' in breve cosa vuoi sapere.
+s2522	Troppo grande
+s2523	Troppe richieste: riprova tra qualche minuto
+s2524	Troppi dati per una sola bozza
+s2525	Questo link è scaduto
+s2526	Scegli un prodotto da far pagare
+s2527	Il Site Key non sembra corretto (si trova nella dashboard di Cloudflare, alla voce Turnstile)
+s2528	Il Secret Key non sembra corretto
+s2529	“{v0}”: il campo del contatto “{v1}” è protetto, un modulo non può impostarlo
+s2530	Invio non trovato
+s2531	“{v0}”: manca il file
+s2532	“{v0}”: tipo di file non consentito (immagini, PDF, Office, ZIP, TXT)
+s2533	“{v0}”: file più grande di {v1} {v2}
+s2534	“{v0}”: il contenuto del file non corrisponde al tipo di file
+s2535	Compila “{v0}”
+s2536	Inserisci prima le chiavi Turnstile (Moduli → Sicurezza)
+s2537	Scegli un obiettivo: modulo, appuntamento, acquisto o pagina
+s2538	La pagina di destinazione deve essere diversa da quella testata
+s2539	Pagina di destinazione non trovata
+s2540	Scegli una pagina di destinazione o un URL di destinazione
+s2541	Al massimo 4 varianti (A–D)
+s2542	Test non trovato
+s2543	Variante non trovata
+s2544	Per questa pagina esiste già un test aperto
+s2545	Il test è terminato
+s2546	La ripartizione deve dare in totale 100% (ora {v0}%)
+s2547	La variante A è la pagina online: modificala nella scheda “Contenuto”
+s2548	La variante A (originale) non si può eliminare
+s2549	Il test è terminato: creane uno nuovo
+s2550	Servono almeno due varianti
+s2551	Il test non è in corso
+s2552	Il vincitore di questo test è già stato deciso
+s2553	Scegli una variante
+s2554	Dominio già connesso
+s2555	Questo è l'indirizzo dell'app stessa
+s2556	Percorso già in uso
+s2557	Nessun accesso allo Studio IA
+s2558	Lo Studio IA non è incluso in questo piano
+s2559	È ancora in corso: interrompi prima l'elaborazione
+s2560	Risultato non trovato
+s2561	In un post social si possono inserire solo immagini e video
+s2562	Il Social Planner non è disponibile
+s2563	Manca il file
+s2564	File più grande di {v0} MB
+s2565	Manca il tipo
+s2566	Al massimo 50 modelli
+s2567	Solo nell'interfaccia
+s2568	È già in corso un'importazione
+s2569	Buono regalo non trovato
+s2570	Né email del destinatario né contatto: a chi va inviato il buono regalo?
+s2571	L'email del destinatario non è valida
+s2572	La data di scadenza deve essere nel futuro
+s2573	Data di scadenza non valida
+s2574	Manca l'importo (positivo: ricarica, negativo: detrai)
+s2575	Si possono detrarre al massimo {v0}
+s2576	Questo codice del buono regalo non esiste
+s2577	Su questa fattura non c'è nulla in sospeso
+s2578	Indica il repository come proprietario/nome, ad es. acme/website
+s2579	Non sembra un token di GitHub (github_pat_… o ghp_…).
+s2580	GitHub non è raggiungibile.
+s2581	Il profilo dell'attività su Google non è connesso (Impostazioni → Recensioni)
+s2582	Accesso Google scaduto: riconnetti il profilo dell'attività
+s2583	Scegli prima la sede del profilo dell'attività (Impostazioni → Recensioni)
+s2584	Il profilo dell'attività su Google non è connesso
+s2585	Account o sede non validi
+s2586	La sede non appartiene a questo account
+s2587	Questa recensione non proviene dal profilo dell'attività connesso: usa prima “Recupera ora”
+s2588	L'URL dell'immagine deve iniziare con https://
+s2589	Tipo di pulsante sconosciuto
+s2590	Manca il link per “{v0}” (https://…)
+s2591	Google non raggiungibile: {v0}
+s2592	Le recensioni di Google non sono configurate (connetti un account Google oppure inserisci chiave API e Place ID)
+s2593	Chiave API non valida (di solito inizia con “AIza”)
+s2594	Place ID non valido (ad es. ChIJ…)
+s2595	Inserisci prima la chiave API
+s2596	L'health score è disattivato
+s2597	Questo modello è già stato caricato in questo sub-account
+s2598	Stipendio non valido (in centesimi)
+s2599	IBAN non valido
+s2600	Dipendente non trovato
+s2601	Nessun accesso a “Personale (dipendenti, assenze)”: l'area deve essere abilitata espressamente per questo login
+s2602	Regione non valida
+s2603	Massimo di giorni riportabili: da 0 a 60
+s2604	Solo gli amministratori e le persone già autorizzate possono modificare la lista di chi ha accesso ai dati sensibili
+s2605	Una delle persone non ha accesso a questo sub-account
+s2606	Questo login non ha accesso al sub-account
+s2607	Questo login appartiene già a un altro dipendente
+s2608	Indirizzo email non valido
+s2609	Tipo di impiego: {v0}
+s2610	Giorni lavorativi come lista da 1 (lunedì) a 7 (domenica)
+s2611	Regione non valida (ad es. BE, BY, NW)
+s2612	Il superiore non ha accesso al sub-account
+s2613	Modifica i campi sensibili tramite PUT /api/hr/employees/:id/sensitive
+s2614	Il file non è presente sul server
+s2615	Documento non trovato
+s2616	Richiesta non trovata
+s2617	Tipo di assenza: {v0}
+s2618	Indica il periodo nel formato AAAA-MM-GG
+s2619	Una richiesta può coprire al massimo un anno
+s2620	Il dipendente non è attivo
+s2621	Le ferie nel passato possono essere inserite solo dall'ufficio del personale
+s2622	Nel periodo non ci sono giorni lavorativi (fine settimana, festività o giorno non lavorativo)
+s2623	Esiste già un'assenza in data {v0}
+s2624	Su questa richiesta è già stata presa una decisione
+s2625	Non puoi approvare le tue stesse richieste
+s2626	Solo l'ufficio del personale e i superiori possono decidere sulle richieste
+s2627	Questa richiesta non è più attiva
+s2628	Puoi ritirare solo le tue richieste
+s2629	Le assenze già iniziate o passate possono essere modificate solo dall'ufficio del personale
+s2630	Si possono modificare solo le richieste aperte o approvate
+s2631	Non puoi modificare le tue assenze già approvate
+s2632	Periodo non valido (from/to nel formato AAAA-MM-GG)
+s2633	Al massimo un anno alla volta
+s2634	Serve almeno un punto
+s2635	Al massimo 60 punti
+s2636	Scadenza: da -730 a 730 giorni
+s2637	Scegli un modello
+s2638	Punto non trovato
+s2639	Checklist non trovata
+s2640	Solo gli amministratori e le persone autorizzate ai dati sensibili possono eliminare i dati dei dipendenti
+s2641	Il tuo login non è ancora assegnato a un dipendente
+s2642	Il tuo login non è ancora assegnato a un dipendente: rivolgiti all'ufficio del personale
+s2643	Questo punto non spetta a te
+s2644	Scegli almeno una parte
+s2645	Il token salvato non è leggibile: inseriscilo di nuovo
+s2646	HubSpot non è raggiungibile (nessuna risposta entro {v0} secondi): riprova più tardi
+s2647	HubSpot al momento non è disponibile ({v0}): riprova più tardi
+s2648	Impossibile verificare il token di HubSpot: {v0}
+s2649	È in corso un'importazione
+s2650	Questa importazione non è in corso
+s2651	La regola non esiste più
+s2652	Workflow non trovato
+s2653	Al massimo 100 regole per sub-account
+s2654	Meta non è configurato (Impostazioni → Canali)
+s2655	Instagram non è configurato (Impostazioni → Canali)
+s2656	Facebook non è configurato (Impostazioni → Canali)
+s2657	{v0}: il campo “comments” si può sottoscrivere anche nell'app Meta in Webhooks → Instagram
+s2658	Non sono configurati né una pagina Facebook né un account Instagram (Impostazioni → Canali)
+s2659	Ancora nessun dato di prova ricevuto
+s2660	Firma mancante o non valida
+s2661	Il workflow non è attivo
+s2662	Nessun dato di contatto trovato (email, telefono o nome): controlla la corrispondenza dei campi
+s2663	Questo contatto non è bloccato
+s2664	Questa ubicazione esiste già
+s2665	Ubicazione non trovata
+s2666	In questa ubicazione c'è ancora merce: spostala prima
+s2667	L'ubicazione ha movimenti: disattivala invece di eliminarla
+s2668	Codice articolo: consentiti lettere, cifre e . - _ /
+s2669	Il codice articolo {v0} esiste già
+s2670	L'EAN non è valido (8, 12, 13 o 14 cifre con cifra di controllo corretta)
+s2671	Giacenza minima non valida
+s2672	Quantità di riordino non valida
+s2673	Un articolo non può essere la variante di sé stesso
+s2674	Articolo principale non trovato
+s2675	L'articolo ha movimenti di magazzino: disattivalo invece di eliminarlo
+s2676	L'articolo è presente in un ordine: disattivalo invece di eliminarlo

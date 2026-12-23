@@ -1,0 +1,207 @@
+s4762	Flusso e logica
+s4763	Dati e formattazione
+s4764	Contatti e CRM
+s4765	Vendite e appuntamenti
+s4766	Messaggi e notifiche
+s4767	Pagamenti e contratti
+s4768	Contenuti, corsi e community
+s4769	Webhook e API
+s4770	App (dirette)
+s4771	App (Composio, Nango, MCP)
+s4772	Contatto
+s4773	Messaggi e chiamate
+s4774	Appuntamenti e vendite
+s4775	Pagamento
+s4776	Moduli, pagine e link
+s4777	Ora e data
+s4778	Corsi, community e recensioni
+s4779	Assistenza e ticket
+s4780	Sistema e integrazioni
+s4781	Invia email
+s4782	Invia un'email (testo o designer) al contatto.
+s4783	Oggetto e testo con segnaposto come {{contact.first_name}}. Con il designer email si crea l'HTML; il link di disiscrizione viene aggiunto automaticamente. “Non disturbare” viene rispettato.
+s4784	Invia SMS
+s4785	Invia un SMS al numero di telefono del contatto.
+s4786	Testo con segnaposto, fino a 160 caratteri per SMS. Servono un provider SMS (Impostazioni → Canali) e un numero nel contatto.
+s4787	Invia WhatsApp
+s4788	Invia un messaggio WhatsApp o un modello approvato.
+s4789	Entro 24 ore dall'ultimo messaggio del contatto puoi inviare testo libero, altrimenti solo un modello approvato da Meta.
+s4790	Invia Telegram
+s4791	Invia un messaggio Telegram a un contatto connesso.
+s4792	Il contatto deve aver prima scritto al bot (ad es. tramite un link di avvio). Sono possibili testo, link a un'immagine e pulsanti.
+s4793	Invia Discord
+s4794	Invia un messaggio Discord a un contatto connesso.
+s4795	Il contatto deve essere connesso al bot Discord (Impostazioni → Canali).
+s4796	Push al contatto
+s4797	Invia una notifica web push al contatto.
+s4798	Funziona per i contatti che hanno consentito le notifiche nell'area membri.
+s4799	Notifica a Slack/Discord
+s4800	Pubblica in un canale Slack o Discord (webhook).
+s4801	URL del webhook in App → Connessioni dirette. Titolo e testo con segnaposto. Per Slack con token del bot vedi “Slack: messaggio nel canale”.
+s4802	Avvisa il team
+s4803	Invia un'email al team (ad es. “Nuovo lead”).
+s4804	Destinatario vuoto = email aziendale del sub-account. Per avvisi mirati in-app/push ai collaboratori: “Notifica interna”.
+s4805	Richiedi recensione
+s4806	Chiede al contatto una recensione via email o SMS.
+s4807	Usa il link per le recensioni e il testo da Recensioni → Impostazioni.
+s4808	Attendi
+s4809	Mette in pausa il flusso: per un certo tempo, fino a una data, a una data del contatto o a un giorno della settimana.
+s4810	Modalità: una durata (minuti, ore, giorni), una data fissa, una data da un campo del contatto (ad es. 3 giorni prima del compleanno, ogni anno) o il prossimo giorno della settimana consentito a un certo orario. Tutti gli orari sono nel fuso orario del sub-account e tengono conto dell'ora legale.
+s4811	Se / Altrimenti
+s4812	Dirama il flusso in base a condizioni o a un'espressione.
+s4813	Condizioni: campi del contatto, tag, dati dell'evento (event.…) e variabili (var.…) con confronti come “è uguale a”, “maggiore di”, “inizia con”, “nella lista”. In alternativa un'espressione, ad es. contact.custom.budget > 1000 && "vip" in contact.tags.
+s4814	Obiettivo raggiunto? → Fine
+s4815	Termina il flusso per il contatto non appena l'obiettivo è raggiunto.
+s4816	Se la condizione è soddisfatta (ad es. tag “appuntamento-prenotato”), il workflow termina qui. Con “Obiettivo raggiunto → salta” puoi invece saltare a un altro passaggio.
+s4817	Fine
+s4818	Termina il flusso in questo punto.
+s4819	Utile nelle diramazioni quando un percorso non deve proseguire.
+s4820	Aggiungi a un altro workflow
+s4821	Inserisce il contatto in un altro workflow attivo.
+s4822	Il workflow di destinazione deve essere attivo e ammettere il contatto (rientro nelle impostazioni).
+s4823	Rimuovi dal workflow
+s4824	Ferma il contatto in un altro workflow.
+s4825	Termina le esecuzioni in corso e in attesa di questo contatto nel workflow scelto.
+s4826	Aggiungi tag
+s4827	Aggiunge uno o più tag al contatto.
+s4828	I tag attivano a loro volta i workflow (“Tag aggiunto”). I nuovi tag vengono creati automaticamente.
+s4829	Rimuovi tag
+s4830	Rimuove tag dal contatto.
+s4831	I tag non presenti vengono ignorati.
+s4832	Imposta campo
+s4833	Imposta un valore in un campo del contatto o in un campo personalizzato.
+s4834	Il valore può contenere segnaposto. Più campi insieme: “Imposta più campi”.
+s4835	Non disturbare
+s4836	Attiva o disattiva “Non disturbare”.
+s4837	Vale per tutti i canali. Per singolo canale: “DND per canale”.
+s4838	Aggiungi nota
+s4839	Crea una nota nel contatto.
+s4840	Testo con segnaposto; compare nella cronologia del contatto.
+s4841	Crea attività
+s4842	Crea un'attività per il team.
+s4843	Titolo, descrizione e scadenza in giorni. Assegnazione tramite “Assegna utente” (round robin).
+s4844	Crea azienda/record
+s4845	Crea un'azienda o un record di un oggetto personalizzato.
+s4846	Proprietà con segnaposto; se vuoi, collegamento immediato al contatto.
+s4847	Modifica azienda/record
+s4848	Cambia le proprietà di un'azienda o di un record.
+s4849	Il record proviene dall'evento o dal collegamento del contatto.
+s4850	Collega record
+s4851	Collega tra loro dei record (ad es. contatto con azienda).
+s4852	Con etichetta facoltativa (ad es. “Amministratore delegato”).
+s4853	Crea ticket
+s4854	Crea un ticket di supporto per il contatto.
+s4855	Oggetto, priorità, categoria e team; i tempi SLA decorrono dalla creazione.
+s4856	Modifica ticket / escalation
+s4857	Cambia stato, priorità, team o assegnatario di un ticket.
+s4858	Con nota e notifica all'assegnatario; possibile il round robin per gli assegnatari.
+s4859	Crea opportunità
+s4860	Crea un'opportunità in una pipeline.
+s4861	Pipeline, fase, nome e valore (€). Se il nome è vuoto si usa il nome del contatto.
+s4862	Sposta opportunità
+s4863	Sposta l'opportunità aperta in un'altra fase.
+s4864	Crea l'opportunità se non ce n'è ancora una aperta (disattivabile).
+s4865	Stato opportunità
+s4866	Imposta un'opportunità come vinta, persa, abbandonata o aperta.
+s4867	Facoltativo: solo in una pipeline specifica.
+s4868	Chiama webhook
+s4869	Invia i dati del contatto e dell'evento a un URL via HTTP.
+s4870	POST con JSON {contact, event, location} oppure GET. Per header, body, mappatura della risposta e ripetizioni personalizzati: “Richiesta HTTP”.
+s4871	Crea issue GitHub per Codex
+s4872	Crea una issue GitHub che Codex prende in carico come attività.
+s4873	Repository, titolo, descrizione e istruzioni per Codex.
+s4874	Crea post social
+s4875	Crea un post (bozza o immediato) nel Social Planner.
+s4876	Scegli i canali, testo con segnaposto. Come bozza, il post finisce in Postiz per l'approvazione.
+s4877	Crea post Google
+s4878	Pubblica un post sul profilo dell'attività su Google.
+s4879	Serve la connessione Google in Impostazioni → Profilo Google.
+s4880	Concedi accesso al corso
+s4881	Dà al contatto l'accesso a un corso.
+s4882	Il contatto riceve il link di accesso all'area membri.
+s4883	Revoca accesso al corso
+s4884	Revoca l'accesso al corso.
+s4885	L'avanzamento resta salvato nel caso l'accesso venga ridato in seguito.
+s4886	Crea short da un video
+s4887	Genera short da un video lungo (Video Studio).
+s4888	Link del video con segnaposto.
+s4889	Ricicla video
+s4890	Trasforma un video in testi per blog, newsletter e social.
+s4891	Usa la trascrizione del video e l'IA.
+s4892	Genera testo IA
+s4893	Fa scrivere un testo all'IA e lo salva (campo, nota, bozza email).
+s4894	Prompt con segnaposto; conta nel limite mensile dell'assistente IA.
+s4895	Esegui agente IA
+s4896	Fa svolgere un'attività a un agente IA con tutti gli strumenti.
+s4897	L'agente usa i permessi del sub-account; le modifiche sono visibili nel registro.
+s4898	Genera immagine IA
+s4899	Crea un'immagine nello Studio IA.
+s4900	Prompt con segnaposto; il risultato finisce nella libreria media.
+s4901	Genera video IA
+s4902	Crea un video nello Studio IA.
+s4903	Da testo a voce
+s4904	Converte il testo in parlato.
+s4905	Voce e modello dallo Studio IA.
+s4906	Esegui azione app (Composio)
+s4907	Esegue un'azione in una delle oltre 250 app tramite Composio.
+s4908	Scegli l'app, cerca l'azione, compila i campi. Risultato come {{event.app_result.…}}.
+s4909	Agente IA con app (Composio)
+s4910	Un'IA svolge un'attività nelle app approvate.
+s4911	Solo le azioni della lista consentita in App → IA e MCP.
+s4912	Chiamata API tramite Nango
+s4913	Una chiamata API qualsiasi in un'app connessa tramite Nango.
+s4914	Integrazione, metodo, percorso, query, body; risposta come {{event.nango_result.…}}.
+s4915	Esegui strumento MCP
+s4916	Richiama uno strumento di un server MCP esterno.
+s4917	Scegli server e strumento, argomenti con segnaposto.
+s4918	Crea attività nel progetto
+s4919	Crea un'attività in un progetto della Pianificazione progetti.
+s4920	Titolo, descrizione, priorità, scadenza in giorni e persona; senza progetto finisce in “Generale”. Sostituisce “Crea attività” quando l'attività richiede stato, sottoattività o date nel progetto.
+s4921	Attività: imposta stato
+s4922	Imposta l'attività del trigger su un altro stato del progetto.
+s4923	Funziona con i trigger delle attività della Pianificazione progetti; stato per nome o categoria (da fare, in corso, completata).
+s4924	Assegna attività
+s4925	Assegna l'attività del trigger a una persona.
+s4926	Aggiunge la persona o sostituisce i responsabili precedenti.
+s4927	Aggiungi alla pagina Notion
+s4928	Aggiunge testo in fondo a una pagina Notion (token).
+s4929	Pagina predefinita e token in App → Connessioni dirette → Notion.
+s4930	Assegna conversazione
+s4931	Assegna la conversazione del contatto a una persona, a rotazione secondo le regole della Posta in arrivo, oppure rimuove l'assegnazione.
+s4932	Persona specifica: proprio quella persona. A rotazione: come per un nuovo messaggio (responsabile del contatto, regole, rotazione o minor carico di lavoro; gli assenti vengono saltati); serve l'assegnazione automatica in Impostazioni → Posta in arrivo del team. La persona non riceve una notifica a parte: può farlo un passaggio “Notifica interna”. Poi è disponibile {{var.inbox_assignee}} (nome).
+s4933	Come
+s4934	Persona
+s4935	Conversazione: imposta stato
+s4936	Imposta la conversazione del contatto come aperta, in attesa del contatto o completata, oppure la posticipa.
+s4937	Posticipandola, la conversazione sparisce dalle liste e ritorna dopo il tempo scelto (un nuovo messaggio del contatto la riporta subito). “Completata” chiude anche la scadenza di risposta in corso. Si può cambiare anche la priorità.
+s4938	Stato
+s4939	Posticipa di (ore)
+s4940	Imposta priorità
+s4941	Nota interna sulla conversazione
+s4942	Scrive una nota interna nella conversazione del contatto, visibile solo al team e mai inviata al contatto.
+s4943	Il testo può contenere segnaposto. Con @Nome o @Nome Cognome menzioni i colleghi: ricevono una notifica nell'app, via push e, se attivata, via email. La nota compare nella Posta in arrivo evidenziata a colori come “Nota interna”.
+s4944	Nota
+s4945	@Anna, ci pensi tu? {{contact.first_name}} ha chiesto del preventivo
+s4946	Esegui azione plugin
+s4947	Esegue un'azione di un plugin dell'Officina o del Marketplace.
+s4948	Solo plugin attivi nell'intero sub-account (mai uno privato). L'azione viene eseguita con i permessi della persona che ha configurato il plugin; gli input possono contenere segnaposto come {{contact.first_name}}.
+s4949	Imposta variabili
+s4950	Memorizza valori per il resto di questa esecuzione ({{var.name}}).
+s4951	Le variabili valgono solo per questa esecuzione del contatto e restano anche dopo le attese. Il valore può contenere segnaposto (ad es. {{contact.custom.budget}}). Con “Numero” o “Lista/JSON” il valore viene convertito. I passaggi successivi leggono la variabile come {{var.name}}, le condizioni come campo “var.name”.
+s4952	Variabili
+s4953	Nome
+s4954	summe
+s4955	Valore
+s4957	Tipo
+s4958	Formatta testo
+s4959	Maiuscole/minuscole, sostituisci, dividi, estrai, accorcia, uniforma il numero di telefono…
+s4960	Applica un'azione di testo a un valore e salva il risultato. “Dividi” restituisce una lista (o, con la posizione nel secondo campo, un solo pezzo). “Estrai” usa un'espressione regolare (gruppo 1, se presente); i pattern pericolosi con ripetizioni annidate vengono rifiutati. Esempio: input {{contact.phone}}, azione “Uniforma il numero di telefono” → +49…
+s4961	Azione
+s4962	Testo
+s4963	Segnaposto consentiti.
+s4964	Valore 1
+s4965	A seconda dell'azione: testo da cercare, pattern, separatore, numero, lunghezza, testo da aggiungere…
+s4966	Valore 2
+s4967	Sostituisci con / posizione (split) / gruppo (extract) / lunghezza (substring) / carattere di riempimento / suffisso
+s4968	Salva risultato in
+s4969	Variabile (ad es. var.summe → {{var.summe}} nei passaggi successivi) o un campo del contatto.

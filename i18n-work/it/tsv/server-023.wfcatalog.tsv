@@ -1,0 +1,169 @@
+s5510	I punti contano per la classifica e i livelli del gruppo. Un numero negativo li sottrae. La persona deve essere membro del gruppo.
+s5511	Punti
+s5512	Scrivi post community (come team)
+s5513	Pubblica un post a nome del team, se vuoi con una notifica a tutti.
+s5514	Il post compare nel canale scelto (vuoto = primo canale libero). Sono ammessi campi unione come {{contact.first_name}}, ad es. “Ti diamo il benvenuto, {{contact.first_name}}!” per un nuovo membro.
+s5515	Canale (nome)
+s5516	vuoto = primo canale libero
+s5517	Testo (Markdown)
+s5518	Fissa
+s5519	Avvisa tutti
+s5520	Invia link per aggiornare la carta
+s5521	Invia al contatto via email o SMS il link firmato per gestire l'abbonamento.
+s5522	Il link porta alla pagina ospitata in cui il contatto può cambiare metodo di pagamento, vedere le fatture e (secondo le impostazioni del prodotto) mettere in pausa o disdire. Nel testo, {{dunning.url}} sta per il link. Il link è anche in {{var.billing_url}}. L'invio avviene anche con “Non disturbare” (operazione di pagamento).
+s5523	Oggetto (email)
+s5524	Invia sollecito per la fattura
+s5525	Crea il prossimo livello di sollecito per una fattura scaduta e lo invia, oppure lo mette in attesa di approvazione.
+s5526	La fattura arriva dall'evento ({{event.invoice.id}}) o dal campo “Fattura”. Si applica il livello successivo secondo le impostazioni in Solleciti (commissioni, interessi, scadenze). Se la fattura è pagata o ha un blocco solleciti, non succede nulla.
+s5527	Fattura (ID, vuoto = dall'evento)
+s5529	Cosa fare?
+s5530	Rilascia certificato
+s5531	Rilascia al contatto il certificato di un corso e genera il PDF.
+s5532	Se esiste già un certificato valido per corso e persona, non succede nulla di nuovo. Senza un modello scelto si usa quello del corso (o il modello predefinito). Poi sono disponibili {{var.certificate_url}} (pagina di verifica), {{var.certificate_pdf_url}} e {{var.certificate_number}}; parte anche il trigger “Certificato rilasciato”.
+s5533	Corso (ID, vuoto = dall'evento)
+s5535	Modello (ID, facoltativo)
+s5536	Invia messaggio con pulsanti (Instagram/Messenger/WhatsApp)
+s5537	Invia un messaggio con pulsanti di risposta, pulsante link o risposte rapide.
+s5538	Solo entro 24 ore dall'ultimo messaggio del contatto. Instagram/Messenger: fino a 3 pulsanti (link o risposta); solo le risposte funzionano anche come risposte rapide (fino a 13). WhatsApp: fino a 3 pulsanti di risposta o un pulsante link. Quando qualcuno tocca un pulsante, il suo titolo torna come messaggio (“Messaggio ricevuto” con filtro sul testo).
+s5539	Pulsanti
+s5540	Etichetta (max 20)
+s5541	Link o testo di risposta
+s5542	Instagram/Messenger: aspetto
+s5543	Aggiungi alla sequenza
+s5544	Inserisce il contatto in una sequenza di vendita (email dalla casella della persona responsabile).
+s5545	Sequenza per nome o ID. Il mittente è la persona indicata in “Mittente”, altrimenti il responsabile del contatto, altrimenti chi ha creato la sequenza: serve una casella email connessa. I contatti senza email, con “Non disturbare” o (modalità pubblicità) senza consenso vengono saltati.
+s5546	Sequenza (nome o ID)
+s5547	Mittente (facoltativo)
+s5548	Segna come spam e blocca
+s5549	Blocca il contatto: i nuovi messaggi vengono archiviati in silenzio, le chiamate rifiutate.
+s5550	Il contatto finisce nell'elenco dei mittenti bloccati. Ciò che scrive in seguito (email, SMS, WhatsApp, Messenger, Instagram, Telegram, Discord, Slack, caselle sincronizzate) viene salvato ma archiviato in silenzio: nessun contatore dei non letti, nessuna notifica, nessun workflow. Le chiamate vengono rifiutate. Le sue conversazioni spariscono dalla posta in arrivo (filtro “Spam”). Si annulla con “Sblocca contatto” o dalla posta in arrivo.
+s5551	Motivo
+s5552	Nota (facoltativa)
+s5553	ad es. email pubblicitarie nonostante la disiscrizione
+s5554	Sblocca contatto
+s5555	Rimuove il blocco del contatto: i suoi messaggi e le sue chiamate tornano ad arrivare.
+s5556	È il contrario di “Segna come spam e blocca”. I messaggi già archiviati restano tali; quelli nuovi tornano nella posta in arrivo.
+s5557	Avvia chiamata IA (Voice AI)
+s5558	L'agente telefonico IA chiama il contatto per qualificarlo, fissare un appuntamento o ricordarglielo.
+s5559	Chiama tramite Twilio; se risponde una persona, l'agente telefonico IA conduce la conversazione secondo obiettivo e script (con la propria voce tramite il live stream, se configurato in Voce). Prima il server controlla le stesse regole del power dialer: Non disturbare, consenso (una chiamata automatica richiede, ai sensi del § 7 Abs. 2 UWG, un consenso telefonico confermato, tranne che per il promemoria di appuntamento), orari di chiamata e festività, oltre al limite giornaliero. Se non è consentito → nessuna chiamata e il passaggio ne indica il motivo. Il risultato attiva i trigger “Chiamata IA: risposta / appuntamento prenotato / non raggiunto / segreteria”.
+s5560	Script / prompt
+s5561	ad es. Chiedi le dimensioni dell'appartamento e la data preferita; offri la prima consulenza gratis.
+s5562	Prima frase (facoltativa)
+s5563	Vuoto = predefinito per ogni obiettivo. Funzionano i segnaposto come {{contact.first_name}}.
+s5564	Messaggio in segreteria (facoltativo)
+s5565	Viene pronunciato quando risponde una segreteria telefonica. Vuoto = riaggancia.
+s5566	Numero chiamante (facoltativo)
+s5567	Un numero Twilio o un tuo numero verificato; vuoto = predefinito.
+s5568	Crea codice sconto monouso
+s5569	Genera per il contatto un codice personale valido una sola volta sulla pagina di acquisto di un prodotto: {{var.coupon_code}} nei passaggi successivi.
+s5570	Il codice (ad es. COMPLEANNO-7KQ2M9XA) vale una sola volta per il prodotto una tantum scelto, come sconto in percentuale o a importo, fino alla scadenza. Poi, ad es., “Invia email” con {{var.coupon_code}} e {{var.coupon_expires}}. I codici si trovano in Prodotto → Pagina di acquisto → Codici sconto e in /api/coupon-codes.
+s5571	Sconto
+s5572	Validità (giorni, 0 = illimitata)
+s5573	Prefisso (facoltativo)
+s5574	COMPLEANNO
+s5575	Accredita punti fedeltà
+s5576	Accredita punti fedeltà al contatto (o ne toglie), ad es. per una recensione, un passaparola o il compleanno.
+s5577	Un numero negativo li sottrae (mai sotto 0). Il programma fedeltà deve essere attivo in Fatturato → Buoni regalo → Punti fedeltà. Poi {{var.loyalty_balance}} è il nuovo saldo.
+s5578	Grazie per la tua recensione
+s5579	Contatto creato
+s5580	Viene creato un nuovo contatto (modulo, importazione, appuntamento, manuale…).
+s5581	Tag aggiunto
+s5582	Al contatto viene aggiunto un tag (se vuoi, uno specifico).
+s5583	Tag rimosso
+s5584	Da un contatto viene rimosso un tag.
+s5585	Contatto modificato
+s5586	Cambiano dei campi di un contatto.
+s5587	Contatto disiscritto
+s5588	Il contatto clicca su “Disiscriviti” in un'email.
+s5589	Modulo compilato
+s5590	Viene inviato un modulo o un sondaggio.
+s5591	Appuntamento prenotato
+s5592	Viene prenotato un appuntamento.
+s5593	Stato appuntamento modificato
+s5594	Un appuntamento viene confermato, annullato, svolto o mancato.
+s5595	Opportunità creata
+s5596	Viene creata una nuova opportunità.
+s5597	Fase della pipeline modificata
+s5598	Un'opportunità passa a un'altra fase.
+s5599	Stato opportunità modificato
+s5600	Un'opportunità viene vinta, persa o abbandonata.
+s5601	Messaggio ricevuto
+s5602	Arriva un'email, un SMS o un messaggio di chat o Messenger.
+s5603	Fattura pagata
+s5604	Una fattura viene pagata (manualmente o online).
+s5605	Prodotto acquistato
+s5606	Arriva un acquisto dalla pagina di acquisto o da Stripe.
+s5607	Recensione ricevuta
+s5608	Arriva una recensione (con filtro per stelle).
+s5609	Email aperta
+s5610	Il contatto apre un'email. Contano solo le persone: il precaricamento di Apple Mail, i proxy delle immagini e gli scanner di sicurezza non attivano nulla.
+s5611	Clic su link nell'email
+s5612	Il contatto clicca un link in un'email. Contano solo le persone: le verifiche degli scanner di sicurezza non attivano nulla.
+s5613	Clic su link trigger
+s5614	Il contatto clicca un link trigger.
+s5615	Compleanno / data raggiunta
+s5616	Si raggiunge una data del contatto (compleanno, fine contratto…), anche X giorni prima/dopo, ogni anno. Un giorno in cui il server era spento viene recuperato fino a 3 giorni indietro (mai due volte, {{event.late_days}} = giorni di ritardo).
+s5617	Contratto firmato
+s5618	Un contatto firma un contratto.
+s5619	Contratto rifiutato
+s5620	Un contatto rifiuta un contratto.
+s5621	L'assistente IA passa al team
+s5622	Il chatbot passa una conversazione a una persona.
+s5623	Accesso al corso ottenuto
+s5624	Un contatto ottiene l'accesso a un corso.
+s5625	Corso iniziato
+s5626	Un contatto apre la sua prima lezione.
+s5627	Lezione completata
+s5628	Viene completata una lezione.
+s5629	Corso completato
+s5630	Tutte le lezioni sono completate.
+s5631	Manuale (contatto / azione di massa)
+s5632	Avvii tu il workflow per i contatti selezionati.
+s5633	Webhook in entrata
+s5634	Un altro strumento chiama l'URL webhook del workflow.
+s5635	Modulo valutato (punti / risultato)
+s5636	Qualcuno ha inviato un modulo con punti, variabili o risultati.
+s5637	{{event.values.score}} è il punteggio, {{event.ending.title}} il risultato mostrato, {{event.ending.tag}} il tag del risultato. Adatto a “risultato del quiz → imposta tag → email adatta”.
+s5638	Solo per il modulo (ID)
+s5639	Solo per risultati con tag
+s5640	Modulo pagato
+s5641	Il pagamento di un modulo (campo di pagamento) è arrivato su Stripe.
+s5642	{{event.amount_cents}} è l'importo in centesimi, {{event.productId}} il prodotto pagato, {{event.submissionId}} l'invio.
+s5643	Solo per il prodotto (ID)
+s5644	Conversazione assegnata
+s5645	A una conversazione nella posta in arrivo viene assegnato qualcuno, a mano, tramite regola o a turno.
+s5646	Si esegue a ogni nuova assegnazione (anche quando viene tolta: in quel caso {{event.assigneeId}} è vuoto). Sono disponibili {{event.conversation.assignee_name}}, {{event.by}} (chi l'ha fatto) e {{event.via}} (user, rule, workflow…). Il contatto della conversazione è il contatto del flusso.
+s5647	Assegnata a
+s5648	Vuoto = chiunque
+s5649	Conversazione: stato modificato
+s5650	Una conversazione viene chiusa, resta in attesa del contatto o viene riaperta, anche quando viene posticipata.
+s5651	Si esegue quando cambiano stato o posticipo. {{event.status}} è open, waiting o closed, {{event.previous}} lo stato precedente, {{event.snoozedUntil}} il momento fino a cui è stata posticipata. Esempio: con “Completata”, invia dopo due giorni un sondaggio di soddisfazione. Filtra solo per stato, per non avviarlo a ogni modifica.
+s5652	Scadenza di risposta nella posta in arrivo superata
+s5653	La risposta a un messaggio è in ritardo (prima risposta o risposta successiva, in orari di apertura).
+s5654	Si esegue una volta per ogni timer scaduto. {{event.slaKind}} è first (prima risposta) o next (risposta successiva), {{event.dueAt}} la scadenza mancata. Uso tipico: avvisare il capo, alzare la priorità o passare la conversazione a un'altra persona. Richiede le scadenze di risposta attivate in Impostazioni → Posta in arrivo del team.
+s5655	Tipo di scadenza
+s5656	Chiamata persa
+s5657	Una chiamata in entrata non riceve risposta.
+s5658	Messaggio in segreteria ricevuto
+s5659	Qualcuno lascia un messaggio vocale.
+s5660	Chiamata terminata
+s5661	Una chiamata è terminata (in entrata o in uscita).
+s5662	Chiamata IA terminata
+s5663	L'agente telefonico IA ha concluso una chiamata.
+s5664	Power dialer: chiamata completata
+s5665	Una chiamata di una lista chiamate è stata chiusa con un esito (interessato, richiamata, non raggiunto, non chiamare più…).
+s5666	Parte dopo ogni chiamata completata nel power dialer. {{event.disposition}} è la chiave dell'esito, {{event.label}} il suo nome, {{event.positive}} indica se è stata una buona chiamata, {{event.note}} la nota. Uso tipico: con “Appuntamento fissato” un SMS di conferma, con “Interessato” un'attività o un'opportunità, con “Numero errato” un tag.
+s5667	Esito (chiave)
+s5668	ad es. booked – vuoto = tutti
+s5669	Chiamata analizzata
+s5670	Una chiamata registrata è stata trascritta e analizzata (riepilogo, attività, sentiment).
+s5671	Parte quando l'analisi intelligente delle chiamate ha finito di valutare una conversazione. {{event.summary}} è il riepilogo, {{event.next_step}} il passo successivo, {{event.sentiment}} il sentiment (positivo, neutro, negativo, misto), {{event.action_items}} l'elenco delle attività. Uso tipico: con sentiment negativo avvisa il responsabile, con “Prezzo” come argomento crea un'attività.
+s5672	Sentiment
+s5673	Nuova recensione Google
+s5674	Arriva una nuova recensione Google.
+s5675	Commento in una lezione
+s5676	Un partecipante scrive un commento o una risposta sotto una lezione.
+s5677	{{event.lesson.title}} indica la lezione, {{event.course.title}} il corso. Le risposte del team non avviano nulla.
+s5678	Solo per il corso
+s5679	Corso valutato
+s5680	Un partecipante valuta un corso (stelle e testo facoltativo).

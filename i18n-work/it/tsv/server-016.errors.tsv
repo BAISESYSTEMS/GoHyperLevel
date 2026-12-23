@@ -1,0 +1,239 @@
+s4132	Articolo non trovato
+s4133	La quantità deve essere diversa da 0
+s4134	Quantità troppo grande
+s4135	La quantità deve essere maggiore di 0
+s4136	L'articolo {v0} è disattivato
+s4137	Giacenza insufficiente: {v0} ha {v2} nell'ubicazione {v1}, da registrare {v3}
+s4138	Le ubicazioni di origine e di destinazione devono essere diverse
+s4139	C'è già un inventario in corso per quest'area: completalo o annullalo prima
+s4140	Impossibile detrarre la fattura di acconto{v0}: deve essere una fattura di acconto finalizzata e non stornata
+s4141	Fattura di acconto {v0}: valuta diversa
+s4142	La fattura di acconto {v0} appartiene a un altro cliente
+s4143	La fattura di acconto {v0} è già detratta nella fattura a saldo {v1}
+s4144	Nessun numero libero trovato: controlla la numerazione (Impostazioni → Fatture)
+s4145	I preventivi non vengono finalizzati: convertili in fattura
+s4146	La fattura è già finalizzata
+s4147	Non è possibile finalizzare una bozza scartata
+s4148	Le fatture di acconto detratte superano la fattura a saldo
+s4149	La nota di credito appartiene a una fattura che non è (più) finalizzata
+s4150	La fattura è già interamente accreditata con note di credito: non resta nulla in sospeso
+s4151	La fattura è stornata: non è più possibile emettere una nota di credito
+s4152	Le note di credito supererebbero la fattura {v0} (fattura {v1}, già accreditato {v2})
+s4153	La fattura non può ancora essere finalizzata: {v0}
+s4154	La fattura è appena stata finalizzata altrove
+s4155	Le fatture di storno e le note di credito non si possono stornare: se serve, emetti una nuova fattura
+s4156	I preventivi si scartano, non si stornano
+s4157	La fattura è già stornata
+s4158	Le bozze si eliminano, non si stornano
+s4159	Per {v0} esistono già note di credito per {v1}. Una fattura di storno annulla sempre l'intera fattura e, insieme a queste, rimborserebbe più del valore della fattura. {v2}
+s4160	Per questa fattura non resta nulla da accreditare
+s4161	Le note di credito precedenti sono distribuite sulle aliquote in modo diverso dalla fattura: accredita il resto manualmente
+s4162	Le note di credito esistono solo per le fatture
+s4163	La fattura è ancora una bozza: modificala direttamente
+s4164	Indica le voci da accreditare
+s4165	Voce {v0}: la quantità deve essere maggiore di 0
+s4166	Voce {v0}: il prezzo non può essere negativo (la nota di credito lo trasforma in detrazione)
+s4167	Le note di credito supererebbero la fattura (fattura {v0}, già accreditato {v1})
+s4168	Il preventivo è scartato
+s4169	Il preventivo è ancora una bozza: prima invialo o segnalo come accettato
+s4170	I pagamenti esistono solo per le fatture
+s4171	La fattura è stornata
+s4172	La fattura è già pagata
+s4173	Data di pagamento non valida
+s4174	L'importo deve essere maggiore di 0
+s4175	Questa fattura non prevede lo sconto cassa
+s4176	Il termine per lo sconto cassa è scaduto il {v0}
+s4177	La detrazione supera lo sconto cassa concordato
+s4178	Non è stato detratto nulla: senza sconto cassa registra semplicemente l'importo intero
+s4179	L'importo supera la somma in sospeso ({v0})
+s4180	Questo pagamento è già stato annullato
+s4181	Per i preventivi non esiste la fattura elettronica
+s4182	La fattura elettronica è disponibile solo quando la fattura è finalizzata: prima qualcosa può ancora cambiare
+s4183	Per la XRechnung manca ancora qualcosa: {v0}
+s4184	La XRechnung non supera il controllo: {v0}
+s4185	Per la fattura ZUGFeRD manca ancora qualcosa: {v0}
+s4186	La fattura ZUGFeRD non supera il controllo: {v0}
+s4187	La fattura ZUGFeRD è disponibile solo quando la fattura è finalizzata: prima qualcosa può ancora cambiare
+s4188	Manca il flusso
+s4189	Al massimo {v0} passaggi per flusso
+s4190	ID passaggio “{v0}” non valido (lettere minuscole, cifre, - e _, al massimo 24 caratteri)
+s4191	{v0}: manca la destinazione
+s4192	{v0}: la destinazione “{v1}” non esiste
+s4193	{v0}: il file audio non esiste (più)
+s4194	Passaggio “{v0}”: tipo sconosciuto
+s4195	{v0}: il tasto “{v1}” non esiste (0–9, * e #)
+s4196	{v0}: l'orario non esiste (più)
+s4197	{v0}: la persona non esiste in questo sub-account
+s4198	{v0}: inserisci almeno un numero o una persona
+s4199	{v0}: scegli un gruppo di squillo o una coda
+s4200	{v0}: la persona per l'attività di richiamata non esiste
+s4201	Manca il passaggio iniziale
+s4202	{v0}: indica l'ora nel formato HH:MM
+s4203	{v0}: inizio e fine coincidono
+s4204	Orari non validi
+s4205	Al massimo 100 festività personalizzate
+s4206	Festività: data nel formato AAAA-MM-GG o MM-GG
+s4207	{v0}: “{v1}” non è un indirizzo email
+s4208	Indica gli allegati come lista
+s4209	Al massimo {v0} allegati
+s4210	Allegato: servono filename e content_base64
+s4211	Allegato “{v0}”: Base64 non valido
+s4212	Allegati: al massimo {v0} MB in totale
+s4213	Il messaggio a cui si risponde non esiste
+s4214	Manca il destinatario
+s4215	Al massimo {v0} destinatari
+s4216	Questa casella email è disattivata
+s4217	Orario di invio non valido
+s4218	L'orario di invio deve essere almeno 30 secondi nel futuro
+s4219	L'invio programmato è possibile al massimo con 90 giorni di anticipo
+s4220	Manca il modulo OAuth
+s4221	Test A/B: dati non validi
+s4222	I test A/B esistono solo per le campagne email
+s4223	Test A/B: la variante {v0} non differisce da A. Cambia oggetto, nome del mittente o contenuto
+s4224	Invia di nuovo: dati non validi
+s4225	Non si può inviare un promemoria di un promemoria
+s4226	Invia di nuovo: manca un nuovo oggetto
+s4227	Invia di nuovo: l'oggetto deve essere diverso dal primo
+s4228	Al massimo {v0} condizioni per segmento
+s4229	Segmento: condizione non valida
+s4230	Segmento: annida al massimo {v0} livelli
+s4231	Segmento: manca il tag
+s4232	Segmento: campo sconosciuto “{v0}”
+s4233	Segmento: per “{v0}” serve un numero
+s4234	Segmento: per “{v0}” indica una data (AAAA-MM-GG)
+s4235	Segmento: manca il valore per “{v0}”
+s4236	Segmento: manca la parte dell'indirizzo della pagina
+s4237	Segmento: manca il segmento collegato
+s4238	Segmento: manca la definizione
+s4239	Segmento: i segmenti annidati formano un riferimento circolare o sono troppo profondi
+s4240	Segmento: il segmento collegato non esiste più
+s4241	Modello WhatsApp: dati non validi
+s4242	Modello WhatsApp: manca il nome
+s4243	Manca il modello WhatsApp
+s4244	Modello WhatsApp “{v0}”{v1} non trovato o non ancora approvato
+s4245	I modelli di autenticazione (codici monouso) non si possono inviare come campagna
+s4246	Modello WhatsApp: compila “{v0}”
+s4247	Modello WhatsApp: “{v0}” deve essere un link https
+s4248	Manca il sub-account (location_id)
+s4249	Funzione non disponibile
+s4250	Nessun sub-account scelto
+s4251	{v0} non è configurato
+s4252	Il motore Office non ha risposto entro {v0} s
+s4253	Il motore Office ha prodotto troppo output: interrotto
+s4254	Impossibile avviare il motore Office: {v0}
+s4255	Il motore Office ({v0}) non ha scritto alcun file
+s4256	Il risultato supera {v0} MB
+s4257	Il motore Office non ha restituito un PDF
+s4258	Il contenuto del file non corrisponde al tipo di file ({v0})
+s4259	Lo spazio Office di questo sub-account è pieno ({v0} MB): elimina i file vecchi o aumenta il limite (PGHL_OFFICE_QUOTA_MB)
+s4260	Versione {v0} non trovata
+s4261	Il file della versione {v0} manca sul server
+s4262	Indirizzo non valido, ad es. http://openshorts:8000 o https://api.openshorts.app
+s4263	Indica l'indirizzo con http:// o https://
+s4264	Le credenziali non vanno nell'indirizzo: inserisci la chiave API a parte
+s4265	L'indirizzo è troppo lungo
+s4266	OpenShorts non risponde (tempo scaduto)
+s4267	OpenShorts non raggiungibile: {v0}
+s4268	La lunghezza massima deve superare la minima di almeno 5 secondi
+s4269	Lingua del doppiaggio: un codice lingua come de, en, es
+s4270	Importo non valido
+s4271	Il pagamento è già in corso: il buono regalo non si può più riscattare
+s4272	Questo pagamento è completato
+s4273	L'importo ({v0}) è troppo basso per un pagamento online
+s4274	Questo metodo di pagamento non è disponibile
+s4275	{v0} non ha restituito una pagina di pagamento
+s4276	Si può ancora rimborsare al massimo {v0}
+s4277	Questo pagamento non è passato da un provider di pagamento
+s4278	Al massimo 10 azioni per regola
+s4279	Azione {v0}: tipo sconosciuto
+s4280	Azione {v0}: modello di attività non trovato
+s4281	Azione {v0}: scegli lo stato
+s4282	Azione {v0}: scegli la persona
+s4283	Azione {v0}: priorità 0–4
+s4284	Trigger: cambio di stato, completamento, scadenza superata, creazione o assegnazione
+s4285	Automazione non trovata
+s4286	Priorità: nessuna, bassa, normale, alta o urgente
+s4287	Al massimo 20 tag per attività
+s4288	{v0}: serve un elenco di ID utente
+s4289	{v0}: utente non trovato o senza accesso
+s4290	{v0}: al massimo {v1} persone
+s4291	Campi personalizzati: serve un oggetto {schlüssel: wert} (chiave: valore)
+s4292	Il campo personalizzato “{v0}” non esiste in questo progetto
+s4293	{v0}: serve una data nel formato AAAA-MM-GG
+s4294	{v0}: valore non presente nelle opzioni
+s4295	{v0}: serve un link con https://
+s4296	{v0}: serve un importo in centesimi
+s4297	{v0}: data nel formato AAAA-MM-GG
+s4298	Utente non trovato o senza accesso
+s4299	Costo non trovato
+s4300	Questo giustificativo è già allegato a un progetto
+s4301	Manca la descrizione
+s4302	Puoi eliminare solo i tuoi costi, a meno che tu non sia responsabile del team
+s4303	Budget ore: un numero maggiore di 0
+s4304	Indica un budget in ore o in denaro (o rimuovi il budget)
+s4305	Notifica: elenco di ID utente
+s4306	Notifica: utente non trovato o senza accesso
+s4307	Al massimo {v0} allegati per attività
+s4308	Tipo di file non consentito (immagini, PDF, Office, testo, CSV, ZIP): allega gli altri file come link
+s4309	Il file è troppo grande (al massimo 8 MB)
+s4310	Il progetto “Generale” non si può archiviare
+s4311	Responsabile non trovato
+s4312	Il progetto “Generale” non si può eliminare
+s4313	Al massimo {v0} stati per progetto
+s4314	Questo stato esiste già
+s4315	Stato non trovato
+s4316	In questo stato ci sono {v0} attività: scegli un altro stato in cui spostarle
+s4317	Al massimo 100 sezioni per progetto
+s4318	Sezione non trovata
+s4319	Questo campo esiste già
+s4320	Retainer non trovato
+s4321	Riporto: none, capped o unlimited
+s4322	Per “Riporto fino a N ore” indica N
+s4323	Manca il cliente: scegli un contatto o un progetto con un cliente
+s4324	Per questo progetto c'è già un retainer attivo
+s4325	Il mese di inizio non si può più cambiare dopo il primo mese chiuso
+s4326	Questo retainer ha mesi chiusi: terminalo invece di eliminarlo
+s4327	Per questo retainer non ci sono più mesi aperti
+s4328	I mesi si chiudono in ordine: prima {v0}
+s4329	{v0} non è ancora finito
+s4330	Il retainer non ha un cliente: aggiungi un contatto
+s4331	In {v0} ci sono ancora {v1} h non approvate: approvale prima o includile esplicitamente
+s4332	Scadenza: overdue, today, week, month o none
+s4333	Al massimo 20 checklist per attività
+s4334	Al massimo 100 punti per checklist
+s4335	Stima: minuti tra 0 e 1.000.000
+s4336	Lo stato non appartiene a questo progetto
+s4337	Lo stato “{v0}” non esiste in questo progetto. Disponibili: {v1}
+s4338	L'inizio è successivo alla scadenza
+s4339	Al massimo 300 attività alla volta
+s4340	Attività principale non trovata
+s4341	Le sottoattività restano nel progetto dell'attività principale
+s4342	Al massimo {v0} sottoattività per attività
+s4343	Il progetto è archiviato
+s4344	La sezione non appartiene a questo progetto
+s4345	L'attività dipende dalla nuova attività principale (o viceversa): rimuovi prima la dipendenza
+s4346	Responsabili: al massimo 20 persone
+s4347	Le dipendenze esistono solo all'interno di un progetto
+s4348	Nessuna attività selezionata
+s4349	Al massimo 500 attività alla volta
+s4350	Modello: ogni attività richiede un titolo
+s4351	Modello: al massimo 300 attività
+s4352	Modello: sottoattività annidate troppo in profondità
+s4353	Modello: serve almeno uno stato “Da fare” e uno “completato”
+s4354	Per questa connessione indica user_id (le ore di chi?)
+s4355	Solo il responsabile del team può registrare o fermare le ore per altre persone
+s4356	Registrazione delle ore non trovata
+s4357	Sovrapposizione con un'altra registrazione delle ore ({v0}–{v1}{v2})
+s4358	Questa settimana è approvata: modifiche solo da parte del responsabile del team
+s4359	Questa settimana è stata inviata: prima ritirala
+s4360	L'attività non appartiene a questo progetto
+s4361	La fine è nel futuro
+s4362	Il timer è attivo da più di 24 ore: indica la fine effettiva
+s4363	L'inizio è nel futuro
+s4364	Non si possono registrare ore nel futuro
+s4365	Una registrazione può durare al massimo 24 ore
+s4366	Solo il responsabile del team può registrare ore per altre persone
+s4367	Puoi modificare solo le tue registrazioni delle ore
+s4368	Questa registrazione è già fatturata
+s4369	Il timer è ancora attivo: fermalo prima
+s4370	Puoi eliminare solo le tue registrazioni delle ore

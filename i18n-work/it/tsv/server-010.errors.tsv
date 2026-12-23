@@ -1,0 +1,239 @@
+s2677	Inventario non trovato
+s2678	Questo inventario è già stato completato
+s2679	lines: elenco con al massimo 5000 righe
+s2680	Quantità contata non valida
+s2681	Ordine non trovato
+s2682	Al massimo 200 voci
+s2683	La quantità per {v0} deve essere maggiore di 0
+s2684	Prezzo di acquisto non valido
+s2685	Indica un fornitore (contatto o nome)
+s2686	L'ordine è già stato inoltrato
+s2687	Per l'invio via email l'ordine richiede un fornitore presente nei contatti
+s2688	Il fornitore non ha un indirizzo email
+s2689	Questo ordine è completato
+s2690	Per questo ordine non si può registrare l'entrata merci
+s2691	lines: almeno una voce con quantità
+s2692	Voce non trovata
+s2693	Nessuna quantità registrata
+s2694	Questo ordine è già completato
+s2695	È già stata registrata della merce: l'ordine non si può più annullare
+s2696	Si possono stralciare solo fatture inviate o pagate
+s2697	Email del referente: indica un indirizzo valido
+s2698	L'IBAN non è valido: controllalo
+s2699	Il BIC non è valido
+s2700	Prossimo numero: un numero intero
+s2701	{v0}: il numero {v1} è già assegnato; il prossimo deve essere maggiore di {v2} (i numeri non vengono mai usati due volte)
+s2702	La fattura {v0} è già finalizzata
+s2703	Centro assistenza non trovato
+s2704	La lista d'attesa al momento non è disponibile
+s2705	Lingua sconosciuta. Valori consentiti: {v0}
+s2706	Al massimo 10 modelli di scoring
+s2707	Modello non trovato
+s2708	Il modello è in pausa
+s2709	Contatto non trovato (contact_id o email)
+s2710	Funnel non trovato
+s2711	Inserisci prima i dati aziendali (nome, indirizzo o email) in “Consenso e aspetti legali”
+s2712	Inserisci un'email valida
+s2713	L'accesso a due fattori è obbligatorio per gli admin: configuralo prima
+s2714	L'accesso è scaduto: accedi di nuovo
+s2715	Inserisci il codice o conferma con una passkey
+s2716	Troppi tentativi non riusciti: accedi di nuovo
+s2717	Chiave Apple: incolla il contenuto del file .p8 (BEGIN PRIVATE KEY…)
+s2718	Email non valida
+s2719	Esiste già un account per questa email
+s2720	I nuovi account sono chiusi: imposta prima la registrazione su “Solo con invito”
+s2721	Punti per euro: più di 0 e al massimo 100
+s2722	Livelli: al massimo 10
+s2723	Premi: al massimo 20
+s2724	Premio {v0}: mancano i punti
+s2725	Premio {v0}: prodotto una tantum non trovato
+s2726	Premio {v0}: sconto da 1 a 100%
+s2727	Premio {v0}: valore di almeno 100 centesimi
+s2728	Punti: un numero intero diverso da 0 (al massimo ±100000)
+s2729	Il programma fedeltà è disattivato
+s2730	Premio non trovato
+s2731	I buoni regalo non sono disponibili
+s2732	Qui l'accesso tramite link via email è disattivato
+s2733	Per @{v0} è obbligatorio accedere tramite “{v1}”
+s2734	Questo link è scaduto o è già stato usato: richiedine uno nuovo
+s2735	Questo link non è più valido
+s2736	Non esiste un account per questo indirizzo
+s2737	Server non valido
+s2738	Manca la password (per Gmail: password per le app)
+s2739	Regola: campo sconosciuto
+s2740	Regola: progetto non trovato
+s2741	Accesso alla casella scaduto o revocato: riconnettila
+s2742	Manca body
+s2743	Questa casella non può inviare (accesso in sola lettura)
+s2744	Questa casella non può essere modificata (accesso solo in lettura o in invio)
+s2745	Questa casella non può essere letta (accesso solo in invio)
+s2746	Casella email non trovata
+s2747	Non c'è nulla da archiviare (nessuna email nella posta in arrivo di una casella che puoi modificare)
+s2748	Non c'è nulla da recuperare
+s2749	Nulla da modificare (add / remove)
+s2750	Nessuna email di questa conversazione si trova in una casella che puoi modificare
+s2751	Bozza non trovata
+s2752	Messaggio programmato non trovato
+s2753	Per cercare direttamente presso il provider, indica mailbox_id
+s2754	Manca il testo di ricerca
+s2755	Allegato non trovato
+s2756	Topic Pub/Sub non valido (projects/<projekt>/topics/<name>)
+s2757	Audience non valida
+s2758	L'account di servizio non è un indirizzo email (…@<projekt>.iam.gserviceaccount.com)
+s2759	Casella non pronta
+s2760	clientState non corrisponde
+s2761	Si può fare solo dopo aver effettuato l'accesso nel browser
+s2762	Indirizzo della casella condivisa non valido
+s2763	Le caselle condivise esistono solo con Microsoft
+s2764	Nessun accesso alle impostazioni di questo sub-account
+s2765	L'agenzia non ha ancora inserito un'app {v0} (Agenzia → Integrazioni)
+s2766	Regola: sub-account non trovato o nessun accesso
+s2767	Cartelle come elenco (al massimo 100)
+s2768	Le regole esistono solo per le caselle personali: la casella di un sub-account appartiene sempre al suo sub-account
+s2769	Un sub-account predefinito esiste solo per le caselle personali
+s2770	Sub-account non trovato o nessun accesso
+s2771	Accesso scaduto o revocato: riconnetti
+s2772	Il Marketplace richiede un accesso (non una chiave API).
+s2773	Plugin non trovato
+s2774	Per tutto il sub-account serve il permesso “Impostazioni”; puoi anche installarlo solo per te.
+s2775	Conferma i permessi richiesti dal plugin.
+s2776	La logica server è disattivata dalle regole aziendali, ma questo plugin ne ha bisogno.
+s2777	Questo plugin richiede la sandbox per script, che qui non è disponibile o è disattivata.
+s2778	Il plugin usa host esterni che un admin non ha ancora approvato: {v0}.
+s2779	Qui il plugin non è installato.
+s2780	La nuova versione richiede permessi aggiuntivi: confermali.
+s2781	Può valutare il plugin solo chi lo ha installato.
+s2782	Immagine non trovata
+s2783	Al massimo quattro immagini proprie per plugin.
+s2784	Le immagini automatiche non sono configurate (PGHL_PLUGIN_SCREENSHOTS=1 e PGHL_CHROMIUM) o la cattura non è riuscita: carica un'immagine o usa l'anteprima dal vivo.
+s2785	{v0} richiede l'IA: {v1}
+s2786	Si può verificare solo una versione che ha superato il controllo automatico.
+s2787	L'IA non ha restituito una verifica utilizzabile ({v0}).
+s2788	Esegui prima la verifica di sicurezza: il secondo parere viene dopo.
+s2789	Un plugin disattivato non può essere pubblicato.
+s2790	Esegui prima la verifica di sicurezza.
+s2791	Questa versione non è più valida.
+s2792	La verifica di sicurezza non è stata superata: il plugin non verrà pubblicato.
+s2793	Prima di pubblicare manca il secondo parere di un altro modello di punta: richiedilo (regola aziendale).
+s2794	Il secondo parere è negativo: il plugin non verrà pubblicato.
+s2795	Manca path
+s2796	path deve iniziare con /api/ (ad es. /api/contacts)
+s2797	Questa route è bloccata tramite ghl_api (accesso, persone, chiavi, token, sessioni, OAuth, backup)
+s2798	method deve essere uno tra {v0}
+s2799	Server MCP non trovato
+s2800	Per questo server non è ancora registrato un client OAuth: usa prima “Connetti”.
+s2801	OAuth non è configurato per questo server.
+s2802	L'accesso a “{v0}” è scaduto: riconnetti.
+s2803	L'accesso a “{v0}” è scaduto: riconnetti ({v1})
+s2804	Per “{v0}” non è salvato alcun token.
+s2805	“{v0}” si connette per singolo utente: non è utilizzabile nei workflow o con le chiavi API.
+s2806	“{v0}” qui non è ancora connesso: usa “Connetti” in Server MCP.
+s2807	Lo strumento {v0} non è consentito per “{v1}”.
+s2808	“{v0}” non è consentito per i client MCP.
+s2809	“{v0}” non è consentito per l'agente IA.
+s2810	Ricarica l'elenco strumenti di “{v0}”: manca {v1}.
+s2811	L'indirizzo contiene ancora segnaposto come <zone>: sostituiscili.
+s2812	Nome header non valido
+s2813	Token non valido
+s2814	Solo l'agenzia può consentire la “rete interna”.
+s2815	Il token vale per: {v0}
+s2816	Scope non validi
+s2817	Client ID non valido
+s2818	Per configurare i server MCP devi aver effettuato l'accesso in HyperLevel.
+s2819	enabled deve essere un elenco di nomi di strumenti
+s2820	Questo server non usa l'accesso OAuth.
+s2821	Al massimo {v0} server MCP
+s2822	share: "*" o elenco di ID sub-account
+s2823	Questo server lo connette l'agenzia.
+s2824	Questo server è gestito dall'agenzia.
+s2825	Manca location_id
+s2826	Solo con accesso nel browser
+s2827	Questa richiesta è scaduta: riconnetti dall'app.
+s2828	Solo gli admin possono concedere l'accesso a tutta l'agenzia
+s2829	Per questo sub-account ti manca il permesso “Impostazioni”
+s2830	Token non valido o scaduto
+s2831	I token OAuth valgono solo per il server MCP (/mcp)
+s2832	Questa connessione è in sola lettura
+s2833	Questa connessione vale per un solo sub-account
+s2834	Fase “{v0}” non trovata. Disponibili: {v1}
+s2835	Opportunità non trovata
+s2836	Gli argomenti per {v0} devono essere un oggetto
+s2837	Il parametro “{v0}” deve essere {v1}
+s2838	Chiave agenzia non valida
+s2839	Non consentito con una chiave agenzia
+s2840	Puoi creare chiavi solo dopo aver effettuato l'accesso
+s2841	MCP: usa POST (Streamable HTTP, JSON)
+s2842	Chiave o token non validi o scaduti
+s2843	Manca Authorization: Bearer <CHIAVE-API o token OAuth>
+s2844	Manca location_id: con un accesso agenzia indica location_id (da ghl_list_projects)
+s2845	Manca il riepilogo
+s2846	L'opportunità appartiene a un altro contatto
+s2847	Nota non trovata
+s2848	Manca l'App Secret (Impostazioni → Canali)
+s2849	WhatsApp non è configurato (Impostazioni → Canali)
+s2850	Manca l'ID dell'account WhatsApp Business (Impostazioni → Canali)
+s2851	{v0} non è configurato (Impostazioni → Canali)
+s2852	I modelli esistono solo per WhatsApp
+s2853	Modello “{v0}”{v1} non trovato o non approvato
+s2854	Troppo lungo per {v0}: {v1} caratteri su max {v2}
+s2855	La finestra di 24 ore è chiusa: invia un modello approvato
+s2856	La finestra di 24 ore è chiusa: su {v0} si può proseguire solo quando il contatto scrive di nuovo
+s2857	{v0}: l'account {v1} non è connesso (Impostazioni → Canali)
+s2858	WhatsApp non è più connesso
+s2859	ID file multimediale non valido
+s2860	Indirizzo del file multimediale imprevisto
+s2861	Impossibile recuperare il file: {v0}
+s2862	Impossibile recuperare il file (troppi reindirizzamenti)
+s2863	File non più disponibile su Meta
+s2864	Impossibile recuperare il file ({v0})
+s2865	File troppo grande per l'anteprima
+s2866	{v0}: solo cifre
+s2867	{v0} non sembra valido
+s2868	{v0} {v1} è già connesso
+s2869	Al massimo {v0} pagine per sub-account
+s2870	Verify token: 8–100 caratteri, solo lettere, cifre e - _ . ~
+s2871	Manca l'ID pagina o l'ID account Instagram
+s2872	Manca il token della pagina
+s2873	Nessun canale è ancora inserito per intero (ID + token)
+s2874	Manca l'App Secret: senza, i messaggi in arrivo vengono rifiutati
+s2875	Manca l'ID dell'account WhatsApp Business
+s2876	Serve un indirizzo https pubblico (PGHL_BASE_URL)
+s2877	Il dominio non è valido (ad es. “azienda.it”)
+s2878	Non è in corso nessun piano di warm-up
+s2879	I modelli della galleria esistono solo per le campagne email
+s2880	Al massimo 200 segmenti
+s2881	Un segmento non può contenere sé stesso
+s2882	Il segmento è usato dalla campagna “{v0}”
+s2883	Il segmento fa parte di “{v0}”
+s2884	Manca l'APK (file come dati grezzi nel body, content-type: application/vnd.android.package-archive)
+s2885	Questo non è un file APK
+s2886	Manca x-version-code (numero intero ≥ 1)
+s2887	Invia x-changelog con codifica URL
+s2888	Il codice versione {v0} è precedente alla versione attuale ({v1})
+s2889	Nessuna app ancora caricata
+s2890	Nome del pacchetto non valido (ad es. it.tuaazienda.crm)
+s2891	Scadenza non valida (serve una data ISO)
+s2892	L'accesso dell'app vale solo per l'interfaccia dell'app
+s2893	Questo dispositivo è disconnesso: accedi di nuovo dall'app
+s2894	Troppe richieste da questo dispositivo: attendi un momento
+s2895	L'abbinamento è possibile solo con un accesso (non con una chiave o un token dell'app)
+s2896	Puoi gestire i dispositivi solo dopo aver effettuato l'accesso o dall'app
+s2897	Qui si può uscire solo dall'app; nel browser vai in Il mio account → Dispositivi (app)
+s2898	La telefonia non è disponibile su questo server
+s2899	Canale: sms o whatsapp (bozze email: ghl_draft_email)
+s2900	contact_id non corrisponde alla conversazione
+s2901	Il contatto non ha un numero di telefono: impossibile creare una bozza {v0}
+s2902	Body troppo grande (al massimo 256 KB)
+s2903	{v0} {v1} tramite {v2} non è consentito per IA e MCP (App → Nango → Permessi).
+s2904	{v0} non è connesso in questo sub-account (App → Nango → Connetti).
+s2905	Puoi modificare l'accesso Nango solo dopo aver effettuato l'accesso
+s2906	La Secret Key di Nango non sembra corretta (Nango → Environment Settings → Secret Key).
+s2907	Manca la Secret Key
+s2908	La chiave di firma del webhook non sembra corretta.
+s2909	Indirizzo Connect UI: {v0}
+s2910	Questa integrazione non è configurata in Nango (la crea l'agenzia nella dashboard Nango).
+s2911	Nango non ha restituito un link di connessione: inserisci l'indirizzo Connect UI in Agenzia → Integrazioni → Nango.
+s2912	Per modificare i permessi devi aver effettuato l'accesso in HyperLevel.
+s2913	Firma non valida
+s2914	mode deve essere integrations o request
+s2915	visits come oggetto { Bereich: Anzahl } (area: numero)

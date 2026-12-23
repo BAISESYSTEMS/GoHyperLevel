@@ -1,0 +1,242 @@
+s2916	Client ID Google non valido (…apps.googleusercontent.com)
+s2917	ID applicazione Microsoft non valido (GUID)
+s2918	Tenant non valido (common, organizations, consumers o ID tenant)
+s2919	Il profilo dell'attività esiste solo con Google
+s2920	“{v0}”: l'utente non ha accesso a questo sub-account
+s2921	“{v0}”: file non trovato (caricalo prima)
+s2922	“{v0}” deve essere univoco: “{v1}” esiste già
+s2923	“{v0}” è una proprietà standard
+s2924	“{v0}” è riservato: scegli un altro nome interno
+s2925	Il nome interno esiste già
+s2926	Proprietà non trovata
+s2927	Nome interno: solo a-z, 0-9 e _
+s2928	Il gruppo esiste già
+s2929	Puoi modificare solo la tua vista
+s2930	Puoi eliminare solo la tua vista
+s2931	Solo chi ha effettuato l'accesso può bloccare un file per modificarlo
+s2932	Solo gli admin possono subentrare nel blocco di un'altra persona
+s2933	Il blocco appartiene a un'altra persona
+s2934	Commento a cui si sta rispondendo non trovato
+s2935	resolved deve essere vero o falso
+s2936	Si possono modificare solo i propri commenti
+s2937	Si possono eliminare solo i propri commenti
+s2938	version deve essere un numero di versione
+s2939	Intervallo di celle non valido
+s2940	writes esiste solo per i fogli di calcolo (xlsx); altrimenti usa commands
+s2941	Nessuna modifica indicata (commands o writes)
+s2942	base_version deve essere un numero di versione
+s2943	Mentre modificavi, {v0} ha salvato una nuova versione: riprova
+s2944	La conversione esiste solo per le presentazioni (from=deckcraft)
+s2945	Manca il contenuto del file
+s2946	Questa non è una presentazione nel formato dell'editor
+s2947	L'editor salva le presentazioni in un formato proprio; per convertirle manca il motore Office (PGHL_OFFICE_BIN_DIR). Nell'editor scegli “File → Export → PowerPoint Presentation (.pptx)” (menu dell'editor).
+s2948	Il file è già un PDF
+s2949	name deve essere testo
+s2950	data deve essere testo Base64
+s2951	data non è un Base64 valido
+s2952	{v0} non è valido
+s2953	Da quando hai aperto il file c'è una versione più recente ({v0}, di {v1}). Salvare comunque come nuova versione?
+s2954	Il nome è troppo lungo
+s2955	Manca il tipo: docx, xlsx, pptx o pdf
+s2956	text deve essere testo (al massimo 200.000 caratteri)
+s2957	rows deve essere un elenco di righe
+s2958	Numero di versione non valido
+s2959	Questa è già la versione attuale
+s2960	È già in corso un backup o un test di ripristino
+s2961	Le passkey funzionano solo dopo aver effettuato l'accesso nel browser
+s2962	Le passkey sono disattivate dall'agenzia
+s2963	Al massimo {v0} passkey per account
+s2964	La richiesta è scaduta: riprova
+s2965	Questa passkey è già registrata
+s2966	È il tuo unico metodo di accesso: imposta prima una password
+s2967	Qui l'accesso con passkey è disattivato
+s2968	Pagamento non trovato
+s2969	Client ID: come indicato nell'area sviluppatori di PayPal (Apps & Credentials)
+s2970	Webhook ID: l'ID del webhook indicato nell'area sviluppatori di PayPal
+s2971	Chiave API: inizia con live_ o test_ (Mollie → Sviluppatori → Chiavi API)
+s2972	Questo provider di pagamento non esiste (Stripe: Impostazioni → Stripe)
+s2973	Inserisci la chiave API
+s2974	Nessuna credenziale ancora salvata
+s2975	PayPal non è configurato per questo account
+s2976	Firma PayPal non valida
+s2977	Mollie non è configurato per questo account
+s2978	Data di inizio non valida
+s2979	Data di fine non valida
+s2980	I numeri delle fatture li assegna HyperLevel al momento della finalizzazione, progressivi e senza buchi
+s2981	Fatture di acconto e a saldo esistono solo per le fatture
+s2982	Le fatture di acconto si possono detrarre solo in una fattura a saldo
+s2983	Non esiste una fattura di acconto da detrarre
+s2984	Numero già assegnato
+s2985	Invio di {v0} in corso: attendi un momento
+s2986	Il contatto non ha un indirizzo email
+s2987	Il contatto non ha un numero di telefono
+s2988	Il documento è stornato
+s2989	La fattura è finalizzata ({v0}), ma l'invio non è riuscito: {v1}
+s2990	{v0}: senza una partita IVA (USt-IdNr.) valida, {v1} non è consentito
+s2991	Fattura finalizzata {v0}: “{v1}” non si può più modificare. Storna la fattura e creane una nuova; si possono ancora cambiare solo nota, scadenza, link di pagamento e abbonamento.
+s2992	Data della fattura non valida
+s2993	Solo le fatture possono essere ricorrenti
+s2994	Questa è una fattura generata: l'abbonamento è nel modello
+s2995	Le fatture finalizzate non vengono eliminate (obbligo di conservazione): storna invece {v0}
+s2996	Si eliminano solo le bozze; altrimenti storna o scarta
+s2997	ids: indica l'elenco delle pipeline nel nuovo ordine
+s2998	Il valore dell'opportunità deriva dalle sue voci: modificalo lì
+s2999	I plugin richiedono un accesso (non una chiave API).
+s3000	Questa funzione non è consentita ai plugin.
+s3001	Questa funzione non è consentita per: {v0}.
+s3002	Solo chi ha creato il plugin o un admin può modificarlo.
+s3003	Esempio non trovato
+s3004	Conferma i permessi richiesti.
+s3005	L'esempio non ha superato il controllo: {v0}
+s3006	Il plugin non ha ancora una versione verificata.
+s3007	Il plugin è disattivato.
+s3008	Per tutto il sub-account ti serve il permesso “Impostazioni”.
+s3009	Il plugin è già condiviso in modo più ampio.
+s3010	Solo gli admin possono condividere a livello di agenzia.
+s3011	Il plugin è già nel Marketplace.
+s3012	{v0}: solo un admin può ritirare il plugin.
+s3013	Solo gli admin possono ritirare la condivisione a livello di agenzia.
+s3014	Il plugin appartiene a tutto il sub-account: serve il permesso “Impostazioni”.
+s3015	I plugin a livello di agenzia qui si possono solo disattivare (interruttore), non disinstallare.
+s3016	{v0}: solo un admin può eliminare.
+s3017	Il plugin non ha ancora una versione.
+s3018	{v0} Conferma che vuoi installare comunque il pacchetto (accept_unverified).
+s3019	Conferma i permessi richiesti.
+s3020	La verifica non è riuscita: {v0}
+s3021	Qui il plugin non è attivo.
+s3022	Il plugin effettua troppe chiamate: attendi un momento.
+s3023	Il plugin non ha questo punto di ingresso.
+s3024	{v0} solo il management
+s3025	Solo chi ha accesso alla contabilità può collegare i giustificativi
+s3026	Solo chi ha accesso alla contabilità può vedere i giustificativi
+s3027	Manca lo stato
+s3028	Nessun timer in corso
+s3029	Solo il management configura i retainer
+s3030	Solo il management vede i fogli ore degli altri
+s3031	Solo il management modifica le tariffe orarie
+s3032	Persona “{v0}” non trovata. Disponibili: {v1}
+s3033	Lo stato “{v0}” non esiste. Disponibili: {v1}
+s3034	Solo il management modifica le impostazioni
+s3035	Le impostazioni di fatturazione le modifica solo chi ha accesso a “Fatture e prodotti”
+s3036	Dipendenza non trovata
+s3037	“Le mie attività” esiste solo con un accesso personale (oppure indica user_id)
+s3038	La vista è troppo grande
+s3039	Vista non trovata
+s3040	Puoi modificare solo le tue viste
+s3041	Puoi eliminare solo le tue viste
+s3042	Usa il modulo
+s3043	I file “Solo per me” non si possono condividere nel portale
+s3044	Solo admin e persone con accesso alle impostazioni
+s3045	La collaborazione dal vivo funziona solo con un accesso personale
+s3046	Questo identificativo di scheda appartiene a un altro accesso
+s3047	Troppi aggiornamenti dal vivo: attendi un momento
+s3048	Pagina non valida
+s3049	enabled deve essere vero o falso
+s3050	Per confermare, inserisci l'indirizzo email (o l'ID) del contatto
+s3051	Manca l'indirizzo email
+s3052	Per confermare, inserisci di nuovo l'indirizzo email
+s3053	path: i caratteri di controllo non sono consentiti
+s3054	path: indica un percorso relativo (senza unità)
+s3055	path “{v0}” non è valido (relativo, senza “..”, non vuoto)
+s3056	path è troppo lungo (al massimo 500 caratteri)
+s3057	mime “{v0}” non è valido
+s3058	files: serve un elenco con almeno un file
+s3059	Al massimo {v0} file per chiamata: suddividili
+s3060	{v0}: indica esattamente uno tra content (testo) o data (Base64)
+s3061	{v0}: data non è un Base64 valido
+s3062	{v0}: file più grande di {v1} MB
+s3063	Più di {v0} MB in una sola chiamata: suddividila
+s3064	Lo spazio per i file di progetto di questo sub-account è pieno ({v0} MB): elimina i file vecchi o aumenta il limite (PGHL_PROJECT_FILES_MB)
+s3065	{v0}: indica l'indirizzo con https://
+s3066	Sessione Claude: incolla il link da claude.ai
+s3067	Codex: incolla un link da chatgpt.com/codex
+s3068	Agente IA non trovato
+s3069	Le istruzioni sono vuote
+s3070	Crea almeno un caso di test con messaggio e risposta attesa
+s3071	L'IA non ha restituito una proposta: riprova
+s3072	Al momento non è possibile accettare il file: lo spazio per i caricamenti è pieno. Invia il modulo senza file o contatta direttamente chi gestisce il modulo.
+s3073	Manca il token relay (Authorization: Bearer ghr_…)
+s3074	Troppe registrazioni da questo indirizzo: riprova più tardi
+s3075	url deve essere l'indirizzo dell'istanza (https://…)
+s3076	Manca handles
+s3077	Al massimo {v0} dispositivi per chiamata
+s3078	Limite raggiunto ({v0} notifiche al minuto): attendi un momento
+s3079	Limite per dispositivo raggiunto
+s3080	Token illeggibile
+s3081	Istanza non trovata
+s3082	rate_per_min: da 1 a 100000 (o null per il valore predefinito)
+s3083	Chiavi del dispositivo non valide
+s3084	Le notifiche non sono ancora attive su nessun dispositivo
+s3085	{v0}: numero intero da {v1} a {v2}
+s3086	Manca il link
+s3087	Il link è troppo lungo (al massimo {v0} caratteri)
+s3088	Solo i link con http:// o https:// diventano codici QR
+s3089	Il link è troppo lungo per un codice QR: accorcialo o riduci la correzione degli errori
+s3090	Questa lezione ha già un compito
+s3091	Questa lezione ha già un quiz: crea il compito in un'altra lezione
+s3092	Consegna non trovata
+s3093	Questa consegna è già stata valutata
+s3094	Nessun file
+s3095	Il file non esiste più
+s3096	Impossibile leggere il file
+s3097	Consentiti: PDF, PNG, JPG, ZIP, Word, Excel, PowerPoint, testo
+s3098	Il file supera i 5 MB
+s3099	Il contenuto del file non corrisponde al tipo di file
+s3100	Questo compito è già stato superato.
+s3101	La tua consegna è ancora in fase di valutazione.
+s3102	Inserisci un testo.
+s3103	Scegli un file.
+s3104	Inserisci un testo o scegli un file.
+s3105	Quiz non trovato
+s3106	Scegli il quiz che porta al certificato
+s3107	Logo non trovato
+s3108	Firma non trovata
+s3109	Certificato non trovato
+s3110	Questo certificato è già stato revocato
+s3111	Mostra soluzioni: after_pass, always o never
+s3112	Questa lezione ha già un quiz
+s3113	Questa lezione ha già un compito: crea il quiz in un'altra lezione
+s3114	Tentativo non trovato
+s3115	Questo tentativo è già stato valutato
+s3116	Hai già superato questo quiz.
+s3117	Il tuo ultimo tentativo è ancora in fase di valutazione da parte del docente.
+s3118	Hai esaurito tutti i tentativi. Contatta il docente.
+s3119	Inizio: indica la data nel formato AAAA-MM-GG
+s3120	quotas: serve un elenco di {scope, subject_id, target}
+s3121	Al massimo 500 quote alla volta
+s3122	La persona non appartiene a questo sub-account
+s3123	Il team non esiste
+s3124	Obiettivo: un numero da 0 a 1.000.000.000.000
+s3125	Nel periodo precedente non ci sono quote da copiare
+s3126	La classifica è disattivata in questo sub-account
+s3127	Preventivo non trovato
+s3128	Approvare e rifiutare è possibile solo dopo aver effettuato l'accesso in HyperLevel (web o app), non con chiavi API o strumenti IA
+s3129	La regola di approvazione la modificano solo gli admin e il management (Impostazioni), con l'accesso effettuato in HyperLevel
+s3130	Si possono eliminare solo le bozze: un preventivo inviato va ritirato
+s3131	Solo un preventivo accettato si può trasformare in fattura
+s3132	Da questo preventivo esiste già una fattura
+s3133	La fattura di questo preventivo è già stata creata al momento dell'accettazione
+s3134	Non consentito con accesso limitato ai record: {v0}
+s3135	Una delle persone non appartiene a questo sub-account
+s3136	Uno dei team non esiste
+s3137	Team non trovato
+s3138	Esiste già un team con questo nome
+s3139	“enabled” deve essere true o false
+s3140	“links” deve essere un oggetto
+s3141	{v0}: sono consentiti solo link https
+s3142	Per {v0} non è salvato alcun link di registrazione
+s3143	Offerta di noleggio non trovata
+s3144	Valuta non valida
+s3145	La durata massima è inferiore alla durata minima
+s3146	Prenotazioni ancora in programma: {v0}. Annullale prima o scegli “Elimina comunque”
+s3147	Questa offerta non esiste (più)
+s3148	Il periodo di noleggio è già iniziato: contattaci direttamente
+s3149	Manca il report
+s3150	“{v0}” non è incluso nel tuo piano
+s3151	Serve un accesso o una chiave agenzia
+s3152	Al massimo 40 widget per dashboard
+s3153	Report salvato non trovato
+s3154	Il report è stato eliminato
+s3155	Nessun accesso a questo report
+s3156	Report non trovato
+s3157	Solo chi ha creato il report può modificarlo

@@ -1,0 +1,173 @@
+h1491	Connetti i canali
+h1492	Ogni sub-account connette i propri canali (Instagram, Facebook, LinkedIn, X, profilo Google…).
+h1493	Postiz non è ancora connesso: lo fa l'agenzia in Agenzia → Integrazioni.
+h1494	Canali connessi
+h1495	Tutti i canali di questo sub-account a colpo d'occhio.
+h1496	Ancora nessun canale connesso.
+h1497	Nuovo post
+h1498	Scegli testo, immagini, canali e orario: il limite di caratteri di ogni piattaforma viene controllato.
+h1499	Calendario, lista, statistiche
+h1500	Il calendario mensile mostra cosa esce e quando; un clic su un giorno programma lì. “Statistiche” mostra copertura e interazioni.
+h1501	Come il Social Planner è connesso a Postiz
+h1502	Programmare un post
+h1503	Calendario, lista e statistiche
+h1504	Configurare il Social Planner
+h1505	Podcast, webinar o interviste diventano brevi clip verticali con sottotitoli. Del taglio si occupa OpenShorts, che viene connesso dall'agenzia.
+h1506	Nuovi short
+h1507	Incolla un link o carica un video, scegli il numero di clip e lo stile dei sottotitoli, conferma i diritti e il gioco è fatto. Il taglio richiede qualche minuto.
+h1508	OpenShorts non è ancora connesso: lo fa l'agenzia in Agenzia → Integrazioni → Configurazione.
+h1509	Conferma i diritti
+h1510	Elabora solo video di cui il cliente ha i diritti: senza la spunta non parte nulla.
+h1511	Job e avanzamento
+h1512	Qui vedi la coda e l'avanzamento; la lista si aggiorna da sola. Le clip pronte compaiono già durante il taglio.
+h1513	Controlla e programma le clip
+h1514	Un clic su un job mostra le clip con il punteggio di viralità: adatta titolo, descrizione e hashtag, cambia lo stile dei sottotitoli, scaricale o mandale con **Programma** direttamente nel Social Planner, anche su YouTube Shorts e TikTok.
+h1515	Riuso dei contenuti
+h1516	Nella scheda **Riuso** di un job completato, l'assistente IA scrive dalla trascrizione un post per il blog, una newsletter, testi per LinkedIn, X, Instagram e Facebook, una descrizione YouTube con capitoli e altro ancora. Ogni contenuto resta un suggerimento finché non clicchi su **Applica**.
+h1517	Apri un job completato: lì trovi la scheda **Riuso**.
+h1518	Autopilota
+h1519	L'autopilota tiene d'occhio un canale YouTube o un podcast: ogni nuovo video diventa short, e le clip migliori e i testi del riuso finiscono nel Social Planner, distribuiti sui giorni successivi.
+h1520	Clicca su **Autopilota**.
+h1521	Approvazione o automatico
+h1522	Il valore predefinito è **Bozze da approvare**: le approvate nel Social Planner. Con **Programmazione automatica** clip e testi escono agli orari scelti. Ogni volta il team riceve una notifica push o un'email.
+h1523	Avviare un job da un link o da un file
+h1524	Controllare le clip: punteggio, testi, ritocchi
+h1525	Programmare le clip nel Social Planner
+h1526	Ricavare da un video blog, newsletter e testi social
+h1527	Impostare l'autopilota per un canale YouTube o un podcast
+h1528	Configurare il Video Studio
+h1529	Da dove arrivano gli affari?
+h1530	L'attribuzione registra l'origine di ogni lead sul tuo server, senza Google Analytics né pixel di Meta.
+h1531	Da–a oppure rapidamente gli ultimi 7, 30 o 90 giorni.
+h1532	Raggruppa
+h1533	Per fonte/mezzo, campagna, funnel o pagina di ingresso, a seconda di cosa vuoi sapere.
+h1534	Primo o ultimo contatto
+h1535	“Primo contatto” mostra cosa ha portato qualcuno all'inizio. “Ultimo contatto” cosa lo ha spinto per ultimo ad agire.
+h1536	In CSV
+h1537	La tabella come file, ad es. per il commercialista o per una presentazione.
+h1538	Se Meta Ads o Google Ads sono connessi, qui vedi spesa, lead, costo per lead (CPL) e fatturato per euro di pubblicità (ROAS) di ogni campagna.
+h1539	Clicca su **Pubblicità: CPL e ROAS**.
+h1540	Tracking e account pubblicitari
+h1541	Qui attivi il tracking e connetti gli account pubblicitari (in sola lettura).
+h1542	Clicca su **Tracking e account pubblicitari**.
+h1543	Tracking
+h1544	Rilevare l'origine, cookie solo con il consenso, script per siti web esterni. Il consenso (GDPR) è importante: leggi la guida in merito.
+h1545	Account pubblicitari
+h1546	Connetti Meta Ads e Google Ads con ID account e token. Le chiavi vengono salvate cifrate e non vengono mai più mostrate.
+h1547	Leggere il report: lead, opportunità e fatturato per fonte
+h1548	Primo o ultimo punto di contatto
+h1549	Collegare i costi pubblicitari ai lead (CPL, ROAS)
+h1550	Impostare tracking e account pubblicitari
+h1551	Programma partner
+h1552	I partner ricevono un proprio link (?ref=…). Se qualcuno acquista tramite il link, si crea automaticamente una provvigione.
+h1553	Programmi
+h1554	Prima serve un programma: percentuale o importo fisso, primo o ultimo clic, durata del cookie, soglia di versamento.
+h1555	Clicca su **Programmi**.
+h1556	Crea un programma
+h1557	Qui crei un programma. Ognuno ha una pagina di iscrizione pubblica per i nuovi partner.
+h1558	I partner con clic, lead, vendite e provvigioni in sospeso.
+h1559	Clicca su **Affiliati**.
+h1560	Provvigioni
+h1561	Le nuove provvigioni devono prima superare il periodo di attesa (rimborsi!), poi le approvi.
+h1562	Clicca su **Provvigioni**.
+h1563	Approva
+h1564	Filtra, seleziona, approva. Lo storno avviene automaticamente quando una fattura viene rimborsata.
+h1565	Versamenti
+h1566	Raggruppa in versamenti tutte le provvigioni approvate sopra la soglia.
+h1567	Clicca su **Versamenti**.
+h1568	CSV e SEPA
+h1569	Crea i versamenti e scaricali come file CSV o SEPA per il tuo online banking. Poi segnali come pagati.
+h1570	Creare un programma partner (provvigione, durata del cookie, soglia)
+h1571	Abilitare gli affiliati e i loro link
+h1572	Controllare e approvare le provvigioni
+h1573	Versamenti come file CSV o SEPA
+h1574	Gestore affiliati
+h1575	Più di 130 azioni
+h1576	Le automazioni includono già formattatori, calcoli, passaggio con codice, ricerche, cicli, split test, condizioni di attesa, passaggi IA e 23 passaggi per app (Slack, HubSpot, Shopify, Zoom…).
+h1577	Creiamo un piccolo workflow per conoscere la scelta delle azioni.
+h1578	Per l'esercizio partiamo da zero.
+h1579	In qualsiasi punto del flusso, “+ Passaggio” apre la scelta delle azioni.
+h1580	Clicca su **+ Passaggio**.
+h1581	La ricerca trova nome, descrizione e parole chiave. Con i tasti freccia selezioni, con Invio inserisci, senza mouse.
+h1582	Digita **data** nel campo di ricerca.
+h1583	Scrivilo per me
+h1584	Categorie
+h1585	A sinistra ci sono le categorie con il numero di risultati: Flusso e logica, Dati e formattazione, Contatti e CRM, Vendite, Messaggi, Pagamento, Contenuti, IA, Webhook e App.
+h1586	Cosa fa l'azione?
+h1587	A destra c'è scritto cosa fa l'azione, cosa richiede (ad es. una connessione in App → Connessioni dirette) e quali variabili sono disponibili dopo.
+h1588	Anche un doppio clic su un'azione la inserisce.
+h1589	Clicca su **+ Aggiungi**.
+h1590	Aiuto per il passaggio
+h1591	Sotto il titolo di ogni passaggio, un aiuto espandibile spiega cosa fa e quali segnaposto imposta. Sotto ci sono le impostazioni; “Inserisci esempio” compila un modello.
+h1592	Passiamo al trigger del workflow.
+h1593	Trigger per argomento
+h1594	I trigger sono raggruppati per argomento. Tra le novità: “Campo modificato”, “Pianificazione”, “Pagamento non riuscito”, “Assenza all'appuntamento”, “Attività scaduta” ed “Evento personalizzato”.
+h1595	Filtri aggiuntivi
+h1596	Ogni trigger si può filtrare ulteriormente in base ai campi dell'evento o del contatto, con “tutti/almeno uno corrisponde” o con un'espressione. Così il workflow parte solo quando è davvero il caso.
+h1597	Trovare le azioni per categoria e parola di ricerca e leggerne la descrizione prima di inserirle
+h1598	Che ogni passaggio spiega sotto il titolo cosa fa e quali variabili imposta
+h1599	Scegliere i trigger per argomento e restringerli con filtri aggiuntivi
+h1600	Che formattazione, calcoli, codice, cicli e split test funzionano senza servizi esterni
+h1601	Azioni e trigger dei workflow
+h1602	Importazione ed esportazione
+h1603	I workflow si possono scambiare come file JSON: **Importa** crea bozze (mai attive) e avvisa dei riferimenti che non esistono nella destinazione. I singoli workflow si esportano dalle impostazioni del workflow.
+h1604	Apri un workflow
+h1605	Apri un workflow che vuoi testare.
+h1606	Clicca su un **workflow** nella lista.
+h1607	Non c'è ancora nessun workflow: creane prima uno (tour “Workflow”).
+h1608	L'esecuzione di prova percorre il workflow con dati di esempio. Calcoli, formattazione, codice, ricerche e passaggi di flusso vengono eseguiti davvero; messaggi, modifiche e chiamate API mostrano solo cosa farebbero.
+h1609	Clicca su **Esecuzione di prova**.
+h1610	Dati di prova
+h1611	Un contatto di esempio o un contatto reale (viene solo letto), i dati dell'evento del trigger e variabili precompilate. Puoi testare anche le modifiche non salvate.
+h1612	Avvia
+h1613	L'esecuzione finisce in una frazione di secondo.
+h1614	Clicca su **Avvia esecuzione di prova**.
+h1615	Registro per passaggio
+h1616	Ogni passaggio mostra il suo risultato; in “Input e output” vedi con cosa ha calcolato e cosa ha impostato. In basso ci sono le variabili alla fine. Chiudi la finestra con **✕** o **Esc**.
+h1617	Versioni
+h1618	Ogni modifica salvata diventa una versione, con utente e breve descrizione.
+h1619	Chiudi l'esecuzione di prova e clicca su **Versioni**.
+h1620	Bozza e pubblicazione
+h1621	Le modifiche più grandi le salvi come bozza, le provi e solo dopo le pubblichi, con una nota. Fino ad allora il workflow in funzione resta invariato.
+h1622	Recuperare le versioni precedenti
+h1623	Con “Visualizza” leggi una versione, con “Ripristina come bozza” la recuperi, per controllarla prima che vada online.
+h1624	Provare un workflow con dati di esempio senza inviare o modificare nulla
+h1625	Leggere nel registro input e output di ogni passaggio
+h1626	Preparare come bozza le modifiche più grandi e pubblicarle con una nota
+h1627	Esportare i workflow in JSON, importarli e copiarli tra sub-account
+h1628	Esecuzione di prova, versioni ed esportazione
+h1629	Analisi su misura
+h1630	In Report analizzi tutte le aree (contatti, opportunità, fatturato, appuntamenti, chiamate, ticket…) come dashboard, come singolo report o come email periodica.
+h1631	Le aree
+h1632	Dashboard, Crea report, Libreria (report salvati), Modelli e Programmazioni.
+h1633	Modelli
+h1634	Dashboard pronte per vendite, marketing, fatturato, attività e appuntamenti, ognuna con le metriche e i grafici adatti.
+h1635	Dashboard da modello
+h1636	Un clic crea la dashboard. Poi puoi adattare tutto.
+h1637	Su un modello, clicca su **Dashboard da modello**.
+h1638	La tua dashboard
+h1639	In alto a sinistra passi tra tutte le dashboard che puoi vedere. “Modifica” sposta e ingrandisce i widget, “Modalità TV” mostra la dashboard a schermo intero per il monitor in ufficio.
+h1640	Periodo e filtri
+h1641	Il periodo vale per tutti i widget senza un periodo fisso. In più: confronto con il periodo precedente e aggiornamento automatico.
+h1642	Condividi
+h1643	Solo io, il team di questo sub-account o tutti gli admin. Ognuno vede solo i numeri delle aree a cui ha accesso.
+h1644	Via email
+h1645	Ogni giorno, settimana o mese a un massimo di 20 indirizzi, con metriche, confronto con il periodo precedente e link alla dashboard. L'invio avviene tramite l'invio email del sub-account.
+h1646	Report programmati
+h1647	Tutte le programmazioni con destinatari e ultimo invio: anteprima, invia ora, modifica, metti in pausa o elimina.
+h1648	Report personalizzato
+h1649	Scegli la fonte dati (ad es. opportunità, contatti, fatture, ticket), poi la visualizzazione (metrica, linee, barre, torta, tabella, imbuto…), il raggruppamento, i filtri e il periodo.
+h1650	Anteprima e salvataggio
+h1651	L'anteprima calcola subito. “Salva in libreria” rende il report riutilizzabile come widget su qualsiasi dashboard.
+h1652	Creare una dashboard da un modello con un clic
+h1653	Impostare periodo, confronto e filtri
+h1654	Condividere le dashboard e inviarle via email
+h1655	Gestire i report programmati
+h1656	Costruire e salvare un report personalizzato
+h1657	I contatti appartengono alle aziende (relazione molti a molti), con esattamente un'**azienda principale** per contatto. L'azienda raccoglie contatti, opportunità, ticket, note e attività.
+h1658	Viste
+h1659	Viste salvate con ricerca, filtri, colonne e ordinamento, solo per te o per il team. “Tutti” mostra tutto.
+h1660	Ricerca, filtri e colonne
+h1661	Cerca per nome, dominio, città o settore. I filtri funzionano su ogni campo, anche su proprietà personalizzate, numero di contatti o valore delle opportunità.
+h1662	Nuova azienda
+h1663	Bastano nome e dominio. Ogni dominio esiste una sola volta: se inserisci un dominio già presente (anche tramite importazione o API), l'azienda viene aggiornata invece di crearne una seconda.

@@ -53,7 +53,7 @@ d2882	L'IA non ha fornito un plugin utilizzabile neanche dopo {v0} tentativo ({v
 d2883	L'IA non ha fornito un plugin utilizzabile neanche dopo {v0} tentativi ({v1}). Controlla in Impostazioni → Provider IA se il modello può fornire risposte lunghe e strutturate (JSON), oppure scegline uno più potente.
 d2884	Creazione di {v0} passaggio nel sub-account “{v1}”…
 d2885	Creazione di {v0} passaggi nel sub-account “{v1}”…
-d2886	La logica server è disattivata dalle regole: non è possibile creare azioni e job.
+d2886	La logica lato server è disattivata dalle regole: non è possibile creare azioni e job.
 d2887	Prima versione
 d2888	Il plugin “{v0}” ora è attivo per te: privato, solo in questo sub-account.
 d2889	Il plugin non esiste più.

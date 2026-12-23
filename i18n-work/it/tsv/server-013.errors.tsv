@@ -1,0 +1,239 @@
+s3405	Solo chi ha fatto la richiesta all'agente può confermarla o rifiutarla.
+s3406	Non c'è più nulla da confermare.
+s3407	È già stato deciso.
+s3408	I messaggi diretti non si possono rinominare né archiviare
+s3409	Esiste già un canale “{v0}”
+s3410	Slack non è configurato per questo sub-account (Impostazioni → Altri canali)
+s3411	I messaggi diretti non si possono eliminare, solo abbandonare
+s3412	Puoi entrare in questo canale solo su invito
+s3413	Un messaggio diretto ha esattamente due persone: per averne di più crea un gruppo
+s3414	Al massimo {v0} persone in un gruppo
+s3415	Da un messaggio diretto puoi rimuovere solo te
+s3416	Il messaggio è stato eliminato
+s3417	Questo canale è archiviato
+s3418	Solo per l'agenzia
+s3419	Serve il permesso “Impostazioni del sub-account”
+s3420	Il live stream funziona solo con l'accesso personale
+s3421	“{v0}” è ambiguo: potrebbe indicare: {v1}
+s3422	Nessuna persona “{v0}” trovata. Possibili: {v1}
+s3423	Vista sconosciuta. Possibili: {v0}
+s3424	“me” funziona solo con l'accesso personale
+s3425	Nessuna conversazione selezionata
+s3426	Al massimo 200 conversazioni alla volta
+s3427	Una persona scelta non ha accesso alle conversazioni
+s3428	Regola “{v0}”: la persona non ha accesso
+s3429	Il token del bot non sembra valido (formato 123456789:ABC… da @BotFather)
+s3430	Il token non appartiene a nessun bot
+s3431	Telegram richiede un indirizzo https pubblico (PGHL_BASE_URL)
+s3432	Campagna: 1–64 caratteri, solo A–Z, a–z, 0–9, _ e -
+s3433	Il contatto non ha ancora avviato il bot di Telegram
+s3434	Il link del file deve iniziare con https://
+s3435	Troppo lungo per Telegram: {v0} caratteri su max {v1}{v2}
+s3436	Telegram non è più connesso
+s3437	File non disponibile su Telegram (oltre 20 MB?)
+s3438	Il secret token non corrisponde
+s3439	Il file è troppo grande (al massimo {v0} MB)
+s3440	Carica un file MP3 o WAV (Twilio non riproduce altri formati)
+s3441	Il provider vocale fornisce un formato che Twilio non riproduce: imposta MP3 o WAV oppure carica un file
+s3442	File audio non trovato
+s3443	Il file è ancora in uso: {v0}
+s3444	Manca la nota
+s3445	Questa nota non è tua
+s3446	La telefonia non è configurata
+s3447	Per il trasferimento con annuncio metti prima in attesa la chiamata: la persona al telefono aspetta con la musica
+s3448	È già in corso un trasferimento
+s3449	{v0} non è raggiungibile (telefono nel browser chiuso o assente)
+s3450	Numero non valido (formato +49…)
+s3451	Questo è un tuo numero
+s3452	Destinazione: persona o numero
+s3453	Questa chiamata non è stata trasferita a te
+s3454	{v0}: nessun numero di telefono
+s3455	Quando tutti i numeri sono assegnati: numero di riserva o condivisione del più vecchio
+s3456	Il selettore CSS contiene caratteri non consentiti
+s3457	Pool non trovato
+s3458	Menu telefonico non trovato
+s3459	Il menu è ancora assegnato al numero {v0}
+s3460	Data e ora non valide
+s3461	La pianificazione è ancora usata nel menu telefonico “{v0}”
+s3462	Tipo: numero principale, numero di tracciamento o pool
+s3463	Scegli un pool
+s3464	Gruppo di squillo non trovato
+s3465	Inoltro: numero non valido (formato +49…)
+s3466	L'inoltro non può puntare a un tuo numero
+s3467	Inserisci prima Account SID e Auth Token della telefonia (Impostazioni → Telefonia)
+s3468	Tipo: numero locale, numero mobile o numero verde
+s3469	Paese come codice di due lettere (ad es. DE)
+s3470	In {v0} Twilio non ha in vendita numeri di questo tipo: {v1}.
+s3471	Conferma l'acquisto: il numero ha un costo mensile su Twilio.
+s3472	Numero non valido (formato +49…)
+s3473	SID dell'indirizzo non valido (inizia con AD)
+s3474	SID del bundle non valido (inizia con BU)
+s3475	Questo numero appartiene già a questo sub-account
+s3476	Twilio non ha configurato il numero
+s3477	Conferma: il numero torna a Twilio e non si può recuperare.
+s3478	Questo numero non è stato acquistato qui: rilascialo nella console di Twilio
+s3479	Il gruppo è ancora assegnato al numero {v0}
+s3480	Il gruppo è ancora usato nel menu telefonico “{v0}”
+s3481	Il gruppo fa da overflow per “{v0}”
+s3482	{v0}: {v1} non è un numero valido (formato +49…)
+s3483	Account SID: inizia con AC e ha 34 caratteri
+s3484	Orari di apertura non validi
+s3485	Richiesta Twilio non valida
+s3486	Firma Twilio non valida
+s3487	L'inoltro non può puntare al numero Twilio stesso
+s3488	Auth Token non valido
+s3489	Numero sconosciuto
+s3490	Questo numero è impostato come numero di inoltro
+s3491	Manca ancora: {v0}
+s3492	La telefonia non è ancora configurata. Manca: {v0} (Impostazioni → Telefonia)
+s3493	Il contatto non ha un numero di telefono valido
+s3494	Power dialer non disponibile
+s3495	Al momento questo contatto non può essere chiamato
+s3496	Registrazione non disponibile su Twilio
+s3497	Manca CallSid
+s3498	Troppi ordini: riprova più tardi
+s3499	Evento non trovato
+s3500	“{v0}” ha già dei ticket: disattivalo invece di eliminarlo
+s3501	Dopo i primi ordini la valuta non si può più cambiare
+s3502	Per questo evento ci sono già dei ticket: disattivalo invece di eliminarlo
+s3503	Nessun ticket selezionato
+s3504	Servono almeno due ticket da unire
+s3505	Il ticket di destinazione non fa parte della selezione
+s3506	Nelle fasi rimosse ci sono ancora {v0} ticket: spostali prima
+s3507	Nella pipeline ci sono ancora dei ticket
+s3508	Il membro non ha accesso a questo sub-account
+s3509	Questo dominio è già usato da un altro centro assistenza
+s3510	Questo dominio è già collegato a un sito web: lì il centro assistenza compare sotto /help
+s3511	Token API: incollalo senza spazi
+s3512	Todoist rifiuta il token: copialo di nuovo da Todoist → Impostazioni → Integrazioni → Sviluppatore
+s3513	Sub-account per le attività senza sezione non trovato
+s3514	Il progetto Todoist non esiste ancora: scegline prima uno esistente o sincronizza una volta
+s3515	L'URL di destinazione deve iniziare con http(s)://
+s3516	La 2FA è già attiva
+s3517	Il codice è errato: controlla l'ora sul cellulare e inserisci un nuovo codice
+s3518	La 2FA non è attiva
+s3519	Troppe verifiche: riprova tra un po'
+s3520	Appena verificato: attendi qualche secondo
+s3521	Al massimo {v0} domini per sub-account
+s3522	Questo non è un dominio valido, ad es. miaazienda.it
+s3523	Il selettore può contenere solo lettere, numeri, punti, trattini e trattini bassi
+s3524	Questo dominio è già nella lista
+s3525	Questo non è un dominio valido
+s3526	Non è ancora impostato un indirizzo mittente (Impostazioni → Email e SMS)
+s3527	Manca location_id (da ghl_list_projects)
+s3528	Le credenziali si inseriscono solo nell'interfaccia
+s3529	Impossibile leggere le credenziali salvate: riconnetti
+s3530	È in corso una migrazione: attendi o mettila prima in pausa
+s3531	È in corso una migrazione
+s3532	Il file “{v0}” non c'è più: caricalo di nuovo
+s3533	Fonte mancante o sconosciuta
+s3534	Manca il file (contenuto come dati grezzi nel body)
+s3535	File più grande di {v0} MB (limite modificabile con PGHL_UMZUG_MAX_MB)
+s3536	Ci sono già 30 file pronti: elimina quelli vecchi
+s3537	Tipo di file sconosciuto
+s3538	Troppe anteprime: riprova tra un po'
+s3539	Carica almeno un file
+s3540	Connetti prima {v0} o carica un file di esportazione
+s3541	In questo sub-account è già in corso una migrazione
+s3542	Questa migrazione non è in corso
+s3543	Si possono riprendere solo le migrazioni interrotte o in pausa
+s3544	In questo sub-account è in corso una migrazione
+s3545	Questa migrazione è già stata annullata
+s3546	Questa migrazione è ancora in corso
+s3547	Solo per admin e persone con permesso sulle impostazioni
+s3548	Video Studio non è installato
+s3549	Video Studio non è ancora connesso (Agenzia → Integrazioni → Configurazione)
+s3550	Percorso della clip non valido
+s3551	La clip non esiste più in OpenShorts
+s3552	OpenShorts non fornisce la clip ({v0})
+s3553	Impossibile salvare la clip: {v0}
+s3554	Job non trovato
+s3555	Il riuso è possibile quando il job è terminato
+s3556	Nessun contenuto adatto selezionato
+s3557	Scegli il sito web per il blog
+s3558	Il Social Planner non è installato
+s3559	Scegli un canale adatto ({v0})
+s3560	Instagram richiede un video: il job non ha clip
+s3561	HyperLevel deve essere raggiungibile pubblicamente via https affinché Postiz possa scaricare la clip
+s3562	Lo studio YouTube non è installato
+s3563	Il modulo Documenti non è installato
+s3564	I documenti richiedono un indirizzo https di HyperLevel: copia il testo
+s3565	Scegli un gruppo della community
+s3566	Scegli corso e lezione
+s3567	Scegli almeno un giorno della settimana
+s3568	Al massimo 5 fonti
+s3569	YouTube: indica l'ID del canale (UC…) o un link con /channel/UC…; i @nomi non funzionano (l'ID del canale si trova in “Condividi → Copia ID canale”)
+s3570	Podcast: indica l'indirizzo RSS con https://
+s3571	Contenuto non trovato
+s3572	Il contenuto non è ancora pronto
+s3573	Clip non trovata
+s3574	Miniatura troppo piccola o più grande di 600 KB
+s3575	Questo non è un JPEG
+s3576	L'autopilota è disattivato
+s3577	È già in corso: attendi un momento
+s3578	Il caricamento non è ancora completo o è già stato usato
+s3579	Questa istanza di OpenShorts non ha lo studio YouTube
+s3580	Indica il link del video con https://
+s3581	Il file caricato non c'è più
+s3582	OpenShorts non ha restituito alcuna sessione
+s3583	L'analisi non è ancora terminata
+s3584	Questa istanza di OpenShorts non crea miniature
+s3585	OpenShorts non ha restituito miniature (modello di immagini Gemini disponibile?)
+s3586	Miniatura non trovata
+s3587	Questa istanza di OpenShorts non ha gli short IA
+s3588	Gli short IA richiedono le chiavi di fal.ai e ElevenLabs (Agenzia → Integrazioni → OpenShorts)
+s3589	Indica il link del prodotto con https://
+s3590	OpenShorts non ha restituito script
+s3591	Gli script non sono ancora pronti
+s3592	Script non trovato
+s3593	Voce non valida
+s3594	OpenShorts non ha restituito un ID del job
+s3595	A questo indirizzo non risponde alcun backend di OpenShorts: indica l'indirizzo del backend (porta 8000), non quello della dashboard
+s3596	OpenShorts risponde con lo stato {v0}
+s3597	Per l'API in hosting (openshorts.app) serve una chiave API (osk_…)
+s3598	OpenShorts: chiave API non valida
+s3599	Il file caricato non c'è più: caricalo di nuovo
+s3600	OpenShorts accetta al massimo {v0} MB
+s3601	Questa versione di OpenShorts non accetta file e HyperLevel non è raggiungibile pubblicamente via https: usa un link
+s3602	Al massimo {v0} job in corso per sub-account: attendi che uno finisca
+s3603	Il caricamento non è ancora completo
+s3604	Questo caricamento è già stato usato
+s3605	Link del video non valido
+s3606	Questa istanza di OpenShorts non accetta link di YouTube: carica il file
+s3607	Per il doppiaggio manca la chiave ElevenLabs (Agenzia → Integrazioni)
+s3608	Mancano inizio e fine per questa clip
+s3609	OpenShorts non ha restituito un nuovo file
+s3610	Il file non esiste più in OpenShorts (scaduto): riavvia il job o prolunga la conservazione in OpenShorts
+s3611	Intervallo non valido
+s3612	{v0} contiene spazi
+s3613	Nessuna domanda in sospeso
+s3614	Manca la dimensione del file
+s3615	Sono già in corso 3 caricamenti: attendi
+s3616	Spazio libero sul server insufficiente per questo file
+s3617	Mancano i dati (parte del file come dati grezzi nel body)
+s3618	Al massimo {v0} MB per parte
+s3619	È attesa la parte a partire dal byte {v0}
+s3620	Più dati di quelli annunciati
+s3621	Questo non è un file video (MP4, MOV, WebM, MKV, AVI)
+s3622	Il caricamento appartiene a un job
+s3623	Hashtag: solo lettere, cifre e _
+s3624	Questa versione di OpenShorts non può rifare i sottotitoli
+s3625	Manca la lingua
+s3626	Il doppiaggio richiede la chiave ElevenLabs (Agenzia → Integrazioni)
+s3627	Questa versione di OpenShorts non può modificare l'inquadratura
+s3628	La clip è in fase di rielaborazione: attendi un momento
+s3629	Il testo è troppo lungo
+s3630	I documenti richiedono un indirizzo https di HyperLevel (PGHL_BASE_URL)
+s3631	Al momento questa pagina non accetta video
+s3632	Conferma il consenso
+s3633	Il video è troppo grande (max {v0} MB)
+s3634	Troppi video da questa connessione: riprova tra un'ora
+s3635	Troppi video in una volta: riprova più tardi
+s3636	Al momento ci sono troppi caricamenti aperti: riprova più tardi
+s3637	Al momento non è possibile accettare video: lo spazio di archiviazione è pieno. Contatta direttamente l'azienda.
+s3638	Caricamento non trovato: ricarica la pagina
+s3639	Questo video è già in fase di caricamento
+s3640	Si stanno caricando moltissimi video: riprova tra poco
+s3641	La telefonia non è configurata (Impostazioni → Telefonia: Account SID, Auth Token, numero Twilio)
+s3642	L'agente telefonico IA non è disponibile
+s3643	Mancano le regole di chiamata del power dialer: senza, l'agente non chiama

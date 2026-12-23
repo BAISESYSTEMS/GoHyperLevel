@@ -1,0 +1,257 @@
+s3644	Numero mittente: un numero Twilio o un tuo numero verificato
+s3645	Troppe richieste: attendi un minuto
+s3646	{v0}: questa connessione non esiste o non può farlo (Impostazioni → Provider IA).
+s3647	File della libreria media non trovato
+s3648	Il file è troppo grande
+s3649	Indica un indirizzo pubblico (https://-Adresse)
+s3650	Voce: caratteri non validi
+s3651	Connessione: non valida
+s3652	Connessione e provider non corrispondono
+s3653	Provider: non valido
+s3654	Nessuna connessione “{v0}” per la sintesi vocale: creala in Impostazioni → Provider IA.
+s3655	Le impostazioni personali esistono solo per chi ha effettuato l'accesso
+s3656	Questo webinar non esiste (o al momento non è pubblicato)
+s3657	Questo link non è valido
+s3658	Questa iscrizione è stata annullata
+s3659	Questo link di anteprima non è valido o è scaduto
+s3660	Non valido
+s3661	Al momento il video non è disponibile
+s3662	Non c'è alcun file per questo webinar
+s3663	Per iscriverti, acconsenti al trattamento dei tuoi dati
+s3664	Webinar non trovato
+s3665	Offerta: il prodotto non esiste in questo sub-account
+s3666	Offerta: il modulo non esiste in questo sub-account
+s3667	Video: il caricamento non appartiene a questo webinar o non è ancora terminato
+s3668	Video: la clip non esiste nel Video Studio di questo sub-account
+s3669	Video: il video non esiste nel Video Studio di questo sub-account
+s3670	Un nuovo webinar parte come bozza: puoi pubblicarlo dopo aver configurato video, durata e sessioni
+s3671	Al massimo 200 webinar per sub-account
+s3672	Non ancora pronto per la pubblicazione: {v0}
+s3673	File più grande di {v0} MB (limite modificabile con PGHL_WEBINAR_MAX_MB)
+s3674	Questo non è un file video (MP4, MOV, WebM, MKV, Ogg)
+s3675	GitHub non è configurato.
+s3676	Il plugin è già incluso nel core.
+s3677	Il plugin non ha una versione.
+s3678	Per questo plugin è già in corso una proposta.
+s3679	Indica la versione di destinazione come 0.0.25.
+s3680	La specifica richiede l'IA: {v0}
+s3681	L'IA non ha restituito una specifica utilizzabile ({v0}).
+s3682	L'issue esiste già.
+s3683	Indica la versione come 0.0.25.
+s3684	Manca wish_id o text.
+s3685	Manca accept_permissions: true. L'utente deve accettare i permessi del piano.
+s3686	Manca {v0}.
+s3687	Manca review_id: fai prima verificare con l'azione “review”.
+s3688	L'IA non è configurata (Impostazioni → Assistente IA).
+s3689	Anche dopo {v0} tentativo/i{v1} l'IA non ha restituito un piano utilizzabile ({v2}). Descrivi la richiesta con più precisione oppure controlla in Impostazioni → Provider IA che il modello scelto possa fornire risposte strutturate (JSON).
+s3690	Anche dopo {v0} tentativo/i{v1} l'IA non ha restituito un plugin utilizzabile ({v2}). Controlla in Impostazioni → Provider IA che il modello possa fornire risposte lunghe e strutturate (JSON), oppure scegline uno più potente.
+s3691	La logica lato server è disattivata dalle regole: non è possibile creare azioni e job.
+s3692	Il plugin non esiste più.
+s3693	Descrivi la richiesta in una o due frasi.
+s3694	Sono già in corso due richieste: attendi che una finisca.
+s3695	Questa richiesta non è in attesa di conferma.
+s3696	Ti manca il permesso per: {v0}. Un admin può confermare il piano.
+s3697	Conferma i permessi del piano.
+s3698	Conferma le aree che il piano crea.
+s3699	Per la creazione serve l'accesso (non una chiave API).
+s3700	Si può ricreare solo un piano completato o non riuscito.
+s3701	Questa richiesta è già in corso o è terminata.
+s3702	Questa richiesta non è in attesa di approvazione.
+s3703	L'annullamento esiste solo per le configurazioni: un plugin si rimuove dal plugin stesso.
+s3704	Questa richiesta è ancora in corso.
+s3705	Il plugin non ha ancora una versione attiva.
+s3706	Descrivi la modifica con più precisione.
+s3707	Il server è stato riavviato durante la creazione: avvia di nuovo la richiesta.
+s3708	L'assistente IA non è disponibile.
+s3709	Questo workflow è troppo grande per una modifica con l'IA (oltre 60 KB): modificalo in parti più piccole.
+s3710	Descrivi in una o due frasi cosa deve fare il workflow.
+s3711	Questa bozza dell'IA è già stata applicata.
+s3712	Questo tentativo dell'IA non ha restituito un workflow valido.
+s3713	Il workflow non è stato creato come bozza.
+s3714	Il workflow da modificare non esiste più.
+s3715	Questa non è un'esportazione di workflow (manca il campo “workflow.steps”)
+s3716	JSON non valido
+s3717	L'esportazione non contiene workflow
+s3718	Manca il nome dell'evento
+s3719	I dati sono troppo grandi (oltre 50 KB)
+s3720	Contatto non trovato (create=true lo crea)
+s3721	Il centro assistenza non è configurato su questo server
+s3722	L'assistente IA non è disponibile su questo server
+s3723	Pagina non trovata (eliminata o nessun accesso)
+s3724	Al massimo 50 spazi per sub-account
+s3725	Nessun accesso a quest'area
+s3726	Consentiti: immagini (PNG, JPG, GIF, WebP), PDF, testo/CSV, documenti Office e ZIP
+s3727	Nessun file fornito
+s3728	Al massimo {v0} file alla volta
+s3729	“{v0}” è più grande di 1 MB
+s3730	Solo le pagine nel Cestino si possono eliminare definitivamente
+s3731	La pagina non è nel Cestino
+s3732	La pagina è stata modificata nel frattempo: ricarica.
+s3733	Lì non c'è nessuna checklist
+s3734	I preferiti esistono solo con l'accesso
+s3735	Al massimo 10 link attivi per pagina
+s3736	Manca title o page_id
+s3737	Spazio non trovato
+s3738	L'esportazione in PDF non è disponibile
+s3739	Per copiare e incollare serve il modulo di importazione dei workflow
+s3740	Al massimo {v0} passaggi alla volta
+s3741	Questi non sono passaggi di workflow copiati (formato “{v0}”)
+s3742	Cartella superiore non trovata
+s3743	Una cartella non può stare dentro se stessa
+s3744	Al massimo {v0} livelli
+s3745	Al massimo 300 cartelle
+s3746	Cartella non trovata
+s3747	ids: indica i workflow scelti
+s3748	Nessun dato di contatto trovato (email, telefono o nome)
+s3749	Nel periodo non ci sono giustificativi collegati a registrazioni
+s3750	DATEV accetta al massimo {v0} giustificativi per archivio: scegli un periodo più breve
+s3751	Il conto in Dare “{v0}” non esiste nel piano dei conti
+s3752	Il conto in Avere “{v0}” non esiste nel piano dei conti
+s3753	Il conto {v0} è disattivato
+s3754	I conti in Dare e in Avere devono essere diversi
+s3755	L'importo deve essere maggiore di 0 (in centesimi, numero intero)
+s3756	Importo troppo grande
+s3757	Netto/imposta non validi
+s3758	Netto + imposta non danno l'importo
+s3759	Il conto {v0} ({v1}) registra automaticamente “{v2}”: scegli questo codice IVA o un altro conto
+s3760	Il codice IVA “{v0}” va su un conto di ricavo, non su {v1}
+s3761	L'IVA a credito va su un conto di costo o di immobilizzazioni, non su {v0}
+s3762	Il conto imposte {v0} manca nel piano dei conti (Impostazioni → Abbina i conti)
+s3763	La contabilità non è ancora configurata: scegli prima il piano dei conti (Contabilità → Impostazioni).
+s3764	Manca la causale
+s3765	Troppe righe di registrazione (al massimo 200)
+s3766	Data di registrazione fuori dall'intervallo consentito
+s3767	Il periodo {v0} è bloccato: si può registrare solo nei mesi aperti (correzioni tramite storno).
+s3768	Il conto {v0} manca nel piano dei conti
+s3769	La registrazione non quadra (Dare ≠ Avere)
+s3770	Questa registrazione è già stata stornata
+s3771	Uno storno non si può stornare di nuovo: crea una nuova registrazione
+s3772	Periodo: indica la data come AAAA-MM-GG
+s3773	Lead senza ID valido
+s3774	Data non valida: {v0}
+s3775	ID campagna non valido
+s3776	Pagina del funnel non trovata
+s3777	Link non valido: deve iniziare con https://
+s3778	Il file “{v0}” manca nella libreria media
+s3779	“{v0}” è più grande di 15 MB
+s3780	Meta scarica i video da un indirizzo https pubblico: imposta PGHL_BASE_URL sull'indirizzo pubblico o usa un'immagine
+s3781	Per un video serve anche una miniatura
+s3782	Manca l'immagine o il video
+s3783	La campagna è già stata creata
+s3784	Non ancora pronto: {v0}
+s3785	Controlla prima l'esito della verifica (manca review_hash)
+s3786	La campagna è stata modificata dopo la verifica: verificala di nuovo
+s3787	{v0} non è connesso
+s3788	Il budget deve essere maggiore di 0
+s3789	Il budget giornaliero supera il limite di questo sub-account ({v0})
+s3790	Meta non consente di passare da budget giornaliero a budget totale e viceversa: questa campagna ha un budget di tipo “{v0}”
+s3791	Il budget totale supera il limite di questo sub-account ({v0})
+s3792	Manca il budget
+s3793	Conferma: {v0}
+s3794	Le approvazioni può deciderle solo una persona nell'interfaccia
+s3795	Questa approvazione è già stata decisa
+s3796	L'approvazione è scaduta: richiedila di nuovo
+s3797	Lo strumento ha impiegato troppo tempo.
+s3798	Strumento non disponibile
+s3799	Qui non c'è nulla in attesa di conferma.
+s3800	Limite di tempo dell'agente raggiunto: continua con un compito più piccolo.
+s3801	L'agente lavora solo nel sub-account corrente.
+s3802	Sono consentiti solo percorsi interni come contacts/<id>.
+s3803	Termine di ricerca troppo breve.
+s3804	Manca text
+s3805	File non trovato (solo file di questa chat).
+s3806	Usa un file CSV.
+s3807	Calendari: è prevista una lista di ID
+s3808	Indica la data come AAAA-MM-GG
+s3809	Al massimo 200 domande e risposte
+s3810	Indica l'ora come HH:MM
+s3811	Limite di token non valido
+s3812	Parole chiave come lista
+s3813	Risposte del bot per conversazione: da 1 a 50
+s3814	JSON non valido
+s3815	reply non valido
+s3816	confidence non valido
+s3817	handoff non valido
+s3818	handoff_reason non valido
+s3819	buying_intent non valido
+s3820	intent_summary non valido
+s3821	lead non valido
+s3822	lead.{v0} non valido
+s3823	lead.email non valido
+s3824	lead.phone non valido
+s3825	lead.first_name non valido
+s3826	lead.last_name non valido
+s3827	summary non valido
+s3828	next_step non valido
+s3829	Percorso file non valido: {v0}
+s3830	dist/ e node_modules/ sono riservati.
+s3831	ID non valido
+s3832	File non trovato: {v0}
+s3833	File troppo grande (al massimo {v0} KB).
+s3834	Troppi file (al massimo {v0}).
+s3835	Serie non trovata
+s3836	Manca la ricorrenza
+s3837	Un appuntamento della serie si sovrappone
+s3838	{v0} appuntamenti della serie si sovrappongono
+s3839	L'appuntamento non appartiene a questa serie
+s3840	Questa serie è annullata
+s3841	Manca la ricorrenza: per terminarla, annulla la serie
+s3842	Configurazione del backup off-site incompleta. Manca: {v0}
+s3843	PGHL_BACKUP_S3_ENDPOINT: indica un indirizzo che inizia con https://
+s3844	Per te questa board è in sola lettura
+s3845	Non c'è più nulla da annullare
+s3846	Non c'è nulla da ripristinare
+s3847	“{v0}” deve essere testo
+s3848	“{v0}” non è un indirizzo valido
+s3849	“{v0}” deve essere un numero
+s3850	“{v0}” deve essere compreso tra {v1} e {v2}
+s3851	“{v0}” deve essere sì o no
+s3852	“{v0}” deve essere un valore della lista
+s3853	“{v0}”: “{v1}” non è consentito (consentiti: {v2})
+s3854	“{v0}” non è un ID valido
+s3855	“{v0}” deve essere una lista
+s3856	“{v0}” deve essere una lista di testi
+s3857	“{v0}”: “{v1}” non è consentito
+s3858	“{v0}” contiene un ID non valido
+s3859	“{v0}”: al massimo {v1} voci
+s3860	“{v0}” #{v1} non è una voce
+s3861	“{v0}” deve essere un oggetto
+s3862	“{v0}” è troppo grande
+s3863	Orari per {v0}: è prevista una lista di fasce orarie
+s3864	Fascia oraria del {v0}: “da” deve precedere “a” (HH:MM)
+s3865	Le fasce orarie del {v0} si sovrappongono
+s3866	Giorni con orari diversi: serve un oggetto {Datum: Zeitfenster} (data: fascia oraria)
+s3867	Giorno con orari diversi “{v0}”: indica la data come AAAA-MM-GG
+s3868	Al massimo {v0} giorni con orari diversi
+s3869	Al massimo {v0} promemoria
+s3870	Due promemoria {v0} h prima: lasciane uno solo
+s3871	{v0}: scegli email o SMS
+s3872	Al massimo 20 membri
+s3873	Una persona non esiste in questo sub-account
+s3874	{v0} non è un numero valido (formato +49…)
+s3875	La musica di attesa non esiste (più)
+s3876	Overflow sconosciuto
+s3877	Overflow: numero non valido (formato +49…)
+s3878	Overflow: scegli un altro gruppo di squillo
+s3879	Manca il campo {v0}
+s3880	title o next_step non valido
+s3881	Liste non valide
+s3882	sentiment non valido
+s3883	Al massimo 20 criteri
+s3884	Criterio {v0}: manca il nome
+s3885	Criterio “{v0}”: chiave non valida
+s3886	La chiave del criterio “{v0}” compare due volte
+s3887	Manca scores
+s3888	Nessuna valutazione per i criteri
+s3889	WhatsApp non è configurato
+s3890	{v0} non trovato (eliminato o in un altro sub-account)
+s3891	Nessun accesso
+s3892	Impossibile caricare
+s3893	Solo chi possiede la board (o l'agenzia) può farlo
+s3894	Al massimo {v0} modifiche per richiesta
+s3895	at: elemento “{v0}” non trovato
+s3896	Freccia: elemento “{v0}” non trovato
+s3897	Indirizzo del file multimediale non valido
+s3898	File non più disponibile
+s3899	ChatGPT non ha confermato i permessi concessi. Accedi di nuovo.
+s3900	ChatGPT ha inviato credenziali incomplete. Accedi di nuovo.

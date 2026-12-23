@@ -1,0 +1,173 @@
+h176	Test A/B
+h177	Per ogni pagina puoi testare due versioni l'una contro l'altra (scheda “Test A/B”) e mettere online la vincente con un clic.
+h178	Moduli
+h179	Moduli e sondaggi creano contatti e avviano workflow. In “Moduli inviati” vedi tutto ciò che è arrivato.
+h180	Lista moduli
+h181	Tieni d'occhio i moduli inviati: se non arriva più nulla, forse un modulo è guasto o è sparito dal sito web.
+h182	Prenotazione online
+h183	I calendari hanno una pagina di prenotazione pubblica.
+h184	Clicca su **Calendario**.
+h185	Link di prenotazione
+h186	Questo link si trova su siti web, nelle email e nell'agente telefonico IA. Non cambiarlo alla leggera.
+h187	Domini
+h188	Domini personalizzati: record A presso il provider del dominio che punta al server, HTTPS arriva da sé. Importante: rinnova i domini per tempo!
+h189	Quali siti web e funnel ci sono e come si modificano
+h190	Dove si trovano blog e test A/B
+h191	Moduli e pagine di prenotazione
+h192	Come funzionano i domini
+h193	Blog e corsi
+h194	Corsi e community
+h195	Corsi online, area membri e gruppi della community: accesso, moderazione, membri.
+h196	Corsi
+h197	Corsi con moduli e lezioni. I membri studiano nell'area membri, senza password: ricevono un link di accesso via email.
+h198	Lista corsi
+h199	Stato, lezioni, partecipanti. Apri un corso per vedere contenuto, partecipanti e accesso.
+h200	Area membri
+h201	Indirizzo e aspetto dell'area membri. Senza un invio email funzionante i link di accesso non arrivano!
+h202	Come si ottiene l'accesso
+h203	Tramite tag (ad es. kauf:kurs), con l'acquisto di un prodotto, tramite workflow o a mano. Se il tag viene rimosso, l'accesso sparisce.
+h204	Community
+h205	Gruppi con canali, post, eventi e classifica nell'area membri.
+h206	Moderazione
+h207	Controlla regolarmente le segnalazioni: nascondi o elimina post, oppure blocca membri. I post come team li scrivi nel gruppo.
+h208	Come sono strutturati i corsi e come i membri ottengono l'accesso
+h209	L'area membri (accesso con link via email)
+h210	Gruppi della community e moderazione
+h211	Fatturato
+h212	Fatture e preventivi, Stripe, prodotti e link di acquisto, contabilità con Norman, contratti.
+h213	Fatture
+h214	In alto: quanto è in sospeso e quanto è stato pagato. Una volta alla settimana: sollecita le fatture scadute.
+h215	Stato per ogni fattura. Un badge blu **Norman** significa che la fattura è già in contabilità.
+h216	Preventivi e abbonamenti
+h217	Il cliente può accettare i preventivi online. Gli abbonamenti sono fatture che si ripetono automaticamente: controlla che debbano essere tutti ancora attivi.
+h218	Dati di fatturazione
+h219	Numerazione, IVA (USt), termini di pagamento e, molto importante: coordinate bancarie e codice fiscale. Se il conto cambia, aggiornalo qui.
+h220	Stripe
+h221	Con Stripe i clienti pagano con carta, SEPA o Apple/Google Pay. “Live” significa soldi veri, “Modalità test” no.
+h222	Verifica il webhook
+h223	Se qui c'è scritto “mancante”, i pagamenti non vengono registrati automaticamente. Le istruzioni sono subito sotto.
+h224	Prodotti e link di acquisto
+h225	Servizi con prezzi. Con Stripe ogni prodotto ha un link di acquisto (/buy/…), con order bump, upsell e codici sconto facoltativi.
+h226	Contabilità con Norman
+h227	Claude trasferisce le fatture pagate in Norman (contabilità) tramite gli strumenti MCP, giustificativo incluso. Se ne occupano la sessione Claude o il tuo commercialista; controlla ogni mese che tutte le fatture abbiano il badge Norman.
+h228	Contratti
+h229	Contratti da modelli, firmati online, con checksum e registro. Puoi stampare in PDF i contratti firmati in qualsiasi momento.
+h230	Tenere d'occhio fatture in sospeso e pagate
+h231	Controllare dati di fatturazione e Stripe
+h232	Prodotti, link di acquisto e abbonamenti
+h233	Come le fatture arrivano in contabilità (Norman)
+h234	Far firmare i contratti online
+h235	Stripe e pagamenti
+h236	Reputazione
+h237	Raccogliere recensioni, collegare il profilo Google, rispondere alle recensioni.
+h238	Recensioni
+h239	Media e distribuzione. L'obiettivo: nuove recensioni con regolarità, sono l'argomento di vendita più forte.
+h240	Richieste
+h241	Invia una richiesta dopo ogni incarico concluso, meglio in automatico tramite workflow dopo l'appuntamento.
+h242	Google
+h243	Le nuove recensioni Google compaiono qui. Rispondi a tutte, anche a quelle negative, con cortesia e in modo obiettivo.
+h244	Widget
+h245	Il widget delle recensioni mostra le buone recensioni sul sito web. È installato? Altrimenti copia il codice e inseriscilo nel sito web.
+h246	Collega il profilo Google
+h247	Con il profilo dell'attività collegato rispondi direttamente da {brand} e pubblichi post su Google.
+h248	Inviare richieste di recensione
+h249	Leggere le recensioni Google e rispondere
+h250	Il widget delle recensioni
+h251	Recensioni Google
+h252	Assistenza e supporto
+h253	Ticket e SLA, assegnazione, casella di supporto, knowledge base, soddisfazione (CSAT/NPS) e clienti a rischio nell'health score.
+h254	L'assistenza in breve
+h255	Se l'azienda fa assistenza clienti, passa per i ticket: ogni richiesta ha un numero, un responsabile e una scadenza. Quando subentri, chiarisci prima: chi gestisce i ticket e quali tempi sono stati promessi ai clienti?
+h256	Ticket aperti
+h257	Filtra per “Non assegnato” e “SLA: Superato”. Ciò che compare lì è il problema più urgente: distribuiscilo per primo.
+h258	Un clic apre il ticket con cronologia, risposte, note interne, SLA e soddisfazione. Il tour “Ticket” mostra tutto passo per passo.
+h259	Panoramica
+h260	Percentuali SLA, tempi di risposta e di risoluzione, CSAT e NPS delle ultime settimane: così vedi come sta andando l'assistenza.
+h261	Carico di lavoro
+h262	Chi ha quanti ticket aperti, urgenti e scaduti? Se qualcuno è sovraccarico o lascia l'azienda, qui ridistribuisci.
+h263	SLA e assegnazione
+h264	Quali scadenze valgono per ogni priorità e contano solo gli orari di apertura? In “Team e assegnazione” è indicato chi riceve i nuovi ticket: controlla se ex collaboratori sono ancora nei team.
+h265	Casella di supporto
+h266	In “Email → ticket” è indicato quali email diventano ticket. Anche l'inoltro presso il provider email (ad es. support@…) va nella lista degli account.
+h267	Knowledge base
+h268	Articoli di assistenza per il centro assistenza pubblico: sono utili anche per rispondere e per l'assistente IA. Rivedi per primi gli articoli superati (prezzi, procedure).
+h269	Soddisfazione
+h270	Dopo ogni ticket risolto il cliente valuta con 1–5 smiley. Leggi le valutazioni negative delle ultime settimane e, se serve, richiama.
+h271	Clienti a rischio
+h272	L'health score riassume ticket, recensioni, attività, fatture in sospeso e opportunità in un semaforo. Filtra per “critico”: sono i clienti da chiamare per primi dopo il passaggio di consegne.
+h273	Dove arrivano le richieste dei clienti e chi le gestisce
+h274	Controllare scadenze SLA, team e assegnazione
+h275	Tenere aggiornati knowledge base e centro assistenza
+h276	Misurare la soddisfazione e riconoscere i clienti a rischio
+h277	Assistenza: ticket, SLA e altro
+h278	IA
+h279	Assistente IA nella posta in arrivo e nella chat, agente telefonico IA e gli strumenti Claude (MCP).
+h280	Assistente IA
+h281	Claude propone risposte nella posta in arrivo, riassume e può rispondere nella chat del sito web. In alto: attivo/disattivato, modello, consumo.
+h282	Chiave e costi
+h283	La chiave Anthropic passa per un account Anthropic dell'azienda: controlla a chi appartiene e dove va la fattura.
+h284	Tenere aggiornate le conoscenze
+h285	Se cambiano prezzi, servizi o orari di apertura, aggiornali qui, altrimenti l'assistente racconta cose superate.
+h286	Nella posta in arrivo
+h287	I suggerimenti compaiono accanto alla cronologia. Nulla viene mai inviato automaticamente.
+h288	Agente telefonico IA
+h289	Risponde alle chiamate, prenota appuntamenti e prende messaggi. Dopo ogni chiamata trovi un riepilogo sul contatto.
+h290	Strumenti Claude (MCP)
+h291	Tramite MCP Claude lavora direttamente con {brand}: contatti, opportunità, posta in arrivo, bozze del blog, report, contabilità. Ogni modifica è nel registro.
+h292	Lo sviluppo e i compiti più grandi si svolgono nelle sessioni Claude di ogni progetto (Progetto → Sessioni Claude). Lì trovi anche a cosa si è lavorato per ultimo.
+h293	Cosa può fare l'assistente IA e cosa no
+h294	Curare conoscenze e limite
+h295	Come lavora l'agente telefonico IA
+h296	Come Claude lavora con l'azienda tramite MCP
+h297	Impostazioni e integrazioni
+h298	Canali, telefonia, Stripe, catalogo integrazioni, Zapier/Make/n8n, importazione da HubSpot, OAuth, Todoist, Supabase, app Android, SaaS, white label, domini, snapshot.
+h299	Una parola sui secret
+h300	In tutte le impostazioni vale: password, token e chiavi salvati non vengono mai più mostrati. Se devi cambiarne uno, inserisci semplicemente quello nuovo: quello vecchio non serve.
+h301	Dati aziendali
+h302	Nome, indirizzo, telefono, email per le notifiche al team: in un passaggio di consegne di solito è la prima cosa che cambia.
+h303	Invio email
+h304	“Solo salvataggio” significa che non parte nessuna email. Controlla che SMTP sia configurato e inviati un messaggio di prova.
+h305	Canali
+h306	WhatsApp, Messenger e Instagram tramite l'app Meta. I token appartengono a un utente di sistema nel Meta Business Manager dell'azienda.
+h307	Telefonia
+h308	Accesso e numero Twilio, inoltro, segreteria, telefono nel browser e agente telefonico IA.
+h309	L'account Stripe del sub-account. L'accesso alla dashboard Stripe va nel gestore di password.
+h310	Catalogo integrazioni
+h311	Il catalogo mostra per ogni sub-account quali integrazioni sono configurate, incomplete o ancora da fare, con accesso diretto all'impostazione. Ideale come checklist quando subentri.
+h312	Zapier, Make e n8n
+h313	Quali strumenti di automazione sono collegati al sistema? Ogni sottoscrizione mostra fonte e ultima risposta. Metti in pausa ciò che non conosci e chiarisci di chi è l'account Zapier, Make o n8n.
+h314	Migrazione da HubSpot
+h315	L'azienda arriva da HubSpot (o GoHighLevel)? Qui trasferisci i dati, con simulazione e ripetibile più volte. Dopo disconnetti di nuovo il token HubSpot.
+h316	Google e Microsoft
+h317	Le app OAuth dell'agenzia per la sincronizzazione del calendario e il profilo Google. Appartengono a un account Google Cloud o Microsoft dell'azienda.
+h318	Caselle email
+h319	Sincronizzazione IMAP delle caselle email, con regole su quale email va in quale progetto.
+h320	Todoist
+h321	Sincronizzazione delle attività con Todoist: usa l'account Todoist il cui token è salvato qui. Se cambia: inserisci il nuovo token.
+h322	Mirror Supabase
+h323	Replica i dati in un database Supabase per altri progetti. Non lo usi? Lascialo semplicemente disattivato.
+h324	App per il cellulare
+h325	L'app Android porta posta in arrivo, attività, numeri e widget sul cellulare (codice QR in “Vai all'app”, cellulari associati in “Dispositivi (app)”: disconnetti quelli estranei). Su iPhone e iPad {brand} funziona come web app dalla schermata Home, con notifiche e numero sull'icona.
+h326	Modalità SaaS
+h327	Vende {brand} ai clienti in abbonamento, con lo Stripe dell'agenzia. Controlla gli abbonamenti dei clienti in corso.
+h328	White label
+h329	Nome, logo, colore, testi di accesso ed **Email di supporto**: quando subentri, è meglio che la cambi con la tua.
+h330	Tutti i domini con il loro stato. I domini stessi sono presso il provider del dominio: segna le scadenze nel calendario!
+h331	Snapshot
+h332	Pacchetti di partenza per nuovi clienti. Esporta una volta come file i tuoi snapshot più importanti: è anche un backup dei tuoi modelli.
+h333	Quali integrazioni ci sono e dove si impostano
+h334	Che i secret non vengono mai più mostrati, solo sostituiti
+h335	Controllare strumenti di automazione, importazioni e cellulari associati
+h336	Impostazioni a livello di agenzia: white label, domini, SaaS, snapshot
+h337	Gestione e integrazioni
+h338	Gestione
+h339	Backup, registro, la routine settimanale sulle risorse del server e cosa fare quando un sito web è giù.
+h340	Backup
+h341	Automatici ogni giorno, gli ultimi 14 restano sul server. Scaricane uno adesso e conservalo in un secondo posto; ripeti ogni mese.
+h342	Clicca su **Scarica ora**.
+h343	Cosa c'è nel backup
+h344	L'intero database (tutti i sub-account, contatti, fatture…). Immagini e file caricati si trovano inoltre nella cartella dati del server: ne fa il backup anche il provider del server.
+h345	Il registro
+h346	Ogni modifica con data e ora, persona e canale (interfaccia, API, MCP). Se qualcosa è cambiato “da solo”, qui trovi la causa.
+h347	Routine settimanale del server
+h348	Una volta alla settimana (10 minuti): 1) L'ultimo backup è di oggi? 2) Tutti i siti web sono verdi? 3) Nel pannello del server (ad es. Hostinger → VPS) controlla CPU, memoria RAM e spazio su disco: oltre l'80% di disco occupato significa ripulire vecchi backup/log o passare a un pacchetto più grande. 4) Ci sono avvisi dal provider del dominio o del server?

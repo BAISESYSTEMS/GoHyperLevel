@@ -107,7 +107,7 @@ d3200	Nessun passaggio per “{v0}”.
 d3201	Troppe chiamate (al massimo {v0}).
 d3202	La logica server per i plugin è disattivata (regole).
 d3203	Gli script sono disattivati dalle regole: funzionano solo i plugin dichiarativi.
-d3204	La sandbox per script non è disponibile su questo server: {v0}
+d3204	La sandbox per gli script non è disponibile su questo server: {v0}
 d3205	Questo plugin non ha logica server.
 d3206	Autotest interfaccia: {v0}
 d3207	Autotest {v0}: {v1}

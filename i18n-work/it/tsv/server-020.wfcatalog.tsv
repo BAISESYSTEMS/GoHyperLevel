@@ -1,0 +1,170 @@
+s4970	Formatta numero
+s4971	Arrotonda, scrivi 1.234,56, come valuta o percentuale, converti testo in numero.
+s4972	Legge i numeri anche in formato tedesco (“1.234,56”) e li restituisce formattati. “Come valuta” produce ad es. “1.234,56 €” (valuta selezionabile). Arrotondamento commerciale, per eccesso o per difetto con decimali.
+s4973	Numero
+s4974	Decimali
+s4975	Notazione
+s4976	Valuta
+s4977	EUR
+s4978	Minimo
+s4979	Massimo
+s4980	Cifre
+s4981	Data / ora
+s4982	Somma, sottrai, formatta, giorni lavorativi, fusi orari, differenza, età.
+s4983	Calcola con data e ora nel fuso orario del sub-account (o in uno scelto). Giorni, settimane, mesi, anni e giorni lavorativi mantengono l'ora segnata dall'orologio: “+1 giorno” alle 12:00 resta 12:00, anche con il cambio dell'ora legale. Minuti e ore sono tempo trascorso. Il risultato non va oltre la fine del mese (31 gen + 1 mese = 28/29 feb). Input: ISO, GG.MM.AAAA (anche con l'ora), “now”, “today”. Pattern di formattazione: DD.MM.YYYY HH:mm, dddd, D. MMMM YYYY, oppure “date”, “datetime”, “time”, “long”, “iso”. Festività (per i giorni lavorativi): una data AAAA-MM-GG per riga.
+s4984	Data
+s4985	“now”, “today”, una data o un segnaposto come {{contact.date_of_birth}}.
+s4986	Quantità
+s4987	Unità
+s4988	Riferimento
+s4989	Formato
+s4990	ad es. DD.MM.YYYY, HH:mm, dddd, "long", "iso"
+s4991	Data di confronto
+s4992	Ora (HH:mm)
+s4993	Fuso orario
+s4994	Vuoto = fuso orario del sub-account.
+s4995	Nel fuso orario
+s4996	Festività (AAAA-MM-GG per riga)
+s4997	Calcola
+s4998	Fai calcoli con i campi numerici: più, meno, per, diviso, percentuale, formula personalizzata.
+s4999	A e B possono essere segnaposto ({{contact.custom.menge}}); i numeri in formato tedesco (“1.234,50”) vengono riconosciuti, i valori vuoti contano 0 (un contatore mai impostato parte da 0). Con “Formula personalizzata” hai a disposizione l'editor delle espressioni, ad es. round(number(contact.custom.preis) * 1.19, 2). La divisione per 0 è un errore. Il risultato va in una variabile o in un campo del contatto.
+s5000	Operazione
+s5001	Formula
+s5002	round(number(contact.custom.preis) * 1.19, 2)
+s5003	Arrotonda ai decimali (vuoto = non arrotondare)
+s5004	Copia campo
+s5005	Copia un valore in un altro campo o in una variabile, con conversione facoltativa.
+s5006	Fonte: un campo del contatto (first_name, custom.telefon2), un valore dell'evento (event.order.id) o una variabile (var.name). Puoi convertirlo (minuscolo, maiuscolo, rimozione spazi, numero di telefono, numero) e scriverlo solo se la destinazione è ancora vuota.
+s5007	Fonte
+s5008	custom.telefon2  ·  event.order.id  ·  var.name
+s5009	Destinazione
+s5010	Converti
+s5011	Scrivi solo se la destinazione è vuota
+s5012	Imposta più campi
+s5013	Imposta più campi del contatto (o variabili) in una volta.
+s5014	Una destinazione e un valore con segnaposto per riga. Destinazioni: campi standard (city, company…), campi personalizzati (custom.budget) o variabili (var.name). Se un campo cambia davvero, si attiva “Campo modificato”.
+s5015	Campi
+s5016	Campo
+s5018	Svuota campi
+s5019	Svuota campi del contatto o variabili.
+s5020	I campi personalizzati vengono rimossi, i campi standard svuotati, le variabili eliminate. Email e telefono non si possono svuotare se il contatto diventerebbe irraggiungibile: in tal caso compare un errore.
+s5021	Modifica lista
+s5022	Crea e trasforma liste: dividi, unisci, conta, ordina, filtra, somma.
+s5023	L'input può essere una lista ({{var.items}}), testo JSON o testo con una voce per riga (o con voci separate da virgole). Il risultato (lista, testo o numero) va in una variabile, ad es. come input per il ciclo.
+s5024	Lista / testo
+s5026	Separatore, posizione, testo da cercare, nome del campo… a seconda dell'azione
+s5027	Numero
+s5028	Leggi JSON
+s5029	Estrae valori da un JSON (ad es. la risposta di un'API) in variabili o campi.
+s5030	Fonte: testo JSON o un oggetto dai dati, ad es. {{var.response}} o {{event.payload}}. Percorsi con i punti, posizioni nelle liste come numero: data.items.0.id. Ogni riga salva un valore in una variabile o in un campo del contatto; se un percorso manca, la destinazione resta invariata.
+s5031	JSON / oggetto
+s5032	Valori
+s5033	Percorso
+s5034	data.items.0.id
+s5035	Salva in
+s5036	Associa valore
+s5037	Traduce un valore tramite una tabella (ad es. città → regione).
+s5038	La prima riga il cui “Se” corrisponde al valore in ingresso fornisce il valore “Allora”; altrimenti si usa il valore di riserva. Il confronto ignora maiuscole e minuscole. Comodo per codici campagna, Paesi, fasce di prezzo.
+s5039	Tabella
+s5040	Se
+s5041	Allora
+s5042	Valore di riserva
+s5043	Se non corrisponde nulla (vuoto = input invariato).
+s5044	Casuale
+s5045	Sceglie una voce casuale, un numero casuale o un ID univoco.
+s5046	Lista: un valore per riga, ne viene scelto uno. Numero: tra minimo e massimo. ID: un identificativo univoco casuale (ad es. per codici sconto con prefisso).
+s5047	Tipo
+s5048	Voci (una per riga)
+s5049	Prefisso
+s5050	Lunghezza
+s5051	Codice (espressione)
+s5052	Piccoli calcoli in un mini-linguaggio sicuro: niente JavaScript, nessun accesso al server.
+s5053	Un'espressione o un breve programma: calcoli, confronti, funzioni di testo, liste (map, filter, sum…), funzioni di data, a ? b : c, let/if/for/while, return. Disponibili: contact, event, var, location. Con var.name = … modifichi le variabili; il valore restituito va in “Salva risultato in”. Limiti: 8.000 caratteri, 20.000 passi di calcolo, 150 ms, niente rete, niente file, niente eval. Esempio: contact.custom.budget > 1000 ? "vip" : "standard".
+s5054	Codice
+s5055	let net = number(contact.custom.preis);\nreturn round(net * 1.19, 2);
+s5056	Cerca contatto
+s5057	Cerca un contatto (email, telefono, nome, campo personalizzato) e ricorda il risultato.
+s5058	Imposta {{var.contact_found}} (sì/no) e {{var.found_contact.*}} (id, first_name, email, tags, custom…). Con “Continua con questo contatto” i passaggi successivi vengono eseguiti per il contatto trovato (comodo per eventi da aziende o webhook). Se non se ne trova nessuno, il flusso può terminare o proseguire.
+s5059	Cerca per
+s5060	Chiave del campo personalizzato
+s5061	numero_cliente
+s5062	Segnaposto consentiti, ad es. {{event.payload.email}}.
+s5063	Continua con il contatto trovato
+s5064	Se non se ne trova nessuno
+s5065	Cerca o crea contatto
+s5066	Trova un contatto o ne crea uno nuovo con i campi indicati.
+s5067	Come “Cerca contatto”, ma se non ci sono risultati viene creato un nuovo contatto (con fonte “Workflow” e i tag). I contatti trovati possono essere aggiornati con i campi. {{var.contact_created}} indica se è stato creato un nuovo contatto.
+s5068	Campi per un nuovo contatto
+s5069	Tag per i nuovi contatti
+s5070	Aggiorna i contatti trovati con i campi
+s5071	Continua con questo contatto
+s5072	Cerca opportunità
+s5073	Cerca un'opportunità del contatto (pipeline, stato) e la memorizza come {{var.deal.*}}.
+s5074	Imposta {{var.deal_found}} (sì/no) e {{var.deal.*}} (id, name, value, status, stage_id, pipeline_id, stage_name). Di solito seguito da una condizione (“Valore dell'opportunità maggiore di…”) o da “Modifica opportunità”.
+s5075	Pipeline
+s5076	Vuoto = qualsiasi.
+s5077	Quale
+s5078	Vai al passaggio
+s5079	Salta a un altro passaggio del flusso, facoltativamente solo se una condizione è soddisfatta.
+s5080	Così crei ripetizioni (“ricontrolla dopo 3 giorni”) e scorciatoie. La destinazione può essere qualsiasi passaggio del workflow (anche in un ramo Se/Altrimenti). Ogni salto è limitato: dopo il numero di salti impostato (al massimo 100) il flusso semplicemente prosegue, e c'è un limite totale di passaggi per esecuzione: così non si creano cicli infiniti.
+s5081	Salta a
+s5082	Salta al massimo questo numero di volte
+s5083	Poi si prosegue senza saltare (max 100).
+s5084	Salta solo se…
+s5085	Campi (contact.…, event.…, var.…) con confronti, oppure un'espressione qui sotto.
+s5086	Oppure espressione
+s5087	contact.custom.budget > 1000 && "vip" in contact.tags
+s5088	Obiettivo raggiunto → salta
+s5089	Controlla un obiettivo: raggiunto → salta a un passaggio o termina, altrimenti prosegue.
+s5090	Come “Obiettivo raggiunto? → Fine”, ma con scelta: se l'obiettivo è raggiunto (ad es. tag “appuntamento-prenotato” o fattura pagata), il flusso salta a un passaggio (ad es. “Email di ringraziamento”) o termina. Se non è ancora raggiunto, si prosegue con il passaggio successivo. Nell'analisi di uno split test l'obiettivo conta come successo.
+s5091	Obiettivo raggiunto se…
+s5092	Quando è raggiunto
+s5093	Split test (A/B/n)
+s5094	Distribuisce i contatti in base ai pesi su un massimo di 5 percorsi e conta quale rende di più.
+s5095	Ogni contatto viene assegnato a caso a un percorso (pesi in percentuale, 50/50 o ad es. 70/20/10). Con “Sempre lo stesso percorso” lo stesso contatto, se ripassa, finisce di nuovo nello stesso percorso. I percorsi sono liste di passaggi separate nel flusso; poi si prosegue insieme. La variabile {{var.<Name>}} contiene il nome del percorso. Analisi in “Cronologia → Split test”: assegnazioni, in corso, completati e obiettivi raggiunti per percorso.
+s5096	Nome del test
+s5097	Test dell'oggetto email
+s5098	Variabile per il nome del percorso
+s5099	Sempre lo stesso percorso per lo stesso contatto
+s5100	Percorsi
+s5101	Quota %
+s5102	Applica automaticamente il vincitore
+s5103	Da 100 contatti per percorso e con un vantaggio significativo negli obiettivi raggiunti, il percorso migliore ottiene il 100%.
+s5104	Ciclo (per ogni elemento)
+s5105	Esegue i passaggi al suo interno per ogni elemento di una lista, con un limite massimo fisso.
+s5106	La lista proviene da una variabile ({{var.items}}), da JSON ({{event.payload.lines}}) o da testo con una voce per riga. Nei passaggi al suo interno sono disponibili {{var.item}} (l'elemento) e {{var.index}} (posizione da 0): i nomi sono configurabili. Sicurezza: al massimo 100 elementi (configurabile fino a 500), la lista viene memorizzata all'avvio; inoltre il limite di passaggi per esecuzione limita ogni ciclo.
+s5107	Lista
+s5108	Variabile per l'elemento
+s5109	Variabile per la posizione
+s5110	Al massimo questo numero di elementi
+s5111	Non è possibile superare 500.
+s5112	Rilascio graduale (drip)
+s5113	Lascia proseguire solo un certo numero di contatti per periodo.
+s5114	Esempio: 20 contatti all'ora. Chi arriva viene assegnato a una fascia oraria; se è piena, il contatto attende la successiva. Così un team vendite non riceve 500 lead in una volta e il server di posta non viene sovraccaricato. Senza affollamento tutti proseguono subito.
+s5115	Contatti per periodo
+s5116	Periodo
+s5117	Attendi una condizione
+s5118	Attende finché un campo o una condizione risulta vera, con un limite di tempo.
+s5119	Controlla a intervalli fissi (di default 15 minuti) se la condizione è soddisfatta, ad es. “tag pagato impostato” o “campo Stato = pronto”. Se lo è, si prosegue subito. Con un limite di tempo: poi prosegui, termina o salta a un passaggio. Il limite decorre dalla prima volta che il passaggio viene raggiunto.
+s5120	Prosegui quando…
+s5121	Controlla ogni… minuti
+s5122	Limite di tempo (vuoto = illimitato)
+s5123	Allo scadere del limite di tempo
+s5124	Attendi una fascia oraria
+s5125	Lascia proseguire solo in determinati giorni e orari (ad es. negli orari di apertura).
+s5126	Se ci si trova nella fascia (giorni della settimana consentiti, da–a nel fuso orario del sub-account), si prosegue subito. Altrimenti il flusso attende il prossimo inizio. Le festività (AAAA-MM-GG, una per riga) vengono saltate. Tiene conto dell'ora legale: le 09:00 restano le 09:00 ora locale.
+s5127	Giorni
+s5128	Da
+s5129	A
+s5130	Attendi fino a una data (relativa)
+s5131	Attende fino a una data presa da un campo, ad es. 3 giorni prima del compleanno alle 09:00.
+s5132	La fonte è una data del contatto (date_of_birth, custom.vertragsende), dell'evento (event.appointment.start_at) o di una variabile. A questa si aggiunge uno scostamento prima/dopo in minuti, ore, giorni, settimane, mesi o giorni lavorativi e, se vuoi, un orario. “Ripeti ogni anno” prende il prossimo anniversario (il 29 feb negli altri anni diventa il 28). Tutto nel fuso orario del sub-account e tenendo conto dell'ora legale; se il momento è già passato, si prosegue subito (oppure, con “Ripeti ogni anno”, al prossimo anniversario).
+s5133	Data da
+s5134	date_of_birth  ·  custom.vertragsende  ·  event.appointment.start_at  ·  var.datum
+s5135	Scostamento
+s5136	Vuoto = orario della data (per le date senza ora, 09:00).
+s5137	Ripeti ogni anno (anniversario)
+s5138	Se manca la data
+s5139	Attendi una risposta
+s5140	Attende che il contatto risponda o che scada un limite di tempo.
+s5141	Controlla a intervalli fissi (di default 5 minuti) se è arrivato un messaggio del contatto da quando il passaggio è stato raggiunto (facoltativamente solo su un canale). Poi {{var.replied}} vale sì/no. Tipico: “Attendi 2 giorni una risposta, poi Se var.replied = no → email di follow-up”.

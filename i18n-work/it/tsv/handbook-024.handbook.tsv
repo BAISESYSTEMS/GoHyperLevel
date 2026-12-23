@@ -1,0 +1,150 @@
+h3648	Tutte le opportunità
+h3649	Le opportunità aperte di tutte le pipeline, raggruppate per progetto.
+h3650	Tutte le attività
+h3651	Prima quelle scadute: la tua lista quotidiana di cose da fare per tutti i progetti.
+h3652	Report, concept e artefatti Claude di tutti i progetti in un unico posto, rintracciabili anche con Ctrl+K.
+h3653	Chi ha modificato cosa e quando, tramite l'interfaccia, l'API o MCP. Ha un proprio tour in “Operatività”.
+h3654	Tutti i progetti a colpo d'occhio, con lo stato dei siti web
+h3655	Contatti, opportunità e attività di tutti i progetti
+h3656	Trovare documenti e artefatti Claude
+h3657	Passare a un progetto con un clic
+h3658	Tutti i sub-account con contatti, siti web e accessi. Da qui ci entri oppure dai al cliente un branding proprio.
+h3659	Nuovo cliente
+h3660	Nome, dati di contatto, facoltativamente uno snapshot come pacchetto iniziale e un accesso per il cliente con le aree selezionate.
+h3661	Uno snapshot è un pacchetto iniziale ricavato da un sub-account: siti web, funnel, moduli, calendari, workflow, pipeline, modelli, prodotti, corsi, **senza** contatti né post.
+h3662	Branding del cliente
+h3663	Con “Branding” un cliente ottiene un proprio logo, un proprio colore e facoltativamente un proprio dominio di accesso (ad es. crm.cliente.it).
+h3664	Applica e condividi
+h3665	Gli snapshot si applicano a sub-account esistenti o si esportano come file, ad es. come backup dei tuoi modelli.
+h3666	Creare un nuovo cliente con accesso
+h3667	Cosa contiene uno snapshot (e cosa no)
+h3668	Creare, esportare e applicare snapshot
+h3669	Così vendi {brand} come prodotto tuo: i clienti si registrano su /signup, pagano tramite Stripe e ottengono un sub-account da uno snapshot.
+h3670	Fatturato mensile (MRR), abbonamenti attivi, periodi di prova, disdette e rinnovi in arrivo.
+h3671	Piani
+h3672	Prezzo al mese/anno, periodo di prova, aree sbloccate e limiti (contatti, utenti, email, IA…). {brand} crea automaticamente i prezzi in Stripe.
+h3673	Abbonamenti clienti
+h3674	Chi ha quale piano, lo stato (in prova, attivo, scaduto, in pausa) e l'utilizzo.
+h3675	Qui va lo Stripe dell'**agenzia** (non quello di un cliente!), più webhook, pagina di registrazione e periodo di tolleranza. Le chiavi non vengono più mostrate.
+h3676	Leggere la panoramica con MRR e disdette
+h3677	Creare piani con aree e limiti
+h3678	Gestire gli abbonamenti dei clienti
+h3679	Configurare lo Stripe dell'agenzia e la pagina di registrazione
+h3680	Qui gestisci la versione ospitata: i clienti si registrano su /start, pagano tramite Stripe e lavorano subito, ognuno in un account proprio e separato.
+h3681	La modalità Cloud è disattivata. Avvia {brand} con PGHL_CLOUD_MODE=1 (guida: versione Cloud nei docs): allora qui compare la scheda “Cloud”.
+h3682	MRR e ARR, clienti paganti, periodi di prova in corso, quante prove diventano abbonamenti e quanti clienti se ne sono andati negli ultimi 30 giorni.
+h3683	Verifica la configurazione
+h3684	La checklist mostra cosa manca ancora: Stripe, webhook, mittente per le email di sistema, testi legali compilati e dominio Cloud.
+h3685	Tutti gli account con piano, stato e fatturato. Un clic su una riga apre il cliente.
+h3686	Clicca su **Clienti**.
+h3687	Gestisci i clienti
+h3688	Cerca, filtra per stato, scarica in CSV. Nella scheda del cliente prolunghi il periodo di prova, regali un piano o lo cambi. Entri nell'account solo se il cliente ha concesso l'accesso al supporto.
+h3689	Tutto ciò che decidi sul servizio, in un unico modulo con un solo pulsante Salva.
+h3690	Prezzi e periodo di prova
+h3691	Prezzi per piano, sconto annuale e periodo di prova. Tutte le funzioni sono incluse in ogni piano, non c'è un costo per utente. Qui stabilisci se la carta serve già all'inizio.
+h3692	Fair use
+h3693	Limiti contro gli abusi, non blocchi di funzioni. Vuoto significa illimitato. I clienti vedono apertamente il proprio consumo nel loro account.
+h3694	Mancato pagamento
+h3695	Il pagamento fallisce, poi avviso ed email, periodo di tolleranza, sola lettura, cancellazione annunciata e infine eseguita. L'esportazione funziona fino all'ultimo: è il termine GDPR che stabilisci tu.
+h3696	L'indirizzo webhook per Stripe e gli eventi di cui {brand} ha bisogno. La chiave la inserisci in Agenzia → SaaS → Impostazioni. I prezzi in Stripe li crea {brand} stesso.
+h3697	Legale
+h3698	Condizioni generali, DPA, informativa sulla privacy e note legali (Impressum) come modelli modificabili con segnaposto.
+h3699	Clicca su **Legale**.
+h3700	Pubblica i testi
+h3701	I modelli **non costituiscono consulenza legale**: falli verificare. Ogni modifica diventa una nuova versione che i clienti devono confermare. Il consenso viene salvato per ogni versione.
+h3702	Leggere le metriche e la checklist di configurazione
+h3703	Cercare i clienti, prolungare il periodo di prova, regalare piani
+h3704	Impostare prezzi, fair use e scadenze in caso di mancato pagamento
+h3705	Pubblicare i testi legali come nuova versione
+h3706	Così si chiama l'app per te e per i tuoi clienti: nome, colore, logo, favicon e i testi della pagina di accesso.
+h3707	Loghi e favicon
+h3708	Carica un logo (PNG, SVG, WebP): uno chiaro e uno per le barre laterali scure, più un simbolo quadrato per la barra stretta. Gli SVG con script vengono rifiutati.
+h3709	Dominio proprio per l'app
+h3710	Ad es. crm.tua-azienda.it: record A presso il provider del dominio verso l'IP del server; il certificato poi arriva da solo.
+h3711	Ecco come appare. Ogni cliente può avere inoltre un branding proprio (Agenzia → Clienti).
+h3712	Aspetto predefinito
+h3713	Stabilisci tema, colore d'accento, colori delle aree, pacchetto di icone e aree visibili per gli accessi, e blocca ciò che i clienti non devono modificare. Si può fare anche per singolo cliente (Agenzia → Clienti).
+h3714	La guida su come mettere online i domini dei clienti per i siti web.
+h3715	Stato dei domini
+h3716	Tutti i domini inseriti con il loro stato. “Attivo” = il DNS è corretto e il certificato c'è.
+h3717	Ancora nessun dominio inserito.
+h3718	Impostare nome, logo, colore e testi di accesso dell'agenzia
+h3719	Configurare un dominio proprio per l'app
+h3720	Come vanno online i domini dei clienti (record A → HTTPS automatico)
+h3721	Qui stabilisci come il tuo team e i tuoi clienti accedono a {brand}: per l'indirizzo principale, il dominio della tua app e i domini di accesso dei tuoi clienti.
+h3722	Metodi di accesso
+h3723	Password, **passkey** (impronta, volto, PIN del dispositivo) e **link via email**. Inoltre: per quanto tempo si resta connessi e se agli admin serve un secondo fattore.
+h3724	Google, Microsoft, GitHub, Apple
+h3725	Google e Microsoft usano le app che hai inserito in Integrazioni per i calendari: lì si aggiunge solo l'URI di reindirizzamento mostrato. GitHub e Apple ricevono chiavi proprie.
+h3726	Provider SSO proprio
+h3727	Keycloak, Authentik, Entra ID, Okta e simili tramite OpenID Connect: creare gli account al primo accesso, associare i gruppi a ruolo e sub-account e **imporre l'SSO** per il dominio aziendale.
+h3728	Nuovi account
+h3729	Chi arriva senza account tramite Google e simili o un link via email: rifiutalo, ammettilo solo con invito oppure crea un accesso cliente per i domini consentiti.
+h3730	Accessi cliente
+h3731	Sul dominio di accesso di un cliente mostri solo i pulsanti pertinenti, per esempio solo l'accesso Microsoft della sua azienda.
+h3732	Salvataggio ed emergenza
+h3733	Non dimenticare di salvare. Se il provider SSO dovesse bloccarsi, PGHL_AUTH_BREAK_GLASS=1 (ambiente del server) fa rientrare gli admin con la password.
+h3734	Attivare e disattivare i metodi di accesso, impostare la durata della sessione e l'obbligo di 2FA per gli admin
+h3735	Offrire l'accesso con Google, Microsoft, GitHub e Apple
+h3736	Collegare un provider SSO proprio con corrispondenza dei gruppi e obbligo di SSO per dominio
+h3737	Stabilire chi riceve un account al primo accesso e cosa mostrano i domini dei clienti
+h3738	Accesso e SSO
+h3739	Postiz
+h3740	L'istanza Postiz pubblica i post social. Qui la connetti una volta con indirizzo e chiave API.
+h3741	Assegna i canali
+h3742	I canali social connessi li assegni ai sub-account: nel Social Planner ogni cliente vede solo i propri.
+h3743	Un'app OAuth propria dell'agenzia permette “Connetti con Google” per calendari e profilo Google. Client ID e secret arrivano da Google Cloud o Microsoft Entra.
+h3744	Gmail e simili tramite IMAP: posta in arrivo, inviata e bozze ogni 5 minuti, con regole su quale progetto riceve quale email. Le password (password per le app) vengono salvate cifrate.
+h3745	Altro
+h3746	Sotto: mirror Supabase e Todoist, ognuno con il proprio tour.
+h3747	Perché serve un'app Google/Microsoft dell'agenzia
+h3748	Sincronizzare le caselle email tramite IMAP e impostare le regole
+h3749	Connettere Postiz per il Social Planner
+h3750	Le attività di {brand} compaiono nel tuo Todoist, un progetto per sub-account, e viceversa.
+h3751	Token
+h3752	Il token API si trova in Todoist in Impostazioni → Integrazioni → Sviluppatore. Viene salvato cifrato.
+h3753	Direzione e frequenza
+h3754	Entrambe le direzioni o una sola. Le modifiche vengono recuperate ogni 3 minuti, tutto una volta al giorno. In caso di conflitto vince la modifica più recente.
+h3755	Progetti per sub-account
+h3756	Ogni sub-account ha un proprio progetto Todoist: creato automaticamente, uno esistente o nessuno. Le attività contengono un link di ritorno a {brand}.
+h3757	Registro e webhook
+h3758	Conflitti ed errori sono nel registro della sincronizzazione. Un webhook Todoist (facoltativo) porta le modifiche in pochi secondi.
+h3759	Inserire il token Todoist
+h3760	Scegliere direzione e progetti
+h3761	Quando e come avviene la sincronizzazione
+h3762	Copia i dati più importanti nelle tabelle ghl_* del tuo Supabase, per altri progetti o analisi con il Supabase MCP.
+h3763	Inserisci indirizzo e service key, crea una volta in Supabase le tabelle mostrate e attiva il mirror. La key viene salvata cifrata.
+h3764	Crea le tabelle
+h3765	L'SQL per le tabelle è direttamente nella card: eseguilo una volta nell'editor SQL di Supabase, poi il test riesce.
+h3766	Frequenza
+h3767	Ogni 10 minuti le modifiche, di notte una copia completa incluse le eliminazioni.
+h3768	Stato e disattivazione
+h3769	Sotto il modulo trovi l'ultima esecuzione e gli errori. Puoi disattivarlo in qualsiasi momento: i dati in Supabase restano.
+h3770	A cosa serve il mirror
+h3771	Inserire indirizzo e service key (resta segreta)
+h3772	Quando avviene la copia sul mirror
+h3773	Ogni giorno il server salva automaticamente il database, restano gli ultimi 14. Qui ne scarichi uno o ne crei subito uno, ad es. prima di grandi modifiche.
+h3774	Backup fuori sede
+h3775	Scarica regolarmente (ad es. ogni mese) un backup e conservalo in un secondo posto (archivio cloud). Gli upload come le immagini si trovano anche nella cartella dati del server.
+h3776	Cerca per azione, persona o testo e filtra per canale (interfaccia, API, MCP).
+h3777	Voci
+h3778	Ogni modifica con ora, persona, sub-account e canale: utile quando qualcosa è improvvisamente diverso.
+h3779	Routine del server
+h3780	Una volta alla settimana: l'ultimo backup è di oggi? Tutti i siti web sono verdi (Agenzia → Progetti)? Nel pannello del server (Hostinger) controlla CPU, memoria e spazio su disco: oltre l'80% di spazio occupato significa fare pulizia o passare a un piano superiore.
+h3781	Sito web offline?
+h3782	Rosso significa: non raggiungibile. 1) Aprilo tu nel browser. 2) Controlla dominio/DNS presso il provider. 3) Pannello del server: il container è in esecuzione? Riavvialo. 4) Se nulla aiuta: contatta lo sviluppatore o apri la sessione Claude del progetto.
+h3783	Scaricare i backup e sapere dove si trovano
+h3784	Controllare nel registro chi ha modificato cosa
+h3785	Cosa fare quando un sito web non è raggiungibile
+h3786	Manuale: operatività
+h3787	Accanto a ogni campo per la chiave c'è “Crea account ↗”. Se è impostato un link partner, ha l'etichetta “Link partner”: per i tuoi utenti non cambia nulla.
+h3788	Attivo o disattivato
+h3789	Una spunta disattiva tutti i link partner: così ogni link porta alla normale pagina di registrazione. A livello di server si può fare anche con PGHL_REFERRALS_DISABLED=1.
+h3790	Trova i provider
+h3791	Filtra per categoria o cerca: modelli IA, media IA, email, SMS e telefonia, pagamenti e altro.
+h3792	Link proprio o nessuno
+h3793	Inserisci per ogni provider un link tuo (solo https) oppure disattiva il link partner. Se lasci vuoto, resta quello predefinito. Accanto vedi quante volte è stato cliccato: solo numeri, nessuna persona.
+h3794	Le modifiche valgono subito per tutti i link “Crea account” e per gli agenti IA tramite MCP (ghl_provider_signup_link).
+h3795	Cosa significano “Crea account” e l'etichetta “Link partner”
+h3796	Inserire link partner propri o disattivarli per singolo provider
+h3797	Disattivare tutti i link partner, anche a livello di server tramite variabile d'ambiente

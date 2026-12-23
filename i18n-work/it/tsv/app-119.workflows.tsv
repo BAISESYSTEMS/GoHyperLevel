@@ -23,7 +23,7 @@ a22803	Crea azienda/record
 a22804	Modifica azienda/record
 a22805	Collega record
 a22806	Crea ticket
-a22807	Modifica / escalation ticket
+a22807	Modifica ticket / escalation
 a22808	Crea opportunità
 a22809	Sposta opportunità
 a22810	Stato opportunità
@@ -33,13 +33,13 @@ a22813	Crea post social
 a22814	Crea post Google
 a22815	Concedi accesso al corso
 a22816	Revoca accesso al corso
-a22817	Crea short da video
+a22817	Crea short da un video
 a22818	Ricicla video
-a22819	Genera testo con l'IA
+a22819	Genera testo IA
 a22820	Esegui agente IA
 a22821	Genera immagine IA
-a22822	Genera video con l'IA
-a22823	Sintesi vocale
+a22822	Genera video IA
+a22823	Da testo a voce
 a22824	Esegui azione app (Composio)
 a22825	Agente IA con app (Composio)
 a22826	Chiamata API tramite Nango
@@ -244,7 +244,7 @@ a23024	Webinar perso
 a23025	Webinar guardato (percentuale)
 a23026	Clic sull'offerta nel webinar
 a23027	Registrazione del webinar guardata
-a23028	Un membro ha lasciato la community
+a23028	Membro uscito dalla community
 a23029	Periodo di prova nella community iniziato
 a23030	Periodo di prova diventato abbonamento
 a23031	Richiesta di adesione inviata
@@ -254,7 +254,7 @@ a23034	Badge ottenuto
 a23035	Messaggio community ricevuto
 a23036	Live call seguita
 a23037	Pagamento a rate completato
-a23038	Pagamento a rate interrotto
+a23038	Pagamento a rate in mora
 a23039	Pagamento non riuscito (abbonamento/rata)
 a23040	Solleciti: pagamento definitivamente non riuscito
 a23041	Solleciti: pagamento arrivato in seguito
@@ -262,7 +262,7 @@ a23042	Sollecito per fattura inviato
 a23043	Quiz superato
 a23044	Quiz non superato
 a23045	Compito consegnato
-a23046	Compito corretto
+a23046	Compito valutato
 a23047	Certificato rilasciato
 a23048	Parola chiave in un commento (Instagram/Facebook)
 a23049	Consenso confermato

@@ -1,0 +1,160 @@
+s4602	VIES al momento non è raggiungibile
+s4603	VIES ha risposto con lo stato {v0}
+s4604	VIES non raggiungibile: {v0}
+s4605	Lingua: {v0}
+s4606	Numero per l'inoltro: usa il formato +49…
+s4607	say non valido
+s4608	Lo strumento {v0} qui non è consentito
+s4609	args non valido
+s4610	args: campo sconosciuto {v0}
+s4611	args.{v0} non valido
+s4612	args.{v0} troppo lungo
+s4613	args.date non valido
+s4614	args.time non valido
+s4615	args.email non valido
+s4616	args.first_name non valido
+s4617	args.last_name non valido
+s4618	{v0}: manca args.{v1}
+s4619	Errore tecnico
+s4620	Errore
+s4621	Questa connessione IA non esiste (più) o non supporta questa funzione: controlla in Impostazioni → Provider IA
+s4622	Il testo è troppo lungo (al massimo {v0} caratteri)
+s4623	Non è una registrazione audio (formati consentiti: WebM, Ogg, MP3, WAV, M4A, FLAC)
+s4624	{v0}: indica l'ID modello del provider (lettere, cifre, . _ - : / @ +).
+s4625	{v0}: caratteri non validi
+s4626	{v0}: indica un codice lingua come de o de-DE
+s4627	Trasmissione: automatica, live stream o turni registrati
+s4628	{v0}: serve un numero da {v1} a {v2}
+s4629	{v0}: un webinar automatizzato non può essere definito “live” (pubblicità ingannevole, § 5 UWG). Usa ad es. “Webinar automatizzato” o “Webinar”.
+s4630	{v0}: indica un indirizzo completo con https://
+s4631	{v0}: sono consentiti solo indirizzi con https://
+s4632	{v0}: le credenziali non vanno nell'indirizzo
+s4633	Sondaggio {v0}: manca la domanda
+s4634	Sondaggio {v0}: servono almeno due risposte
+s4635	Messaggio {v0}: manca il testo
+s4636	Offerta: manca la destinazione
+s4637	Offerta: la destinazione deve essere un prodotto, un modulo o un link
+s4638	Offerta: scegli un prodotto
+s4639	Offerta: scegli un modulo
+s4640	Offerta: indica un link
+s4641	Offerta: manca il titolo o il testo
+s4642	Questo webinar non è ancora pubblicato
+s4643	Il contatto non ha un indirizzo email: senza non è possibile inviare una conferma
+s4644	“Partenza immediata” non è configurata per questo webinar
+s4645	Al momento nessuna sessione è prenotabile
+s4646	Questa sessione non esiste (più): scegline un'altra
+s4647	Questa sessione purtroppo è al completo: scegline un'altra
+s4648	La registrazione non è (più) disponibile
+s4649	Le domande sono disattivate per questo webinar
+s4650	La domanda è troppo lunga (al massimo 1000 caratteri)
+s4651	Hai già fatto molte domande: il team ti contatterà
+s4652	Attendi un momento prima di fare la prossima domanda
+s4653	Scegli una risposta
+s4654	In questo sondaggio è possibile una sola risposta
+s4655	L'input non è un JSON valido.
+s4656	L'input è troppo grande.
+s4657	Ti manca il permesso “{v0}” per questa funzione.
+s4658	Questa funzione non fornisce dati per i plugin.
+s4659	La risposta è troppo grande: filtra con limit/offset.
+s4660	“key”: a-z, 0-9 e . _ : -, al massimo 80 caratteri.
+s4661	Il valore è troppo grande (al massimo {v0} KB).
+s4662	Lo spazio di archiviazione del plugin è pieno (al massimo {v0} chiavi).
+s4663	Lo spazio di archiviazione del plugin è pieno.
+s4664	Manca “prompt”.
+s4665	“prompt” è troppo lungo (al massimo 20.000 caratteri).
+s4666	Oggi il plugin ha già usato l'IA abbastanza spesso: riprova tra un'ora.
+s4667	Il file è troppo grande.
+s4668	Questo non è un file JSON valido.
+s4669	Questo non è un pacchetto plugin (manca il campo format “gohigh-plugin”).
+s4670	Questo pacchetto ha il formato {v0}. Formato supportato: {v1}.
+s4671	Il pacchetto non contiene alcuna versione.
+s4672	Manifest nel pacchetto non valido: {v0}
+s4673	{v0} deve essere testo.
+s4674	{v0} non è un JSON valido.
+s4675	Il piano non è un oggetto.
+s4676	Manca il livello (1 o 2).
+s4677	Manca il riepilogo.
+s4678	Manca il manifest.
+s4679	Manca il giudizio.
+s4680	Manca la specifica.
+s4681	La versione non appartiene a questo plugin.
+s4682	Questa versione non ha superato il controllo e non può essere attivata.
+s4683	Questa versione richiede nuovi permessi: per un plugin condiviso può confermarli solo un admin.
+s4684	Plugin non trovato.
+s4685	Il plugin non ha una versione attiva.
+s4686	Questa versione non può essere ripristinata.
+s4687	Non esiste una versione precedente verificata a cui tornare.
+s4688	La logica server per i plugin è disattivata (regole).
+s4689	Gli script sono disattivati dalle regole: funzionano solo i plugin dichiarativi.
+s4690	La sandbox per gli script non è disponibile su questo server: {v0}
+s4691	Questo plugin non ha logica server.
+s4692	“{v0}” manca o non è valido.
+s4693	Manca “{v0}”.
+s4694	“{v0}” deve essere un numero.
+s4695	“{v0}” deve essere uno di {v1}.
+s4696	“{v0}”: indica una data come 2025-01-31 o 2025-01-31T09:00:00Z.
+s4697	“custom” deve essere un oggetto.
+s4698	Campo personalizzato “{v0}”: solo a-z, 0-9 e _.
+s4699	“key” è il nome interno dell'oggetto, ad es. p_projekte.
+s4700	Manca “query”.
+s4701	“query” è troppo grande.
+s4702	“{v0}” deve essere un oggetto.
+s4703	“{v0}” deve essere una lista.
+s4704	Blocco “{v0}” sconosciuto. Possibili: {v1}.
+s4705	“Chi può creare”: admins, team o everyone.
+s4706	Host non valido: {v0} (solo il nome, ad es. cdn.example.com).
+s4707	Indica le chiavi attendibili come lista.
+s4708	ID chiave: 2–40 caratteri (a-z, 0-9, . _ -).
+s4709	L'ID chiave “{v0}” è presente due volte.
+s4710	La chiave pubblica “{v0}” non è una chiave Ed25519 valida (base64 o PEM).
+s4711	Indica il repository nel formato proprietario/nome, ad es. acme/gohigh.
+s4712	Sub-account per l'accesso a GitHub non trovato.
+s4713	Impossibile avviare la sandbox: {v0}
+s4714	La sandbox si è chiusa in modo imprevisto ({v0}).{v1}
+s4715	La firma nel pacchetto è incompleta: il pacchetto non viene installato.
+s4716	La firma non corrisponde al contenuto: il pacchetto è stato modificato dopo la firma o è contraffatto. Non viene installato.
+s4717	La versione {v0} esiste già.
+s4718	Manifest non valido: {v0}
+s4719	Il titolo è troppo lungo (al massimo {v0} caratteri)
+s4720	La pagina è troppo lunga (al massimo {v0} caratteri)
+s4721	Pagina superiore non trovata
+s4722	La pagina è stata nel frattempo modificata da {v0} (versione {v1}). Ricarica, oppure scegli “Tieni la mia versione”.
+s4723	Una pagina non può stare sotto se stessa o le sue sottopagine
+s4724	Raggiunto il limite di {v0} passaggi per esecuzione (ciclo infinito?): esecuzione fermata
+s4725	Un workflow non può essere il proprio workflow di errore
+s4726	Workflow di errore non trovato
+s4727	Si possono ripetere solo le esecuzioni interrotte (non riuscite)
+s4728	Il workflow non è attivo: prima attivalo, poi ripeti
+s4729	L'utente di questa chiave API non esiste più
+s4730	L'utente di questa chiave API non ha più accesso al sub-account
+s4731	Le chiavi si possono associare a un utente solo dopo aver effettuato l'accesso
+s4732	Questo utente non ha accesso al sub-account
+s4733	Solo gli admin dell'agenzia possono associare chiavi agli admin
+s4734	Questo utente ha aree che tu non hai
+s4735	since: il cursor dell'ultima risposta o "latest"
+s4736	Data: YYYY-MM-DD o timestamp ISO
+s4737	Follow-up al massimo con 5 anni di anticipo
+s4738	state: due, waiting o all
+s4739	file.data: Base64
+s4740	Casella email: {v0}
+s4741	in corso
+s4742	Conversazioni
+s4743	Calendari
+s4744	Contatti
+s4745	Attività e progetti
+s4746	Campagne e modelli
+s4747	Automazioni
+s4748	Funnel e siti web
+s4749	Corsi e area membri
+s4750	Moduli
+s4751	Fatture e prodotti
+s4752	Recensioni
+s4753	Assistenza (ticket, knowledge base, sondaggi)
+s4754	Canvas (lavagne e design)
+s4755	Contabilità (giustificativi, registrazioni, report)
+s4756	Magazzino e acquisti
+s4757	Personale (dipendenti, assenze)
+s4758	Wiki e documenti
+s4759	Chat del team
+s4760	Office (documenti, fogli di calcolo, presentazioni, PDF)
+s4761	Impostazioni del sub-account

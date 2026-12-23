@@ -1,0 +1,154 @@
+h2894	Link di gestione abbonamenti
+h2895	Puoi creare in qualsiasi momento un link personale e inviarlo per email o SMS: lì la persona cambia il metodo di pagamento, vede le fatture e gestisce il proprio abbonamento.
+h2896	I solleciti per le fatture scadute.
+h2897	Clicca su **Fatture**.
+h2898	Modalità: disattivata, con approvazione, automatica
+h2899	All'inizio la funzione è **disattivata**. Inizia con **Approvazione**: i solleciti da inviare ti aspettano lì. Con la simulazione vedi prima che cosa sarebbe da inviare, senza che parta nulla.
+h2900	Da approvare
+h2901	Verifica importo, commissione e interessi, adatta il testo e invia, oppure scarta il sollecito. Il PDF è lì accanto.
+h2902	Fatture scadute
+h2903	Qui vedi quale livello ha raggiunto ogni fattura e puoi avviare tu il passaggio successivo o impostare un **Blocco solleciti**, ad esempio in caso di accordo di pagamento.
+h2904	Gestione abbonamenti
+h2905	Che cosa possono fare i clienti sulla pagina del loro abbonamento.
+h2906	Clicca su **Gestione abbonamenti**.
+h2907	Cosa possono fare i clienti?
+h2908	Per ogni abbonamento stabilisci se si può disdire o mettere in pausa, se la disdetta ha effetto subito o alla fine del periodo pagato e a quali piani si può passare.
+h2909	Ancora nessun prodotto in abbonamento: creane uno con pagamento mensile o annuale in “Prodotti”.
+h2910	Scadenze, commissioni, interessi e testi.
+h2911	Clicca su **Impostazioni**.
+h2912	Pagamenti di abbonamenti e rate
+h2913	Quando inviare i promemoria, quando sospendere l'accesso e chi ritenta: Stripe stesso (Smart Retries, da impostare nella dashboard di Stripe) oppure HyperLevel in giorni fissi.
+h2914	Livelli di sollecito per le fatture
+h2915	Promemoria, 1° e 2° sollecito con commissione di sollecito, scadenza e testo. Gli interessi di mora si calcolano con il tasso di base della Bundesbank: **tienilo aggiornato a gennaio e luglio**. Non è una consulenza legale.
+h2916	Le modifiche valgono solo dopo aver cliccato su “Salva impostazioni”.
+h2917	Capire i pagamenti non riusciti di abbonamenti e rate e intervenire
+h2918	Configurare i livelli di sollecito per le fatture e iniziare con l'approvazione
+h2919	Impostare correttamente commissioni e interessi di mora (§ 288 BGB)
+h2920	Dare ai clienti un link alla gestione dell'abbonamento
+h2921	Sapere dove Stripe imposta i nuovi tentativi
+h2922	Quiz e certificati
+h2923	Qui trasformi i tuoi corsi in **percorsi formativi con esame**: quiz e compiti come tipi di lezione, un elenco da verificare e certificati alla fine.
+h2924	Quiz
+h2925	Un quiz appartiene a una lezione. Si corregge da solo, conta i tentativi e, se vuoi, blocca la lezione successiva finché non viene superato.
+h2926	Un nuovo quiz
+h2927	Scegli corso e lezione, stabilisci soglia minima e tentativi e scrivi le domande: una o più risposte corrette, vero/falso o una risposta breve.
+h2928	I compiti sono lezioni con consegna.
+h2929	Clicca su **Compiti**.
+h2930	Raccogliere le consegne
+h2931	I partecipanti consegnano un testo o un file. Per ogni compito vedi quanti lo hanno superato e quanti attendono la tua verifica. I file sono privati e accessibili solo a te.
+h2932	Verifica
+h2933	Tutto ciò che ti aspetta, in un unico posto.
+h2934	Clicca su **Verifica**.
+h2935	Il tuo elenco da verificare
+h2936	Valuti le risposte brevi come “corretto” o “sbagliato”; le consegne come “superato”, “da rivedere” o “non superato”, con un feedback. La persona viene avvisata e il corso prosegue.
+h2937	Certificati
+h2938	Aspetto e rilascio.
+h2939	Clicca su **Certificati**.
+h2940	Un modello definisce l'aspetto e il momento del rilascio: al completamento del corso, dopo un determinato quiz o solo a mano. Senza un modello, un corso non rilascia certificati.
+h2941	Certificati rilasciati
+h2942	Ogni certificato ha un numero, un PDF e una pagina di verifica pubblica su cui chiunque può controllarne l'autenticità. Puoi inviarlo di nuovo o revocarlo.
+h2943	Creare in una lezione un quiz con diversi tipi di domande
+h2944	Assegnare e verificare compiti con consegna di testo o file
+h2945	Valutare risposte brevi e consegne nell'elenco da verificare
+h2946	Progettare un modello di certificato e controllare quando viene rilasciato
+h2947	Verificare, inviare di nuovo e revocare i certificati
+h2948	Da commento a DM
+h2949	Qualcuno commenta “Guida” sotto un tuo post: HyperLevel risponde in pubblico, invia **il link in privato**, crea il contatto e, se vuoi, avvia un workflow.
+h2950	Connessione
+h2951	Ti serve Instagram o una pagina Facebook in Impostazioni → Canali. Senza connessione, regola e test restano bloccati.
+h2952	Instagram o Facebook è già connesso: bene.
+h2953	I numeri della settimana
+h2954	Corrispondenze, messaggi diretti inviati, errori e quante volte il limite ha rallentato l'invio.
+h2955	Nuova regola
+h2956	Imposta le parole chiave, se vuoi un post specifico, più risposte pubbliche che si alternano e il messaggio diretto con link e fino a tre pulsanti.
+h2957	Le tue regole
+h2958	Vince la prima regola che corrisponde; una regola per un post specifico prevale su una valida per tutti. Ogni regola mostra quante volte ha trovato corrispondenza.
+h2959	Testa la regola
+h2960	Scrivi un commento di esempio e guarda quale regola corrisponde e che cosa verrebbe inviato. Non parte nulla.
+h2961	Connessione a Meta
+h2962	Qui vedi che cosa è connesso e trovi webhook, permessi e le regole di Meta: **una risposta privata per commento**, solo sui tuoi post, con un limite orario.
+h2963	Sottoscrivi commenti
+h2964	Con un clic sottoscrivi nel webhook i commenti della tua pagina e del tuo account Instagram. Se per Instagram non funziona, imposti il campo “comments” nell'app Meta.
+h2965	Ultime corrispondenze
+h2966	Che cosa è successo agli ultimi commenti: inviato, saltato, rallentato o non riuscito, con il messaggio di errore di Meta.
+h2967	Creare una regola con parola chiave, risposte e messaggio diretto
+h2968	Far valere una regola per un solo post o per tutti i post
+h2969	Conoscere le regole di Meta: una risposta privata per commento e limiti orari
+h2970	Testare una regola senza inviare nulla
+h2971	Ricostruire corrispondenze ed errori
+h2972	Oltre all'editor c'è l'**IA**: descrivi che cosa deve succedere e lei costruisce il flusso con i veri elementi di HyperLevel.
+h2973	Crea con l'IA
+h2974	Apre la finestra per le tue istruzioni.
+h2975	Clicca su **Crea con l'IA**.
+h2976	Le tue istruzioni
+h2977	Scrivi una o due frasi: quando parte e che cosa deve succedere dopo. Più sono precise, meglio è: ad esempio con tempi di attesa e condizioni.
+h2978	Esempi
+h2979	Un clic su un esempio compila il campo. Poi puoi riscriverlo come vuoi.
+h2980	Crea bozza
+h2981	L'IA usa solo trigger e passaggi esistenti e solo pipeline, moduli e corsi del tuo sub-account. Se la sua bozza non va bene, si corregge da sola fino a due volte. Non vengono inviati dati dei contatti.
+h2982	La proposta
+h2983	In alto c'è quello che l'IA ha costruito, insieme alle note su che cosa devi configurare prima.
+h2984	La proposta compare dopo “Crea bozza”. Provaci: non si può rompere nulla.
+h2985	Cosa è nuovo o modificato?
+h2986	Ogni passaggio è contrassegnato: nuovo, modificato, rimosso o spostato. Per le modifiche vedi il prima e il dopo.
+h2987	Salva come bozza
+h2988	Un nuovo workflow nasce **non attivo**, una modifica finisce come bozza del workflow. L'IA non pubblica mai nulla: controlli tu, provi l'esecuzione di prova e lo attivi tu.
+h2989	Descrivere un workflow nel linguaggio di tutti i giorni
+h2990	Controllare la proposta con l'elenco delle modifiche
+h2991	Sapere che l'IA salva solo bozze e non pubblica mai
+h2992	Modificare un workflow esistente con l'IA
+h2993	Scegliere un provider IA proprio per “Workflow”
+h2994	Generatore di workflow IA
+h2995	SEPA
+h2996	Qui incassi le fatture in sospeso **con addebito diretto**, con un tuo mandato, senza Stripe. HyperLevel crea il file che carichi nell'online banking; non si collega mai alla banca.
+h2997	Mandati attivi, che cosa è incassabile ora, che cosa è in banca e quanti addebiti diretti sono tornati indietro di recente.
+h2998	Prima le impostazioni
+h2999	Senza identificativo del creditore non si può fare nessun addebito diretto.
+h3000	Identificativo del creditore e conto
+h3001	L'**identificativo del creditore** si ottiene gratis dalla Bundesbank; HyperLevel ne controlla le cifre di controllo. Il conto viene dalle impostazioni delle fatture, se qui non ne inserisci uno.
+h3002	Prenotifica
+h3003	Il termine standard è di **14 giorni** prima dell'incasso. Più breve (almeno 1 giorno) è possibile solo se è scritto nel mandato: per questo HyperLevel inserisce il termine nel testo del mandato.
+h3004	Mandati
+h3005	Ogni addebito diretto richiede un mandato del titolare del conto.
+h3006	Clicca su **Mandati**.
+h3007	Mandato online
+h3008	La persona riceve un link, legge il testo del mandato e inserisce da sé il proprio conto. Vengono salvati data e ora, rete IP, impronta del browser e checksum del testo.
+h3009	Mandato cartaceo
+h3010	Se hai un mandato firmato, lo registri qui. Il riferimento del mandato deve corrispondere esattamente a quello sul documento cartaceo.
+h3011	Incasso
+h3012	Qui nasce una distinta di addebiti diretti.
+h3013	Clicca su **Incasso**.
+h3014	Scegli le fatture
+h3015	Fatture finalizzate e in sospeso di contatti con mandato. **FRST** è il primo addebito diretto di un mandato, poi **RCUR**.
+h3016	Ancora nessuna fattura incassabile: compaiono quando una fattura è finalizzata e in sospeso e il contatto ha un mandato attivo.
+h3017	Anteprima e data
+h3018	Data, blocchi per tipo di sequenza e totali. La distinta invia le prenotifiche; la presenti più tardi in **Distinte**: lì scarichi il file e registri gli addebiti diretti pagati e gli insoluti.
+h3019	Bonifici
+h3020	Anche il percorso inverso: un file di bonifici per le fatture di acquisto registrate o un elenco dei versamenti. Caricalo, approva, fatto.
+h3021	Clicca su **Bonifici**.
+h3022	Impostare l'identificativo del creditore e il preavviso della prenotifica
+h3023	Registrare mandati cartacei o raccoglierli online con prova
+h3024	Creare una distinta di addebiti diretti con anteprima, presentarla e caricare il file
+h3025	Registrare addebiti diretti pagati e insoluti: la fattura si aggiorna di conseguenza
+h3026	Creare un file di bonifici per le fatture di acquisto
+h3027	Modalità spaziale
+h3028	Per visori e occhiali: tutto misura almeno 60 px, i caratteri sono più grandi, i pulsanti si illuminano delicatamente quando li guardi e niente è raggiungibile solo passandoci sopra. Le superfici in vetro restano leggibili (contrasto AA).
+h3029	Automatico o manuale
+h3030	“Automatico” attiva la modalità spaziale non appena viene riconosciuto un dispositivo XR (Apple Vision Pro, Meta Quest, Android XR). Con “Attivo” la usi anche su occhiali con display o a distanza tramite il telefono usato come touchpad.
+h3031	Apri area di lavoro
+h3032	Per 21:9 e 32:9, ad esempio su Xreal o Viture: da due a quattro pagine affiancate. Il pulsante ti ci porta direttamente; nel menu è in “Area di lavoro”.
+h3033	Pagine affiancate
+h3034	L'impostazione predefinita è Posta in arrivo | Contatto | Board | Agente IA. Ogni pannello è una vera pagina dell'app; dal titolo ne scegli un'altra. Sotto i 1000 px di larghezza vedi le pagine una alla volta come al solito.
+h3035	Numero e larghezza
+h3036	Due, tre o quattro pannelli. I divisori li trascini con il puntatore o li sposti con i tasti freccia (Maiusc: passi più grandi, doppio clic: stessa larghezza). La disposizione viene salvata per te.
+h3037	Collega la selezione
+h3038	Un clic nella posta in arrivo o nella pipeline mostra subito il contatto nel pannello Contatto. Un link in un pannello si apre dove quel tipo di pagina è già aperto.
+h3039	Apri in XR
+h3040	I widget di una board fluttuano come pannelli su un arco intorno a te, un canvas è appeso nella stanza come grande superficie. Con i controller o con la mano afferri un pannello e lo sposti: la tua disposizione viene salvata.
+h3041	Apri una board o un canvas: in alto c'è “Apri in XR” (senza WebXR “Anteprima 3D”).
+h3042	Parlare nel visore
+h3043	Nel visore tieni premuto “Parla” e dici, ad esempio, “Mostrami i preventivi aperti”. La richiesta arriva alla board come se l'avessi digitata; le modifiche le confermi con “Applica”: a voce non si conferma mai nulla. Consenti prima il microfono nella pagina.
+h3044	Installa app
+h3045	Su Quest, Vision Pro e Android XR, {brand} installato si apre in una finestra propria, senza barre del browser. I passaggi per ogni dispositivo sono nella card “Modalità spaziale” in “Installa l'app sul visore”.
+h3046	Attivare la modalità spaziale per sguardo e pinch (o farla riconoscere automaticamente)
+h3047	Vedere affiancati posta in arrivo, contatto, board e agente con l'area di lavoro

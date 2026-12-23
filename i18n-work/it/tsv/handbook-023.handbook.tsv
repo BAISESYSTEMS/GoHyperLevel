@@ -1,0 +1,140 @@
+h3508	Il passaggio **Esegui strumento MCP** mostra un modulo costruito dagli input dello strumento, segnaposto compresi. Il risultato si può riportare nei campi del contatto.
+h3509	Agente IA e Claude/Codex
+h3510	Gli strumenti approvati sono a disposizione dell'agente IA; quelli che scrivono, solo dopo conferma. Facoltativamente, /mcp di HyperLevel li passa a Claude o Codex come ext_…: una sola connessione per tutto.
+h3511	L'agenzia crea i server per tutti i sub-account o per quelli selezionati. Solo lei può consentire la “rete interna”, per server nella propria LAN come AnythingMCP.
+h3512	Aggiungere un server MCP da un modello e testarlo
+h3513	Approvare i singoli strumenti
+h3514	Usare gli strumenti nei workflow e nell'agente IA
+h3515	Passare gli strumenti a Claude e Codex tramite /mcp di HyperLevel
+h3516	Client MCP
+h3517	Una chiave per ogni strumento
+h3518	Zapier, Make e n8n accedono con una chiave API di questo sub-account. Creane una separata per ogni strumento: così vedi chi usa cosa e puoi bloccare in modo mirato.
+h3519	Webhook classici
+h3520	I webhook in uscita inviano eventi a un indirizzo fisso: utili per i tuoi programmi.
+h3521	REST hook
+h3522	Quando connetti Zapier, Make o n8n, registrano qui le loro sottoscrizioni: quale trigger (ad es. contatto creato, opportunità vinta, fattura pagata) va a quale indirizzo, con fonte, stato e ultima risposta.
+h3523	Gestisci le sottoscrizioni
+h3524	Le sottoscrizioni si possono mettere in pausa, testare ed eliminare. “+ Sottoscrizione” ne crea una a mano, ad es. per un tuo script. Ogni consegna è firmata.
+h3525	Riferimento API
+h3526	Tutti gli endpoint, i trigger e le azioni (creare un contatto, impostare un tag, spostare un'opportunità, inviare un messaggio…) da consultare: per gli sviluppatori e per la configurazione in n8n.
+h3527	Registro consegne
+h3528	Ogni consegna con la relativa risposta per 30 giorni. Quelle non riuscite vengono ripetute automaticamente fino a sei volte; “Invia di nuovo” è sempre possibile.
+h3529	Avvio rapido
+h3530	Le informazioni più importanti a colpo d'occhio: indirizzo, accesso con la chiave ed esempi per le prime chiamate.
+h3531	Connettere Zapier, Make o n8n con una propria chiave API
+h3532	Verificare, mettere in pausa e testare le sottoscrizioni (trigger → URL di destinazione)
+h3533	Trovare nel registro le consegne non riuscite
+h3534	Dove si trova il riferimento API
+h3535	Dati dall'esterno
+h3536	Negozi online, Typeform, Calendly o il tuo sito web spesso sanno solo “inviare un webhook a un URL”. Con il trigger “Webhook ricevuto” diventa un contatto e parte un workflow.
+h3537	Per fare pratica creiamo un workflow vuoto.
+h3538	Il workflow viene creato e si apre: è ancora non attivo, quindi non succede nulla.
+h3539	Apri il trigger
+h3540	Il trigger stabilisce quando parte il workflow.
+h3541	Scegli “Webhook ricevuto”
+h3542	Scegli “Webhook ricevuto (con corrispondenza campi)”. Il classico “Webhook in entrata” resta per le integrazioni più vecchie.
+h3543	Scegli **Webhook ricevuto (con corrispondenza campi)**.
+h3544	Scegli al posto mio
+h3545	L'URL segreto
+h3546	Inserisci questo indirizzo nell'altro strumento (POST con JSON). “Nuovo URL” invalida quello vecchio, nel caso sia finito in mani sbagliate.
+h3547	Dati di prova
+h3548	Invia una richiesta di prova dallo strumento. Le ultime cinque vengono salvate; “Attendi dati di prova” mostra subito quelle nuove. In modalità di prova il workflow non parte.
+h3549	Corrispondenza campi
+h3550	Quale campo del JSON va dove, ad es. customer.email → Email. “Abbina automaticamente” propone i campi, “Anteprima” mostra il risultato senza salvare. In più, tag fissi per ogni contatto.
+h3551	Sicurezza
+h3552	Un limite al minuto protegge dai flussi eccessivi. Con “Richiedi firma” le richieste devono avere una firma HMAC: il secret viene mostrato una sola volta.
+h3553	Salva e attiva
+h3554	Salva, aggiungi i passaggi (ad es. un'email di benvenuto) e attiva. Finché il workflow non è attivo, l'URL risponde con 409 e salva solo dati di prova.
+h3555	Creare un workflow con il trigger “Webhook ricevuto”
+h3556	Inserire l'URL segreto nell'altro strumento e ricevere i dati di prova
+h3557	Abbinare i campi JSON ai campi del contatto
+h3558	Proteggere l'URL con limite e firma
+h3559	Webhook in entrata
+h3560	Recupera da HubSpot contatti, aziende, opportunità con pipeline, note, attività, chiamate/email/riunioni, ticket e liste. Si può eseguire più volte: una seconda esecuzione aggiorna invece di duplicare.
+h3561	App privata in HubSpot
+h3562	In HubSpot, in Impostazioni → Integrazioni → App private, crea un'app con permessi di lettura (gli scope sono nella guida). Fornisce un token che inizia con “pat-”.
+h3563	Inserisci il token
+h3564	Il token viene verificato, salvato cifrato e non più mostrato; “Disconnetti” lo elimina. Conservalo solo nel gestore di password.
+h3565	HubSpot è già connesso: il token non viene più mostrato.
+h3566	Cosa va trasferito?
+h3567	Scegli le parti: utenti (owner), contatti, aziende, opportunità, note, attività, attività recenti, ticket, liste. Gli owner vengono abbinati agli utenti di qui tramite l'indirizzo email.
+h3568	Prima la simulazione
+h3569	“Simulazione” conta per ogni area cosa c'è in HubSpot, cosa è già importato e cosa sarebbe nuovo, senza modificare nulla. Poi “Avvia importazione”.
+h3570	Avanzamento
+h3571	L'importazione gira in background con l'avanzamento per ogni passaggio e un registro. Puoi metterla in pausa e riprenderla in qualsiasi momento, anche dopo un errore o un riavvio.
+h3572	Ancora nessuna importazione eseguita.
+h3573	E da GoHighLevel?
+h3574	Sotto c'è la migrazione da GoHighLevel: contatti, pipeline, opportunità, calendari e appuntamenti, anche questa ripetibile.
+h3575	Dopo l'importazione
+h3576	I contatti importati non avviano workflow né webhook. Controlla a campione (contatti, aziende, opportunità) e le pipeline, e solo dopo attiva le automazioni.
+h3577	Creare un'app privata in HubSpot e inserire il token
+h3578	Scegliere le parti e fare prima una simulazione
+h3579	Avviare, mettere in pausa e riprendere l'importazione
+h3580	Cosa controllare dopo l'importazione
+h3581	Importazione da HubSpot
+h3582	L'app Android
+h3583	L'app mostra posta in arrivo, attività, appuntamenti, opportunità, chiamate, numeri e progetti di tutti i sub-account a cui hai accesso, con widget e notifiche.
+h3584	“Vai all'app” apre la pagina di download. Il modo più semplice è scansionare lì il codice QR con la fotocamera del cellulare, scaricare l'app e consentire l'installazione: non proviene dal Play Store.
+h3585	Abbinamento
+h3586	Nell'app accedi con le tue solite credenziali (anche con il codice 2FA). Poi l'app sostituisce l'accesso con una propria chiave del dispositivo: la tua password non resta sul cellulare.
+h3587	Dispositivi abbinati
+h3588	Qui trovi tutti i cellulari con l'app: nome, versione dell'app, ultimo utilizzo. Hai perso il cellulare? Clicca subito su “Esci”; anche “Cambia password” disconnette tutti i dispositivi.
+h3589	Widget
+h3590	Tieni premuta la schermata Home → Widget → {brand}: nuovi lead, opportunità aperte, fatturato, messaggi non letti, attività e appuntamenti di oggi, per tutti i sub-account o per uno solo.
+h3591	L'app segnala nuovi messaggi, chiamate perse, nuovi lead, fatture pagate, siti web non raggiungibili, attività in scadenza e nuove recensioni. Un tocco apre direttamente la pagina giusta.
+h3592	Nuova versione dell'app (agenzia)
+h3593	Sotto, l'agenzia carica un nuovo APK firmato. È subito disponibile nella pagina di download e le app segnalano da sole l'aggiornamento.
+h3594	Installare l'app Android dalla pagina di download (codice QR)
+h3595	Come funziona l'abbinamento, senza password salvata
+h3596	Vedere i cellulari abbinati e disconnetterli
+h3597	Usare widget e notifiche
+h3598	App Android
+h3599	iPhone e iPad
+h3600	{brand} non ha bisogno di un'app dall'App Store: aggiunta alla schermata Home, si avvia in una finestra propria senza barre del browser, mantiene l'accesso e può inviare notifiche.
+h3601	Sulla schermata Home
+h3602	In Safari tocca Condividi (iPhone: in basso, iPad: in alto a destra), scegli “Aggiungi alla schermata Home”, lascia attivo “Apri come app web” e tocca “Aggiungi”. Da lì in poi aprila solo da questa icona. Sullo schermo dell'iPhone le istruzioni compaiono anche da sole.
+h3603	Attiva le notifiche
+h3604	Apple consente le notifiche solo all'app installata (iOS/iPadOS 16.4 o successivo) e solo dopo un tuo tocco. Tocca “Attiva notifiche” e consentile nella finestra di iOS.
+h3605	Qui compare “Attiva notifiche” appena apri {brand} dalla schermata Home.
+h3606	Il pulsante
+h3607	Dopo, nuovi messaggi, attività e pagamenti arrivano anche con l'app chiusa. Toccando la notifica si apre direttamente la pagina giusta, nel sub-account giusto.
+h3608	Il pulsante manca se le notifiche sono già attive o sei ancora nel browser.
+h3609	Numero sull'icona
+h3610	Appena le notifiche sono consentite, l'icona dell'app mostra quanti messaggi non sono letti, in tutti i sub-account a cui hai accesso. Il numero scompare quando leggi le conversazioni.
+h3611	Barra in basso (cellulare)
+h3612	Home, messaggi, contatti, attività; e “Altro” apre l'intero menu. I nuovi messaggi mostrano un numero. Quando tocchi un campo, la barra lascia spazio alla tastiera.
+h3613	La barra in basso compare nelle finestre strette: iPhone, un pieghevole chiuso, iPad in Split View stretta.
+h3614	iPad e pieghevole aperto
+h3615	Da 600 px di larghezza la barra laterale resta come barra stretta; da 720 px posta in arrivo e conversazione, contatti e contatto, attività e singola attività stanno affiancati; un'opportunità si apre a destra come finestra. Ridimensionando la finestra tutto resta com'è.
+h3616	Scorciatoie da tastiera
+h3617	Con la tastiera sull'iPad: ⌘K ti porta dove vuoi, ⌘N crea, ⌘B comprime la barra, ⌘Z annulla, Esc chiude e ⌘/ (o ⌘ tenuto premuto per un secondo) mostra la panoramica. Con Apple Pencil scrivi in qualsiasi campo (Scribble).
+h3618	Condividere invece di scaricare
+h3619	Le fatture si possono inviare con “Condividi” a Mail, Messaggi o AirDrop; report ed esportazioni finiscono in “File” tramite il menu Condividi. Trascina le pagine dall'alto verso il basso per ricaricarle.
+h3620	Installare HyperLevel come app tramite Condividi → “Aggiungi alla schermata Home”
+h3621	Attivare le notifiche su iPhone e iPad, e perché funziona solo nell'app installata
+h3622	Il numero sull'icona dell'app e la barra in basso sul cellulare
+h3623	Su iPad: barra laterale, viste a due colonne, scorciatoie da tastiera e stilo
+h3624	iPhone e iPad: la web app installabile
+h3625	Connetti la contabilità
+h3626	La fattura la scrivi in {brand} e la tua contabilità la riceve automaticamente: ogni fattura finalizzata e ogni nota di credito passa subito, i pagamenti ricevuti tornano ogni due ore.
+h3627	Lexware Office
+h3628	Connetti con la chiave API di Lexware Office (Impostazioni → Estensioni → Public API). Ogni fattura viene registrata lì come giustificativo con il tuo numero, il cliente, una voce per aliquota e il tuo PDF.
+h3629	sevDesk
+h3630	In alternativa sevDesk con il token API: le fatture arrivano con tutte le voci e vengono segnate come inviate, le note di credito diventano note di credito di sevDesk. È connesso un solo programma per sub-account.
+h3631	Trasferimenti
+h3632	Ogni giustificativo ha esattamente un'elaborazione e, prima di crearlo, si cerca il numero: così non nasce mai nulla di doppio. Se il programma è temporaneamente fuori servizio, {brand} riprova più tardi.
+h3633	La lista compare appena è connesso un programma.
+h3634	Registro
+h3635	Qui trovi ogni errore in chiaro, ad es. una chiave scaduta. Dopo averlo risolto, “Riprova” invia il giustificativo.
+h3636	Il registro compare appena è connesso un programma.
+h3637	Riporta a Google Ads
+h3638	Opportunità vinte, moduli, appuntamenti e fatture pagate possono essere inviati a Google Ads come conversione offline, solo per i contatti con consenso al marketing. L'“esecuzione di verifica” interroga Google senza salvare nulla.
+h3639	Connettere Lexware Office o sevDesk con la chiave API e testare la connessione
+h3640	Cosa viene trasferito a ogni fattura finalizzata, e perché mai due volte
+h3641	Trovare gli errori nel registro e riprovare
+h3642	Segnalare a Google Ads le opportunità vinte come conversione offline, solo con consenso
+h3643	Lexware Office e sevDesk
+h3644	Ogni card è un progetto o un cliente: stato, sito web con raggiungibilità, opportunità aperte, attività, posta. Con un clic ci entri.
+h3645	I progetti archiviati sono nascosti. Con il filtro di stato li recuperi.
+h3646	Tutti i contatti
+h3647	Ricerca in tutti i progetti: utile quando un cliente chiama e non sai a quale progetto appartiene.

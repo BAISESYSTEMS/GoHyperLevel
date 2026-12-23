@@ -1,0 +1,154 @@
+h2169	Importare gli estratti conto e abbinare i pagamenti alle fatture
+h2170	Generare EÜR, dichiarazione IVA (USt-Voranmeldung) ed esportazione DATEV per il commercialista e bloccare i mesi
+h2171	Back office: contabilità
+h2172	Qui gestisci articoli e giacenze, collegati ai tuoi prodotti e alle tue fatture. Ogni movimento viene registrato, così il valore di magazzino si può calcolare anche a ritroso.
+h2173	La panoramica
+h2174	Articoli, articoli sotto la scorta minima, valore di magazzino (prezzo medio mobile) e ordini aperti a colpo d'occhio.
+h2175	Crea un articolo
+h2176	Un articolo ha numero (SKU), nome, unità, facoltativamente EAN, scorta minima, fornitore e, per lo scarico automatico, un prodotto collegato. Le varianti, come la taglia L, si agganciano a un articolo principale.
+h2177	Giacenza
+h2178	Gli articoli segnati in rosso sono pari o sotto la scorta minima. In quel caso tutti quelli con accesso al magazzino ricevono una notifica e parte il trigger di workflow “Giacenza sotto il minimo”.
+h2179	Ancora nessun articolo: creane uno e qui comparirà l'elenco.
+h2180	Registra i movimenti
+h2181	Entrata merci (con prezzo di acquisto), uscita merci, rettifica o trasferimento tra ubicazioni. Il registro qui sotto non si può modificare in seguito.
+h2182	Scrivi un ordine
+h2183	Un ordine appartiene a un fornitore tra i tuoi contatti. “Proposta dalla scorta minima” compila le voci per te. Con un indirizzo email lo invii direttamente da {brand}.
+h2184	Entrata merci
+h2185	Clicca su un ordine effettuato e registra l'entrata merci, anche parziale. La quantità va in magazzino e il prezzo medio viene ricalcolato.
+h2186	Ancora nessun ordine: scrivine uno e comparirà qui.
+h2187	Inventario
+h2188	All'avvio la giacenza teorica viene congelata. Tu inserisci le quantità contate; alla chiusura vengono registrate solo le differenze come rettifiche.
+h2189	Valorizzazione del magazzino
+h2190	Il valore di magazzino a oggi o a una data di riferimento passata, anche in CSV. È un aiuto per l'inventario: la valutazione a bilancio la stabilisce il tuo commercialista.
+h2191	Ubicazioni
+h2192	Scaffali, furgoni, depositi esterni: crea le ubicazioni e definiscine una predefinita. Un'ubicazione con merce si può disattivare solo dopo il trasferimento.
+h2193	Scarico automatico
+h2194	Quando una fattura viene pagata (o inviata), {brand} scarica le voci corrispondenti. L'abbinamento usa il numero articolo nel testo, il prodotto o il nome: in caso di dubbio non si tira a indovinare.
+h2195	Creare articoli con varianti, numero ed EAN e distribuire le giacenze tra le ubicazioni
+h2196	Registrare entrata merci, uscita merci e trasferimenti, e cosa fa scattare la scorta minima
+h2197	Scrivere e inviare un ordine e registrare l'entrata merci
+h2198	Fare l'inventario e vedere il valore di magazzino a una data di riferimento
+h2199	Back office: magazzino
+h2200	Personale
+h2201	Qui ognuno vede solo la **propria** scheda: ferie, assenze e documenti personali. L'ufficio del personale vede inoltre tutti i dipendenti; stipendio e dati bancari solo con un'autorizzazione speciale.
+h2202	Il tuo saldo ferie
+h2203	Ferie spettanti, residuo (scade alla data impostata), giorni approvati e richiesti e quanto è ancora disponibile. Weekend e festività della tua regione non contano.
+h2204	Il tuo login non è associato a nessun dipendente: rivolgiti all'ufficio del personale.
+h2205	Richiedi un'assenza
+h2206	Ferie, malattia o altra assenza, anche mezze giornate. Le ferie richiedono un'approvazione; in caso di malattia il motivo non viene mai salvato, solo che sei assente.
+h2207	Le tue assenze
+h2208	Lo stato di ogni richiesta con la nota di chi ha deciso. Qui puoi ritirare le richieste aperte e le ferie future.
+h2209	Calendario del team
+h2210	Chi è via e quando? I colleghi vedono le ferie approvate; malattia e altre assenze compaiono solo come “assente”. Le festività sono evidenziate.
+h2211	Panoramica per l'ufficio del personale
+h2212	Dipendenti attivi, richieste aperte, assenti di oggi e checklist ancora in corso.
+h2213	Questa vista è per l'ufficio del personale: qui vedi solo la tua area.
+h2214	Decidi sulle richieste
+h2215	L'ufficio del personale e i responsabili approvano o rifiutano. Nessuno può approvare la propria richiesta. All'approvazione le ferie spettanti vengono ricontrollate.
+h2216	Dipendenti
+h2217	I dipendenti possono essere login HyperLevel o persone senza login. Per ciascuno: dati contrattuali, giorni lavorativi, ferie, documenti e campi protetti.
+h2218	Ancora nessun dipendente.
+h2219	Crea un dipendente
+h2220	Collega il login HyperLevel, così la persona può richiedere le ferie da sé, e scegli i responsabili che possono approvare le richieste. La regione determina le festività.
+h2221	Gestisci le assenze
+h2222	Tutte le richieste con filtri per stato, persona e tipo. L'ufficio del personale può inserire, modificare e ritirare le assenze, anche retroattivamente.
+h2223	Panoramica dell'orario di lavoro
+h2224	Ore previste, giorni di ferie, malattia e festività per persona. Appena è collegato un registro ore, accanto compaiono le ore registrate e il saldo.
+h2225	Ingressi e uscite
+h2226	Modelli per onboarding e offboarding con incaricati e scadenze calcolate dalla data di ingresso o di uscita. Si avviano dalla finestra del dipendente, in “Checklist”.
+h2227	Chi vede gli stipendi
+h2228	Stipendio, IBAN, codice fiscale e simili sono visibili solo agli admin e alle persone selezionate qui, solo nell'interfaccia, e ogni accesso viene registrato.
+h2229	Richiedere ferie, leggere il saldo ferie e usare il calendario del team
+h2230	Chi approva le richieste e perché nessuno approva la propria
+h2231	Perché stipendio, dati bancari e motivi di malattia sono protetti in modo particolare
+h2232	Creare dipendenti e avviare le checklist di ingresso e uscita
+h2233	Back office: personale
+h2234	La casella dell'assistenza
+h2235	Ogni richiesta dei clienti diventa un ticket con numero, stato, priorità e responsabile, che arrivi via email, chat, WhatsApp, modulo, telefono o dal portale clienti.
+h2236	Filtra e ordina
+h2237	Cerca per oggetto, contatto o #numero. Accanto: stato, priorità, responsabile (“Assegnati a me”, “Non assegnato”), team, categoria, situazione SLA e fonte. “Ordina per SLA” ordina in base alla prossima scadenza.
+h2238	Lista, Kanban e viste
+h2239	Lista o Kanban per fasi della pipeline. Se un filtro fa al caso tuo, salvalo con “☆ Salva vista”, solo per te o per tutto il team.
+h2240	I ticket
+h2241	Ogni riga mostra oggetto, contatto, stato, priorità, responsabile e semaforo SLA. Con le caselle a sinistra modifichi più ticket in una volta.
+h2242	Ancora nessun ticket: nell'azienda di prova ce ne sono due di esempio.
+h2243	Nuovo ticket
+h2244	Di solito i ticket nascono da soli (email, modulo, portale). Se qualcuno chiama, lo crei qui, oppure direttamente dalla posta in arrivo e dall'elenco chiamate.
+h2245	Clicca su **+ Ticket**.
+h2246	Di cosa si tratta?
+h2247	Un oggetto breve e sotto la descrizione. Priorità e categoria determinano le scadenze SLA e l'assegnazione automatica.
+h2248	Digita un oggetto, ad es. “Il login non funziona”.
+h2249	Team e responsabile
+h2250	Se lasci vuoti entrambi, {brand} distribuisce il ticket secondo le regole delle impostazioni dell'assistenza, ad es. a turno nel team.
+h2251	Con “Crea ticket” si apre il nuovo ticket.
+h2252	Clicca su **Crea ticket**.
+h2253	Tutto su questo ticket in ordine: messaggi, note interne, cambi di stato, assegnazioni e avvisi SLA.
+h2254	Risposta o nota
+h2255	“Rispondi” va al cliente (email, SMS, WhatsApp…), la “Nota interna” la vede solo il team. Risposte predefinite e articoli di assistenza pertinenti sono subito a portata di mano.
+h2256	Stato, priorità, categoria, responsabile, team, tag e scadenza. Ogni modifica viene salvata subito e compare nella cronologia.
+h2257	SLA
+h2258	Entro quando sono dovute la prima risposta e la risoluzione. Mentre siete in attesa del cliente, il timer si ferma.
+h2259	Risolvi
+h2260	Quando è tutto a posto: “Segna come risolto”. Poi, se attivato, al cliente arriva in automatico il sondaggio di soddisfazione (CSAT).
+h2261	Questo ticket è già risolto.
+h2262	Panoramica e carico di lavoro
+h2263	Ticket aperti, percentuali SLA, tempi di risposta e di risoluzione, CSAT e NPS. La scheda “Carico di lavoro” mostra chi ha quanti ticket aperti.
+h2264	Filtrare, ordinare i ticket e salvarli come vista
+h2265	Creare un ticket a mano
+h2266	Rispondere al cliente o scrivere una nota interna
+h2267	Tenere d'occhio stato, assegnazione e scadenze SLA
+h2268	Leggere la panoramica e il carico di lavoro del team
+h2269	Assistenza: ticket
+h2270	Risposte da consultare in autonomia
+h2271	Qui scrivi gli articoli di assistenza. I clienti li trovano nel centro assistenza pubblico, il team li riceve come suggerimento quando risponde ai ticket.
+h2272	Non è ancora pubblico?
+h2273	Il centro assistenza si attiva in Impostazioni → Assistenza → Portale e centro assistenza, con indirizzo, titolo, colore e SEO.
+h2274	Il centro assistenza è già pubblico.
+h2275	Visualizza il centro assistenza
+h2276	Apre il centro assistenza come lo vedono i clienti: ricerca, categorie e “È stato utile?” sotto ogni articolo.
+h2277	Le categorie organizzano gli articoli, ad es. “Primi passi”, “Fatture”, “Aspetti tecnici”. Un clic filtra l'elenco, la matita rinomina.
+h2278	Cerca e filtra
+h2279	Trova gli articoli per titolo o testo e mostra solo le bozze o solo quelli pubblicati.
+h2280	Gli articoli
+h2281	Con stato, visualizzazioni e quanti lettori hanno trovato utile l'articolo. Un clic lo apre per la modifica.
+h2282	Ancora nessun articolo: tra poco ne scriverai uno.
+h2283	Nuovo articolo
+h2284	Scrivi articoli sulle domande che tornano sempre: ogni settimana risparmi molte risposte.
+h2285	Clicca su **+ Articolo**.
+h2286	Formula il titolo come lo chiederebbero i clienti, ad es. “Come cambio il mio indirizzo di fatturazione?”.
+h2287	Categoria e termini di ricerca
+h2288	Assegna l'articolo a una categoria. I tag sono termini di ricerca aggiuntivi, anche parole che nel testo non compaiono.
+h2289	Testo e anteprima
+h2290	Si scrive in Markdown: ## Intestazione, **grassetto**, elenchi, link, immagini; un link YouTube da solo su una riga diventa un video. “Anteprima” mostra il risultato, “SEO e indirizzo” titolo e descrizione per Google.
+h2291	“Salva come bozza” tiene l'articolo interno. “Pubblica” lo mette nel centro assistenza, e da subito lo conosce anche l'assistente IA.
+h2292	Creare categorie e articoli
+h2293	Scrivere, visualizzare in anteprima e pubblicare un articolo in Markdown
+h2294	Dove si trova il centro assistenza pubblico e come si attiva
+h2295	Che gli articoli pubblicati aiutano anche l'assistente IA
+h2296	Quanto sono soddisfatti i clienti?
+h2297	Due sondaggi: **CSAT** chiede dopo ogni ticket risolto “Quanto sei soddisfatto?” (1–5), **NPS** chiede “Ci consiglieresti?” (0–10).
+h2298	CSAT a colpo d'occhio
+h2299	Media, quota di clienti soddisfatti e tasso di risposta. Il sondaggio parte automaticamente quando un ticket viene risolto.
+h2300	Quante volte è stata scelta ogni faccina. Tanti 1 e 2? Allora leggi i commenti qui sotto.
+h2301	Ancora nessuna valutazione: arrivano dopo i primi ticket risolti.
+h2302	Le risposte
+h2303	Ogni valutazione con commento e ticket. Un clic apre il ticket: con le valutazioni negative vale la pena fare una breve telefonata.
+h2304	Ancora nessuna risposta.
+h2305	Raccomandazione (NPS)
+h2306	NPS = quota di promotori (9–10) meno quota di detrattori (0–6). Un buon valore è sopra 30.
+h2307	Sondaggi NPS
+h2308	Ogni sondaggio con canale (email o SMS), pubblico (tag o smart list), NPS e risposte. “Invia” scrive a tutti i contatti corrispondenti, “Scrivi ai nuovi contatti” in seguito solo a quelli nuovi.
+h2309	Ancora nessun sondaggio NPS: creane uno in alto a destra.
+h2310	Health score nell'elenco contatti
+h2311	Ogni contatto ha un semaforo da 0 a 100 calcolato su ticket aperti e scaduti, CSAT, NPS, attività, fatture in sospeso, opportunità ed engagement email. Filtra su “critico” per trovare i clienti a rischio.
+h2312	Apri un contatto per vedere la sua card dell'assistenza.
+h2313	La card dell'assistenza
+h2314	Health score con la motivazione per ogni segnale, ticket aperti, ultima risposta CSAT e NPS. Pesi e soglie si impostano in Impostazioni → Assistenza → Health score.
+h2315	Per questo contatto non ci sono ancora dati di assistenza.
+h2316	Leggere i risultati CSAT: media, distribuzione e commenti
+h2317	Creare e inviare un sondaggio NPS
+h2318	Filtrare l'health score nell'elenco contatti
+h2319	Vedere sul contatto perché il semaforo è rosso
+h2320	Soddisfazione (CSAT) e NPS
+h2321	Impostazioni dell'assistenza
+h2322	Qui configuri tutto ciò che riguarda i ticket, per ogni sub-account. Le schede vanno da SLA a Health score.

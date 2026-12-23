@@ -1,0 +1,178 @@
+s5681	{{event.rating}} è il numero di stelle (1–5), {{event.status}} è pending o published. Adatto a “con 5 stelle chiedi una recensione Google”.
+s5682	Stelle minime
+s5683	Percorso formativo sbloccato
+s5684	Qualcuno ottiene l'accesso a un percorso formativo (tramite tag, acquisto o a mano).
+s5685	{{event.path.title}} indica il percorso formativo, {{event.source}} come è arrivato l'accesso (tag, purchase, manual, api).
+s5686	Solo per il percorso formativo (ID)
+s5687	Percorso formativo completato
+s5688	Qualcuno ha completato tutti i corsi di un percorso formativo.
+s5689	{{event.path.title}} indica il percorso formativo. Adatto a un certificato, un'email di congratulazioni o un'offerta successiva.
+s5690	Ingresso in una cohort
+s5691	Qualcuno viene assegnato a una cohort di un corso (a mano o in automatico).
+s5692	{{event.cohort.name}} indica la cohort, {{event.cohort.starts_at}} il giorno di inizio (AAAA-MM-GG).
+s5693	Post community creato
+s5694	Viene scritto un post in un gruppo della community.
+s5695	Membro entrato nel gruppo
+s5696	Un membro apre il gruppo per la prima volta.
+s5697	Livello raggiunto
+s5698	Un membro raggiunge un livello della community.
+s5699	Nuovo affiliato
+s5700	Si iscrive un nuovo partner.
+s5701	Provvigione creata
+s5702	Viene generata una provvigione per un partner.
+s5703	Azienda creata
+s5704	Viene creata una nuova azienda.
+s5705	Azienda modificata
+s5706	Viene modificata un'azienda.
+s5707	Proprietà dell'azienda modificata
+s5708	Cambia una determinata proprietà di un'azienda.
+s5709	Record (oggetto personalizzato) creato
+s5710	Viene creato un record di un oggetto personalizzato.
+s5711	Record (oggetto personalizzato) modificato
+s5712	Viene modificato un record.
+s5713	Proprietà di un record modificata
+s5714	Cambia una proprietà di un record.
+s5715	Soglia di lead score raggiunta
+s5716	Il lead score supera una soglia (ad es. “caldo”).
+s5717	Lead score modificato
+s5718	Cambia il lead score.
+s5719	Ticket creato
+s5720	Viene creato un ticket.
+s5721	Stato ticket modificato
+s5722	Un ticket cambia stato.
+s5723	Ticket assegnato
+s5724	A un ticket viene assegnato un responsabile.
+s5725	SLA in scadenza
+s5726	Una scadenza SLA si avvicina.
+s5727	SLA superato
+s5728	Una scadenza SLA è stata superata.
+s5729	Health score in calo
+s5730	L'health score del cliente scende in una fascia peggiore.
+s5731	Attività completata
+s5732	Un'attività viene spuntata.
+s5733	Webhook ricevuto (con corrispondenza campi)
+s5734	Un sistema esterno invia JSON a un URL dedicato; i campi vengono associati al contatto.
+s5735	Short pronti (Video Studio)
+s5736	Video Studio ha generato degli Short.
+s5737	Evento app (Composio)
+s5738	Un'app connessa segnala un evento (Composio).
+s5739	Bot Telegram avviato
+s5740	Qualcuno avvia il bot Telegram.
+s5741	Email non recapitabile (bounce)
+s5742	Un'email non arriva a destinazione.
+s5743	Email segnalata come spam
+s5744	Il destinatario segnala un'email come spam.
+s5745	Contenuto IA pronto (Studio IA)
+s5746	Un'immagine, un video o un audio creato in Studio IA è pronto.
+s5747	Nuovo lead da annuncio (Meta Lead Ads)
+s5748	È arrivato come contatto un lead da un modulo istantaneo di Facebook o Instagram.
+s5749	Arriva da Gestione annunci (Marketing → Annunci) appena un lead viene importato. Filtri per modulo, campagna e piattaforma; vuoto = tutti i lead. {{event.campaignName}}, {{event.adName}}, {{event.formName}} e le risposte del modulo ({{event.answers}}) sono nell'evento; {{event.created}} indica se il contatto era nuovo.
+s5750	Vuoto = tutti i moduli
+s5751	ID campagna
+s5752	Vuoto = tutte le campagne
+s5753	Piattaforma
+s5754	Campo modificato (vecchio → nuovo)
+s5755	Un campo del contatto o un campo personalizzato riceve un nuovo valore.
+s5756	Parte quando un campo cambia davvero, che sia nel contatto, tramite modulo, importazione, API o un workflow. Campo vuoto = qualsiasi campo. Con “da” e “a” puoi intercettare un passaggio preciso (ad es. stato da “aperto” a “pagato”). Il vecchio e il nuovo valore sono in {{event.old}} e {{event.new}}, il nome del campo in {{event.field}}. Un workflow non si riavvia per le proprie modifiche e le catene sono limitate a 4 livelli.
+s5757	Vuoto o * = qualsiasi campo; campi personalizzati come custom.<schlüssel> (chiave)
+s5758	Valore precedente (facoltativo)
+s5759	Nuovo valore (facoltativo)
+s5760	Solo se ora il campo è vuoto
+s5761	Responsabile modificato
+s5762	A un contatto viene assegnato un altro responsabile.
+s5763	Parte a ogni cambio di “Responsabile”, ad es. per inviare al nuovo collaboratore un'attività o una notifica. {{event.old}} e {{event.new}} contengono gli ID utente.
+s5764	Compleanno
+s5765	Il giorno del compleanno del contatto, o X giorni prima/dopo, all'ora scelta.
+s5766	Legge “Compleanno” nel contatto (AAAA-MM-GG o GG.MM.AAAA). Scostamento: negativo = giorni prima del compleanno, positivo = dopo. Una volta l'anno per contatto, nel fuso orario del sub-account; negli altri anni il 29 febbraio vale come il 28. {{event.age}} è l'età, se l'anno è noto. Se all'ora prevista il server era spento, il giorno viene recuperato: fino a 3 giorni indietro, mai due volte, solo per contatti che esistevano già e non per giorni precedenti alla (ri)attivazione del workflow; {{event.late_days}} indica allora i giorni di ritardo.
+s5767	Giorni prima (−) / dopo (+)
+s5768	Ora
+s5769	Vuoto = fuso orario del sub-account
+s5770	Anniversario (cliente dal…)
+s5771	Ogni anno nell'anniversario di una data, per impostazione predefinita “Contatto dal”.
+s5772	Campo data: “Contatto creato” (predefinito), compleanno o un campo data personalizzato (custom.<schlüssel>, chiave). Almeno N anni (predefinito 1), così il giorno della creazione non succede nulla. {{event.years}} indica gli anni. Un giorno saltato (server spento) viene recuperato fino a 3 giorni indietro, {{event.late_days}} = giorni di ritardo.
+s5773	created_at  ·  date_of_birth  ·  custom.inizio_contratto
+s5774	Anni minimi
+s5775	Pianificazione (cron)
+s5776	Parte secondo una pianificazione per tutti i contatti corrispondenti, ad es. il lunedì alle 9.
+s5777	Cinque campi: minuto ora giorno mese giorno della settimana, ad es. “0 9 * * 1-5” (giorni feriali alle 9:00), “*/30 * * * *” (ogni 30 minuti), “0 8 1 * *” (il primo del mese alle 8:00) o abbreviazioni come @daily. Si calcola nel fuso orario del sub-account (o in quello scelto), tenendo conto dell'ora legale: un orario che per il cambio non esiste viene eseguito subito dopo, uno doppio una volta sola. All'avvio il workflow viene eseguito per tutti i contatti che rispettano i filtri (tag, filtri aggiuntivi), al massimo quanti indicati in “Massimo” (fino a 5000); un contatto percorre il workflow una sola volta, a meno che non sia consentito percorrerlo più volte. Le esecuzioni saltate (server spento) vengono recuperate fino a 10 minuti.
+s5778	Pianificazione
+s5779	Solo contatti con tutti i tag
+s5780	Solo contatti con uno di questi tag
+s5781	Senza questi tag
+s5782	Massimo contatti per avvio
+s5783	Modulo abbandonato
+s5784	Qualcuno ha digitato email o telefono in un modulo ma non l'ha inviato.
+s5785	Appena questo trigger è in un workflow attivo, il modulo memorizza nome, email e telefono non appena vengono digitati (solo questi campi). Se non viene inviato entro il tempo impostato, il workflow parte per il contatto esistente o per uno nuovo, creato con il tag “formular-abgebrochen”, senza eseguire i workflow “Contatto creato”. Privacy: usalo solo se il modulo lo indica nel testo informativo. I dati parziali salvati vengono eliminati dopo 3 giorni.
+s5786	Modulo
+s5787	Vuoto = tutti
+s5788	Abbandonato dopo … minuti senza invio
+s5789	Pagina visitata
+s5790	Un contatto noto apre una pagina dei tuoi funnel o siti web.
+s5791	Il contatto viene riconosciuto dal cookie visitatore dell'attribuzione (impostato solo con il consenso), quindi dopo un precedente modulo, appuntamento o acquisto. Filtri: funnel, pagina o parte del percorso. Al massimo una volta ogni 30 minuti per contatto e pagina.
+s5792	Funnel
+s5793	ID funnel, vuoto = tutti
+s5794	Pagina
+s5795	ID pagina, vuoto = tutte
+s5796	Il percorso contiene
+s5797	/prezzi
+s5798	Pagamento non riuscito
+s5799	Un pagamento o il rinnovo di un abbonamento tramite Stripe non riesce.
+s5800	Arriva da Stripe (gli eventi webhook checkout.session.async_payment_failed e invoice.payment_failed devono essere attivati nel webhook Stripe). Ideale per un'email di sollecito o di aggiornamento. Sono disponibili {{event.amount_cents}}, {{event.reason}} e, per gli abbonamenti, {{event.attempt}}.
+s5801	ID prodotto, vuoto = tutti
+s5802	Pagamento rimborsato
+s5803	Un pagamento Stripe viene rimborsato del tutto o in parte.
+s5804	Evento webhook charge.refunded. “Solo rimborsi completi” esclude quelli parziali. {{event.amount_cents}} è l'importo rimborsato.
+s5805	Solo rimborsi completi
+s5806	Abbonamento disdetto / terminato
+s5807	Un abbonamento Stripe termina (disdetta o troppi pagamenti non riusciti).
+s5808	Evento webhook customer.subscription.deleted. Il legame con l'acquisto (tag, accesso al corso) viene già rimosso; qui puoi, ad esempio, inviare un'email per recuperare il cliente.
+s5809	Assenza all'appuntamento
+s5810	Un appuntamento viene segnato come “assente”.
+s5811	Forma breve di “Stato appuntamento modificato → assente”, con filtro per calendario. È disponibile {{appointment.*}}.
+s5812	Vuoto = tutti
+s5813	Appuntamento annullato
+s5814	Un appuntamento viene annullato (dal contatto o dal team).
+s5815	Forma breve di “Stato appuntamento modificato → annullato”, con filtro per calendario.
+s5816	Appuntamento spostato
+s5817	A un appuntamento viene assegnato un nuovo orario.
+s5818	{{event.previousStart}} è il vecchio inizio, {{appointment.start_at}} quello nuovo.
+s5819	Appuntamento in arrivo
+s5820	X minuti prima di un appuntamento confermato, per promemoria personalizzati.
+s5821	Si esegue una volta per appuntamento quando l'inizio rientra nei minuti impostati (predefinito 60). Integra il promemoria di appuntamento già incluso, ad es. con SMS o WhatsApp.
+s5822	Minuti prima dell'inizio
+s5823	Attività scaduta
+s5824	Un'attività legata a un contatto non viene completata in tempo.
+s5825	Arriva dalla pianificazione progetti: una volta per attività e scadenza, appena il termine è superato e l'attività resta aperta (le scadenze senza ora contano dal giorno successivo); solo le attività con un contatto avviano il workflow. {{event.task.title}} indica l'attività, {{event.projectId}} il progetto. Uso tipico: ricordare al responsabile o fare un'escalation.
+s5826	Messaggio senza risposta
+s5827	Un messaggio in entrata non ha avuto risposta per X minuti.
+s5828	Controlla se l'ultimo messaggio di una conversazione è del contatto e nessuno ha risposto entro il tempo impostato (predefinito 60 minuti). Una volta per messaggio; le conversazioni più vecchie di 7 giorni non vengono più segnalate. Uso tipico: ricordarlo al team, inviare un avviso “ti risponderemo presto”.
+s5829	Senza risposta da … minuti
+s5830	Fattura scaduta
+s5831	Una fattura inviata ha superato la scadenza di pagamento di X giorni.
+s5832	Una volta per fattura, se non è ancora pagata e la scadenza è superata dei giorni impostati (predefinito 1). Sono giorni di calendario nel fuso orario del sub-account: 1 significa dal giorno successivo alla scadenza, a qualsiasi ora. Sono disponibili {{event.invoice.number}} e {{event.invoice.total_cents}}, per promemoria di pagamento e livelli di sollecito con più workflow.
+s5833	Giorni dopo la scadenza
+s5834	Evento personalizzato
+s5835	Un evento personalizzato da API, MCP, Zapier/Make o un altro workflow.
+s5836	Per attivarlo: POST /api/custom-events {name, contact_id|email|phone, data}, lo strumento MCP ghl_emit_event o il passaggio “Genera evento personalizzato”. Nome vuoto = tutti. I dati sono in {{event.<feld>}} (feld = campo).
+s5837	ordine_spedito
+s5838	Fattura ricorrente creata
+s5839	Viene creata automaticamente una fattura ricorrente (abbonamento o serie).
+s5840	Si verifica quando una fattura ricorrente raggiunge la sua prossima data. È disponibile {{event.invoice.*}}.
+s5841	Preventivo accettato
+s5842	Un contatto accetta un preventivo.
+s5843	Si verifica quando il contatto clicca su “Accetta” nel link del preventivo. {{event.invoice.*}} contiene il preventivo.
+s5844	Soddisfazione valutata (CSAT)
+s5845	Un cliente valuta l'assistenza ricevuta dopo un ticket.
+s5846	{{event.score}} (1–5) e {{event.comment}}; con un filtro aggiuntivo, ad es. “event.score minore di 3” → attività di richiamata.
+s5847	Risposta NPS ricevuta
+s5848	Un contatto risponde a un sondaggio NPS.
+s5849	{{event.score}} (0–10) e {{event.comment}}; con un filtro aggiuntivo separi promotori e detrattori.
+s5850	Accesso al corso revocato
+s5851	Termina l'accesso a un corso.
+s5852	Si verifica alla revoca (manuale, workflow, abbonamento terminato). Per filtrare per corso usa i filtri aggiuntivi (event.courseId).
+s5853	Giustificativo registrato (contabilità)
+s5854	Viene registrato un giustificativo in contabilità.
+s5855	Giustificativo ricevuto (contabilità)
+s5856	Un giustificativo arriva nella ricezione giustificativi (caricamento, email o scansione).
+s5857	Giacenza sotto il minimo (magazzino)
+s5858	La giacenza di un articolo scende sotto la scorta minima: il contatto è il fornitore dell'articolo.

@@ -1,0 +1,167 @@
+h1324	Giorno, settimana o mese, a seconda che tu voglia pianificare nel dettaglio una settimana o avere la panoramica di un anno intero. “Programma automaticamente” anticipa tutto il più possibile, nei limiti delle dipendenze.
+h1325	Impostazioni, portale, automazioni
+h1326	Lì definisci stati e sezioni, aggiungi campi personalizzati, configuri automazioni (“Quando completata → crea attività successiva”), condividi il progetto nel portale clienti e imposti le tariffe orarie.
+h1327	Creare un progetto da zero o da un modello
+h1328	Vedere le stesse attività come lista, board, calendario e Gantt
+h1329	Trascinare card e barre: le attività successive si spostano automaticamente
+h1330	Impostare stati, sezioni, campi e automazioni per ogni progetto
+h1331	Le ore sono legate ad attività e progetti. Così vedi quanto costa davvero un progetto e puoi riportare le ore fatturabili direttamente in una fattura.
+h1332	Il timer
+h1333	Per ogni persona è attivo un solo timer alla volta: se ne avvii uno nuovo, quello precedente si ferma. I timer dimenticati vengono chiusi dal sistema dopo una durata massima impostabile, e ricevi un avviso.
+h1334	Scegli un'attività e avvia
+h1335	Scegli un progetto e, se vuoi, un'attività, scrivi una nota e avvia. Il timer si trova anche direttamente in ogni attività e in “Le mie attività”.
+h1336	C'è un timer in corso: fermalo e qui compare la selezione.
+h1337	Il timer in alto
+h1338	In ogni pagina vedi in alto cosa è in corso e lo fermi con un clic, anche se il timer è stato avviato in un altro sub-account.
+h1339	Il chip del timer compare in alto nella barra non appena la pagina è caricata del tutto.
+h1340	Inserisci ore a posteriori
+h1341	Hai dimenticato di avviare il timer? Inserisci il tempo come durata (“1:30”) o da – a. Per la stessa persona gli orari non possono sovrapporsi; per altre persone può inserirli solo il responsabile del team.
+h1342	Foglio ore
+h1343	Il foglio ore mostra una settimana in forma di tabella: le attività nelle righe, i giorni nelle colonne.
+h1344	Clicca su **Foglio ore**.
+h1345	Approvazione
+h1346	Se vuoi, le settimane si possono far approvare: la persona consegna la settimana, il responsabile del team approva o rifiuta. Le settimane approvate sono bloccate e solo quelle si possono fatturare: lo attivi nelle impostazioni.
+h1347	Report
+h1348	Ore per progetto, persona, cliente, attività, giorno o settimana, con quota fatturabile ed esportazione CSV.
+h1349	Clicca su **Report**.
+h1350	Analisi
+h1351	Filtri per periodo, progetto, persona e “fatturabile”. I membri vedono le proprie ore, il responsabile del team quelle di tutti.
+h1352	Fatturazione
+h1353	Qui ci sono le ore fatturabili non ancora inserite in nessuna fattura: per progetto, con l'importo.
+h1354	Clicca su **Fatturazione**.
+h1355	Fattura ora
+h1356	“Fattura ora” crea una bozza di fattura che controlli e invii in Fatture. Le ore vengono poi bloccate; se la fattura viene stornata, tornano libere.
+h1357	Ancora niente da fatturare.
+h1358	Redditività
+h1359	Qui vedi per ogni progetto o cliente il fatturato (già in fattura e ancora aperto), i costi (tariffe di costo interne e spese esterne) e il margine in euro e percentuale, con esportazione CSV. Margine e tariffe di costo sono visibili solo al responsabile del team.
+h1360	Budget
+h1361	Dall'intestazione, con “Budget e costi”, puoi dare a un progetto un budget in ore o in denaro, con soglie di avviso come 80% e 100%. Ogni soglia avvisa una volta sola: nella campanella, via push e come trigger di workflow.
+h1362	Retainer
+h1363	Un retainer è un pacchetto mensile di ore a prezzo fisso. La chiusura di fine mese crea una bozza di fattura con il forfait e le ore extra e riporta le ore residue secondo la tua regola.
+h1364	Clicca su **Retainer**.
+h1365	Avviare e fermare il timer e vederlo in alto ovunque
+h1366	Inserire ore a posteriori e consegnare i fogli ore
+h1367	Analizzare i report per progetto, persona e cliente
+h1368	Trasformare le ore fatturabili in una bozza di fattura
+h1369	Tenere d'occhio budget, retainer e margine per progetto
+h1370	Le campagne sono newsletter via email o SMS a una selezione dei tuoi contatti. Link di disiscrizione e indirizzo del mittente vengono aggiunti automaticamente.
+h1371	Campagne precedenti
+h1372	Bozze, campagne programmate e inviate, con il numero di invii e di errori. Un clic apre l'analisi con aperture e clic.
+h1373	Ancora nessuna campagna: ne creiamo una subito.
+h1374	Aperture e clic
+h1375	Vengono contate solo le visualizzazioni che sembrano di una persona. Ciò che hanno caricato Apple Mail, il proxy immagini di Gmail o uno scanner di sicurezza compare in modo discreto accanto come “+N automatiche” (passaci sopra con il mouse per la spiegazione) e non avvia nessuna automazione.
+h1376	Apri una campagna inviata per vedere qui la sua analisi.
+h1377	Modelli e link trigger
+h1378	Con i “Modelli” scrivi meno nella posta in arrivo e nei workflow. I “Link trigger” sono link che, al clic, avviano un workflow.
+h1379	Nuova campagna
+h1380	Creiamo una campagna (resta una bozza finché non la invii).
+h1381	Clicca su **+ Campagna**.
+h1382	Il nome serve solo a te, i clienti non lo vedono.
+h1383	Dai un nome alla campagna.
+h1384	Canale e oggetto
+h1385	Email o SMS. Nelle email l'oggetto è la prima cosa che vedono i destinatari: breve e concreto.
+h1386	Crea il contenuto
+h1387	Con il designer di email componi il messaggio a blocchi (ha un tour tutto suo, “Designer di email”). Un footer con indirizzo e link di disiscrizione è obbligatorio.
+h1388	Destinatari
+h1389	Scegli una smart list o dei tag. Sotto vedi quanti contatti sono raggiungibili: quelli con “Non disturbare” o senza indirizzo sono esclusi.
+h1390	Velocità di invio
+h1391	Quanti messaggi partono ogni ora, con la durata stimata. I nuovi mittenti dovrebbero iniziare piano (“riscaldamento”), altrimenti le email finiscono più facilmente nello spam; la nota ti dice quando vale per te.
+h1392	Test e invio
+h1393	Inviati prima un test. Poi “Invia ora”, oppure inserisci una data e “Programma”. L'invio è rallentato apposta perché nulla finisca nello spam.
+h1394	Creare una campagna e il suo contenuto
+h1395	Scegliere i destinatari con tag e smart list
+h1396	Prima testare, poi inviare o programmare
+h1397	A cosa servono modelli e link trigger
+h1398	Ottieni di più dalle campagne
+h1399	Modelli dalla galleria, segmenti in base al comportamento, test A/B, invio all'orario migliore e consegna email: così ottieni più aperture e clic e finisci comunque nella posta in arrivo.
+h1400	Galleria modelli
+h1401	Oltre 40 modelli in tedesco già pronti, ordinati per occasione.
+h1402	Clicca sulla scheda **Galleria modelli**.
+h1403	Cerca “Sconto”, “Webinar” o “Sollecito” oppure scegli una categoria più sotto. I numeri mostrano quanti modelli corrispondono.
+h1404	Guarda e applica un modello
+h1405	Un clic apre l'anteprima per computer e smartphone. “Crea una nuova campagna con il modello” applica il modello: poi nel designer cambi testi, colori e immagini.
+h1406	Segmenti
+h1407	I segmenti sono pubblici definiti in base al comportamento.
+h1408	Clicca sulla scheda **Segmenti**.
+h1409	Costruisci pubblici
+h1410	Con “+ Segmento” combini condizioni con “tutte” o “almeno una”: ha cliccato ma non acquistato, ha visitato una pagina, ha compilato un modulo, è inattivo da tempo. Gli avvii rapidi aiutano a iniziare; in basso vedi in tempo reale quanti contatti corrispondono.
+h1411	Consegna email
+h1412	Qui vedi quanto bene arrivano a destinazione le tue email.
+h1413	Clicca sulla scheda **Consegna email**.
+h1414	Bounce, segnalazioni di spam e disiscrizioni degli ultimi giorni, con soglie di avviso e di allarme. Se la situazione diventa critica, qui trovi cosa puoi fare.
+h1415	Piano di riscaldamento
+h1416	Un nuovo dominio mittente ha bisogno di tempo per guadagnarsi fiducia. Il piano limita le email al giorno e alza gradualmente il limite; le campagne lo rispettano automaticamente.
+h1417	Pulizia delle liste
+h1418	Gli indirizzi con ripetuti errori di consegna vengono impostati su “Non disturbare”. Il segmento sunset raccoglie i contatti che da mesi non aprono nulla, per un'email di riattivazione.
+h1419	Test A/B
+h1420	Testa da due a quattro oggetti (o contenuti) su una piccola parte dei destinatari. Dopo il tempo di attesa la variante vincente va automaticamente a tutti gli altri.
+h1421	Apri la bozza di una campagna email per vedere qui il test A/B.
+h1422	Promemoria a chi non ha aperto
+h1423	Chi dopo qualche giorno non ha aperto riceve di nuovo l'email con un nuovo oggetto. Le aperture automatiche non contano.
+h1424	Apri la bozza di una campagna email per vedere qui il promemoria.
+h1425	Invia all'orario migliore
+h1426	Ogni contatto riceve l'email entro 24 ore, nella sua ora preferita. Chi non ha ancora dati la riceve nell'ora più popolare del progetto.
+h1427	Apri la bozza di una campagna email per vedere qui l'orario di invio.
+h1428	Cercare, visualizzare e applicare modelli pronti
+h1429	Costruire pubblici in base al comportamento, con conteggio in tempo reale
+h1430	Testare gli oggetti e sollecitare chi non ha aperto
+h1431	Tenere d'occhio reputazione, piano di riscaldamento e pulizia delle liste
+h1432	Email marketing
+h1433	Dove si trova il designer
+h1434	Il designer si apre ovunque scrivi email: nei modelli, nelle campagne e nei passaggi dei workflow. Prendiamo un modello.
+h1435	Clicca sulla scheda **Modelli**.
+h1436	Nuovo modello
+h1437	Un modello lo puoi riutilizzare in seguito nella posta in arrivo, nelle campagne e nei workflow.
+h1438	Clicca su **+ Modello**.
+h1439	Per esempio “Benvenuto” o “Follow-up sul preventivo”.
+h1440	Inserisci un nome.
+h1441	Apri il designer
+h1442	Ora apriamo il designer: si apre a schermo intero.
+h1443	Clicca su **Crea con il designer di email**.
+h1444	Blocchi
+h1445	A sinistra ci sono i layout (1–3 colonne) e i blocchi: intestazione, testo, immagine, pulsante, linea di separazione, icone social, video, HTML e footer. Trascina o tocca.
+h1446	L'email
+h1447	Al centro nasce l'email. Un clic su un blocco lo seleziona. È vuota? Usa “Parti da un modello”.
+h1448	Impostazioni
+h1449	A destra configuri il blocco selezionato: testo, colori, spaziature, link. Senza selezione: sfondo, font e testo di anteprima dell'intera email.
+h1450	Sugli schermi stretti le impostazioni si aprono con l'ingranaggio in alto.
+h1451	Strumenti
+h1452	Annulla modifica/Ripeti, vista desktop o cellulare, anteprima e la versione di solo testo.
+h1453	Email di prova
+h1454	Inviati l'email prima che la ricevano i clienti: i segnaposto vengono compilati con dati di esempio.
+h1455	Salva e chiudi
+h1456	“Salva” applica il design al modello. Con ✕ o Esc chiudi il designer; poi salva anche il modello.
+h1457	Aprire il designer (modelli, campagne, email dei workflow)
+h1458	Trascinare dentro i blocchi e configurarli
+h1459	Usare l'anteprima desktop e cellulare e l'email di prova
+h1460	Salvare e chiudere
+h1461	Un workflow parte da un trigger (ad es. modulo inviato, tag aggiunto, appuntamento prenotato, chiamata persa) e poi procede passaggio dopo passaggio.
+h1462	I tuoi workflow
+h1463	Nome, trigger, stato e quanti contatti ci sono dentro in questo momento. Vengono eseguiti solo i workflow **attivi**.
+h1464	Ancora nessuna automazione: tra poco ne costruisci una.
+h1465	Nuovo workflow
+h1466	Puoi iniziare da zero o usare un modello (ad es. “Chiamata persa → SMS di risposta”).
+h1467	Clicca su **+ Workflow**.
+h1468	Inizia da zero
+h1469	Per l'esercizio iniziamo da zero. I modelli li puoi provare più tardi.
+h1470	Clicca su **Inizia da zero**.
+h1471	Il flusso
+h1472	In alto il trigger (verde), sotto i passaggi, in fondo la fine. Un clic su un passaggio ne mostra le impostazioni a destra.
+h1473	Trigger
+h1474	Quando deve partire il workflow? Lo stabilisce il trigger.
+h1475	Clicca sul **trigger**.
+h1476	Configura il trigger
+h1477	A destra scegli il tipo di trigger e, se vuoi, dei filtri, ad es. solo per il tag “Nuovo cliente”.
+h1478	Aggiungi un passaggio
+h1479	Con “+ Passaggio” inserisci azioni: email, SMS, WhatsApp, attesa, se/altrimenti, tag, attività, notifica, testo IA, accesso al corso…
+h1480	Le modifiche al flusso valgono solo dopo il salvataggio.
+h1481	Attiva
+h1482	Un nuovo workflow è una bozza. Viene eseguito davvero solo con **▶ Attiva**: nell'azienda di prova puoi testarlo senza rischi.
+h1483	Cronologia
+h1484	In “Cronologia” vedi ogni contatto nel workflow, a che passaggio si trova e cosa è successo. Se un'esecuzione si è fermata per un errore, “Ripeti dall'errore” la riprende da lì; nelle impostazioni stabilisci chi viene avvisato in caso di errori e se parte un altro workflow.
+h1485	Creare un workflow da zero o da un modello
+h1486	Scegliere il trigger e aggiungere passaggi
+h1487	Salvare e attivare
+h1488	Controllare la cronologia di ogni contatto
+h1489	Funzioni: Workflow
+h1490	Qui programmi i post per tutti i canali in un unico posto. La pubblicazione passa da un'istanza Postiz propria dell'agenzia.

@@ -1,0 +1,243 @@
+s673	Acconsenti alla fornitura immediata dei contenuti digitali e alla perdita del diritto di recesso.
+s674	Conferma che il servizio inizi prima della scadenza del periodo di recesso.
+s675	L'indirizzo email non è ancora confermato
+s676	Manca l'app Google
+s677	Google non ha restituito un ID token
+s678	Google non ha trasmesso un indirizzo email confermato
+s679	Scegli un gruppo della community
+s680	Questo gruppo della community non esiste in questo sub-account
+s681	Questo gruppo non fa entrare i membri tramite la pagina della community
+s682	Il piano “{v0}” non esiste
+s683	Il badge “{v0}” non esiste in “{v1}”
+s684	Il contatto non fa parte di nessuna community: il messaggio non lo raggiungerebbe
+s685	{v0} non è membro di “{v1}”
+s686	Il canale “{v0}” non esiste
+s687	Nessun contatto con l'email {v0}
+s688	Questa persona non è iscritta al gruppo
+s689	Indica badge (nome o ID)
+s690	Badge “{v0}” non trovato
+s691	Nessuna azione dell'app scelta
+s692	Nessun compito per l'IA
+s693	La connessione appartiene a un altro accesso
+s694	{v0}: manca il token (App → Connessioni dirette)
+s695	Mailchimp: la chiave API non termina con un data center come -us21
+s696	Manca l'ordine (numero come #1001 o ID)
+s697	Numero d'ordine non valido (ad es. #1001)
+s698	Zoom: nessuna credenziale ricevuta. Controlla Account ID, Client ID e Secret
+s699	La proprietà HubSpot “{v0}” non è valida (nome interno in minuscolo, ad es. lifecyclestage)
+s700	HubSpot: il contatto esiste già, ma l'ID non è stato comunicato
+s701	Manca l'ID HubSpot o l'email per la ricerca
+s702	ID HubSpot non valido (solo cifre)
+s703	Nessuna proprietà da modificare indicata
+s704	Mailchimp: manca la chiave API
+s705	Mailchimp: manca la chiave API (App → Connessioni dirette)
+s706	Audience mancante o non valida (nel passaggio o come audience predefinita)
+s707	Email non valida
+s708	Il merge tag “{v0}” non è valido (fino a 10 caratteri, ad es. COMPANY)
+s709	Brevo: manca la chiave API
+s710	Brevo: manca la chiave API (App → Connessioni dirette)
+s711	L'attributo Brevo “{v0}” non è valido (lettere maiuscole, cifre, _)
+s712	Shopify: manca il token (App → Connessioni dirette)
+s713	Codice sconto non valido (3–41 caratteri: A–Z, 0–9, _ e -)
+s714	Il valore dello sconto deve essere maggiore di 0
+s715	Sconto percentuale al massimo 100
+s716	Numero d'ordine non valido (solo cifre, ad es. 1234)
+s717	Stripe non è connesso in questo sub-account (Impostazioni → Stripe).
+s718	Manca l'email o il nome
+s719	Importo non valido (almeno 0,50)
+s720	Importo troppo alto
+s721	Valuta non valida (ad es. eur)
+s722	Il reindirizzamento deve iniziare con https://
+s723	ID appuntamento mancante o non valido (l'URI di Calendly: …/scheduled_events/<id>)
+s724	ID modulo mancante o non valido (si trova nell'URL di Typeform …/to/<id>)
+s725	ID risposta non valido
+s726	Host non valido (email o ID utente)
+s727	La scadenza “{v0}” non è una data
+s728	Proprietà Notion “{v0}”: “{v1}” non è un numero
+s729	La proprietà Notion “{v0}” (tipo {v1}) non può essere compilata qui
+s730	Il database non ha una colonna titolo
+s731	Il database Notion non ha la colonna “{v0}” (presenti: {v1})
+s732	“{v0}” non è una colonna (A, B, … AA)
+s733	Manca il canale (nel passaggio o come canale predefinito)
+s734	Nessun testo
+s735	URL del webhook Teams non valido (atteso: …webhook.office.com/… o l'URL di un webhook di Workflows)
+s736	Teams: il webhook non esiste più ({v0}). Inserisci un nuovo URL
+s737	Il link deve iniziare con https://
+s738	Manca la lista (nel passaggio o come lista predefinita)
+s739	Manca il progetto o il workspace
+s740	Lista mancante o non valida (solo cifre)
+s741	Manca la base (nel passaggio o come base predefinita)
+s742	Notion non è configurato in questo sub-account (App → Connessioni dirette → Notion).
+s743	Link o ID del database mancante o non valido
+s744	Google Sheets non è disponibile
+s745	Link o ID del foglio mancante o non valido
+s746	Nessuna colonna indicata
+s747	Nessuna cella indicata
+s748	Ci sono più connessioni Google: scegline una
+s749	Nessun calendario Google connesso (Impostazioni → Il mio account → Calendario Google o Outlook). In alternativa, indica un'integrazione Nango
+s750	Accesso a Google non disponibile: ripristina la connessione
+s751	Nessun campo indicato
+s752	URL del webhook {v0} non valido
+s753	{v0}: il webhook non esiste più ({v1}). Inserisci un nuovo URL
+s754	Nessun testo per la notifica
+s755	{v0} non è configurato in questo sub-account (App → Connessioni dirette).
+s756	ID pagina non valido
+s757	Pagina Notion mancante o non valida
+s758	Nessun testo per Notion
+s759	Nessun contatto nell'esecuzione
+s760	Regola: indica il numero di giorni (da 1 in su)
+s761	Discord non ha aperto un canale di messaggi diretti
+s762	Nessuna fattura nell'evento: compila “Fattura”
+s763	Non inviato
+s764	{v0} non è configurato ({v1})
+s765	Manca l'email del mittente ({v0})
+s766	Oggetto non trovato
+s767	“{v0}” “{v1}” appartiene a un altro record: non modificato
+s768	Nessun token GitHub (Impostazioni → Strumenti IA → GitHub per Codex)
+s769	Manca il repository
+s770	Manca l'incarico per Codex
+s771	GitHub non è raggiungibile
+s772	Nessun token GitHub
+s773	Nessun collaboratore trovato con questo indirizzo email
+s774	Articolo non trovato (indica article_id o sku)
+s775	Nessuna casella email scelta (Impostazioni → Email e SMS → provider “Casella connessa”)
+s776	Questa casella email non può inviare
+s777	Impossibile determinare l'indirizzo email della casella
+s778	Nessun accesso alla casella condivisa {v0}: concedi l'accesso completo o “Invia come” nell'interfaccia di amministrazione di Exchange
+s779	L'account {v0} non è l'account di questa casella email ({v1}): connettiti con lo stesso account
+s780	Ritorno non valido (manca state)
+s781	Ritorno non valido (state non corrisponde)
+s782	L'accesso ha richiesto troppo tempo: connetti di nuovo.
+s783	Nessuno strumento MCP scelto
+s784	Nessun testo e nessun modello scelti
+s785	Fuori dalla finestra di 24 ore e nessun modello scelto
+s786	Il body deve essere un JSON valido
+s787	Oggetto {v0} non trovato
+s788	Nessun oggetto scelto
+s789	Periodo della prestazione: la fine precede l'inizio
+s790	Fatture di acconto da detrarre: lista di ID
+s791	Il plugin “{v0}” non è attivo per tutti in questo sub-account (o è disattivato).
+s792	Il plugin non ha nessuna azione “{v0}”.
+s793	L'utente che ha configurato il plugin non è più disponibile.
+s794	Nessuna attività nel trigger: usa un trigger di attività
+s795	Scegli uno stato
+s796	La persona che ha creato la pianificazione non esiste più
+s797	Impossibile recuperare il feed ({v0})
+s798	Sequenza “{v0}” non trovata
+s799	Nessuna sequenza scelta
+s800	{v0} non è configurato (Impostazioni → Email e SMS)
+s801	Social Planner non disponibile
+s802	Canale “{v0}” non trovato{v1}
+s803	L'assegnazione automatica è disattivata (Impostazioni → Posta in arrivo del team)
+s804	Scegli una persona
+s805	Il feed risponde con {v0}
+s806	Non è un feed RSS/Atom
+s807	Nessun job completato (ad es. {{event.jobId}} da “Short pronti”) e nessun link video
+s808	Manca il link video (ad es. {{contact.custom.video_url}})
+s809	Registrazione non valida
+s810	La registrazione è troppo grande
+s811	Twilio: impossibile recuperare la registrazione (HTTP {v0})
+s812	Indirizzo della registrazione non valido
+s813	La registrazione non appartiene a questo account Twilio
+s814	Scegli un webinar
+s815	Il webinar non esiste in questo sub-account
+s816	Data/ora non valida
+s817	Il valore “{v0}” non è un numero
+s818	Il valore è vuoto
+s819	Nessuna opportunità trovata
+s820	Canale non valido (all, email, sms, whatsapp, call, chat)
+s821	Nessun membro del team a cui assegnare
+s822	Tutti i pesi sono 0
+s823	I dati non sono un oggetto JSON valido
+s824	“{v0}” non è un numero
+s825	L'importo deve essere maggiore di 0
+s826	Modello di contratto non trovato
+s827	Il Social Planner non è disponibile
+s828	Nessun testo per il post
+s829	Nessuna pagina “{v0}” trovata
+s830	L'aliquota {v0}% non è supportata (19, 7 o 0)
+s831	Codice IVA “{v0}” sconosciuto
+s832	Azione di conversione: “customers/1234567890/conversionActions/987654321” o solo l'ID azione (Google Ads → Obiettivi → Conversioni → azione → ctId nella barra degli indirizzi)
+s833	{v0}: il valore deve essere un numero ≥ 0
+s834	{v0}: manca l'azione di conversione
+s835	{v0}: Nango non è configurato (Agenzia → Integrazioni → Nango). In alternativa, rimuovi l'integrazione Nango nel campo e inserisci un token.
+s836	Valore non valido per {v0}
+s837	PGHL_BACKUP_KEY deve avere 32 byte, come 64 caratteri esadecimali (openssl rand -hex 32) o in Base64
+s838	Non è un backup crittografato di HyperLevel (manca l'identificativo)
+s839	Questo backup richiede un'altra chiave (ID chiave {v0}): controlla PGHL_BACKUP_KEY o PGHL_BACKUP_KEY_PREVIOUS
+s840	Il backup è danneggiato o è stato modificato (il checksum non corrisponde)
+s841	Nel bucket non c'è ancora nessun backup
+s842	non è un oggetto
+s843	Widget “{v0}”: nome di campo “{v1}” non valido
+s844	Widget “{v0}”: il campo “{v1}” è presente due volte
+s845	Widget “{v0}”: il campo “{v1}” richiede options o optionsFrom
+s846	Widget “{v0}”: il campo “{v1}” (list) richiede item (un livello)
+s847	Il tipo di widget “{v0}” non è valido (a–z, 0–9, _; inizia con una lettera)
+s848	Widget “{v0}”: size.w/h devono essere tra 1 e 12
+s849	Il tipo di widget “{v0}” è già in uso ({v1})
+s850	Campo per il numero cliente: chiave di un campo personalizzato (lettere, cifre, _)
+s851	Utente sevDesk: solo cifre
+s852	Unità: solo cifre
+s853	Immagine troppo grande: scegli un'area o una scala più piccola
+s854	ID sub-account non valido
+s855	Domini bloccati: solo nomi di dominio, ad es. wegwerf-mail.de
+s856	Dominio cloud: indica solo il nome di dominio, ad es. cloud.example.com
+s857	ID sub-account non valido per il nome del dataset
+s858	ID dataset di Cognee non valido
+s859	Manca l'indirizzo del server Cognee
+s860	Indirizzo non valido: ad es. https://cognee.example.com o http://cognee:8000
+s861	Solo http:// o https://
+s862	Niente credenziali nell'indirizzo: vanno inserite nei campi sottostanti
+s863	Indica l'indirizzo senza ? e #
+s864	Fuori dalla tua rete usa https:// per non inviare le credenziali senza crittografia
+s865	Area membri della community non disponibile
+s866	Impossibile leggere l'immagine
+s867	Solo immagini in PNG, JPG, GIF o WebP
+s868	Immagine più grande di {v0} MB
+s869	La parola di attivazione è troppo corta: almeno quattro lettere, ad es. “Hey Max”.
+s870	Tono: neutro, informale o formale
+s871	L'impostazione predefinita per tutti la definiscono gli admin e chi ha accesso alle impostazioni.
+s872	Provider vocale sconosciuto
+s873	Check-in: disattivati, a intervalli o a orari fissi
+s874	Intervallo dei check-in: da 5 a 1440 minuti
+s875	Indica gli orari nel formato HH:MM, ad es. 08:30
+s876	Al massimo {v0} orari al giorno
+s877	Indica le ore di silenzio nel formato HH:MM
+s878	Modalità conversazione: da 0 a 30 secondi
+s879	Iniziativa: discreta, equilibrata o molto proattiva
+s880	Indica l'ora del briefing di crescita nel formato HH:MM, ad es. 08:00
+s881	Priorità: subito o raggruppati
+s882	Ritorno da Composio non valido (manca state)
+s883	Ritorno da Composio non valido (state non corrisponde)
+s884	Ritorno da Composio non valido
+s885	La connessione ha richiesto troppo tempo: riavviala
+s886	La connessione appartiene a un altro accesso: riavviala
+s887	allow deve essere una lista
+s888	Voce non valida: {v0}
+s889	{v0}: accesso negato ({v1}). Controlla token/autorizzazione{v2}
+s890	{v0}: non trovato ({v1}){v2}
+s891	{v0}: troppe richieste, riprova più tardi
+s892	ffmpeg non è riuscito
+s893	Impossibile leggere l'audio (il video ha una traccia audio?)
+s894	Il video è troppo lungo per la trascrizione automatica (al massimo {v0} minuti)
+s895	Non è stato riconosciuto alcun parlato
+s896	Il campo “{v0}” è nascosto per te
+s897	Impossibile creare l'accesso demo
+s898	Il design non è un JSON valido
+s899	Design mancante o non valido
+s900	Al massimo 100 sezioni
+s901	Al massimo 400 blocchi
+s902	Solo i campi personalizzati (custom.…) possono ricevere un risultato
+s903	L'IBAN non è valido: impossibile creare il GiroCode
+s904	Manca il nome del destinatario: impossibile creare il GiroCode
+s905	L'importo deve essere compreso tra 0,01 e 999 999 999,99 euro
+s906	I dati di pagamento sono troppo lunghi per un GiroCode
+s907	Prefisso: al massimo 14 caratteri tra lettere, cifre e - _ . /
+s908	Cifre: un numero intero da 0 a 10
+s909	Numero iniziale: un numero intero da 0 a 999 999 999
+s910	“Ricomincia ogni anno” funziona solo se il numero contiene l'anno: altrimenti i numeri verrebbero assegnati due volte
+s911	{v0}: indica una data (AAAA-MM-GG)
+s912	Errore interno: l'allegato ZUGFeRD non è leggibile
+s913	Nuova chiave: servono 64 caratteri esadecimali
+s914	La casella email è stata disconnessa
+s915	Non hai più accesso a questa casella email

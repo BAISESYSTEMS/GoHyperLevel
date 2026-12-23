@@ -1,0 +1,140 @@
+h2754	I messaggi in segreteria diventano testo con il tuo riconoscimento vocale, se vuoi con un breve riepilogo. In questo caso disattiva la trascrizione di Twilio.
+h2755	Scegliere i provider per sintesi vocale e riconoscimento vocale e testare la voce
+h2756	Far telefonare l'agente telefonico IA con una tua voce, in streaming live o a turni di registrazione
+h2757	Configurare il tasto del microfono e la lettura ad alta voce nell'agente IA
+h2758	Ricevere automaticamente i messaggi in segreteria come testo
+h2759	Voce
+h2760	Qui calcoli cosa resta, con un certo prezzo e un certo numero di clienti, **dopo tutti i costi, le commissioni e le imposte**, prima di decidere qualcosa. È una stima, non una consulenza fiscale.
+h2761	Inizia con un modello
+h2762	Sei modelli mostrano casi tipici: HyperLevel a scaglioni, modello per sede, SaaS per utente, retainer d'agenzia, corso/community e artigianato. Tutti i numeri sono esempi: sostituiscili con i tuoi.
+h2763	Modello di prezzo
+h2764	Per ogni piano: prezzo base, unità incluse (sedi, postazioni, account), prezzo a scaglione per ogni unità in più e un tetto massimo. Più piani con “Quota di clienti” rappresentano scaglioni per dimensione del team o livelli per agenzie.
+h2765	Il campo “Modello di prezzo” è nella colonna “Dati inseriti”; sul cellulare si apre con “Dati inseriti” in alto.
+h2766	Numero di clienti, tasso di disdetta, quota di clienti aziendali e UE e, più precisa di una media, la distribuzione delle sedi per cliente. La crescita alimenta la previsione.
+h2767	Costi variabili
+h2768	Commissioni di pagamento (predefinito: Stripe 1,5% + 0,25 €), hosting, IA, email/SMS, tempo di assistenza, provvigione ai partner e commissioni degli app store. Aumentano con ogni cliente.
+h2769	Imposte
+h2770	Scegli la forma giuridica: imposta sul reddito con contributo di solidarietà (Soli), imposta ecclesiastica e imposta commerciale, oppure una GmbH con imposta sulle società. Le aliquote sono visibili e modificabili. **Stima, non è una consulenza fiscale.**
+h2771	La risposta
+h2772	In alto c'è la risposta in una frase, sotto le metriche: fatturato, dopo i costi variabili, EBIT, utile netto, break-even, fatturato ricorrente, valore del cliente e recupero costi.
+h2773	La tabella
+h2774	Ogni riga è un numero di clienti, ogni colonna un prezzo. Verde significa utile, rosso perdita. Un clic su una cella mostra sotto il calcolo completo per quella combinazione.
+h2775	Scegli la metrica
+h2776	La tabella mostra, a scelta, fatturato, valore dopo i costi variabili, EBIT, utile netto dopo le imposte o margine, al mese o all'anno.
+h2777	Cascata
+h2778	Dal pagamento del cliente all'utile netto: IVA, commissioni, costi variabili, costi fissi, acquisizione clienti e imposte tolgono qualcosa passo dopo passo.
+h2779	Leve
+h2780	Quale leva muove di più l'utile: il prezzo, le disdette o i costi fissi?
+h2781	Clicca su **Leve**.
+h2782	Cosa incide di più
+h2783	Ogni barra mostra come cambia l'utile netto annuo se quel singolo valore diminuisce o aumenta del 20%. In alto ci sono le leve con l'effetto maggiore.
+h2784	Previsione
+h2785	Qui vedi clienti, fatturato ricorrente e utile a 12, 24 e 36 mesi con nuovi clienti e disdette, e il mese a partire dal quale l'attività è complessivamente in attivo.
+h2786	Clicca su **Previsione**.
+h2787	Salva scenari
+h2788	Salva il calcolo come scenario, ad esempio “Modello per sede, 300 clienti”. In “Scenari” ne confronti fino a sei affiancati; “CSV” esporta la tabella per Excel.
+h2789	Calcola anche l'agente
+h2790	L'agente HyperLevel e i client IA esterni usano lo stesso calcolatore: “Cosa rimane con 300 clienti?” o “Da quanti clienti sono in attivo?”, con le ipotesi e la nota che si tratta di una stima.
+h2791	Caricare un modello e adattare al proprio caso prezzi, clienti, costi e imposte
+h2792	Leggere la tabella: numero di clienti × prezzo, a scelta fatturato, EBIT, utile netto o margine
+h2793	Capire break-even, valore del cliente, previsione e le leve principali
+h2794	Salvare e confrontare scenari e far calcolare l'agente
+h2795	Board
+h2796	Una board è un'area di lavoro che componi con dei blocchi: metriche, liste, pipeline, calendario, note e altro. Ti mostra sempre ciò che conta in quel momento.
+h2797	Parti da zero o da una board pronta: Cockpit individuale, Vendite, Panoramica agenzia, Assistenza o Progetti. Decidi tu se la vedi solo tu o tutto il team.
+h2798	Qui trovi le board di partenza, i tuoi modelli e, se qualcuno le ha pubblicate, le board del Marketplace. Un modello contiene solo disposizione e impostazioni, nessun dato.
+h2799	Apri una board
+h2800	Ogni card mostra un'anteprima della board. Un clic la apre.
+h2801	Clicca su una board.
+h2802	Crea prima una board con “Nuova board”, poi qui si continua.
+h2803	Personalizza
+h2804	In modalità di personalizzazione ogni card ha una maniglia, un angolo per ridimensionarla e le impostazioni. Tutto ciò che modifichi viene salvato subito e si può annullare.
+h2805	Clicca su **Personalizza**.
+h2806	Apri una board: in alto a destra trovi “Personalizza”.
+h2807	Sposta e ridimensiona
+h2808	Trascina una card per la maniglia; l'angolo in basso a destra ne cambia la dimensione e le altre card fanno spazio. Con la tastiera: seleziona la maniglia, Barra spaziatrice, tasti freccia, Barra spaziatrice. Sul cellulare riordini con le frecce.
+h2809	Aggiungi widget
+h2810	Nella selezione puoi cercare e filtrare per tema. Se ti manca un blocco, puoi farlo creare direttamente nell'Officina.
+h2811	Impostazioni di un widget
+h2812	L'icona apre le impostazioni a lato: titolo, metrica, filtro, periodo. Ogni widget mostra i dati con i permessi di chi sta guardando la board.
+h2813	Di' alla board cosa vuoi
+h2814	Scrivi o di' cosa vuoi vedere, ad esempio “Mostra i preventivi aperti accanto al calendario”. La board valuta la richiesta e, prima di applicarla, ti mostra cosa cambia.
+h2815	Cronologia e annullamento
+h2816	Ogni modifica è una versione, anche quelle fatte su richiesta o dall'agente. Nella cronologia vedi chi ha cambiato cosa e quando e ripristini qualsiasi stato.
+h2817	Impostazioni della board
+h2818	Nome, icona e colore, chi vede e può modificare la board, impostarla come pagina iniziale, duplicarla, e salvarla come modello o pubblicarla nel Marketplace.
+h2819	Insieme in tempo reale
+h2820	Se qualcun altro, o l'agente, modifica la board, lo vedi subito e una riga dice cosa è cambiato. Il team lavora sulla stessa board senza ricaricare.
+h2821	Creare una board, partire da un modello e stabilire chi la vede
+h2822	Spostare, ridimensionare, aggiungere e configurare widget, anche con la tastiera
+h2823	Dire alla board, per iscritto o a voce, cosa mostrare e controllare la modifica
+h2824	Ripristinare qualsiasi modifica con la cronologia e condividere una board come modello
+h2825	Living Boards
+h2826	Webinar
+h2827	Qui configuri **webinar automatizzati**: il video parte all'orario della sessione, nello stesso momento per tutti gli iscritti. La sala si chiama sempre “Webinar automatizzato” e non dichiara mai di essere in diretta.
+h2828	Apri un webinar
+h2829	Nella lista vedi stato, prossima sessione, iscrizioni e chi ha partecipato. I webinar nuovi sono dapprima bozze che nessuno vede.
+h2830	Clicca su un **Webinar**, oppure creane uno con “Nuovo webinar”.
+h2831	Ancora nessun webinar: creane uno con “Nuovo webinar” e aprilo, poi il tour continua.
+h2832	Il video
+h2833	Carica un file, collega un file MP4 o HLS, usa YouTube, Vimeo o un video del Video Studio. I file sono i più precisi: chi arriva dopo entra al punto attuale e non si può andare avanti.
+h2834	Il webinar si può pubblicare solo quando ci sono video, durata e almeno una sessione. Se manca ancora qualcosa, è indicato sopra le schede.
+h2835	Qui stabilisci quando parte il webinar.
+h2836	Clicca su **Sessioni**.
+h2837	Quando parte?
+h2838	Giorni della settimana e orari fissi, sessioni singole, “Just in time” (la prossima partenza tra pochi minuti) o “Partenza immediata”. In più giorni esclusi e, se vuoi, posti per sessione. I visitatori vedono gli orari nel proprio fuso orario.
+h2839	Iscrizione
+h2840	La pagina di iscrizione diventa il tuo link, oppure la incorpori in una pagina di un funnel.
+h2841	Clicca su **Iscrizione**.
+h2842	Pagina di iscrizione e consenso
+h2843	Nome, email, telefono facoltativo e il consenso. L'iscrizione crea il contatto, aggiunge i tag e avvia le automazioni. Gli iscritti ricevono il link personale via email, con un file di calendario.
+h2844	Sala e offerta
+h2845	Tutto ciò che gli spettatori vedono nella sala.
+h2846	Clicca su **Sala e offerta**.
+h2847	La sala
+h2848	Le domande arrivano nella posta in arrivo (Conversazioni). Contatore e messaggi di chat automatici sono disattivati; se li attivi, il contatore mostra il numero reale e ogni messaggio automatico porta la nota “Messaggio automatico”.
+h2849	Offerta con una scadenza vera
+h2850	Nel momento scelto compare un pulsante per il prodotto, il modulo o il link. La scadenza è vera: dopo il pulsante non funziona più, per nessuno. Il clic e l'eventuale acquisto successivo finiscono nell'analisi.
+h2851	Promemoria
+h2852	Conferma e promemoria prima dell'inizio.
+h2853	Clicca su **Promemoria**.
+h2854	Conferma e promemoria
+h2855	Predefinito: 24 ore, 1 ora e 15 minuti prima e all'inizio, via email, se vuoi via SMS. Ogni promemoria parte una sola volta, mai per orari precedenti l'iscrizione, e “Non disturbare” viene rispettato.
+h2856	Numeri per il webinar e per ogni sessione.
+h2857	Clicca su **Analisi**.
+h2858	Cosa dicono i numeri
+h2859	Iscrizioni, tasso di partecipazione, durata media di visione, curva di abbandono, clic sull'offerta, acquisti e fatturato. Chi c'era e per quanto tempo compare anche nella cronologia del contatto, e le automazioni reagiscono (“Webinar perso”, “Visto almeno il 50%”).
+h2860	Configurare un video come webinar automatizzato e chiamarlo onestamente così
+h2861	Stabilire le sessioni: orari fissi, sessioni singole, “Just in time”, partenza immediata, giorni esclusi
+h2862	Pagina di iscrizione, conferma e promemoria via email e SMS
+h2863	Domande, sondaggi e un'offerta con scadenza vera nella sala
+h2864	Leggere l'analisi: partecipazione, durata di visione, curva di abbandono, clic e fatturato
+h2865	Pagamento a rate
+h2866	Qui offri **prodotti una tantum a rate**: “3 × 99 €” invece di “297 € in un colpo solo”. Stripe incassa le rate e dopo l'ultima si ferma da sé: non devi disdire nulla.
+h2867	Connetti Stripe
+h2868	Il pagamento a rate passa dagli abbonamenti Stripe. Se Stripe non è ancora connesso, qui c'è un avviso con il percorso per le impostazioni.
+h2869	Stripe è già connesso da te: bene. Senza chiave Stripe e webhook (Impostazioni → Stripe) le rate non funzionano.
+h2870	I numeri
+h2871	Gli acquisti in corso, in mora e completati a colpo d'occhio, oltre a quanto denaro deve ancora arrivare.
+h2872	Crea piani
+h2873	Per ogni prodotto una tantum indichi in quali rate si può acquistare.
+h2874	Clicca su **Piani**.
+h2875	I tuoi prodotti e i loro piani
+h2876	Per ogni prodotto puoi offrire fino a sei piani, ad esempio 3 rate e 6 rate. Un clic su un piano lo apre.
+h2877	Ancora nessun prodotto una tantum: creane uno in “Prodotti” e comparirà qui.
+h2878	Nuovo piano rateale
+h2879	Numero di rate, importo per rata (lordo), intervallo, se vuoi una prima rata più alta, e cosa succede all'accesso se una rata non può essere incassata. Gli acquisti esistenti mantengono le loro condizioni.
+h2880	Gli acquisti
+h2881	Qui vedi chi paga a rate.
+h2882	Clicca su **Acquisti**.
+h2883	Chi ha pagato quanto?
+h2884	Ogni riga mostra avanzamento e stato. Un clic apre le rate pagate; lì metti in pausa l'accesso o termini il piano. Se una rata non va a buon fine, subentrano i solleciti.
+h2885	Ancora nessun acquisto a rate: appena qualcuno sceglie “a rate” nella pagina di acquisto, compare qui.
+h2886	Creare un piano rateale con importo, intervallo e acconto
+h2887	Sapere che Stripe si ferma da sé dopo l'ultima rata
+h2888	Seguire gli acquisti e mettere in pausa l'accesso o terminare il piano
+h2889	Cosa succede se una rata non va a buon fine
+h2890	Qui recuperi i **mancati pagamenti**: abbonamenti e rate con la carta rifiutata e fatture scadute. Entrambi seguono regole fisse, e nulla parte senza la tua impostazione.
+h2891	Casi aperti e falliti, il fatturato a rischio e quanto è stato recuperato negli ultimi 30 giorni.
+h2892	Casi su abbonamenti e rate
+h2893	Se un pagamento non va a buon fine, nasce un caso. La persona riceve promemoria con un link per aggiornare da sé la carta. Un clic mostra la cronologia e le possibilità: inviare un promemoria, riprovare l'incasso, mettere in pausa l'accesso, chiudere il caso.

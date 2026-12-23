@@ -1,0 +1,159 @@
+h349	Sito web giù: passaggio 1
+h350	Un punto rosso significa che il sito web non risponde. Aprilo tu nel browser (anche dal cellulare senza Wi-Fi): forse è stata solo una cosa breve.
+h351	Sito web giù: passaggio 2
+h352	Se continua: controlla presso il provider del dominio che il dominio sia pagato e che il record A punti al server. Poi verifica nel pannello del server che il server sia in funzione; se serve, riavvialo.
+h353	Sito web giù: passaggio 3
+h354	Se non basta: apri la sessione Claude del progetto (Ctrl+K → “Claude:…”) e descrivi cosa vedi. Informa brevemente i clienti, con onestà e indicando i tempi.
+h355	Avvisi sul cellulare
+h356	Con le notifiche push sai subito quando un sito web va giù e quando torna a funzionare.
+h357	Aggiornamenti
+h358	Le nuove versioni di {brand} vengono installate da uno sviluppatore o da Claude (vedi la sessione Claude). Prima fai sempre un backup; le modifiche al database avvengono automaticamente all'avvio.
+h359	Scaricare i backup e conservarli al sicuro
+h360	Ricostruire nel registro chi ha modificato cosa
+h361	La routine settimanale del server
+h362	Il piano di emergenza quando un sito web è giù
+h363	Backup
+h364	Checklist finale
+h365	Spunta tutto: accessi, invio, pagamenti, backup, siti web, automazioni. A quel punto il passaggio di consegne è completo.
+h366	Lo stato del passaggio di consegne
+h367	Scorri i punti aperti dall'alto in basso. Ogni punto ha un link al posto in cui si risolve.
+h368	☐ Accessi
+h369	Tutte le password nel gestore di password, 2FA per tutti gli admin, vecchi accessi, chiavi e cellulari estranei (dispositivi dell'app) rimossi, account presso i provider di domini, server, pagamenti e IA intestati a te.
+h370	☐ Invio
+h371	Invio email configurato e verificato con un messaggio di prova; anche SMS/WhatsApp, se li usate.
+h372	☐ Soldi
+h373	Coordinate bancarie e codice fiscale sulle fatture corretti, webhook Stripe configurato, abbonamenti controllati, contabilità (Norman) aggiornata.
+h374	☐ Sicurezza operativa
+h375	Un backup è conservato fuori sede, tutti i siti web sono verdi, i domini rinnovati, la routine settimanale del server è in calendario.
+h376	☐ Automatismi
+h377	Conosci tutti i workflow attivi, le campagne e i post programmati, i report via email e le sottoscrizioni di Zapier, Make o n8n. Ciò che non va più bene è in pausa.
+h378	☐ Assistenza
+h379	I ticket aperti sono assegnati, obiettivi SLA e team sono corretti, la casella di supporto inoltra a {brand} e gli articoli di assistenza sono aggiornati.
+h380	☐ Clienti e team
+h381	Email di supporto e mittente cambiati con i tuoi, team informato, clienti più importanti contattati di persona.
+h382	Il manuale
+h383	Stampa il manuale o salvalo in PDF, per il raccoglitore in ufficio.
+h384	Ce l'hai fatta!
+h385	Ora l'azienda è nelle tue mani. 🎉 I tour dei moduli restano da consultare e il **?** in alto a destra aiuta su ogni pagina.
+h386	Tutti gli accessi sono tuoi e al sicuro
+h387	Invio, pagamenti e backup funzionano
+h388	Sai cosa succede in automatico e dove controllare
+h389	Il manuale stampato è pronto
+h390	Manuale
+h391	Primi passi
+h392	Come orientarti
+h393	Menu, selettore progetti, ricerca, Ctrl+K e il “?”: l'interfaccia in cinque minuti.
+h394	L'Academy e l'azienda di prova
+h395	Guida completa, tour dei moduli, badge, stato del passaggio di consegne e manuale.
+h396	Annulla modifica, cronologia e cestino
+h397	Ogni modifica si può annullare: avviso dopo la modifica, Ctrl+Z, cronologia e cestino.
+h398	Segnalazione errori e lista dei desideri
+h399	Segnala un errore con uno screenshot, leggi le risposte in “Le mie segnalazioni” e vota le nuove funzioni.
+h400	Corso: Gestisci la tua azienda
+h401	Configurazione aziendale: branding, team, permessi, dati fiscali
+h402	Dati aziendali, logo e colori, dati fiscali e di fatturazione, il team con i permessi giusti: le fondamenta di tutto il resto.
+h403	Vendite: pipeline, lead scoring, sequenze, preventivi
+h404	Da potenziale cliente a cliente: una pipeline adatta al tuo processo di vendita, lead scoring, sequenze personali e preventivi con firma.
+h405	Marketing: funnel, moduli, email, social, attribuzione
+h406	Landing page e lista d'attesa, moduli con double opt-in, newsletter, Social Planner e la domanda su quale canale porti davvero clienti.
+h407	Assistenza clienti: posta in arrivo, helpdesk, SLA, knowledge base
+h408	Tutti i canali in un'unica posta in arrivo, ticket con SLA, una knowledge base che risponde alle domande prima che vengano poste.
+h409	Finanze: fatture, SEPA, solleciti, DATEV, calcolatore utili
+h410	Fatture con XRechnung/ZUGFeRD, addebito diretto SEPA, solleciti automatici, esportazione DATEV, contabilità essenziale e il calcolatore utili per i tuoi prezzi.
+h411	Progetti e tempo
+h412	Attività, progetti, routine ricorrenti e registro ore, così la roadmap e la tua settimana non vivono solo nella tua testa.
+h413	Collaboratori IA e automazione
+h414	Workflow che si occupano della routine e agenti IA con limiti chiari: bozze, approvazioni, registro. Nulla arriva ai clienti senza controllo.
+h415	Metriche e routine settimanale
+h416	Il cockpit del CEO con MRR, ARR, periodi di prova, conversioni, disdette, fonti e SLA, più una revisione settimanale in 30 minuti.
+h417	Privacy e compliance: GDPR, DPA, conservazione, GoBD
+h418	Consensi con prova, trattamento dei dati per conto del titolare, termini di cancellazione e giustificativi immodificabili: cosa fa l'app e cosa devi regolare tu.
+h419	Crescere: team, ruoli, snapshot, modalità agenzia
+h420	Quando le cose crescono: ruoli invece di singoli permessi, modelli invece di lavoro manuale, modalità agenzia per i partner, e quando assumere invece di automatizzare.
+h421	Clienti e attività quotidiana
+h422	Leggere la dashboard
+h423	Metriche, nuovi contatti, appuntamenti, pipeline e fonti dei lead a colpo d'occhio.
+h424	Scheda progetto e monitoraggio sito web
+h425	Stato, controllo del sito web ogni 10 minuti, obiettivi, documenti, sessioni Claude e note sui server per ogni progetto.
+h426	Posta in arrivo: tutti i messaggi in un unico posto
+h427	Email, SMS, chat, WhatsApp, Messenger, Instagram e chiamate: leggi, filtra, rispondi.
+h428	Chiamate e telefono nel browser
+h429	Elenco chiamate, chiamate perse, segreteria, richiamate e telefonate direttamente nel browser.
+h430	Calendari e prenotazione online
+h431	Vedi gli appuntamenti, crea calendari con pagina di prenotazione, imposta disponibilità e promemoria.
+h432	Sincronizzazione calendario con Google e Outlook
+h433	Connetti il tuo calendario Google o Outlook, per evitare doppie prenotazioni.
+h434	Gestire i contatti
+h435	Cerca, filtra, crea, assegna tag, leggi la cronologia, importa ed esporta.
+h436	Pipeline e opportunità
+h437	Trascina le opportunità come card tra le fasi, tieni aggiornati i valori, segnale come vinte o perse.
+h438	Attività
+h439	Crea cose da fare, assegna una scadenza, spuntale, anche dal contatto.
+h440	Power dialer: smaltire le liste di chiamata
+h441	Trasforma smart list o tag in una lista di chiamata, chiama un contatto dopo l'altro, registra l'esito, fissa le richiamate: consenso, “Non disturbare” e orari di chiamata vengono rispettati automaticamente.
+h442	Posta in arrivo del team: assegna, rimanda, annota
+h443	Chi fa cosa: viste, responsabili, stato, posticipo, note interne, scadenze di risposta e regole per le nuove conversazioni.
+h444	Calendari di team: round robin, domande, pagamento, video
+h445	Distribuisci le prenotazioni nel team, poni domande, fai pagare al momento della prenotazione, genera link video e usa i moduli di routing.
+h446	Pianificazione progetti: progetti, board e Gantt
+h447	Pianifica progetti con attività, sottoattività e dipendenze: come lista, board, calendario o diagramma di Gantt.
+h448	Registro ore: timer, fogli ore, fatturazione
+h449	Registra le ore con il timer o a posteriori, approva le settimane, analizza i report e ricavane le fatture.
+h450	Report e dashboard
+h451	Dashboard da modello, periodo e filtri, condivisione, invio via email e creazione di report personalizzati.
+h452	Elenco aziende con viste, associazione automatica tramite dominio email, la pagina dell'azienda con i collegamenti e l'unione dei duplicati.
+h453	Oggetti personalizzati e collegamenti
+h454	Tipi di record tuoi come veicoli o contratti: builder di oggetti, record e collegamenti con etichette.
+h455	Proprietà e gruppi
+h456	Campi personalizzati per contatti, aziende, opportunità e oggetti personalizzati, in gruppi, con tipo e testo di aiuto, e le etichette per i collegamenti.
+h457	Wiki: fissare le conoscenze del team
+h458	Pagine in spazi e livelli, con card in tempo reale dal CRM, checklist, commenti, cronologia e link di condivisione.
+h459	Chat del team: accordarsi in fretta
+h460	Canali, messaggi diretti e thread, con card dal CRM, comandi come /aufgabe e l'agente IA.
+h461	Living Boards: la tua area di lavoro, come la vuoi tu
+h462	Componi una tua pagina iniziale con dei blocchi, trascinandoli o dicendo alla board cosa vuoi vedere, con cronologia e annullamento delle modifiche.
+h463	Sequenze: contattare i nuovi clienti in più passaggi
+h464	Dalla tua casella: email, attività e chiamate con tempi di attesa, e si ferma appena qualcuno risponde.
+h465	Quote, duplicati e accesso
+h466	Obiettivi e classifica per il team, unire per bene i contatti duplicati e stabilire chi vede quali record.
+h467	Campagne e newsletter
+h468	Newsletter via email o SMS a tag o smart list, con invio di prova e programmazione.
+h469	Email marketing: segmenti, test e consegna
+h470	Modelli pronti, pubblici in base al comportamento, test A/B, invio nel momento migliore e consegna email: più aperture e meno cartelle spam.
+h471	Designer di email
+h472	Belle email con il drag & drop: sezioni, blocchi, anteprima su cellulare, email di prova.
+h473	Automazioni (workflow)
+h474	Trigger → azioni: invia email automaticamente, assegna tag, crea attività, attendi, dirama.
+h475	Programma i post per Instagram, Facebook, LinkedIn & co. nel calendario mensile.
+h476	Video Studio
+h477	Da video lunghi, short scelti dall'IA con sottotitoli: controllali, adattali e programmali nel Social Planner.
+h478	Attribuzione e pubblicità
+h479	Da dove arrivano lead e fatturato (UTM, campagne, funnel), più costo per lead e ROAS da Meta Ads e Google Ads.
+h480	Affiliati (programma partner)
+h481	I partner ti consigliano con un proprio link: approva e versa le provvigioni.
+h482	Workflow: trovare e impostare i passaggi
+h483	Oltre 130 azioni e oltre 140 trigger: selezione con ricerca e aiuto, moduli per ogni passaggio, trigger per tema e filtri per ogni trigger.
+h484	Workflow: test, versioni e scambio
+h485	Testa con dati di esempio, leggi il registro di ogni passaggio, pubblica le bozze, recupera le versioni e scambia i workflow in JSON.
+h486	Lead scoring: MQL e SQL
+h487	Punti per proprietà adatte e interazioni, soglie come MQL e SQL, decadimento e il punteggio sul contatto e nella lista contatti.
+h488	Canvas: disegnare, pianificare, progettare
+h489	Board infinite con forme, frecce, note e design, con card in tempo reale dal CRM, disegno con l'IA e lavoro condiviso.
+h490	Annunci: Meta e Google
+h491	Crea, controlla e gestisci campagne su Facebook, Instagram e Google direttamente in HyperLevel: tutto parte in pausa e i soldi si spendono solo dopo la tua conferma.
+h492	Webinar: iscrizioni e vendite automatizzate
+h493	Riproduci un video all'orario fissato, raccogli le iscrizioni, invia promemoria, mostra domande e offerta e scopri chi ha partecipato e per quanto tempo.
+h494	Da commento a DM su Instagram e Facebook
+h495	A una parola chiave in un commento rispondi in pubblico, invia il link in privato e crea il contatto.
+h496	“Webhook ricevuto” nei workflow
+h497	Ricevi dati da negozi, Typeform & co. tramite webhook: URL segreto, dati di prova, corrispondenza campi e firma.
+h498	Siti web, corsi e community
+h499	Creare funnel e siti web
+h500	Landing page e siti web completi a blocchi, con anteprima in tempo reale, SEO e dominio personalizzato.
+h501	Builder di siti web: modelli, sezioni e design
+h502	Parti da uno di 23 modelli, trascina sezioni con colonne, rifinisci per cellulare e tablet, definisci colori e intestazione una volta per tutto il sito web.
+h503	Raccolte, reindirizzamenti, accessibilità e statistiche
+h504	Gestisci team, progetti o prodotti come raccolta, reindirizza i vecchi indirizzi, verifica l'accessibilità della pagina e vedi a ogni passaggio dove i visitatori abbandonano.
+h505	Scrivere il blog
+h506	Post in Markdown con immagine di copertina: in bozza, programmati o pubblicati, con RSS e sitemap.
+h507	Testa due versioni di una pagina l'una contro l'altra, con obiettivo, ripartizione e vincitrice con un clic.

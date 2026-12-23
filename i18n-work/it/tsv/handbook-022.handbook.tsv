@@ -1,0 +1,145 @@
+h3363	Come **serie** con link di disiscrizione e verifica del consenso, oppure come **corrispondenza individuale** tra persone. La seconda richiede una base giuridica confermata: le indicazioni in merito sono nella guida.
+h3364	L'editor non è aperto: clicca su “Nuova sequenza”.
+h3365	I passaggi
+h3366	Email, attività, chiamata o passaggio LinkedIn manuale, ognuno preceduto da un tempo di attesa. Oggetto e testo possono contenere segnaposto come il nome.
+h3367	Testa le varianti
+h3368	Per un'email puoi creare varianti (A/B). I contatti vengono distribuiti in modo uniforme e l'analisi mostra quale variante ottiene più risposte.
+h3369	Orari di invio
+h3370	Invia solo negli orari di apertura e nei giorni lavorativi, con un limite giornaliero per persona: tutela la casella email e la consegna delle email.
+h3371	Quando termina?
+h3372	Se qualcuno risponde, prenota un appuntamento, l'opportunità cambia fase o la persona si disiscrive, la sequenza per quella persona termina automaticamente. Nessuno riceve email di follow-up dopo aver risposto.
+h3373	Una nuova sequenza parte come bozza. I contatti vengono elaborati solo dopo l'attivazione.
+h3374	Aggiungi contatti
+h3375	Da una lista, da un tag o direttamente dal contatto. Chi non ha dato il consenso o si è disiscritto viene saltato, con la motivazione.
+h3376	Apri una sequenza attiva dalla lista.
+h3377	Per ogni passaggio: inviate, aperte, risposte. Come aperte contano solo quelle delle **persone**: i precaricamenti automatici dei programmi di posta vengono esclusi.
+h3378	Costruire una sequenza con passaggi di email, attività e chiamata
+h3379	Stabilire orari di invio e limite giornaliero
+h3380	Sapere quando una sequenza termina per una persona
+h3381	Aggiungere contatti e leggere i numeri (aperture reali, risposte)
+h3382	Vendite: sequenze
+h3383	Preventivi
+h3384	Tutti i preventivi con il loro stato: bozza, inviato, visualizzato, accettato, rifiutato o scaduto. Un preventivo è sempre collegato a un'opportunità.
+h3385	Voci sull'opportunità
+h3386	Nell'opportunità gestisci prodotti, quantità, sconto e imposta. Il valore dell'opportunità è il totale netto: un valore inserito a mano non viene più sovrascritto.
+h3387	Apri un'opportunità cliccando sulla relativa card.
+h3388	Preventivo dall'opportunità
+h3389	Con un clic nasce un preventivo che riprende le voci dell'opportunità.
+h3390	Nuovo preventivo
+h3391	Anche da qui puoi avviare un preventivo: scegli prima l'opportunità, poi apri l'editor.
+h3392	Voci comuni a tutte le varianti. Le voci **facoltative** può selezionarle o deselezionarle il cliente; il prezzo si ricalcola in tempo reale.
+h3393	Apri un preventivo dalla lista.
+h3394	Opzioni
+h3395	Alternative come “Base” e “Premium” una accanto all'altra. Il cliente ne sceglie una e firma proprio quella.
+h3396	Pagamento all'accettazione
+h3397	Validità, acconto in percentuale o come importo e possibilità di pagare subito al momento della firma. Il pagamento passa per l'account Stripe che hai configurato.
+h3398	Totali
+h3399	Netto, IVA suddivisa per aliquota e lordo: così come compariranno poi sulla fattura.
+h3400	All'invio il preventivo riceve il suo numero e un link personale a una pagina chiara. Lì il cliente vede le opzioni e firma con il mouse o con il dito.
+h3401	Approvazione interna
+h3402	Facoltativamente, i preventivi oltre un certo importo o sconto richiedono l'approvazione di un ruolo, per esempio il responsabile del team. Solo dopo si può inviare il preventivo, e nemmeno tramite API o strumenti IA è possibile farlo prima.
+h3403	Il riquadro compare nel preventivo appena si applica una regola di approvazione (regola: “Regola di approvazione…” sopra la lista dei preventivi).
+h3404	Dopo l'accettazione
+h3405	Con la firma nascono il contratto e, se impostata, la fattura di acconto. In seguito ne ricavi la fattura a saldo, che detrae l'acconto.
+h3406	Il pulsante compare appena un preventivo è stato accettato.
+h3407	Gestire le voci sull'opportunità: il valore dell'opportunità si adegua
+h3408	Creare un preventivo con alternative e voci facoltative
+h3409	Stabilire acconto e validità
+h3410	Inviare il preventivo, farlo firmare online e trasformarlo in fattura
+h3411	Vendite: preventivi
+h3412	Quote
+h3413	Per mese o trimestre: obiettivo, raggiunto (opportunità vinte per data di chiusura), avanzamento del tempo e quanto manca ancora.
+h3414	Imposta le quote
+h3415	Un obiettivo per persona e team, in euro o come numero di opportunità vinte. “Copia dal periodo precedente” ti risparmia la digitazione.
+h3416	Questo pulsante è visibile solo con il permesso di modifica.
+h3417	Raggiungimento obiettivo
+h3418	La barra mostra il raggiungimento, l'etichetta la situazione rispetto al tempo trascorso: in anticipo, in linea o in ritardo. In più c'è la pipeline ponderata.
+h3419	Classifica
+h3420	Chi ha vinto quanto. Nelle impostazioni decidi se tutti vedono tutti o se ognuno vede solo sé stesso e il proprio team.
+h3421	Trova i duplicati
+h3422	L'assistente controlla email, numero di telefono (in qualsiasi formato) e nomi nella stessa azienda. “Non è la stessa persona” memorizza la tua decisione.
+h3423	Vedi i due contatti uno accanto all'altro e scegli campo per campo cosa resta. Attività recenti, opportunità, attività e messaggi vengono spostati insieme. Con **Annulla modifica** recuperi tutto.
+h3424	Al momento non ci sono duplicati.
+h3425	Accesso
+h3426	Qui stabilisci quali record vede una persona: tutti, quelli del proprio team o solo i propri, separatamente per contatti, aziende, opportunità, attività e conversazioni.
+h3427	Attiva le regole
+h3428	Finché è disattivato, tutti vedono tutto come prima. Admin e chiavi API non sono mai soggetti alle regole.
+h3429	Team
+h3430	Un team riunisce le persone che possono vedere a vicenda i propri record. Anche le quote e la classifica usano i team.
+h3431	Le regole valgono subito in liste, ricerca, report, esportazione e app mobile, non solo nella vista.
+h3432	Stabilire le quote per persona e team e leggere il raggiungimento
+h3433	Trovare i duplicati e unirli campo per campo, con possibilità di annullare
+h3434	Impostare l'accesso ai record per area (tutti, team, propri)
+h3435	Crea i team
+h3436	Vendite: quote, duplicati, accesso
+h3437	App e integrazioni
+h3438	Tutto ciò che questo sub-account ha connesso, e cos'altro è possibile: integrazioni incluse, Zapier, Make, n8n, REST hook, webhook in entrata e migrazioni da HubSpot o GoHighLevel.
+h3439	La situazione
+h3440	Quante integrazioni sono configurate, incomplete o ancora da fare. Lo stato deriva dalle impostazioni: per questo non viene interrogato nulla all'esterno.
+h3441	Ricerca e categorie
+h3442	Cerca per nome o filtra per categoria e stato, ad es. tutto ciò che è ancora “aperto”.
+h3443	Le card
+h3444	Ogni card dice a cosa serve l'integrazione e se è in funzione. “Configura” o “Gestisci” porta direttamente all'impostazione corrispondente, e la guida spiega i passaggi.
+h3445	Configurato dall'agenzia
+h3446	Alcune cose valgono per tutti i sub-account, ad es. l'app Google/Microsoft, Postiz o Todoist. Gli accessi cliente vedono lì “Configurato dall'agenzia”.
+h3447	Catalogo dell'agenzia
+h3448	Lo stesso catalogo per tutta l'agenzia; per le integrazioni, per sub-account, con “x di y sub-account configurati”.
+h3449	Configurazione
+h3450	In “Configurazione” trovi le card delle impostazioni dell'agenzia: app OAuth, caselle email, Postiz, Supabase e Todoist, ognuna con il proprio tour.
+h3451	Vedere a colpo d'occhio lo stato di tutte le integrazioni
+h3452	Trovare e configurare un'integrazione
+h3453	Cosa configura l'agenzia per tutti i sub-account
+h3454	Integrazioni
+h3455	App tramite Composio
+h3456	Composio connette oltre 250 app con accesso già pronto. L'agenzia inserisce una chiave una sola volta; un sub-account può anche usarne una propria. Ogni sub-account è un utente a sé in Composio: le connessioni restano separate.
+h3457	Qui trovi tutte le app connesse con il loro stato. “Aggiorna” chiede lo stato a Composio, le connessioni scadute si riconnettono con un clic, “Disconnetti” le elimina anche in Composio.
+h3458	Composio non è ancora configurato: lo fa l'agenzia in Agenzia → Integrazioni → Configurazione.
+h3459	Catalogo app
+h3460	Cerca o filtra per categoria. “Connetti” apre l'accesso dell'app in Composio, poi torni qui automaticamente. Anche nella scheda “Catalogo” le app Composio adatte compaiono sotto quelle incluse.
+h3461	Il catalogo compare appena viene inserita una chiave Composio.
+h3462	Nei workflow
+h3463	Nel workflow c'è il passaggio **Esegui azione app (Composio)**: scegli l'app, cerca l'azione, compila i campi; i segnaposto come {{contact.email}} funzionano ovunque. Il risultato compare nella cronologia e si può riportare nei campi del contatto.
+h3464	Eventi app
+h3465	Un nuovo ordine Shopify, una prenotazione Calendly o una risposta Typeform crea il contatto e avvia i workflow con il trigger “Evento app (Composio)”. I dati sono disponibili lì come {{event.…}}.
+h3466	Prima configura Composio e connetti un'app.
+h3467	Permessi per IA e MCP
+h3468	L'IA (passaggio “Agente IA con app”) e un client MCP come Claude o Codex possono eseguire tramite ghl_app_action solo le azioni approvate: app intere o singole azioni.
+h3469	Prova l'IA
+h3470	Dai all'IA un compito, ad es. inviare un riepilogo su Slack. Vedi ogni passaggio: ricerca, azione eseguita, risposta. Ogni passaggio conta per il limite IA.
+h3471	Connessioni dirette
+h3472	Senza Composio: webhook Slack e Discord per le notifiche, un token Notion per aggiungere contenuti alle pagine e Google Sheets per esportare e importare i contatti tramite l'app Google dell'agenzia.
+h3473	Chiave dell'agenzia
+h3474	Qui l'agenzia inserisce la chiave di progetto Composio e la testa. Il webhook per gli eventi app lo crea HyperLevel stesso in Composio alla prima sottoscrizione.
+h3475	Connettere un'app tramite Composio e verificarne lo stato
+h3476	Sottoscrivere gli eventi app come trigger dei workflow
+h3477	Stabilire quali azioni delle app possono usare IA e MCP
+h3478	Connettere direttamente Slack, Discord, Notion e Google Sheets
+h3479	Connettori e Composio
+h3480	Configura Nango
+h3481	Qui l'agenzia inserisce l'indirizzo di Nango (cloud o self-hosted) e la secret key. Nella dashboard di Nango crea una volta per provider una propria app OAuth: Nango non fornisce app pronte.
+h3482	App tramite Nango
+h3483	Ogni sub-account è un utente a sé in Nango: le connessioni restano separate. “Connetti” reindirizza all'accesso dell'app, senza popup; poi la connessione compare qui.
+h3484	Integrazioni “tramite Nango”
+h3485	Tutto ciò che l'agenzia ha creato in Nango. Anche nel catalogo queste app compaiono con la nota “tramite Nango” accanto alle app Composio.
+h3486	Prima l'agenzia configura Nango.
+h3487	Connessioni
+h3488	“Aggiorna” chiede lo stato a Nango. Gli accessi scaduti si riconnettono con un clic; “Disconnetti” elimina la connessione anche in Nango.
+h3489	L'agente IA e i client MCP come Claude possono fare solo chiamate approvate: per ogni app tutto o solo lettura (GET), eventualmente limitate a percorsi specifici.
+h3490	Compare appena è connessa un'app.
+h3491	Ultime chiamate
+h3492	Ogni chiamata con metodo, percorso, stato e origine (workflow, IA, MCP): utile per la ricerca degli errori.
+h3493	Nel workflow
+h3494	Il passaggio **Chiamata API tramite Nango** richiama un percorso dell'app, con segnaposto come {{contact.email}} in percorso, query e body. I valori della risposta li riporti nei campi del contatto.
+h3495	Chi configura cosa: l'agenzia una volta, gli utenti solo “Connetti”
+h3496	Connettere un'app tramite Nango e verificarne lo stato
+h3497	Usare le chiamate API tramite Nango nei workflow
+h3498	Stabilire cosa possono fare IA e MCP tramite Nango
+h3499	Nango
+h3500	Qui trovi i server MCP di questo sub-account e quelli approvati dall'agenzia. HyperLevel richiama direttamente i loro strumenti, solo quelli approvati.
+h3501	Server noti con guida: GitHub, Notion, Linear, Atlassian, Zapier, Make, Stripe, Supabase, Sentry, Cloudflare e AnythingMCP self-hosted. “OAuth” significa: connessione con accesso presso il provider.
+h3502	Server proprio
+h3503	Va bene qualsiasi server MCP con un indirizzo: senza accesso, con token o tramite OAuth 2.1. Token e indirizzi vengono salvati cifrati.
+h3504	Testa e approva
+h3505	Nel server aperto, **Testa** legge gli strumenti. Spunti i singoli strumenti: funzionano solo quelli. Se in seguito il server cambia la descrizione di uno strumento, HyperLevel lo disattiva per sicurezza.
+h3506	Connetti con OAuth
+h3507	Con i server OAuth, di solito HyperLevel si registra automaticamente e ti reindirizza all'accesso, senza popup. A seconda dell'impostazione, l'accesso vale per tutti, per sub-account o per utente e si rinnova automaticamente.

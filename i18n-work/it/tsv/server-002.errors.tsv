@@ -1,0 +1,374 @@
+s299	Giorni della settimana come lista
+s300	Regola sul consenso: “registro dei consensi” o “rigida”
+s301	Il risultato “{v0}” è presente due volte
+s302	Risultato “{v0}”: tipo sconosciuto
+s303	Tasso di interesse di base: tra −2 e 20 per cento
+s304	Modalità: off, approval o auto
+s305	Mancano i campi
+s306	Due campi hanno lo stesso ID “{v0}”
+s307	Variabili: serve una lista
+s308	Risultati: serve una lista
+s309	“{v0}”: almeno {v1}
+s310	{v0}: colore come #rrggbb
+s311	Seed: numero intero da 0 in su
+s312	Endpoint Kie: indica un percorso come /api/v1/veo/generate
+s313	Percorso di interrogazione: indica un percorso come /api/v1/veo/record-info
+s314	Codice: da 6 a 32 lettere e cifre
+s315	Pesi tra 0 e 100
+s316	Almeno un segnale deve avere un peso
+s317	Almeno una fase aperta
+s318	Mancano le impostazioni
+s319	L'ID del passaggio “{v0}” è presente due volte
+s320	Festività come lista
+s321	Test A/B: almeno due varianti (A e B)
+s322	Giorni: indica un numero intero da 1 in su
+s323	Segmento: condizione “{v0}” sconosciuta
+s324	Modello WhatsApp “{v0}”: {v1}
+s325	Almeno un'azione
+s326	{v0}: numero tra {v1} e {v2}
+s327	{v0}: serve un numero
+s328	Stato: aktiv, pausiert, abgeschlossen o archiviert
+s329	Tariffa oraria: centesimi tra 0 e 10.000.000
+s330	Un progetto richiede almeno uno stato “Completato”
+s331	Categoria: todo, active o done
+s332	Ordine: indica ogni stato esattamente una volta
+s333	Ordine: indica ogni sezione esattamente una volta
+s334	Mese di inizio nel formato AAAA-MM
+s335	Mese di fine nel formato AAAA-MM
+s336	Mese nel formato AAAA-MM
+s337	Checklist: serve una lista
+s338	Durata: serve un numero
+s339	Indica la fine o la durata
+s340	Indica la durata (minuti o ore) oppure inizio e fine
+s341	Almeno un minuto
+s342	Durata tra un minuto e 24 ore
+s343	Decisione: approve, reject o reopen
+s344	Periodo: la fine precede l'inizio
+s345	Postiz ({v0}): {v1}
+s346	Limite di importo: centesimi da 0 in su
+s347	Limite di sconto: percentuale tra 0 e 100
+s348	Ruolo: admin, leitung, finance o team_lead
+s349	Indica un limite di importo o di sconto
+s350	I tuoi preventivi li approva una seconda persona
+s351	Tipo di mandato: RCUR (ricorrente) o OOFF (una tantum)
+s352	“{v0}”: da 1 a 5 stelle
+s353	Impostazioni: serve un oggetto
+s354	Filtro: indica un oggetto
+s355	Pagamento: none, full o deposit
+s356	Domande come lista
+s357	Gruppi e corsi di gruppo hanno una durata fissa
+s358	Zoom non ha restituito il link di partecipazione
+s359	Assegnazione: persone come lista
+s360	Festività come lista (AAAA-MM-GG)
+s361	Stato sconosciuto (open, waiting o closed)
+s362	Annullato: {v0} – {v1}
+s363	“{v0}”: la fine delle vendite precede l'inizio delle vendite
+s364	Tipi di biglietto: serve una lista
+s365	Undo: tipo “{v0}” sconosciuto
+s366	Ripristino non riuscito: {v0}
+s367	Calendari come lista
+s368	Servono i campi say, action, args
+s369	Velocità del parlato: da 0,5 a 2
+s370	Telefono: Twilio o provider proprio
+s371	Pausa prima della risposta: da 300 a 2500 ms
+s372	{v0}: serve una lista
+s373	Sondaggi: serve una lista
+s374	Sondaggio {v0}: serve un oggetto
+s375	Messaggi automatici: serve una lista
+s376	Messaggio {v0}: serve un oggetto
+s377	Promemoria {v0}: serve un oggetto
+s378	Offerta: serve un oggetto
+s379	Impostazioni: serve un oggetto
+s380	Iscrizione: serve un oggetto
+s381	Sala: serve un oggetto
+s382	Promemoria: serve un oggetto
+s383	Registrazione: serve un oggetto
+s384	Tag: serve un oggetto
+s385	Passaggio {v0} ({v1}): {v2}
+s386	Indica i budget per sub-account come oggetto.
+s387	Indica gli host consentiti come lista.
+s388	Logica server: script, declarative o off.
+s389	Indica le famiglie di modelli come lista.
+s390	Almeno un passaggio
+s391	Questo passaggio richiede un contatto
+s392	grant: member, remove, tier, badge o points
+s393	Zoom: inserisci Account ID, Client ID e Client Secret
+s394	Zoom: mancano le credenziali (App → Connessioni dirette)
+s395	Zoom: risposta senza link di partecipazione
+s396	Risposta di Teams: {v0}{v1}
+s397	Trello: inserisci chiave API e token
+s398	Trello: mancano chiave API e token (App → Connessioni dirette)
+s399	Regola: tipo sconosciuto ({v0})
+s400	Regola: indica un valore minimo
+s401	action: list, create, update, delete, events o test
+s402	Almeno un pulsante
+s403	Punti: un numero intero diverso da 0
+s404	Tipo di fattura: standard, partial o final
+s405	Plugin “{v0}”: {v1}
+s406	action: list, summary, suggest o reply
+s407	action: list, reply, hide o suggest
+s408	Mancano le credenziali Twilio
+s409	Indica almeno una voce
+s410	Colore d'accento come #rrggbb
+s411	Aree nascoste come lista
+s412	Il widget “{v0}” richiede label e description
+s413	Widget “{v0}”: categoria “{v1}” sconosciuta
+s414	Il livello {v0} richiede più punti del livello {v1}
+s415	Almeno un orario
+s416	Ruolo: business developer o assistente
+s417	Senza risposta dopo: da 5 a 1440 minuti
+s418	Una sezione ha da 1 a 3 colonne
+s419	Sconto cassa: percentuale tra 0,01 e 30
+s420	Sconto cassa: termine in giorni interi (da 1 a 365)
+s421	Metodi consentiti: GET, POST, PUT, PATCH, DELETE o *
+s422	Accesso a FCM non riuscito ({v0})
+s423	{v0}: serve {command, params}
+s424	{v0}: serve {range, values}
+s425	Intervalli come lista
+s426	Limiti come oggetto
+s427	{v0}: indica il colore come #rrggbb
+s428	Accesso rifiutato
+s429	Indica almeno due categorie
+s430	Divisione per 0
+s431	Uno split test richiede almeno due percorsi
+s432	{v0} {v1}{v2}: {v3} (tentativi: {v4}{v5})
+s433	Layout: serve un oggetto
+s434	Indica almeno un pannello
+s435	Tabella dei riferimenti incrociati del PDF illeggibile
+s436	Catalogo del PDF illeggibile
+s437	Tour sconosciuto
+s438	Piano dei conti: skr03 o skr04
+s439	Numero di conto: da 4 a 8 cifre
+s440	Piattaforma: meta o google
+s441	Stato: paused o active
+s442	Piattaforma sconosciuta
+s443	ID account amministratore: 10 cifre
+s444	Indica daily_budget o lifetime_budget
+s445	Stato sconosciuto
+s446	Fuso orario sconosciuto
+s447	CLI: codex o claude
+s448	Interrotto.
+s449	Indica add o remove
+s450	bot_status: active o paused
+s451	Provider sconosciuto
+s452	Utilizzo sconosciuto: {v0}
+s453	Provider: anthropic o openai
+s454	kind: domain o code
+s455	content: generic o preview
+s456	Tipo di oggetto sconosciuto: {v0}
+s457	Tipo di oggetto sconosciuto
+s458	Fonte sconosciuta
+s459	auto_apply: off o layout
+s460	scope: personal o shared
+s461	team_access: view o edit
+s462	bp: md o sm
+s463	Chiamate in arrivo: impostazione sconosciuta
+s464	Regione Twilio sconosciuta
+s465	{v0} come lista
+s466	Variante sconosciuta
+s467	to: task o deal
+s468	Modello sconosciuto
+s469	Giorni: da 1 a 90
+s470	{v0}: sì o no
+s471	Tipo di dati sconosciuto: {v0}
+s472	Ruolo: admin o moderator
+s473	Azione sconosciuta
+s474	Azione: approve o reject
+s475	Stato: visible o hidden
+s476	Fase del ciclo di vita: {v0}
+s477	status: done o dismissed
+s478	Azienda sconosciuta
+s479	App sconosciuta
+s480	Evento app sconosciuto
+s481	Azione sconosciuta: {v0}
+s482	Connessione sconosciuta
+s483	Canale sconosciuto
+s484	Persona sconosciuta
+s485	Servizio push sconosciuto
+s486	Mancano from/body
+s487	Canale: email o sms
+s488	Smart list sconosciuta
+s489	Modello iniziale sconosciuto
+s490	{v0}: scelta sconosciuta
+s491	Topic SNS sconosciuto
+s492	Codice del biglietto: almeno 10 caratteri
+s493	Percentuale: da 0 a 100.
+s494	Assegnazione: {v0}
+s495	Codice fiscale (Steuer-ID): 11 cifre
+s496	Giorni di ferie: da 0 a 60
+s497	Ore settimanali: da 0 a 80
+s498	Stato: active o inactive
+s499	Ferie residue: da 0 a 120 giorni
+s500	Rettifica: da -120 a 120 giorni
+s501	Tipo: onboarding o offboarding
+s502	decision: approved o rejected
+s503	q: almeno due caratteri
+s504	Profilo: en16931 o xrechnung
+s505	La tua partita IVA (USt-IdNr.): {v0}
+s506	Termine di pagamento: da 0 a 365 giorni
+s507	Trattamento fiscale sconosciuto
+s508	Formato fattura elettronica: cii o ubl
+s509	Categoria sconosciuta
+s510	Stato: draft o published
+s511	Livello di accesso sconosciuto
+s512	Regola contatti: all o known
+s513	Valutazione: da 1 a 5 stelle.
+s514	Indica contact_id o contact
+s515	Piano sconosciuto
+s516	Canale sconosciuto: {v0}
+s517	Indica contact_id o conversation_id
+s518	Integrazione sconosciuta
+s519	Colore: {v0} o vuoto
+s520	Scopo sconosciuto
+s521	Oggetto sconosciuto
+s522	Pipeline sconosciuta
+s523	Indica status o category
+s524	files: {v0} è presente due volte
+s525	Token relay sconosciuto
+s526	sconosciuto
+s527	Formato: png o svg
+s528	Soglia di superamento: da 1 a 100 per cento
+s529	scope: user o team
+s530	Provider sconosciuto: {v0}
+s531	Origine dati sconosciuta
+s532	Da 1 a 5 stelle
+s533	Indica stage o status
+s534	status: active o paused
+s535	Periodo di tolleranza: da 0 a 60 giorni
+s536	{v0} richiede un'immagine
+s537	Stato di invio sconosciuto
+s538	Nome breve: almeno 3 caratteri
+s539	Email di sistema sconosciuta
+s540	Tag sconosciuto
+s541	Risposta inattesa
+s542	Indica assignee o team_id
+s543	Indica user_id o team_id
+s544	Team sconosciuto
+s545	Tipo di ticket sconosciuto
+s546	Dominio sconosciuto
+s547	Layout: sections o projects
+s548	Direzione: both o push
+s549	Attività: mine o all
+s550	Predefinito: auto o off
+s551	Collega prima {v0}
+s552	force: true o false
+s553	Conservazione: da 1 a 365 giorni
+s554	Indica job_id o url
+s555	Stile dei sottotitoli: {v0}
+s556	Job errato
+s557	status: draft o published
+s558	Azione sconosciuta.
+s559	Rifiutato: {v0}
+s560	Rifiutato.
+s561	Passaggio di codice: {v0}
+s562	Tipo sconosciuto
+s563	format: md o pdf
+s564	Workflow sconosciuto
+s565	Passaggio sconosciuto: {v0}
+s566	Interrotto.
+s567	Modello sconosciuto
+s568	Modalità del bot sconosciuta
+s569	reply è vuoto
+s570	Durata: da 5 a 1440 minuti
+s571	{v0}: tra {v1} e {v2} ore
+s572	elements: almeno un elemento
+s573	Nome visualizzato: almeno 2 caratteri
+s574	Nascosto.
+s575	Obiettivo: almeno 1 giorno
+s576	Punti: da 0 a 1000
+s577	Promemoria: ora da 0 a 23
+s578	Compito: giorno da 1 a {v0}
+s579	Punti bonus: da 0 a 1000
+s580	Regola: {v0}
+s581	Tipo: {v0}
+s582	Livello: da 1 a {v0}
+s583	{v0}: da 1 a {v1}
+s584	Sondaggio: almeno due risposte
+s585	Rate: da 2 a {v0}
+s586	Intervallo: da 1 a 52 settimane
+s587	Intervallo: da 1 a 12 mesi
+s588	Domanda {v0}: almeno due risposte
+s589	Livelli di sollecito: da 1 a 4
+s590	Font sconosciuto
+s591	Provider proprio: {v0}
+s592	Durata: da 1 a {v0} secondi
+s593	Replicate: interrotto
+s594	{v0}: da {v1} a {v2}
+s595	{v0}: da 0 a 525600 minuti
+s596	Assegnazione sconosciuta
+s597	Campo di selezione: almeno un'opzione
+s598	Stato: active o ended
+s599	Tono: {v0}
+s600	Tu o Lei: sie o du
+s601	Tipo di addebito diretto: CORE o B2B
+s602	Tipo di mandato: RCUR o OOFF
+s603	Strategia: availability o equal
+s604	Distribuzione: even o weighted
+s605	Assegnazione: modalità sconosciuta
+s606	Assegnazione: gruppo di persone sconosciuto
+s607	Festività: formato AAAA-MM-GG
+s608	Pipeline ticket sconosciuta
+s609	Modalità sconosciuta
+s610	action sconosciuta
+s611	say è vuoto
+s612	Il livello 1 richiede almeno un passaggio.
+s613	Passaggio {v0}: {v1}
+s614	Passaggi: {v0}
+s615	Famiglia di modelli sconosciuta: {v0}.
+s616	Coding agent: codex o claude.
+s617	Indica contact_id o email
+s618	Indica tier_id
+s619	Risposta di {v0}: {v1}{v2}
+s620	Indica segment_id o definition
+s621	Partita IVA (USt-IdNr.) del cliente: {v0}
+s622	Indica attempt_id o submission_id
+s623	SMS a {v0}: {v1}
+s624	Indica page_id o title
+s625	Risposta di {v0}: {v1}
+s626	Sincronizzazione contatti: auto o collective
+s627	Categoria di registrazione: un ID come 8f8664a8-fd86-11e1-a21f-0800200c9a66
+s628	{v0}: da 0 a 10.000 centesimi
+s629	Tipo di dati sconosciuto
+s630	Agente sconosciuto
+s631	Motore vocale sconosciuto
+s632	Blocco sconosciuto: {v0}
+s633	Campo di destinazione sconosciuto: {v0}
+s634	Integrazione sconosciuta: {v0}
+s635	Periodo di prova: da 0 a 365 giorni
+s636	{v0}: tra {v1} e {v2}
+s637	Operazione di calcolo sconosciuta: {v0}
+s638	Azione sconosciuta: {v0}
+s639	Ricerca sconosciuta: {v0}
+s640	{v0}: voce vuota
+s641	PDF senza startxref
+s642	PDF senza trailer
+s643	La chiave dei dati deve essere di 32 byte (64 caratteri esadecimali)
+s644	Chiave dei dati sconosciuta: manca data.key.previous?
+s645	Non è un valore sigillato
+s646	Server sovraccarico: riprova tra poco
+s647	Errore interno: lunghezza di riga nell'esportazione DATEV
+s648	Richiesta non valida (state non corrisponde)
+s649	Manca l'app Meta dell'agenzia
+s650	Durante la connessione, consenti i permessi per gli annunci (ads_management e ads_read)
+s651	Manca l'app Google dell'agenzia
+s652	Durante la connessione, consenti l'accesso a Google Ads
+s653	Google non ha concesso un accesso permanente: connetti di nuovo
+s654	Il proprietario di “{v0}” non ha più accesso a questo sub-account.
+s655	Agente non trovato (scegli un agente nel passaggio del workflow)
+s656	Manca l'incarico
+s657	Indica il campo come custom.<schlüssel> (chiave)
+s658	Il campo {v0} qui non è utilizzabile
+s659	L'abbonamento ChatGPT può essere usato solo per api.openai.com.
+s660	associations.cascade: nome non valido
+s661	associations: tipo “{v0}” non valido (p_ è riservato agli oggetti personalizzati)
+s662	{v0} non ha restituito un ID contatto
+s663	Lexware Office non ha restituito un ID documento
+s664	sevDesk: nessun utente trovato per “referente”
+s665	sevDesk non ha restituito un ID
+s666	sevDesk: nessun utente trovato
+s667	Indirizzo non valido: {v0}
+s668	Solo indirizzi web (https://- o webcal://-)
+s669	Gli indirizzi interni non sono consentiti
+s670	Calendario troppo grande
+s671	Non è un file iCal
+s672	Conferma di aver letto e accettato le condizioni generali.

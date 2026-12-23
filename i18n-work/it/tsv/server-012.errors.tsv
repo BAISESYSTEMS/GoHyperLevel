@@ -1,0 +1,247 @@
+s3158	Solo chi ha creato il report può eliminarlo
+s3159	Dashboard non trovata
+s3160	Periodo non valido
+s3161	Questa dashboard puoi solo visualizzarla
+s3162	Solo chi ha creato la dashboard può eliminarla
+s3163	Almeno un indirizzo email
+s3164	Al massimo 20 destinatari
+s3165	Indirizzo email non valido: {v0}
+s3166	Scegli una dashboard o un report
+s3167	custom: JSON non valido
+s3168	Trigger sconosciuto
+s3169	Contatto non trovato: indica contact_id, email o phone
+s3170	Fase “{v0}” non trovata. Disponibili: {v1}
+s3171	Manca tags
+s3172	Pipeline “{v0}” non trovata
+s3173	Manca items (almeno una voce)
+s3174	target_url non è un indirizzo valido
+s3175	target_url deve iniziare con http(s)://
+s3176	Trigger “{v0}” sconosciuto: vedi GET /api/hooks/triggers
+s3177	Al massimo {v0} sottoscrizioni per sub-account
+s3178	Sottoscrizione non trovata
+s3179	Manca il trigger
+s3180	Troppe proposte in poco tempo: riprova tra un'ora
+s3181	L'IA non ha restituito alcun testo: riprova
+s3182	La bozza è vuota: per eliminarla usa la funzione Elimina
+s3183	Nessun contatto scelto
+s3184	Al massimo {v0} contatti alla volta
+s3185	{v0} non raggiungibile: {v1}
+s3186	Piattaforma sconosciuta. Possibili: {v0}
+s3187	{v0}: solo indirizzi https
+s3188	Questa pagina Facebook non è connessa in Impostazioni → Canali
+s3189	Piattaforma non più disponibile
+s3190	Al massimo 30 fonti di recensioni per sub-account
+s3191	L'importazione CSV esiste solo per le fonti di importazione
+s3192	Nessuna recensione trovata: la prima riga deve contenere nomi di colonna come author, rating, text, date
+s3193	La fonte è disattivata
+s3194	Le risposte IA non sono disponibili
+s3195	{v0} qui non consente di rispondere tramite API: rispondi sulla piattaforma
+s3196	Scegli almeno un'area
+s3197	Puoi modificare i ruoli solo dopo aver effettuato l'accesso, non con una chiave
+s3198	Esiste già un ruolo con questo nome
+s3199	Ruolo non trovato
+s3200	Nessun membro scelto (gli admin hanno sempre tutti i permessi)
+s3201	L'account non è ancora stato creato
+s3202	Il login è stato eliminato
+s3203	Per gli admin dell'agenzia non esistono link di invito
+s3204	L'account Stripe dell'agenzia non è connesso (Agenzia → SaaS → Impostazioni)
+s3205	Piano “{v0}” non trovato
+s3206	Secret key: inizia con sk_live_, sk_test_ o rk_… (Stripe → Sviluppatori → Chiavi API)
+s3207	Signing secret: inizia con whsec_ (Stripe → Webhook → Endpoint → Signing secret)
+s3208	Sub-account per l'invio delle email non trovato
+s3209	Link alle condizioni generali: indicalo con https://
+s3210	Nessuna secret key ancora salvata
+s3211	Secret key: inizia con sk_live_, sk_test_ o rk_…
+s3212	Per “{v0}” manca il prezzo ({v1})
+s3213	Piano non trovato
+s3214	L'account Stripe dell'agenzia non è connesso
+s3215	Il piano è ancora in uso: sposta prima i sub-account o disattiva soltanto il piano
+s3216	Per gli abbonamenti Stripe lo stato arriva da Stripe
+s3217	Questo sub-account ha già un abbonamento Stripe: cambia semplicemente il piano
+s3218	Senza abbonamento Stripe non c'è una fine periodo: scegli “Termina subito”
+s3219	Termina prima l'abbonamento Stripe (subito o a fine periodo), poi rimuovi il piano
+s3220	Per questo account non c'è un abbonamento Stripe: rivolgiti alla tua agenzia
+s3221	Per la disdetta rivolgiti alla tua agenzia
+s3222	Stripe per SaaS non è configurato
+s3223	Firma Stripe non valida: {v0}
+s3224	Il contatto non ha un indirizzo email: condividi tu il link
+s3225	Il file viene creato al momento dell'invio: invia prima la distinta
+s3226	Sequenza non trovata
+s3227	Conferma esplicitamente “Corrispondenza individuale” (legal_ack): garantisci che le email sono corrispondenza personale 1:1 e ne assumi la responsabilità legale
+s3228	Puoi aggiungere contatti solo per te
+s3229	Manca user_id: con una chiave va indicata la persona dalla cui casella si invia
+s3230	La lista non esiste
+s3231	Contatto o passaggio non trovato
+s3232	Contatto aggiunto non trovato
+s3233	La sequenza per questo contatto è già terminata
+s3234	Al massimo {v0} categorie
+s3235	Categoria {v0}: non valida
+s3236	Categoria {v0}: al massimo {v1} servizi
+s3237	Categoria {v0}: il calendario “{v1}” non esiste
+s3238	Nome breve: solo a–z, 0–9 e trattino (fino a 60 caratteri)
+s3239	Questo nome breve è già in uso
+s3240	Questo menu dei servizi non esiste (più)
+s3241	Questo servizio qui non esiste
+s3242	Questa persona non offre il servizio
+s3243	Questo servizio è al completo
+s3244	Sito web/funnel non trovato
+s3245	Questa pagina è già pubblicata.
+s3246	Manca page_id
+s3247	Punto di ripristino non trovato
+s3248	La pagina non esiste più.
+s3249	Di cosa deve parlare? Basta un argomento o una frase.
+s3250	Troppi testi IA in poco tempo: riprova tra qualche minuto.
+s3251	Il piano della pagina non è valido: {v0}
+s3252	Descrivi brevemente cosa deve contenere la pagina.
+s3253	Cosa vuoi fare con la sezione? (ad es. “più breve”, “Aggiungi FAQ”, “dai del tu”)
+s3254	Scegli una sezione della pagina (pagine senza sezioni: prima “Converti in sezioni”).
+s3255	Questa bozza IA è già stata creata.
+s3256	La sezione non esiste più nella pagina: esegui di nuovo il comando.
+s3257	Raccolta non trovata
+s3258	Il percorso “{v0}” non è possibile
+s3259	Esiste già una pagina con il percorso “{v0}”
+s3260	Esiste già una raccolta con il percorso “{v0}”
+s3261	Al massimo {v0} raccolte per sito web
+s3262	Il tipo di “{v0}” non si può cambiare finché ci sono voci: crea un nuovo campo
+s3263	Al massimo {v0} voci per raccolta
+s3264	Manca il percorso
+s3265	Un'altra voce ha già questo percorso
+s3266	Crea prima una voce, così ci sarà qualcosa da vedere
+s3267	Al massimo 200 componenti
+s3268	Componente non trovato
+s3269	Un componente non può contenere sé stesso
+s3270	Manca il nome del font
+s3271	File del font più grande di 3 MB
+s3272	Al massimo 40 file di font per sub-account
+s3273	Font non trovato
+s3274	Il font “{v0}” non è caricato
+s3275	Indica ogni pagina del sito web esattamente una volta
+s3276	Troppi tentativi: riprova tra qualche minuto.
+s3277	La password è errata.
+s3278	Al massimo {v0} reindirizzamenti per sito web
+s3279	Per questa origine esiste già un reindirizzamento
+s3280	Reindirizzamento non trovato
+s3281	Lingua: un codice come en o fr
+s3282	La pagina esiste già per questa lingua
+s3283	Questa è la lingua di questa pagina
+s3284	Manca l'indirizzo
+s3285	Pagina non raggiungibile: {v0}
+s3286	Indirizzo non valido
+s3287	Tipo sconosciuto
+s3288	La pagina non ha ancora un blocco FAQ con domande e risposte
+s3289	Slack non è ancora configurato del tutto
+s3290	Le smart list private esistono solo con un accesso: con una chiave API ogni lista è condivisa
+s3291	Al massimo {v0} smart list per sub-account
+s3292	Questa smart list può modificarla solo chi l'ha creata (o un admin, se è condivisa)
+s3293	Solo chi ha creato la lista può condividerla o renderla privata
+s3294	Questa smart list può eliminarla solo chi l'ha creata (o un admin, se è condivisa)
+s3295	Data e ora non valide (post {v0})
+s3296	{v0} non è connesso tramite Nango (App → Nango)
+s3297	Per LinkedIn inserisci prima l'organizzazione
+s3298	Manca la risposta
+s3299	I canali Meta non sono disponibili
+s3300	{v0} non consente di nascondere tramite API: elimina sulla piattaforma
+s3301	Categoria non trovata
+s3302	Scegli prima i canali
+s3303	Inserisci prima dei post nella categoria
+s3304	Al massimo 500 post per categoria
+s3305	Post non trovato
+s3306	La categoria non ha post
+s3307	Il Social Planner non è ancora connesso (Agenzia → Integrazioni)
+s3308	Scegli almeno un canale
+s3309	Il canale non appartiene a questo sub-account
+s3310	{v0}: pubblica direttamente in Postiz
+s3311	{v0} è disattivato in Postiz
+s3312	La parte {v0} è troppo lunga per {v1} (max {v2} caratteri)
+s3313	Mancano data e ora
+s3314	Data e ora sono nel passato
+s3315	Indica un indirizzo con https://
+s3316	Postiz segnala: chiave non connessa
+s3317	Periodo non valido
+s3318	Al massimo tre mesi alla volta
+s3319	Manca la data del post
+s3320	Già pubblicato: eliminalo direttamente sulla piattaforma
+s3321	Questa piattaforma non si può connettere da qui
+s3322	Troppi tentativi di accesso: attendi un momento
+s3323	Questo metodo di accesso non è configurato
+s3324	Questo metodo di accesso non esiste in questa pagina
+s3325	Resta connesso con l'account che volevi collegare
+s3326	Questo account {v0} è già collegato a un altro login
+s3327	Scaduto: accedi di nuovo
+s3328	Troppi tentativi non riusciti: accedi di nuovo
+s3329	Il collegamento è possibile solo dopo aver effettuato l'accesso nel browser
+s3330	Questo metodo di accesso non si può collegare qui
+s3331	È il tuo unico metodo di accesso: crea prima una password o una passkey
+s3332	Hai già una password: cambiala usando quella attuale
+s3333	Nome breve: lettere minuscole, cifre, trattino (non google/microsoft/github/apple)
+s3334	Nome breve già in uso
+s3335	L'URL Issuer deve iniziare con https://
+s3336	Entra ID: indica l'Issuer con il tuo ID tenant (non common/organizations)
+s3337	Scope separati da spazi; “openid” è obbligatorio
+s3338	{v0}: sub-account non trovato
+s3339	@{v0} è già assegnato a “{v1}”
+s3340	Google Workspace: inserisci i domini consentiti (altrimenti può accedere qualsiasi account Google)
+s3341	Il login di un cliente non può creare admin dell'agenzia
+s3342	Componente sconosciuto (consentiti: {v0})
+s3343	Incidente non trovato
+s3344	Descrivi cosa sta succedendo (sarà visibile pubblicamente)
+s3345	Questo negozio non esiste (più)
+s3346	Inserisci un indirizzo email valido
+s3347	Il carrello è vuoto
+s3348	Troppi tentativi di ordine: riprova tra un'ora
+s3349	Purtroppo non consegniamo in questo paese
+s3350	Accetta le condizioni generali
+s3351	Scegli un metodo di pagamento
+s3352	L'importo è troppo basso per un pagamento online
+s3353	L'email per il buono regalo non è valida
+s3354	I prodotti in abbonamento si vendono solo tramite link di acquisto (abbonamento Stripe), non nel carrello
+s3355	Un altro prodotto ha già questo nome breve
+s3356	Questa collezione non esiste
+s3357	Prezzo della variante non valido
+s3358	Manca il nome breve
+s3359	Una collezione ha già questo nome breve
+s3360	Collezione non trovata
+s3361	Link di tracciamento: indicalo con https://
+s3362	L'ordine si può spedire solo dopo il pagamento
+s3363	Per questo ordine non c'è un pagamento online
+s3364	La conferma è disponibile solo dopo il pagamento dell'ordine
+s3365	Nome breve non possibile
+s3366	Reindirizzamento: indica l'indirizzo con https://
+s3367	Stripe non è configurato per questo account
+s3368	Il pagamento online non è configurato
+s3369	L'importo della pagina di pagamento non coincide con l'importo in sospeso
+s3370	Il mirror Supabase non è configurato
+s3371	Indirizzo: indicalo con https://
+s3372	Salvato, ma Supabase non risponde come previsto: {v0}. Le tabelle sono state create (SQL qui sotto)?
+s3373	Il testo deve contenere {{link}}, altrimenti nessuno può accedere
+s3374	ids: indica i tag scelti
+s3375	Si può rinominare un solo tag alla volta
+s3376	“{v0}” esiste già: per riunirli usa “Unisci”
+s3377	Scegli almeno un altro tag da unire
+s3378	Tag non trovato
+s3379	Esiste già una categoria con questo nome
+s3380	Al massimo 200 categorie
+s3381	È possibile solo con un accesso
+s3382	Possono modificarlo solo la persona stessa o gli admin
+s3383	Orario di lavoro non valido
+s3384	Indica inizio e fine dell'assenza
+s3385	Al massimo un anno consecutivo
+s3386	Troppi tentativi: riprova tra qualche minuto
+s3387	Questo appuntamento è a pagamento: prenotalo dalla pagina di prenotazione: {v0}/book/{v1}
+s3388	Prenota dalla pagina di prenotazione, ci sono domande obbligatorie: {v0}/book/{v1}
+s3389	Per il pagamento alla prenotazione Stripe deve essere configurato (Impostazioni → Stripe)
+s3390	Non hai ancora connesso un calendario Google o Outlook (Impostazioni → Il mio account)
+s3391	Almeno un'opzione di risposta
+s3392	Al massimo 12 opzioni di risposta
+s3393	Ogni opzione di risposta richiede un testo
+s3394	“{v0}”: calendario non trovato
+s3395	I comandi esistono solo con un accesso
+s3396	Indica un titolo, ad es. “/aufgabe Inviare preventivo morgen @Anna”
+s3397	Il titolo è troppo lungo (al massimo 300 caratteri)
+s3398	Serve il permesso “Contatti e attività”
+s3399	Indica un nome, un indirizzo email o un numero di telefono, ad es. “/kontakt Rossi”
+s3400	Nessun contatto trovato per “{v0}”
+s3401	HyperLevel Agent non è disponibile su questo server
+s3402	La domanda è troppo lunga (al massimo 4000 caratteri)
+s3403	Nessun modello di testo connesso. Crea una connessione in Impostazioni → Provider IA (BYOK).
+s3404	Questa non è una risposta dell'agente

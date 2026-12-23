@@ -125,7 +125,7 @@ a22489	Ore
 a22490	Giorni
 a22491	Ora (fuso orario del sub-account)
 a22492	Se quel momento è già passato, si prosegue subito.
-a22493	Se la condizione è soddisfatta (ad es. tag “termin-gebucht”), il workflow termina qui per il contatto.
+a22493	Se la condizione è soddisfatta (ad es. tag “appuntamento-prenotato”), il workflow termina qui per il contatto.
 a22494	Campo
 a22495	Valore (segnaposto consentiti)
 a22496	Attiva “Non disturbare”

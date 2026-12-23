@@ -1,0 +1,157 @@
+h2012	Creare un gruppo e definire l'accesso
+h2013	Canali, post, membri, eventi e classifica
+h2014	Moderare le segnalazioni
+h2015	Il riepilogo giornaliero via email
+h2016	Una pagina di adesione pubblica con livelli, periodo di prova, codici sconto e approvazione
+h2017	Leggere i numeri: membri, fatturato, abbandoni, membri attivi
+h2018	Messaggio di benvenuto, newsletter e link di affiliazione per i membri
+h2019	Badge, vantaggi, sfide e chiamate live
+h2020	Messaggi, moderatori e l'importazione da Skool
+h2021	In alto vedi quanto è in sospeso e quanto è pagato. La numerazione è progressiva senza buchi per ogni tipo di documento (Impostazioni → Fatture → Serie di numerazione).
+h2022	Fatture, preventivi, abbonamenti
+h2023	Il cliente può accettare i preventivi online. “Note di credito” raccoglie note di credito e fatture di storno, in “Abbonamenti” trovi le fatture che si ripetono automaticamente.
+h2024	Stato (bozza, in sospeso, pagata in parte, pagata, stornata, scaduta) e, se presente, un badge **Norman** blu: significa che la fattura è già arrivata in contabilità.
+h2025	Ancora nessuna fattura: tra poco ne creerai una.
+h2026	Nuova fattura
+h2027	Una nuova fattura nasce come bozza: senza numero, sempre modificabile ed eliminabile. Il numero viene assegnato solo quando la finalizzi.
+h2028	Clicca su **+ Fattura**.
+h2029	Cliente
+h2030	Cerca il contatto: nome e indirizzo compaiono sulla fattura.
+h2031	Di cosa si tratta? Il titolo compare come oggetto.
+h2032	Voci
+h2033	Prestazione, quantità, prezzo netto e IVA. Puoi riprendere direttamente i prodotti da “Prodotti”. Il totale si calcola da solo.
+h2034	Scadenza e pagamento
+h2035	Scadenza, note e, se vuoi, un link di pagamento. Con Stripe connesso, nel link cliente compare automaticamente “Paga ora”.
+h2036	Ricorrente
+h2037	Trasforma la fattura in modello di abbonamento: alla data prevista la successiva viene creata e inviata automaticamente.
+h2038	Dati della fattura
+h2039	Data della prestazione, trattamento fiscale (reverse charge, piccola impresa § 19, esente: il testo obbligatorio viene aggiunto in automatico), partita IVA (USt-IdNr.) e Leitweg-ID del cliente, sconto per pagamento anticipato, fattura d'acconto e fattura a saldo.
+h2040	I dati della fattura si trovano nell'editor di una fattura (non nei preventivi).
+h2041	Finalizza e invia
+h2042	La finalizzazione assegna il numero progressivo e blocca voci, importi e dati del cliente (GoBD). “Invia” finalizza e spedisce la fattura via email con il PDF in allegato. Dopo, puoi correggere solo con uno storno o una nota di credito.
+h2043	I pulsanti compaiono sulle bozze. In una fattura finalizzata, in alto c'è invece l'avviso di blocco.
+h2044	Registra un pagamento
+h2045	Inserisci un pagamento, anche parziale o con sconto per pagamento anticipato. La fattura passa a “pagata in parte” o “pagata” e la contabilità si aggiorna di conseguenza.
+h2046	Il pulsante compare nelle fatture finalizzate ancora in sospeso.
+h2047	Storno e nota di credito
+h2048	Una fattura finalizzata non si modifica, si storna: viene creata una fattura di storno con un proprio numero. Per importi parziali c'è la nota di credito.
+h2049	I pulsanti compaiono nelle fatture finalizzate.
+h2050	PDF, XRechnung e ZUGFeRD
+h2051	Da scaricare: il PDF (con GiroCode per il bonifico), la XRechnung come CII o UBL e il PDF ZUGFeRD (PDF con fattura elettronica incorporata). “Verifica fattura elettronica” mostra cosa manca ancora. I file archiviati non sono modificabili.
+h2052	Contabilità
+h2053	Claude trasferisce le fatture pagate in contabilità (ad es. Norman) tramite gli strumenti MCP. Il collegamento compare poi come badge nell'elenco.
+h2054	Creare una fattura o un preventivo
+h2055	Compilare voci, scadenza, data della prestazione e trattamento fiscale
+h2056	Finalizzare, inviare, registrare i pagamenti
+h2057	Stornare ed emettere note di credito
+h2058	Scaricare PDF, XRechnung e ZUGFeRD
+h2059	Fatture in abbonamento e sincronizzazione con la contabilità (Norman)
+h2060	Fatture (GoBD, fattura elettronica)
+h2061	Prodotti
+h2062	Prestazioni e prezzi per fatture, preventivi e link di acquisto.
+h2063	Nuovo prodotto
+h2064	Crea un prodotto, ad es. una prestazione a prezzo fisso.
+h2065	Clicca su **+ Prodotto**.
+h2066	Prezzo
+h2067	Prezzo netto in euro. Se lasci vuota l'IVA, viene presa dalle impostazioni.
+h2068	Inserisci un prezzo.
+h2069	Una tantum o abbonamento
+h2070	Mensile o annuale lo trasforma in un prodotto in abbonamento: Stripe addebita in automatico.
+h2071	Con “Salva” il prodotto è pronto. (Non dimenticare il nome!)
+h2072	Link di acquisto
+h2073	Con Stripe connesso, ogni prodotto ha un link di acquisto (/buy/…). L'ingranaggio apre nome breve, tag per gli acquirenti, reindirizzamento, oltre a order bump, upsell e codici sconto.
+h2074	I link di acquisto sono disponibili appena Stripe è connesso (Impostazioni → Stripe).
+h2075	Dopo l'acquisto
+h2076	L'acquirente viene creato come contatto, riceve una fattura pagata e il tag “kauf:<produkt>”, che puoi usare ad es. per sbloccare corsi o avviare un workflow.
+h2077	Creare un prodotto con prezzo e intervallo
+h2078	Trovare e configurare il link di acquisto di un prodotto
+h2079	Order bump, upsell e codici sconto
+h2080	Cosa succede dopo un acquisto
+h2081	Link di acquisto
+h2082	Ogni sub-account può avere il proprio account Stripe. In quel caso trovi “Paga ora” sulle fatture e i link di acquisto per i prodotti.
+h2083	Secret key
+h2084	Dalla dashboard di Stripe → Sviluppatori → Chiavi API. Per provare, usa prima una chiave di test (sk_test_…). Le chiavi salvate non vengono **mai più mostrate**: vedi solo gli ultimi caratteri.
+h2085	Webhook
+h2086	Senza webhook, {brand} non viene a sapere che il pagamento è avvenuto. I passaggi qui sotto spiegano dove inserire l'URL dell'endpoint e dove prendere il signing secret (whsec_…).
+h2087	Modalità test
+h2088	Una “Modalità test” in giallo significa che non si muove denaro vero. Con le carte di test di Stripe (4242 4242 4242 4242) puoi provare tutto.
+h2089	Order bump e upsell
+h2090	Nel link di acquisto di un prodotto: order bump (prodotto aggiuntivo con casella di spunta), upsell con un clic dopo l'acquisto e codici sconto con data di scadenza.
+h2091	Appena Stripe è connesso, ogni prodotto mostra l'ingranaggio per il link di acquisto.
+h2092	Dove si inserisce la chiave di Stripe (e il fatto che non viene mai più mostrata)
+h2093	Perché il webhook è importante
+h2094	Modalità test e modalità live
+h2095	Order bump, upsell e codici sconto nel link di acquisto
+h2096	Configurare Stripe
+h2097	I clienti firmano online con il mouse o con il dito. Al momento dell'invio il testo viene congelato e protetto con una somma di controllo SHA-256.
+h2098	I modelli contengono segnaposto come {{contact.first_name}}: li formuli bene una volta e li riusi sempre.
+h2099	Stato: bozza, inviato, firmato. Per quelli firmati, ora e IP sono nel registro; il cliente riceve una copia.
+h2100	Ancora nessun contratto.
+h2101	Nuovo contratto
+h2102	Scegli contatto e modello, controlla il testo e invia il link via email o SMS. Stampando ottieni un PDF.
+h2103	Fai firmare
+h2104	Il cliente apre il link, legge e firma con il mouse o con il dito. Poi il testo è bloccato, ricevi una notifica e il trigger “Contratto firmato” può avviare un workflow.
+h2105	Modelli di contratto con segnaposto
+h2106	Creare un contratto da un modello e inviarlo
+h2107	Come funzionano firma, somma di controllo e registro
+h2108	Funzioni: Contratti
+h2109	I clienti soddisfatti arrivano sul tuo profilo Google, mentre le critiche arrivano prima solo a te, così puoi reagire.
+h2110	Media, risposte alle richieste e distribuzione delle stelle.
+h2111	Invia richiesta
+h2112	Scegli contatto e canale (email/SMS). Puoi farlo anche direttamente dal contatto o in automatico con un workflow dopo un appuntamento.
+h2113	Con il profilo Google connesso vedi qui stelle, andamento e nuove recensioni, e puoi rispondere subito.
+h2114	Risposta IA
+h2115	Sotto ogni recensione Google, “Suggerisci risposta IA” scrive una bozza con il tuo tono. La controlli, la modifichi e la invii tu: l'IA non pubblica mai da sola.
+h2116	Appena ci sono recensioni Google e l'assistente IA è attivo, qui compare il pulsante per il suggerimento.
+h2117	Inserisci questo codice nel sito web: mostra le recensioni da 4★ in su i cui autori hanno dato il consenso.
+h2118	Tutte le risposte
+h2119	Ogni recensione con stelle, testo e contatto.
+h2120	Inviare una richiesta di recensione
+h2121	Come vengono smistate le recensioni positive e quelle critiche
+h2122	Tenere d'occhio le recensioni Google
+h2123	Inserire il widget delle recensioni
+h2124	Impostazioni delle recensioni
+h2125	Il link al tuo profilo pubblico di recensioni e il numero di stelle a partire dal quale i clienti vengono indirizzati lì.
+h2126	Connetti il profilo aziendale
+h2127	Con “Connetti con Google” accedi con l'account Google che gestisce il profilo e scegli la sede. Poi: tutte le recensioni, risposte, post.
+h2128	Senza OAuth: Places API
+h2129	In alternativa, una chiave Places API recupera ogni giorno stelle, numero e ultime recensioni, senza risposte. La chiave viene salvata crittografata.
+h2130	Segnala le nuove recensioni
+h2131	Le nuove recensioni fino a 3★ arrivano al team via email e possono avviare il trigger di workflow “Nuova recensione Google”.
+h2132	Risposte e post
+h2133	Le risposte si scrivono in **Recensioni**. I post Google con immagine e pulsante si creano lì oppure in automatico con l'azione di workflow “Crea post Google”.
+h2134	Connettere il profilo aziendale Google via OAuth
+h2135	L'alternativa tramite la Places API
+h2136	Risposte e post Google dal CRM
+h2137	Contabilità light
+h2138	Qui prepari la contabilità per il tuo commercialista: giustificativi, registrazioni, banca, analisi ed esportazione DATEV. **Non è un software di contabilità certificato** e non è ELSTER.
+h2139	Configura
+h2140	Per iniziare scegli il piano dei conti (SKR03 o SKR04: chiedi al tuo commercialista) e il regime IVA. Da quel momento {brand} registra in automatico fatture e pagamenti.
+h2141	La contabilità è già configurata: andiamo avanti.
+h2142	L'avviso
+h2143	Questo avviso compare di proposito su ogni pagina: le analisi sono una preparazione. Controllale sempre, insieme all'esportazione, con il tuo commercialista.
+h2144	I tuoi indicatori
+h2145	Ricavi, costi e risultato dell'anno in corso, più crediti e debiti aperti, calcolati dalle registrazioni.
+h2146	Immutabile e verificabile
+h2147	Le registrazioni effettuate non si possono modificare né eliminare. La catena è collegata con somme di controllo; “Verifica catena” ricalcola se tutto torna ancora. Sotto c'è il registro delle modifiche.
+h2148	Carica i giustificativi
+h2149	Carica un PDF, una foto o una fattura elettronica (XRechnung, ZUGFeRD), oppure inoltrali via email. Ogni file viene subito archiviato con somma di controllo e non viene mai modificato.
+h2150	Controlla e registra
+h2151	Le fatture elettroniche vengono lette con esattezza, le foto dall'IA (se è configurata una connessione con riconoscimento immagini). Clicca su un giustificativo, controlla fornitore, importi e conto e registralo.
+h2152	Ancora nessun giustificativo: caricane uno e qui vedrai l'elenco.
+h2153	Registrazioni e storno
+h2154	Qui inserisci le tue registrazioni. Quelle effettuate sono immutabili: un errore si corregge con uno **storno**, che crea una registrazione di segno opposto; entrambe restano visibili.
+h2155	Riconcilia la banca
+h2156	Carica l'esportazione CSV della tua banca o un file CAMT.053. {brand} suggerisce quale fattura o giustificativo corrisponde a quale pagamento: si registra solo dopo il tuo clic. Non c'è un collegamento bancario.
+h2157	Analisi
+h2158	EÜR (per cassa: entrate e uscite), dichiarazione IVA periodica (USt-Voranmeldung) con i righi, bilancio di verifica, BWA e partite aperte, per il periodo che scegli.
+h2159	Dichiarazione IVA (USt-Voranmeldung)
+h2160	Qui vedi i righi come 81, 86 e 66 e l'importo da versare per mese, trimestre o anno. Non viene trasmesso nulla: lo fa il tuo commercialista.
+h2161	Esportazione DATEV
+h2162	Il lotto di registrazioni in formato DATEV (EXTF) e i giustificativi in ZIP con DATEV-document.xml vanno al tuo commercialista: ogni registrazione rimanda al suo giustificativo tramite un link. Prima inserisci nelle impostazioni il numero consulente e il numero cliente e testa l'importazione con lui.
+h2163	Blocco periodi
+h2164	I mesi chiusi si bloccano: dopo non è più possibile alcuna registrazione, nemmeno uno storno. L'operazione **non si può annullare**, per questo {brand} chiede conferma.
+h2165	Automatismi e conti
+h2166	Qui decidi cosa viene registrato in automatico: fatture, pagamenti e accrediti Stripe. Se usi anche Norman, escludi le sue fatture, così non vengono registrate due volte.
+h2167	Che la contabilità è una preparazione per il commercialista: non certificata e senza ELSTER
+h2168	Caricare, controllare e registrare i giustificativi: poi le registrazioni sono immutabili e gli errori si correggono con uno storno

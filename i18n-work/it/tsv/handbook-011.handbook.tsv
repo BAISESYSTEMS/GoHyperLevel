@@ -1,0 +1,171 @@
+h1664	Automaticamente in base al dominio email
+h1665	I contatti con …@firma.de vengono associati automaticamente all'azienda firma.de, mai con i provider di email gratuite come gmail.com o web.de. Nell'ingranaggio stabilisci se le aziende vengono create anche da domini sconosciuti o dal campo “Azienda”.
+h1666	Apri un'azienda
+h1667	Un clic su una riga apre la pagina dell'azienda.
+h1668	Clicca su un'azienda.
+h1669	Ancora nessuna azienda: nell'azienda di prova ci sono degli esempi.
+h1670	Metriche
+h1671	Contatti, valore delle opportunità (senza quelle perse) e attività aperte, incluse quelle dei contatti collegati.
+h1672	Tutti i campi per gruppo: settore, dimensione, fase (lead, MQL, SQL, cliente…), responsabile, indirizzo e proprietà personalizzate. “Modifica” li cambia.
+h1673	Attività recenti, note e attività
+h1674	Le attività recenti mostrano le modifiche all'azienda e tutto ciò che è successo con i suoi contatti. Note e attività appartengono direttamente all'azienda.
+h1675	Collegamenti
+h1676	Contatti, opportunità, ticket e record di oggetti personalizzati di questa azienda, con etichette come “Decisore” e l'indicazione “Azienda principale”.
+h1677	Collega
+h1678	“+ Collega” cerca un record e lo collega all'azienda, se vuoi con un'etichetta.
+h1679	Unisci
+h1680	Se un'azienda è doppia, la unisci qui: contatti, opportunità, note e campi vuoti vengono trasferiti, l'altra viene eliminata.
+h1681	Cercare, filtrare le aziende e salvarle come vista
+h1682	Come i contatti finiscono automaticamente nell'azienda in base al dominio email
+h1683	Cosa mostra la pagina dell'azienda: metriche, proprietà, attività recenti, collegamenti
+h1684	Unire le aziende doppie
+h1685	Se qualcosa non rientra in contatti, aziende o opportunità (ad es. veicoli, contratti, immobili o progetti), crei un tuo oggetto: con proprietà, record e collegamenti.
+h1686	Tutti gli oggetti
+h1687	Gli oggetti standard e i tuoi. Gli oggetti personalizzati compaiono anche direttamente nella barra laterale sotto “Oggetti”.
+h1688	Apri un oggetto
+h1689	Un clic apre i record dell'oggetto.
+h1690	Clicca su un oggetto personalizzato.
+h1691	Ancora nessun oggetto personalizzato: nell'azienda di prova c'è “Progetti”.
+h1692	I record
+h1693	Come per le aziende: ricerca, filtro per ogni proprietà, colonne, ordinamento e viste salvate. In alto importazione ed esportazione in CSV.
+h1694	Nuovo record
+h1695	Crea un record con tutte le proprietà. Le proprietà univoche (ad es. targa) evitano i duplicati.
+h1696	Apri un record
+h1697	Un clic apre la pagina del record.
+h1698	Clicca su un record.
+h1699	Ancora nessun record in questo oggetto.
+h1700	Proprietà e attività recenti
+h1701	A sinistra le proprietà per gruppo. Al centro ogni modifica con vecchio → nuovo, più le note.
+h1702	Colleghi i record a contatti, aziende, opportunità, ticket o altri oggetti, ad es. veicolo ↔ contatto con l'etichetta “Conducente”.
+h1703	Imposta le etichette
+h1704	La matita su un collegamento imposta le etichette (e per le aziende “principale”). Quali etichette esistono lo stabilisci in **Proprietà** per ogni oggetto.
+h1705	Ancora nessun collegamento: con “+ Collega” ne crei uno.
+h1706	Nuovo oggetto
+h1707	Per finire, l'editor degli oggetti. Chiede solo l'essenziale.
+h1708	Clicca su **Nuovo oggetto**.
+h1709	Nome al singolare e al plurale, ad es. “Veicolo” e “Veicoli”. Il nome interno inizia sempre con p_.
+h1710	Digita un nome, ad es. “Veicolo”.
+h1711	Proprietà di visualizzazione e icona
+h1712	La proprietà di visualizzazione è il nome di un record in liste e collegamenti (ad es. “Targa”, facoltativamente univoca). L'icona compare nel menu.
+h1713	Altri campi subito qui o più tardi: testo, numero, valuta, data, selezione, casella di spunta, URL, email, telefono, utente, file, se vuoi obbligatori e univoci.
+h1714	Con “Crea oggetto” l'oggetto viene creato e compare nella barra laterale. Stavi solo provando? Allora chiudi la finestra con ✕.
+h1715	Cosa sono gli oggetti personalizzati e a cosa servono
+h1716	Trovare, creare e aprire i record
+h1717	Collegare i record e impostare le etichette
+h1718	Creare un nuovo oggetto con l'editor
+h1719	Un'unica pagina per tutti i campi personalizzati: contatti, aziende, opportunità e ogni oggetto personalizzato. I campi dei contatti sono i campi personalizzati che conosci, ora con gruppo e descrizione.
+h1720	Cerca e crea
+h1721	Cerca per etichetta o nome interno. “+ Gruppo” crea un gruppo, “+ Proprietà” un nuovo campo.
+h1722	Gruppi
+h1723	Le proprietà sono organizzate in gruppi: nelle pagine di aziende e record compaiono suddivise proprio così. In fondo puoi espandere le proprietà standard per consultarle.
+h1724	L'oggetto
+h1725	A destra: quale oggetto, quante proprietà personalizzate e quanti gruppi. I campi dei contatti li usi anche come segnaposto, ad es. {{contact.custom.…}}.
+h1726	Aziende, opportunità e oggetti personalizzati
+h1727	In alto cambi oggetto. Le proprietà delle aziende sono nella pagina dell'azienda, quelle delle opportunità si modificano nella finestra dell'opportunità nella pipeline.
+h1728	Etichette per i collegamenti
+h1729	Le etichette descrivono le relazioni, ad es. contatto ↔ azienda “Decisore” o “Destinatario fatture”. Un'etichetta eliminata scompare da tutti i collegamenti.
+h1730	Nuovo gruppo
+h1731	Gruppi come “Contratto” o “Aspetti tecnici” tengono in ordine le lunghe liste di campi.
+h1732	Nuova proprietà
+h1733	Provaci: si salva solo con “Salva”.
+h1734	Clicca su **+ Proprietà**.
+h1735	Etichetta
+h1736	È il nome del campo nell'interfaccia. Il nome interno (per API e segnaposto) ne deriva e in seguito non si può più cambiare.
+h1737	Digita ad es. “Fine contratto”.
+h1738	Tipo
+h1739	Testo, numero, valuta, data, selezione (un'opzione per riga), casella di spunta, email, telefono, URL, utente o file. Per aziende e oggetti anche obbligatorio e univoco.
+h1740	Gruppo e descrizione
+h1741	Il gruppo stabilisce dove compare il campo. La descrizione diventa il testo di aiuto sotto il campo.
+h1742	Salva crea la proprietà: è subito presente su tutti i record. Stavi solo provando? Allora chiudi la finestra con ✕.
+h1743	Dove si gestiscono i campi di tutti gli oggetti
+h1744	Organizzare le proprietà in gruppi
+h1745	Creare una nuova proprietà con tipo e gruppo
+h1746	Creare etichette per i collegamenti
+h1747	I punti mostrano quali contatti sono pronti all'acquisto: per le proprietà adatte (fit) e per le interazioni (engagement). Soglie come MQL e SQL ne fanno livelli chiari.
+h1748	Ancora nessun modello?
+h1749	Il pulsante crea un modello partendo da una base già pronta (moduli, clic, appuntamenti), che poi adatti.
+h1750	C'è già un modello: andiamo avanti.
+h1751	Il modello
+h1752	Nome, “Attivo” e “Score principale”: lo score principale compare come colonna, filtro e ordinamento nella lista contatti. Sono possibili più modelli, ad es. uno per prodotto.
+h1753	Crea prima un modello.
+h1754	Proprietà (fit)
+h1755	Punti quando un contatto è adatto: fonte, tag, campi personalizzati, origine dall'attribuzione e proprietà dell'azienda collegata, come settore o dimensione.
+h1756	Interazioni (engagement)
+h1757	Punti per ogni evento: email aperta, link cliccato, modulo, visita a una pagina, appuntamento prenotato, messaggio… con punteggio massimo e periodo. I punti negativi vengono sottratti, ad es. per le email gratuite.
+h1758	Salva e ricalcola
+h1759	Dopo il salvataggio {brand} ricalcola subito tutti i contatti. Poi procede da solo: a ogni evento pertinente e ogni notte.
+h1760	Soglie: MQL e SQL
+h1761	Livelli con un nome, ad es. MQL da 50 e SQL da 80. Compaiono come etichetta sul contatto e avviano il trigger del workflow “Soglia di lead score raggiunta”, per esempio “SQL → attività per il team vendite”.
+h1762	Decadimento e limite
+h1763	Chi non fa nulla a lungo perde punti, ad es. −10% ogni 30 giorni senza interazioni. Un valore massimo (ad es. 100) rende la scala leggibile.
+h1764	Distribuzione
+h1765	Quanti contatti superano ciascuna soglia, e i migliori lead con link al contatto.
+h1766	Score nella lista contatti
+h1767	Filtra per “da MQL” o “da SQL”, anche nelle smart list e quindi nelle campagne. La colonna “Score” si può ordinare.
+h1768	Il filtro compare non appena esiste un modello di scoring.
+h1769	Sul contatto
+h1770	Apri un contatto per vedere il suo score.
+h1771	Nessun contatto in questa lista.
+h1772	Perché così tanti punti?
+h1773	Score, soglia e dettaglio per ogni criterio. Un clic su “Cronologia” mostra quando e perché è salito o sceso.
+h1774	Questo contatto non ha ancora uno score.
+h1775	Definire le regole per proprietà (fit) e interazioni (engagement)
+h1776	Definire soglie come MQL e SQL e collegarvi dei workflow
+h1777	Impostare decadimento e valore massimo
+h1778	Filtrare per score nella lista contatti e vedere sul contatto come si compone
+h1779	Funnel e siti web
+h1780	Un **funnel** è una sequenza di pagine (ad es. iscrizione → grazie). Un **sito web** ha home page, note legali, privacy e un blog.
+h1781	Le tue pagine
+h1782	Ogni card mostra tipo, numero di pagine, visualizzazioni e, se c'è, il dominio personalizzato.
+h1783	Ancora nessuna pagina: tra poco ne crei una.
+h1784	Crea nuovo
+h1785	Costruiamo una pagina: con un modello bastano pochi minuti.
+h1786	Clicca su **+ Nuovo**.
+h1787	Il nome diventa anche parte dell'indirizzo (modificabile in seguito).
+h1788	Tipo e modello
+h1789	I modelli fanno risparmiare tempo: lead magnet (opt-in + grazie), prenotazione di appuntamenti, sito web (con note legali e privacy) o vuoto.
+h1790	Poi si apre l'editor con le pagine del modello.
+h1791	Clicca su **Crea**.
+h1792	Pagine
+h1793	In alto passi da una pagina all'altra e ne crei di nuove. Il numero indica le visualizzazioni.
+h1794	Aggiungi blocchi
+h1795	Una pagina è fatta di blocchi: hero, testo, immagine, video, modulo, calendario, vantaggi, FAQ, prezzi, countdown… Clicca su uno o trascinalo nella struttura. Le sezioni con colonne sono nella scheda “Sezioni”.
+h1796	Apri prima una pagina nell'editor.
+h1797	Struttura
+h1798	Qui vedi la pagina come un albero di sezioni, righe, colonne e blocchi. Trascinando cambi l'ordine; le frecce ↑↓ fanno lo stesso senza mouse. Un clic seleziona ciò che modifichi sotto.
+h1799	Anteprima live
+h1800	A destra vedi subito che aspetto ha la pagina.
+h1801	SEO
+h1802	Titolo e descrizione per Google e i social media. “noindex” nasconde a Google, ad es., le pagine di ringraziamento.
+h1803	Salvando, le modifiche vanno online. “Live ↗” apre la pagina vera.
+h1804	Dominio e impostazioni
+h1805	In “Impostazioni e dominio”: percorso, dominio personalizzato (record A verso il server, HTTPS arriva da solo), colori, codice di tracking e piè di pagina.
+h1806	Creare un funnel o un sito web da un modello
+h1807	Passare da una pagina all'altra e aggiungerne
+h1808	Aggiungere, ordinare e configurare i blocchi
+h1809	Dati SEO e dominio personalizzato
+h1810	Domini personalizzati
+h1811	23 modelli in tedesco per coach, artigiani, agenzie, SaaS, ristoranti, studi medici, settore immobiliare, studi legali, webinar, vendita di corsi, lead magnet e link in bio. Ognuno include testi di esempio, un modulo e, dove serve, note legali e privacy.
+h1812	Apri un sito web
+h1813	Apri un sito web per vedere l'editor.
+h1814	Clicca su una card.
+h1815	Ancora nessun sito web: creane uno tramite “Sfoglia modelli”.
+h1816	Blocchi e sezioni
+h1817	Nella scheda “Sezioni” scegli una suddivisione in colonne (1, 2, ⅓ + ⅔…), nella scheda “Blocchi” hero, prezzi, prodotto, raccolta e altro. Un clic inserisce, trascinando posizioni l'elemento esattamente dove vuoi.
+h1818	Apri prima una pagina.
+h1819	La struttura
+h1820	Sezione → riga → colonne → blocchi. Tutto si può trascinare; ✕ rimuove, l'icona di copia duplica. Con Ctrl+Z annulli le ultime modifiche.
+h1821	Contenuto, stile, dispositivi
+h1822	Per l'elemento selezionato: “Contenuto” per testi e collegamenti, “Stile” per sfondo, spaziature, bordi e angoli, “Dispositivi” per nascondere su desktop, tablet o cellulare, larghezze delle colonne e dimensioni dei font.
+h1823	Seleziona una sezione o un blocco nella struttura.
+h1824	Componenti
+h1825	Una sezione che ti serve su più pagine, per esempio l'area contatti, diventa un componente. Se lo modifichi, cambia ovunque.
+h1826	Seleziona una sezione o un blocco e compare il pulsante.
+h1827	Desktop, tablet, cellulare
+h1828	L'anteprima mostra la pagina alla larghezza del dispositivo: così controlli come vanno a capo le colonne.
+h1829	Design
+h1830	Colori, font, angoli, intestazione e piè di pagina, menu, lingue, ricerca e pagina 404 si impostano una volta per tutto il sito web.
+h1831	Clicca su **Design**.
+h1832	Apri prima un sito web.
+h1833	Imposti una volta, vale ovunque
+h1834	I blocchi fanno riferimento ai colori (“Brand”, “Accento”) invece che a valori fissi. In “Colori” il controllo del contrasto ti avvisa delle coppie poco leggibili (BFSG/WCAG). A destra vedi subito ogni modifica.

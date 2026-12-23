@@ -1,0 +1,175 @@
+h1	Accesso e sicurezza
+h2	Password, accesso a due fattori, dispositivi, chi ha accesso e dove stanno le credenziali (mai in chiaro).
+h3	Ti diamo il benvenuto nel passaggio di consegne
+h4	Questa guida ti accompagna in 14 capitoli attraverso tutto ciò che ti serve per gestire l'azienda con {brand}. Ogni capitolo dura 10–35 minuti. Puoi mettere in pausa in qualsiasi momento con ✕: nell'Academy si riprende esattamente da qui.
+h5	Regola di base per le credenziali
+h6	Password, chiavi API e token vanno in un **gestore di password** (ad es. 1Password o Bitwarden), mai in note, email, chat o nella scheda progetto. {brand} non mostra mai più i secret salvati, solo “salvato”.
+h7	La tua password
+h8	Hai ricevuto la password da un'altra persona? Allora cambiala subito: lunga, unica, dal gestore di password.
+h9	Attiva l'accesso a due fattori
+h10	Con la 2FA una password rubata non basta più. All'accesso {brand} chiede anche un codice di 6 cifre della tua app di autenticazione.
+h11	Clicca su **Configura 2FA**, scansiona il codice QR con l'app e inserisci il codice.
+h12	Metti al sicuro i codici di backup
+h13	Dopo l'attivazione compaiono i codici di backup. Salvali nel gestore di password o stampali: servono se perdi il cellulare.
+h14	Dispositivi connessi
+h15	In un passaggio di consegne: disconnetti tutti gli altri dispositivi. Dopo resterai connesso solo tu.
+h16	Chi ha accesso?
+h17	Elimina gli accessi degli ex collaboratori e controlla chi è **Admin**. Ogni admin dovrebbe avere il simbolo verde 2FA; altrimenti usa “Reimposta 2FA” e fagliela configurare di nuovo.
+h18	Stato del passaggio di consegne
+h19	Qui vedi a colpo d'occhio chi è ancora senza 2FA, cosa è configurato e cosa manca. Ci torneremo alla fine.
+h20	Chiavi per Claude & co.
+h21	Le chiavi dell'agenzia consentono a Claude (MCP) e ad altri programmi di accedere. Elimina quelle sconosciute o vecchie; quelle nuove vengono mostrate una sola volta: mettile subito nel gestore di password.
+h22	Chiavi API del sub-account
+h23	Lo stesso per ogni sub-account: elimina ciò che non conosci. “Ultimo uso” mostra cosa serve ancora.
+h24	Account al di fuori di {brand}
+h25	Elenca tutti gli account che appartengono all'azienda: provider del dominio, server (ad es. Hostinger), Stripe, Twilio, Meta, Google, Anthropic, casella email. Per ciascuno: credenziali nel gestore di password, 2FA attiva, email di fatturazione e di contatto aggiornate.
+h26	Dove vanno le credenziali: nel gestore di password, mai in note o email
+h27	Proteggere il proprio accesso con 2FA e codici di backup
+h28	Disconnettere i dispositivi estranei
+h29	Controllare accessi, admin e chiavi
+h30	Funzioni: sicurezza
+h31	Panoramica agenzia
+h32	Progetti e clienti, il selettore progetti, Ctrl+K e le sessioni Claude di ogni progetto.
+h33	Tutti i progetti
+h34	Ogni card è un progetto o un cliente (sub-account), con stato, raggiungibilità del sito web, opportunità aperte, attività e posta. Con un clic ci entri.
+h35	Il tuo progetto
+h36	Ogni progetto ha una scheda: di cosa si tratta, come va, dove si trova ogni cosa.
+h37	Selettore progetti
+h38	In alto a sinistra passi da un progetto all'altro, con ricerca. Quelli usati di recente stanno in cima.
+h39	Ctrl+K
+h40	La barra dei comandi trova progetti, pagine, documenti e sessioni Claude.
+h41	Clicca su **Vai** o premi Ctrl+K.
+h42	Provalo
+h43	Digita il nome di un progetto e premi Invio. Esc chiude la barra.
+h44	Sessioni Claude
+h45	Per molti progetti c'è una sessione Claude (claude.ai/code) in cui si lavora al progetto. Il link è qui e nel pulsante Claude: così prendi in mano anche lo sviluppo in corso.
+h46	Documenti e artefatti
+h47	Report, bozze di progetto e artefatti Claude del progetto. Leggili una volta quando subentri.
+h48	Clienti
+h49	Tutti i clienti con contatti, siti web e accessi. Qui crei anche i nuovi clienti.
+h50	Su tutti i progetti
+h51	Contatti, opportunità, attività e documenti ci sono anche a livello di tutti i progetti: comodo per la panoramica del mattino.
+h52	L'aiuto c'è sempre
+h53	Se su una pagina non sai come andare avanti, clicca in alto a destra sul **?**: da lì parte il tour adatto.
+h54	Trovare tutti i progetti e i clienti
+h55	Spostarsi in fretta con il selettore progetti e Ctrl+K
+h56	Dove si trovano le sessioni Claude e i documenti di un progetto
+h57	Usare le liste su tutti i progetti
+h58	Come agenzia
+h59	Routine quotidiana
+h60	Il giro di 15 minuti di ogni mattina: posta in arrivo (incl. WhatsApp e chiamate), attività, appuntamenti, pipeline, ticket e la tua dashboard.
+h61	Il giro del mattino
+h62	Ogni mattina lo stesso giro, circa 15 minuti: 1. Dashboard, 2. Posta in arrivo, 3. chiamate perse, 4. attività, 5. appuntamenti, 6. pipeline e, se fate assistenza clienti: 7. ticket. Con più progetti: prima la panoramica agenzia.
+h63	1. Dashboard
+h64	Basta uno sguardo: nuovi contatti, messaggi, appuntamenti, fatturato. Numeri insoliti? Approfondisci.
+h65	2. Posta in arrivo: solo le novità
+h66	Email, SMS, WhatsApp, Messenger, Instagram, chat e chiamate arrivano tutte qui.
+h67	Clicca su **Nuovo**.
+h68	Smaltisci la posta
+h69	Dall'alto in basso: apri, rispondi o salva come attività. In “Bozze” attendono la tua approvazione le risposte dell'assistente IA e le bozze di email importate.
+h70	Rispondi
+h71	In fondo alla cronologia scegli il canale e scrivi. Per WhatsApp vale la finestra di 24 ore: dopo, solo con un modello.
+h72	3. Chiamate perse
+h73	Chi ha chiamato senza trovare nessuno, con la segreteria da ascoltare.
+h74	Clicca su **Perse**.
+h75	Richiama
+h76	“Richiama” fa squillare prima te (cellulare o browser) e poi ti collega.
+h77	4. Attività
+h78	Cosa scade oggi, cosa è scaduto (rosso)? Spunta quelle completate, crea le nuove con una data.
+h79	5. Appuntamenti
+h80	I prossimi appuntamenti. Dopo un appuntamento imposta lo stato (presente / assente): conta per la dashboard e può avviare workflow.
+h81	6. Pipeline
+h82	Fai avanzare le opportunità, aggiorna i valori, segna quelle vinte e quelle perse. Una pipeline curata è la tua previsione di fatturato.
+h83	7. Ticket
+h84	Fate supporto? Usa “Ordina per SLA” e filtra per “Non assegnato”: ciò che è a rischio viene per primo. Di più nel capitolo “Assistenza e supporto”.
+h85	La tua dashboard del mattino
+h86	In **Report** crei con un clic una dashboard da un modello (ad es. “Vendite” o “Attività”) e con “Via email” te la fai inviare ogni mattina.
+h87	Tutti i progetti insieme
+h88	Con più progetti: Agenzia → Attività mostra tutte le attività aperte di tutti i progetti, prima quelle scadute.
+h89	Consiglio: push sul cellulare
+h90	Attiva le notifiche push, così non devi controllare di continuo: nuovi messaggi, attività in scadenza, pagamenti.
+h91	L'ordine fisso del giro del mattino
+h92	Smaltire messaggi non letti e chiamate perse
+h93	Tenere d'occhio attività e appuntamenti
+h94	Curare la pipeline
+h95	Usare una propria dashboard in Report
+h96	Funzioni in breve
+h97	Clienti e progetti
+h98	Schede di contatti e aziende, oggetti personalizzati e proprietà, scheda progetto, monitoraggio dei siti web, documenti e artefatti Claude.
+h99	Trovare un cliente
+h100	Nome, email, telefono o azienda: la ricerca trova tutto.
+h101	Cerca un cliente, ad es. “Anna”.
+h102	Apri
+h103	Un clic sulla riga apre la scheda del contatto con tutti i dati e la cronologia.
+h104	Clicca su un contatto.
+h105	La scheda
+h106	Tutti i dati, campi personalizzati, tag, “Non disturbare” e azioni: chiamare, richiedere una recensione, scrivere una fattura.
+h107	La cronologia
+h108	Tutto ciò che è successo con il cliente: messaggi, appuntamenti, moduli, acquisti, note, attività. Per i clienti importanti, leggi tutto una volta.
+h109	Tag
+h110	I tag controllano newsletter, workflow e accessi ai corsi. Cambiali con attenzione: un tag rimosso può ad es. togliere l'accesso a un corso.
+h111	Aziende
+h112	I contatti appartengono alle aziende, automaticamente tramite il campo “Azienda” o il dominio email. La pagina dell'azienda mostra tutti i suoi contatti, opportunità, ticket e attività.
+h113	Aziende duplicate
+h114	Dopo un subentro le aziende sono spesso doppie (“Esempio S.r.l.” e “Esempio”). Cerca il nome e uniscile nella pagina dell'azienda con “Unisci”.
+h115	Oggetti personalizzati
+h116	Ci sono oggetti personalizzati come progetti, contratti o veicoli? Si trovano qui e nella barra laterale, con record e collegamenti a contatti e aziende.
+h117	La scheda progetto
+h118	Di che progetto si tratta, quali obiettivi, quali link, quali server? Tienila aggiornata: è la memoria dell'azienda.
+h119	Monitoraggio sito web
+h120	Verde = il sito web risponde. Il controllo avviene ogni 10 minuti; in caso di disservizio arriva un avviso.
+h121	Inserisci il sito web
+h122	Se manca l'indirizzo, anche il monitoraggio è disattivato.
+h123	Bozze di progetto, report e artefatti Claude. Claude salva i report direttamente qui tramite gli strumenti MCP.
+h124	Tutti i documenti
+h125	Tutti i documenti di tutti i progetti in un unico posto, reperibili anche con Ctrl+K.
+h126	Proprietà
+h127	Ti manca un'informazione (ad es. “Fine contratto”)? In Proprietà crei campi personalizzati per contatti, aziende, opportunità e oggetti personalizzati, in gruppi e con testo di aiuto.
+h128	Trovare un cliente e vedere tutto su di lui
+h129	Usare tag e note in modo sensato
+h130	Aziende, oggetti personalizzati e proprietà
+h131	Tenere aggiornata la scheda progetto
+h132	Monitoraggio sito web, documenti e artefatti Claude
+h133	Funzioni: contatti e progetti
+h134	Marketing
+h135	Campagne con il designer di email, Social Planner, workflow, attribuzione, affiliati, pubblicità, lead scoring e report di marketing.
+h136	Cosa è in corso adesso?
+h137	Quando subentri, guarda prima cosa succede in automatico: workflow attivi, campagne programmate, post social programmati. Prima capisci, poi modifica.
+h138	Campagne
+h139	Newsletter via email o SMS. Le campagne programmate partono da sole: controlla che siano ancora adatte.
+h140	Modelli e designer
+h141	I modelli sono usati dalla posta in arrivo e da ogni workflow. Si creano con il designer di email (ha un suo tour).
+h142	Automazioni
+h143	I workflow girano in background, ad es. email di benvenuto, promemoria, “Chiamata persa → SMS”. Lo stato “attivo” significa che è davvero in funzione.
+h144	Controlla la lista
+h145	Apri una volta ogni workflow attivo: trigger, passaggi, cronologia. Ciò che non serve più a nessuno, mettilo in pausa invece di eliminarlo.
+h146	Social Planner
+h147	Post programmati per Instagram, Facebook, LinkedIn & co. nel calendario mensile.
+h148	Da dove arrivano i clienti?
+h149	L'attribuzione mostra lead, opportunità e fatturato per fonte, campagna o funnel, senza alcun tracciamento di terze parti.
+h150	Pubblicità
+h151	Se sono collegati Meta Ads o Google Ads: costo per lead e fatturato per ogni euro di pubblicità, campagna per campagna. Così vedi quale annuncio rende.
+h152	Affiliati
+h153	I partner che ti consigliano ricevono una provvigione. Una volta al mese: approva e versa le provvigioni.
+h154	Lead scoring
+h155	I punti per proprietà adatte e interazioni mostrano chi è pronto a comprare. Da una soglia come MQL o SQL un workflow può avvisare il team vendite: controlla che regole e soglie siano ancora giuste.
+h156	Dashboard marketing
+h157	Il modello “Marketing” mostra nuovi lead, Lead → opportunità, lead per fonte e rendimento campagne: con un clic diventa una tua dashboard.
+h158	Approfondire
+h159	Per ogni area c'è un tour del modulo con esercizi: Campagne, Designer di email, Workflow, “Webhook ricevuto”, Social Planner, Attribuzione, Affiliati, Lead scoring e Report.
+h160	Cosa è in corso tra campagne e workflow
+h161	Dove si creano newsletter e modelli
+h162	Programmare i post social
+h163	Da dove arrivano i clienti e quanto costa la pubblicità
+h164	Quali lead sono pronti a comprare (lead scoring)
+h165	Attribuzione, affiliati e pubblicità
+h166	Siti web e funnel
+h167	Builder di pagine, blog, test A/B, moduli, prenotazione da calendario e domini personalizzati.
+h168	Tutte le pagine
+h169	Funnel (sequenze come iscrizione → grazie) e siti web completi. Ogni card mostra visualizzazioni e dominio.
+h170	La lista
+h171	Apri una volta ogni sito web e clicca su “Live ↗”: sembra tutto a posto, le note legali (Impressum) e l'informativa sulla privacy sono corrette?
+h172	Modifica
+h173	Le pagine sono fatte di blocchi (hero, testo, immagine, modulo, calendario, FAQ, prezzi…) con anteprima in tempo reale. Il tour “Funnel e siti web” lo mostra passo per passo.
+h174	Blog
+h175	Ogni sito web ha un blog (scheda “Blog” nell'editor). I post si possono programmare; Claude può scrivere le bozze.

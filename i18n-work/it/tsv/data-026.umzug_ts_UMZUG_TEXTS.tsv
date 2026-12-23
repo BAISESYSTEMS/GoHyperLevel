@@ -120,16 +120,16 @@ d2476	Più di {v0} righe: dividi il file
 d2477	“{v0}” non è un JSON valido
 d2478	Gli archivi ZIP annidati non sono supportati
 d2479	L'archivio non contiene file CSV, JSON o HTML
-d2480	Non posso leggere i file Excel: in Excel scegli “Salva con nome → CSV UTF-8”
-d2481	Sembra un file binario: serve un CSV, JSON, HTML o ZIP
+d2480	Impossibile leggere i file Excel: in Excel scegli “Salva con nome → CSV UTF-8”
+d2481	Sembra un file binario: serve un file CSV, JSON, HTML o ZIP
 d2482	“{v0}” è vuoto
 d2483	Non è un file ZIP valido
 d2484	Gli archivi ZIP64 non sono supportati: carica i file uno alla volta
 d2485	L'archivio contiene più di {v0} file
-d2486	Indice del file ZIP danneggiato
+d2486	Indice dello ZIP danneggiato
 d2487	L'archivio è protetto da password
 d2488	“{v0}” supera {v1} MB
-d2489	Voce ZIP danneggiata
+d2489	Voce dello ZIP danneggiata
 d2490	File ZIP troncato
 d2491	Impossibile decomprimere “{v0}” (danneggiato o troppo grande)
 d2492	“{v0}” usa un metodo di compressione non supportato

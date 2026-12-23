@@ -1,0 +1,156 @@
+h1168	Cercare, acquistare e liberare un numero
+h1169	Sapere cosa richiede Twilio per i numeri tedeschi
+h1170	Assegnare a un numero un menu, un gruppo o una persona
+h1171	Attribuire le chiamate a una campagna o a una fonte
+h1172	Telefonia: numeri e tracciamento
+h1173	Power dialer
+h1174	Ogni lista mostra quanti contatti sono aperti, richiamati o bloccati. I contatti che non possono essere chiamati vengono saltati automaticamente e contrassegnati con il motivo.
+h1175	Ancora nessuna lista: creane subito una.
+h1176	Nuova lista
+h1177	Scegli una smart list o un tag; nella lista finiscono solo i contatti con un numero di telefono. Se vuoi, aggiungi un messaggio per le segreterie telefoniche.
+h1178	Il pulsante “Nuova lista” è in alto nelle liste di chiamata.
+h1179	Le mie richiamate
+h1180	Le richiamate concordate che sono tue o non assegnate a nessuno. Quelle in scadenza sono in cima; per ogni richiamata c'è anche un'attività.
+h1181	Appena viene concordata una richiamata, compare qui.
+h1182	Contatto attuale
+h1183	Nome, azienda, numero, tag, ultime note e chiamate precedenti a colpo d'occhio. **Chiama** compone nel telefono nel browser (altrimenti squilla prima il tuo cellulare). Prima il server ricontrolla tutte le regole.
+h1184	Apri una lista con “Avvia” per vedere il primo contatto.
+h1185	Registra l'esito
+h1186	Interessato, appuntamento, richiamata (con data), non raggiunto, segreteria, nessun interesse o **Non chiamare più**: quest'ultimo revoca il consenso telefonico e ferma tutte le voci aperte di questo contatto.
+h1187	L'esito lo registri dopo la chiamata.
+h1188	Avanti automaticamente
+h1189	Dopo l'esito, con una breve pausa, arriva il contatto successivo: il tempo per le note. Disattivalo se preferisci andare avanti a mano.
+h1190	L'impostazione si trova in una lista aperta.
+h1191	Messaggio in segreteria
+h1192	Se risponde una segreteria telefonica, il dialer riproduce il messaggio che hai preparato e riaggancia; la voce risulta “Messaggio lasciato” e torna più avanti.
+h1193	Il pulsante compare se la lista ha un messaggio e c'è una chiamata in corso.
+h1194	Creare una lista di chiamata da una smart list o da un tag
+h1195	Chiamare un contatto dopo l'altro e registrare l'esito
+h1196	Fissare le richiamate come attività
+h1197	Sapere chi non viene chiamato dal dialer
+h1198	Telefonia: Power dialer
+h1199	Chiamate
+h1200	Dati degli ultimi 30 giorni: conversazioni analizzate, quota di parlato dei collaboratori, parole riempitive e sentiment. L'analisi di ogni chiamata è **disattivata** per impostazione predefinita, perché richiede l'invio dell'audio al tuo provider vocale.
+h1201	Appena vengono analizzate delle conversazioni, qui compaiono i dati.
+h1202	Registrazione o trascrizione
+h1203	Carica la registrazione di una riunione (solo confermando che tutti i partecipanti hanno acconsentito) oppure incolla una trascrizione già pronta da Teams, Zoom o Meet. Le registrazioni vengono eliminate dopo la trascrizione.
+h1204	Il pulsante è in alto nella pagina.
+h1205	Cerca nel titolo, nel riepilogo e nella trascrizione e filtra per sentiment o fonte. Le chiamate registrate le analizzi nel registro chiamate con ✨.
+h1206	La ricerca è in alto nella pagina.
+h1207	Ogni riga: titolo, contatto, durata, sentiment e un estratto del riepilogo. Clicca su una conversazione per vedere riepilogo, attività, metriche, valutazione e trascrizione.
+h1208	Ancora nessuna conversazione analizzata.
+h1209	Riepilogo
+h1210	Sintesi, prossimo passo, temi e obiezioni. Compare anche nella cronologia del contatto.
+h1211	Apri una conversazione analizzata.
+h1212	I numeri della conversazione
+h1213	Quota di parlato (per le registrazioni con una traccia audio per ciascuna parte), monologo più lungo, domande, parole riempitive ogni 100 parole e velocità di eloquio.
+h1214	Impegni concreti presi durante la conversazione: chi ed entro quando. Con un clic diventano un'attività; attivando l'opzione nelle impostazioni, per la tua parte succede anche in automatico.
+h1215	Scorecard
+h1216	L'IA propone per ogni criterio un voto con motivazione e citazione; un responsabile verifica e corregge. Nel voto complessivo conta, per ogni criterio, il voto del responsabile, altrimenti quello dell'IA.
+h1217	Gestisci le scorecard
+h1218	Criteri con peso, modelli per vendite e servizio clienti e un'analisi per criterio e persona: per il coaching, non per fare classifiche.
+h1219	Far analizzare una conversazione, in automatico o a mano
+h1220	Leggere riepilogo, attività e metriche
+h1221	Caricare una registrazione o una trascrizione
+h1222	Valutare e verificare le conversazioni con una scorecard
+h1223	Telefonia: analisi delle conversazioni
+h1224	Viste con i numeri
+h1225	A sinistra vedi quante conversazioni sono in attesa in ogni vista: “Assegnate a me”, “Non assegnate”, “Posticipate”, “SLA a rischio” e “Menzioni”. Un clic filtra l'elenco.
+h1226	I responsabili a colpo d'occhio
+h1227	Ogni riga mostra chi è responsabile e diventa rossa o gialla quando una scadenza di risposta è vicina o è stata superata. Con le caselle a sinistra modifichi più conversazioni insieme.
+h1228	Assegnazione e stato
+h1229	Sopra ogni conversazione: chi è il responsabile, lo stato (Aperta, In attesa, Completata), il posticipo e la priorità. Ogni modifica compare come riga grigia nella cronologia.
+h1230	Apri prima una conversazione dall'elenco.
+h1231	Assegna a me
+h1232	Scegli una persona o un team, oppure “A me”. La persona riceve una notifica push. D'ora in poi i nuovi messaggi vanno a lei, a meno che non sia assente.
+h1233	Posticipa
+h1234	Non adesso? Rimanda la conversazione a più tardi: stasera, domattina o a un orario a tua scelta. Torna da sola, oppure subito se il contatto scrive di nuovo.
+h1235	Nota interna
+h1236	Le note sono gialle e solo per il team. Con @Name avvisi qualcuno del team, che trova la conversazione in “Menzioni”. Il contatto non ne vede mai nulla.
+h1237	Chi sta scrivendo?
+h1238	Se qualcuno del team apre la stessa conversazione, qui compare “Anna sta guardando questa conversazione”, e “sta scrivendo…” appena inizia a digitare. Così non rispondono mai in due.
+h1239	Questo avviso compare solo quando qualcun altro ha aperto la stessa conversazione.
+h1240	La mia disponibilità
+h1241	Metti in pausa le nuove assegnazioni, inserisci gli orari di lavoro o un'assenza. Chi è in pausa o assente non riceve assegnazioni, nemmeno gli appuntamenti in round robin.
+h1242	Regole e scadenze
+h1243	Qui imposti come vengono distribuite le nuove conversazioni, entro quando bisogna rispondere e quando le conversazioni si chiudono da sole.
+h1244	Assegna automaticamente
+h1245	A mano, a turno o in base al minor carico di lavoro: su tutto il team, in un team o tra persone selezionate. Le regole sottostanti mandano ad es. WhatsApp ad Anna o i contatti VIP a Ben.
+h1246	Scadenze di risposta
+h1247	Attiva le scadenze per la prima risposta e per ogni risposta successiva, calcolate sugli orari di apertura. Quando la scadenza si avvicina o viene superata, il responsabile viene avvisato e un workflow può gestire l'escalation.
+h1248	Disponibilità del team
+h1249	Chi è raggiungibile, in pausa o assente? Le ferie approvate nell'area Personale vengono conteggiate automaticamente.
+h1250	Numeri
+h1251	Risposte per persona, tempo medio di risposta e quante volte è stata rispettata la scadenza, per qualsiasi periodo. Nei report trovi di più.
+h1252	Usare viste come “Assegnate a me” e “SLA a rischio”
+h1253	Assegnare una conversazione, impostarla su “In attesa” o posticiparla
+h1254	Scrivere note interne con @menzione: il contatto non le vede mai
+h1255	Impostare regole, scadenze di risposta e disponibilità
+h1256	Posta in arrivo del team
+h1257	Più di una persona
+h1258	Ogni calendario ora ha un tipo: **Round robin** distribuisce le prenotazioni a turno, **Collettivo** prenota tutti insieme, **Gruppo** ha posti e una lista d'attesa. In più: domande, pagamento e link video.
+h1259	Vai ai calendari
+h1260	Tipo, team e pagamento si impostano nel calendario stesso.
+h1261	Oltre alle schede già note ci sono **Tipo e team**, **Domande**, **Pagamento** e **Video e regole**.
+h1262	Crea prima un calendario: le nuove schede compaiono appena è salvato.
+h1263	Scegli il tipo
+h1264	Tocca una card. Con il round robin decidi anche se offrire ogni orario libero o distribuire in modo equo, e se le persone ne ricevono in quantità diverse.
+h1265	Apri prima un calendario da modificare.
+h1266	Chi partecipa alle prenotazioni? Peso, orari propri e connessione al calendario per ogni persona: gli appuntamenti nel calendario Google o Outlook bloccano la prenotazione, anche quelli privati.
+h1267	Il team esiste per round robin, collettivo e gruppo.
+h1268	Domande
+h1269	Prima della prenotazione chiedi ciò che ti serve sapere: testo, scelta, caselle di controllo, obbligatori se vuoi.
+h1270	Clicca su **Domande**.
+h1271	Le tue domande
+h1272	Le risposte compaiono nell'appuntamento e si possono usare in email e workflow. Con le frecce cambi l'ordine.
+h1273	Pagamento
+h1274	L'appuntamento può diventare valido solo dopo un pagamento: prezzo pieno o acconto tramite Stripe.
+h1275	Clicca su **Pagamento**.
+h1276	Prezzo e rimborso
+h1277	L'appuntamento è riservato durante il pagamento e poi confermato, con la fattura pagata. In caso di annullamento, {brand} rimborsa automaticamente o avvisa il team.
+h1278	Video e regole
+h1279	I link di Google Meet, Teams o Zoom vengono creati automaticamente, altrimenti vale il tuo luogo fisso.
+h1280	Clicca su **Video e regole**.
+h1281	Link video e scadenze
+h1282	Più sotto stabilisci entro quando i clienti possono annullare o spostare online e scrivi il testo su annullamento e rimborso che compare nella pagina di prenotazione.
+h1283	Con “Salva” tutto vale subito nella pagina di prenotazione. I calendari senza nuove impostazioni mantengono la loro pagina di prima.
+h1284	Moduli di routing
+h1285	Una domanda come “Come possiamo aiutarti?” porta i visitatori al calendario giusto. La risposta compare poi nell'appuntamento.
+h1286	Chiudi la finestra e clicca su **Moduli di routing**.
+h1287	Scegliere il tipo di un calendario: Singolo, Round robin, Collettivo o Gruppo
+h1288	Impostare domande e pagamento nella prenotazione
+h1289	Definire link video automatici e regole di annullamento
+h1290	Creare un modulo di routing verso il calendario giusto
+h1291	Calendari di team
+h1292	Pianificazione progetti
+h1293	Qui pianifichi progetti con attività, sottoattività, date e dipendenze, per te e il tuo team. Ogni progetto appartiene a questo sub-account e si può assegnare a un cliente.
+h1294	I tuoi progetti
+h1295	Ogni riquadro mostra avanzamento, attività scadute, la prossima scadenza e il tempo registrato. “Generale” raccoglie tutte le attività senza un progetto proprio, comprese quelle dell'elenco attività semplice.
+h1296	Qui non c'è ancora nessun progetto: lo crei subito.
+h1297	Nuovo progetto
+h1298	Un progetto si avvia da zero o da un modello. Sono inclusi “Onboarding cliente” e “Progetto sito web”; puoi salvare i tuoi modelli da qualsiasi progetto.
+h1299	Clicca su **+ Nuovo progetto**.
+h1300	Scegli un modello
+h1301	Un modello porta con sé attività, sottoattività, dipendenze, stati e date. Le date si calcolano dalla data di inizio che compare più sotto.
+h1302	Dai un nome al progetto, per esempio quello del cliente o della campagna.
+h1303	Scrivi un nome.
+h1304	Crea
+h1305	Contatto, azienda e opportunità sono facoltativi: così il progetto compare poi nelle loro schede e nel portale clienti.
+h1306	Clicca su **Crea progetto**.
+h1307	Una pianificazione, cinque viste
+h1308	Lista, board, calendario, Gantt e carico di lavoro mostrano le stesse attività, ognuna come ti serve in quel momento. Nella scheda “Impostazioni” trovi stati, sezioni, campi personalizzati e automazioni.
+h1309	Filtra e memorizza
+h1310	Filtra per persona, stato, priorità, scadenza o tag. Con “Salva vista” memorizzi una combinazione: per te o, se sei responsabile del team, per tutto il team.
+h1311	La board
+h1312	La board ha una colonna per ogni stato. Trascina le card in un'altra colonna o in un'altra posizione.
+h1313	Clicca su **Board**.
+h1314	Trascina le card
+h1315	Ogni card mostra scadenza, priorità, sottoattività, checklist e responsabili. Un clic apre l'attività con commenti, allegati, dipendenze e tempo. Con Alt + tasto freccia puoi farlo anche da tastiera.
+h1316	Il diagramma di Gantt
+h1317	Il Gantt mostra quando si svolge cosa e cosa dipende da cosa, con sezioni, sottoattività e milestone.
+h1318	Clicca su **Gantt**.
+h1319	Trascina le barre
+h1320	Sposta le barre, cambia la durata dai bordi, trascina il punto all'estremità su un'altra attività e il collegamento è fatto. Le attività dipendenti si spostano automaticamente di conseguenza.
+h1321	Percorso critico
+h1322	Il rosso segna le attività che si susseguono senza margine: se una ritarda, si sposta la fine del progetto. Con “Baseline” salvi le date di oggi come termine di confronto.
+h1323	Zoom

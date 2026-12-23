@@ -1,0 +1,228 @@
+s1707	Ci sono ancora lookalike di questo pubblico: elimina prima quelli
+s1708	Meta non è ancora connesso
+s1709	Google Ads non è ancora connesso
+s1710	Campagna non trovata
+s1711	La campagna non è ancora stata creata: prima verificala e creala
+s1712	Una campagna creata non si può più modificare qui: budget e stato dalla lista, tutto il resto in Meta o Google Ads
+s1713	Una campagna già creata va eliminata in Meta o Google Ads: qui puoi metterla in pausa
+s1714	Manca il budget (amount_cents)
+s1715	Ancora nessun account pubblicitario connesso
+s1716	Si può fare solo dall'interfaccia dopo l'accesso, non con chiave API, MCP o agente
+s1717	ID app Meta: solo cifre
+s1718	L'App Secret di Meta non sembra valido
+s1719	Il developer token non sembra valido
+s1720	La connessione è possibile solo dopo l'accesso nel browser
+s1721	L'agenzia non ha ancora inserito un'app Meta (Annunci → Connessioni → Agenzia)
+s1722	L'agenzia non ha ancora inserito un'app Google (Agenzia → Integrazioni)
+s1723	Manca il developer token di Google Ads (Annunci → Connessioni → Agenzia)
+s1724	Questo account pubblicitario non è raggiungibile con questo accesso
+s1725	Questa pagina Facebook non è raggiungibile con questo accesso
+s1726	Scegli prima un account pubblicitario
+s1727	Questo pixel non appartiene all'account pubblicitario
+s1728	Questo account Google Ads non è raggiungibile con questo accesso
+s1729	Attiva almeno un evento con un'azione di conversione
+s1730	Le conversioni offline sono disattivate
+s1731	Voce non trovata
+s1732	Google Ads non è connesso (Annunci → Connessioni)
+s1733	Questa chiave è in sola lettura
+s1734	Il Verify Token non corrisponde
+s1735	Manca hub.challenge
+s1736	Firma non valida
+s1737	Scegli prima una pagina Facebook (Annunci → Connessioni), connettendola con l'opzione “Moduli lead”
+s1738	L'importazione dei lead è disattivata
+s1739	Per i moduli istantanei serve una pagina Facebook: connettila in Annunci → Connessioni con l'opzione “Moduli lead”
+s1740	Link alla privacy: indirizzo con https://
+s1741	Link di ringraziamento: indirizzo con https://
+s1742	Modulo non trovato
+s1743	Il modulo è usato dalla campagna “{v0}”
+s1744	Al massimo 50 regole per sub-account
+s1745	Regola non trovata
+s1746	L'assistente IA non è disponibile
+s1747	Descrivi in breve cosa viene pubblicizzato o scegli una pagina di funnel
+s1748	L'IA non ha restituito proposte utilizzabili: riprova
+s1749	ID account pubblicitario: solo cifre (va bene anche act_123…)
+s1750	ID pixel/dataset: solo cifre
+s1751	Per la Conversions API manca l'ID pixel/dataset
+s1752	Nessun consenso (marketing): non inviato
+s1753	Inserisci un indirizzo email valido
+s1754	Questa email è già iscritta a questo programma
+s1755	Codice già assegnato
+s1756	IBAN non valido
+s1757	Provvigione: importo in centesimi ≥ 0
+s1758	Link di destinazione: indicalo con https://
+s1759	Indirizzo già assegnato
+s1760	Scegli un affiliato
+s1761	Già versato: crea uno storno manuale
+s1762	È incluso in un versamento aperto: elimina prima il versamento
+s1763	Per il file SEPA manca il tuo IBAN (Impostazioni → Fatture)
+s1764	Nessun versamento con IBAN valido
+s1765	Scegli un programma
+s1766	Ricarica la pagina e riprova.
+s1767	Troppi tentativi: riprova più tardi.
+s1768	Accetta le condizioni.
+s1769	Troppi tentativi: riprova tra qualche minuto.
+s1770	Inserisci un indirizzo email valido.
+s1771	Questo link è scaduto o è già stato usato.
+s1772	Il link deve iniziare con https:// o /
+s1773	Annuncio non trovato
+s1774	Solo per chi ha effettuato l'accesso
+s1775	L'indirizzo dell'immagine deve iniziare con https://
+s1776	Nessun accesso a “{v0}”
+s1777	Questo dominio è già assegnato
+s1778	Snapshot non trovato
+s1779	L'email di accesso è già in uso
+s1780	Nessun accesso al sub-account di destinazione
+s1781	Solo dopo l'accesso: un agente IA appartiene a una persona.
+s1782	Descrivi in una o due frasi cosa deve fare l'agente.
+s1783	L'agente IA non è disponibile.
+s1784	Troppe bozze IA in poco tempo: riprova tra qualche minuto.
+s1785	Bozza IA non trovata
+s1786	Questa bozza IA è già stata salvata.
+s1787	Manca il token del Bridge
+s1788	Questo Bridge non è (più) associato: associalo di nuovo.
+s1789	Il Bridge è disattivato per questa agenzia.
+s1790	L'associazione è possibile solo dopo l'accesso nel browser.
+s1791	Il Bridge è disattivato per questa agenzia (admin dell'agenzia: Agenti IA → Bridge).
+s1792	Dispositivo non trovato
+s1793	Modello: scrivi l'ID modello come lo conosce la CLI (ad es. claude-sonnet-5-5).
+s1794	Script del Bridge non trovato
+s1795	Codice non valido o scaduto: creane uno nuovo in HyperLevel.
+s1796	Codice già usato.
+s1797	Account non trovato
+s1798	Elaborazione non trovata
+s1799	Token non valido o elaborazione terminata
+s1800	Il tuo Bridge non è connesso al momento: avvia “gohigh-bridge” sul tuo computer.
+s1801	Il Bridge non ha risposto in tempo.
+s1802	Scegli almeno uno strumento.
+s1803	Solo dopo l'accesso (non con una chiave API)
+s1804	Crea le chiavi dopo aver effettuato l'accesso nel browser.
+s1805	Le azioni Custom GPT sono disattivate per questa agenzia.
+s1806	Solo un admin dell'agenzia può approvare invii, eliminazioni e pagamenti.
+s1807	Chiave non trovata
+s1808	Conversazione non trovata
+s1809	Pianificazioni come lista
+s1810	Questa connessione al modello qui non esiste (oppure non gestisce testo).
+s1811	Modello: usa l'ID modello del provider.
+s1812	Solo un admin dell'agenzia può disattivare la conferma per invii, eliminazioni e pagamenti.
+s1813	Solo gli admin possono scegliere “Team dell'agenzia”.
+s1814	La risposta automatica nella posta in arrivo richiede il permesso “Impostazioni”.
+s1815	Scegli almeno un canale per la risposta automatica.
+s1816	Agente non trovato
+s1817	Serve l'accesso
+s1818	Solo la persona che ha creato questo agente può modificarlo.
+s1819	Modello non trovato
+s1820	Questo non è un agente IA esportato (format “gohigh-agent”).
+s1821	Pianificazione non trovata
+s1822	Manca contact_id (oppure blocked = true per un orario bloccato)
+s1823	Lo stato può essere solo confirmed, showed o noshow; per annullare usa ghl_cancel_appointment
+s1824	Niente da modificare: indica start, end, status, title o notes
+s1825	Niente da modificare
+s1826	Il contatto non ha un indirizzo email
+s1827	L'agente IA non può farlo: fallo tu nell'interfaccia.
+s1828	Troppe note: elimina prima quelle vecchie (remember action delete).
+s1829	Sono consentiti immagini (PNG, JPG, WebP, GIF), CSV, testo, Markdown e JSON.
+s1830	Il file è vuoto
+s1831	File troppo grande (al massimo 8 MB)
+s1832	File non trovato
+s1833	Il tuo abbonamento ChatGPT non è connesso, non è abilitato per l'agente o qui non è consentito (solo tu, nella chat nel browser). Controlla Impostazioni → Provider IA.
+s1834	Nessun modello di testo connesso. Crea una connessione in Impostazioni → Provider IA (BYOK), ad es. OpenAI, Anthropic, Gemini, OpenRouter, Groq o un modello locale (Ollama).
+s1835	Il Bridge non è disponibile.
+s1836	Il Bridge funziona solo nella chat con te, non per le automazioni.
+s1837	L'agente IA è disattivato per questo sub-account (Impostazioni → Agente IA).
+s1838	Manca il messaggio
+s1839	L'agente sta ancora lavorando in questa conversazione: attendi o fermalo.
+s1840	Questa conferma non è tua.
+s1841	Gestisci le approvazioni richieste dalle automazioni in Agenti IA → Approvazioni.
+s1842	Questa conferma è già stata usata o è scaduta.
+s1843	La conferma è scaduta: affida di nuovo il compito.
+s1844	Codice di conferma non valido.
+s1845	L'azione è cambiata: controlla di nuovo.
+s1846	Questa conferma non corrisponde più allo stato della conversazione.
+s1847	Questa conferma è già stata usata.
+s1848	Strumento {v0} non trovato
+s1849	Questo strumento invia, elimina o paga, e manca l'approvazione per farlo.
+s1850	Questo accesso è in sola lettura.
+s1851	L'agente richiede l'accesso (chiave API: POST /api/agent/run).
+s1852	Con una chiave, indica agent_id (l'agente opera con i permessi di chi l'ha creato).
+s1853	Agente non trovato o non abilitato
+s1854	Approvazione non trovata
+s1855	L'assistente IA è disattivato (Impostazioni → Assistente IA).
+s1856	Nessuna chiave API {v0} salvata (Impostazioni → Assistente IA).
+s1857	Contatto non trovato
+s1858	Manca conversation_id o contact_id
+s1859	Conversazione non trovata
+s1860	Pipeline non trovata
+s1861	Fase non trovata
+s1862	Scegli una pipeline per le opportunità
+s1863	Non sembra una chiave API Anthropic (inizia con sk-ant-).
+s1864	Per attivarlo, inserisci prima una chiave {v0}API.
+s1865	Inserisci prima una chiave API.
+s1866	Ancora nessun messaggio da riassumere
+s1867	Il riepilogo dell'IA era inutilizzabile ({v0}): riprova.
+s1868	Calendario non abilitato. Consentiti: {v0}
+s1869	Connessione non trovata
+s1870	Prezzo per milione di token: 0–1000 dollari USA
+s1871	Il modello HTTP esiste solo per “Personalizzato (HTTP)”.
+s1872	Modello HTTP: JSON non valido.
+s1873	Modello HTTP: manca “url”.
+s1874	Modello HTTP: al massimo 16 KB.
+s1875	Solo un admin dell'agenzia può consentire le reti locali.
+s1876	Inserisci l'indirizzo della risorsa Azure (https://<name>.openai.azure.com).
+s1877	Inserisci l'indirizzo del server (ad es. https://…/v1).
+s1878	L'indirizzo contiene ancora un segnaposto tra parentesi graffe {geschweiften Klammern}: sostituiscilo con l'ID del tuo account o workspace.
+s1879	Per {v0} l'indirizzo è fisso.
+s1880	La chiave nell'indirizzo (query) funziona solo con i provider di immagini, video e audio.
+s1881	Indica il nome dell'header per la chiave.
+s1882	Indica il nome del parametro URL per la chiave (ad es. key).
+s1883	Nome del parametro non valido.
+s1884	Nome dell'header non valido.
+s1885	Header aggiuntivi come {"Name": "Wert"} (nome: valore)
+s1886	L'header “{v0}” non è consentito.
+s1887	Funzionalità come lista
+s1888	Scegli almeno una funzionalità.
+s1889	{v0} non è un provider di testo: per il testo crea una connessione compatibile con OpenAI.
+s1890	Modelli per funzionalità come {"text": "…"}
+s1891	Modello “{v0}”: usa l'ID modello del provider (lettere, cifre, . _ - : / @ +).
+s1892	Inserisci il nome del deployment come modello di testo.
+s1893	La chiave contiene spazi o è troppo lunga.
+s1894	Non sembra una chiave Anthropic (inizia con sk-ant-).
+s1895	Inserisci la chiave API.
+s1896	Il secret del webhook esiste solo con i provider di immagini, video e audio.
+s1897	Il secret del webhook contiene spazi o è troppo lungo.
+s1898	Solo un admin gestisce le connessioni dell'agenzia.
+s1899	Solo un admin può cambiare l'assegnazione dell'agenzia.
+s1900	“{v0}” non supporta {v1}.
+s1901	Solo un admin può cambiare il livello di ragionamento dell'agenzia.
+s1902	Area sconosciuta: {v0} (consentite: {v1}).
+s1903	Modello: inserisci l'ID modello di OpenAI, ad es. gpt-5-mini
+s1904	Non sembra una chiave API OpenAI (inizia con sk-).
+s1905	Inserisci prima una chiave API OpenAI.
+s1906	Progetto non trovato
+s1907	Indirizzo: 3–48 caratteri, solo a–z, 0–9 e trattini, non all'inizio né alla fine.
+s1908	Questo indirizzo è già assegnato.
+s1909	Nel cloud i domini personalizzati per le app di AI Studio non sono ancora disponibili: usa l'indirizzo /apps/.
+s1910	Questo dominio è già assegnato.
+s1911	Build non riuscita, nulla è stato pubblicato: {v0}
+s1912	Questa app non è (più) pubblicata.
+s1913	Anteprima scaduta: ricarica
+s1914	Ancora nessuna build
+s1915	Al massimo 50 progetti per sub-account.
+s1916	Versione non trovata
+s1917	Nessun modello di testo connesso: crea una connessione (Claude, OpenAI, OpenRouter…) in Impostazioni → Provider IA.
+s1918	In questo progetto è già in corso una richiesta.
+s1919	L'accesso con abbonamento è personale e funziona solo dopo l'accesso nel browser (non con una chiave API).
+s1920	Troppi tentativi di accesso: riprova tra un'ora.
+s1921	L'accesso è scaduto o non è stato avviato: clicca di nuovo su “Accedi con ChatGPT”.
+s1922	Troppi tentativi con questo accesso: ricomincia.
+s1923	Impossibile continuare l'accesso: ricomincia.
+s1924	Non hai connesso nessun abbonamento ChatGPT.
+s1925	Modello: scegli l'ID modello dalla lista.
+s1926	Il tuo abbonamento ChatGPT non è connesso.
+s1927	Chiave non valida o revocata
+s1928	Crea le chiavi solo dopo l'accesso nel browser
+s1929	Chiave sconosciuta: incolla la chiave di un sub-account (pghl_…)
+s1930	Questa chiave appartiene a un altro sub-account
+s1931	Chiave sconosciuta (pghla_… o pghl_…)
+s1932	Nessuna istanza trovata per questo indirizzo
+s1933	Manca il record TXT: {v0}.{v1} → "{v2}"
+s1934	L'istanza non risponde a /.well-known/gohyperlevel-app.json

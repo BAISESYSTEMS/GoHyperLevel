@@ -1,0 +1,153 @@
+h665	La vista agenzia
+h666	In **Agenzia** vedi tutti i progetti e i clienti in una volta, più modelli, domini, white label, integrazioni e registro.
+h667	Ricerca rapida
+h668	La ricerca trova contatti e opportunità nel sub-account selezionato. Bastano due lettere.
+h669	Salta con Ctrl+K
+h670	La barra dei comandi ti porta a ogni progetto, pagina, documento e sessione Claude.
+h671	Clicca su **Vai** (o premi Ctrl+K).
+h672	Digita e premi Invio
+h673	Digita il nome di un progetto o ad es. “Fatture” e premi Invio. Con Esc chiudi di nuovo la barra.
+h674	La barra è già di nuovo chiusa: nessun problema. Ctrl+K la riapre quando vuoi.
+h675	Aiuto in ogni pagina
+h676	Il **?** ti mostra il tour adatto alla pagina attuale. Così impari proprio quando ti serve.
+h677	L'Academy
+h678	Qui trovi tutti i tour, la guida completa “Prendere in mano l'azienda”, i tuoi badge e il manuale da stampare.
+h679	Il tuo account
+h680	In basso a sinistra ci sono il tuo nome ed “Esci”. Password, accesso a due fattori e tema chiaro/scuro si impostano in **Impostazioni → Il mio account**.
+h681	Dove sono il menu, il selettore dei progetti e la ricerca
+h682	Saltare ovunque con **Ctrl+K**
+h683	Avviare il tour giusto con il **?** in alto a destra
+h684	Dove sono l'Academy e il tuo account
+h685	Panoramica di tutte le funzioni
+h686	La guida completa
+h687	“Prendere in mano l'azienda” ti guida in 14 capitoli attraverso tutto ciò che serve per gestire l'azienda. Ogni capitolo si può seguire separatamente e riprendere più tardi.
+h688	Tour dei moduli
+h689	Per ogni area c'è un breve tour di 5–15 passaggi. Quelli completati hanno un ✓, quelli iniziati un “Continua”.
+h690	Badge
+h691	Per i tour completati ci sono i badge e, alla fine, “Azienda presa in mano”.
+h692	Svuota prima il campo di ricerca, poi vedrai i badge.
+h693	L'azienda di prova
+h694	Un sub-account a sé con clienti inventati. Lì puoi provare tutto senza scrivere a clienti veri: email e SMS vengono solo salvati.
+h695	Mostra cosa è configurato e cosa manca ancora, chi ha accesso e cosa è urgente. Segreti come le password non vengono mai mostrati.
+h696	L'intera guida completa come documento da stampare o in PDF: comoda per il passaggio di consegne.
+h697	Cercare
+h698	Cerchi qualcosa di preciso? Digita una parola chiave: i tour vengono filtrati subito.
+h699	Digita ad es. “Fattura”.
+h700	Avviare e riprendere la guida completa
+h701	Cercare e ripetere i tour dei moduli
+h702	Esercitarsi senza rischi nell'**azienda di prova**
+h703	Stampare il manuale o salvarlo in PDF
+h704	Academy
+h705	Perché prima la configurazione?
+h706	Tutto ciò che {brand} invia (fatture, email, preventivi, centro assistenza) prende da qui nome, indirizzo, logo e dati fiscali. Dieci minuti adesso ti risparmiano ogni correzione futura.
+h707	Nome, indirizzo, fuso orario, sito web e logo. Per una GmbH va indicato il nome completo dell'azienda con la forma giuridica, per le ditte individuali il tuo nome.
+h708	Dati di fatturazione e fiscali
+h709	Codice fiscale o partita IVA (USt-IdNr.), coordinate bancarie, regime di piccola impresa sì/no, termine di pagamento e numerazione. Ciò che scrivi qui compare su ogni fattura: nel dubbio confrontati con il commercialista.
+h710	Il team
+h711	Ogni persona ha un accesso proprio: mai password condivise. Gli admin vedono tutto; i membri solo le aree che spunti (ad es. solo assistenza o solo vendite).
+h712	Accesso a due fattori
+h713	Obbligatorio per te che hai fondato l'azienda: attiva la 2FA e metti i codici di backup nel password manager.
+h714	Il tuo compito da 10 minuti
+h715	Inserisci dati aziendali, logo e dati fiscali, invita una persona con permessi limitati (ad es. solo assistenza) e attiva la 2FA.
+h716	Passa in rassegna le tre schede **Azienda**, **Fatture** e **Team** una volta dall'alto in basso.
+h717	Curare i dati aziendali e il branding
+h718	Inserire i dati fiscali e di fatturazione per fatture corrette
+h719	Invitare i colleghi con esattamente le aree che servono loro
+h720	Company playbook
+h721	La tua pipeline clienti
+h722	Con il modello HQ c'è **Clienti (Cloud)**: Lista d'attesa → Periodo di prova → Cliente → Disdetto / Recupero. In più **Partner agenzie** e **Stampa e influencer**.
+h723	Una pipeline è una previsione
+h724	Ogni card è un'opportunità con un valore. Chi cura la pipeline ogni giorno vede nella Dashboard cosa entrerà il mese prossimo; chi non lo fa tira a indovinare.
+h725	Punti per il comportamento (modulo, clic, appuntamento) e per le caratteristiche (dimensione del team, piano). Ordina i contatti per score e chiama prima i più caldi.
+h726	Sequenze e preventivi
+h727	Le sequenze sono serie di email personali che si fermano appena qualcuno risponde. I preventivi li invii con voci, firma online e acconto facoltativo.
+h728	Vendere in modo onesto
+h729	Niente scarsità artificiale, niente sconti inventati. In una piccola azienda la tua reputazione è lo strumento di vendita più importante: per questo le email modello sono volutamente semplici.
+h730	Crea tre contatti veri come opportunità in **Clienti (Cloud)**, spostane uno in **Periodo di prova** e scrivi un preventivo per il piano Team & Company.
+h731	Apri **Opportunità** e crea la prima opportunità.
+h732	Leggere e curare la pipeline clienti
+h733	Chiamare prima i contatti più caldi con il lead scoring
+h734	Usare sequenze e preventivi per la vendita personale
+h735	Prima i moduli
+h736	Il modello HQ include **Lista d'attesa e newsletter** (double opt-in), **Richiesta demo**, **Supporto** e **Richiesta di funzione**. Ogni modulo ha un link e un codice di incorporamento.
+h737	Funnel e sito web
+h738	Per iniziare bastano una landing page con una promessa chiara e un modulo. Gli A/B test convengono solo da alcune centinaia di visite a settimana.
+h739	Campagne email
+h740	Newsletter solo a contatti con consenso confermato. Meglio qualcosa di utile una volta a settimana che pubblicità ogni giorno.
+h741	Programma i post con una settimana di anticipo, meglio se come bozza che approvi il lunedì.
+h742	Attribuzione
+h743	Quale fonte porta lead, quale porta clienti? Solo così sai dove va messo il budget di marketing.
+h744	Incorpora il modulo **Lista d'attesa e newsletter** nel tuo sito web, iscriviti e conferma l'email di double opt-in.
+h745	Apri **Moduli**, copia il codice di incorporamento e testa l'iscrizione.
+h746	Mettere sul sito web un modulo con double opt-in
+h747	Programmare newsletter e post social
+h748	Vedere con l'attribuzione quale fonte porta clienti
+h749	Una posta in arrivo per tutto
+h750	Email, chat, WhatsApp, SMS e chiamate arrivano tutti qui. Le conversazioni servono per risposte rapide, i ticket per richieste con scadenza.
+h751	Ticket con SLA
+h752	Il modulo **Supporto** crea ticket. Due workflow HQ avvisano quando una scadenza è a rischio o è stata violata.
+h753	Scadenze realistiche
+h754	Prometti solo ciò che puoi mantenere. Hai fondato l'azienda senza soci? Allora meglio “prima risposta entro un giorno lavorativo” che un'ora che non riesci a rispettare.
+h755	Il modello crea quattro bozze: cloud o self-hosting, prezzi, migrazione da HighLevel, GDPR/DPA. Leggile, adattale e pubblicale.
+h756	La regola d'oro
+h757	Ogni domanda che arriva due volte diventa un articolo di assistenza. Così, col tempo, la knowledge base risponde per te a metà dei ticket.
+h758	Adatta le scadenze, pubblica due dei quattro articoli di assistenza e mandati un ticket con il modulo **Supporto**.
+h759	Apri **Knowledge base** e pubblica l'articolo “Quanto costa HyperLevel?”.
+h760	Distinguere posta in arrivo e ticket
+h761	Impostare gli SLA in modo che siano realistici
+h762	Riempire la knowledge base con le domande più frequenti
+h763	Le fatture escono come PDF con fattura elettronica incorporata (ZUGFeRD) o come XRechnung. Le fatture finalizzate non si possono modificare: si correggono con una nota di credito.
+h764	Addebito diretto SEPA
+h765	Per i clienti senza carta: raccogli il mandato online, genera il file di addebito e caricalo nell'home banking. Senza provider di pagamento.
+h766	Solleciti
+h767	Un promemoria cordiale, poi i livelli di sollecito: in automatico, ma con la tua approvazione per l'ultimo livello.
+h768	Contabilità leggera e DATEV
+h769	Carica i giustificativi, abbina i movimenti bancari e ogni mese invia l'esportazione DATEV al commercialista. La contabilità prepara, il commercialista decide.
+h770	Calcolatore utili
+h771	Cosa resta di 49,99 €, 99,99 € e 199 € dopo IVA (USt), commissioni, costi e imposte? Crea uno scenario con i tuoi numeri veri: è una stima, non una consulenza fiscale.
+h772	Scrivi una fattura di prova intestata a te, attiva un livello di sollecito e crea nel Calcolatore utili uno scenario con i tuoi tre piani.
+h773	Apri il **Calcolatore utili** e parti dal modello “HyperLevel a scaglioni”.
+h774	Scrivere fatture elettroniche conformi all'obbligo
+h775	Configurare addebito diretto SEPA e solleciti
+h776	Generare l'esportazione DATEV per il commercialista
+h777	Verificare i prezzi con il Calcolatore utili
+h778	Tutto ciò che ha una data è un'attività, anche ciò che creano i workflow (chiamata di check-in nel periodo di prova, SLA a rischio).
+h779	Progetti
+h780	Il modello HQ crea il progetto **Routine CEO**: giro del mattino, review settimanale, giro roadmap, chiusura mensile, controllo trimestrale e annuale, tutti ricorrenti.
+h781	La roadmap come progetto
+h782	Crea un secondo progetto “Roadmap”: colonne Idee → Programmato → In lavorazione → Fatto. Le richieste di funzione con il tag roadmap:wunsch finiscono lì come attività.
+h783	Registro ore
+h784	Anche se l'azienda l'hai fondata tu, vale la pena registrare tutto per una settimana: quanto tempo va in assistenza, vendite, sviluppo? Capisci così cosa delegare o automatizzare per primo.
+h785	Meno è meglio
+h786	Bastano tre priorità a settimana. Tutto il resto è backlog, non una promessa.
+h787	Apri **Routine CEO**, adatta i giorni della settimana al tuo calendario e crea il progetto “Roadmap” con quattro colonne.
+h788	Apri **Progetti** e scegli **Routine CEO**.
+h789	Gestire progetti con board, lista e calendario
+h790	Creare routine ricorrenti come attività
+h791	Registrare e analizzare le ore
+h792	I workflow HQ
+h793	Nove workflow arrivano come **bozza**: lista d'attesa, onboarding del periodo di prova (giorno 0/1/3/7/12), fine del periodo di prova, diventato cliente, disdetta e recupero, due workflow SLA, richiesta di funzione, richiesta demo.
+h794	Prima testa, poi attiva
+h795	Ogni workflow ha una **simulazione**: mostra passo passo cosa succederebbe, senza inviare email. Attivalo solo quando l'invio email e i testi sono a posto.
+h796	Agenti IA
+h797	Un agente riceve solo gli strumenti che gli servono, ad es. “leggere i ticket, scrivere una bozza di risposta”. Inviare, eliminare o pagare resta a te.
+h798	Approvazioni e limiti
+h799	Regola per iniziare: l'IA scrive bozze, le persone inviano. Imposta un limite di costo, guarda il registro ogni settimana e dai i dati dei clienti solo a provider con un DPA.
+h800	Cosa automatizzare?
+h801	Automatizza ciò che hai fatto tre volte allo stesso modo e che, se va storto, non danneggia nessuno. Le conversazioni personali (disdette, reclami) restano personali.
+h802	Apri il workflow **Periodo di prova: onboarding**, fai una simulazione con te come contatto e solo dopo attivalo.
+h803	Apri **Automazioni** e scegli il workflow di onboarding.
+h804	Testare i workflow prima con una simulazione, poi attivarli
+h805	Usare agenti IA con strumenti limitati e approvazioni
+h806	Controllare nel registro cosa è successo in automatico
+h807	Il cockpit del CEO
+h808	Il modello HQ crea la Dashboard **Cockpit CEO (SaaS)**: MRR, ARR, abbonamenti attivi, periodi di prova in corso, lead → cliente, disdette, tasso SLA, lead per fonte.
+h809	Prima l'MRR
+h810	Il fatturato mensile ricorrente è l'unico numero che conta. Un SaaS giovane e sano cresce del 10–20% al mese; più del ritmo conta che la curva non torni a scendere.
+h811	Funnel e disdette
+h812	Il passaggio Periodo di prova → cliente dovrebbe stare al 15–25% (senza carta) o al 40–60% (con carta). Disdette sotto il 3% al mese. Ogni disdetta ha un motivo: è nel campo “Motivo della disdetta”.
+h813	La review settimanale (30 min)
+h814	Il lunedì, sempre uguale: 1. guarda i numeri (10 min), 2. annota tre anomalie, 3. discuti i ticket con SLA violato, 4. fissa tre decisioni per la settimana.
+h815	In automatico via email
+h816	In Report → Programmazioni ti fai inviare il cockpit ogni lunedì alle 8. Così la review comincia prima che tu apra l'app.
+h817	Apri il **Cockpit CEO**, programma l'invio per lunedì alle 8 e annota i tuoi tre numeri della settimana nell'attività “Review settimanale”.

@@ -1,4 +1,4 @@
-d1001	Airtable: aggiorna record
+d1001	Airtable: modifica record
 d1002	Crea o aggiorna contatti in HubSpot, senza servizi intermedi.
 d1003	Token di un'app privata HubSpot (Impostazioni → Integrazioni → App private, permesso crm.objects.contacts.write) in App → Connessioni dirette, oppure un'integrazione Nango.
 d1004	HubSpot → Impostazioni → Integrazioni → App private → crea un'app → ambiti “crm.objects.contacts.read” e “.write”.

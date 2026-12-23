@@ -1,0 +1,172 @@
+s5329	Testo del pulsante
+s5330	Link del pulsante (https)
+s5331	Altro URL webhook (facoltativo)
+s5332	Trello: crea card
+s5333	Crea una card in una lista di Trello.
+s5334	Lista (ID) vuota = lista predefinita della connessione. Titolo e descrizione con segnaposto, facoltativi scadenza e ID etichette (separati da virgole). Poi sono disponibili {{var.trello_card_url}} e {{var.trello_card_id}}.
+s5335	Lista (ID)
+s5336	Descrizione
+s5337	Scadenza
+s5339	Data o segnaposto; vuoto = nessuna scadenza.
+s5340	oppure tra … giorni
+s5341	ID etichette (separati da virgole)
+s5342	Posizione
+s5343	Facoltativo: ad es. salva l'ID/il link in un campo del contatto (custom.trello_link). Sempre disponibile anche come variabile.
+s5344	Asana: crea attività
+s5345	Crea un'attività in un progetto Asana.
+s5346	Progetto (gid) vuoto = progetto predefinito. Titolo/note con segnaposto, scadenza come data, responsabile come “me”, email o gid. Poi {{var.asana_task_url}}.
+s5347	Progetto (gid)
+s5348	Responsabile
+s5349	me  ·  nome@azienda.it
+s5350	ClickUp: crea attività
+s5351	Crea un'attività in una lista di ClickUp.
+s5352	Lista (ID) vuota = lista predefinita. Priorità da 1 (urgente) a 4 (bassa), responsabili come ID utente, tag separati da virgole. Poi {{var.clickup_task_url}}.
+s5353	Priorità
+s5354	Responsabili (ID utente)
+s5355	Tag
+s5356	Airtable: crea record
+s5357	Crea un record in una tabella Airtable.
+s5358	Base vuota = base predefinita. Tabella come nome o ID. Per ogni riga un campo (esattamente il nome della colonna) e un valore con segnaposto; Airtable converte i testi nel formato adatto (typecast). Poi {{var.airtable_record_id}}.
+s5359	Base (ID)
+s5360	Lead
+s5361	Nome del campo in Airtable
+s5363	Airtable: modifica record
+s5364	Modifica un record Airtable, per ID o cercato tramite un campo; se manca, puoi anche crearlo.
+s5365	Indica l'ID del record (recXXXX, ad es. {{var.airtable_record_id}}) oppure un campo di ricerca con il valore da cercare (viene modificato il primo risultato). Con “Crea se non trovato” diventa un upsert. {{var.airtable_found}} indica se è stato trovato.
+s5366	ID record
+s5368	oppure campo di ricerca
+s5369	Valore da cercare
+s5370	Crea se non trovato
+s5371	Notion: crea voce nel database
+s5372	Crea una voce (pagina) in un database Notion.
+s5373	Database come link o ID: deve essere condiviso con l'integrazione (Notion → ••• → Connessioni). Il titolo compila la colonna titolo; le altre righe impostano le colonne in base al nome (testo, numero, selezione, selezione multipla, stato, casella di spunta, data, email, telefono, URL). Poi {{var.notion_page_url}}.
+s5374	Database (link o ID)
+s5375	Altre colonne
+s5376	Colonna
+s5377	Google Sheets: aggiungi riga
+s5378	Aggiunge una nuova riga in fondo a un foglio Google.
+s5379	Usa la connessione Google del sub-account (App → Connessioni dirette → Google Sheets → “Connetti con Google”). Foglio come link o ID, facoltativa la scheda. Ogni riga qui sotto è una colonna da sinistra a destra (A, B, C…); valori con segnaposto. I testi che iniziano con “=” vengono salvati come testo, non come formula.
+s5380	Foglio (link o ID)
+s5381	Scheda
+s5382	Foglio1 (vuoto = prima scheda)
+s5383	Colonne (da sinistra)
+s5384	Google Sheets: modifica riga
+s5385	Cerca una riga tramite un valore in una colonna e ne modifica le celle, oppure la aggiunge.
+s5386	Colonna di ricerca (ad es. B) e valore da cercare (ad es. {{contact.email}}): viene modificata la prima riga corrispondente (maiuscole/minuscole non contano). Ogni riga qui sotto è una colonna (lettera) con il nuovo valore. “Aggiungi se non trovata” fa un upsert: la nuova riga riceve le celle nelle colonne indicate e il valore cercato nella colonna di ricerca.
+s5387	Colonna di ricerca
+s5388	Imposta celle
+s5389	Aggiungi se non trovata
+s5390	Google Calendar: crea evento
+s5391	Crea un appuntamento in Google Calendar (calendario connesso o Nango).
+s5392	Usa un calendario Google connesso (Impostazioni → Il mio account → Calendario Google o Outlook); se ce n'è uno solo, viene usato quello. ID calendario “primary” = calendario principale. Data e ora: tra X ore/giorni o in una data, più la durata in minuti. Se il passaggio si ripete con gli stessi dati (nuovo tentativo dopo un errore), non viene creato un secondo appuntamento. Con un partecipante, Google invia l'invito via email. Poi {{var.gcal_event_url}}.
+s5393	Connessione
+s5394	Vuoto = l'unica connessione Google attiva
+s5395	Oppure integrazione Nango
+s5396	google-calendar
+s5397	ID calendario
+s5398	Luogo / link
+s5400	Vuoto = l'ora del momento calcolato.
+s5401	Durata (minuti)
+s5402	Partecipante (email, facoltativo)
+s5403	HubSpot: crea contatto
+s5404	Crea un contatto in HubSpot; se esiste già (stessa email) viene aggiornato.
+s5405	L'email è obbligatoria. I campi vuoti non vengono trasferiti. Altre proprietà tramite il nome interno (HubSpot → Impostazioni → Proprietà), ad es. lifecyclestage = lead. Se il contatto esiste già, viene aggiornato; resta invariato se togli la spunta. Poi {{var.hubspot_contact_id}}.
+s5406	Email
+s5407	Nome
+s5408	Cognome
+s5409	Telefono
+s5410	Azienda
+s5411	Altre proprietà
+s5412	Nome interno
+s5413	lifecyclestage
+s5414	Aggiorna contatto esistente
+s5415	HubSpot: aggiorna contatto
+s5416	Modifica le proprietà di un contatto HubSpot, trovato tramite ID o email.
+s5417	Indica l'ID HubSpot oppure l'email da cercare. Vengono modificate solo le proprietà compilate. “Crea se non trovato” fa un upsert (serve l'email). {{var.hubspot_found}} indica se esisteva già.
+s5418	ID HubSpot
+s5420	oppure email da cercare
+s5421	Mailchimp: aggiungi all'audience
+s5422	Aggiunge un indirizzo email a un'audience Mailchimp (o lo aggiorna), se vuoi con tag.
+s5423	Solo per contatti che hanno dato il consenso! Con “Conferma via email (double opt-in)” Mailchimp invia prima un'email di conferma. I membri già disiscritti restano tali. I merge tag (FNAME, LNAME, PHONE ecc.) vengono compilati dai campi; altri tramite le righe. Tag separati da virgole. Poi {{var.mailchimp_status}}.
+s5424	Audience (ID)
+s5425	Stato per i nuovi membri
+s5426	Tag (separati da virgole)
+s5427	cliente, newsletter
+s5428	Altri merge tag
+s5429	Tag
+s5430	COMPANY
+s5431	Brevo: aggiungi contatto
+s5432	Crea o aggiorna un contatto in Brevo e lo inserisce nelle liste.
+s5433	Solo per contatti che hanno dato il consenso! ID delle liste separati da virgole (vuoto = liste predefinite della connessione). Il numero di telefono viene convertito in formato internazionale (attributo SMS). Altri attributi tramite il nome in maiuscolo (ad es. COMPANY). Poi {{var.brevo_contact_id}}.
+s5434	Liste (ID, separati da virgole)
+s5435	Altri attributi
+s5436	Attributo
+s5437	Shopify: crea codice sconto
+s5438	Genera un codice sconto nel negozio Shopify, in percentuale o a importo.
+s5439	Codice vuoto = lo genera HyperLevel (lo stesso in caso di ripetizione, non ne viene creato un secondo). Percentuale o importo fisso nella valuta del negozio, facoltativi ordine minimo, validità in giorni e limite di utilizzi. Predefinito: una volta per cliente. Poi {{var.discount_code}}, ad es. in un'email.
+s5440	Codice (vuoto = automatico)
+s5441	BENVENUTO10
+s5442	Titolo nell'admin di Shopify
+s5443	Sconto di benvenuto {{contact.name}}
+s5444	Ordine minimo
+s5445	Validità (giorni)
+s5446	Limite totale di utilizzi
+s5447	Una volta per cliente
+s5448	Shopify: recupera ordine
+s5449	Legge un ordine Shopify (numero o ID): stato, spedizione, totale, voci.
+s5450	Numero d'ordine come #1001 o l'ID lungo dell'ordine. Se non si trova nulla, il workflow continua e {{var.shopify_found}} è falso: verificalo con una condizione. Poi: shopify_order_status (paid, pending, refunded…), shopify_fulfillment (fulfilled, unfulfilled…), shopify_order_total, shopify_order_items, shopify_order_email.
+s5451	Ordine (numero o ID)
+s5453	WooCommerce: recupera ordine
+s5454	Legge un ordine WooCommerce: stato, totale, voci, metodo di pagamento.
+s5455	In WooCommerce il numero d'ordine è l'ID dell'ordine. Se non si trova nulla, il workflow continua e {{var.woo_found}} è falso. Poi: woo_order_status (pending, processing, completed, refunded…), woo_order_total, woo_order_items, woo_order_email, woo_payment_method.
+s5456	Numero d'ordine
+s5458	Calendly: annulla appuntamento
+s5459	Annulla un appuntamento Calendly e, se vuoi, comunica il motivo all'ospite.
+s5460	L'ID o l'URI dell'appuntamento (…/scheduled_events/<id>), di solito da un webhook Calendly tramite il trigger “Webhook in entrata” (ad es. {{event.payload.event}}). Il motivo viene inviato all'ospite. L'annullamento è irreversibile.
+s5461	Appuntamento (URI o ID)
+s5463	Motivo (inviato all'ospite)
+s5464	Typeform: recupera risposta
+s5465	Recupera una risposta Typeform (per ID, tramite ricerca o la più recente) e la mette a disposizione come variabili.
+s5466	ID del modulo dall'URL di Typeform. Con l'ID risposta (ad es. dal webhook di Typeform) esattamente quella risposta; altrimenti, con “Ricerca” (ad es. l'email del contatto), la prima corrispondente; senza nessuno dei due, la più recente. Le risposte sono disponibili come {{var.typeform.<referenz>}} (riferimento di ogni domanda in Typeform → Domanda → Impostazioni) e raccolte in {{var.typeform_text}} (“Domanda: risposta”).
+s5467	ID modulo
+s5468	AbC123xY
+s5469	ID risposta
+s5471	oppure cerca nelle risposte
+s5472	Zoom: crea meeting
+s5473	Crea un meeting Zoom programmato e restituisce il link di partecipazione.
+s5474	Argomento, data e ora (tra X ore/giorni o in una data, più l'orario) e durata. Host vuoto = l'host della connessione. Con la sala d'attesa (predefinita) l'host ammette i partecipanti uno alla volta. Poi {{var.zoom_join_url}}, {{var.zoom_meeting_id}} e {{var.zoom_password}}. Se il passaggio viene ripetuto dopo un errore, può essere creato un secondo meeting: Zoom non permette di evitarlo.
+s5475	Argomento
+s5476	Host (email, vuoto = predefinito)
+s5477	Sala d'attesa
+s5478	Stripe: crea cliente
+s5479	Crea un cliente in Stripe; se ne esiste già uno con la stessa email, HyperLevel riutilizza quello.
+s5480	Usa la chiave Stripe del sub-account. Con “Usa cliente esistente” (predefinito) non si creano duplicati. Poi {{var.stripe_customer_id}}, ad es. salvato in un campo del contatto. Con una chiave live si creano clienti reali.
+s5481	Usa cliente esistente
+s5482	Stripe: crea link di pagamento
+s5483	Genera un link di pagamento Stripe per un importo, una tantum o in abbonamento.
+s5484	Crea prodotto, prezzo e link di pagamento (senza duplicati se il passaggio viene ripetuto). Importo con virgola o punto (ad es. 49,90). Se vuoi, in abbonamento (settimana/mese/anno), con quantità selezionabile e reindirizzamento dopo il pagamento. Poi {{var.stripe_payment_link}}, ad es. in un messaggio. Il pagamento compare in Stripe; HyperLevel non lo registra come fattura: per questo c'è “Crea fattura / link di pagamento” nell'area Pagamento. Con una chiave live vengono creati link reali.
+s5485	Nome del prodotto
+s5486	Importo
+s5487	Ricorrente
+s5488	Quantità selezionabile fino a (0 = fissa 1)
+s5489	Reindirizzamento dopo il pagamento (https)
+s5490	Iscrivi contatto al webinar
+s5491	Iscrive il contatto alla prossima sessione libera di un webinar, con conferma e promemoria.
+s5492	Al contatto serve un indirizzo email. Riceve la conferma con file di calendario e link personale e, secondo le impostazioni del webinar, i promemoria. “Partenza immediata” crea una sessione dedicata da adesso (solo se il webinar lo prevede). Se il contatto era già iscritto a questa sessione, non viene ripetuto nulla. Poi sono disponibili {{var.webinar_join_url}} e {{var.webinar_session}}.
+s5493	Webinar
+s5494	Solo webinar pubblicati
+s5495	Sessione
+s5496	Non inviare l'email di conferma
+s5497	Assegna badge community
+s5498	Assegna un badge al membro (una sola volta, con notifica ed eventuali punti bonus).
+s5499	Il badge si sceglie per nome o ID. La persona deve essere membro del gruppo. Se ce l'ha già, non succede nulla. Attiva il trigger “Badge ottenuto”.
+s5500	Gruppo community
+s5501	Badge (nome o ID)
+s5502	Motivo (facoltativo)
+s5503	Invia messaggio community (come team)
+s5504	Scrive al membro un messaggio privato nella community, con avviso e notifica push.
+s5505	Il messaggio compare nella posta in arrivo della community (mittente “Team” o il nome che indichi). Il membro può rispondere; le risposte le vedi nella community in Messaggi e come trigger “Messaggio community ricevuto”. Sono ammessi campi unione come {{contact.first_name}}.
+s5506	Mittente
+s5507	Team
+s5508	Assegna punti community
+s5509	Accredita punti al membro (o ne toglie): può far scattare un livello.

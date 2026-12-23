@@ -1,0 +1,177 @@
+h1835	Visualizzare un modello e creare da lì un sito con modulo, calendario e testi legali
+h1836	Trascinare sezioni, righe e colonne e adattarle a cellulare e tablet
+h1837	Definire una volta colori, font, intestazione, piè di pagina e menu
+h1838	Usare un elemento come componente su più pagine
+h1839	Editor di siti web
+h1840	Queste funzioni riguardano un sito web.
+h1841	Apri un sito web.
+h1842	Crea prima un sito web (tour “Editor di siti web”).
+h1843	Contenuti (CMS)
+h1844	Una raccolta è un elenco di voci dello stesso tipo: team, progetti, prodotti, testimonianze, posizioni aperte.
+h1845	Clicca su **Contenuti (CMS)**.
+h1846	Questo è un funnel: le raccolte esistono solo nei siti web.
+h1847	Nuova raccolta
+h1848	Scegli un modello (ad es. Team) con campi adatti e voci di esempio. Ogni voce ha una propria pagina e compare nella sitemap e nella ricerca.
+h1849	Qui ci sono già delle raccolte: aprine una.
+h1850	Reindirizzamenti
+h1851	I vecchi indirizzi (dopo un restyling o un cambio di nome) li reindirizzi a quelli nuovi, con 301, così Google adotta il nuovo indirizzo.
+h1852	Clicca su **Reindirizzamenti**.
+h1853	Questo è un funnel: i reindirizzamenti esistono solo nei siti web.
+h1854	Schema e test
+h1855	“/blog/*” → “/magazine/$1” reindirizza tutti i post. Con “Testa” vedi dove porta un percorso. In basso ci sono gli indirizzi richiesti dai visitatori che non esistono.
+h1856	Apri prima la scheda Reindirizzamenti.
+h1857	Accessibilità
+h1858	Dal 28 giugno 2025 il BFSG si applica al commercio online e ai percorsi di prenotazione. La verifica individua testi alternativi mancanti, contrasti troppo deboli, intestazioni errate e campi dei moduli senza etichetta.
+h1859	Clicca su **Accessibilità**.
+h1860	Apri prima un sito web o un funnel.
+h1861	Dichiarazione di accessibilità
+h1862	Dai dati della tua azienda e dai risultati della verifica nasce una bozza della dichiarazione, pubblicabile come pagina a sé. Falla controllare dal punto di vista legale; le microimprese che offrono solo servizi sono esentate.
+h1863	Apri prima la scheda Accessibilità.
+h1864	Statistiche
+h1865	Visualizzazioni, clic verso il passaggio successivo e conversioni per ogni pagina del funnel, contati senza cookie.
+h1866	Clicca su **Statistiche**.
+h1867	Dove abbandonano i visitatori?
+h1868	Ogni passaggio mostra visitatori, clic verso il successivo e abbandoni, oltre a moduli, appuntamenti, acquisti e fatturato. Se è in corso un test A/B, compare direttamente sul passaggio.
+h1869	Apri prima la scheda Statistiche.
+h1870	Creare una raccolta con campi e voci e mostrarla come elenco
+h1871	Creare e testare reindirizzamenti con uno schema (/blog/*)
+h1872	Verificare l'accessibilità e preparare la bozza della dichiarazione
+h1873	Leggere le statistiche per ogni passaggio del funnel
+h1874	Il blog è legato a un sito web
+h1875	Ogni **sito web** ha il proprio blog in /blog.
+h1876	Apri un sito web (card con il globo).
+h1877	Crea prima un sito web (tipo “Sito web”): tour “Funnel e siti web”.
+h1878	Scheda Blog
+h1879	La scheda c'è solo nei siti web, non nei funnel.
+h1880	Clicca su **Blog**.
+h1881	Questo è un funnel: i blog esistono solo nei siti web.
+h1882	Nuovo post
+h1883	Scrivi i post in Markdown con barra degli strumenti e anteprima live nello stile del sito web. Un link YouTube da solo su una riga diventa un video.
+h1884	Bozza, programmato, pubblicato
+h1885	Le bozze sono private (con link di anteprima condivisibile), i post programmati vanno online da soli all'orario impostato.
+h1886	Titolo e descrizione del blog, post per pagina e altro. Ogni post ha inoltre i propri campi SEO.
+h1887	Claude aiuta
+h1888	Con gli strumenti di Claude (MCP), Claude può creare bozze per il blog: qui le controlli e le pubblichi.
+h1889	Trovare il blog di un sito web
+h1890	Creare un post (bozza, programmato, pubblicato)
+h1891	Filtrare i post e visualizzare il blog
+h1892	Impostazioni del blog
+h1893	Apri una pagina
+h1894	I test A/B si svolgono per singola pagina di un funnel o di un sito web.
+h1895	Apri un funnel.
+h1896	Crea prima un funnel: tour “Funnel e siti web”.
+h1897	Scheda Test A/B
+h1898	Sotto le pagine ci sono le schede “Contenuto” e “Test A/B”. Un ● indica un test in corso.
+h1899	Clicca su **Test A/B**.
+h1900	Crea un test
+h1901	La variante B nasce come copia della pagina: cambi ad es. solo l'intestazione. I visitatori vedono sempre la stessa variante; i bot non contano.
+h1902	L'obiettivo
+h1903	Si conta chi raggiunge l'obiettivo: modulo inviato, appuntamento prenotato, acquisto o una pagina di destinazione.
+h1904	Qui c'è già un test in corso: ne vedi i numeri.
+h1905	Analizza
+h1906	Mentre il test è in corso: visitatori, conversioni, tasso, uplift e probabilità che B sia migliore. Con un clic la versione vincente diventa la pagina live.
+h1907	Creare un test A/B per una pagina
+h1908	Scegliere un obiettivo (modulo, appuntamento, acquisto, pagina di destinazione)
+h1909	Modificare la variante B e avviare il test
+h1910	Rendere live la pagina vincente
+h1911	Test A/B, order bump e upsell
+h1912	Ogni invio crea un contatto (o lo completa) e può assegnare tag, creare un'opportunità e avviare workflow.
+h1913	I tuoi moduli
+h1914	Tipo, campi, invii. “Apri ↗” mostra il modulo pubblico.
+h1915	Ancora nessun modulo: tra poco ne crei uno.
+h1916	Oltre venti modelli pronti in tedesco: qualificazione dei lead, sondaggio clienti con NPS, candidatura, iscrizione a un evento, quiz, richiesta di preventivo per artigiani, primo colloquio di coaching… con un clic diventano un tuo modulo.
+h1917	Nuovo modulo
+h1918	Iniziamo: un modulo è pronto in due minuti.
+h1919	Clicca su **+ Modulo**.
+h1920	Nome e tipo
+h1921	Modulo = una pagina; sondaggio = più passaggi con condizioni.
+h1922	Poi si apre l'editor con i campi standard.
+h1923	Campi
+h1924	Clicca su un campo per impostare tipo, etichetta e corrispondenza con il contatto (ad es. email o un campo personalizzato). Ordina con ↑↓.
+h1925	Aggiungi un campo
+h1926	Testo, email, telefono, selezione, data, caricamento file, casella GDPR, intestazione o interruzione di pagina.
+h1927	Anteprima
+h1928	Ecco che aspetto ha il modulo, aggiornato dopo il salvataggio.
+h1929	Design e flusso
+h1930	Layout “Una domanda dopo l'altra” con tastiera e transizioni morbide, barra di avanzamento, pagina iniziale, dieci modelli di design, colori, font e immagine di sfondo, con un avviso per i colori poco leggibili.
+h1931	Punti, logica e analisi
+h1932	Salti in base alla risposta (impostati sul campo), punti e campi di calcolo, risultati con tag o reindirizzamento. Nella scheda “Analisi” vedi per ogni domanda visualizzazioni, abbandoni e durata.
+h1933	Testo di ringraziamento o reindirizzamento, tag, opportunità, notifica al team e protezione antispam (honeypot sempre, Cloudflare Turnstile con chiavi tue).
+h1934	Condividi e incorpora
+h1935	Link diretto o codice per qualsiasi sito web. Nei funnel inserisci i moduli come blocco.
+h1936	Ricorda: le modifiche valgono solo dopo il salvataggio.
+h1937	Creare un modulo o un sondaggio a più passaggi, anche da uno dei modelli pronti
+h1938	Aggiungere campi e associarli ai campi dei contatti
+h1939	Una domanda dopo l'altra, salti, punti e risultati
+h1940	Cosa succede dopo l'invio (tag, opportunità, workflow, pagamento)
+h1941	Condividere, incorporare, analizzare e visualizzare gli invii
+h1942	I corsi sono composti da moduli e lezioni (video, testo, download). I membri studiano nella propria area membri, senza password, con un link via email.
+h1943	I tuoi corsi
+h1944	Ogni card mostra stato, moduli, lezioni e partecipanti.
+h1945	Ancora nessun corso: tra poco ne crei uno.
+h1946	Libreria video
+h1947	Carica i tuoi file video: a blocchi e con ripresa del caricamento, con immagine di copertina, sottotitoli (file o IA) e conversione HLS facoltativa. I membri ricevono solo link personali di breve validità.
+h1948	Percorsi formativi
+h1949	Raggruppa più corsi in un programma, se vuoi in sequenza: il corso successivo si apre quando quello precedente è abbastanza avanti. Accesso tramite tag, acquisto o manualmente.
+h1950	Qui imposti indirizzo, colori e testi dell'area membri. Per i link di accesso deve essere configurato l'invio email.
+h1951	Nuovo corso
+h1952	Un nuovo corso parte come bozza con un modulo e una lezione.
+h1953	Clicca su **+ Nuovo corso**.
+h1954	Titolo
+h1955	Il titolo compare nell'area membri e nelle email.
+h1956	Inserisci un titolo.
+h1957	Poi si apre il corso con la sua struttura.
+h1958	Struttura
+h1959	A sinistra moduli e lezioni, a destra l'editor della lezione selezionata: link video, testo, download, durata e, se vuoi, “Sblocca dopo N giorni”.
+h1960	Un tuo video nella lezione
+h1961	Scegli un video dalla libreria, inserisci i capitoli (“0:00 Introduzione”) e stabilisci da quale percentuale di visione la lezione risulta completata. I membri riprendono da dove si erano fermati.
+h1962	Seleziona una lezione a sinistra.
+h1963	Partecipanti
+h1964	Chi ha accesso, con il suo avanzamento. Qui puoi anche dare accesso manualmente.
+h1965	Discussione, recensioni, cohort
+h1966	Rispondi alle domande sotto le lezioni (con badge “Docente”), approva le recensioni, crea cohort con un inizio comune e nella scheda “Analisi” vedi dove abbandonano i partecipanti.
+h1967	Accesso automatico
+h1968	In “Impostazioni e accesso”: accesso tramite tag (ad es. kauf:produkt), all'acquisto di un prodotto o con l'azione del workflow “Concedi accesso al corso”.
+h1969	Pubblica
+h1970	I membri vedono solo i corsi pubblicati; le bozze le vedi solo tu.
+h1971	Il corso è già pubblicato.
+h1972	Creare un corso e riempire moduli/lezioni
+h1973	Caricare i tuoi video (sottotitoli, capitoli, posizione di riproduzione)
+h1974	Dare accesso tramite tag, acquisto, workflow o manualmente
+h1975	Gestire percorsi formativi, cohort, discussione e recensioni
+h1976	Pubblicare il corso e analizzarlo
+h1977	Gruppi nell'area membri, come Skool o GHL Communities: i membri scrivono post, commentano, raccolgono punti.
+h1978	Parte con i canali Generale, Presentazioni e Annunci. Accesso: tutti i membri, partecipanti di determinati corsi o tramite tag.
+h1979	Apri un gruppo
+h1980	All'interno di un gruppo trovi post, canali, membri, eventi e gli strumenti per crescere.
+h1981	Clicca su un **gruppo**.
+h1982	Crea prima un gruppo.
+h1983	Iscrizione
+h1984	La pagina pubblica della tua community.
+h1985	Clicca su **Iscrizione**.
+h1986	Pagina pubblica, piani, pagamento
+h1987	Gli interessati vedono senza accedere immagine di copertina o video, descrizione, numero di membri e prezzi. I **piani** sono gratuiti, mensili, annuali (con periodo di prova) o una tantum; si paga tramite Stripe. In più: fino a tre domande, approvazione tramite coda, link di invito con assegnazione e codici sconto. Se un pagamento non va a buon fine o qualcuno disdice, l'accesso termina da solo.
+h1988	Membri nel tempo, MRR, abbandono, conversione dei periodi di prova, membri attivi al giorno, post e commenti, membri che contribuiscono di più e tasso di engagement, da 7 giorni fino a un anno.
+h1989	Clicca su **Numeri**.
+h1990	Crescita
+h1991	Accogliere bene i nuovi membri e far crescere il gruppo.
+h1992	Clicca su **Crescita**.
+h1993	Benvenuto, comunicazioni, partner
+h1994	Un **messaggio di benvenuto** e un post di benvenuto, la checklist “Come iniziare” e il post “Inizia da qui”. Le **comunicazioni** arrivano via email, push e campanella a tutti o a un segmento (piano, livello, inattivi da tempo). E il **programma partner**: i membri ricevono un proprio link e tu paghi una provvigione.
+h1995	Attivazione
+h1996	Restare attivi, come in un gioco.
+h1997	Clicca su **Attivazione**.
+h1998	Badge, vantaggi, sfide, live call
+h1999	**Badge** assegnati manualmente o in base a regole, **vantaggi** (codice sconto, download, link) e canali bloccati che si aprono con il livello, **sfide** con check-in giornaliero e classifica propria, **live call** con sala video direttamente nella community e la classifica con azzeramento mensile.
+h2000	Messaggi
+h2001	La casella del team.
+h2002	Clicca su **Messaggi**.
+h2003	Casella, moderazione, funzioni
+h2004	I membri scrivono al team e tu rispondi qui. I messaggi privati segnalati li controlli in “Messaggi segnalati”. Nomini moderatori e admin tra i membri. In “Funzioni per i membri” attivi messaggi, elenco dei membri, mappa, caricamento video e il tuo server Jitsi.
+h2005	Importa membri
+h2006	Tutti i membri del gruppo.
+h2007	Clicca su **Membri**.
+h2008	Migrazione da Skool o da una lista
+h2009	Importi una lista CSV (anche l'esportazione di Skool) con nome, email, data di iscrizione e piano: prima con una **Verifica**, senza salvare nulla. I post arrivano come file Markdown. E tutto si può esportare di nuovo.
+h2010	Segnalazioni e impostazioni
+h2011	Post segnalati dai membri: nascondi, elimina o blocca il membro. In **Impostazioni** c'è il riepilogo giornaliero via email; ogni gruppo ha inoltre canali, eventi (con link Zoom/Jitsi), livelli e un filtro parole.

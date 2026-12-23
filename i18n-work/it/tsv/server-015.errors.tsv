@@ -1,0 +1,231 @@
+s3901	ChatGPT non ha inviato un token di rinnovo (manca offline_access). Accedi di nuovo.
+s3902	La partita IVA (USt-IdNr.) non sembra valida (codice paese e numero, ad es. DE123456789).
+s3903	La nostra offerta è rivolta solo alle aziende: indica la partita IVA (USt-IdNr.) o conferma che ordini come azienda.
+s3904	Qualcosa non ha funzionato: riprova più tardi.
+s3905	Nessun accesso a Canvas
+s3906	Board non trovata (eliminata, privata o in un altro sub-account)
+s3907	Nessun accesso ai documenti
+s3908	Documento non trovato (eliminato o in un altro progetto)
+s3909	Il nome visualizzato è troppo lungo
+s3910	Nome visualizzato: senza < > @
+s3911	Chi sono: al massimo 500 caratteri
+s3912	Puoi scrivere al massimo {v0} post all'ora: riprova più tardi.
+s3913	Puoi scrivere al massimo {v0} commenti all'ora: riprova più tardi.
+s3914	Il tuo testo contiene parole non consentite in questo gruppo.
+s3915	In questo canale scrive solo il team.
+s3916	Al massimo {v0} immagini per post
+s3917	Questo post è nascosto.
+s3918	Non è più possibile rispondere a questo commento.
+s3919	Non puoi mettere “Mi piace” ai tuoi post.
+s3920	Non puoi segnalare i tuoi post.
+s3921	{v0}: indica una data (AAAA-MM-GG)
+s3922	Una sfida dura al massimo {v0} giorni
+s3923	Questo badge non esiste nel gruppo
+s3924	Compiti: indica una lista
+s3925	Per il giorno {v0} ci sono due compiti
+s3926	Questa sfida non è aperta.
+s3927	Questa sfida è già finita.
+s3928	La sfida non è ancora iniziata.
+s3929	La sfida è finita.
+s3930	Hai già fatto il check-in oggi: a domani!
+s3931	Il messaggio è troppo lungo (al massimo {v0} caratteri).
+s3932	Puoi scrivere al massimo {v0} messaggi all'ora: riprova più tardi.
+s3933	Puoi avviare al massimo {v0} nuove conversazioni al giorno.
+s3934	Il tuo messaggio contiene parole non consentite qui.
+s3935	Non puoi segnalare i tuoi messaggi.
+s3936	Indirizzo Jitsi: indicalo con https:// all'inizio, ad es. https://meet.example.com
+s3937	Indirizzo Jitsi: solo https://server (senza percorso)
+s3938	Il link “{v0}” non è un indirizzo valido
+s3939	I link devono iniziare con https://
+s3940	Usa link senza credenziali
+s3941	Colore: indicalo come #rrggbb
+s3942	Regola: il valore deve essere almeno 1
+s3943	Codice sconto: al massimo 80 caratteri, senza spazi
+s3944	Link: usa un indirizzo (https://-Adresse)
+s3945	Inserisci il testo
+s3946	Testo: al massimo 3000 caratteri
+s3947	Tipo di file non consentito (consentiti: {v0})
+s3948	Il file è più grande di 8 MB
+s3949	Uno dei piani non appartiene a questo gruppo
+s3950	Canali: {v0}
+s3951	Data e ora: non valide
+s3952	Questo segmento non contiene nessuno
+s3953	Il file è troppo grande (al massimo 6 MB)
+s3954	Troppe righe (al massimo {v0} membri per importazione)
+s3955	Il file CSV è incompleto (una virgoletta non è stata chiusa)
+s3956	La colonna “{v0}” non esiste nel file
+s3957	Il file richiede una riga di intestazione e almeno una riga con un membro
+s3958	Il piano scelto non appartiene a questo gruppo
+s3959	Un piano assegnato non appartiene a questo gruppo
+s3960	Imposta prima il gruppo su “Iscrizione dalla pagina della community”
+s3961	Indica almeno un file Markdown
+s3962	Troppi file (al massimo {v0})
+s3963	La data di scadenza non è valida
+s3964	Sconto: importo in centesimi maggiore di 0
+s3965	Sconto: indica una percentuale o un importo
+s3966	Questo codice sconto non vale per questo piano
+s3967	Stripe non è configurato
+s3968	Al momento questo piano non ha un metodo di pagamento: riprova più tardi
+s3969	Nome: senza < >
+s3970	Questo link di invito non è più valido
+s3971	Al momento questa community non è aperta a nuovi membri
+s3972	Scegli un piano
+s3973	Al momento questa offerta non è disponibile
+s3974	Il pagamento non è ancora configurato qui: contatta il team
+s3975	I codici sconto valgono solo per i piani a pagamento
+s3976	Non puoi entrare in questa community.
+s3977	Sondaggio: fai una domanda
+s3978	Sondaggio: la domanda è troppo lunga
+s3979	Sondaggio: al massimo {v0} risposte
+s3980	Questo sondaggio è terminato.
+s3981	Scegli una risposta.
+s3982	In questo sondaggio è possibile una sola risposta.
+s3983	GIF: il link è troppo lungo
+s3984	GIF: indica il link a una GIF (https://…)
+s3985	GIF: sono consentiti solo link sicuri (https://-Links)
+s3986	GIF: usa link senza credenziali
+s3987	GIF: questo provider non è consentito (consentiti: Giphy, Tenor, Imgur o un link a una GIF su questo sito web)
+s3988	GIF: il link deve puntare direttamente a un file immagine (.gif, .webp…)
+s3989	Video: indica un link con https:// (YouTube, Vimeo, Loom o un file MP4)
+s3990	Video: YouTube, Vimeo, Loom o un file MP4/WebM diretto; gli altri link non hanno un player
+s3991	Video più grande di {v0} MB (limite modificabile con PGHL_COMMUNITY_VIDEO_MB)
+s3992	Sono già in corso due caricamenti: attendi.
+s3993	Oggi hai già caricato molti video: riprova domani.
+s3994	{v0}: indica un indirizzo con https://
+s3995	Al massimo {v0} domande
+s3996	Campo di contatto: solo a–z, 0–9 e _
+s3997	Indirizzo: 3–50 caratteri, a–z, 0–9 e -
+s3998	Questo indirizzo è riservato
+s3999	Questo indirizzo è già in uso: scegline un altro
+s4000	Video: YouTube, Vimeo, Loom o un file MP4 diretto (https://)
+s4001	Manca il nome del piano
+s4002	Il prodotto richiede un prezzo maggiore di 0: i piani gratuiti non hanno un prodotto
+s4003	Il prodotto annuale richiede anche un prodotto mensile
+s4004	Prodotto annuale: scegli un prodotto con fatturazione “annuale”
+s4005	Prodotto mensile: scegli un prodotto con fatturazione “mensile” (oppure ometti il prodotto annuale)
+s4006	Il periodo di prova esiste solo con pagamento mensile o annuale
+s4007	Questo membro è bloccato
+s4008	L'app ha rifiutato l'azione.
+s4009	Manca il testo del consenso
+s4010	Finalità sconosciuta per questo canale
+s4011	Il double opt-in esiste solo per l'email
+s4012	Per il double opt-in il contatto deve avere un indirizzo email
+s4013	Il secondo contatto ha {v0} {v1} in stato “finalizzata”. Le fatture finalizzate non si possono spostare su un altro contatto: con l'unione perderebbero il collegamento al contatto. Conviene tenere il contatto con le fatture (scambia i ruoli) oppure conferma lo scollegamento.
+s4014	{v0}: scrivi qualcosa
+s4015	{v0}: al massimo {v1} caratteri
+s4016	Capitoli: “{v0}”. Scrivili come “0:00 Titolo”
+s4017	Capitoli: è prevista una lista o un testo
+s4018	Capitoli: orario non valido
+s4019	Capitoli: manca il titolo
+s4020	Il file dei sottotitoli è vuoto
+s4021	Sottotitoli: indicazione di tempo “{v0}” non valida
+s4022	Sottotitoli: troppe voci
+s4023	Nel file non ci sono voci di sottotitoli
+s4024	Questo non è né WebVTT né SRT (il file deve iniziare con “WEBVTT” o avere voci numerate)
+s4025	Video più grande di {v0} MB (limite modificabile con PGHL_COURSE_VIDEO_MB)
+s4026	Sono già in corso tre caricamenti: attendi o interrompine uno.
+s4027	Il caricamento del video non è ancora terminato
+s4028	ffmpeg non è installato su questo server: senza ffmpeg il file MP4 viene distribuito direttamente.
+s4029	La conversione è già in corso
+s4030	Nessun provider IA è configurato per il riconoscimento vocale (Impostazioni → Provider IA, funzionalità “Riconoscimento vocale”).
+s4031	Per i sottotitoli IA serve ffmpeg (taglia l'audio in pezzi), che non è installato su questo server. Carica invece un file WebVTT/SRT.
+s4032	La trascrizione è già in corso
+s4033	Stripe non è connesso per questo sub-account (Impostazioni → Stripe)
+s4034	Domanda {v0}: manca il testo
+s4035	Domanda {v0}: con “una risposta” segna esattamente una risposta corretta (altrimenti scegli “più risposte”)
+s4036	Scegli almeno un giorno della settimana
+s4037	La fine dell'orario di chiamata deve essere dopo l'inizio
+s4038	Al massimo 20 risultati
+s4039	Chiave del risultato “{v0}” non valida (lettere minuscole, cifre e _, almeno 2 caratteri)
+s4040	Risultato “{v0}”: manca il nome
+s4041	Almeno un risultato deve significare “non chiamare più”
+s4042	Livelli di sollecito: i giorni dopo la scadenza devono aumentare da un livello all'altro
+s4043	Nel footer manca l'indirizzo dell'azienda: inseriscilo in Impostazioni → Azienda o indicalo nel blocco footer
+s4044	Descrivi brevemente cosa è successo
+s4045	Questa segnalazione non esiste più
+s4046	Imposta “Duplicato” tramite “Come duplicato di…”
+s4047	Questa fase non esiste nella pipeline del ticket
+s4048	Una voce non può essere un duplicato di se stessa
+s4049	Screenshot come immagine (data:-URL)
+s4050	Screenshot solo in PNG, JPG o WebP
+s4051	Lo screenshot è più grande di {v0} MB
+s4052	Il contenuto del file non corrisponde al tipo di immagine
+s4053	Completa la verifica di sicurezza.
+s4054	La verifica di sicurezza al momento non è raggiungibile. Riprova tra un minuto.
+s4055	La verifica di sicurezza non è riuscita. Riprova.
+s4056	Un modulo può avere un solo campo di pagamento
+s4057	“{v0}”: la destinazione del salto non esiste
+s4058	“{v0}”: un salto può andare solo in avanti
+s4059	“{v0}”: manca la formula
+s4060	Nomi delle variabili: lettere, cifre e “_”, senza cifra iniziale
+s4061	La variabile “{v0}” compare due volte
+s4062	Risultati: i limiti devono essere numeri
+s4063	Risultati: la variabile “{v0}” non esiste
+s4064	Risultati: “da” è maggiore di “a”
+s4065	Risultati: il reindirizzamento deve iniziare con https://
+s4066	“{v0}”: inserisci un indirizzo email valido
+s4067	“{v0}”: inserisci un numero
+s4068	“{v0}”: al massimo {v1}
+s4069	“{v0}”: scegli un valore da {v1} a {v2}
+s4070	“{v0}”: valore non valido
+s4071	“{v0}”: inserisci una data
+s4072	“{v0}”: inserisci un periodo (inizio prima della fine)
+s4073	“{v0}”: metti in ordine tutti gli elementi
+s4074	“{v0}”: fai una scelta
+s4075	Modello di aspetto sconosciuto
+s4076	Immagine di sfondo: usa un indirizzo (https://-Adresse)
+s4077	Nessun testo in “{v0}” nella risposta
+s4078	Nel modello manca il percorso del risultato
+s4079	Nessun file in “{v0}” nella risposta
+s4080	Questa connessione IA non esiste (più) o non può farlo: controlla in Impostazioni → Provider IA (BYOK)
+s4081	Per questa connessione IA non è salvata alcuna chiave
+s4082	{v0} è troppo lungo (max {v1} caratteri)
+s4083	Parametri avanzati: JSON non valido
+s4084	Parametri avanzati: indica un oggetto JSON { … }
+s4085	Parametri avanzati: troppo grandi (max 20 KB)
+s4086	Link del file: indica un indirizzo pubblico (https://-Adresse)
+s4087	Tipo mancante o sconosciuto ({v0})
+s4088	{v0} non può fare “{v1}”: scegli un'altra connessione
+s4089	ID del modello: solo lettere, cifre e . / : @ + - _
+s4090	Manca il prompt
+s4091	Proporzioni: {v0}
+s4092	Risultato di riferimento non trovato
+s4093	“Task Kie” funziona solo con una connessione kie.ai
+s4094	Per un provider personalizzato crea prima un modello HTTP (Studio IA → Provider personalizzati)
+s4095	Al massimo {v0} elaborazioni in corso per sub-account: attendi che una finisca
+s4096	fal.ai non ha restituito alcun testo
+s4097	fal.ai non ha restituito alcun file
+s4098	Gemini ha filtrato il video: {v0}
+s4099	Gemini non ha restituito alcun video
+s4100	Luma non ha restituito alcun file
+s4101	Replicate non ha restituito alcun testo
+s4102	Replicate non ha restituito alcun file
+s4103	Runway non ha restituito alcun file
+s4104	Stability AI ha filtrato l'immagine (norme sui contenuti)
+s4105	Il saldo del buono regalo non è sufficiente
+s4106	Questo buono regalo è bloccato
+s4107	Questo buono regalo è scaduto
+s4108	Questo buono regalo vale solo in {v0}
+s4109	Su questo buono regalo non c'è più saldo
+s4110	Il buono regalo non si può usare per un importo così piccolo
+s4111	Importo: da 1 € a 1.000.000 €
+s4112	“Giallo da” deve essere minore di “Verde da”
+s4113	Al massimo 20 fasi
+s4114	ID della fase non valido
+s4115	Almeno una fase “Risolto” o “Chiuso”
+s4116	{v0}: al massimo {v1}
+s4117	Indica le festività come AAAA-MM-GG
+s4118	Soglia di avviso: dal 10 al 95% del tempo
+s4119	Regole come lista (al massimo 100)
+s4120	Modalità sconosciuta per email → ticket
+s4121	Indirizzo di assistenza non valido
+s4122	Priorità sconosciuta
+s4123	Il testo richiede il segnaposto {{csat_link}}
+s4124	Le risposte alle storie esistono solo su Instagram
+s4125	Post: indica l'ID del post o del reel (cifre, su Facebook con trattino basso)
+s4126	Almeno una parola chiave, oppure scegli “ogni commento”
+s4127	Il messaggio diretto richiede un testo, un link o dei pulsanti
+s4128	Limite all'ora: da 1 a 700
+s4129	Pulsante “{v0}”: indica il link con https://
+s4130	WhatsApp consente fino a tre pulsanti di risposta oppure un solo pulsante link, non entrambi
+s4131	WhatsApp consente al massimo tre pulsanti di risposta

@@ -1,0 +1,154 @@
+h3209	Le chat arrivano in **Conversazioni**, con un'icona di canale propria. Le risposte compaiono subito nel fumetto della chat del visitatore.
+h3210	Di notte risponde l'IA
+h3211	Se fuori dagli orari di apertura deve rispondere l'assistente IA, lo imposti qui in “Bot della live chat”, con passaggio al team.
+h3212	Attivare e personalizzare la chat
+h3213	Il codice da incorporare per siti web esterni
+h3214	Dove arrivano le chat (posta in arrivo)
+h3215	Assistente IA nella live chat
+h3216	Tutti gli accessi con ruolo, stato 2FA e sub-account. Gli **admin** vedono tutto: assegna questo ruolo con parsimonia.
+h3217	Nuovo accesso
+h3218	Un accesso per collaboratori o clienti: ognuno ha il proprio.
+h3219	Clicca su **+ Utente**.
+h3220	Ruolo
+h3221	“Collaboratore” vede solo i sub-account e le aree che hai scelto. “Admin” vede tutto, anche l'agenzia.
+h3222	Aree
+h3223	Quali aree può usare l'accesso, ad es. solo Contatti, Calendario e Posta in arrivo. Tutto il resto è nascosto.
+h3224	Una nota sulle password
+h3225	Non inviare mai password in chiaro per email. Meglio condividerle con un gestore di password o comunicarle per telefono, chiedendo di cambiarle.
+h3226	Sub-account
+h3227	Aziende o clienti separati, con dati propri. L'eliminazione rimuove **tutti** i dati del sub-account: fai prima un backup.
+h3228	Chi è admin e chi collaboratore
+h3229	Creare nuovi accessi con sub-account e aree
+h3230	Reimpostare la 2FA di un collaboratore
+h3231	Creare ed eliminare sub-account
+h3232	Account cloud
+h3233	Qui trovi tutto su abbonamento e dati. Tutte le funzioni sono incluse in ogni piano.
+h3234	L'account cloud esiste solo nella versione ospitata. Con il self-hosting gestisci tutto tu, senza abbonamento.
+h3235	Il tuo piano
+h3236	Piano, stato, rinnovo e consumo. I limiti di fair use sono visibili in chiaro: le funzioni non vengono mai bloccate.
+h3237	Iniziamo
+h3238	La checklist ti guida nei primi passaggi: dati aziendali, invio email e, se serve, pagamento.
+h3239	La checklist è sparita perché è tutto completato.
+h3240	Piano e fatture
+h3241	Qui cambi piano, paghi ogni mese o ogni anno e scarichi le fatture.
+h3242	Clicca su **Piano e fatture**.
+h3243	Confronta i piani
+h3244	Quando cambi piano, Stripe calcola l'importo in proporzione. Puoi disdire in qualsiasi momento con effetto a fine periodo: indicare il motivo ci aiuta, ma è facoltativo.
+h3245	Team
+h3246	Chi lavora nel tuo account.
+h3247	Clicca su **Team**.
+h3248	Invita utente
+h3249	Dal piano Team in su non c'è nessun costo per utente. L'invito arriva per email; se vuoi, un membro può vedere anche l'area Personale.
+h3250	Dati e account
+h3251	Esportazione, accesso assistenza, contratti e cancellazione.
+h3252	Clicca su **Dati e account**.
+h3253	Esportazione
+h3254	Tutti i tuoi dati in uno ZIP con JSON e CSV, in qualsiasi momento, anche quando l'account è in sola lettura. Password e chiavi non sono mai incluse.
+h3255	Accesso assistenza
+h3256	Di norma nessuno del provider entra nel tuo account. Concedi l'accesso solo per il tempo in cui ti serve aiuto. Ogni accesso compare nel tuo registro.
+h3257	Elimina account
+h3258	L'abbonamento termina subito e, dopo un periodo di attesa, tutti i dati vengono eliminati definitivamente. Fino ad allora puoi annullare la cancellazione. Esporta prima ciò che vuoi conservare.
+h3259	Trovare piano, consumo e fatture
+h3260	Invitare membri del team senza costi aggiuntivi
+h3261	Esportare tutti i tuoi dati
+h3262	Concedere l'accesso assistenza ed eliminare l'account
+h3263	Versione cloud ospitata
+h3264	Assistente di migrazione
+h3265	Qui porti in {brand} i dati dallo strumento usato finora: contatti con tag e campi, liste, opportunità, modelli o corsi, a seconda di ciò che la fonte offre. Non viene importato nulla finché non confermi.
+h3266	Sub-account di destinazione
+h3267	Ogni migrazione finisce in un solo sub-account. Con più clienti scegli qui dove devono andare i dati: connessioni e migrazioni sono separate per sub-account.
+h3268	La destinazione compare solo se ci sono più sub-account, altrimenti va tutto nel tuo unico sub-account.
+h3269	Quattro passaggi
+h3270	Scegli la fonte, connetti o carica un file, controlla l'anteprima, avvia la migrazione. Puoi tornare indietro in qualsiasi momento tramite i passaggi in alto.
+h3271	Scegliere la fonte
+h3272	24 strumenti sono collegati tramite interfaccia: da Mailchimp, Klaviyo, Brevo e KlickTipp a Zendesk, Salesforce e Zoho fino a monday.com, ClickUp, Notion, Airtable, Typeform, Calendly, Lexware Office e sevDesk. Per molti funziona anche senza accesso, caricando un file di esportazione (CSV, JSON, HTML o ZIP).
+h3273	Con “Nuova migrazione” riapri l'elenco delle fonti.
+h3274	Connettere o caricare
+h3275	Con una chiave API (viene salvata cifrata e letta solo per la migrazione) o con un file di esportazione. A destra trovi dove recuperare la chiave e in basso che cosa non viene portato.
+h3276	Scegli prima una fonte.
+h3277	File di esportazione
+h3278	Il tipo di file viene riconosciuto, e puoi cambiarlo. I file restano solo sul tuo server e vengono eliminati dopo l'importazione, perché contengono dati personali.
+h3279	Passa a “Carica file di esportazione” per vederlo.
+h3280	Che cosa vuoi portare?
+h3281	Spunta ciò che vuoi importare. Per ogni parte è indicato che cosa succede: ad esempio, i disiscritti diventano “Non disturbare”. Le automazioni arrivano sempre solo come bozza con l'indicazione “da verificare”.
+h3282	L'anteprima compare dopo la connessione.
+h3283	Non viene inviato nulla
+h3284	Attività, appuntamenti, risposte ai moduli, ticket e pagine vengono inseriti direttamente: senza email, senza notifiche, senza avviare alcun workflow. I calendari arrivano non attivi, i giustificativi contabili solo come voce nella cronologia del contatto. Ciò che nel frattempo hai modificato tu resta com'è anche con una seconda esecuzione.
+h3285	I numeri della fonte
+h3286	Ecco quanto c'è nel vecchio strumento. Ciò che è già noto da una migrazione precedente viene aggiornato invece che creato due volte: {brand} riconosce i contatti da email o numero di telefono.
+h3287	Associare i campi
+h3288	Ogni campo della fonte riceve una destinazione: campo standard, campo personalizzato esistente, tag, nota o “Crea un nuovo campo personalizzato”. La corrispondenza automatica è precompilata: cambi solo ciò che non va.
+h3289	La corrispondenza compare nell'anteprima non appena ci sono contatti.
+h3290	Se un contatto esiste già, per impostazione predefinita la migrazione compila solo i campi vuoti. Se vuoi, tutti i contatti importati ricevono un tag, così li ritrovi più tardi.
+h3291	Le impostazioni compaiono nell'anteprima.
+h3292	Simulazione
+h3293	La simulazione legge la fonte e mostra che cosa succederebbe: non viene scritto nulla. Una buona idea prima della prima importazione vera.
+h3294	La simulazione si trova nell'anteprima.
+h3295	Importare e seguire
+h3296	L'importazione viene eseguita in background con una barra di avanzamento. Puoi metterla in pausa e riprenderla in seguito dallo stesso punto; un riavvio del server la interrompe soltanto. Alla fine trovi il report con le note.
+h3297	L'importazione si avvia dall'anteprima.
+h3298	Annulla modifica
+h3299	Tutte le migrazioni sono nell'elenco. Una migrazione si può annullare in un solo passaggio: ciò che è stato creato viene eliminato, i contatti integrati riprendono i valori precedenti.
+h3300	Dopo la prima migrazione qui compare la cronologia.
+h3301	Connettere uno strumento con una chiave o caricare un file di esportazione
+h3302	Vedere nell'anteprima che cosa viene portato e associare i campi, anche creandone di nuovi
+h3303	Controllare con la simulazione senza scrivere nulla
+h3304	Mettere in pausa e riprendere la migrazione e, se serve, annullarla del tutto
+h3305	Migrazione a HyperLevel
+h3306	Consegna email
+h3307	Gmail, Yahoo e altri scartano le email provenienti da domini non configurati correttamente. Qui puoi controllarlo senza competenze tecniche, con istruzioni in tedesco.
+h3308	Il tuo mittente
+h3309	L'indirizzo mittente e il provider di invio vengono da Impostazioni → Email e SMS. Il dominio dopo la @ è quello che viene verificato.
+h3310	Verifica dominio
+h3311	Un clic controlla SPF, DKIM, DMARC e MX con una query DNS. Non viene modificato nulla e non servono né password né chiavi.
+h3312	Il dominio del mittente è già nell'elenco: andiamo avanti.
+h3313	Il risultato
+h3314	Per ogni dominio vedi lo stato complessivo e un semaforo per ogni controllo. “Errore” significa che va corretto, “Da verificare” è un consiglio o un dettaglio.
+h3315	Verifica prima un dominio.
+h3316	I semafori
+h3317	SPF autorizza il tuo provider di invio a spedire, DKIM firma le email, DMARC dice alle caselle cosa fare in caso di falsificazioni, MX indica che il dominio può ricevere email.
+h3318	Copiare i record
+h3319	Ciò che manca è pronto come record DNS: tipo, nome e valore con “Copia”. Crealo presso il provider dove si trova il tuo dominio: spesso bastano pochi minuti perché sia attivo.
+h3320	È tutto a posto: non c'è nulla da copiare.
+h3321	Verifica di nuovo
+h3322	Dopo aver inserito i record, verifica di nuovo. Se resta rosso, leggi le note: di solito il record manca ancora nel DNS o il dominio è stato aggiunto due volte al nome.
+h3323	Altro dominio
+h3324	Se invii anche da un altro dominio, inseriscilo qui. Puoi indicare anche il provider di invio e, se serve, il selettore DKIM.
+h3325	Che cosa richiedono i provider
+h3326	Nelle campagne {brand} imposta automaticamente nell'intestazione dell'email il link di disiscrizione con un clic (RFC 8058). Nella finestra di invio delle campagne un avviso ti segnala inoltre se il dominio ha ancora problemi.
+h3327	Verificare che SPF, DKIM, DMARC e MX del tuo dominio siano corretti
+h3328	Copiare i record DNS e inserirli presso il provider del dominio
+h3329	Verificare di nuovo finché è tutto verde
+h3330	Capire che cosa richiedono Gmail e Yahoo
+h3331	Server dell'agenzia
+h3332	Qui l'agenzia inserisce indirizzo e credenziali del proprio server Cognee in self-hosting, meglio con un utente Cognee dedicato a HyperLevel. La password viene salvata cifrata e non viene mai più mostrata.
+h3333	Il test verifica la raggiungibilità, il controllo degli accessi (ENABLE_BACKEND_ACCESS_CONTROL), l'accesso e l'elenco dei dataset, e dice dov'è il problema. Senza controllo degli accessi HyperLevel non invia nulla.
+h3334	Salva prima indirizzo e credenziali.
+h3335	Tutti i sub-account a colpo d'occhio
+h3336	Chi condivide cosa, quante voci, ultima sincronizzazione, errori. Puoi disattivare, eliminare i dati in Cognee e dare a un sub-account un proprio accesso Cognee.
+h3337	Compare non appena la connessione è attiva.
+h3338	La memoria di questo sub-account
+h3339	Di norma è disattivata. Solo quando la attivi e scegli i tipi di dati viene trasferito qualcosa: in dataset propri di questo sub-account, mai in quelli di un altro.
+h3340	Cosa viene condiviso
+h3341	È preselezionato solo il wiki. Note, ticket, contenuti dei corsi, conversazioni e contatti li attivi singolarmente; i tipi con dati personali sono contrassegnati. Email, numeri di telefono e IBAN si possono oscurare prima dell'invio.
+h3342	Le condivisioni cambiano solo con “Salva”. Se interrompi una condivisione, HyperLevel propone di eliminare i dati già trasferiti in Cognee.
+h3343	Interroga la memoria
+h3344	Fai una domanda in una frase. Ricevi brevi passaggi di testo con fonte e link. “Fai formulare una risposta” fa rispondere anche il modello del server Cognee.
+h3345	Compare quando l'agenzia ha configurato Cognee e tu hai attivato la memoria.
+h3346	Stato e registro
+h3347	Situazione per tipo di dati, numero, ultima sincronizzazione, errori e un avviso se il server non ha il controllo degli accessi. Sotto, le ultime operazioni: solo conteggi, mai contenuti.
+h3348	Note memorizzate
+h3349	Brevi note che fai memorizzare espressamente: può farlo anche l'agente IA. Restano anche in HyperLevel e si possono eliminare qui; in tal caso spariscono anche da Cognee.
+h3350	Per farlo, attiva la condivisione di “Note memorizzate (manuali)”.
+h3351	Che cosa condivide un sub-account, e il fatto che di norma non condivide nulla
+h3352	Condividere tipi di dati, usare l'oscuramento e “Elimina i dati in Cognee”
+h3353	Interrogare la memoria e aprire le fonti
+h3354	Leggere lo stato e il registro
+h3355	Vendite
+h3356	In **Vendite** trovi sequenze, preventivi, quote, l'assistente duplicati e le regole di accesso. Iniziamo dalle sequenze.
+h3357	Le tue sequenze
+h3358	Ogni card è una successione di passaggi. I messaggi partono dalla **casella personale** del responsabile: così arrivano nella posta in arrivo come normali email.
+h3359	Nuova sequenza
+h3360	Dalle un nome e definisci i passaggi.
+h3361	Clicca su **Nuova sequenza**.
+h3362	Tipo di messaggi

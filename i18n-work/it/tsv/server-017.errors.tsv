@@ -1,0 +1,231 @@
+s4371	Questa settimana è già approvata
+s4372	C'è ancora un timer attivo: fermalo prima
+s4373	In questa settimana non sono registrate ore
+s4374	Solo il responsabile del team può approvare le ore
+s4375	Questa settimana non è ancora stata inviata
+s4376	Indica una persona (la tariffa del progetto è nel progetto stesso)
+s4377	Manca la tariffa oraria
+s4378	Indica un progetto o delle registrazioni delle ore
+s4379	Nessuna ora approvata e fatturabile trovata
+s4380	Nessuna ora fatturabile trovata
+s4381	Troppe registrazioni: restringi il periodo
+s4382	Le registrazioni appartengono a clienti diversi: fattura per progetto
+s4383	Non è impostata alcuna tariffa oraria (progetto, persona o predefinita): impostane prima una
+s4384	Periodo: al massimo 120 giorni
+s4385	Postiz non raggiungibile: {v0}
+s4386	Postiz: chiave API non valida
+s4387	Postiz: troppe richieste, riprova tra qualche minuto
+s4388	Scegli il team vendite per il responsabile del team
+s4389	Solo le bozze richiedono un'approvazione
+s4390	Questo preventivo non richiede approvazione
+s4391	L'approvazione è già stata richiesta
+s4392	Questo preventivo è già approvato
+s4393	Nessuno può approvare: manca una persona con il ruolo “{v0}”
+s4394	Approvazione non trovata
+s4395	Può approvare solo chi ha il ruolo “{v0}”
+s4396	Su questa richiesta è già stata presa una decisione
+s4397	Il preventivo non è più una bozza
+s4398	Il preventivo è stato modificato dopo la richiesta: fai richiedere di nuovo l'approvazione
+s4399	Indica il motivo del rifiuto
+s4400	Può ritirare la richiesta solo chi l'ha fatta
+s4401	Valido fino al: indica la data nel formato AAAA-MM-GG
+s4402	Dopo l'invio il preventivo non si può più modificare: crea una nuova versione
+s4403	Valuta: codice di tre lettere come EUR
+s4404	Il preventivo è concluso
+s4405	Per un acconto ogni variante deve avere un importo
+s4406	Il preventivo è in fase di invio: attendi un momento
+s4407	Il contatto non ha un indirizzo email: invia senza email e condividi tu il link
+s4408	Il contatto non ha un numero di telefono
+s4409	Il totale non può essere negativo
+s4410	Invio non riuscito: {v0}
+s4411	Un preventivo accettato resta valido: c'è già una firma
+s4412	A questo preventivo non si può più rispondere
+s4413	Questo preventivo è già stato accettato
+s4414	Questo preventivo è scaduto
+s4415	Questo preventivo non può più essere accettato
+s4416	Indica il nome completo
+s4417	Conferma l'accettazione
+s4418	Il preventivo non ha un importo
+s4419	A questo preventivo è già stata data risposta
+s4420	Con questo indirizzo email esiste già un contatto non assegnato a te: chiedi al team
+s4421	Con questo numero di telefono esiste già un contatto non assegnato a te: chiedi al team
+s4422	Solo gli admin (e i membri senza accesso limitato con l'area “Impostazioni”) possono modificarlo
+s4423	Numero non valido
+s4424	Acconsenti alla memorizzazione dei tuoi dati
+s4425	Al momento questa offerta non è prenotabile
+s4426	Il pagamento online non è ancora configurato (Impostazioni → Stripe e pagamenti)
+s4427	Non disponibile: {v0} {v1}
+s4428	Mandato non trovato
+s4429	Nessun riferimento di mandato libero trovato: indicane uno tuo
+s4430	Il riferimento di mandato {v0} è già in uso
+s4431	Il BIC non è valido (8 o 11 caratteri)
+s4432	Per i conti di {v0} il BIC è obbligatorio
+s4433	Per i conti di {v0} città e paese dell'intestatario sono obbligatori
+s4434	Paese: codice paese di due lettere (ad es. DE)
+s4435	Scegli un contatto
+s4436	Indica la data della firma (AAAA-MM-GG)
+s4437	La data della firma è nel futuro
+s4438	Per un mandato online inserisci prima l'identificativo del creditore (SEPA → Impostazioni)
+s4439	Solo per i mandati ancora in attesa di firma
+s4440	Questo mandato è già stato conferito o non è più valido
+s4441	Questo mandato è già stato conferito
+s4442	Un mandato una tantum non prevede addebiti successivi
+s4443	Dopo il primo incasso i dati del conto non si possono più modificare: registra un nuovo mandato
+s4444	I dati del conto li inserisce l'intestatario tramite il link
+s4445	Questo mandato è già terminato
+s4446	Il mandato è scaduto (36 mesi senza incassi): registrane uno nuovo
+s4447	Distinta non trovata
+s4448	Voce non trovata
+s4449	Solo per le distinte non ancora presentate
+s4450	La scadenza è troppo vicina per una nuova prenotifica (al più presto {v0}): scarta la distinta e creala di nuovo
+s4451	I bonifici sono già pronti: il file è disponibile per il download
+s4452	Questa distinta è già stata presentata
+s4453	La scadenza ({v0}) è troppo vicina: la banca ha bisogno del file un giorno lavorativo bancario prima. Scarta la distinta e creala di nuovo con una nuova prenotifica.
+s4454	Nessun addebito diretto è più valido{v0}
+s4455	Questa distinta è già completata
+s4456	La distinta contiene già addebiti pagati o restituiti: segna come restituite le singole voci
+s4457	Data non valida
+s4458	Solo gli addebiti diretti possono essere restituiti
+s4459	Già segnato come restituito
+s4460	Possono essere restituiti solo gli addebiti presentati o pagati
+s4461	Scegli un motivo di restituzione (codice)
+s4462	Commissione: da 0 a 100 €
+s4463	La data di esecuzione è nel passato
+s4464	Conto proprio: {v0}
+s4465	Manca il tuo IBAN (SEPA → Impostazioni o impostazioni delle fatture)
+s4466	Un giustificativo scelto non è (più) in sospeso
+s4467	{v0}: manca il nome del destinatario
+s4468	{v0}: BIC non valido
+s4469	{v0}: per i conti di {v1} il BIC è obbligatorio
+s4470	{v0}: l'importo deve essere maggiore di 0
+s4471	Al massimo 1000 bonifici per file
+s4472	La sequenza non è attiva: prima attivala
+s4473	{v0} non ha collegato una casella per l'invio (Impostazioni → Email e SMS → Connetti casella): la sequenza invia le email dalla casella personale
+s4474	Dopo {v0} tentativi l'IA non ha prodotto un risultato valido ({v1}): {v2}
+s4475	Chiave del campo “{v0}”: lettere minuscole, cifre e _, deve iniziare con una lettera (non {v1}…)
+s4476	Il campo “{v0}” compare due volte
+s4477	Il campo “{v0}” (scelta) richiede almeno un'opzione
+s4478	Almeno un campo
+s4479	“{v0}”: indica un indirizzo con https:// (o un'immagine dalla Libreria media)
+s4480	“{v0}”: indirizzo email non valido
+s4481	“{v0}”: numero di telefono non valido
+s4482	“{v0}”: data nel formato AAAA-MM-GG
+s4483	“{v0}”: scegli una delle opzioni
+s4484	“{v0}”: prodotto non trovato
+s4485	La pagina ha troppi blocchi (al massimo {v0})
+s4486	Mancano i blocchi
+s4487	La pagina è troppo grande
+s4488	Nome del menu “{v0}”: solo lettere minuscole, cifre, - e _
+s4489	L'ordinamento “{v0}” non esiste
+s4490	Filtro troppo grande
+s4491	Scegli una variante di “{v0}”
+s4492	SVG più grande di {v0} KB
+s4493	Immagine più grande di 1 MB
+s4494	Per questo appuntamento non sono previsti ospiti
+s4495	Al massimo {v0} {v1}
+s4496	Indirizzo email non valido tra gli ospiti: {v0}
+s4497	Questo appuntamento non si può annullare online: contattaci direttamente
+s4498	L'annullamento online è possibile fino a {v0} ore prima dell'appuntamento: contattaci direttamente
+s4499	L'appuntamento è già iniziato
+s4500	Questo appuntamento non si può più spostare
+s4501	Questo appuntamento non si può spostare online: contattaci direttamente
+s4502	Lo spostamento online è possibile fino a {v0} ore prima dell'appuntamento: contattaci direttamente
+s4503	Per questo appuntamento non c'è una lista d'attesa
+s4504	Per questo appuntamento ci sono ancora posti: prenota direttamente
+s4505	Sei già in lista d'attesa per questo appuntamento
+s4506	Questa offerta non esiste.
+s4507	L'offerta è scaduta.
+s4508	Questo calendario non esiste più.
+s4509	Il posto purtroppo non è più libero.
+s4510	L'offerta è già stata usata.
+s4511	Al massimo 50 membri
+s4512	Una delle persone scelte non ha accesso ai calendari di questo sub-account
+s4513	Una persona compare due volte nell'elenco
+s4514	Questo appuntamento purtroppo è al completo
+s4515	Questa persona non appartiene a questo calendario
+s4516	Questa persona non è libera a quell'ora
+s4517	Ogni domanda deve avere un testo
+s4518	Domanda “{v0}”: almeno due opzioni di risposta
+s4519	Domanda “{v0}”: la condizione deve riferirsi a una domanda precedente a scelta o sì/no
+s4520	Domanda “{v0}”: la condizione indica una risposta che per “{v1}” non esiste
+s4521	Valuta come codice di tre lettere (EUR)
+s4522	Rimborso: none, auto o manual
+s4523	Il prezzo deve essere di almeno 0,50 (importo minimo Stripe)
+s4524	L'acconto deve essere di almeno 0,50 e inferiore al prezzo
+s4525	Tipo di calendario sconosciuto. Possibili: {v0}
+s4526	Al massimo 20 domande
+s4527	Più appuntamenti insieme sono possibili solo nei calendari senza pagamento
+s4528	Più durate degli appuntamenti sono possibili solo nei calendari senza pagamento
+s4529	Scelta non valida per “{v0}”
+s4530	La risposta a “{v0}” è troppo lunga
+s4531	Il pagamento online per questo calendario non è ancora configurato (Impostazioni → Stripe)
+s4532	L'importo per il pagamento online è troppo basso
+s4533	Stripe non è configurato: il rimborso va effettuato nella dashboard di Stripe
+s4534	Nessun host ha collegato un calendario Google (Impostazioni → Il mio account)
+s4535	Nessun host ha collegato un calendario Outlook (Impostazioni → Il mio account)
+s4536	Microsoft non ha restituito un link Teams (account senza licenza Teams?)
+s4537	Zoom non è configurato (App → Connessioni dirette → Zoom)
+s4538	Può farlo solo chi ha creato il canale (o l'agenzia)
+s4539	Non sei membro di questo canale
+s4540	Il nome richiede almeno 2 lettere o cifre
+s4541	Il nome è troppo lungo (al massimo {v0} caratteri)
+s4542	Solo le persone che hanno effettuato l'accesso possono creare canali
+s4543	Solo l'agenzia può creare canali per tutta l'agenzia
+s4544	Al massimo {v0} canali
+s4545	I messaggi diretti richiedono l'accesso
+s4546	Scegli almeno un'altra persona
+s4547	Qui non puoi scrivere a questa persona
+s4548	Troppi messaggi: attendi un momento
+s4549	Il messaggio è troppo lungo (al massimo {v0} caratteri)
+s4550	Il messaggio è vuoto
+s4551	Il messaggio a cui rispondi non esiste più
+s4552	File non trovato: caricalo di nuovo
+s4553	Puoi eliminare solo i tuoi messaggi
+s4554	Le reazioni richiedono l'accesso
+s4555	Scegli un'emoji
+s4556	Al massimo 20 reazioni diverse per messaggio
+s4557	Al massimo {v0} messaggi fissati
+s4558	Manca il nome del file
+s4559	Orari di apertura: indica gli orari nel formato HH:MM
+s4560	Regola: manca la destinazione (persona o team)
+s4561	Al massimo 50 regole
+s4562	Questa persona non ha accesso alle conversazioni di questo sub-account
+s4563	Data e ora di posticipo non valide
+s4564	La data e l'ora di posticipo sono nel passato
+s4565	Posticipa al massimo di un anno
+s4566	Priorità sconosciuta (low, normal, high o urgent)
+s4567	La nota è vuota
+s4568	La nota è troppo lunga (al massimo 10.000 caratteri)
+s4569	Solo chi ha scritto la nota (o un admin) può eliminarla
+s4570	Non ci sono più biglietti per questo evento
+s4571	“{v0}”: ne restano solo {v1}
+s4572	“{v0}”: al massimo {v1} per ordine
+s4573	Il pagamento online per questo evento non è ancora configurato (Impostazioni → Stripe e pagamenti)
+s4574	{v0}: data e ora non valide
+s4575	Valuta: {v0}
+s4576	Prezzo: centesimi interi da 0 a 100.000 €
+s4577	Prezzo: 0 (gratis) o almeno {v0} €
+s4578	Al massimo {v0} tipi di biglietto per evento
+s4579	Quantità: un numero intero
+s4580	Scegli almeno un biglietto
+s4581	Al massimo {v0} biglietti per ordine
+s4582	Il collaboratore non ha accesso a questo sub-account
+s4583	Data di scadenza non valida
+s4584	La conversazione appartiene a un altro contatto
+s4585	Il ticket non ha un contatto: prima collegane uno
+s4586	Mancano i ticket da unire
+s4587	Todoist non è configurato o è disattivato
+s4588	L'interfaccia di ManyChat non fornisce un elenco dei contatti: i contatti arrivano dal file di esportazione (scheda “Carica file di esportazione”)
+s4589	Non hai accesso a quest'area
+s4590	Puoi annullare solo le tue modifiche: un admin può annullare tutto
+s4591	Questa voce è scaduta e non si può più ripristinare
+s4592	La modifica è già stata annullata
+s4593	Questa modifica non si può annullare
+s4594	Un record collegato non esiste più (ad es. il contatto è stato eliminato): ripristina prima quello
+s4595	Impossibile ripristinare: nel frattempo esiste un record con gli stessi valori
+s4596	“{v0}” è stato modificato di nuovo dopo questa modifica: ripristinare comunque?
+s4597	Solo gli admin possono eliminare definitivamente
+s4598	Questo elemento non è nel Cestino
+s4599	La versione precedente non è più nella cronologia delle versioni dell'automazione (conserva le ultime 50 versioni)
+s4600	La pagina wiki è stata eliminata definitivamente
+s4601	La versione salvata della board non c'è più (la cronologia delle versioni conserva gli ultimi 30 backup automatici)

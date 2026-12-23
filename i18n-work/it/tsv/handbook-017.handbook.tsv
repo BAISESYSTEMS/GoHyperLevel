@@ -1,0 +1,132 @@
+h2622	Importa e condividi
+h2623	Un plugin è un singolo file JSON. Puoi importarne uno da un'altra installazione (viene verificato allo stesso modo) ed esportare i tuoi plugin.
+h2624	Sigilli per versione
+h2625	Ogni versione porta dei sigilli: verifica statica, test automatici (per punto di ingresso), verifica di sicurezza, seconda opinione, firma, modello e livello di ragionamento. In più c'è un riepilogo di cosa è cambiato e, se una nuova versione funziona male, torni alla precedente con un clic.
+h2626	Apri un plugin in “I miei plugin”: lì ogni versione mostra i suoi sigilli.
+h2627	Regole
+h2628	Solo per gli admin: chi può costruire (anche singole persone o sub-account), se serve l'approvazione, il budget, la logica server e l'interruttore di emergenza in caso di molti errori o risposte lente.
+h2629	Modello minimo
+h2630	Quali modelli di punta possono costruire e verificare: GPT-6 Sol, Astra, Claude Opus 5.5, Fable 5.5, anche versioni più recenti e schemi personalizzati. In più la seconda opinione e i pacchetti firmati (Pro).
+h2631	Apri le regole: lì stabilisci quali modelli possono costruire.
+h2632	Le elaborazioni di chi non è admin attendono qui la tua decisione. Ricevi un avviso nell'app, una notifica push con “Approva/Rifiuta” e un'email.
+h2633	Funzioni (feature flag)
+h2634	Qui le funzioni principali vengono attivate per gradi: prima alcune persone, poi i sub-account, poi una percentuale, poi tutti.
+h2635	Funzioni core
+h2636	Puoi proporre i plugin più popolari come funzione core: l'IA scrive una specifica, da cui nasce una issue di GitHub per Codex o Claude. Qui ne segui lo stato.
+h2637	Far costruire una richiesta: vedere e confermare prima piano, permessi e costi
+h2638	Seguire la costruzione in diretta e far testare, valutare e modificare un plugin finito
+h2639	Sapere chi può costruire, quando un admin approva e come funziona il budget mensile
+h2640	Officina
+h2641	Il Marketplace
+h2642	Qui trovi i plugin che gli admin hanno pubblicato dopo una verifica di sicurezza. Ogni sub-account li installa da sé, dando il consenso ai permessi.
+h2643	Cerca e ordina
+h2644	Cerca per nome o parola chiave e ordina per popolarità, valutazione o novità.
+h2645	Vendite, contatti, comunicazione, report, IA, assistenza, marketing: il numero indica quanti plugin ci sono nella categoria.
+h2646	I plugin
+h2647	Ogni card mostra valutazione, installazioni, rischio dei permessi e se il plugin ce l'hai già o è in attesa un aggiornamento.
+h2648	Nel Marketplace non è ancora pubblicato nulla. Gli admin pubblicano i plugin dall'Officina.
+h2649	Apri un plugin
+h2650	La pagina di dettaglio mostra immagini, un'anteprima live, i permessi e le valutazioni.
+h2651	Clicca su un **plugin**.
+h2652	Appena un plugin è pubblicato, lo apri con un clic sulla card.
+h2653	Qui il plugin gira nella sua sandbox con dati di esempio inventati: non ha accesso ai tuoi dati reali.
+h2654	Installa
+h2655	Prima di installare vedi ogni permesso con il relativo rischio e dai il consenso esplicito. Per l'intero sub-account ti serve il permesso “Impostazioni”, solo per te no.
+h2656	Chi ha un plugin può valutarlo da 1 a 5 stelle. Gli aggiornamenti mostrano il testo delle modifiche; nuovi permessi richiedono un nuovo consenso.
+h2657	Trovare plugin, provarli prima dal vivo con dati di esempio e valutarli
+h2658	Vedere con precisione, all'installazione, cosa può fare un plugin, e rimuoverlo in qualsiasi momento
+h2659	Come admin, pubblicare un plugin dopo la verifica di sicurezza dell'IA
+h2660	Marketplace
+h2661	Connetti una casella
+h2662	Qui connetti una casella Gmail o Outlook tramite le interfacce ufficiali: niente password IMAP, niente SMTP. Requisito: l'agenzia ha registrato l'app Google/Microsoft.
+h2663	Gmail / Google Workspace o Outlook / Microsoft 365. Con Outlook puoi indicare anche una casella condivisa (Shared Mailbox) a cui il tuo account ha accesso.
+h2664	Per chi e fino a che punto
+h2665	Una casella del sub-account appartiene a tutto il team. Una personale la usi solo tu: delle regole stabiliscono quali email finiscono in quale sub-account. Accesso: completo, sola lettura o solo invio.
+h2666	Le caselle connesse
+h2667	Stato, ultima sincronizzazione e numero di messaggi. La prima importazione avviene in background; “Sincronizza ora” avvia una sincronizzazione, “Riconnetti” compare quando l'accesso è stato revocato.
+h2668	Ancora nessuna casella connessa: dopo il collegamento compare qui con stato, ultima sincronizzazione e push.
+h2669	Impostazioni per casella
+h2670	Nome, firma, periodo di sincronizzazione, cartelle ed etichette, filtro mittenti e, per le caselle personali, le regole su quale email finisce in quale sub-account.
+h2671	Le impostazioni sono disponibili appena una casella è connessa.
+h2672	La prima volta viene letto questo numero di giorni passati (da 30 a 365). Poi HyperLevel recupera solo le modifiche: con Gmail tramite la cronologia, con Outlook tramite query delta.
+h2673	Apri prima “Impostazioni” di una casella.
+h2674	Cartelle ed etichette
+h2675	Scegli quali etichette Gmail o cartelle Outlook sincronizzare. Predefiniti: posta in arrivo, inviati e bozze. Spam e cestino non entrano mai nel CRM.
+h2676	Traccia aperture e clic
+h2677	Predefinito: disattivato. Le email personali 1:1 non vengono tracciate. Se lo attivi, le email inviate da HyperLevel ricevono un pixel di tracciamento e link reindirizzati (può servire il consenso dei destinatari). Apple Mail, proxy delle immagini e scanner di sicurezza vengono riconosciuti e non contati come apertura o clic.
+h2678	Invia da qui le email del sub-account
+h2679	Con il provider “Casella connessa” anche automazioni, campagne e messaggi dalla posta in arrivo passano da questa casella e lì compaiono in “Inviati”.
+h2680	In alto, nell'invio email, scegli il provider “Casella connessa”.
+h2681	Filtra nella posta in arrivo
+h2682	Scegli una casella e una cartella (posta in arrivo, archivio, inviati, bozze). I contrassegni di cartelle ed etichette indicano nella lista dove si trova una conversazione.
+h2683	Il filtro compare appena una casella è connessa.
+h2684	Archiviazione, etichette, risposte
+h2685	Archiviazione ed etichette valgono in entrambe le direzioni, così come letto/non letto e la stella. “Rispondi dalla casella” invia la risposta nello stesso thread, con firma, allegati, bozza o invio programmato.
+h2686	Apri una conversazione con un'email della casella.
+h2687	Push in pochi secondi
+h2688	Senza push HyperLevel controlla ogni 3 minuti. Con un argomento Pub/Sub (Gmail) o un indirizzo https pubblico (Outlook) le nuove email compaiono in pochi secondi.
+h2689	La card del push è in Agenzia → Integrazioni → Configurazione.
+h2690	Connettere una casella Gmail o Outlook senza password
+h2691	Scegliere quali cartelle/etichette e quanti giorni sincronizzare
+h2692	Nella posta in arrivo filtrare per casella, archiviare, etichettare e rispondere nel thread
+h2693	Inviare le email dei workflow dalla casella e configurare il push
+h2694	Sincronizzazione casella
+h2695	Annunci
+h2696	Qui crei e gestisci campagne per **Meta** (Facebook & Instagram) e **Google Ads**. I numeri arrivano dal report pubblicitario, i lead diventano contatti nel CRM.
+h2697	Collega gli account
+h2698	Con “Connetti con Meta” accedi a Facebook e scegli account pubblicitario, pagina e pixel. HyperLevel non vede mai la password; l'accesso viene rinnovato automaticamente prima della scadenza.
+h2699	Le connessioni fanno parte delle Impostazioni: il tuo accesso deve avere quel permesso.
+h2700	Google Ads
+h2701	Google passa dall'app Google e dal developer token dell'agenzia. Accedi e scegli l'account cliente.
+h2702	Limite giornaliero
+h2703	Nessun budget può superare il limite giornaliero: protegge da errori di battitura e agenti IA troppo zelanti. Adattalo al tuo budget.
+h2704	Accessi dell'agenzia
+h2705	Una volta per installazione: app Meta (ID e secret), developer token di Google Ads e, se vuoi, l'account amministratore. Poi ogni sub-account si collega solo con l'accesso.
+h2706	Questo riquadro è visibile solo all'agenzia.
+h2707	Le tue campagne
+h2708	Stato, budget, spesa, clic, lead nel CRM e costo per lead di ogni campagna. La pausa è immediata; attivazione e modifica del budget chiedono prima conferma.
+h2709	Ancora nessuna campagna: creiamone subito una.
+h2710	La procedura guidata ha cinque passaggi: obiettivo, budget, pubblico, annuncio, verifica. Fino alla fine non viene creato nulla su Meta o Google.
+h2711	I cinque passaggi
+h2712	Obiettivo (lead, visitatori, conversioni, copertura), budget e periodo, pubblico, annuncio con link al tuo funnel (l'UTM viene aggiunto in automatico) e infine la verifica.
+h2713	Obiettivo e piattaforma
+h2714	Scegli piattaforma e obiettivo. Per i lead, Meta offre il modulo istantaneo direttamente in Facebook/Instagram, Google la rete di ricerca o Performance Max.
+h2715	Testi e immagini IA
+h2716	Nel passaggio “Annuncio” l'IA propone i testi (rispettando i limiti di caratteri), le immagini arrivano dalla libreria media o nuove dallo Studio IA.
+h2717	I testi sono nel quarto passaggio “Annuncio”: lì trovi anche le proposte dell'IA e le immagini dalla libreria media e dallo Studio IA.
+h2718	Verifica e crea in pausa
+h2719	La verifica mostra tutte le impostazioni, l'annuncio e l'indirizzo di destinazione con UTM. “Crea in pausa” crea tutto in pausa: non si spende nulla.
+h2720	Il pulsante compare nell'ultimo passaggio “Verifica e crea”.
+h2721	Le automazioni non spendono mai denaro da sole: fanno una richiesta e qui decidi tu, con una voce nel registro di chi l'ha richiesta e chi l'ha approvata.
+h2722	Al momento non c'è nulla da approvare. Se una chiave API, un client MCP o l'agente IA richiede un'attivazione o una modifica del budget, compare qui.
+h2723	Pubblici da smart list
+h2724	Trasforma una smart list in una lista clienti su Meta o Google. Vengono trasmessi solo hash SHA-256, i disiscritti restano esclusi. Su Meta se ne ricavano pubblici simili (lookalike).
+h2725	Lead dagli annunci per lead
+h2726	Attiva l'importazione dei lead: ogni risposta diventa un contatto con tag e nota e avvia le automazioni (“Nuovo lead da annuncio”). Un controllo ogni 10 minuti recupera i webhook persi.
+h2727	Regole
+h2728	Esempio: “Metti in pausa se il costo per lead supera 25 €”. Le regole controllano ogni 30 minuti e possono solo mettere in pausa o avvisare, mai attivare o aumentare il budget.
+h2729	Connettere Meta e Google con il proprio accesso e scegliere l'account pubblicitario
+h2730	Costruire una campagna con la procedura guidata, verificarla e crearla in pausa
+h2731	Attivare e modificare il budget solo con conferma: agente e MCP possono solo richiedere
+h2732	Pubblici da smart list, moduli lead e regole come “metti in pausa se il CPL è troppo alto”
+h2733	Gestione annunci
+h2734	Voce e ascolto
+h2735	Qui stabilisci con quale provider {brand} parla e ascolta: al telefono, nell'agente IA e nei messaggi in segreteria. Le chiavi sono in **Provider IA**; senza provider resta tutto com'è.
+h2736	Sintesi vocale
+h2737	Quale provider parla, con quale modello, in quale lingua e a che velocità? “Automatico” usa l'assegnazione impostata in Provider IA. I provider con “Live” possono trasmettere in streaming al telefono.
+h2738	La voce
+h2739	Con **Carica voci** il provider ti mostra le sue voci. Puoi anche inserire tu un ID voce, ad esempio una tua voce clonata.
+h2740	Testa voce
+h2741	Pronuncia una frase con le impostazioni attuali, non ancora salvate. Così senti subito se voce, velocità e lingua vanno bene.
+h2742	Riconoscimento vocale
+h2743	Chi trasforma il parlato in testo? Per le telefonate, Deepgram e AssemblyAI lavorano in diretta, tutti gli altri riconoscono frase per frase. Con **Testa microfono** verifichi provider e microfono.
+h2744	Telefono con una tua voce
+h2745	Lo standard è la voce di Twilio. Con “Provider proprio” l'agente telefonico IA parla con la tua voce, in streaming live o a turni di registrazione. Se il provider si guasta, continua a parlare Twilio.
+h2746	Cosa succede alla prossima chiamata
+h2747	Qui vedi quale percorso e quali provider vengono usati e cosa manca ancora, ad esempio l'indirizzo https pubblico per lo streaming live.
+h2748	Tempi di risposta
+h2749	Dopo le prime chiamate vedi quanto velocemente risponde l'agente: riconoscimento, IA e sintesi vocale separatamente. Sotto circa un secondo va bene.
+h2750	Appena ci saranno telefonate con una tua voce, qui compariranno i tempi di risposta.
+h2751	HyperLevel Agent
+h2752	Il tasto del microfono nell'agente IA registra, riconosce e mette il testo nel campo perché tu lo controlli. Le risposte si possono far leggere ad alta voce. Le modifiche al CRM le confermi sempre tu.
+h2753	Segreteria

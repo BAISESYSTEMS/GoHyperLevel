@@ -19,7 +19,7 @@ a21394	Predefinito
 a21395	Numero Twilio o un tuo numero verificato (Impostazioni → Telefonia).
 a21396	Prima il server controlla Non disturbare, consenso (§ 7 UWG; per le chiamate promozionali deve essere confermato), orari di chiamata, festività e limite giornaliero.
 a21397	Cosa l'agente deve chiedere, proporre o evitare. Funzionano segnaposto come {{contact.first_name}}.
-a21398	Viene pronunciato quando risponde una segreteria. Vuoto = riaggancia.
+a21398	Viene pronunciato quando risponde una segreteria telefonica. Vuoto = riaggancia.
 a21399	Ora
 a21400	Obiettivo
 a21401	Riepilogo

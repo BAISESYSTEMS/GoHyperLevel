@@ -1,0 +1,249 @@
+s1935	Questo dominio è stato assegnato dal gestore: contatta l'assistenza
+s1936	Solo dall'app (token del dispositivo)
+s1937	Dispositivo sconosciuto
+s1938	provider deve essere fcm o apns
+s1939	Token del dispositivo non valido
+s1940	{v0}: non configurato su questo server
+s1941	nessuna risposta
+s1942	url deve iniziare con http(s)://
+s1943	Niente da salvare
+s1944	Etichetta “{v0}” sconosciuta per {v1} ↔ {v2}
+s1945	Non collegato
+s1946	Un record non può essere collegato a sé stesso
+s1947	{v0} non trovato
+s1948	Collegamento non trovato
+s1949	primary_for deve essere uno dei due ID
+s1950	L'etichetta esiste già
+s1951	Manca l'URL
+s1952	Per “Programmato” manca la data di pubblicazione
+s1953	{v0}: inserisci un indirizzo web (https://-Adresse)
+s1954	Sito web non trovato
+s1955	Manca il titolo
+s1956	Post non trovato
+s1957	Un altro post ha già questo indirizzo
+s1958	La board è cambiata dopo la proposta, che non è più applicabile: riformula la richiesta.
+s1959	Descrivi brevemente cosa vorresti vedere.
+s1960	Nell'ultima ora hai già fatto {v0} richieste per le board: attendi un po'.
+s1961	L'IA non ha dato una risposta utilizzabile: riprova.
+s1962	Proposta non trovata
+s1963	Solo chi ha fatto la richiesta può confermare la proposta
+s1964	La proposta è già stata applicata.
+s1965	La proposta non è più attuale.
+s1966	La proposta è scaduta: fai di nuovo la richiesta.
+s1967	Impossibile salvare la board come modello: {v0}
+s1968	Solo gli admin pubblicano in {v0}.
+s1969	Conferma la pubblicazione in {v0} (approve).
+s1970	La verifica ha degli avvisi: conferma di averli letti (accept_warnings).
+s1971	Questo non è un modello di board (previsto il formato “{v0}”).
+s1972	Il modello non è valido: {v0}
+s1973	Impossibile usare qui il modello: {v0}
+s1974	Un sub-account può avere al massimo 100 modelli.
+s1975	Il modello è stato modificato e non si può installare.
+s1976	Conferma cosa legge e mostra il modello (consent).
+s1977	Impossibile installare qui il modello: {v0}
+s1978	Un sub-account ha al massimo {v0} board
+s1979	Con una chiave si possono creare solo board condivise (scope: shared)
+s1980	Impossibile creare qui il modello: {v0}
+s1981	Solo l'autore o un admin possono farlo.
+s1982	Funziona solo con l'accesso personale
+s1983	Nel frattempo la board è cambiata (ora versione {v0}): ricaricala e riprova.
+s1984	“{v0}” non è un nome host valido (ad es. berichte.example.org)
+s1985	Puoi avere al massimo {v0} board personali
+s1986	Solo chi possiede la board (o l'agenzia) può farlo
+s1987	expected_version deve essere un numero intero
+s1988	Questo aggiornamento incorpora un indirizzo o crea pulsanti di azione rapida. Chiedi alla persona e conferma con confirm_external: true.
+s1989	Manca clientId
+s1990	Troppe connessioni live: riprova più tardi
+s1991	Troppi inviti per gli ospiti: riprova più tardi o prenota senza ospiti
+s1992	Appuntamento non trovato
+s1993	Qualcosa non ha funzionato: riprova
+s1994	Troppi tentativi di prenotazione: riprova tra qualche minuto
+s1995	Per questo appuntamento è possibile un solo orario per prenotazione
+s1996	Questa durata non è disponibile per questo appuntamento
+s1997	Orario di inizio non valido
+s1998	Scegli almeno due orari diversi
+s1999	Al massimo {v0} appuntamenti alla volta
+s2000	Gli orari scelti si sovrappongono
+s2001	Questi orari non si possono prenotare insieme
+s2002	{v0} (orario n. {v1}): scegli di nuovo gli orari
+s2003	Scegli Lexware Office o sevDesk
+s2004	La chiave API non sembra corretta (incollala senza spazi)
+s2005	Inserisci la chiave API per {v0}
+s2006	Manca la chiave API
+s2007	Prima salva il programma e la chiave API.
+s2008	Già trasferito
+s2009	In corso
+s2010	Lexware Office / sevDesk non è connesso
+s2011	Si possono trasferire solo fatture e note di credito finalizzate
+s2012	Da quando? Data nel formato AAAA-MM-GG
+s2013	La sincronizzazione dei pagamenti è disattivata nelle impostazioni
+s2014	API Key SID: inizia con SK e ha 34 caratteri
+s2015	TwiML App SID: inizia con AP e ha 34 caratteri
+s2016	API Key Secret non valido
+s2017	Prima inserisci Account SID e Auth Token della telefonia
+s2018	Twilio non ha restituito una chiave API
+s2019	Twilio non ha creato un'app TwiML
+s2020	Il telefono nel browser è disponibile solo per gli utenti che hanno effettuato l'accesso
+s2021	La configurazione del telefono nel browser non è completa. Manca: {v0}
+s2022	Il telefono nel browser è disattivato
+s2023	Chiamata non trovata
+s2024	Questa chiamata non è tua
+s2025	Questa chiamata non è più in corso
+s2026	La chiamata è già terminata
+s2027	L'interlocutore non è (ancora) connesso
+s2028	I codici sconto valgono solo per gli acquisti una tantum
+s2029	Questo codice sconto non esiste
+s2030	Questo codice sconto è scaduto
+s2031	Questo codice sconto è già esaurito
+s2032	Questo codice sconto è momentaneamente esaurito: qualcuno lo sta usando per pagare. Se l'acquisto non viene completato, tornerà disponibile tra mezz'ora.
+s2033	Troppi tentativi: attendi un momento
+s2034	Questo sconto è troppo alto per un pagamento online
+s2035	Stripe o il prodotto non sono disponibili
+s2036	Prodotto non trovato
+s2037	{v0}: prodotto non trovato
+s2038	{v0}: scegli un altro prodotto
+s2039	{v0}: solo prodotti una tantum (nessun abbonamento)
+s2040	{v0}: serve la stessa valuta del prodotto
+s2041	Upsell: funziona solo dopo acquisti una tantum (non dopo abbonamenti)
+s2042	I codici sconto funzionano solo per i prodotti una tantum: per gli abbonamenti usa i coupon di Stripe
+s2043	Codice: 2–40 caratteri, solo lettere, cifre, - e _
+s2044	Sconto: manca l'importo
+s2045	Al massimo: almeno 1
+s2046	Data di scadenza non valida
+s2047	Questo codice esiste già
+s2048	Codice non trovato
+s2049	Questa chiave vale solo per un sub-account
+s2050	Dati inseriti non validi: {v0}
+s2051	Questo scenario non è più compatibile con il calcolatore: crealo di nuovo
+s2052	column: previsto un numero intero da -1 (prezzi attuali) a 11
+s2053	metric: previsto uno tra {v0}
+s2054	Scenario non trovato
+s2055	Il modello “{v0}” non esiste (validi: {v1})
+s2056	target_net_profit_month: previsto un importo in € al mese (da 0 a 1 miliardo)
+s2057	Al massimo {v0} scenari per sub-account: elimina quelli vecchi
+s2058	Calendario non trovato
+s2059	{v0}: ID troppo lungo
+s2060	Calendario di destinazione: ID troppo lungo
+s2061	Calendario di prenotazione non trovato o non accessibile
+s2062	{v0}: orario non valido
+s2063	Manca il calendario
+s2064	“A” deve essere successivo a “Da”
+s2065	La fine deve essere successiva all'inizio
+s2066	Al massimo 24 ore di seguito
+s2067	Manca il contatto
+s2068	Gli appuntamenti annullati non si possono spostare
+s2069	Nessun accesso alle fatture
+s2070	Appuntamento senza contatto: impossibile creare una fattura
+s2071	Per questo appuntamento esiste già una fattura
+s2072	Purtroppo questo appuntamento non è più libero
+s2073	Orario non valido
+s2074	Manca l'email
+s2075	Lingua come sigla (ad es. de o en)
+s2076	Parole riempitive come lista
+s2077	Scorecard non trovata
+s2078	Per questa chiamata non c'è una registrazione recuperabile
+s2079	Impossibile recuperare la registrazione da Twilio (HTTP {v0})
+s2080	La registrazione è vuota
+s2081	La registrazione supera {v0} MB: dividila in parti più piccole o caricala in formato WAV
+s2082	Manca l'assistente IA
+s2083	Risposta dell'IA non valida: {v0}
+s2084	La chiamata non esiste più
+s2085	La registrazione caricata non è presente sul server
+s2086	Nella registrazione non è stato riconosciuto alcun parlato
+s2087	Troppi caricamenti: attendi un minuto
+s2088	Manca la registrazione
+s2089	Conferma che tutte le persone coinvolte hanno acconsentito alla registrazione (§ 201 StGB, GDPR)
+s2090	La registrazione è troppo grande (al massimo {v0} MB)
+s2091	Questa non è una registrazione audio (consentiti: MP3, WAV, M4A, WebM, Ogg, FLAC)
+s2092	La trascrizione è troppo breve per un'analisi (almeno 20 parole)
+s2093	Per questa chiamata non c'è una registrazione
+s2094	Analisi non trovata
+s2095	L'analisi è ancora in corso
+s2096	La registrazione è stata eliminata dopo l'analisi: caricala di nuovo
+s2097	Attività non trovata
+s2098	La chiamata non è ancora stata analizzata
+s2099	Manca l'assistente IA
+s2100	La risposta dell'IA non era utilizzabile: {v0}
+s2101	Solo gli amministratori e chi ha accesso alle impostazioni possono verificare le valutazioni
+s2102	Valutazione non trovata
+s2103	Valutazioni non valide
+s2104	Il criterio “{v0}” non esiste
+s2105	Script di chiamata non trovato
+s2106	Numero non trovato
+s2107	Inserisci il numero nel formato +49…
+s2108	Questo è già un numero Twilio di questo sub-account: si può usare senza verifica
+s2109	Questo numero è già verificato
+s2110	Al massimo 20 numeri tuoi per sub-account
+s2111	Solo un numero Twilio o un tuo numero verificato
+s2112	Dati non validi: invia un oggetto JSON
+s2113	Questa campagna è già stata inviata
+s2114	Le campagne inviate non si possono modificare
+s2115	Manca il testo
+s2116	Manca l'oggetto
+s2117	Data e ora non valide
+s2118	Il vincitore si può scegliere solo finché il test è in attesa della decisione
+s2119	“Invia di nuovo a chi non apre” esiste solo per le campagne email
+s2120	Per bozze e campagne programmate imposta l'oggetto direttamente nella campagna
+s2121	Il promemoria è già stato creato
+s2122	Il promemoria parte solo quando l'invio della campagna è completato
+s2123	Nessun punto di partenza trovato: il diagramma di flusso richiede forme con frecce e un inizio senza frecce in entrata
+s2124	Il diagramma di flusso non ha passaggi dopo l'inizio
+s2125	Seleziona note o forme con testo
+s2126	Al massimo 50 alla volta
+s2127	Manca pipeline_id
+s2128	Nessun riquadro trovato: crea un riquadro (ad es. “Mobile 390”) per ogni pagina
+s2129	Al massimo 20 pagine alla volta
+s2130	L'IA non ha dato una risposta valida: riprova
+s2131	La board è vuota
+s2132	L'IA non ha restituito una schermata: descrivila con più precisione
+s2133	L'IA non ha disegnato nulla: descrivi con più precisione
+s2134	Link non valido o revocato
+s2135	Board non trovata
+s2136	Riquadro non trovato
+s2137	Solo chi possiede la board può modificare la condivisione
+s2138	Questa persona non ha accesso a questo sub-account o a Canvas
+s2139	Al massimo 10 link attivi per board
+s2140	Link non trovato
+s2141	Commento non trovato
+s2142	Elemento non trovato
+s2143	Puoi eliminare solo i tuoi commenti
+s2144	Il canale “{v0}” non è disponibile
+s2145	Il pulsante deve indicare chiaramente l'obbligo di pagamento, ad es. “Ordina con obbligo di pagamento” (§ 312j BGB)
+s2146	Indirizzo delle condizioni generali: un indirizzo https completo
+s2147	Indirizzo dell'informativa sul recesso: un indirizzo https completo
+s2148	Il sub-account {v0} non esiste
+s2149	Manca name
+s2150	files: prevista una lista di oggetti {path, content}
+s2151	links: prevista una lista di oggetti {url, title, kind}
+s2152	Questo account è bloccato: {v0}.{v1} Puoi comunque esportare i tuoi dati.
+s2153	Misura sconosciuta ({v0})
+s2154	Indica il motivo: verrà comunicato al cliente (DSA art. 17).
+s2155	L'invio è stato troppo rapido o la pagina non è aggiornata: invia di nuovo.
+s2156	Troppe segnalazioni da questo indirizzo: riprova tra un'ora o scrivi un'email.
+s2157	Segnalazione non trovata
+s2158	Cliente non trovato
+s2159	Motiva brevemente la decisione: verrà comunicata a chi ha fatto la segnalazione (DSA art. 16, par. 5).
+s2160	L'indirizzo abuse non è valido
+s2161	L'email di assistenza non è valida
+s2162	L'account è in sola lettura: salda prima il pagamento o sottoscrivi un abbonamento.
+s2163	{v0}: utenti previsti {v1}. Per più utenti passa a Cloud Team & Company, senza costi per utente.
+s2164	Questo indirizzo email ha già un account
+s2165	Scegli almeno un sub-account
+s2166	Utente non trovato
+s2167	Questa persona ha già effettuato l'accesso
+s2168	Chi è titolare mantiene sempre l'accesso
+s2169	Non si può rimuovere chi è titolare
+s2170	White label, domini propri e account cliente sono disponibili nel piano Cloud Agenzia.
+s2171	Fair use: sono inclusi fino a {v0} account cliente. Per averne di più contatta l'assistenza.
+s2172	Account cliente non trovato
+s2173	L'account principale si può eliminare solo insieme all'intero account cloud
+s2174	Per confermare, digita il nome dell'account cliente
+s2175	Per confermare, digita esattamente il nome della tua azienda
+s2176	Non è programmata nessuna cancellazione su tua richiesta
+s2177	L'account è in sola lettura: sottoscrivi prima un abbonamento o salda il pagamento.
+s2178	{v0}: utenti previsti {v1}, l'account ne ha {v2}. Rimuovi prima gli utenti in Account cloud → Team.
+s2179	{v0} non include account cliente, ma l'account ne ha {v1}. Eliminali prima in Account cloud → Clienti.
+s2180	Abbonamento Stripe senza voci: controlla nella dashboard di Stripe
+s2181	Scegli un piano
+s2182	Hai già un abbonamento: cambia piano o apri il portale clienti
+s2183	Il pagamento online al momento non è configurato: contatta il provider.

@@ -21,7 +21,7 @@ a11446	Questo link è scaduto o è già stato usato: richiedine uno nuovo
 a11447	Troppe richieste: attendi un momento
 a11448	Troppi tentativi: attendi un momento
 a11449	Troppi tentativi: riprova tra qualche minuto.
-a11450	Troppi tentativi falliti: riprova tra 15 minuti
+a11450	Troppi tentativi non riusciti: riprova tra 15 minuti
 a11451	Non trovato
 a11452	Errore interno
 a11453	Errore interno (ID richiesta {id})
@@ -38,7 +38,7 @@ a11463	Fuso orario sconosciuto
 a11464	Inserisci un indirizzo email valido
 a11465	Inserisci un indirizzo email valido.
 a11466	Il servizio esterno al momento non è raggiungibile o non risponde: riprova più tardi
-a11467	Questa chiave consente solo la lettura
+a11467	Questa chiave è in sola lettura
 a11468	File più grande di 8 MB
 a11469	Il contenuto del file non corrisponde al tipo di file
 a11470	La fine è precedente all'inizio
@@ -56,6 +56,6 @@ a11481	Fattura non trovata
 a11482	Prodotto non trovato
 a11483	File non trovato
 a11484	Manca il messaggio
-a11485	Non puoi toglierti da solo il ruolo di admin
+a11485	Non puoi rimuovere il tuo ruolo di admin
 a11486	Non puoi eliminare il tuo stesso account
 a11487	Impossibile eliminare l'ultimo sub-account

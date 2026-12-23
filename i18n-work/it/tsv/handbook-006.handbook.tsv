@@ -1,0 +1,166 @@
+h818	Apri **Report** e scegli **Cockpit CEO (SaaS)**.
+h819	Leggere le metriche SaaS più importanti
+h820	Fare una review settimanale di 30 minuti con domande fisse
+h821	Ricevere il report in automatico via email
+h822	Double opt-in, testi di consenso con versioni, banner cookie, note legali (Impressum) e informativa sulla privacy. Ogni consenso viene salvato con data, ora e testo, come prova.
+h823	Accordo sul trattamento dei dati (DPA)
+h824	Ogni servizio che tratta dati dei clienti per tuo conto (hosting, invio email, provider IA) richiede un DPA. Tieni un elenco, nel wiki o come articolo di assistenza.
+h825	Conservazione
+h826	Fatture e giustificativi contabili: di norma 8 o 10 anni, lettere commerciali 6 anni. Contatti pubblicitari senza consenso: eliminali. I termini esatti te li chiarisce il commercialista.
+h827	GoBD
+h828	Le fatture e le registrazioni finalizzate non si possono modificare, le correzioni passano da storno e nota di credito, ogni modifica è nel registro. La documentazione delle procedure la scrivi comunque tu.
+h829	I limiti di questo corso
+h830	Questo corso non sostituisce una consulenza. Le questioni fiscali vanno al commercialista, quelle legali all'avvocato.
+h831	Controlla il testo del double opt-in, inserisci note legali e privacy e scrivi nel wiki il tuo elenco dei DPA (hosting, email, IA, pagamenti).
+h832	Apri **Impostazioni → Consenso e aspetti legali**.
+h833	Rendere dimostrabili consensi e double opt-in
+h834	Sapere quando serve un DPA
+h835	Conoscere i termini di conservazione e i principi GoBD
+h836	Quando servono il commercialista o un avvocato
+h837	Ruoli invece di singoli permessi
+h838	Ragiona per ruoli: Assistenza (posta in arrivo, ticket, knowledge base), Vendite (contatti, opportunità), Contabilità (fatture, contabilità). Ogni nuova persona riceve un ruolo, niente permessi speciali.
+h839	Modelli di {brand}
+h840	Qui c'è **Azienda software e SaaS (HQ)**, caricata in un sub-account con un clic. La tua versione migliorata la salvi qui sotto come snapshot.
+h841	Modalità agenzia
+h842	I partner agenzie ricevono sub-account propri: da uno snapshot, con accesso proprio e, se vuoi, con il loro marchio.
+h843	Assumere o automatizzare?
+h844	Regola pratica: se un'attività ti costa più di 10 ore a settimana e non si può automatizzare, è ora di prendere una persona. Di solito prima l'assistenza, poi le vendite.
+h845	Documenta ciò che funziona
+h846	Ogni routine che funziona bene va nel wiki: così può occuparsene qualcun altro. Il company playbook è il punto di partenza.
+h847	Salva il tuo sub-account HQ come snapshot “HQ – stato a oggi” e scrivi nel wiki quale ruolo copriresti per primo.
+h848	Apri **Agenzia → Snapshot** e clicca su **Crea snapshot**.
+h849	Assegnare i permessi per ruoli
+h850	Lavorare in modo ripetibile con snapshot e modelli
+h851	Seguire i partner agenzie con sub-account propri
+h852	Decidere se assumere o automatizzare
+h853	Niente va più perso
+h854	{brand} ricorda ogni modifica che fai: spuntare un'attività, eliminare un contatto, spostare un'opportunità. Puoi annullarla, anche giorni dopo.
+h855	L'avviso dopo ogni modifica
+h856	In basso compare ad es. “Attività … completata · Annulla modifica”. Resta per 8 secondi: finché mouse o tastiera sono lì sopra, il tempo non scorre.
+h857	L'avviso compare in basso dopo ogni modifica, ad es. quando spunti un'attività, e scompare dopo 8 secondi.
+h858	Ctrl+Z
+h859	Ctrl+Z (⌘+Z sul Mac) annulla l'ultima modifica, ovunque, purché tu non stia scrivendo in un campo di testo. Ctrl+Maiusc+Z la ripete.
+h860	Qui trovi le tue ultime modifiche ordinate per giorno, con “prima → dopo”.
+h861	Clicca su **Cronologia**.
+h862	Cercare e filtrare
+h863	Cerca un nome o filtra per tipo: attività, contatti, opportunità, appuntamenti e altro. Se vogliono, gli admin vedono le modifiche di tutti.
+h864	La cronologia è di nuovo chiusa. Con il pulsante **Cronologia** in alto la riapri quando vuoi.
+h865	Ripristinare
+h866	Un clic ripristina lo stato precedente. Se nel frattempo il record è stato modificato di nuovo, {brand} mostra la differenza e chiede se vuoi tornare indietro comunque.
+h867	Appena avrai modificato qualcosa, qui comparirà “Ripristina”.
+h868	Il cestino
+h869	Ciò che elimini (un contatto con note, attività e opportunità, un modulo, un'automazione) resta 30 giorni nel cestino. Gli admin possono anche eliminarlo lì in modo definitivo.
+h870	Cosa non torna indietro
+h871	Ciò che è già stato inviato non si può recuperare: email, SMS, pagamenti e annunci pubblicati. In questi casi {brand} reimposta solo lo stato e te lo dice.
+h872	Annullare una modifica con l'avviso in basso o con **Ctrl+Z**
+h873	Vedere nella **Cronologia** cosa è cambiato e quando, e ripristinarlo
+h874	Recuperare dal **cestino** gli elementi eliminati, per 30 giorni
+h875	Cosa non si può recuperare (ciò che è stato inviato)
+h876	Qualcosa non funziona?
+h877	Con **Feedback** in alto a destra segnali errori, fai domande e invii richieste. Un punto rosso indica risposte del team e novità da “Novità”.
+h878	Da qui arrivi anche a “Le mie segnalazioni”, alla lista dei desideri e a “Novità”.
+h879	Clicca su **Feedback**.
+h880	Mostrami
+h881	Segnala un errore
+h882	Si fa prima con la combinazione di tasti **Ctrl + Maiusc + F**, in ogni pagina.
+h883	Clicca su **Segnala un errore**.
+h884	Errore, richiesta o domanda
+h885	Errori e domande li vede solo il team. Una richiesta di miglioramento finisce, senza il tuo nome, nella lista dei desideri, dove altri la votano.
+h886	Cosa è successo?
+h887	Bastano una o due frasi. Sotto puoi aggiungere cosa ti aspettavi e come riprodurre l'errore.
+h888	Descrivi in breve cosa è successo.
+h889	Quanto è grave?
+h890	La gravità determina la priorità per il team: “Mi blocca” viene gestito prima di una cosa da poco.
+h891	Screenshot
+h892	Un'immagine vale più di mille parole: incollala dagli appunti con **Ctrl + V**, scegli un file o fotografa direttamente questa pagina con “Cattura schermo”.
+h893	Dati di diagnostica
+h894	Pagina, versione, browser e gli ultimi errori tecnici vengono inviati in automatico, mai il contenuto dei moduli o le password. Con “Visualizza” vedi tutto, con ✕ rimuovi singole voci.
+h895	Invia
+h896	Dopo l'invio ricevi il numero del ticket. Per questo esercizio chiudi semplicemente la finestra con ✕ in alto a destra.
+h897	Le mie segnalazioni
+h898	Tutte le tue segnalazioni con stato (Nuovo, Confermato, In lavorazione, Risolto, Rilasciato) e le risposte del team. Puoi aggiungere informazioni o riaprire una segnalazione risolta.
+h899	Notifiche
+h900	Se lo stato cambia o il team risponde, lo vedi qui, con push e via email. “Segnala errori automaticamente” invia al team gli errori tecnici senza contenuti.
+h901	La lista dei desideri
+h902	Tutte le richieste di tutti gli utenti: cerca, filtra per area e ordina per voti, novità o stato. Con ▲ voti (un altro clic ritira il voto).
+h903	Una tua richiesta
+h904	Ti manca una funzione? Titolo, breve descrizione, area, con uno screenshot se vuoi. Tu e tutti quelli che l'hanno votata saprete quando è in programma o pronta.
+h905	Roadmap e Novità
+h906	La roadmap mostra Idea → In programma → In lavorazione → Fatto. In “Novità” trovi le richieste realizzate e gli errori risolti con il numero di versione.
+h907	Per l'agenzia
+h908	Tutte le segnalazioni arrivano come ticket nel sub-account di supporto (pipeline “Errori e richieste”). Nel ticket un campo mostra diagnostica, screenshot e utenti coinvolti, con “Come duplicato di…” e “Risolto nella versione…”.
+h909	Segnalare un errore con screenshot e dati di diagnostica
+h910	Visualizzare i dati di diagnostica e rimuovere singole voci
+h911	Seguire risposte e stato in “Le mie segnalazioni”
+h912	Votare le richieste e inviarne una tua
+h913	Leggere la roadmap e “Novità”
+h914	Errori e richieste
+h915	Tutto a colpo d'occhio
+h916	La Dashboard mostra come va nel sub-account selezionato: ideale come primo sguardo al mattino.
+h917	Periodo
+h918	In alto a destra scegli se vedere gli ultimi 7, 30 o 90 giorni o tutto l'anno.
+h919	Le metriche
+h920	Nuovi contatti, pipeline aperta, opportunità vinte, appuntamenti prenotati, moduli inviati, messaggi, fatturato incassato e recensioni.
+h921	Nuovi contatti al giorno
+h922	Se qui vedi un calo, il marketing non sta funzionando, oppure un modulo è rotto.
+h923	Prossimi appuntamenti
+h924	I prossimi appuntamenti e, se ci sono, le attività aperte o scadute. Un clic ti porta direttamente lì.
+h925	Pipeline
+h926	Quante opportunità ci sono in ogni fase e quanto valgono.
+h927	Qui non c'è ancora una pipeline con opportunità.
+h928	Fonti dei lead
+h929	Da dove sono arrivati i contatti nel periodo (modulo, sito web, passaparola…). Per più dettagli vai su **Attribuzione**.
+h930	Scegliere il periodo
+h931	Interpretare le otto metriche
+h932	Tenere d'occhio appuntamenti, attività e pipeline
+h933	Vedere da dove arrivano i contatti
+h934	Ogni sub-account può essere un progetto. Qui c'è tutto quello che bisogna sapere, importante soprattutto per un passaggio di consegne.
+h935	Metriche del progetto
+h936	Contatti, opportunità aperte, attività aperte e scadute, messaggi non letti e bozze.
+h937	Il sito web indicato viene controllato ogni 10 minuti. Verde = raggiungibile. Se va giù, ricevi un avviso, anche come push sul cellulare.
+h938	Stato
+h939	Idea, In sviluppo, Beta, Live, In pausa o Archiviato. I progetti archiviati spariscono dalle liste e dal selettore.
+h940	Con l'indirizzo il monitoraggio parte in automatico.
+h941	Obiettivi e note
+h942	Cosa va raggiunto ed entro quando? Sotto: descrizione e note libere.
+h943	Report, concept e artefatti Claude su questo progetto. Si aprono con un clic.
+h944	Link alle sessioni claude.ai/code del progetto. Con il pulsante Claude o Ctrl+K ci entri con un clic.
+h945	Metriche con obiettivo
+h946	Metriche tue con valore attuale e obiettivo, ad es. utenti, fatturato o abbonati.
+h947	Codice e server
+h948	Dove si trova il codice e su quale server gira il progetto. **Non inserire mai password**: solo dove trovarle (ad es. nel password manager).
+h949	Salva
+h950	Le modifiche alla scheda valgono solo dopo “Salva”.
+h951	Cosa contiene la scheda di un progetto
+h952	Come funziona il monitoraggio del sito web
+h953	Dove si trovano documenti, artefatti Claude e sessioni Claude
+h954	Che le credenziali non vanno mai nella scheda, solo l'indicazione di dove sono
+h955	Manuale: clienti e progetti
+h956	Qui arrivano email, SMS, chat del sito web, WhatsApp, Messenger, Instagram e chiamate di tutti i contatti, ordinati per messaggio più recente.
+h957	Filtrare
+h958	Ricerca, “Nuovo” (non letti), ★ contrassegnate, **Bozze** (ad es. dell'assistente IA o dall'importazione email) e sotto il filtro per canale.
+h959	Ogni riga è un contatto. L'icona mostra l'ultimo canale, il numero blu i messaggi non letti.
+h960	Apri una conversazione
+h961	Clicca su una voce per vedere la cronologia.
+h962	Clicca su una conversazione nella lista.
+h963	Ancora nessuna conversazione: nell'azienda di prova ci sono degli esempi.
+h964	In alto il contatto con il pulsante per chiamare, “Contrassegna” e “Non lette”. Sotto tutti i messaggi: in entrata a sinistra, in uscita a destra.
+h965	Scegli il canale (email, SMS, WhatsApp…) e scrivi la risposta. I segnaposto come {{contact.first_name}} vengono sostituiti.
+h966	Apri prima una conversazione, poi qui compare il campo di risposta.
+h967	Se l'assistente IA è attivo, suggerisce risposte e riassume le conversazioni lunghe. Non invia mai nulla in automatico: decidi tu.
+h968	L'assistente IA è (ancora) disattivato in questo sub-account. Per attivarlo: Impostazioni → Assistente IA.
+h969	Filtrare le conversazioni (nuove, contrassegnate, bozze, canale)
+h970	Aprire una conversazione e rispondere
+h971	Usare le risposte suggerite dall'assistente IA
+h972	Dove finiscono le bozze email
+h973	WhatsApp, Messenger e Instagram
+h974	La lista delle chiamate
+h975	Tutte le chiamate in entrata e in uscita sul tuo numero Twilio, con contatto, durata, segreteria e registrazione.
+h976	Non ancora configurato?
+h977	Finché manca Twilio, qui trovi cosa resta da fare. La configurazione si fa in **Impostazioni → Telefonia**.
+h978	La telefonia è configurata: molto bene.
+h979	Numeri degli ultimi giorni
+h980	Chiamate totali, perse, con risposta e tempo di conversazione.
+h981	Appena ci saranno chiamate, qui compariranno i numeri.
+h982	Chiamate perse
+h983	La scheda più importante: chi ha chiamato senza trovare nessuno, con o senza segreteria.

@@ -1,0 +1,154 @@
+h2323	Obiettivi SLA
+h2324	Per priorità: ore fino alla prima risposta e fino alla risoluzione (8 h = una giornata lavorativa). Se un obiettivo è a rischio, {brand} avvisa e può fare l'escalation.
+h2325	Orari di apertura
+h2326	“Orario di apertura” conta solo gli orari di apertura del sub-account, “24 ore su 24” ogni minuto. Festività e giorni di chiusura non contano.
+h2327	Pipeline
+h2328	Pipeline di ticket con fasi proprie, ad es. una per il supporto e una per i reclami.
+h2329	Clicca su **Pipeline**.
+h2330	Il significato delle fasi
+h2331	Ogni fase ha un significato (Nuovo, Aperto, In attesa, Risolto, Chiuso). In “In attesa del cliente” il timer SLA si ferma.
+h2332	Team e assegnazione
+h2333	Chi riceve i nuovi ticket?
+h2334	Clicca su **Team e assegnazione**.
+h2335	Regola di assegnazione
+h2336	Manuale, a turno nel team predefinito (round robin) o per categoria, ad es. “Fattura” alla contabilità, “Aspetti tecnici” al supporto.
+h2337	Team / code
+h2338	I team con i loro membri distribuiscono i ticket a turno. Nel ticket, “↻ Prossima persona del team” sceglie a mano la persona successiva.
+h2339	Email → ticket
+h2340	Così le email a support@… diventano automaticamente ticket.
+h2341	Clicca su **Email → ticket**.
+h2342	Nel tuo provider email, inserisci l'URL mostrato come destinazione di un inoltro. In alternativa: regole per le normali email in arrivo (oggetto, dominio del mittente…).
+h2343	Risposte e soddisfazione
+h2344	In “Risposte”: conferma di ricezione e risposte predefinite con segnaposto. In “Soddisfazione”: se e quando parte il sondaggio CSAT dopo la risoluzione.
+h2345	Portale, centro assistenza e health score
+h2346	“Portale e centro assistenza” attiva “Le mie richieste” nell'area membri e il centro assistenza pubblico. “Health score” definisce pesi e soglie del semaforo.
+h2347	Definire obiettivi SLA per priorità e orari di apertura
+h2348	Creare pipeline di ticket e team
+h2349	Assegnare automaticamente i nuovi ticket
+h2350	Trasformare le email di supporto in ticket
+h2351	Configurare risposte predefinite, conferma di ricezione, CSAT, portale clienti e health score
+h2352	Assistenza: SLA e assegnazione
+h2353	In alto vedi se l'assistente è attivo, quale modello è in uso e quanto è già stato consumato questo mese.
+h2354	La chiave
+h2355	La chiave API di Anthropic si ottiene nell'Anthropic Console. Viene salvata crittografata e **mai più mostrata**: i costi passano dal tuo account Anthropic.
+h2356	Modello
+h2357	Sonnet basta per quasi tutto. Opus per i casi complicati, Haiku per chattare molto spendendo poco.
+h2358	Tono
+h2359	Tu o Lei, informale o formale, cosa è tabù? Così l'assistente parla come voi.
+h2360	Fatti
+h2361	Servizi, prezzi, zona, orari di apertura, link. Più sono concreti, migliori sono le risposte.
+h2362	Conoscenze
+h2363	Domande e risposte e testo libero: ciò che non è scritto qui, l'assistente lo passa al team invece di tirare a indovinare.
+h2364	Clicca su **Conoscenze**.
+h2365	Domande e risposte
+h2366	Inserisci le domande più frequenti dei clienti con la tua risposta. Niente password o credenziali: vengono comunque filtrate.
+h2367	Bot della live chat
+h2368	L'assistente deve rispondere da solo nella chat del sito web: sempre, solo fuori dagli orari di apertura o mai? Con passaggio al team.
+h2369	Utilizzo e limite
+h2370	Un limite mensile in dollari protegge dalle sorprese. Ogni chiamata è nel registro.
+h2371	Nella posta in arrivo compaiono poi suggerimenti di risposta e riepiloghi. Non viene mai inviato nulla in automatico, salvo nel bot della chat, se lo attivi.
+h2372	Salvare la chiave di Anthropic (non viene mai più mostrata)
+h2373	Scegliere modello, nome e tono
+h2374	Curare le conoscenze perché le risposte siano corrette
+h2375	Configurare il bot della chat e il limite mensile
+h2376	L'agente telefonico IA
+h2377	Claude risponde alle chiamate con una voce tedesca, risponde alle domande con le conoscenze dell'assistente IA, prenota appuntamenti negli orari liberi e, se serve, passa la chiamata a una persona.
+h2378	Requisiti
+h2379	Servono una telefonia configurata (Twilio) e un assistente IA attivo.
+h2380	Quando risponde?
+h2381	Sempre, solo fuori dagli orari di apertura o quando nessuno risponde. “Disattivato” lo spegne.
+h2382	Messaggio di benvenuto
+h2383	Cosa dice per prima cosa l'agente. Di' onestamente che a parlare è un'IA.
+h2384	Istruzioni
+h2385	Cosa deve fare e cosa no? Ad es. “Non comunicare prezzi, appuntamenti solo nel calendario Primo colloquio.”
+h2386	Dopo la chiamata
+h2387	Riepilogo e cronologia su chiamata e contatto, attività di richiamata e, se vuoi, un'opportunità; il team riceve email/push. Durata massima e numero di turni limitano i costi.
+h2388	Quando risponde l'agente (sempre, fuori orario, quando nessuno risponde)
+h2389	Messaggio di benvenuto, persona e istruzioni
+h2390	Cosa succede dopo la chiamata (riepilogo, attività, appuntamento)
+h2391	Che telefonia e assistente IA vanno configurati prima
+h2392	Strumenti IA
+h2393	Qui connetti strumenti IA a questo sub-account. Vedono solo questo sub-account (contatti, opportunità, attività, posta in arrivo) e ogni modifica finisce nel registro.
+h2394	Una chiave per strumento
+h2395	Scegli strumento e dispositivo, ad es. “Codex – Laptop”, e clicca su **Genera chiave**. La chiave viene **mostrata una sola volta**: configurala subito o salvala in un gestore di password.
+h2396	Senza chiave
+h2397	ChatGPT, Claude.ai e `codex mcp login` accedono via OAuth: inserisci l'indirizzo MCP e si apre la schermata di accesso di {brand}. Lì scegli il sub-account e se l'app può solo leggere.
+h2398	Copia la configurazione
+h2399	Per ogni strumento ci sono snippet pronti: `~/.codex/config.toml` per Codex, il comando per Claude Code, `mcp.json` per Cursor e i passaggi per ChatGPT e Claude.ai. Con una chiave appena creata, questa è già inserita.
+h2400	AGENTS.md
+h2401	Un testo per AGENTS.md (Codex) o CLAUDE.md (Claude Code) dei tuoi repository: spiega all'agente quali strumenti {brand} esistono e cosa deve chiedere prima.
+h2402	Chiavi sotto controllo
+h2403	Tutte le chiavi con strumento e “ultimo uso”. Dispositivo perso o collaboratore non più in azienda? **Revoca**: l'accesso termina subito.
+h2404	App connesse
+h2405	App connesse via OAuth, con permessi, chi le ha approvate e l'ultimo accesso. **Disconnetti** chiude subito la connessione.
+h2406	Testa la connessione
+h2407	La connessione funziona? Incolla la chiave e testa: {brand} esegue gli stessi “initialize” e “tools/list” di Codex o Claude Code e mostra gli strumenti.
+h2408	GitHub per Codex
+h2409	Con un token GitHub, l'azione di workflow “Crea issue GitHub per Codex” crea issue con una riga `@codex …`: Codex le prende in carico come attività se nel repository è attiva l'integrazione Codex.
+h2410	Per tutta l'agenzia
+h2411	In Agenzia → Strumenti IA ci sono le chiavi dell'agenzia (lettura o scrittura) per tutti i sub-account, solo per gli admin. Lì imposti anche il provider IA predefinito (Claude o OpenAI).
+h2412	Creare una chiave per strumento e dispositivo (mostrata una sola volta)
+h2413	Configurare Codex, Claude Code e Cursor con lo snippet copiato
+h2414	Connettere ChatGPT e Claude.ai senza chiave via OAuth
+h2415	Tenere d'occhio chiavi e app connesse e disconnetterle
+h2416	API e MCP
+h2417	Tramite il server MCP su /mcp, Claude (o un altro assistente IA) può gestire progetti, contatti, opportunità, attività, posta in arrivo, bozze del blog, report e molto altro.
+h2418	Chiave dell'agenzia
+h2419	Una chiave è come una password per Claude. “Leggi” basta per le analisi, “Scrivi” serve per le modifiche. Viene **mostrata una sola volta**: salvala subito in un gestore di password.
+h2420	Inseriscila in Claude
+h2421	In Claude, in Impostazioni → Connettori, inserisci l'indirizzo MCP e la chiave come bearer token. Le istruzioni precise sono in questa card.
+h2422	Riordina le chiavi
+h2423	Elimina le chiavi che non usi più. “Ultimo uso” mostra quali sono ancora attive.
+h2424	Cosa ci fa Claude
+h2425	Esempi: trasferire fatture in contabilità (Norman), scrivere bozze del blog, ottenere suggerimenti di risposta, salvare report come artefatti di Claude. Ogni modifica è nel registro con “via MCP”.
+h2426	Cosa sa fare il server MCP
+h2427	Creare chiavi dell'agenzia (lettura o scrittura) e conservarle al sicuro
+h2428	Come Claude le usa, ad es., per bozze del blog o la sincronizzazione contabile
+h2429	Server MCP
+h2430	Qui apri l'agente, da ogni pagina, anche con **Ctrl + J** (Mac: ⌘ + J). Lavora con i tuoi permessi nel sub-account corrente.
+h2431	Clicca su **Agente IA**.
+h2432	Cosa vede in questo momento
+h2433	Il contesto mostra cosa hai aperto, ad es. “Contatto: Max Mustermann”. A quel punto basta “Riassumi questo contatto”. Un clic disattiva il contesto.
+h2434	Dai istruzioni
+h2435	Scrivi normalmente cosa c'è da fare, oppure scegli una domanda iniziale. Funzionano anche i file: un CSV importa contatti, le immagini le legge un modello con comprensione visiva.
+h2436	Scegli il modello
+h2437	Quale modello IA risponde si imposta in Provider IA. Qui puoi cambiare per questa chat, anche passando al tuo abbonamento ChatGPT o Claude tramite il bridge.
+h2438	Card degli strumenti
+h2439	Ogni passaggio dell'agente compare come card: cosa ha cercato o creato, espandibile con tutti i dati inviati e i risultati e con link ai record.
+h2440	Fai realizzare i tuoi desideri
+h2441	Se richiedi una funzione, l'agente pianifica e mostra il piano come card. Confermi con il pulsante della card, segui la realizzazione dal vivo e vedi un'anteprima, con Apri, Fai modificare e Scarta.
+h2442	Esprimi in chat il desiderio di una funzione (“Vorrei un semaforo per le opportunità”): il piano comparirà qui come card.
+h2443	Prima chiede, poi modifica
+h2444	Nella modalità **Chiedi prima di modificare** l'agente mostra prima ogni modifica con tutti i dettagli: tu clicchi su “Esegui” o “Rifiuta”. Per invii, eliminazioni e pagamenti chiede sempre.
+h2445	I tuoi agenti
+h2446	In **Agenti IA** crei i tuoi collaboratori IA, con ruolo, istruzioni, strumenti, conoscenze, pianificazioni e risposta automatica nella posta in arrivo.
+h2447	I modelli sono ruoli pronti: vendite, supporto, social media, progetti, fatture, onboarding, pulizia dei dati e ricerca lead.
+h2448	Clicca su **Modelli**.
+h2449	Approvazioni
+h2450	Quando gli agenti girano in automatico (workflow, pianificazione, MCP), non eseguono nulla che richieda conferma: resta qui in attesa di te.
+h2451	Aprire l'agente da ogni pagina (Ctrl/⌘ + J)
+h2452	Come funzionano contesto, card degli strumenti e conferme
+h2453	Creare i tuoi agenti dai modelli
+h2454	Cosa significano le modalità di sicurezza
+h2455	Agente IA
+h2456	Con il tuo abbonamento
+h2457	Il tuo piano ChatGPT (“Accedi con ChatGPT”) o il tuo abbonamento Claude (tramite Claude Code sul tuo computer) al posto di una chiave API. L'accesso è personale: solo tu puoi usarlo, mai i workflow o altre persone.
+h2458	Filtri: hosting UE, economico, veloce
+h2459	Cerca un provider o filtra per “Hosting UE” (IONOS, STACKIT, OVHcloud, Scaleway, Mistral EU), economico, veloce, locale o accesso con abbonamento. La card indica il luogo di trattamento dichiarato dal provider e porta alla registrazione tramite “Crea account ↗”.
+h2460	Provider IA
+h2461	Qui connetti qualsiasi modello IA con la tua chiave: modelli di testo per agente e assistente, provider di immagini, video e audio per i media.
+h2462	Scegli un provider
+h2463	Clicca su un provider, inserisci la chiave: fatto. Funzionano anche i modelli locali (Ollama, LM Studio) e qualsiasi server compatibile con OpenAI.
+h2464	Connessi
+h2465	Le tue connessioni con funzionalità, modelli predefiniti, stato della verifica e costi di questo mese. Le chiavi non vengono mai più mostrate.
+h2466	Quale modello per cosa?
+h2467	Decidi quale connessione usano l'agente IA, i testi rapidi IA, i riepiloghi, le immagini, i video o la voce. Se non indichi nulla, HyperLevel usa la prima adatta.
+h2468	Livello di ragionamento
+h2469	Quanto a fondo ragionano i modelli: un valore predefinito (massimo) e un livello proprio per ogni area. Agente telefonico e testi rapidi possono stare più in basso; l'Officina non richiede mai meno di “alto”.
+h2470	Modello a scelta libera
+h2471	HyperLevel carica l'elenco dei modelli in tempo reale dal provider, dove disponibile. Puoi comunque digitare qualsiasi ID modello, anche di modelli nuovissimi.
+h2472	Connettere un provider con la propria chiave
+h2473	Testare la connessione e scegliere un modello (anche con testo libero)
+h2474	Decidere quale modello si usa per cosa
+h2475	Canvas
+h2476	Board infinite per disegnare, pianificare e progettare: idee, flussi, bozze e dati in tempo reale dal CRM, tutto in un unico posto. Ogni board appartiene a questo sub-account.

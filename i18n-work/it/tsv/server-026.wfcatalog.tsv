@@ -1,0 +1,148 @@
+s6010	ID segmento
+s6011	Da Campagne → Segmenti; vuoto = qualsiasi segmento monitorato
+s6012	Il contatto esce da un segmento
+s6013	Un contatto non soddisfa più le condizioni di un segmento (ad es. ha acquistato).
+s6014	Controparte di “Il contatto entra in un segmento” per i segmenti con “Monitora ingressi e uscite”. Uso tipico: chiudere un ciclo di attesa non appena qualcuno non fa più parte del pubblico.
+s6015	Vuoto = qualsiasi segmento monitorato
+s6016	Checkout abbandonato (carrello abbandonato)
+s6017	Qualcuno ha aperto la pagina di pagamento Stripe di un prodotto ma non ha pagato: la sessione è scaduta.
+s6018	Stripe chiude una pagina di pagamento non pagata dopo 24 ore e segnala “checkout.session.expired” (l'evento deve essere attivato nel webhook di Stripe). Il contatto viene riconosciuto dal suo indirizzo email: è noto se lo ha inserito nella pagina di pagamento o se il link di acquisto appartiene a un contatto. Gli indirizzi sconosciuti creano un contatto solo se è consentito in Campagne → Consegna email → Impostazioni. Il contatto riceve il tag “warenkorbabbruch” (viene rimosso all'acquisto). Anche qui le email promozionali richiedono un consenso valido. L'evento contiene {{event.product_name}}, {{event.recovery_url}} (link alla pagina di acquisto), {{event.amount_cents}} e {{event.currency}}.
+s6019	Budget del progetto: soglia raggiunta
+s6020	Un progetto ha raggiunto una soglia di budget (ad es. 80% o 100% delle ore o del budget in denaro).
+s6021	{{event.project.name}}, {{event.kind}} (hours o amount), {{event.threshold}} (soglia in %), {{event.percent}}, {{event.used}} e {{event.budget}} (rispettivamente ore o centesimi). Si avvia per il cliente del progetto: i progetti senza cliente non avviano alcun workflow.
+s6022	Solo per il progetto (ID)
+s6023	Budget
+s6024	Solo alla soglia (%)
+s6025	Preventivo: approvazione richiesta
+s6026	Viene richiesta l'approvazione interna per un preventivo che supera il limite di importo o di sconto.
+s6027	{{event.quote.title}}, {{event.quote.deal_id}}, {{event.approval.reasons}} o {{event.approval.status}} e {{event.approval.comment}}. Si avvia per il contatto del preventivo.
+s6028	Preventivo: approvazione decisa
+s6029	Un preventivo è stato approvato o rifiutato internamente ({{event.approval.status}}: approved / rejected).
+s6030	Mandato SEPA rilasciato
+s6031	È stato registrato o rilasciato online un mandato di addebito diretto SEPA.
+s6032	Sono disponibili {{event.mandate.reference}}, {{event.mandate.scheme}} (CORE/B2B), {{event.mandate.kind}} (RCUR/OOFF) e {{event.mandate.source}} (paper/online): ad es. per un'email di benvenuto o un tag “Addebito diretto”.
+s6033	Addebito diretto SEPA insoluto
+s6034	Un addebito diretto è tornato indietro (insoluto): la fattura è di nuovo aperta.
+s6035	Sono disponibili {{event.code}} (ad es. AM04), {{event.label}}, {{event.amount_cents}}, {{event.fee_cents}} e {{event.invoice.number}}: ad es. per un'attività “Chiama il cliente”.
+s6036	Shop: ordine effettuato
+s6037	Qualcuno ha ordinato nel negozio online: il pagamento è ancora in sospeso.
+s6038	Sono disponibili {{event.order.number}}, {{event.order.total_cents}}, {{event.order.currency}}, {{event.order.items}} (voci) e {{event.order.status_url}} (stato dell'ordine).
+s6039	Solo con il prodotto (ID)
+s6040	Shop: ordine pagato
+s6041	Il pagamento di un ordine del negozio è arrivato: la fattura è emessa.
+s6042	Sono disponibili {{event.order.number}}, {{event.order.total_cents}}, {{event.invoiceId}}, {{event.provider}} (stripe, paypal, mollie, giftcard) e {{event.order.items}}: ad es. per una serie di ringraziamento o un tag.
+s6043	Shop: ordine spedito
+s6044	Un ordine del negozio è stato contrassegnato come spedito (con numero di tracciamento).
+s6045	Sono disponibili {{event.order.number}}, {{event.order.carrier_label}}, {{event.order.tracking_number}} e {{event.order.tracking_url}}: ad es. per un SMS o una richiesta di recensione qualche giorno dopo.
+s6046	Messaggio in uscita inviato
+s6047	È partita un'email, un SMS, un messaggio in chat o su WhatsApp verso il contatto: a mano, tramite campagna, IA o sistema.
+s6048	Sono disponibili {{event.message.body}}, {{event.message.subject}}, {{event.message.channel}}, {{event.sender}} (user, workflow, campaign, ai, system) e {{event.userName}}. I messaggi dei workflow contano solo con “Mittente: workflow” o “Tutti, anche i workflow”: così i flussi non si attivano a vicenda. Le chiamate hanno un trigger proprio.
+s6049	Un membro del team ha risposto
+s6050	Qualcuno del team scrive al contatto: nella posta in arrivo, dalla scheda del contatto, nell'app o tramite API/MCP.
+s6051	Uso tipico: terminare un workflow di promemoria, impostare uno stato, cambiare la fase dell'opportunità o chiudere un'attività. {{event.userId}} e {{event.userName}} indicano chi ha risposto, {{event.message.body}} che cosa.
+s6052	Membro del team
+s6053	Nuovo commento social (Facebook/Instagram/YouTube/LinkedIn)
+s6054	Qualcuno ha commentato un tuo post: il commento è nella posta in arrivo (canale “Commenti”).
+s6055	Il contatto è chi ha commentato (viene creato o riconosciuto). {{event.platform}} è facebook, instagram, youtube o linkedin, {{event.text}} il commento, {{event.permalink}} il link al post. Uso tipico: attività per il team social, tag, far controllare un suggerimento dell'IA.
+s6056	Chiamata IA: risposta
+s6057	Una persona ha risposto a una chiamata IA in uscita (senza prenotazione di un appuntamento).
+s6058	{{event.goal}} è l'obiettivo (qualify, book, remind), {{event.summary}} il riepilogo della conversazione, {{event.outcome}} il risultato dell'agente, {{event.appointmentId}} l'appuntamento prenotato. Uso tipico: non raggiunto → richiamare tra due giorni o inviare un SMS; appuntamento prenotato → conferma.
+s6059	Chiamata IA: appuntamento prenotato
+s6060	Durante la chiamata IA in uscita è stato prenotato un appuntamento.
+s6061	Chiamata IA: non raggiunto
+s6062	La chiamata IA in uscita non ha ricevuto risposta (nessuna risposta, occupato, rifiutata, non riuscita).
+s6063	Chiamata IA: segreteria
+s6064	Alla chiamata IA in uscita ha risposto la segreteria (rilevato un risponditore automatico).
+s6065	Contratto: un firmatario ha firmato
+s6066	Per i contratti con più firmatari: una persona ha firmato la sua parte.
+s6067	Scatta a ogni firma di un giro di firme con più firmatari (ruolo, nome, email, posizione, firme mancanti). Se è l'ultima, segue anche “Contratto firmato”. L'evento contiene {{event.signer.role}}, {{event.signer.name}}, {{event.remaining}} e {{event.contract.title}}.
+s6068	Punti fedeltà accreditati
+s6069	Un contatto ha ricevuto punti fedeltà: con una fattura pagata, a mano o tramite workflow.
+s6070	L'evento contiene {{event.points}} (questo accredito), {{event.balance}} (saldo), {{event.lifetime}} (totale accumulato), {{event.tier}} e {{event.reason}}.
+s6071	Livello fedeltà raggiunto
+s6072	Un contatto ha raggiunto un nuovo livello con i punti accumulati (ad es. Argento o Oro).
+s6073	L'evento contiene {{event.tier}} (nuovo livello), {{event.previous}} (precedente) e {{event.lifetime}}: ad es. per un'email di ringraziamento con un codice sconto monouso.
+s6074	Solo questo livello
+s6075	Nome del livello, vuoto = tutti
+s6076	Biglietti per evento ordinati
+s6077	Un ordine di biglietti per un evento è confermato (subito se gratuito, dopo l'incasso se a pagamento).
+s6078	Si avvia quando un ordine di biglietti è confermato. {{event.count}} è il numero di biglietti, {{event.amount_cents}} l'importo in centesimi, {{event.eventId}} l'evento. Uso tipico: assegnare il tag “partecipante”, inviare un promemoria il giorno prima.
+s6079	Come add_business_days
+s6080	Aggiunge giorni lavorativi (lun–ven)
+s6081	Aggiunge giorni di calendario (l'ora resta, anche con il cambio dell'ora legale)
+s6082	Aggiunge ore (tempo trascorso)
+s6083	Aggiunge mesi (31 gen + 1 mese = 28/29 feb)
+s6084	Media
+s6085	Converte in sì/no
+s6086	Prima lettera maiuscola
+s6087	Arrotonda per eccesso
+s6088	Limita a un intervallo
+s6089	Primo valore non vuoto
+s6090	Unisce liste o testi
+s6091	Contiene?
+s6092	Conta le corrispondenze
+s6093	Legge una data (ISO, GG.MM.AAAA…) → ISO (UTC)
+s6094	Differenza in minutes|hours|days|weeks|months|years
+s6095	Giorni di calendario interi tra due date
+s6096	Finisce con?
+s6097	Vale per tutti?
+s6098	Mantiene gli elementi per cui vale la condizione
+s6099	Primo elemento corrispondente
+s6100	Primo elemento
+s6101	Appiattisce le liste annidate (un livello)
+s6102	Arrotonda per difetto
+s6103	Come valuta, ad es. 1.234,50 €
+s6104	Formattato, ad es. "DD.MM.YYYY HH:mm", "date", "long"
+s6105	Numero come testo, ad es. 1.234,50
+s6106	Legge un valore tramite un percorso
+s6107	Conta per chiave → oggetto
+s6108	Come a ? b : c
+s6109	Numero intero (tronca)
+s6110	Vuoto? (null, "", [], {})
+s6111	È un numero?
+s6112	Sabato/domenica?
+s6113	Da lista a testo
+s6114	Da testo JSON a valore (null in caso di errore)
+s6115	Valore come testo JSON
+s6116	Nomi dei campi
+s6117	Ultimo elemento
+s6118	minuscolo
+s6119	Trasforma ogni elemento
+s6120	Valore più grande (anche da una lista)
+s6121	Valore più piccolo (anche da una lista)
+s6122	Adesso (ISO, UTC)
+s6123	Da testo a numero (anche 1.234,56)
+s6124	Riempie a sinistra
+s6125	Riempie a destra
+s6126	Uniforma il numero di telefono
+s6127	Potenza
+s6128	Numero casuale da 0 a meno di 1
+s6129	Numero intero casuale (estremi inclusi)
+s6130	Sequenza di numeri (estremo finale escluso, al massimo 10 000)
+s6131	Riduce una lista a un solo valore
+s6132	Prima corrispondenza (o gruppo)
+s6133	Sostituisce tutte le corrispondenze
+s6134	L'espressione regolare corrisponde? (i pattern pericolosi vengono rifiutati)
+s6135	Ripete (max 100 000 caratteri)
+s6136	Sostituisce tutte le corrispondenze (senza espressione regolare)
+s6137	Copia invertita
+s6138	Arrotondamento commerciale
+s6139	Estratto
+s6140	Slug URL
+s6141	Vale per almeno uno?
+s6142	Copia ordinata
+s6143	Ordina per chiave
+s6144	Divide il testo in una lista
+s6145	Radice quadrata
+s6146	Inizia con?
+s6147	Converte in testo
+s6148	Rimuove l'HTML
+s6149	Sottostringa
+s6150	Somma
+s6151	Iniziale maiuscola a ogni parola
+s6152	Oggi come YYYY-MM-DD nel fuso orario del sub-account
+s6153	Rimuove gli spazi ai bordi
+s6154	Rimuove i duplicati
+s6155	MAIUSCOLO
+s6156	Giorno della settimana (lunedì…)
+s6157	IA

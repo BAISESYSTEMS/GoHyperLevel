@@ -1,0 +1,157 @@
+h508	Moduli e sondaggi
+h509	Crea campi, invia i lead nel CRM, avvia workflow, incorpora: anche domanda per domanda, con punteggi e modelli pronti.
+h510	Corsi e area membri
+h511	Corsi online con video tuoi, moduli e lezioni: accesso tramite tag, acquisto, workflow o a mano; percorsi formativi, cohort, discussione e analisi.
+h512	Gruppi con canali, post, eventi, punti e classifica: con pagina di iscrizione pubblica, piani a pagamento, statistiche, sfide, chiamate dal vivo e messaggi.
+h513	Quiz, compiti e certificati
+h514	Verifica le conoscenze, valuta i compiti e rilascia certificati con PDF e pagina di verifica.
+h515	Fatture e preventivi
+h516	Scrivi la fattura, finalizzala, inviala come PDF/XRechnung, registra i pagamenti, stornala: conforme a GoBD, con preventivi e abbonamenti.
+h517	Crea servizi con prezzi e vendili con Stripe su una pagina di acquisto /buy/…, con order bump e upsell.
+h518	Collegare Stripe e order bump
+h519	Pagamento online con carta, SEPA, Apple/Google Pay: chiavi, webhook, modalità di test, order bump e upsell.
+h520	Firmare contratti online
+h521	Modelli con segnaposto, link per la firma, checksum e registro.
+h522	Contabilità leggera: giustificativi, registrazioni, DATEV
+h523	Raccogli i giustificativi, prepara le registrazioni, riconcilia la banca e consegna tutto al commercialista: senza sostituire un software certificato.
+h524	Magazzino e acquisti
+h525	Articoli, giacenze e ubicazioni, scorta minima con avviso, ordini ai fornitori, inventario e valorizzazione del magazzino.
+h526	Calcolatore utili: cosa resta?
+h527	Inserisci prezzi, numero di clienti, costi e imposte e vedi subito cosa resta dopo tutto: con tabella, break-even, previsione e scenari.
+h528	Pagamento a rate: i clienti pagano a rate
+h529	Aggancia un piano rateale a un prodotto, offrilo nella pagina di acquisto e vedi chi ha pagato e quanto.
+h530	Solleciti: pagamenti non riusciti e fatture scadute
+h531	Recupera i pagamenti degli abbonamenti non riusciti, sollecita le fatture scadute e lascia che i clienti gestiscano da soli il loro abbonamento.
+h532	SEPA: addebito diretto senza provider di pagamento
+h533	Raccogli i mandati, incassa le fatture aperte con addebito diretto, registra gli insoluti e genera file di bonifico per i fornitori.
+h534	Preventivi: dall'opportunità alla firma
+h535	Voci sull'opportunità, un preventivo con opzioni e acconto, firma online e fattura.
+h536	Contabilità: Lexware Office e sevDesk
+h537	Le fatture finalizzate passano da sole a Lexware Office o sevDesk, gli incassi tornano indietro e, se vuoi, le opportunità vinte vanno a Google Ads.
+h538	Raccogliere recensioni
+h539	Invia richieste di recensione: 4–5★ vanno su Google, le critiche restano interne. In più un widget per il sito web.
+h540	Profilo dell'attività su Google
+h541	Connetti il profilo: tutte le recensioni, risposta diretta, pubblicazione di post su Google.
+h542	Ticket: gestire le richieste dei clienti
+h543	Filtri, viste, creare un ticket, rispondere o aggiungere note, SLA sotto controllo, più la panoramica e il carico di lavoro del team.
+h544	Knowledge base e centro assistenza
+h545	Scrivi articoli di assistenza in categorie, pubblicali e mostrali nel centro assistenza pubblico, anche come suggerimento quando rispondi.
+h546	Sondaggi (CSAT e NPS) e health score
+h547	Soddisfazione dopo i ticket risolti, passaparola con il sondaggio NPS e il semaforo dei clienti basato su tutti i segnali.
+h548	Configurare l'assistenza: SLA, team e assegnazione
+h549	Obiettivi SLA e orari di apertura, pipeline dei ticket, team e regole di assegnazione, email → ticket, risposte, CSAT, portale e health score.
+h550	Analizzare le conversazioni: riepilogo, attività, scorecard
+h551	Trascrivi e analizza chiamate registrate e registrazioni delle riunioni: riepilogo, attività, sentiment, quota di parlato, parole riempitive, e valutale con le scorecard.
+h552	Configurare l'assistente IA
+h553	Claude suggerisce risposte, riassume e segue la chat del sito web: con la tua chiave e un limite mensile.
+h554	Claude risponde alle chiamate, prenota appuntamenti, prende messaggi e inoltra le chiamate.
+h555	Collegare strumenti IA (Codex, ChatGPT, Claude)
+h556	Codex, Claude Code, Cursor, ChatGPT e Claude.ai lavorano direttamente con {brand}: con una chiave propria o tramite accesso (OAuth).
+h557	Claude e simili lavorano direttamente con {brand}: contatti, opportunità, posta in arrivo, bozze per il blog, report.
+h558	L'agente IA
+h559	Un collaboratore IA in ogni pagina: cerca, riassume, crea e svolge attività, con conferma prima di ogni modifica.
+h560	Provider IA (BYOK)
+h561	Qualsiasi modello con la tua chiave: OpenAI, Anthropic, Gemini, OpenRouter, Groq, modelli locali, fal.ai, kie.ai e altri.
+h562	AI Studio: crea app in chat (beta)
+h563	Con la tua chiave Claude, OpenAI o OpenRouter crei in chat piccole app e siti web, li controlli in anteprima e li pubblichi a un indirizzo proprio.
+h564	Studio IA: immagini, video e voce
+h565	Con il tuo provider IA (fal.ai, kie.ai, Replicate, OpenAI, Gemini, ElevenLabs…) genera immagini, video, musica e voce, con qualsiasi modello.
+h566	Officina: fai realizzare le tue richieste
+h567	Una richiesta diventa un piano e, dopo la tua conferma, una configurazione o un plugin tutto tuo: all'inizio solo per te.
+h568	Marketplace: scoprire e installare plugin
+h569	Plugin con categorie, ricerca, anteprima dal vivo e valutazioni: li installi con un elenco chiaro dei permessi.
+h570	Voce e riconoscimento vocale
+h571	Una voce tua per l'agente telefonico e l'agente IA, pulsante del microfono, segreteria come testo: con il tuo provider (ElevenLabs, OpenAI, Deepgram, locale…).
+h572	Creare workflow con l'IA
+h573	Descrivi un flusso in parole semplici, controlla la proposta e salvala come bozza.
+h574	Impostazioni e canali
+h575	Menu telefonico, orari e code
+h576	Accogli chi chiama con un annuncio, smistalo con i tasti, rispetta orari di apertura e festività, fai squillare gruppi e code e testa prima il flusso.
+h577	Acquistare e assegnare numeri, chiamate per fonte
+h578	Acquista e rilascia numeri su Twilio, dai a ogni numero una destinazione, usa numeri di tracciamento per campagna e numeri del pool per il sito web, con analisi delle chiamate per fonte.
+h579	Connettere la casella: Gmail e Outlook
+h580	Connetti direttamente Gmail o Outlook: email nella posta in arrivo, risposta da HyperLevel nello stesso thread, archiviazione, etichette, bozze e invio programmato.
+h581	Modalità spaziale e XR: lavorare con sguardo, pinch e visore
+h582	Comandi grandi per Vision Pro, Quest e Android XR, quattro pagine affiancate sullo schermo gigante del visore e board come pannelli sospesi nello spazio.
+h583	Proteggere il tuo account
+h584	Password, accesso a due fattori, dispositivi connessi e tema chiaro/scuro.
+h585	Personalizzare l'aspetto
+h586	Tema, colore d'accento, colori delle aree, barra laterale stretta, pacchetto di icone e aree presenti nel menu.
+h587	App e notifiche push
+h588	Installa {brand} come app e ricevi notifiche push per messaggi, siti web irraggiungibili, attività e pagamenti.
+h589	Impostazioni: le basi
+h590	Dati aziendali, invio di email e SMS, dati di fatturazione, campi personalizzati e tag, API.
+h591	Consenso e aspetti legali
+h592	Raccogli consensi dimostrabili, banner cookie, testi legali e pagina d'ordine secondo il diritto tedesco: come bozza, non come consulenza legale.
+h593	Canali: WhatsApp, Messenger, Instagram
+h594	Connetti l'app Meta perché i messaggi di WhatsApp, Messenger e Instagram arrivino nella posta in arrivo.
+h595	Altri canali: Telegram, Discord, Slack, push
+h596	Connetti un bot Telegram, una community Discord, Slack per il team e le notifiche push del browser ai contatti.
+h597	Telefonia e telefono nel browser
+h598	Connetti Twilio, inoltro, orari di apertura, segreteria e telefonate dal browser.
+h599	Chat del sito web
+h600	Fumetto di chat per qualsiasi sito web: i messaggi arrivano nella posta in arrivo e, se vuoi, risponde l'assistente IA.
+h601	Team e accessi
+h602	Crea accessi per collaboratori e clienti, assegna permessi per area, reimposta la 2FA.
+h603	Il tuo account cloud
+h604	Solo per account in hosting: piano e fatture, team, consumi, esportazione dei dati ed eliminazione dell'account.
+h605	Migrazione: dal vecchio strumento a qui
+h606	Importa contatti, opportunità, ticket, progetti, pagine wiki, tabelle, moduli, appuntamenti e altro da 24 strumenti, da Mailchimp a sevDesk, con anteprima, simulazione e annullamento.
+h607	Verificare la consegna email
+h608	Controlla SPF, DKIM, DMARC e MX del tuo dominio mittente e copia i record DNS mancanti con istruzioni in tedesco, così le campagne non finiscono nello spam.
+h609	Memoria delle conoscenze (Cognee)
+h610	Interroga un grafo di conoscenza creato da wiki, note, ticket e simili: solo con ciò che il tuo sub-account condivide espressamente, con oscuramento e cancellazione.
+h611	Catalogo integrazioni e app
+h612	Cosa è connesso e cosa si può ancora fare: tutte le integrazioni con stato, guida e accesso diretto alla configurazione.
+h613	Composio: connettere oltre 250 app
+h614	Connetti Slack, HubSpot, Shopify, Google Sheets e simili tramite Composio, usali nei workflow, ricevi gli eventi delle app e rendili disponibili per IA e MCP.
+h615	Nango: app con le proprie app OAuth
+h616	Connetti centinaia di API tramite Nango: l'agenzia configura una sola volta un'app OAuth per provider, i sub-account cliccano solo su “Connetti”.
+h617	Server MCP esterni come strumenti
+h618	Collega GitHub, Notion, Linear, Zapier e simili tramite MCP: approva gli strumenti, usali nei workflow e nell'agente IA, passali a Claude e Codex.
+h619	Zapier, Make e n8n (REST hook)
+h620	Chiave API per ogni strumento, trigger immediati tramite REST hook, registro delle consegne e riferimento API.
+h621	Recupera da HubSpot contatti, aziende, opportunità, note, attività, attività recenti e ticket: con simulazione e avanzamento.
+h622	App per il cellulare e widget
+h623	Installa e associa l'app Android, gestisci i dispositivi associati, widget e notifiche.
+h624	iPhone e iPad: HyperLevel come app
+h625	Aggiungi alla schermata Home, attiva le notifiche e il numero sull'icona, vista iPad e scorciatoie da tastiera.
+h626	Agenzia e operatività
+h627	Personale: ferie, assenze, dipendenti
+h628	Richiedi e approva le ferie, calendario del team, dati dei dipendenti con campi retributivi protetti e checklist per ingresso e uscita.
+h629	Tutti i progetti con metriche e stato dei siti web, contatti, opportunità, attività e documenti di tutti i progetti.
+h630	Clienti e snapshot
+h631	Nuovi clienti in pochi secondi: sub-account da un pacchetto iniziale, accesso per il cliente, branding proprio.
+h632	Vendi sub-account in abbonamento: piani, pagina di registrazione, limiti, pagamenti tramite lo Stripe dell'agenzia.
+h633	Gestione cloud
+h634	Gestire la versione in hosting: metriche, clienti, prezzi, fair use, pagamenti non riusciti, Stripe e testi legali.
+h635	White label e domini
+h636	Nome, logo, colore e dominio dell'app tutti tuoi, più domini per i siti web dei clienti.
+h637	Accesso: SSO, passkey e regole
+h638	Come accedono team e clienti: Google, Microsoft, GitHub, Apple, un tuo provider SSO, passkey, link via email, con regole per i nuovi account e la 2FA.
+h639	Integrazioni: OAuth, caselle email, Postiz
+h640	App Google/Microsoft per i calendari e il profilo Google, sincronizzazione IMAP della casella email e Social Planner.
+h641	Sincronizzazione Todoist
+h642	Sincronizza in entrambe le direzioni le attività di tutti i progetti con il tuo Todoist.
+h643	Progetti, contatti, opportunità, attività, fatture e documenti, di continuo nel tuo Supabase.
+h644	Gestione: backup, registro, guasti
+h645	Fai i backup, leggi il registro, controlla le risorse del server e scopri cosa fare se un sito web è irraggiungibile.
+h646	Link partner
+h647	Link “Crea account” verso i provider: sostituisci i link partner, disattivali uno per uno o tutti e vedi i clic.
+h648	La barra è chiusa: nessun problema.
+h649	Nessuna chiamata persa: ottimo.
+h650	Nessun risultato: svuota il campo di ricerca o passa all'azienda di prova.
+h651	Qui non ci sono (ancora) workflow.
+h652	Qui non ci sono ancora pagine.
+h653	Ancora nessun modulo.
+h654	Ancora nessun calendario.
+h655	Ancora nessun corso.
+h656	Ancora nessuna fattura.
+h657	Nessun ticket al momento: bene così.
+h658	L'assistente IA è disattivato in questo sub-account.
+h659	Ti diamo il benvenuto!
+h660	In cinque minuti ti mostro com'è organizzato {brand}. Con ✕ o Esc puoi mettere in pausa quando vuoi: i tuoi progressi restano salvati.
+h661	Il menu
+h662	A sinistra trovi tutte le aree: in alto il lavoro di ogni giorno, sotto marketing, pagine e fatturato. Le aree che non puoi usare sono nascoste.
+h663	Il selettore dei progetti
+h664	Ogni cliente e ogni progetto è un **sub-account** a sé, con contatti, calendari e impostazioni propri. Qui passi dall'uno all'altro, con la ricerca.

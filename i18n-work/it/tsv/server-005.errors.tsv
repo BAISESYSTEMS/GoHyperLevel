@@ -1,0 +1,496 @@
+s1211	Nessun dato
+s1212	Accesso in sola lettura a quest'area
+s1213	Nessun passaggio da copiare
+s1214	Annidamento troppo profondo
+s1215	Il periodo inizia dopo la sua fine
+s1216	La campagna è in fase di creazione
+s1217	Solo indirizzi http(s).
+s1218	Inserisci un nome
+s1219	Inserisci almeno un membro
+s1220	Crea almeno un criterio
+s1221	Nessuna forma da disporre
+s1222	Scrivi in breve cosa hai fatto oggi.
+s1223	Scrivi un messaggio.
+s1224	Scrivi senza < e >
+s1225	Inserisci il codice del buono
+s1226	Inserisci un codice
+s1227	Rispondi: {v0}
+s1228	Assegna da 1 a 5 stelle
+s1229	Crea almeno un risultato
+s1230	Già segnato come duplicato
+s1231	Indica un file audio o video
+s1232	Solo i preventivi si possono trasformare in fattura
+s1233	Il flusso richiede almeno un passaggio
+s1234	{v0}: inserisci un annuncio vocale
+s1235	Il motore Office ({v0}) ha rifiutato: {v1}
+s1236	Si possono rimborsare solo i pagamenti effettuati
+s1237	Puoi modificare solo i tuoi costi (quelli altrui solo se sei responsabile)
+s1238	L'inizio è successivo alla fine
+s1239	Un progetto richiede almeno uno stato “Da fare”
+s1240	Il mese finale è precedente a quello iniziale
+s1241	Nessuno stato in questa categoria
+s1242	Inserisci la firma
+s1243	Indica il nome
+s1244	Indica il nome dell'intestatario del conto
+s1245	Si possono riattivare solo i mandati bloccati
+s1246	Già segnato come pagato
+s1247	Si possono segnare come pagate solo le voci inviate
+s1248	Indica almeno un giustificativo o una riga
+s1249	Solo PNG, JPG, WebP o SVG
+s1250	Rispondi: {v0}
+s1251	Nessun luogo fisso / link inserito
+s1252	Puoi modificare solo i tuoi messaggi
+s1253	Non pagato: {v0} – {v1}
+s1254	Inserisci una domanda
+s1255	Numero di passaggi
+s1256	Passaggio
+s1257	Nome del file
+s1258	Causale
+s1259	Numero giustificativo
+s1260	Nota
+s1261	Motivo
+s1262	Nome
+s1263	Numero di conto
+s1264	Gruppo
+s1265	Smart list
+s1266	Paese
+s1267	Ricerca
+s1268	Link alla privacy
+s1269	Link di ringraziamento
+s1270	Intestazione
+s1271	Descrizione
+s1272	Titolo di ringraziamento
+s1273	Testo di ringraziamento
+s1274	Codice di prova
+s1275	Link di destinazione
+s1276	Condizioni
+s1277	Titolo
+s1278	Nome dell'azienda
+s1279	Fuso orario
+s1280	Sub-account di destinazione
+s1281	Segnalazione
+s1282	Messaggio
+s1283	Conferma
+s1284	Ora
+s1285	Elaborazione
+s1286	Colore
+s1287	Ruolo
+s1288	Istruzioni
+s1289	Connessione al modello
+s1290	Modello
+s1291	Conoscenze
+s1292	Tipo
+s1293	Nota
+s1294	Chiave API
+s1295	Conversazione
+s1296	Indirizzo
+s1297	Connessione
+s1298	Chiave
+s1299	{v0}: tipo
+s1300	Tipo 1
+s1301	Tipo 2
+s1302	Titolo SEO
+s1303	Descrizione SEO
+s1304	Descrizione breve
+s1305	Autore
+s1306	Richiesta
+s1307	Chiamata
+s1308	Intestazione bump
+s1309	Testo bump
+s1310	Intestazione upsell
+s1311	Testo upsell
+s1312	Note
+s1313	Connessione per la trascrizione
+s1314	Termini
+s1315	Trascrizione
+s1316	Commento
+s1317	Numero
+s1318	Oggetto
+s1319	Contatto di prova
+s1320	Contatto
+s1321	Motivazione
+s1322	Indirizzo abuse
+s1323	Email
+s1324	Password
+s1325	Mittente
+s1326	Categoria
+s1327	Seconda azienda
+s1328	Attività
+s1329	Evento
+s1330	Pagina
+s1331	Azione
+s1332	Tabella
+s1333	Scheda
+s1334	Prova
+s1335	Mantieni
+s1336	Unisci
+s1337	Testo del pulsante
+s1338	Fonte
+s1339	Firmatario {v0}: nome
+s1340	Firmatario {v0}: ruolo
+s1341	Destinatario
+s1342	Azienda
+s1343	Prodotto
+s1344	Prefisso
+s1345	Argomento
+s1346	Pubblico
+s1347	Gruppo community
+s1348	Canale
+s1349	Messaggio di benvenuto
+s1350	Email dell'assistenza
+s1351	Domanda
+s1352	Nome (singolare)
+s1353	Nome (plurale)
+s1354	Proprietà visualizzata
+s1355	Cartella
+s1356	Valore
+s1357	Risposta a /support
+s1358	Riepilogo
+s1359	Nome del mittente
+s1360	Email del mittente
+s1361	Rispondi a
+s1362	Nota pubblica
+s1363	Segnalato il
+s1364	Risolto il
+s1365	URL immagine
+s1366	Link del pulsante
+s1367	Termine di ricerca
+s1368	Creato il
+s1369	Prima risposta il
+s1370	Risolto il
+s1371	Chiuso il
+s1372	Valutato il
+s1373	Risposto il
+s1374	Calcolato il
+s1375	Nome
+s1376	Cognome
+s1377	Matricola
+s1378	Annotazione
+s1379	Punto
+s1380	Sigla
+s1381	Codice articolo
+s1382	Unità
+s1383	Fornitore
+s1384	Note
+s1385	ID esterno
+s1386	Numero fattura
+s1387	Estratto
+s1388	Indirizzo postale
+s1389	Rappresentanza
+s1390	Servizio
+s1391	Documento
+s1392	Livello {v0}: nome
+s1393	Premio {v0}: nome
+s1394	Premio {v0}: prodotto
+s1395	Utente
+s1396	Indirizzo proprio
+s1397	Valore della regola
+s1398	Topic Pub/Sub
+s1399	Account di servizio
+s1400	Casella condivisa
+s1401	Firma
+s1402	Strumento
+s1403	Obiettivo
+s1404	Modello
+s1405	Lingua
+s1406	Campagna
+s1407	Livello
+s1408	Telefono
+s1409	Chiave di firma del webhook
+s1410	Nome interno
+s1411	Nota fiscale
+s1412	Riferimento cliente
+s1413	Link di pagamento
+s1414	Nome del livello
+s1415	Da
+s1416	A
+s1417	Sessione Claude
+s1418	Attività Codex
+s1419	Nome del link
+s1420	Metrica
+s1421	Sessione
+s1422	Agente IA
+s1423	Guida
+s1424	Feedback
+s1425	Introduzione
+s1426	Numero
+s1427	Prezzo
+s1428	Cauzione
+s1429	Durata minima
+s1430	Durata massima
+s1431	Prenotazione riservata fino al pagamento (minuti)
+s1432	Bozza
+s1433	Piattaforma
+s1434	Link alle condizioni generali
+s1435	Piano
+s1436	Categoria {v0}: nome
+s1437	Font
+s1438	Percorso
+s1439	ID canale
+s1440	Testo (post {v0})
+s1441	Organizzazione LinkedIn
+s1442	Nome breve
+s1443	URL Issuer
+s1444	Via
+s1445	CAP
+s1446	Città
+s1447	Numero di tracciamento
+s1448	Link di tracciamento
+s1449	Inoltro
+s1450	Iniziata il
+s1451	Ultimo messaggio
+s1452	Completata il
+s1453	Messaggio ricevuto il
+s1454	Link al file
+s1455	Annuncio
+s1456	Avviso di registrazione
+s1457	Nome del progetto
+s1458	Progetto Todoist
+s1459	Sezione Todoist
+s1460	Sezione
+s1461	Selettore
+s1462	Link video
+s1463	Link al prodotto
+s1464	Voce
+s1465	Script
+s1466	Prima frase
+s1467	Messaggio in segreteria
+s1468	Stile
+s1469	File
+s1470	Provider
+s1471	Appuntamento
+s1472	Richiesta di modifica
+s1473	Istruzione
+s1474	Selezione
+s1475	Area
+s1476	Citazione
+s1477	Nome dell'assistente
+s1478	Tono
+s1479	Fatti
+s1480	Testo per il passaggio di consegne
+s1481	Testo SMS
+s1482	IVA
+s1483	Commissioni di pagamento
+s1484	Provvigione partner
+s1485	Commissione app store
+s1486	Token IA
+s1487	Email/SMS
+s1488	Assistenza e supporto
+s1489	Altri costi variabili
+s1490	Server e strumenti
+s1491	Stipendi
+s1492	Assicurazioni
+s1493	Altri costi fissi
+s1494	Acquisizione clienti (CAC)
+s1495	Imposta sul reddito
+s1496	Contributo di solidarietà
+s1497	Imposta ecclesiastica
+s1498	Imposta sulle società
+s1499	Imposta commerciale
+s1500	Imposta sulla distribuzione
+s1501	Previdenza (assicurazione sanitaria/pensionistica)
+s1502	Nome del piano (ad es. Solo, Team, Agenzia Pro)
+s1503	Nota sul piano (ad es. “2–99 utenti”, “fino a 5 clienti”)
+s1504	Il prezzo vale per unità (sede/utente) anziché per cliente
+s1505	Numero di clienti paganti per il calcolo singolo (“Quanto guadagno con … clienti?”)
+s1506	Clienti iniziali
+s1507	Durata della previsione
+s1508	Piccola impresa (§ 19 UStG): niente IVA sul fatturato, ma neanche IVA a credito: gli acquisti si pagano al lordo
+s1509	Anno d'imposta dei parametri (solo etichetta; 2024–2026 sono già inclusi, “year” da solo carica i valori)
+s1510	Calcola l'imposta ecclesiastica
+s1511	Tassazione congiunta (splitting) anziché individuale
+s1512	Calcola l'imposta commerciale (i liberi professionisti non la pagano: disattiva)
+s1513	Piano (0 = il primo) il cui prezzo base viene sostituito con columns=price
+s1514	{v0} (vuoto = illimitato)
+s1515	Periodo di prova (giorni)
+s1516	Sconto annuale (%)
+s1517	Prezzo {v0} (in centesimi al mese)
+s1518	Costi per {v0}
+s1519	Periodo di tolleranza (giorni)
+s1520	Conservazione in sola lettura (giorni)
+s1521	Tempo prima della cancellazione (giorni)
+s1522	Termine per la cancellazione autonoma (giorni)
+s1523	Registrazioni all'ora per indirizzo
+s1524	Account clienti (0 = illimitati)
+s1525	Sub-account mittente
+s1526	Pagina di stato
+s1527	Link alla guida per il self-hosting
+s1528	Provider: {v0}
+s1529	{v0}: importo della voce
+s1530	{v0}: prezzo netto
+s1531	{v0}: imponibile
+s1532	{v0}: importo dell'imposta
+s1533	Cosa è successo?
+s1534	Cosa ti aspettavi?
+s1535	Passaggi
+s1536	Testo per “Novità”
+s1537	Nome del campo
+s1538	Segnaposto
+s1539	Condizione
+s1540	Etichetta
+s1541	Formula
+s1542	Nome del livello
+s1543	Collaboratore
+s1544	Capacità settimanale
+s1545	Arrotondamento
+s1546	Tariffa oraria predefinita
+s1547	Durata massima del timer
+s1548	Costo orario predefinito
+s1549	Costo orario
+s1550	Progetto
+s1551	Importo
+s1552	Checklist
+s1553	Contatto: fonte
+s1554	Contatto: città
+s1555	Contatto: paese
+s1556	Contatto: azienda
+s1557	Contatto: creato il
+s1558	Ultima attività
+s1559	Città
+s1560	Prima fonte (attribuzione)
+s1561	Primo mezzo (attribuzione)
+s1562	Prima campagna (attribuzione)
+s1563	Ultima fonte (attribuzione)
+s1564	Chiusa il
+s1565	Vinta il
+s1566	Persa il
+s1567	Fase cambiata il
+s1568	Chiusura prevista
+s1569	Motivo della perdita
+s1570	Valuta
+s1571	Scadenza
+s1572	Appuntamento il
+s1573	Prenotato il
+s1574	Origine
+s1575	Inviato/ricevuto il
+s1576	Chiamata il
+s1577	Data fattura
+s1578	Pagata il
+s1579	Prodotto/voce
+s1580	Creato il
+s1581	Prossima fattura
+s1582	Inviata il
+s1583	Ricevuto il
+s1584	Data e ora
+s1585	Pagina di ingresso
+s1586	Approvata il
+s1587	Versata il
+s1588	Iscritto il
+s1589	Ultima attività
+s1590	Accesso tramite
+s1591	Note personali
+s1592	Formula di saluto
+s1593	Prezzo al mese
+s1594	Prezzo all'anno
+s1595	Nome del tipo di biglietto
+s1596	Descrizione del tipo di biglietto
+s1597	Modulo
+s1598	Saluto finale
+s1599	Istruzioni di stile
+s1600	Sondaggio {v0}: domanda
+s1601	Messaggio {v0}
+s1602	Messaggio {v0}: nome
+s1603	Promemoria {v0}: oggetto
+s1604	Promemoria {v0}: testo
+s1605	Promemoria {v0}: testo SMS
+s1606	Offerta: titolo
+s1607	Offerta: testo
+s1608	Offerta: testo del pulsante
+s1609	Testo del pulsante
+s1610	Testo del consenso
+s1611	Consenso SMS
+s1612	Testo di ringraziamento
+s1613	Oggetto della conferma
+s1614	Testo della conferma
+s1615	Nome del relatore
+s1616	Errore interno
+s1617	Troppe richieste: attendi un momento
+s1618	Non trovato
+s1619	Data o ora non valida
+s1620	Errore interno (ID richiesta {v0})
+s1621	Le chiavi API valgono solo per gli endpoint dei sub-account
+s1622	Chiave API non valida
+s1623	Protezione CSRF: manca l'header
+s1624	Solo per admin
+s1625	Nessun sub-account selezionato (x-location-id)
+s1626	Nessun accesso a questo sub-account
+s1627	Sub-account non trovato
+s1628	Valore non valido: serve un testo o un numero
+s1629	Dominio non valido
+s1630	Questa voce esiste già
+s1631	Manca un dato obbligatorio o è vuoto{v0}
+s1632	Il record collegato non esiste (più)
+s1633	Valore non valido
+s1634	Azione non consentita
+s1635	Richiesta troppo grande
+s1636	JSON non valido
+s1637	Manca {v0}
+s1638	{v0} è troppo lungo
+s1639	Il servizio esterno al momento non è raggiungibile o non risponde: riprova più tardi
+s1640	{v0}: indica nel formato AAAA-MM-GG
+s1641	{v0} non valido
+s1642	Questa guida è riservata all'agenzia
+s1643	Guida non trovata
+s1644	Nessuna azienda di prova disponibile
+s1645	La contabilità non è ancora configurata
+s1646	File più grande di 8 MB
+s1647	Manca il contenuto del file (data o content)
+s1648	File troppo grande
+s1649	Al massimo 20.000 movimenti per file
+s1650	Movimento non trovato
+s1651	Questo movimento è già stato gestito
+s1652	Nessun suggerimento per questo movimento: scegli un giustificativo o registralo a mano
+s1653	Fattura non trovata
+s1654	Questa fattura è una bozza o è stornata
+s1655	L'importo supera quello ancora aperto della fattura: registralo a mano
+s1656	Giustificativo non trovato
+s1657	Questo giustificativo è già pagato
+s1658	L'importo supera quello del giustificativo: registralo a mano
+s1659	Scegli un conto
+s1660	Codice IVA sconosciuto
+s1661	Si possono reimpostare solo i movimenti ignorati o abbinati
+s1662	Il file è vuoto
+s1663	Il file XML non è una fattura valida
+s1664	Il contenuto del file non corrisponde al tipo di file
+s1665	Il file archiviato manca sul server
+s1666	Il giustificativo è registrato: storna la registrazione per modificarlo
+s1667	Il giustificativo è stato scartato
+s1668	Importo non valido
+s1669	Il conto {v0} non esiste
+s1670	Voci: al massimo 20
+s1671	Questo giustificativo è chiuso
+s1672	I giustificativi registrati non si possono scartare: storna la registrazione
+s1673	Questo giustificativo è già registrato
+s1674	Questo giustificativo è stato scartato
+s1675	Scegli un conto (costo o cespite)
+s1676	Il conto {v0} non è un conto di costo né di cespite
+s1677	Manca la data della fattura
+s1678	Manca l'importo
+s1679	Il giustificativo è in {v0}: inserisci prima l'importo in euro
+s1680	L'aliquota {v0}% non è supportata (19, 7 o 0): crea una registrazione manuale
+s1681	Chiave errata
+s1682	La contabilità non è configurata
+s1683	Mittente non approvato
+s1684	Nessun allegato
+s1685	Anno non valido
+s1686	Nessuna registrazione in questo periodo
+s1687	Il piano dei conti non si può più cambiare dopo la prima registrazione
+s1688	Regime IVA: per competenza (soll) o per cassa (ist)
+s1689	Numero del commercialista: solo cifre (4–7)
+s1690	Numero cliente: solo cifre
+s1691	Lunghezza dei conti di contabilità generale: da 4 a 8
+s1692	{v0}: il conto {v1} non esiste o è disattivato
+s1693	Questo numero di conto esiste già
+s1694	Questo conto è assegnato nelle impostazioni: scegline prima un altro lì
+s1695	Registrazione non trovata
+s1696	Manca postings
+s1697	Smart list non trovata
+s1698	Solo una persona può inviare le liste clienti alle piattaforme pubblicitarie, dall'interfaccia
+s1699	Pubblico non trovato
+s1700	{v0} non è connesso (Annunci → Connessioni)
+s1701	L'accesso è in sola lettura: riconnetti e consenti “Gestisci annunci”
+s1702	Conferma che i contatti hanno acconsentito all'uso dei loro dati a fini pubblicitari (consent)
+s1703	Nessun contatto della lista ha un indirizzo email o un numero di telefono che si possa inviare
+s1704	I lookalike sono disponibili per le liste clienti Meta pronte
+s1705	Somiglianza: dall'1% al 20% (0,01–0,2)
+s1706	Il pubblico è usato dalla campagna “{v0}”

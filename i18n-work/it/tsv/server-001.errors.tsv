@@ -1,0 +1,298 @@
+s1	L'IA si attiva per ogni sub-account: attiva Impostazioni → Assistente IA e aggiungi una connessione in “Provider IA” (Anthropic, OpenAI o qualsiasi servizio compatibile con OpenAI, come OpenRouter). In alternativa, l'agenzia aggiunge una connessione per tutti.
+s2	L'assistente IA è disattivato.
+s3	L'IA non è configurata.
+s4	Nessuna chiave API {v0} inserita.
+s5	Connetti prima un provider in Impostazioni → Provider IA (BYOK)
+s6	File non valido
+s7	Richiamo dopo una richiesta di storno
+s8	Manca l'identificativo del creditore (SEPA → Impostazioni)
+s9	L'identificativo del creditore non è valido
+s10	Manca l'IBAN del beneficiario (SEPA → Impostazioni o impostazioni delle fatture)
+s11	Manca il nome del beneficiario
+s12	Gli addebiti diretti sono possibili solo in euro (fattura in {v0})
+s13	Mandato scaduto (36 mesi senza incassi)
+s14	Mandato senza data della firma
+s15	IBAN del mandato non valido
+s16	Mandato una tantum: è possibile un solo addebito diretto
+s17	IBAN del fornitore non valido
+s18	Manca l'IBAN del fornitore (inseriscilo nel giustificativo)
+s19	Giustificativo in {v0}
+s20	Manca l'IBAN
+s21	L'IBAN non è valido (cifre di controllo o lunghezza errate)
+s22	I conti di {v0} non aderiscono all'addebito diretto SEPA
+s23	Manca l'identificativo del creditore
+s24	Formato: codice paese, 2 cifre di controllo, 3 caratteri per il settore di attività, identificativo (ad es. DE98ZZZ09999999999)
+s25	{v0} non aderisce al sistema SEPA
+s26	Gli identificativi del creditore tedeschi hanno 18 caratteri: DE, 2 cifre di controllo, 3 caratteri, 11 cifre
+s27	Le cifre di controllo dell'identificativo del creditore sono errate (attese: {v0})
+s28	Manca il riferimento del mandato
+s29	Il riferimento del mandato può avere al massimo 35 caratteri
+s30	Il riferimento del mandato non può iniziare con “/” né contenere “//”
+s31	Riferimento del mandato: solo lettere senza accenti né dieresi, cifre e + ? / - : ( ) . , ' (nessuno spazio)
+s32	Fondi insufficienti
+s33	Rimborso su richiesta del pagatore (opposizione)
+s34	Il pagatore si è opposto (senza indicare motivi)
+s35	Motivo non indicato (banca)
+s36	IBAN errato
+s37	Conto estinto
+s38	Conto bloccato
+s39	Il pagatore è un consumatore (addebito diretto tra imprese non possibile)
+s40	Addebito diretto non consentito su questo conto
+s41	Operazione di pagamento non valida
+s42	Presentazione duplicata
+s43	Creditore sconosciuto (verifica l'identificativo del creditore)
+s44	Nessun mandato valido
+s45	Dati del mandato mancanti o errati
+s46	Pagatore deceduto
+s47	BIC errato
+s48	Motivi normativi (conto del pagatore)
+s49	Motivi normativi (nome/indirizzo del pagatore)
+s50	Motivi normativi (nome/indirizzo del creditore)
+s51	Motivi normativi
+s52	Servizio specifico della banca (ad es. blocco degli addebiti diretti)
+s53	Banca del creditore non raggiungibile
+s54	Banca del pagatore non raggiungibile
+s55	Serve un URL data: (Base64)
+s56	Una fattura si salda con un pagamento in entrata
+s57	Un giustificativo si salda con un pagamento (in uscita)
+s58	Tipo di suggerimento sconosciuto
+s59	Pagamento: open, bank, cash o private
+s60	IVA: regular o small (piccola impresa)
+s61	Esercizio: mese di inizio da 1 a 12
+s62	Mittenti come lista
+s63	Tipo di conto: asset, liability, equity, income o expense
+s64	Paese: codice di due lettere, ad es. DE
+s65	Limite giornaliero: tra 1 € e 1.000.000 €
+s66	ID account amministratore: 10 cifre (123-456-7890)
+s67	Inserisci prima un'azione di conversione
+s68	ID cliente: 10 cifre (123-456-7890)
+s69	Codice: almeno 3 caratteri (a–z, 0–9, - e _)
+s70	Provvigione: da 0 a 100%
+s71	I versamenti già effettuati vengono conservati
+s72	Colore come #rrggbb
+s73	La password deve avere almeno 8 caratteri
+s74	Ora nel formato HH:MM
+s75	Strumenti come lista (o null = tutti)
+s76	Modalità: read, ask, book o auto
+s77	Domande iniziali come lista
+s78	Visibilità: private, team o location
+s79	Modello HTTP come oggetto JSON {"url": "…", "body": "…"}
+s80	Accesso: bearer, x-api-key, key, header, query o none
+s81	{v0}: {v1} o vuoto (= predefinito).
+s82	Indica i livelli di ragionamento per ambito come oggetto.
+s83	Utilizzo come {"agent": true, …}
+s84	Indica email, domain o code
+s85	Codice: 3–32 caratteri, lettere, cifre e -
+s86	instance_url: https://… senza percorso
+s87	Indica domain e instance_url (https://…)
+s88	scope: single, following o all
+s89	status: inbox, review, booked o discarded
+s90	Tag: serve una lista
+s91	Indica hosts come lista
+s92	Programma sconosciuto: lexware o sevdesk
+s93	Sconto: da 1 a 100%
+s94	customers: serve un numero tra 0 e 100.000.000
+s95	input: serve un oggetto
+s96	ids: indica da due a {v0} scenari da confrontare
+s97	Mancano le credenziali Twilio (Impostazioni → Telefonia)
+s98	Formato: png, svg o pdf
+s99	team_access: edit, view o none
+s100	Serve un URL data:
+s101	role: edit, view o none
+s102	Password errata
+s103	Durata: 0 (disattivato), 1, 24, 168 o 720 ore
+s104	Stripe non ha restituito il link al portale
+s105	Mesi: da 0 (senza scadenza) a 60
+s106	{v0}: serve un oggetto
+s107	Indica i tipi di dati (types: lista o “all”)
+s108	Azione: dismiss, remove o ban
+s109	Regola sconosciuta
+s110	Azione: dismiss, hide o delete
+s111	Azione: approve, reject, end, reactivate o tier
+s112	Richiesta rifiutata
+s113	Un gruppo richiede almeno un canale
+s114	Periodo: week, month o all
+s115	Il CSV richiede una riga di intestazione e almeno una riga di dati
+s116	Due volte la stessa azienda
+s117	status: accepted, declined o ignored
+s118	Azione sconosciuta ({v0})
+s119	workflow_id: indica il workflow
+s120	Regola di invio: “legacy” o “confirmed”
+s121	Azione: granted, revoked o reset
+s122	data: indica il contenuto in Base64
+s123	Due volte lo stesso contatto
+s124	Indica almeno due contatti
+s125	Push non riuscito: {v0}
+s126	Mancano i firmatari
+s127	Invio non riuscito: {v0}
+s128	Email o password errate
+s129	Codice errato
+s130	La password attuale è errata
+s131	Corsi: serve una lista
+s132	Download: serve una lista
+s133	Azione sconosciuta (stage, owner, delete)
+s134	x-target: windows, darwin o linux
+s135	x-arch: x86_64, aarch64, i686 o armv7
+s136	Stato: aktiv, pausiert o archiviert
+s137	Risultato sconosciuto
+s138	Discord rifiuta il token: {v0}
+s139	Public Key: 64 caratteri esadecimali (Developer Portal → General Information)
+s140	docs: serve una lista
+s141	Questo sollecito è in fase di invio
+s142	Annullato: {v0} – {v1}
+s143	Livello: off, private, location, percent o all.
+s144	Indica {v0} come lista.
+s145	Ripartizione: da 0 a 100%
+s146	Metti prima in pausa o termina il test in corso
+s147	Un test in corso richiede almeno due varianti
+s148	Almeno due varianti devono avere visitatori (ripartizione > 0%)
+s149	Servono dati grezzi o un URL data:
+s150	Stipendio per: month, year o hour
+s151	Numero di previdenza sociale: 12 caratteri (ad es. 12 010190 M 123)
+s152	Data di nascita nel formato AAAA-MM-GG
+s153	Scadenza delle ferie residue nel formato MM-GG (ad es. 03-31) o vuoto
+s154	Persone come lista
+s155	Inserisci prima il token HubSpot
+s156	Serve un body JSON
+s157	Motivo: spam, harassment o other
+s158	Scarico automatico di magazzino: paid, sent o off
+s159	Tipo: receipt (carico merci), issue (scarico merci) o correction (rettifica)
+s160	Indica la data di riferimento nel formato AAAA-MM-GG
+s161	Almeno una voce
+s162	provider: norman, lexware, sevdesk o other
+s163	IVA predefinita: da 0 a 100%
+s164	Documento “{v0}” sconosciuto
+s165	Formato: pdf, html, md o txt
+s166	Apple Team ID: 10 caratteri (A–Z, 0–9)
+s167	Apple Key ID: 10 caratteri (A–Z, 0–9)
+s168	Il server IMAP si trova in una rete interna
+s169	Regole come lista
+s170	Transport: auto, http o sse
+s171	Accesso: none, bearer o oauth
+s172	Questo server si collega per sub-account o per utente, nel sub-account in App → Server MCP.
+s173	Modello “{v0}”: {v1}
+s174	Canale: whatsapp, messenger o instagram
+s175	Versione API come v21.0 (almeno v21.0)
+s176	Impronta del certificato: 32 byte SHA-256 in esadecimale, ad es. AB:CD:EF:…
+s177	Stato: won, lost o open
+s178	Stato: confirmed, cancelled, showed o noshow
+s179	Tipo sconosciuto (docx, xlsx, pptx, pdf)
+s180	Link scaduto
+s181	Intervallo: week, month, quarter o year
+s182	La fattura non ha un contatto
+s183	Almeno una fase
+s184	Ambito: private, location o agency.
+s185	Indica una persona (user_id)
+s186	Indica un utente
+s187	files[{v0}]: serve un oggetto {path, content} o {path, data}
+s188	Prima testa, poi migliora
+s189	Accesso al relay bloccato{v0}
+s190	Invio non riuscito{v0}
+s191	Correzione degli errori: L, M, Q o H
+s192	Indica i colori come #rrggbb
+s193	Risultato: passed, failed o revision
+s194	Rilascio: completion, quiz o manual
+s195	Tentativi: da 0 (illimitati) a 50
+s196	Classifica: all, own o off
+s197	Membri: serve una lista
+s198	Provider “{v0}” sconosciuto. Provider noti: {v1}
+s199	Fatturazione: day (al giorno) o night (a notte)
+s200	{v0}: ora nel formato HH:MM
+s201	Report senza query
+s202	Mancano i widget
+s203	Consegna in corso
+s204	Indica id, email, phone o q
+s205	Indica id, contact_id, email, status o q
+s206	Costo per {v0}: da 0 a 10.000 centesimi
+s207	Ricarico: da 0 a 1000%
+s208	Stato sconosciuto
+s209	Stato: draft, active o paused
+s210	Limite giornaliero: da 0 a {v0} email per persona
+s211	Mancano le categorie
+s212	Un componente richiede almeno un blocco
+s213	Mancano campi obbligatori
+s214	ID canale come C0123ABCD (canale → dettagli → in fondo)
+s215	Token del bot come xoxb-… (OAuth & Permissions → Bot User OAuth Token)
+s216	Slack rifiuta il token: {v0}
+s217	Da 1 a 30 post per link di approvazione
+s218	Organizzazione LinkedIn: numero o urn:li:organization:123
+s219	Definisci prima gli orari nel piano settimanale
+s220	Postiz non ha restituito un link di accesso
+s221	Impatto: minor, major o maintenance
+s222	Stato: investigating, identified, monitoring o resolved
+s223	Indica ids o open=1
+s224	Nome breve: 3–60 caratteri, lettere minuscole, cifre e trattini
+s225	Almeno un paese di consegna
+s226	into: indica il tag di destinazione
+s227	Round robin e collettivo richiedono almeno una persona
+s228	notify: all, mentions o none
+s229	Entra prima nel canale
+s230	Conservazione: 0 (illimitata) o da 7 a 3650 giorni
+s231	Indica status, snooze_until o priority
+s232	Indica user_id (o “me”, null) o team_id
+s233	Azione sconosciuta (assign, status, priority, snooze, close)
+s234	Regola “{v0}”: team sconosciuto
+s235	Telegram rifiuta il token: {v0}
+s236	Tipo: annuncio, musica di attesa o voicemail drop
+s237	Fonti come lista
+s238	Regione sconosciuta
+s239	Destinazione sconosciuta
+s240	Raggiungibilità sconosciuta
+s241	Team sconosciuto in una regola
+s242	Collaboratore sconosciuto in una regola
+s243	Test del token non riuscito: {v0}
+s244	Abbinamento: auto, existing o off
+s245	Configura prima
+s246	Una simulazione non ha creato nulla
+s247	{v0} Per il riciclo serve l'assistente IA (Impostazioni → Assistente IA).
+s248	Orari nel formato HH:MM, ad es. 09:30
+s249	Indica da 1 a 6 orari
+s250	Generazione in corso
+s251	Serve un JPEG come URL data:
+s252	Inserisci almeno una fonte (canale YouTube o podcast)
+s253	Indica il link al prodotto o una descrizione
+s254	OpenShorts non ha assegnato uno slot di caricamento
+s255	Questa clip è in fase di modifica
+s256	Inquadratura: full, track o auto
+s257	Azione: subtitles, dub o framing
+s258	Stato: pending, approved o rejected
+s259	Download non riuscito (HTTP {v0})
+s260	Download non riuscito: {v0}
+s261	Espressione in “{v0}”: {v1}
+s262	Formato “{v0}” sconosciuto
+s263	Indica contact_id, email o phone
+s264	{v0} (Impostazioni → Assistente IA)
+s265	Questi passaggi provengono da una versione più recente di HyperLevel
+s266	Indica il mese nel formato AAAA-MM
+s267	Almeno una registrazione
+s268	Indica il periodo nel formato AAAA-MM, AAAA-Q1 … AAAA-Q4 o AAAA
+s269	Limite di passaggi raggiunto ({v0} passaggi): scrivi “continua” per proseguire.
+s270	Prenotazioni per contatto e giorno: da 1 a 10
+s271	Domande e risposte come lista
+s272	Limite mensile: tra 0,01 e 10.000 dollari USA
+s273	Affidabilità minima tra 0 e 1
+s274	Serve un oggetto JSON
+s275	Spazio di archiviazione del progetto esaurito ({v0} MB).
+s276	Questa ripetizione non genera nessun appuntamento
+s277	Indica l'ora nel formato HH:MM
+s278	{v0}: indica un numero da 0 in su (0 = illimitato)
+s279	Promemoria: serve una lista
+s280	Il promemoria {v0} h prima richiede email o SMS
+s281	Tipo: gruppo di squillo o coda
+s282	Distribuzione sconosciuta
+s283	Membri come lista
+s284	Velocità di invio: numero intero (messaggi all'ora)
+s285	Velocità di invio: tra {v0} e {v1} all'ora (vuoto = predefinita)
+s286	ops: serve una lista
+s287	op: add, update o delete
+s288	Stato: draft, active o archived
+s289	Codice: 3–40 caratteri, a–z, 0–9, - e _
+s290	Codice: 2–40 caratteri, A–Z, 0–9, - e _
+s291	Dati mancanti
+s292	Domande: serve una lista
+s293	Indica un codice lingua come “de” o “en”
+s294	Rata: almeno 0,50 €
+s295	Prima rata: almeno 0,50 €
+s296	In caso di mancato pagamento: pause, revoke o keep
+s297	Almeno una domanda
+s298	Domanda {v0}: contrassegna almeno una risposta corretta
