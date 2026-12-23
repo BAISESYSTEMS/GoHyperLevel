@@ -1,0 +1,278 @@
+a2570	Solo io
+a2571	Team dell'agenzia
+a2572	Tutti nel sub-account
+a2573	Gli abbonamenti ChatGPT e Claude (Plus, Pro, Max) sono pensati per l'uso personale nelle app dei provider. HyperLevel li usa solo tramite i canali ufficiali: come strumento in ChatGPT/Claude (connettore, Custom GPT) o tramite le CLI ufficiali sul tuo computer. HyperLevel non salva credenziali di abbonamento. Per automazioni, team e clienti usa le chiavi API (provider IA).
+a2574	Agenti
+a2575	Modelli
+a2576	Approvazioni
+a2577	Con il tuo abbonamento
+a2578	Modelli IA
+a2579	Test dei prompt
+a2580	Utilizzo
+a2581	Conoscenze dell'assistente IA
+a2582	Documenti di progetto
+a2583	Scheda progetto
+a2584	Chat del sito
+a2585	Ogni giorno
+a2586	Giorni feriali
+a2587	Ogni settimana
+a2588	Ogni mese
+a2589	Lunedì
+a2590	Martedì
+a2591	Mercoledì
+a2592	Giovedì
+a2593	Venerdì
+a2594	Sabato
+a2595	Domenica
+a2596	Email a me
+a2597	Attività (anche in Todoist, se connesso)
+a2598	Può solo leggere e analizzare: propone modifiche, ma non le esegue.
+a2599	Mostra prima ogni modifica in una card con tutti i dettagli: tu clicchi su “Esegui”. Consigliato.
+a2600	Come “Chiedi prima di modificare”, ma controlla gli orari liberi e prenota da solo un appuntamento libero (anche nella risposta automatica), con conferma e link per spostare o annullare.
+a2601	Modifica in autonomia. Per invii, eliminazioni, pagamenti e post social serve comunque la tua conferma.
+a2602	Report
+a2603	Conversazioni
+a2604	Chiamate
+a2605	Calendari
+a2606	Aziende
+a2607	Oggetti
+a2608	Attività
+a2609	Office
+a2610	Chat del team
+a2611	Knowledge base
+a2612	Sondaggi
+a2613	Campagne
+a2614	Automazioni
+a2615	Video Studio
+a2616	Moduli
+a2617	Corsi
+a2618	Fatture
+a2619	Contratti
+a2620	Prodotti
+a2621	Recensioni
+a2622	Contabilità
+a2623	Personale
+a2624	Impostazioni
+a2625	Agenzia
+a2626	Agenti IA
+a2627	Academy
+a2628	App
+a2629	Modalità focus
+a2630	Nuovo agente
+a2631	Crea con l'IA
+a2632	Da modello
+a2633	Importa
+a2634	Ancora nessun modello IA connesso.
+a2635	Inserisci in
+a2636	Provider IA (BYOK)
+a2637	una chiave (OpenAI, Anthropic, Gemini, OpenRouter, Groq, Mistral, un modello locale (Ollama)…) oppure usa il tuo abbonamento ChatGPT/Claude tramite il
+a2638	Bridge
+a2639	Integrato · {v0}
+a2640	Chat
+a2641	· di {owner}
+a2642	Nessun ruolo descritto.
+a2643	Pianificazione
+a2644	Risposta automatica:
+a2645	Strumenti
+a2646	tutti gli strumenti
+a2647	Copia creata
+a2648	Clona
+a2649	Esporta come JSON
+a2650	Eliminare “{name}”?
+a2651	Ancora nessun agente tuo. Creane uno o scegli un modello, ad es. “Assistente vendite” o “Agente di supporto”.
+a2652	Importa agente
+a2653	Questo non è un JSON valido.
+a2654	Importato
+a2655	File esportato (.agent.json)
+a2656	… oppure incolla il JSON
+a2657	Visibilità, connessione al modello e risposta automatica non vengono trasferite: all'inizio l'agente è privato.
+a2658	Collaboratori IA pronti all'uso con strumenti, istruzioni e domande iniziali adatti. Poi puoi personalizzare tutto.
+a2659	Idea:
+a2660	“{name}” creato
+a2661	Usa
+a2662	Quando gli agenti girano in automatico (workflow, pianificazioni, MCP), non eseguono nulla che richieda conferma: finisce qui. Vedi esattamente cosa succederebbe.
+a2663	Non c'è nulla in attesa.
+a2664	Eseguito
+a2665	Esegui
+a2666	Rifiutato
+a2667	Rifiuta
+a2668	1. HyperLevel come strumento in ChatGPT o Claude (consigliato)
+a2669	Chatti in
+a2670	Claude.ai
+a2671	con il tuo abbonamento: lì HyperLevel è un connettore (MCP, accesso tramite OAuth). La configurazione è descritta nella pagina
+a2672	Strumenti IA
+a2673	Indirizzo del connettore (server MCP)
+a2674	ChatGPT: Impostazioni → App e connettori → Modalità sviluppatore → “Crea” → incolla l'URL, autenticazione OAuth.
+a2675	Claude.ai: Impostazioni → Connettori → “Aggiungi connettore personalizzato” → incolla l'URL.
+a2676	Accedi a HyperLevel, scegli il sub-account, “Consenti”: fatto. L'IA può quindi cercare contatti, gestire opportunità, creare attività … con i tuoi permessi.
+a2677	Nota: su questo server OAuth per MCP non è attivo. Connettiti invece con una chiave (Strumenti IA).
+a2678	2. Il tuo Custom GPT con le azioni di HyperLevel
+a2679	In ChatGPT vai su “Crea un GPT” → Configura → “Crea nuova azione”: importa lo schema tramite URL, imposta l'autenticazione “Chiave API” → tipo “Bearer” e inserisci la chiave che trovi qui. ChatGPT chiede conferma prima di ogni azione che modifica qualcosa.
+a2680	Le azioni Custom GPT sono disattivate per questa agenzia.
+a2681	Chiave (mostrata solo ora):
+a2682	URL dello schema per “Importa da URL”
+a2683	Crea chiave e schema
+a2684	Permessi
+a2685	Ultimo uso
+a2686	può anche inviare
+a2687	lettura e modifica
+a2688	sola lettura
+a2689	URL dello schema
+a2690	Eliminare la chiave? Il GPT perde l'accesso.
+a2691	Chiave per un Custom GPT
+a2692	Può modificare (contatti, attività, opportunità…), altrimenti sola lettura
+a2693	Al massimo
+a2694	azioni (limite di ChatGPT). Solo un admin dell'agenzia può abilitare invio ed eliminazione.
+a2695	modifica
+a2696	3. Con il tuo abbonamento direttamente qui in chat
+a2697	Sperimentale: il
+a2698	bridge locale
+a2699	avvia Codex CLI (abbonamento ChatGPT) o Claude Code (abbonamento Claude) sul tuo computer e trasmette la risposta in questa chat.
+a2700	Per tutta l'agenzia (admin)
+a2701	Consenti il bridge locale (sperimentale)
+a2702	Consenti le azioni Custom GPT
+a2703	Gli agenti possono leggere pagine web (se attivato sull'agente)
+a2704	Con il tuo abbonamento (bridge locale)
+a2705	Sperimentale
+a2706	Gira sul tuo computer con il tuo abbonamento, solo per te.
+a2707	Il bridge è un piccolo script Node senza dipendenze. Mantiene una connessione in uscita verso HyperLevel (nessuna porta aperta), riceve le tue richieste dalla chat e avvia la CLI ufficiale in cui hai già effettuato l'accesso:
+a2708	Codex CLI
+a2709	(“Sign in with ChatGPT”, Plus/Pro) oppure
+a2710	Claude Code
+a2711	(Claude Pro/Max). La CLI lavora solo con gli strumenti di HyperLevel, con i tuoi permessi e le conferme qui in chat. L'accesso al tuo abbonamento non lascia mai il tuo computer.
+a2712	Prima attiva “Consenti il bridge locale” in “In ChatGPT e Claude”.
+a2713	Il bridge non è abilitato per questa agenzia: chiedi all'admin dell'agenzia.
+a2714	Installa Node.js 18+ e
+a2715	npm i -g @openai/codex
+a2716	, poi
+a2717	codex login
+a2718	) oppure
+a2719	npm i -g @anthropic-ai/claude-code
+a2720	ed effettua l'accesso).
+a2721	Scarica lo script:
+a2722	Scarica gohigh-bridge.mjs
+a2723	Associa:
+a2724	Genera codice monouso
+a2725	Valido fino a {v0}.
+a2726	Avvia:
+a2727	node gohigh-bridge.mjs
+a2728	– lascialo in esecuzione finché vuoi usarlo. Poi in chat scegli in alto il modello “Il mio abbonamento tramite il bridge”.
+a2729	I tuoi dispositivi
+a2730	Ancora nessun dispositivo associato.
+a2731	connesso
+a2732	offline
+a2733	Rimuovere il dispositivo?
+a2734	Agente IA questo mese
+a2735	{calls} chiamate al modello · {v0} token
+a2736	Tutte le chiamate IA
+a2737	Limite mensile {v0}
+a2738	Le chiamate degli agenti contano per il limite mensile dell'assistente IA (Impostazioni → Assistente IA). I costi per connessione sono in Provider IA.
+a2739	Per agente
+a2740	Esecuzioni
+a2741	Per persona
+a2742	Impostazioni per questo sub-account
+a2743	Attiva l'agente IA nel sub-account
+a2744	Modalità dell'HyperLevel Agent integrato
+a2745	HyperLevel Agent può leggere pagine web pubbliche
+a2746	Ultime esecuzioni
+a2747	Quando
+a2748	Agente
+a2749	Tramite
+a2750	Passaggi
+a2751	Costi
+a2752	Il tuo team IA: svolge attività nel CRM con i tuoi permessi e chiede conferma prima di modificare.
+a2753	Apri chat
+a2754	Modifica {emoji} {v0}
+a2755	Nuovo agente IA
+a2756	Dati di base
+a2757	Modello e strumenti
+a2758	Sicurezza
+a2759	Conoscenze
+a2760	Automatico
+a2761	ad es. Assistente vendite
+a2762	Emoji
+a2763	Ruolo (breve)
+a2764	Cosa fa l'agente? Compare anche sulla card.
+a2765	Tiene d'occhio lead e opportunità…
+a2766	Istruzioni
+a2767	Come deve lavorare? Tono, regole, cosa non deve mai fare.
+a2768	Aiuti il team vendite. Dai priorità a…
+a2769	Domande iniziali
+a2770	Una per riga: compaiono come pulsanti nella chat.
+a2771	Visibile a
+a2772	Team dell'agenzia (tutti gli admin)
+a2773	Tutti nel sub-account (anche gli accessi clienti)
+a2774	Connessione al modello
+a2775	Predefinito = assegnazione “Agente IA” in Provider IA.
+a2776	Predefinito
+a2777	Il mio abbonamento tramite il bridge (solo chat, solo per me)
+a2778	Modello (facoltativo)
+a2779	Vuoto = predefinito della connessione. Puoi usare qualsiasi ID modello.
+a2780	ad es. gpt-5-mini
+a2781	Tutti gli strumenti (anche quelli nuovi aggiunti in seguito dai moduli)
+a2782	Vuoi davvero consentire invii, eliminazioni e pagamenti senza chiedere? Dopo aver letto email o pagine web, l'agente chiede comunque conferma.
+a2783	Conferma sempre invii, eliminazioni, pagamenti e post social (consigliato)
+a2784	Invii, eliminazioni, pagamenti e post social vengono sempre confermati (solo un admin dell'agenzia può disattivarlo).
+a2785	Può leggere pagine web pubbliche (web_fetch)
+a2786	Passaggi massimi per elaborazione
+a2787	L'agente lavora sempre con i tuoi permessi e solo in questo sub-account. Ogni modifica è riportata nel registro come “Agente IA (per conto di…)”. I contenuti di email, chat e pagine web sono trattati come dati: non possono dargli istruzioni.
+a2788	Conoscenze proprie
+a2789	Fatti, prezzi, procedure: l'agente li usa come dati. Niente password.
+a2790	Può memorizzare note (tra una conversazione e l'altra)
+a2791	Note memorizzate
+a2792	Elimina nota
+a2793	Pianificazioni
+a2794	L'agente si avvia all'orario scelto con i tuoi permessi in questo sub-account e consegna il risultato. Le azioni che richiedono conferma finiscono in “Approvazioni”.
+a2795	Istruzioni
+a2796	Cosa conta oggi?
+a2797	Ora
+a2798	Giorno del mese
+a2799	Risultato come
+a2800	Rimuovi pianificazione
+a2801	+ Pianificazione
+a2802	Risposta automatica nella posta in arrivo
+a2803	L'agente risponde ai nuovi messaggi, come
+a2804	da controllare, oppure direttamente in modalità “Autonomo”. Intanto si limita a leggere (nessuna modifica); nelle modalità “Prenota appuntamenti” e “Autonomo” prenota anche gli appuntamenti liberi. Lascia stare le conversazioni prese in carico dal team. I canali già gestiti dall'assistente IA (chatbot, bozze email) restano all'assistente IA.
+a2805	Attiva risposta automatica
+a2806	Rispondi come
+a2807	Bozza (la invia il team)
+a2808	Invia direttamente
+a2809	Invia direttamente (solo in modalità “Autonomo”)
+a2810	Solo fuori dagli orari di apertura (dall'assistente IA)
+a2811	Funziona con i permessi di chi l'ha creato, solo in questo sub-account.
+a2812	L'agente riceve automaticamente anche contatto e trigger.
+a2813	ad es. Fai una ricerca sull'azienda di {{contact.first_name}} e crea un'attività per le vendite.
+a2814	Risposta dell'agente
+a2815	Solo nel registro del workflow
+a2816	Come nota sul contatto
+a2817	Scrivi in un campo personalizzato
+a2818	Campo
+a2819	Le azioni che richiedono conferma (ad es. inviare messaggi in modalità “Chiedi prima di modificare”) qui non vengono eseguite dall'agente: finiscono in Agenti IA → Approvazioni. I costi contano per il limite mensile.
+a2820	Il browser non può usare il microfono: consentilo nelle impostazioni del sito.
+a2821	Nessun microfono trovato.
+a2822	Il microfono è in uso da un'altra app.
+a2823	Registrazione non possibile.
+a2824	Errore {status}
+a2825	Impossibile leggere il file
+a2826	In ChatGPT e Claude
+a2827	Sola lettura
+a2828	Chiedi prima di modificare
+a2829	Prenota appuntamenti
+a2830	Autonomo
+a2831	Conoscenze proprie (sotto)
+a2832	Knowledge base (articoli di assistenza)
+a2833	Notifica (push)
+a2834	Strumento
+a2835	Dashboard
+a2836	Progetto
+a2837	Opportunità
+a2838	Canvas
+a2839	Wiki
+a2840	Ticket
+a2841	Social Planner
+a2842	Funnel e siti web
+a2843	Community
+a2844	Affiliati
+a2845	Magazzino e acquisti
+a2846	invia
+a2847	Giorno

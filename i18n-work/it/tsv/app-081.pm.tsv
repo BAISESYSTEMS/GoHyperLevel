@@ -1,0 +1,360 @@
+a16353	il nuovo stato è “{status}”
+a16354	stato “{status}”
+a16355	tag “{tag}”
+a16356	priorità da “{priority}” in su
+a16357	assegnatario: {person}
+a16358	il titolo contiene “{text}”
+a16359	crea l'attività “{name}”
+a16360	imposta lo stato su “{status}”
+a16361	assegna {person}
+a16362	aggiungi {person}
+a16363	priorità “{priority}”
+a16364	aggiungi il tag “{tag}”
+a16365	invia notifica
+a16366	Quando {trigger}{conditions}: {actions}
+a16367	Automazioni
+a16368	Quando succede qualcosa a un'attività, la pianificazione esegue da sola il passaggio successivo.
+a16369	{name} attiva
+a16370	× eseguita
+a16371	· ultimo errore:
+a16372	Eliminare l'automazione “{name}”?
+a16373	Ancora nessuna automazione. Esempio: “Quando un'attività è completata → crea l'attività successiva ‘Emettere fattura’”.
+a16374	+ Nuova automazione
+a16375	Modifica automazione
+a16376	Nuova automazione
+a16377	ad es. Fattura al completamento
+a16378	Quando…
+a16379	Solo se (facoltativo)
+a16380	Nuovo stato
+a16381	qualsiasi
+a16382	Priorità almeno
+a16383	Assegnata a
+a16384	Il titolo contiene
+a16385	Allora…
+a16386	Azione {n}
+a16387	Rimuovi azione
+a16388	Attività personalizzata…
+a16389	{{title}} = titolo dell'attività di origine
+a16390	Scadenza tra (giorni)
+a16391	Assegna a
+a16392	Gli stessi dell'attività di origine
+a16393	Autore dell'attività
+a16394	Un qualsiasi stato “{status}”
+a16395	Come
+a16396	Assegna in aggiunta
+a16397	Assegna come unica persona
+a16398	Chi
+a16399	Testo (facoltativo)
+a16400	+ Altra azione
+a16401	Modelli
+a16402	Progetti e attività che ti servono spesso: con struttura, date relative all'inizio e dipendenze.
+a16403	Salva questo progetto come modello
+a16404	Nome del modello
+a16405	Modello salvato
+a16406	Salva come modello
+a16407	Modelli di progetto
+a16408	inclusi
+a16409.one	{n} attività
+a16409.other	{n} attività
+a16410	Eliminare il modello “{name}”?
+a16411	Modelli di attività
+a16412.one	 · scade tra {n} giorno
+a16412.other	 · scade tra {n} giorni
+a16413.one	 · {n} sottoattività
+a16413.other	 · {n} sottoattività
+a16414	Ancora nessun modello di attività: clicca su “Come modello” in un'attività o creane uno qui.
+a16415	+ Modello di attività
+a16416	Nuovo modello di attività
+a16417	{{title}} = titolo dell'attività di origine (nelle automazioni)
+a16418	Sottoattività (una per riga)
+a16419	Checklist (una riga per voce)
+a16420	Tariffe orarie in questo progetto
+a16421	Ordine: tariffa della persona nel progetto → tariffa del progetto → tariffa della persona → tariffa predefinita in Registro ore.
+a16422	nessuna tariffa
+a16423	€ / h
+a16424	Le tariffe le modificano i responsabili.
+a16425	Tariffa oraria in euro
+a16426	Gestisci progetto
+a16427	{name} (copia)
+a16428	Archivia
+a16429	Eliminare il progetto “{name}”?\n\nOK = sposta le attività in “Generale”.\nAnnulla = non fare nulla.
+a16430	Eliminare anche le attività?\n\nOK = elimina il progetto E tutte le attività.\nAnnulla = sposta le attività in “Generale”.
+a16431	Progetto eliminato
+a16432	“Generale” raccoglie tutte le attività senza progetto e non si può né eliminare né archiviare.
+a16433	Duplica progetto
+a16434	Nome della copia
+a16435	Copia le attività con sottoattività, dipendenze e sezioni
+a16436	Progetto duplicato
+a16437	Stato modificato
+a16438	Attività completata
+a16439	Attività scaduta
+a16440	Attività creata
+a16441	Attività assegnata
+a16442	Crea attività (da modello)
+a16443	Aggiungi tag
+a16444	Invia notifica
+a16445	Solo nel progetto (facoltativo)
+a16446	qualsiasi progetto
+a16447	Nuovo stato (facoltativo)
+a16448	scegli prima un progetto
+a16449	Oppure categoria
+a16450	Solo se assegnata a (facoltativo)
+a16451	chiunque
+a16452	Puoi usare segnaposto come {{contact.first_name}}
+a16453	Vuoto = progetto “Generale”
+a16454	Vuoto = l'attività del trigger (solo con trigger di attività)
+a16455	Stato (nome nel progetto)
+a16456	ad es. In revisione
+a16457	Timer, fogli ore, report e fatturazione: direttamente su attività e progetti.
+a16458	Registra
+a16459	Foglio ore
+a16460	Report
+a16461	Fatturazione
+a16462	Scegli un progetto…
+a16463	Senza attività (solo progetto)
+a16464	Nota sulle ore (facoltativo)
+a16465	Meno di un secondo: non salvato
+a16466	Ferma
+a16467	Avvia
+a16468	Registrato oggi:
+a16469	· Ogni persona può avere un solo timer in corso: uno nuovo ferma il precedente.
+a16470	Ultime due settimane
+a16471	Ore di
+a16472	+ Aggiungi ore
+a16473	Ancora nessuna ora. Avvia il timer o aggiungi le ore.
+a16474	Senza attività
+a16475	Nota…
+a16476	Il timer è rimasto attivo troppo a lungo ed è stato fermato automaticamente: controlla le ore
+a16477	fermato automaticamente
+a16478	Fatturabile
+a16479	Aggiungi ore
+a16480	Inserimento
+a16481	Da – a
+a16482	ad es. 1:30, 1,5h o 45m
+a16483	Da
+a16484	A
+a16485	Io
+a16486	Le registrazioni con orario di una stessa persona non possono sovrapporsi (impostabile).
+a16487	Da approvare
+a16488	· settimana dal
+a16489	Visualizza
+a16490	Settimana precedente
+a16491	Settimana successiva
+a16492	 (io)
+a16493	Attività / progetto
+a16494	{title}, {day}: registra ore
+a16495	Nessuna ora registrata in questa settimana.
+a16496	in totale, di cui
+a16497	Settimana inviata
+a16498	Invia settimana
+a16499	Nota (facoltativo)
+a16500	Nota
+a16501	Approvata
+a16502	Approva
+a16503	Rifiutata
+a16504	Rifiuta
+a16505	Riaperta
+a16506	Stato della settimana:
+a16507	e bloccata
+a16508	 – i responsabili possono riaprirla
+a16509	Voci della settimana
+a16510	Registra ore
+a16511	Sì
+a16512	No
+a16513	Totale
+a16514	Voci
+a16515	Ore per
+a16516	Esporta CSV
+a16517	Nessuna ora nel periodo.
+a16518	La parte più scura della barra è fatturabile.
+a16519	Ore fatturabili e concluse che non sono ancora in nessuna fattura, per progetto. “Fattura ora” crea una bozza di fattura, che controlli e invii in Fatture.
+a16520	Anche le ore non ancora approvate
+a16521	Niente da fatturare: tutte le ore fatturabili sono già state fatturate
+a16522	 (o non ancora approvate)
+a16523	voci
+a16524.one	{n} voce ·
+a16524.other	{n} voci ·
+a16525	 (fatturate {hours})
+a16526	Per una parte manca la tariffa oraria (impostala per il progetto, la persona o come predefinita).
+a16527	Fattura ora
+a16528	Fattura {name}
+a16529	Bozza di fattura {number} creata ({amount})
+a16530	Crea bozza di fattura
+a16531	Titolo della fattura
+a16532	Lascia vuoto per “Nome progetto (periodo)”
+a16533	Una voce per
+a16534	Singola registrazione
+a16535	Nota sulla fattura
+a16536	Anche le ore non approvate
+a16537.one	{n} registrazione viene fatturata.
+a16537.other	{n} registrazioni vengono fatturate.
+a16538	 Ogni registrazione viene arrotondata per eccesso a {n} minuti.
+a16539	La fattura resta una bozza finché non la invii. Se viene stornata, le ore tornano libere.
+a16540	Capacità a settimana (h)
+a16541	Base per la vista del carico di lavoro
+a16542	Ferma automaticamente i timer dopo (h)
+a16543	I timer dimenticati non continuano tutta la notte
+a16544	I fogli ore devono essere approvati prima di fatturare le ore
+a16545	Consenti ore sovrapposte per la stessa persona
+a16546	Tariffa oraria predefinita (€)
+a16547	Se né il progetto né la persona hanno una tariffa
+a16548	Arrotonda a
+a16549	Ogni registrazione viene arrotondata per eccesso in fase di fatturazione
+a16550.one	{n} minuto
+a16550.other	{n} minuti
+a16551	Esatto
+a16552	Aliquota sulle fatture (%)
+a16553	Vuoto = valore predefinito delle fatture
+a16554	Tariffe orarie per persona
+a16555	Vale in tutti i progetti in cui la persona non ha una tariffa propria. Le tariffe per progetto si impostano nelle impostazioni del progetto.
+a16556	Inviata
+a16557	Progetto
+a16558	Attività
+a16559	{label}: {used} di {total}
+a16560	Ore
+a16561	Budget
+a16562	Nessun budget definito.
+a16563	Budget e costi
+a16564	Residuo
+a16565	Piano fino alla scadenza
+a16566	Importo
+a16567	Budget in denaro residuo in euro dal {date}.
+a16568	Ore residue dal {date}.
+a16569	Budget salvato
+a16570	Budget ore
+a16571	Contano tutte le ore registrate del progetto.
+a16573	Budget in denaro (€ netti)
+a16574	Valore fatturabile delle ore alla tariffa oraria.
+a16576	Soglie di avviso in %
+a16577	Ogni soglia avvisa una sola volta: campanella, push, registro e il trigger di workflow “Budget del progetto: soglia raggiunta”.
+a16578	I costi esterni contano nel budget in denaro
+a16579	Nessuno selezionato: la persona responsabile e il management.
+a16580	Salva budget
+a16581	Rimuovere il budget?
+a16582	Budget rimosso
+a16583	Rimuovi budget
+a16584	Costo registrato
+a16585	Vuoto = fornitore e numero del giustificativo
+a16586	ad es. foto stock, stampa, hosting
+a16587	Importo (€ netti)
+a16588	Vuoto = netto del giustificativo
+a16589	Categoria (facoltativo)
+a16590	Giustificativo dalla contabilità (facoltativo)
+a16591	Cerca fornitore o numero
+a16592	Scegli un giustificativo
+a16593	Nessun giustificativo
+a16594	+ Registra costo
+a16595	Ancora nessun costo esterno.
+a16596	Azioni
+a16597	Giustificativo:
+a16598	Elimina il costo “{name}”
+a16599	Eliminare il costo?
+a16600	Nessun retainer per questo progetto. I retainer si creano in “Redditività → Retainer”.
+a16601	/ mese ·
+a16602	Questo mese
+a16603	Vai ai retainer
+a16604	Costi esterni
+a16605	Retainer
+a16606	Cambia budget
+a16607	Definisci budget
+a16608	Per questo progetto non è definito alcun budget. Se ne occupano i responsabili.
+a16609	Entro i limiti
+a16610	Soglia raggiunta
+a16611	Superato
+a16612	Redditività
+a16613	Fatturato, costi e margine per progetto e cliente, con budget, retainer e costi esterni.
+a16614	Panoramica
+a16615	Budget
+a16616	Costi
+a16617	Fatturato, costi e margine sono visibili ai responsabili (area “Impostazioni”). Budget, retainer e costi esterni si trovano nelle altre schede.
+a16618	per progetto
+a16619	per cliente
+a16620	Fatturato (
+a16621	già in fattura)
+a16622	Costi (ore + costi esterni)
+a16623	Margine
+a16624	Margine in % sul fatturato
+a16625	Per alcune persone manca il costo orario interno: le loro ore contano con 0 € di costo.
+a16626	Imposta i costi orari
+a16627	Nel periodo non ci sono ore, costi né fatture di retainer.
+a16628	Fatturato emesso
+a16629	Fatturato da emettere
+a16630	Margine %
+a16631	Budget:
+a16632	nel retainer in corso
+a16633	Manca il costo orario
+a16634	di cui costi esterni
+a16635	Fatturato = ore fatturate (alla tariffa applicata) + fatture di retainer + ore fatturabili non ancora fatturate alla tariffa oraria attuale. Costi = ore × costo orario interno + costi esterni. Le fatture stornate non contano.
+a16636	Ancora nessun progetto ha un budget. Il budget si definisce nel progetto, in “Budget e costi”.
+a16637	Un retainer è un monte ore mensile a prezzo fisso. La chiusura del mese crea una bozza di fattura con il forfait e le ore extra e riporta le ore residue secondo la tua regola.
+a16638	+ Nuovo retainer
+a16639	Ancora nessun retainer.
+a16640	terminato
+a16641	in eccesso
+a16642	chiudi
+a16643	Mese chiuso: bozza di fattura creata
+a16644	Retainer “{name}”
+a16645	Monte ore
+a16646	per
+a16647	al mese
+a16648	Ore extra
+a16649	{amount} / h
+a16650	non fatturate
+a16651	Ore residue
+a16652	Riporto fino a {hours}
+a16653	Durata
+a16654	da {month}
+a16655	 a {month}
+a16656	 · si chiude automaticamente
+a16657	finora:
+a16658	 (incl. {hours} di riporto)
+a16659	Disponibili (monte ore + riporto)
+a16660	Utilizzate
+a16661	Riporto al mese successivo
+a16662	Bozza di fattura:
+a16663	netto
+a16664	{hours} non ancora approvate: includile comunque
+a16665	Chiudi mese
+a16666	Mesi chiusi
+a16667	Ancora nessun mese chiuso.
+a16668	Disponibili
+a16669	Riporto
+a16670	Fattura
+a16671	stornata: si può richiudere
+a16672	Terminare il retainer? I mesi aperti si possono ancora chiudere fino all'ultimo mese.
+a16673	Retainer terminato
+a16674	Termina
+a16675	Eliminare il retainer?
+a16676	Retainer salvato
+a16677	Modifica retainer
+a16678	Nuovo retainer
+a16679	ad es. Manutenzione sito web
+a16680	Progetto (facoltativo)
+a16681	Senza progetto contano le ore di tutti i progetti del cliente.
+a16682	Tutti i progetti del cliente
+a16683	Vuoto = il cliente del progetto.
+a16684	Chi riceve la fattura.
+a16685	Contatto scelto
+a16686	Cambia
+a16687	Cerca contatto…
+a16688	Ore al mese
+a16689	Prezzo al mese (€ netti)
+a16690	Tariffa per le ore extra (€ / h)
+a16691	Vuoto = le ore extra non vengono fatturate.
+a16692	Riporto massimo (h)
+a16693	Primo mese
+a16694	Ultimo mese (facoltativo)
+a16695	Chiudi automaticamente i mesi passati (bozza di fattura a inizio mese)
+a16696	Nota sulla fattura (facoltativo)
+a16697	Costo orario salvato
+a16698	Quanto ti costa internamente un'ora (stipendio, oneri, ufficio), distinto dalla tariffa oraria che fatturi. Solo i responsabili lo vedono e lo modificano.
+a16699	Costo orario predefinito (€ / h)
+a16700	Costo orario (€ / h)
+a16701	Costo orario {name}
+a16702	Predefinito ({amount})
+a16703	Costi orari interni
+a16704	Le ore residue scadono
+a16705	Riporto fino a N ore
+a16706	Riporto illimitato
+a16707	Onboarding cliente
+a16708	Progetto sito web

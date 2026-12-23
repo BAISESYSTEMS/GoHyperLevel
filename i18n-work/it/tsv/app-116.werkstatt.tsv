@@ -1,0 +1,320 @@
+a21945	Più recenti
+a21946	In {marktplatz} non è ancora stato pubblicato nulla. Gli admin pubblicano i plugin da {werkstatt} dopo averli verificati.
+a21947.one	{n} installazione
+a21947.other	{n} installazioni
+a21948	Aggiornamento
+a21949	Rischio
+a21950	Vai a {marktplatz}
+a21951	{category_label} · Versione {version}
+a21952	· pubblicato {v0}
+a21953	{votes} voti dalla lista dei desideri
+a21954	{inCore} (dalla versione {core_version})
+a21955	installato solo per te
+a21956	installato nel sub-account
+a21957	Aggiornamento a
+a21958	Gestisci
+a21959	Installa
+a21960	Questo plugin è stato disattivato per i troppi errori e non si può installare.
+a21961	Screenshot di {name}
+a21962	Rimuovi immagine
+a21963	Rimuovere l'immagine?
+a21964	Aggiungi immagine
+a21965	Immagine acquisita
+a21966	Acquisisci automaticamente
+a21967	Anteprima dal vivo con dati di esempio
+a21968	Qui il plugin funziona nella sua sandbox, ma non ha accesso ai tuoi dati: tutto quello che vedi sotto sono esempi inventati.
+a21969	Cosa contiene
+a21970	Pagina nel menu: {title}
+a21971	Pannello nella pagina del contatto: {title}
+a21972	Pannello nella pagina dell'opportunità: {title}
+a21973	Widget della dashboard: {title}
+a21974	Passaggio di automazione: {label}
+a21975	Job programmato: {label}
+a21976	Modifiche
+a21977	“{name}” è installato
+a21978	Installa “{name}”
+a21979	Installa per
+a21980	tutto il sub-account
+a21981	solo me
+a21982	Per tutto il sub-account ti serve il permesso “Impostazioni”.
+a21983	Aggiornato alla versione {to}
+a21984	Novità nella versione {to} (prima: {from})
+a21985	Aggiorna a {to}
+a21986	La nuova versione richiede permessi aggiuntivi:
+a21987	Aggiorna
+a21988	Nessun nuovo permesso: vale ciò che hai già confermato.
+a21989	Immagine salvata
+a21990	Uno screenshot del plugin in azione: al massimo quattro immagini tue. Non mostrare dati reali dei clienti.
+a21991	Prova e valuta
+a21992	Prova il plugin e indica quanto è utile. La valutazione ti aiuta a decidere se condividerlo con più persone.
+a21993	Cosa funziona, cosa manca? (facoltativo)
+a21994	Valutazione salvata
+a21995	Modifica valutazione
+a21996	Valuta
+a21997.one	{n} valutazione
+a21997.other	{n} valutazioni
+a21998	, media
+a21999	Valutazione
+a22000.one	{n} stella
+a22000.other	{n} stelle
+a22001	Valutazioni
+a22002	Quanto ti è utile il plugin? (facoltativo)
+a22003	Valutazione eliminata
+a22004	Può valutare solo chi ha installato il plugin.
+a22005	Ancora nessuna valutazione.
+a22006	Qualcuno
+a22007	Eliminare la valutazione?
+a22008	(verificato automaticamente)
+a22009	· Livello di ragionamento {label}
+a22010	Tutti i {length} punti della checklist
+a22011	Versione {version} · {v0}
+a22012	Per gli admin
+a22013	Creato da {user} ({location}).
+a22014	Nessuna verifica di sicurezza salvata.
+a22015	Ritirare “{name}” da {marktplatz}? Le installazioni esistenti continuano a funzionare.
+a22016	Ritirato dal Marketplace
+a22017	Ritira da {marktplatz}
+a22018	“{name}” è in {marktplatz}
+a22019	Pubblica “{name}” in {marktplatz}
+a22020	Ripeti verifica
+a22021	Pubblica
+a22022	L'IA sta verificando…
+a22023	Avvia verifica di sicurezza
+a22024	Prima che un plugin diventi visibile a tutti, un'IA lo controlla con una checklist (fuga di dati, accessi vietati, troppi permessi, robustezza). Si aggiungono i controlli automatici del programma, che possono solo peggiorare il giudizio. Poi decidi tu.
+a22025	Viene verificata la versione {version}. La verifica consuma un po' di budget IA e funziona solo con un modello di punta.
+a22026	Secondo parere di un altro modello di punta
+a22027	manca la licenza Pro.
+a22028	pronto ({model}): lo richiedi dopo la prima verifica.
+a22029	viene proposto dopo la prima verifica.
+a22030	Verifica di sicurezza
+a22031	Secondo parere
+a22032	Entrambe le verifiche arrivano allo stesso risultato.
+a22033	Le verifiche differiscono in parte: {v0}
+a22034	divergenze in {v0}.
+a22035	giudizio diverso.
+a22036	– necessario prima della pubblicazione
+a22037	La stessa checklist, compilata in modo indipendente da {model}, un modello diverso da quello che ha scritto il plugin e lo ha verificato per primo.
+a22038	Il secondo modello sta verificando…
+a22039	Richiedi secondo parere
+a22040	Non superata: così non viene pubblicato nulla. Fai modificare il plugin e ripeti la verifica.
+a22041	Ho letto le note e le accetto.
+a22042	Approvo la pubblicazione del plugin in {marktplatz}. Sarà poi visibile e installabile da tutti i sub-account.
+a22043	Pagina nel menu: “{title}”
+a22044	Pannello nella pagina del contatto: “{title}”
+a22045	Pannello nella pagina dell'opportunità: “{title}”
+a22046	Widget della dashboard: “{title}”
+a22047	Passaggio di automazione: “{label}”
+a22048	Job programmato: “{label}” ({every} alle {at})
+a22049	Job programmato: “{label}” ({every})
+a22050	passaggi dichiarativi (senza codice)
+a22051	Livello 2 · {stage2}
+a22052	Livello 1 · {stage1}
+a22053	Cosa viene creato
+a22054	· Area {v0}
+a22055	Crea elementi in queste aree del tuo sub-account:
+a22056	Nessuna area particolare.
+a22057	Funziona con i tuoi permessi, solo in questo sub-account.
+a22058	Ti manca il permesso per:
+a22059	. Un admin può confermare il piano.
+a22060	Creazione con
+a22061	· Livello di ragionamento
+a22062	non inviato
+a22063	Costi
+a22064	Stima: circa
+a22065	di costi IA (al massimo {v0} con i cicli di correzione)
+a22066	· Budget mensile del sub-account: usati {v0} di {v1}
+a22067	Il budget non è sufficiente.
+a22068	La creazione in sé non usa l'IA: finora {v0} per l'analisi.
+a22069	Ho letto cosa viene creato e quali permessi richiede.
+a22070	Dopo, un admin deve ancora approvare la creazione.
+a22071	Scarta
+a22072	Pianifica di nuovo la richiesta, ad es. dopo aver configurato un modello di punta
+a22073	Ricrea piano
+a22074	Invia per approvazione
+a22075	Crea ora
+a22076	Costi IA finora {v0}
+a22077	In attesa dell'approvazione di un admin. Riceverai un avviso appena si parte.
+a22078	· annullato
+a22079	Modifiche annullate
+a22080	Annulla tutte le modifiche
+a22081	Visualizza plugin
+a22082	Registro
+a22083	L'IA sta analizzando la tua richiesta…
+a22084	Di solito ci vuole mezzo minuto. Puoi chiudere la finestra: poi trovi la richiesta in {werkstatt}.
+a22085	Apri in {werkstatt}
+a22086	Crea piano
+a22087	Viene creata la richiesta dalla lista dei desideri: puoi integrare il testo qui sotto.
+a22088	Cosa bisogna creare?
+a22089	Bastano una o due frasi: “Vorrei…”. L'IA propone prima un piano: la creazione parte solo dopo la tua conferma.
+a22090	ad es. Vorrei ricevere un promemoria prima dei compleanni dei miei contatti.
+a22091	IA: {label} · {model}
+a22092	· Un admin approva la creazione dopo la tua conferma.
+a22093	Tutto vale solo per questo sub-account. Una richiesta diventa prima un plugin privato che vedi solo tu; poi può essere condiviso con il sub-account, con tutta l'agenzia o in {marktplatz}.
+a22094	L'IA propone un piano e lo realizza dopo la tua conferma, all'inizio solo per te.
+a22095	Richieste
+a22096	I miei plugin
+a22097	Approvazioni ({n})
+a22098	Approvazioni
+a22099	Tutti i plugin
+a22100	Regole
+a22101	Funzioni
+a22102	Funzioni core
+a22103	Qui le richieste diventano realtà: prima solo per te, poi per tutti.
+a22104	Budget IA del mese
+a22105	Avanzamento
+a22106	Usati {v0} di {v1} · Può far creare: {v2}
+a22107	· con approvazione di un admin
+a22108	solo passaggi dichiarativi (senza script)
+a22109	Novità per te
+a22110	Segna tutto come letto
+a22111	Livello {stage} · {stage_label}
+a22112	in analisi
+a22113	Ancora nessuna richiesta. Descrivi cosa desideri: l'IA propone un piano e lo realizza dopo la tua conferma.
+a22114	Richiesta non trovata.
+a22115	← Tutte le richieste
+a22116	Visualizza richiesta
+a22117	La richiesta, parola per parola
+a22118	Approvazione
+a22119	La creazione avviene con i permessi di chi ha fatto la richiesta, solo per
+a22120	il suo sub-account
+a22121	. Piano, permessi e costi sono indicati sopra.
+a22122	Rifiuta
+a22123	Approva e crea
+a22124	Già deciso
+a22125	Questa richiesta non è più in attesa di approvazione: {status_label}.
+a22126	Approvata: la creazione parte
+a22127	Rifiutata
+a22128	Approvare “{title}”?
+a22129	Rifiutare “{title}”?
+a22130	vuole far creare “{title}”
+a22131	– costo IA stimato {v0}
+a22132	La creazione avviene con i permessi di chi ha fatto la richiesta, solo nel suo sub-account. Ha già confermato i permessi nel piano.
+a22133	La persona riceverà una notifica: se vuoi, spiegale brevemente il motivo.
+a22134	Nota (facoltativo)
+a22135	Motivazione
+a22136	In attesa di approvazione
+a22137	Niente in sospeso.
+a22138	Ultime richieste dell'agenzia
+a22139	Ancora nessuna richiesta.
+a22140	Budget IA per sub-account
+a22141	Sub-account
+a22142	Usato
+a22143	Budget
+a22144	{werkstatt}: creazione del piano
+a22145	L'IA sta analizzando la richiesta…
+a22146	Un admin deve ancora approvare la creazione. Riceverai un avviso: questa card si aggiorna da sola.
+a22147	Visualizza registro
+a22148	Passaggi
+a22149	Versione {to}
+a22150	Cosa è cambiato (versione {from} → {to})
+a22151	La nuova versione richiede permessi aggiuntivi: confermali nella pagina del plugin e attivala.
+a22152	Scartato: il plugin è stato eliminato.
+a22153	Il plugin non esiste più.
+a22154	Scartato
+a22155	Ripristinata la versione {to}
+a22156	{name} · Versione {version}
+a22157	Al momento il plugin non è attivo.
+a22158	Questo plugin non ha un'interfaccia: viene eseguito come {v0}.
+a22159	logica in background
+a22160	Versione precedente
+a22161	Cosa deve cambiare? ad es. Mostra le card più scure e aggiungi l'azienda.
+a22162	Costo IA stimato: circa {v0}, al massimo {v1}. La versione attuale viene conservata.
+a22163	Funzione Pro (serve la licenza)
+a22164	Pro
+a22165	Controllo statico: accessi vietati, indirizzi esterni, permessi
+a22166	statico
+a22167	Autotest automatico nella sandbox
+a22168	Test
+a22169	Verifica di sicurezza di {model}
+a22170	Non ancora verificato (necessario solo prima della pubblicazione)
+a22171	Secondo parere di {model}
+a22172	Secondo parere: {v0}
+a22173	✓ firmato da HyperLevel
+a22174	✓ firmato ({v0})
+a22175	chiave nota
+a22176	non verificato
+a22177	· Livello di ragionamento {effort}
+a22178	Modifiche da {from} a {to}
+a22179	Modello: {model}
+a22180	Vai ai provider IA
+a22181	Le configurazioni (livello 1, senza codice) si possono comunque pianificare e creare.
+a22182	IA: {model}
+a22183	✓ Firmato da HyperLevel
+a22184	✓ Firmato da {v0}
+a22185	La firma corrisponde al contenuto.
+a22186	L'installazione di plugin firmati è una funzione Pro.
+a22187	– Serve una licenza Pro, che qui manca.
+a22188	Firma non valida
+a22189	Non verificato
+a22190	Il plugin non richiede permessi: non può leggere né modificare dati.
+a22191	modifica ·
+a22192	legge ·
+a22193	Tutto funziona con i tuoi permessi e solo in questo sub-account. Un plugin non può inviare, eliminare o pagare nulla e non vede mai i tuoi dati di accesso.
+a22194	Il plugin è stato terminato.
+a22195	Vai al Marketplace
+a22196	Questo plugin qui non è attivo.
+a22197	Plugin “{name}” · Versione {version}
+a22198	Ancora nessun plugin con un passaggio di automazione è attivo per tutto il sub-account. In
+a22199	o in
+a22200	ne trovi alcuni.
+a22201	Azione plugin
+a22202	Vengono eseguiti solo i plugin configurati per tutto il sub-account, mai quelli privati.
+a22203	Scegli azione
+a22204	{pending} da approvare
+a22205	superata
+a22206	non superata
+a22207	disattivato automaticamente
+a22208	presente nel core
+a22209	chiusa
+a22210	basso
+a22211	medio
+a22212	alto
+a22213	solo admin
+a22214	il team
+a22215	tutti
+a22216	ogni ora
+a22217	ogni giorno
+a22218	ogni settimana
+a22219	Officina
+a22220	Marketplace
+a22221	Fai creare
+a22222	Fai modificare
+a22223	Configurazione
+a22224	Mini app
+a22225	funzione core
+a22226	Leggere i contatti
+a22227	Nomi, email, telefono, tag, note e attività dei tuoi contatti
+a22228	Modificare i contatti
+a22229	Creare e modificare contatti, impostare tag
+a22230	Scrivere note
+a22231	Aggiungere note ai contatti
+a22232	Leggere le attività
+a22233	Le tue attività con scadenza e contatto
+a22234	Creare e modificare attività
+a22235	Creare, modificare e completare attività
+a22236	Leggere le conversazioni
+a22237	Messaggi (email, SMS, chat…) con i tuoi contatti
+a22238	Leggere le opportunità
+a22239	Opportunità e pipeline con valore e fase
+a22240	Modificare le opportunità
+a22241	Spostare le opportunità, cambiare stato e valore
+a22242	Leggere gli appuntamenti
+a22243	Appuntamenti prenotati e calendari
+a22244	Leggere le aziende
+a22245	Aziende con proprietà
+a22246	Modificare le aziende
+a22247	Creare e modificare aziende
+a22248	Leggere i ticket
+a22249	Ticket dell'area assistenza
+a22250	Leggere le fatture
+a22251	Fatture e preventivi con importi
+a22252	Leggere gli oggetti personalizzati
+a22253	Record dei tuoi oggetti personalizzati
+a22254	Modificare gli oggetti personalizzati
+a22255	Creare record dei tuoi oggetti personalizzati
+a22256	Analizzare i report
+a22257	Analisi su tutte le fonti dati dei report
+a22258	Usare l'IA
+a22259	Generare testi con il provider IA del sub-account (consuma token)
+a22260	Privato (solo tu)
+a22261	Tutta l'agenzia

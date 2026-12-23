@@ -1,0 +1,347 @@
+a11846	Moduli e sondaggi
+a11847	I lead arrivano direttamente nel CRM e avviano i workflow
+a11848	Modelli
+a11849	+ Modulo
+a11850	Tipo
+a11851	Campi
+a11852	Moduli inviati
+a11853	Modificato
+a11854	Sondaggio
+a11855	Modulo
+a11856	Apri ↗
+a11857	Parti da un modello
+a11858	Modulo vuoto
+a11859	Ancora nessun modulo. Ci sono più di venti modelli pronti: dal modulo di contatto al sondaggio NPS, dal quiz alla richiesta di preventivo.
+a11860	Nuovo modulo
+a11861	Modulo di contatto
+a11862	Sondaggio (a più passaggi)
+a11863	← Moduli
+a11864	Eliminare il modulo?
+a11865	Design e flusso
+a11866	Punti e risultato
+a11867	Impostazioni
+a11868	Analisi
+a11869	Condividi / Incorpora
+a11870	Moduli inviati ({n})
+a11871	— Interruzione di pagina —
+a11872	Su
+a11873	Giù
+a11874	Nuovo campo
+a11875	+ Campo
+a11876	Testo
+a11877	Etichetta
+a11878	Salva in
+a11879	Campo del contatto, campo personalizzato oppure solo nell'invio
+a11880	Solo nell'invio
+a11881	Chiave del campo
+a11882	Opzioni (una per riga)
+a11883	Tipi di file consentiti (vuoto = immagini, PDF, Office, ZIP)
+a11884	Segnaposto
+a11885	Campo obbligatorio
+a11886	Rimuovi campo
+a11887	Anteprima (aggiornata dopo il salvataggio)
+a11888	Anteprima
+a11889	Nome (interno)
+a11890	Intestazione (pubblica)
+a11891	Testo del pulsante
+a11892	Testo di ringraziamento
+a11893	…o reindirizza a
+a11894	Tag per i nuovi lead
+a11895	Crea opportunità in
+a11896	– nessuno –
+a11897	Fase
+a11898	Avvisa il team via email a ogni invio
+a11899	Notifica a (vuoto = email aziendale)
+a11900	Link diretto
+a11901	Incorpora in qualsiasi sito web (WordPress, Wix…)
+a11902	L'altezza si adatta automaticamente
+a11903	Nei tuoi funnel: scegli il blocco “Modulo”. Vengono salvati anche i parametri UTM della pagina.
+a11904	Risposte
+a11905	Ancora nessun modulo inviato.
+a11906	PDF
+a11907	Salva l'avanzamento: i visitatori possono continuare più tardi
+a11908	File
+a11909	Campo personalizzato: {label}
+a11910	Email
+a11911	Telefono
+a11912	Più righe
+a11913	Scelta (menu a discesa)
+a11914	Scelta (opzioni)
+a11915	Casella/e di spunta
+a11916	Data
+a11917	Numero
+a11918	Consenso (GDPR)
+a11919	Caricamento file
+a11920	Campo nascosto
+a11921	Intestazione
+a11922	— Interruzione di pagina (sondaggio) —
+a11923	Valutazione (stelle)
+a11924	Raccomandazione (NPS 0–10)
+a11925	Scala / Cursore
+a11926	Scelta di immagini
+a11927	Classifica (ordina)
+a11928	Periodo (da – a)
+a11929	Firma
+a11930	Pagamento (Stripe)
+a11931	Calcolatore (risultato calcolato)
+a11932	+ Mostra solo se…
+a11933	Mostra solo se
+a11934	Valore
+a11935	Rimuovi condizione
+a11936	è
+a11937	non è
+a11938	contiene
+a11939	è maggiore di
+a11940	è almeno
+a11941	è minore di
+a11942	è al massimo
+a11943	è compilato
+a11944	è vuoto
+a11945	Contatto: nome
+a11946	Contatto: cognome
+a11947	Contatto: nome completo
+a11948	Contatto: email
+a11949	Contatto: telefono
+a11950	Contatto: azienda
+a11951	Contatto: indirizzo
+a11952	Contatto: città
+a11953	Contatto: CAP
+a11954	Contatto: sito web
+a11955	Nota sotto la domanda (facoltativa)
+a11956	Numero di stelle
+a11957	Scala da 0 (“per niente probabile”) a 10. Nell'analisi, 9–10 contano come promotori, 0–6 come detrattori.
+a11958	Etichetta a sinistra
+a11959	Improbabile
+a11960	per niente vero
+a11961	Etichetta a destra
+a11962	Molto probabile
+a11963	del tutto vero
+a11964	Da
+a11965	A
+a11966	Incremento
+a11967	Aspetto
+a11968	Fila di numeri da toccare
+a11969	Cursore
+a11970	Valore minimo (facoltativo)
+a11971	Valore massimo (facoltativo)
+a11972	Più immagini selezionabili
+a11973	Immagine per opzione
+a11974	Le opzioni sono qui sopra (una per riga). Immagini: un indirizzo https:// o un file caricato.
+a11975	Inserisci le opzioni qui sopra, poi potrai assegnare un'immagine a ciascuna.
+a11976	I visitatori trascinano le opzioni (qui sopra, una per riga) nell'ordine che preferiscono, oppure le spostano con i tasti freccia.
+a11977	Firma disegnata come immagine (PNG, fino a 200 KB). La vedi nell'invio.
+a11978	Due date: Dal e Al. Nelle formule conta il numero di giorni (compresi entrambi).
+a11979	Prodotto da pagare
+a11980	I prodotti si creano in Fatturato → Prodotti. Dopo l'invio si passa alla pagina di pagamento di Stripe.
+a11981	– scegli prodotto –
+a11982	mese
+a11983	anno
+a11984	Stripe non è ancora connesso (Impostazioni → Stripe). Fino ad allora l'invio viene salvato, ma non viene pagato nulla.
+a11985	Senza un prodotto il modulo non sa cosa far pagare.
+a11986	Formula
+a11987	Calcola con le chiavi dei campi delle altre domande (i pulsanti qui sotto le inseriscono), ad es. quantita * 12,5, oppure con le variabili in “Punti e risultato”.
+a11988	quantita * prezzo * 1.19
+a11989	Valori disponibili
+a11990	Punteggio
+a11991	Visualizzazione
+a11992	Importo in euro
+a11993	Percentuale
+a11994	Operatori + − * / %, parentesi, confronti (
+a11995	condizione ? allora : altrimenti
+a11996	e anche min, max, sum, avg, round, floor, ceil, abs, sqrt, pow e if(condizione, allora, altrimenti). Decimali con il punto o la virgola; separa gli argomenti delle funzioni con “, ” (virgola e spazio).
+a11997	è il punteggio. Il risultato compare in tempo reale sotto la domanda.
+a11998	Punti per il risultato
+a11999	Punti per {option}
+a12000	Inserisci prima le opzioni.
+a12001	Peso del numero nel punteggio
+a12002	Risposta × peso viene aggiunto ai punti. Vuoto: non conta.
+a12003	non conta
+a12004	Nelle formule e nei risultati il punteggio si chiama
+a12005	Salti (logica)
+a12006	Pagina {n}: {first}
+a12007	Fine (invia)
+a12008.one	{n} stella
+a12008.other	{n} stelle
+a12009	Senza salto si passa alla domanda successiva. Con un salto una risposta porta direttamente a una domanda più avanti, o alla fine.
+a12010	Se la risposta
+a12011	– valore –
+a12012	allora vai a
+a12013	Rimuovi salto
+a12014	+ Salto
+a12015	Nel layout classico si salta di pagina in pagina (interruzione di pagina tra le domande). Per saltare da una domanda all'altra scegli il layout “Una domanda dopo l'altra”.
+a12016	Modulo creato dal modello
+a12017	Modelli di modulo
+a12018	Cerca modelli…
+a12019	Cerca modello
+a12020	Categoria
+a12021	Nessun modello corrispondente.
+a12022	Domanda per domanda
+a12023	Classico
+a12024.one	{n} campo
+a12024.other	{n} campi
+a12025	Usa modello
+a12026	{name}: scegli un prodotto
+a12027	Questo modello contiene un campo di pagamento. Quale prodotto va pagato?
+a12028	Crea prima un prodotto in Fatturato → Prodotti.
+a12029	Crea modulo
+a12030	Generale
+a12031	Coaching
+a12032	Eventi
+a12033	Artigianato e servizi
+a12034	Marketing
+a12035	Personale
+a12036	Shop
+a12037	Supporto
+a12038	Sondaggi
+a12039	Vendite
+a12040	Una domanda dopo l'altra
+a12041	Salti
+a12042	Punti e valutazione
+a12043	Calcolatore
+a12044	Pagamento
+a12045	Layout e flusso
+a12046	Layout
+a12047	Classico: tutte le domande di una pagina una sotto l'altra
+a12048	Una domanda dopo l'altra: in grande, con tastiera e transizioni fluide
+a12049	I visitatori usano Invio (avanti), le lettere A–Z per le domande a scelta e Alt + tasti freccia. In questo caso i salti (“logica”) vanno da una domanda all'altra.
+a12050	Mostra barra di avanzamento
+a12051	Dopo una scelta passa automaticamente alla domanda successiva
+a12052	Ti diamo il benvenuto
+a12053	Iniziamo
+a12054	Schermata iniziale prima della prima domanda
+a12055	Pulsante
+a12056	Punti e variabili
+a12057	Ogni opzione di una domanda a scelta può dare punti (sul campo in “Punti per il risultato”), i numeri possono contare con un peso. La somma si chiama
+a12058	. Le tue variabili possono usarlo nei calcoli, ad es.
+a12059	Nome della variabile
+a12060	Rimuovi variabile
+a12061	+ Variabile
+a12062	valore
+a12063	Risultati
+a12064	A seconda del valore di una variabile, dopo l'invio i visitatori vedono un risultato diverso, ricevono un tag o vengono reindirizzati. Vale la prima riga corrispondente. Nei testi,
+a12065	inserisce il valore.
+a12066	Mostra i valori calcolati dopo l'invio (punti, variabili)
+a12067	Se
+a12068	da
+a12069	a
+a12070	Rimuovi risultato
+a12071	Reindirizza a (facoltativo)
+a12072	Tag per il contatto (facoltativo)
+a12073	ad es. quiz:pro
+a12074	+ Risultato
+a12075	I workflow si avviano con “Modulo valutato” (
+a12076	) e, per i campi di pagamento, “Modulo pagato” (
+a12077	Testo sulla card: contrasto {ratio} : 1. Da 4,5 : 1 in su si legge bene.
+a12078	Testo sullo sfondo: contrasto {ratio} : 1. Da 4,5 : 1 in su si legge bene.
+a12079	Pulsante: contrasto {ratio} : 1. Da 4,5 : 1 in su si legge bene.
+a12080	Colore d'accento sulla card: contrasto {ratio} : 1. Almeno 3 : 1 per le evidenziazioni.
+a12081	Anteprima del design
+a12082	Come possiamo aiutarti?
+a12083	A · Consulenza
+a12084	B · Preventivo
+a12085	Avanti
+a12086	Design
+a12087	Modelli di design
+a12088	Font
+a12089	Font di sistema
+a12090	Accento (pulsanti, selezione)
+a12091	Card / Domanda
+a12092	Sfondo
+a12093	Predefinito
+a12094	Scuro
+a12095	Minimal
+a12096	Caldo
+a12097	Oceano
+a12098	Foresta
+a12099	Pastello
+a12100	Elegante
+a12101	Alto contrasto
+a12102	Vivace
+a12103	Serif (libro)
+a12104	Arrotondato
+a12105	Umanistico
+a12106	Macchina da scrivere
+a12107	Allineamento
+a12108	A sinistra
+a12109	Al centro
+a12110	Automaticamente nero o bianco, a seconda della leggibilità.
+a12111	automatico
+a12112	Arrotondamento: {n} px
+a12113	Arrotondamento
+a12114	Immagine di sfondo (facoltativa)
+a12115	Scurisci: {n}%
+a12116	Rende più leggibile il testo sopra l'immagine.
+a12117	Scurisci
+a12118	Leggibilità
+a12119	L'anteprima mostra subito colori, font e arrotondamento. Il modulo vero (dopo il salvataggio):
+a12120	Anteprima del modulo
+a12121	Chiavi Turnstile salvate
+a12122	Protezione antispam
+a12123	Un campo honeypot nascosto è sempre attivo: ai visitatori non costa nulla. Inoltre puoi attivare Cloudflare Turnstile, un captcha discreto con le tue chiavi Cloudflare.
+a12124	Richiedi Turnstile per questo modulo
+a12125	Per questo inserisci prima le chiavi qui sotto.
+a12126	Chiavi Turnstile (per tutti i moduli di questo cliente)
+a12127	Site key
+a12128	Si trova nella dashboard di Cloudflare, alla voce Turnstile.
+a12129	Secret key
+a12130	Salvata ({hint}). Lascia vuoto per mantenerla.
+a12131	Viene salvata in forma cifrata e non viene più mostrata.
+a12132	Salva chiavi
+a12133	Rimuovere le chiavi? Turnstile verrà disattivato in tutti i moduli.
+a12134	Chiavi rimosse
+a12135	Rimuovi chiavi
+a12136	Privacy: Turnstile carica uno script da
+a12137	e così trasmette l'indirizzo IP a Cloudflare. Inseriscilo nel tuo banner per cookie e consenso (categoria “necessari” o sicurezza) e nell'informativa sulla privacy. Se Cloudflare non è raggiungibile, il modulo non accetta nulla (nessun passaggio silenzioso).
+a12138	Ultimi 7 giorni
+a12139	Ultimi 30 giorni
+a12140	Ultimi 90 giorni
+a12141	Ultimi 180 giorni
+a12142	Eliminare tutti i dati sulle visualizzazioni di questo modulo? I moduli inviati restano.
+a12143	Analisi reimpostata
+a12144	Reimposta analisi
+a12145	Visualizzazioni
+a12146	hanno iniziato
+a12147	inviati
+a12148	Tasso di completamento
+a12149	Abbandono
+a12150	Tempo medio fino all'invio
+a12151	Ancora nessuna visualizzazione in questo periodo. L'analisi si riempie non appena i visitatori aprono il modulo.
+a12152	La maggior parte abbandona su “{label}” ({n}×).
+a12153	“{label}” richiede più tempo (media {time}).
+a12154	Funnel
+a12155	Aperto
+a12156	Iniziato
+a12157	Inviato
+a12158	Per domanda
+a12159	Domanda
+a12160	Viste
+a12161	Risposte
+a12162	Abbandoni qui
+a12163	Tempo medio
+a12164	Al giorno
+a12165	Visualizzazioni e moduli inviati al giorno
+a12166	{day}: {opened} visualizzazioni, {submitted} moduli inviati
+a12167	Conteggio rispettoso della privacy: senza cookie e senza indirizzo IP, con un ID di visita casuale per ogni visualizzazione. “Do Not Track” e “Global Privacy Control” vengono rispettati. I dati sulle visualizzazioni vengono eliminati dopo 180 giorni.
+a12168	{m} min {s} s
+a12169	Punti
+a12170	Pagato
+a12171	Pagamento in sospeso
+a12172	compilato in {time}
+a12173	Consenso alla pubblicità
+a12174	Solo se questa opzione è attiva, un invio vale come consenso a newsletter o pubblicità, e solo se la persona ha spuntato personalmente il campo “Consenso”. Il testo del campo viene salvato come prova con data e ora, fonte e IP abbreviato. La solita casella “Acconsento al trattamento dei miei dati” non basta.
+a12175	Questo modulo raccoglie il consenso alla pubblicità via email
+a12176	Il modulo non ha ancora un campo di tipo “Consenso (GDPR)”: senza questo campo non viene salvato nulla. Aggiungine uno in “Campi” e scrivi il testo pubblicitario, ad es. “Desidero ricevere la newsletter e posso disiscrivermi in qualsiasi momento.”
+a12177	Quale campo è il consenso alla pubblicità?
+a12178	Il primo campo di consenso
+a12179	Per cosa
+a12180	Newsletter
+a12181	Pubblicità e offerte
+a12182	Anche per
+a12183	Per questo serve un numero di telefono nel modulo. Il testo del campo dovrebbe indicare il canale.
+a12184	Pubblicità via SMS
+a12185	Pubblicità via WhatsApp
+a12186	Double opt-in
+a12187	Email di conferma con link prima che il consenso sia valido. L'impostazione predefinita è in Impostazioni → Consenso e note legali.
+a12188	Come nelle impostazioni
+a12189	Richiedi sempre
+a12190	Non richiedere

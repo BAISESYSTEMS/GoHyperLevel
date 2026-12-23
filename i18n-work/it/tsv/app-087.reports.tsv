@@ -1,0 +1,554 @@
+a17069	altri
+a17070	Dashboard “{name}” creata
+a17071	Creazione in corso…
+a17072	Dashboard da modello
+a17073	Nuova dashboard
+a17074	ad es. Panoramica settimanale
+a17075	Visibile a
+a17076	Oppure già pronta da un modello in “Modelli”.
+a17077	Dashboard vuota
+a17078	Ancora nessuna dashboard personale. Parti da un modello: pronta con un clic:
+a17079	Scegli una dashboard
+a17080	+ Nuova dashboard…
+a17081	Crea report
+a17082	Ancora nessun report salvato.
+a17083	Visibile
+a17084	Modificato
+a17085	Eliminare “{name}”?
+a17086	Lunedì
+a17087	Martedì
+a17088	Mercoledì
+a17089	Giovedì
+a17090	Venerdì
+a17091	Sabato
+a17092	Domenica
+a17093	Ogni giorno
+a17094	Ogni {day}
+a17095	Il giorno {n} di ogni mese
+a17096	{when}, {hour}:00
+a17097	Ancora nessuna programmazione. In una dashboard scegli “Via email” per inviare regolarmente un riepilogo.
+a17098	Dashboard / Report
+a17099	Quando
+a17100	Destinatari
+a17101	Ultimo invio
+a17102	in pausa
+a17103	prossimo invio:
+a17104	Anteprima
+a17105	Inviato
+a17106	Invia ora
+a17107	Metti in pausa
+a17108	Riprendi
+a17109	Eliminare la programmazione?
+a17110	Programmazione: {name}
+a17111	Anteprima email
+a17112	Report
+a17113	Analisi personalizzate su tutte le aree: come dashboard, report o email.
+a17114	+ Report
+a17115	Dashboard
+a17116	Libreria
+a17117	Modelli
+a17118	Programmazioni
+a17119	da
+a17120	a
+a17121	rimuovi
+a17122	+ Valore
+a17123	Scegli un valore
+a17124	Valore
+a17125	Rimuovi filtro
+a17126	Rimuovi raggruppamento
+a17127	Salva report
+a17128	Aggiorna report
+a17129	Salva come copia
+a17130	Aggiunto alla dashboard
+a17131	Aggiungi alla dashboard
+a17132	Aggiungi
+a17133	+ Nuova dashboard
+a17134	Nome della nuova dashboard
+a17135	Nuovo report
+a17136	Nessuna fonte dati disponibile.
+a17137	Report salvato
+a17138	Widget aggiornato
+a17139	Fonte dati
+a17140	Tipo di grafico
+a17141	Metriche
+a17142	Rimuovi metrica
+a17143	+ Metrica
+a17144	Il grafico mostra la prima metrica, la tabella tutte.
+a17145	Raggruppa per
+a17146	+ Raggruppamento
+a17147	Filtro
+a17148	+ Filtro
+a17149	Periodo
+a17150	Confronta con il periodo precedente
+a17151	Mantieni il periodo nella dashboard
+a17152	Sub-account
+a17153	Solo questo sub-account
+a17154	Tutti i miei sub-account (agenzia)
+a17155	Al massimo (top N)
+a17156	vuoto = tutti
+a17157	Titolo del report
+a17158	Mostra grafico
+a17159	Mostra tabella
+a17160	Grafico
+a17161	Tabella
+a17162	CSV creato
+a17163	Aggiorna widget
+a17164	Vai alla dashboard
+a17165	Salva in libreria
+a17166	Report condiviso: salva le modifiche come copia.
+a17167	 · periodo precedente {dates}
+a17168	Sposta (frecce, con Maiusc: dimensione)
+a17169	Modifica nel builder
+a17170	Apri report salvato
+a17171	Apri report
+a17172	Rimuovi widget
+a17173	Titolo
+a17174	Rimuovi
+a17175	Condividi
+a17176	Condivisione salvata
+a17177	Chi può vedere questa dashboard?
+a17178	Ognuno vede solo i numeri dei sub-account e delle aree a cui ha accesso.
+a17179	Solo chi ha creato la dashboard può modificare la condivisione.
+a17180	Non è più predefinita
+a17181	Ora è la tua dashboard predefinita
+a17182	Non più la mia predefinita
+a17183	Come mia dashboard predefinita
+a17184	Programmazione creata
+a17185	Invia via email: {name}
+a17186	Frequenza
+a17187	Settimanale
+a17188	Mensile
+a17189	Giorno della settimana
+a17190	Il giorno
+a17191	Ora
+a17192	Periodo nel report
+a17193	Corrispondente (ieri / settimana scorsa / mese scorso)
+a17194	Ultimi 7 giorni
+a17195	Ultimi 30 giorni
+a17196	Questo mese
+a17197	Mese scorso
+a17198	Questo trimestre
+a17199	Quest'anno
+a17200	Indirizzi email separati da virgole. Invio tramite l'email del sub-account.
+a17201	capo@azienda.it, vendite@azienda.it
+a17202	Aggiungi widget
+a17203	Crea un nuovo report
+a17204	Dalla libreria
+a17205	Questa dashboard non esiste (più) o non è condivisa con te.
+a17206	Personalizzato
+a17207	· aggiornato
+a17208	Esci dalla modalità TV
+a17209	Predefinita
+a17210	Admin
+a17211	+ Widget
+a17212	Via email
+a17213	Modalità TV
+a17214	Eliminare la dashboard “{name}”?
+a17215	Dashboard eliminata
+a17216	Questo sub-account
+a17217	Tutti i sub-account
+a17218	Auto-aggiornamento
+a17219	Auto-aggiornamento disattivato
+a17220	Auto-aggiornamento: 1 min
+a17221	Auto-aggiornamento: 5 min
+a17222	Auto-aggiornamento: 15 min
+a17223	Auto-aggiornamento: ogni ora
+a17224	Con periodo precedente
+a17225	Aggiornato {time}
+a17226	Trascina la maniglia per spostare, l'angolo in basso a destra per ridimensionare.
+a17227	Ancora nessun widget in questa dashboard.
+a17228	+ Aggiungi widget
+a17229	Metrica
+a17230	Linee
+a17231	Area
+a17232	Colonne
+a17233	Impilato
+a17234	Barre
+a17235	Torta
+a17236	Anello
+a17237	Imbuto
+a17238	Heatmap
+a17239	è
+a17240	non è
+a17241	è uno tra
+a17242	non è nessuno tra
+a17243	contiene
+a17244	non contiene
+a17245	inizia con
+a17246	è vuoto
+a17247	non è vuoto
+a17248	maggiore di
+a17249	almeno
+a17250	minore di
+a17251	al massimo
+a17252	tra
+a17253	nel periodo
+a17254	prima del
+a17255	dopo il
+a17256	sì
+a17257	no
+a17258	ha il tag
+a17259	non ha il tag
+a17260	Giorno
+a17261	Settimana
+a17262	Mese
+a17263	Trimestre
+a17264	Anno
+a17265	Solo io
+a17266	Team di questo sub-account
+a17267	Tutti gli admin (agenzia)
+a17268	Campi numerici
+a17269	Conta valori unici
+a17270	{label} (totale)
+a17272	{label} (min)
+a17273	{label} (max)
+a17274	{label} (unici)
+a17275	Sett. {week}/{year}
+a17276	{hour}:00
+a17277	Personalizzato…
+a17278	Da
+a17279	A
+a17280	Errore {status}
+a17281	Oggi
+a17282	Ieri
+a17283	Questa settimana
+a17284	Settimana scorsa
+a17285	Ultimi 90 giorni
+a17286	Ultimi 365 giorni
+a17287	Trimestre scorso
+a17288	Ultimo anno
+a17289	Ultimi 12 mesi
+a17290	Tutto il periodo
+a17291	Periodo precedente
+a17292	Numero
+a17293	Lun
+a17294	Mar
+a17295	Mer
+a17296	Gio
+a17297	Ven
+a17298	Sab
+a17299	Dom
+a17300	(nessuno)
+a17301	Sì
+a17302	No
+a17303	Non assegnato
+a17304	Contatto
+a17305	Senza contatto
+a17306	Contatto: fonte
+a17307	Sconosciuto
+a17308	Contatto: tag
+a17309	Contatto: città
+a17310	Contatto: paese
+a17311	Contatto: azienda
+a17312	Contatto: responsabile
+a17313	Contatto: creato il
+a17314	In attesa
+a17315	Inviato
+a17316	Consegnato
+a17317	Letto
+a17318	Salvato
+a17319	Non riuscito
+a17320	Ricevuto
+a17321	Email
+a17322	Live chat
+a17323	WhatsApp
+a17324	Messenger
+a17325	Instagram
+a17326	Chiamata
+a17327	Bozza
+a17328	In sospeso
+a17329	Pagato
+a17330	Accettato
+a17331	Stornato
+a17332	Accreditato
+a17333	Contatti
+a17334	Lead e clienti: fonte, responsabili, tag, origine.
+a17335	Numero di contatti
+a17336	Creato il
+a17337	Ultima attività
+a17338	Fonte
+a17339	Responsabile
+a17340	Città
+a17341	Paese
+a17342	Azienda
+a17343	Tag
+a17344	Non disturbare
+a17345	Ha l'email
+a17346	Ha il telefono
+a17347	Ha un'opportunità
+a17348	È cliente
+a17349	Cliente
+a17350	Non cliente
+a17351	Prima fonte (attribuzione)
+a17352	Attribuzione
+a17353	Primo mezzo (attribuzione)
+a17354	Prima campagna (attribuzione)
+a17355	Ultima fonte (attribuzione)
+a17356	Lead → opportunità
+a17357	Quota di contatti con almeno un'opportunità
+a17358	Lead → cliente
+a17359	Opportunità
+a17360	Opportunità con pipeline, fase, stato, valore (la valuta non viene convertita), chiusura prevista, motivo della perdita, data di vincita/perdita e probabilità.
+a17361	Numero di opportunità
+a17362	Chiusa il
+a17363	Vinta il
+a17364	Persa il
+a17365	Fase cambiata il
+a17366	Chiusura prevista
+a17367	Pipeline
+a17368	Fase
+a17369	Stato
+a17370	Vinta
+a17371	Persa
+a17372	Abbandonata
+a17373	Motivo della perdita
+a17374	Non specificato
+a17375	Valuta
+a17376	Chiusura scaduta
+a17377	Scaduto
+a17378	Nei tempi
+a17379	Valore ponderato
+a17380	Probabilità
+a17381	Giorni alla chiusura prevista
+a17382	Giorni alla chiusura
+a17383	Età
+a17384	Giorni nella fase attuale
+a17385	Win rate
+a17386	Vinte ÷ (vinte + perse)
+a17387	Fatturato vinto
+a17388	Valore pipeline aperta
+a17389	Previsione fatturato (ponderata)
+a17390	Opportunità aperte × probabilità della loro fase
+a17391	Fatturato perso
+a17392	Totale delle opportunità perse: raggruppa per motivo della perdita
+a17393	Valore medio opportunità vinte
+a17394	Velocità delle opportunità
+a17395	Giorni medi dalla creazione alla vincita
+a17396	Opportunità vinte
+a17397	Opportunità perse
+a17398	Attività
+a17399	Attività per utente, aperte/completate, scadute.
+a17400	Numero di attività
+a17401	Scadenza
+a17402	Completata il
+a17403	Completata
+a17404	Giorni per completare
+a17405	Tasso di completamento
+a17406	Appuntamenti
+a17407	Appuntamenti prenotati per calendario e stato, tasso di assenze.
+a17408	Numero di appuntamenti
+a17409	Appuntamento il
+a17410	Prenotato il
+a17411	Calendario
+a17412	Confermato
+a17413	Presente
+a17414	Assente
+a17415	Annullato
+a17416	Origine
+a17417	Durata
+a17418	Anticipo
+a17419	Tasso di assenze
+a17420	Assenti ÷ (presenti + assenti)
+a17421	Tasso di presenza
+a17422	Tasso di annullamento
+a17423	Messaggi
+a17424	Messaggi in entrata e in uscita per canale e utente, aperture e clic.
+a17425	Numero di messaggi
+a17426	Inviato/ricevuto il
+a17427	Canale
+a17428	Direzione
+a17429	In entrata
+a17430	In uscita
+a17431	Inviato da
+a17432	Automatico/sistema
+a17433	Diretto
+a17434	Aperto
+a17435	Cliccato
+a17436	Aperto in automatico (non conteggiato)
+a17437	Tasso di apertura (email)
+a17438	Tasso di clic (email)
+a17439	Conversazioni
+a17440	Conversazioni per contatto: nuove, non lette, contrassegnate.
+a17441	Numero di conversazioni
+a17442	Iniziata il
+a17443	Ultimo messaggio
+a17444	Non letta
+a17445	Contrassegnata
+a17446	Messaggi non letti
+a17447	Chiamate
+a17448	Chiamate per direzione, utente e stato con durata.
+a17449	Numero di chiamate
+a17450	Chiamata il
+a17451	Persa
+a17452	Segreteria
+a17453	Occupato
+a17454	Non raggiunto
+a17455	Interrotta
+a17456	Squilla
+a17457	In corso
+a17458	Connessione in corso
+a17459	Senza risposta
+a17460	Collaboratore
+a17461	Non assegnato
+a17462	Durata chiamata
+a17463	Tasso di risposta
+a17464	Minuti di chiamata
+a17465	Fatture e pagamenti
+a17466	Fatture e preventivi: importi pagati e in sospeso, fatture di abbonamento.
+a17467	Numero di documenti
+a17468	Data fattura
+a17469	Pagata il
+a17470	Tipo
+a17471	Fattura
+a17472	Preventivo
+a17473	Non scaduta
+a17474	Fattura di abbonamento
+a17475	Abbonamento
+a17476	Una tantum
+a17477	Importo (lordo)
+a17478	Importo (netto)
+a17479	Imposta
+a17480	Giorni al pagamento
+a17481	Fatturato pagato
+a17482	Fatture in sospeso
+a17483	Importi scaduti
+a17484	Numero in sospeso
+a17485	Fatturato per prodotto
+a17486	Voci di fattura (prodotti/servizi) con quantità e fatturato netto.
+a17487	Numero di voci
+a17488	Prodotto/voce
+a17489	(senza nome)
+a17490	Stato fattura
+a17491	Quantità
+a17492	Fatturato (netto)
+a17493	Fatturato pagato (netto)
+a17494	Abbonamenti (MRR)
+a17495	Fatture ricorrenti, convertite su base mensile.
+a17496	Numero di abbonamenti
+a17497	Creato il
+a17498	Prossima fattura
+a17499	Intervallo
+a17500	Trimestrale
+a17501	Annuale
+a17502	Attivo
+a17503	Terminato
+a17504	Valore mensile
+a17505	Fatturato mensile ricorrente degli abbonamenti attivi (lordo)
+a17506	Abbonamenti attivi
+a17507	Campagne
+a17508	Destinatari per campagna: inviati, aperti, cliccati.
+a17509	Inviata il
+a17510	Campagna
+a17511	Stato destinatario
+a17512	Saltato
+a17513	Tasso di apertura
+a17514	Tasso di clic
+a17515	Cliccato in automatico (non conteggiato)
+a17516	Moduli inviati
+a17517	Invii per modulo e quanti sono diventati opportunità e clienti.
+a17518	Invii
+a17519	Ricevuto il
+a17520	Modulo
+a17521	Contatti (unici)
+a17522	Conversione in opportunità
+a17523	Quota di chi ha inviato con un'opportunità
+a17524	Conversione in cliente
+a17525	Quota di chi ha inviato con un'opportunità vinta o una fattura pagata
+a17526	Attribuzione (punti di contatto)
+a17527	Visite, moduli, appuntamenti e acquisti per canale, fonte, campagna e funnel.
+a17528	Punti di contatto
+a17529	Data e ora
+a17530	Visita
+a17531	Appuntamento
+a17532	Chat
+a17533	Acquisto
+a17534	Referral
+a17535	Mezzo
+a17536	Pagina di ingresso
+a17537	Funnel
+a17538	Con contatto
+a17539	Visitatori (unici)
+a17540	Provvigioni affiliati
+a17541	Provvigioni per partner, programma e stato.
+a17542	Provvigioni
+a17543	Approvata il
+a17544	Liquidata il
+a17545	Partner
+a17546	Programma
+a17547	In attesa
+a17548	Approvata
+a17549	Liquidata
+a17550	Non valida
+a17551	Vendita
+a17552	Ricorrente
+a17553	Chargeback
+a17554	Manuale
+a17555	Provvigione
+a17556	Base di fatturato
+a17557	Iscrizioni ai corsi
+a17558	Partecipanti per corso, con chi ha iniziato e chi ha completato.
+a17559	Iscrizioni
+a17560	Iscritto il
+a17561	Ultima attività
+a17562	Corso
+a17563	Revocato
+a17564	Accesso tramite
+a17565	Iniziato
+a17566	Non iniziato
+a17567	Completato
+a17568	Non completato
+a17569	Tasso di completamento
+a17570	Tasso di avvio
+a17571	Sub-account
+a17572	Vendite
+a17573	Valore pipeline per fase, win rate, previsione di fatturato ponderata e velocità delle opportunità.
+a17574	Valore pipeline per fase
+a17575	Previsione fatturato per fase
+a17576	Fatturato vinto per mese
+a17577	Previsione per mese di chiusura previsto
+a17578	Opportunità perse per motivo
+a17579	Opportunità per responsabile
+a17580	Marketing
+a17581	Lead per fonte, rendimento delle campagne e conversione dei moduli.
+a17582	Nuovi lead
+a17583	Tasso di apertura campagne
+a17584	Lead per fonte
+a17585	Lead per settimana
+a17586	Rendimento campagne
+a17587	Conversione moduli
+a17588	Fatturato
+a17589	MRR, fatturato per mese e prodotto, fatture in sospeso e scadute.
+a17590	Di cui scadute
+a17591	Fatturato per mese
+a17592	Fatture in sospeso per cliente
+a17593	MRR per intervallo
+a17594	Attività recenti
+a17595	Chiamate, messaggi e attività per utente, orari di punta.
+a17596	Messaggi in uscita
+a17597	Attività completate
+a17598	Tasso di risposta alle chiamate
+a17599	Chiamate per utente
+a17600	Messaggi per canale
+a17601	Attività per utente
+a17602	Messaggi in entrata per giorno della settimana e ora
+a17603	Appuntamenti prenotati, tasso di assenze e carico per calendario.
+a17604	Appuntamenti per calendario
+a17605	Appuntamenti per settimana
+a17606	Tasso di assenze per calendario
+a17607	Appuntamenti per giorno della settimana e ora
+a17608	Segnalazioni di errori
+a17609	Segnalazioni di errori, domande ed errori rilevati automaticamente di tutti gli utenti (sub-account di assistenza)
+a17610	Numero di segnalazioni
+a17611	Errore
+a17612	Domanda
+a17613	Rilevato automaticamente
+a17614	Gravità
+a17615	Lieve
+a17616	Fastidioso
+a17617	Bloccante
+a17618	Critico
+a17619	Occorrenze
+a17620	Utenti coinvolti
+a17621	Tasso di correzione
+a17622	Giorni medi per la correzione
+a17623	Occorrenze totali

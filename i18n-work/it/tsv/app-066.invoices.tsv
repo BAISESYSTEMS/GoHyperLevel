@@ -1,0 +1,133 @@
+a14238	Bozza
+a14239	in sospeso
+a14240	pagata
+a14241	stornata
+a14242	accreditata
+a14243	accettato
+a14244	pagata in parte
+a14245	scartato
+a14246	finalizzata
+a14247	Stripe connesso
+a14248	Stripe connesso (test)
+a14249	Configura il pagamento online
+a14250	tramite Stripe
+a14251	Stripe: in elaborazione
+a14252	Stripe: non riuscito
+a14253	Fattura
+a14254	Preventivo
+a14255	Nota di credito
+a14256	Fattura di storno
+a14257	Fattura di acconto
+a14258	Fattura a saldo
+a14259	pz.
+a14260	h
+a14261	giorno
+a14262	settimana
+a14263	mese
+a14264	set
+a14265	a forfait
+a14266	settimanale
+a14267	mensile
+a14268	trimestrale
+a14269	annuale
+a14270	Fatture e preventivi
+a14271	In sospeso: {open} · Pagato: {paid}
+a14272	Servizio
+a14273	Fatture
+a14274	Note di credito
+a14275	Preventivi
+a14276	Abbonamenti
+a14277	N.
+a14278	Cliente
+a14279	Scadenza
+a14280	sincronizzazione: {date}
+a14281	Contabilità
+a14282	in sospeso {amount}
+a14283	scaduta
+a14284	Abbonamento
+a14285	Ancora nessuna nota di credito. Una nota di credito o una fattura di storno si crea da una fattura finalizzata (pulsanti “Nota di credito” e “Storna”).
+a14286	Ancora nessuna fattura.
+a14287	Ancora nessun preventivo.
+a14288	Inviato via email
+a14289	Panoramica
+a14290	Visualizza
+a14291	Finalizza
+a14292	Registra pagamento
+a14293	Invia di nuovo
+a14294	Segnato come accettato
+a14295	Accettato
+a14296	Converti in fattura
+a14297	Storna
+a14298	Eliminare il preventivo?
+a14299	Eliminare la bozza?
+a14300	Scartare il preventivo?
+a14301	Preventivo scartato
+a14302	Scarta
+a14303	{title} per
+a14304	Gli importi vengono registrati come detrazione (negativi).
+a14305	cambia
+a14306	Cerca contatto…
+a14307	Oggetto / titolo
+a14308	ad es. restyling del sito web
+a14309	Voce
+a14310	Quantità
+a14311	Unità
+a14312	Prezzo (€)
+a14313	USt %
+a14314	Totale
+a14315	Rimuovi voce
+a14316	Inserisci prodotto…
+a14317	Netto
+a14318	USt {rate}%
+a14319	Totale
+a14320	meno acconti
+a14321	Ancora da pagare
+a14322	Note di credito e storni
+a14323	Da questo preventivo
+a14324	Scadenza
+a14325	Sconto cassa: {percent}% per pagamenti entro {days} giorni
+a14326	Note sul documento
+a14327	Link di pagamento online (facoltativo)
+a14328	ad es. Stripe Payment Link o PayPal.me, altrimenti bonifico (IBAN nelle impostazioni)
+a14329	Link cliente
+a14330	Pagato il {date}
+a14331	Creata automaticamente dall'abbonamento
+a14332	apri
+a14333	Fattura creata come bozza
+a14334	Converti il preventivo {number} in fattura
+a14335	Crea fattura
+a14336	Voci, cliente e trattamento fiscale vengono ripresi dal preventivo; la fattura rimanda al preventivo. Puoi ancora modificarla prima di finalizzarla. Un preventivo si può convertire più volte (ad es. acconto e saldo).
+a14337	Tipo di fattura
+a14338	Fattura a saldo (detrae gli acconti)
+a14339	Abbonamento salvato
+a14340	Abbonamento terminato
+a14341	Ricorrente (abbonamento)
+a14342	Questa fattura diventa un modello: a ogni scadenza viene creata automaticamente una nuova fattura con un proprio numero.
+a14343	Intervallo
+a14344	Prossima fattura il
+a14345	Termina il (facoltativo)
+a14346	Invia automaticamente al cliente via email
+a14347	Salva abbonamento
+a14348	Avvia abbonamento
+a14349	Terminare l'abbonamento? Le fatture esistenti restano.
+a14350	Termina
+a14351	Prossima fattura: {date} ({interval})
+a14352	Abbonamento terminato.
+a14353	Fatturato ricorrente:
+a14354	{amount} / mese
+a14355	Prossima
+a14356	Emesse
+a14357	terminato
+a14358	Ancora nessun abbonamento. Apri una fattura e avvia lì “Ricorrente”, ad es. per la manutenzione del sito o l'hosting dei tuoi clienti.
+a14359	Prodotti
+a14360	Servizi e prezzi per fatture e preventivi
+a14361	Prodotto
+a14362	Prezzo
+a14363	USt
+a14364	Predefinito
+a14365	una tantum
+a14366	Eliminare?
+a14367	Ancora nessun prodotto.
+a14368	Prezzo netto (€)
+a14369	USt % (vuoto = predefinito)
+a14370	Link di pagamento (Stripe/PayPal, facoltativo)

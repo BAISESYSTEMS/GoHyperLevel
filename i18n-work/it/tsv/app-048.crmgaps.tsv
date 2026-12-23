@@ -1,0 +1,117 @@
+a10926	Fatto. Usano ancora il vecchio nome: {list}
+a10927	Completato
+a10928	Riordina: rinomina, unisci, elimina
+a10929	Solo inutilizzati ({n})
+a10930	Seleziona tutto
+a10931	Seleziona {name}
+a10932	inutilizzato
+a10933	{c} contatti · {w} workflow · {l} liste
+a10934	Nessun tag.
+a10935	{n} selezionati
+a10936	Nuovo nome
+a10937	Rinomina
+a10938	Unisci in…
+a10939	Tag di destinazione
+a10940	Unire {n} tag in “{name}”?
+a10941	Unisci
+a10942	tag selezionati
+a10943	Imposta categoria…
+a10944	Categoria dei tag selezionati
+a10945	Senza categoria
+a10946	Rimuovere {n} tag ovunque?
+a10947	Elimina
+a10948	Filtro ({n})
+a10949	Filtro
+a10950	Cerca nell'oggetto e nel testo di tutti i messaggi
+a10951	Cerca “{q}” in tutti i messaggi
+a10952	Reimposta filtri
+a10953	Qualsiasi tag
+a10954	Filtra per tag
+a10955	Qualsiasi pipeline
+a10956	Filtra per pipeline (opportunità aperta)
+a10957	Qualsiasi fase
+a10958	Filtra per fase
+a10959	Qualsiasi responsabile
+a10960	Filtra per responsabile del contatto
+a10961	I miei contatti
+a10962	Senza responsabile
+a10963	Risultati nei messaggi per “{q}”
+a10964	Chiudi ricerca messaggi
+a10965	Nessun messaggio contiene queste parole.
+a10966.one	{n} contatto riassegnato
+a10966.other	{n} contatti riassegnati
+a10967	Imposta responsabile…
+a10968	Responsabile per la selezione
+a10969	Assegna
+a10970	Eliminare {n} campi? I valori restano salvati nei contatti.
+a10971	{n} eliminati, {m} ancora in uso e conservati
+a10972	{n} eliminati
+a10973	Riordina: trova ed elimina i campi inutilizzati
+a10974	Seleziona tutti gli inutilizzati ({n})
+a10975	{c} contatti · {fo} moduli · {w} workflow
+a10976	Nessun campo personalizzato.
+a10977	Elimina anche i campi in uso ({n})
+a10978	Elimina {name}
+a10979	Eliminare il file “{name}”?
+a10980	“{name}” supera 8 MB
+a10981.one	{n} file caricato
+a10981.other	{n} file caricati
+a10982	File ({n})
+a10983	Caricamento…
+a10984	Allega file
+a10985	Opzioni
+a10986	Visibile solo a me
+a10987	Al contatto (senza nota)
+a10988	Allega a una nota
+a10989	Crea cartella
+a10990	Modifica più elementi
+a10991	Cartelle
+a10992	Tutti ({n})
+a10993	Senza cartella ({n})
+a10994	Crea una sottocartella in “{name}”
+a10995	Sottocartella in “{name}”
+a10996	Nome della cartella
+a10997	Crea
+a10998	Annulla
+a10999	Salva
+a11000	Rinomina cartella {name}
+a11001	Elimina cartella {name}
+a11002	Eliminare la cartella “{name}”? I workflow restano.
+a11003	{n} completati, non riusciti: {list}
+a11004	{n} completati
+a11005	attivo
+a11006	in pausa
+a11007	bozza
+a11008	Modifica più workflow
+a11009	Seleziona tutti ({n})
+a11010	Sposta nella cartella…
+a11011	Cartella di destinazione
+a11012	Senza cartella
+a11013	Sposta
+a11014	Attiva
+a11015	Metti in pausa
+a11016	Eliminare {n} workflow? Puoi annullare dalla cronologia.
+a11017	Valore da
+a11018	Data di chiusura superata
+a11019	Senza data di chiusura
+a11020	In una fase da più di (giorni)
+a11021	Nessuna attività da (giorni)
+a11022	Smart tag
+a11023	Smart tag sulle card delle opportunità
+a11024	Le regole evidenziano le opportunità aperte con un'etichetta, ad es. “Stagnante” senza attività da 14 giorni.
+a11025	Eliminare lo smart tag “{name}”?
+a11026	Ancora nessuno smart tag.
+a11027	Nome, ad es. Stagnante
+a11028	Nome dello smart tag
+a11029	Regola
+a11030	Valore minimo
+a11031	Giorni
+a11032	Nuovo smart tag
+a11033	Aggiungi
+a11034	Chiusura scaduta
+a11035	Senza attività da 14 giorni
+a11036	Previsione e rischi
+a11037	{n} aperte · {v} · ponderato {w}
+a11038	Previsione ponderata per mese di chiusura
+a11039	{n} opportunità · {v} · ponderato {w}
+a11040	Barre: totale delle opportunità (chiaro) e valore ponderato per probabilità della fase (scuro). Le scadute contano nel mese corrente; più avanti: {v}.

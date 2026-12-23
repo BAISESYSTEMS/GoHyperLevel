@@ -1,0 +1,416 @@
+a22373	Automazioni
+a22374	Workflow: trigger → azioni, con attese e se/altrimenti
+a22375	Importa
+a22376	Esporta tutti
+a22377	+ Workflow
+a22378	Workflow
+a22379	Trigger
+a22380	Attivi / Totale
+a22381	Modificato
+a22382.one	{n} passaggio
+a22382.other	{n} passaggi
+a22383	in pausa
+a22384	Crea il primo workflow
+a22385	Ancora nessuna automazione.
+a22386	Nuovo workflow
+a22387	Inizia da zero
+a22388	…o con un modello:
+a22389	← Workflow
+a22390	Metti in pausa
+a22391	▶ Attiva
+a22392	Esecuzione di prova
+a22393	Salvato ✓
+a22394	Flusso
+a22395	Cronologia ({n})
+a22396	Versioni
+a22397	Impostazioni
+a22398	C'è una bozza di
+a22399	qualcuno
+a22400	Visualizza / pubblica bozza
+a22401	Trigger:
+a22402	con filtri
+a22403	senza filtri
+a22404	Fine
+a22405	Scegli un passaggio.
+a22406	+ Passaggio
+a22407	{n} qui
+a22408	Su
+a22409	Rimuovere il passaggio?
+a22410	Sì
+a22411	No
+a22412	Per ogni elemento
+a22413.one	{n} riga
+a22413.other	{n} righe
+a22414	Modello {name}
+a22415	fino a {date} {time}
+a22416.one	fino a {field} {offset} giorno
+a22416.other	fino a {field} {offset} giorni
+a22417	fino a {field}
+a22418	o
+a22419	e
+a22420.one	{n} giorno
+a22420.other	{n} giorni
+a22421.one	{n} ora
+a22421.other	{n} ore
+a22422.one	{n} minuto
+a22422.other	{n} minuti
+a22423	Avviato
+a22424	Riprende il
+a22425	Registro
+a22426	Ferma
+a22427	Ancora nessuno in questo workflow.
+a22428	I contatti possono percorrere il workflow più volte
+a22429	Interrompi in caso di errore (altrimenti passa al successivo)
+a22430	Esporta come JSON
+a22431	Eliminare il workflow?
+a22432	Elimina workflow
+a22433	Tag (vuoto = qualsiasi)
+a22434	Modulo
+a22435	qualsiasi modulo
+a22436	Calendario
+a22437	qualsiasi calendario
+a22438	Nuovo stato
+a22439	qualsiasi
+a22440	qualsiasi
+a22441	tutti
+a22442	confermato
+a22443	annullato
+a22444	presente
+a22445	assente
+a22446	Nella fase
+a22447	Canale
+a22448	Live chat
+a22449	Direzione
+a22450	in entrata e in uscita
+a22451	In entrata (con risposta)
+a22452	In uscita (connessa)
+a22453	Stelle massime (ad es. 3 = recensioni negative)
+a22454	Link trigger
+a22455	Ora
+a22456	Ripeti ogni anno
+a22457	Solo se l'URL contiene (facoltativo)
+a22458	URL del webhook (POST JSON con email, phone, first_name…)
+a22459	Salva prima.
+a22460	Campo data
+a22461	Compleanno
+a22462	Campo: {name}
+a22463	Giorni prima (−) / dopo (+)
+a22464	Prima connetti un canale nel Social Planner.
+a22465	Canali
+a22466	Testo
+a22467	Pubblica
+a22468	Come bozza: pubblicata solo dopo l'approvazione in Postiz
+a22469	Pubblica subito
+a22470	O un'espressione (facoltativo)
+a22471	Se la compili, vale solo l'espressione, ad es. contact.custom.budget > 1000 && 'vip' in contact.tags
+a22472	Fase
+a22473	prima fase
+a22474	Carica modello
+a22475	Oggetto
+a22476	Contenuto
+a22477	Applicato: non dimenticare di salvare il workflow
+a22478	Il testo è HTML
+a22479	Testo SMS
+a22480.one	{n} carattere
+a22480.other	{n} caratteri
+a22481	Attendi
+a22482	per un certo tempo
+a22483	fino a una data
+a22484	fino a una data del contatto (ad es. compleanno)
+a22485	fino al prossimo giorno della settimana/orario
+a22486	Durata
+a22487	Unità
+a22488	Minuti
+a22489	Ore
+a22490	Giorni
+a22491	Ora (fuso orario del sub-account)
+a22492	Se quel momento è già passato, si prosegue subito.
+a22493	Se la condizione è soddisfatta (ad es. tag “termin-gebucht”), il workflow termina qui per il contatto.
+a22494	Campo
+a22495	Valore (segnaposto consentiti)
+a22496	Attiva “Non disturbare”
+a22497	Nome (facoltativo)
+a22498	Valore
+a22499	Valuta (vuoto = EUR)
+a22500	Chiusura prevista tra … giorni (facoltativo)
+a22501	Crea se non ne esiste una aperta
+a22502	Vinta
+a22503	Persa
+a22504	Abbandonata
+a22505	Aperta
+a22506	Solo nella pipeline (facoltativo)
+a22507	Motivo della perdita
+a22508	Segnaposto consentiti. Vuoto = “Per Automation”.
+a22509	Nessun riscontro
+a22510	Scadenza tra (giorni)
+a22511	A (vuoto = email aziendale)
+a22512	Riceve {contact, event, location} come JSON
+a22513	Metodo
+a22514	Nome
+a22515	Cognome
+a22516	Città
+a22517	Indirizzo
+a22518	CAP
+a22519	Paese
+a22520	Sito web
+a22521	Non disturbare (1/0)
+a22522	Lun
+a22523	Mar
+a22524	Mer
+a22525	Gio
+a22526	Ven
+a22527	Sab
+a22528	Dom
+a22529	Aggiungi passaggio
+a22530	Impossibile caricare il catalogo:
+a22531	Categorie
+a22532	Cerca tra {n} azioni…
+a22533	Cerca azione
+a22534	Azioni
+a22535	Nessuna azione trovata. Prova altre parole o “Tutti”.
+a22536	Scegli un'azione a sinistra: qui vedi cosa fa.
+a22537	Calcolo reale in prova
+a22538	Requisito:
+a22539	Poi disponibile:
+a22540	+ Aggiungi
+a22541	Cosa fa questo passaggio?
+a22542	Usa questo segnaposto nei passaggi successivi
+a22543	Nome nel flusso (facoltativo)
+a22544	Compare nel flusso e nel registro: utile con molti passaggi.
+a22545	ad es. Verifica budget
+a22546	Variabile
+a22547	Campo del contatto
+a22548	risultato
+a22549	Nome della variabile
+a22550	Scegli un campo…
+a22551	Scegli un campo o custom.<schlüssel>
+a22552	vuoto = fuso orario del sub-account
+a22553	Linguaggio delle espressioni: funzioni ed esempi
+a22554	Accesso a
+a22555	Esempi:
+a22556	Su più righe con
+a22557	scrive una variabile.
+a22558	Nessun
+a22559	, nessun accesso a rete o file; al massimo 150 ms di calcolo.
+a22560	Cerca funzione…
+a22561	Cerca funzione
+a22562	Nessuna funzione trovata.
+a22563	Rimuovi riga
+a22564	+ Riga
+a22566	Scegli un passaggio…
+a22567	Scegli un workflow…
+a22568	Nessun membro del team trovato.
+a22569	Scegli un gruppo…
+a22570	Scegli un webinar…
+a22571	qualsiasi webinar
+a22572	Scegli un prodotto…
+a22573	Scegli un modello…
+a22574	Nessuna impostazione.
+a22575	Inserisci esempio
+a22576	compila i campi con un esempio
+a22577	Condizione soddisfatta quando
+a22578	sono tutte vere
+a22579	ne è vera una
+a22580	Campo, ad es. tag, var.totale
+a22581	Rimuovi condizione
+a22582	+ Condizione
+a22583	ha / contiene
+a22584	non ha
+a22585	è uguale a
+a22586	non è
+a22587	contiene
+a22588	inizia con
+a22589	finisce con
+a22590	è uno di
+a22591	non è nessuno di
+a22592	è vuoto
+a22593	non è vuoto
+a22594	maggiore di
+a22595	almeno
+a22596	minore di
+a22597	al massimo
+a22598	tra
+a22599	corrisponde al pattern
+a22600	data prima di
+a22601	data dopo
+a22602	now o 2026-12-01
+a22603	Scopri di più sul trigger e sui suoi dati
+a22604	Filtri aggiuntivi (attivi)
+a22605	Filtri aggiuntivi
+a22606	Il workflow parte solo se queste condizioni sono vere, oltre alle impostazioni sopra.
+a22607	I campi dell'evento si chiamano
+a22608	quelli del contatto ad es.
+a22609	I filtri valgono quando
+a22610	Vero/falso; ad es. event.amount > 100 && contact.city == 'Köln'
+a22611	completata
+a22612	non riuscita
+a22613	in attesa
+a22614	in corso
+a22615	fermata
+a22616	Ancora nessun passaggio eseguito.
+a22617	non eseguito
+a22618	calcolato
+a22619	saltato (in pausa)
+a22620	Input e output
+a22621	Input
+a22622	Output
+a22623	Impostato
+a22624	Variabili alla fine ({n})
+a22625	Registro: {name}
+a22626	Impossibile caricare il registro:
+a22627	avviato: {date}
+a22628	riprende: {date}
+a22629	{label}: oggetto JSON non valido
+a22630	Evento
+a22631	Variabili
+a22632	Scegli un contatto
+a22633	In corso…
+a22634	▶ Avvia esecuzione di prova
+a22635	Esegue il workflow con dati di esempio, senza inviare né modificare nulla. I passaggi di calcolo, formattazione, codice, ricerca e flusso vengono eseguiti davvero; quelli con effetti esterni mostrano solo cosa farebbero.
+a22636	Contatto di esempio (Erika Muster)
+a22637	Leggi un contatto reale (non viene modificato)
+a22638	Cerca contatto…
+a22639	Cerca contatto
+a22640	Scelto:
+a22641	Testa con le mie modifiche non salvate
+a22642	Modifica dati di esempio
+a22643	Sovrascrivi contatto (JSON, facoltativo)
+a22645	Evento ({{event.…}}, JSON)
+a22646	Preimposta variabili ({{var.…}}, JSON, facoltativo)
+a22647	Ancora nessuna esecuzione di prova: scegli i dati a sinistra e avvia.
+a22648	completata
+a22649	attenderebbe
+a22650	{n} non eseguiti
+a22651.one	{n} errore
+a22651.other	{n} errori
+a22652	Split test
+a22653	Percorso
+a22654	Assegnati
+a22655	In corso
+a22656	Completati
+a22657	Obiettivo raggiunto
+a22658	Tasso
+a22659	“Obiettivo raggiunto” conta i contatti che in seguito hanno superato un passaggio “Obiettivo raggiunto?” o “Salto all'obiettivo”. I numeri diventano significativi da circa 30 contatti per percorso.
+a22660	Salvato come bozza: online non è cambiato nulla
+a22661	Bozza caricata nell'editor: salvala o pubblicala
+a22662	Pubblicare la bozza? Sostituisce subito il workflow attuale.
+a22663	Pubblicato
+a22664	“Salva” nell'editor cambia subito il workflow. Se prepari modifiche più grandi, salvale come bozza, testale con l'esecuzione di prova e solo dopo pubblica: ogni pubblicazione diventa una versione con nota.
+a22665	Nessuna bozza.
+a22666	Salva le mie modifiche come bozza
+a22667	Salva lo stato attuale come bozza
+a22668	Carica la bozza nell'editor
+a22669	Scartare la bozza?
+a22670	Scarta
+a22671	Nota sulla versione (facoltativo)
+a22672	ad es. split test per l'oggetto dell'email
+a22673	Pubblica bozza
+a22674	Versioni ({n})
+a22675	Ancora nessuna versione: viene creata al prossimo salvataggio.
+a22676	attuale
+a22677	Visualizza
+a22678	Ripristina come bozza
+a22679	Sistema
+a22680	Versione {n}
+a22681	Trigger: {name}
+a22682	Il file è troppo grande (oltre 2 MB)
+a22683	JSON non valido
+a22684	Importa workflow
+a22685	Importazione…
+a22686	File o testo di un'esportazione (formato “gohigh-workflow”). I workflow importati sono bozze, mai attivi. Controlla poi i riferimenti a pipeline, moduli ecc. (le note compaiono qui).
+a22687	Scegli file di esportazione
+a22688	o incolla il JSON
+a22689	nuovo
+a22690	modificato
+a22691	rimosso
+a22692	spostato
+a22693	ha
+a22694	non in
+a22695	corrisponde a
+a22696	prima di
+a22697	dopo
+a22699	prima: {name}
+a22700	Modifiche proposte per “{name}”
+a22701	Proposta: {name}
+a22702	Riformula
+a22703	Salvataggio…
+a22704	Salva come bozza
+a22705	Crea come bozza
+a22706	Ecco cosa ha creato l'IA
+a22707	Nessun riepilogo.
+a22708.one	L'IA si è corretta da sola una volta finché la bozza non è risultata conforme al catalogo.
+a22708.other	L'IA si è corretta da sola {n} volte finché la bozza non è risultata conforme al catalogo.
+a22709	Da configurare o controllare prima
+a22710	Note
+a22711	{n} nuovi
+a22712	{n} modificati
+a22713	{n} rimossi
+a22714	{n} spostati
+a22715	Il workflow ha già una bozza. Questa proposta la sostituirà, partendo dalla bozza esistente.
+a22716	Nulla va online.
+a22717	La modifica viene salvata come bozza del workflow. La controlli nell'editor e la pubblichi tu.
+a22718	Il workflow viene creato come bozza, non attivo. Controllalo, fai un'esecuzione di prova e attivalo tu.
+a22719	Modifica workflow con l'IA
+a22720	Crea workflow con l'IA
+a22721	L'IA sta lavorando…
+a22722	Proponi modifiche
+a22723	Crea bozza
+a22724	L'IA non è ancora configurata.
+a22725	Aggiungi una chiave in
+a22726	Impostazioni → Assistente IA
+a22727	o connetti in
+a22728	Provider IA (BYOK)
+a22729	un provider a tua scelta: lì puoi assegnare l'uso “Workflow” a un modello.
+a22730	Hai modifiche non salvate nell'editor. L'IA si basa sulla versione salvata: salva prima se vuoi includerle.
+a22731	Descrivi cosa deve cambiare, ad esempio “Attendi tre giorni invece di due e prima invia un SMS”.
+a22732	Descrivi in una o due frasi cosa deve succedere: quando parte e cosa avviene dopo.
+a22733	Cosa deve cambiare?
+a22734	Quando qualcuno compila il modulo di contatto,…
+a22735	Istruzioni per l'IA
+a22736	Esempi da cliccare:
+a22737	Può richiedere fino a un minuto. Se la bozza non è conforme al catalogo, l'IA si corregge da sola fino a due volte.
+a22738	Funziona con {provider}.
+a22739	Funziona con {provider}, con la tua chiave.
+a22740	Vengono inviati solo le tue istruzioni, il catalogo dei workflow, i nomi di pipeline, moduli, corsi e simili e il workflow esistente, nessun dato dei contatti.
+a22741	Vengono inviati solo le tue istruzioni, il catalogo dei workflow e i nomi di pipeline, moduli, corsi e simili, nessun dato dei contatti.
+a22742	Crea con l'IA
+a22743	Modifica con l'IA
+a22744	Ignora errori e continua
+a22745	L'errore finisce solo nel registro e il flusso continua.
+a22746	Gestione degli errori
+a22747	Se un passaggio non riesce
+a22748	In caso di errore: avvia un altro workflow
+a22749	Il workflow scelto viene eseguito per lo stesso contatto; lì sono disponibili {{event.error.message}}, {{event.error.step}} e {{event.error.workflow}}. Deve essere attivo e dovrebbe avere il trigger “Manuale”.
+a22750	– nessuno –
+a22751	{name} (non attivo)
+a22752	(workflow eliminato)
+a22753	Avvisa il team con la campanella (notifica push con il passaggio non riuscito)
+a22754	Avvisa il team via email (all'email aziendale, con passaggio, errore e contatto)
+a22755	Al massimo 10 notifiche all'ora; attiva le push in Il mio account → “Errori dei workflow”.
+a22756	Riprende l'esecuzione dal passaggio non riuscito: i passaggi precedenti non vengono ripetuti
+a22757	Di nuovo non riuscito: vedi il registro
+a22758	Esecuzione ripresa
+a22759	Ripeti dall'errore
+a22760.one	{n} esecuzione non è riuscita.
+a22760.other	{n} esecuzioni non sono riuscite.
+a22761	{n} ripetute, {failed} di nuovo non riuscite
+a22762	{n} ripetute
+a22763	Ripeti tutte dall'errore
+a22764	Flusso e logica
+a22765	Dati e formattazione
+a22766	Contatti e CRM
+a22767	Vendite e appuntamenti
+a22768	Messaggi e notifiche
+a22769	Pagamenti e contratti
+a22770	Contenuti, corsi e community
+a22771	IA
+a22772	Webhook e API
+a22773	App (dirette)
+a22774	App (Composio, Nango, MCP)
+a22775	Contatto
+a22776	Messaggi e chiamate
+a22777	Appuntamenti e vendite
+a22778	Pagamento
+a22779	Moduli, pagine e link
+a22780	Ora e data
+a22781	Corsi, community e recensioni

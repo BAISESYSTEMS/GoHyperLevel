@@ -1,0 +1,141 @@
+a23069	Parla
+a23070	Applica
+a23071	Scarta
+a23072	Riorganizza
+a23073	Termina
+a23074	Aggiorna
+a23075	Automatico
+a23076	Attivo non appena viene rilevato un dispositivo XR (Apple Vision Pro, Meta Quest, Android XR).
+a23077	Attivo
+a23078	Sempre: aree di tocco grandi, più spazio, testo più grande, superfici in vetro, anche su occhiali con display.
+a23079	Disattivato
+a23080	Visualizzazione normale, anche su un dispositivo XR.
+a23081	Apri HyperLevel in Safari e accedi.
+a23082	Icona Condividi → “Aggiungi alla schermata Home” (vista Home).
+a23083	L'app si apre poi in una finestra propria: sguardo e pinch controllano tutto e la modalità spaziale si attiva da sola.
+a23084	Apri HyperLevel nel browser e accedi.
+a23085	Menu del browser (⋮) → “Installa app”.
+a23086	L'app si avvia poi dalla libreria in una finestra propria. “Apri in XR” su una board avvia la vista immersiva.
+a23087	Apri HyperLevel in Chrome e accedi.
+a23088	Menu (⋮) → “Installa app” o “Aggiungi a schermata Home”.
+a23089	L'app si apre come finestra nella stanza; “Apri in XR” usa WebXR.
+a23090	Gli occhiali si comportano come un grande schermo esterno: HyperLevel gira come sempre su smartphone, Mac o PC.
+a23091	Per 21:9 e 32:9 apri l'area di lavoro: posta in arrivo, contatto, board e agente affiancati.
+a23092	Attiva la modalità spaziale in Impostazioni → Aspetto se lavori a distanza con il touchpad dello smartphone o con il mouse.
+a23093	Posta in arrivo
+a23094	Attività
+a23095	Pianificazione progetti
+a23096	Calendario
+a23097	Agente IA
+a23098	Aziende
+a23099	Fatture
+a23100	Campagne
+a23101	Automazioni
+a23102	Report
+a23103	Chat del team
+a23104	Nessun dato.
+a23105	Bloccato: {reason}
+a23106	Pagina incorporata: non visualizzabile in XR. Aprila nel browser.
+a23107	Vista del plugin: non visualizzabile in XR. Aprila nel browser.
+a23108	Le azioni rapide sono disponibili nel browser. In XR parli con la board.
+a23109	Questo widget non può essere visualizzato qui.
+a23110	{n}% sul periodo precedente
+a23111	Niente da mostrare.
+a23112	+ {n} in più nel browser
+a23113	Nessuna fase.
+a23114	Nessun appuntamento.
+a23115	La nota è ancora vuota.
+a23116	{measure} · valore massimo {max}
+a23117	Proposta: {summary}
+a23118	Sola visualizzazione: non puoi modificare questa board.
+a23119	Controllo vocale: prima configura la voce in Impostazioni → Voce.
+a23120	Tieni premuto “Parla” e di', ad es., “Mostrami i preventivi aperti”.
+a23121	Afferra e trascina un pannello per spostarlo.
+a23122	Ti ascolto…
+a23123	Sto trascrivendo…
+a23124	🎤 Parla
+a23125	Caricamento del Canvas…
+a23126	L'agente IA è chiuso.
+a23127	Apri agente IA
+a23128	Questa pagina non può essere mostrata in un pannello.
+a23129	Pagina per questo pannello
+a23130	attuale
+a23131	Larghezza: {v0} e {v1}
+a23132	Trascina o sposta con i tasti freccia (Maiusc: passi più grandi, doppio clic: stessa larghezza)
+a23133	Area di lavoro
+a23134	Numero di pannelli
+a23135	{n} pannelli
+a23136	Aggiungi pagina
+a23137	Con un clic nella posta in arrivo o nella pipeline il contatto compare nel pannello contatto
+a23138	Collega la selezione
+a23139	Reimposta
+a23140	L'area di lavoro mostra più pagine affiancate e richiede una larghezza di almeno {COMPACT_NOTE}: qui le vedi una alla volta.
+a23141	{v0}: scegli la pagina
+a23142	Sposta {v0} a sinistra
+a23143	Sposta a sinistra
+a23144	Sposta {v0} a destra
+a23145	Sposta a destra
+a23146	Apri {v0} nella finestra principale
+a23147	Apri nella finestra principale
+a23148	Chiudi {v0}
+a23149	Chiudi pannello
+a23150	Modalità spaziale
+a23151	Per occhiali e visori: si usa con sguardo e pinch o con i controller. Aree di tocco di almeno 60 px, più spazio, testo più grande, un leggero bagliore su ciò che guardi, niente è raggiungibile solo passandoci sopra con il puntatore, e superfici in vetro con testo sempre leggibile (contrasto AA).
+a23152	Questo dispositivo:
+a23153	nessun dispositivo XR rilevato
+a23154	– la modalità spaziale è quindi attiva.
+a23155	Sessione WebXR:
+a23156	verifica in corso…
+a23157	possibile
+a23158	non disponibile: board e Canvas mostrano l'anteprima 3D nel browser
+a23159	(questo browser non supporta nemmeno WebGL2)
+a23160	Apri area di lavoro
+a23161	Board: “Apri in XR”
+a23162	Installa l'app sul visore
+a23163	Impossibile aprire questo elemento.
+a23164	Impossibile avviare la sessione XR.
+a23165	Vista 3D: {name}
+a23166	Scena 3D. Trascina con il mouse per ruotare, usa la rotellina per lo zoom; i pannelli si possono trascinare.
+a23167	Caricamento…
+a23168	Avvia in XR
+a23169	Con passthrough (AR)
+a23170	Il microfono è consentito.
+a23171	Per il controllo vocale nel visore: chiedi ora il permesso al browser, non quando sei già nella stanza
+a23172	Consenti il microfono
+a23173	Vista
+a23174	Questo dispositivo non offre WebXR: vedi l'anteprima 3D.
+a23175	Trascina col mouse: ruota · Rotellina: zoom · Trascina pannello: sposta (mentre trascini: rotellina per avvicinare/allontanare, Maiusc+rotellina per ingrandire/ridurre) · Tasti freccia: ruota · Esc: chiudi
+a23176	Live
+a23177	Live · sola visualizzazione
+a23178	Modifica
+a23179	Disposizione non salvata: {message}
+a23180	Questa board è stata eliminata.
+a23181	“{prompt}”: ci penso…
+a23182	Applicata
+a23183	Proposta pronta
+a23184	Per questo non c'è ancora un widget adatto.
+a23185	Applicazione in corso…
+a23186	Scartata.
+a23187	Disposizione come nel browser.
+a23188	{name}: {n} widget
+a23189	Proponi la modalità spaziale
+a23190	Con occhiali o visore?
+a23191	Il tuo browser offre WebXR. La modalità spaziale rende tutto abbastanza grande per sguardo e pinch: puoi cambiarla in qualsiasi momento in Impostazioni → Aspetto.
+a23192	Attiva modalità spaziale
+a23193	No, grazie
+a23194	Impossibile caricare il Canvas come immagine.
+a23195	Trascinando sposti il Canvas. Levetta: più vicino, più lontano, più grande, più piccolo.
+a23196	Canvas aggiornato.
+a23197	Apri questa board come pannelli fluttuanti nel visore
+a23198	Il tuo dispositivo non offre WebXR: l'anteprima 3D funziona nel browser
+a23199	Apri in XR
+a23200	Anteprima 3D
+a23201	Sposta {what}
+a23202	Sposta
+a23203	Sposta in…
+a23204	Shader: {v0}
+a23205	Programma: {v0}
+a23206	WebGL2 non è disponibile in questo browser.
+a23207	Questo dispositivo non offre WebXR.
+a23208	Non ho capito: parla di nuovo.
+a23209	Occhiali con display (Xreal, Viture…)

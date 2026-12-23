@@ -1,0 +1,119 @@
+a22262	Vista dell'editor
+a22263	Lista
+a22264	Manca un campo obbligatorio: {field}
+a22265	Mancano oggetto e testo
+a22266	Manca il testo
+a22267	Indica almeno un tag
+a22268	Scegli un campo
+a22269	Manca la durata
+a22270	Manca la data
+a22271	Manca la condizione
+a22272	Condizione incompleta (manca il campo o il valore)
+a22273	Scegli una pipeline
+a22274	Scegli uno stato
+a22275	Manca il titolo
+a22276	URL mancante o che non inizia con http(s)://
+a22277	Scegli un workflow
+a22278	Scegli almeno un canale
+a22279	Crea almeno due percorsi
+a22280	La destinazione del salto non esiste (più): scegli di nuovo il passaggio
+a22281.one	Manca ancora un'impostazione: è segnata in rosso
+a22281.other	Mancano ancora {n} impostazioni: sono segnate in rosso
+a22282.one	Un passaggio è incompleto e fallirebbe durante l'esecuzione. Attivare comunque?
+a22282.other	{n} passaggi sono incompleti e fallirebbero durante l'esecuzione. Attivare comunque?
+a22283	Gli appunti sono pieni o bloccati (memoria del browser).
+a22284	Gli appunti sono vuoti.
+a22285.one	Passaggio copiato: incollalo in questo o in un altro workflow
+a22285.other	{n} passaggi copiati: incollali in questo o in un altro workflow
+a22286	Un passaggio non può essere spostato dentro se stesso.
+a22287	Rimuovere il passaggio?
+a22288.one	Passaggio incollato: non dimenticare di salvare
+a22288.other	{n} passaggi incollati: non dimenticare di salvare
+a22289	Spostamento: scegli “Sposta qui” nel punto desiderato. Esc annulla.
+a22290	Spostamento: fai clic su un punto blu. Esc annulla.
+a22291	Incollato: controlla
+a22292	Ho capito
+a22293	I passaggi sono incollati (non ancora salvati). Questi riferimenti qui non esistono: sceglili di nuovo nei passaggi:
+a22294	Duplica
+a22295	Sposta…
+a22296	Riprendi
+a22297	Metti in pausa
+a22298	Ctrl
+a22299	Canc
+a22300	In pausa: viene saltato. Fai clic per riprendere.
+a22301	Attivo: fai clic per mettere in pausa (il passaggio viene poi saltato).
+a22302	Passaggio attivo
+a22303	in pausa
+a22304	In pausa
+a22305	Altre azioni
+a22306	Azioni del passaggio
+a22307	Sposta qui
+a22308	Da “{name}”
+a22309.one	Incolla
+a22309.other	Incolla {n} passaggi
+a22310	Trigger
+a22311	Aggiungi trigger
+a22312	con impostazioni / filtri
+a22313	senza filtri
+a22314	Fine
+a22315	Non ancora configurato
+a22316.one	manca un'impostazione
+a22316.other	mancano {n} impostazioni
+a22317	Dalle ultime esecuzioni: completati, errori, saltati, in attesa qui ora
+a22318	Inserisci qui
+a22319	Aggiungi azione…
+a22320.one	Incolla il passaggio copiato
+a22320.other	Incolla {n} passaggi copiati
+a22321	Inserisci un passaggio qui
+a22322	Canvas del workflow
+a22323	Canvas
+a22324	Canvas del workflow: i tasti freccia passano da un passaggio all'altro, Invio apre un passaggio, + e − gestiscono lo zoom, F adatta, ? mostra tutti i tasti.
+a22325	Aggiungi una nota qui
+a22326	Incolla alla fine
+a22327	Adatta
+a22328	Adatta (F)
+a22329	Strumenti del canvas
+a22330	Aggiungi nota (N)
+a22331	Statistiche
+a22332	Disponi di nuovo tutti i passaggi automaticamente (le note restano)
+a22333	Disponi
+a22334	Scorciatoie da tastiera
+a22335	Scorciatoie da tastiera (?)
+a22336.one	Numeri dall'ultima esecuzione
+a22336.other	Numeri dalle ultime {n} esecuzioni
+a22337	Zoom
+a22338	Ingrandisci
+a22339	Ingrandisci (+)
+a22340	Reimposta al 100%
+a22341	Reimposta al 100% (0)
+a22342	Riduci
+a22343	Riduci (−)
+a22344	Scartare le modifiche a questo passaggio?
+a22345	Questo passaggio è in pausa: il flusso lo salta e lo annota nel registro.
+a22346	Trascina per spostare
+a22347	Colore: {color} – passa a {next}
+a22348	Giallo
+a22349	Blu
+a22350	Verde
+a22351	Rosa
+a22352	Viola
+a22353	Elimina nota
+a22354	Nota…
+a22355	Scorciatoie da tastiera nel canvas
+a22356	Mouse: trascina lo sfondo per spostare la vista, usa la rotellina o due dita per lo zoom, trascina passaggi e note. Il clic destro apre il menu.
+a22357	Passaggio successivo / precedente nel flusso
+a22358	Passaggio più vicino a lato (altra corsia)
+a22359	Maiusc + frecce
+a22360	Sposta la vista
+a22361	Apri il passaggio (impostazioni a destra)
+a22362	Zoom
+a22363	Al 100%
+a22364	Adatta tutto
+a22365	Metti in pausa / riprendi il passaggio
+a22366	Copia il passaggio · incolla dopo il passaggio selezionato
+a22367	Duplica il passaggio
+a22368	Elimina il passaggio
+a22369	Aggiungi una nota
+a22370	Maiusc + F10
+a22371	Menu del passaggio
+a22372	Annulla lo spostamento, chiudi il menu o la barra laterale

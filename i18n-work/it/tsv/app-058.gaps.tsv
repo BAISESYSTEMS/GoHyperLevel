@@ -1,0 +1,270 @@
+a12191	Errore
+a12192	Avviso
+a12193	Nota
+a12194	Controllo SEO
+a12195	Verifica in corso…
+a12196	Verifica di nuovo
+a12197	Verifica pagine
+a12198	Controlla titolo, descrizione, intestazioni, testi alternativi, quantità di testo, link e dati strutturati di ogni pagina.
+a12199	Pagina
+a12200	Punteggio
+a12201	Problemi
+a12202	Tutto a posto
+a12203.one	{n} problema
+a12203.other	{n} problemi
+a12204	Rimosso
+a12205	Dati strutturati (Schema.org)
+a12206	Permette a Google di mostrare stelle, FAQ, orari di apertura o prezzi direttamente nei risultati di ricerca.
+a12207	Tipo
+a12208	– nessuno –
+a12209	{n} domande dai blocchi FAQ della pagina.
+a12210	La pagina non ha ancora un blocco FAQ.
+a12211	attivo sulla pagina
+a12212	Visualizza JSON-LD
+a12213	Tutto il sito
+a12214	Password impostata
+a12215	Protezione con password
+a12216	I visitatori vedono un campo password al posto della pagina. Una nuova password chiude tutti gli accessi aperti.
+a12217	Rimuovere la protezione con password di “{n}”?
+a12218	Proteggi
+a12219	min 4 caratteri
+a12220	Nota per i visitatori
+a12221	ad es. La password è nel tuo invito.
+a12222	Imposta password
+a12223	Pagine: ordine e stato online
+a12224	La prima pagina è la home page. Una pagina messa offline mostra ai visitatori la pagina 404; tutto il resto rimane online.
+a12225	Home page
+a12226	offline
+a12227	Sposta su {n}
+a12228	Sposta giù {n}
+a12229	Metti online
+a12230	Metti offline
+a12231	Testo dal link (parametri URL)
+a12232	Scrivi in un testo
+a12233	chi apre …/seite?name=Anna legge “Anna”, tutti gli altri “Freund”.
+a12234	Mostra il testo in base al link:
+a12235	Controlla qualsiasi sito web
+a12236	Controlla il sito di un potenziale cliente o il vecchio sito
+a12237	Indirizzo del sito web
+a12238	Verifica
+a12239	File del font più grande di 3 MB
+a12240	Font caricato
+a12241	Font dal design
+a12242	Font personalizzati
+a12243	Carica WOFF2, WOFF, TTF o OTF: i file restano sul tuo server, senza Google Fonts.
+a12244	Corpo del testo
+a12245	Intestazioni
+a12246	Nome del font
+a12247	ad es. Font del brand
+a12248	File
+a12249	Spessore
+a12250	Stile
+a12251	corsivo
+a12252	Eliminare il font “{n}”?
+a12253	In attesa di approvazione
+a12254	Approvato
+a12255	Modifiche richieste
+a12256	Rifiutato
+a12257	Approvato e programmato
+a12258	Approvazione dei clienti
+a12259	+ Invia in approvazione
+a12260	I clienti controllano i post tramite un link senza login: i post approvati vengono programmati automaticamente.
+a12261	Link per il cliente:
+a12262	Copiato
+a12263	Ancora nessuna approvazione.
+a12264	Data da definire
+a12265	Programma
+a12266	Eliminare questa approvazione?
+a12267	Invia post in approvazione
+a12268	Crea link
+a12269	Canali
+a12270	Post {n}
+a12271	Programmato per
+a12272	+ Altro post
+a12273	Titolo per il cliente
+a12274	ad es. Post di novembre
+a12275	Categorie evergreen
+a12276	Post riutilizzabili che escono a rotazione a orari fissi, ad es. consigli o testimonianze dei clienti.
+a12277	Ancora nessuna categoria.
+a12278.one	{n} post
+a12278.other	{n} post
+a12279	in pausa
+a12280	prossimo: {d}
+a12281	Nuova categoria, ad es. Consigli
+a12282	Nome della categoria
+a12283	+ Categoria
+a12284	Lun
+a12285	Mar
+a12286	Mer
+a12287	Gio
+a12288	Ven
+a12289	Sab
+a12290	Dom
+a12291	Categoria attiva
+a12292	Categoria in pausa
+a12293	Pubblica automaticamente
+a12294	Pubblicato
+a12295	Pubblica ora il prossimo
+a12296	Piano settimanale
+a12297	Rimuovi orario
+a12298	Giorno della settimana
+a12299	Ora
+a12300	+ Orario
+a12301	Post
+a12302.one	pubblicato {n}×
+a12302.other	pubblicato {n}×
+a12303	Rimuovi post
+a12304	Rimuovere il post dalla categoria?
+a12305	Nuovo post
+a12306	Aggiungi
+a12307	Riutilizza quando tutti i post sono usciti una volta
+a12308	Prossime uscite
+a12309	non resta più nulla
+a12310	Eliminare la categoria “{n}”?
+a12311	Elimina categoria
+a12312	Scopri di più
+a12313	Chiudi annuncio
+a12314	Info
+a12315	Successo
+a12316	Annunci per i sub-account
+a12317	+ Annuncio
+a12318	Un avviso in alto nell'app dei tuoi clienti, ad es. manutenzione, una nuova funzione o un invito a un webinar.
+a12319.one	{n} sub-account
+a12319.other	{n} sub-account
+a12320	tutti i sub-account
+a12321	Eliminare l'annuncio “{n}”?
+a12322	Modifica annuncio
+a12323	Nuovo annuncio
+a12324	ad es. Manutenzione stasera dalle 22
+a12325	Tipo
+a12326	Link (https://…)
+a12327	Testo del link
+a12328	Dal
+a12329	Al
+a12330	Solo per questi sub-account (vuoto = tutti)
+a12331	Si può chiudere
+a12332	Attivo
+a12333	Ruolo assegnato
+a12334	Ruoli
+a12335	Usa un modello
+a12336	Da modello…
+a12337	+ Ruolo
+a12338	Un ruolo stabilisce quali aree vedono i membri e dove hanno solo la lettura. Se modifichi il ruolo, la modifica vale subito per tutti quelli che lo hanno.
+a12339.one	{n} persona
+a12339.other	{n} persone
+a12340	lettura
+a12341	Assegna
+a12342	Eliminare il ruolo “{n}”? Le persone mantengono le aree attuali.
+a12343	Modifica ruolo
+a12344	Nuovo ruolo
+a12345	ad es. Vendite
+a12346	Aree
+a12347	Sola lettura e descrizione
+a12348	Sola lettura (non si può creare, modificare o eliminare nulla)
+a12349	Assegna ruolo
+a12350	Le aree dei membri scelti vengono sostituite da quelle del ruolo. Gli admin hanno sempre tutti i permessi.
+a12351	nuovo
+a12352	approvato
+a12353	rifiutato
+a12354	Videotestimonianze
+a12355	Copia il link della pagina di raccolta
+a12356	Personalizza pagina
+a12357	I clienti registrano un breve video con il cellulare. Compare sulla bacheca video solo dopo la tua approvazione.
+a12358	Pagina di raccolta disattivata
+a12359	Ancora nessun video: invia il link dopo un lavoro ben riuscito.
+a12360	Guarda
+a12361	Approva
+a12362	Rifiuta
+a12363	Elimina video
+a12364	Eliminare definitivamente il video di {n}?
+a12365	Incorpora la bacheca video
+a12366	Mostra tutti i video approvati come iframe su qualsiasi sito.
+a12367	Copia codice
+a12368	Personalizza pagina di raccolta
+a12369	Introduzione
+a12370	Testo di ringraziamento
+a12371	La pagina di raccolta accetta video
+a12372	Agente IA
+a12373	Agente telefonico IA
+a12374	Prompt personalizzato
+a12375	Test del prompt
+a12376	+ Test
+a12377	Domande tipiche dei clienti con la risposta attesa: l'IA risponde seguendo le istruzioni del tuo agente, valuta con rigore e propone istruzioni migliori.
+a12378	Ancora nessun test.
+a12379.one	{n} caso di test
+a12379.other	{n} casi di test
+a12380	{p} di {n} superati
+a12381	non ancora testato
+a12382	Nuovo test del prompt
+a12383	ad es. Domande sui prezzi
+a12384	Cosa si testa?
+a12385	Istruzioni
+a12386	Messaggio del cliente {n}
+a12387	ad es. Quanto costa un primo colloquio?
+a12388	Una buona risposta deve…
+a12389	ad es. dire che è gratis
+a12390	+ Caso di test
+a12391	Istruzioni applicate
+a12392	Test in corso…
+a12393	Testa ora
+a12394	Sto ragionando…
+a12395	Proponi un miglioramento
+a12396	Punteggio {s}
+a12397	Ogni caso di test costa due chiamate IA.
+a12398	superato
+a12399	non superato
+a12400	Tutti i test sono superati: non c'è nulla da migliorare.
+a12401	Proposta
+a12402	Nuove istruzioni
+a12403	Applica
+a12404	Modifica casi di test
+a12405	Salva casi di test
+a12406	Eliminare il test “{n}”?
+a12407	Elimina test
+a12408	Lead dai moduli per lead di Google
+a12409	connesso
+a12410	Creare una nuova chiave? Quella vecchia non sarà più valida.
+a12411	Nuova chiave
+a12412	Connetti
+a12413	Disconnetti
+a12414	In Google Ads, nel modulo per i lead, inserisci URL e chiave sotto “Webhook integration”: ogni lead diventa un contatto e avvia “Nuovo lead da annuncio”.
+a12415	URL del webhook:
+a12416	Chiave (visibile solo ora):
+a12417	Test
+a12418	Testi delle email di sistema
+a12419	Invito, link di accesso ed email di benvenuto con parole tue. Senza una tua versione vale il testo predefinito.
+a12420	testo personalizzato
+a12421	Predefinito
+a12422	Personalizza
+a12423	Usare di nuovo il testo predefinito?
+a12424	Oggetto
+a12425	Segnaposto: {list} – {{link}} deve essere presente nel testo.
+a12426	Plugin WordPress
+a12427	Scarica plugin
+a12428	In WordPress: Plugin → Aggiungi nuovo → Carica plugin. Moduli e calendari tramite shortcode, live chat e attribuzione con una spunta.
+a12429	Shortcode
+a12430	Chiedi a molti clienti in una volta
+a12431	Tutti i contatti con il tag
+a12432	ad es. lavoro-completato
+a12433	Canale
+a12434	Invio in corso…
+a12435	Invia richieste
+a12436	{n} inviati, {m} saltati.
+a12437	Promemoria e intervallo
+a12438	Promemoria dopo giorni (0 = disattivato)
+a12439	Non chiedere alla stessa persona più di una volta ogni … giorni
+a12440	Corso creato
+a12441	Crea con l'IA
+a12442	Crea un corso con l'IA
+a12443	Nuova bozza
+a12444	Creazione…
+a12445	Crea corso
+a12446	L'IA sta scrivendo…
+a12447	Crea bozza
+a12448	Di cosa parla il corso?
+a12449	ad es. Social media per imprese artigiane
+a12450	Pubblico
+a12451	Moduli
+a12452	Lezioni per modulo
+a12453	L'IA scrive la struttura e i testi delle lezioni. Il corso viene creato solo dopo il tuo clic, come bozza con lezioni non pubblicate.
+a12454	min

@@ -1,0 +1,170 @@
+a14068	{name} ({n} sotto scorta)
+a14069	Magazzino e acquisti
+a14070	Articoli, giacenze, ordini e inventario, collegati a prodotti e fatture.
+a14071	Articoli
+a14072	{v0} ubicazioni
+a14073	Sotto la scorta minima
+a14074	attiva notifica e workflow
+a14075	Valore di magazzino
+a14076	prezzo medio mobile
+a14077	Ordini aperti
+a14078	Inventari in corso: {open_counts}
+a14079	Ricerca
+a14080	Numero, nome, EAN, fornitore
+a14081	Solo sotto la scorta minima
+a14082	Mostra non attivi
+a14083	Registra movimento
+a14084	Crea articolo
+a14085	Giacenza
+a14086	Minimo
+a14087	Ubicazioni
+a14088	Valore
+a14089	· EAN {ean}
+a14090	sotto scorta
+a14091	Registra
+a14092	Crea il primo articolo
+a14093	Nessun articolo per questa selezione.
+a14094	Ancora nessun articolo.
+a14095	Nuovo articolo
+a14096	Eliminare l'articolo?
+a14097	Codice articolo (SKU)
+a14098	Lascia vuoto per un numero automatico
+a14099	Nome
+a14100	Unità
+a14101	pz., kg, m…
+a14102	Variante
+a14103	ad es. taglia L, rosso
+a14104	Appartiene all'articolo principale
+a14105	– autonomo –
+a14106	EAN / GTIN
+a14107	La cifra di controllo viene verificata
+a14108	Scorta minima
+a14109	Al di sotto: notifica e workflow “Giacenza sotto il minimo”
+a14110	Quantità di riordino
+a14111	Prodotto (per l'uscita merci automatica)
+a14112	– nessuno –
+a14113	Fornitore (contatto)
+a14114	Cerca contatto…
+a14115	o fornitore (nome)
+a14116	Codice articolo del fornitore
+a14117	Giacenza iniziale
+a14118	Prezzo di acquisto per unità (€)
+a14119	Gestisci e controlla la giacenza
+a14120	Scarico automatico con le fatture
+a14121	Attivo
+a14122	· Prezzo medio di acquisto {v0} · Valore {v1}
+a14123	· Varianti: {v0}
+a14124	Tipo
+a14125	Quantità
+a14126	Ubicazione
+a14127	Nota
+a14128	Da
+a14129	A
+a14130	Prezzo
+a14131	Giacenza risultante
+a14132	Nessun movimento.
+a14133	Registra movimento di magazzino
+a14134	Trasferito
+a14135	Registrato
+a14136	Scegli articolo
+a14137	Entrata merci
+a14138	Uscita merci
+a14139	Rettifica (+/−)
+a14140	Trasferimento
+a14141	Quantità{v0}
+a14142	Ubicazione di origine
+a14143	scegli
+a14144	Ubicazione predefinita
+a14145	Ubicazione di destinazione
+a14146	Vuoto: ultimo prezzo. Il prezzo medio viene ricalcolato.
+a14147	Nuovo ordine
+a14148	Aperto
+a14149	Consegnato
+a14150	Annullato
+a14151	Numero
+a14152	Fornitore
+a14153	Voci
+a14154	Previsto
+a14155	Nessun ordine.
+a14156	Niente sotto la scorta minima
+a14157	Ordine {number}
+a14158	Con un indirizzo email l'ordine può essere inviato direttamente
+a14159	Data di consegna richiesta
+a14160	Note per il fornitore
+a14161	Prezzo per unità (€)
+a14162	Rimuovi riga
+a14163	+ Voce
+a14164	Tutti gli articoli sotto la scorta minima con la loro quantità di riordino
+a14165	Proposta dalla scorta minima
+a14166	Ordine
+a14167	Annullare l'ordine?
+a14168	Annulla ordine
+a14169	Segnato come ordinato
+a14170	Segna come ordinato
+a14171	Il fornitore deve avere un contatto con indirizzo email
+a14172	Inviato
+a14173	Invia via email
+a14174	Entrata merci registrata
+a14175	Registra entrata merci
+a14176	· previsto {v0}
+a14177	Ordinato
+a14178	Consegnato ora
+a14179	Immagazzina in
+a14180	L'entrata merci carica la quantità in magazzino e aggiorna il prezzo medio.
+a14181	Nuovo inventario
+a14182	All'avvio la giacenza teorica viene congelata. Inserisci le quantità contate; alla chiusura vengono registrate solo le differenze come rettifiche.
+a14183	Inventario
+a14184	Contato
+a14185	Avviato
+a14186	tutte
+a14187	completato
+a14188	scartato
+a14189	Ancora nessun inventario.
+a14190	Avvia
+a14191	Vuoto = tutte le ubicazioni
+a14192	Scartare l'inventario?
+a14193	Scartato
+a14194	Scarta
+a14195	Salva conteggio
+a14196	Completare l'inventario? Le differenze vengono registrate come rettifiche.
+a14197	{booked} differenze registrate
+a14198	Completa e registra differenze
+a14199	Una sola ubicazione
+a14200	Tutte le ubicazioni
+a14201	{counted} di {lines} contati · {differences} differenze
+a14202	(eccedenza {v0}, ammanco {v1})
+a14203	Teorico
+a14204	Differenza
+a14205	Data di riferimento
+a14206	Vuoto = oggi
+a14207	Prezzo medio di acquisto
+a14208	Valore totale di magazzino
+a14209	Nessuna giacenza alla data di riferimento.
+a14210	Valorizzazione:
+a14211	. Per la data di riferimento i valori vengono ricalcolati a ritroso dal registro dei movimenti. È un aiuto per l'inventario: la valutazione di bilancio la stabilisce il tuo commercialista.
+a14212	Crea ubicazione
+a14213	Sigla
+a14214	Predefinita
+a14215	Rinomina
+a14216	Rendi predefinita
+a14217	Disattiva
+a14218	Attiva
+a14219	Rinomina ubicazione
+a14220	ad es. Scaffale A, furgone
+a14221	Uscita merci automatica
+a14222	Quando una fattura viene pagata (o inviata), HyperLevel scarica le voci dal magazzino. Una voce viene abbinata a un articolo tramite il codice articolo nel testo (ad es. “[CAFFE-500]”), il prodotto collegato o il nome dell'articolo. In caso di dubbio non si tira a indovinare: la voce resta invariata. Ogni fattura viene scaricata una sola volta.
+a14223	Scarica dal magazzino quando la fattura…
+a14224	è pagata
+a14225	viene inviata
+a14226	mai (solo a mano)
+a14227	Consenti giacenza negativa (altrimenti un'uscita merci troppo grande viene rifiutata)
+a14228	Movimenti
+a14229	Ordini
+a14230	Valorizzazione
+a14231	Impostazioni
+a14232	Rettifica
+a14233	Differenza di inventario
+a14234	Trasferimento (uscita)
+a14235	Trasferimento (entrata)
+a14236	Bozza
+a14237	Consegnato in parte

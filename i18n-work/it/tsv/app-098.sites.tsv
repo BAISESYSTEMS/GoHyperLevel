@@ -1,0 +1,458 @@
+a19347	Funnel {name}
+a19348	← Panoramica
+a19349	Pagine
+a19350	Design
+a19351	Blog
+a19352	Contenuti (CMS)
+a19353	Reindirizzamenti
+a19354	Statistiche
+a19355	Accessibilità
+a19356	Impostazioni e dominio
+a19357	SEO e accesso
+a19358.one	{n} visualizzazione
+a19358.other	{n} visualizzazioni
+a19359	Test A/B in corso
+a19361	Nuova pagina…
+a19362	+ Pagina
+a19363	Eliminare la pagina “{name}”?
+a19364	Elimina pagina
+a19365	Percorso:
+a19366	Percorso della pagina
+a19367	Pagina {name}
+a19368	Contenuto
+a19369	Test A/B
+a19370	← Torna al test
+a19371	Nessuna pagina.
+a19372	Percorso
+a19373	Dominio personalizzato
+a19374	Presso il provider del dominio imposta un record A per
+a19375	e
+a19376	che punti verso
+a19377	l'IP del server
+a19378	 .
+a19379	HTTPS si configura poi da solo in pochi minuti.
+a19380	Poi inserisci il dominio nel proxy (README “Eigene Domains”).
+a19381	mio-sito.it
+a19382	aggiorna
+a19383	Colore del brand
+a19384	Font (CSS)
+a19385	Georgia
+a19386	Descrizione per Google e social media
+a19387	Nome del sito (og:site_name)
+a19388	Immagine di anteprima predefinita
+a19389	Nascondi l'intero sito a Google (ad es. durante la realizzazione)
+a19390	Inclusi automaticamente:
+a19391	– invia la sitemap a Google Search Console.
+a19392	URL della favicon
+a19393	Codice nel <head> (tracciamento, Meta Pixel, Plausible…)
+a19394	Piè di pagina (ad es. [Note legali](/p/slug/impressum) · [Privacy](…))
+a19395	Mostra la live chat (attivala in Impostazioni → Live chat)
+a19396	Copia in un altro cliente…
+a19397	Copiato in {name} (moduli: {forms}, calendari: {calendars}, post del blog: {posts})
+a19398	Copiato in {name} (moduli: {forms}, calendari: {calendars})
+a19399	Eliminare il funnel con tutte le pagine?
+a19400	Funnel e siti web
+a19401	Landing page, funnel e siti web completi con moduli e calendari
+a19402	Sfoglia i modelli
+a19403	Crea con l'IA
+a19404	Assistente IA
+a19405	+ Nuovo
+a19406	Sito web
+a19407	Funnel
+a19408.one	{n} pagina
+a19408.other	{n} pagine
+a19409	Parti da un modello
+a19410	Parti da zero
+a19411	Ancora nessuna pagina.
+a19412	Nuovo funnel / sito web
+a19413	Nuovo funnel
+a19414	Tipo
+a19415	Modello
+a19416	Lead magnet (opt-in + ringraziamento)
+a19417	Prenotazione appuntamenti
+a19418	Sito web (home, note legali, privacy)
+a19419	Vuoto
+a19420	La pagina ha già moltissimi elementi (al massimo {n}).
+a19421	Questo componente contiene sezioni: si può inserire solo nella pagina, non in una colonna.
+a19422	Rimuovere la sezione con tutto il contenuto?
+a19423	Rimuovere la riga con tutto il contenuto?
+a19424	Rimuovere la colonna con tutto il contenuto?
+a19425	Componente salvato
+a19426	Pagina salvata
+a19427	Salvato ✓
+a19428	Annulla modifica (Ctrl+Z)
+a19429	Ripeti (Ctrl+Y)
+a19430	Live ↗
+a19431	Blocchi
+a19432	Sezioni
+a19433	Componenti ({n})
+a19434	Componenti
+a19435	Fai clic o trascina nella struttura
+a19436	usato {n}×
+a19437	Inserisci
+a19438	Ancora nessun componente. Seleziona un blocco o una sezione e fai clic su “Salva come componente”: potrai usarlo in tutte le pagine e ogni modifica vale ovunque.
+a19439	Struttura
+a19440.one	{n} elemento
+a19440.other	{n} elementi
+a19441	Questa pagina è un semplice elenco di blocchi.
+a19442	Converti in sezioni
+a19443	– così potrai usare colonne e spaziature; l'aspetto resta invariato.
+a19444	La pagina è vuota. Scegli sopra una
+a19445	Sezione
+a19446	o un
+a19447	Blocco
+a19448	oppure trascinalo qui.
+a19449	Rilascia qui
+a19450	Layout della pagina
+a19451	Verifica
+a19452	Titolo della pagina
+a19453	Immagine di anteprima per i social media (facoltativa)
+a19454	https://… (altrimenti la prima immagine della pagina)
+a19455	Non mostrare in Google (noindex)
+a19456	La variante usa il layout di pagina dell'originale.
+a19457	Verifica la pagina originale o l'intero sito in “Accessibilità”.
+a19458	Anteprima in tempo reale
+a19459	Desktop
+a19460	Tablet
+a19461	Cellulare
+a19462	Anteprima
+a19463	Componente “{name}”
+a19464	Componente
+a19465	Salva come componente
+a19466	Un componente è un elemento che puoi usare in tutte le pagine, ad es. una sezione contatti. Se lo modifichi, cambia ovunque. In questa pagina il blocco viene sostituito dal componente.
+a19467	Il sito web non ha ancora una pagina per l'anteprima.
+a19468	Rinominato
+a19469.one	Usato in {n} pagina
+a19469.other	Usato in {n} pagine
+a19470	Eliminare il componente “{name}”? Nelle pagine resta come normali blocchi.
+a19471	Componente eliminato
+a19472	Dopo il salvataggio le modifiche valgono in tutte le pagine.
+a19473	Nascondi l'intestazione in questa pagina (ad es. landing page)
+a19474	Nascondi il piè di pagina in questa pagina
+a19475	Lingua di questa pagina
+a19476	Viene usata nel codice sorgente (lang) e in hreflang per Google.
+a19477	Tedesco
+a19478	English
+a19479	Predefinita ({lang})
+a19480	Crea traduzione
+a19481	Traduzione creata: la trovi tra le pagine
+a19482	Crea copia
+a19483	Traduzioni:
+a19484	Nascondi su
+a19485	Dimensione del font in % (100 = normale)
+a19486	Dimensione del font {device}
+a19487	Bordo
+a19488	Spessore px
+a19489	Spessore del bordo
+a19490	Linea
+a19491	Continua
+a19492	Tratteggiata
+a19493	Punteggiata
+a19494	Colore
+a19495	Contrasto {ratio} : 1. Per un testo ben leggibile serve almeno 4,5 : 1 (BFSG/WCAG). Scegli un colore più chiaro o più scuro.
+a19496	Sposta su: {item} {n}
+a19497	Sposta giù: {item} {n}
+a19498	Rimuovi: {item} {n}
+a19499	Riga
+a19500	Colonna
+a19501	Nome (solo per te, nella struttura)
+a19502	ad es. Hero, Contatti…
+a19503	Larghezza del contenuto
+a19504	Stretta (760 px)
+a19505	Normale (1100 px)
+a19506	Larga (1320 px)
+a19507	Larghezza intera
+a19508	Allineamento
+a19509	Come nel design
+a19510	A sinistra
+a19511	Al centro
+a19512	A destra
+a19513	Ancora (per link come #contatti)
+a19514	contatti
+a19515	Colonne
+a19516	Larghezza per colonna (su 12)
+a19517	In totale {n} su 12: la riga non è del tutto piena.
+a19518	In totale {n} su 12: la riga è troppo larga e va a capo.
+a19519	Larghezza colonna {n}
+a19520	Larghezza uguale
+a19521	Larghezza (su 12)
+a19522	Larghezza
+a19523	Come nella sezione
+a19524	Verticale
+a19525	In alto
+a19526	In basso
+a19527	Tipo di blocco “{type}” sconosciuto: resta invariato.
+a19528	Modifica componente
+a19529	Scollega dal componente
+a19530	Questo prodotto non esiste (più) in questo progetto.
+a19531	Sfondo
+a19532	Trasparente
+a19533	Colore del testo (vuoto = leggibile in automatico)
+a19534	Automatico
+a19535	Immagine di sfondo
+a19536	Scurisci: {n}%
+a19537	Spaziatura sopra/sotto (px)
+a19538	Spaziatura sopra e sotto
+a19539	Spaziatura sinistra/destra (px)
+a19540	Spaziatura a sinistra e a destra
+a19541	Angoli (px)
+a19542	Raggio degli angoli
+a19543	Spazio tra le colonne (px)
+a19544	Spazio tra colonne
+a19545	Stessa altezza
+a19546	Inverti l'ordine delle colonne (sul cellulare prima quella destra)
+a19547	Spaziatura interna (px)
+a19548	Spaziatura interna
+a19549	Ombra
+a19550	Nessuna
+a19551	Leggera
+a19552	Media
+a19553	Forte
+a19554	Resta visibile durante lo scorrimento (solo desktop)
+a19555	Questo blocco non ha opzioni di colore e spaziatura.
+a19556	Colore del testo
+a19557	Predefinito
+a19558	Impila le colonne da
+a19559	Al di sotto, le colonne si dispongono una sotto l'altra.
+a19560	Cellulare (fino a 640 px)
+a19561	Tablet (fino a 1024 px)
+a19562	Mai: sempre affiancate
+a19563	Larghezza su dispositivi più piccoli (su 12, vuoto = come desktop)
+a19564	Larghezza tablet
+a19565	Larghezza cellulare
+a19566	Spaziatura sopra/sotto su dispositivi più piccoli (px)
+a19567	Spaziatura tablet
+a19568	Spaziatura cellulare
+a19569	Ancora (per link come #prezzi)
+a19570	prezzi
+a19571	Stile
+a19572	Dispositivi
+a19573	Vuoto: trascina qui un blocco o fai clic a sinistra
+a19574.one	{n} col.
+a19574.other	{n} col.
+a19575	Comprimi
+a19576	Espandi
+a19577	Nascosto su: {devices}
+a19578	· nascosto su:
+a19579	Sposta su: {item}
+a19580	Sposta giù: {item}
+a19581	Duplica: {item}
+a19582	Rimuovi: {item}
+a19583	Struttura della pagina
+a19584	Brand
+a19585	Accento
+a19586	Testo
+a19587	Attenuato
+a19588	Superficie
+a19589	Successo
+a19590	Errore
+a19591	Colore personalizzato…
+a19592	Scegli un colore personalizzato
+a19593	Destinazione del link
+a19594	– nessun link –
+a19595	Pagina:
+a19596	Indirizzo, ancora o email…
+a19597	https://…, #ancora, mailto:…, tel:…
+a19598	Preparazione dell'immagine…
+a19599	Caricamento {d} di {n}…
+a19600	https://… o carica
+a19601	Carica immagine
+a19602	Sì
+a19603	Scegli un modulo…
+a19604	Scegli un calendario…
+a19605	Scegli un prodotto…
+a19606	Scegli una raccolta…
+a19607	Scegli un componente…
+a19608.one	Riga · {n} colonna
+a19608.other	Riga · {n} colonne
+a19609	Colonna · {span}/12
+a19610	1 colonna
+a19611	2 colonne
+a19612	3 colonne
+a19613	4 colonne
+a19614	Voce
+a19615	Etichetta
+a19616	{item} {n}: etichetta
+a19617	Sottovoce
+a19618	+ Sottovoce
+a19619	Base
+a19620	Vendi e raccogli contatti
+a19621	Contenuti
+a19622	Avanzate
+a19623	Intestazione
+a19624	Livello
+a19625	H1: titolo principale
+a19626	Una sola H1 per pagina; poi H2, H3: aiuta Google e gli screen reader.
+a19627	Testo (**grassetto**, *corsivo*, [link](https://…), - elenco)
+a19628	Il tuo testo qui.
+a19629	Immagine
+a19630	Testo alternativo (cosa si vede?)
+a19631	Larghezza in %
+a19632	Al caricamento vengono create versioni più piccole per i cellulari (srcset); larghezza e altezza evitano salti di layout.
+a19633	Pulsante
+a19634	Link
+a19635	Secondo pulsante (facoltativo)
+a19636	Link del secondo pulsante
+a19637	Inizia ora
+a19638	Video
+a19639	Link YouTube o Vimeo
+a19640	Titolo (per screen reader)
+a19641	Divisore
+a19642	Spazio
+a19643	Altezza (px)
+a19644	Hero
+a19645	Intestazione (H1)
+a19646	Sottotitolo
+a19647	Testo del pulsante
+a19648	Link del pulsante
+a19649	Testo alternativo dell'immagine
+a19650	Titolo in grande
+a19651	Cosa offri, in una frase.
+a19652	Invito all'azione (CTA)
+a19653	Secondo pulsante
+a19654	Look
+a19655	Scuro
+a19656	Chiaro
+a19657	Passiamo al prossimo passo?
+a19658	Contattaci, senza impegno.
+a19659	Contattaci
+a19660	Vantaggi
+a19661	Vantaggio
+a19662	Icona/emoji
+a19663	Titolo
+a19664	I tuoi vantaggi
+a19665	Descrizione
+a19666	Flusso
+a19667	Passaggio
+a19668	Come funziona
+a19669	Contatto
+a19670	Ci contatti.
+a19671	Conversazione
+a19672	Chiariamo i tuoi obiettivi.
+a19673	Realizzazione
+a19674	Ci mettiamo al lavoro.
+a19675	Numeri
+a19676	Numero
+a19677	Valore (ad es. 500+)
+a19678	anni di esperienza
+a19679	Clienti
+a19680	Valutazione
+a19682	Loghi
+a19683	Riga sopra (ad es. Parlano di noi)
+a19684	Mostra in grigio
+a19685	Logo
+a19686	Nome dell'azienda
+a19687	Link (facoltativo)
+a19688	Si fidano di noi
+a19689	Galleria
+a19690	Testo alternativo
+a19691	Testimonianza
+a19692	Citazione
+a19693	Nome
+a19694	Fantastico!
+a19695	Cliente
+a19696	FAQ
+a19697	Domanda
+a19698	Risposta
+a19699	Domande frequenti
+a19700	Domanda?
+a19701	Risposta.
+a19702	Prezzi
+a19703	Pacchetto
+a19704	Prezzo
+a19705	Servizi inclusi (uno per riga)
+a19706	Base
+a19708	Servizio 1\nServizio 2
+a19709	Scegli
+a19710	Modulo
+a19711	Iscriviti ora
+a19712	Calendario
+a19713	Prodotto / cassa
+a19714	Negozio: elenco prodotti
+a19715	Negozio: dettaglio prodotto
+a19716	Collezione (nome breve, vuoto = tutti i prodotti)
+a19717	Numero massimo di prodotti
+a19718	Pagina con il blocco “Negozio: dettaglio prodotto” (facoltativa)
+a19719	Aggiungi al carrello
+a19720	I nostri prodotti
+a19721	Mostra i prodotti pubblicati nel negozio online con prezzo, varianti e “Aggiungi al carrello”. Il pagamento avviene alla cassa del negozio.
+a19722	Prodotto (vuoto = quello scelto nell'elenco prodotti)
+a19723	Mostra descrizione
+a19724	Immagini, prezzo, varianti con giacenza e quantità. Senza un prodotto scelto, il blocco mostra quello collegato dall'elenco prodotti (?product=…): una sola pagina per tutti i prodotti.
+a19725	Prodotto
+a19726	Intestazione (vuoto = nome del prodotto)
+a19727	Testo (vuoto = descrizione del prodotto)
+a19728	Badge (ad es. Popolare)
+a19729	Metti in evidenza
+a19730	Annuncia l'offerta aggiuntiva (order bump)
+a19731	Vai all'ordine
+a19732	Prezzo, nota fiscale e informazioni sul recesso vengono dal prodotto e dai testi legali. L'ordine si fa nella pagina di acquisto: lì c'è il pulsante d'ordine conforme alla legge.
+a19733	Countdown
+a19734	Termina il
+a19735	Raccolta (CMS)
+a19736	Raccolta
+a19737	Livello dell'intestazione
+a19738	Aspetto
+a19739	Come nella raccolta
+a19740	Griglia
+a19741	Lista
+a19742	Numero massimo di voci (0 = tutte)
+a19743	Mostra filtri e ricerca
+a19744	Dividi in pagine
+a19745	Solo voci con il campo… (chiave del campo)
+a19746	… uguale al valore
+a19747	Ordina per campo (chiave)
+a19748	Direzione
+a19749	Crescente
+a19750	Decrescente
+a19751	Testo del link alla voce
+a19752	Mostra le voci pubblicate di una raccolta come card. Ogni voce ha inoltre una pagina propria.
+a19753	Ricerca
+a19754	Segnaposto
+a19755	Cosa stai cercando?
+a19756	Una modifica al componente si vede in tutte le pagine che lo usano.
+a19757	Codice personalizzato
+a19758	HTML (pixel di tracciamento, embed…)
+a19759	Se il banner cookie è attivo, viene caricato solo dopo il consenso.
+a19760	Testo su sfondo
+a19761	Testo grigio su sfondo
+a19762	Testo grigio su superficie
+a19763	Colore del brand su sfondo
+a19764	Testo bianco sul colore del brand (pulsanti)
+a19765	Design salvato
+a19766	Salva design
+a19767	Reimpostare colori, font e forme ai valori predefiniti?
+a19768	Design predefinito
+a19769	Colori
+a19770	valgono ovunque: i blocchi vi fanno riferimento
+a19771	Scegli {color}
+a19772	{color} come valore esadecimale
+a19773	troppo basso (min. 4,5 : 1 per la BFSG)
+a19774	Font e dimensioni
+a19775	font di sistema: non viene scaricato nulla
+a19776	Corpo del testo
+a19777	Intestazioni
+a19778	Dimensione base: {n} px
+a19779	Rapporto di grandezza delle intestazioni
+a19780	Piccolo (1,125)
+a19781	Sobrio (1,2)
+a19782	Predefinito (1,25)
+a19783	Marcato (1,333)
+a19784	Grande (1,5)
+a19785	Unità di spaziatura: {n} px
+a19786	Angoli e ombre
+a19787	Angoli piccoli (px)
+a19788	Angoli medi (px)
+a19789	Angoli grandi (px)
+a19790	Ombra piccola
+a19791	Ombra media
+a19792	Ombra grande
+a19793	Personalizzato
+a19794	Intestazione
+a19795	logo, menu, pulsante: in ogni pagina
+a19796	Mostra intestazione
+a19797	Nome / brand
+a19798	Menu
+a19799	Testo del pulsante (facoltativo)
+a19800	Logo (facoltativo)
+a19801	Resta in alto durante lo scorrimento

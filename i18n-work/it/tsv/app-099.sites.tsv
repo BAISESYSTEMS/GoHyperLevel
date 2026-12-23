@@ -1,0 +1,358 @@
+a19802	Mostra il campo di ricerca (se la ricerca è attiva)
+a19803	Mostra il selettore di lingua
+a19804	Menu
+a19805	navigazione per intestazione e piè di pagina
+a19806	Menu “{name}”
+a19807	Eliminare il menu “{name}”?
+a19808	Elimina menu
+a19809	Nuovo menu (nome)
+a19810	main, footer…
+a19811	Crea menu
+a19812	Piè di pagina
+a19813	colonne con menu o link, note legali
+a19814	Mostra il piè di pagina (con link a note legali, privacy e impostazioni cookie)
+a19815	Testo (ad es. © 2026 Azienda)
+a19816	Colonna {n}: titolo
+a19817	Link personalizzati
+a19818	Rimuovi colonna
+a19819	+ Colonna
+a19820	Lingue
+a19821	pagine in più lingue, hreflang per Google
+a19822	Lingua predefinita (codice)
+a19823	Lingua {n}: codice
+a19824	Lingua {n}: nome
+a19825	Rimuovi lingua {n}
+a19826	+ Lingua
+a19827	La traduzione di una pagina si crea nell'editor in “Layout della pagina”; riceve la stessa chiave di gruppo e viene collegata tramite hreflang.
+a19828	Ricerca e pagina di errore
+a19829	Attiva la ricerca nel sito (pagina /search, campo di ricerca nell'intestazione)
+a19830	Pagina 404 personalizzata
+a19831	Una pagina di questo sito mostrata quando un percorso non esiste. Senza una scelta compare un semplice avviso nel design del sito.
+a19832	Avviso predefinito
+a19833	Pagina non trovata
+a19834	senza cookie, senza consenso
+a19835	Conta visualizzazioni, tempo sulla pagina e conversioni per ogni passaggio
+a19836	Rispetta “Do Not Track” e Global Privacy Control
+a19837	Conservazione in giorni (30–730)
+a19838	I visitatori vengono contati solo tramite un hash che cambia ogni giorno (niente cookie, nessuna memorizzazione dell'IP). Cita comunque la misurazione del pubblico nell'informativa sulla privacy.
+a19839	Anteprima con le tue modifiche
+a19840	Anteprima del design
+a19841	Raccolte
+a19842	+ Nuova raccolta
+a19843	Una raccolta è un elenco di contenuti dello stesso tipo con campi propri: team, progetti, prodotti, testimonianze, posizioni aperte. Curi le voci una volta sola; il sito le mostra come elenco (blocco “Raccolta”) e dà a ogni voce una pagina con un indirizzo proprio. Le voci compaiono nella sitemap e nella ricerca del sito.
+a19844	Crea la prima raccolta
+a19845	Ancora nessuna raccolta.
+a19846	Pubblicate: {n}
+a19847	{n} in totale
+a19848.one	{n} campo
+a19848.other	{n} campi
+a19849	Nuova raccolta
+a19850	Modello di raccolta
+a19851	Campi:
+a19852	Determina anche il percorso dell'elenco, ad es. /team.
+a19853	ad es. Referenze
+a19854	Crea voci di esempio (per farti un'idea: sostituiscile con i tuoi dati)
+a19855	← Tutte le raccolte
+a19856	Visualizza elenco ↗
+a19857.one	Eliminare la raccolta “{name}” con {n} voce? I blocchi che la mostrano restano vuoti.
+a19857.other	Eliminare la raccolta “{name}” con tutte le {n} voci? I blocchi che la mostrano restano vuoti.
+a19858	Raccolta eliminata
+a19859	Voci ({n})
+a19860	Campi
+a19861	Elenco e pagina di dettaglio
+a19862	Cerca…
+a19863	Cerca voci
+a19864	Tutti gli stati
+a19865	Pubblicato
+a19866	Ancora nessuna voce.
+a19867	Stato
+a19868	Visualizzazioni
+a19869	(senza titolo)
+a19870	Ritira
+a19871	Pubblica
+a19872	Duplicato come bozza
+a19873	Duplica
+a19874	Elimina {item}
+a19875	Eliminare “{name}”?
+a19876	– scegli –
+a19877	Tag + Invio
+a19878	– nessun prodotto –
+a19879	– nessuno –
+a19880	https://… o /percorso
+a19881	Nuovo: {kind}
+a19882	Modifica {kind}
+a19883	Percorso (vuoto = dal titolo)
+a19884	Indirizzo: {path}
+a19885	viene generato automaticamente
+a19886	Bozza: non visibile
+a19887	I campi stabiliscono cosa compili per ogni voce.
+a19888	La chiave (ad es.
+a19889	) è il segnaposto nei modelli:
+a19890	Non puoi più cambiare il tipo di un campo quando esistono voci.
+a19891	Chiave
+a19892	Tipo
+a19893	Opzioni di scelta (una per riga)
+a19894	Campo obbligatorio
+a19895	Proponi come filtro
+a19896	+ Campo
+a19897	Campi salvati
+a19898	Salva campi
+a19899	Ordine
+a19900	Pubblicazione
+a19901	Colonne (griglia)
+a19902	Voci per pagina
+a19903	Ordina per
+a19904	Campo del titolo
+a19905	Campo dell'immagine
+a19906	– nessuno –
+a19907	Campo del testo breve
+a19908	Altre informazioni sulla card (fino a tre campi)
+a19909	Introduzione sopra l'elenco
+a19910	Pagina elenco dedicata {path}
+a19911	Pagina dedicata per ogni voce {path}
+a19912	Includi in sitemap e ricerca del sito
+a19913	Titolo SEO dell'elenco
+a19914	Descrizione SEO dell'elenco
+a19915	Salva impostazioni
+a19916	Modello della pagina di dettaglio
+a19917	Ecco come appare la pagina di ogni voce. I testi tra doppie parentesi graffe vengono sostituiti dai valori della voce:
+a19918	Campi prodotto:
+a19919	Prima crea una pagina.
+a19920	{name}: pagina di dettaglio
+a19921	Reimpostare la pagina di dettaglio sul modello predefinito?
+a19922	Reimpostata
+a19923	Modello predefinito
+a19924	Testo (una riga)
+a19925	Testo lungo (Markdown)
+a19926	Email
+a19927	Telefono
+a19928	Data
+a19929	Sì/No
+a19930	Scelta
+a19931	Tag
+a19932	Prodotto (pulsante di acquisto)
+a19933	Valutazione (1–5 stelle)
+a19934	Reindirizzamento creato
+a19935	Nuovo reindirizzamento
+a19936	L'origine è un percorso di questo sito (
+a19937	) o uno schema con asterisco finale (
+a19938	). Nella destinazione,
+a19939	(o
+a19940	) indica ciò che l'asterisco ha catturato:
+a19941	. La destinazione è un percorso o un indirizzo https.
+a19942	Da (percorso)
+a19943	/vecchia-pagina o /blog/*
+a19944	A (percorso o indirizzo)
+a19945	/nuova-pagina o https://…
+a19946	Mantieni i parametri dell'indirizzo (?utm_source=…)
+a19947	Importa lista
+a19948	Regole
+a19949	{n} di {max} · vale la prima regola corrispondente, i percorsi esatti prima degli schemi
+a19950	Ancora nessun reindirizzamento.
+a19951	Da
+a19952	A
+a19953	Schema
+a19954	Esiste una pagina con questo percorso: la pagina ha la precedenza e il reindirizzamento non si applica.
+a19955	ultima volta {date}
+a19956	Elimina reindirizzamento {path}
+a19957	Eliminare il reindirizzamento da {path}?
+a19958	Testa
+a19959	Inserisci un percorso
+a19960	Regola
+a19961	) reindirizza a
+a19962	Nessuna regola corrisponde: la pagina viene mostrata normalmente (o compare la pagina 404).
+a19963	Indirizzi non trovati
+a19964	Svuota lista
+a19965	Indirizzi richiesti dai visitatori che non esistono, spesso vecchi link. Reindirizzali con un clic.
+a19966	Nessun caso aperto.
+a19967	{n}× · ultima volta {date}
+a19968	Reindirizza…
+a19969	Rimuovi {path} dalla lista
+a19970	Importa reindirizzamenti
+a19971	Creati: {created}, saltati: {skipped}, errori: {errors}
+a19972	Creati: {created}, saltati: {skipped}
+a19973	Importa
+a19974	Un reindirizzamento per riga:
+a19975	o
+a19976	(anche con virgola o tabulazione, ad esempio da un foglio di calcolo). Le righe che iniziano con
+a19977	sono commenti.
+a19978	/vecchia-pagina /nuova-pagina\n/blog/* /magazine/$1 301\n/offerta https://example.com/angebot 302
+a19979	Modifica reindirizzamento
+a19980	Mantieni i parametri dell'indirizzo
+a19981	301 – permanente (Google adotta il nuovo indirizzo)
+a19982	302 – temporaneo
+a19983	307 – temporaneo, metodo invariato
+a19984	308 – permanente, metodo invariato
+a19985	/vecchia-pagina
+a19986	/magazine/$1
+a19987	/vecchio /nuovo
+a19988	/vecchio /nuovo 302
+a19989	Un punto in meno per ogni segnalazione: 100 significa che tutto ciò che si può verificare automaticamente è a posto.
+a19990.one	{n} errore
+a19990.other	{n} errori
+a19991.one	{n} avviso
+a19991.other	{n} avvisi
+a19992.one	{n} nota
+a19992.other	{n} note
+a19993	Avviso
+a19994	Nota
+a19995	Nessuna anomalia.
+a19996	Come risolvere:
+a19997	Vai al blocco
+a19998	Verifica in corso…
+a19999	Verifica accessibilità
+a20000	Pagina “Barrierefreiheit” creata
+a20001	Accessibilità (BFSG)
+a20002	Verifica di nuovo
+a20003	Vengono controllati testi alternativi, contrasti, ordine delle intestazioni, etichette dei moduli, testi dei link, lingua della pagina e link per saltare al contenuto. I test automatici trovano circa un terzo dei possibili problemi: la lista “Verifica a mano” li completa.
+a20004	Intero sito
+a20005	Modifica pagina
+a20006	Verifica a mano
+a20007	Dichiarazione di accessibilità
+a20008	La legge tedesca sull'accessibilità (BFSG) si applica dal 28 giugno 2025 al commercio online, ai percorsi di prenotazione e pagamento per i consumatori e a determinati servizi. Le microimprese (meno di 10 addetti e al massimo 2 mln € di fatturato) sono esentate per i servizi. Questa è una bozza basata sui dati della tua azienda e sui risultati della verifica: se serve, falla controllare da un legale.
+a20009	Visualizza bozza
+a20010	Dichiarazione pubblicata ↗
+a20011	Dichiarazione di accessibilità: bozza
+a20012	Copia come Markdown
+a20013	Sostituisci la pagina pubblicata
+a20014	Crea come pagina “Barrierefreiheit”
+a20015	Mancano ancora dei dati:
+a20016	Inseriscili in “Consenso e note legali” e genera di nuovo la bozza.
+a20017	Anteprima della dichiarazione
+a20018	Scarica CSV
+a20019	7 giorni
+a20020	30 giorni
+a20021	90 giorni
+a20022	12 mesi
+a20023	Il conteggio è disattivato per questo sito (Design → Statistiche). Non arrivano nuovi dati.
+a20024	Visitatori
+a20025	Conversioni
+a20026	{pct} dei visitatori
+a20027	Raggiungono l'ultimo passaggio
+a20028	dalla prima pagina
+a20029	solo una pagina
+a20030	Fatturato (acquisti sulle pagine)
+a20031	Attribuzione: {amount} (ultimo contatto)
+a20032	Nel periodo scelto non ci sono ancora state visualizzazioni. I visitatori vengono contati senza cookie e senza consenso; i bot e i visitatori con “Do Not Track” non contano.
+a20033	Passaggi del funnel
+a20034.one	{n} visitatore, {pct} della prima pagina
+a20034.other	{n} visitatori, {pct} della prima pagina
+a20035.one	{n} visitatore
+a20035.other	{n} visitatori
+a20036	in media {time} sulla pagina
+a20037	scorrimento medio {n}%
+a20038	conversione
+a20039	Test A/B “{name}”
+a20040	terminato
+a20041	in testa: {name}
+a20042	Variante
+a20043	Tasso
+a20044	Uplift
+a20045	Ancora pochi visitatori: il risultato non è affidabile.
+a20046	{n} proseguono ({pct})
+a20047	{pct} abbandonano
+a20048	“Proseguono” conta i visitatori che nello stesso giorno hanno visto una pagina successiva del funnel. Le conversioni vengono da moduli, prenotazioni e acquisti partiti da questa pagina.
+a20049	Visitatori al giorno
+a20050	{day}: {visitors} visitatori, {conversions} conversioni
+a20051	Provenienza e dispositivi
+a20052	Fatturato secondo l'attribuzione
+a20053	Fatture pagate (incl. Stripe) i cui contatti sono arrivati nel CRM tramite questo funnel, attribuite al primo o all'ultimo contatto secondo il modello (Pubblicità → Attribuzione).
+a20054	Modello
+a20055	Lead
+a20056	Opportunità vinte
+a20057	Fatturato
+a20058	Primo contatto
+a20059	Ultimo contatto
+a20060	Il conteggio avviene senza cookie: un hash di indirizzo e browser che cambia ogni giorno, mai l'indirizzo stesso; conservazione {n} giorni. Cita la misurazione del pubblico nella tua informativa sulla privacy.
+a20061	Moduli
+a20062	Appuntamenti
+a20063	Acquisti
+a20064	Fatto: il tuo sito è pronto
+a20065	Vai al sito
+a20066	è stato creato dal modello:
+a20067	un nuovo modulo
+a20068.one	{n} raccolta con voci di esempio
+a20068.other	{n} raccolte con voci di esempio
+a20069	Note legali e informativa sulla privacy sono state generate dai dati della tua azienda ({kinds}).
+a20070	Manca ancora:
+a20071	Testi, immagini e colori si adattano nell'editor: i testi di esempio sono segnaposto, sostituiscili.
+a20072	Modello: {name}
+a20073	Modelli
+a20074	Cerca: coach, ristorante, webinar…
+a20075	Cerca tra i modelli
+a20076	Siti web e funnel
+a20077	Solo siti web
+a20078	Solo funnel
+a20079	Categorie
+a20080	Tutti ({n})
+a20081	Visualizza il modello {name}
+a20082	Nessun modello corrisponde alla ricerca.
+a20083	← Tutti i modelli
+a20084	Pagina del modello
+a20085	Anteprima {name}
+a20086	Nome del tuo sito
+a20087	ad es. Rossi Coaching
+a20088	Se non scegli nulla, il modello crea un nuovo modulo adatto con consenso.
+a20089	Crea un nuovo modulo
+a20090	Usa il primo calendario
+a20091	Ancora nessun calendario: scegli più tardi
+a20092	Il prodotto da Fatture → Prodotti; il pulsante di acquisto compare appena Stripe è connesso.
+a20093	Scegli più tardi
+a20094	Crea voci di esempio (team, progetti, testimonianze…)
+a20095	Genera le pagine legali ({pages}) dai dati dell'azienda
+a20096	Note legali
+a20097	Privacy
+a20098	Recesso
+a20099	Questo modello usa
+a20100	un modulo
+a20101	un calendario
+a20102	un prodotto
+a20103	Creazione in corso…
+a20104	Crea sito web
+a20105	Crea funnel
+a20106	Dopo puoi modificare tutto nell'editor. I testi di esempio sono segnaposto.
+a20107	Impostazioni del blog
+a20108	Intestazione della pagina del blog
+a20109	Introduzione (anche per Google)
+a20110	Consigli su…
+a20111	Post per pagina
+a20112	Pubblicato 🎉
+a20113	Programmato per il {date}
+a20114	Bozza salvata
+a20115	Scartare le modifiche non salvate?
+a20116	← Tutti i post
+a20117	Visualizza ↗
+a20118	Link di anteprima ↗
+a20119	Pubblica ora
+a20120	Indirizzo
+a20121	Breve descrizione
+a20122	Compare nella panoramica, sotto il titolo e nel feed RSS. Vuoto = inizio del testo.
+a20123	Immagine di copertina
+a20124	## Sottotitolo\n\nIl tuo testo…
+a20125	Autore
+a20126	Programmato
+a20127	Esce il
+a20128	Data (vuoto = adesso)
+a20129	I post programmati vanno online automaticamente all'ora impostata.
+a20130.one	Finora {n} visualizzazione.
+a20130.other	Finora {n} visualizzazioni.
+a20131	SEO e social media
+a20132	Titolo per Google
+a20133	{n}/{max} caratteri
+a20134	Descrizione per Google
+a20135	Immagine per i social media (vuoto = copertina)
+a20136	Eliminare il post “{name}”?
+a20137	+ Nuovo post
+a20138	Pubblicati ({n})
+a20139	Programmati ({n})
+a20140	Bozze ({n})
+a20141	Visualizza blog ↗
+a20142	Copia link RSS
+a20143	Impostazioni
+a20144	Pubblico all'indirizzo
+a20145	– inserisci un link al blog nelle tue pagine, ad es. con un pulsante o nel piè di pagina
+a20146	La pagina con il percorso “blog” è coperta dal blog: rinominala se ti servono entrambi.
+a20147	Post
+a20148	modificato {date}
+a20149	Scrivi il primo post
+a20150	Nessun post con questo stato.

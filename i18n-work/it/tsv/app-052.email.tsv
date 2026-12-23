@@ -1,0 +1,193 @@
+a11235	Designer di email
+a11236	Blocchi
+a11237	Layout
+a11238.one	1 colonna
+a11238.other	{n} colonne
+a11239	Contenuto
+a11240	Intestazione
+a11241	Testo
+a11242	Immagine
+a11243	Pulsante
+a11244	Separatore
+a11245	Spazio
+a11246	Social media
+a11247	Video
+a11248	Footer
+a11249	Le mie sezioni
+a11250	Trascina o fai clic per inserire
+a11251	Elimina {name}
+a11252	Eliminare la sezione “{name}”?
+a11253	Fai clic su una sezione → “Salva” per riutilizzarla.
+a11254	Modelli
+a11255	Inserisci segnaposto
+a11256	Inserisci segnaposto…
+a11257	Campi personalizzati
+a11258	Nome (altrimenti “du”)
+a11259	Nome
+a11260	Cognome
+a11261	Indirizzo
+a11262	Città
+a11263	Sito web
+a11264	La tua azienda
+a11265	Nome dell'azienda
+a11266	Altro
+a11267	Link di disiscrizione (indirizzo)
+a11268	Fai prima clic in un campo di testo, poi scegli il segnaposto
+a11269	Azienda di esempio
+a11270	Città di esempio
+a11271	La tua azienda
+a11272	Via di Esempio 1, 12345 Città di esempio
+a11273	Predefinito
+a11274	Usa predefinito
+a11275	Grassetto
+a11276	Corsivo
+a11277	Link
+a11278	Elenco puntato
+a11279	• Elenco
+a11280	Elenco numerato
+a11281	1. Elenco
+a11282	testo del link
+a11283	Indirizzo del link
+a11284	Inserisci
+a11285	**grassetto**, *corsivo*, [testo](https://…); le righe che iniziano con “- ” o “1. ” diventano un elenco.
+a11286	Aspetto
+a11287	Allineamento
+a11288	Sinistra
+a11289	Centro
+a11290	Destra
+a11291	Spazio sopra/sotto
+a11292	Spazio ai lati
+a11293	Dimensione font
+a11294	Colore del testo
+a11295	Sfondo
+a11296	Dimensione
+a11297	Grande
+a11298	Media
+a11299	Piccola
+a11300	Indirizzo dell'immagine
+a11301	Caricamenti
+a11302	Testo alternativo
+a11303	Viene mostrato quando le immagini sono bloccate e letto ad alta voce.
+a11304	Link (facoltativo)
+a11305	Larghezza (vuoto = piena)
+a11306	piena
+a11307	Etichetta
+a11308	https://…, mailto:… o tel:…
+a11309	Colore del pulsante
+a11310	Colore del testo
+a11311	Arrotondamento angoli
+a11312	Larghezza piena
+a11313	Colore
+a11314	Spessore
+a11315	Larghezza
+a11316	Altezza
+a11317	Icone
+a11318	Link testuali
+a11319	Rete
+a11320	+ Link
+a11321	Link del video
+a11322	Per i link YouTube l'immagine di anteprima viene aggiunta automaticamente.
+a11323	Immagine di anteprima (facoltativa)
+a11324	Didascalia
+a11325	HTML personalizzato con stili inline. Script, moduli e iframe vengono rimossi.
+a11326	Obbligatori nelle campagne: nome dell'azienda, indirizzo e link di disiscrizione. Il link di disiscrizione personale viene inserito all'invio.
+a11327	Testo informativo
+a11328	Testo del link di disiscrizione
+a11329	Link alle preferenze (facoltativo)
+a11330	Vuoto = “Einstellungen” quando il centro preferenze è attivo.
+a11331	Colonne
+a11332	Sul cellulare le colonne sono una sotto l'altra.
+a11333	Margine interno sopra/sotto
+a11334	Margine interno ai lati
+a11335	Salva come sezione
+a11336	Duplica
+a11337	Sezione
+a11338	Sposta sezione (trascina)
+a11339	Sposta su
+a11340	Sposta sezione su
+a11341	Sposta giù
+a11342	Sposta sezione giù
+a11343	Duplica sezione
+a11344	Elimina sezione
+a11345	Elimina (Canc)
+a11346	Trascina qui un blocco
+a11347	Trascina qui i blocchi da sinistra, oppure toccali.
+a11348	Parti da un modello
+a11349	Impostazioni email
+a11350	Testo di anteprima (preheader)
+a11351	Compare nella posta in arrivo accanto all'oggetto.
+a11352	ad es. Solo questa settimana: 20% di sconto
+a11353	Font
+a11354	Controllo
+a11355	Oggetto
+a11356	Annulla modifica (Ctrl+Z)
+a11357	Annulla modifica
+a11358	Ripeti (Ctrl+Y)
+a11359	Ripeti
+a11360	Desktop
+a11361	Cellulare
+a11362	Anteprima
+a11363	Test
+a11364	Salvataggio…
+a11365	Salvato ✓
+a11366	Chiudi (Esc)
+a11367	Impostazioni
+a11368	Deseleziona
+a11369	Scartare le modifiche non salvate?
+a11370	File più grande di 8 MB
+a11371	Scegli immagine
+a11372	Caricamento…
+a11373	Carica immagine
+a11374	Caricamenti non disponibili ({error}): inserisci direttamente l'indirizzo dell'immagine.
+a11375	Ancora nessuna immagine caricata.
+a11376	Scegli modello
+a11377	Inizia da zero
+a11378	Componi i tuoi blocchi
+a11379	Sostituire il design attuale con il modello?
+a11380	Salvato: non è ancora configurato alcun invio (SMTP)
+a11381	Email di prova inviata a {to}
+a11382	Invia email di prova
+a11383	A
+a11384	I segnaposto vengono compilati con dati di esempio (Max Mustermann); all'oggetto viene aggiunto [TEST].
+a11385	Salva sezione
+a11386	Le sezioni salvate (ad es. intestazione con logo) si trovano a sinistra in “Le mie sezioni”, in tutte le email di questo sub-account.
+a11387	Sezione salvata
+a11388	Blocco HTML
+a11389	Anteprima: apre il designer
+a11390	Modifica design
+a11391	Rimuovere il design e tornare a scrivere come testo?
+a11392	Scrivi come testo
+a11393	Creata con il designer di email. I segnaposto come
+a11394	vengono sostituiti all'invio.
+a11395	Crea con il designer di email
+a11396	Ciao {{contact.first_name|du}},\n\nqui va il tuo testo. **Grassetto**, *corsivo* e [link](https://example.com) si inseriscono dalla barra degli strumenti.
+a11397	Guarda subito
+a11398	Guarda il video
+a11399	▶ Guarda il video
+a11400	<p style="margin:0">HTML personalizzato</p>
+a11401	Ricevi questa email perché hai effettuato l'iscrizione presso di noi.
+a11402	Disiscriviti
+a11403	L'email è vuota
+a11404	Le campagne richiedono un blocco footer con link di disiscrizione e indirizzo dell'azienda
+a11405	Nel footer manca l'indirizzo dell'azienda
+a11406	Senza blocco footer aggiungiamo automaticamente nome dell'azienda, indirizzo e link di disiscrizione
+a11407	Pulsante “{label}”: link mancante o non valido (https://, mailto: o tel:)
+a11408	Immagine: l'indirizzo deve iniziare con https://
+a11409	Il link dell'immagine deve iniziare con https://, mailto: o tel:
+a11410	Un blocco immagine non ha ancora un'immagine (non viene inviato)
+a11411	Immagine senza testo alternativo (importante se le immagini sono bloccate)
+a11412	Video: link mancante o non valido
+a11413	I link social senza un indirizzo valido vengono omessi
+a11414	Suggerimento: un testo di anteprima (preheader) compare nella posta in arrivo accanto all'oggetto
+a11415	Newsletter
+a11416	Immagine di copertina, introduzione, due articoli affiancati, link social
+a11417	Offerta
+a11418	Grande avviso di sconto con pulsante e testo countdown
+a11419	Invito a un evento
+a11420	Invito con quando/dove in due colonne e pulsante di iscrizione
+a11421	Richiesta di recensione
+a11422	Breve richiesta di una recensione su Google con un grande pulsante
+a11423	Ti diamo il benvenuto
+a11424	Messaggio di benvenuto per i nuovi contatti con tre passi successivi
+a11425	Lettera semplice
+a11426	Solo testo, come un'email personale

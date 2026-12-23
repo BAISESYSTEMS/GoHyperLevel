@@ -1,0 +1,78 @@
+a20151	Ancora nessun post. Compaiono all'indirizzo
+a20152	, con feed RSS e nella sitemap.
+a20153	Nuovo post
+a20154	Nasce come bozza: diventa visibile solo con “Pubblica”.
+a20155	ad es. 5 consigli per…
+a20156	Obiettivo
+a20157	qualsiasi modulo
+a20158	qualsiasi calendario
+a20159	qualsiasi prodotto
+a20160	Pagina di destinazione
+a20161	o un indirizzo (ad es. /p/funnel/grazie)
+a20162	Inserisci un indirizzo…
+a20163	https://… o /p/…
+a20164	Ripartizione
+a20165	Significatività
+a20166	Bayes: probabilità che questa variante converta meglio di A (originale)
+a20167	Prob. di battere A
+a20168	Vincitore
+a20169	Ripartizione {key}
+a20170.one	{n} visualizzazione di pagina
+a20170.other	{n} visualizzazioni di pagina
+a20171	Modifica variante
+a20172	Modifica variante {key}
+a20173	Adottare la variante {key} come vincitrice? {effect} Il test termina.
+a20174	La pagina resta com'è.
+a20175	Il suo contenuto diventa la pagina online.
+a20176	Elimina variante
+a20177	Eliminare la variante {key}?
+a20178	Variante eliminata
+a20179	Vincitore adottato: la pagina è aggiornata
+a20180	Nome del test
+a20181	▶ Avvia test
+a20182	▶ Riprendi
+a20183	Metti in pausa
+a20184	Terminare il test senza vincitore? La pagina resta com'è; le varianti vengono archiviate.
+a20185	Termina
+a20186	Eliminare il test con tutti i suoi dati?
+a20187	Bozza: modifica le varianti, definisci obiettivo e ripartizione, poi avvia. Fino ad allora tutti vedono l'originale.
+a20188	In corso da {date}. Ogni visitatore vede sempre la stessa variante (cookie senza dati personali); i bot non contano.
+a20189	In pausa: tutti vedono l'originale (A) e non si conta nulla.
+a20190	Terminato il {date}. Vincitore: variante {key}.
+a20191	Terminato il {date} senza vincitore.
+a20192	Obiettivo salvato
+a20193	Salva obiettivo
+a20194	Obiettivo:
+a20195	unici, senza bot
+a20196	Tasso di conversione complessivo
+a20197	Risultato
+a20198	Variante {key}
+a20199	in vantaggio significativo (95%)
+a20200	ancora nessun vincitore chiaro
+a20201	Ancora pochi dati: i risultati sono affidabili solo da circa 100 visitatori per variante e 10 conversioni. Fino ad allora il caso può far oscillare molto i numeri.
+a20202	La variante {key} è significativamente migliore (z-test, 95%). Puoi adottarla come vincitrice.
+a20203	+ Variante {key} (copia della pagina)
+a20204	Totale: {n}
+a20205	Ripartizione salvata
+a20206	Salva ripartizione
+a20207	Scarta
+a20208	Uplift = tasso rispetto ad A · significatività: z-test, bilaterale, 95%
+a20209	{name}: variante {key}
+a20210	Test A/B per “{name}”
+a20211	Metti alla prova una seconda versione di questa pagina contro l'originale: creiamo la variante B come copia e tu cambi ad es. l'intestazione o il pulsante. I visitatori vengono distribuiti secondo la tua ripartizione e vedono sempre la stessa variante. Si conta chi raggiunge l'obiettivo.
+a20212	Test creato: ora modifica la variante B
+a20213	Crea test A/B
+a20214	Test precedenti
+a20215	terminato {date}
+a20216	Modulo inviato
+a20217	Appuntamento prenotato
+a20218	Acquisto (link di pagamento Stripe)
+a20219	Pagina di destinazione visitata
+a20220	Bozza
+a20221	in corso
+a20222	in pausa
+a20223	Originale
+a20224	troppo presto
+a20225	migliore ✓
+a20226	peggiore
+a20227	nessuna differenza chiara

@@ -1,0 +1,385 @@
+a638	Provider SSO salvato
+a639	SSO: {name}
+a640	Nuovo provider SSO
+a641	Modello
+a642	Per
+a643	Agenzia (tutti gli accessi)
+a644	Nome sul pulsante
+a645	Accesso aziendale
+a646	Nome breve (indirizzo)
+a647	URI di reindirizzamento: {v0}/auth/sso/{v1}/callback
+a648	URL dell'issuer o di discovery
+a649	Client ID
+a650	Client secret
+a651	vuoto = client pubblico (solo PKCE)
+a652	•••••• (salvato)
+a653	Attivo
+a654	Scope
+a655	Claim: email · nome · gruppi
+a656	Claim email
+a657	Claim nome
+a658	Claim gruppi
+a659	Crea gli account al primo accesso (JIT)
+a660	Considera attendibili gli indirizzi email (senza email_verified)
+a661	Interroga anche l'endpoint userinfo
+a662	Il provider verifica la MFA (qui nessun secondo fattore)
+a663	Ricava ruolo e sub-account dai gruppi a ogni accesso
+a664	Solo membri dei gruppi associati
+a665	Imponi SSO per i domini
+a666	Questi indirizzi potranno accedere solo da qui (niente password, niente link, niente passkey).
+a667	Domini consentiti
+a668	vuoto = qualsiasi indirizzo verificato del provider
+a669	azienda.it, azienda.com
+a670	Nuovi account
+a671	Ruolo
+a672	Accesso cliente
+a673	Membro (permessi sotto)
+a674	Admin agenzia
+a675	Sub-account
+a676	Aree
+a677	Gruppi → Ruolo e sub-account
+a678	Gruppo
+a679	Membro
+a680	Rimuovi regola
+a681	+ Regola
+a682	Impostazioni di accesso salvate
+a683	URI di reindirizzamento:
+a684	Mancano dei dati
+a685	Accesso di emergenza attivo:
+a686	PGHL_AUTH_BREAK_GLASS=1 – gli admin possono accedere con password nonostante l'obbligo SSO. Rimuovilo dopo la riparazione.
+a687	Metodi di accesso
+a688	Email + password
+a689	Passkey (impronta, volto, PIN del dispositivo)
+a690	Link via email (15 minuti, monouso)
+a691	Gli admin devono usare un secondo fattore (passkey o authenticator)
+a692	Collega il social login agli accessi clienti esistenti con la stessa email
+a693	Resta connesso (giorni)
+a694	Invia i link email tramite
+a695	Accedi con Google, Microsoft, GitHub, Apple
+a696	Usa l'app Google in Integrazioni
+a697	(configurato)
+a698	(ancora mancante)
+a699	– inserisci lì anche l'URI.
+a700	App Microsoft in Integrazioni
+a701	(tenant {tenant})
+a702	. Gli account aziendali vengono collegati via email solo con un dominio verificato.
+a703	Services ID
+a704	Team ID
+a705	Key ID
+a706	Chiave (file .p8)
+a707	•••••• salvata: incolla una nuova chiave per sostituirla
+a708	Single sign-on (OpenID Connect)
+a709	+ Provider SSO
+a710	Keycloak, Authentik, Authelia, Zitadel, Okta, Entra ID, Google Workspace … – anche per singolo cliente, per il suo dominio di accesso.
+a711	Collega i provider SAML tramite un broker OIDC (ad es. Keycloak o Authentik).
+a712	Provider
+a713	SSO obbligatorio
+a714	Accessi
+a715	Cliente
+a716	Agenzia
+a717	Connessione ok: {keys} chiavi{v0}
+a718	(senza indicazione PKCE)
+a719	Errore: {error}
+a720	Testa
+a721	Eliminare “{name}”? Gli accessi collegati dovranno poi autenticarsi in altro modo.
+a722	Nuovi account al primo accesso
+a723	Vale per Google & co. e per i link via email. I provider SSO hanno una propria impostazione (JIT).
+a724	Registrazione
+a725	Chiusa: solo accessi esistenti
+a726	Solo con invito
+a727	Domini email consentiti
+a728	Domini
+a729	Gli indirizzi verificati di questi domini ricevono un accesso cliente.
+a730	Sub-account per i nuovi account
+a731	Inviti
+a732	Rimosso
+a733	Invia link via email
+a734	Invitato
+a735	Invita
+a736	Accessi clienti
+a737	Cosa mostra la pagina di accesso sul dominio di un cliente (Agenzia → Clienti → Branding). Il provider SSO del cliente vi compare sempre.
+a738	selezione propria
+a739	come l'agenzia
+a740	Passkey
+a741	Link email
+a742	Tutti i provider come l'agenzia
+a743	Reimposta
+a744	Posta in arrivo del team
+a745	Assegnazione
+a746	Scadenze di risposta
+a747	Orari e pulizia
+a748	Disponibilità
+a749	Analisi
+a750	Chi riceve le nuove conversazioni, entro quando rispondere e chi è disponibile ora: per tutti i canali della posta in arrivo.
+a751	Assegna le nuove conversazioni
+a752	A mano: nessuno le riceve automaticamente. A rotazione: uno dopo l'altro. Carico minore: chi ha meno conversazioni aperte.
+a753	A mano
+a754	A rotazione (round robin)
+a755	Carico minore
+a756	Chi è nel pool?
+a757.one	Al momento {n} persona
+a757.other	Al momento {n} persone
+a758	Chiunque abbia accesso alle conversazioni
+a759	Un team
+a760	Persone specifiche
+a761	– scegli un team –
+a762	Persone nel pool
+a763	Salta le persone assenti e in pausa
+a764	Prima il responsabile del contatto
+a765	Se il responsabile è assente, il messaggio successivo va a qualcun altro
+a766	Chi risponde a una conversazione non assegnata la prende in carico
+a767	Regole
+a768	Dall'alto in basso: vince la prima regola che corrisponde. Se nessuna corrisponde, vale il pool qui sopra.
+a769	Ancora nessuna regola: ad es. “WhatsApp → Anna” o “Tag VIP → Team vendite”.
+a770	Nome della regola
+a771	Sposta su la regola
+a772	Sposta giù la regola
+a773	Elimina regola
+a774	Eliminare la regola “{name}”?
+a775	Canali (vuoto = tutti)
+a776	Canali
+a777	Tag del contatto (almeno uno, vuoto = tutti)
+a778	Assegna a
+a779	Una persona
+a780	Il pool (a rotazione)
+a781	Persona
+a782	– scegli –
+a783	Imposta priorità
+a784	Invariata
+a785	Bassa
+a786	Normale
+a787	Alta
+a788	Urgente
+a789	+ Aggiungi regola
+a790	Notifiche
+a791	Notifica le assegnazioni con push e nell'app
+a792	Notifica le assegnazioni anche via email
+a793	Notifica anche via email le menzioni nelle note
+a794	Monitora le scadenze di risposta
+a795	La scadenza parte quando un contatto scrive e termina con la prima risposta di una persona.
+a796	Prima risposta (minuti)
+a797	Risposte successive (minuti)
+a798	Avviso al …% della scadenza
+a799	Conta solo gli orari di apertura (scheda “Orari e pulizia”)
+a800	Notifica al responsabile avvisi e scadenze superate
+a801	Anche via email
+a802	Le scadenze mancate avviano anche il trigger di workflow “Scadenza di risposta nella posta in arrivo superata”.
+a803	Orari di apertura
+a804	{l} dalle
+a805	{l} alle
+a806	Pulizia
+a807	Risolvi automaticamente dopo … giorni senza risposta (0 = mai)
+a808	Vale quando il nostro ultimo messaggio è rimasto senza risposta per questo periodo.
+a809	Dopo la nostra risposta imposta “In attesa del contatto”
+a810	Modifiche non salvate
+a811	Festività e giorni liberi
+a812	In questi giorni non decorre alcuna scadenza di risposta.
+a813	Rimuovi {d}
+a814	Giorno libero
+a815	Aggiungi
+a816	In pausa
+a817	Assente fino al {d}
+a818	Assente
+a819	Disponibile
+a820	Le persone in pausa o assenti non ricevono nuove conversazioni né appuntamenti round robin. Le ferie approvate nell'area Personale contano automaticamente.
+a821	La mia disponibilità
+a822	(io)
+a823	· orario di lavoro fisso
+a824	Disponibilità: {v0}
+a825	Assenza inserita
+a826	In pausa: nessuna nuova assegnazione
+a827	Di nuovo disponibile
+a828	In pausa: nessuna nuova conversazione né appuntamento
+a829	Assenza
+a830	Nessuna assenza inserita.
+a831	· dall'area Personale
+a832	Assente oggi
+a833	Oggi
+a834	Assente domani
+a835	Domani
+a836	Assente per una settimana
+a837	7 giorni
+a838	Dal
+a839	Al
+a840	Nota (facoltativa)
+a841	ad es. ferie
+a842	Aggiungi
+a843	Orario di lavoro
+a844	Orario di lavoro fisso: al di fuori non mi viene assegnato nulla
+a845	Salva orario di lavoro
+a846	Periodo
+a847	Con risposta
+a848	Tempo medio di risposta
+a849	negli orari di apertura, quando decorrono le scadenze
+a850	Scadenze rispettate
+a851	Conversazioni
+a852	Risposte per persona
+a853	Nel periodo non è ancora stata data alcuna risposta.
+a854	Risposte
+a855	Conversazioni per operatore
+a856	Altro in
+a857	Report
+a858	: fonti “Posta in arrivo del team: conversazioni” e “Posta in arrivo del team: risposte”.
+a859	nessuna immagine
+a860	Carica {title}
+a861	o indirizzo https://…
+a862	{title}: indirizzo
+a863	(immagine dell'agenzia)
+a864	Usa immagine dell'agenzia
+a865	Nome accanto al logo
+a866	Mostrare il nome dell'app accanto al logo?
+a867	Come l'agenzia
+a868	Mostra
+a869	Non mostrare (solo il logo)
+a870	Anteprima della barra laterale
+a871	Azione
+a872	Anteprima della barra laterale stretta
+a873	non impostato
+a874	Come l'agenzia
+a875	Modificabile dagli utenti
+a876	Fissato
+a877	Aspetto salvato
+a878	Aspetto per questo cliente
+a879	Aspetto predefinito degli accessi
+a880	Cosa vedono i nuovi utenti finché non scelgono da sé. Con “Fissato” gli accessi clienti non possono cambiare questo gruppo; gli admin dell'agenzia non sono mai bloccati.
+a881	Per i campi vuoti vale quanto impostato dall'agenzia.
+a882	Tema
+a883	Chiaro / scuro
+a884	Chiaro
+a885	Scuro
+a886	Come il sistema
+a887	Colore d'accento
+a888	Senza un'impostazione vale {v0}.
+a889	il colore dell'agenzia
+a890	il colore del marchio qui sopra (tema predefinito) o quello del tema scelto
+a891	Colore d'accento predefinito
+a892	Nessuna impostazione
+a893	Intensità
+a894	Disattivata
+a895	Tenue
+a896	Netta
+a897	Vibrante
+a898	Palette
+a899	Armonica
+a900	Arcobaleno
+a901	Smorzata
+a902	Tingi nel colore dell'area
+a903	Sì
+a904	No
+a905	Barra laterale
+a906	Completa
+a907	Solo icone
+a908	Pacchetto icone
+a909	Linee
+a910	Sottile
+a911	Marcato
+a912	Squadrato
+a913	Duotone
+a914	Pieno
+a915	Densità
+a916	Compatta
+a917	Comoda
+a918	Dimensione font
+a919	Piccola
+a920	Grande
+a921	Molto grande
+a922	Preimpostazione
+a923	Compila tutti i campi sotto; poi regolali singolarmente.
+a924	Stile finestre
+a925	Angoli
+a926	Ombre
+a927	Bordi
+a928	Font
+a929	Intestazione
+a930	Sfondo
+a931	Immagine di sfondo personalizzata
+a932	Vale se come sfondo è scelta “Immagine personalizzata”. Viene attenuata perché il testo resti leggibile.
+a933	Carica immagine di sfondo
+a934	Rimuovi immagine
+a935	Le aree nascoste spariscono da menu, ricerca, Ctrl K e dashboard degli accessi. È solo una vista: i permessi (Impostazioni → Team) restano invariati.
+a936	Profilo iniziale
+a937	Scegli singolarmente ({size} nascoste)
+a938	Salva aspetto
+a939	Fissato dalla tua agenzia
+a940	Predefinito del tema
+a941	Colore d'accento {c}
+a942	Colore personalizzato
+a943	Colore d'accento personalizzato
+a944	Un link
+a945	Campo di esempio
+a946	Testo sul colore:
+a947	Bianco
+a948	Nero
+a949	({v0}:1) – link {v1}:1
+a950	Colori delle aree
+a951	Ogni area ha il suo colore, così ti orienti a colpo d'occhio.
+a952	Anche pulsanti, link e schede nelle pagine di un'area nel suo colore
+a953	Aree visibili
+a954	Nascondi ciò che non ti serve: le aree nascoste spariscono da menu, ricerca, Ctrl K e dashboard. È solo una vista –
+a955	non un permesso
+a956	: non viene eliminato nulla, i diritti dell'agenzia restano invariati e tramite “Mostra tutte le aree” in fondo al menu (o con l'indirizzo) è tutto raggiungibile.
+a957	Applica “{label}”
+a958	Singolarmente
+a959	Mostra tutte
+a960	Togli dal menu le aree nascoste
+a961	Mostra temporaneamente tutto nel menu
+a962	Le impostazioni di aspetto che scegli valgono per il tuo account, su ogni dispositivo. Ogni modifica ha effetto immediato
+a963	; ciò che la tua agenzia ha fissato è bloccato
+a964	Ogni tema esiste in versione chiara e scura: a sinistra quella chiara, a destra quella scura.
+a965	Modalità
+a966	Stile e finestre
+a967	L'aspetto di finestre, card, barre e sfondo, indipendentemente dai colori. Un clic su una preimpostazione, poi rifinisci sotto.
+a968	Per pulsanti, link, selezione e focus. Il colore al passaggio del mouse e il testo leggibile (nero o bianco) vengono ricavati automaticamente.
+a969	“Solo icone” restringe la barra: i nomi compaiono al passaggio del mouse. Alterna con Ctrl B (⌘ B). Sul cellulare resta il menu a scomparsa.
+a970	Densità e font
+a971	Reimposta predefiniti
+a972	Reimposta tutto ciò che hai scelto tu (non quello che ha fissato l'agenzia).
+a973	Come sta funzionando il server in questo momento. Le richieste lente (oltre {slow_ms} ms) vengono contate, solo con la route, mai con i contenuti.
+a974	Ritardo event loop p99
+a975	Massimo {max_ms} ms · carico {v0}%
+a976	Memoria (RSS)
+a977	Heap {heap_used} / {heap_total} MB
+a978	Database
+a979	WAL {wal_mb} MB
+a980	Richieste dall'avvio
+a981	Uptime {v0} · Node {node}
+a982	Volume di dati
+a983	Route più lente
+a984	Ancora nessuna richiesta.
+a985	Route
+a986	Richieste
+a987	Ø ms
+a988	Max ms
+a989	Lente
+a990	Ultime richieste lente
+a991	Job in background
+a992	Lo scheduler non è ancora stato eseguito.
+a993	Modulo
+a994	Esecuzioni
+a995	Ultima (ms)
+a996	Query del database
+a997	La misurazione delle query è disattivata. Con
+a998	PGHL_SLOW_QUERY_MS=50
+a999	nell'ambiente vengono registrate le query oltre 50 ms (come schema, senza valori).
+a1000	Nessuna query lenta (oltre {slow_ms} ms).
+a1001	Query
+a1002	Numero
+a1003	SQLite
+a1004	Connessi: {v0}
+a1005	Account
+a1006	(ambiente)
+a1007	non configurato
+a1008	Google e Microsoft (OAuth)
+a1009	Una volta per l'agenzia: così ogni accesso collega il proprio calendario Google o Outlook (
+a1010	Impostazioni → Il mio account
+a1011	) e ogni sub-account il proprio profilo dell'attività su Google (
+a1012	Impostazioni → Recensioni
+a1013	). Guida:
+a1014	, sezione “Connetti Google e Microsoft”.
+a1015	Google Cloud Console → API e servizi → Credenziali → ID client OAuth (Applicazione web)
+a1016	Client secret
+a1017	Viene salvato cifrato e non più mostrato.
+a1018	•••••••• (salvato)
+a1019	GOCSPX-…
+a1020	URI di reindirizzamento autorizzato (da inserire in Google)
+a1021	Abilita le API: Google Calendar API; per recensioni/post le Business Profile APIs (serve l'approvazione di Google); per la sincronizzazione della casella la Gmail API (gli ambiti gmail.modify e gmail.send sono “con limitazioni” per Google –

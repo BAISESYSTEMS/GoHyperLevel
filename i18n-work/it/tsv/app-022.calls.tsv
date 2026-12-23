@@ -1,0 +1,305 @@
+a5020	Numero {v0}
+a5021	Nome
+a5022	Ad esempio “Numero principale” o “Annunci Google autunno”.
+a5023	Tipo
+a5024	Un numero di tracciamento è legato a una sola campagna (volantino, annuncio). I numeri del pool vengono alternati dal sito web per ogni visitatore.
+a5025	ad es. google
+a5026	Mezzo
+a5027	ad es. cpc, flyer
+a5028	Campagna
+a5029	ad es. promo-autunno
+a5030	Pool
+a5031	— scegli —
+a5032	Dove porta una chiamata a questo numero?
+a5033	— scegli un menu telefonico —
+a5034	— scegli un gruppo —
+a5035	— scegli una persona —
+a5036	Nome della casella vocale, ad es. Vendite
+a5037	Il flusso normale: inoltro al tuo cellulare e ai telefoni nel browser negli orari di apertura, altrimenti agente telefonico IA o segreteria.
+a5038	Squilla nel telefono nel browser di questa persona. Se non è aperto, si applica il flusso normale.
+a5039	Numero acquistato
+a5040	Acquista numero
+a5041	Il numero viene acquistato tramite il tuo account Twilio e lì ha un costo mensile. Non viene acquistato nulla finché non confermi espressamente qui sotto.
+a5042	Paese
+a5043	Due lettere, ad es. DE, AT, CH
+a5044	Prefisso
+a5045	ad es. 30 per Berlino
+a5046	Contiene le cifre
+a5047	Cifre desiderate, ad es. 777
+a5048	Cerca numeri
+a5049	Numeri disponibili
+a5050	Beta
+a5051	/mese
+a5052	Nessun numero con questi dati. Togli il prefisso o le cifre desiderate.
+a5053	Indirizzo
+a5054	In questo account Twilio non c'è ancora un indirizzo per questo Paese.
+a5055	L'indirizzo che Twilio verifica per questo numero.
+a5056	— nessuno —
+a5057	(non confermato)
+a5058	Regulatory Bundle
+a5059	Solo i bundle approvati possono acquistare numeri.
+a5060	Non c'è ancora un bundle approvato: la verifica di Twilio richiede di solito alcuni giorni lavorativi.
+a5061	— nessuno —
+a5062	approvato
+a5063	Manca ancora qualcosa in Twilio:
+a5064	un indirizzo nel Paese
+a5065	un Regulatory Bundle approvato
+a5066	Crea entrambi nella console Twilio:
+a5067	Indirizzi
+a5068	Regulatory Bundles
+a5069	. Poi riapri questa finestra.
+a5070	ad es. Numero principale
+a5071	Utilizzo
+a5072	Acquisto {v0} da Twilio{v1}.
+a5073	per {monthly} {currency} al mese
+a5074	(canone mensile secondo il listino di Twilio)
+a5075	Pool: {name}
+a5076	Nuovo pool di numeri
+a5077	Un pool cambia il numero di telefono sul tuo sito web in base alla provenienza del visitatore. Quando qualcuno chiama, la chiamata viene attribuita alla campagna. Con più numeri nel pool, più visitatori possono vedere contemporaneamente un proprio numero.
+a5078	ad es. Sito web
+a5079	Numero come appare sul sito web
+a5080	Scritto esattamente come nel testo della pagina: verrà sostituito.
+a5081	Numero di riserva
+a5082	Se nel pool non c'è un posto libero (le chiamate a questo numero contano come “senza fonte”).
+a5083	facoltativo
+a5084	Sostituisci solo per queste fonti
+a5085	Vuoto = per tutti i visitatori provenienti da campagne o motori di ricerca. Esempi: google/cpc, facebook, newsletter.
+a5086	Fonte + Invio
+a5087	La visita conta per (minuti)
+a5088	Per quanto tempo un numero resta assegnato a un visitatore.
+a5089	Attribuisci la chiamata anche dopo (minuti)
+a5090	Per chi lascia la pagina e poi chiama.
+a5091	Quando tutti i numeri sono occupati
+a5092	Mostra il numero di riserva
+a5093	Condividi il numero più vecchio
+a5094	Solo in quest'area (selettore CSS, facoltativo)
+a5095	Ad esempio header o .contatto. Vuoto: tutta la pagina.
+a5096	Inserisci automaticamente nei funnel e nelle landing page di questo progetto
+a5097	Il pool è attivo
+a5098	Numeri nel pool
+a5099	Ancora nessun numero. Acquista prima dei numeri (tipo “Numero pool”).
+a5100	Pool per il sito web
+a5101	Il sito web mostra a ogni visitatore un proprio numero in base alla provenienza. Così le chiamate vengono attribuite a campagna, annuncio o termine di ricerca.
+a5102	Nuovo pool
+a5103	Numero
+a5104	Elimina {name}
+a5105	Vuoi eliminare il pool “{name}”? I numeri restano come numeri di tracciamento.
+a5106	Sostituisce “
+a5107	Visite attive ·
+a5108	Chiamate (30 giorni)
+a5109	Ancora nessun pool. Creane uno, acquista numeri per il pool e inserisci lo snippet nel tuo sito web.
+a5110	Lo snippet va nel
+a5111	<head>
+a5112	del tuo sito web. Nei funnel e nelle landing page di questo progetto viene inserito automaticamente, a meno che tu non lo disattivi qui sopra. I visitatori che non provengono da una campagna continuano a vedere il numero normale.
+a5113	Chiamate per fonte
+a5114	{from} – {to}
+a5115	Ultimi 30 giorni
+a5116	Chiamate
+a5117	{answered} con risposta · {missed} perse
+a5118	Visite con numero dedicato
+a5119	Fonte / mezzo / campagna
+a5120	Con risposta
+a5121	Perse
+a5122	Durata media
+a5123	Chiamanti
+a5124	Ancora nessuna chiamata di provenienza nota. Compaiono non appena qualcuno chiama un numero di tracciamento o del pool.
+a5125	I numeri sono gestiti dall'agenzia o dai membri con accesso alle impostazioni.
+a5126	Vuoi restituire {v0} a Twilio? Dopo non sarà possibile recuperare il numero.
+a5127	Numero rilasciato
+a5128	La telefonia non è ancora configurata. Inserisci prima Account SID e Auth Token (Impostazioni → Telefonia), poi potrai acquistare e assegnare i numeri.
+a5129	Numeri di telefono
+a5130	Ogni numero porta a un menu telefonico, a un gruppo, a una persona o a un cellulare, oppure al flusso normale.
+a5131	Chiamate / 30 giorni
+a5132	Rilascia {number}
+a5133	Restituisci a Twilio
+a5134	Flusso normale
+a5135	· Campagna {v0}
+a5136	Ancora nessun numero. Inserisci i tuoi numeri Twilio nelle impostazioni di telefonia o acquistane uno qui.
+a5137	Restituito:
+a5138	Automatico
+a5139	– nessuna connessione
+a5140	Questo provider non ha un elenco di voci: inserisci la voce come testo.
+a5141	Voce
+a5142	L'ID voce del provider. Vuoto = voce predefinita del provider.
+a5143	Voce predefinita
+a5144	Caricamento…
+a5145	{length} voci
+a5146	Carica voci
+a5147	Testa voce
+a5148	Pronuncia questo testo con le impostazioni qui sopra (le modifiche non salvate valgono già).
+a5149	Lettura in corso…
+a5150	Riproduci
+a5151	Modello predefinito
+a5152	caratteri ·
+a5153	Non è stato registrato nulla.
+a5154	(nulla riconosciuto)
+a5155	Questo browser non può registrare (test del microfono non possibile).
+a5156	Termina registrazione
+a5157	Riconoscimento…
+a5158	Testa microfono
+a5159	● Registrazione in corso: di' una frase
+a5160	Ancora nessuna chiamata con la tua voce: qui compariranno i tempi di risposta.
+a5161	tipico (mediana)
+a5162	il 5% più lento
+a5163	Riconoscimento vocale
+a5164	Risposta IA
+a5165	Sintesi vocale
+a5166	Turni interrotti
+a5167	Quando
+a5168	Percorso
+a5169	Riconoscimento
+a5170	IA
+a5171	Live
+a5172	Turni
+a5173	· interrotta
+a5174	Parla e ascolta con il tuo provider (BYOK): sintesi vocale per l'agente IA e il telefono, riconoscimento vocale per il tasto microfono e i messaggi in segreteria. Le chiavi si trovano in
+a5175	Provider IA
+a5176	; i costi passano dal tuo account presso il provider.
+a5177	Nessun provider vocale ancora connesso. In
+a5178	aggiungi ad es. OpenAI, ElevenLabs, Deepgram, Cartesia, Azure, Google o un server vocale locale (Kokoro, Whisper). Senza provider resta tutto come prima.
+a5179	non connesso
+a5180	Provider
+a5181	Automatico usa l'assegnazione “Sintesi vocale” in Provider IA.
+a5182	Modello (facoltativo)
+a5183	Vuoto = predefinito della connessione.
+a5184	ad es. gpt-4o-mini-tts
+a5185	Velocità: {v0}×
+a5186	Non tutti i provider possono cambiare la velocità.
+a5187	Velocità del parlato
+a5188	Istruzioni di stile (facoltativo)
+a5189	Solo OpenAI gpt-4o-mini-tts: “Cordiale, calmo, come al telefono in uno studio medico.”
+a5190	Automatico usa l'assegnazione “Trascrizione” in Provider IA.
+a5191	ad es. gpt-4o-transcribe, nova-3
+a5192	Telefono (agente telefonico IA)
+a5193	Voce e ascolto al telefono
+a5194	Twilio (predefinito): voci tedesche di Amazon Polly e Google
+a5195	Provider proprio: la tua voce e il tuo riconoscimento vocale
+a5196	Trasmissione
+a5197	Streaming live: Twilio apre una connessione WebSocket al tuo server (serve un indirizzo https pubblico). Turni registrati: dopo ogni frase l'audio viene registrato e riconosciuto, poi si riproduce la risposta, senza interruzioni.
+a5198	Al telefono usa un provider o una voce diversi da quelli qui sopra
+a5199	Provider della voce al telefono
+a5200	Provider del riconoscimento vocale
+a5201	Voce al telefono (facoltativo)
+a5202	come sopra
+a5203	Modelli (facoltativo)
+a5204	Riconoscimento
+a5205	Fai parlare ElevenLabs via WebSocket (avvio ancora più rapido)
+a5206	Pausa prima che l'agente risponda: {endpoint_ms} ms
+a5207	Per quanto tempo chi chiama deve tacere perché l'agente capisca che ha finito.
+a5208	Pausa prima della risposta
+a5209	Chi chiama può interrompere l'agente
+a5210	“Un momento, per favore” quando la risposta richiede più tempo
+a5211	Prossima chiamata
+a5212	(con le impostazioni salvate)
+a5213	Voce Twilio (predefinita).
+a5214	· Voce:
+a5215	· Riconoscimento:
+a5216	(live)
+a5217	(per frase)
+a5218	Mancano ancora l'accesso a Twilio e il numero (Impostazioni → Telefonia).
+a5219	L'agente telefonico IA richiede l'assistente IA attivo (Impostazioni → Telefonia).
+a5220	Se il tuo provider si blocca durante una chiamata, continua a parlare Twilio: la chiamata non resta mai muta.
+a5221	Tempi di risposta delle ultime chiamate
+a5222	HyperLevel Agent
+a5223	Tasto microfono nella finestra dell'agente: registra, riconosci, controlla il testo e invia. Ognuno può impostarlo a modo suo. Le modifiche al CRM le confermi sempre tu: i comandi vocali non confermano nulla.
+a5224	Leggi ad alta voce le risposte dell'agente (predefinito per tutti)
+a5225	Invia subito il testo riconosciuto, senza controllarlo prima
+a5226	Segreteria
+a5227	Trascrivi i messaggi in segreteria con il tuo riconoscimento vocale
+a5228	Aggiungi un breve riepilogo con il passo successivo (usa l'assistente IA)
+a5229	Il testo compare sulla chiamata e nella posta in arrivo. Disattiva quindi la trascrizione di Twilio (Impostazioni → Telefonia).
+a5230	Utilizzo degli ultimi
+a5231	giorni
+a5232	caratteri pronunciati (
+a5233	richieste) ·
+a5234	registrazioni riconosciute ·
+a5235	chiamate con la tua voce ({v0} min)
+a5236	La fatturazione avviene presso il provider; qui vedi solo quanto ha richiesto HyperLevel.
+a5237	Orario: {name}
+a5238	Nuovo orario
+a5239	Ad esempio “Ufficio” o “Assistenza, giorni feriali”.
+a5240	Orari di apertura
+a5241	{label}: da
+a5242	{label}: a
+a5243	Rimuovi fascia oraria
+a5244	＋ Aggiungi pausa
+a5245	Una fascia oraria a cavallo della mezzanotte (dalle 22:00 alle 02:00) vale fino al mattino successivo.
+a5246	Festività
+a5247	Le festività nazionali valgono come giorni di chiusura
+a5248	Regione
+a5249	Senza selezione valgono solo le festività nazionali.
+a5250	solo nazionali
+a5251	Per controllo
+a5252	Mostra le festività di quest'anno
+a5253	Festività e orari speciali personalizzati
+a5254	24-12 o 2026-12-24
+a5255	Nome, ad es. ferie aziendali
+a5256	chiuso
+a5257	Rimuovi voce
+a5258	Orario speciale
+a5259	Orario speciale da
+a5260	Orario speciale a
+a5261	＋ Voce
+a5262	“24-12” vale ogni anno, “2026-12-24” una sola volta. Le tue voci hanno la precedenza sulle festività nazionali.
+a5263	Orari
+a5264	Quando sei aperto, con pause, festività nazionali e orari speciali. Un menu telefonico controlla l'orario e si dirama di conseguenza.
+a5265	ora aperto
+a5266	ora chiuso
+a5267	Vuoi eliminare l'orario “{name}”?
+a5268	mai aperto
+a5269	Ancora nessun orario. Senza orario, un menu usa gli orari di apertura delle impostazioni di telefonia.
+a5270	Gruppo
+a5271	Gruppo: {name}
+a5272	Nuovo gruppo di squillo o coda
+a5273	ad es. Assistenza
+a5274	Chi chiama attende con la musica finché qualcuno è libero.
+a5275	Squilla un giro, poi scatta l'overflow.
+a5276	Coda (chi chiama attende)
+a5277	Gruppo di squillo (un giro)
+a5278	Distribuzione
+a5279	Membri
+a5280	Per le persone squilla il telefono nel browser, solo finché sono raggiungibili lì e non sono in ferie o in un'altra chiamata. I numeri squillano sempre.
+a5281	Ancora nessun membro del team in questo progetto.
+a5282	Aggiungi uno o più numeri, ad es. +49151…
+a5283	Numeri
+a5284	Aggiungi
+a5285	Telefono nel browser
+a5286	sposta su
+a5287	sposta giù
+a5288	Rimuovi {name}
+a5289	Durata dello squillo per tentativo (secondi)
+a5290	Attesa massima (secondi)
+a5291	Poi scatta l'overflow.
+a5292	Musica di attesa
+a5293	La tua musica si carica nella scheda “Audio”.
+a5294	Melodia integrata
+a5295	Messaggio prima dell'attesa (facoltativo)
+a5296	Tutti i collaboratori sono impegnati in altre chiamate.
+a5297	Annuncia la posizione in coda
+a5298	Quando scade l'attesa o nessuno è raggiungibile
+a5299	Se nessuno risponde
+a5300	Overflow
+a5301	Nome della casella vocale
+a5302	Annuncio relativo (facoltativo)
+a5303	{answered} con risposta
+a5304	Riagganciate in attesa
+a5305	{overflowed} tramite overflow
+a5306	Tempo di attesa
+a5307	massimo {v0}
+a5308	Risposta entro 20 s
+a5309	Gruppi di squillo e code
+a5310	Più persone o numeri per una chiamata: tutti insieme, uno dopo l'altro o a rotazione. In coda chi chiama sente la musica e la propria posizione finché qualcuno è libero.
+a5311	Nuovo gruppo
+a5312	Statistiche
+a5313	Vuoi eliminare “{name}”?
+a5314	Coda
+a5315	Gruppo di squillo
+a5316	Membro
+a5317	· Numero {v0}
+a5318	Ancora nessun gruppo. Crea un team che risponda insieme alle chiamate.
+a5319	Scegli un file MP3 o WAV.
+a5320	Caricato
+a5321	Registrazione creata
+a5322	Nuovo file audio
+a5323	Twilio riproduce MP3 e WAV. Annunci per i menu, musica per la coda, voicemail drop per il power dialer.
+a5324	ad es. Benvenuto del numero principale

@@ -1,0 +1,367 @@
+a10536	manuale
+a10537	Tag
+a10538	Workflow
+a10539	Acquisto
+a10540	Livello community
+a10541	inizia a breve
+a10542	in corso
+a10543	terminato
+a10544	Tedesco
+a10545	Inglese
+a10546	Francese
+a10547	Spagnolo
+a10548	Italiano
+a10549	Turco
+a10550	Polacco
+a10551	Olandese
+a10552	Portoghese
+a10553	Russo
+a10554	Ucraino
+a10555	Arabo
+a10556.one	{done} di {n} lezione
+a10556.other	{done} di {n} lezioni
+a10557	Link di accesso inviato
+a10558	Link di accesso salvato (invio email non configurato)
+a10559	Link di accesso
+a10560	L'invio email non è ancora configurato (Impostazioni → Email e SMS), quindi non è partita nessuna email. Per fare una prova puoi aprire questo link: vale 30 minuti e una sola volta.
+a10561	Lezione salvata
+a10562	Lezione
+a10563	Anteprima
+a10564	Salvato ✓
+a10565	Video
+a10566	✓ {kind} verrà incorporato nell'area membri
+a10567	Formato non riconosciuto: i membri ricevono un link al video.
+a10568	Link YouTube, Vimeo o Loom, oppure un file MP4 (https://…)
+a10569	Durata (minuti)
+a10570	Sblocca dopo … giorni
+a10571	dall'inizio del corso per il membro
+a10572	subito
+a10573	Modulo
+a10574	Pubblicato (visibile ai membri)
+a10575	Testo
+a10576	Di cosa parla questa lezione?
+a10577	Download
+a10578	Eliminare la lezione “{title}”? I relativi progressi andranno persi.
+a10579	Elimina lezione
+a10580	Anteprima: {title}
+a10581	Modulo salvato
+a10582	Vale per tutte le lezioni del modulo (ad es. 7 = una settimana dopo l'inizio del corso). Le singole lezioni possono sbloccarsi anche più tardi.
+a10583	Pubblicato
+a10584.one	Eliminare il modulo “{title}” con {n} lezione?
+a10584.other	Eliminare il modulo “{title}” con {n} lezioni?
+a10585	Elimina modulo
+a10586	La lezione ha modifiche non salvate. Scartarle?
+a10587	· dal giorno {n}
+a10588	Sposta su il modulo
+a10589	Sposta giù il modulo
+a10590	dal giorno {n}
+a10591	Sposta su la lezione
+a10592	Sposta giù la lezione
+a10593	+ Lezione
+a10594	+ Modulo
+a10595	Scegli a sinistra una lezione o un modulo.
+a10596	File video
+a10597	Lezione {n}
+a10598	Modulo {n}
+a10599	Accesso concesso
+a10600	Aveva già accesso
+a10601	Aggiungi partecipante
+a10602	Cerca contatto
+a10603	Nome o email
+a10604	Concedi accesso
+a10605	Oppure aggiungi una nuova persona tramite email (crea il contatto se non esiste ancora):
+a10606	Nome (facoltativo)
+a10607	+ Partecipante
+a10608	Con accesso
+a10609	Accesso revocato
+a10610	L'accesso viene concesso anche in automatico tramite tag, acquisti e workflow (Impostazioni e accesso).
+a10611	Partecipanti
+a10612	Partecipanti ({n})
+a10613	Tramite
+a10614	Dal
+a10615	Avanzamento
+a10616	Ultima attività
+a10617	completato
+a10618	mai
+a10619	Invia link di accesso via email
+a10620	Revocare l'accesso a {name}?
+a10621	Revoca
+a10622	Accesso ripristinato
+a10623	Ripristina accesso
+a10624	Aggiungi il primo partecipante
+a10625	Non è stato revocato l'accesso a nessuno.
+a10626	Ancora nessun partecipante.
+a10627.one	Salvato: {n} contatto con il tag ha ora accesso
+a10627.other	Salvato: {n} contatti con il tag hanno ora accesso
+a10628	Corso
+a10629	Indirizzo nell'area membri
+a10630	Markdown consentito (**grassetto**, elenchi, link)
+a10631	Immagine di copertina (16:9)
+a10632	Bozza (i membri non la vedono)
+a10633	Accesso
+a10634	Accesso con questi tag
+a10635	Chi riceve uno di questi tag (modulo, workflow, importazione, acquisto) ottiene subito l'accesso, ad es. corso:il-mio-corso o acquisto:prodotto.
+a10636	Tag rimosso → accesso rimosso (solo se era arrivato tramite il tag)
+a10637	Accesso con l'acquisto di questi prodotti
+a10638	Ancora nessun prodotto creato (Fatturato → Prodotti).
+a10639	Inoltre: a mano in “Partecipanti”, con l'azione di workflow “Concedi accesso al corso” o tramite API/MCP.
+a10640	Invia un'email di benvenuto quando viene concesso l'accesso
+a10641	Oggetto
+a10642	Segnaposto: {{contact.first_name}}, {{course.title}}, {{portal_url}}, {{location.name}}
+a10643	Copia in un altro cliente…
+a10644	Copiato in {name}: con tutti i moduli e le lezioni, senza partecipanti
+a10645	Eliminare il corso “{title}” con tutte le lezioni, i partecipanti e i progressi?
+a10646	Corso eliminato
+a10647	Elimina corso
+a10648	Torna ai corsi
+a10649	Corso pubblicato
+a10650	Il corso è di nuovo in bozza
+a10651.one	{n} lezione ·
+a10651.other	{n} lezioni ·
+a10652.one	{n} partecipante ·
+a10652.other	{n} partecipanti ·
+a10653	nell'area membri ↗
+a10654	← Corsi
+a10655	Imposta come bozza
+a10656	Pubblica
+a10657	Contenuto
+a10658	Discussione
+a10659	Recensioni
+a10660	Cohort
+a10661	Analisi
+a10662	Impostazioni e accesso
+a10663	Area membri
+a10664	Indirizzo
+a10665	Apri ↗
+a10666	· I membri accedono con la propria email e ricevono un link di accesso (valido 30 minuti, utilizzabile una sola volta), senza password. Per questo l'invio email deve essere configurato in Impostazioni → Email e SMS.
+a10667	Indirizzo breve personalizzato (facoltativo)
+a10668	ad es. academy → /portal/academy
+a10669	academy
+a10670	Messaggio di benvenuto
+a10671	Compare nella pagina di accesso e sopra i corsi.
+a10672	Aspetto
+a10673	Vuoto = branding del sub-account (logo e colore dalle impostazioni dell'agenzia).
+a10674	Reimposta
+a10675	Logo
+a10676	Attualmente: logo del sub-account.
+a10677	Email di supporto
+a10678	Mostrata ai membri in caso di domande.
+a10679	Corsi
+a10680	Corsi online con area membri: accesso tramite tag, acquisto, workflow o a mano
+a10681	Libreria video
+a10682	+ Nuovo corso
+a10683	Percorsi formativi
+a10684	Live
+a10685.one	{n} modulo ·
+a10685.other	{n} moduli ·
+a10686.one	{n} lezione
+a10686.other	{n} lezioni
+a10687	 · {n} min
+a10688.one	{n} partecipante
+a10688.other	{n} partecipanti
+a10689	 · {n} completati
+a10690	Crea il primo corso
+a10691	Ancora nessun corso. Crea moduli e lezioni con video, testo e download: i membri imparano nella propria area membri.
+a10692	Nuovo corso
+a10693	Parte come bozza con un primo modulo e una lezione.
+a10694	ad es. Social Media Kickstart
+a10695	Toglie l'accesso al contatto; i suoi progressi restano salvati.
+a10696	Concede al contatto l'accesso al corso. Il contatto accede all'area membri con la propria email.
+a10697	qualsiasi corso
+a10698	revocato
+a10699.one	{done}/{n} lezione ·
+a10699.other	{done}/{n} lezioni ·
+a10700	ultimo accesso {time}
+a10701	non ha ancora effettuato l'accesso
+a10702	· tramite {source}
+a10703	Invia link di accesso
+a10704	Revocare l'accesso a “{title}”?
+a10705	revoca
+a10706	ripristina accesso
+a10707	Nessuno.
+a10708	Concedi accesso al corso…
+a10709	Concedi accesso al corso
+a10710	La tua risposta (compare con il badge “Docente”, la persona riceve una notifica)
+a10711	Risposta
+a10712	Risposta pubblicata
+a10713	Rispondi
+a10714	Docente
+a10715	nascosto
+a10716	senza risposta
+a10717	Modifica risposta
+a10718	Mostra
+a10719	Nascondi
+a10720.one	Eliminare il commento con {n} risposta?
+a10720.other	Eliminare il commento con {n} risposte?
+a10721	Eliminare il commento?
+a10722	La discussione è disattivata per questo corso (Impostazioni e accesso). I commenti esistenti restano salvati.
+a10723	Domande senza risposta
+a10724	Tutti i commenti
+a10725	Nascosti
+a10726	Tutte le lezioni
+a10727	Cerca…
+a10728	Cerca nei commenti
+a10729	Nessuna domanda senza risposta: ottimo lavoro.
+a10730	Nessun commento trovato.
+a10731	Di nuovo visibile
+a10732	{n} stelle su 5
+a10733	pubblicata
+a10734	in attesa di approvazione
+a10735	rifiutata
+a10736	La tua risposta:
+a10737	Risposta alla recensione
+a10738	Risposta pubblica del docente
+a10739	Ritirata
+a10740	Ritira
+a10741	Rifiuta
+a10742	Modifica risposta
+a10743	Risposta salvata
+a10744	Eliminare definitivamente la recensione?
+a10745.one	{n} recensione pubblicata
+a10745.other	{n} recensioni pubblicate
+a10746	 · {n} in attesa di approvazione
+a10747	Distribuzione delle stelle
+a10748	Tutte le recensioni
+a10749	In attesa di approvazione
+a10750	Rifiutate
+a10751	Le recensioni sono disattivate per questo corso.
+a10752	Le nuove recensioni compaiono subito.
+a10753	Le nuove recensioni compaiono solo dopo la tua approvazione.
+a10754	Nessuna recensione in questa vista.
+a10755	Cohort salvata
+a10756	Modifica cohort
+a10757	Nuova cohort
+a10758	ad es. “Autunno 2026”
+a10759	Inizio
+a10760	Lo sblocco graduale (drip) si calcola da questo giorno.
+a10761	Fine (facoltativo)
+a10762	Posti (0 = illimitati)
+a10763	illimitati
+a10764	Gruppo community (facoltativo)
+a10765	I membri della cohort vedono nella pagina del corso un link a questa chat.
+a10766	Nessuno
+a10767	Canale
+a10768	Primo canale del gruppo
+a10769	Aggiunto alla cohort
+a10770	Partecipanti: {name}
+a10771	Email della persona
+a10772	Aggiungi
+a10773	Se necessario crea il contatto e l'accesso al corso. Chi è già nel corso viene spostato in questa cohort.
+a10774	Ancora nessuno in questa cohort.
+a10775	Rimosso dalla cohort
+a10776	+ Cohort
+a10777	Una cohort è un gruppo che inizia insieme. Lo sblocco dei moduli (“dopo … giorni”) si calcola quindi dall'inizio della cohort invece che dal giorno di iscrizione.
+a10778	 I nuovi partecipanti finiscono automaticamente nella prossima cohort aperta.
+a10779	 Assegnazione automatica: Impostazioni e accesso.
+a10780	Ancora nessuna cohort. Senza cohort lo sblocco si calcola dall'iscrizione.
+a10781	al completo
+a10782	Chat community
+a10783	 fino al {date}
+a10784	 di {n}
+a10785	Eliminare la cohort “{name}”? I partecipanti mantengono l'accesso al corso, ma lo sblocco si calcola dalla loro iscrizione.
+a10786	Cohort eliminata
+a10787	Errore {status}
+a10788	Tutti i partecipanti
+a10789	Cohort: {name}
+a10790	Scarica in CSV
+a10791	hanno iniziato
+a10792	hanno completato il corso
+a10793	Avanzamento medio
+a10794	h
+a10795	Tempo di visione (media {min} min a persona)
+a10796.one	{n} recensione
+a10796.other	{n} recensioni
+a10797	, {n} in attesa
+a10798	Commenti
+a10799	, {n} senza risposta
+a10800	La maggior parte abbandona a “{title}”: tra chi ha aperto la lezione precedente, {pct} non apre questa.
+a10801	Lezioni
+a10802	Ancora nessuna lezione pubblicata.
+a10803	Aperture
+a10804	Completamenti
+a10805	Abbandono
+a10806	Video visto
+a10807	Dove abbandonano?
+a10808.one	Quota di {n} spettatore che raggiunge ogni sezione
+a10808.other	Quota di {n} spettatori che raggiungono ogni sezione
+a10809	Quota di spettatori che raggiungono la sezione (inizio a sinistra, fine a destra)
+a10810	Risultati dei quiz
+a10811	Quiz
+a10812	Tentativi
+a10813	Punteggio medio
+a10814	Media dei migliori tentativi
+a10815	Superato (da {pct})
+a10816	Ultime 12 settimane
+a10817	Nuovi partecipanti e completamenti a settimana
+a10818	Settimana dal {date}: {enrolled} nuovi, {completed} completati
+a10819	Blu: nuovi partecipanti, verde: completamenti. “Abbandono” è la quota di chi ha aperto la lezione precedente ma non questa.
+a10820	Impostazioni salvate
+a10821	Discussione, recensioni, cohort
+a10822	Discussione sotto le lezioni
+a10823	Recensioni dei partecipanti
+a10824	Mostra le recensioni solo dopo la mia approvazione
+a10825	Recensioni da …% di avanzamento
+a10826	Assegna automaticamente i nuovi partecipanti alla prossima cohort aperta
+a10827	Caricamento incompleto
+a10828	HLS
+a10829	Generazione HLS…
+a10830	HLS non riuscito
+a10831	Sottotitoli IA in corso…
+a10832	Sottotitoli
+a10833	In caricamento
+a10834	Nessuna copertina
+a10835	Sottotitoli salvati
+a10836	Copertina salvata
+a10837	Nome salvato
+a10838	File non leggibile
+a10839	Il file dei sottotitoli supera 1 MB
+a10840	Il caricamento non è completo ({done} di {total}). Carica di nuovo lo stesso file: riprende dal punto in cui si era fermato.
+a10841	Copertina
+a10842	Serve ffmpeg sul server
+a10843	Copertina presa dal video
+a10844	Usa l'immagine alla posizione attuale
+a10845	Carica un'immagine tua
+a10846	ffmpeg non è installato su questo server: le copertine si possono solo caricare e il video viene distribuito come MP4 con richieste Range.
+a10847	, IA
+a10848	Elimina sottotitoli {label}
+a10849	Eliminare i sottotitoli “{label}”?
+a10850	Sottotitoli eliminati
+a10851	Ancora nessun sottotitolo. I membri possono attivarli e disattivarli nel player.
+a10852	Nome visualizzato (facoltativo)
+a10853	File WebVTT o SRT
+a10854	Impostazioni → Provider IA: configura il riconoscimento vocale
+a10855	Trascrizione in corso: ci vogliono alcuni minuti
+a10856	L'IA sta trascrivendo…
+a10857	Genera sottotitoli con l'IA
+a10858	Ultimo tentativo non riuscito:
+a10859	I sottotitoli IA usano il riconoscimento vocale configurato in Impostazioni → Provider IA (funzione “Riconoscimento vocale”). Senza, puoi comunque caricare un file.
+a10860	Streaming
+a10861	Conversione in corso
+a10862	Rigenera HLS
+a10863	Converti in HLS (360p/720p…)
+a10864	Con HLS la qualità si adatta alla connessione. Senza HLS il player riproduce direttamente il file MP4: per la maggior parte dei corsi basta.
+a10865	Usato in
+a10866.one	Eliminare il video “{name}”? Verrà rimosso da {n} lezione.
+a10866.other	Eliminare il video “{name}”? Verrà rimosso da {n} lezioni.
+a10867	Eliminare il video “{name}”?
+a10868	Video eliminato
+a10869	Elimina video
+a10870	Il video supera {n} MB (limite: PGHL_COURSE_VIDEO_MB)
+a10871	Video caricato
+a10872	Scegli video
+a10873	Carica video
+a10874	o trascinalo qui. MP4, MOV, WebM, MKV o Ogg, fino a {max}. I file grandi vengono caricati a blocchi; se la connessione cade, lo stesso caricamento riprende da lì.
+a10875	ffmpeg non è installato su questo server. I video funzionano comunque (MP4 con richieste Range); copertina dal video, HLS e sottotitoli IA richiedono ffmpeg.
+a10876	I membri ricevono solo link personali di breve durata ({h} h): il video non può essere incorporato in altri siti.
+a10877	Ancora nessun video caricato.
+a10878	 · {pct} caricato
+a10879	Scegli
+a10880	Dettagli
+a10881	Video ospitato
+a10882	Un tuo file video con ripresa dal punto raggiunto, velocità di riproduzione, sottotitoli e link personali. Ha la precedenza sul link qui sotto.
+a10883	Video…
+a10884	Nessun video selezionato
+a10885	Cambia video
+a10886	Scegli o carica un video
+a10887	Capitoli
+a10888	Una riga per capitolo: “0:00 Introduzione”. Nel player i membri possono saltare direttamente a quel punto.

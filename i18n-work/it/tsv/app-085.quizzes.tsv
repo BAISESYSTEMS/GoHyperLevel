@@ -1,0 +1,239 @@
+a16769	Una risposta corretta
+a16770	Più risposte corrette
+a16771	Vero o falso
+a16772	Dopo il superamento
+a16773	Dopo ogni tentativo
+a16774	Mai
+a16775	Quando il corso è completato
+a16776	Quando un determinato quiz è superato
+a16777	Solo manualmente
+a16778	Superato
+a16779	Da rivedere
+a16780	Non superato
+a16781	Testo e/o file
+a16782	Solo testo
+a16783	Solo file
+a16784	Domanda
+a16785	Sposta su
+a16786	Sposta giù
+a16787	Tipo
+a16788	Domanda *
+a16789	Risposta corretta
+a16790	La risposta {v0} è corretta
+a16791	Risposta {v0}
+a16792	Rimuovi risposta
+a16793	+ Risposta
+a16794	L'affermazione è…
+a16795	Risposte corrette (una per riga)
+a16796	Maiuscole/minuscole, punteggiatura finale e spazi non contano. Vuoto = verifichi ogni risposta a mano.
+a16797	Verifica sempre a mano
+a16798	Punti e spiegazione
+a16799	Punti
+a16800	Spiegazione (mostrata dopo il tentativo)
+a16801	Scegli un corso e una lezione.
+a16802	Almeno una domanda.
+a16803	Ogni domanda deve avere un testo.
+a16804	Quiz salvato
+a16805	Quiz: {title}
+a16806	Nuovo quiz
+a16807	Corso *
+a16808	Scegli un corso…
+a16809	Lezione *
+a16810	Il quiz sostituisce il contenuto di questa lezione. Crea prima la lezione nel corso.
+a16811	Scegli una lezione…
+a16812	Scegli prima il corso
+a16813	Test di conoscenza sul modulo 1
+a16814	Introduzione e regole
+a16815	Introduzione (facoltativa)
+a16816	Soglia minima (%)
+a16817	Tentativi (0 = illimitati)
+a16818	Mostra le soluzioni
+a16819	La lezione successiva resta bloccata finché il quiz non è superato
+a16820	Mescola domande e risposte
+a16821	Domande ({length})
+a16822	+ Domanda
+a16823	Reimpostare tutti i tentativi di {name}? La persona potrà ricominciare il quiz.
+a16824	Tentativi reimpostati
+a16825	Tentativi: {title}
+a16826	Reimposta
+a16827	· Tentativo
+a16828	Nessuno ha ancora provato il quiz.
+a16829	Eliminare il quiz “{title}” con tutti i tentativi? La lezione resterà vuota.
+a16830	Quiz eliminato
+a16831	Quiz
+a16832	Un quiz è una lezione con domande. Si corregge da solo e, se vuoi, blocca la lezione successiva finché non viene superato.
+a16833	da verificare
+a16834	Tentativi
+a16835	{max_attempts} tentativi
+a16836	· blocca la lezione successiva
+a16837	Persona
+a16838	Crea il primo quiz
+a16839	Ancora nessun quiz. Crealo in una lezione del tuo corso.
+a16840	Quiz e certificati
+a16841	Verifica le conoscenze, valuta i compiti e rilascia certificati, direttamente nei tuoi corsi.
+a16842	Vai ai corsi
+a16843	Consegna
+a16844	in attesa della tua verifica.
+a16845	Verifica ora
+a16846	Compiti
+a16847	Verifica
+a16848	Certificati
+a16849	Impossibile leggere il file
+a16850	scelto ✓
+a16851	Scegli il quiz.
+a16852	Modello salvato
+a16853	Certificato: {name}
+a16854	Nuovo modello di certificato
+a16855	Anteprima (PDF)
+a16856	Nome del modello
+a16857	Per il corso
+a16858	Vuoto = per ogni corso senza un proprio modello.
+a16859	Tutti i corsi
+a16860	Rilascia
+a16861	Quiz
+a16862	Scegli un quiz…
+a16863	Il modello è attivo
+a16864	Aspetto
+a16865	Riga sopra il nome
+a16866	Testo sotto il nome
+a16867	Segnaposto: {{course}} corso, {{name}} nome, {{date}} data, {{score}} risultato
+a16868	Ente rilasciante (azienda)
+a16869	Firma: nome
+a16870	Firma: qualifica
+a16871	Colore d'accento
+a16872	Formato
+a16873	Orizzontale
+a16874	Verticale
+a16875	Numerazione
+a16876	Logo (PNG o JPG)
+a16877	Firma come immagine (PNG o JPG)
+a16878	Piè di pagina (facoltativo)
+a16879	Indica il risultato del quiz sul certificato
+a16880	Al rilascio, invia per email con link al PDF e pagina di verifica
+a16881	Rilascia certificato
+a16882	Cerca persona *
+a16883	Nome o email
+a16884	Cambia
+a16885	Modello
+a16886	Vuoto = il modello del corso.
+a16887	Predefinito
+a16888	Eliminare il modello “{name}”? I certificati già rilasciati restano validi.
+a16889	Modello eliminato
+a16890	Revocare il certificato {number}? La pagina di verifica lo mostrerà come non valido. Motivo (facoltativo):
+a16891	Certificato revocato
+a16892	Email inviata
+a16893	Modelli
+a16894	Aspetto e momento del rilascio. Senza un modello, un corso non rilascia certificati.
+a16895	+ Modello
+a16896	tutti i corsi
+a16897	Crea il primo modello
+a16898	Ancora nessun modello: non vengono rilasciati certificati.
+a16899	Certificati rilasciati
+a16900	Ognuno ha un numero, un PDF e una pagina di verifica pubblica.
+a16901	Rilascia a mano
+a16902	Pagina di verifica
+a16903	Invia di nuovo
+a16904	Revoca
+a16905	· revocato: {revoked_reason}
+a16906	Ancora nessun certificato rilasciato.
+a16907	Suggerimento: crea un modello per un corso, scegli “Quando il corso è completato” e guarda l'anteprima. Poi il corso rilascerà i certificati da solo.
+a16908	Compito salvato
+a16909	Compito: {title}
+a16910	Nuovo compito
+a16911	Il compito sostituisce il contenuto di questa lezione.
+a16912	Compito pratico: il tuo progetto
+a16913	Istruzioni
+a16914	Markdown è consentito: **grassetto**, elenchi, link.
+a16915	Consegna
+a16916	La lezione risulta completata solo quando la consegna è superata
+a16917	La lezione successiva resta bloccata finché il compito non è superato
+a16918	Feedback inviato
+a16919	Feedback per la persona (facoltativo)
+a16920	Consegne: {title}
+a16921	· Consegna
+a16922	File
+a16923	Feedback:
+a16924	Ancora nessuna consegna.
+a16925	Eliminare il compito “{title}” con tutte le consegne?
+a16926	Compito eliminato
+a16927	I partecipanti consegnano un testo o un file; tu controlli le consegne e dai un feedback.
+a16928	+ Nuovo compito
+a16929	Consegne (
+a16930	superate ·
+a16931	in attesa di verifica
+a16932	Crea il primo compito
+a16933	Ancora nessun compito. Creane uno in una lezione del tuo corso.
+a16934	Valutazione salvata
+a16935	, tentativo
+a16936	(nessuna risposta)
+a16937	Risposta attesa:
+a16938	Nota:
+a16939	✓ Corretto
+a16940	✕ Sbagliato
+a16941	Feedback (facoltativo)
+a16942	Completa la valutazione
+a16943	Risposte brevi nei quiz
+a16944	Risposte che valuti a mano. Il risultato del quiz è definitivo solo dopo.
+a16945	Nessuna risposta breve ti aspetta.
+a16946	Consegne dei compiti
+a16947	Verifica la consegna e dai un feedback.
+a16948	, consegna
+a16949	Nessuna consegna ti aspetta.
+a16950	Hai verificato tutto: riceverai una notifica appena arriva qualcosa di nuovo.
+a16951	Tutte le valutazioni
+a16952	{n} su 5
+a16953	Periodo
+a16954	Ultimi 30 giorni
+a16955	Ultimi 90 giorni
+a16956	Ultimo anno
+a16957	Soddisfazione media
+a16958	{count} valutazioni
+a16959	Soddisfatti (4–5)
+a16960	Tasso di risposta
+a16961	{sent} sondaggi inviati
+a16962	Distribuzione
+a16963	{n} su 5: {v0}
+a16964	Valutazione
+a16965	Ticket
+a16966	Responsabile
+a16967	Ancora nessuna valutazione. Dopo la risoluzione di un ticket, il contatto riceve automaticamente un link (Impostazioni → Assistenza → Soddisfazione).
+a16968	Modifica sondaggio NPS
+a16969	Nuovo sondaggio NPS
+a16970	Nome (interno)
+a16971	NPS autunno
+a16972	Canale
+a16973	Ai contatti con uno di questi tag
+a16974	Oggetto
+a16975	Messaggio
+a16976	Domanda (nella pagina del sondaggio)
+a16977	…o da una smart list
+a16978	– nessuna –
+a16979	Risposte: {name}
+a16980	Ancora nessuna risposta.
+a16981	Inviare ora il sondaggio “{name}” a tutti i contatti corrispondenti? Chi l'ha già ricevuto non lo riceverà di nuovo.
+a16982	Contatti a cui verrà inviato il sondaggio: {queued} ({audience} nel pubblico).
+a16983	+ Sondaggio NPS
+a16984	Tag: {v0}
+a16985	Smart list
+a16986	nessun pubblico
+a16987	invio in corso
+a16988	NPS
+a16989	Promotori {promoters}, passivi {passives}, detrattori {detractors}
+a16990	Promotori (9–10) ·
+a16991	Passivi ·
+a16992	Detrattori (0–6) ·
+a16993	Scrivi ai nuovi contatti
+a16994	Risposte
+a16995	Eliminare “{name}” con le relative risposte?
+a16996	Crea il primo sondaggio NPS
+a16997	Net Promoter Score: chiedi ai tuoi clienti via email o SMS con quale probabilità ti consiglierebbero.
+a16998	Sondaggi
+a16999	Soddisfazione dopo i ticket risolti (CSAT) e passaparola (NPS)
+a17000	{score} su {max} punti
+a17001	{n} domande · soglia {percent}%
+a17002	illimitati
+a17003	{attempts} tentativi · {passed} superati
+a17004	{n} rilasciati
+a17005	{{nps_link}} diventa il link personale al sondaggio; inoltre {{contact.first_name}}, {{location.name}}. I contatti con “Non disturbare” non ricevono nulla.
+a17006.one	{n} persona
+a17006.other	{n} persone

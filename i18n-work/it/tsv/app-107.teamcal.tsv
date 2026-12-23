@@ -1,0 +1,214 @@
+a20599	{l}: da
+a20600	{l}: a
+a20601	Impostazioni del team salvate
+a20602	Tipo di calendario
+a20603	Host
+a20604	Partecipano tutti
+a20605	Quando è prenotabile un orario?
+a20606	Disponibilità: ogni orario in cui almeno una persona è libera. Equamente: solo finché la persona libera non è nettamente avanti rispetto alle altre.
+a20607	Massima disponibilità
+a20608	Distribuisci equamente
+a20609	Distribuzione
+a20610	Ponderata: chi ha più peso riceve in proporzione più appuntamenti.
+a20611	Uguale
+a20612	In base al peso
+a20613	Posti per appuntamento
+a20614	Lista d'attesa quando è tutto esaurito
+a20615	Margine
+a20616	Vuoto = come nel calendario, sotto “Generale”.
+a20617	Margine prima (min)
+a20618	come calendario
+a20619	Margine dopo (min)
+a20620	Stripe non è ancora connesso.
+a20621	Impostazioni → Stripe
+a20622	– solo allora si può attivare il pagamento alla prenotazione.
+a20623	Pagamento alla prenotazione
+a20624	Nessuno: l'appuntamento è gratis
+a20625	Prezzo intero in anticipo
+a20626	Acconto in anticipo
+a20627	Prezzo (lordo)
+a20628	Quanto paga il cliente per l'intero appuntamento
+a20629	Acconto (lordo)
+a20630	Si paga alla prenotazione
+a20631	Valuta
+a20632	Aliquota (%)
+a20633	Vuoto = valore predefinito delle impostazioni fattura
+a20634	Predefinito
+a20635	Descrizione in fattura
+a20636	Vuoto = nome del calendario
+a20637	Tieni riservato l'orario (minuti)
+a20638	Per questo tempo l'appuntamento resta riservato in attesa del pagamento. Poi torna libero.
+a20639	Annullamento: rimborso
+a20640	Vale se il cliente annulla entro il termine di annullamento (scheda “Video e regole”).
+a20641	Rimborsa automaticamente tramite Stripe
+a20642	Manuale: il team riceve un avviso
+a20643	Nessun rimborso
+a20644	L'appuntamento è valido solo dopo il pagamento. Poi viene creata una fattura pagata nell'area Fatture. Il testo su annullamento e rimborso lo scrivi nella scheda “Video e regole”.
+a20645	Link video
+a20646	Nessun link video
+a20647	Microsoft Teams
+a20648	Luogo o link fisso (da “Generale”)
+a20649	Annullamento e spostamento
+a20650	I clienti possono annullare online
+a20651	I clienti possono spostare online
+a20652	Annullamento fino a … ore prima
+a20653	0 = fino all'inizio
+a20654	Spostamento fino a … ore prima
+a20655	Testo su annullamento e rimborso
+a20656	Compare nella pagina di prenotazione e nella pagina dell'appuntamento, ad es. “Annullamento gratuito fino a 24 ore prima.”
+a20657	Testo del consenso
+a20658	Indica gli host nella conferma
+a20659	Più durate dell'appuntamento
+a20660	Altre durate tra cui scegliere (minuti)
+a20661	Per esempio 60, 90: i visitatori scelgono nella pagina di prenotazione. La durata sotto “Generale” è la prima scelta. Non disponibile per i calendari con pagamento.
+a20662	Più appuntamenti in una volta
+a20663	Appuntamenti per prenotazione (al massimo)
+a20664	1 = come finora. I visitatori scelgono più orari e li prenotano con un solo modulo: tutti o nessuno. Non disponibile per i calendari con pagamento.
+a20665	Ospiti
+a20666	Ospiti per prenotazione (al massimo)
+a20667	0 = disattivato. Gli ospiti ricevono un invito con l'appuntamento; non vengono salvati come contatti.
+a20668	Connesso: {v0}.
+a20669	Nessuno nel team ha ancora connesso un calendario (Impostazioni → Il mio account): fino ad allora non c'è nessun link.
+a20670	Zoom è connesso: per ogni appuntamento viene creato un meeting.
+a20671	Zoom non è ancora configurato.
+a20672	App → Connessioni dirette
+a20673	Il contatto riceve il luogo o il link fisso della scheda “Generale” (luogo / link del meeting).
+a20674	Ancora nessuno: scegli le persone qui sotto.
+a20675	(io)
+a20676	Google connesso
+a20677	Outlook connesso
+a20678	Nessun calendario connesso: contano solo gli appuntamenti creati qui
+a20679	non ancora collegato a questo calendario
+a20680	Peso di {name}
+a20681	Orari personali
+a20682	Orari
+a20683	Sposta su {name}
+a20684	Rimuovi {name}
+a20685	Il tuo calendario è collegato
+a20686	Collega il mio calendario
+a20687	Prenotabile solo negli orari personali (altrimenti valgono quelli del calendario)
+a20688	Aggiungi persona
+a20689	Aggiungi persona…
+a20690	Aggiungi
+a20691	Le persone compaiono qui quando hanno accesso all'area Calendario (Impostazioni → Team).
+a20692	La lista d'attesa è vuota. Quando si libera un posto, la prima persona riceve un'email con un link per prenotare.
+a20693	Lista d'attesa
+a20694	Posto offerto
+a20695	Le domande compaiono nella pagina di prenotazione sotto i dati di contatto. Le risposte si trovano nell'appuntamento, nella nota e nei workflow (
+a20696	Ancora nessuna domanda: per esempio “Di cosa si tratta?”.
+a20697	Domanda
+a20698	Opzioni di risposta (una per riga)
+a20699	Testo di aiuto (facoltativo)
+a20700	Campo obbligatorio
+a20701	Sposta su la domanda
+a20702	Sposta giù la domanda
+a20703	Elimina domanda
+a20704	+ Aggiungi domanda
+a20705	Condizione
+a20706	Chiedi solo se questa domanda…
+a20707	Salva prima le nuove domande a scelta, poi selezionale qui.
+a20708	Chiedi sempre
+a20709	… ha avuto questa risposta
+a20710	Le condizioni funzionano con una domanda precedente già salvata, a scelta o sì/no.
+a20711	Un modulo di routing fa una domanda, “Come possiamo aiutarti?”, e indirizza ciascuno al calendario giusto. La risposta compare poi nell'appuntamento.
+a20712	Come possiamo aiutarti?
+a20713	+ Modulo di routing
+a20714	Ancora nessun modulo di routing.
+a20715	Risposte
+a20716	Apri ↗
+a20717	Disattiva
+a20718	Attiva
+a20719	Eliminare “{name}”?
+a20720	(calendario eliminato)
+a20721	Modulo di routing {name}
+a20722	Modulo di routing: {name}
+a20723	Nuovo modulo di routing
+a20724	Nome (solo per te)
+a20725	Richiesta
+a20726	Introduzione (facoltativa)
+a20727	Risposta {v0}
+a20728	ad es. Vorrei un preventivo
+a20729	Rimuovi risposta
+a20730	+ Risposta
+a20731	Limiti di prenotazione
+a20732	Raggiunto il limite, il giorno (o l'intera settimana) scompare dalla pagina di prenotazione: gli appuntamenti annullati non contano. 0 = illimitato. Vale per gli appuntamenti singoli; i tipi di team seguono gli orari dei loro membri.
+a20733	Al massimo … prenotazioni al giorno
+a20734	Al massimo … prenotazioni a settimana (lun–dom)
+a20735	Giorni particolari
+a20736	Festività, ferie o aperture straordinarie per singole date. Sostituiscono gli orari settimanali in quel giorno; i giorni passati li rimuove l'app da sola.
+a20737	Chiuso (ad es. festività)
+a20738	Altri orari
+a20739	Rimuovi fascia oraria
+a20740	+ Fascia oraria
+a20741	Rimuovi {d}
+a20742	+ Aggiungi giorno
+a20743	Promemoria
+a20744	Fino a 5, ad es. 24 ore e 1 ora prima, via email e/o SMS. Se l'appuntamento è stato prenotato dopo il momento del promemoria, quel promemoria viene saltato; se più promemoria coincidono, viene inviato solo il successivo.
+a20745	Nessun provider SMS configurato: gli SMS vengono inviati solo dopo averne connesso uno. Vai in
+a20746	Impostazioni
+a20747	per connetterlo.
+a20748	Ore prima
+a20749	h prima
+a20750	SMS (nessun provider)
+a20751	Rimuovi promemoria
+a20752	+ Promemoria
+a20753	Email: oggetto
+a20754	Email: testo
+a20755	SMS: testo
+a20756	Mantieni il testo breve (max 480 caratteri). Vuoto = testo predefinito con appuntamento e link di gestione.
+a20757	Promemoria: {{calendar.name}} il {{appointment.start_text}}. Annulla/sposta: {{appointment.manage_url}}
+a20758	Invia messaggio di follow-up
+a20759	Invia un messaggio ai contatti che non si sono presentati
+a20760	Ore dopo la fine dell'appuntamento
+a20761	SMS (solo con un provider SMS configurato e un numero di telefono)
+a20762	Host
+a20763	Il link video è ancora in fase di creazione
+a20764	Il contatto ha ricevuto il luogo fisso del calendario
+a20765	Link video non riuscito
+a20766	Acconto
+a20767	Risposte ({length})
+a20768	Annullato: pagamento rimborsato
+a20769	Annullato: devi ancora rimborsare il pagamento nella dashboard di Stripe
+a20770	Appuntamento annullato
+a20771	Annulla appuntamento
+a20772	Il contatto riceve un'email, l'orario torna libero
+a20773	e gli host vengono informati
+a20774	Motivo (compare nell'email, facoltativo)
+a20775	Rimborsa il pagamento di
+a20776	tramite Stripe
+a20777	– la fattura viene poi stornata.
+a20778	Appuntamento spostato
+a20779	Sposta appuntamento
+a20780	Attualmente: {v0}
+a20781	Orari nel fuso {tz}
+a20782	Orari disponibili
+a20783	In questo giorno non c'è nulla di libero: scegli un altro giorno.
+a20784	Singolo
+a20785	Un tipo di appuntamento come finora: una persona o il team nel suo insieme.
+a20786	Round robin
+a20787	La prenotazione va a turno a una persona libera del team.
+a20788	Collettivo
+a20789	Tutti devono essere liberi: un appuntamento con tutti.
+a20790	Più partecipanti per appuntamento, con posti e lista d'attesa.
+a20791	Risposta breve
+a20792	Testo lungo
+a20793	Scelta (una)
+a20794	Casella di controllo
+a20795	Lunedì
+a20796	Martedì
+a20797	Mercoledì
+a20798	Giovedì
+a20799	Venerdì
+a20800	Sabato
+a20801	Domenica
+a20802	Domande
+a20803	Pagamento
+a20804	Follow-up dopo l'appuntamento
+a20805	Un messaggio di ringraziamento qualche ora dopo la fine, per gli appuntamenti confermati e per quelli segnati come “presente”, non per quelli annullati o mancati. Vale solo per gli appuntamenti che finiscono dopo l'attivazione. “Non disturbare” viene rispettato.
+a20806	Assente
+a20807	Parte subito quando imposti un appuntamento su “assente”, una volta per appuntamento, con il link per una nuova prenotazione ({{appointment.booking_url}}). “Non disturbare” viene rispettato.
+a20808	Pagato
+a20809	Pagamento condonato
+a20810	Rimborsato
+a20811	Rimborso in sospeso
+a20812	{name}: il link viene creato nel calendario {cal} connesso dell'host.

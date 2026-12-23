@@ -1,0 +1,218 @@
+a1022	). Connessi: calendari
+a1023	· profili aziendali
+a1024	· caselle email
+a1025	ID applicazione (client ID)
+a1026	Interfaccia di amministrazione di Microsoft Entra → Registrazioni app → Nuova registrazione
+a1027	Segreto client (valore)
+a1028	Certificati e segreti → Nuovo segreto client. Salvato cifrato.
+a1029	Tenant
+a1030	common = account aziendali e personali; organizations = solo account aziendali; oppure l'ID del tenant
+a1031	URI di reindirizzamento (piattaforma “Web”)
+a1032	Autorizzazioni API (delegate): Calendars.ReadWrite, offline_access, openid, email; per le caselle Mail.ReadWrite, Mail.Send (caselle condivise: .Shared). In alcuni tenant serve il consenso di un amministratore. Connessi: calendari
+a1033	Eliminare definitivamente?
+a1034	Eliminato definitivamente
+a1035	Cestino svuotato
+a1036	Elimina definitivamente
+a1037	Tutto il contenuto del cestino
+a1038	verrà ora eliminato davvero e
+a1039	non potrà più essere ripristinato
+a1040	Cestino
+a1041	Gli elementi eliminati restano qui {keep} giorni e si possono ripristinare con tutto ciò che vi è collegato.
+a1042	Cronologia
+a1043	Svuota cestino
+a1044	Cerca nel cestino…
+a1045	Cerca nel cestino
+a1046	Filtra per tipo
+a1047	Tutti i tipi
+a1048	{v0}, {v1}, eliminato da
+a1049	te
+a1050	· ancora {v0} giorni
+a1051	Verrà ripristinato anche: {kids_text}
+a1052	Ripristina: {v0}
+a1053	Ripristina
+a1054	solo {actor} o un admin
+a1055	Elimina definitivamente: {v0}
+a1056	Nel cestino non c'è nulla di corrispondente.
+a1057	Il cestino è vuoto: qui compaiono contatti, attività, opportunità e altro dopo l'eliminazione.
+a1058	Conservazione salvata
+a1059	Conservazione nel cestino e nella cronologia
+a1060	Giorni
+a1061	Richiesta non trovata
+a1062	Vai all'app
+a1063	Reindirizzamento…
+a1064	Torna a
+a1065	). Ora puoi chiudere questa finestra.
+a1066	vuole accedere tramite il server MCP a
+a1067	– ad es. leggere contatti, opportunità, attività e posta in arrivo
+a1068	e modificarli
+a1069	. Ogni modifica è riportata nel registro.
+a1070	La risposta va a
+a1071	Indirizzo sconosciuto: consenti solo se hai appena avviato tu questa connessione.
+a1072	Accesso a
+a1073	Tutta l'agenzia
+a1074	tutti i sub-account, creazione di progetti, registro
+a1075	solo questo sub-account
+a1076	Permessi
+a1077	Lettura e scrittura
+a1078	Sola lettura
+a1079	Con il tuo accesso non puoi connettere app di IA: serve il permesso “Impostazioni” nel sub-account. Rivolgiti alla tua agenzia.
+a1080	Rifiuta
+a1081	Consenti
+a1082	Accesso effettuato come
+a1083	). Puoi disconnettere l'app in qualsiasi momento in Impostazioni → Strumenti IA.
+a1084	Scegli il file APK
+a1085	Errore {status}
+a1086	La versione {version_name} è online
+a1087	Carica una nuova versione dell'app (agenzia)
+a1088	Nuova versione dell'app
+a1089	APK di release firmato di
+a1090	. Compare subito in
+a1091	; l'app segnala l'aggiornamento.
+a1092	Attuale: {version_name} ({version_code}).
+a1093	File APK
+a1094	Codice versione (versionCode)
+a1095	Nome versione
+a1096	Novità
+a1097	Caricamento…
+a1098	App Links: SHA-256 del certificato di firma
+a1099	In vigore: {v0}
+a1100	Ancora nessuna: gli App Links restano disattivati finché non inserisci l'impronta del tuo certificato di firma.
+a1101	AB:CD:EF:… (keytool -list -v -keystore…)
+a1102	: {kept} aree restano visibili, {size} vengono nascoste. Dashboard e impostazioni restano sempre.
+a1103	Con cosa lavori?
+a1104	Più tardi
+a1105	Applica
+a1106	Scegli un profilo iniziale: il resto del menu viene nascosto. È solo una vista: non viene eliminato nulla, i permessi restano gli stessi e con “Mostra tutte le aree” torna tutto.
+a1107	Ti diamo il benvenuto! Scegli con cosa lavori: nascondiamo il resto nel menu, così non devi cercare a lungo. Puoi cambiarlo quando vuoi in Impostazioni → Aspetto.
+a1108	Personalizza il menu
+a1109	Non ti serve tutto? Scegli un profilo iniziale (agenzia, coach e corsi, artigianato, e-commerce, vendite) e nascondi le aree che non usi.
+a1110	Attuale: {label}.
+a1111	Scegli profilo
+a1112	Keycloak
+a1113	Tipo di client “OpenID Connect”, client authentication attiva; gruppi tramite il mapper “Group Membership” (claim del token “groups”, senza percorso completo).
+a1114	Authentik
+a1115	Provider “OAuth2/OpenID”, tipo confidenziale; i gruppi si trovano per impostazione predefinita nel claim “groups”.
+a1116	Authelia
+a1117	Zitadel
+a1118	App web con “Code” + PKCE; attiva i ruoli di progetto nell'ID token (“Assert Roles on Authentication”).
+a1119	Okta
+a1120	Integrazione app “OIDC – Web Application”; nell'authorization server crea un claim “groups”.
+a1121	Una registrazione app solo per il tuo tenant. Configurazione del token: claim facoltativi “email” e claim dei gruppi (ID). Entra non fornisce email_verified, quindi attiva “Considera attendibili gli indirizzi email”.
+a1122	Google Workspace
+a1123	Client OAuth “Applicazione web” in Google Cloud. Inserisci sempre i domini consentiti, altrimenti passerebbe qualsiasi account Google.
+a1124	Altro provider OIDC
+a1125	Qualsiasi provider con OpenID Connect Discovery (/.well-known/openid-configuration).
+a1126	Lunedì
+a1127	Martedì
+a1128	Mercoledì
+a1129	Giovedì
+a1130	Venerdì
+a1131	Sabato
+a1132	Domenica
+a1133	Chat del sito
+a1134	Questo mese
+a1135	Mese scorso
+a1136	Tutto il periodo
+a1137	Logo
+a1138	Logo largo per la barra laterale (PNG, SVG, WebP).
+a1139	Logo per barre laterali scure
+a1140	Ad esempio la versione bianca. Se manca, vale il logo qui sopra.
+a1141	Per la barra laterale stretta con sole icone: idealmente 128 × 128.
+a1142	Simbolo per barre laterali scure
+a1143	Se manca, vale il simbolo qui sopra.
+a1144	Favicon
+a1145	Icona nella scheda del browser (PNG, SVG, WebP). Senza favicon si usa il simbolo.
+a1146	Gli utenti possono cambiare tema e chiaro/scuro
+a1147	Gli utenti possono cambiare il colore d'accento
+a1148	Gli utenti possono cambiare i colori delle aree
+a1149	Gli utenti possono cambiare la barra laterale (completa/stretta)
+a1150	Gli utenti possono cambiare il pacchetto icone
+a1151	Gli utenti possono cambiare densità e dimensione font
+a1152	Gli utenti possono cambiare stile e finestre (forme, font, sfondo)
+a1153	Gli utenti possono cambiare le aree visibili
+a1154	Nessun colore per area: tutto nel colore d'accento.
+a1155	Icone colorate, una striscia sulla pagina aperta e nell'intestazione della pagina.
+a1156	Voci di menu e intestazione della pagina colorate.
+a1157	Sfumatura nella voce di menu aperta e nell'intestazione della pagina.
+a1158	Colori intorno al tuo colore d'accento: un insieme armonioso.
+a1159	Distribuiti in modo uniforme e vivaci: i più facili da distinguere.
+a1160	La stessa distribuzione, ma più sobria.
+a1161	Il predefinito: linee nette.
+a1162	Linee sottili e leggere.
+a1163	Spigoloso come una griglia di pixel.
+a1164	Linee con un leggero riempimento nel colore dell'area.
+a1165	Icone piene disegnate a mano per il menu.
+a1166	Opportunità
+a1167	Messaggi
+a1168	Attività
+a1169	Fatture
+a1170	Esecuzioni delle automazioni
+a1171	HyperLevel Standard
+a1172	Pulito, blu, barra laterale scura: l'HyperLevel che conosci.
+a1173	Aurora boreale
+a1174	Grigio azzurro freddo, calmo e sobrio.
+a1175	Grafite
+a1176	Grigio neutro senza dominanti: il contenuto in primo piano.
+a1177	Sabbia
+a1178	Chiaro e caldo con un tono lino, piacevole nelle lunghe giornate.
+a1179	Foresta
+a1180	Verde profondo, naturale e concentrato.
+a1181	Oceano
+a1182	Petrolio e turchese, fresco e arioso.
+a1183	Melanzana
+a1184	Viola scuro con un accento caldo.
+a1185	Mezzanotte
+a1186	Nero puro per schermi OLED; in chiaro diventa un argento nitido.
+a1187	Carta
+a1188	Alto contrasto come inchiostro su carta, con barra laterale chiara.
+a1189	Solar
+a1190	Crema e verde acqua smorzati, riposante per gli occhi come un vecchio tema preferito.
+a1191	Fiordo
+a1192	Toni di blu artico, freschi e ordinati.
+a1193	Vampiro
+a1194	Scuro con viola e rosa; in chiaro un delicato crepuscolo.
+a1195	Moka
+a1196	Pastello e morbido: caffellatte di giorno, moka di notte.
+a1197	Rosé
+a1198	Rosa tenue con un tocco di frutti di bosco scuri, cordiale e moderno.
+a1199	Notte al neon
+a1200	Notte urbana blu e viola; di giorno un fresco azzurro.
+a1201	Contrasto
+a1202	Massima leggibilità (WCAG AAA): nero e bianco puri, linee marcate.
+a1203	Pastello
+a1204	Delicati veli lilla e menta; di notte un viola scuro smorzato.
+a1205	Blu business
+a1206	Un serio blu navy per l'agenzia e gli incontri con i clienti.
+a1207	Terracotta
+a1208	Tono caldo, argilla e rame: accogliente e concreto.
+a1209	Google Calendar
+a1210	Calendario Outlook
+a1211	Calendario
+a1212	Fatturato
+a1213	Back office
+a1214	Automazioni
+a1215	Marketing
+a1216	Assistenza
+a1217	Linee spesse e arrotondate.
+a1218	Tema e chiaro/scuro
+a1219	Barra laterale (completa/stretta)
+a1220	Densità e dimensione font
+a1221	Stile e finestre (forme, font, sfondo)
+a1222	Segui i clienti: posta in arrivo, pipeline, campagne, pagine, report e fatture.
+a1223	Coach e corsi
+a1224	Vendi conoscenze: corsi, community, appuntamenti, funnel, email e pagamenti.
+a1225	Impresa locale / artigianato
+a1226	Richieste, appuntamenti, preventivi e fatture, più recensioni e un sito web semplice.
+a1227	E-commerce
+a1228	Conquista e fidelizza gli acquirenti: funnel, prodotti, affiliati, attribuzione, supporto e recensioni.
+a1229	Team vendite
+a1230	Pipeline, chiamate, aziende e oggetti, lead scoring, contratti e analisi.
+a1231	Tutto
+a1232	Non nascondere nulla: tutte le aree restano nel menu.
+a1233	Inizio e CRM
+a1234	Pagine
+a1235	Strumenti
+a1236	Dashboard e CRM
+a1237	Pagine e funnel
+a1238	IA
+a1239	Impostazioni e aiuto

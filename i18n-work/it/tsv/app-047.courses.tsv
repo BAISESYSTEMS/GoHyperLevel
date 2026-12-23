@@ -1,0 +1,38 @@
+a10889	0:00 Introduzione\n2:30 L'essenziale\n7:45 Esercizio
+a10890	La lezione risulta completata dopo …% di visione
+a10891	Vuoto o 0: solo con un clic su “Completa”. Sono consigliabili valori di 80–95%.
+a10892	solo con un clic
+a10893	Accesso al percorso formativo concesso
+a10894	Concede l'accesso a tutti i corsi del percorso formativo. Se revochi il percorso, vengono tolti solo gli accessi ottenuti tramite esso.
+a10895	Ancora nessuno nel percorso formativo.
+a10896	Persona
+a10897	· dal {date}
+a10898	 · completato
+a10899	Revocare il percorso formativo a {name}?
+a10900	Revocato
+a10901	Percorso formativo salvato
+a10902	Modifica percorso formativo
+a10903	Nuovo percorso formativo
+a10904	Corsi in questo percorso formativo
+a10905	L'ordine è quello di apprendimento.
+a10906	Sposta su
+a10907	Sposta giù
+a10908	Ancora nessun corso scelto.
+a10909	+ Aggiungi corso
+a10910	Regola di sblocco
+a10911	In sequenza: il corso successivo si apre solo quando quello precedente è completato quanto basta
+a10912	… cioè da quale percentuale?
+a10913	100 = corso completato del tutto. Vale solo per gli accessi ottenuti tramite il percorso formativo: chi ha acquistato un corso separatamente non è mai bloccato.
+a10914	Chi riceve uno di questi tag ottiene subito il percorso formativo.
+a10915	Senza tag propri, il percorso formativo assegna “pfad:<adresse>”.
+a10916	+ Percorso formativo
+a10917	Un percorso formativo riunisce più corsi in un programma (ad es. “Basi → Avanzato → Pratica”), se vuoi con un ordine fisso.
+a10918	Ancora nessun percorso formativo.
+a10919	Prima crea dei corsi: un percorso formativo è fatto di corsi.
+a10920	in sequenza
+a10921	completato
+a10922	bloccato
+a10923.one	{n} partecipante, completamenti: {done}
+a10923.other	{n} partecipanti, completamenti: {done}
+a10924	Eliminare il percorso formativo “{title}”? I corsi e gli accessi restano.
+a10925	Percorso formativo eliminato

@@ -1,0 +1,45 @@
+a6025	Script di chiamata
+a6026	Altro script…
+a6027	Scegli un altro script
+a6028	Fine dello script.
+a6029	Passaggio {n} di {total}
+a6030	Avanti
+a6031	Indietro
+a6032	Scorecard: {name}
+a6033	Saluto
+a6034	Ciao {{contact.first_name}}, sono … di {{location.name}}. È un buon momento?
+a6035	Script salvato
+a6036	Modifica script
+a6037	Nuovo script
+a6038	Salva
+a6039	Nome
+a6040	ad es. Primo colloquio web design
+a6041	Attivo
+a6042	Vale per le liste del power dialer
+a6043	Se non scegli liste né pipeline, vale ovunque non ci sia uno script più adatto.
+a6044	Ancora nessuna lista.
+a6045	Vale per i contatti con un'opportunità aperta in
+a6046	Scorecard (facoltativa)
+a6047	Lo script la menziona durante la chiamata; la valutazione avviene dopo, nell'analisi delle chiamate.
+a6048	Nessuna
+a6049	Passaggi
+a6050	Segnaposto: {{contact.first_name}}, {{contact.last_name}}, {{contact.company}}, {{location.name}}. Le risposte saltano a un passaggio (diramazione) o terminano lo script.
+a6051	Titolo del passaggio
+a6052	Rimuovi il passaggio {n}
+a6053	Testo del passaggio
+a6054	Risposta, ad es. Non mi interessa
+a6055	Risposta
+a6056	Vai a
+a6057	Fine
+a6058	Passaggio
+a6059	Rimuovi risposta
+a6060	Gli script compaiono nel telefono nel browser e nel power dialer, per lista o pipeline, con segnaposto e diramazioni.
+a6061	Script
+a6062	Ancora nessuno script.
+a6063	non attivo
+a6064	{n} passaggi
+a6065	{l} liste, {p} pipeline
+a6066	vale ovunque
+a6067	Modifica
+a6068	Eliminare lo script “{name}”?
+a6069	Elimina lo script {name}

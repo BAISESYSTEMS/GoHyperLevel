@@ -1,0 +1,208 @@
+a9595	{name}: {n} criticità
+a9596	{name}: tutto tranquillo
+a9597	{name} ascolta…
+a9598	{name} sta pensando…
+a9599	{name} sta parlando – clicca per interrompere
+a9600	{name} aspetta “{phrase}” – clicca per parlare
+a9601	Parla con {name} (Alt+J)
+a9602	Disattiva la parola di attivazione
+a9603	In ascolto di “{phrase}” – clicca per disattivare
+a9604	Visualizza
+a9605	Più tardi
+a9606	{name} – Companion
+a9607	Companion
+a9608	Voce
+a9609	Check-in
+a9610	Chi risponde
+a9611	Il Companion è HyperLevel Agent o uno dei tuoi agenti IA, con i suoi strumenti, permessi, conferme e registro. Decide anche chi svolge le attività che assegni in modalità focus.
+a9612	Assistente integrato – HyperLevel Agent (predefinito)
+a9613	L'agente scelto non è più disponibile: finché non ne scegli un altro, risponde HyperLevel Agent.
+a9614	Nome
+a9615	Così si chiama il tuo assistente, ovunque nell'app, nel pannello dell'agente e nella parola di attivazione. Vuoto = {name}.
+a9616	Avatar
+a9617	Un'emoji per il tuo assistente. Vuoto = predefinito.
+a9618	Predefinito
+a9619	Tono
+a9620	Come ti parla {name}, in chat e in modalità focus.
+a9621	Neutro
+a9622	Informale (tu)
+a9623	Formale (Lei)
+a9624	Predefinito per tutti
+a9625	Vale per tutti quelli che non hanno scelto un nome. Chi ne inserisce uno proprio lo mantiene.
+a9626	Nome in questo sub-account
+a9627	Vuoto = predefinito dell'agenzia, altrimenti {name}.
+a9628	Avatar in questo sub-account
+a9629	Nome per tutti i sub-account (agenzia)
+a9630	Vuoto = {name}.
+a9631	Parola di attivazione
+a9632	Ascolta “{phrase}” – su questo dispositivo
+a9633	Vuoto = “Hey” e il nome.
+a9634	La parola di attivazione usa il riconoscimento vocale del tuo browser: solo su questo dispositivo e solo finché la scheda è visibile. In Chrome ed Edge l'audio viene inviato a tale scopo al produttore del browser (Google o Microsoft), in Safari ad Apple. HyperLevel riceve solo il testo dopo la parola di attivazione; nulla viene registrato o salvato. Mentre è in ascolto, il pulsante sul bordo mostra un orecchio verde: con un clic lo disattivi.
+a9635	Questo browser non ha un proprio riconoscimento vocale (ad es. Firefox): qui la parola di attivazione non è disponibile. Il pulsante sul bordo e Alt+J funzionano comunque.
+a9636	Scorciatoia
+a9637	Alt+J: tieni premuto per parlare, premi brevemente per la modalità a mani libere
+a9638	Risposte
+a9639	Rispondi ad alta voce alle domande vocali
+a9640	Leggi ad alta voce anche le risposte alle domande scritte
+a9641	Automatico
+a9642	Voce di {name}
+a9643	Chi parla
+a9644	Le connessioni di questo sub-account in grado di parlare (Impostazioni → Provider IA). Predefinito: Google Cloud Speech con una voce maschile madrelingua chiara, nella lingua dell'app.
+a9645	Google Cloud Speech – ancora nessuna connessione
+a9646	{provider} – ancora nessuna connessione
+a9647	Voce del sub-account (Impostazioni → Voce)
+a9648	Voce del browser
+a9649	Voce del provider
+a9650	Vuoto = automatico: {voice} (madrelingua, adatta alla lingua dell'app).
+a9651	Vuoto = automatico: {voice}, parla nella lingua dell'app.
+a9652	Per la voce predefinita crea in Provider IA una connessione “Google Cloud Speech” con chiave API (attiva la Text-to-Speech API nel progetto Google)
+a9653	Impostazioni → Provider IA
+a9654	Fino ad allora parla la voce del browser.
+a9655	Una voce inglese legge le risposte in tedesco con accento inglese.
+a9656	Parla quando non c'è una voce del server. Automatico = una voce naturale nella tua lingua.
+a9657	Ascolta
+a9658	Ferma
+a9659	{name} si fa sentire di sua iniziativa: cosa è urgente ora e come procedere, partendo dai tuoi dati e con i tuoi permessi. Proattivo non significa mai agire da solo: ogni passaggio va prima all'agente, che chiede conferma prima di eseguire.
+a9660	Quando
+a9661	Disattivato
+a9662	A intervalli
+a9663	A orari fissi
+a9664	{n} minuti
+a9665	1 ora
+a9666	{n} ore
+a9667	Personalizzato…
+a9668	Minuti (5–1440)
+a9669	Orario {n}
+a9670	Rimuovi orario
+a9671	Ora
+a9672	Ore di silenzio dalle
+a9673	alle
+a9674	Nelle ore di silenzio non arrivano check-in a intervalli; gli orari fissi invece valgono sempre.
+a9675	Solo nei giorni feriali (Lun–Ven)
+a9676	Solo se è cambiato qualcosa
+a9677	Leggi i check-in ad alta voce quando l'app è aperta
+a9678	Fuso orario: {tz}
+a9679	Usa {tz}
+a9680	Prossimo check-in non prima di: {when}
+a9681	Sul cellulare: attiva le notifiche push in Impostazioni → Il mio account (tipo “Check-in del Companion”).
+a9682	Creazione in corso…
+a9683	Prova ora un check-in
+a9684	Cronologia (30 giorni)
+a9685	Caricamento…
+a9686	Ancora nessun check-in.
+a9687	nuovo
+a9688	Questo browser non ha un proprio riconoscimento vocale.
+a9689	Il browser non può usare il microfono: consentilo nelle impostazioni del sito.
+a9690	Nessun microfono trovato.
+a9691	Il riconoscimento vocale del browser non si avvia più: disattiva e riattiva la parola di attivazione.
+a9693	Non confermo nulla a voce: premi tu “Esegui”.
+a9694	Stop
+a9695	Continua nel pannello dell'agente
+a9696	Check-in di {name} · {time}
+a9697	Check-in di {name}
+a9698	Punto della situazione di {name}
+a9699	Interrompi la lettura
+a9700	Leggi ad alta voce
+a9701	Criticità
+a9702	Come procedere
+a9703	passa a {name}
+a9704	Apri pagina
+a9705	Un passaggio diventa un'attività per {name}: per tutto ciò che viene inviato o modificato, l'agente chiede prima conferma.
+a9706	Apri
+a9707	{n} attività in corso
+a9708	Termina la conversazione (Esc)
+a9709	Microfono attivo – clicca per terminare
+a9710	Sì, grazie
+a9711	No, grazie
+a9712	Proattivo
+a9713	Modalità conversazione
+a9714	Continua ad ascoltare dopo la risposta
+a9715	Per quanto tempo il microfono resta aperto dopo che {name} ha parlato: continui semplicemente a parlare. Il silenzio lo richiude; “grazie {name}”, “stop” o “è tutto” terminano la conversazione.
+a9716	Disattivato – una domanda, una risposta
+a9717	{n} secondi
+a9718	Interruzione consentita: se parlo, {name} si ferma (anche con un clic o la barra spaziatrice)
+a9719	Il microfono è aperto solo durante una conversazione: inizia con la tua domanda a voce e termina con il silenzio, Esc o ✕. Finché è aperto, la modalità focus mostra “Microfono attivo”. Il rilevamento delle pause avviene solo nel browser.
+a9720	Motore vocale
+a9721	Classico: riconoscimento vocale → agente → sintesi vocale, frase per frase. Tempo reale: Gemini Live parla e ascolta contemporaneamente (tramite il server, la tua chiave resta lì); le attività passano sempre dall'agente, con conferma tramite clic.
+a9722	Classico (predefinito)
+a9723	Tempo reale – Gemini Live
+a9724	Per la voce in tempo reale crea in Provider IA una connessione “Google Gemini” con chiave API. Fino ad allora {name} parla in modo classico.
+a9725	Connessione Gemini
+a9726	Automatico (la prima)
+a9727	{name} si fa sentire quando succede qualcosa e propone idee proprie: preparate, ma mai eseguite di sua iniziativa. Invii, modifiche ed eliminazioni li confermi sempre tu con un clic.
+a9728	Iniziativa
+a9729	Livello di proattività
+a9730	Discreto: al massimo una proposta per check-in, solo operativa. Equilibrato: fino a due, una volta al giorno anche un'idea strategica. Molto proattivo: più spesso, con idee sulla direzione della tua attività.
+a9731	Discreto
+a9732	Equilibrato (predefinito)
+a9733	Molto proattivo
+a9734	L'IA esamina pipeline, posta in arrivo, attività, fatture, appuntamenti e le note che hai salvato e prepara bozze. I tipi che rifiuti vengono proposti meno spesso, niente due volte.
+a9735	Senza un provider IA, {name} fa proposte secondo regole fisse (da “Cosa è urgente?”).
+a9736	Cosa mi proponi adesso?
+a9737	Per ora niente di nuovo: mi faccio sentire appena c'è qualcosa.
+a9738	Trigger da eventi
+a9739	Avvisi automatici in caso di eventi
+a9740	Subito: {name} parla se l'app è aperta (al massimo ogni tre minuti), altrimenti arriva una notifica push. Raggruppati: nel prossimo check-in. Nelle ore di silenzio viene raggruppato tutto.
+a9741	Non hai accesso a quest'area.
+a9742	Subito
+a9743	Raggruppati
+a9744	“Messaggio senza risposta” dopo (minuti)
+a9745	in ascolto
+a9746	sta pensando
+a9747	sta parlando
+a9748	pronto
+a9749	Conversazione in tempo reale con {name}
+a9750	Conversazione con {name}
+a9751	Microfono attivo
+a9752	Proposta di {name}
+a9753	Nascondi la bozza
+a9754	Visualizza la bozza preparata
+a9755	Puoi anche dire “sì” o “no”: l'invio va comunque confermato con un clic.
+a9756	Proposte
+a9757	bozza pronta
+a9758	completato
+a9759	ti aspetta
+a9760	fermato
+a9761	Attività
+a9762	in corso
+a9763	non riuscito
+a9764	Nuovo lead o contatto
+a9765	Modulo, importazione, chat, API…
+a9766	Messaggio senza risposta
+a9767	Un messaggio in arrivo aspetta oltre il tempo impostato
+a9768	Fattura scaduta
+a9769	Scadenza di pagamento superata, ancora in sospeso
+a9770	Appuntamento tra 10 minuti
+a9771	Appuntamenti confermati nel calendario
+a9772	Recensione negativa (al massimo 2 stelle)
+a9773	Google e altre fonti di recensioni
+a9774	Opportunità vinta
+a9775	Stato di un'opportunità impostato su vinta
+a9776	Opportunità persa
+a9777	Stato di un'opportunità impostato su persa
+a9778	Pagamento non riuscito
+a9779	Abbonamento o checkout Stripe
+a9780	Automazione non riuscita
+a9781	Un'esecuzione di workflow è terminata con un errore
+a9782	Nessun provider IA configurato.
+a9783	Ruolo
+a9784	Pensa a tutta l'attività (fatturato, lead, clienti, marketing, colli di bottiglia), risponde con numeri e propone 1–3 passaggi già preparati.
+a9785	Risponde alle domande e svolge le attività, senza guardare di sua iniziativa all'andamento del business.
+a9786	Business developer (predefinito)
+a9787	Assistente
+a9788	Briefing di crescita
+a9789	Ogni giorno alle
+a9790	Attiva il briefing di crescita
+a9791	Ora del briefing di crescita
+a9792	Il lunedì il bilancio settimanale (metriche rispetto alla settimana precedente)
+a9793	Le 3 principali opportunità e i 3 principali rischi con l'importo in euro e un'idea di crescita dai tuoi numeri: solo se c'è qualcosa di nuovo, mai nelle ore di silenzio. {name} prepara bozze, l'invio avviene solo con un clic.
+a9794	Visualizza ora il briefing di crescita
+a9795	Fatturato (7 giorni)
+a9796	Nuovi lead
+a9797	Vinte
+a9798	Tasso di chiusura
+a9799	Pipeline aperta
+a9800	Bilancio settimanale
+a9801	Bilancio settimanale di {name}
+a9802	Briefing di crescita di {name}
+a9803	Opportunità e rischi

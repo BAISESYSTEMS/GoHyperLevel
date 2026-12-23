@@ -1,0 +1,468 @@
+a15897	Attività
+a15898	Apri pianificazione progetti
+a15899	Nuova attività…
+a15900	Scadenza
+a15901	Aggiungi
+a15902	Aperte
+a15903	Completate oggi
+a15904	Completate
+a15905	Dettagli
+a15906	Oggi non hai ancora completato nulla.
+a15907	Niente da fare: è tutto completato.
+a15908	Tocca › su un'attività per vederne i dettagli.
+a15909	Torna alla lista
+a15910	‹ Attività
+a15911	Segna come completata
+a15912	Contatto:
+a15913	Elimina attività
+a15914	Oggi
+a15915	Domani
+a15916	Ieri
+a15917	{h} h {m} min
+a15918	{h} h
+a15919	{m} min
+a15920	Vai alla pianificazione
+a15921	Pianificazione progetti
+a15922	Progetti, attività, scadenze e ore: per te e per il tuo team.
+a15923	Le mie attività
+a15924	Registro ore
+a15925	+ Nuovo progetto
+a15926	Attivo
+a15927	In pausa
+a15928	Completato
+a15929	Archiviato
+a15930	Archivio
+a15931	Cerca progetto…
+a15932	Cerca progetto
+a15933	Nessun progetto trovato.
+a15934	Qui non c'è ancora nulla. Crea un progetto, vuoto o da un modello come “Onboarding cliente”.
+a15935	Predefinito
+a15936	Nel portale clienti
+a15937	{n}% completato
+a15938	completate
+a15939	scadute
+a15940	prossima scadenza
+a15941	h
+a15942	Indica la tariffa oraria come numero
+a15943	Nuovo progetto
+a15944	Crea progetto
+a15945	ad es. Rilancio sito web Rossi Srl
+a15946	Modello
+a15947.one	{n} attività, date relative all'inizio.
+a15947.other	{n} attività, date relative all'inizio.
+a15948	Un modello include attività, sottoattività, dipendenze e stati.
+a15949	Progetto vuoto
+a15950	 (personalizzato)
+a15951	Data di inizio
+a15952	Contatto (cliente)
+a15953	Opportunità
+a15954	Tariffa oraria (€, facoltativo)
+a15956	Ore fatturabili
+a15957	Vai ai progetti
+a15958	← Progetti
+a15959	Responsabile:
+a15960	h registrate
+a15961	+ Attività
+a15962	Vista salvata
+a15963	Viste…
+a15964	 (team)
+a15965	Salva vista
+a15966	Elimina vista salvata
+a15967	Vista eliminata
+a15968	Vista salvata
+a15969	Memorizza la visualizzazione (lista, board…), tutti i filtri, il raggruppamento e l'ordinamento.
+a15970	ad es. Le mie attività aperte
+a15971	Condividi con tutto il team
+a15972	Nuova attività
+a15973	Cosa c'è da fare?
+a15974	Scadenza
+a15975	Responsabile
+a15976	Sezione
+a15977	Nessuna sezione
+a15978	Completa {title}
+a15979	Ferma timer
+a15980	Avvia timer
+a15981	Ferma il timer per {title}
+a15982	Avvia il timer per {title}
+a15983	Tutto ciò che è assegnato a te, in tutti i progetti.
+a15984	Filtra per progetto
+a15985	Tutti i progetti
+a15986	Nuova attività per me…
+a15987	Seguite
+a15988	Niente da fare: al momento non hai attività assegnate.
+a15989	Lista
+a15990	Board
+a15991	Calendario
+a15992	Gantt
+a15993	Carico di lavoro
+a15994	Impostazioni
+a15995	Scadute
+a15996	Questa settimana
+a15997	Più avanti
+a15998	Senza data
+a15999	Nessuna
+a16000	Bassa
+a16001	Normale
+a16002	Alta
+a16003	Urgente
+a16004	Priorità: {label}
+a16005	Responsabili
+a16006	Assegna
+a16007.one	{n} persona
+a16007.other	{n} persone
+a16008	Cerca persona…
+a16009	Cerca persona
+a16010	Ancora nessuno nel team.
+a16011	Nessuno
+a16012	dal {date}
+a16013	Scadenza {date}, ore {time}
+a16014	Scadenza {date}
+a16015	Rimuovi {label}
+a16016	Cerca {label}…
+a16017	Cerca {label}
+a16018	Aggiungi attività…
+a16019.one	Spostata anche {n} attività dipendente
+a16019.other	Spostate anche {n} attività dipendenti
+a16020.one	{n} attività completata resta invariata
+a16020.other	{n} attività completate restano invariate
+a16021	Cerca attività
+a16022	Filtro
+a16023	Tutte le persone
+a16024	Mie
+a16025	Non assegnate
+a16026	Tutti gli stati
+a16027	Da fare
+a16028	In corso
+a16029	Priorità
+a16030	Tutte le priorità
+a16031	Qualsiasi scadenza
+a16032	Prossimi 7 giorni
+a16033	Prossimi 30 giorni
+a16034	Tutti i tag
+a16035	Mostra completate
+a16036	Reimposta
+a16037	Mostra le sottoattività come card
+a16038	Filtro attivo
+a16039	Trascina le card per spostarle · Alt + ← / → sposta la card selezionata
+a16040.one	{name}, {n} attività
+a16040.other	{name}, {n} attività
+a16041	Aggiungi attività in “{name}”
+a16042	Titolo dell'attività
+a16043	Attività “{title}”
+a16044	Sottoattività
+a16045	Checklist
+a16046	In attesa di un'altra attività
+a16047	Nessuna attività
+a16048	Senza sezione
+a16049	Ordina per {label}
+a16050	{updated} modificate, {failed} no: {error}
+a16051	Raggruppa
+a16052	Raggruppa per
+a16053	Scadenza
+a16054	Ordina
+a16055	Ordina per
+a16056	Manuale
+a16057	Modificato
+a16058	Crescente
+a16059	Decrescente
+a16060	Deseleziona
+a16061	Seleziona tutto
+a16062	Elenco attività
+a16063	Impegno
+a16064	espandi
+a16065	comprimi
+a16066	Seleziona {title}
+a16067	Riapri {title}
+a16068	Espandi sottoattività
+a16069	Comprimi sottoattività
+a16070	Responsabili di {title}
+a16071	Priorità di {title}
+a16072	Scadenza: {title}
+a16073	 – trascina qui o aggiungi sotto
+a16074	Aggiungi un'attività a “{label}”…
+a16075	Nessuna attività corrisponde ai filtri.
+a16076	Ancora nessuna attività in questo progetto.
+a16077	Modifica multipla
+a16078	selezionate
+a16079	Imposta stato
+a16080	Stato impostato
+a16081	Stato…
+a16082	Aggiungi persona
+a16083	Assegnate
+a16084	Assegna…
+a16085	Imposta priorità
+a16086	Priorità impostata
+a16087	Priorità…
+a16088	Imposta sezione
+a16089	Sezione impostata
+a16090	Sezione…
+a16091	Imposta scadenza
+a16092	Scadenza impostata
+a16093	Tag aggiunto
+a16094.one	Eliminare {n} attività?
+a16094.other	Eliminare {n} attività?
+a16095	+ Tag
+a16096	Aspetto
+a16097	Mese
+a16098	Settimana
+a16099	Aggiungi attività in data {date}
+a16100	Attività senza data
+a16101	Senza data (
+a16102	Trascina su un giorno per impostare una scadenza.
+a16103	Tutte le attività hanno una data.
+a16104	Sett. {n}
+a16105	Dipendenza creata
+a16106	Caricamento Gantt…
+a16107	Tutte le attività sono già programmate il prima possibile
+a16108.one	{n} attività viene anticipata, per quanto lo permettono le dipendenze:\n\n{list}\n\nApplicare ora?
+a16108.other	{n} attività vengono anticipate, per quanto lo permettono le dipendenze:\n\n{list}\n\nApplicare ora?
+a16109	Programmazione automatica eseguita
+a16110.one	{n} giorno
+a16110.other	{n} giorni
+a16111	Margine: {days}
+a16112	 (percorso critico)
+a16113	Giorno
+a16114	Percorso critico
+a16115	 · fine {date}
+a16116	Baseline
+a16117	Nascondi completate
+a16118	Dipendenze non rispettate: “Programma automaticamente” le risolve
+a16119	Conflitto
+a16120	Conflitti
+a16121	Gestisci baseline
+a16122	Baseline impostata
+a16123	Salva le date attuali come nuova baseline
+a16124	Salva le date attuali come baseline
+a16125	Eliminare la baseline?
+a16126	Baseline eliminata
+a16127	Elimina baseline
+a16128	La baseline conserva le date di oggi come confronto. Le attività spostate in seguito mostrano al di sotto una sottile barra grigia.
+a16129	Programma automaticamente
+a16130	Ancora senza date: trascina nel diagramma per definire un periodo
+a16131	senza date
+a16132	Cronoprogramma: una barra per attività, frecce per le dipendenze
+a16133.one	, {lag} giorno
+a16133.other	, {lag} giorni
+a16134	 – non rispettata
+a16135	Trascina per creare una dipendenza (l'altra attività attende questa)
+a16136	Dipendenza
+a16137	Tipo
+a16138	Scostamento in giorni
+a16139	Scostamento in giorni (negativo = sovrapposizione)
+a16140	giorni
+a16141	Non rispettata: “Programma automaticamente” sposta l'attività successiva.
+a16142	Dipendenza rimossa
+a16143	Rimuovi dipendenza
+a16144	Legenda
+a16145	Milestone
+a16146	Trascina la barra = sposta · trascina il bordo = durata · trascina il punto finale su un'altra attività = dipendenza · le attività successive si spostano di conseguenza
+a16147	Fine → inizio
+a16148	Inizio → inizio
+a16149	Fine → fine
+a16150	Inizio → fine
+a16151	Caricamento carico di lavoro…
+a16152	Quattro settimane indietro
+a16153	Quattro settimane avanti
+a16154	Ambito
+a16155	Questo progetto
+a16156	Nessuna stima dell'impegno nel periodo. Aggiungi una stima alle attività con data: qui vedrai chi ha quanto da fare e quando.
+a16157	Carico di lavoro per persona
+a16158	Persona
+a16159	Totale
+a16160	Att.
+a16161	pianificato {time}
+a16162	nulla di pianificato
+a16163	, registrato {time}
+a16164	Capacità nel periodo: {time}
+a16165	Ore al giorno, distribuite in modo uniforme sulla durata di ogni attività (esclusi i fine settimana). Capacità:
+a16166	h a settimana e a persona (
+a16167	al giorno), modificabile in Registro ore → Impostazioni. La barra scura in fondo a una cella mostra il tempo registrato.
+a16168	Caricamento…
+a16169	Attività principali
+a16170	Riapri
+a16171	In attesa di un'attività non ancora completata.
+a16172	Aggiungi descrizione…
+a16173	{title}: completata
+a16174	Aggiungi sottoattività…
+a16175	Aggiungi checklist
+a16176	Commenti
+a16177	Ore
+a16178	Attività recenti
+a16179	Proprietà
+a16180	Osservatori
+a16181	Inizio
+a16182	Giorno senza durata (◆ nel Gantt)
+a16183	Stima
+a16184	ad es. 2h o 1:30
+a16185	Impegno stimato
+a16186	Indica l'impegno come “2h”, “1:30” o “45m”
+a16187	di
+a16188	registrate
+a16189	Ricorrenza
+a16190	Cliente
+a16191	Visibilità
+a16192	Solo interna (nascosta nel portale clienti)
+a16193	Collegamenti
+a16194	Duplicata
+a16195	Duplica
+a16196	Salvata come modello di attività
+a16197	Come modello
+a16198	Eliminare l'attività con tutte le sue sottoattività?
+a16199	Eliminare l'attività?
+a16200	 · modificata {date}
+a16201	 · progetto non fatturabile
+a16202	Checklist
+a16203	Titolo della checklist
+a16204	Elimina checklist
+a16205	Eliminare la checklist?
+a16206	Voce
+a16207	Rimuovi voce
+a16208	Aggiungi voce…
+a16209	Tipo di dipendenza
+a16210	Dipendenze
+a16211	In attesa di
+a16212	Blocca
+a16213	Cerca un'attività da cui questa dipende…
+a16214	Cerca predecessori
+a16215	Nessuna dipendenza. “
+a16216	” significa: questa attività inizia solo quando l'altra è terminata.
+a16217	Il file è troppo grande (al massimo {size})
+a16218	Impossibile leggere il file
+a16219	File allegato
+a16220	Allegati
+a16221	Rimuovi {name}
+a16222	Carica file
+a16223	Link
+a16224	Nome (facoltativo)
+a16225	Nome del link
+a16226	Link allegato
+a16227	Allega
+a16228	Menziona persone
+a16229	(modificato)
+a16230	Eliminare il commento?
+a16231	Modifica commento
+a16232	Ancora nessun commento. Con @ menzioni i colleghi: ricevono una notifica.
+a16233	Scrivi un commento… @ menziona qualcuno
+a16234	Commenta
+a16235	Ctrl + Invio invia
+a16236	nessuno
+a16237	vuoto
+a16238	ha creato l'attività
+a16239	ha cambiato il titolo: “{from}” → “{to}”
+a16240	ha cambiato lo stato: {from} → {to}
+a16241	ha completato l'attività ({status})
+a16242	ha cambiato la priorità: {from} → {to}
+a16243	ha cambiato l'inizio: {from} → {to}
+a16244	ha cambiato la scadenza: {from} → {to}
+a16245	ha cambiato il periodo: {from} → {to}
+a16246	 (a causa di “{cause}”)
+a16247	ha cambiato i responsabili: {from} → {to}
+a16248	ha spostato l'attività: {from} → {to}
+a16249	ha cambiato la ricorrenza: {from} → {to}
+a16250	ha creato la ripetizione successiva
+a16251	ha commentato
+a16252	ha allegato “{name}”
+a16253	ha aggiunto una dipendenza da “{name}”
+a16254	Le ore sono state fatturate (fattura {number})
+a16255	ha modificato “{kind}”
+a16256	Ancora nessuna attività recente.
+a16257	Sistema
+a16258	Totale registrato:
+a16259	Durata, ad es. 1:30 o 45m
+a16260	Durata
+a16261	Nota (facoltativo)
+a16262	fatturabile
+a16263	Ore registrate
+a16264	Registra
+a16265	in corso…
+a16266	non fatturabile
+a16267	inviata
+a16268	approvata
+a16269	rifiutata
+a16270	Elimina voce
+a16271	Eliminare la registrazione ore?
+a16272	Ancora nessuna ora registrata.
+a16273	Giornaliera
+a16274.one	Ogni giorno
+a16274.other	Ogni {n} giorni
+a16275	Settimanale
+a16276.one	Ogni settimana
+a16276.other	Ogni {n} settimane
+a16277	Mensile
+a16278.one	Ogni mese
+a16278.other	Ogni {n} mesi
+a16279	 il giorno {day}
+a16280	Annuale
+a16281.one	Ogni anno
+a16281.other	Ogni {n} anni
+a16282	, dal completamento
+a16283	, fino al {date}
+a16284	Ripeti
+a16285	Mai
+a16286	Giorni della settimana
+a16287	Conta da
+a16288	Scadenza (ritmo fisso)
+a16289	Completamento
+a16290	Fine
+a16291	Dopo un numero di volte
+a16292	In una data
+a16293	Numero
+a16294	Data di fine
+a16295	Lun
+a16296	Mar
+a16297	Mer
+a16298	Gio
+a16299	Ven
+a16300	Sab
+a16301	Dom
+a16302	Generale
+a16303	Responsabile
+a16304	Colore del progetto
+a16305	Tariffa oraria (€)
+a16306	Vale per le ore di questo progetto quando nessuna persona ha una tariffa propria
+a16307	Data obiettivo
+a16308	Il progetto appartiene a un contatto, a un'azienda o a un'opportunità: così compare nelle loro schede e nel portale clienti.
+a16309	Pianifica solo nei giorni lavorativi (i fine settimana non contano negli spostamenti e nel Gantt)
+a16310	Le ore di questo progetto sono fatturabili per impostazione predefinita
+a16311	Condividi nel portale clienti (sola lettura: board, avanzamento, milestone)
+a16312	Il cliente collegato vede questo progetto nell'area membri sotto “I miei progetti”. Le attività interne (contrassegnate come “Solo interna” nell'attività), i commenti, le ore e le tariffe orarie restano nascosti.
+a16313	Nessuno vede il progetto finché non è collegato a un contatto, un'azienda o un'opportunità.
+a16314	Ogni progetto ha i propri stati: le colonne della board. La categoria indica se un'attività conta come aperta, in corso o completata.
+a16315	Colore di {name}
+a16316	Nome dello stato
+a16317	Categoria di {name}
+a16318	Sposta su
+a16319	Sposta giù
+a16320	Elimina {name}
+a16321	Nuovo stato, ad es. “In attesa del cliente”
+a16322	Nome del nuovo stato
+a16323	Categoria
+a16324	Elimina stato “{name}”
+a16325	Le attività in questo stato passano allo stato:
+a16326	Stato di destinazione
+a16327	Stato eliminato
+a16328	Sezioni
+a16329	Le sezioni suddividono la lista e il diagramma di Gantt, ad es. per fasi: ideazione, realizzazione, collaudo.
+a16330	Nome della sezione
+a16331	Eliminare la sezione “{name}”? Le attività restano.
+a16332	Sezione eliminata
+a16333	Nuova sezione
+a16334	Nome della nuova sezione
+a16335	Campi personalizzati
+a16336	Informazioni aggiuntive su ogni attività, ad es. “Approvazione cliente” (casella) o “Budget” (numero).
+a16337	Testo
+a16338	Numero
+a16339	Scelta: {options}
+a16340	Casella di controllo
+a16341	solo questo progetto
+a16342	tutti i progetti
+a16343	Eliminare il campo “{name}” con i suoi valori?
+a16344	Campo eliminato
+a16345	Nome del campo
+a16346	Tipo di campo
+a16347	Scelta
+a16348	Opzioni, separate da virgole
+a16349	Opzioni
+a16350	Vale per
+a16351	Solo questo progetto
+a16352	l'autore

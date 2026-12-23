@@ -1,0 +1,387 @@
+a1799	nessun piano
+a1800	Lo Stripe dell'agenzia non è ancora connesso: i piani si possono assegnare solo senza Stripe.
+a1801	Configura ora
+a1802	MRR
+a1803	ARR {v0}
+a1804	Abbonamenti attivi
+a1805	{new_30d} nuovi in 30 giorni
+a1806	Periodo di prova
+a1807	ancora senza fatturato
+a1808	Pagamento in sospeso
+a1809	di cui {paused} in pausa
+a1810	Churn (30 giorni)
+a1811	{lost_30d} terminati
+a1812	Abbonamenti per piano
+a1813	Piano
+a1814	Account
+a1815	prova)
+a1816	{name}: {v0} al mese
+a1817	Ancora nessun piano.
+a1818	Rinnovi in arrivo (30 giorni)
+a1819	annuale
+a1820	mensile
+a1821	termina
+a1822	Nessun rinnovo nei prossimi 30 giorni.
+a1823	Ultimi eventi
+a1824	Ancora nessun evento.
+a1825	Piano salvato
+a1826	Piano “{name}”
+a1827	Nuovo piano
+a1828	e sincronizza con Stripe
+a1829	Nome *
+a1830	ad es. Starter
+a1831	Compare nella pagina di iscrizione sotto il prezzo
+a1832	Prezzo al mese (€)
+a1833	vuoto = nessun prezzo mensile
+a1834	Prezzo all'anno (€)
+a1835	vuoto = nessun prezzo annuale
+a1836	Periodo di prova (giorni)
+a1837	0 = pagamento immediato
+a1838	Mostra nella pagina di iscrizione (altrimenti solo con il link ?plan=…)
+a1839	Attivo (acquistabile)
+a1840	Aree del piano
+a1841	{label} (sempre)
+a1842	Snapshot, limiti e consumo extra
+a1843	Snapshot per i nuovi account
+a1844	Pacchetto iniziale (siti web, moduli, workflow…); vuoto = predefinito dalle impostazioni
+a1845	Predefinito
+a1846	Limiti
+a1847	Vuoto = illimitato. Contatti, utenti, funnel e corsi vengono controllati alla creazione; email, SMS e chiamate IA si contano per mese solare.
+a1848	illimitato
+a1849	Consumo extra (email, SMS, IA)
+a1850	{label} oltre il limite
+a1851	Il cliente paga {v0} a unità
+a1852	blocca
+a1853	riaddebita (Stripe)
+a1854	Ricarico sui tuoi costi (%)
+a1855	vuoto = predefinito ({markup_percent}%). I tuoi costi per unità sono nelle Impostazioni.
+a1856	I piani stabiliscono quali aree vede un account cliente e quanto può usare. I prezzi vengono creati come prodotto + prezzi nel tuo account Stripe.
+a1857	+ Nuovo piano
+a1858	non attivo
+a1859	nascosto
+a1860	Gratis
+a1861	Mese
+a1862	Anno
+a1863	o {v0} / anno ·
+a1864	{trial_days} giorni di prova
+a1865	senza periodo di prova
+a1866	(+ consumo extra)
+a1867	aree
+a1868	Account
+a1869	Errore Stripe
+a1870	sincronizzato con Stripe
+a1871	non ancora sincronizzato
+a1872	senza Stripe
+a1873	Sincronizza con Stripe
+a1874	Sincronizzato
+a1875	Eliminare il piano “{name}”?
+a1876	Crea il primo piano
+a1877	Piano – {name}
+a1878	Ora:
+a1879	fine: {date}
+a1880	Fatturazione
+a1881	Gestito tramite Stripe: cambiando piano si modifica l'abbonamento su Stripe (con conguaglio proporzionale). Lo stato arriva da Stripe.
+a1882	Piano cambiato
+a1883	Cambia piano
+a1884	Disdetta ritirata
+a1885	Ritira la disdetta
+a1886	Disdire alla fine del periodo?
+a1887	Disdetto
+a1888	Disdici a fine periodo
+a1889	Terminare subito l'abbonamento? L'account diventerà di sola lettura.
+a1890	Terminato
+a1891	Termina subito
+a1892	Assegna senza Stripe
+a1893	Link di pagamento Stripe per il cliente
+a1894	ad es. “in pausa” mette l'account in sola lettura
+a1895	Rimuovere il piano? Poi non ci saranno più limiti.
+a1896	Rimuovi piano
+a1897	Email del cliente
+a1898	precompila Stripe Checkout
+a1899	Crea link di pagamento
+a1900	Manda il link al cliente. Dopo il pagamento, l'abbonamento passa da Stripe e compare qui.
+a1901	Cerca sub-account…
+a1902	Consumo: mese in corso
+a1903	Sub-account
+a1904	Rinnovo
+a1905	Email
+a1906	disdetto
+a1907	Iscrizioni dalla pagina di iscrizione
+a1908	Errore
+a1909	in attesa di pagamento
+a1910	Nuovo invito creato
+a1911	Link di invito (valido 7 giorni):
+a1912	Nuovo invito
+a1913	Stripe dell'agenzia
+a1914	connesso
+a1915	non connesso
+a1916	Live
+a1917	Modalità test
+a1918	Il tuo account Stripe per gli abbonamenti dei tuoi clienti, separato dallo Stripe che un sub-account usa per le proprie fatture.
+a1919	Account:
+a1920	Secret Key
+a1921	Dashboard Stripe → Sviluppatori → Chiavi API (per fare prove: sk_test_…)
+a1922	salvata ({key_hint}): lascia vuoto per mantenerla
+a1923	sk_live_… o sk_test_…
+a1924	configurato
+a1925	mancante
+a1926	Configura il webhook
+a1927	Stripe → Sviluppatori → Webhook → “Aggiungi endpoint”
+a1928	URL:
+a1929	Eventi:
+a1930	Inserisci qui il signing secret (whsec_…)
+a1931	Webhook Signing Secret
+a1932	salvato: lascia vuoto per mantenerlo
+a1933	Testa connessione
+a1934	Disconnettere lo Stripe dell'agenzia? I nuovi abbonamenti e link di pagamento non funzioneranno più.
+a1935	Disconnesso
+a1936	Disconnetti
+a1937	✓ La connessione funziona
+a1938	Pagina di iscrizione
+a1939	Pagina di iscrizione attiva: i clienti scelgono un piano in autonomia
+a1940	Indirizzo
+a1941	funziona anche sul dominio della tua app impostato nel white label
+a1942	Inizia subito con Name
+a1943	Testo sotto l'intestazione
+a1944	Link alle tue condizioni generali
+a1945	in tal caso il cliente deve accettarle con la spunta
+a1946	Snapshot predefinito per i nuovi account
+a1947	se il piano non ne ha uno proprio
+a1948	nessuno (account vuoto)
+a1949	Invia le email di invito tramite
+a1950	si usano le sue impostazioni email (SMTP)
+a1951	il nuovo sub-account
+a1952	Attiva subito i workflow dello snapshot (altrimenti come bozze)
+a1953	Ritardi di pagamento e riaddebito
+a1954	Tolleranza per pagamenti in sospeso (giorni)
+a1955	poi l'account viene messo in pausa (sola lettura)
+a1956	Ricarico e i tuoi costi
+a1957	Ricarico predefinito (%)
+a1958	sui tuoi costi per il consumo extra
+a1959	Il tuo costo per {v0} (centesimi)
+a1960	chiamata IA
+a1961	Dopo la fine del mese, il consumo extra di quel mese viene aggiunto come voce alla successiva fattura Stripe del cliente.
+a1962	Salva impostazioni
+a1963	Panoramica
+a1964	Piani
+a1965	Abbonamenti clienti
+a1966	Impostazioni
+a1967	Copia link di iscrizione
+a1968	Nuovo cliente
+a1969	Crea cliente
+a1970	Nome dell'azienda *
+a1971	Email dell'azienda (riceve le notifiche)
+a1972	Fuso orario
+a1973	Sito web
+a1974	Pacchetto iniziale (snapshot)
+a1975	Copia siti web (con blog), funnel, moduli, calendari, workflow, pipeline, modelli, corsi e gruppi della community: niente contatti, partecipanti o post.
+a1976	– inizia da zero –
+a1977	Attiva subito i workflow (altrimenti come bozze)
+a1978	Crea un accesso per il cliente
+a1979	Limita le aree
+a1980	Può vedere
+a1981	{length} clienti ·
+a1982	contatti ·
+a1983	siti web/funnel
+a1984	+ Nuovo cliente
+a1985	Cliente
+a1986	Lead (30 g)
+a1987	Appuntamenti
+a1988	Siti web e funnel
+a1989	Accessi
+a1990	Attivo
+a1991	Moduli
+a1992	Snapshot creato
+a1993	Come modello
+a1994	Branding
+a1995	Branding: {name}
+a1996	{name} è stato creato
+a1997	Passa al cliente
+a1998	Dallo snapshot:
+a1999	siti web/funnel,
+a2000	moduli,
+a2001	calendari,
+a2002	workflow.
+a2003	Accesso per il cliente (annotalo ora, la password non verrà più mostrata):
+a2004	{origin}/app  ·  {email}  ·  {password}
+a2005	Prossimo passo: inserisci il dominio del cliente in Funnel e siti web.
+a2006	Snapshot importato
+a2007	Uno snapshot è un pacchetto iniziale: siti web con post del blog, funnel, moduli, calendari, workflow, pipeline, modelli, prodotti, campi personalizzati, corsi (moduli e lezioni) e la struttura dei gruppi della community di un sub-account, senza contatti, partecipanti ai corsi o post della community. Così crei nuovi clienti in pochi secondi.
+a2008	Includi le conoscenze
+a2009	aggiunge anche quanto appreso: agenti IA con le loro istruzioni, la loro memoria e le note salvate, il wiki, gli articoli di assistenza e una pagina di apprendimenti ricavata dai tuoi numeri (migliori oggetti email, fonti dei lead, canali). Ideale per un nuovo paese o un nuovo marchio: all'applicazione si può tradurre tutto. Questi snapshot contengono conoscenze interne: non darli ai clienti.
+a2010	Dal sub-account
+a2011	ad es. Sito per artigiani
+a2012	Crea snapshot
+a2013	Importa JSON
+a2014	Contenuto
+a2015	Creato
+a2016	siti web/funnel (
+a2017	pagine) ·
+a2018	moduli ·
+a2019	calendari ·
+a2020	workflow ·
+a2021	pipeline ·
+a2022	modelli
+a2023	· {blog_posts} post del blog
+a2024	· {courses} corsi ({lessons} lezioni)
+a2025	· {community_groups} gruppi della community
+a2026	Conoscenze:
+a2027	agenti IA ·
+a2028	note ·
+a2029	pagine wiki ·
+a2030	articoli di assistenza
+a2031	· pagina di apprendimenti
+a2032	Applica
+a2033	Scarica
+a2034	Eliminare lo snapshot?
+a2035	Ancora nessuno snapshot. Prepara un cliente modello con sito web e workflow e salvalo come modello.
+a2036	Applica “{name}”
+a2037	{n} agenti IA
+a2038	{n} pagine wiki
+a2039	{n} testi tradotti
+a2040	Copiati: {length} siti web/funnel, {length2} moduli, {length3} workflow{k}
+a2041	Aggiungi
+a2042	Aggiunge tutto al sub-account come copia. I contenuti esistenti restano invariati.
+a2043	Sub-account di destinazione
+a2044	Attiva subito i workflow
+a2045	Traduci le conoscenze in
+a2046	Istruzioni degli agenti, note, wiki, articoli di assistenza e apprendimenti: li traduce l'assistente IA del sub-account di destinazione (consuma credito IA). Se lasci vuoto, vengono copiati senza modifiche.
+a2047	– non tradurre –
+a2048	Inglese
+a2049	Francese
+a2050	Spagnolo
+a2051	Italiano
+a2052	Olandese
+a2053	Polacco
+a2054	Tedesco
+a2055	Come va online il dominio di un cliente
+a2056	Per il cliente, inserisci il dominio in Funnel e siti web → Impostazioni e dominio (ad es.
+a2057	Presso il provider del dominio imposta un
+a2058	record A
+a2059	che punti verso
+a2060	l'IP del server
+a2061	– per
+a2062	e
+a2063	Fatto: in pochi minuti l'agente dei domini configura nginx e il certificato SSL. Lo stato è indicato qui sotto.
+a2064	L'agente dei domini non è configurato su questo server (manca PGHL_AGENT_TOKEN): i domini vanno quindi inseriti a mano nel proxy.
+a2065	Dominio
+a2066	Tipo
+a2067	Verificato
+a2068	App dell'agenzia
+a2069	Sito web/funnel
+a2070	Ancora nessun dominio personalizzato.
+a2071	Aggiorna
+a2072	Nome dell'app per questo cliente
+a2073	Nome della tua agenzia / app
+a2074	Colore del marchio
+a2075	Colore dell'agenzia
+a2076	Loghi e favicon
+a2077	Testi della pagina di accesso
+a2078	Accesso: intestazione
+a2079	Accedi a {name}
+a2080	Accesso: testo
+a2081	Ti diamo il benvenuto nel tuo portale clienti.
+a2082	Email di supporto (nella pagina di accesso)
+a2083	Dominio di accesso del cliente (facoltativo)
+a2084	Dominio proprio per l'app
+a2086	– record A verso
+a2087	. La pagina di accesso su quel dominio mostra il branding del cliente.
+a2088	. I clienti accedono poi da lì, e i link nelle email (prenotazione, fattura) usano questo dominio non appena HTTPS è attivo.
+a2089	Branding salvato
+a2090	Anteprima
+a2091	È ciò che vedono gli utenti di questo cliente. Campi vuoti = il branding della tua agenzia.
+a2092	Dopo, “HyperLevel” non compare più da nessuna parte, nemmeno per chi accede come cliente.
+a2093	Postiz (Social Planner)
+a2094	Postiz pubblica i post. I tuoi clienti li programmano nel Social Planner senza vedere Postiz.
+a2095	Chiave API
+a2096	Postiz → Impostazioni → Public API
+a2097	•••••••• (salvata)
+a2098	Connesso
+a2099	Salva e testa
+a2100	non raggiungibile
+a2101	Canali → progetti
+a2102	Un canale può servire più progetti (ad es. il tuo account X per l'agenzia e per un prodotto). Se è un cliente a connettere un canale, l'assegnazione è automatica.
+a2103	Programma solo in Postiz (video/newsletter)
+a2104	Rimuovi assegnazione
+a2105	Rimosso
+a2106	+ Assegna progetto
+a2107	Assegnato
+a2108	In Postiz non è ancora connesso nessun canale.
+a2109	Agenzia
+a2110	Tutti i progetti e i clienti, modelli, domini, white label, API e registro in un unico posto
+a2111	Progetti
+a2112	Opportunità
+a2113	Attività
+a2114	Documenti
+a2115	Clienti
+a2116	SaaS
+a2117	Cloud
+a2118	Snapshot
+a2119	Migrazione
+a2120	Domini
+a2121	White label
+a2122	Accesso
+a2123	Integrazioni
+a2124	Link partner
+a2125	API e MCP
+a2126	Server MCP
+a2127	Strumenti IA
+a2128	Provider IA (BYOK)
+a2129	Errori e richieste
+a2130	Registro
+a2131	Sistema
+a2132	primo clic
+a2133	ultimo clic
+a2134	anche i rinnovi degli abbonamenti
+a2135	versamento da {amount}
+a2136	I partner ti consigliano con un proprio link (?ref=…) e tu paghi una provvigione sulle vendite.
+a2137	Programmi ({n})
+a2138	Provvigioni
+a2139	Versamenti
+a2140	Crea il primo programma
+a2141	Crea prima un programma partner: provvigione, durata del cookie e soglia di versamento.
+a2142	Affiliati attivi
+a2143	{pending_affiliates} in attesa di approvazione
+a2144	tutti attivati
+a2145	Clic
+a2146	{leads} lead
+a2147	Vendite
+a2148	Fatturato {v0} netto
+a2149	Provvigioni in sospeso
+a2150	approvate {v0}
+a2151	Versato
+a2152	+ Affiliato
+a2153	Affiliato
+a2154	Programma / codice
+a2155	Lead
+a2156	Fatturato
+a2157	In sospeso
+a2158	Approvate
+a2159	Ancora nessun affiliato. Condividi il link di iscrizione del tuo programma o aggiungi i partner a mano.
+a2160	Crea affiliato
+a2161	Eliminare l'affiliato? Verranno eliminati anche clic e provvigioni.
+a2162	Attivato
+a2163	Attiva
+a2164	L'invio di email non è configurato. Link di accesso per fare prove:
+a2165	Link di accesso inviato via email
+a2166	L'invio di email non è configurato: il link è stato solo registrato
+a2167	Invia link di accesso
+a2168	Area partner
+a2169	Programma
+a2170	Codice
+a2171	vuoto = ricavato dal nome
+a2172	Versamento tramite
+a2173	Bonifico (SEPA)
+a2174	Email PayPal
+a2175	BIC (facoltativo)
+a2176	+ Programma
+a2177	in pausa
+a2178	Area partner (accesso tramite link via email)
+a2179	Iscrizione pubblica
+a2180	Iscrizione solo tramite te (iscrizione pubblica disattivata).
+a2181	Crea programma
+a2182	Ancora nessun programma partner.
+a2183	Modifica programma
+a2184	Nuovo programma partner
+a2185	Eliminare il programma con tutti gli affiliati e le provvigioni?
+a2186	ad es. Programma partner 2026

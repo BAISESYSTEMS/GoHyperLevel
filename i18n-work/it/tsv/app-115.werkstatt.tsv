@@ -1,0 +1,269 @@
+a21674	con note
+a21675	Specifica pronta
+a21676	Issue aperta
+a21677	Pull request in corso
+a21678	merge eseguito: in attesa di rilascio
+a21679	Modifica
+a21680	Esempio
+a21681	Importazione
+a21682	A mano
+a21683	Superato
+a21684	Con note
+a21685	Non superato
+a21686	Oggetto
+a21687	Automazione
+a21688	Campo del contatto
+a21689	Campo
+a21690	Agente IA
+a21691	Modello
+a21692	Modulo
+a21693	Ancora nessun plugin nell'agenzia.
+a21694	Plugin
+a21695	Disponibile per
+a21696	Installazioni
+a21697	Utilizzo 30 g
+a21698	Errori 7 g
+a21699	Voti
+a21700	Verifica
+a21701	Sandbox per script
+a21702	Node {node} · Rete:
+a21703	namespace di rete proprio (isolamento massimo)
+a21704	solo tramite il blocco nel processo (nel suo modello di permessi Node non blocca la rete da sé)
+a21705	non disponibile
+a21706	Gli script vengono eseguiti in un processo separato senza accesso ai file, senza sottoprocessi e con limiti di memoria e di tempo; tutti i dati passano dal ponte che controlla i permessi.
+a21707	Senza sandbox funzionano solo i plugin dichiarativi (passaggi senza codice). In questo caso i plugin con script non si possono attivare.
+a21708	Registro delle verifiche
+a21709	Regola salvata
+a21710	Chi può far creare plugin?
+a21711	Autorizzati
+a21712	Solo admin (predefinito)
+a21713	Il team (persone con accesso alle impostazioni)
+a21714	Tutte le persone di un sub-account
+a21715	Altre persone autorizzate
+a21716	Altri sub-account autorizzati (tutti i loro utenti)
+a21717	Chi è selezionato qui può far creare plugin, anche se sopra c'è “Solo admin”. Per tutti gli altri non cambia nulla. Gli admin possono sempre.
+a21718	Le richieste di chi non è admin richiedono l'approvazione di un admin (con notifica in app, push ed email)
+a21719	Budget IA per sub-account e mese (dollari USA)
+a21720	Vi rientrano tutti i costi IA dell'officina (piano, creazione, modifiche, verifiche). Quando è esaurito, non parte nulla di nuovo.
+a21721	Budget proprio per sub-account
+a21722	questo mese {v0}
+a21723	Budget {name}
+a21724	Modello minimo per {werkstatt}
+a21725	Solo i modelli di punta sanno scrivere e verificare codice in modo affidabile. Per questo {werkstatt} lavora solo con uno dei seguenti (anche dietro prefissi OpenRouter come
+a21726	). Quale modello usare si imposta in Impostazioni → Provider IA → “Officina”.
+a21727	Consenti solo modelli di punta (consigliato)
+a21728	Famiglie di modelli consentite
+a21729	Anche le versioni più recenti di queste famiglie (ad es. GPT-7 Sol, Claude Opus 5.6, Fable 6)
+a21730	Le configurazioni (livello 1, senza codice) possono essere pianificate e create con il modello normale
+a21731	Schemi personalizzati
+a21732	ID dei modelli con * come carattere jolly, senza distinzione tra maiuscole e minuscole, ad es. *mein-modell*. Almeno tre caratteri fissi.
+a21733	Schema + Invio
+a21734	Più tempo di calcolo, risultati migliori: {werkstatt} non richiede mai un livello di ragionamento inferiore ad “alto” (Impostazioni → Provider IA → Livello di ragionamento). Se un modello non riconosce il livello, il registro indica che cosa è stato inviato al suo posto.
+a21735	Plugin e sicurezza
+a21736	Logica server (job e passaggi di automazione)
+a21737	Gli script vengono eseguiti nella sandbox. “Solo dichiarativi” consente esclusivamente passaggi senza codice.
+a21738	Script e passaggi dichiarativi
+a21739	Solo passaggi dichiarativi
+a21740	Disattivato
+a21741	Host esterni utilizzabili dai plugin
+a21742	Solo nomi come cdn.example.com. Un plugin può usare solo gli host che indica nel manifest e che sono elencati qui.
+a21743	Host + Invio
+a21744	Cicli di correzione dell'IA
+a21745	Se il modello restituisce una risposta inutilizzabile o una verifica non viene superata, riceve l'errore e può riprovare questo numero di volte (0–4). Poi la creazione si interrompe con un messaggio leggibile; il registro resta.
+a21746	Arresto di emergenza
+a21747	Errori
+a21748	in minuti
+a21749	Quota di tutte le chiamate (0,1–1)
+a21750	Tempo di risposta medio (ms, 0 = disattivato)
+a21751	non prima di … chiamate
+a21752	A partire da {errors} errori in {window_min} minuti (e almeno {v0}% di tutte le chiamate)
+a21753	, oppure se le risposte richiedono in media più di {latency_ms} ms (da {min_calls} chiamate)
+a21754	un plugin viene disattivato automaticamente. Admin e autore ricevono una notifica (app, push, email) e possono tornare alla versione precedente con un clic.
+a21755	Richiedi un secondo parere a un altro modello di punta prima di pubblicare
+a21756	(solo se è configurato un secondo modello: Provider IA → “Officina: secondo parere”)
+a21757	Plugin firmati
+a21758	I pacchetti plugin possono essere firmati con Ed25519. Le chiavi di HyperLevel sono integrate; qui inserisci le chiavi pubbliche di altri editori, i cui pacchetti saranno considerati “firmati”. Tutto ciò che non ha una firma valida è “non verificato” e viene installato solo dopo conferma esplicita. L'installazione di plugin firmati è una funzione Pro
+a21759	Funzioni core (livello 3)
+a21760	Repository GitHub
+a21761	Coding agent
+a21762	Sub-account con accesso GitHub
+a21763	Impostazioni → Strumenti IA → GitHub
+a21764	Aggiungi chiave
+a21765	ID
+a21767	Acme GmbH
+a21768	Chiave pubblica
+a21769	base64 (SPKI) o PEM, da “node scripts/werkstatt-sign.mjs keygen”
+a21770	Aggiungi (poi salva)
+a21771	Le funzioni core vengono introdotte qui per gradi: prima per persone selezionate (in privato), poi per sub-account selezionati, poi per una percentuale di tutti i sub-account, infine per tutti. Le nuove funzioni partono disattivate.
+a21772	Nuovo flag
+a21773	Ancora nessuna funzione con flag. Le funzioni core creano il proprio flag da sé (
+a21774	Funzione
+a21775	Fase
+a21776	Per me
+a21777	{length} persone · {length2} sub-account
+a21778	Filtra…
+a21779	Flag {name}
+a21780	Eliminare il flag? La funzione sarà considerata disattivata.
+a21781	a–z, 0–9, punto, trattino basso, trattino
+a21782	Ogni fase include le precedenti.
+a21783	Il rollout in percentuale è una funzione Pro: qui manca la licenza.
+a21784	Quota dei sub-account: {percent}%
+a21785	Stabile: chi è dentro resta dentro quando la quota aumenta.
+a21786	Persone selezionate
+a21787	Sub-account selezionati
+a21788	I plugin più apprezzati si possono proporre come {stage3}: l'IA scrive una specifica a partire dalla richiesta, dal codice del plugin e dai dati di utilizzo, da cui nasce una issue GitHub per
+a21789	. Quando la funzione arriva nel core, il plugin risulta “{inCore}”.
+a21790	GitHub non è ancora configurato (Impostazioni → Strumenti IA → GitHub per Codex). Le proposte vengono create comunque; la issue la crei più tardi.
+a21791	Ancora nessuna proposta. Apri un plugin e scegli “Proponi come funzione core”.
+a21792	· {v0} · Flag
+a21793	PR #{number}
+a21794	· verificato {v0}
+a21795	Specifica
+a21796	Arriva nella versione
+a21798	Dopo il rilascio
+a21799	Disattiva il plugin, conserva i dati
+a21800	Rimuovi plugin e installazioni
+a21801	Issue creata
+a21802	Crea issue GitHub
+a21803	Verifica stato
+a21804	Segna come rilasciata
+a21805	Rimuovere la proposta?
+a21806	“{plugin}” è nel core
+a21807	Segnata come “presente nel core”
+a21808	Conferma
+a21809	Da questa versione la funzione fa parte stabilmente del prodotto.
+a21810	Il plugin e tutte le installazioni vengono rimossi.
+a21811	Il plugin viene disattivato ovunque, i dati restano.
+a21812	Tutti quelli che l'avevano installato ricevono una notifica.
+a21813	Rilasciata nella versione
+a21814	Specifica salvata, issue non creata: {issue_error}
+a21815	Specifica e issue create
+a21816	Specifica creata
+a21817	Proponi “{name}” come {stage3}
+a21818	Creazione della specifica…
+a21819	Proponi
+a21820	L'IA scrive una specifica a partire dalla richiesta, dal codice del plugin e dai dati di utilizzo. Con questa viene creata una issue GitHub per il coding agent, e lì nasce la pull request. Consuma un po' di budget IA.
+a21821	Predefinito ({v0})
+a21822	Repository
+a21823	dalle regole
+a21824	Versione prevista (facoltativo)
+a21825	Crea subito una issue GitHub
+a21826	Pagina “{title}”
+a21827	Pannello “{title}” (contatto)
+a21828	Pannello “{title}” (opportunità)
+a21829	Widget “{title}”
+a21830	Passaggio di automazione “{label}”
+a21831	Job “{label}”
+a21832	{errors} errori (7 giorni)
+a21833	“{name}” è configurato
+a21834	Importa plugin
+a21835	Non hai ancora nessun plugin. Prova un esempio qui sotto o fai creare una tua richiesta.
+a21836	Di altri per questo sub-account
+a21837	Esempi da provare
+a21838	Plugin pronti: ecco come si presenta un risultato. All'inizio funzionano solo per te e si possono rimuovere in qualsiasi momento.
+a21839	Configurato: visualizza
+a21840	Configura
+a21841	Configura “{name}”
+a21842	Non è un JSON valido.
+a21843	Plugin importato
+a21844	Importa
+a21845	Verifica
+a21846	Un pacchetto plugin (.gohigh-plugin.json) di un'altra installazione. Prima della configurazione viene verificato come uno creato da te.
+a21847	o incolla qui
+a21848	So che questo pacchetto non è verificato e lo installo sotto la mia responsabilità.
+a21849	Il checksum del pacchetto non corrisponde: il contenuto è stato modificato dopo l'esportazione. Controlla da dove proviene.
+a21850	Il plugin può
+a21851	Ho letto i permessi e acconsento.
+a21852	Vai ai plugin
+a21853	Plugin non trovato.
+a21854	La versione {version} è attiva
+a21855	← Tutti i plugin
+a21856	Disattiva
+a21857	Attiva
+a21858	Versione {version} ·
+a21859	creato dall'IA
+a21860	Funzione core:
+a21861	proposta
+a21862	Disattivato automaticamente.
+a21863	Torna alla versione precedente
+a21864	Riattiva
+a21865	Questa funzione è {inCore} (dalla versione {core_version}). Il plugin è stato sostituito.
+a21866	Permessi
+a21867	Dove compare
+a21868	Logica server:
+a21869	script nella sandbox
+a21870	passaggi dichiarativi
+a21871	Privato → Sub-account → Tutta l'agenzia → {marktplatz}. Ogni livello rende il plugin disponibile a più persone; viene sempre eseguito con i permessi di chi lo usa.
+a21872	Condividere “{name}” con tutte le persone di questo sub-account?
+a21873	Condiviso con il sub-account
+a21874	Condividi con il sub-account
+a21875	Rendere “{name}” disponibile in tutti i sub-account dell'agenzia?
+a21876	Condividi con l'agenzia
+a21877	Di nuovo privato
+a21878	Pubblica in {marktplatz}
+a21879	Visualizza in {marktplatz}
+a21880	Proponi come funzione core
+a21881	Anteprima
+a21882	Stato di salute
+a21883	Utilizzo (30 giorni)
+a21884	{usage_7d} in 7 giorni
+a21885	Errori (7 giorni)
+a21886	{errors_24h} in 24 h
+a21887	Valutazione {rating}/5 ({reviews})
+a21888	ancora nessuna valutazione
+a21889	Tempo di risposta (24 h)
+a21890	{v0}% di errori
+a21891	nessun errore
+a21892	Ultimo errore {v0}: {last_error}
+a21893	Ultime esecuzioni
+a21894	Job
+a21895	Azione
+a21896	Arresto di emergenza: disattiva subito
+a21897	Versioni
+a21898	Versione
+a21899	Modifica e sigillo
+a21900	Origine
+a21901	Data
+a21902	Verifica non riuscita: {v0}
+a21903	Torna a questa versione
+a21904	non superata
+a21905	solo per l'autore
+a21906	tutto il sub-account
+a21907	Esporta (JSON)
+a21908	Disinstalla
+a21909	Eliminare definitivamente “{name}” con tutte le versioni?
+a21910	Richiesta: {title}
+a21911	Passa alla versione {version}
+a21912	Questa versione richiede permessi aggiuntivi.
+a21913	Attiva versione
+a21914	Crea nuova versione
+a21915	Descrivi cosa deve cambiare. Viene creata una nuova versione; quella attuale resta nell'elenco delle versioni e si può riattivare in qualsiasi momento.
+a21916	Cosa deve cambiare?
+a21917	ad es. Mostra i compleanni dei prossimi 30 giorni invece di 14.
+a21918	Costo IA stimato: circa {v0}, al massimo {v1}. Se la nuova versione richiede permessi aggiuntivi, ti verrà chiesta conferma prima di attivarla.
+a21919	Disinstallato, voci rimosse: {removed}{v0}
+a21920	, non rimosse: {failed}
+a21921	Disinstallato
+a21922	Disinstalla “{name}”
+a21923	Il plugin scompare da questo sub-account. Il codice resta in {werkstatt}, nel caso ti serva ancora.
+a21924	Fai anche pulizia: rimuovi i record creati dal plugin ({v0}) e i dati del plugin salvati
+a21925	Disattiva plugin
+a21926	Disattivato
+a21927	Disattiva subito
+a21928	“{name}” viene fermato in tutti i sub-account (pagine, pannelli, widget, job, passaggi di automazione). Potrai riattivarlo più tardi.
+a21929	Motivo (visibile agli interessati)
+a21930	Ripristino eseguito: la versione {to} è di nuovo attiva{v0}{v1}
+a21931	(riattivato)
+a21932	; rimosso da {marktplatz} (lì la versione precedente non era mai stata verificata)
+a21933	Ripristina versione precedente di “{name}”
+a21934	Ripristina
+a21935	viene sostituita dalla versione precedente
+a21936	– per te, per tutti quelli che hanno installato il plugin e in {marktplatz}. Un plugin disattivato torna poi a funzionare.
+a21937	La versione attuale resta nell'elenco delle versioni e si può riattivare in qualsiasi momento. I permessi che hai già confermato non vengono richiesti di nuovo.
+a21938	Non esiste una versione precedente verificata a cui tornare.
+a21939	{value} stelle su 5
+a21940	Plugin dall'agenzia e dalla community: provali dal vivo con dati di esempio e installali per il tuo sub-account.
+a21941	Cerca plugin…
+a21942	Cerca plugin
+a21943	Più popolari
+a21944	Meglio valutati

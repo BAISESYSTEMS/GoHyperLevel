@@ -1,0 +1,49 @@
+a11041	Custom Values
+a11042	+ Nuovo valore
+a11043	Segnaposto globali di questo sub-account, ad es. numero di telefono, orari di apertura o un codice sconto. Cambia il valore qui e cambia in tutte le email, gli SMS, i workflow, i documenti e le pagine che usano il segnaposto.
+a11044.one	Un valore da uno snapshot aspetta il tuo contenuto.
+a11044.other	{n} valori da uno snapshot aspettano il tuo contenuto.
+a11045	Mostra tutti
+a11046	Cerca…
+a11047	Cerca
+a11048	Cartella
+a11049	Tutte le cartelle
+a11050	Crea il primo valore
+a11051	Ancora nessun Custom Value.
+a11052	Senza cartella
+a11053	Manca il valore
+a11054	(vuoto)
+a11055	Modifica
+a11056	Elimina
+a11057	Eliminare “{name}”? I testi con il segnaposto non mostreranno più nulla in quel punto.
+a11058	Creato
+a11059	Salvato
+a11060	Nuovo Custom Value
+a11061	Modifica Custom Value
+a11062	Salva
+a11063	Nome
+a11064	ad es. Hotline telefonica
+a11065	Chiave
+a11066	Nel testo: {placeholder}
+a11067	Valore
+a11068	Cartella (facoltativa)
+a11069	ad es. Contatto
+a11070	Nota (facoltativa)
+a11071	È inclusa nello snapshot, così il tuo cliente sa cosa va inserito qui.
+a11072	Includi il valore nello snapshot (altrimenti solo il segnaposto)
+a11073	Prova
+a11074	Chiamaci:
+a11075	Testo con segnaposto
+a11076	Anteprima
+a11077	Destinazione modulo “Imposta Custom Value”
+a11078	Un campo del modulo sovrascrive un Custom Value all'invio, ad es. un modulo interno con cui il team imposta il codice promozionale della settimana. L'input arriva dall'esterno: usalo solo per moduli sotto il tuo controllo.
+a11079	Scegli un modulo
+a11080	Modulo
+a11081	Scegli un campo
+a11082	Campo
+a11083	Scegli un Custom Value
+a11084	Custom Value
+a11085	Aggiungi destinazione
+a11086	Destinazione aggiunta
+a11087	Elimina destinazione
+a11088	{form} → {field} imposta {key}

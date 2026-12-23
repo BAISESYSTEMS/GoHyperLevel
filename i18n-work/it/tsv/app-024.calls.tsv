@@ -1,0 +1,331 @@
+a5641	Elimina registrazione (anche su Twilio)
+a5642	Elimina registrazione
+a5643	Vuoi eliminare definitivamente la registrazione, anche su Twilio?
+a5644	Registrazione eliminata
+a5645	Ancora nessuna chiamata. Qui arrivano le chiamate al tuo numero Twilio e i clic su “Chiama” dal contatto.
+a5646	Nessuna chiamata in questa vista.
+a5647	Accesso Twilio
+a5648	Pronto
+a5649	Account SID e Auth Token si trovano nella pagina iniziale della console Twilio (i numeri tedeschi richiedono una prova di indirizzo).
+a5650	Se lasci vuoto, la telefonia usa i dati Twilio di “Email e SMS”.
+a5651	dalle impostazioni SMS
+a5652	AC…
+a5653	Viene salvato cifrato e non viene mai più mostrato.
+a5654	Numeri Twilio
+a5655	Dalle impostazioni SMS: {v0}
+a5656	Separa più numeri con la virgola; il primo è il mittente nelle chiamate con un clic.
+a5657	Carica numeri da Twilio
+a5658	Questo numero finora punta a {voice_url}. Vuoi passare a HyperLevel?
+a5659	Webhook registrati
+a5660	Connetti
+a5661	Nessun numero in questo account Twilio.
+a5662	Indirizzi webhook
+a5663	“Connetti” imposta questi indirizzi sul numero. A mano: Twilio → Phone Numbers → Numero → Voice Configuration.
+a5664	A call comes in (Webhook, POST)
+a5665	Call status changes (POST)
+a5666	Chiamate in entrata
+a5667	Inoltra a (il tuo cellulare)
+a5668	Più numeri squillano contemporaneamente.
+a5669	Più breve della segreteria del cellulare, altrimenti risponde quella.
+a5670	Raggiungibilità
+a5671	Inoltra negli orari di apertura, altrimenti segreteria
+a5672	Inoltra sempre
+a5673	Non inoltrare mai: sempre segreteria
+a5674	Fuso orario: {tz}
+a5675	{l}: da
+a5676	{l}: a
+a5677	Annuncio e segreteria
+a5678	Annuncio se nessuno risponde
+a5679	Segnaposto: {{location.name}}. Viene letto con una voce tedesca sintetica.
+a5680	Dopo l'annuncio registra un messaggio in segreteria
+a5681	Durata massima (secondi)
+a5682	Trascrivi la segreteria (Twilio, fino a 2 minuti; affidabile solo in inglese, con costo aggiuntivo)
+a5683	Avvisa il team via email dei nuovi messaggi in segreteria
+a5684	Avvisa il team anche delle chiamate perse senza messaggio in segreteria
+a5685	Registrazione
+a5686	Registra le chiamate solo se tutti i partecipanti hanno acconsentito (§ 201 StGB, GDPR). Le registrazioni restano su Twilio e si possono eliminare nel registro chiamate.
+a5687	Registra le chiamate con un clic
+a5688	Registra le chiamate in entrata a cui si risponde
+a5689	Prima di registrare annuncia che la chiamata viene registrata (consigliato)
+a5690	Testo dell'avviso
+a5691	Viene letto a tutti i partecipanti prima del collegamento: a chi chiama per le chiamate in entrata, alla persona chiamata per quelle in uscita. Vuoto: l'annuncio predefinito.
+a5692	Senza avviso, le chiamate si possono registrare solo se tutti i partecipanti hanno acconsentito prima (§ 201 StGB). Lo stesso vale per le chiamate dal telefono nel browser e con il power dialer.
+a5693	Eliminazione automatica
+a5694	Elimina le registrazioni dopo (giorni)
+a5695	0 = non automaticamente. La registrazione viene eliminata anche su Twilio.
+a5696	Elimina i messaggi in segreteria dopo (giorni)
+a5697	0 = non automaticamente.
+a5698	Chiama il tuo numero di inoltro
+a5699	Prima compila tutto e salva
+a5700	Chiamata di prova avviata: il tuo cellulare squillerà tra poco.
+a5701	Chiamata di prova al mio cellulare
+a5702	Suggerimento: modello di workflow “Chiamata persa: SMS di risposta + attività di richiamata” in Automazioni.
+a5703	C'è già una chiamata in corso.
+a5704	Si può mettere in attesa solo dopo il collegamento.
+a5705	Prima termina o metti in attesa la chiamata in corso.
+a5706	Chiamata in attesa terminata: {v0}
+a5707	Tasto {k}
+a5708	Telefono: {error}
+a5709	Chiamata in arrivo
+a5710	Nascondi lo squillo qui
+a5711	Non far più squillare qui (Esc)
+a5712	Rispondi
+a5713	Rifiuta
+a5714	Solo in uscita
+a5715	Raggiungibile
+a5716	Connessione…
+a5717	Non raggiungibile
+a5718	Dispositivi audio
+a5719	Microfono e altoparlante
+a5720	Chiudi (Esc)
+a5721	In attesa…
+a5722	Squilla…
+a5723	Connessione…
+a5724	Riattiva microfono
+a5725	Disattiva microfono
+a5726	Muto
+a5727	Mic
+a5728	Metti in attesa: chi chiama sente la musica di attesa
+a5729	Attesa
+a5730	Tastierino (toni)
+a5731	Riaggancia
+a5732	Inserisci numero
+a5733	Numero di telefono
+a5734	Raggiungibile per le chiamate in entrata
+a5735	Numero mostrato: {number}
+a5736	Trasferisci a un collega o a un numero
+a5737	Trasferisci
+a5738	Termina la chiamata in attesa
+a5739	Nessun accesso al microfono: consentilo nel browser.
+a5740	Dispositivo
+a5741	Microfono
+a5742	Altoparlante / cuffie
+a5743	Suoneria su
+a5744	Questo browser non permette di scegliere l'uscita: viene usato l'altoparlante predefinito.
+a5745	Componi
+a5746	Telefona direttamente dal browser con Twilio (consigliate le cuffie); le chiamate in entrata fanno squillare il telefono a tutti quelli raggiungibili. Richiede HTTPS e il permesso per il microfono.
+a5747	Attiva il telefono nel browser
+a5748	Configura a mano
+a5749	API Key SID
+a5750	Console Twilio → Account → API keys & tokens → Create API key (Standard).
+a5751	SK…
+a5752	API Key Secret
+a5753	TwiML App SID
+a5754	Twilio → Voice → TwiML Apps; Voice URL: vedi sotto.
+a5755	AP…
+a5756	Sede Twilio
+a5757	TwiML App → Voice Request URL (POST)
+a5758	TwiML App → Status Callback URL (POST, optional)
+a5759	Crea la chiave API e la TwiML App con Account SID e Auth Token (oppure inserisce gli indirizzi nell'app esistente)
+a5760	Configurato su Twilio
+a5761	Configura automaticamente su Twilio
+a5762	Agente telefonico IA
+a5763	risponde alle chiamate
+a5764	Claude prende le chiamate, risponde alle domande con le conoscenze dell'assistente IA, prenota appuntamenti, raccoglie messaggi o passa la chiamata. Dopo, riepilogo e cronologia si trovano sulla chiamata e sul contatto.
+a5765	Fino ad allora l'agente non risponde alle chiamate:
+a5766	Configura l'assistente IA
+a5767	Prima inserisci qui sopra accesso Twilio e numero.
+a5768	Quando risponde l'agente?
+a5769	Tedesco (de-DE), voci neurali di Amazon Polly e Google tramite Twilio. Voce propria (ElevenLabs, OpenAI, Deepgram…) e streaming live:
+a5770	Impostazioni → Voce
+a5771	Messaggio di benvenuto
+a5772	Segnaposto: {{location.name}}, {{contact.first_name}} (se il numero è noto). Dichiara apertamente che a parlare è un'IA.
+a5773	Istruzioni
+a5774	Che cosa deve fare l'agente e che cosa no?
+a5775	Fissa appuntamenti per i primi colloqui. In caso di emergenza trasferisci subito. Non indicare prezzi.
+a5776	Personalità al telefono
+a5777	Integra il tono di voce e le conoscenze di “Assistente IA”.
+a5778	Calmo, cordiale, dà del Lei a chi chiama. Si presenta come assistente dello studio.
+a5779	Saluto finale
+a5780	Che cosa può fare l'agente
+a5781	Prenotare appuntamenti (orari liberi dal calendario, conferma con data e ora)
+a5782	Calendari (nessuno selezionato = tutti quelli attivi, al massimo tre):
+a5783	(non attivo)
+a5784	Ancora nessun calendario:
+a5785	Crea calendario
+a5786	Dopo la prenotazione inviare un SMS con appuntamento e link di disdetta
+a5787	Su richiesta inviare via SMS il link per la prenotazione online
+a5788	Salvare i messaggi come attività di richiamata (e attività su richiesta)
+a5789	Trasferire a una persona se chi chiama lo desidera
+a5790	Trasferisci a
+a5791	Vuoto = come impostato sopra{v0} più i telefoni nel browser raggiungibili. Se nessuno risponde, l'agente prende un messaggio.
+a5792	Opportunità in caso di interesse all'acquisto
+a5793	Vuoto = nessuna opportunità
+a5794	– disattivato –
+a5795	Fase
+a5796	prima fase
+a5797	Limiti e notifiche
+a5798	Dopo ogni chiamata IA invia al team un'email con il riepilogo
+a5799	Notifica push sul cellulare (se attiva)
+a5800	Limiti e costi
+a5801	Durata massima (minuti)
+a5802	Turni di conversazione massimi per chiamata
+a5803	Poi l'agente saluta; il team riceve il riepilogo.
+a5804	Costi: ogni turno di conversazione è una chiamata a Claude e conta nel limite mensile dell'assistente IA (più un riepilogo alla fine). Twilio addebita a parte minuti, riconoscimento vocale e voce neurale. Trigger del workflow: “Chiamata IA terminata”.
+a5805	Ultimi 30 giorni:
+a5806	Cronologia della chiamata IA
+a5807	Cronologia IA
+a5808	Chiamata IA
+a5809	Sistema
+a5810	Errore:
+a5811	qualsiasi
+a5812	Valutazione salvata
+a5813	non pertinente
+a5814	Sì
+a5815	No
+a5816	{v} su 5
+a5817	su 100
+a5818	· verificata da {v0}
+a5819	· proposta IA, non ancora verificata
+a5820	L'IA aveva assegnato {v0}.
+a5821	Peso
+a5822	5 – molto buono
+a5823	1 – debole
+a5824	(IA: {v0})
+a5825	Commento su questo criterio (facoltativo)
+a5826	Commento {label}
+a5827	Manager:
+a5828	Commento generale
+a5829	Salva valutazione
+a5830	Commento:
+a5831	Modifica valutazione
+a5832	Verifica e correggi
+a5833	Possono verificare gli amministratori e le persone con accesso alle impostazioni.
+a5834	Pre-valutata dall'IA
+a5835	Valuta con una scorecard…
+a5836	L'IA pre-valuta
+a5837	La pre-valutazione dell'IA richiede l'assistente IA (Impostazioni → Assistente IA).
+a5838	Ancora nessuna scorecard. Creane una in “Scorecard”.
+a5839	Scorecard: {name}
+a5840	Nuova scorecard
+a5841	Modello:
+a5842	ad es. Colloquio di vendita
+a5843	Descrizione (facoltativo)
+a5844	Criteri
+a5845	Il peso stabilisce quanto un criterio incide sul voto complessivo (da 0 a 100). Anche l'IA legge la descrizione: più è precisa, migliore è la sua pre-valutazione.
+a5846	Criterio
+a5847	ad es. Esigenze rilevate
+a5848	Valutazione
+a5849	Peso (da 1 a 10)
+a5850	Da cosa si riconosce?
+a5851	Fa domande aperte e ascolta prima di proporre.
+a5852	Rimuovi criterio
+a5853	Analisi: {name}
+a5854	Periodo
+a5855	7 giorni
+a5856	30 giorni
+a5857	90 giorni
+a5858	1 anno
+a5859	Chiamate valutate
+a5860	{reviewed} verificate dai manager
+a5861	Media
+a5862	Per criterio
+a5863	Soddisfatto in media
+a5864	Per persona
+a5865	In questo periodo non è stato ancora valutato nulla con questa scorecard.
+a5866	Una scorecard esamina le chiamate secondo criteri fissi. L'IA propone per ogni criterio un voto con motivazione e citazione; un responsabile verifica e corregge. Le valutazioni date da persone sono un aiuto per il coaching: chi le usa per decisioni sul personale dovrebbe chiarire le regole aziendali su cogestione e protezione dei dati.
+a5867	Analisi
+a5868	Vuoi eliminare la scorecard “{name}” con tutte le valutazioni?
+a5869	Ancora nessuna scorecard. Inizia con un modello per le vendite o l'assistenza clienti.
+a5870	Scorecard salvata
+a5871	Nota sulla chiamata
+a5872	Puoi trasferire solo quando la chiamata è collegata
+a5873	Puoi scrivere note solo quando la chiamata è collegata.
+a5874	Impossibile mettere in attesa la chiamata.
+a5875	Trasferimento: {name}
+a5876	Trasferisci ora
+a5877	Avvia trasferimento
+a5878	La chiamata viene trasferita.
+a5879	Chi chiama continua ad attendere con la musica. Con “Riprendi” torni alla conversazione.
+a5880	A chi?
+a5881	Inserisci un numero…
+a5882	(non raggiungibile)
+a5883	Con prefisso internazionale, ad es. +49151…
+a5884	Come?
+a5885	Trasferisci subito: chi chiama squilla direttamente lì
+a5886	Con annuncio: chi chiama attende con la musica, l'altra persona sente chi sta chiamando e accetta premendo 1
+a5887	Nota per l'altra persona (viene letta)
+a5888	ad es. Domanda su una fattura
+a5889	La chiamata viene messa in attesa.
+a5890	I colleghi con il telefono nel browser chiuso non sono raggiungibili.
+a5891	Nota salvata
+a5892	Elimina nota
+a5893	Nota sulla chiamata (salvata anche sul contatto). Ctrl+Invio per salvare
+a5894	Salva nota
+a5895	Note: {v0}
+a5896	Chiamata
+a5897	Casella vocale “
+a5898	Da quale campagna proveniva chi ha chiamato
+a5899	Prima della registrazione è stato pronunciato l'avviso
+a5900	Avviso di registrazione riprodotto
+a5901	Analisi in corso: richiede qualche minuto.
+a5902	Note sulla chiamata
+a5903	Apri analisi ({v0})
+a5904	Apri analisi
+a5905	Analizza chiamata (trascrizione, riepilogo, attività)
+a5906	Errore {status}
+a5907	Numero principale
+a5908	Numero di tracciamento
+a5909	Numero pool
+a5910	Numero locale
+a5911	Numero mobile
+a5912	Numero verde
+a5913	Tedesco
+a5914	Inglese
+a5915	Francese
+a5916	Spagnolo
+a5917	Italiano
+a5918	Olandese
+a5919	Polacco
+a5920	Portoghese
+a5921	Turco
+a5922	Automatico (streaming live, se il provider lo supporta)
+a5923	Streaming live (veloce, chi chiama può interrompere)
+a5924	Turni registrati (più lenti, funzionano con qualsiasi provider)
+a5925	Voce Twilio
+a5926	Streaming live
+a5927	Turni registrati
+a5928	Lunedì
+a5929	Martedì
+a5930	Mercoledì
+a5931	Giovedì
+a5932	Venerdì
+a5933	Sabato
+a5934	Domenica
+a5935	Voicemail drop
+a5936	Menu
+a5937	Inoltra
+a5938	Se non viene premuto nulla (dopo le ripetizioni)
+a5939	Se viene premuto un tasto non assegnato
+a5940	Se aperto
+a5941	Se chiuso
+a5942	Nelle festività (vuoto: come quando è chiuso)
+a5943	Poi continua da
+a5944	Se nessuno è raggiungibile
+a5945	Se l'IA non può rispondere
+a5946	Qui il menu attende un tasto.
+a5947	Subentra il flusso normale (inoltro, agente telefonico IA o segreteria).
+a5948	Il percorso gira in tondo.
+a5949	La chiamata viene inoltrata.
+a5950	La chiamata va al gruppo di squillo o alla coda.
+a5951	Chi chiama lascia un messaggio in segreteria.
+a5952	L'agente telefonico IA risponde alla chiamata.
+a5953	La chiamata viene terminata.
+a5954	Dopo l'annuncio la chiamata finisce.
+a5955	trascrizione in corso…
+a5956	analisi in corso…
+a5957	Lun
+a5958	Mar
+a5959	Mer
+a5960	Gio
+a5961	Ven
+a5962	Sab
+a5963	Dom
+a5964	riprova più tardi
+a5965	richiamata concordata
+a5966	In uscita
+a5967	Registro chiamate
+a5968	Power dialer
+a5969	Script
+a5970	Menu telefonico
+a5971	C'è una chiamata in corso. Vuoi davvero uscire dalla pagina?

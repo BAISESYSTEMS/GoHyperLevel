@@ -1,0 +1,71 @@
+a17955	(solo stelle)
+a17956	Recuperato
+a17957	Tutte le piattaforme
+a17958	Visualizza
+a17959	Risposta pubblicata
+a17960	Risposta
+a17961	Risposte
+a17962	Rispondi su {platform}
+a17963	Valutazione per piattaforma
+a17964	Valutazione
+a17965	Importa recensioni – {platform}
+a17966	Recensioni
+a17967	CSV con riga di intestazione: author, rating, text, date, link, id (vanno bene anche in tedesco: Name, Sterne, Kommentar, Datum).
+a17968	Scegli file CSV
+a17969	Questa piattaforma non consente di rispondere tramite la sua API: il testo viene copiato e la piattaforma si apre.
+a17970	Bozza salvata
+a17971	Salva bozza
+a17972	Collega prima una pagina Facebook in Impostazioni → Canali.
+a17973	Totale
+a17974	Importazione
+a17975	Importa
+a17976	Importato
+a17977	Suggerisci risposta IA
+a17978	Segnala le nuove recensioni (trigger “Recensione ricevuta”)
+a17979	Ancora nessuna recensione salvata.
+a17980	Filtra per piattaforma
+a17981	Connetti piattaforma
+a17982	Piattaforma
+a17983	Sto scrivendo…
+a17984	Scegli pagina…
+a17985	Aggiornato
+a17986	Testo copiato: incollalo sulla piattaforma
+a17987	Trustpilot, Facebook, ProvenExpert, Yelp, Tripadvisor, oppure Jameda, Kununu e altri tramite importazione: tutte le recensioni in un unico posto, con bozze di risposta IA.
+a17988	Connetti
+a17989	Connessione…
+a17990	Connesso – primo recupero: {error}
+a17991	Connesso
+a17992	Webhook per le consegne automatiche (POST, JSON)
+a17993	Altre piattaforme
+a17994	sulla piattaforma
+a17995	disattivata
+a17996	{n} stelle su 5
+a17997	Attiva {platform}
+a17998	Recupera ora {platform}
+a17999	Metti in pausa {platform}
+a18000	Disconnetti {platform}
+a18001	Disconnettere {platform}? Le recensioni salvate verranno eliminate.
+a18002	Rispondi pubblicamente
+a18003	tramite API
+a18004	… o incollalo qui
+a18005	Importazione (CSV, RSS, webhook)
+a18006	Le tue richieste
+a18007	Recensioni/consigli della pagina tramite la Graph API con il token della pagina da Impostazioni → Canali (permesso pages_read_user_content, per rispondere pages_manage_engagement).
+a18008	Recensioni pubbliche tramite la Trustpilot Business API (API key). Con l'API secret e l'accesso di un utente Business, HyperLevel risponde direttamente.
+a18009	L'API di ProvenExpert fornisce la valutazione complessiva e il numero di recensioni (widget, statistiche). Le singole recensioni arrivano tramite importazione (esportazione CSV di ProvenExpert); si risponde su ProvenExpert.
+a18010	Yelp Fusion API (API key): valutazione, numero ed estratti più recenti, sola lettura. Yelp non consente la conservazione permanente: HyperLevel tiene solo ciò che ha restituito l'ultimo recupero. Si risponde su biz.yelp.com.
+a18011	Tripadvisor Content API (API key, dominio nella lista consentita): valutazione, numero e le cinque recensioni più recenti, sola lettura. Si risponde nel Tripadvisor Management Center.
+a18012	Per le piattaforme senza API ufficiale (Jameda, Kununu, Golocal,…): carica un CSV, iscriviti a un feed RSS/Atom o invia le recensioni tramite webhook (ad es. da Zapier/Make). Si risponde sulla piattaforma.
+a18013	ID pagina
+a18014	Una delle pagine collegate in Impostazioni → Canali
+a18015	Dominio su Trustpilot
+a18016	ID business unit (facoltativo)
+a18017	Altrimenti viene cercato tramite il dominio
+a18018	API secret (per rispondere)
+a18019	Utente Business (email, per rispondere)
+a18020	Password dell'utente Business
+a18021	Link del profilo
+a18022	ID attività o alias
+a18023	Lingua
+a18024	Link del profilo (per rispondere)
+a18025	Feed RSS/Atom (facoltativo)

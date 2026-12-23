@@ -1,0 +1,247 @@
+a2187	Provvigione
+a2188	Percentuale del fatturato netto
+a2189	Importo fisso per vendita
+a2190	Importo (€)
+a2191	Percentuale
+a2192	Conta:
+a2193	Durata del cookie (giorni)
+a2194	Età massima del clic per il lead
+a2195	Versamento da (€)
+a2196	Periodo di blocco (giorni)
+a2197	0 = approva le provvigioni a mano
+a2198	Link di destinazione dei link partner
+a2199	vuoto = il tuo primo funnel; viene aggiunto ?ref=<code>
+a2200	Provvigione anche sui rinnovi degli abbonamenti (ricorrente)
+a2201	Consenti l'iscrizione pubblica
+a2202	Attiva subito le nuove iscrizioni
+a2203	Programma attivo
+a2204	Condizioni (nella pagina di iscrizione)
+a2205	Stornata
+a2206	{length} approvate
+a2207	+ Accredito / correzione
+a2208	Seleziona tutto
+a2209	Cliente / documento
+a2210	Fatturato netto
+a2211	Scegli
+a2212	in versamento
+a2213	Stornare la provvigione?
+a2214	Storna
+a2215	Nessuna provvigione in questa vista.
+a2216	Le provvigioni si generano automaticamente quando un cliente acquisito dal partner paga una fattura (anche tramite Stripe). Rimborsi e fatture stornate le annullano.
+a2217	Accredito o correzione
+a2218	Registrato
+a2219	Registra
+a2220	negativo per un addebito, ad es. -25
+a2221	Motivo
+a2222	Versamenti creati: {length}
+a2223	Ancora nessuno oltre la soglia di versamento ({length} sotto)
+a2224	Nessuna provvigione approvata
+a2225	Crea versamenti
+a2226	CSV (in sospeso)
+a2227	File SEPA (in sospeso)
+a2228	Causale
+a2229	Metodo
+a2230	PayPal
+a2231	Dati mancanti
+a2232	versato {v0}
+a2233	in sospeso
+a2234	Segnato come versato
+a2235	Eliminare il versamento? Le provvigioni restano approvate.
+a2236	Ancora nessun versamento. “Crea versamenti” raggruppa per affiliato le provvigioni approvate, a partire dalla soglia di versamento.
+a2237	Carica il file SEPA (pain.001) nell'online banking; usa il tuo IBAN da Impostazioni → Fatture. Poi segna i versamenti come “Versato”.
+a2238	Chiavi dell'agenzia
+a2239	Valgono per tutti i progetti (sub-account tramite
+a2240	). Per la REST API e il server MCP. Non permettono di gestire utenti e chiavi.
+a2241	Permessi
+a2242	Lettura e scrittura
+a2243	Sola lettura
+a2244	Genera chiave
+a2245	… · ultimo uso
+a2246	Revocare la chiave “{name}”?
+a2247	Revoca
+a2248	Ancora nessuna chiave.
+a2249	Server MCP (per Claude e altri assistenti IA)
+a2250	27 strumenti: progetti, schede, contatti, pipeline, opportunità, attività, posta in arrivo, importazione email, post social, registro. Ogni modifica finisce nel registro (“MCP / IA”).
+a2251	Claude Code (terminale)
+a2252	Claude Desktop (JSON) e REST API
+a2253	Claude Desktop / altri (claude_desktop_config.json)
+a2254	REST API
+a2255	curl -H "Authorization: Bearer pghla_…" -H "x-location-id: <projekt-id>" {base}/api/contacts
+a2256	Nuova chiave: copiala ora
+a2257	La chiave viene mostrata solo questa volta.
+a2258	Claude Code
+a2259	Cerca (azione, persona, testo)…
+a2260	Tutti i canali
+a2261	Nessuna voce.
+a2262	Quando
+a2263	Chi
+a2264	Cosa
+a2265	Come
+a2266	Tutti i progetti ({length})
+a2267	Nessuna attività aperta: tutto fatto.
+a2268	Scadenza
+a2269	Completata
+a2270	Caselle email
+a2271	+ Casella
+a2272	Legge posta in arrivo, posta inviata e bozze ogni 5 minuti (IMAP) e assegna le email a un progetto in base alle regole. Le email senza una regola corrispondente vengono ignorate, a meno che tu non scelga un progetto predefinito. Gmail: password per le app su myaccount.google.com → Sicurezza → Password per le app.
+a2273	Ancora nessuna casella connessa.
+a2274	regole ·
+a2275	ultima sincronizzazione {v0}
+a2276	mai sincronizzata
+a2277	· {created} nuove
+a2278	Sincronizzato
+a2279	Scarica ora
+a2280	Rimuovere la casella “{name}”? Le email importate restano.
+a2281	Casella: {name}
+a2282	Connetti casella
+a2283	Server IMAP
+a2284	Utente / email
+a2285	Password (vuoto = invariata)
+a2286	Password / password per le app
+a2287	Progetto predefinito (per le email senza regola)
+a2288	Lascia vuoto per tenere fuori newsletter e simili.
+a2289	– nessuno (solo regole) –
+a2290	Regole (vale la prima corrispondente)
+a2291	ad es. azienda-partner.it
+a2292	→ Progetto
+a2293	Rimuovi regola
+a2294	+ Regola
+a2295	Pagina di iscrizione (PGHL_REFERRALS)
+a2296	Link partner HyperLevel
+a2297	nessun link partner
+a2298	nessun link noto
+a2299	Ovunque {brand} chieda una chiave o un account di un provider, c'è un link
+a2300	“Crea account ↗”
+a2301	. Se per il provider è salvato un
+a2302	, il link passa dal suo programma partner e riporta l'identificativo
+a2303	. Per te e i tuoi clienti non cambia nulla.
+a2304	Sono preimpostati i link partner del maintainer di HyperLevel; la dicitura lo spiega: “{PARTNER_HINT}” Puoi sostituire ognuno con un tuo link, uno per uno, oppure disattivarli tutti: in tal caso compare la normale pagina di iscrizione. Si contano solo i clic per provider, tramite
+a2305	, niente persone, indirizzi IP o dati del browser. Disattivazione per tutto il server:
+a2306	PGHL_REFERRALS_DISABLED=1
+a2307	; link propri tramite variabile d'ambiente:
+a2308	PGHL_REFERRALS
+a2309	(JSON). Guida:
+a2310	Link partner attivi
+a2311	D'ora in poi solo link di iscrizione normali
+a2312	Usa i link partner
+a2313	{partners} provider su {length} con link partner
+a2314	Disattivati: ovunque la normale pagina di iscrizione
+a2315	· {total_clicks} clic in totale
+a2316	Sul server
+a2317	è impostato: vengono mostrati solo link di iscrizione normali, qualunque cosa sia scritta qui.
+a2318	non è un oggetto JSON valido e viene ignorato.
+a2319	Cerca provider…
+a2320	Cerca provider
+a2321	Provider
+a2322	Link proprio
+a2323	Destinazione attuale
+a2324	https://… (vuoto = predefinito)
+a2325	Link proprio per {name}
+a2326	attivo
+a2327	consentito
+a2328	nessun link
+a2329	{partner_clicks} come link partner
+a2330	Nessun provider corrisponde alla ricerca.
+a2331	Link partner salvati
+a2332	Scarta
+a2333	Azzerare tutti i contatori dei clic?
+a2334	Contatori azzerati
+a2335	Azzera contatori
+a2336	Aggiorna pagamento
+a2337	L'abbonamento continua
+a2338	Abbonamento e fatture
+a2339	Non incluso nel tuo piano
+a2340	Quest'area non è inclusa nel tuo piano attuale. La sblocchi con un piano più grande.
+a2341	Visualizza piano
+a2342	Oltre questa soglia si paga a consumo.
+a2343	Limite raggiunto: per averne di più cambia piano.
+a2344	Per questo sub-account non è impostato nessun piano.
+a2345	Disdire l'abbonamento “{name}” alla fine del periodo{v0}? Fino ad allora continua tutto a funzionare.
+a2346	Il tuo piano
+a2347	Fine del periodo di prova: {v0}
+a2348	Data di fine: {v0}
+a2349	Prossimo rinnovo: {v0}
+a2350	Effettua il pagamento entro {v0}: dopo tale data l'account viene messo in pausa.
+a2351	L'account resta in sola lettura finché non arriva il pagamento.
+a2352	Fatturazione tramite Stripe (carta, SEPA…)
+a2353	Fatturazione diretta tramite la tua agenzia
+a2354	Gestisci pagamenti e fatture
+a2355	Disdici abbonamento
+a2356	Domande sul piano o sulla fattura?
+a2357	Contatta la tua agenzia.
+a2358	Nel portale clienti Stripe cambi metodo di pagamento e indirizzo di fatturazione e scarichi tutte le fatture.
+a2359	Consumo e limiti
+a2360	Per queste aree
+a2361	chiedi un piano più grande
+a2362	chiedi alla tua agenzia un piano più grande
+a2363	Nome, email, azienda, telefono…
+a2364	Tutti i progetti
+a2365	, i {length} attivi più di recente
+a2366	Email / telefono
+a2367	Nessun contatto trovato.
+a2368	Vinta
+a2369	Persa
+a2370	Opportunità, email, azienda…
+a2371	Nessuna opportunità.
+a2372	· {length} opportunità · {v0}
+a2373	altre nella pipeline
+a2374	{total} contatti
+a2375	{total} opportunità aperte
+a2376	si trovano negli altri tuoi progetti:
+a2377	Tutti i contatti
+a2378	Tutte le opportunità
+a2379	a colpo d'occhio →
+a2380	Contatti
+a2381	Utenti
+a2382	Funnel e siti web
+a2383	Corsi
+a2384	Email / mese
+a2385	SMS / mese
+a2386	Chiamate IA / mese
+a2387	SMS
+a2388	Chiamate IA
+a2389	Email
+a2390	Nuova iscrizione
+a2391	Abbonamento avviato
+a2392	Piano assegnato
+a2393	Piano rimosso
+a2394	In pausa
+a2395	Di nuovo attivo
+a2396	Disdetto a fine periodo
+a2397	Consumo extra addebitato
+a2398	Link di pagamento creato
+a2399	Accesso configurato
+a2400	Email non riuscita
+a2401	Snapshot non riuscito
+a2402	attivo
+a2403	terminato
+a2404	HTTPS attivo
+a2405	in attesa del DNS
+a2406	in configurazione
+a2407	non confermato
+a2408	in attesa di approvazione
+a2409	bloccato
+a2410	approvata
+a2411	versata
+a2412	stornata
+a2413	Vendita
+a2414	Rinnovo abbonamento
+a2415	Storno
+a2416	Accredito
+a2417	ultimo clic
+a2418	primo clic
+a2419	MCP / IA
+a2420	App
+a2421	pubblico
+a2422	Il dominio è
+a2423	L'indirizzo è
+a2424	L'oggetto contiene
+a2425	Il testo contiene
+a2426	mai
+a2427	Pagina di iscrizione
+a2428	proprio
+a2429	Server
+a2430	Email questo mese
+a2431	SMS questo mese
+a2432	Chiamate IA questo mese
+a2433	Tutti

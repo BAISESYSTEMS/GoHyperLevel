@@ -1,0 +1,75 @@
+a11755	Focus
+a11756	Esci da Focus
+a11757	Torna alla vista normale
+a11758	Torna alla vista normale (Esc)
+a11759	Apri menu
+a11760	Buongiorno
+a11761	Ciao
+a11762	Buonasera
+a11763	Fai una domanda
+a11764	Leggi le risposte ad alta voce
+a11765	L'IA compone la vista
+a11766	Senza IA: regole fisse per le domande frequenti
+a11767	Suggerimenti
+a11768	Opportunità aperte
+a11769	Fatturato di questo mese
+a11770	Cosa è scaduto?
+a11771	Appuntamenti di oggi
+a11772	Nuovi contatti di questa settimana
+a11773	Messaggi non letti
+a11774	Domande recenti
+a11775	Recenti
+a11776	Mostra di nuovo la risposta
+a11777	Chiedi di nuovo
+a11778	Riprova
+a11779	Sto componendo la vista…
+a11781	Leggi ad alta voce
+a11782	Ferma lettura
+a11783	Questa è un'attività: Focus mostra soltanto e non modifica nulla. HyperLevel Agent può svolgerla per te.
+a11784	Continua nell'Agent
+a11785	Composta dall'IA
+a11786	Composta con regole fisse
+a11787	Limite IA per quest'ora raggiunto: composta con regole fisse
+a11788	Tutti i numeri in tempo reale dai tuoi dati, con i tuoi permessi
+a11789	Salva come board
+a11790	Salvataggio…
+a11791	Salvato dalla modalità Focus
+a11792	Salvata come board: “{name}”
+a11793	Apri board
+a11794	La tua domanda
+a11795	Chiedi
+a11796	Ti ascolto…
+a11797	Ti ascolto… {s} s
+a11798	Sto trascrivendo…
+a11799	Non ho capito: parla di nuovo.
+a11800	Ferma registrazione
+a11801	Parla (tieni premuto il pulsante o tocca)
+a11802	Modalità Focus con {name}: chiedi e fai fare
+a11803	con {name}
+a11804	Focus con {name}
+a11805	Cosa può fare {name} per te?
+a11806	Cosa c'è di urgente?
+a11807	Vuoi che esegua questa azione: {title}? Tocca tu “Esegui”: a voce non confermo nulla.
+a11808	Si conferma solo con un clic su “Esegui”: a voce o per testo non confermo nulla.
+a11809	sta ascoltando…
+a11810	sta pensando…
+a11811	sta parlando…
+a11812	aspetta “{phrase}”
+a11813	pronto
+a11814	{name}: impostazioni di companion e check-in
+a11815	Nuovi: {n}
+a11816	Disattiva la parola di attivazione
+a11817	{name} sta controllando cosa c'è di urgente…
+a11818	{name} sta lavorando…
+a11819	Per questo l'agente ha bisogno di un modello IA (Impostazioni → Provider IA).
+a11820	Non ho sentito nulla: tocca il microfono e parla.
+a11821	{name} ti ascolta…
+a11822	Chiedi a {name}…
+a11823	Chiedi a {name}, ad es. “Cosa c'è di urgente?” o “Ricorda ad Anna la fattura”
+a11824	Parla: tieni premuto il pulsante o tocca, oppure Alt+J
+a11825	Fonte
+a11826	Fonte: {source} (apri)
+a11827	In attesa di conferma con un clic sullo schermo: {title}. Un consenso a voce non conferma nulla.
+a11828	Errore
+a11829	Fatto.
+a11830	La voce in tempo reale non è disponibile al momento: uso la voce classica. {reason}

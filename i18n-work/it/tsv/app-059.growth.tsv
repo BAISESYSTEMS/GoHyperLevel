@@ -1,0 +1,229 @@
+a12455	è
+a12456	non è
+a12457	contiene
+a12458	ha / contiene
+a12459	non ha
+a12460	è vuoto
+a12461	non è vuoto
+a12462	maggiore di
+a12463	minore di
+a12464	Sito web
+a12465	Città
+a12466	CAP
+a12467	Paese
+a12468	Nome
+a12469	Cognome
+a12470	Azienda: dimensione
+a12471	Primo mezzo
+a12472	Ultimo mezzo
+a12473	Prima campagna
+a12474	Ultima campagna
+a12475	Numero di visite
+a12476	Visita
+a12477	Modulo
+a12478	Chat
+a12479	Acquisto
+a12480	Campagna
+a12481	Funnel
+a12482	Primo contatto
+a12483	Ultimo contatto
+a12484	Idea
+a12485	In sviluppo
+a12486	Beta
+a12487	Live
+a12488	In pausa
+a12489	Archiviato
+a12490	Metrica
+a12491	Attuale
+a12492	Obiettivo
+a12493	Artefatto
+a12494	Documento
+a12495	Sessione Claude
+a12496	Punti
+a12497	pt.
+a12498	Rimuovi criterio
+a12499	Evento
+a12500	ogni volta, al massimo
+a12501	Punti massimi
+a12502	in
+a12503	tutti
+a12504	Periodo in giorni
+a12505	giorni
+a12506	Campo
+a12507	Condizione
+a12508	Scegli tag…
+a12509	Valore
+a12510	Campo: {label}
+a12511	Azienda: {label}
+a12512	Salvato e ricalcolato
+a12513	Nome del modello
+a12514	Attivo
+a12515	Score principale (lista contatti)
+a12516	Proprietà
+a12517	– il contatto è adatto?
+a12518	+ Proprietà
+a12519	Attività
+a12520	– quanto è coinvolto?
+a12521	+ Attività
+a12522	I punti negativi vengono sottratti (ad es. indirizzo email gratuito, dominio di un concorrente). Lo score non scende mai sotto 0.
+a12523	Eliminare il modello “{name}”? Tutti gli score e la cronologia andranno persi.
+a12524	Ricalcolato
+a12525	Ricalcola
+a12526	Salvato ✓
+a12527	Soglie
+a12528	Nome della soglia
+a12529	da
+a12530	Punti minimi
+a12531	Rimuovi soglia
+a12532	+ Soglia
+a12533	Quando un contatto raggiunge una soglia, parte il trigger del workflow “Lead score raggiunge la soglia”.
+a12534	Decadimento e limite
+a12535	Percentuale
+a12536	% ogni
+a12537	giorni
+a12538	giorni senza attività
+a12539	Valore massimo (vuoto = nessuno)
+a12541	Ricalcolato ogni notte (decadimento, periodi), altrimenti subito a ogni nuovo evento.
+a12542	Distribuzione
+a12543	contatti valutati · media
+a12544	· calcolato {v0}
+a12545	Lead migliori
+a12546	Modello creato
+a12547	Punti per proprietà e attività corrispondenti: soglie come MQL e SQL avviano workflow
+a12548	+ Modello
+a12549	Crea il primo modello di scoring
+a12550	Ancora nessun lead scoring. Iniziamo con un modello (moduli, clic, appuntamenti) che puoi adattare.
+a12551	(in pausa)
+a12552	Lead score
+a12553	Ancora nessun punto.
+a12554	Cronologia (
+a12555	Prima, in
+a12556	crea un modello.
+a12557	Modello
+a12558	Soglia
+a12559	Direzione
+a12560	Nuovo score almeno
+a12561	qualsiasi
+a12562	qualsiasi
+a12563	{label} (da {min})
+a12564	entrambe
+a12565	aumentato
+a12566	diminuito
+a12567	Da dove arrivano lead, clienti e fatturato: primo e ultimo punto di contatto, senza alcun tracciamento di terze parti.
+a12568	Raggruppa per
+a12569	Attribuzione
+a12570	Scarica la tabella in CSV
+a12571	Nuovi lead
+a12572	Contatti aggiunti nel periodo
+a12573	Opportunità vinte
+a12574	Valore opportunità {v0}
+a12575	Clienti paganti
+a12576	con fattura pagata
+a12577	Fatturato
+a12578	fatture pagate incl. Stripe
+a12579	Lead
+a12580	Opportunità
+a12581	Valore opportunità
+a12582	Clienti
+a12583	Quota del fatturato
+a12584	Quota dei lead
+a12585	Nel periodo non ci sono ancora lead né fatturato.
+a12586	“Primo contatto” attribuisce ogni lead alla fonte da cui è arrivato la prima volta; “Ultimo contatto” all'ultima fonte prima della chiusura (le visite dirette non contano). Le opportunità contano in base alla data in cui sono state vinte, il fatturato in base alla data di pagamento.
+a12587	Tracciamento
+a12588	Funnel, siti web e link di acquisto rilevano da soli parametri UTM, gclid/fbclid, pagina di provenienza e pagina di ingresso: sul tuo server, senza Google Analytics né pixel Meta. Moduli, appuntamenti, chat e acquisti riportano l'origine nel contatto.
+a12589	Rileva l'origine
+a12590	Cookie del visitatore
+a12591	Senza cookie conta solo la visualizzazione di pagina in cui viene inviato il modulo.
+a12592	Solo con consenso (consigliato)
+a12593	Sempre: solo se hai una tua base giuridica
+a12594	Mai
+a12595	Durata del cookie (giorni)
+a12596	Mostra il piccolo avviso integrato con “Accetto / No” sulle pagine dei funnel (solo con “Solo con consenso”)
+a12597	Testo dell'avviso
+a12598	Altri siti web (WordPress e simili)
+a12599	Questo script rileva l'origine anche lì e la trasmette a moduli incorporati, prenotazioni di appuntamenti, link di acquisto e live chat:
+a12600	Consenso: il tuo banner dei cookie imposta
+a12601	window.pghlConsent = true
+a12602	(oppure chiama
+a12603	pghl.consent(true)
+a12604	direttamente); il cookie
+a12605	significa No. Il Global Privacy Control del browser vale come No. Nelle pagine dei funnel, il link
+a12606	(oppure
+a12607	) imposta la scelta.
+a12608	non verificato
+a12609	HTTP {v0} · {ms} ms · {v1}
+a12610	online
+a12611	offline
+a12613	+ Aggiungi
+a12614	Scheda del progetto
+a12615	Apri sito web
+a12616	Opportunità aperte
+a12617	Attività aperte
+a12618	{overdue_tasks} scadute
+a12619	Non letti / bozze
+a12620	Sito web
+a12621	Attivo {v0}
+a12622	Categoria
+a12623	ad es. app, gioco, marketplace
+a12624	Descrizione breve
+a12625	La raggiungibilità viene controllata ogni 10 minuti.
+a12626	Obiettivi
+a12627	Cosa va raggiunto ed entro quando?
+a12628	Note
+a12629	Metriche
+a12630	Link
+a12631	Sessioni Claude
+a12632	Incolla un link da claude.ai/code: poi entri con un clic, da qualsiasi punto, nella sessione del progetto.
+a12633	Attività Codex
+a12634	Incolla un link da chatgpt.com/codex (attività o ambiente): il pulsante Codex lo apre da qualsiasi punto, anche con Ctrl+K.
+a12635	Codice e server
+a12636	Repository
+a12637	Server / deployment
+a12638	Ancora nessun progetto.
+a12639	Tutti gli stati
+a12640	nessun sito web
+a12641	opportunità aperte
+a12642	Attività
+a12643	({overdue_tasks} scad.)
+a12644	Posta e bozze
+a12645	contatti ·
+a12646	attivo {v0}
+a12647	ancora nessuna attività
+a12648	Attività Codex
+a12649	Apri sessione
+a12650	Report e artefatti
+a12651	Stacca
+a12652	Fissa
+a12653	Rimuovere “{title}” dal progetto?
+a12654	Ancora nulla di salvato. Artefatti Claude, canvas di ChatGPT e attività Codex di questo progetto compaiono qui automaticamente.
+a12655	Link (claude.ai, chatgpt.com…)
+a12656	Salvato
+a12657	+ Salva
+a12658	Assegnato
+a12659	Spostato in “In arrivo”
+a12660	Titolo, progetto…
+a12661	Tutti i progetti
+a12662	In arrivo
+a12663	· {length} senza progetto
+a12664	Assegna progetto…
+a12665	Riporta in “In arrivo”
+a12666	Nessun documento trovato.
+a12667	Azienda (testo)
+a12668	Azienda: settore
+a12669	Azienda: fase
+a12670	Azienda: città
+a12671	Azienda: paese
+a12672	Azienda: dominio
+a12673	Prima fonte (UTM)
+a12674	Ultima fonte (UTM)
+a12675	Tag
+a12676	Fonte / mezzo
+a12677	(diretto)
+a12678	(nessuno)
+a12679	(sconosciuto)
+a12680	ad es. go-to-market
+a12681	ad es. bug del checkout
+a12682	ad es. KVM 8
+a12683	Progetto Docker, porta…
+a12684	Tutte le fonti
+a12685	(senza origine)

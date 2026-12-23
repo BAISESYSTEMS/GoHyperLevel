@@ -1,0 +1,104 @@
+a15524	Nuovo documento
+a15525	Nuovo foglio di calcolo
+a15526	Nuova presentazione
+a15527	Nuovo PDF
+a15528	“{name}”: solo .docx, .xlsx, .pptx o .pdf
+a15529	Office
+a15530	Documenti, fogli di calcolo, presentazioni e PDF: modificali nel browser, con versioni, commenti e l'agente IA.
+a15531	Documento
+a15532	Foglio di calcolo
+a15533	Presentazione
+a15534	Caricamento…
+a15535	Carica file
+a15536	Cerca file…
+a15537	Cerca file
+a15538	Nessun file corrispondente.
+a15539	Ancora nessun file: crea un documento o carica un file.
+a15540	Collegato a
+a15541	Versione
+a15542	Modificato
+a15543	Apri {name}
+a15544	{name} sta modificando
+a15545.one	{n} commento
+a15545.other	{n} commenti
+a15546	Aperto ora da {names}
+a15547	Spazio: {used} di {quota}
+a15548	illimitato
+a15549	al massimo {max} per file
+a15550	Documenti
+a15551	Fogli di calcolo
+a15552	Presentazioni
+a15553	PDF
+a15554	Editor non installato
+a15555	Non tutti gli editor sono installati
+a15556	Puoi comunque creare, caricare e scaricare file e farli modificare dall'agente IA. Per modificarli nel browser, l'agenzia installa gli editor sul server (PGHL_OFFICE_DIR, vedi docs/office.md).
+a15557	Senza il motore Office (PGHL_OFFICE_BIN_DIR) l'agente IA legge solo il testo semplice e non può modificare né esportare in PDF.
+a15558	Agente IA (per conto di {name})
+a15559	Rinominato
+a15560	Rinomina
+a15561	Ripristinare la versione {n}? Viene salvata come nuova versione {next}: non si perde nulla.
+a15562	Ripristinato
+a15563	attuale
+a15564	IA
+a15565	Scarica
+a15566	Ripristina
+a15567	Commento salvato
+a15568	Ancora nessun commento.
+a15569	Riapri
+a15570	Risolto
+a15571	Elimina commento
+a15572	Eliminare il commento?
+a15573	Nuovo commento
+a15574	Con @Nome menzioni qualcuno del team: {names}
+a15575	Sulla versione {n}
+a15576	Commenta
+a15577	Modifica il file Office “{name}” ({one}, ID {id}, attualmente versione {v}) con gli strumenti Office (prima ghl_office_read, poi ghl_office_edit con base_version {v}): {wish}
+a15578	Descrivi cosa deve cambiare l'agente IA nel file. L'agente salva il risultato come nuova versione: puoi sempre tornare indietro.
+a15579	Senza il motore Office l'agente può solo leggere il file, non modificarlo.
+a15580	{name} sta modificando il file: le modifiche dell'agente vengono rifiutate finché il blocco non viene rimosso.
+a15581	ad es. “Nel preventivo sostituisci il prezzo con 4.900 € e metti l'intestazione in grassetto”
+a15582	Istruzioni per l'agente IA
+a15583	Passa all'agente IA
+a15584	Collegamento salvato
+a15585	Scollega
+a15586	Opportunità
+a15587	Collega a un contatto o a un'opportunità
+a15588	Cerca nome o email…
+a15589	Aprire ora in sola lettura?
+a15590	Nuova versione caricata: {name}
+a15591	Salvato come nuova versione
+a15592	PDF creato
+a15593	Eliminare “{name}” con tutte le {n} versioni?
+a15594	Torna a tutti i file
+a15595	Tutti i file
+a15596	Bloccato da te per la modifica
+a15597	{name} sta modificando: sola lettura
+a15598	Apri in sola lettura
+a15599	Salva nell'editor, come con Ctrl+S, in una nuova versione
+a15600	Carica nuova versione
+a15601	Come PDF
+a15602	Elimina file
+a15603	Lo trovi nella lista dei file
+a15604	Versione {v} · {size} · ultima modifica {when} di {who}
+a15605	{name} sta modificando il file. Puoi aprirlo in sola lettura.
+a15606	“Modifica” apre l'editor nel browser e blocca il file per gli altri finché non clicchi su “Fatto”.
+a15607	L'editor non è installato su questo server: scarica il file, modificalo e caricalo come nuova versione, oppure chiedi all'agente IA.
+a15608	Versioni, commenti e IA
+a15609	Versioni
+a15610	Commenti ({n})
+a15611	Commenti
+a15612	Modifica con l'IA
+a15613	Dettagli
+a15614	Per salvare, nell'editor scegli “File → Export → PowerPoint Presentation (.pptx)” (menu dell'editor): senza il motore Office, HyperLevel non può convertire il formato proprio dell'editor.
+a15615	Salvato nell'editor
+a15616	Aperto in sola lettura: non salvato
+a15617	In Office si possono salvare solo file .docx, .xlsx, .pptx e .pdf
+a15618	Salvato in Office
+a15619	Impossibile caricare il file nell'editor: {msg}
+a15620	Caricamento del file nell'editor…
+a15621	Avvio dell'editor…
+a15622	Messaggio dell'editor: {msg}
+a15623	“{name}” è stato scaricato.
+a15624	Salva anche in Office
+a15625	No, grazie
+a15626	Editor: {name}

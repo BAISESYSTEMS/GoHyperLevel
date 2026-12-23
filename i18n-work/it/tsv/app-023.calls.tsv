@@ -1,0 +1,315 @@
+a5325	Carica un file (MP3 o WAV)
+a5326	o fallo leggere da un testo
+a5327	Usa la voce delle impostazioni vocali. Il file viene poi salvato in modo permanente.
+a5328	Crea registrazione
+a5329	I tuoi file
+a5330	Senza una tua musica di attesa, la coda riproduce una melodia integrata.
+a5331	Ancora nessun file tuo.
+a5332	Quale numero porta a quale menu, gruppo o persona lo imposti in
+a5333	Chiamate → Numeri
+a5334	nessun input
+a5335	tasto errato
+a5336	Festività
+a5337	poi
+a5338	nessuno raggiungibile
+a5339	Annuncio registrato
+a5340	Orario (eliminato)
+a5341	Orari di apertura dalle impostazioni di telefonia
+a5342	Persona
+a5343	Ancora nessuna destinazione
+a5344	Ancora nessun gruppo scelto
+a5345	Casella vocale “{box}”
+a5346	Risponde alla chiamata se l'agente telefonico IA è configurato
+a5347	Termina la chiamata
+a5348	Inizio
+a5349	continua da “{label}”
+a5350	Passaggi non collegati (nessun altro passaggio porta qui):
+a5351	Continua da
+a5352	— niente (flusso normale) —
+a5353	Nuovo passaggio
+a5354	Fai leggere il testo
+a5355	Vuoi eliminare “{label}”? I riferimenti a questo passaggio verranno rimossi.
+a5356	Applica
+a5357	Imposta come inizio
+a5358	Elimina passaggio
+a5359	Nome del passaggio
+a5360	Compare nel registro chiamate (“Menu principale › Tasto 2 Assistenza”).
+a5361	Annuncio
+a5362	Viene letto con una voce tedesca, oppure carica una tua registrazione in “Audio”.
+a5363	Benvenuti da…
+a5364	o una tua registrazione
+a5365	Tasti
+a5366	A cosa serve? (solo per la panoramica)
+a5367	Etichetta del tasto {k}
+a5368	Rimuovi tasto {k}
+a5369	＋ Aggiungi tasto
+a5370	Ripetizioni
+a5371	secondi di attesa per un tasto
+a5372	Orario
+a5373	Orari di apertura, festività e orari speciali si impostano nella scheda “Orari”.
+a5374	Annuncio prima dell'inoltro (facoltativo)
+a5375	Separa più numeri con la virgola: squillano tutti insieme. Formato +49…
+a5376	Persone (telefono nel browser)
+a5377	Durata dello squillo (secondi)
+a5378	Gruppo di squillo o coda
+a5379	Membri, distribuzione, musica di attesa e overflow si impostano nella scheda “Gruppi”.
+a5380	Compare nel registro chiamate e nella notifica (“Vendite”).
+a5381	Annuncio prima del segnale acustico
+a5382	Vuoto: l'annuncio predefinito.
+a5383	Attività di richiamata per
+a5384	Per ogni messaggio viene creata un'attività per questa persona.
+a5385	nessuno
+a5386	La chiamata va all'agente telefonico IA (Impostazioni → Agente telefonico IA). Se non è configurato o non è raggiungibile, si continua qui:
+a5387	Ultima frase (facoltativo)
+a5388	Grazie mille per aver chiamato.
+a5389	Esecuzione di prova
+a5390	Percorre il flusso salvato come se qualcuno chiamasse: non viene chiamato nessuno.
+a5391	Hai modifiche non salvate. L'esecuzione di prova usa la versione salvata.
+a5392	Tasti premuti
+a5393	Nell'ordine, ad es. 12. Un trattino basso indica “nessun tasto premuto”.
+a5395	Data e ora della chiamata
+a5396	Vuoto: adesso. Così verifichi festività e orari serali.
+a5397	Testa
+a5398	Risultato:
+a5399	Vuoi scartare le modifiche non salvate?
+a5400	← Tutti i menu
+a5401	Nome del menu
+a5402	Da notare:
+a5403	Questo menu non è ancora assegnato a un numero. In “Numeri” stabilisci quale numero porta a questo menu.
+a5404	Flusso
+a5405	Fai clic su un passaggio per modificarlo. Le linee mostrano dove porta ogni tasto o condizione.
+a5406	＋ Aggiungi passaggio
+a5407	Numeri che portano a questo menu
+a5408	Ancora nessuno.
+a5409	Menu telefonici
+a5410	Un menu accoglie chi chiama, gli fa premere un tasto, controlla orari di apertura e festività e inoltra a persone, gruppi, IA o segreteria.
+a5411	Nuovo menu
+a5412	Nota
+a5413	Vuoi eliminare il menu telefonico “{name}”?
+a5414	{length} passaggi ·
+a5415	non ancora assegnato a un numero
+a5416	Ancora nessun menu telefonico. Creane uno e assegnalo a un numero di telefono in “Numeri”.
+a5417	Nuovo menu telefonico
+a5418	Ad esempio “Numero principale” o “Linea di assistenza”. Parti da un menu di benvenuto e costruisci da lì.
+a5419	Menu telefonici, gruppi e numeri sono impostati dall'agenzia o da un membro con accesso alle impostazioni.
+a5420	Menu
+a5421	Gruppi e code
+a5422	Audio
+a5423	Impostazioni dell'analisi chiamate
+a5424	Per la trascrizione manca una connessione vocale (Impostazioni → Connessioni IA, tipo “Da voce a testo”).
+a5425	Per riepilogo e attività manca l'assistente IA:
+a5426	Senza, l'analisi conta solo quota di parlato, parole riempitive e parole chiave.
+a5427	Analizza automaticamente ogni chiamata registrata
+a5428	Per farlo, la registrazione viene inviata al tuo provider vocale. Attiva questa opzione solo se la registrazione è lecita (avviso al telefono, consenso) e il provider è indicato nella tua informativa sulla privacy e nell'accordo sul trattamento dei dati (DPA). Puoi anche analizzare le singole chiamate a mano.
+a5429	Ignora le registrazioni più brevi di (secondi)
+a5430	Lingua delle chiamate
+a5431	Conservazione delle analisi (giorni, 0 = illimitata)
+a5432	Provider vocale
+a5433	Predefinito
+a5434	L'IA riassume e individua attività, temi e obiezioni
+a5435	Scrivi il riepilogo nella cronologia del contatto
+a5436	Crea subito le attività che spettano al tuo team
+a5437	Scambia collaboratore e interlocutore (se da te l'assegnazione delle tracce audio è invertita)
+a5438	Scorecard predefinita
+a5439	Dopo ogni analisi l'IA la pre-valuta automaticamente.
+a5440	nessuna
+a5441	Parole riempitive personalizzate
+a5442	Si aggiungono all'elenco integrato (äh, ähm, also, quasi…).
+a5443	Parola + Invio
+a5444	Nomi e termini tecnici
+a5445	Aiuta il riconoscimento vocale, ad es. a scrivere correttamente i nomi dei prodotti.
+a5446	Scegli un file audio.
+a5447	Analisi in corso…
+a5448	Analizza una chiamata
+a5449	Caricamento…
+a5450	Analizza
+a5451	Che cosa hai?
+a5452	Una registrazione (MP3, WAV, M4A, WebM…)
+a5453	Una trascrizione pronta (Teams, Zoom, Meet)
+a5454	Titolo (facoltativo)
+a5455	ad es. Primo colloquio Müller GmbH
+a5456	Registrazione
+a5457	Con una traccia audio per ogni partecipante (ad es. da una registrazione di conferenza) si può misurare anche la quota di parlato.
+a5458	Tutti i partecipanti sono stati informati della registrazione e hanno acconsentito (§ 201 StGB, GDPR).
+a5459	La registrazione va al tuo provider vocale per la trascrizione e poi viene eliminata; la trascrizione viene conservata.
+a5460	Trascrizione
+a5461	Interlocutore: testo…
+a5462	Chiamata
+a5463	Attività creata
+a5464	separata per interlocutore
+a5465	L'analisi non è riuscita.
+a5466	Nuovo tentativo avviato
+a5467	Riprova
+a5468	L'IA non è riuscita a creare il riepilogo (
+a5469	). Quota di parlato, parole riempitive e parole chiave sono state comunque conteggiate.
+a5470	Riprova
+a5471	Riepilogo
+a5472	Nessun riepilogo (l'IA non era raggiungibile).
+a5473	Passo successivo:
+a5474	Obiezioni
+a5475	Quota di parlato del collaboratore: {agent_pct} per cento
+a5476	Collaboratore
+a5477	Interlocutore
+a5478	Monologo più lungo
+a5479	Scambi di battute
+a5480	La quota di parlato si può misurare solo se la registrazione ha una traccia audio per ogni partecipante (le chiamate registrate ce l'hanno).
+a5481	Parole
+a5482	Domande
+a5483	Parole riempitive ogni 100 parole
+a5484	Collaboratore {per_100}
+a5485	Parole al minuto
+a5486	Interlocutore {customer}
+a5487	Sentiment:
+a5488	· Interlocutore {customer}
+a5489	· Collaboratore {agent}
+a5490	Attività emerse dalla chiamata
+a5491	· entro {v0}/{v1}
+a5492	creata come attività
+a5493	Crea attività
+a5494	Nessuna attività individuata.
+a5495	Valutazione (scorecard)
+a5496	L'IA propone un voto per ogni criterio, un responsabile lo verifica.
+a5497	Nessuna trascrizione.
+a5498	Vai al registro chiamate
+a5499	Vuoi eliminare l'analisi con la trascrizione?
+a5500	Per la trascrizione manca una connessione vocale. Inserisci un provider vocale nelle connessioni IA (tipo “Da voce a testo”), poi potrai analizzare chiamate e registrazioni.
+a5501	Analizzate (30 giorni)
+a5502	{open} in corso
+a5503	{failed} non riuscite
+a5504	Parlato collaboratore
+a5505	Valore di riferimento: sotto il 50%
+a5506	Sentiment
+a5507	Cerca in titolo, riepilogo, trascrizione…
+a5508	Qualsiasi sentiment
+a5509	Qualsiasi fonte
+a5510	Registrazione o trascrizione
+a5511	Scorecard
+a5512	Impostazioni
+a5513	Telefonata
+a5514	Quota di parlato collaboratore {v0}
+a5515	Ancora nulla di analizzato. Le chiamate registrate si analizzano nel registro chiamate con ✨; le registrazioni di riunioni e le trascrizioni si caricano qui sopra.
+a5516	Per persona (30 giorni)
+a5517	Per il coaching, non per fare classifiche: quota di parlato, parole riempitive, sentiment e media scorecard.
+a5518	Chiamate
+a5519	Quota di parlato
+a5520	Parole riempitive / 100
+a5521	Scorecard
+a5522	Orari di chiamata e regole
+a5523	Il power dialer chiama solo se tutte queste regole sono rispettate. Il controllo avviene sul server: nemmeno un clic diretto su “Chiama” lo aggira. Fuso orario:
+a5524	Orari di chiamata
+a5525	da
+a5526	a
+a5527	Non chiamare nelle festività nazionali
+a5528	solo festività nazionali
+a5529	Consenso
+a5530	Chi può essere chiamato?
+a5531	Il modulo del consenso è attivo.
+a5532	Il modulo del consenso non è attivo: conta solo “Non disturbare”.
+a5533	Secondo la regola sul consenso del progetto (registro)
+a5534	Rigido: solo con consenso telefonico confermato
+a5535	Tentativi
+a5536	Al massimo … tentativi per contatto
+a5537	Pausa prima del tentativo successivo (minuti)
+a5538	Pausa dopo una chiamata (secondi)
+a5539	Tempo per le note prima del contatto successivo.
+a5540	Risultati (esito della chiamata)
+a5541	Etichetta {key}
+a5542	Successo
+a5543	Non chiamare più
+a5544	“Non chiamare più” revoca il consenso telefonico del contatto e ferma tutte le voci aperte. Almeno un risultato deve avere questo significato.
+a5545	{total} contatti nella lista{v0}
+a5546	({no_phone} esclusi perché senza numero di telefono)
+a5547	Nuova lista di chiamata
+a5548	Crea lista
+a5549	ad es. Ricontattare i partecipanti al webinar
+a5550	Da dove provengono i contatti?
+a5551	Da una smart list
+a5552	Da un tag
+a5553	Smart list
+a5554	Nella lista entrano solo i contatti con un numero di telefono. I contatti che non si possono chiamare vengono contrassegnati man mano che procedi.
+a5555	Tag
+a5556	Messaggio per la segreteria (facoltativo)
+a5557	Una registrazione che il dialer riproduce sulla segreteria telefonica. Creala in Menu telefonico → Audio come “Voicemail drop”.
+a5558	Nota sulla lista (facoltativo)
+a5559	Il tuo telefono squillerà tra poco: rispondi e verrai collegato.
+a5560	Scegli data e ora della richiamata.
+a5561	{name} non riceverà più chiamate (il consenso viene revocato). Vuoi continuare?
+a5562	Salvato: {label}
+a5563	Riproduzione del messaggio in corso: poi la chiamata termina.
+a5564	← Tutte le liste
+a5565	In orario di chiamata
+a5566	Avanza automaticamente
+a5567	Aperti
+a5568	Richiamate
+a5569	Completati
+a5570	di {total}
+a5571	Bloccati
+a5572	Non disturbare o nessun consenso
+a5573	Contatto attuale
+a5574	Tentativo
+a5575	· Richiamata in scadenza {v0}
+a5576	Chiama
+a5577	Salta
+a5578	Apri contatto
+a5579	Riproduce il messaggio registrato e poi riaggancia
+a5580	Segreteria: riproduci messaggio
+a5581	Ultime note
+a5582	Chiamate precedenti:
+a5583	Risultato
+a5584	Com'è andata la chiamata? Il risultato chiude il tentativo e carica il contatto successivo.
+a5585	Nota (salvata sul contatto)
+a5586	Richiamata il (solo per “Richiamata concordata”)
+a5587	La richiamata spetta a
+a5588	me
+a5589	Ora non è possibile
+a5590	Nessun contatto
+a5591	Prossimo contatto tra {wait} secondi…
+a5592	Il risultato è salvato.
+a5593	Si riprende da {v0}.
+a5594	Continua ora
+a5595	Fai una pausa
+a5596	Chiamate ({days} giorni)
+a5597	{answered} raggiunti
+a5598	Successi
+a5599	Tempo di conversazione
+a5600	Liste di chiamata
+a5601	Un contatto dopo l'altro: chiama, registra il risultato, avanti. Chi non può essere chiamato viene saltato automaticamente.
+a5602	Orari e regole
+a5603	Nuova lista
+a5604	Richiamata
+a5605	Riprendi lista
+a5606	Metti in pausa la lista
+a5607	Riprendi
+a5608	Metti in pausa
+a5609	Ricarica contatti
+a5610	Carica i nuovi contatti dalla fonte e verifica quelli bloccati
+a5611	{added} nuovi, {released} di nuovo sbloccati
+a5612	Vuoi eliminare la lista “{name}”? Verranno eliminate anche le attività di richiamata aperte.
+a5613	Smart list “{smart_list_name}”
+a5614	Tag {v0}
+a5615	aperti ·
+a5616	Ancora nessuna lista di chiamata. Creane una da una smart list o da un tag.
+a5617	Le mie richiamate
+a5618	Richiamate concordate assegnate a te o a nessuno.
+a5619	in scadenza
+a5620	Nessuna richiamata aperta.
+a5621	Il power dialer rispetta “Non disturbare”, il consenso del contatto, i tuoi orari di chiamata e le festività. In Germania le chiamate pubblicitarie ai consumatori sono consentite solo con un consenso espresso preventivo, quelle alle imprese almeno con un consenso presunto (§ 7 UWG). Controlla le tue liste di conseguenza: questa non è una consulenza legale.
+a5622	Chiama {phone} nel browser
+a5623	Prima squilla il tuo telefono, poi viene collegato {phone}
+a5624	Composizione…
+a5625	Chiamate in entrata e in uscita con Twilio: chiamate perse, menu telefonici, numeri, power dialer e analisi delle chiamate
+a5626	La telefonia non è ancora configurata.
+a5627	Manca:
+a5628	Configura ora
+a5629	Chiedi all'agenzia.
+a5630	{inbound} in entrata · {outbound} in uscita
+a5631	di cui {voicemail} con segreteria
+a5632	{v0}% di tutte le chiamate
+a5633	Numero, nome, trascrizione…
+a5634	Durata
+a5635	Segreteria / registrazione
+a5636	in entrata
+a5637	in uscita
+a5638	Numero nascosto
+a5639	fuori orario
+a5640	Richiama

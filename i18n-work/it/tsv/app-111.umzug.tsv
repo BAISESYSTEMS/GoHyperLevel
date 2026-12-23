@@ -1,0 +1,295 @@
+a21022	Salta
+a21023	Come tag
+a21024	Come tag “{tag}…”
+a21025	Come nota
+a21026	Campo personalizzato: {label}
+a21027	Nuovo campo: {label} ({type})
+a21028	Priorità {priority}
+a21029	Nome / host
+a21030	Valore
+a21031	Nome completo: {fqdn}
+a21032	Consiglio
+a21033	Come risolvere
+a21034	Mostra record
+a21035	Cosa ho trovato nel DNS
+a21036	Provider per {domain}
+a21037	Salva e ricontrolla
+a21038	Il provider determina quale record DKIM e quale parte SPF cerco. “Automatico” usa il provider scelto in Impostazioni → Email e SMS.
+a21039	Provider di invio
+a21040	Automatico
+a21041	Selettore DKIM (facoltativo)
+a21042	Serve solo se il tuo provider ha assegnato un selettore proprio, ad es. “s1” o “mail”. Lo trovi nelle istruzioni DKIM del provider prima di “._domainkey”.
+a21044	Verificato
+a21045	Rimuovere {domain} dalla lista? Nel DNS non cambia nulla.
+a21046	Provider automatico
+a21047	· selettore {selector}
+a21048	· verificato {v0}
+a21049	Verifica in corso…
+a21050	Ricontrolla
+a21051	Verifica ora
+a21052	Provider
+a21053	Rimuovi
+a21054	Nascondi dettagli
+a21055	Mostra dettagli e istruzioni
+a21056	Dominio verificato
+a21057	Verifica la consegna email
+a21058	Gmail, Yahoo e altri scartano le email il cui dominio del mittente non è configurato correttamente. Qui controllo SPF, DKIM, DMARC e MX del tuo dominio e ti mostro i record mancanti da copiare.
+a21059	Il tuo mittente
+a21060	Le email partono da
+a21061	tramite
+a21062	L'invio è in “modalità test”: non viene ancora spedito nulla.
+a21063	Non è ancora impostato alcun indirizzo mittente.
+a21064	Impostazioni → Email e SMS
+a21065	Verifica ora {domain}
+a21066	Ancora nessun dominio nella lista. Inserisci qui sotto il dominio da cui invii le email.
+a21067	Verifica un altro dominio
+a21068	Dominio
+a21069	Solo la parte dopo la @, ad es. miaazienda.it
+a21070	Solo se il tuo provider ne ha assegnato uno proprio.
+a21071	Aggiungi e verifica
+a21072	Cosa richiedono i grandi provider di posta
+a21073	Il tuo server SMTP sembra essere {smtp_hint}: le istruzioni ne tengono conto.
+a21074	Non c'era nulla da importare.
+a21075	Cosa
+a21076	Nuovi
+a21077	Aggiornati
+a21078	Saltati
+a21079	Errori
+a21080	Annullare la migrazione?
+a21081	Annulla modifica
+a21082	Tutto ciò che la migrazione da {source_label}
+a21083	ha creato ex novo
+a21084	sarà eliminato. I contatti che esistevano già e che la migrazione ha solo integrato recuperano i valori precedenti.
+a21085	Possono restare: i contatti che hai modificato dopo la migrazione, i tag e i campi ormai usati altrove e le automazioni attivate. Il report finale elenca tutto ciò che è rimasto.
+a21086	Simulazione da {source_label}
+a21087	Migrazione da {source_label}
+a21088	annullamento in corso
+a21089	Avviata {v0}
+a21090	· completata {v0}
+a21091	Metti in pausa
+a21092	Riprendi
+a21093	Avanzamento
+a21094	Ciò che è stato creato viene rimosso…
+a21095	di {total}
+a21096	Avvio…
+a21097	In pausa: con “Riprendi” si continua dallo stesso punto. Ciò che è già stato importato non viene creato due volte.
+a21098	Ecco come sarebbe l'importazione
+a21099	Risultato
+a21100	Nella simulazione non è stato scritto nulla. Di ogni parte vengono letti al massimo i primi record, quindi i numeri sono solo un estratto.
+a21101	Modifiche annullate
+a21102	eliminati
+a21103	{restored} contatti riportati allo stato precedente
+a21104	restano (nel frattempo modificati o in uso)
+a21105	Importa ora
+a21106	Annulla migrazione
+a21107	Nuova migrazione
+a21108	Note ({length})
+a21109	Mostra tutte le {length} note
+a21110	Registro ({length} righe)
+a21111	Migrazioni recenti
+a21112	Quando
+a21113	Tipo
+a21114	Simulazione
+a21115	Importazione (file)
+a21116	Importazione
+a21117	{total} record
+a21118	Migra da HubSpot
+a21119	Porta in questo sub-account owner (come utenti via email), contatti con tutte le proprietà personalizzate, aziende, opportunità con pipeline, note, attività, chiamate/email/meeting come cronologia, ticket e liste (come tag). Puoi eseguirlo più volte: aggiorna invece di duplicare; un'importazione interrotta riprende dallo stesso punto.
+a21120	In HubSpot:
+a21121	Impostazioni → Integrazioni → App private → “Crea app privata”
+a21122	Scope (lettura):
+a21123	Inserisci qui il token (pat-…): viene salvato cifrato e non viene mai più mostrato.
+a21124	connesso
+a21125	Portale HubSpot
+a21126	· token
+a21127	Rimuovere il token HubSpot? I dati importati restano.
+a21128	Disconnesso
+a21129	Disconnetti
+a21130	Token dell'app privata HubSpot
+a21131	Connesso
+a21132	Connetti
+a21133	Cosa vuoi portare?
+a21134	Le aziende finiscono nel modulo Aziende e vengono collegate ai loro contatti.
+a21135	Nessun modulo Aziende installato: il nome dell'azienda va nel campo contatto “Azienda”.
+a21136	I ticket vanno nell'helpdesk.
+a21137	I ticket vengono saltati finché non è installato un modulo helpdesk.
+a21138	Opportunità, note e cronologia sono legate ai contatti importati.
+a21139	Conteggio…
+a21140	Importazione avviata
+a21141	Avvia importazione
+a21142	Simulazione del {v0}
+a21143	Area
+a21144	In HubSpot
+a21145	Già importati
+a21146	Verrà messa in pausa dopo questa pagina
+a21147	Vai ai contatti
+a21148	… e
+a21149	altre note
+a21150	Registro
+a21151	Porta contatti, liste, opportunità e corsi dal tuo vecchio strumento in {brand}, con anteprima, simulazione e un pulsante per annullare.
+a21152	Migrazione a {brand}
+a21153	Destinazione: importazione in questo sub-account
+a21154	Ogni sub-account ha le proprie connessioni e migrazioni.
+a21155	{n} file
+a21156	Lettura di
+a21157	Non è ancora stato importato nulla. Controlla cosa portare e, se vuoi, avvia prima una simulazione.
+a21158	Cosa vuoi portare?
+a21159	Ecco cosa c'è in {label}
+a21160	Numero
+a21161	Nessuna selezione.
+a21162	Dalle migrazioni precedenti HyperLevel conosce già:
+a21163	. Verranno aggiornati: nulla viene creato due volte.
+a21164	Da tenere presente
+a21165	Associa i campi
+a21166	Riepilogo della corrispondenza
+a21167	Impostazioni
+a21168	Il contatto esiste già (stessa email o stesso numero di telefono)?
+a21169	Compila solo i campi vuoti (consigliato)
+a21170	Sovrascrivi i valori esistenti
+a21171	Aggiungi anche un tag a tutti i contatti importati (facoltativo)
+a21172	Per esempio “Migrazione Mailchimp”: così li ritrovi in seguito.
+a21173	Conserva i file caricati dopo l'importazione (contengono dati personali, predefinito: eliminazione)
+a21174	Avvia simulazione
+a21175	Avviare la migrazione?
+a21176	Avvia migrazione
+a21177	→ sub-account
+a21178	Cosa viene portato:
+a21179	La migrazione avviene in background: puoi metterla in pausa e riprenderla più tardi. I contatti già presenti verranno
+a21180	solo integrati
+a21181	sovrascritti
+a21182	. Le automazioni arrivano sempre come bozza. In seguito puoi annullare l'intera migrazione.
+a21183	{label} è connesso
+a21184	Disconnettere {label}? La chiave salvata viene eliminata; i dati già importati restano.
+a21185	Connessione rimossa
+a21186	“{name}” supera {maxMb} MB
+a21187	Connetti con una chiave
+a21188	Carica file di esportazione
+a21189	Connetti {label}
+a21190	· chiave {hint}
+a21191	La chiave è salvata cifrata sul tuo server e viene letta solo per la migrazione.
+a21192	Vai all'anteprima
+a21193	Inserisci un'altra chiave
+a21194	Connetti e verifica
+a21195	Come ottenere la chiave
+a21196	Carica file
+a21197	Fino a {maxMb} MB per file. I file restano solo sul tuo server e vengono eliminati dopo l'importazione.
+a21198	Caricamento…
+a21199	Scegli file
+a21200	File pronti
+a21201	Usa {name}
+a21202	righe
+a21203	· rilevato: {detected}
+a21204	Colonne:
+a21205	Tipo di {name}
+a21206	Elimina {name}
+a21207	Quali file vanno bene?
+a21208	Il tipo di file viene riconosciuto automaticamente: se è sbagliato, cambialo nella lista.
+a21209	Cosa resta fuori
+a21210	Crea un nuovo campo personalizzato
+a21211	Applica
+a21212	Il campo “{label}” della fonte riceve un nuovo campo contatto. Viene creato durante l'importazione; i campi già esistenti con lo stesso nome vengono riutilizzati.
+a21213	Nome in HyperLevel
+a21214	Tipo di campo
+a21215	{length} campi nella fonte · {newCount} verranno creati come nuovi campi personalizzati · {skipped} verranno saltati. Cambia la corrispondenza dove non è corretta.
+a21216	Campo nella fonte
+a21217	Esempi
+a21218	Diventa
+a21219	· campo standard
+a21220	Corrispondenza per {label}
+a21221	Campi standard
+a21222	Campi personalizzati esistenti
+a21223	Altro
+a21224	Importa come tag
+a21225	Come nota sul contatto
+a21226	Crea un nuovo campo personalizzato…
+a21227	Vengono mostrati i primi 300 campi, gli altri non vengono importati.
+a21228	Stai passando da Mailchimp, Klaviyo, Zendesk, Salesforce, monday.com, Notion, Typeform, Calendly, sevDesk o un altro strumento?
+a21229	L'assistente di migrazione porta contatti, opportunità, ticket, progetti, pagine wiki, moduli, appuntamenti e altro tramite chiave o file di esportazione, con anteprima, simulazione e annullamento.
+a21230	Apri l'assistente di migrazione
+a21231	Le tue email arrivano?
+a21232	Controlla SPF, DKIM e DMARC del dominio del mittente e copia i record DNS mancanti.
+a21233	annullata
+a21234	Errore {status}
+a21235	in corso
+a21236	completata
+a21237	interrotta
+a21238	in pausa
+a21239	Testo
+a21240	Testo lungo
+a21241	Numero
+a21242	Data
+a21243	Selezione
+a21244	Sì/No
+a21245	Email
+a21246	Telefono
+a21247	Indirizzo web
+a21248	Nome
+a21249	Cognome
+a21250	Azienda
+a21251	Via
+a21252	Città
+a21253	CAP
+a21254	Paese
+a21255	Sito web
+a21256	Compleanno
+a21257	Fonte
+a21258	Contatti
+a21259	Smart list
+a21260	Aziende
+a21261	Opportunità
+a21262	Pipeline
+a21263	Note
+a21264	Attività
+a21265	Modelli
+a21266	Prodotti
+a21267	Corsi
+a21268	Lezioni
+a21269	Accessi
+a21270	Moduli
+a21271	Automazioni
+a21272	Liste di riferimento
+a21273	Ticket
+a21274	Articoli di assistenza
+a21275	Categorie di assistenza
+a21276	Conversazioni
+a21277	Progetti
+a21278	Attività nei progetti
+a21279	Pagine wiki
+a21280	Oggetti personalizzati
+a21281	Record negli oggetti personalizzati
+a21282	Prove del consenso
+a21283	Messaggi nella posta in arrivo
+a21284	Spazi wiki
+a21285	Risposte ai moduli
+a21286	Calendari
+a21287	Appuntamenti
+a21288	Voci della cronologia
+a21289	OK
+a21290	Da verificare
+a21291	Non chiaro
+a21292	Non ancora verificato
+a21293	Segmenti
+a21294	Modelli email
+a21295	Cronologia delle campagne
+a21296	Partecipanti e accessi
+a21297	Progetti e attività
+a21298	Commenti alle attività
+a21299	Documenti (wiki)
+a21300	Tabelle (oggetti personalizzati)
+a21301	Liste di riferimento (wiki)
+a21302	Giustificativi (cronologia)
+a21303	Owner
+a21304	Proprietà
+a21305	Liste
+a21306	Chiamate
+a21307	Email
+a21308	Meeting
+a21309	Stato
+a21310	Anteprima
+a21311	Migrazione
+a21312	Owner → utenti (via email)
+a21313	Contatti incl. proprietà → campi personalizzati
+a21314	Opportunità con pipeline e fasi
+a21315	Chiamate, email, meeting → attività
+a21316	Ticket (se c'è un modulo helpdesk)
+a21317	Liste → tag

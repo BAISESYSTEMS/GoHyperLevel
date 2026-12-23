@@ -1,0 +1,186 @@
+a17624	Richieste di funzioni
+a17625	La lista dei desideri: voti, aree e realizzazione
+a17626	Numero di richieste
+a17627	Area
+a17628	Voti
+a17629	Richiesta
+a17630	Voti totali
+a17631	Tasso di realizzazione
+a17632	Ticket
+a17633	Ticket di assistenza con stato, priorità, responsabili, tempi di risposta e risoluzione e SLA
+a17634	Numero di ticket
+a17635	Prima risposta il
+a17636	Risolto il
+a17637	Chiuso il
+a17638	Stato (fase)
+a17639	Tipo di stato
+a17640	Priorità
+a17641	Categoria
+a17642	Senza categoria
+a17643	Team
+a17644	Senza team
+a17645	Pipeline ticket
+a17646	Prima risposta (minuti)
+a17647	Tempo di risoluzione (minuti)
+a17648	SLA violato
+a17649	Violato
+a17650	Rispettato
+a17651	SLA prima risposta violato
+a17652	SLA risoluzione violato
+a17653	Valutazione CSAT
+a17654	Rispetto SLA
+a17655	Quota di ticket con SLA in cui né la prima risposta né la risoluzione sono arrivate in ritardo
+a17656	Tasso di risoluzione
+a17657	Prima risposta media
+a17658	Tempo medio di risoluzione
+a17659	Soddisfazione (CSAT)
+a17660	Valutazioni da 1 a 5 dopo la risoluzione del ticket
+a17661	Numero di valutazioni
+a17662	Valutato il
+a17663	Valutazione
+a17664	Valutazione (livello)
+a17665	Soddisfatti (4–5)
+a17666	Soddisfatto
+a17667	Non soddisfatto
+a17668	Commento
+a17669	Valutazione media
+a17670	Quota soddisfatti
+a17671	Raccomandazione (NPS)
+a17672	Risposte da 0 a 10 ai sondaggi NPS
+a17673	Numero di risposte
+a17674	Risposto il
+a17675	Gruppo
+a17676	Promotore (9–10)
+a17677	Passivo (7–8)
+a17678	Detrattore (0–6)
+a17679	Sondaggio
+a17680	% promotori meno % detrattori
+a17681	Health score clienti
+a17682	Health score attuale per contatto (0–100, semaforo)
+a17683	Calcolato il
+a17684	Health score
+a17685	Semaforo
+a17686	Verde
+a17687	Giallo
+a17688	Rosso
+a17689	Variazione
+a17690	Health score medio
+a17691	Aziende
+a17692	Aziende con settore, dimensione, fase, responsabile e valore delle opportunità collegate
+a17693	Numero di aziende
+a17694	Modificato il
+a17695	Nome
+a17696	Settore
+a17697	Senza settore
+a17698	Dimensione
+a17699	Senza fase
+a17700	Città
+a17701	Dominio
+a17702	Valore opportunità (senza le perse)
+a17703	Valore opportunità vinte
+a17704	Valore opportunità aperte
+a17705	Proprietà personalizzate
+a17706	Valore medio opportunità per azienda
+a17707	Aziende con opportunità
+a17708	Contatti collegati
+a17709	Lead score
+a17710	Score attuale per contatto e modello con soglia (ad es. MQL/SQL)
+a17711	Contatti valutati
+a17712	Modello
+a17713	Soglia
+a17714	Sotto tutte le soglie
+a17715	Score
+a17716	Score principale
+a17717	Ultima modifica
+a17718	Score medio
+a17719	Sopra una soglia
+a17720	Quota sopra una soglia
+a17721	Registrazioni ore
+a17722	Ore di lavoro registrate per progetto, persona, attività e giorno: totali e fatturabili.
+a17723	Numero di registrazioni
+a17724	Data
+a17725	Persona
+a17726	Progetto
+a17727	Senza progetto
+a17728	Attività
+a17729	Senza attività
+a17730	Fatturabile
+a17731	Non fatturabile
+a17732	Fatturata
+a17733	Approvazione
+a17734	Inviata
+a17735	Rifiutata
+a17736	Timer
+a17737	API / IA
+a17738	Ore
+a17739	Ore totali
+a17740	Ore fatturabili
+a17741	Quota fatturabile
+a17742	Progetti di pianificazione
+a17743	Progetti con stato, cliente e numero di attività.
+a17744	Numero di progetti
+a17745	Data obiettivo
+a17746	In pausa
+a17747	Archiviato
+a17748	Responsabile
+a17749	Nessuno
+a17750	Attività aperte
+a17751	Ore registrate
+a17752	Posta in arrivo del team: conversazioni
+a17753	Conversazioni con assegnatario, team, stato, priorità, scadenza di risposta e tempo fino alla prima risposta, per analizzare il volume per persona.
+a17754	Assegnatario
+a17755	Scadenza di risposta superata
+a17756	Superata
+a17757	OK
+a17758	In attesa di nostra risposta
+a17759	Con risposta
+a17760	Posticipata
+a17761	Fino alla prima risposta (minuti)
+a17762	Quota aperte
+a17763	Posta in arrivo del team: risposte
+a17764	Ogni messaggio che ha ricevuto risposta, con tempo di risposta (in orario di apertura), persona, scadenza e SLA: per tempi di risposta, volume per persona e rispetto SLA.
+a17765	Messaggio ricevuto il
+a17766	Risposto da
+a17767	Risultato
+a17768	Chiuso senza risposta
+a17769	Chiuso automaticamente
+a17770	Scadenza mancata
+a17771	Tempo di risposta (minuti)
+a17772	Tempo medio di risposta
+a17773	Tempo di risposta più lungo
+a17774	Video Studio: contenuti riciclati
+a17775	Numero di contenuti
+a17776	Generato il
+a17777	Adottato il
+a17778	Generazione in corso
+a17779	Pronto
+a17780	Adottato
+a17781	Modificato
+a17782	Avviato tramite
+a17783	Tasso di adozione
+a17784	Video Studio: elaborazioni
+a17785	Numero di elaborazioni
+a17786	Completata il
+a17787	Link
+a17788	File
+a17789	Short IA
+a17790	Clip
+a17791	Tempo di completamento
+a17792	Tasso di successo
+a17793	Video Studio: clip
+a17794	Numero di clip
+a17795	Viralità (0–100)
+a17796	Lunghezza (secondi)
+a17797	Programmata
+a17798	Pubblicazione
+a17799	Testo modificato
+a17800	Salvata come documento
+a17801	Quota programmata
+a17802	Video Studio: clip pubblicate
+a17803	Numero di post
+a17804	Programmato per
+a17805	Programmato
+a17806	Subito
+a17807	Canali
+a17808	Viralità della clip
+a17809	tutti i dati

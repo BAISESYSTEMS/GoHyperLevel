@@ -1,0 +1,287 @@
+a22782	Assistenza e ticket
+a22783	Sistema e integrazioni
+a22784	Invia email
+a22785	Invia SMS
+a22786	Invia WhatsApp
+a22787	Invia Telegram
+a22788	Invia Discord
+a22789	Push al contatto
+a22790	Notifica a Slack/Discord
+a22791	Avvisa il team
+a22792	Chiedi una recensione
+a22793	Se / Altrimenti
+a22794	Obiettivo raggiunto? → Fine
+a22795	Aggiungi a un altro workflow
+a22796	Rimuovi dal workflow
+a22797	Aggiungi tag
+a22798	Rimuovi tag
+a22799	Imposta campo
+a22800	Non disturbare
+a22801	Aggiungi nota
+a22802	Crea attività
+a22803	Crea azienda/record
+a22804	Modifica azienda/record
+a22805	Collega record
+a22806	Crea ticket
+a22807	Modifica / escalation ticket
+a22808	Crea opportunità
+a22809	Sposta opportunità
+a22810	Stato opportunità
+a22811	Chiama webhook
+a22812	Crea issue GitHub per Codex
+a22813	Crea post social
+a22814	Crea post Google
+a22815	Concedi accesso al corso
+a22816	Revoca accesso al corso
+a22817	Crea short da video
+a22818	Ricicla video
+a22819	Genera testo con l'IA
+a22820	Esegui agente IA
+a22821	Genera immagine con l'IA
+a22822	Genera video con l'IA
+a22823	Sintesi vocale
+a22824	Esegui azione app (Composio)
+a22825	Agente IA con app (Composio)
+a22826	Chiamata API tramite Nango
+a22827	Esegui strumento MCP
+a22828	Crea attività nel progetto
+a22829	Attività: imposta stato
+a22830	Assegna attività
+a22831	Aggiungi alla pagina Notion
+a22832	Assegna conversazione
+a22833	Conversazione: imposta stato
+a22834	Nota interna sulla conversazione
+a22835	Esegui azione plugin
+a22836	Imposta variabili
+a22837	Formatta testo
+a22838	Formatta numero
+a22839	Data / Ora
+a22840	Calcola
+a22841	Copia campo
+a22842	Imposta più campi
+a22843	Svuota campi
+a22844	Modifica lista
+a22845	Leggi JSON
+a22846	Associa valore
+a22847	Casuale
+a22848	Codice (espressione)
+a22849	Cerca o crea contatto
+a22850	Cerca opportunità
+a22851	Vai al passaggio
+a22852	Obiettivo raggiunto → salta
+a22853	Split test (A/B/n)
+a22854	Ciclo (per ogni elemento)
+a22855	Rilascio graduale (drip)
+a22856	Attendi una condizione
+a22857	Attendi una fascia oraria
+a22858	Attendi fino a una data (relativa)
+a22859	Attendi una risposta
+a22860	Modifica opportunità
+a22861	Modifica / completa attività
+a22862	Crea appuntamento
+a22863	Modifica / annulla appuntamento
+a22864	DND per canale
+a22865	Tag in base alla condizione
+a22866	Assegna utente (round robin)
+a22867	Rimuovi da tutti i workflow
+a22868	Notifica interna
+a22869	Genera evento personalizzato
+a22870	Crea fattura / preventivo
+a22871	Crea link di pagamento
+a22872	Crea contratto da modello
+a22873	Aggiungi alla community
+a22874	Rimuovi dalla community
+a22875	Bozza di post social (con IA)
+a22876	IA: classifica testo
+a22877	IA: estrai campi dal testo
+a22878	IA: rileva il sentiment
+a22879	IA: riassumi
+a22880	IA: traduci
+a22881	Richiesta HTTP (webhook con risposta)
+a22882	Slack: messaggio nel canale
+a22883	Teams: messaggio nel canale
+a22884	Trello: crea card
+a22885	Asana: crea attività
+a22886	ClickUp: crea attività
+a22887	Airtable: crea record
+a22888	Airtable: modifica record
+a22889	Notion: crea voce nel database
+a22890	Google Sheets: aggiungi riga
+a22891	Google Sheets: modifica riga
+a22892	Google Calendar: crea evento
+a22893	HubSpot: crea contatto
+a22894	HubSpot: aggiorna contatto
+a22895	Mailchimp: aggiungi all'audience
+a22896	Brevo: aggiungi contatto
+a22897	Shopify: crea codice sconto
+a22898	Shopify: recupera ordine
+a22899	WooCommerce: recupera ordine
+a22900	Calendly: annulla appuntamento
+a22901	Typeform: recupera risposta
+a22902	Zoom: crea meeting
+a22903	Stripe: crea cliente
+a22904	Stripe: crea link di pagamento
+a22905	Iscrivi contatto al webinar
+a22906	Assegna badge community
+a22907	Invia messaggio community (come team)
+a22908	Assegna punti community
+a22909	Scrivi post community (come team)
+a22910	Invia link per aggiornare la carta
+a22911	Invia sollecito per la fattura
+a22912	Rilascia certificato
+a22913	Invia messaggio con pulsanti (Instagram/Messenger/WhatsApp)
+a22914	Aggiungi alla sequenza
+a22915	Contatto creato
+a22916	Tag aggiunto
+a22917	Tag rimosso
+a22918	Ticket creato
+a22919	Contatto modificato
+a22920	Contatto disiscritto
+a22921	Modulo compilato
+a22922	Appuntamento prenotato
+a22923	Stato appuntamento modificato
+a22924	Opportunità creata
+a22925	Fase della pipeline modificata
+a22926	Stato opportunità modificato
+a22927	Messaggio ricevuto
+a22928	Fattura pagata
+a22929	Prodotto acquistato
+a22930	Recensione ricevuta
+a22931	Email aperta
+a22932	Clic su link nell'email
+a22933	Clic su link trigger
+a22934	Compleanno / data raggiunta
+a22935	Contratto firmato
+a22936	Contratto rifiutato
+a22937	L'assistente IA passa al team
+a22938	Accesso al corso ottenuto
+a22939	Corso iniziato
+a22940	Lezione completata
+a22941	Corso completato
+a22942	Manuale (contatto / azione di massa)
+a22943	Webhook in entrata
+a22944	Modulo valutato (punti / risultato)
+a22945	Modulo pagato
+a22946	Conversazione assegnata
+a22947	Conversazione: stato modificato
+a22948	Scadenza di risposta nella posta in arrivo superata
+a22949	Chiamata persa
+a22950	Messaggio in segreteria ricevuto
+a22951	Chiamata terminata
+a22952	Chiamata IA terminata
+a22953	Power dialer: chiamata completata
+a22954	Chiamata analizzata
+a22955	Nuova recensione Google
+a22956	Commento in una lezione
+a22957	Corso valutato
+a22958	Percorso formativo sbloccato
+a22959	Percorso formativo completato
+a22960	Ingresso in una cohort
+a22961	Post community creato
+a22962	Membro entrato nel gruppo
+a22963	Livello raggiunto
+a22964	Nuovo affiliato
+a22965	Provvigione creata
+a22966	Azienda creata
+a22967	Azienda modificata
+a22968	Proprietà dell'azienda modificata
+a22969	Record (oggetto personalizzato) creato
+a22970	Record (oggetto personalizzato) modificato
+a22971	Proprietà di un record modificata
+a22972	Soglia di lead score raggiunta
+a22973	Lead score modificato
+a22974	Stato ticket modificato
+a22975	Ticket assegnato
+a22976	SLA in scadenza
+a22977	SLA superato
+a22978	Health score in calo
+a22979	Attività completata
+a22980	Webhook ricevuto (con corrispondenza campi)
+a22981	Short pronti (Video Studio)
+a22982	Evento app (Composio)
+a22983	Bot Telegram avviato
+a22984	Email non recapitabile (bounce)
+a22985	Email segnalata come spam
+a22986	Contenuto IA pronto (Studio IA)
+a22987	Nuovo lead da annuncio (Meta Lead Ads)
+a22988	Campo modificato (vecchio → nuovo)
+a22989	Responsabile modificato
+a22990	Anniversario (cliente dal…)
+a22991	Pianificazione (cron)
+a22992	Modulo abbandonato
+a22993	Pagina visitata
+a22994	Pagamento non riuscito
+a22995	Pagamento rimborsato
+a22996	Abbonamento disdetto / terminato
+a22997	Assenza all'appuntamento
+a22998	Appuntamento annullato
+a22999	Appuntamento spostato
+a23000	Appuntamento in arrivo
+a23001	Attività scaduta
+a23002	Messaggio senza risposta
+a23003	Fattura scaduta
+a23004	Evento personalizzato
+a23005	Fattura ricorrente creata
+a23006	Preventivo accettato
+a23007	Soddisfazione valutata (CSAT)
+a23008	Risposta NPS ricevuta
+a23009	Accesso al corso revocato
+a23010	Giustificativo registrato (contabilità)
+a23011	Giustificativo ricevuto (contabilità)
+a23012	Giacenza sotto il minimo (magazzino)
+a23013	Ordine ricevuto (acquisti)
+a23014	Ordine consegnato per intero (magazzino)
+a23015	Assenza richiesta (personale)
+a23016	Assenza approvata (personale)
+a23017	Assenza rifiutata (personale)
+a23018	Attività creata (pianificazione progetti)
+a23019	Stato attività modificato (pianificazione progetti)
+a23020	Attività scaduta (pianificazione progetti)
+a23021	Attività assegnata (pianificazione progetti)
+a23022	Iscrizione al webinar
+a23023	Presenza al webinar
+a23024	Webinar perso
+a23025	Webinar guardato (percentuale)
+a23026	Clic sull'offerta nel webinar
+a23027	Registrazione del webinar guardata
+a23028	Un membro ha lasciato la community
+a23029	Periodo di prova nella community iniziato
+a23030	Periodo di prova diventato abbonamento
+a23031	Richiesta di adesione inviata
+a23032	Challenge avviata
+a23033	Challenge superata
+a23034	Badge ottenuto
+a23035	Messaggio community ricevuto
+a23036	Live call seguita
+a23037	Pagamento a rate completato
+a23038	Pagamento a rate interrotto
+a23039	Pagamento non riuscito (abbonamento/rata)
+a23040	Solleciti: pagamento definitivamente non riuscito
+a23041	Solleciti: pagamento arrivato in seguito
+a23042	Sollecito per fattura inviato
+a23043	Quiz superato
+a23044	Quiz non superato
+a23045	Compito consegnato
+a23046	Compito corretto
+a23047	Certificato rilasciato
+a23048	Parola chiave in un commento (Instagram/Facebook)
+a23049	Consenso confermato
+a23050	Consenso revocato
+a23051	Preventivo inviato
+a23052	Preventivo aperto
+a23053	Preventivo accettato e firmato
+a23054	Preventivo rifiutato
+a23055	Preventivo scaduto
+a23056	Fattura del preventivo pagata
+a23057	Risposta a una sequenza
+a23058	Sequenza completata
+a23059	Sequenza terminata
+a23060	Verbale dell'incontro aggiunto
+a23061	Il contatto entra in un segmento
+a23062	Il contatto esce da un segmento
+a23063	Checkout abbandonato (carrello abbandonato)
+a23064	Budget del progetto: soglia raggiunta
+a23065	Preventivo: approvazione richiesta
+a23066	Preventivo: approvazione decisa
+a23067	Mandato SEPA rilasciato
+a23068	Addebito diretto SEPA insoluto
