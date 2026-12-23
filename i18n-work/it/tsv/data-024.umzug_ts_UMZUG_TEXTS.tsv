@@ -1,0 +1,125 @@
+d2101	Regole → bozze di workflow
+d2102	Funnel → elenco di riferimento
+d2103	Profili con proprietà e consenso (email e SMS), liste, segmenti, modelli e l'elenco dei flow
+d2104	Chiave API privata
+d2105	Klaviyo → Settings → API Keys → “Create Private API Key” (basta l'accesso in lettura)
+d2106	In Klaviyo, clicca sul tuo account in basso a sinistra → “Settings” → “API keys”.
+d2107	Alla voce “Private API Keys” clicca su “Create Private API Key”, assegna un nome (ad es. “Migrazione”) e scegli “Custom Key”: basta l'accesso in lettura (Read) ad Accounts, Profiles, Lists, Segments, Flows e Templates.
+d2108	Incolla qui la chiave (inizia con pk_). Non la “Public API Key”, che ha solo sei caratteri. Dopo la migrazione elimina la chiave in Klaviyo.
+d2109	Flow: finiscono nel wiki come elenco di riferimento (trigger, dimensioni, flusso), ma devi ricrearli tu
+d2110	Eventi e metriche (acquisti, clic, aperture), previsioni e valore del cliente
+d2111	Moduli, pop-up, campagne e relative statistiche, report
+d2112	Catalogo prodotti e integrazioni con il negozio online (Shopify, WooCommerce…): li colleghi di nuovo in HyperLevel
+d2113	Segmenti basati su regole: diventano una lista fissa dei membri attuali
+d2114	Profili, proprietà e liste
+d2115	I profili disiscritti, bloccati e non recapitabili passano a “Non disturbare” più un tag. Ogni lista diventa il tag “Liste:…”. Il consenso (email e SMS) entra con data e tipo nella prova del consenso.
+d2116	Una lista fissa dei membri attuali, non una regola dinamica.
+d2117	Flow → elenco di riferimento nel wiki
+d2118	Nome, stato, trigger e flusso: un promemoria per ricrearli.
+d2119	Esportazione profili (CSV)
+d2120	Lists & Segments → apri una lista o un segmento → “Export” (CSV). Senza API mancano data e ora del consenso, assegnazione alle liste e modelli.
+d2121	Liste → tag
+d2122	Profili
+d2123	Assegna liste
+d2124	Flow → elenco di riferimento
+d2125	Contatti con attributi, liste, blocklist e double opt-in, segmenti, modelli
+d2126	Chiave API (v3)
+d2127	Brevo → account (in alto a destra) → “SMTP & API” → “API keys” → “Generate a new API key”
+d2128	In Brevo, clicca sul tuo nome in alto a destra → “SMTP & API” → scheda “API keys”.
+d2129	Clicca su “Generate a new API key”, assegna un nome (ad es. “Migrazione”) e incolla qui la chiave (inizia con xkeysib-).
+d2130	Dopo la migrazione elimina la chiave lì. HyperLevel si limita a leggere: nel tuo account Brevo non modifica nulla.
+d2131	Campagne inviate, statistiche e report
+d2132	Automazioni (workflow) ed email transazionali: l'API non le fornisce in una forma ricreabile
+d2133	Moduli di iscrizione e landing page, dati di chat e CRM di Brevo (opportunità, attività)
+d2134	Il motivo per cui qualcuno è nella blocklist (disiscritto, non recapitabile, a mano): l'API non lo distingue, tutti passano a “Non disturbare”
+d2135	Contatti, attributi e liste
+d2136	I contatti bloccati passano a “Non disturbare” più un tag. Ogni lista diventa il tag “Liste:…”. Un double opt-in confermato (attributo DOUBLE_OPT-IN) entra nella prova come consenso confermato, tutti gli altri come contatti preesistenti.
+d2137	Contatti → “Export” (CSV). La colonna “EMAIL_BLACKLISTED” o “BLACKLISTED” stabilisce a chi assegnare “Non disturbare”.
+d2138	Contatti con campi e tag, stato opt-in nella prova del consenso
+d2139	Nome utente
+d2140	Il tuo login KlickTipp (meglio un utente separato solo per la migrazione)
+d2141	Password
+d2142	La password di questo utente: viene salvata cifrata e letta solo per la migrazione
+d2143	L'interfaccia è inclusa nel piano “Premium” o superiore. In KlickTipp, alla voce “Konto” → “Benutzer”, è meglio creare un utente separato per la migrazione: dopo potrai semplicemente cambiargli la password o eliminarlo.
+d2144	Inserisci qui nome utente e password di questo utente. HyperLevel accede con questi dati (si crea una sessione che resta solo in memoria) e legge soltanto: in KlickTipp non viene modificato nulla.
+d2145	Chi si è disiscritto non compare nell'elenco dell'interfaccia. Esporta questi contatti anche in CSV (Contatti → “Export”) e carica il file in “Carica file di esportazione”: lì è lo stato a stabilire a chi assegnare “Non disturbare”.
+d2146	Contatti disiscritti (l'interfaccia fornisce solo quelli attivi: per gli altri usa l'esportazione CSV)
+d2147	Smart tag (vengono calcolati da regole) e query sui tag con condizioni
+d2148	Testi delle email, newsletter, campagne e automazioni (il builder delle campagne non è leggibile: ricreale in HyperLevel come workflow)
+d2149	Processi di iscrizione e moduli, landing page e statistiche
+d2150	Campi decimali (arrivano come numero intero moltiplicato per 100) e tipi di campo: KlickTipp non li indica, i campi data vengono riconosciuti dal valore
+d2151	Contatti, campi e tag
+d2152	Un opt-in confermato (con data e ora) entra nella prova come consenso confermato, tutti gli altri come contatti preesistenti; chi è “In sospeso” resta su “Non disturbare” finché non conferma.
+d2153	Contatti → “Export” (CSV con tutti i campi). Qui ci sono anche i disiscritti: la colonna “Status” stabilisce a chi assegnare “Non disturbare”.
+d2154	Contatti dal file di esportazione con canali, tag e campi, più i tag e l'elenco dei flow tramite l'interfaccia
+d2155	ManyChat → Settings → “API” → “Generate Your API Key” (piano Pro)
+d2156	In ManyChat, clicca in basso a sinistra su “Settings” → “API” → “Generate Your API Key” (l'interfaccia è inclusa nel piano Pro). Incolla qui la chiave: inizia con il numero della pagina, due punti e il token.
+d2157	L'interfaccia non può elencare i contatti. Esportali quindi in ManyChat come file (Contacts → “Export” o nel menu Bulk) e carica il file in “Carica file di esportazione”: arrivano nomi, email, telefono, tag, campi personalizzati e colonne opt-in.
+d2158	Con la chiave HyperLevel crea i tag e scrive nel wiki un elenco di riferimento dei tuoi flow. L'accesso è in sola lettura: in ManyChat non cambia nulla.
+d2159	Contatti tramite l'interfaccia (ManyChat non offre un elenco: usa il file di esportazione)
+d2160	Il contenuto dei flow (messaggi, condizioni, pulsanti): nel wiki arrivano solo nomi e cartelle come elenco di riferimento
+d2161	Cronologia delle conversazioni, messaggi della live chat e statistiche dei broadcast
+d2162	Connessioni dei canali (Instagram, WhatsApp, Messenger, Telegram) e modelli: li configuri di nuovo in HyperLevel; gli ID di canale di un contatto (ad es. l'ID Instagram) valgono solo in ManyChat
+d2163	Valori dei campi bot (per motivi di sicurezza non sono nell'elenco)
+d2164	Crea i tag dell'account
+d2165	I contatti veri e propri arrivano tramite il file di esportazione.
+d2166	Flow, tag e campi → elenco di riferimento nel wiki
+d2167	Nomi, cartelle e tipi: un promemoria per ricrearli.
+d2168	ManyChat → Contacts → Export (CSV). Le colonne “Opt-in E-Mail” / “Opt-in Telefon” diventano il consenso nella prova; con “Subscribed” = no si assegna “Non disturbare”.
+d2169	Flow, tag e campi → elenco di riferimento
+d2170	Ticket con tutti i commenti, clienti e organizzazioni, articoli di assistenza
+d2171	La parte prima di .zendesk.com
+d2172	Email dell'admin
+d2173	L'accesso appartiene a un admin: il token API viene emesso per questo utente
+d2174	admin@miaazienda.it
+d2175	Zendesk → Admin Center → Apps and integrations → APIs → Zendesk API → “Enable token access” → “Add API token”
+d2176	Nell'Admin Center di Zendesk: Apps and integrations → APIs → “Zendesk API”. Lì attiva “Enable token access” e clicca su “Add API token”.
+d2177	Inserisci qui il sottodominio (la parte prima di .zendesk.com), l'email dell'admin e il token. Il token vede ciò che vede questo admin.
+d2178	Dopo la migrazione disattiva il token in Zendesk. HyperLevel si limita a leggere: in Zendesk non modifica nulla.
+d2179	Allegati e immagini (i file restano su Zendesk: i nomi sono indicati nel ticket, gli articoli rimandano ancora lì)
+d2180	Macro, trigger, automazioni, viste, criteri SLA e report: ricreali in HyperLevel come risposte predefinite, workflow e SLA
+d2181	Agenti e gruppi (i membri del team li crei tu in HyperLevel; l'assegnatario è indicato in una nota nel ticket)
+d2182	Valutazioni di soddisfazione, chiamate Talk e trascrizioni delle chat fuori dai ticket
+d2183	Traduzioni degli articoli in più lingue (arrivano gli articoli forniti dall'interfaccia del centro assistenza): tutti gli articoli arrivano come bozze
+d2184	Clienti → contatti
+d2185	Zendesk non prevede un consenso alle comunicazioni promozionali: nella prova del consenso compare “keine Werbeeinwilligung”, quindi la pubblicità parte solo dopo un nuovo consenso. I messaggi di servizio non sono interessati.
+d2186	Ticket con commenti
+d2187	Senza scadenze SLA, senza email e senza trigger dei workflow; le risposte di clienti e team e le note interne compaiono nella cronologia con data e ora.
+d2188	Articoli di assistenza → knowledge base (come bozze)
+d2189	Tutti gli articoli arrivano come bozze: controlla immagini e link prima di pubblicarli.
+d2190	Clienti
+d2191	Articoli di assistenza (bozze)
+d2192	Contatti (utenti e lead), aziende, conversazioni come cronologia nella posta in arrivo, articoli di assistenza
+d2193	Token di accesso
+d2194	Intercom → Settings → Integrations → Developer Hub → Apps → nuova app → Authentication → token di accesso
+d2195	Regione (facoltativo)
+d2196	Dove si trova il tuo workspace: us (predefinito), eu o au. Lo trovi in Settings → Workspace → Data hosting
+d2197	us, eu o au
+d2198	In Intercom: Settings (ingranaggio) → Integrations → “Developer Hub” → “New app” (interna). Copia il token di accesso alla voce “Authentication”; l'app deve avere i permessi di lettura per contatti, aziende, conversazioni, tag e centro assistenza.
+d2199	Incolla qui il token. Se il tuo workspace è nell'UE o in Australia, inserisci “eu” o “au” come regione (altrimenti “us”).
+d2200	Dopo la migrazione elimina l'app nel Developer Hub. HyperLevel si limita a leggere: in Intercom non modifica nulla.
+d2201	Allegati e immagini in conversazioni e articoli (i file restano su Intercom)
+d2202	Segmenti, campagne, serie di messaggi, tour del prodotto, bot e workflow (da ricreare in HyperLevel)
+d2203	Note sui contatti (arrivano solo le note delle conversazioni) ed eventi/attività dell'app
+d2204	Funzioni di helpdesk come ticket e SLA (le conversazioni arrivano come cronologia nella posta in arrivo, non come ticket)
+d2205	Traduzioni degli articoli e ordine delle raccolte
+d2206	Contatti, attributi e tag
+d2207	Disiscritti, hard bounce e segnalazioni di spam passano a “Non disturbare” più un tag; chi era raggiungibile in Intercom entra nella prova del consenso come contatto preesistente (senza una prova propria). I lead ricevono il tag “Intercom: Lead”.
+d2208	Companies → aziende
+d2209	Conversazioni → cronologia nella posta in arrivo
+d2210	I messaggi vengono solo salvati: nulla viene inviato o segnato come non letto. Le note interne diventano note sul contatto.
+d2211	Tutti gli articoli arrivano come bozze: controlla immagini e link prima di pubblicare.
+d2212	Contatti → Esporta dati (CSV). Senza API non arrivano né conversazioni né articoli.
+d2213	Aziende
+d2214	Conversazioni → cronologia nella posta in arrivo
+d2215	Account, contatti, lead, opportunità con fasi, attività
+d2216	Indirizzo della tua org
+d2217	L'indirizzo My Domain della barra degli indirizzi (con Lightning va bene anche senza la parte “.lightning.force.com”)
+d2218	https://meinefirma.my.salesforce.com
+d2219	Client ID (consumer key)
+d2220	Da un'app con “Client Credentials Flow”, oppure inserisci sotto un token di accesso
+d2221	Client secret (consumer secret)
+d2222	Token di accesso (al posto di client ID e secret)
+d2223	Vale solo poche ore, ad es. dalla CLI di Salesforce: “sf org display”
+d2224	La soluzione più solida: in Salesforce, in Setup → App Manager, crea una “New External Client App” (o un'app connessa), attiva il “Client Credentials Flow”, scegli un utente di esecuzione con permessi di lettura (oggetti Account, Contact, Lead, Opportunity, Task e i metadati) e inserisci qui consumer key e secret.
+d2225	Più veloce, ma vale solo poche ore: inserisci un token di accesso (ad es. con la CLI di Salesforce: “sf org display”). Se scade durante la migrazione, inseriscine uno nuovo e continua con “Riprendi”.

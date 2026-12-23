@@ -1,0 +1,72 @@
+d1001	Airtable: aggiorna record
+d1002	Crea o aggiorna contatti in HubSpot, senza servizi intermedi.
+d1003	Token di un'app privata HubSpot (Impostazioni → Integrazioni → App private, permesso crm.objects.contacts.write) in App → Connessioni dirette, oppure un'integrazione Nango.
+d1004	HubSpot → Impostazioni → Integrazioni → App private → crea un'app → ambiti “crm.objects.contacts.read” e “.write”.
+d1005	Inserisci qui il token di accesso (pat-…) e “Testa connessione”.
+d1006	Nel workflow “HubSpot: crea contatto” o “… aggiorna contatto”.
+d1007	HubSpot: crea contatto
+d1008	HubSpot: aggiorna contatto
+d1009	Connesso – contatti leggibili
+d1010	Aggiungi o aggiorna contatti in un'audience Mailchimp, con tag.
+d1011	Chiave API (Mailchimp → Account → Extras → API keys, termina con -us21 o simili) in App → Connessioni dirette; facoltativa l'audience predefinita. Oppure un'integrazione Nango.
+d1012	Mailchimp → Profile → Extras → API keys → “Create A Key”.
+d1013	L'ID dell'audience si trova in Audience → Impostazioni → “Audience name and defaults”.
+d1014	Nel workflow “Mailchimp: aggiungi all'audience”: solo per i contatti che hanno dato il consenso.
+d1015	Audience predefinita (ID)
+d1016	Mailchimp: aggiungi all'audience
+d1017	Crea o aggiorna contatti in Brevo (in passato Sendinblue) e assegnali alle liste.
+d1018	Chiave API (Brevo → SMTP & API → API keys) in App → Connessioni dirette; facoltative le liste predefinite.
+d1019	Brevo → nome del profilo → SMTP & API → API keys → genera una nuova chiave.
+d1020	Gli ID delle liste si trovano in Contatti → Liste.
+d1021	Nel workflow “Brevo: aggiungi contatto”: solo per i contatti che hanno dato il consenso.
+d1022	Liste predefinite (ID separati da virgole)
+d1023	Brevo: aggiungi contatto
+d1024	Genera codici sconto e recupera gli ordini tramite la Shopify Admin API.
+d1025	Indirizzo del negozio (name.myshopify.com) e token di accesso Admin API di una tua app (shpat_…, permessi write_discounts, read_orders) in App → Connessioni dirette, oppure un'integrazione Nango.
+d1026	Admin Shopify → Impostazioni → App e canali di vendita → Sviluppo app → Crea un'app → ambiti Admin API “write_discounts” e “read_orders” → installa.
+d1027	Inserisci qui l'“Admin API access token” (shpat_…) e l'indirizzo name.myshopify.com.
+d1028	Per gli ordini più vecchi di 60 giorni serve anche il permesso read_all_orders.
+d1029	Indirizzo del negozio
+d1030	mio-negozio.myshopify.com
+d1031	Token Admin API
+d1032	Versione API
+d1033	Vuoto = {v0}.
+d1034	Shopify: crea codice sconto
+d1035	Shopify: recupera ordine
+d1036	Recupera gli ordini da un negozio WooCommerce.
+d1037	Indirizzo del negozio (https://…) più Consumer Key e Secret (WooCommerce → Impostazioni → Avanzate → API REST, permessi di lettura) in App → Connessioni dirette.
+d1038	WooCommerce → Impostazioni → Avanzate → API REST → “Aggiungi chiave” (permessi: Lettura).
+d1039	Inserisci qui Consumer Key (ck_…) e Secret (cs_…) con l'indirizzo del negozio. Il negozio deve essere raggiungibile via https.
+d1040	https://mein-shop.de
+d1041	WooCommerce: recupera ordine
+d1042	Connesso – ordini leggibili
+d1043	Connesso – risposta ricevuta
+d1044	Annulla appuntamenti Calendly da un workflow, ad es. dopo un annullamento nel CRM.
+d1045	Personal Access Token (Calendly → Integrations → API & Webhooks) in App → Connessioni dirette, oppure un'integrazione Nango.
+d1046	Calendly → Integrations → API & Webhooks → genera un “Personal Access Token”.
+d1047	L'ID dell'appuntamento arriva ad es. da un webhook di Calendly (trigger webhook in entrata: campo event.uri); in Calendly serve la funzione a pagamento “Webhook subscriptions”.
+d1048	Nel workflow “Calendly: annulla appuntamento”.
+d1049	Calendly: annulla appuntamento
+d1050	Recupera le risposte da Typeform e usale nel workflow.
+d1051	Personal Access Token (Typeform → Account → Token personali, permessi responses:read, forms:read) in App → Connessioni dirette, oppure un'integrazione Nango.
+d1052	Typeform → Account → “Token personali” → token con “Responses: Read” (e “Forms: Read” per i titoli delle domande).
+d1053	Per gli account UE inserisci https://api.eu.typeform.com come indirizzo.
+d1054	Nel workflow “Typeform: recupera risposta”: con l'ID risposta da un webhook, oppure l'ultima o tramite una ricerca.
+d1055	Indirizzo API (solo UE)
+d1056	Typeform: recupera risposta
+d1057	Crea riunioni Zoom da un workflow e condividi il link per partecipare.
+d1058	Account ID, Client ID e Client secret di un'app Server-to-Server OAuth (Zoom App Marketplace, permesso meeting:write:meeting:admin) ed email dell'host in App → Connessioni dirette, oppure un'integrazione Nango.
+d1059	marketplace.zoom.us → Develop → Build App → “Server-to-Server OAuth” → ambito “meeting:write:meeting:admin” → attiva.
+d1060	Inserisci qui Account ID, Client ID e Client secret, più l'email di un utente Zoom come host.
+d1061	Nel workflow “Zoom: crea meeting”; invia {{var.zoom_join_url}} al contatto.
+d1062	Account ID
+d1063	Client ID
+d1064	Client secret
+d1065	Host (email)
+d1066	Le app Server-to-Server non hanno un utente proprio: va indicato l'host.
+d1067	Zoom: crea meeting
+d1068	Connesso – credenziali valide
+d1069	Account SID
+d1070	Auth Token
+d1071	Numero Twilio
+d1072	Numero di inoltro (il tuo cellulare)

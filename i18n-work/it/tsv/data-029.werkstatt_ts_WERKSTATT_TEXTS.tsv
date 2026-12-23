@@ -1,0 +1,264 @@
+d2831	In analisi
+d2832	Piano pronto
+d2833	In attesa di approvazione
+d2834	In creazione
+d2835	Completata
+d2836	Non riuscita
+d2837	Interrotta
+d2838	Rifiutata
+d2839	Annullata
+d2840	Officina
+d2841	Marketplace
+d2842	Configurazione
+d2843	Mini app
+d2844	basso
+d2845	medio
+d2846	alto
+d2847	massimo (xhigh)
+d2848	IA: {v0} · livello di ragionamento {v1}{v2}
+d2849	non inviato
+d2850	L'IA non è configurata (Impostazioni → Assistente IA).
+d2851	Il piano era inutilizzabile ({v0}): l'IA lo sta correggendo (tentativo {v1} di {v2}).
+d2852	L'IA sta analizzando la richiesta…
+d2853	Correzione del piano (tentativo {v0} di {v1})
+d2854	L'IA sta analizzando la richiesta
+d2855	L'IA non ha fornito un piano utilizzabile neanche dopo {v0} tentativo ({v1}). Descrivi la richiesta con più precisione, oppure controlla in Impostazioni → Provider IA se il modello scelto può fornire risposte strutturate (JSON).
+d2856	L'IA non ha fornito un piano utilizzabile neanche dopo {v0} tentativi ({v1}). Descrivi la richiesta con più precisione, oppure controlla in Impostazioni → Provider IA se il modello scelto può fornire risposte strutturate (JSON).
+d2857	Azioni e job sono disattivati dalle regole: questo plugin non può essere creato in questo modo.
+d2858	Gli script sono disattivati dalle regole: il plugin deve essere composto da passaggi dichiarativi.
+d2859	La sandbox per script non è disponibile su questo server: la logica server è possibile solo in forma dichiarativa.
+d2860	Piano: {v0} – {v1}
+d2861	{v0}: il tuo piano è pronto
+d2862	Errore
+d2863	Analisi non riuscita: {v0}
+d2864	{v0}: il piano non è riuscito
+d2865	{v0}: “{v1}” è pronto
+d2866	{v0}: creazione non riuscita
+d2867	Visualizza ora
+d2868	L'IA sta rielaborando il plugin (tentativo {v0} di {v1})…
+d2869	L'IA sta scrivendo il plugin…
+d2870	Rielaborazione del plugin (tentativo {v0} di {v1})
+d2871	L'IA sta scrivendo il plugin
+d2872	L'output era inutilizzabile: {v0}
+d2873	Verifica di sicurezza e autotest in corso
+d2874	Verifiche superate{v0}.
+d2875	 ({v0} note)
+d2876	La verifica ha rilevato problemi:
+d2877	La verifica ha rilevato problemi:\n{v0}
+d2878	Il plugin non ha superato la verifica automatica neanche dopo {v0} tentativo:
+d2879	Il plugin non ha superato la verifica automatica neanche dopo {v0} tentativi:
+d2880	Il plugin non ha superato la verifica automatica neanche dopo {v0} tentativo:\n{v1}
+d2881	Il plugin non ha superato la verifica automatica neanche dopo {v0} tentativi:\n{v1}
+d2882	L'IA non ha fornito un plugin utilizzabile neanche dopo {v0} tentativo ({v1}). Controlla in Impostazioni → Provider IA se il modello può fornire risposte lunghe e strutturate (JSON), oppure scegline uno più potente.
+d2883	L'IA non ha fornito un plugin utilizzabile neanche dopo {v0} tentativi ({v1}). Controlla in Impostazioni → Provider IA se il modello può fornire risposte lunghe e strutturate (JSON), oppure scegline uno più potente.
+d2884	Creazione di {v0} passaggio nel sub-account “{v1}”…
+d2885	Creazione di {v0} passaggi nel sub-account “{v1}”…
+d2886	La logica server è disattivata dalle regole: non è possibile creare azioni e job.
+d2887	Prima versione
+d2888	Il plugin “{v0}” ora è attivo per te: privato, solo in questo sub-account.
+d2889	Il plugin non esiste più.
+d2890	Modifica: {v0}
+d2891	La versione {v0} è attiva. La versione precedente resta nell'elenco delle versioni (si può ripristinare).
+d2892	La versione {v0} è stata verificata{v1}: attivala nel plugin.
+d2893	 e richiede nuovi permessi ({v0})
+d2894	Creazione non riuscita: {v0}
+d2895	L'IA si abilita per ogni sub-account: attiva Impostazioni → Assistente IA e aggiungi una connessione in “Provider IA” (Anthropic, OpenAI o qualsiasi servizio compatibile con OpenAI, come OpenRouter). In alternativa l'agenzia aggiunge una connessione per tutti.
+d2896	L'IA non è configurata.
+d2897	Chiave API
+d2898	Richiesta creata.
+d2899	Creazione avviata.
+d2900	{v0} ha confermato il piano: in attesa dell'approvazione di un admin.
+d2901	Chi ha fatto la richiesta
+d2902	{v0}: serve l'approvazione – {v1}
+d2903	{v0} ({v1}) vorrebbe far creare “{v2}”{v3}.
+d2904	 – costi IA stimati: {v0} $
+d2905	Approva
+d2906	Rifiuta
+d2907	Interrotta: il piano viene rifatto.
+d2908	Richiesta creata (nuovo piano).
+d2909	Interrotta.
+d2910	Approvata da {v0}.
+d2911	{v0}: approvata – “{v1}” è in fase di creazione
+d2912	{v0} ha approvato la richiesta.
+d2913	Rifiutata: {v0}
+d2914	Rifiutata.
+d2915	Rifiutata da {v0}{v1}.
+d2916	{v0}: rifiutata – “{v1}”
+d2917	{v0} ha rifiutato la richiesta.
+d2918	Operazione annullata. Elementi rimossi: {v0}{v1}.
+d2919	, impossibile rimuovere {v0}
+d2920	Richiesta di modifica creata.
+d2921	La richiesta è troppo breve (serve almeno una frase).
+d2922	Simulazione: non è stata interpellata nessuna IA, non è stato salvato né consumato nulla.
+d2923	Il server è stato riavviato durante la creazione: avvia di nuovo la richiesta.
+d2924	{v0} “{v1}” è stato disattivato
+d2925	{v0} Con “Ripristina” torna in funzione la versione precedente.
+d2926	Ripristina
+d2927	{v0}: la creazione è riservata agli admin (regole).
+d2928	Nessun accesso a questo sub-account.
+d2929	In {v0} possono creare solo gli admin: chiedi alla tua agenzia se puoi ottenere l'accesso.
+d2930	In {v0} possono creare solo i membri del team con accesso alle impostazioni.
+d2931	{v0} dollari USA
+d2932	Il budget mensile di {v0} è {v1} ({v2} di {v3}{v4}). Un admin può aumentarlo in {v5} → Regole.
+d2933	esaurito
+d2934	insufficiente per questa richiesta
+d2935	, stima: {v0}
+d2936	GPT-6 Sol, Astra, Claude Opus 5.5 o Fable 5.5
+d2937	Verifica disattivata
+d2938	{v0} (versione più recente)
+d2939	al momento è impostato “{v0}”
+d2940	al momento non è impostato nessun modello
+d2941	Per l'Officina serve un modello di punta (ad es. {v0}): {v1}. {v2}
+d2942	Scegli in Impostazioni → Provider IA un modello adatto per “Officina” ({v0}).
+d2943	Chiedi a un admin di impostare un modello adatto per “Officina” in Impostazioni → Provider IA ({v0}).
+d2944	Per il secondo parere non è ancora configurato un secondo modello: scegli un altro modello di punta in Impostazioni → Provider IA → assegnazione “Officina: secondo parere”.
+d2945	Il secondo parere deve venire da un modello diverso da quello che ha scritto o verificato per primo il plugin (“{v0}”). Scegli un altro modello di punta per “Officina: secondo parere” in Provider IA.
+d2946	Pubblicazione e installazione nel Marketplace
+d2947	Installazione di plugin firmati da HyperLevel
+d2948	Secondo parere nella verifica di sicurezza
+d2949	Rollout avanzato (percentuale dei sub-account)
+d2950	{v0}: funzione Pro, per cui serve una licenza HyperLevel Pro (docs/werkstatt.md → Licenza). Creare e usare plugin continua a funzionare senza licenza.
+d2951	Leggere i contatti
+d2952	Nomi, email, telefono, tag, note e attività dei tuoi contatti
+d2953	Modificare i contatti
+d2954	Creare e modificare contatti, impostare tag
+d2955	Scrivere note
+d2956	Aggiungere note ai contatti
+d2957	Leggere le attività
+d2958	Le tue attività con scadenza e contatto
+d2959	Creare e modificare attività
+d2960	Creare, modificare e completare attività
+d2961	Leggere le conversazioni
+d2962	Messaggi (email, SMS, chat…) con i tuoi contatti
+d2963	Leggere le opportunità
+d2964	Opportunità e pipeline con valore e fase
+d2965	Modificare le opportunità
+d2966	Spostare le opportunità, cambiare stato e valore
+d2967	Leggere gli appuntamenti
+d2968	Appuntamenti prenotati e calendari
+d2969	Leggere le aziende
+d2970	Aziende con proprietà
+d2971	Modificare le aziende
+d2972	Creare e modificare aziende
+d2973	Leggere i ticket
+d2974	Ticket dell'area assistenza
+d2975	Leggere le fatture
+d2976	Fatture e preventivi con importi
+d2977	Leggere gli oggetti personalizzati
+d2978	Record dei tuoi oggetti personalizzati
+d2979	Modificare gli oggetti personalizzati
+d2980	Creare record dei tuoi oggetti personalizzati
+d2981	Analizzare i report
+d2982	Analisi su tutte le fonti dati dei report
+d2983	Usare l'IA
+d2984	Generare testi con il provider IA del sub-account (consuma token)
+d2985	Vendite e opportunità
+d2986	Contatti e attività
+d2987	Comunicazione
+d2988	Report e numeri
+d2989	IA e riepiloghi
+d2990	Assistenza clienti
+d2991	Marketing
+d2992	Altro
+d2993	I permessi sono limitati al necessario (lettura prima della scrittura)
+d2994	Nessun dato esce verso l'esterno (rete, navigazione, immagini, trasmissione a terzi)
+d2995	Nessuna risorsa o script esterno
+d2996	Nessuna API pericolosa e nessun offuscamento (eval, codice dinamico, stringhe codificate)
+d2997	I dati personali vengono mostrati e salvati con parsimonia
+d2998	Gli accessi in scrittura sono coperti dalla descrizione e limitati
+d2999	Le chiamate IA trasmettono i dati dei contatti solo come dati; i risultati non provocano scritture
+d3000	Il comportamento corrisponde alla descrizione
+d3001	Errori e dati vuoti vengono gestiti; nessun ciclo infinito
+d3002	Permessi non utilizzati: {v0}.
+d3003	{v0} permesso, utilizzato nel codice.
+d3004	{v0} permessi, tutti utilizzati nel codice.
+d3005	La verifica automatica ha rilevato accessi vietati.
+d3006	Il plugin dichiara host esterni.
+d3007	Nessuna rete, nessuna navigazione, nessun indirizzo esterno nel codice.
+d3008	Host esterni: {v0}.
+d3009	Nessuna risorsa esterna.
+d3010	Nessuna API vietata rilevata.
+d3011	Permessi di scrittura: {v0}.
+d3012	Accesso in sola lettura.
+d3013	Il plugin usa l'IA e può scrivere: le risposte dell'IA non devono provocare scritture.
+d3014	Nessuna interazione tra IA e accesso in scrittura.
+d3015	L'autotest nella sandbox si è svolto senza errori.
+d3016	L'autotest ha segnalato errori.
+d3017	 – IA: {v0}
+d3018	Non valutato.
+d3019	Chiave propria di questa installazione
+d3020	Non verificato: questo pacchetto non è firmato, quindi non è dimostrato che provenga da HyperLevel. Controlla da dove viene e leggi con attenzione i permessi richiesti.
+d3021	La firma nel pacchetto è incompleta: il pacchetto non viene installato.
+d3022	Non verificato: il pacchetto è firmato con la chiave “{v0}”, di cui questa installazione non si fida. Non è dimostrato che provenga da HyperLevel.
+d3023	La firma non corrisponde al contenuto: il pacchetto è stato modificato dopo la firma o è contraffatto. Non viene installato.
+d3024	{v0}/{v1} handler
+d3025	Interfaccia ok
+d3026	Interfaccia con errori
+d3027	{v0}/{v1} punti di ingresso
+d3028	Plugin di esempio
+d3029	Importato
+d3030	Pagina
+d3031	Pannello “{v0}”
+d3032	Widget “{v0}”
+d3033	Azione workflow “{v0}”
+d3034	Job “{v0}”
+d3035	Nuovo permesso: {v0} – serve la tua conferma.
+d3036	Nuovi permessi: {v0} – serve la tua conferma.
+d3037	Meno permessi: {v0}.
+d3038	Novità: {v0}.
+d3039	Elementi rimossi: {v0}.
+d3040	Interfaccia: {v0} righe nuove, {v1} rimosse.
+d3041	Logica server: {v0} righe nuove, {v1} rimosse.
+d3042	I passaggi dichiarativi sono stati adattati.
+d3043	Nessuna modifica di contenuto rispetto alla versione precedente.
+d3044	Disattivato da un admin.
+d3045	disattivato automaticamente: {v0}
+d3046	{v0} errori in {v1} minuti ({v2}% di tutte le chiamate)
+d3047	Troppo lento: in media {v0} ms in {v1} minuti (limite {v2} ms, {v3} chiamate)
+d3048	Tu
+d3049	Aggiornamento per “{v0}”
+d3050	Versione {v0}
+d3051	Voglio un promemoria automatico prima dei compleanni dei miei contatti.
+d3052	Promemoria compleanni
+d3053	Ogni mattina crea un'attività se un contatto compie gli anni e mostra i prossimi compleanni.
+d3054	Compleanni
+d3055	Crea ogni giorno le attività per i compleanni
+d3056	Voglio vedere a colpo d'occhio quali opportunità si stanno arenando.
+d3057	Semaforo opportunità
+d3058	Mostra le opportunità aperte come un semaforo: in movimento, in rallentamento, ferme. Con i totali e le opportunità più vecchie.
+d3059	Nella pagina del contatto voglio che l'IA mi riassuma le note.
+d3060	Riepilogo note del contatto
+d3061	Riassume con l'IA le note di un contatto in pochi punti, direttamente nella pagina del contatto.
+d3062	Note in breve
+d3063	Dopo un modulo voglio che si crei automaticamente un'attività di follow-up, come passaggio nelle mie automazioni.
+d3064	Attività di follow-up
+d3065	Un passaggio di automazione che crea per il contatto un'attività di follow-up con un titolo personalizzato.
+d3066	Crea attività di follow-up
+d3067	Titolo (segnaposto ammessi)
+d3068	Automazione (workflow)
+d3069	viene creata come bozza: dopo averla controllata la attivi tu
+d3070	Campo contatto personalizzato
+d3071	Oggetto personalizzato
+d3072	Proprietà di contatto/azienda/oggetto
+d3073	Report
+d3074	Dashboard
+d3075	Agente IA
+d3076	viene creato come privato, senza risposta automatica né pianificazione
+d3077	Modello (email/SMS)
+d3078	Modulo
+d3079	Pipeline
+d3080	Tag
+d3081	Passaggio {v0} di {v1}: {v2}
+d3082	Passaggio {v0}/{v1}: creazione completata, {v2} “{v3}”.
+d3083	Passaggio {v0}/{v1} ({v2}) non riuscito: {v3}
+d3084	Passaggio {v0} ({v1}): {v2}
+d3085	{v0} non è un JSON valido.
+d3086	Il piano
+d3087	Il plugin
+d3088	params_json del passaggio {v0}
+d3089	Il piano non è un oggetto.
+d3090	Manca il livello (1 o 2).
+d3091	Manca il riepilogo.
+d3092	Il livello 1 richiede almeno un passaggio.
+d3093	Passaggio {v0}: {v1}
+d3094	Manifest: {v0}

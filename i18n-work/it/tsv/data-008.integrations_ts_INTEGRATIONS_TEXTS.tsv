@@ -1,0 +1,200 @@
+d621	Pagamenti
+d622	Comunicazione
+d623	Calendario e Google
+d624	IA
+d625	Produttività
+d626	Dati
+d627	Automazione
+d628	Migrazione
+d629	CRM e vendite
+d630	E-commerce
+d631	Appuntamenti
+d632	Moduli
+d633	Pagamento online delle fatture, link di acquisto, abbonamenti, order bump e upsell.
+d634	Secret key (sk_…/rk_…) e webhook secret (whsec_…) per ogni sub-account in Impostazioni → Stripe.
+d635	SMS, telefonia, telefono nel browser e agente telefonico IA.
+d636	Account SID, Auth Token e numero in Impostazioni → Telefonia (SMS in Email e SMS).
+d637	WhatsApp Business, Facebook Messenger e Instagram Direct nella posta in arrivo.
+d638	App secret, token WhatsApp + Phone-Number-ID o token della Pagina in Impostazioni → Canali.
+d639	Email (SMTP) e caselle (IMAP)
+d640	Invio tramite il tuo server SMTP; sincronizzazione della casella via IMAP (posta in arrivo, inviata, bozze).
+d641	Server SMTP, utente e password in Impostazioni → Email e SMS; caselle IMAP in Agenzia → Integrazioni → Configurazione.
+d642	Sincronizzazione bidirezionale con Google Calendar e Outlook per ogni utente; base per il profilo dell'attività su Google.
+d643	Client ID e client secret della tua app OAuth in Agenzia → Integrazioni → Configurazione; ogni utente si connette in Impostazioni → Il mio account.
+d644	Profilo dell'attività su Google
+d645	Tutte le recensioni con le risposte, rispondi direttamente, pubblica post su Google.
+d646	Connetti con Google e scegli la sede in Impostazioni → Recensioni (serve l'app OAuth dell'agenzia).
+d647	Assistente IA nella posta in arrivo, chatbot, testi IA nei workflow e agente telefonico IA.
+d648	Chiave API Anthropic (sk-ant-…) in Impostazioni → Assistente IA (oppure una per l'intero server).
+d649	Server MCP (Claude e co.)
+d650	Claude, Cursor e co. gestiscono progetti, contatti, opportunità e posta in arrivo tramite /mcp.
+d651	Chiave dell'agenzia (pghla_…) in Agenzia → API e MCP, oppure chiave del sub-account (pghl_…).
+d652	Agenzia → API e MCP → “Crea chiave” (lettura o scrittura).
+d653	In Claude Code: claude mcp add --transport http ghl https://<deine-domain>/mcp --header "Authorization: Bearer pghla_…"
+d654	In Claude Desktop/claude.ai: un connettore con l'URL https://<deine-domain>/mcp e la chiave come Bearer token.
+d655	Norman (contabilità via MCP)
+d656	Norman legge le fatture tramite il server MCP e le collega alla contabilità.
+d657	Chiave dell'agenzia in Agenzia → API e MCP; in Norman inserisci il server MCP https://<deine-domain>/mcp.
+d658	Agenzia → API e MCP: crea la chiave “Norman” (scrittura, così i collegamenti vengono salvati).
+d659	In Norman inserisci come server MCP l'URL https://<deine-domain>/mcp con la chiave come Bearer token.
+d660	Norman usa ghl_list_invoices e ghl_link_invoice; le fatture collegate mostrano il contrassegno “Norman”.
+d661	Sincronizza in entrambe le direzioni le attività di tutti i sub-account.
+d662	Token API personale (Todoist → Impostazioni → Integrazioni → Sviluppatore) in Agenzia → Integrazioni → Configurazione.
+d663	Pubblica i post del Social Planner su X, LinkedIn, Instagram e co.
+d664	Indirizzo e chiave Public API della tua istanza Postiz in Agenzia → Integrazioni → Configurazione.
+d665	Account pubblicitari (Meta e Google Ads)
+d666	Spesa, clic e lead per campagna; CPL e ROAS con l'attribuzione.
+d667	Meta: ID dell'account pubblicitario + token; Google: ID cliente, developer token, client OAuth + refresh token in Attribuzione → Tracking e account pubblicitari.
+d668	Copia su Supabase
+d669	Progetti, contatti, opportunità, attività e fatture riportati di continuo nel tuo Supabase.
+d670	URL del progetto e Service Role Key in Agenzia → Integrazioni → Configurazione.
+d671	App Zapier pronta nel repo (integrations/zapier): trigger istantanei via REST hook, azioni e ricerche.
+d672	Chiave API (pghl_…) in Impostazioni → API e webhook; quando connetti in Zapier inserisci indirizzo + chiave.
+d673	Una sola volta (agenzia): nella cartella del repo integrations/zapier esegui “npm install”, poi “zapier login” e “zapier push”: l'app resta privata nel tuo account Zapier.
+d674	Invita i membri: “zapier users:add <email>” oppure un link di invito dal portale sviluppatori di Zapier.
+d675	Nello Zap scegli l'app “HyperLevel” e inserisci l'indirizzo (https://<deine-domain>) e la chiave API.
+d676	I trigger come “Neuer Kontakt” (nuovo contatto) o “Deal gewonnen” (opportunità vinta) si sottoscrivono da soli (REST hook) e compaiono qui sotto nel registro consegne.
+d677	App Make personalizzata in JSON nel repo (integrations/make): connessione, trigger istantaneo, azioni, ricerche.
+d678	Chiave API (pghl_…) in Impostazioni → API e webhook; inseriscila in Make quando crei la connessione.
+d679	In Make: Custom Apps → “Create a new app”, nome “HyperLevel”.
+d680	Copia Base, Connection, Webhooks, Modules e RPCs da integrations/make/ nelle schede con lo stesso nome (README nella cartella).
+d681	Nello scenario scegli il modulo “Neues Ereignis (sofort)” (nuovo evento, istantaneo): Make registra il webhook da solo.
+d682	Modelli di workflow importabili (integrations/n8n) con nodi HTTP Request e Webhook.
+d683	In n8n una credenziale “Header Auth”: nome Authorization, valore “Bearer pghl_…”.
+d684	In n8n: Workflows → “Import from File” e scegli un modello da integrations/n8n.
+d685	Crea una credenziale Header Auth (Authorization: Bearer pghl_…) e selezionala nei nodi HTTP Request.
+d686	Imposta la variabile BASE_URL nei nodi sul tuo dominio; esegui una volta il workflow di sottoscrizione.
+d687	REST hook e API
+d688	Sottoscrivi eventi (firmati, con nuovi tentativi e registro), azioni via REST, descrizione OpenAPI.
+d689	Chiave API (pghl_…) in Impostazioni → API e webhook.
+d690	POST /api/hooks con {"target_url": "https://…", "event": "contact.created"} sottoscrive, DELETE /api/hooks/<id> annulla la sottoscrizione.
+d691	Verifica la firma: x-pghl-signature = sha256(secret + body); il secret è nella risposta.
+d692	Tutti gli endpoint: /api/docs.html o /api/openapi.json.
+d693	Webhook in entrata
+d694	Trigger “Webhook ricevuto”: accetta qualsiasi JSON, fai corrispondere i campi, avvia un workflow.
+d695	Nessuna: l'URL segreto è nel workflow; firma HMAC facoltativa.
+d696	Crea un workflow, scegli il trigger “Webhook ricevuto” e salva.
+d697	Inserisci l'URL nello strumento che invia e manda una richiesta di prova.
+d698	Fai corrispondere i campi dei dati di prova ricevuti ai campi contatto, poi attiva il workflow.
+d699	Importazione da HubSpot
+d700	Importa owner, contatti, aziende, opportunità con pipeline, note, attività, attività recenti, ticket e liste.
+d701	Token di una HubSpot Private App (pat-…) in Impostazioni → Importazione; viene salvato cifrato.
+d702	In HubSpot: Impostazioni → Integrazioni → App private → “Crea un'app privata”.
+d703	Scope: crm.objects.contacts/companies/deals/owners.read, crm.schemas.contacts.read, crm.lists.read, tickets, sales-email-read.
+d704	Inserisci il token in Impostazioni → Importazione, avvia una simulazione, poi importa (puoi ripetere più volte).
+d705	Importazione da GoHighLevel
+d706	Contatti, campi, tag, pipeline, opportunità, calendari e appuntamenti da GHL.
+d707	Token Private Integration (pit-…) del sub-account GHL in Impostazioni → Importazione (non viene salvato).
+d708	Pronto
+d709	Configurato dall'agenzia
+d710	Modulo non installato
+d711	Errore: {v0}
+d712	Manca: {v0}
+d713	Nessuna chiave Stripe
+d714	connesso
+d715	Live
+d716	Modalità di prova
+d717	Manca il webhook secret
+d718	Numero
+d719	Numero {v0}
+d720	Nessuna credenziale Twilio
+d721	Manca l'app secret (webhook)
+d722	App secret presente – ancora nessun canale
+d723	Nessun canale connesso
+d724	Invio tramite {v0}
+d725	Solo registro: le email non vengono spedite
+d726	Manca l'app OAuth (agenzia)
+d727	1 calendario connesso ({v0})
+d728	{v0} calendari connessi ({v1})
+d729	{v0} disponibile – ancora nessun calendario connesso
+d730	Riconnetti
+d731	Scegli sede
+d732	Non ancora connesso
+d733	Nessuna chiave Anthropic
+d734	Chiave
+d735	Chiave {v0}
+d736	Chiave del server
+d737	Assistente attivo
+d738	Assistente disattivato
+d739	1 chiave API
+d740	{v0} chiavi API
+d741	Pronto – crea una chiave
+d742	Nessun account pubblicitario connesso
+d743	{v0} trigger attivo tramite {v1}
+d744	{v0} trigger attivi tramite {v1}
+d745	Pronto – connetti {v0} con una chiave API
+d746	{v0} sottoscrizione attiva
+d747	{v0} sottoscrizioni attive
+d748	{v0} sottoscrizione attiva, disattivate: {v1}
+d749	{v0} sottoscrizioni attive, disattivate: {v1}
+d750	{v0} sottoscrizione attiva, consegne non riuscite: {v1} (7 giorni)
+d751	{v0} sottoscrizioni attive, consegne non riuscite: {v1} (7 giorni)
+d752	{v0} sottoscrizione attiva, disattivate: {v1}, consegne non riuscite: {v2} (7 giorni)
+d753	{v0} sottoscrizioni attive, disattivate: {v1}, consegne non riuscite: {v2} (7 giorni)
+d754	Pronto – /api/hooks
+d755	1 workflow
+d756	{v0} workflow
+d757	Pronto – trigger “Webhook ricevuto”
+d758	importato
+d759	Pronto – inserisci il token della Private App
+d760	{v0} casella IMAP
+d761	{v0} caselle IMAP
+d762	Nessuna casella IMAP
+d763	App OAuth: {v0}
+d764	Nessuna app OAuth inserita
+d765	1 chiave dell'agenzia
+d766	{v0} chiavi dell'agenzia
+d767	Pronto – crea una chiave dell'agenzia
+d768	{v0} fattura collegata
+d769	{v0} fatture collegate
+d770	Chiave presente – ancora nessuna fattura collegata
+d771	Nessuna chiave dell'agenzia per Norman
+d772	Nessun token Todoist
+d773	Account {v0}
+d774	Sincronizzazione attiva
+d775	Token presente – sincronizzazione disattivata
+d776	Postiz connesso
+d777	Nessun indirizzo o chiave Postiz
+d778	Nessuna credenziale Supabase
+d779	Copia attiva
+d780	Disattivato
+d781	{v0} di {v1} sub-account configurato
+d782	{v0} di {v1} sub-account configurati
+d783	{v0} di {v1} sub-account configurato, incompleti: {v2}
+d784	{v0} di {v1} sub-account configurati, incompleti: {v2}
+d785	OpenShorts (Video Studio)
+d786	Video lunghi → Shorts 9:16 scelti dall'IA con sottotitoli, revisione nel Video Studio e programmazione nel Social Planner.
+d787	Indirizzo della tua istanza OpenShorts (ad es. http://openshorts:8000) oppure https://api.openshorts.app con chiave API (osk_…) in Agenzia → Integrazioni → Configurazione. Gemini o LLM_BASE_URL si impostano nell'ambiente OpenShorts; ElevenLabs/fal.ai facoltativi qui.
+d788	Avvia OpenShorts accanto a HyperLevel: deploy/openshorts/docker-compose.yml (CPU, 1 job alla volta, memoria limitata), oppure crea un account su openshorts.app.
+d789	Nell'ambiente OpenShorts imposta GEMINI_API_KEY (gratis su Google AI Studio) oppure LLM_BASE_URL su un server compatibile con OpenAI.
+d790	Agenzia → Integrazioni → Configurazione → OpenShorts: inserisci l'indirizzo (self-hosted ad es. http://openshorts:8000) e se serve la chiave API, poi “Testa connessione”.
+d791	Nel sub-account Marketing → Video Studio: incolla un link o carica un video, controlla le clip e programmale nel Social Planner.
+d792	Nessun indirizzo OpenShorts
+d793	Salvato – connessione non ancora testata
+d794	Piano {v0}
+d795	Self-hosted
+d796	Assistente IA con GPT invece di Claude: suggerimenti di risposta, chatbot, testi IA nei workflow, agente telefonico, riciclo video.
+d797	Chiave API OpenAI (sk-…) in Impostazioni → Assistente IA → Provider IA, oppure una per tutti in Agenzia → Strumenti IA.
+d798	Genera una chiave su platform.openai.com → API keys.
+d799	Impostazioni → Assistente IA → scegli il provider IA “OpenAI”, inserisci la chiave, scegli il modello, “Testa OpenAI”.
+d800	Attiva l'assistente: limite e registro valgono come per Claude.
+d801	Non scelto (Claude attivo)
+d802	chiave propria
+d803	Chiave dell'agenzia
+d804	Nessuna chiave OpenAI
+d805	Predefinito: OpenAI {v0}
+d806	Predefinito: Claude
+d807	Codex, ChatGPT, Claude e Cursor (strumenti IA)
+d808	OpenAI Codex (CLI/IDE), Claude Code, Cursor e i connettori di ChatGPT e Claude.ai lavorano direttamente tramite MCP con contatti, opportunità, attività e posta in arrivo.
+d809	Una chiave per strumento (un clic in Impostazioni → Strumenti IA) oppure senza chiave con accesso OAuth (ChatGPT, Claude.ai, codex mcp login).
+d810	Impostazioni → Strumenti IA → scegli strumento e dispositivo → “Genera chiave”.
+d811	Copia lo snippet mostrato (Codex: ~/.codex/config.toml, Claude Code: claude mcp add…, Cursor: mcp.json) e “Testa connessione”.
+d812	ChatGPT/Claude.ai: crea un connettore con l'indirizzo MCP, durante l'accesso scegli il sub-account e autorizza.
+d813	1 chiave
+d814	{v0} chiavi
+d815	1 app
+d816	{v0} app
+d817	Pronto – crea una chiave o connetti un'app
+d818	Composio (250+ app)
+d819	Slack, Notion, HubSpot, Shopify, Google Sheets, Calendly e altre 250+ app con accesso gestito: come azione nei workflow, evento app, per l'IA e tramite MCP.
+d820	Chiave API Composio dell'agenzia in Agenzia → Integrazioni → Configurazione (facoltativa una propria per sub-account in App → Composio); ogni sub-account connette le sue app con “Connetti”.

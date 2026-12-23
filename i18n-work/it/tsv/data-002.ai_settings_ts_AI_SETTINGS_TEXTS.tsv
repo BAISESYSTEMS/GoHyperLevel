@@ -1,0 +1,180 @@
+d7	Una sola chiave per oltre 400 modelli; la lista mostra i prezzi di ogni modello. HyperLevel si identifica presso OpenRouter come app con HTTP-Referer e X-OpenRouter-Title (attribuzione dell'app, nessun dato degli utenti).
+d8	Chiave API
+d9	Endpoint globale: qui Mistral non stabilisce un luogo di elaborazione. Per l'elaborazione nell'UE scegli “Mistral AI – endpoint UE” (stessa chiave).
+d10	Risponde con ricerca web; non tutti i modelli supportano le chiamate di strumenti (per l'agente).
+d11	Chiave della risorsa Azure
+d12	Indirizzo https://<ressource>.openai.azure.com, modello = nome del deployment. Con …/openai/v1 alla fine viene usata la nuova API v1.
+d13	Chiave API Requesty
+d14	Gateway LLM: una chiave per molti provider (anche ospitati nell'UE, come Scaleway), con i prezzi di ogni modello nella lista.
+d15	Chiave AI Gateway
+d16	ID dei modelli con il prefisso del provider (anthropic/claude-sonnet-5.5). La lista mostra i prezzi di ogni modello.
+d17	Token API Cloudflare (Workers AI: Read)
+d18	Nell'indirizzo sostituisci {account_id} con il tuo ID account Cloudflare. I modelli Workers AI si chiamano @cf/provider/modello, quelli di altri provider provider/modello (fatturazione tramite Cloudflare).
+d19	Chiave API Nebius
+d20	Chiave API Novita
+d21	Chiave API Hyperbolic
+d22	Chiave API SambaNova
+d23	Chiave API Featherless
+d24	Vastissima scelta di modelli open source (oltre 20.000), per lo più in abbonamento a prezzo fisso. La lista è lunga: cerca in alto.
+d25	Chiave API Venice
+d26	Provider attento alla privacy. Venice documenta il trattamento dei dati su docs.venice.ai/overview/privacy: verifica lì se è adatto al tuo caso.
+d27	Piattaforma internazionale (api.moonshot.ai). L'elaborazione avviene presso Moonshot, non nell'UE.
+d28	Chiave API Z.ai
+d29	API generale (paas/v4). Il “GLM Coding Plan” ha un accesso separato, pensato solo per gli strumenti di programmazione, e qui non va usato. Elaborazione presso Z.ai, non nell'UE.
+d30	sk-… (chiave Model Studio della regione)
+d31	Le chiavi valgono solo per la propria regione. Gli account più recenti usano un indirizzo con ID workspace (https://<workspace>.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1, USA: https://dashscope-us.aliyuncs.com/compatible-mode/v1): in tal caso inseriscilo qui. Non esiste una lista dei modelli via API.
+d32	Chiave API MiniMax
+d33	Secondo MiniMax, al momento MiniMax-M3.1-Flash-Preview è disponibile solo tramite “M Plan” e “MiniMax Code”, non tramite questa API.
+d34	Cohere (API di compatibilità)
+d35	Chiave API Cohere
+d36	Livello di compatibilità OpenAI di Cohere: chat (con strumenti), embedding e trascrizione. Non sono supportati, tra l'altro, n, logit_bias, parallel_tool_calls.
+d37	Chiave API AI21
+d38	Modelli Jamba: al massimo 4096 token in uscita per risposta.
+d39	kie.ai (modelli Claude)
+d40	Chiave API kie.ai (la stessa usata per i media)
+d41	kie.ai usa l'interfaccia di Anthropic (indirizzo https://api.kie.ai/anthropic, autenticazione Bearer). Gli ID dei modelli corrispondono a quelli di Anthropic. I modelli chat GPT e Gemini di kie.ai hanno ciascuno un proprio indirizzo per modello: puoi aggiungerli come “Personalizzato”.
+d42	Token IONOS (Token Manager)
+d43	Crea il token nel Data Center Designer di IONOS in “Gestione → Token Manager”. I nuovi clienti devono prima avere un contratto Public Cloud.
+d44	Germania
+d45	Secondo IONOS l'elaborazione avviene esclusivamente in Germania; i tuoi input non vengono usati per l'addestramento.
+d46	Token di autenticazione STACKIT
+d47	Crea un token di autenticazione nel portale STACKIT in “AI Model Serving → Auth Tokens”. L'ID del modello è nella lista (formato provider/modello).
+d48	UE
+d49	Secondo STACKIT, ospitato interamente in data center europei e conforme al GDPR; le richieste non vengono salvate.
+d50	Chiave OVHcloud AI Endpoints
+d51	Genera la chiave nell'OVHcloud Manager in Public Cloud → AI & Machine Learning → AI Endpoints. Senza chiave vale un limite molto basso (2 richieste al minuto).
+d52	Francia
+d53	Secondo OVHcloud l'infrastruttura si trova a Gravelines (Francia); i dati non vengono né salvati né ceduti a terzi. La pagina del prodotto indica la disponibilità come “Worldwide (non-EU)”: verifica lì se il tuo paese è incluso.
+d54	Secret key API Scaleway
+d55	Secondo Scaleway, ospitato in data center europei.
+d56	Mistral AI – endpoint UE
+d57	Chiave API Mistral (la stessa di Mistral AI)
+d58	Stesso account e stessa chiave di “Mistral AI”, ma tramite api.eu.mistral.ai. Ha un ricarico del 10%. Non disponibili: Agents, batch e file; come strumenti solo le chiamate di funzioni (quelle che servono all'agente IA). I modelli variano in base alla regione: la lista mostra quelli disponibili.
+d59	Inferenza regionale: l'elaborazione avviene in data center nell'UE e nei paesi EFTA. La gestione dell'account e la fatturazione restano presso Mistral al di fuori di questa regione.
+d60	di solito vuoto
+d61	Per l'agente scegli un modello che supporta gli strumenti (ad es. llama3.1, qwen2.5).
+d62	Proxy vLLM / LiteLLM
+d63	Chiave del proxy (se impostata)
+d64	Anche per Amazon Bedrock, Vertex AI e altri: LiteLLM li traduce nell'interfaccia OpenAI.
+d65	Personalizzato (compatibile con OpenAI)
+d66	se il server ne richiede una
+d67	Chiave dalla dashboard di fal
+d68	Header di autenticazione “Authorization: Key <Schlüssel>” (chiave). Coda all'indirizzo https://queue.fal.run.
+d69	Sintesi vocale: ElevenLabs tramite kie.ai. Turbo 2.5 parla nella lingua dell'app, con le voci della lista kie (ad es. Brian).
+d70	Trascrizione in tempo reale (WebSocket, µ-law) e voci Aura: la scelta più veloce per il telefono. Indirizzo UE: https://api.eu.deepgram.com. Con Aura la voce è il modello.
+d71	Latenza molto bassa per le telefonate dal vivo (streaming µ-law 8 kHz).
+d72	Trascrizione con riconoscimento del parlante e della lingua; tempo reale tramite WebSocket. Indirizzo UE: https://api.eu.assemblyai.com. Modello vuoto = predefinito del provider.
+d73	Chiave della risorsa Speech
+d74	Indirizzo come nel portale Azure in “Chiavi ed endpoint”, ad es. https://germanywestcentral.api.cognitive.microsoft.com. La voce è il nome della voce neurale (de-DE-KatjaNeural).
+d75	AIza… (chiave API con Text-to-Speech e Speech-to-Text)
+d76	Attiva le Cloud API “Text-to-Speech” e “Speech-to-Text” nel progetto Google. Per le voci Gemini usa la connessione “Google Gemini”.
+d77	Server vocale locale (Kokoro, Piper, Whisper…)
+d78	Qualsiasi server con interfaccia OpenAI (/v1/audio/speech e /v1/audio/transcriptions): Kokoro-FastAPI, openedai-speech (Piper), Speaches / faster-whisper-server, whisper.cpp, LocalAI. Gli indirizzi locali vengono autorizzati da un admin dell'agenzia.
+d79	Personalizzato (HTTP)
+d80	se il servizio ne richiede una
+d81	Testo
+d82	Analisi immagini
+d83	Generazione immagini
+d84	Video
+d85	Sintesi vocale
+d86	Musica
+d87	Trascrizione
+d88	Agente IA (chat e strumenti)
+d89	Testi IA rapidi (assistente IA, workflow, telefono…)
+d90	Riepiloghi
+d91	Generatore di workflow IA (crea e modifica workflow)
+d92	Funnel & Website AI (pagine, funnel, testi per blog ed email)
+d93	Officina: creazione di mini app, modifiche, specifica della funzione core (modello di punta)
+d94	Officina: secondo parere nella verifica (un altro modello di punta)
+d95	Embedding (ricerca)
+d96	Generazione video
+d97	Sintesi vocale (TTS)
+d98	basso
+d99	medio
+d100	alto
+d101	massimo (xhigh)
+d102	Officina: creazione, modifiche, proposte di funzioni core
+d103	Officina: controllo di sicurezza e secondo parere
+d104	Testi IA rapidi (assistente IA, workflow…)
+d105	Agente telefonico IA
+d106	Un livello di ragionamento più alto consuma più token e richiede più tempo, ma i risultati sono migliori. Per l'agente telefonico e i testi rapidi spesso conviene un livello più basso.
+d107	Anthropic (dall'assistente IA)
+d108	OpenAI (dall'assistente IA)
+d109	OpenAI (agenzia, strumenti IA)
+d110	Anthropic (chiave del server)
+d111	OpenAI (chiave del server)
+d112	Il mio abbonamento ChatGPT
+d113	Salvato. Questo provider non ha una lista dei modelli da controllare: la chiave verrà verificata con la prima elaborazione.
+d114	Connesso, ma il modello “{v0}” non è nella lista del provider (il testo libero è comunque consentito).
+d115	Connesso, ma il modello non ha usato lo strumento di prova. Per l'agente IA scegli un modello che supporta gli strumenti (tool calling).
+d116	La connessione funziona.
+d117	GPT-5 mini: veloce ed economico (consigliato)
+d118	GPT-5.1: il più potente, più costoso
+d119	GPT-5 nano: il più economico, più semplice
+d120	GPT-4.1 mini: senza ragionamento, molto veloce (chat, telefono)
+d121	Claude Sonnet 5.5: veloce ed economico (consigliato)
+d122	Claude Opus 5.5: il più potente, più costoso
+d123	Claude Haiku 4.5: il più economico, più semplice
+d124	(illeggibile: inseriscilo di nuovo)
+d125	Suggerimento di risposta
+d126	Riepilogo
+d127	Bot della live chat
+d128	Bozza email
+d129	Generatore di workflow IA
+d130	Test di connessione
+d131	Riciclo video
+d132	Dettatura nell'app
+d133	Risposta alle recensioni
+d134	Traduzione dello snapshot
+d135	Agente IA
+d136	Agente IA (automatico)
+d137	Crea un agente IA con l'IA
+d138	Analisi delle chiamate
+d139	Check-in di Companion
+d140	Iniziativa di Companion
+d141	Briefing sulla crescita di Companion
+d142	Modalità focus
+d143	Copywriter IA (blog, email)
+d144	Officina: piano
+d145	Officina: creazione
+d146	Officina: controllo di sicurezza
+d147	Officina: secondo parere
+d148	Officina: specifica della funzione core
+d149	Le mie chat con l'agente IA
+d150	Solo quando scrivi tu all'agente nel browser, mai nelle esecuzioni automatiche.
+d151	Le mie azioni con l'assistente IA
+d152	Suggerimenti di risposta, riepiloghi e aiuti IA che avvii tu.
+d153	Le mie elaborazioni nell'Officina
+d154	Quando fai creare qualcosa nell'Officina, solo con un modello di punta (controllo del modello).
+d155	L'abbonamento è personale: solo tu puoi usarlo qui. Mai altre persone, admin dell'agenzia, chiavi API, workflow o esecuzioni automatiche.
+d156	L'utilizzo viene conteggiato nel limite del tuo piano ChatGPT (con Plus vale un limite di 5 ore condiviso tra tutte le app). In “Utilizzo” di ChatGPT stabilisci quanto può consumare questa app.
+d157	Il gestore del server ha disattivato l'accesso con abbonamento (PGHL_SUBSCRIPTION_SIGNIN=off).
+d158	Questa installazione è gestita come servizio in hosting. OpenAI consente “Accedi con ChatGPT” nelle app a pagamento o in hosting solo dopo una propria approvazione: finché non arriva, usa il bridge locale (Codex CLI) o una chiave API.
+d159	Un admin dell'agenzia ha disattivato “Accedi con ChatGPT”.
+d160	Anthropic non consente a terzi di offrire l'accesso con Claude nelle proprie app né di inviare richieste con credenziali Free, Pro o Max. Per questo HyperLevel non offre alcuna funzione “Accedi con Claude”.
+d161	L'ultima volta ChatGPT non ha accettato l'accesso: accedi di nuovo.
+d162	Hai effettuato l'accesso, ma non hai consentito l'uso del tuo abbonamento ChatGPT.
+d163	Il tuo accesso a ChatGPT è scaduto o è stato revocato. Accedi di nuovo.
+d164	OpenAI non riconosce più questa registrazione. Disconnetti e accedi di nuovo.
+d165	L'accesso a ChatGPT non è stato accettato: accedi di nuovo.
+d166	Connesso, ma “{v0}” non è nella lista dei modelli del tuo piano. Scegli un altro modello.
+d167	La connessione funziona: il modello ha risposto.
+d168	Disconnesso in locale. Non è stata confermata la rimozione dell'autorizzazione presso OpenAI: puoi rimuovere l'app da chatgpt.com → Impostazioni → Utilizzo.
+d169	Connetti prima un provider in Impostazioni → Provider IA (BYOK)
+d170	Wiki e documenti
+d171	Pagine del wiki del team (esclusi gli spazi privati e il Cestino) e voci dei documenti del sub-account (titolo, tipo, riepilogo).
+d172	Note
+d173	Note collegate ai contatti (testo e nome del contatto).
+d174	Le note contengono spesso dati personali.
+d175	Ticket, helpdesk e knowledge base
+d176	Ticket con cronologia e note interne, oltre agli articoli pubblicati della knowledge base.
+d177	I ticket contengono messaggi dei clienti, quindi dati personali.
+d178	Contenuti dei corsi
+d179	Lezioni pubblicate dei tuoi corsi (solo testo: niente video, niente dati dei partecipanti).
+d180	Cronologia delle conversazioni (email/chat)
+d181	Messaggi della posta in arrivo (email, SMS, chat, WhatsApp…), raggruppati per conversazione e mese, senza bozze.
+d182	Le conversazioni contengono dati personali e possono includere informazioni riservate.
+d183	Contatti (dati personali)
+d184	Dati anagrafici dei contatti: nome, azienda, città, paese, fonte, tag, campi personalizzati (niente indirizzo postale, niente data di nascita).
+d185	Attenzione: dati personali. Attiva solo dopo aver chiarito il trattamento dei dati per conto del titolare e la base giuridica.
+d186	Note memorizzate (manuali)

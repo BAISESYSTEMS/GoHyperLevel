@@ -1,0 +1,165 @@
+d2358	Moduli → moduli (da controllare)
+d2359	Domande con tipo, obbligatorietà e opzioni di scelta; alla fine si aggiunge una casella di consenso. Ogni modulo si chiama “… (aus Typeform, bitte prüfen)”.
+d2360	Risposte → risposte dei moduli
+d2361	Con la data e le domande come colonne; senza notifica e senza workflow. Serve la parte “Moduli” (ora o da una migrazione precedente).
+d2362	Compilatori con email → contatti
+d2363	Typeform non prevede un consenso alle comunicazioni promozionali: nella prova del consenso i contatti sono annotati come “ohne Werbeeinwilligung” (senza consenso), quindi newsletter solo dopo un nuovo consenso. Senza questa parte le risposte vengono solo abbinate ai contatti esistenti (stessa email).
+d2364	Moduli
+d2365	Risposte
+d2366	Tipi di appuntamento come calendari, tutti gli appuntamenti con partecipanti e risposte
+d2367	Calendly → Integrations → “API & Webhooks” → “Personal access tokens” → “Generate token”
+d2368	In Calendly, in “Integrations” → “API & Webhooks” → “Personal access tokens”, genera un token e copialo.
+d2369	Incolla qui il token. HyperLevel legge soltanto e non modifica nulla in Calendly.
+d2370	I calendari arrivano non attivi, senza email e promemoria: controlla orari e testi, attivali e poi sostituisci i link di Calendly. Dopo la migrazione elimina il token in Calendly.
+d2371	Gli appuntamenti degli altri membri del team (ogni membro ha i propri: ripeti con il suo token) e le assegnazioni del team
+d2372	Moduli di routing, workflow, testi email e promemoria, sondaggi (poll), pagamenti tramite Calendly e pagine di prenotazione incorporate
+d2373	Connessioni ai calendari (Google, Outlook), da ricollegare in HyperLevel; il design della pagina di prenotazione
+d2374	Calendly non prevede un consenso alle comunicazioni promozionali: chi ha prenotato è annotato nella prova del consenso come “ohne Werbeeinwilligung” (senza consenso)
+d2375	Tipi di appuntamento → calendari (non attivi)
+d2376	Durata, descrizione, luogo, orari settimanali e orari speciali di singoli giorni vengono importati. I calendari sono non attivi, senza email di conferma e senza promemoria: niente va online da solo.
+d2377	Appuntamenti → appuntamenti
+d2378	Appuntamenti passati, futuri e annullati, uno per partecipante; le risposte alle domande di prenotazione sono nelle note. Non viene inviato nulla.
+d2379	Chi ha prenotato diventa un contatto (o viene abbinato al contatto esistente con la stessa email), senza consenso alle comunicazioni promozionali: newsletter solo dopo un nuovo consenso.
+d2380	Tipi di appuntamento → calendari
+d2381	Appuntamenti
+d2382	Clienti come contatti e aziende, documenti come cronologia dei contatti
+d2383	Lexware Office → Einstellungen → Öffentliche API (app.lexware.de/addons/public-api) → “Schlüssel erstellen”
+d2384	In Lexware Office (lexoffice), in app.lexware.de/addons/public-api, crea una nuova chiave API e copiala.
+d2385	Incolla qui la chiave. HyperLevel legge soltanto e non modifica nulla in Lexware.
+d2386	Dopo la migrazione elimina la chiave in Lexware. Importante: fatture e giustificativi vanno conservati per legge 8 o 10 anni. Esportali (ad es. con l'esportazione DATEV o i PDF) e mantieni l'accesso alla contabilità prima di disdire.
+d2387	Fatture, note di credito e tutti gli altri documenti NON arrivano in HyperLevel come fatture, ma solo come voce nella cronologia del contatto (numero, data, importo, stato): senza PDF, senza voci, senza numero di fattura nella numerazione di HyperLevel
+d2388	La contabilità vera e propria: giustificativi dei fornitori, registrazioni, pagamenti, conti, dichiarazioni IVA periodiche e libro cassa
+d2389	Articoli e servizi, modelli di documento, fatture ricorrenti e condizioni di pagamento
+d2390	Fornitori (vengono importati solo i clienti) e contatti archiviati; bozze di documenti
+d2391	Lexware non prevede un consenso alle comunicazioni promozionali: i clienti sono annotati nella prova del consenso come “ohne Werbeeinwilligung” (senza consenso). Fatture e assistenza sono possibili, newsletter solo dopo un nuovo consenso
+d2392	Clienti → contatti e aziende
+d2393	Un'impresa diventa un'azienda con il referente principale come contatto (le altre persone come altri contatti); numero cliente, codice fiscale e partita IVA (USt-IdNr.) vengono importati come campi.
+d2394	Documenti → cronologia dei contatti (sola lettura)
+d2395	Fatture, note di credito, preventivi, conferme d'ordine, documenti di trasporto e solleciti come voce nella cronologia. Serve la parte “Clienti” (ora o da una migrazione precedente).
+d2396	Documenti → cronologia dei contatti
+d2397	sevDesk → Einstellungen → Benutzer → il tuo utente → “API-Token” (lo vedono solo gli amministratori)
+d2398	32 caratteri
+d2399	In sevDesk, in Einstellungen → Benutzer, apri il tuo utente: lì trovi il token API (32 caratteri, visibile solo agli amministratori).
+d2400	Incolla qui il token. HyperLevel legge soltanto e non modifica nulla in sevDesk.
+d2401	Dopo la migrazione rigenera il token in sevDesk. Importante: fatture e giustificativi vanno conservati per legge 8 o 10 anni. Esportali (PDF, esportazione DATEV) e mantieni l'accesso alla contabilità prima di disdire.
+d2402	La contabilità vera e propria: giustificativi dei fornitori, registrazioni, conti bancari e movimenti, IVA, libro cassa e solleciti
+d2403	Prodotti e articoli, modelli, fatture ricorrenti, tag e categorie proprie; bozze di documenti
+d2404	Fornitori (vengono importati solo clienti e potenziali clienti)
+d2405	sevDesk non prevede un consenso alle comunicazioni promozionali: i clienti sono annotati nella prova del consenso come “ohne Werbeeinwilligung” (senza consenso). Fatture e assistenza sono possibili, newsletter solo dopo un nuovo consenso
+d2406	Clienti e potenziali clienti → contatti e aziende
+d2407	Un'organizzazione diventa azienda e contatto, le sue persone diventano contatti dell'azienda; i potenziali clienti ricevono il tag “Interessent”. Numero cliente, codice fiscale e partita IVA (USt-IdNr.) vengono importati come campi.
+d2408	Fatture, note di credito, preventivi, conferme d'ordine e documenti di trasporto come voce nella cronologia. Serve la parte “Clienti” (ora o da una migrazione precedente).
+d2409	Contatti (CSV)
+d2410	Esportazione dei tuoi contatti, iscritti o persone: uno o più file CSV, anche come ZIP.
+d2411	Esportazione delle tue opportunità con pipeline, fase, valore e persona.
+d2412	Struttura dei corsi (CSV o JSON)
+d2413	Struttura dei corsi: colonne course, module, lesson, video_url, text, oppure JSON con courses → modules → lessons.
+d2414	Partecipanti e accessi (CSV)
+d2415	Chi segue quale corso: email, corso, data e, facoltativo, avanzamento.
+d2416	File HTML dei tuoi modelli o broadcast, anche come ZIP.
+d2417	Campi personalizzati
+d2418	Assegnazioni a liste e segmenti
+d2419	Smart list
+d2420	Opportunità
+d2421	Opportunità senza contatto
+d2422	Cronologia
+d2423	Corsi
+d2424	Lezioni
+d2425	Accessi
+d2426	Prove del consenso
+d2427	Liste di riferimento (wiki)
+d2428	Cronologia dei ticket
+d2429	Categorie di assistenza
+d2430	Conversazioni (posta in arrivo)
+d2431	Messaggi nella posta in arrivo
+d2432	Note dalle conversazioni
+d2433	Progetti
+d2434	Campi di progetto personalizzati
+d2435	Attività nei progetti
+d2436	Commenti alle attività
+d2437	Pagine wiki
+d2438	Oggetti personalizzati
+d2439	Record negli oggetti personalizzati
+d2440	Collegamenti tra record
+d2441	Risposte ai moduli
+d2442	Calendari (non attivi)
+d2443	Gli accessi vengono creati solo per persone già importate: includi anche “Contatti”.
+d2444	In “{v0}” non ho trovato una colonna email: i contatti senza email e telefono vengono saltati.
+d2445	Se serve, gli accessi creano da soli le persone (tramite email).
+d2446	Ripreso da “{v0}”
+d2447	Simulazione avviata
+d2448	Importazione avviata
+d2449	Simulazione completata: non è stato scritto nulla
+d2450	Completato
+d2451	In pausa: con “Riprendi” si continua dallo stesso punto
+d2452	Interrotto: {v0}
+d2453	Annullamento: {v0}
+d2454	completato
+d2455	{v0} non raggiungibile: {v1}
+d2456	Simulazione: per “{v0}” la lettura si è fermata dopo {v1} record. L'importazione vera legge tutto.
+d2457	{v0}: saltato – {v1}
+d2458	{v0}: completato
+d2459	{v0}: non importati: {v1} {v2} – {v3}
+d2460	Un corso resta perché nel frattempo si sono iscritte delle persone.
+d2461	Una pipeline resta perché contiene ancora opportunità che non provengono dalla migrazione.
+d2462	Un'automazione resta perché nel frattempo è stata attivata.
+d2463	{v0} contatti restano perché da allora ci sono messaggi, fatture, appuntamenti o risposte ai moduli.
+d2464	Un calendario resta perché contiene appuntamenti che non provengono dalla migrazione.
+d2465	Un ticket resta perché nel frattempo ha ricevuto risposta.
+d2466	Una lista di riferimento nel wiki
+d2467	Una pagina wiki importata
+d2468	{v0} resta perché nel frattempo è stata modificata.
+d2469	{v0} resta perché sotto ci sono pagine tue.
+d2470	Alcuni record restano perché nel frattempo vi sono state scritte delle note.
+d2471	Un oggetto personalizzato resta perché contiene ancora record che non provengono dalla migrazione.
+d2472	Alcune attività restano perché dopo la migrazione ci si è lavorato (tempo, commenti, allegati, dipendenze o sottoattività tue).
+d2473	Un progetto resta perché contiene ancora attività che non provengono dalla migrazione.
+d2474	Rilevata esportazione audience di Mailchimp
+d2475	Rilevata esportazione di Pipedrive
+d2476	Più di {v0} righe: dividi il file
+d2477	“{v0}” non è un JSON valido
+d2478	Gli archivi ZIP annidati non sono supportati
+d2479	L'archivio non contiene file CSV, JSON o HTML
+d2480	Non posso leggere i file Excel: in Excel scegli “Salva con nome → CSV UTF-8”
+d2481	Sembra un file binario: serve un CSV, JSON, HTML o ZIP
+d2482	“{v0}” è vuoto
+d2483	Non è un file ZIP valido
+d2484	Gli archivi ZIP64 non sono supportati: carica i file uno alla volta
+d2485	L'archivio contiene più di {v0} file
+d2486	Indice del file ZIP danneggiato
+d2487	L'archivio è protetto da password
+d2488	“{v0}” supera {v1} MB
+d2489	Voce ZIP danneggiata
+d2490	File ZIP troncato
+d2491	Impossibile decomprimere “{v0}” (danneggiato o troppo grande)
+d2492	“{v0}” usa un metodo di compressione non supportato
+d2493	L'archivio decompresso è troppo grande
+d2494	Limite di {v0} raggiunto: riprendi più tardi
+d2495	{v0} risponde con l'errore {v1}
+d2496	{v0}: credenziali non valide o scadute
+d2497	{v0}: manca il permesso per {v1}{v2}
+d2498	Non presente in {v0}: {v1}
+d2499	Tipo di record sconosciuto: {v0}
+d2500	L'indirizzo ActiveCampaign non è valido (ad es. https://meinekonto.api-us1.com)
+d2501	L'indirizzo deve avere la forma https://meinekonto.api-us1.com (Impostazioni → Sviluppatore)
+d2502	Airtable: l'ID della base inizia con “app” e si trova nell'indirizzo della tua base (airtable.com/appXXXXXXXXXXXXXX/…)
+d2503	Airtable: questa base non è raggiungibile con il token. Concedi al token l'accesso alla base (scope “schema.bases:read” e “data.records:read”)
+d2504	ClickUp: questo ID workspace non appartiene al tuo accesso
+d2505	ClickUp: il tuo accesso non appartiene a nessun workspace
+d2506	La regione è “us”, “eu” o “au”, come indicato nell'account Intercom (Impostazioni → Workspace → Hosting dei dati)
+d2507	Kajabi: client ID o client secret non valido
+d2508	Questa non è la chiave privata: inizia con “pk_” (la “Public API Key” di sei caratteri non basta)
+d2509	KlickTipp: nome utente o password non validi
+d2510	La chiave API di Mailchimp termina con “-us12” o simile (il data center): incolla la chiave completa
+d2511	monday.com: limite giornaliero di chiamate API raggiunto. Riprendi domani (la migrazione riparte da dove si è fermata)
+d2512	monday.com: permesso mancante ({v0})
+d2513	Il dominio Pipedrive non sembra valido: solo la parte prima di “.pipedrive.com”, ad es. meinefirma
+d2514	L'indirizzo della tua org Salesforce non sembra valido: serve l'indirizzo My Domain, ad es. https://meinefirma.my.salesforce.com
+d2515	Salesforce: il token di accesso è scaduto. Inseriscine uno nuovo (o usa client ID e client secret)
+d2516	Salesforce: accesso rifiutato{v0}. Controlla client ID, client secret e “Client Credentials Flow” con un utente di esecuzione
+d2517	Salesforce: limite giornaliero di chiamate API raggiunto. Continua domani con “Riprendi”
+d2518	Inserisci client ID e client secret oppure un token di accesso
+d2519	Typeform: il data center è “us” (predefinito) o “eu”
+d2520	Il sottodominio Zendesk non sembra valido: solo la parte prima di “.zendesk.com”, ad es. meinefirma
+d2521	Zendesk: questo accesso appartiene a un cliente, non a un agente o admin
+d2522	La regione Zoho è una di: {v0}. È il suffisso dell'indirizzo con cui accedi a Zoho (zoho.eu → eu)

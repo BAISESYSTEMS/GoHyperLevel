@@ -1,0 +1,300 @@
+d1229	Cockpit individuale
+d1230	Tutta la giornata a colpo d'occhio: metriche, le tue attività, appuntamenti, posta in arrivo e azioni rapide.
+d1231	Vendite
+d1232	Pipeline, previsione, win rate e le opportunità che richiedono attenzione.
+d1233	Panoramica agenzia
+d1234	Clienti, fatturato e carico di lavoro sotto controllo: contatti, fatture, abbonamenti, ticket e le conversazioni più recenti.
+d1235	Assistenza
+d1236	Ticket, scadenze e soddisfazione: cosa è aperto, cosa è urgente e come sta andando.
+d1237	Progetti
+d1238	Attività, appuntamenti e scadenze della pianificazione progetti: chi ha cosa, cosa è scaduto.
+d1239	Marketing
+d1240	Agenzia
+d1241	Altro
+d1242	Numeri e grafici
+d1243	Liste e pipeline
+d1244	Pianificazione e posta in arrivo
+d1245	Conoscenze e note
+d1246	Azioni
+d1247	Incorporamenti e plugin
+d1248	Metrica
+d1249	Un numero in grande, con confronto con il periodo precedente: ad es. valore aperto della pipeline, nuovi contatti, fatturato pagato.
+d1250	Dashboard
+d1251	Oppure scegli un report salvato qui sotto.
+d1252	Valore pipeline aperta
+d1253	Previsione fatturato (ponderata)
+d1254	Opportunità aperte
+d1255	Win rate
+d1256	Fatturato vinto
+d1257	Nuovi contatti
+d1258	Attività aperte
+d1259	Attività scadute
+d1260	Attività completate
+d1261	Conversazioni non lette
+d1262	Appuntamenti
+d1263	Tasso di assenze
+d1264	Fatturato pagato
+d1265	Fatture in sospeso
+d1266	Fatture scadute
+d1267	Moduli inviati
+d1268	Chiamate
+d1269	Messaggi in uscita
+d1270	Ticket aperti
+d1271	Rispetto SLA
+d1272	Soddisfazione clienti (CSAT)
+d1273	Report salvato
+d1274	Sostituisce la metrica qui sopra.
+d1275	Periodo
+d1276	Predefinito
+d1277	Oggi
+d1278	Ieri
+d1279	Questa settimana
+d1280	Ultimi 7 giorni
+d1281	Ultimi 30 giorni
+d1282	Ultimi 90 giorni
+d1283	Questo mese
+d1284	Mese scorso
+d1285	Questo trimestre
+d1286	Ultimi 12 mesi
+d1287	Quest'anno
+d1288	Tutto il periodo
+d1289	Confronto con periodo precedente
+d1290	Con periodo precedente
+d1291	Senza
+d1292	Query personalizzata
+d1293	Grafico
+d1294	Linee, colonne, barre o torta sui dati dei tuoi report: ad es. fatturato per mese, contatti per fonte, pipeline per fase.
+d1295	Nuovi contatti per settimana
+d1296	Contatti per fonte
+d1297	Pipeline per fase
+d1298	Fatturato vinto per mese
+d1299	Previsione per mese di chiusura
+d1300	Motivi della perdita
+d1301	Opportunità aperte per responsabile
+d1302	Fatturato per mese
+d1303	Fatturato per prodotto
+d1304	MRR per intervallo
+d1305	Appuntamenti per settimana
+d1306	Messaggi per canale
+d1307	Attività aperte per persona
+d1308	Ticket per stato
+d1309	Ticket per settimana
+d1310	Chiamate per persona
+d1311	Sostituisce il grafico qui sopra.
+d1312	Aspetto
+d1313	Linee
+d1314	Area
+d1315	Colonne
+d1316	Barre
+d1317	Torta
+d1318	Anello
+d1319	Imbuto
+d1320	Lista
+d1321	Contatti, opportunità, attività o ticket come lista o tabella, con un filtro salvato, ad es. “opportunità aperte oltre 5.000 €”.
+d1322	Cosa mostrare?
+d1323	Opportunità
+d1324	Contatti
+d1325	Attività
+d1326	Ticket
+d1327	Righe
+d1328	Tabella
+d1329	Ordinamento
+d1330	Prima il valore più alto
+d1331	Modificati di recente
+d1332	Fermi da più tempo
+d1333	Nome
+d1334	Ultima attività
+d1335	Priorità
+d1336	Stato
+d1337	Aperta
+d1338	Vinta
+d1339	Persa
+d1340	Tutte
+d1341	Pipeline
+d1342	Valore minimo (€)
+d1343	Valore massimo (€)
+d1344	Fermo da almeno … giorni
+d1345	Tag
+d1346	Testo da cercare
+d1347	Lista salvata
+d1348	Scadenza
+d1349	Oggi e scadute
+d1350	Scadute
+d1351	Prossimi 7 giorni
+d1352	Tutte quelle aperte
+d1353	Progetto
+d1354	Risolto
+d1355	Risolto o chiuso
+d1356	Urgente
+d1357	Alta
+d1358	Normale
+d1359	Bassa
+d1360	Solo i miei
+d1361	Mini Kanban: fasi con numero, valore e le opportunità più grandi per fase.
+d1362	Opportunità
+d1363	Vuoto = la prima pipeline.
+d1364	Opportunità per fase
+d1365	I prossimi appuntamenti, suddivisi per giorno.
+d1366	Calendario
+d1367	Giorni in anticipo
+d1368	Vuoto = tutti i calendari.
+d1369	Posta in arrivo
+d1370	Le conversazioni più recenti con anteprima: con un clic le apri in Conversazioni.
+d1371	Conversazioni
+d1372	Conversazioni
+d1373	Solo non lette
+d1374	Canale
+d1375	Email
+d1376	Chat del sito web
+d1377	Attività dalla pianificazione progetti: “le mie attività di oggi”, quelle scadute o della prossima settimana, da spuntare direttamente.
+d1378	Contatti e attività
+d1379	Solo le mie attività
+d1380	Vuoto = tutti i progetti.
+d1381	Mostra anche le completate
+d1382	Pagina wiki
+d1383	Una pagina del wiki direttamente sulla board: ad es. checklist, regole o obiettivi settimanali.
+d1384	Wiki e documenti
+d1385	Nota
+d1386	Testo libero con Markdown: obiettivi, note, link, un saluto al team.
+d1387	Testo
+d1388	**Grassetto**, *corsivo*, - liste, [link](https://…)
+d1389	Incorporamento
+d1390	Incorpora una pagina (video, documento, calendario, Looker Studio…): solo da indirizzi approvati da un admin.
+d1391	Indirizzo (https)
+d1392	Azioni rapide
+d1393	Pulsanti che avviano un'automazione, aprono un modulo o una pagina oppure creano al volo un'attività o un contatto.
+d1394	Pulsanti
+d1395	Etichetta
+d1396	Azione
+d1397	Crea attività
+d1398	Crea contatto
+d1399	Avvia automazione
+d1400	Apri modulo
+d1401	Apri pagina
+d1402	Automazione
+d1403	Modulo
+d1404	Pagina
+d1405	Pianificazione progetti
+d1406	Report
+d1407	Fatture e preventivi
+d1408	Calcolatore utili
+d1409	Automazioni
+d1410	Chat del team
+d1411	Icona
+d1412	Il risultato di uno scenario salvato del Calcolatore utili: utile netto, fatturato, margine e break-even.
+d1413	Fatture e prodotti
+d1414	Scenario
+d1415	Widget plugin
+d1416	Un widget di un plugin installato dall'Officina: viene eseguito isolato in una sandbox.
+d1417	Quota: raggiungimento obiettivo
+d1418	A che punto è la tua quota (o quella di tutto il team) in questo mese o trimestre: risultato, obiettivo, raggiungimento in %, pipeline ponderata.
+d1419	Per
+d1420	Me
+d1421	Tutti insieme
+d1422	Mese
+d1423	Trimestre
+d1424	Opportunità vinte
+d1425	Classifica vendite
+d1426	Chi ha vinto di più in questo mese o trimestre: persone o team, con quota e raggiungimento.
+d1427	Chi
+d1428	Persone
+d1429	Team
+d1430	Numero
+d1431	Analisi funnel
+d1432	Visitatori, conversione e fatturato dei tuoi funnel e siti web a confronto; l'abbandono per ogni pagina del funnel lo vedi nell'editor del funnel.
+d1433	Funnel e siti web
+d1434	numero
+d1435	fatturato
+d1436	contatti
+d1437	metrica
+d1438	valore
+d1439	grafico
+d1440	curva
+d1441	curva del fatturato
+d1442	linea
+d1443	barre
+d1444	colonne
+d1445	cerchio
+d1446	torta
+d1447	andamento
+d1448	report
+d1449	lista
+d1450	tabella
+d1451	trattative
+d1452	opportunità
+d1453	attività
+d1454	filtro
+d1455	opportunità aperte
+d1456	fasi
+d1457	vendita
+d1458	imbuto
+d1459	appuntamenti
+d1460	calendario
+d1461	oggi
+d1462	settimana
+d1463	posta in arrivo
+d1464	inbox
+d1465	messaggi
+d1466	conversazioni
+d1467	chat
+d1468	non letti
+d1469	mail
+d1470	da fare
+d1471	scaduto
+d1472	planner
+d1473	progetti
+d1474	spuntare
+d1475	pagina
+d1476	documento
+d1477	conoscenze
+d1478	checklist
+d1479	guida
+d1480	nota
+d1481	testo
+d1482	avviso
+d1483	obiettivo
+d1484	incorporare
+d1485	embed
+d1486	video
+d1487	azione rapida
+d1488	tasto
+d1489	pulsante
+d1490	azione
+d1491	automazione
+d1492	modulo
+d1493	nuovo
+d1494	crea
+d1495	calcolatore utili
+d1496	utile
+d1497	margine
+d1498	break-even
+d1499	scenario
+d1500	calcolo
+d1501	prezzo
+d1502	officina
+d1503	marketplace
+d1504	quota
+d1505	vendite
+d1506	target
+d1507	quota
+d1508	classifica
+d1509	leaderboard
+d1510	gara
+d1511	sito web
+d1512	conversione
+d1513	visitatori
+d1514	abbandono
+d1515	La board non ha widget.
+d1516	Al massimo {v0} widget.
+d1517	Il widget “{v0}” non esiste.
+d1518	Usa il widget plugin “{v0}”: deve essere già presente al momento dell'installazione.
+d1519	Verrà pubblicata anche {v0} nota con testo: controlla che non contenga nomi, dati di contatto o informazioni interne.
+d1520	Verranno pubblicate anche {v0} note con testo: controlla che non contengano nomi, dati di contatto o informazioni interne.
+d1521	Incorpora pagine da {v0}. Chi installa la board le vede solo se l'admin ha approvato l'indirizzo.
+d1522	Contiene pulsanti per azioni rapide. Le automazioni e i moduli del sub-account in cui viene installata la board vanno riassegnati.
+d1523	Solo configurazione, nessun codice. Ogni persona recupera numeri e liste con i propri permessi.
+d1524	Legge dati da “{v0}” (solo ciò che la persona può vedere)
+d1525	Mostra pagine da {v0}
+d1526	Ha pulsanti per azioni rapide
+d1527	Moduli
+d1528	Dati del sub-account

@@ -1,0 +1,107 @@
+d250	Questo widget (“{v0}”) non è disponibile su questo server.
+d251	Questo widget non mostra dati.
+d252	Impossibile caricare i dati in questo momento.
+d253	Il tuo piano “{v1}” non include “{v0}”. Per quest'area passa a un piano superiore (Impostazioni → Abbonamento e fatture).
+d254	Il tuo abbonamento è terminato: l'account è ora in sola lettura. Per un nuovo abbonamento contatta la tua agenzia.
+d255	Il tuo account è in pausa perché c'è un pagamento in sospeso: puoi leggere tutto, ma le modifiche sono bloccate. Salda il pagamento in Impostazioni → Abbonamento e fatture.
+d256	Sconosciuto
+d257	Il report salvato non è più disponibile.
+d258	Scegli una metrica nelle impostazioni.
+d259	Scegli un grafico nelle impostazioni.
+d260	La lista salvata non esiste più.
+d261	Nessun contatto con questo filtro.
+d262	Aperta
+d263	Vinta
+d264	Persa
+d265	Abbandonata
+d266	Nessuna opportunità con questo filtro.
+d267	bassa
+d268	normale
+d269	alta
+d270	urgente
+d271	Nessun ticket con questo filtro.
+d272	“Le mie attività” è disponibile solo con un accesso personale.
+d273	Scadute
+d274	Nessuna attività aperta.
+d275	Niente da fare: ottimo così.
+d276	Lista sconosciuta.
+d277	Per questo ti manca il permesso “{v0}”.
+d278	Ancora nessuna pipeline.
+d279	Nessuna opportunità in questa pipeline.
+d280	Domani
+d281	Nessun appuntamento nei prossimi {v0} giorni.
+d282	Nuovi: {v0}
+d283	Tutto letto.
+d284	Ancora nessuna conversazione.
+d285	Scegli una pagina wiki nelle impostazioni.
+d286	Questa pagina non è disponibile (eliminata o senza accesso).
+d287	L'automazione non esiste più.
+d288	L'automazione non è attiva.
+d289	Il modulo non esiste più.
+d290	Pagina sconosciuta.
+d291	Scegli nelle impostazioni uno scenario del Calcolatore utili.
+d292	Lo scenario non esiste più.
+d293	Utile netto / mese
+d294	Fatturato netto / mese
+d295	Margine
+d296	Break-even
+d297	Clienti: {v0}
+d298	Stima, non è consulenza fiscale
+d299	Scegli un widget plugin nelle impostazioni.
+d300	I widget plugin sono disponibili solo con un accesso personale.
+d301	Questo plugin non è installato qui o non è attivo.
+d302	Vai al Marketplace
+d303	Inserisci un indirizzo nelle impostazioni.
+d304	Manca l'indirizzo
+d305	Non è un indirizzo valido
+d306	Sono consentiti solo indirizzi https
+d307	Gli indirizzi con credenziali non sono consentiti
+d308	Gli indirizzi con una porta propria non sono consentiti
+d309	Indirizzi IP e nomi interni non sono consentiti
+d310	{v0} non è tra gli indirizzi approvati: un admin può consentirlo in Board → Contenuti incorporati
+d311	L'indirizzo è troppo lungo
+d312	attivo
+d313	bozza
+d314	Le quote sono disattivate in questo sub-account.
+d315	La classifica è disattivata in questo sub-account.
+d316	Per questo periodo non è ancora stata impostata una quota.
+d317	Imposta quote
+d318	Hai vinto {v0}, ma manca ancora una quota per te.
+d319	Per questo periodo non è ancora stata impostata una quota per te.
+d320	Vai alle quote
+d321	Quota {v0}
+d322	La mia quota {v0}
+d323	Classifica {v0}
+d324	Gennaio {v0}
+d325	Febbraio {v0}
+d326	Marzo {v0}
+d327	Aprile {v0}
+d328	Maggio {v0}
+d329	Giugno {v0}
+d330	Luglio {v0}
+d331	Agosto {v0}
+d332	Settembre {v0}
+d333	Ottobre {v0}
+d334	Novembre {v0}
+d335	Dicembre {v0}
+d336	Raggiunto
+d337	Obiettivo
+d338	Raggiungimento
+d339	Pipeline ponderata
+d340	Giorni rimanenti: {v0} – tempo trascorso: {v1}%
+d341	{v0} – giorni rimanenti: {v1}, tempo trascorso: {v2}%
+d342	Quota raggiunta
+d343	In anticipo
+d344	Nei tempi
+d345	In ritardo
+d346	Non raggiunta
+d347	Nessuna quota
+d348	Team
+d349	Quota
+d350	In questo periodo non è ancora stato vinto nulla.
+d351	Funnel
+d352	Visitatori
+d353	Fino alla fine
+d354	Conversione
+d355	Fatturato
+d356	Ancora nessun visitatore: non appena le tue pagine verranno visitate, compariranno qui.

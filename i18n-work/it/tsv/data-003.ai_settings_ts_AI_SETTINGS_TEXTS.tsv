@@ -1,0 +1,54 @@
+d187	Note che qualcuno chiede espressamente di memorizzare (strumento “ghl_memory_remember” o l'interfaccia). Sono salvate anche in HyperLevel e lì si possono eliminare.
+d188	Il server risponde alle richieste senza accesso.
+d189	L'accesso è obbligatorio; non è possibile rilevare se il controllo degli accessi per dataset è attivo.
+d190	Il server richiede l'accesso.
+d191	Server raggiungibile
+d192	Controllo accessi
+d193	Accesso
+d194	Lettura dataset
+d195	Cognee {v0} è pronto ({v1}).
+d196	Cognee è pronto ({v0}).
+d197	Cognee risponde, ma non è pronto: {v0}
+d198	Il server richiede l'accesso (ENABLE_BACKEND_ACCESS_CONTROL è attivo).
+d199	{v0} Imposta ENABLE_BACKEND_ACCESS_CONTROL=true, altrimenti tutti i sub-account condividono un unico grafo.
+d200	Sul server Cognee deve essere impostato ENABLE_BACKEND_ACCESS_CONTROL=true: solo così ogni dataset resta separato e ogni utente Cognee vede solo i propri.
+d201	{v0} Sul server Cognee deve essere impostato ENABLE_BACKEND_ACCESS_CONTROL=true: solo così ogni dataset resta separato e ogni utente Cognee vede solo i propri.
+d202	Accesso effettuato come {v0}.
+d203	Accesso effettuato.
+d204	Dataset visibili: {v0}, di cui {v1} di HyperLevel.
+d205	L'email o la password di Cognee non sono corrette.
+d206	Cognee ha rifiutato la richiesta
+d207	Cognee ha rifiutato la richiesta: {v0}
+d208	Cognee rifiuta l'accesso: controlla le credenziali.
+d209	Il budget di token del server Cognee è esaurito.
+d210	Cognee nega l'accesso: all'utente Cognee mancano i permessi sul dataset.
+d211	Non trovato in Cognee.
+d212	Non trovato in Cognee ({v0}).
+d213	Cognee segnala un conflitto
+d214	Cognee segnala un conflitto: {v0}
+d215	Cognee ha rifiutato i dati
+d216	Cognee ha rifiutato i dati: {v0}
+d217	Cognee è sovraccarico (troppe richieste): riprova più tardi.
+d218	Al momento Cognee ha un problema ({v0})
+d219	Al momento Cognee ha un problema ({v0}): {v1}
+d220	Errore di Cognee ({v0})
+d221	Errore di Cognee ({v0}): {v1}
+d222	All'accesso Cognee non ha restituito alcun token.
+d223	Cognee non è raggiungibile: {v0}
+d224	Errore di rete
+d225	Il server Cognee risponde senza accesso: il controllo degli accessi (ENABLE_BACKEND_ACCESS_CONTROL=true) è disattivato, quindi i dati dei diversi sub-account non sono separati. L'agenzia ha comunque consentito il trasferimento.
+d226	Il server Cognee risponde senza accesso: il controllo degli accessi (ENABLE_BACKEND_ACCESS_CONTROL=true) è disattivato, quindi i dati dei diversi sub-account non sono separati. Non viene trasferito nulla finché il problema non è risolto.
+d227	Non è stato possibile verificare se il controllo degli accessi sul server Cognee è attivo. Sul server Cognee deve essere impostato ENABLE_BACKEND_ACCESS_CONTROL=true: solo così ogni dataset resta separato e ogni utente Cognee vede solo i propri.
+d228	Il server Cognee non è ancora configurato: l'agenzia lo inserisce in Agenzia → Integrazioni → Configurazione. Fino ad allora non viene trasferito nulla.
+d229	Vengono condivisi dati personali: {v0}. Il trattamento dei dati per conto del titolare e la base giuridica dovrebbero essere chiariti.
+d230	Eliminazioni in Cognee non ancora completate: {v0}. Verranno ripetute automaticamente.
+d231	Nella memoria non c'è ancora nulla al riguardo: prima va eseguita la sincronizzazione.
+d232	Cognee non ha associato i risultati ad alcun dataset: il controllo degli accessi è attivo sul server (ENABLE_BACKEND_ACCESS_CONTROL=true)? Per questo i risultati non vengono mostrati.
+d233	I risultati appartengono a voci che non esistono più.
+d234	Nessun risultato.
+d235	Una risposta sarà disponibile solo quando le eliminazioni in corso in Cognee saranno completate. Ecco intanto i passaggi trovati.
+d236	Nota su {v0}
+d237	Conversazione con {v0} ({v1})
+d238	Conversazione con {v0}
+d239	Nota memorizzata in data {v0}
+d240	Contatto senza nome

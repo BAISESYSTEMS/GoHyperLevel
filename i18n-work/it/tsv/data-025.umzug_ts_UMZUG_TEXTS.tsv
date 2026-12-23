@@ -1,0 +1,132 @@
+d2226	Inoltre l'indirizzo della tua org (My Domain, termina con .my.salesforce.com). HyperLevel si limita a leggere: in Salesforce non modifica nulla. Dopo la migrazione revoca l'app o il token.
+d2227	Report, dashboard, flow e automazioni Apex, processi di approvazione
+d2228	Email e allegati (file, note come ContentNote) e la cronologia delle interazioni, tranne le attività
+d2229	Prodotti, listini, preventivi e contratti; più processi di vendita (tutte le opportunità finiscono in un'unica pipeline “Salesforce”)
+d2230	Campagne e membri delle campagne, casi (Cases), permessi e team
+d2231	Un consenso alle comunicazioni promozionali: Salesforce ha solo il campo di opt-out, quindi i contatti arrivano senza consenso
+d2232	Account → aziende
+d2233	Contatti e lead (con campi personalizzati)
+d2234	I lead ricevono il tag “Salesforce: Lead” (lo stato del lead come tag), quelli già convertiti vengono saltati. L'opt-out per le email diventa “Non disturbare”; tutti gli altri senza consenso alle comunicazioni promozionali.
+d2235	Opportunities → opportunità con fasi
+d2236	Le fasi provengono dalla configurazione di Salesforce; il contatto dell'opportunità è quello con il ruolo di contatto principale (altrimenti il contatto più vecchio dell'account). Vinta/persa da “Closed Won” / “Closed Lost”.
+d2237	Contatti o lead (CSV)
+d2238	Report o esportazione dati (CSV): senza API mancano il collegamento con le aziende, le opportunità e le attività.
+d2239	Opportunità (CSV)
+d2240	Il report “Opportunities” in CSV (nome, importo, fase, account).
+d2241	Lead
+d2242	Fasi e opportunità
+d2243	Account, contatti, lead, opportunità con pipeline e fasi, attività, note
+d2244	Regione
+d2245	Come termina l'indirizzo del tuo login Zoho (zoho.eu → eu); vuoto = com
+d2246	com, eu, in, com.au, jp, ca, sa o cn
+d2247	Zoho API Console → “Self Client” → Client ID
+d2248	Sempre lì, alla voce “Client Secret”
+d2249	Codice (grant token)
+d2250	Nel Self Client: scheda “Generate Code”, scope ZohoCRM.modules.READ,ZohoCRM.settings.READ, durata 10 minuti. HyperLevel lo scambia subito con un refresh token
+d2251	Apri la Zoho API Console della tua regione (ad es. api-console.zoho.eu) → “Self Client”. Lì trovi client ID e client secret.
+d2252	Nella scheda “Generate Code” inserisci come scope “ZohoCRM.modules.READ,ZohoCRM.settings.READ”, scegli una durata di 10 minuti e genera un codice.
+d2253	Inserisci qui regione, client ID, client secret e il codice, entro i dieci minuti. HyperLevel scambia subito il codice con un refresh token (salvato cifrato) e legge soltanto. Dopo la migrazione revoca gli accessi nell'account Zoho in “Connected apps”.
+d2254	Report, dashboard, regole di workflow, blueprint e macro
+d2255	Email, allegati e file e la cronologia delle interazioni, tranne attività e note (le note sugli account restano in Zoho)
+d2256	Prodotti, preventivi, ordini, fatture, campagne
+d2257	Al massimo 50 campi per richiesta: se i campi personalizzati sono di più, arrivano i primi
+d2258	Un consenso alle comunicazioni promozionali: Zoho ha solo il campo di opt-out, quindi i contatti arrivano senza consenso
+d2259	I lead ricevono il tag “Zoho: Lead” (lo stato del lead come tag), quelli convertiti vengono saltati. L'opt-out per le email diventa “Non disturbare”; tutti gli altri arrivano senza consenso alle comunicazioni promozionali.
+d2260	Opportunità con pipeline e fasi
+d2261	Pipeline e fasi provengono dalla configurazione di Zoho; vinta/persa in base al tipo di fase.
+d2262	Note (su contatti, lead e opportunità)
+d2263	Contatti → “Export” (CSV): senza API mancano il collegamento con le aziende, le opportunità, le attività e le note.
+d2264	Opportunità (CSV)
+d2265	Deals → “Export” (nome dell'opportunità, importo, fase, pipeline).
+d2266	Board come progetti con attività, sottoattività, commenti e documenti come wiki
+d2267	monday.com → immagine del profilo → Developers → “My access tokens” → “Show” e copia
+d2268	In monday.com clicca sulla tua immagine del profilo in alto a destra → “Developers” → “My access tokens” → mostra il token e copialo (gli admin lo trovano anche in Administration → Connections → API).
+d2269	Incolla qui il token. Vede tutte le board che puoi vedere tu: HyperLevel legge soltanto e non modifica nulla in monday.com.
+d2270	Dopo la migrazione rigenera il token in monday.com (così il vecchio non è più valido).
+d2271	File e immagini (colonne file, immagini nei documenti): i file restano su monday.com e le immagini nei documenti rimandano ancora lì
+d2272	Automazioni, integrazioni e ricette, dashboard, widget e viste (Gantt, calendario, impostazioni Kanban): ricreale in HyperLevel come regole per le attività e workflow
+d2273	Colonne senza equivalente: file, registro ore, votazione, avanzamento, dipendenze (le relazioni tra board e le formule arrivano come testo con il valore attuale)
+d2274	Responsabili: vengono assegnate solo le persone la cui email corrisponde a un membro del team in HyperLevel; tutte le altre sono indicate per nome nella descrizione
+d2275	Board archiviate, item eliminati, registro delle attività e moduli
+d2276	Board → progetti, item → attività, subitem → sottoattività
+d2277	I gruppi diventano sezioni, la colonna di stato diventa gli stati del progetto, priorità, timeline e scadenza diventano i campi dell'attività, le altre colonne campi personalizzati del progetto.
+d2278	Updates → commenti alle attività
+d2279	Con il nome dell'autore, data e ora; senza notifiche al team.
+d2280	Documenti → pagine wiki
+d2281	Nello spazio wiki “monday.com”; intestazioni, liste, tabelle e codice arrivano come testo.
+d2282	Board → progetti
+d2283	Item → attività
+d2284	Liste come progetti con attività, sottoattività, checklist, commenti e documenti come wiki
+d2285	Token API personale
+d2286	ClickUp → avatar → Settings → Apps → “API Token” → Generate
+d2287	ID del workspace (facoltativo)
+d2288	Serve solo se vuoi trasferire uno solo di più workspace: è il numero nell'indirizzo (app.clickup.com/<Zahl>/…)
+d2289	In ClickUp clicca in basso a sinistra sul tuo avatar → “Settings” → “Apps” → alla voce “API Token” clicca su “Generate” e copia il token (inizia con pk_).
+d2290	Incolla qui il token. Vede tutto ciò che vedi tu in ClickUp: HyperLevel legge soltanto e non modifica nulla.
+d2291	Dopo la migrazione rigenera il token in ClickUp (così il vecchio non è più valido).
+d2292	File e allegati di attività e commenti (restano su ClickUp); le immagini nei documenti rimandano ancora lì
+d2293	Automazioni, viste (board, Gantt, calendario), dashboard, obiettivi, moduli e registrazioni delle ore
+d2294	Dipendenze e attività collegate, tipi di attività e milestone, sprint e story point
+d2295	Spazi, cartelle, liste e documenti archiviati e il cestino
+d2296	Liste → progetti, task → attività, subtask → sottoattività
+d2297	Gli stati della lista diventano gli stati del progetto; priorità, date, tag, checklist e stima del tempo vengono trasferiti, i campi personalizzati diventano campi del progetto.
+d2298	Commenti alle attività
+d2299	Una richiesta per attività: con 100 richieste al minuto, per liste grandi ci vuole un po'. Con autore, data e ora, senza notifiche al team.
+d2300	Nello spazio wiki “ClickUp”; un documento con più pagine diventa una pagina con sottopagine.
+d2301	Liste → progetti
+d2302	Attività e sottoattività
+d2303	Database come progetti o oggetti personalizzati, pagine come wiki, commenti
+d2304	Token di integrazione
+d2305	notion.so/profile/integrations → “New integration” → tipo “Internal” → copia il token
+d2306	ntn_… o secret_…
+d2307	In Notion, su notion.so/profile/integrations, crea una nuova integrazione di tipo “Internal” (bastano i permessi di lettura: “Read content”, facoltativamente “Read comments” e “User information with email addresses”) e copia il token.
+d2308	Condividi con l'integrazione le pagine e i database da trasferire: apri la pagina → “…” → “Connections” → aggiungi l'integrazione (le sottopagine sono così incluse automaticamente).
+d2309	Incolla qui il token. Dopo la migrazione elimina l'integrazione in Notion.
+d2310	È visibile solo ciò che condividi con l'integrazione: tutto il resto non viene trasferito
+d2311	File, immagini e allegati (in Notion i loro indirizzi scadono dopo un'ora): nomi e riferimenti sono nel testo, i file restano su Notion
+d2312	Viste, filtri e ordinamenti, formule e rollup (arriva il valore attuale), modelli, automazioni e viste di database collegate
+d2313	Orari e date di fine nei campi data degli oggetti personalizzati (arriva la data di inizio); relazioni con più di 25 righe
+d2314	Database con più origini dati e il cestino
+d2315	Database con uno stato → progetti e attività
+d2316	Il contenuto della pagina dietro ogni riga diventa la descrizione; stato, scadenza, responsabili, priorità e tag vengono trasferiti, le altre proprietà diventano campi del progetto.
+d2317	Altri database → oggetti personalizzati
+d2318	Ogni database diventa un oggetto personalizzato con proprietà corrispondenti; le relazioni tra i database diventano collegamenti.
+d2319	Pagine → pagine wiki
+d2320	Con la gerarchia delle pagine nello spazio wiki “Notion”. Insieme ai database viene letto anche il contenuto delle pagine delle righe (una richiesta per riga e livello di blocco).
+d2321	Una richiesta per attività; l'integrazione richiede il permesso “Read comments”.
+d2322	Database con uno stato → progetti
+d2323	Righe → attività
+d2324	Database → oggetti personalizzati
+d2325	Righe → record
+d2326	Relazioni → collegamenti
+d2327	Tabelle come oggetti personalizzati con tipi di campo, record e collegamenti
+d2328	Token di accesso personale
+d2329	airtable.com/create/tokens → “Create new token” → scope “data.records:read” e “schema.bases:read”, concedi l'accesso alle basi
+d2330	ID della base (facoltativo)
+d2331	Serve solo se vuoi trasferire una sola base: si trova nell'indirizzo della tua base
+d2332	In Airtable, su airtable.com/create/tokens, crea un nuovo token personale: scope “data.records:read” e “schema.bases:read”, e in “Access” scegli le basi da trasferire.
+d2333	Incolla qui il token: HyperLevel legge soltanto e non modifica nulla in Airtable. Se vuoi trasferire una sola base, inserisci anche il suo ID.
+d2334	Dopo la migrazione elimina il token in Airtable.
+d2335	Allegati: arrivano solo i nomi dei file (in Airtable gli indirizzi scadono dopo due ore), quindi scarica prima i file
+d2336	Viste, filtri, raggruppamenti, interfacce, automazioni, moduli e commenti
+d2337	Formule, lookup e rollup: arriva il valore attuale, non la formula; pulsanti e sincronizzazioni
+d2338	L'ordine di record e viste; le percentuali arrivano come numero (12,5 per 12,5%), le durate come testo
+d2339	Collaboratori: i campi persona arrivano come nome (testo), non come membro del team
+d2340	Al massimo 50 oggetti personalizzati per sub-account
+d2341	Tabelle → oggetti personalizzati con record e collegamenti
+d2342	Ogni tabella diventa un oggetto personalizzato; il campo primario diventa il nome, i campi di selezione mantengono le opzioni, i record collegati diventano collegamenti.
+d2343	Tabelle → oggetti personalizzati
+d2344	Record
+d2345	Record collegati → collegamenti
+d2346	Moduli e tutte le risposte inviate, chi ha risposto come contatto
+d2347	Typeform → Account → “Personal tokens” → “Generate a new token” con gli scope “Forms: Read” e “Responses: Read”
+d2348	Data center (facoltativo)
+d2349	“eu” se il tuo account è nel data center UE (indirizzo admin.eu.typeform.com), altrimenti lascia vuoto
+d2350	us o eu
+d2351	In Typeform, clicca sulla tua immagine del profilo in alto a destra → “Account” → “Personal tokens” → “Generate token”. Scope: bastano “Forms: Read” e “Responses: Read”.
+d2352	Incolla qui il token (per un account nel data center UE inserisci anche “eu”). HyperLevel legge soltanto e non modifica nulla in Typeform.
+d2353	Dopo la migrazione elimina il token in Typeform.
+d2354	Logica (salti), design, schermate di benvenuto e di ringraziamento, calcoli e punteggi: le domande e il loro ordine vengono trasferiti
+d2355	Caricamenti di file (i file restano su Typeform, il riferimento è nella risposta), pagamenti e domande a matrice o a classifica (diventano campi di testo)
+d2356	Risposte incomplete (moduli abbandonati), webhook, integrazioni e analisi
+d2357	Typeform non prevede un consenso alle comunicazioni promozionali: chi ha risposto è registrato nella prova del consenso come “ohne Werbeeinwilligung”

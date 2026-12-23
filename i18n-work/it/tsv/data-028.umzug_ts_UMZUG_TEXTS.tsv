@@ -1,0 +1,151 @@
+d2680	anni
+d2681	settimane
+d2682	mesi
+d2683	Prodotto “{v0}”: limitato a {v1} pagamenti, controlla il limite
+d2684	Il prodotto “{v0}” aveva un periodo di prova ({v1} {v2}): ricrealo
+d2685	Il corso “{v0}” ha più moduli di quanti l'API ne fornisca in una volta: controlla
+d2686	Corsi: systeme.io fornisce moduli e lezioni con titolo e ordine, ma non i contenuti. Video, testi e file vanno inseriti di nuovo (in ogni lezione c'è una nota).
+d2687	La newsletter “{v0}” è stata creata nell'editor visuale: l'API non ne fornisce l'HTML; il modello è vuoto
+d2688	In systeme.io questa sequenza è avviata da una regola di automazione: collegala alla bozza di workflow corrispondente (“Regel…”)
+d2689	Email “{v0}” nell'editor visuale: l'API non fornisce HTML, incolla di nuovo il testo
+d2690	L'email “{v0}” era disattivata in systeme.io
+d2691	L'email “{v0}” veniva inviata alle {v1} ora locale: controlla l'orario di invio
+d2692	Impostazioni di vendita in systeme.io: {v0} (per prodotti e prezzi vedi l'elenco prodotti nella migrazione)
+d2693	Funnel: {v0} funnel{v1} come lista di riferimento nel wiki (spazio “Umzug”). Le pagine devi ricrearle tu.
+d2694	Impossibile leggere la lezione {v0} in “{v1}”: {v2}
+d2695	Il piano di prezzo “{v0}” è un pagamento a rate: importato come prezzo una tantum, controlla le rate
+d2696	Avanzamento: Teachable indica l'avanzamento in percentuale, HyperLevel conta le lezioni completate; le prime n lezioni sono state segnate come completate (approssimazione).
+d2697	Le risposte molto recenti (circa gli ultimi 30 minuti) Typeform le fornisce solo più tardi. Se serve, esegui di nuovo la migrazione: ciò che è già stato importato non viene creato due volte.
+d2698	Contatto {v0} saltato: senza nome, email né telefono
+d2699	Opportunità “{v0}” saltata: pipeline non importata
+d2700	Modello “{v0}”: i segnaposto senza equivalente restano invariati: {v1}
+d2701	Il modello “{v0}” non contiene il link di disiscrizione: all'invio HyperLevel aggiunge un piè di pagina
+d2702	Il prodotto “{v0}” viene fatturato ogni settimana: HyperLevel prevede fatturazione mensile e annuale, controlla
+d2703	Automazione “{v0}”: {v1}
+d2704	Impossibile leggere i campi utente personalizzati: {v0}
+d2705	Per ogni ticket HyperLevel legge i commenti uno per uno: con molti ticket ci vuole tempo (Zendesk consente da 200 a 700 richieste al minuto, a seconda del piano). La simulazione legge solo i primi ticket.
+d2706	Articolo “{v0}”: immagini o allegati sono ancora in Zendesk. Scaricali e inseriscili di nuovo prima di disdire
+d2707	Zoho consente al massimo {v0} campi per richiesta: se i campi personalizzati sono di più, vengono importati i primi.
+d2708	Impossibile leggere le pipeline di Zoho: le fasi vengono ricavate dalle opportunità
+d2709	SMTP (server proprio)
+d2710	Apri la gestione DNS del tuo dominio, dove il dominio è registrato o dove si trovano i suoi nameserver (ad es. presso il provider del dominio o su Cloudflare).
+d2711	Crea {v0}: tipo {v1}, host/nome “{v2}”, valore da copiare qui sotto (se il tuo provider aggiunge il dominio automaticamente, inserisci solo l'host breve).
+d2712	Salva e attendi un po' (di solito pochi minuti, al massimo qualche ora), poi clicca qui su “Verifica di nuovo”.
+d2713	Nessun record SPF trovato
+d2714	Senza SPF i destinatari non possono verificare se il tuo provider è autorizzato a inviare per questo dominio: Gmail e Yahoo scartano queste email.
+d2715	Sostituisci DEIN-ANBIETER.example con l'include del tuo provider email (lo trovi nella sua guida alla voce “SPF”).
+d2716	un record TXT
+d2717	{v0} record SPF: ne è consentito esattamente uno
+d2718	Più record SPF rendono l'SPF non valido (“permerror”). Uniscili in uno solo.
+d2719	Elimina tutti i record SPF del dominio (record TXT che iniziano con “v=spf1”) tranne uno.
+d2720	Sostituisci quello rimasto con il valore unito qui sotto.
+d2721	Salva, attendi un po' e verifica di nuovo.
+d2722	Il record genera {v0} query DNS: ne sono consentite 10. Oltre, l'SPF si interrompe. Rimuovi i provider che non usi più (include:).
+d2723	Il record genera {v0} delle 10 query DNS consentite: un altro provider lo farebbe smettere di funzionare.
+d2724	Il record non termina con “~all” o “-all”: senza questa chiusura non è chiaro cosa fare con gli altri mittenti.
+d2725	“+all” permette a chiunque di inviare a tuo nome. Cambialo in “~all” o “-all”.
+d2726	“?all” è neutro: meglio “~all” (sospetto) o “-all” (rifiuto).
+d2727	Il meccanismo “ptr” è obsoleto e lento: rimuovilo.
+d2728	Manca “include:{v0}”: le email inviate tramite {v1} potrebbero non superare l'SPF.
+d2729	il tuo provider
+d2730	SPF a posto ({v0} query su 10)
+d2731	SPF a posto ({v0} query su 10): l'SPF di invio di {v1} si trova su un sottodominio (vedi dominio Return-Path)
+d2732	Sostituisce il record SPF attuale (non crearne uno in più).
+d2733	Apri la gestione DNS del tuo dominio e cerca il record TXT che inizia con “v=spf1”.
+d2734	Sostituisci il suo valore con quello copiato qui sotto (non creare un secondo record).
+d2735	p=… (valore dal tuo account Resend: Domains → il tuo dominio → DKIM)
+d2736	Resend mostra il valore lungo: copialo esattamente.
+d2737	Tre record (TOKEN1–3): i valori si trovano in SES in “Verified identities → il tuo dominio → DKIM”. Oppure connetti SES qui e te li mostro direttamente.
+d2738	k=rsa; p=… (valore da Postmark: Sender Signatures → DNS Settings)
+d2739	Il selettore ha un formato tipo 20240101120000pm e si trova in Postmark: inseriscilo sopra nel campo “Selettore DKIM” e lo verifico.
+d2740	Manca il selettore: inseriscilo da Postmark
+d2741	Selettore sconosciuto
+d2742	Senza il selettore del provider non posso interrogare la chiave DKIM.
+d2743	Presso il tuo provider apri la pagina di verifica DKIM/dominio e copia il selettore (la parte prima di “._domainkey”).
+d2744	Inseriscilo qui nel campo “Selettore DKIM” e verifica di nuovo.
+d2745	{v0}: chiave trovata (≈ {v1} bit)
+d2746	{v0}: chiave revocata (p= vuoto)
+d2747	{v0}: CNAME senza chiave
+d2748	Chiave DKIM trovata ({v0})
+d2749	Nessuna chiave DKIM trovata con i selettori più comuni ({v0})
+d2750	Probabilmente il tuo provider usa un altro selettore, oppure DKIM non è configurato. Senza DKIM le email finiscono più spesso nello spam.
+d2751	Presso il tuo provider apri le impostazioni DKIM e copia il selettore e il record.
+d2752	Inserisci qui il selettore nel campo “Selettore DKIM”, così verifico proprio quello.
+d2753	Se il record manca ancora nel tuo DNS, crealo lì come record TXT (host: SELEKTOR._domainkey).
+d2754	Tutti i {v0} record DKIM presenti
+d2755	Chiave DKIM presente (≈ {v0} bit)
+d2756	Record DKIM presenti: {v0} di {v1}
+d2757	La chiave DKIM è stata revocata
+d2758	Nessuna chiave DKIM trovata
+d2759	{v0}: chiave vuota (revocata)
+d2760	{v0}: punta a una destinazione senza chiave
+d2761	{v0}: non trovato
+d2762	{v0} record
+d2763	il record
+d2764	La chiave è lunga solo ≈ {v0} bit: creane una da 2048 bit presso il tuo provider.
+d2765	La chiave ha ≈ 1024 bit: è valida, ma oggi si usano di norma 2048 bit.
+d2766	Nessun record DMARC trovato
+d2767	Gmail e Yahoo richiedono un record DMARC a chi invia grandi volumi: senza, le email vengono recapitate peggio.
+d2768	Parte in modalità di monitoraggio (p=none). Crea la casella dmarc@… o sostituisci l'indirizzo con uno tuo.
+d2769	Più record DMARC: ne è consentito uno
+d2770	Con più di un record DMARC i destinatari li ignorano tutti. Eliminali tranne uno.
+d2771	Apri la gestione DNS ed elimina i record TXT in eccesso in “_dmarc” (host che iniziano con v=DMARC1): ne resta uno.
+d2772	 (ereditata da {v0})
+d2773	Policy DMARC mancante o non valida{v0}
+d2774	Il record richiede p=none, p=quarantine o p=reject.
+d2775	Sostituisci il valore del record DMARC con quello copiato qui sotto.
+d2776	DMARC in modalità di monitoraggio (p=none){v0}
+d2777	p=none basta per Gmail/Yahoo, ma non protegge il tuo dominio dagli abusi. Quando i report sono puliti, passa a p=quarantine e in seguito a p=reject.
+d2778	Facoltativo, quando SPF e DKIM sono a posto: irrigidisci gradualmente.
+d2779	DMARC attivo: p={v0}{v1}
+d2780	DMARC attivo: p={v0} (ereditata da {v1})
+d2781	Nessun indirizzo per i report (rua=): non saprai chi invia a tuo nome né perché la consegna fallisce.
+d2782	La policy si applica solo al {v0}% delle email (pct={v1}).
+d2783	Apri la gestione DNS e cambia il record TXT esistente in “_dmarc” con il valore qui sotto.
+d2784	MX (ricezione)
+d2785	{v0}, MX (ricezione)
+d2786	Server di posta configurati: {v0}
+d2787	Un record MX punta a “.”: il dominio non accetta email
+d2788	Un “MX nullo” indica che il dominio non riceve email. Risposte e bounce non possono arrivare.
+d2789	Nessun record MX, solo un record A
+d2790	Senza MX gli altri server provano a inviare le email al server web. Di solito risposte e bounce non arrivano.
+d2791	Nessun record MX trovato
+d2792	Il dominio non può ricevere email: risposte, bounce e disiscrizioni via email vanno persi, e alcuni destinatari rifiutano le email da domini così.
+d2793	Il server di posta te lo indica il provider della casella (ad es. Google Workspace, Microsoft 365, IONOS): controlla lì il valore.
+d2794	un record MX
+d2795	Dominio Return-Path (bounce)
+d2796	Dominio Return-Path configurato
+d2797	Record mancanti per il dominio Return-Path: {v0} di {v1}
+d2798	Facoltativo ma consigliato: con un tuo dominio Return-Path il dominio del mittente coincide in SPF e DMARC (consegna migliore).
+d2799	i record
+d2800	Query DNS non riuscita
+d2801	La query non è andata a buon fine ({v0}). Riprova tra un minuto.
+d2802	Clicca su “Verifica di nuovo”. Se fallisce più volte, al momento i nameserver del dominio non rispondono: controllali presso il provider del dominio.
+d2803	{v0} non segnala ancora il dominio come verificato.
+d2804	Tutto a posto: SPF, DKIM, DMARC e MX sono configurati.
+d2805	Da correggere: {v0}.
+d2806	Da correggere: {v0}.
+d2807	Da migliorare: {v0}.
+d2808	Da migliorare: {v0}.
+d2809	Alcune query non sono riuscite: verifica di nuovo.
+d2810	Questo dominio non è ancora stato aggiunto in Resend (Resend → Domains → “Add Domain”): lì trovi i record esatti.
+d2811	Questo dominio non è ancora stato aggiunto in Brevo (Brevo → Mittenti, Domini → “Aggiungi dominio”).
+d2812	Impossibile leggere il dominio Mailgun {v0} ({v1}).
+d2813	Mailgun invia tramite {v0}: i record sono lì.
+d2814	Questo dominio non è ancora stato creato come identità in Amazon SES (SES → Verified identities → “Create identity”).
+d2815	Dominio Return-Path di SES
+d2816	SES non fornisce record Easy DKIM per questa identità (chiave DKIM propria?): inserisci tu il selettore.
+d2817	Impossibile interrogare il provider: {v0}
+d2818	Non ancora verificato
+d2819	SPF e DKIM configurati (meglio entrambi)
+d2820	Record DMARC presente (obbligatorio per Gmail e Yahoo da circa 5.000 email al giorno)
+d2821	Disiscrizione con un clic nell'intestazione dell'email: HyperLevel la imposta automaticamente per campagne e automazioni
+d2822	Segnalazioni di spam sotto lo 0,3%: invia solo a chi ha acconsentito
+d2823	Non è ancora impostato un indirizzo mittente (Impostazioni → Email e SMS).
+d2824	L'invio è in modalità di prova: non viene spedito nulla.
+d2825	Il dominio non è ancora stato verificato.
+d2826	{v0}: Contatti (CSV)
+d2827	{v0}: Opportunità (CSV)
+d2828	{v0}: Struttura dei corsi (CSV o JSON)
+d2829	{v0}: Partecipanti e accessi (CSV)
+d2830	{v0}: Modelli email (HTML)

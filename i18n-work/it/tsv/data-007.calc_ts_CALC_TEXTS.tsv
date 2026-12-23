@@ -1,0 +1,235 @@
+d384	Calcolatore utili HyperLevel
+d386	Dati inseriti nel calcolatore utili
+d387	Modello di prezzo
+d388	I prezzi sono netti (senza IVA, USt) o lordi (IVA tedesca incl., come li vedono i clienti finali)
+d389	Piani con mix di clienti (scaglioni per dimensione del team, livelli per agenzie, modello per sedi…)
+d390	Piano / scaglione
+d391	Nome del piano (ad es. Solo, Team, Agenzia Pro)
+d392	Quota di clienti in questo piano; le quote di tutti i piani vengono riportate in proporzione al 100%
+d393	Prezzo forfettario per cliente al mese (prezzo a scaglioni, non per utente)
+d394	Unità incluse nel prezzo base (sedi, utenti o account clienti)
+d395	Prezzo per ogni unità oltre quelle incluse (prezzo a scaglioni)
+d396	Tetto: prezzo mensile massimo (0 = nessun tetto)
+d397	Costo di attivazione una tantum per nuovo cliente
+d398	Numero medio di utenti per cliente in questo piano (per i costi per utente)
+d399	Numero medio di unità per cliente in questo piano; 0 = valgono le impostazioni dei clienti (distribuzione o media)
+d400	Costi variabili aggiuntivi per cliente di questo piano (ad es. app white label)
+d401	Nota sul piano (ad es. “2–99 utenti”, “fino a 5 clienti”)
+d402	Pagamento annuale
+d403	Quota di clienti che pagano annualmente in anticipo
+d404	Sconto per il pagamento annuale (16,7% = due mesi gratis)
+d405	Add-on (acquistabili)
+d406	Add-on
+d407	Nome
+d408	Prezzo al mese
+d409	Quota di clienti che lo acquistano
+d410	Il prezzo vale per unità (sede/utente) anziché per cliente
+d411	Clienti
+d412	Numero di clienti paganti per il calcolo singolo (“Quanto guadagno con … clienti?”)
+d413	Numero medio di unità (sedi/utenti/account) per cliente, se non è indicata una distribuzione
+d414	Distribuzione delle unità per cliente, ad es. 40% con 1 sede, 10% con 30 (più precisa di una media, perché tetto e unità incluse non hanno un effetto lineare)
+d415	Quota di unità
+d416	Unità
+d417	Quota di clienti
+d418	Quota di clienti aziendali (B2B); importante per l'IVA sui clienti in altri Paesi UE
+d419	Quota di clienti in altri Paesi UE (B2B: reverse charge senza IVA, B2C: IVA del Paese)
+d420	Tasso di disdetta al mese
+d421	Durata massima del rapporto con il cliente per calcolarne il valore (LTV), ad es. se il tasso di disdetta è 0
+d422	Curva di crescita (per la previsione a 12/24/36 mesi)
+d423	Clienti iniziali
+d424	Nuovi clienti al mese
+d425	Crescita dei nuovi clienti al mese (ad es. 2 = ogni mese il 2% di nuovi clienti in più)
+d426	Durata della previsione
+d427	IVA
+d428	Aliquota IVA nazionale (19, 7 o 0)
+d429	Piccola impresa (§ 19 UStG): niente IVA sul fatturato, ma neanche IVA a credito: gli acquisti si pagano al lordo
+d430	Aliquota IVA per i privati in altri Paesi UE (One-Stop-Shop, media)
+d431	Aliquota dell'IVA a credito sugli acquisti (rilevante solo per le piccole imprese)
+d432	Costi
+d433	Costi variabili (crescono con il numero di clienti)
+d434	Provider di pagamento
+d435	Metodi di pagamento con quota e commissione (valori indicativi, verifica con il provider); la commissione si applica all'importo lordo di ogni addebito
+d436	Metodo di pagamento
+d437	Quota dei pagamenti
+d438	Percentuale dell'importo lordo (Stripe, carte UE: 1,5%)
+d439	Importo fisso per addebito (Stripe: 0,25 €)
+d440	Commissione massima per addebito (0 = nessuna)
+d441	Hosting
+d442	{v0}: per cliente al mese
+d443	{v0}: per utente al mese
+d444	{v0}: per unità (sede/account) al mese
+d445	Token IA
+d446	Email/SMS
+d447	Assistenza
+d448	Minuti di assistenza per cliente al mese
+d449	Tariffa oraria per l'assistenza (costo pieno)
+d450	Altro
+d451	Altri costi variabili per cliente al mese
+d452	Altri costi variabili in percentuale del fatturato netto
+d453	Provvigione partner/segnalazioni
+d454	Provvigione in percentuale del fatturato netto dei clienti segnalati (permanente)
+d455	Quota di clienti che arrivano tramite partner
+d456	App store
+d457	Commissione dello store in percentuale del fatturato netto (Apple/Google: 15–30%)
+d458	Quota di clienti che pagano tramite un app store (in tal caso non ci sono commissioni di pagamento)
+d459	Costi fissi al mese (netti)
+d460	Server e strumenti software
+d461	Stipendi inclusi oneri accessori (senza il compenso del titolare)
+d462	Assicurazioni
+d463	Marketing (ricorrente)
+d464	Altri costi fissi (contabilità, ufficio…)
+d465	Investimento iniziale una tantum (solo previsione; viene detratto nel primo mese)
+d466	Costo per nuovo cliente (CAC: pubblicità, vendite, onboarding)
+d467	Imposte (stima, non è una consulenza fiscale)
+d468	Forma giuridica: ditta individuale (ESt), GmbH/UG (KSt) o nessuna imposta (risultato prima delle imposte)
+d469	Tariffa dell'imposta sul reddito § 32a EStG (tariffa base)
+d470	Anno d'imposta dei parametri (solo etichetta; 2024–2026 sono già inclusi, “year” da solo carica i valori)
+d471	Franchigia base: fino a questo importo nessuna imposta
+d472	Fine della prima zona di progressione
+d473	Fine della seconda zona di progressione (poi aliquota superiore)
+d474	Da qui si applica l'aliquota massima
+d475	Zona 2: coefficiente di y² ((a·y + b)·y)
+d476	Zona 2: coefficiente di y
+d477	Zona 3: coefficiente di z² ((a·z + b)·z + c)
+d478	Zona 3: coefficiente di z
+d479	Zona 3: importo costante
+d480	Aliquota superiore come fattore (0,42)
+d481	Aliquota superiore: importo da detrarre
+d482	Aliquota massima come fattore (0,45)
+d483	Aliquota massima: importo da detrarre
+d484	Contributo di solidarietà
+d485	Percentuale dell'imposta sul reddito
+d486	Soglia di esenzione riferita all'imposta sul reddito (tassazione individuale; doppia con tassazione congiunta)
+d487	Zona di attenuazione: al massimo questa percentuale dell'importo oltre la soglia di esenzione
+d488	Imposta ecclesiastica
+d489	Calcola l'imposta ecclesiastica
+d490	Percentuale dell'imposta sul reddito (8 in Baviera e Baden-Württemberg, altrimenti 9)
+d491	Tassazione congiunta (splitting) anziché individuale
+d492	Altri redditi imponibili all'anno (ad es. stipendio, partner); l'utile si aggiunge a questi
+d493	Altre deduzioni all'anno (spese speciali, franchigie) oltre alla previdenza
+d494	Assicurazione sanitaria, per la non autosufficienza e pensionistica come importo mensile fisso (solo ditta individuale; riduce imposte e utile)
+d495	Imposta commerciale
+d496	Calcola l'imposta commerciale (i liberi professionisti non la pagano: disattiva)
+d497	Moltiplicatore comunale
+d498	Aliquota base
+d499	Franchigia per le ditte individuali (le società di capitali non ne hanno)
+d500	Riprese fiscali sul reddito d'impresa all'anno
+d501	Detrazione dall'imposta sul reddito secondo il § 35 EStG: multiplo dell'importo base (ditta individuale)
+d502	Società di capitali (GmbH/UG)
+d503	Imposta sulle società
+d504	Contributo di solidarietà sull'imposta sulle società
+d505	Quota dell'utile dopo le imposte distribuita al titolare
+d506	Imposta sostitutiva alla fonte sulle distribuzioni (più il contributo di solidarietà su di essa)
+d507	Matrice
+d508	Righe: numeri di clienti
+d509	Colonne: price = prezzo base del piano “plan_index”, factor = tutti i prezzi moltiplicati per un fattore, plan = un piano per colonna
+d510	Colonne con columns=price: prezzi base al mese
+d511	Prezzo
+d512	Colonne con columns=factor: fattori di prezzo (1 = prezzi attuali)
+d513	Fattore
+d514	Piano (0 = il primo) il cui prezzo base viene sostituito con columns=price
+d515	Oscillazione per l'analisi di sensitività (tornado)
+d516	€/mese
+d517	% al mese
+d518	mesi
+d519	min
+d520	€/h
+d521	€/anno
+d522	Stima, non è una consulenza fiscale
+d523	Piano {v0}
+d524	{v0}/unità
+d525	{v0} una tantum
+d527	100% (attuale)
+d528	Prezzi attuali
+d529	Pagamenti dei clienti (lordi)
+d530	Fatturato netto
+d531	Commissioni di pagamento
+d532	Provvigione partner
+d533	Commissione app store
+d534	Assistenza e supporto
+d535	Altri costi variabili
+d536	Dopo i costi variabili
+d537	Server e strumenti
+d538	Stipendi
+d539	Marketing
+d540	Altri costi fissi
+d541	Acquisizione clienti (CAC)
+d542	EBIT (prima delle imposte)
+d543	Imposta sul reddito
+d544	Imposta sulla distribuzione
+d545	Previdenza (assicurazione sanitaria/pensionistica)
+d546	Utile netto
+d547	Numero di clienti
+d548	Prezzi
+d549	Tasso di disdetta
+d550	Unità per cliente
+d551	Acquisti di add-on
+d552	Impegno di assistenza
+d553	Costo per nuovo cliente (CAC)
+d554	Costi fissi
+d555	Il mix di clienti dei piani dà {v0}%: viene riportato in proporzione al 100%.
+d556	La distribuzione delle unità dà {v0}%: viene riportata in proporzione al 100%.
+d557	I metodi di pagamento danno {v0}%: vengono riportati in proporzione al 100%.
+d558	Piccola impresa: oltre 100.000 € di fatturato annuo il regime per le piccole imprese termina subito (§ 19 UStG).
+d559	Piccola impresa: oltre 25.000 € di fatturato annuo il regime per le piccole imprese non si applica più dall'anno successivo (§ 19 UStG).
+d560	GmbH/UG: nei costi fissi (stipendi) manca lo stipendio dell'amministratore: riduce l'utile ed è tassato come reddito privato.
+d561	Ditta individuale: senza assicurazione sanitaria/pensionistica (previdenza) l'utile netto è sovrastimato.
+d562	Fatturato lordo
+d563	Fatturato netto
+d564	EBIT (dopo i costi fissi)
+d565	Utile netto (dopo le imposte)
+d566	Margine (utile netto in % del fatturato)
+d567	Con {v0} clienti a {v1}: fatturato netto {v2}/mese ({v3}/anno), dopo i costi variabili {v4}, EBIT {v5}/mese, utile netto {v6}/mese ({v7}/anno{v8}). Break-even {v9}. Stima, non è una consulenza fiscale.
+d568	Con {v0} clienti: fatturato netto {v1}/mese ({v2}/anno), dopo i costi variabili {v3}, EBIT {v4}/mese, utile netto {v5}/mese ({v6}/anno{v7}). Break-even {v8}. Stima, non è una consulenza fiscale.
+d569	, margine {v0}
+d570	mai a questi prezzi
+d571	da {v0} clienti
+d572	da {v0} cliente
+d573	Fatturato per cliente al mese (netto)
+d574	Fatturato netto al mese
+d575	Dopo i costi variabili al mese
+d576	EBIT al mese
+d577	Imposte al mese
+d578	Utile netto al mese
+d579	Utile netto all'anno
+d580	Margine (utile netto sul fatturato)
+d581	Break-even (clienti, prima delle imposte)
+d582	Break-even (clienti, dopo le imposte)
+d583	Valore del cliente (LTV)
+d584	LTV / CAC
+d585	Rientro per cliente (mesi)
+d586	MRR dopo 12 mesi
+d587	MRR dopo 24 mesi
+d588	MRR dopo 36 mesi
+d589	Utile cumulato dopo 36 mesi
+d590	In utile complessivo dal mese
+d591	{v0} mesi
+d592	Fatturato lordo al mese
+d593	Fatturato lordo all'anno
+d594	Fatturato netto all'anno
+d595	Dopo i costi variabili all'anno
+d596	EBIT (dopo i costi fissi) al mese
+d597	EBIT (dopo i costi fissi) all'anno
+d598	Utile netto (dopo le imposte) al mese
+d599	Utile netto (dopo le imposte) all'anno
+d600	Prezzi lordi (USt incl.)
+d601	Prezzi netti (senza USt)
+d602	Piccola impresa (niente USt)
+d603	{v0}% USt
+d604	A questi prezzi nessun cliente copre i propri costi: non esiste un break-even. Aumenta il prezzo o riduci i costi variabili. Stima, non è una consulenza fiscale.
+d605	Break-even prima delle imposte da {v0} clienti{v1} (fatturato netto {v2} al mese con costi fissi di {v3}). Stima, non è una consulenza fiscale.
+d606	Break-even prima delle imposte da {v0} cliente{v1} (fatturato netto {v2} al mese con costi fissi di {v3}). Stima, non è una consulenza fiscale.
+d607	, dopo imposte e previdenza da {v0}
+d608	Scaglioni HyperLevel (proposta)
+d609	Scaglioni di prezzo per dimensione del team (Solo 49 €, Team 99 €, Azienda 199 €) e livelli per agenzie (Start 99 €, Pro 249 €, SaaS 449 €), ciascuno con sedi incluse, prezzo a scaglioni e tetto. Il mix di clienti si distribuisce tra i piani; tutti i prezzi si possono modificare liberamente.
+d610	Modello HyperLevel per sedi (49 € con 3 sedi incluse, +10 €, tetto 499 €)
+d611	49 € per azienda al mese con 3 sedi incluse, ogni sede in più 10 €, al massimo 499 €. La distribuzione delle sedi per cliente mostra l'effetto del tetto.
+d612	SaaS per utente
+d613	Classico abbonamento a postazione: 12 € per utente al mese, in media 8 utenti per cliente, i costi crescono con il numero di utenti (IA, hosting). Le colonne cambiano il prezzo per utente.
+d614	Retainer d'agenzia
+d615	Assistenza mensile per i clienti: Base 1.500 €, Standard 2.500 €, Premium 4.500 € più costo di attivazione. L'impegno di assistenza entra nei costi come ore per cliente (minuti di assistenza × tariffa oraria). Le colonne sono i pacchetti.
+d616	Corso/community
+d617	Abbonamento per privati a 29 € (prezzo finale IVA incl.), il 40% paga annualmente con sconto, alcuni clienti dall'UE, pagamento con carta, PayPal e addebito diretto, chiamata di coaching come add-on. Tasso di disdetta più alto rispetto ai clienti aziendali.
+d618	Artigianato
+d619	Lavori al mese come “clienti”: un tasso di disdetta del 100% significa che ogni lavoro è nuovo; il valore del lavoro (prezzo finale IVA incl.) è indicato come costo di attivazione. Costi per lavoro: tempo di lavoro (minuti di assistenza × tariffa oraria) e materiale. Le colonne cambiano il valore del lavoro.
+d620	Chiave API

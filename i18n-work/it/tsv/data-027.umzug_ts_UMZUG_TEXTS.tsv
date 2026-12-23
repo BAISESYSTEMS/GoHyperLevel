@@ -1,0 +1,157 @@
+d2523	Zoho: accesso rifiutato{v0}. Controlla client ID, client secret, regione e codice (il codice vale solo dieci minuti e una sola volta)
+d2524	Zoho: manca il refresh token, riconnetti
+d2525	Manca il codice (grant token) del Self Client
+d2526	Zoho non ha fornito un refresh token: il codice dev'essere appena generato con “Generate Code” nel Self Client
+d2527	{v0} ({v1} base{v2})
+d2528	Account Brevo
+d2529	Workspace Intercom
+d2530	Account Klaviyo
+d2531	Account KlickTipp
+d2532	Pagina ManyChat
+d2533	sevDesk (account {v0})
+d2534	{v0} chiamate API ancora disponibili oggi
+d2535	Scuola Teachable
+d2536	Organizzazione Zoho CRM
+d2537	Liste
+d2538	Pipeline di opportunità
+d2539	Automazioni
+d2540	Tabelle (diventano oggetti personalizzati)
+d2541	Liste (diventano tag “Liste:…”)
+d2542	Tipi di appuntamento
+d2543	Appuntamenti (passati e futuri, anche annullati)
+d2544	Attività (secondo le liste, senza sottoattività)
+d2545	Sequenze
+d2546	Contatti (utenti e lead)
+d2547	Conversazioni (con tutti i messaggi)
+d2548	Articoli di assistenza
+d2549	Prodotti (come corsi)
+d2550	Offerte (Offers)
+d2551	Acquisti (accessi)
+d2552	Contatti (attivi)
+d2553	Clienti (i fornitori non vengono importati)
+d2554	Documenti (fatture, note di credito, preventivi…, senza bozze)
+d2555	Audience (liste)
+d2556	Contatti (contati per audience)
+d2557	Campagne inviate (le ultime 20 come note)
+d2558	Item (attività, senza subitem)
+d2559	Database con proprietà di stato (diventano progetti)
+d2560	Righe di questi database (diventano attività)
+d2561	Database senza proprietà di stato (diventano oggetti personalizzati)
+d2562	Righe di questi database (diventano record)
+d2563	Pagine (senza righe di database)
+d2564	Attività
+d2565	Lead (senza quelli già convertiti)
+d2566	Fasi (fasi delle opportunità)
+d2567	Contatti (organizzazioni e persone; i fornitori non vengono importati)
+d2568	Fatture (con bozze)
+d2569	Note di credito (con bozze)
+d2570	Preventivi, conferme d'ordine e documenti di trasporto (con bozze)
+d2571	{v0} (almeno)
+d2572	Prodotti digitali
+d2573	Newsletter
+d2574	Campagne email (sequenze)
+d2575	Regole di automazione
+d2576	Piani di prezzo
+d2577	Iscrizioni (contate per corso)
+d2578	Risposte inviate
+d2579	Utenti (tutti i ruoli; vengono importati i clienti)
+d2580	Ticket (con tutti i commenti)
+d2581	Azienda
+d2582	L'interfaccia di ManyChat non fornisce un elenco dei contatti: i contatti arrivano dal file di esportazione (scheda “Carica file di esportazione”)
+d2583	Impossibile leggere i campi personalizzati: {v0}
+d2584	Tabella “{v0}”: campi senza corrispondente (non importati): {v1}
+d2585	Tabella “{v0}”: gli allegati non vengono copiati (in Airtable gli indirizzi scadono dopo due ore), vengono importati solo i nomi dei file
+d2586	Il token non vede nessuna base. Quando crei il token, concedi l'accesso alle basi (scope “schema.bases:read” e “data.records:read”).
+d2587	HyperLevel crea al massimo 50 oggetti personalizzati: le altre tabelle vengono saltate. Con l'ID della base puoi restringere la selezione.
+d2588	Airtable consente cinque richieste al secondo per base e, se il limite viene superato, blocca per 30 secondi. HyperLevel rallenta da solo e attende quando serve.
+d2589	Trigger sconosciuto: impostato su “Manuale”
+d2590	Il trigger “Aggiunto a una lista” è diventato “Contatto creato”: ricrea la condizione sulla lista ({v0}) come filtro per tag
+d2591	Il trigger “{v0}” non ha un equivalente: impostato su “Manuale”
+d2592	Passaggio “{v0}” non importato ({v1})
+d2593	Email “{v0}”: l'API non fornisce il contenuto, inserito un testo segnaposto
+d2594	“Attendi fino alla data” è stato importato come attesa fissa: controlla
+d2595	nome del tag sconosciuto
+d2596	Nome del campo dalla fonte: abbinalo al campo di HyperLevel
+d2597	campo sconosciuto
+d2598	Diramazione “{v0}” non ricreata: creala di nuovo come passaggio se/altrimenti
+d2599	il tipo “{v0}” non ha un equivalente
+d2600	L'API non ha fornito i passaggi di questa automazione: sono stati importati solo nome e stato
+d2601	L'automazione aveva diramazioni: la bozza in HyperLevel è lineare, controlla
+d2602	Nella fonte l'automazione non era attiva
+d2603	L'API non fornisce le email di questa sequenza: incolla i testi dall'originale
+d2604	Email “{v0}”: nessun contenuto fornito
+d2605	Nella fonte la sequenza era in pausa
+d2606	Calendario “{v0}” non creato: la prenotazione di appuntamenti non è disponibile in questa installazione
+d2607	Appuntamenti saltati: il calendario “{v0}” non è stato creato
+d2608	Risposte saltate: il modulo “{v0}” non è stato creato (includi la parte “Moduli”)
+d2609	Impossibile leggere gli attributi dei contatti: {v0}
+d2610	Il segmento “{v0}” in Brevo è una regola: importato come lista fissa dei membri attuali (tag “{v1}”), non come regola dinamica
+d2611	Il modello “{v0}” in Brevo non ha contenuto HTML: ricrealo
+d2612	Per ogni appuntamento HyperLevel legge i partecipanti con una chiamata separata: con molti appuntamenti ci vuole tempo. La simulazione legge solo i primi.
+d2613	Vengono letti i tipi di appuntamento e gli appuntamenti del titolare del token. Per altri membri del team ripeti la migrazione con il loro token.
+d2614	Impossibile leggere il documento “{v0}”: {v1}
+d2615	ClickUp consente 100 richieste al minuto, a seconda del piano. HyperLevel rallenta da solo e attende quando serve: con molte attività (e soprattutto con i commenti, una richiesta per attività) la migrazione richiede di conseguenza più tempo. Puoi metterla in pausa e riprenderla in qualsiasi momento.
+d2616	Moduli Kit: sono stati importati nome e campi standard; design, script incorporati e landing page vanno ricreati.
+d2617	Impossibile leggere gli attributi personalizzati: {v0}
+d2618	Per ogni conversazione HyperLevel legge i messaggi uno per uno (una richiesta per conversazione); Intercom consente molte richieste al minuto, ma con migliaia di conversazioni ci vuole comunque tempo. La simulazione legge solo le prime.
+d2619	Articolo “{v0}”: immagini o allegati sono ancora in Intercom. Scaricali e inseriscili di nuovo prima di disdire
+d2620	Kajabi non fornisce lezioni e video tramite l'API: i corsi sono stati creati, la struttura puoi caricarla dopo con il file della struttura dei corsi (CSV/JSON).
+d2621	Kajabi: {v0} prodotti ({v1}) non sono corsi e non sono stati importati
+d2622	Proprietà di profilo personalizzate: i primi profili ne mostrano {v0} diverse. Le altre, che compaiono solo più avanti, puoi aggiungerle dal report dopo la simulazione.
+d2623	Impossibile leggere le proprietà di profilo: {v0}
+d2624	Il segmento “{v0}” in Klaviyo è una regola: importato come lista fissa dei membri attuali (tag “{v1}”), non come regola dinamica
+d2625	Il modello “{v0}” non fornisce HTML (editor di Klaviyo): ricrealo
+d2626	Flow: {v0} flow{v1} come lista di riferimento nel wiki (spazio “Umzug”). Devi ricrearli tu.
+d2627	Tramite l'interfaccia KlickTipp elenca solo i contatti attivi: chi si è disiscritto manca in questo elenco e arriva con l'esportazione CSV (colonna “Status”). KlickTipp fornisce i campi decimali come numero intero moltiplicato per 100.
+d2628	I documenti arrivano solo come voce nella cronologia del contatto (numero, data, importo, stato), non come fatture in HyperLevel: non ricevono un numero di fattura, non vengono finalizzati e non modificano la contabilità. Gli originali con PDF restano in Lexware: esporta tutto prima di disdire (obbligo di conservazione: 8 o 10 anni).
+d2629	Lexware Office consente due richieste al secondo e 25 elementi per pagina: con molti documenti la migrazione richiede di conseguenza più tempo; puoi metterla in pausa e riprenderla.
+d2630	Impossibile leggere i campi di “{v0}”: {v1}
+d2631	Il segmento “{v0}” ha condizioni in Mailchimp: importato come lista fissa dei membri attuali (tag “{v1}”), non come regola dinamica
+d2632	Impossibile leggere il modello “{v0}”: {v1}
+d2633	ManyChat non può elencare i contatti tramite l'interfaccia (solo cercarli uno per uno). Esportali in ManyChat come file e caricalo in “Carica file di esportazione”: lì ricevono tag, campi e il consenso dalle colonne di opt-in.
+d2634	Flow: {v0} flow{v1} come lista di riferimento nel wiki (spazio “Umzug”). ManyChat non ne fornisce il contenuto, devi ricrearli tu.
+d2635	Board “{v0}”: colonne senza corrispondente (non importate): {v1}{v2}
+d2636	Doc “{v0}”: le immagini restano in monday.com (il link è nel testo). Scaricale prima di disdire
+d2637	Impossibile leggere il doc “{v0}”: {v1}
+d2638	Per ogni item HyperLevel legge colonne, subitem e aggiornamenti con una sola chiamata (50 item per pagina). monday.com limita la complessità al minuto: con board grandi la migrazione attende automaticamente e poi prosegue.
+d2639	Database “{v0}” non letto: {v1}
+d2640	Database “{v0}”: proprietà senza corrispondente (non importate): {v1}{v2}
+d2641	{v0} immagini e file nei contenuti delle pagine si trovano in Notion (gli indirizzi scadono dopo un'ora): scaricali prima di disdire
+d2642	Database “{v0}”: proprietà senza corrispondente (non importate): {v1}
+d2643	Impossibile leggere la pagina “{v0}”: {v1}
+d2644	{v0} immagini e file nelle pagine si trovano in Notion (gli indirizzi scadono dopo un'ora): scaricali prima di disdire
+d2645	Notion non mostra a HyperLevel nessun database: in Notion apri la pagina o il database → “…” → “Connections” → aggiungi la tua integrazione. Si può importare solo ciò che condividi.
+d2646	HyperLevel crea al massimo 50 oggetti personalizzati: gli altri database vengono saltati.
+d2647	Per ogni pagina HyperLevel legge i blocchi uno per uno (Notion consente in media tre richieste al secondo): con molte pagine ci vuole tempo. Puoi mettere in pausa e riprendere la migrazione in qualsiasi momento.
+d2648	Tabella “{v0}” non creata: gli oggetti personalizzati non sono disponibili in questa installazione
+d2649	Al massimo {v0} oggetti personalizzati: “{v1}” non ci sta più
+d2650	“{v0}”: più di {v1} colonne, le altre non sono state importate
+d2651	Colonna “{v0}” in “{v1}” non creata: {v2}
+d2652	{v0}: un valore in “{v1}” non corrisponde al tipo ed è stato omesso ({v2})
+d2653	Record saltati: la tabella “{v0}” non è stata creata
+d2654	Progetto “{v0}”: più di {v1} stati, gli altri sono stati accorpati
+d2655	Progetto “{v0}” non creato: la gestione progetti non è disponibile in questa installazione
+d2656	Gruppo “{v0}” in “{v1}” non creato: {v2}
+d2657	Campo “{v0}” non creato: {v1}
+d2658	Attività saltate: il progetto “{v0}” non è stato creato
+d2659	Sottoattività “{v0}” saltata: manca l'attività principale
+d2660	Le chiamate API vengono conteggiate nel limite giornaliero della tua org Salesforce (circa 1 chiamata ogni 500 record).
+d2661	Impossibile leggere l'elenco dei campi dei contatti: vengono importati i campi standard; mancano i campi personalizzati.
+d2662	I documenti arrivano solo come voce nella cronologia del contatto (numero, data, importo, stato), non come fatture in HyperLevel: non ricevono un numero di fattura, non vengono finalizzati e non modificano la contabilità. Gli originali con PDF restano in sevDesk: esporta tutto prima di disdire (obbligo di conservazione: 8 o 10 anni). Le bozze non vengono importate.
+d2663	{v0} non creato: il wiki non è disponibile in questa installazione
+d2664	Ticket saltati: in questa installazione non c'è un helpdesk
+d2665	Articolo “{v0}” non creato: la knowledge base non è disponibile in questa installazione
+d2666	Gli accessi ai corsi vengono creati solo per corsi già importati: includi anche “Corsi”.
+d2667	Il trigger “{v0}” non ha un equivalente diretto: impostato su “Manuale”
+d2668	Trigger “Modulo”: ricrea il passaggio del funnel nel filtro del modulo
+d2669	La regola aveva {v0} trigger: è stato importato solo il primo ({v1})
+d2670	Tag sconosciuto
+d2671	Azione “{v0}”: nome del tag sconosciuto
+d2672	Azione “{v0}” importata come nota: la sequenza è una bozza a parte, collegala
+d2673	Azione “{v0}” importata come nota: sostituiscila con il passaggio “Concedi accesso al corso”
+d2674	Azione email: il testo è in systeme.io, incollalo di nuovo
+d2675	L'azione “{v0}” non ha un equivalente
+d2676	La regola non aveva azioni leggibili
+d2677	In systeme.io la regola non era attiva
+d2678	Il prodotto “{v0}” non ha un piano di prezzo in systeme.io: non importato
+d2679	Il prodotto “{v0}” viene fatturato ogni {v1} {v2}: HyperLevel prevede solo cadenza mensile o annuale, controlla

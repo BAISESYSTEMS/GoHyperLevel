@@ -1,0 +1,197 @@
+d1904	Audience, contatti con tag e stato, segmenti, modelli
+d1905	Chiave API
+d1906	Mailchimp → Account → Extras → API keys → “Create a key”. La parte dopo il trattino (us12) fa parte della chiave.
+d1907	In Mailchimp, clicca sul tuo profilo in basso a sinistra → “Profile” → scheda “Extras” → “API keys”.
+d1908	Scegli “Create A Key”, dalle un nome (ad es. “Migrazione”) e incolla qui la chiave, compresa la parte dopo il trattino.
+d1909	Alla chiave basta l'accesso in sola lettura ad audience e modelli; dopo la migrazione puoi eliminarla in Mailchimp.
+d1910	Report e statistiche (solo, facoltativamente, come nota per contatto: campagna ricevuta/aperta)
+d1911	Automazioni (Customer Journeys): non leggibili tramite API, ricreale in HyperLevel come workflow
+d1912	Landing page, moduli, pop-up e siti web
+d1913	I segmenti dinamici diventano una lista fissa dei membri attuali
+d1914	Le immagini nei modelli restano collegate a Mailchimp: prima della disdetta scaricale e caricale di nuovo
+d1915	Audience, contatti, tag e campi
+d1916	Gli stati “disiscritto” e “bounced” diventano “Non disturbare” più un tag; ogni audience diventa il tag “Liste:…”.
+d1917	Segmenti → tag e Smart list
+d1918	I segmenti dinamici diventano una lista fissa dei membri attuali.
+d1919	Modelli email (HTML)
+d1920	Cronologia campagne come note (le ultime 20 campagne)
+d1921	Per ogni contatto una nota “Campagna ricevuta / aperta”. Con liste grandi può richiedere tempo.
+d1922	Esportazione audience (CSV o ZIP)
+d1923	Audience → Contatti → Esporta audience. Puoi caricare direttamente il file ZIP (disiscritti e bounce sono al suo interno in file separati).
+d1924	Modelli (file HTML)
+d1925	Per ogni modello usa “Export as HTML” e carica i file.
+d1926	Tag e audience
+d1927	Contatti
+d1928	Segmenti
+d1929	Modelli email
+d1930	Cronologia campagne
+d1931	Contatti con liste, tag e campi, aziende, opportunità, note, automazioni come bozze
+d1932	URL API
+d1933	ActiveCampaign → Settings → Developer → “API Access”
+d1934	https://meinekonto.api-us1.com
+d1935	Chiave API
+d1936	Si trova nello stesso punto, alla voce “Key”
+d1937	In ActiveCampaign, clicca su “Settings” (ingranaggio) in basso a sinistra → “Developer”.
+d1938	Alla voce “API Access” trovi l'URL (…api-us1.com) e la chiave: inseriscili entrambi qui.
+d1939	La chiave vale per tutto l'account; dopo la migrazione puoi generarne una nuova lì, così la vecchia non è più valida.
+d1940	Contenuti e statistiche delle campagne, moduli, landing page e site tracking
+d1941	Automazioni solo come bozze: diramazioni, obiettivi e condizioni vanno ricreati
+d1942	Campi personalizzati e attività delle opportunità
+d1943	Regole di lead scoring e segmenti basati su condizioni
+d1944	Contatti, liste, tag e campi
+d1945	Le liste diventano tag “Liste:…”, i disiscritti passano a “Non disturbare”.
+d1946	Aziende (account)
+d1947	Opportunità con pipeline e fasi
+d1948	Note
+d1949	Automazioni → bozze di workflow (da controllare)
+d1950	I trigger e le azioni più comuni vengono tradotti, il resto diventa una nota con l'originale. Le diramazioni vanno ricreate.
+d1951	Esportazione contatti (CSV)
+d1952	Contatti → Esporta. Le colonne con tag e liste diventano tag.
+d1953	Esportazione opportunità (CSV)
+d1954	Deals → Export (titolo, valore, fase, pipeline, email del contatto).
+d1955	Tag
+d1956	Aziende
+d1957	Pipeline e opportunità
+d1958	Automazioni (bozze)
+d1959	Iscritti con tag e campi, moduli, sequenze e broadcast
+d1960	Chiave API (v4)
+d1961	Kit → Settings → Developer → “API Keys” → “Add a new API Key”
+d1962	In Kit, clicca sul tuo profilo in alto a destra → “Settings” → “Developer”.
+d1963	Alla voce “API Keys” crea una nuova chiave e incollala qui (una chiave v4, non il vecchio “API Secret”).
+d1964	Dopo la migrazione puoi eliminare la chiave lì.
+d1965	Il contenuto delle email delle sequenze (l'API non lo fornisce)
+d1966	Landing page, grafica dei moduli e prodotti Commerce
+d1967	Visual Automations
+d1968	Segmenti basati su condizioni
+d1969	Iscritti, tag e campi
+d1970	Disiscritti, bounce e segnalazioni di spam passano a “Non disturbare” più un tag.
+d1971	Moduli → bozze di moduli
+d1972	Solo il nome e i campi standard: l'API non fornisce grafica né landing page.
+d1973	Sequenze → bozze di workflow (da controllare)
+d1974	L'API non fornisce le email di una sequenza: la bozza contiene una nota su come ricrearle.
+d1975	Broadcast → modelli email
+d1976	Con l'HTML del broadcast inviato.
+d1977	Esportazione iscritti (CSV)
+d1978	Subscribers → Export. La colonna “State” stabilisce a chi assegnare “Non disturbare”.
+d1979	Iscritti
+d1980	Assegna tag
+d1981	Moduli (bozze)
+d1982	Sequenze (bozze)
+d1983	Broadcast → modelli
+d1984	Contatti con tag, prodotti come corsi, offerte, accessi ai corsi
+d1985	Client ID
+d1986	Kajabi → Settings → Developer (API) → “Create API Key”
+d1987	Client secret
+d1988	In Kajabi: Settings → “API” o “Developer” → crea un nuovo accesso API (client ID e client secret).
+d1989	Inseriscili entrambi qui. L'accesso API non è incluso in tutti i piani Kajabi: in quel caso usa i file di esportazione (contatti, acquisti, struttura dei corsi).
+d1990	Kajabi non fornisce lezioni e video tramite API: i corsi vengono creati, la struttura arriva dal file della struttura dei corsi.
+d1991	Lezioni, video e file dei corsi (non tramite API: serve il file della struttura dei corsi)
+d1992	Community, podcast e prodotti di coaching
+d1993	Pagine, funnel e sequenze email
+d1994	Gli abbonamenti in corso restano presso il provider di pagamento (Stripe/PayPal): i nuovi pagamenti vanno configurati in HyperLevel
+d1995	Contatti e tag
+d1996	I contatti disiscritti passano a “Non disturbare”.
+d1997	Offerte → prodotti
+d1998	Prodotti → corsi (senza lezioni)
+d1999	L'API non fornisce lezioni e video: vedi il file della struttura dei corsi.
+d2000	Acquisti → accessi ai corsi
+d2001	Contatti → Esporta (nome, email, tag, data).
+d2002	Struttura dei corsi (CSV/JSON)
+d2003	Un tuo file con course, module, lesson, video_url, text: da Kajabi la struttura non si può esportare.
+d2004	Acquisti/partecipanti (CSV)
+d2005	Transazioni o elenco dei partecipanti con email e prodotto.
+d2006	Prodotti → corsi
+d2007	Partecipanti, corsi con sezioni e lezioni, piani di prezzo, iscrizioni con avanzamento
+d2008	Teachable → Settings → “Public API” (piano Pro o superiore)
+d2009	Indirizzo della scuola (facoltativo)
+d2010	Così la corrispondenza resta anche se in seguito cambi la chiave.
+d2011	miascuola.teachable.com
+d2012	In Teachable: Settings → “Public API” (disponibile dal piano Pro in su).
+d2013	Genera la chiave API e incollala qui.
+d2014	I video restano su Teachable e non vengono copiati: vengono trasferiti testi, link e riferimenti a file e quiz.
+d2015	File video (restano su Teachable: vengono trasferiti solo link e riferimenti)
+d2016	Quiz, certificati e commenti
+d2017	Grafica e pagine dei corsi
+d2018	Pagamenti e abbonamenti in corso
+d2019	Partecipanti → contatti
+d2020	Corsi con sezioni e lezioni (come bozze)
+d2021	Testi e link ai video, nella misura in cui l'API li fornisce. I file video non vengono copiati.
+d2022	Piani di prezzo → prodotti
+d2023	Iscrizioni con avanzamento
+d2024	L'avanzamento arriva in percentuale: in base a questo le prime lezioni vengono segnate come completate (approssimazione).
+d2025	Esportazione partecipanti (CSV)
+d2026	Se non puoi usare l'API: la struttura dei corsi come file (course, module, lesson, video_url, text).
+d2027	Iscrizioni (CSV)
+d2028	Per ogni corso: Students → Export (email, data, avanzamento).
+d2029	Partecipanti
+d2030	Corsi e lezioni
+d2031	Iscrizioni e avanzamento
+d2032	Contatti con tag e campi, aziende, opportunità, note, attività, prodotti
+d2033	Service Account Key (o token OAuth)
+d2034	Keap → Settings → API → crea una “Service Account Key”
+d2035	In Keap: Settings → “Keap Developer” o “API” → crea una “Service Account Key” (basta l'accesso in sola lettura).
+d2036	Incolla qui la chiave. Va bene anche un token di accesso OAuth (inizia con “Bearer…”).
+d2037	Le campagne (“Campaign Builder”) non si possono leggere tramite API REST: devi ricrearle in HyperLevel come workflow.
+d2038	Campaign Builder (campagne): non leggibile tramite API REST
+d2039	Fatture, ordini e abbonamenti
+d2040	Moduli e landing page
+d2041	Le fasi della pipeline arrivano dalla configurazione o dalle opportunità esistenti
+d2042	Contatti, tag e campi
+d2043	Stato email “Unsubscribed/NonMarketable/Bounced” → “Non disturbare” più un tag.
+d2044	Opportunities → opportunità
+d2045	Attività
+d2046	Prodotti
+d2047	Contatti → Esporta (colonne come “Email”, “First Name”, “Tags”).
+d2048	Esportazione opportunità (CSV)
+d2049	Opportunità
+d2050	Persone con campi personalizzati, organizzazioni, pipeline, opportunità, attività, note
+d2051	Token API
+d2052	Pipedrive → Personal preferences → “API”
+d2053	Dominio aziendale (facoltativo)
+d2054	La parte prima di .pipedrive.com: necessaria se il tuo account ha un dominio proprio.
+d2055	miaazienda
+d2056	In Pipedrive, clicca sul tuo profilo in alto a destra → “Personal preferences” → scheda “API”.
+d2057	Copia il token API personale e incollalo qui. Vede tutto ciò che vedi tu: meglio usare l'account di un admin.
+d2058	Dopo la migrazione puoi generare lì un nuovo token; il vecchio non sarà più valido.
+d2059	Email (sincronizzazione della posta) e allegati
+d2060	Automazioni, Leads Inbox e progetti
+d2061	Campi personalizzati delle opportunità e prodotti
+d2062	Persone e campi personalizzati
+d2063	Le etichette di Pipedrive diventano tag; “unsubscribed” nello stato marketing diventa “Non disturbare”.
+d2064	Organizzazioni → aziende
+d2065	Attività → attività
+d2066	Il tipo (chiamata, riunione…) precede il titolo.
+d2067	Esportazione persone (CSV)
+d2068	Contatti → Persone → Esporta (CSV).
+d2069	Deals → Export (titolo, valore, fase, pipeline, persona).
+d2070	Organizzazioni
+d2071	Persone
+d2072	Contatti con tag e campi, prodotti, corsi, accessi, newsletter, sequenze email, regole e l'elenco dei funnel
+d2073	systeme.io → immagine del profilo → Settings → “MCP & API keys” → “Create”
+d2074	In systeme.io, clicca sulla tua immagine del profilo in alto a destra → “Settings” → “MCP & API keys”.
+d2075	Alla voce “Public API keys” clicca su “Create”, assegna un nome e incolla qui la chiave (ne sono possibili tre per account).
+d2076	Dopo la migrazione elimina la chiave lì. HyperLevel si limita a leggere: nel tuo account systeme.io non modifica nulla.
+d2077	Pagine dei funnel e la loro grafica: l'API indica solo nomi, passaggi e indirizzi (finiscono nel wiki come elenco di riferimento)
+d2078	I contenuti delle lezioni (video, testi, file): l'API fornisce solo la struttura
+d2079	Ordini, fatture e abbonamenti in corso (restano presso il provider di pagamento; i nuovi pagamenti li configuri in HyperLevel)
+d2080	Codici sconto, calendari di prenotazione, modelli SMS e newsletter creati nell'editor visuale (l'API non ne fornisce l'HTML)
+d2081	Contatti, tag e campi personalizzati
+d2082	Gli indirizzi disiscritti, non recapitabili e non ancora confermati passano a “Non disturbare” più un tag. Nella prova del consenso compare “aus systeme.io übernommen (Altbestand)” con la pagina di iscrizione.
+d2083	Prodotti digitali con piani di prezzo → prodotti
+d2084	Le cadenze mensili e annuali vengono trasferite così come sono; altre cadenze, periodi di prova e abbonamenti a durata limitata compaiono come nota nel report.
+d2085	Corsi con moduli e lezioni (come bozze)
+d2086	Solo la struttura: l'API non fornisce i contenuti delle lezioni.
+d2087	Accessi ai corsi e iscrizioni alle community
+d2088	Gli accessi vanno ai contatti; l'iscrizione alla community diventa il tag “Community:…”.
+d2089	Newsletter → modelli email
+d2090	Sequenze email e regole → bozze di workflow (da controllare)
+d2091	I trigger e le azioni più frequenti vengono tradotti, il resto diventa una nota con l'originale.
+d2092	Funnel → elenco di riferimento nel wiki
+d2093	Nomi, passaggi e indirizzi: un promemoria per ricrearli.
+d2094	Contatti → Esporta (CSV). Senza API ottieni contatti e tag, ma non prodotti, corsi e accessi.
+d2095	Prodotti e piani di prezzo
+d2096	Corsi con moduli e lezioni
+d2097	Accessi ai corsi
+d2098	Iscrizioni alle community
+d2099	Newsletter → modelli
+d2100	Sequenze email → bozze di workflow

@@ -1,0 +1,180 @@
+d821	Crea un account su composio.dev (c'è un piano gratuito) e genera una chiave di progetto in Settings → API Keys.
+d822	Inserisci la chiave in Agenzia → Integrazioni → Configurazione → Composio e “Testa connessione”.
+d823	Nel sub-account App → Composio: cerca l'app, “Connetti”. L'accesso avviene su Composio, poi torni su HyperLevel.
+d824	Nei workflow usa l'azione “Esegui azione app (Composio)” o il trigger “Evento app (Composio)”.
+d825	Nessuna chiave Composio
+d826	Pronto – ancora nessuna app connessa
+d827	1 app: {v0}
+d828	Chiave dell'agenzia {v0}
+d829	Chiave dell'agenzia {v0} (ambiente)
+d830	Bot Telegram nella posta in arrivo: messaggi, foto, messaggi vocali, documenti; deep link t.me/<bot>?start=<kampagne> come fonte di lead.
+d831	Bot token da @BotFather in Impostazioni → Altri canali, poi “Imposta webhook”.
+d832	Nessun bot token
+d833	Webhook non ancora impostato
+d834	Bot per il server della tua community: messaggi diretti, canali scelti e /support arrivano nella posta in arrivo, le risposte tornano indietro.
+d835	Bot token dal Discord Developer Portal (Message Content Intent attivo) in Impostazioni → Altri canali.
+d836	Slack (team)
+d837	Nuovi messaggi dei clienti come thread in un canale Slack; le risposte nel thread tornano al cliente.
+d838	Bot token (xoxb-…), ID canale e Signing Secret, oppure solo l'indirizzo di un Incoming Webhook, in Impostazioni → Altri canali.
+d839	Non configurato
+d840	Notifiche via webhook
+d841	Risposte da Slack attive
+d842	Solo notifiche: manca il Signing Secret per le risposte
+d843	Provider email (Resend, Postmark, SES, Brevo, Mailgun)
+d844	Invio transazionale tramite API email con esiti di consegna (consegnata, bounce, spam → “Non disturbare”) e, se vuoi, email in entrata via webhook.
+d845	Chiave API del provider e indirizzo mittente verificato in Impostazioni → Email e SMS; inserisci l'indirizzo webhook nel pannello del provider.
+d846	SMTP attivo
+d847	Nessun provider API scelto
+d848	{v0} incompleto
+d849	Gli esiti arrivano
+d850	ancora nessun esito di consegna
+d851	Provider SMS (seven.io, Bird, Vonage, Plivo)
+d852	SMS tramite provider europei e internazionali al posto di Twilio, con rapporti di consegna e SMS in entrata.
+d853	Accesso API del provider e mittente in Impostazioni → Email e SMS; inserisci l'indirizzo webhook nel pannello del provider.
+d854	Twilio attivo
+d855	Gateway HTTP attivo
+d856	Web push ai contatti
+d857	I visitatori dei funnel consentono le notifiche del browser; azione workflow “Push al contatto”.
+d858	Nessuna: basta attivarlo in Impostazioni → Altri canali (chiavi VAPID proprie).
+d859	Disattivato
+d860	{v0} iscrizioni, {v1} con contatto
+d861	Nango (app OAuth proprie)
+d862	Centinaia di API con accesso tramite Nango (cloud o self-hosted): app OAuth proprie dell'agenzia, connessione per sub-account, chiamate API via proxy nei workflow, per l'IA e tramite MCP.
+d863	Agenzia: indirizzo Nango + Secret Key in Agenzia → Integrazioni → Configurazione → Nango e, per ogni provider, un'app OAuth nella dashboard Nango. Sub-account: solo “Connetti” in App → Nango.
+d864	Crea un account su Nango Cloud o installa Nango sul tuo server (docker compose --profile nango).
+d865	Nella dashboard Nango crea per ogni provider un'integrazione con la tua app OAuth (client ID/secret).
+d866	In HyperLevel inserisci indirizzo e Secret Key in Agenzia → Integrazioni → Configurazione → Nango, poi “Testa connessione”.
+d867	Nel sub-account App → Nango: scegli l'integrazione, “Connetti”. Poi usa il passaggio workflow “Chiamata API tramite Nango”.
+d868	Nango non configurato
+d869	Connessi: {v0} ({v1})
+d870	Pronto – ancora niente di connesso
+d871	Nessun accesso Nango
+d872	Server MCP esterni
+d873	Qualsiasi server MCP (GitHub, Notion, Linear, Atlassian, Zapier, Make, Stripe, Supabase, Sentry, Cloudflare, AnythingMCP…) come strumenti per i workflow, l'agente IA e Claude/Codex tramite /mcp di HyperLevel.
+d874	Indirizzo del server e, a seconda del server, token o “Connetti” (OAuth) in Agenzia → Server MCP o App → Server MCP; autorizza i singoli strumenti.
+d875	Pronto – ancora nessun server MCP
+d876	1 server con 1 strumento
+d877	1 server con {v0} strumenti
+d878	{v0} server con {v1} strumenti
+d879	1 server – ancora nessuno strumento autorizzato
+d880	{v0} server – ancora nessuno strumento autorizzato
+d881	1 server dell'agenzia
+d882	{v0} server dell'agenzia
+d883	Pronto – ancora nessun server dell'agenzia
+d884	Sincronizzazione casella: Gmail e Outlook
+d885	Posta in arrivo, inviata e bozze tramite le API ufficiali Gmail e Microsoft Graph, risposte da HyperLevel con la tua casella, archiviazione ed etichette in entrambe le direzioni.
+d886	App OAuth Google/Microsoft dell'agenzia (Agenzia → Integrazioni); connetti in Impostazioni → Email e SMS → Connetti casella. Push facoltativo tramite Pub/Sub o notifiche Graph.
+d887	Nessuna casella connessa
+d888	{v0} casella ({v1})
+d889	{v0} caselle ({v1})
+d890	{v0} casella connessa
+d891	{v0} caselle connesse
+d892	Pronto – connetti una casella in Impostazioni
+d893	Lexware Office (sincronizzazione live)
+d894	sevDesk (sincronizzazione live)
+d895	Trasferisci automaticamente fatture finalizzate e note di credito (contatto, voci, aliquote, PDF) e recupera i pagamenti ricevuti.
+d896	Trasferisci automaticamente fatture finalizzate e note di credito (contatto, voci, aliquote) e recupera i pagamenti ricevuti.
+d897	Chiave API (Lexware Office Public API) in App → Contabilità.
+d898	Token API (sevDesk) in App → Contabilità.
+d899	Non connesso
+d900	In pausa
+d901	Giustificativi con errori: {v0}
+d902	Test non riuscito: {v0}
+d903	Connesso – la chiave può solo inviare, quindi non è possibile verificare il dominio del mittente
+d904	Connesso – le fatture vengono trasferite
+d905	Incompleto
+d906	Salvato
+d907	Connesso
+d908	Connesso come {v0}
+d909	Connesso a {v0}
+d910	Connesso ({v0})
+d911	Integrazione Nango (OAuth invece del token)
+d912	Facoltativo: nome dell'integrazione in Nango (App → Nango). Le chiamate passano così da Nango con OAuth e il campo token resta vuoto.
+d913	ad es. trello
+d914	Notifiche dai workflow direttamente in un canale Slack, senza Composio e senza bot.
+d915	Notifiche dai workflow direttamente in un canale Discord, senza Composio e senza bot.
+d916	URL dell'Incoming Webhook di Slack in App → Connessioni dirette (salvato cifrato).
+d917	URL dell'Incoming Webhook di Discord in App → Connessioni dirette (salvato cifrato).
+d918	In Slack: api.slack.com/apps → crea un'app → attiva “Incoming Webhooks” → “Add New Webhook to Workspace” → scegli il canale.
+d919	Inserisci l'URL del webhook in App → Connessioni dirette → Slack e testalo.
+d920	Nel workflow aggiungi il passaggio “Notifica a Slack/Discord”.
+d921	In Discord: Impostazioni server o Modifica canale → Integrazioni → Webhook → “Nuovo webhook” → copia l'URL.
+d922	Inseriscilo in App → Connessioni dirette → Discord e testalo.
+d923	URL Incoming Webhook
+d924	Slack → Apps → “Incoming Webhooks” → scegli il canale → copia l'URL del webhook.
+d925	Discord → Modifica canale → Integrazioni → Webhook → Nuovo webhook → copia l'URL.
+d926	Notifica a Slack/Discord
+d927	Slack: inviato
+d928	Discord: inviato
+d929	Aggiungi a una pagina Notion note, info sui lead o testi IA dai workflow, con il tuo token di integrazione.
+d930	Token di integrazione interna (secret_…/ntn_…) e pagina predefinita in App → Connessioni dirette; la pagina deve essere condivisa con l'integrazione.
+d931	notion.so/my-integrations: crea una nuova integrazione interna e copia il secret.
+d932	Apri la pagina di destinazione in Notion → ••• → Connections → aggiungi l'integrazione.
+d933	Inserisci token e link della pagina in App → Connessioni dirette → Notion e testali.
+d934	Token di integrazione
+d935	notion.so/my-integrations → Nuova integrazione (interna) → “Internal Integration Secret”.
+d936	Pagina predefinita (link o ID)
+d937	Sulla pagina: ••• → Connessioni → aggiungi la tua integrazione.
+d938	Aggiungi alla pagina Notion
+d939	Pagina raggiungibile
+d940	Esporta i contatti in un foglio Google o importali da uno, tramite l'app OAuth Google dell'agenzia.
+d941	Connetti con Google in App → Connessioni dirette (serve l'app OAuth Google dell'agenzia con l'URI di reindirizzamento aggiuntivo …/oauth/google/sheets/callback).
+d942	Agenzia: nella Google Cloud Console attiva la Google Sheets API e aggiungi all'app OAuth l'URI di reindirizzamento https://<deine-domain>/oauth/google/sheets/callback.
+d943	Nel sub-account App → Connessioni dirette → Google Sheets → “Connetti con Google”.
+d944	L'esportazione crea un nuovo foglio (o una nuova scheda); l'importazione legge la prima riga come nomi delle colonne (email, nome, telefono…).
+d945	Connesso: {v0}
+d946	Account Google
+d947	Pronto – connetti con Google
+d948	Manca l'app OAuth Google (agenzia)
+d949	Slack (bot token)
+d950	Pubblica messaggi in qualsiasi canale Slack con un bot token invece di un URL webhook per canale.
+d951	Bot token (xoxb-…) di un'app Slack con chat:write in App → Connessioni dirette; facoltativo un canale predefinito.
+d952	api.slack.com/apps: nuova app → OAuth & Permissions → Bot Token Scope “chat:write” (e “chat:write.public” per i canali senza invito) → installa l'app.
+d953	Inserisci qui il “Bot User OAuth Token” (xoxb-…) e, se vuoi, un canale predefinito come #vendite.
+d954	Nel workflow “Slack: messaggio nel canale”: canale e testo con segnaposto.
+d955	Bot token
+d956	Canale predefinito
+d957	Nome del canale con # o ID del canale.
+d958	#vendite o C0123456
+d959	Slack: messaggio nel canale
+d960	Connesso come {v0} in {v1}
+d961	Pubblica messaggi come card in un canale Teams tramite Workflows/Incoming Webhook.
+d962	URL webhook del canale (Teams → canale → Workflows “Pubblica in un canale quando viene ricevuta una richiesta webhook”) in App → Connessioni dirette.
+d963	In Teams, nel canale: ••• → Workflows → configura “Pubblica in un canale quando viene ricevuta una richiesta webhook” (oppure, se ancora disponibile, il connettore “Incoming Webhook”).
+d964	Inserisci qui l'URL generato e clicca su “Testa connessione”.
+d965	Nel workflow “Teams: messaggio nel canale”.
+d966	URL webhook
+d967	Teams: messaggio nel canale
+d968	Messaggio di prova inviato
+d969	Crea card nelle liste Trello, ad es. per ogni nuovo ordine.
+d970	Chiave API e token (trello.com/power-ups/admin) in App → Connessioni dirette; facoltativo l'ID della lista predefinita.
+d971	trello.com/power-ups/admin → nuovo Power-Up → API key; lì genera un “Token”.
+d972	Inserisci qui chiave e token; l'ID della lista si trova nel JSON di una card (…/c/…​.json → idList) o tramite l'API Trello.
+d973	Nel workflow “Trello: crea card”.
+d974	Chiave API
+d975	Lista predefinita (ID)
+d976	Trello: crea card
+d977	Crea attività nei progetti Asana.
+d978	Token di accesso personale (app.asana.com/0/my-apps) in App → Connessioni dirette; facoltativi progetto predefinito e workspace.
+d979	app.asana.com → immagine del profilo → Le mie impostazioni → App → “Token di accesso personale” → nuovo token.
+d980	Inserisci qui il token; l'ID del progetto (gid) si ricava dall'URL del progetto: …/0/<projekt-gid>/list.
+d981	Nel workflow “Asana: crea attività”.
+d982	Token di accesso
+d983	Progetto predefinito (gid)
+d984	Workspace (gid, solo senza progetto)
+d985	Asana: crea attività
+d986	Crea attività nelle liste ClickUp.
+d987	Token API personale (ClickUp → Impostazioni → App, inizia con pk_) in App → Connessioni dirette; facoltativa la lista predefinita.
+d988	ClickUp → Avatar → Impostazioni → App → genera un “API Token” (pk_…).
+d989	ID della lista: nell'URL della lista o con “Copia link” (…/li/<id>).
+d990	Nel workflow “ClickUp: crea attività”.
+d991	Token API
+d992	ClickUp: crea attività
+d993	Crea o aggiorna record nelle tabelle Airtable.
+d994	Personal Access Token (airtable.com/create/tokens, permessi data.records:read e :write) e Base ID (app…) in App → Connessioni dirette.
+d995	airtable.com/create/tokens: crea un token con “data.records:read” e “data.records:write” per la tua base.
+d996	Il Base ID (app…) si trova nell'URL della base o nella documentazione API.
+d997	Nel workflow “Airtable: crea/aggiorna record”.
+d998	Personal Access Token
+d999	Base predefinita (ID)
+d1000	Airtable: crea record

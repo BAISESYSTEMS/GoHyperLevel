@@ -1,0 +1,76 @@
+d1077	Addebito diretto base (CORE)
+d1078	Addebito diretto tra imprese (B2B)
+d1079	Ricorrente
+d1080	Una tantum
+d1081	Primo addebito diretto
+d1082	Addebito diretto successivo
+d1083	Addebito diretto una tantum
+d1084	Ultimo addebito diretto
+d1085	In attesa di firma
+d1086	Attivo
+d1087	Bloccato
+d1088	Revocato
+d1089	Scaduto
+d1090	Utilizzato (una tantum)
+d1091	Terminato (ultimo addebito diretto)
+d1092	Prenotificato
+d1093	Presentata
+d1094	Pagato
+d1095	Insoluto
+d1096	Rimosso
+d1097	Bozza
+d1098	Completata
+d1099	Scartata
+d1100	Addebito diretto
+d1101	Bonifico
+d1102	Fondi insufficienti
+d1103	Rimborso su richiesta del pagante (opposizione)
+d1104	Il pagante si è opposto (senza indicare motivi)
+d1105	Motivo non indicato (banca)
+d1106	IBAN errato
+d1107	Conto estinto
+d1108	Conto bloccato
+d1109	Il pagante è un consumatore (addebito diretto tra imprese non possibile)
+d1110	Addebito diretto non consentito su questo conto
+d1111	Operazione di pagamento non valida
+d1112	Presentazione duplicata
+d1113	Creditore sconosciuto (verifica l'identificativo del creditore)
+d1114	Nessun mandato valido
+d1115	Dati del mandato mancanti o errati
+d1116	Pagante deceduto
+d1117	BIC errato
+d1118	Motivi normativi (conto del pagante)
+d1119	Motivi normativi (nome/indirizzo del pagante)
+d1120	Motivi normativi (nome/indirizzo del creditore)
+d1121	Motivi normativi
+d1122	Servizio specifico della banca (ad es. blocco degli addebiti diretti)
+d1123	Banca del creditore non raggiungibile
+d1124	Banca del pagante non raggiungibile
+d1125	File non valido
+d1126	Richiamo dopo una richiesta di storno
+d1127	Manca l'identificativo del creditore (SEPA → Impostazioni)
+d1128	L'identificativo del creditore non è valido
+d1129	Conto del beneficiario: {v0}
+d1130	Manca l'IBAN del beneficiario (SEPA → Impostazioni o impostazioni delle fatture)
+d1131	Manca il nome del beneficiario
+d1132	Manca l'IBAN
+d1133	L'IBAN non è valido (cifre di controllo o lunghezza errate)
+d1134	Addebito diretto SEPA non disponibile per i conti in {v0}
+d1135	Gli addebiti diretti sono possibili solo in euro (fattura in {v0})
+d1136	Mandato scaduto (36 mesi senza incassi)
+d1137	Mandato senza data della firma
+d1138	IBAN del mandato non valido
+d1139	Mandato una tantum: è possibile un solo addebito diretto
+d1140	Scadenza non prima del {v0} (giorni di prenotifica: {v1}, più un giorno lavorativo bancario di anticipo)
+d1141	{v0} non è un giorno lavorativo bancario (TARGET2). Il prossimo: {v1}
+d1142	La fattura {v0} non è incassabile (nessun mandato attivo, già in una distinta o non in sospeso)
+d1143	Fattura {v0}: {v1}
+d1144	Scegli almeno una fattura
+d1145	Senza indirizzo email, comunica tu la prenotifica: {v0}
+d1146	IBAN del fornitore non valido
+d1147	Manca l'IBAN del fornitore (inseriscilo nel giustificativo)
+d1148	Giustificativo in {v0}
+d1149	Manca l'importo
+d1150	Nessun contatto
+d1151	Il contatto non ha un indirizzo email: condividi tu il link
+d1152	Invio non riuscito

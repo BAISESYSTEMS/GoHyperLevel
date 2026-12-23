@@ -1,0 +1,152 @@
+d3095	Manca il manifest.
+d3096	Passaggi: {v0}
+d3097	Manca il giudizio.
+d3098	eval() non è consentito.
+d3099	Function(...) / new Function non è consentito.
+d3100	__proto__ e constructor.constructor non sono consentiti.
+d3101	WebAssembly non è consentito.
+d3102	importScripts non è consentito.
+d3103	XMLHttpRequest non è consentito: i dati si ottengono solo tramite le funzioni gohigh.
+d3104	fetch() non è consentito: i dati si ottengono solo tramite le funzioni gohigh.
+d3105	WebSocket/EventSource non sono consentiti.
+d3106	import() non è consentito.
+d3107	document.cookie non è consentito.
+d3108	localStorage/sessionStorage/indexedDB non sono consentiti: usa gohigh.storage.
+d3109	navigator.sendBeacon/serviceWorker/geolocation/mediaDevices/clipboard non sono consentiti.
+d3110	WebRTC non è consentito.
+d3111	Worker e Cache API non sono consentiti.
+d3112	window.open non è consentito: usa gohigh.navigate("contacts/…").
+d3113	location.* non è consentito: usa gohigh.navigate("contacts/…").
+d3114	L'accesso a top/parent/opener non è consentito.
+d3115	postMessage non è consentito: della connessione con HyperLevel si occupano le funzioni gohigh.
+d3116	document.write/domain non sono consentiti.
+d3117	Atomics/SharedArrayBuffer non sono consentiti.
+d3118	Gli indirizzi javascript: non sono consentiti.
+d3119	Non è possibile creare iframe/object/embed/script/link/meta/base.
+d3120	require() non esiste nella sandbox.
+d3121	Niente import/export: lo script viene eseguito come script semplice.
+d3122	process e Buffer non esistono nella sandbox.
+d3123	Nella sandbox non ci sono timer: attendi le chiamate gohigh con await.
+d3124	I dati binari (ArrayBuffer, typed arrays) non esistono nella sandbox.
+d3125	Il manifest è troppo grande ({v0} di {v1} caratteri).
+d3126	L'interfaccia è troppo grande ({v0} di {v1} KB).
+d3127	Il codice server è troppo grande ({v0} di {v1} KB).
+d3128	I passaggi sono troppo grandi ({v0} di {v1} KB).
+d3129	Il plugin nel complesso è troppo grande (al massimo {v0} KB).
+d3130	Il manifest prevede un'interfaccia (page, panels o widgets), ma ui_html è vuoto.
+d3131	ui_html è impostato, ma il manifest non ha né page né panels né widgets.
+d3132	La logica server è disattivata dalle regole: azioni e job non sono possibili.
+d3133	Le regole consentono solo passaggi dichiarativi (server.mode "declarative"), nessuno script.
+d3134	La sandbox per script non è disponibile su questo server (modello di permessi di Node): usa server.mode "declarative".
+d3135	server.mode è "script", ma server_js è vuoto.
+d3136	L'azione “{v0}” è nel manifest, ma server_js non chiama gohigh.action('{v1}',…).
+d3137	Il job “{v0}” è nel manifest, ma server_js non chiama gohigh.job('{v1}',…).
+d3138	È impostato codice server o ci sono passaggi, ma il manifest non ha azioni né job.
+d3139	server_js non viene eseguito con server.mode "declarative".
+d3140	Interfaccia: {v0}
+d3141	Codice server: {v0}
+d3142	Interfaccia: <{v0}> non è consentito (solo un frammento di body senza iframe/object/embed/base/meta/link).
+d3143	Interfaccia: <script type="module"> non è consentito.
+d3144	Interfaccia: gli indirizzi javascript: non sono consentiti.
+d3145	Interfaccia: srcdoc, formaction, http-equiv e ping non sono consentiti.
+d3146	Interfaccia: <form action> non è consentito. Passa i dati inseriti a gohigh con JavaScript.
+d3147	Interfaccia: @import ed expression() nel CSS non sono consentiti.
+d3148	Indirizzo esterno {v0}: gli host devono essere elencati nel manifest sotto externalHosts (e un admin deve approvarli).
+d3149	L'host {v0} non è approvato: un admin può consentirlo in {v1} → Regole.
+d3150	Il codice server non ha accesso alla rete: al suo interno non sono consentiti indirizzi.
+d3151	Gestisci i link alle pagine interne con gohigh.navigate("contacts/…") invece di href.
+d3152	Funzione sconosciuta {v0}: sono disponibili solo le funzioni del riferimento.
+d3153	{v0}() richiede il permesso “{v1}” nel manifest (scopes).
+d3154	Il permesso “{v0}” non è utilizzato nel codice: richiedi solo ciò che serve.
+d3155	Il manifest deve essere un oggetto.
+d3156	Campo sconosciuto nel manifest: {v0}
+d3157	Manca il nome (2–60 caratteri).
+d3158	Nome breve (slug): solo a-z, 0-9 e -, 2–40 caratteri.
+d3159	Icona (icon): solo a-z, 0-9 e -.
+d3160	Indica la versione nel formato 1.0.0.
+d3161	Manca la descrizione (almeno una frase).
+d3162	La categoria “{v0}” non esiste ({v1}).
+d3163	scopes deve essere una lista.
+d3164	Al massimo {v0} permessi.
+d3165	Permesso sconosciuto: {v0}
+d3166	entries deve essere un oggetto.
+d3167	Punto di ingresso sconosciuto: {v0}
+d3168	entries.page deve essere un oggetto.
+d3169	entries.{v0} deve essere una lista.
+d3170	Al massimo {v0} voci in entries.{v1}.
+d3171	entries.{v0}[{v1}] non è un oggetto.
+d3172	entries.{v0}[{v1}].id: a-z, 0-9 e _, deve iniziare con una lettera.
+d3173	entries.{v0}: id “{v1}” duplicato.
+d3174	entries.panels[].on deve essere contact o deal.
+d3175	Azione {v0}: chiave del campo “{v1}” non valida.
+d3176	Job {v0}: every deve essere hourly, daily o weekly.
+d3177	Job {v0}: indica at nel formato HH:MM.
+d3178	Job {v0}: weekday da 0 (domenica) a 6.
+d3179	Serve almeno un punto di ingresso (page, panels, widgets, actions o jobs).
+d3180	server.mode deve essere script o declarative.
+d3181	Azioni e job richiedono server.mode (script o declarative).
+d3182	externalHosts deve essere una lista.
+d3183	Al massimo {v0} host esterni.
+d3184	Host non valido: {v0}
+d3185	steps: atteso { actions: {…}, jobs: {…} }.
+d3186	steps.{v0}.{v1}: mancano i passaggi (attesa una lista).
+d3187	steps.{v0}.{v1}: non è nel manifest.
+d3188	{v0}: attesa una lista di passaggi.
+d3189	{v0}: annidamento troppo profondo (al massimo {v1} livelli).
+d3190	{v0}: non è un oggetto passaggio.
+d3191	{v0}: funzione sconosciuta “{v1}”.
+d3192	{v0}: {v1} richiede il permesso “{v2}” nel manifest.
+d3193	{v0}: “as” non è un nome valido.
+d3194	{v0}: foreach richiede un percorso come "res.contacts".
+d3195	{v0}: manca “as” (nome della variabile del ciclo).
+d3196	{v0}: if richiede { path, op ({v1}), value }.
+d3197	{v0}: set richiede un nome.
+d3198	{v0}: passaggio sconosciuto (op, foreach, if, set o result).
+d3199	Troppi passaggi (al massimo {v0}).
+d3200	Nessun passaggio per “{v0}”.
+d3201	Troppe chiamate (al massimo {v0}).
+d3202	La logica server per i plugin è disattivata (regole).
+d3203	Gli script sono disattivati dalle regole: funzionano solo i plugin dichiarativi.
+d3204	La sandbox per script non è disponibile su questo server: {v0}
+d3205	Questo plugin non ha logica server.
+d3206	Autotest interfaccia: {v0}
+d3207	Autotest {v0}: {v1}
+d3208	Autotest {v0} (dati di esempio): {v1}: {v2}
+d3209	Autotest {v0}: chiamata non consentita – {v1}
+d3210	Autotest {v0} “{v1}”: chiamata non consentita – {v2}
+d3211	Autotest {v0} “{v1}”: {v2}{v3}
+d3212	 (con dati di esempio: verifica i casi senza dati)
+d3213	interrotto
+d3214	Tempo limite superato ({v0} secondi).
+d3215	Impossibile avviare la sandbox: {v0}
+d3216	Limite di memoria superato.
+d3217	La sandbox si è chiusa in modo imprevisto ({v0}).{v1}
+d3218	Node {v0}: il modello di permessi (--permission) richiede Node 22 o successivo.
+d3219	Avvio non riuscito: {v0}
+d3220	La sandbox non risponde (tempo limite).
+d3221	La sandbox si è chiusa prima di rispondere (Node senza --permission?).
+d3222	Nessuna risposta
+d3223	È possibile leggere file
+d3224	È possibile scrivere file
+d3225	È possibile avviare processi
+d3226	È possibile avviare worker
+d3227	La rete (net) è aperta
+d3228	La rete (http) è aperta
+d3229	La rete (UDP) è aperta
+d3230	Il DNS è aperto
+d3231	Il plugin vede process/require/fetch
+d3232	Nel plugin è possibile usare eval/Function
+d3233	xhigh → high (modello sconosciuto, livello sicuro più alto)
+d3234	{v0} → high (livello minimo dell'Officina).
+d3235	{v0} → {v1}, non supportato dal modello
+d3236	{v0} → high (livello minimo dell'Officina). {v1} → {v2}, non supportato dal modello
+d3237	IA: {v0} · livello di ragionamento basso
+d3238	IA: {v0} · livello di ragionamento basso ({v1})
+d3239	IA: {v0} · livello di ragionamento medio
+d3240	IA: {v0} · livello di ragionamento medio ({v1})
+d3241	IA: {v0} · livello di ragionamento alto
+d3242	IA: {v0} · livello di ragionamento alto ({v1})
+d3243	IA: {v0} · livello di ragionamento massimo (xhigh)
+d3244	IA: {v0} · livello di ragionamento massimo (xhigh) ({v1})
+d3245	IA: {v0} · livello di ragionamento non inviato
+d3246	IA: {v0} · livello di ragionamento non inviato ({v1})
