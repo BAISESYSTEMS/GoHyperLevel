@@ -9,6 +9,7 @@ import { dataText, type DataDict, type DataLang } from '../data.js';
  * Plugin names, descriptions, wishes, AI plans and summaries, sample data and AI prompts stay German (user data / prompts).
  */
 export const WERKSTATT_TEXTS: DataDict = {
+  name: 'WERKSTATT_TEXTS',
   en: {
     'Wird analysiert': 'Being analysed',
     'Plan liegt vor': 'Plan ready',

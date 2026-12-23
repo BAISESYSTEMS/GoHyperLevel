@@ -1,9 +1,9 @@
 import type { DeptPalette, ThemeId } from '../../../server/services/appearance-model';
-import { alpha, deriveAccent, ensureContrast, isHex, mix } from './color';
+import { alpha, contrast, deriveAccent, ensureContrast, isHex, mix } from './color';
 import { DEPTS, deptColors } from './depts';
 import { THEMES, themeById, type ModeTokens } from './themes';
 import { spatialVars } from '../xr/tokens';
-import { STYLE_DEFAULTS, backdropTint, imageVeil, styleVars, type StyleInput } from './look';
+import { AIRY_FIELD, STYLE_DEFAULTS, backdropTint, imageVeil, over, styleVars, type StyleInput } from './look';
 
 /**
  * Turns a theme, an accent and a department palette into CSS custom properties. The generated
@@ -26,8 +26,8 @@ export interface LookInput {
 }
 
 /** The sidebar's colours: the theme's own, or the page's for the "nahtlos" sidebar (text on bg is ≥ 4.5:1 in every theme). */
-export function sideTokens(look: Pick<LookInput, 'theme' | 'style'>, dark: boolean): { side: string; sideText: string } {
-  const k = modeTokens(look.theme, dark);
+export function sideTokens(look: Pick<LookInput, 'theme' | 'style' | 'spatial'>, dark: boolean): { side: string; sideText: string } {
+  const k = lookTokens(look, dark);
   return look.style?.side_style === 'blend' ? { side: k.bg, sideText: k.text } : { side: k.side, sideText: k.sideText };
 }
 
@@ -44,12 +44,18 @@ export function modeTokens(theme: ThemeId, dark: boolean): ModeTokens {
   return dark ? t.dark : t.light;
 }
 
+/** The theme's tokens as this look uses them: Luftig has no borders, so its page must differ from the cards (the theme "Kontrast" is white on white). */
+export function lookTokens(look: Pick<LookInput, 'theme' | 'style' | 'spatial'>, dark: boolean): ModeTokens {
+  const k = modeTokens(look.theme, dark);
+  return look.style?.surface === 'airy' && !look.spatial && contrast(k.bg, k.panel) < 1.03 ? { ...k, bg: over(k.panel, k.text, AIRY_FIELD) } : k;
+}
+
 /** Status colours (ok / error / warning) as text: the starting points, made readable on each theme below. */
 const STATUS = { light: { green: '#047857', red: '#dc2626', yellow: '#b45309' }, dark: { green: '#10b981', red: '#f87171', yellow: '#f59e0b' } };
 
 /** Every CSS variable of a look in one mode. */
 export function buildVars(look: LookInput, dark: boolean): Record<string, string> {
-  const k = modeTokens(look.theme, dark);
+  const k = lookTokens(look, dark);
   const accent = resolveAccent(look, dark);
   const a = deriveAccent(accent, { panel: k.panel, bg: k.bg, text: k.text }, dark);
   const { side, sideText } = sideTokens(look, dark);
@@ -87,6 +93,8 @@ export function buildVars(look: LookInput, dark: boolean): Record<string, string
     'color-scheme': dark ? 'dark' : 'light',
   };
   Object.assign(v, styleVars(look.style ?? STYLE_DEFAULTS, dark));
+  // Luftig: what still draws a line (lists inside cards, charts) draws a fainter one.
+  if (look.style?.surface === 'airy' && !look.spatial) v['--line'] = mix(k.line, k.panel, 0.4);
   if (look.spatial) Object.assign(v, spatialVars(k, a, dark));
   const colors = deptColors(look.palette, dark, accent, { side, panel: k.panel, bg: k.bg });
   for (const d of DEPTS) {

@@ -4,14 +4,14 @@ import { dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 // @ts-expect-error – plain .mjs script without type declarations
 import { checkTranslations, readRegistry, scanSource } from '../scripts/i18n-check.mjs';
+import { UI_LANGS } from '../server/i18n/lang';
 import { pickLocale as serverPick } from '../server/modules/language';
-import { fmtMoney, getLocale, interpolate, intlLocale, pickLocale, preloadLocale, serverText, setLocale, tr } from '../web/src/i18n';
-import { CATALOGS } from '../web/src/i18n/catalogs';
-import { NAMESPACES } from '../web/src/i18n/registry';
+import { catalogsOf, fmtMoney, fmtNumber, getLocale, interpolate, intlLocale, isRtl, localeNames, pickLocale, serverText, setLocale, tr } from '../web/src/i18n';
+import { LOCALES, NAMESPACES, type Namespace } from '../web/src/i18n/registry';
 import { startTestApp } from './helpers';
 
 /**
- * The English UI, phase 1 (docs/translating.md): the language layer in the browser, the per-user language on the server and
+ * The app in other languages (docs/translating.md): the language layer in the browser, the per-user language on the server and
  * `npm run i18n:check` (scripts/i18n-check.mjs), which keeps the namespaces declared complete complete.
  */
 
@@ -38,9 +38,11 @@ describe('the repository', () => {
   it('the registry the check reads is the one the app loads (languages, namespaces, catalog chunks)', () => {
     const reg = readRegistry();
     expect(reg.source).toBe('de');
-    expect(reg.locales).toEqual(['de', 'en', 'es']);
+    // the web app and the server name the same languages in the same order
+    expect(reg.locales).toEqual([...UI_LANGS]);
+    expect(Object.keys(LOCALES)).toEqual([...UI_LANGS]);
     expect(Object.keys(reg.namespaces).sort()).toEqual(Object.keys(NAMESPACES).sort());
-    expect(Object.keys(reg.catalogs.en).sort()).toEqual(Object.keys(CATALOGS.en).sort());
+    for (const l of UI_LANGS.filter((x) => x !== 'de')) expect(Object.keys(reg.catalogs[l]).sort(), l).toEqual(Object.keys(NAMESPACES).filter((ns) => reg.catalogs.en[ns]).sort());
     // phase 1: shell, sign-in and the main areas are declared complete
     for (const ns of ['core', 'shell', 'login', 'dashboard', 'contacts', 'deals', 'inbox', 'calendar', 'settings', 'invoices']) expect(reg.namespaces[ns]?.complete, ns).toBe(true);
     // phase 2: workflows, marketing, builders, projects, reports, helpdesk, social, wiki/chat, courses
@@ -91,20 +93,51 @@ describe('the language layer', () => {
     expect(serverText('Nicht angemeldet')).toBe('Nicht angemeldet');
   });
 
-  it('every English catalog loads and holds only strings or plural forms with "other"', async () => {
-    await preloadLocale('en', Object.keys(CATALOGS.en) as (keyof typeof CATALOGS.en)[]);
-    for (const [ns, load] of Object.entries(CATALOGS.en)) {
-      const cat = (await load!()).default;
-      expect(Object.keys(cat).length, ns).toBeGreaterThan(5);
-      for (const [k, v] of Object.entries(cat)) expect(typeof v === 'string' || (typeof v === 'object' && typeof v.other === 'string'), `${ns}: ${k}`).toBe(true);
+  it('every catalog of every language loads the way the app does and holds only strings or plural forms with "other"', async () => {
+    const known = readRegistry().catalogs;
+    for (const l of UI_LANGS.filter((x) => x !== 'de')) {
+      const load = await catalogsOf(l);
+      for (const ns of Object.keys(known[l]) as Namespace[]) {
+        const cat = (await load(ns)).default;
+        expect(Object.keys(cat).length, `${l}/${ns}`).toBeGreaterThan(5);
+        for (const [k, v] of Object.entries(cat)) if (!(typeof v === 'string' || (typeof v === 'object' && typeof v.other === 'string'))) expect.fail(`${l}/${ns}: ${k}`);
+      }
     }
+  }, 120_000);
+
+  it('Arabic mirrors the page and keeps western digits and the Gregorian calendar, whatever region the browser names', async () => {
+    const html = { lang: '', dir: '' };
+    const had = Object.getOwnPropertyDescriptor(globalThis, 'document');
+    Object.defineProperty(globalThis, 'document', { value: { documentElement: html }, configurable: true });
+    try {
+      await setLocale('ar', { remember: false });
+      expect(html).toEqual({ lang: 'ar', dir: 'rtl' });
+      expect(isRtl()).toBe(true);
+      expect(intlLocale()).toMatch(/^ar-[A-Z]{2}-u-ca-gregory-nu-latn$/);
+      expect(fmtNumber(1234.5)).toMatch(/^1,234\.5$/);
+      await setLocale('en', { remember: false });
+      expect(html).toEqual({ lang: 'en', dir: 'ltr' });
+      expect(isRtl()).toBe(false);
+    } finally {
+      await setLocale('de', { remember: false });
+      if (had) Object.defineProperty(globalThis, 'document', had);
+      else delete (globalThis as any).document;
+    }
+  });
+
+  it('the menus name every language in itself', () => {
+    expect(localeNames().map((l) => l.id)).toEqual([...UI_LANGS]);
+    expect(new Set(localeNames().map((l) => l.name)).size).toBe(UI_LANGS.length);
+    for (const l of UI_LANGS) expect(Intl.getCanonicalLocales(LOCALES[l].intl), l).toHaveLength(1);
   });
 
   it('picks the first supported language of a list, German when none matches', () => {
     expect(pickLocale(['en-US', 'de'])).toBe('en');
-    expect(pickLocale(['fr-FR', 'de-AT'])).toBe('de');
-    expect(pickLocale(['fr', 'it'])).toBe('de');
-    expect(pickLocale(['fr', 'es-MX'])).toBe('es');
+    expect(pickLocale(['fr-FR', 'de-AT'])).toBe('fr');
+    expect(pickLocale(['ja-JP', 'de-AT'])).toBe('ja');
+    expect(pickLocale(['nl-NL', 'de-AT'])).toBe('de');
+    expect(pickLocale(['nl', 'sv'])).toBe('de');
+    expect(pickLocale(['nl', 'es-MX'])).toBe('es');
     expect(pickLocale(undefined)).toBe('de');
   });
 });
@@ -120,11 +153,13 @@ describe('the language preference on the server', () => {
   it('reads Accept-Language with weights for the login page', async () => {
     expect(serverPick('en-US,en;q=0.9,de;q=0.8')).toBe('en');
     expect(serverPick('de-CH;q=0.5, en;q=0.8')).toBe('en');
-    expect(serverPick('fr-FR,fr;q=0.9')).toBe('de');
+    expect(serverPick('fr-FR,fr;q=0.9')).toBe('fr');
+    expect(serverPick('ja-JP,ja;q=0.9')).toBe('ja');
+    expect(serverPick('nl-NL,nl;q=0.9')).toBe('de');
     expect(serverPick('en;q=0, de')).toBe('de');
     expect(serverPick(undefined)).toBe('de');
     const r = await (await t.api.raw('/api/language', { headers: { 'accept-language': 'en-GB,en;q=0.9' } })).json();
-    expect(r).toEqual({ lang: 'en', locales: ['de', 'en', 'es'] });
+    expect(r).toEqual({ lang: 'en', locales: [...UI_LANGS] });
     const de = await (await t.api.raw('/api/language')).json();
     expect(de.lang).toBe('de');
   });
@@ -136,7 +171,7 @@ describe('the language preference on the server', () => {
     const me = (await t.api.get('/api/me')).data.user;
     expect(me.lang).toBe('en');
     expect(me.role).toBe('admin'); // the hook adds fields, it never replaces the core ones
-    expect((await t.api.put('/api/me/language', { lang: 'fr' })).status).toBe(400);
+    expect((await t.api.put('/api/me/language', { lang: 'nl' })).status).toBe(400);
     expect((await t.api.put('/api/me/language', { lang: { evil: 1 } })).status).toBe(400);
     expect((await t.api.put('/api/me/language', { lang: null })).data).toEqual({ lang: null });
     expect((await t.api.get('/api/me')).data.user.lang).toBeNull();
@@ -185,9 +220,9 @@ describe('the check (npm run i18n:check)', () => {
         "export const LOCALES = { de: { name: 'Deutsch', intl: 'de-DE' }, en: { name: 'English', intl: 'en-GB' } } as const;",
         "export const SOURCE_LOCALE = 'de';",
         "export const NAMESPACES = { core: { complete: true, files: [] }, page: { complete: true, files: ['Page.tsx'] }, later: { complete: false, files: ['Later.tsx'] } } as const;",
-        "export const CATALOGS = { en: { core: () => import('./en/core'), page: () => import('./en/page') } };",
       ].join('\n'),
       'web/src/i18n/index.ts': 'export {};\n',
+      'web/src/i18n/catalogs/en.ts': 'export default (ns: string) => import(`../en/${ns}.ts`);\n',
       'web/src/i18n/en/core.ts': "export default { Speichern: 'Save' };\n",
       'web/src/i18n/en/page.ts': "export default { Titel: 'Title', 'Hallo {name}': 'Hello {nam}', Alt: 'Old' };\n",
       'web/src/i18n/en/stray.ts': 'export default {};\n',
@@ -201,7 +236,7 @@ describe('the check (npm run i18n:check)', () => {
         'missing: Neu hier',
         'placeholders: Hallo {name} → Hello {nam}: {nam} is not in the German text',
         'unused: Alt',
-        'registry: catalog file is not registered in CATALOGS.en',
+        'registry: catalog file belongs to no namespace of registry.ts',
       ].sort(),
     );
     // --todo also lists what is left in namespaces that are not declared complete

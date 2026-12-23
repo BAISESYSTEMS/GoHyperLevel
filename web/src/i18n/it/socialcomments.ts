@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** Italian – socialcomments. */
+export default {
+  'Abbrechen': 'Annulla',
+  'Antwort veröffentlicht': 'Risposta pubblicata',
+  'Antworten': 'Rispondi',
+  'Ausblenden': 'Nascondi',
+  'Ausgeblendet': 'Nascosto',
+  'Beitrag öffnen': 'Apri post',
+  'Einblenden': 'Mostra',
+  'Erst oben eine Seite verbinden.': 'Prima connetti una pagina qui sopra.',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'Facebook e Instagram (webhook Meta: pagina “feed”, Instagram “comments”)',
+  'Gespeichert': 'Salvato',
+  'KI-Vorschlag': 'Suggerimento IA',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': 'Nessuna connessione LinkedIn attiva in App → Nango.',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': 'Nessuna connessione YouTube attiva in App → Nango.',
+  'Kommentare im Posteingang': 'Commenti nella posta in arrivo',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': 'I commenti sotto i vostri post arrivano in Conversazioni come canale “Commenti”, con risposta pubblica, opzione per nasconderli e suggerimento IA.',
+  'LinkedIn-Organisation': 'Organizzazione LinkedIn',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'Pagina aziendale LinkedIn (tramite Nango, ogni 15 minuti)',
+  'Organisations-ID, z. B. 12345678': 'ID organizzazione, ad es. 12345678',
+  'Schreibe…': 'Scrittura in corso…',
+  'Sende…': 'Invio in corso…',
+  'Wieder sichtbar': 'Di nuovo visibile',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube (tramite una connessione Nango, ogni 15 minuti)',
+  'Zuletzt abgerufen {when}': 'Ultimo recupero {when}',
+  'ausgeblendet': 'nascosto',
+  'Öffentlich antworten': 'Rispondi pubblicamente',
+  'Öffentlich beantwortet {when}': 'Risposta pubblica inviata {when}',
+  'Öffentliche Antwort unter dem Kommentar …': 'Risposta pubblica sotto il commento…',
+  'Öffentliche Antwort': 'Risposta pubblica',
+} satisfies Catalog;

@@ -107,7 +107,7 @@ export default {
   'Die Spracherkennung des Browsers startet nicht mehr – bitte das Weckwort aus- und wieder einschalten.': 'The browser’s speech recognition no longer starts – please turn the wake word off and on again.',
   // the agent's run in focus mode
   '„{text}“': '“{text}”',
-  'Per Stimme bestätige ich nichts – bitte selbst auf „Ausführen“ tippen.': 'I never confirm by voice – please tap “Ausführen” yourself.',
+  'Per Stimme bestätige ich nichts – bitte selbst auf „Ausführen“ tippen.': 'I never confirm by voice – please tap “Run” yourself.',
   Stopp: 'Stop',
   'Im Agent-Panel weiterführen': 'Continue in the agent panel',
   // the briefing

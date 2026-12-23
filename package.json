@@ -1,6 +1,6 @@
 {
   "name": "gohigh",
-  "version": "1.0.82",
+  "version": "1.0.83",
   "private": true,
   "description": "The open-source, self-hosted alternative to GoHighLevel and HubSpot: CRM, inbox, funnels, automations, AI, Android app and 340+ MCP tools.",
   "license": "AGPL-3.0-only",
@@ -44,6 +44,7 @@
     "oss:check": "node scripts/oss-check.mjs",
     "docs:check": "node scripts/check-docs.mjs",
     "i18n:check": "node scripts/i18n-check.mjs",
+    "i18n:fill": "node --no-warnings --import tsx scripts/i18n-fill.ts",
     "docs:gen": "node --no-warnings --import tsx scripts/gen-docs.ts",
     "oss:export": "bash scripts/oss-export.sh",
     "screenshots": "node scripts/screenshots.mjs",

@@ -258,7 +258,7 @@ Ohne Admin-Daten in `.env` legst du beim ersten Öffnen im Browser dein Admin-Ko
 
 ## Demo-Modus
 
-`PGHL_DEMO_MODE=1` macht aus einer leeren Installation eine öffentliche Demo: erfundene Daten in allen Bereichen, Banner „Demo – Daten werden täglich zurückgesetzt“, Demo-Login auf der Anmeldeseite, nächtliches Zurücksetzen – und **nichts verlässt den Server** (E-Mail, SMS, WhatsApp, Social, Zahlungen, Webhooks und KI werden nur protokolliert). Demo-Daten für Screenshots ohne Demo-Modus: `npm run demo:seed -- --data-dir ./demo-data`. Details: [docs/demo-mode.md](docs/demo-mode.md).
+`PGHL_DEMO_MODE=1` macht aus einer leeren Installation eine öffentliche Demo: erfundene Daten in allen Bereichen, Banner „Demo – Daten werden täglich zurückgesetzt“, Demo-Login auf der Anmeldeseite, nächtliches Zurücksetzen – und **nichts verlässt den Server** (E-Mail, SMS, WhatsApp, Social, Zahlungen, Webhooks und KI werden nur protokolliert). Demo-Daten für Screenshots ohne Demo-Modus: `npm run demo:seed -- --data-dir ./demo-data`. Mit `PGHL_DEMO_LANG=en` entstehen die Demo-Daten auf Englisch. Details: [docs/demo-mode.md](docs/demo-mode.md).
 
 ## Kostenlos E-Mails & SMS senden
 

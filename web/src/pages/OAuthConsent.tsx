@@ -60,7 +60,7 @@ export function OAuthConsent() {
         ) : (
           <>
             <h1>
-              <Icon name="consent" size={22} /> {d.client.name} verbinden?
+              <Icon name="consent" size={22} /> {t('{name} verbinden?', { name: d.client.name })}
             </h1>
             <p className="muted">
               <strong>{d.client.name}</strong> {t('möchte über den MCP-Server auf')} {brand} {t('zugreifen – z. B. Kontakte, Deals, Aufgaben und den Posteingang lesen')}

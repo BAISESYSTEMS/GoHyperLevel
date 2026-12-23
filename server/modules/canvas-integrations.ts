@@ -5,6 +5,7 @@ import { addDaysYmd, ymdInTz } from '../core/time.js';
 import { type CanvasElement, CARD_SIZE, cleanText, elementBox, isId, sceneOutline, unionBox } from '../services/canvas-model.js';
 import { type GraphEdge, type GraphNode, buildGraph, graphOfElements } from '../services/canvas-layout.js';
 import { type OpIn, applyOps, boardElements, freeSpot, graphOps, liftZ, loadBoard, relayoutOps, type BoardRow } from '../services/canvas-store.js';
+import { plain, says } from '../i18n/words.js';
 import { callRoute } from '../services/route-call.js';
 import { DRAW_KINDS, DRAW_SCHEMA, EXPLAIN_SCHEMA, SYSTEM, TASKS_SCHEMA, drawToGraph, wireframeElements } from '../services/canvas-ai.js';
 
@@ -98,30 +99,30 @@ export function workflowGraph(wf: any): { nodes: GraphNode[]; edges: GraphEdge[]
   return { nodes, edges };
 }
 
-const has = (t: string, re: RegExp) => re.test(t.toLowerCase());
+/** „Tag: VIP“, “Etiqueta: VIP” … → VIP. */
+const TAG_NAME = /^.*?(?:tag|étiquettes?|etiquetas?|etichetta|etiket|label|टैग|タグ|태그|علامة|وسم)\s*[:：]?\s*/iu;
 
-/** One flowchart node's text → a workflow step (drafts: people check them in the editor). */
+/** One flowchart node's text → a workflow step (drafts: people check them in the editor). Any interface language (server/i18n/words.ts). */
 function stepFor(text: string): Record<string, any> {
   const t = text.replace(/\s+/g, ' ').trim();
-  const num = Number(t.match(/(\d+)/)?.[1] ?? 1) || 1;
-  if (has(t, /\b(warte|warten|wait|pause)\b/)) return { type: 'wait', mode: 'delay', amount: num, unit: has(t, /stunde|hour/) ? 'hours' : has(t, /minute/) ? 'minutes' : 'days' };
-  if (has(t, /\bsms\b/)) return { type: 'send_sms', body: t };
-  if (has(t, /e-?mail|newsletter|mail\b/)) return { type: 'send_email', subject: t, body: `Hallo {{contact.first_name|du}},\n\n${t}` };
-  if (has(t, /\btag\b|taggen|markier/)) return { type: 'add_tag', tags: [t.replace(/^.*?tag\s*:?\s*/i, '').slice(0, 40) || 'canvas'] };
-  if (has(t, /notiz|note/)) return { type: 'add_note', body: t };
-  if (has(t, /benachrichtig|informier|notify/)) return { type: 'notify', subject: t, body: 'Aus einem Canvas-Flussdiagramm' };
-  if (has(t, /^(ende|end|fertig|abschluss)$/)) return { type: 'end' };
+  const num = Number(plain(t).match(/(\d+)/)?.[1] ?? (/(?:ين|تان)(?!\p{L})/u.test(t) ? 2 : 1)) || 1; // Arabic has a form of its own for two
+  if (says(t, 'wait')) return { type: 'wait', mode: 'delay', amount: num, unit: says(t, 'hours') ? 'hours' : says(t, 'minutes') ? 'minutes' : 'days' };
+  if (/\bsms\b/i.test(t)) return { type: 'send_sms', body: t };
+  if (says(t, 'email')) return { type: 'send_email', subject: t, body: `Hallo {{contact.first_name|du}},\n\n${t}` };
+  if (says(t, 'tag')) return { type: 'add_tag', tags: [t.replace(TAG_NAME, '').slice(0, 40) || 'canvas'] };
+  if (says(t, 'note')) return { type: 'add_note', body: t };
+  if (says(t, 'notify')) return { type: 'notify', subject: t, body: 'Aus einem Canvas-Flussdiagramm' };
+  if (says(t, 'end', 'whole')) return { type: 'end' };
   return { type: 'create_task', title: t.slice(0, 200), description: 'Aus einem Canvas-Flussdiagramm' };
 }
 
 function triggerFor(text: string): { type: string; config: Record<string, unknown> } {
-  const t = text.toLowerCase();
-  if (/formular|form/.test(t)) return { type: 'form.submitted', config: {} };
-  if (/termin|buchung|gebucht|appointment/.test(t)) return { type: 'appointment.booked', config: {} };
-  if (/\btag\b/.test(t)) return { type: 'contact.tag_added', config: {} };
-  if (/deal|opportunit/.test(t)) return { type: 'opportunity.created', config: {} };
-  if (/nachricht|anfrage|message|chat/.test(t)) return { type: 'message.inbound', config: {} };
-  if (/kauf|bezahlt|purchase|bestellung/.test(t)) return { type: 'product.purchased', config: {} };
+  if (says(text, 'form')) return { type: 'form.submitted', config: {} };
+  if (says(text, 'appointment')) return { type: 'appointment.booked', config: {} };
+  if (says(text, 'tag')) return { type: 'contact.tag_added', config: {} };
+  if (says(text, 'deal')) return { type: 'opportunity.created', config: {} };
+  if (says(text, 'message')) return { type: 'message.inbound', config: {} };
+  if (says(text, 'purchase')) return { type: 'product.purchased', config: {} };
   return { type: 'contact.created', config: {} };
 }
 
@@ -158,7 +159,7 @@ export function flowchartToWorkflow(els: CanvasElement[]): { trigger: { type: st
       const t = byId.get(target);
       if (t?.type === 'diamond') {
         const outs = out.get(target) ?? [];
-        const yes = outs.find((o) => /^(ja|yes|true|wahr|ok)/.test(o.label)) ?? outs[0];
+        const yes = outs.find((o) => says(o.label, 'yes', 'start')) ?? outs[0];
         const no = outs.find((o) => o !== yes);
         const branch = (o?: { to: string }) => {
           if (!o || seen.has(o.to)) return [];

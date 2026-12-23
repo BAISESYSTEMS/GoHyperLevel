@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** Indonesian – socialcomments. */
+export default {
+  'Abbrechen': 'Batal',
+  'Antwort veröffentlicht': 'Balasan dipublikasikan',
+  'Antworten': 'Balas',
+  'Ausblenden': 'Sembunyikan',
+  'Ausgeblendet': 'Disembunyikan',
+  'Beitrag öffnen': 'Buka postingan',
+  'Einblenden': 'Tampilkan',
+  'Erst oben eine Seite verbinden.': 'Hubungkan halaman di atas terlebih dahulu.',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'Facebook dan Instagram (webhook Meta: halaman “feed”, Instagram “comments”)',
+  'Gespeichert': 'Disimpan',
+  'KI-Vorschlag': 'Saran AI',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': 'Tidak ada koneksi LinkedIn aktif di Aplikasi → Nango.',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': 'Tidak ada koneksi YouTube aktif di Aplikasi → Nango.',
+  'Kommentare im Posteingang': 'Komentar di kotak masuk',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': 'Komentar di bawah postingan Anda masuk ke Percakapan sebagai saluran “Komentar” – dengan balasan publik, sembunyikan, dan saran AI.',
+  'LinkedIn-Organisation': 'Organisasi LinkedIn',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'Halaman perusahaan LinkedIn (melalui Nango, setiap 15 menit)',
+  'Organisations-ID, z. B. 12345678': 'ID organisasi, mis. 12345678',
+  'Schreibe…': 'Menulis…',
+  'Sende…': 'Mengirim…',
+  'Wieder sichtbar': 'Terlihat lagi',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube (melalui koneksi Nango, setiap 15 menit)',
+  'Zuletzt abgerufen {when}': 'Terakhir diambil {when}',
+  'ausgeblendet': 'disembunyikan',
+  'Öffentlich antworten': 'Balas secara publik',
+  'Öffentlich beantwortet {when}': 'Dibalas secara publik {when}',
+  'Öffentliche Antwort unter dem Kommentar …': 'Balasan publik di bawah komentar…',
+  'Öffentliche Antwort': 'Balasan publik',
+} satisfies Catalog;

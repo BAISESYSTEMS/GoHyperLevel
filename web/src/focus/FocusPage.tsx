@@ -28,6 +28,7 @@ import type { FocusAnswer, FocusStatus, HistoryItem } from './types';
 import '../boards/boards.css';
 import './focus.css';
 import '../companion/companion.css';
+import { spokenOf } from '../i18n/spoken';
 
 /**
  * Fokus-Modus mit Companion (docs/living-boards.md#fokus-modus-mit-companion): no menus, just a question – to the companion ("Jarvis"
@@ -94,7 +95,7 @@ type Mode = 'idle' | 'tiles' | 'agent' | 'briefing';
 export function FocusPage() {
   const t = useT('focus');
   const locale = useLocale();
-  const lang: 'de' | 'en' | 'es' = locale === 'en' || locale === 'es' ? locale : 'de';
+  const lang: 'de' | 'en' | 'es' = spokenOf(locale);
   const session = useSession();
   const loc = session.locationId;
   const c = useCompanion();

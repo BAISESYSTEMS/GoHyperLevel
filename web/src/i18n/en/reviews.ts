@@ -147,4 +147,6 @@ export default {
   Kaufen: 'Buy',
   Registrieren: 'Sign up',
   Anrufen: 'Call',
+  'online': 'online',
+  'abgelehnt': 'rejected',
 } satisfies Catalog;

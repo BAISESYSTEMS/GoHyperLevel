@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Users } from 'lucide-react';
 import { api } from '../api';
 import { useT, type TFn } from '../i18n';
+import { atStart, toEndOf } from '../i18n/dir';
 import { can, useSession } from '../session';
 import { BASE, Check, navigate, toastError } from '../ui';
 import { ownPresence, routeOf, type CursorMode, type PresencePrefs } from '../../../server/services/presence-model';
@@ -344,7 +345,7 @@ function TeamPopover({ nav, manage, onClose }: { nav: NavEntry[]; manage: boolea
 /** Where the person popover opens: next to what opened it, inside the window. */
 const besides = (el: HTMLElement) => {
   const r = el.getBoundingClientRect();
-  return { x: Math.min(r.right + 8, window.innerWidth - 276), y: Math.min(r.top - 8, window.innerHeight - 170) };
+  return { x: Math.min(toEndOf(r) + 8, window.innerWidth - 276), y: Math.min(r.top - 8, window.innerHeight - 170) };
 };
 
 /**
@@ -427,7 +428,7 @@ function PeoplePopover({ id, people: list, where, x, y, onClose }: { id?: string
   const one = list.length === 1 ? list[0] : null;
   return (
     // rendered in <body>, but React events still bubble to the menu link: stop them here
-    <div id={id} ref={ref} tabIndex={-1} className="pz-pop pz-person" style={{ left: Math.max(8, x), top: Math.max(8, y) }} role="dialog" aria-label={one ? one.name : where} onClick={(e) => e.stopPropagation()}>
+    <div id={id} ref={ref} tabIndex={-1} className="pz-pop pz-person" style={{ ...atStart(Math.max(8, x)), top: Math.max(8, y) }} role="dialog" aria-label={one ? one.name : where} onClick={(e) => e.stopPropagation()}>
       <div className="pz-pop-head">
         {one ? (
           <span className="pz-who-row">

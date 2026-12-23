@@ -80,7 +80,7 @@ function ScheduleDialog({ initial, meta, onClose, onSaved }: { initial: any | nu
               {iv.map((x, i) => (
                 <span className="cr-line" key={i}>
                   <Input type="time" value={x.from} onChange={(v) => setDay(k, iv.map((y, j) => (j === i ? { ...y, from: v } : y)))} aria-label={t('{label} von', { label: t(label) })} />
-                  <span className="muted">bis</span>
+                  <span className="muted">{t('bis')}</span>
                   <Input type="time" value={x.to} onChange={(v) => setDay(k, iv.map((y, j) => (j === i ? { ...y, to: v } : y)))} aria-label={t('{label} bis', { label: t(label) })} />
                   {iv.length > 1 && (
                     <button className="icon-btn" aria-label={t('Zeitraum entfernen')} onClick={() => setDay(k, iv.filter((_, j) => j !== i))}>
@@ -135,7 +135,7 @@ function ScheduleDialog({ initial, meta, onClose, onSaved }: { initial: any | nu
             <span className="cr-line" style={{ gridColumn: '1 / -1' }}>
               <span className="muted">{t('Sonderzeit')}</span>
               <Input type="time" value={h.intervals?.[0]?.from ?? '10:00'} onChange={(v) => set({ holidays: s.holidays.map((x: any, j: number) => (j === i ? { ...x, intervals: [{ from: v, to: x.intervals?.[0]?.to ?? '14:00' }] } : x)) })} aria-label={t('Sonderzeit von')} />
-              <span className="muted">bis</span>
+              <span className="muted">{t('bis')}</span>
               <Input type="time" value={h.intervals?.[0]?.to ?? '14:00'} onChange={(v) => set({ holidays: s.holidays.map((x: any, j: number) => (j === i ? { ...x, intervals: [{ from: x.intervals?.[0]?.from ?? '10:00', to: v }] } : x)) })} aria-label={t('Sonderzeit bis')} />
             </span>
           )}
@@ -282,7 +282,7 @@ function GroupDialog({ initial, onClose, onSaved }: { initial: any | null; onClo
         </button>
       </div>
       {cur.members.length > 0 && (
-        <ol className="cr-lines" style={{ margin: '10px 0', paddingLeft: 22 }}>
+        <ol className="cr-lines" style={{ margin: '10px 0', paddingInlineStart: 22 }}>
           {cur.members.map((x: any, i: number) => (
             <li key={`${x.type}:${x.id}`}>
               <span className="cr-line">
@@ -410,7 +410,7 @@ function Groups({ reloadMeta }: { reloadMeta: () => void }) {
                   onClick={() => setEdit(g)}
                   side={
                     <>
-                      {g.waiting > 0 && <Badge tone="yellow">{g.waiting} wartet</Badge>}
+                      {g.waiting > 0 && <Badge tone="yellow">{t('{n} wartet', { n: g.waiting })}</Badge>}
                       <button className="btn small secondary" onClick={(e) => (e.stopPropagation(), setStats(stats === g.id ? '' : g.id))}>
                         <Icon name="gauge" size={14} /> {t('Zahlen')}
                       </button>
@@ -429,7 +429,7 @@ function Groups({ reloadMeta }: { reloadMeta: () => void }) {
                 >
                   <strong>{g.name}</strong> <Badge tone={g.kind === 'queue' ? 'blue' : 'gray'}>{g.kind === 'queue' ? t('Warteschlange') : t('Ruf-Gruppe')}</Badge>
                   <div className="cr-sub">
-                    {g.members.length} {t('Mitglied')}{g.members.length === 1 ? '' : 'er'} · {g.members.map((m: any) => m.name).join(', ')}
+                    {g.members.length} {g.members.length === 1 ? t('Mitglied') : t('Mitglieder')} · {g.members.map((m: any) => m.name).join(', ')}
                     {g.numbers.length > 0 && (' ' + t('· Nummer {v0}', { v0: String(g.numbers.map((n: any) => n.number).join(', ')) }))}
                   </div>
                 </Item>
@@ -543,7 +543,7 @@ export function CallsRouting({ tab, meta, reloadMeta }: { tab: 'schedules' | 'gr
       {tab === 'groups' && <Groups reloadMeta={reloadMeta} />}
       {tab === 'audio' && <Audio reloadMeta={reloadMeta} />}
       <Callout>
-        {t('Welche Nummer in welches Menü, welche Gruppe oder zu welcher Person führt, stellst du unter')} <strong>{t('Anrufe → Nummern')}</strong> ein.
+        {t('Welche Nummer in welches Menü, welche Gruppe oder zu welcher Person führt, stellst du unter')} <strong>{t('Anrufe → Nummern')}</strong>{t(' ein.')}
       </Callout>
     </>
   );

@@ -3,6 +3,7 @@ import type { Ctx } from '../core/http.js';
 import { addDaysYmd, hmInTz, ymdInTz, zonedToUtc } from '../core/time.js';
 import { denial } from './boards-data.js';
 import { callRoute } from './route-call.js';
+import { langPick, INTL } from '../i18n/lang.js';
 
 /**
  * Brennpunkte und nächste Schritte – the companion's briefing (Fokus-Modus mit Companion, docs/living-boards.md#fokus-modus-mit-companion).
@@ -14,7 +15,8 @@ import { callRoute } from './route-call.js';
  * its ui_context as data), only the label people see names it. Never writes anything.
  */
 
-export type Lang = 'de' | 'en' | 'es';
+import type { Lang } from '../i18n/lang.js';
+export type { Lang };
 
 export interface NextStep {
   key: string;
@@ -53,7 +55,7 @@ export interface BriefingCore {
 export const MAX_HOTSPOTS = 5;
 export const MAX_STEPS = 3;
 
-const euro = (v: number, lang: Lang) => new Intl.NumberFormat(lang === 'en' ? 'en-GB' : lang === 'es' ? 'es-ES' : 'de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(v || 0);
+const euro = (v: number, lang: Lang) => new Intl.NumberFormat(INTL[lang], { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(v || 0);
 const nameOf = (c: any) => [c?.first_name, c?.last_name].filter(Boolean).join(' ') || c?.contact_name || c?.name || c?.email || c?.phone || '';
 const clip = (s: unknown, n: number) => {
   const t = String(s ?? '').replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -344,7 +346,7 @@ export function greetingName(user: { id?: string; name?: string | null } | null 
 
 /** The spoken mentor sentence by the rules: greeting, how many things need the person, the top ones, the first step. Pure. */
 export function rulesSay(hotspots: Hotspot[], next: NextStep[], o: { lang: Lang; hm: string; name?: string }): string {
-  const L = (de: string, en: string, es: string) => (o.lang === 'en' ? en : o.lang === 'es' ? es : de);
+  const L = langPick(o.lang);
   const h = Number(o.hm.slice(0, 2));
   const hello = h < 11 ? L('Guten Morgen', 'Good morning', 'Buenos días') : h < 18 ? L('Hallo', 'Hello', 'Hola') : L('Guten Abend', 'Good evening', 'Buenas tardes');
   const who = o.name ? `, ${o.name}` : '';
@@ -362,7 +364,7 @@ export function rulesSay(hotspots: Hotspot[], next: NextStep[], o: { lang: Lang;
 export async function collectBriefing(app: App, ctx: Ctx, o: { lang: Lang; now?: Date; name?: string }): Promise<BriefingCore> {
   const now = o.now ?? new Date();
   const tz = app.location(ctx.locationId)?.timezone || 'Europe/Berlin';
-  const L = (de: string, en: string, es: string) => (o.lang === 'en' ? en : o.lang === 'es' ? es : de);
+  const L = langPick(o.lang);
   const env: Env = { app, ctx, lang: o.lang, tz, now, L, get: (path) => callRoute(app, ctx, 'GET', path, {}, { quiet: true }) };
   const found = await Promise.all(
     Object.values(COLLECTORS).map((c) =>

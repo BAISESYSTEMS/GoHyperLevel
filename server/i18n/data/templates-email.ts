@@ -6,6 +6,7 @@ import type { DataDict } from '../data.js';
  * Subjects, preheaders and the designs stay German – they become the business's own e-mails.
  */
 export const EMAIL_TEMPLATE_TEXTS: DataDict = {
+  name: 'EMAIL_TEMPLATE_TEXTS',
   en: {
     // categories
     Newsletter: 'Newsletter',

@@ -213,7 +213,7 @@ function NewProject({ meta, onClose }: { meta?: Meta; onClose: () => void }) {
         </button>
       </>
     }>
-      <Field label="Name" tour="pm-project-name">
+      <Field label={t('Name')} tour="pm-project-name">
         <Input value={f.name} onChange={(v) => setF({ ...f, name: v })} placeholder={tpl ? (tpl.builtin ? t(tpl.name) : tpl.name) : t('z. B. Website-Relaunch Müller GmbH')} autoFocus />
       </Field>
       <Field label={t('Vorlage')} tour="pm-project-template" hint={tpl ? `${tpl.description || ''} ${t.plural(tpl.tasks, { other: '{n} Aufgaben, Termine relativ zum Start.' })}` : t('Eine Vorlage bringt Aufgaben, Unteraufgaben, Abhängigkeiten und Status mit.')}>
@@ -442,7 +442,7 @@ function SaveView({ manager, onClose, onSave }: { manager: boolean; onClose: () 
   return (
     <Modal title={t('Ansicht speichern')} onClose={onClose}>
       <p className="muted small">{t('Merkt sich die Darstellung (Liste, Board …), alle Filter, Gruppierung und Sortierung.')}</p>
-      <Field label="Name">
+      <Field label={t('Name')}>
         <Input value={name} onChange={setName} placeholder={t('z. B. Meine offenen Aufgaben')} autoFocus />
       </Field>
       {manager && (
@@ -501,7 +501,7 @@ function NewTask({ project, meta, onClose, onCreated }: { project: ProjectDetail
         <Field label={t('Zuständig')}>
           <PeoplePicker team={meta.team} value={f.assignees} onChange={(ids) => setF({ ...f, assignees: ids })} />
         </Field>
-        <Field label="Status">
+        <Field label={t('Status')}>
           <select value={f.status} onChange={(e) => setF({ ...f, status: e.target.value })}>
             {project.statuses.map((s) => (
               <option key={s.id} value={s.id}>

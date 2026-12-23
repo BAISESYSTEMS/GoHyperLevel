@@ -521,7 +521,7 @@ function Templates({ meta, onChange }: { meta: GenMeta | undefined; onChange: ()
           <table className="t">
             <thead>
               <tr>
-                <th>Name</th>
+                <th>{tx('Name')}</th>
                 <th>{tx('Art')}</th>
                 <th>{tx('Adresse')}</th>
                 <th />
@@ -533,7 +533,7 @@ function Templates({ meta, onChange }: { meta: GenMeta | undefined; onChange: ()
                   <td>{x.name}</td>
                   <td>{meta?.capabilities?.find((c) => c.id === x.capability)?.label ?? x.capability}</td>
                   <td className="mono small">{x.config.url}</td>
-                  <td style={{ textAlign: 'right' }}>
+                  <td style={{ textAlign: 'end' }}>
                     <button className="btn small secondary" onClick={() => setEdit(x)}>
                       {tx('Bearbeiten')}
                     </button>{' '}
@@ -586,7 +586,7 @@ function TemplateEditor({ tpl, onClose, onSaved }: { tpl: any; onClose: () => vo
   return (
     <Modal title={t.id ? tx('Vorlage bearbeiten') : tx('Neue HTTP-Vorlage')} onClose={onClose} wide footer={<button className="btn" onClick={save}>{tx('Speichern')}</button>}>
       <div className="grid2">
-        <Field label="Name">
+        <Field label={tx('Name')}>
           <Input value={t.name} onChange={(v) => setT({ ...t, name: v })} placeholder={tx('z. B. ComfyUI im Büro')} />
         </Field>
         <Field label={tx('Art')}>

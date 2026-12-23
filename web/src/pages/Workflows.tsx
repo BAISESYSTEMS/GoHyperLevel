@@ -247,7 +247,7 @@ function summary(s: Step, cat?: Catalog): string {
       return (s.tags ?? []).join(', ');
     case 'if':
     case 'goal':
-      return (s.conditions ?? []).map((c: any) => `${c.field} ${c.op} ${c.value ?? ''}`).join(` ${s.match === 'any' ? t('oder') : t('und')} `);
+      return (s.conditions ?? []).map((c: any) => `${c.field} ${t(c.op ?? '')} ${c.value ?? ''}`).join(` ${s.match === 'any' ? t('oder') : t('und')} `);
     case 'create_task':
     case 'pm_create_task':
       return s.title || '';
@@ -615,7 +615,7 @@ function StepConfig({ step, set, ctx }: { step: Step; set: (p: any) => void; ctx
     case 'set_opportunity_status':
       return (
         <>
-          <Field label="Status">
+          <Field label={t('Status')}>
             <Select value={step.status} onChange={(v) => set({ status: v })} options={[['won', t('Gewonnen')], ['lost', t('Verloren')], ['abandoned', t('Aufgegeben')], ['open', t('Offen')]]} />
           </Field>
           {step.status === 'lost' && (
@@ -782,7 +782,7 @@ function TriggerConfig({ wf, set, ctx }: { wf: any; set: (trigger: any) => void;
         </Field>
       )}
       {trig.type === 'opportunity.status_changed' && (
-        <Field label="Status">
+        <Field label={t('Status')}>
           <Select value={c.status} onChange={(v) => setC({ status: v })} placeholder={t('jeder')} options={[['won', t('Gewonnen')], ['lost', t('Verloren')], ['abandoned', t('Aufgegeben')], ['open', t('Offen')]]} />
         </Field>
       )}
@@ -1022,7 +1022,7 @@ export function WorkflowEditor({ id }: { id: string }) {
             <thead>
               <tr>
                 <th>{t('Kontakt')}</th>
-                <th>Status</th>
+                <th>{t('Status')}</th>
                 <th>{t('Gestartet')}</th>
                 <th>{t('Weiter am')}</th>
                 <th></th>
@@ -1059,7 +1059,7 @@ export function WorkflowEditor({ id }: { id: string }) {
       )}
       {tab === 'settings' && (
         <div className="card" style={{ maxWidth: 640 }}>
-          <Field label="Name">
+          <Field label={t('Name')}>
             <Input value={w.name} onChange={(v) => update({ name: v })} />
           </Field>
           <Check checked={!!w.settings?.allow_reentry} onChange={(v) => update({ settings: { ...w.settings, allow_reentry: v } })} label={t('Kontakte dürfen den Workflow mehrfach durchlaufen')} />
@@ -1068,7 +1068,7 @@ export function WorkflowEditor({ id }: { id: string }) {
             <ErrorSettings w={w} update={update} />
           </MoreFields>
           <hr />
-          <button className="btn secondary" data-tour="wf-export" onClick={() => exportWorkflow(id, w.name)} style={{ marginRight: 8 }}>
+          <button className="btn secondary" data-tour="wf-export" onClick={() => exportWorkflow(id, w.name)} style={{ marginInlineEnd: 8 }}>
             {t('Als JSON exportieren')}
           </button>
           <button className="btn danger" onClick={async () => confirmAsk(t('Workflow löschen?')) && (await act(() => api.del(`/api/workflows/${id}`))) && navigate('workflows')}>
@@ -1138,9 +1138,9 @@ export function Workflows() {
           <table className="t">
             <thead>
               <tr>
-                <th>Name</th>
+                <th>{t('Name')}</th>
                 <th>{t('Auslöser')}</th>
-                <th>Status</th>
+                <th>{t('Status')}</th>
                 <th>{t('Aktiv / Gesamt')}</th>
                 <th>{t('Geändert')}</th>
               </tr>

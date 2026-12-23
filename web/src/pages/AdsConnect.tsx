@@ -46,7 +46,7 @@ const expires = (iso: string | null, t: (s: string, v?: Record<string, string>) 
 
 function StatusLine({ c }: { c: any }) {
   const t = useT('ads');
-  return c.connected ? <Badge tone={c.last_error ? 'red' : 'green'}>{c.last_error ? t('Fehler') : 'verbunden'}</Badge> : c.needs_selection ? <Badge tone="yellow">{t('Konto wählen')}</Badge> : <Badge>{t('nicht verbunden')}</Badge>;
+  return c.connected ? <Badge tone={c.last_error ? 'red' : 'green'}>{c.last_error ? t('Fehler') : t('verbunden')}</Badge> : c.needs_selection ? <Badge tone="yellow">{t('Konto wählen')}</Badge> : <Badge>{t('nicht verbunden')}</Badge>;
 }
 
 function MetaCard({ c, reload }: { c: any; reload: () => void }) {
@@ -193,7 +193,7 @@ function GoogleCard({ c, reload }: { c: any; reload: () => void }) {
             <strong>
               {' '}
               {t('Dafür fehlt noch:')} {!c.agency.oauth_app && t('die Google-App (Agentur → Integrationen)')}
-              {!c.agency.oauth_app && !c.agency.developer_token && ' und '}
+              {!c.agency.oauth_app && !c.agency.developer_token && t(' und ')}
               {!c.agency.developer_token && t('der Developer-Token (unten, „Agentur“)')}.
             </strong>
           )}

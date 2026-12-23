@@ -62,7 +62,7 @@ function ChatPanel({ channel, contact, st, onSent }: { channel: string; contact:
   return (
     <div data-tour={`composer-${channel}`}>
       <div className="muted small chan-to">
-        <Icon name={channelIcon(channel)} size={13} /> an {st.handle || t('den Kontakt')}
+        <Icon name={channelIcon(channel)} size={13} /> {t('an {name}', { name: st.handle || t('den Kontakt') })}
         {channel === 'discord' && <> · {st.where === 'channel' ? t('Antwort im Kanal') : t('Direktnachricht')}</>}
       </div>
       <Textarea value={body} onChange={setBody} rows={4} placeholder={t('{v0}-Nachricht an {v1}', { v0: MORE_LABELS[channel], v1: String(contact.first_name || t('den Kontakt')) })} />

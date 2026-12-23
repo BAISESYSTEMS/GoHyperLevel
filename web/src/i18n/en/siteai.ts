@@ -154,7 +154,7 @@ export default {
   'E-Mail-Text mit KI': 'E-mail text with AI',
   Schreiben: 'Write',
   'Worüber soll der Beitrag gehen? Ich schreibe ihn mit Zwischenüberschriften – Fakten, die ich nicht kenne, markiere ich als [Platzhalter].': 'What should the post be about? I write it with subheadings – facts I do not know I mark as [placeholder].',
-  'Worum geht es in der E-Mail? Ich schreibe den Text dieses Blocks – Platzhalter wie {{contact.first_name|du}} bleiben erhalten.': 'What is the e-mail about? I write the text of this block – placeholders like {{contact.first_name|du}} stay.',
+  'Worum geht es in der E-Mail? Ich schreibe den Text dieses Blocks – Platzhalter wie {{contact.first_name|du}} bleiben erhalten.': 'What is the e-mail about? I write the text of this block – placeholders like {{contact.first_name|there}} stay.',
   Thema: 'Topic',
   'z. B. Wände streichen im Herbst': 'e.g. painting walls in autumn',
   'z. B. Danke für deine Anfrage': 'e.g. thanks for your enquiry',

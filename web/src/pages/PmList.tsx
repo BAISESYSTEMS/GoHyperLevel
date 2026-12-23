@@ -186,7 +186,7 @@ export function PmList({ project, tasks, filters, meta, opts, onOpts, reload, op
           <span className="muted small">{t('Gruppieren')}</span>
           <select value={group} onChange={(e) => setGroup(e.target.value as Group)} aria-label={t('Gruppieren nach')}>
             <option value="section">{t('Abschnitt')}</option>
-            <option value="status">Status</option>
+            <option value="status">{t('Status')}</option>
             <option value="assignee">{t('Zuständige')}</option>
             <option value="priority">{t('Priorität')}</option>
             <option value="due">{t('Fälligkeit')}</option>
@@ -222,7 +222,7 @@ export function PmList({ project, tasks, filters, meta, opts, onOpts, reload, op
           <span />
           <span role="columnheader">{sortHead('title', t('Aufgabe'))}</span>
           <span role="columnheader" className="pm-col-assignee">{t('Zuständig')}</span>
-          <span role="columnheader" className="pm-col-status">Status</span>
+          <span role="columnheader" className="pm-col-status">{t('Status')}</span>
           <span role="columnheader" className="pm-col-prio">{sortHead('priority', t('Priorität'))}</span>
           <span role="columnheader" className="pm-col-due">{sortHead('due', t('Fällig'))}</span>
           <span role="columnheader" className="pm-col-est">{t('Aufwand')}</span>
@@ -277,7 +277,7 @@ export function PmList({ project, tasks, filters, meta, opts, onOpts, reload, op
                       <span className="pm-cell-done">
                         <input type="checkbox" className="pm-round" checked={tk.done} aria-label={tk.done ? t('{title} wieder öffnen', { title: tk.title }) : t('{title} erledigen', { title: tk.title })} onChange={async (e) => afterWrite(await taskApi.patch(tk.id, { done: e.target.checked }))} />
                       </span>
-                      <div className="pm-cell-title" style={{ paddingLeft: depth * 22 }}>
+                      <div className="pm-cell-title" style={{ paddingInlineStart: depth * 22 }}>
                         {(model.kids.get(tk.id)?.length ?? 0) > 0 ? (
                           <button type="button" className="pm-caret" aria-expanded={!collapsed.has(tk.id)} aria-label={collapsed.has(tk.id) ? t('Unteraufgaben aufklappen') : t('Unteraufgaben zuklappen')} onClick={() => toggleCollapsed(tk.id)}>
                             {collapsed.has(tk.id) ? '▸' : '▾'}

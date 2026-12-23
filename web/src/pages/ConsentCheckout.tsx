@@ -94,7 +94,7 @@ export function CheckoutLaw() {
         ) : (
           <div className="table-wrap">
             <table className="t">
-              <thead><tr><th>{t('Wann')}</th><th>{t('Produkt')}</th><th>E-Mail</th><th>{t('AGB')}</th><th>{t('Widerrufsverzicht')}</th></tr></thead>
+              <thead><tr><th>{t('Wann')}</th><th>{t('Produkt')}</th><th>{t('E-Mail')}</th><th>{t('AGB')}</th><th>{t('Widerrufsverzicht')}</th></tr></thead>
               <tbody>
                 {list.data.map((a) => (
                   <tr key={a.id}>

@@ -2174,7 +2174,7 @@ export const ERRORS_EN: Record<string, string> = {
   "Die Abuse-Adresse ist ungültig": "The abuse address is not valid",
   "Support-E-Mail ist ungültig": "The support email is not valid",
   "Das Konto ist schreibgeschützt – bitte zuerst die Zahlung erledigen oder ein Abo abschließen.": "The account is read-only; please settle the payment or subscribe first.",
-  "{v0} ist für {v1} Nutzer. Für mehr Nutzer wechsle auf Cloud Team & Company – ohne Gebühr pro Nutzer.": "{v0} is for {v1} user(s). For more users, switch to Growth, with no per-user fee.",
+  "{v0} ist für {v1} Nutzer. Für mehr Nutzer wechsle auf Cloud Team & Company – ohne Gebühr pro Nutzer.": "{v0} is for {v1} user(s). For more users, switch to Cloud Team & Company, with no per-user fee.",
   "Diese E-Mail-Adresse hat schon ein Konto": "This email address already has an account",
   "Bitte mindestens einen Sub-Account auswählen": "Please choose at least one sub-account",
   "Nutzer nicht gefunden": "User not found",

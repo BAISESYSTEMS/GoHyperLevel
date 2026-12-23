@@ -322,7 +322,7 @@ export function SplitStats({ workflowId }: { workflowId: string }) {
 
 function Outline({ steps, info, depth = 0 }: { steps: ToolStep[]; info: Info; depth?: number }) {
   return (
-    <ul style={{ margin: 0, paddingLeft: 18 + (depth ? 0 : 0), listStyle: depth ? 'circle' : 'none' }}>
+    <ul style={{ margin: 0, paddingInlineStart: 18 + (depth ? 0 : 0), listStyle: depth ? 'circle' : 'none' }}>
       {(steps ?? []).map((s) => (
         <li key={s.id} style={{ margin: '3px 0' }}>
           <Icon name={info(s.type)[0]} /> {info(s.type)[1]}

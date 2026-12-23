@@ -92,7 +92,7 @@ export function SalesQuotas() {
       <table className="sales-table stack">
         <thead>
           <tr>
-            <th>Name</th>
+            <th>{tx('Name')}</th>
             <th className="r">{tx('Ziel')}</th>
             <th className="r">{tx('Erreicht')}</th>
             <th style={{ minWidth: 150 }}>{tx('Erreichung')}</th>

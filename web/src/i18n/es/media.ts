@@ -583,4 +583,7 @@ export default {
   "{n} Mio.": "{n} M",
   "{n} Tsd.": "{n} mil",
   "kostenlos": "gratis",
+  'KI entscheidet': 'Decide la IA',
+  'Standard (15–60 s)': 'Estándar (15–60 s)',
+  'fertig': 'listo',
 } satisfies Catalog;

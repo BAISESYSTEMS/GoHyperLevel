@@ -1,6 +1,5 @@
 import { use, useSyncExternalStore } from 'react';
-import type { CATALOGS } from './catalogs';
-import { LOCALES, SOURCE_LOCALE, type Catalog, type Locale, type Namespace, type PluralForms } from './registry';
+import { LOCALES, SOURCE_LOCALE, type Catalog, type Locale, type LocaleInfo, type Namespace, type PluralForms } from './registry';
 
 /**
  * The language layer of the app – no library, about 1.5 KB gzip in the first download (docs/translating.md):
@@ -28,6 +27,7 @@ export interface TFn {
 const STORAGE_KEY = 'pghl.lang';
 const has = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);
 export const isLocale = (v: unknown): v is Locale => typeof v === 'string' && has(LOCALES, v);
+const infoOf = (l: Locale): LocaleInfo => LOCALES[l];
 export const localeNames = () => (Object.keys(LOCALES) as Locale[]).map((id) => ({ id, name: LOCALES[id].name }));
 
 let current: Locale = SOURCE_LOCALE;
@@ -43,16 +43,24 @@ const FAILED: Catalog = Object.freeze({});
 const used = new Set<Namespace>(['core', 'errors']);
 const listeners = new Set<() => void>();
 
-/** The map of catalog chunks, fetched with the first catalog of another language – German never downloads it. */
-let catalogMap: Promise<typeof CATALOGS> | undefined;
-const catalogsOf = (): Promise<typeof CATALOGS> =>
-  (catalogMap ??= import('./catalogs').then(
-    (m) => m.CATALOGS,
-    (e: unknown) => {
-      catalogMap = undefined; // the next switch tries again
-      throw e;
-    },
-  ));
+/** Loads one catalog of a language: `loader('contacts')`. */
+type Loader = (ns: string) => Promise<{ default: Catalog }>;
+/** The language's map of catalog chunks (catalogs/<lang>.ts), fetched with its first catalog – German never downloads one. */
+const loaders = new Map<Locale, Promise<Loader>>();
+export function catalogsOf(l: Locale): Promise<Loader> {
+  let p = loaders.get(l);
+  if (!p) {
+    p = (import(`./catalogs/${l}.ts`) as Promise<{ default: Loader }>).then(
+      (m) => m.default,
+      (e: unknown) => {
+        loaders.delete(l); // the next switch tries again
+        throw e;
+      },
+    );
+    loaders.set(l, p);
+  }
+  return p;
+}
 
 const slot = (l: Locale, ns: Namespace) => `${l}:${ns}`;
 const ready = (l: Locale, ns: Namespace) => l === SOURCE_LOCALE || catalogs.has(slot(l, ns));
@@ -66,12 +74,10 @@ function load(l: Locale, ns: Namespace): Promise<void> {
       catalogs.set(k, c);
       Object.assign(tracked, { status: 'fulfilled', value: undefined });
     };
-    const tracked: Tracked = catalogsOf()
-      .then((all) => {
-        const loader = (all as Partial<Record<Locale, Partial<Record<Namespace, () => Promise<{ default: Catalog }>>>>>)[l]?.[ns];
-        return loader ? loader().then((m) => m.default) : ({} as Catalog);
-      })
-      .then(done, () => done(FAILED));
+    const tracked: Tracked = catalogsOf(l)
+      .then((loader) => loader(ns))
+      .then((m) => done(m.default))
+      .catch(() => done(FAILED));
     p = tracked;
     p.finally(() => pending.delete(k));
     pending.set(k, p);
@@ -88,6 +94,8 @@ export function preloadLocale(l: Locale, namespaces: Iterable<Namespace> = used)
 }
 
 export const getLocale = () => current;
+/** Whether the language is written from right to left (the page carries `dir="rtl"` then). */
+export const isRtl = (l: Locale = current) => !!infoOf(l).rtl;
 const subscribe = (fn: () => void) => (listeners.add(fn), () => void listeners.delete(fn));
 /** The active language; the component re-renders when it changes. */
 export const useLocale = () => useSyncExternalStore(subscribe, getLocale, getLocale);
@@ -108,7 +116,10 @@ export async function setLocale(l: Locale, { remember = true, also = [] }: { rem
   }
   if (l === current) return;
   current = l;
-  if (typeof document !== 'undefined') document.documentElement.lang = l;
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = l;
+    document.documentElement.dir = isRtl(l) ? 'rtl' : 'ltr';
+  }
   listeners.forEach((fn) => fn());
 }
 
@@ -217,12 +228,14 @@ export function serverText(message: string): string {
 // --- formatting ---------------------------------------------------------------------------------------------------
 /**
  * The Intl locale for numbers, dates and money: German stays de-DE (as before); another language takes the regional
- * variant the browser asks for (en-US, en-AU …) or its default (en-GB).
+ * variant the browser asks for (en-US, en-AU …) or its default (en-GB). Arabic keeps western digits and the Gregorian
+ * calendar in every region (ar-SA would show Hijri dates, ar-EG its own digits): appointments, invoices and the
+ * number fields of the app work with these.
  */
 export function intlLocale(l: Locale = current): string {
   if (l === SOURCE_LOCALE) return LOCALES[l].intl;
-  const own = browserTags().find((tag) => tag.toLowerCase().startsWith(`${l}-`));
-  return own ?? LOCALES[l].intl;
+  const own = browserTags().find((tag) => tag.toLowerCase().startsWith(`${l}-`)) ?? LOCALES[l].intl;
+  return l === 'ar' ? `${own.split(/-u-/i)[0]}-u-ca-gregory-nu-latn` : own;
 }
 export const fmtNumber = (n: number, opts?: Intl.NumberFormatOptions) => new Intl.NumberFormat(intlLocale(), opts).format(n || 0);
 /** Cents → "1.234,50 €" / "€1,234.50". */

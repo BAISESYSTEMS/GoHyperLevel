@@ -7,6 +7,7 @@ import type { DataDict } from '../data.js';
  * search tags and the page names of the preview tabs – the pages a template creates stay German.
  */
 export const SITE_TEMPLATE_TEXTS: DataDict = {
+  name: 'SITE_TEMPLATE_TEXTS',
   en: {
     // categories
     Dienstleistung: 'Services',

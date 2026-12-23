@@ -1,31 +1,40 @@
 import type { IncomingMessage } from 'node:http';
+import { isTextLang, type TextLang } from './lang.js';
+import { packOf, type Texts } from './packs.js';
 import { makeTranslator, type Translator } from './translate.js';
 
 /**
  * Texts the server builds for the web app's screens – catalogue names and descriptions, status lines, hints, labels of
  * built-in presets – in the app's language. Each area keeps a dictionary German → English and Spanish under
  * server/i18n/data/ (keys are the German texts in the code; `{v0}`, `{v1}` … stand for the values of a template
- * literal, see translate.ts). A route passes its answer through `localizeData` with the names of the fields that hold
- * such texts, or a single text through `dataText`. Only known texts are replaced, so names people typed and stored
- * values stay as they are. Requests without the header x-pghl-lang (other clients, the API) keep German.
+ * literal, see translate.ts); the other languages have theirs in server/i18n/<lang>/data.ts (packs.ts). A route passes
+ * its answer through `localizeData` with the names of the fields that hold such texts, or a single text through
+ * `dataText`. Only known texts are replaced, so names people typed and stored values stay as they are. Requests without
+ * the header x-pghl-lang (other clients, the API) keep German.
  */
-export type DataLang = 'en' | 'es';
+export type DataLang = TextLang;
 
 /** One area's texts: the German text → its English and its Spanish version (same keys in both). */
 export interface DataDict {
-  readonly en: Readonly<Record<string, string>>;
-  readonly es: Readonly<Record<string, string>>;
+  /** The constant's name – the key of this area in the language packs. */
+  readonly name: string;
+  readonly en: Texts;
+  readonly es: Texts;
 }
 
 /** The language the web app asked for (header x-pghl-lang), or null for German and for every other client. */
 export function dataLang(req: IncomingMessage | undefined): DataLang | null {
-  const lang = String(req?.headers['x-pghl-lang'] ?? '');
-  return lang === 'en' || lang === 'es' ? lang : null;
+  const lang = req?.headers['x-pghl-lang'];
+  return isTextLang(lang) ? lang : null;
 }
+
+const NONE: Texts = {};
+/** An area's texts in one language. */
+export const textsOf = (dict: DataDict, lang: DataLang): Texts => (lang === 'en' || lang === 'es' ? dict[lang] : (packOf(lang)?.data[dict.name] ?? NONE));
 
 const translators = new WeakMap<object, Translator>();
 
-function translator(map: Readonly<Record<string, string>>): Translator {
+function translator(map: Texts): Translator {
   let t = translators.get(map);
   if (!t) {
     t = makeTranslator(map as Record<string, string>);
@@ -36,7 +45,7 @@ function translator(map: Readonly<Record<string, string>>): Translator {
 
 /** One text in the requested language (unchanged for German and for texts the dictionary does not know). */
 export function dataText(text: string, lang: DataLang | null, dict: DataDict): string {
-  return lang && text ? translator(dict[lang])(text) : text;
+  return lang && text ? translator(textsOf(dict, lang))(text) : text;
 }
 
 /**
@@ -45,7 +54,7 @@ export function dataText(text: string, lang: DataLang | null, dict: DataDict): s
  */
 export function localizeData<T>(value: T, lang: DataLang | null, dict: DataDict, fields: readonly string[]): T {
   if (!lang) return value;
-  const t = translator(dict[lang]);
+  const t = translator(textsOf(dict, lang));
   const names = new Set(fields);
   const walk = (v: unknown, translate: boolean): unknown => {
     if (typeof v === 'string') return translate ? t(v) : v;

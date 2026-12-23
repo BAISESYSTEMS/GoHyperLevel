@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
+import { logicalCss } from './scripts/css-logical';
 import { iosHeadPlugin } from './scripts/vite-ios-head';
 
 type ModuleInfo = { importedIds: readonly string[] } | null;
@@ -50,6 +51,8 @@ function manualChunks(id: string, { getModuleInfo }: { getModuleInfo: (id: strin
 export default defineConfig({
   root: 'web',
   plugins: [react(), iosHeadPlugin()],
+  // right-to-left languages: left/right in the style sheets become start/end (scripts/css-logical.ts)
+  css: { postcss: { plugins: [logicalCss()] } },
   build: {
     outDir: '../dist-web',
     emptyOutDir: true,

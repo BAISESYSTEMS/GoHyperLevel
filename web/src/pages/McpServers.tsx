@@ -249,7 +249,7 @@ function ServerForm({ agency, base, initial, canInternal, locations, callbackUrl
               </div>
               <div className="grow">
                 <Field label={tx('Client-Secret')}>
-                  <Input type="password" value={f.oauth_client_secret} onChange={(v) => set({ oauth_client_secret: v })} autoComplete="off" placeholder={f.oauth?.client?.secret_set ? 'gespeichert' : ''} />
+                  <Input type="password" value={f.oauth_client_secret} onChange={(v) => set({ oauth_client_secret: v })} autoComplete="off" placeholder={f.oauth?.client?.secret_set ? tx('gespeichert') : ''} />
                 </Field>
               </div>
             </div>
@@ -311,7 +311,7 @@ function ServerDetail({ agency, base, id, onClose, onEdit }: { agency: boolean; 
         {v.last_error && <p className="small" style={{ color: 'var(--red)' }}>{v.last_error}</p>}
         {v.auth === 'oauth' && (
           <p className="small">
-            {conn.connected ? <Badge tone="green">verbunden</Badge> : <Badge tone="yellow">{tx('nicht verbunden')}</Badge>}{' '}
+            {conn.connected ? <Badge tone="green">{tx('verbunden')}</Badge> : <Badge tone="yellow">{tx('nicht verbunden')}</Badge>}{' '}
             {conn.per === 'location' ? tx('Jeder Sub-Account verbindet selbst.') : conn.per === 'user' ? tx('Jeder Nutzer verbindet sein eigenes Konto (nicht in Workflows).') : tx('Ein Zugang für alle.')}
             {conn.expires_at ? (' ' + tx('Token bis {v0} (wird automatisch erneuert).', { v0: dt(conn.expires_at) })) : ''}
           </p>

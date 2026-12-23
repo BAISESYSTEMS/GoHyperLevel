@@ -282,7 +282,7 @@ function TierEditor({ group, data, tier, onClose, onDone }: { group: any; data: 
       }
     >
       <div className="cma">
-        <Field label="Name">
+        <Field label={tx('Name')}>
           <Input value={f.name} onChange={(v) => set({ name: v })} placeholder={tx('z. B. Pro')} autoFocus />
         </Field>
         <Field label={tx('Beschreibung (eine Zeile)')}>
@@ -430,7 +430,7 @@ function Memberships({ group, data, onDone }: { group: any; data: any; onDone: (
               <tr>
                 <th>{tx('Person')}</th>
                 <th>{tx('Stufe')}</th>
-                <th>Status</th>
+                <th>{tx('Status')}</th>
                 <th>{tx('Seit')}</th>
                 <th />
               </tr>
@@ -451,7 +451,7 @@ function Memberships({ group, data, onDone }: { group: any; data: any; onDone: (
                     {m.left_reason && m.status === 'canceled' && <div className="muted small">{m.left_reason}</div>}
                   </td>
                   <td className="muted">{d(m.joined_at ?? m.requested_at)}</td>
-                  <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                  <td style={{ textAlign: 'end', whiteSpace: 'nowrap' }}>
                     {['active', 'trialing', 'past_due'].includes(m.status) ? (
                       <button className="btn small ghost" onClick={async () => (await confirmAsk(tx('{v0} aus der Community nehmen?', { v0: String(m.name || m.email) }))) && patch(m, { action: 'end' }, tx('Zugang beendet'))}>
                         {tx('Beenden')}

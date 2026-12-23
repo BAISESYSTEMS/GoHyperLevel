@@ -271,4 +271,6 @@ export default {
   "Das Video und die Termine speicherst du in den Tabs „Grunddaten“ und „Termine“.": "You save the video and the sessions in the “Basics” and “Sessions” tabs.",
   "Diesen Reiter gibt es nicht.": "There is no such tab.",
   "Ungespeicherte Änderungen": "Unsaved changes",
+  'Produkt (Kaufseite)': 'Product (checkout page)',
+  'Formular / Bestellformular': 'Form / order form',
 } satisfies Catalog;

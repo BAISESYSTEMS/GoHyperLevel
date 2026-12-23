@@ -44,7 +44,7 @@ function Csat() {
               <div className="bar grow">
                 <div style={{ width: `${(s.distribution[n - 1] / max) * 100}%` }} />
               </div>
-              <span className="muted" style={{ width: 30, textAlign: 'right' }}>
+              <span className="muted" style={{ width: 30, textAlign: 'end' }}>
                 {s.distribution[n - 1]}
               </span>
             </div>
@@ -115,7 +115,7 @@ function CampaignModal({ c, onClose, onSaved }: { c?: any; onClose: () => void; 
           <Input value={f.name} onChange={(v) => setF({ ...f, name: v })} placeholder={t('NPS Herbst')} autoFocus />
         </Field>
         <Field label={t('Kanal')}>
-          <Select value={f.channel} onChange={(v) => setF({ ...f, channel: v })} options={[['email', 'E-Mail'], ['sms', 'SMS']]} />
+          <Select value={f.channel} onChange={(v) => setF({ ...f, channel: v })} options={[['email', t('E-Mail')], ['sms', 'SMS']]} />
         </Field>
       </div>
       <Field label={t('An Kontakte mit einem dieser Tags')}>
@@ -220,7 +220,7 @@ function Nps() {
                 )}
               </div>
               <div className="muted small">
-                {c.stats.promoters} {t('Promotoren (9–10) ·')} {c.stats.passives} {t('Passive ·')} {c.stats.detractors} {t('Kritiker (0–6) ·')} {c.stats.count} von {c.sends?.total ?? 0} geantwortet
+                {c.stats.promoters} {t('Promotoren (9–10) ·')} {c.stats.passives} {t('Passive ·')} {c.stats.detractors} {t('Kritiker (0–6) ·')} {t('{n} von {total} geantwortet', { n: c.stats.count, total: c.sends?.total ?? 0 })}
               </div>
               <div className="actions" style={{ marginTop: 10 }}>
                 <button className="btn small" onClick={() => send(c)}>
@@ -254,7 +254,7 @@ export function Surveys({ tab }: { tab?: string }) {
   return (
     <>
       <PageHead title={t('Umfragen')} sub={t('Zufriedenheit nach gelösten Tickets (CSAT) und Weiterempfehlung (NPS)')} />
-      <Tabs tabs={[['csat', 'Zufriedenheit (CSAT)'], ['nps', 'Weiterempfehlung (NPS)']]} value={cur} onChange={(v) => navigate(`surveys/${v}`)} />
+      <Tabs tabs={[['csat', t('Zufriedenheit (CSAT)')], ['nps', t('Weiterempfehlung (NPS)')]]} value={cur} onChange={(v) => navigate(`surveys/${v}`)} />
       <div style={{ marginTop: 14 }}>{cur === 'csat' ? <Csat /> : <Nps />}</div>
     </>
   );

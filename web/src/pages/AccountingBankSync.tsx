@@ -85,7 +85,7 @@ export function BankSyncPanel({ onSynced }: { onSynced: () => void }) {
         <h3 style={{ margin: 0 }}>
           <Icon name="link" /> {t('Bankkonto verbinden')}
         </h3>
-        <div style={{ marginLeft: 'auto' }} className="row">
+        <div style={{ marginInlineStart: 'auto' }} className="row">
           {s.admin && (
             <button className="btn secondary small" onClick={() => setAgency(true)}>
               <Icon name="settings" /> {t('Agentur-Zugang')}
@@ -136,7 +136,7 @@ export function BankSyncPanel({ onSynced }: { onSynced: () => void }) {
                       </div>
                     ))}
                   </td>
-                  <td style={{ verticalAlign: 'top', whiteSpace: 'nowrap', textAlign: 'right' }}>
+                  <td style={{ verticalAlign: 'top', whiteSpace: 'nowrap', textAlign: 'end' }}>
                     {c.status !== 'expired' && (
                       <button className="btn secondary small" disabled={busy === c.id} onClick={() => runSync(c)}>
                         <Icon name="refresh" /> {busy === c.id ? t('Ruft ab …') : t('Jetzt abrufen')}
@@ -228,7 +228,7 @@ function ConnectDialog({ preset, onClose }: { preset: { bank?: string; country?:
               aria-selected={b.name === bank}
               className={`row${b.name === bank ? ' on' : ''}`}
               onClick={() => setBank(b.name)}
-              style={{ width: '100%', alignItems: 'center', gap: 10, padding: '6px 10px', border: 0, background: b.name === bank ? 'var(--brand-soft)' : 'transparent', textAlign: 'left', cursor: 'pointer' }}
+              style={{ width: '100%', alignItems: 'center', gap: 10, padding: '6px 10px', border: 0, background: b.name === bank ? 'var(--brand-soft)' : 'transparent', textAlign: 'start', cursor: 'pointer' }}
             >
               {b.logo ? <img src={b.logo} alt="" width={24} height={24} style={{ objectFit: 'contain' }} loading="lazy" /> : <Icon name="bank" />}
               <span>{b.name}</span>

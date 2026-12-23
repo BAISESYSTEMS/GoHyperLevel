@@ -9,6 +9,7 @@ import type { DataDict } from '../data.js';
  * Keys: the German texts in those files; see server/i18n/data.ts.
  */
 export const STATUS_TEXTS: DataDict = {
+  name: 'STATUS_TEXTS',
   en: {
     // telephony: what is still missing (Account SID, Auth Token, API Key SID … stay as Twilio names them)
     'Twilio-Nummer': 'Twilio number',
@@ -126,6 +127,7 @@ export const STATUS_TEXTS: DataDict = {
  * the callers' fallbacks.
  */
 export const AI_PROBLEM_TEXTS: DataDict = {
+  name: 'AI_PROBLEM_TEXTS',
   en: {
     'Der KI-Assistent ist aus.': 'The AI assistant is off.',
     'Kein {v0}-API-Schlüssel hinterlegt.': 'No {v0} API key added.',

@@ -515,7 +515,7 @@ function SaveSection({ onSave, onClose }: { onSave: (name: string) => void; onCl
         </button>
       }
     >
-      <Row label="Name" hint={t('Gespeicherte Abschnitte (z. B. Kopfzeile mit Logo) findest du links unter „Meine Abschnitte“ – in allen E-Mails dieses Sub-Accounts.')}>
+      <Row label={t('Name')} hint={t('Gespeicherte Abschnitte (z. B. Kopfzeile mit Logo) findest du links unter „Meine Abschnitte“ – in allen E-Mails dieses Sub-Accounts.')}>
         <input value={name} autoFocus onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && name.trim() && onSave(name.trim())} />
       </Row>
     </Modal>
@@ -1184,7 +1184,7 @@ export function EmailBuilder({ initial, subject: initialSubject, mode, onSave, o
           <ColorInput label={t('Hintergrund')} value={s.background} onChange={(v) => updateSettings({ background: v || '#f3f4f6' }, 'bg')} />
           <ColorInput label={t('Inhalt')} value={s.contentBackground} onChange={(v) => updateSettings({ contentBackground: v || '#ffffff' }, 'cbg')} />
           <ColorInput label={t('Text')} value={s.textColor} onChange={(v) => updateSettings({ textColor: v || '#1f2937' }, 'tc')} />
-          <ColorInput label={t('Links')} value={s.linkColor} onChange={(v) => updateSettings({ linkColor: v || '#2563eb' }, 'lc')} />
+          <ColorInput label={t('Farbe der Links')} value={s.linkColor} onChange={(v) => updateSettings({ linkColor: v || '#2563eb' }, 'lc')} />
         </div>
         <Row label={t('Schrift')}>
           <select value={s.fontFamily} onChange={(e) => updateSettings({ fontFamily: e.target.value })}>

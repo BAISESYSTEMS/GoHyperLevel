@@ -368,7 +368,7 @@ function SegmentEditor({ seg, meta, onClose, onSaved }: { seg: any | null; meta:
         </div>
       )}
       <div className="grid2">
-        <Field label="Name" tour="segment-name">
+        <Field label={t('Name')} tour="segment-name">
           <Input value={name} onChange={setName} placeholder={t('z. B. Interessenten ohne Kauf')} maxLength={120} />
         </Field>
         <Field label={t('Beschreibung (optional)')}>
@@ -461,7 +461,7 @@ export function Segments() {
               </div>
               <div>
                 <div className="count">{s.count === null || s.count === undefined ? '–' : de(s.count)}</div>
-                <div className="muted small" style={{ textAlign: 'right' }}>{s.counted_at ? t('Stand {date}', { date: dt(s.counted_at) }) : t('noch nicht gezählt')}</div>
+                <div className="muted small" style={{ textAlign: 'end' }}>{s.counted_at ? t('Stand {date}', { date: dt(s.counted_at) }) : t('noch nicht gezählt')}</div>
               </div>
               <div className="acts">
                 <button className="btn secondary" disabled={!meta.data} onClick={() => setEdit(s)}>

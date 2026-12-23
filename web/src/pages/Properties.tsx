@@ -76,7 +76,7 @@ function GroupModal({ object, group, onClose, onSaved }: { object: string; group
         </button>
       }
     >
-      <Field label="Name">
+      <Field label={tx('Name')}>
         <Input value={label} onChange={setLabel} autoFocus placeholder={tx('z. B. Vertrieb')} />
       </Field>
     </Modal>
@@ -267,7 +267,7 @@ function PropSection({ group, list, contact, onEdit, onEditGroup, reload }: { gr
             {p.options?.length ? <span className="muted small"> · {p.options.length} {tx('Optionen')}</span> : null}
           </td>
           <td>
-            {p.required && <Badge tone="yellow">{tx('Pflicht')}</Badge>} {p.unique && <Badge tone="purple">eindeutig</Badge>}
+            {p.required && <Badge tone="yellow">{tx('Pflicht')}</Badge>} {p.unique && <Badge tone="purple">{tx('eindeutig')}</Badge>}
           </td>
           <td className="actions-cell" onClick={(e) => e.stopPropagation()}>
             <button className="icon-btn" aria-label={tx('{label} bearbeiten', { label: String(p.label) })} onClick={() => onEdit(p)}>

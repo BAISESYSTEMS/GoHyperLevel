@@ -211,7 +211,7 @@ function Status({ status, labels, onChange, onPurge }: { status: Json; labels: R
   return (
     <div className="card" data-tour="cognee-status">
       <h2>
-        Status <PostureBadge state={status.access_control.state} />
+        {tx('Status')} <PostureBadge state={status.access_control.state} />
       </h2>
       {(status.warnings as Json[]).map((w, i) => (
         <Note key={i} level={w.level}>

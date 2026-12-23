@@ -240,4 +240,9 @@ export default {
   '{n} ausgestellt': '{n} issued',
   '{{nps_link}} wird zum persönlichen Umfrage-Link; außerdem {{contact.first_name}}, {{location.name}}. Kontakte mit „Nicht stören“ bekommen nichts.': '{{nps_link}} becomes the personal survey link; also {{contact.first_name}} and {{location.name}}. Contacts with “Do not disturb” get nothing.',
   '{n} Personen': { one: '{n} person', other: '{n} people' },
+  'Zufriedenheit (CSAT)': 'Satisfaction (CSAT)',
+  'Weiterempfehlung (NPS)': 'Recommendation (NPS)',
+  'Einreichungen': 'submissions',
+  '{name} herunterladen': 'Download {name}',
+  '{n} von {total} geantwortet': '{n} of {total} answered',
 } satisfies Catalog;

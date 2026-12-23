@@ -58,7 +58,7 @@ export function SpaceDialog({ space, onSaved, onDeleted, onClose }: { space?: Sp
           {space && onDeleted && space.access === 'owner' && (
             <button
               className="btn danger small"
-              style={{ marginRight: 'auto' }}
+              style={{ marginInlineEnd: 'auto' }}
               onClick={async () => {
                 if (!confirmAsk(t.plural(space.page_count, { other: 'Bereich „{name}“ mit allen {n} Seiten endgültig löschen? Das lässt sich nicht rückgängig machen.' }, { name: space.name }))) return;
                 if (await act(() => api.del(`/api/wiki/spaces/${space.id}`), t('Bereich gelöscht'))) onDeleted();
@@ -76,7 +76,7 @@ export function SpaceDialog({ space, onSaved, onDeleted, onClose }: { space?: Sp
         </>
       }
     >
-      <Field label="Name">
+      <Field label={t('Name')}>
         <Input value={name} onChange={setName} maxLength={80} placeholder={t('z. B. Team-Wiki, Onboarding, Prozesse')} />
       </Field>
       <Field label={t('Symbol')}>
@@ -565,7 +565,7 @@ export function MoveDialog({ page, spaces, pages, onMoved, onClose }: { page: { 
           {t('An oberster Ebene des Bereichs')}
         </button>
         {rows.map(({ p, depth }) => (
-          <button key={p.id} className={parent === p.id ? 'on' : ''} disabled={blocked.has(p.id)} style={{ paddingLeft: 10 + depth * 16 }} onClick={() => setParent(p.id)} role="option" aria-selected={parent === p.id}>
+          <button key={p.id} className={parent === p.id ? 'on' : ''} disabled={blocked.has(p.id)} style={{ paddingInlineStart: 10 + depth * 16 }} onClick={() => setParent(p.id)} role="option" aria-selected={parent === p.id}>
             {p.icon || '📄'} {p.title}
           </button>
         ))}

@@ -160,7 +160,7 @@ function Campaigns() {
                 <thead>
                   <tr>
                     <th>{t('Kampagne')}</th>
-                    <th>Status</th>
+                    <th>{t('Status')}</th>
                     <th className="num">{t('Budget')}</th>
                     <th className="num">{t('Ausgaben')}</th>
                     <th className="num">{t('Klicks')}</th>
@@ -184,7 +184,7 @@ function Campaigns() {
                         <td>
                           <StatusBadge status={r.status} />
                         </td>
-                        <td className="num">{r.budget_cents ? `${money(r.budget_cents, r.currency)}${r.budget_type === 'lifetime' ? ' ges.' : (' ' + t('/ Tag'))}` : '–'}</td>
+                        <td className="num">{r.budget_cents ? `${money(r.budget_cents, r.currency)}${r.budget_type === 'lifetime' ? t(' ges.') : (' ' + t('/ Tag'))}` : '–'}</td>
                         <td className="num">{m ? money(m.spend_cents, m.currency) : '–'}</td>
                         <td className="num">{m ? int(m.clicks) : '–'}</td>
                         <td className="num">{m ? pct(m.ctr) : '–'}</td>

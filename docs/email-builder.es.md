@@ -1,4 +1,4 @@
-[English](email-builder.md) · [Deutsch](email-builder.de.md) · **Español**
+[English](email-builder.md) · [Deutsch](email-builder.de.md) · **Español** · [Français](email-builder.fr.md) · [Português](email-builder.pt.md) · [Italiano](email-builder.it.md) · [Türkçe](email-builder.tr.md) · [Bahasa Indonesia](email-builder.id.md) · [हिन्दी](email-builder.hi.md) · [日本語](email-builder.ja.md) · [한국어](email-builder.ko.md) · [العربية](email-builder.ar.md)
 
 <a id="email-designer-drag--drop"></a>
 # Diseñador de correos (arrastrar y soltar)

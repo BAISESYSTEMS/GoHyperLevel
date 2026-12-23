@@ -80,7 +80,7 @@ function SocialApprovals({ channels }: { channels: any[] }) {
                 <td>
                   <Badge tone={STATUS_TONE[a.status] ?? 'gray'}>{label[a.status] ?? a.status}</Badge>
                 </td>
-                <td style={{ textAlign: 'right' }}>
+                <td style={{ textAlign: 'end' }}>
                   <div className="actions" style={{ justifyContent: 'flex-end' }}>
                     {a.status === 'approved' && (
                       <button className="btn small" onClick={async () => (await act(() => api.post(`/api/social-approvals/${a.id}/schedule`))) && list.reload()}>

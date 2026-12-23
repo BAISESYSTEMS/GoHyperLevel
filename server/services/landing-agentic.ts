@@ -36,7 +36,7 @@ const USP_ICON: Record<UspIcon, string> = {
   code: line('<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>'),
   flag: line('<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>'),
 };
-const ARROW = line('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>').replace('class="ic"', 'class="ic sm"');
+const ARROW = line('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>').replace('class="ic"', 'class="ic sm arr"');
 const STAR = '<svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.53L12 17.5l-5.87 3.07 1.12-6.53L2.5 9.41l6.56-.95L12 2.5Z"/></svg>';
 
 const docLink = (x: AgenticCtx, path: string, text: string) => `<a class="morelink" href="${h(`${x.gh}/blob/main/${path}`)}" rel="noopener">${h(text)} ${ARROW}</a>`;
@@ -89,20 +89,23 @@ export function uspSection(x: AgenticCtx): string {
     .join('')}</ul></div></section>`;
 }
 
-/** A spotlight: text and, when the screenshot exists, the picture beside it. */
-function spot(x: AgenticCtx, o: { id: string; shot: ShotKey; alt?: boolean; rev?: boolean; h2: string; lead: string; stats?: [string, string][]; items: string[]; extra?: string[]; docs: [string, string] }): string {
+/** One tile: the picture when the screenshot exists, what it is, and the details to open. */
+function tile(x: AgenticCtx, o: { id: string; shot: ShotKey; h: string; lead: string; items: string[]; extra?: string[]; docs: [string, string] }): string {
   const s = x.shots.find((v) => v.key === o.shot);
   const fig = s
-    ? `<figure class="spot-f" data-fig><img src="${h(s.src)}" width="${s.w}" height="${s.h}" alt="${h(x.a.shots[o.shot])}" loading="lazy" decoding="async" data-hide></figure>`
+    ? `<figure class="look-f" data-fig><img src="${h(s.src)}" width="${s.w}" height="${s.h}" alt="${h(x.a.shots[o.shot])}" loading="lazy" decoding="async" data-hide></figure>`
     : '';
-  return `<section id="${o.id}"${o.alt ? ' class="alt"' : ''} aria-labelledby="${o.id}-h"><div class="wrap"><div class="spot${o.rev ? ' rev' : ''}${s ? '' : ' nofig'}">
-<div class="spot-t"><h2 id="${o.id}-h">${h(o.h2)}</h2><p class="lead">${h(o.lead)}</p>${o.stats ? `<ul class="spot-n">${o.stats.map(([n, l]) => `<li><b>${h(n)}</b><span>${h(l)}</span></li>`).join('')}</ul>` : ''}<ul class="ticks">${o.items.map((t) => `<li>${h(t)}</li>`).join('')}</ul>${(o.extra ?? []).map((t) => `<p class="fine">${h(t)}</p>`).join('')}${docLink(x, o.docs[0], o.docs[1])}</div>${fig}
-</div></div></section>`;
+  return `<li class="look" id="${o.id}">${fig}<h3>${h(o.h)}</h3><p>${h(o.lead)}</p><details><summary>${h(x.a.looks.more)}</summary><ul class="ticks">${o.items.map((t) => `<li>${h(t)}</li>`).join('')}</ul>${(o.extra ?? []).map((t) => `<p class="fine">${h(t)}</p>`).join('')}${docLink(x, o.docs[0], o.docs[1])}</details></li>`;
 }
 
-export const academySection = (x: AgenticCtx) => spot(x, { id: 'akademie', shot: 'academy', h2: x.a.academy.h2, lead: x.a.academy.lead, stats: x.a.academy.stats, items: x.a.academy.items, docs: ['docs/academy.md', x.a.academy.docs] });
-export const designsSection = (x: AgenticCtx) => spot(x, { id: 'designs', shot: 'themes', alt: true, rev: true, h2: x.a.designs.h2, lead: x.a.designs.lead, items: x.a.designs.items(x.nums), docs: ['docs/theming.md', x.a.designs.docs] });
-export const xrSection = (x: AgenticCtx) => spot(x, { id: 'xr', shot: 'xr', h2: x.a.xr.h2, lead: x.a.xr.lead, items: x.a.xr.items, extra: [x.a.xr.devices, x.a.xr.note], docs: ['docs/xr.md', x.a.xr.docs] });
+/** Academy, designs and XR side by side (their ids stay for old links). */
+export function looksSection(x: AgenticCtx): string {
+  const { academy, designs, xr, looks } = x.a;
+  return `<section id="einblicke" class="alt" aria-labelledby="looks-h"><div class="wrap"><h2 id="looks-h">${h(looks.h2)}</h2>
+<ul class="looks">${tile(x, { id: 'akademie', shot: 'academy', h: academy.h2, lead: academy.lead, items: academy.items, docs: ['docs/academy.md', academy.docs] })}
+${tile(x, { id: 'designs', shot: 'themes', h: designs.h2, lead: designs.lead, items: designs.items(x.nums), docs: ['docs/theming.md', designs.docs] })}
+${tile(x, { id: 'xr', shot: 'xr', h: xr.h2, lead: xr.lead, items: xr.items, extra: [xr.devices, xr.note], docs: ['docs/xr.md', xr.docs] })}</ul></div></section>`;
+}
 
 export function ossSection(x: AgenticCtx): string {
   const o = x.a.oss;
@@ -120,8 +123,8 @@ export const AGENTIC_CSS = `
 .ssot .lead{color:var(--muted-dark);margin-bottom:20px}
 .ssot .fine{color:var(--muted-dark)}.ssot .fine a{color:var(--on-dark)}
 .guards{list-style:none;margin:0;padding:0;display:grid;gap:8px 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
-.guards li{position:relative;padding-left:26px;font-weight:500}
-.guards li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+.guards li{position:relative;padding-inline-start:26px;font-weight:500}
+.guards li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--accent);font-weight:700}
 .flow{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;background:#ffffff08;border:1px solid #ffffff1f;border-radius:22px;padding:22px 16px}
 .flow-l{margin:0;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-dark)}
 .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0;padding:0;list-style:none}
@@ -139,8 +142,8 @@ export const AGENTIC_CSS = `
 .chat{margin:0;background:var(--ink);color:var(--on-dark);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 60px #0a143033}
 .chat-l{margin:0;align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-dark);border:1px solid #ffffff2e;border-radius:999px;padding:2px 10px}
 .bub{margin:0;padding:12px 14px;border-radius:16px;font-size:15.5px;line-height:1.5;max-width:92%}
-.bub.you{align-self:flex-end;background:var(--accent);color:var(--ink);border-bottom-right-radius:4px;font-weight:500}
-.bub.jv-b{align-self:flex-start;background:var(--ink2);border:1px solid #ffffff1f;border-bottom-left-radius:4px}
+.bub.you{align-self:flex-end;background:var(--accent);color:var(--ink);border-end-end-radius:4px;font-weight:500}
+.bub.jv-b{align-self:flex-start;background:var(--ink2);border:1px solid #ffffff1f;border-end-start-radius:4px}
 .bub.jv-b b{display:block;font-size:12px;letter-spacing:.04em;color:#f3c983;margin-bottom:2px}
 .ccard{background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:15px}
 .ccard p{margin:0;font-weight:600}.ccard .ccard-b{display:flex;gap:8px;margin-top:10px}
@@ -152,18 +155,15 @@ export const AGENTIC_CSS = `
 .usp .card{display:flex;flex-direction:column;gap:6px}
 .usp-i{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:#fff1d6;color:#8a5a00;margin-bottom:8px}
 .usp h3 a{text-decoration:none}.usp h3 a:hover{text-decoration:underline}
-.spot{display:grid;gap:28px;align-items:center}
-@media(min-width:960px){.spot{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}.spot.rev .spot-t{order:2}.spot.nofig{grid-template-columns:1fr}.spot.nofig .ticks{columns:2;column-gap:40px;display:block}.spot.nofig .ticks li{break-inside:avoid;margin:0 0 9px}}
-.spot:has(>.spot-f[hidden]){grid-template-columns:1fr}
-.spot:not(.nofig) h2{font-size:clamp(28px,3.3vw,40px)}
-.spot-f{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 24px 60px #0a14301f}
-.spot-f img{display:block;width:100%;height:auto}
-.spot .morelink{margin-top:10px}
-.spot-n{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));max-width:720px}
-.spot-n li{background:var(--ink);color:var(--on-dark);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
-.spot-n b{font-family:var(--display);font-weight:600;font-size:clamp(30px,4vw,44px);line-height:1;color:var(--accent)}
-.spot-n span{font-size:14px;color:var(--muted-dark);line-height:1.35}
-@media(max-width:520px){.spot-n{gap:8px}.spot-n li{padding:12px}.spot-n span{font-size:12.5px}}
+.looks{list-style:none;margin:0;padding:0;display:grid;gap:36px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));align-items:start}
+.look{scroll-margin-top:100px}
+.look-f{margin:0 0 18px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.look-f img{display:block;width:100%;height:auto}
+.look h3{font-size:18px;text-wrap:balance}
+.look>p{margin:0 0 10px;color:var(--muted)}
+.look summary{cursor:pointer;font-weight:550;min-height:40px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.look summary::-webkit-details-marker{display:none}
+.look .ticks{margin:8px 0 12px}
 .oss{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
 @media(min-width:900px){.oss{padding:38px}}
 .oss .links{margin:0 0 14px}

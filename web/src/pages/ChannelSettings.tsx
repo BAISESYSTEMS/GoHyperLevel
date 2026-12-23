@@ -27,7 +27,7 @@ function Head({ icon, title, on, label, children }: { icon: IconName; title: str
       <h2>
         <Icon name={icon} size={18} className={`ico chan-${icon}`} /> {title}
       </h2>
-      {on ? <Badge tone="green">verbunden{label ? ` · ${label}` : ''}</Badge> : <Badge>{t('nicht eingerichtet')}</Badge>}
+      {on ? <Badge tone="green">{t('verbunden')}{label ? ` · ${label}` : ''}</Badge> : <Badge>{t('nicht eingerichtet')}</Badge>}
       {children}
     </div>
   );
@@ -164,7 +164,7 @@ function DiscordCard() {
         <SignupLink id="discord" />
       </Head>
       <p className="muted small">
-        {t('Im')} <b>{t('Discord Developer Portal')}</b> {t('eine App mit Bot anlegen, unter')} <b>{t('Bot')}</b> den <b>{t('Message Content Intent')}</b> {t('einschalten, Token kopieren. Direktnachrichten an den Bot und Nachrichten in den gewählten Kanälen werden Konversationen. Kostenlos.')}
+        {t('Im')} <b>{t('Discord Developer Portal')}</b> {t('eine App mit Bot anlegen, unter')} <b>{t('Bot')}</b>{t(' den')} <b>{t('Message Content Intent')}</b> {t('einschalten, Token kopieren. Direktnachrichten an den Bot und Nachrichten in den gewählten Kanälen werden Konversationen. Kostenlos.')}
       </p>
       <div className="grid2">
         <Field label={t('Bot-Token')} tour="discord-token">

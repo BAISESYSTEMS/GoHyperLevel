@@ -7,6 +7,7 @@
 import type { DataDict } from '../data.js';
 
 export const AGENT_TEXTS: DataDict = {
+  name: 'AGENT_TEXTS',
   en: {
     'Allround-Assistent für das ganze CRM: findet, fasst zusammen, legt an und erledigt Aufgaben im Auftrag des Nutzers.':
       'All-round assistant for the whole CRM: finds, summarizes, creates and completes tasks on the user’s behalf.',

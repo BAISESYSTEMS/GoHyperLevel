@@ -57,8 +57,8 @@ export function parseNum(s: string): number | null {
 
 /**
  * The engine runs here in the browser and builds its texts in German (labels, units, the headline, warnings, preset
- * names). They come in the UI language from the same dictionary the API uses (server/i18n/data/calc.ts), loaded only
- * for English and Spanish.
+ * names). They come in the UI language from the same dictionary the API uses (server/i18n/data/calc.ts for English and
+ * Spanish, server/i18n/<lang>/calc.ts for the others), loaded with the page.
  */
 export interface CalcText {
   /** A text of the engine or the spec in the UI language; unknown texts (names people typed) stay as they are. */
@@ -81,17 +81,24 @@ function localInput(i: CalcInput, t: (s: string) => string): CalcInput {
   };
 }
 
+type Dict = Readonly<Record<string, string>>;
+/** The calculator's texts and the presets' example data in a language. */
+const loadTexts = (l: Exclude<Locale, 'de'>): Promise<[Dict, Dict]> =>
+  l === 'en' || l === 'es'
+    ? import('../../../server/i18n/data/calc').then((m) => [m.CALC_TEXTS[l], m.CALC_PRESET_TEXTS[l]])
+    : (import(`../../../server/i18n/${l}/calc.ts`) as Promise<{ CALC_TEXTS: Dict; CALC_PRESET_TEXTS: Dict }>).then((m) => [m.CALC_TEXTS, m.CALC_PRESET_TEXTS]);
+
 /** Typed as a plain promise for use(); React still reads the `status`/`value` set on it. */
 function calcTextOf(l: Locale): Promise<CalcText> {
-  if (l !== 'en' && l !== 'es') return AS_IS;
+  if (l === 'de') return AS_IS;
   let p = calcTexts.get(l);
   if (!p) {
     // use() reads `status`/`value` synchronously once the dictionary is there (the same pattern as useT's catalogs).
     const done = (v: CalcText) => (Object.assign(p!, { status: 'fulfilled', value: v }), v);
-    p = import('../../../server/i18n/data/calc').then(
-      (m) => {
-        const t = makeTranslator({ ...m.CALC_TEXTS[l] });
-        const data = makeTranslator({ ...m.CALC_PRESET_TEXTS[l] });
+    p = loadTexts(l).then(
+      ([texts, presets]) => {
+        const t = makeTranslator({ ...texts });
+        const data = makeTranslator({ ...presets });
         return done({ t, input: (i) => localInput(i, data) });
       },
       // the dictionary did not load: the texts stay German

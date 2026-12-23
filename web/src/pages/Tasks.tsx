@@ -6,6 +6,7 @@ import { useSession } from '../session';
 import { TaskDetail } from './TaskDetail';
 import { dayOf, todayIn } from './pm-format';
 import '../undo/undo.css';
+import './smart-lists.css';
 import { useT } from '../i18n';
 
 export function Tasks() {
@@ -46,7 +47,7 @@ export function Tasks() {
       ) : list.data?.length ? (
         <div className="card" data-tour="tasks-list">
           {list.data.map((tk) => (
-            <div key={tk.id} className={`row task-row${tk.id === cur?.id ? ' on' : ''}`} style={{ alignItems: 'center', borderBottom: '1px solid var(--line)', padding: '4px 0' }}>
+            <div key={tk.id} className={`row task-row${tk.id === cur?.id ? ' on' : ''}`}>
               <div className="grow">
                 <Check
                   checked={!!tk.done}
@@ -58,11 +59,11 @@ export function Tasks() {
                   }
                 />
               </div>
-              {tk.due_at && <span style={{ color: !tk.done && dayOf(tk.due_at, tz)! < today ? 'var(--red)' : 'var(--muted)' }}>{d(tk.due_at)}</span>}
+              {tk.due_at && <span className={`task-due${!tk.done && dayOf(tk.due_at, tz)! < today ? ' late' : ''}`}>{d(tk.due_at)}</span>}
               <button className="icon-btn" onClick={() => setSel(tk)} aria-label={t('Details')} aria-pressed={tk.id === cur?.id} data-tour="task-open">
                 ›
               </button>
-              <button className="icon-btn" onClick={() => act(() => api.del(`/api/tasks/${tk.id}`)).then(() => (tk.id === sel?.id && setSel(null), list.reload()))} aria-label={t('Löschen')}>
+              <button className="icon-btn task-del" onClick={() => act(() => api.del(`/api/tasks/${tk.id}`)).then(() => (tk.id === sel?.id && setSel(null), list.reload()))} aria-label={t('Löschen')}>
                 ✕
               </button>
             </div>
@@ -75,6 +76,7 @@ export function Tasks() {
   );
   return (
     <MasterDetail
+      className={cur ? undefined : 'md-full-list'}
       open={!!cur}
       list={listPane}
       detail={cur && <TaskDetail task={cur} tz={tz} onChanged={(tk) => (setSel(tk), list.reload())} onGone={() => (setSel(null), list.reload())} onBack={() => setSel(null)} />}

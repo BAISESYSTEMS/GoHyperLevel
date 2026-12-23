@@ -339,7 +339,7 @@ function NewJob({ studio, onCreated }: { studio: Studio; onCreated: () => void }
       </Field>
       <div className="grid2">
         <Field label={tx('Anzahl Clips')}>
-          <Select value={o.clips} onChange={(v) => set({ clips: v })} options={[['', 'KI entscheidet'], ...Array.from({ length: 10 }, (_, i) => [String(i + 1), String(i + 1)] as [string, string])]} />
+          <Select value={o.clips} onChange={(v) => set({ clips: v })} options={[['', tx('KI entscheidet')], ...Array.from({ length: 10 }, (_, i) => [String(i + 1), String(i + 1)] as [string, string])]} />
         </Field>
         <Field label={tx('Untertitel')}>
           <Select value={o.subtitles} onChange={(v) => set({ subtitles: v })} options={Object.entries(studio.subtitle_styles).map(([k, l]) => [k, l])} />
@@ -355,7 +355,7 @@ function NewJob({ studio, onCreated }: { studio: Studio; onCreated: () => void }
               <Select value={o.layout} onChange={(v) => set({ layout: v })} options={Object.entries(studio.layouts).map(([k, l]) => [k, l])} />
             </Field>
             <Field label={tx('Clip-Länge')}>
-              <Select value={o.length} onChange={(v) => set({ length: v })} options={[['', 'Standard (15–60 s)'], ['15-30', '15–30 s'], ['30-60', '30–60 s'], ['45-90', '45–90 s'], ['60-180', '1–3 Min.']]} />
+              <Select value={o.length} onChange={(v) => set({ length: v })} options={[['', tx('Standard (15–60 s)')], ['15-30', '15–30 s'], ['30-60', '30–60 s'], ['45-90', '45–90 s'], ['60-180', '1–3 Min.']]} />
             </Field>
           </div>
           <div className="grid2">
@@ -777,7 +777,7 @@ function TaskList({ tasks, sel, onSel }: { tasks: any[]; sel?: string; onSel: (i
         <button key={t.id} type="button" className={`vs-task${sel === t.id ? ' on' : ''}`} onClick={() => onSel(t.id)}>
           <span className="vs-task-title">{t.title}</span>
           <span className="muted small">
-            {ago(t.created_at)} · {t.status === 'analyzing' ? tx('analysiert …') : t.status === 'failed' ? 'fehlgeschlagen' : t.busy ? tx('arbeitet …') : 'fertig'}
+            {ago(t.created_at)} · {t.status === 'analyzing' ? tx('analysiert …') : t.status === 'failed' ? tx('fehlgeschlagen') : t.busy ? tx('arbeitet …') : tx('fertig')}
           </span>
         </button>
       ))}
@@ -1198,7 +1198,7 @@ export function ShortsStep({ step, set }: { step: any; set: (patch: any) => void
       </Field>
       <div className="grid2">
         <Field label={tx('Anzahl Clips')}>
-          <Select value={String(step.clips ?? '')} onChange={(v) => set({ clips: v ? Number(v) : undefined })} options={[['', 'KI entscheidet'], ...Array.from({ length: 10 }, (_, i) => [String(i + 1), String(i + 1)] as [string, string])]} />
+          <Select value={String(step.clips ?? '')} onChange={(v) => set({ clips: v ? Number(v) : undefined })} options={[['', tx('KI entscheidet')], ...Array.from({ length: 10 }, (_, i) => [String(i + 1), String(i + 1)] as [string, string])]} />
         </Field>
         <Field label={tx('Layout')}>
           <Select value={step.layout ?? 'auto'} onChange={(v) => set({ layout: v })} options={labelled(tx, LAYOUTS)} />

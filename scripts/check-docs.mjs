@@ -27,10 +27,12 @@ export const slug = (s) =>
     .trim()
     .toLowerCase()
     .replace(/<[^>]+>/g, '')
-    .replace(/[^\p{L}\p{N}\s_-]/gu, '')
+    .replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, '')
     .replace(/\s/g, '-');
 
 const read = (rel, root = repoRoot) => readFileSync(join(root, rel), 'utf8');
+/** The end of a page in another language than English: `growth.de.md`, `growth.es.md` … – the languages of server/i18n/lang.ts. */
+const PAGE_LANG = new RegExp(`\\.(${[...read('server/i18n/lang.ts').match(/UI_LANGS = \[([^\]]+)\]/)[1].matchAll(/'(\w+)'/g)].map((m) => m[1]).filter((l) => l !== 'en').join('|')})\\.md$`);
 
 /** Tracked Markdown files (relative, forward slashes). */
 export function markdownFiles(root = repoRoot) {
@@ -152,7 +154,7 @@ export function checkOrphans(root = repoRoot, files = markdownFiles(root)) {
 
 /**
  * Every docs page (except the export-ignored notes) is linked from README.md – the README is the index of the documentation.
- * A German or Spanish version `<page>.de.md` / `<page>.es.md` counts as linked when its English page is (the language switcher
+ * A version in another language (`<page>.de.md`, `<page>.es.md` … – PAGE_LANG) counts as linked when its English page is (the language switcher
  * on top of it leads there).
  */
 export function checkReadmeIndex(root = repoRoot, files = markdownFiles(root)) {
@@ -165,7 +167,7 @@ export function checkReadmeIndex(root = repoRoot, files = markdownFiles(root)) {
   }
   return files
     .filter((f) => /^docs\/(?:deploy\/)?[^/]+\.md$/.test(f) && !ignored.has(f) && f !== 'docs/deploy/README.md' && !f.startsWith('docs/deploy/'))
-    .filter((f) => !linked.has(f) && !(/\.(de|es)\.md$/.test(f) && linked.has(f.replace(/\.(de|es)\.md$/, '.md'))))
+    .filter((f) => !linked.has(f) && !(PAGE_LANG.test(f) && linked.has(f.replace(PAGE_LANG, '.md'))))
     .map((f) => ({ file: 'README.md', line: 0, rule: 'docs page is not linked from README.md (add it to the Documentation table)', match: f }));
 }
 

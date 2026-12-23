@@ -402,7 +402,7 @@ function Members({ course, onChange }: { course: any; onChange: () => void }) {
                     {e.completed_at && <Badge tone="green">{t('abgeschlossen')}</Badge>}
                   </td>
                   <td className="muted">{e.last_seen_at ? ago(e.last_seen_at) : t('noch nie')}</td>
-                  <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                  <td style={{ textAlign: 'end', whiteSpace: 'nowrap' }}>
                     {e.status === 'active' ? (
                       <>
                         <button className="btn small secondary" onClick={() => login.send(course.id, e.contact_id)} disabled={!e.email} title={t('Login-Link per E-Mail senden')}>

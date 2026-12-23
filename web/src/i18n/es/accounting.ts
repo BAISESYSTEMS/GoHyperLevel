@@ -570,4 +570,7 @@ export default {
   'Finnland': 'Finlandia',
   'Geschäftskonto': 'Cuenta de empresa',
   'Privatkonto': 'Cuenta personal',
+  'Rechnung festschreiben': 'Cerrar factura',
+  'Gutschrift festschreiben': 'Cerrar nota de crédito',
+  'unbekannt': 'desconocido',
 } satisfies Catalog;

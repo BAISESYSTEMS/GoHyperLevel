@@ -215,4 +215,5 @@ export default {
   '1 Monat': '1 mes',
   'Warum? (optional)': '¿Por qué? (opcional)',
   'Notiz zur Wiedervorlage': 'Nota del seguimiento',
+  'DND': 'No molestar',
 } satisfies Catalog;

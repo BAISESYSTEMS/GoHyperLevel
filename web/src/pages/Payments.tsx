@@ -316,7 +316,7 @@ function InvoiceEditorFor({ id }: { id: string }) {
                     <th style={{ width: 96 }}>{t('Einheit')}</th>
                     <th style={{ width: 110 }}>{t('Preis (€)')}</th>
                     {mode === 'standard' && <th style={{ width: 84 }}>{t('USt %')}</th>}
-                    <th style={{ width: 110, textAlign: 'right' }}>{t('Summe')}</th>
+                    <th style={{ width: 110, textAlign: 'end' }}>{t('Summe')}</th>
                     <th style={{ width: 30 }}></th>
                   </tr>
                 </thead>
@@ -341,7 +341,7 @@ function InvoiceEditorFor({ id }: { id: string }) {
                           <Input type="number" value={x.tax_rate} onChange={(v) => setItem(n, { tax_rate: Number(v) })} disabled={frozen} aria-label={t('USt %')} />
                         </td>
                       )}
-                      <td style={{ textAlign: 'right' }}>{money(lineCents(x), i.currency)}</td>
+                      <td style={{ textAlign: 'end' }}>{money(lineCents(x), i.currency)}</td>
                       <td>
                         {!frozen && i.items.length > 1 && (
                           <button className="icon-btn" onClick={() => set({ items: i.items.filter((_: any, j: number) => j !== n) })} aria-label={t('Position entfernen')}>
@@ -374,11 +374,11 @@ function InvoiceEditorFor({ id }: { id: string }) {
                 )}
               </div>
             )}
-            <table className="totals" style={{ marginLeft: 'auto', marginTop: 12, minWidth: 260 }}>
+            <table className="totals" style={{ marginInlineStart: 'auto', marginTop: 12, minWidth: 260 }}>
               <tbody>
                 <tr>
                   <td>{mode === 'standard' ? t('Netto') : t('Summe')}</td>
-                  <td style={{ textAlign: 'right' }}>{money(tot.sub, i.currency)}</td>
+                  <td style={{ textAlign: 'end' }}>{money(tot.sub, i.currency)}</td>
                 </tr>
                 {mode === 'standard' &&
                   tot.groups
@@ -386,21 +386,21 @@ function InvoiceEditorFor({ id }: { id: string }) {
                     .map((g) => (
                       <tr key={g.rate}>
                         <td>{t('USt. {rate} %', { rate: fmtRate(g.rate) })}</td>
-                        <td style={{ textAlign: 'right' }}>{money(g.tax, i.currency)}</td>
+                        <td style={{ textAlign: 'end' }}>{money(g.tax, i.currency)}</td>
                       </tr>
                     ))}
                 <tr>
                   <td>
                     <strong>{t('Gesamt')}</strong>
                   </td>
-                  <td style={{ textAlign: 'right' }}>
+                  <td style={{ textAlign: 'end' }}>
                     <strong>{money(tot.total, i.currency)}</strong>
                   </td>
                 </tr>
                 {i.deducted_cents > 0 && (
                   <tr>
                     <td>{t('abzgl. Abschläge')}</td>
-                    <td style={{ textAlign: 'right' }}>{money(-i.deducted_cents, i.currency)}</td>
+                    <td style={{ textAlign: 'end' }}>{money(-i.deducted_cents, i.currency)}</td>
                   </tr>
                 )}
                 {i.deducted_cents > 0 && (
@@ -408,7 +408,7 @@ function InvoiceEditorFor({ id }: { id: string }) {
                     <td>
                       <strong>{t('Noch zu zahlen')}</strong>
                     </td>
-                    <td style={{ textAlign: 'right' }}>
+                    <td style={{ textAlign: 'end' }}>
                       <strong>{money(tot.total - i.deducted_cents, i.currency)}</strong>
                     </td>
                   </tr>
@@ -428,7 +428,7 @@ function InvoiceEditorFor({ id }: { id: string }) {
                         <strong>{c.number || t('Entwurf')}</strong> <span className="muted small">{c.credit_type === 'storno' ? t('Stornorechnung') : t('Gutschrift')}</span>
                       </td>
                       <td>{d(c.issued_at)}</td>
-                      <td style={{ textAlign: 'right' }}>{money(c.total_cents, c.currency)}</td>
+                      <td style={{ textAlign: 'end' }}>{money(c.total_cents, c.currency)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -445,7 +445,7 @@ function InvoiceEditorFor({ id }: { id: string }) {
                       <td>
                         <strong>{c.number || t('Entwurf')}</strong> <span className="muted small">{t(TYPE_LABEL[c.inv_type] ?? 'Rechnung')}</span>
                       </td>
-                      <td style={{ textAlign: 'right' }}>{money(c.total_cents, c.currency)}</td>
+                      <td style={{ textAlign: 'end' }}>{money(c.total_cents, c.currency)}</td>
                     </tr>
                   ))}
                 </tbody>

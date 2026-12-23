@@ -128,7 +128,7 @@ export function PartnerLinks() {
           {t('Wo {brand} nach einem Schlüssel oder Konto bei einem Anbieter fragt, steht ein Link', { brand })} <b>{t('„Konto anlegen ↗“')}</b>{t('. Ist für den Anbieter ein')} <b>{t('Partner-Link')}</b> {t('hinterlegt, führt er über dessen Partnerprogramm und trägt das Kennzeichen')} <span className="partner-chip">{t('Partner-Link')}</span>{t('. Für dich und deine Kunden ändert sich dadurch nichts.')}
         </p>
         <p className="muted small">
-          {t('Voreingestellt sind die Partner-Links des HyperLevel-Maintainers; die Kennzeichnung erklärt: „{PARTNER_HINT}“ Du kannst jeden durch einen eigenen Link ersetzen, einzeln oder ganz abschalten – dann erscheint die normale Anmelde-Seite. Gezählt werden nur Klicks je Anbieter über', { PARTNER_HINT })} <code>/go/…</code>{t(', keine Personen, IP-Adressen oder Browser-Daten. Server-weit abschalten:')} <code>{t('PGHL_REFERRALS_DISABLED=1')}</code>{t('; eigene Links per Umgebung:')} <code>{t('PGHL_REFERRALS')}</code> {t('(JSON). Anleitung:')} <code>docs/referrals.md</code>.
+          {t('Voreingestellt sind die Partner-Links des HyperLevel-Maintainers; die Kennzeichnung erklärt: „{PARTNER_HINT}“ Du kannst jeden durch einen eigenen Link ersetzen, einzeln oder ganz abschalten – dann erscheint die normale Anmelde-Seite. Gezählt werden nur Klicks je Anbieter über', { PARTNER_HINT: t(PARTNER_HINT) })} <code>/go/…</code>{t(', keine Personen, IP-Adressen oder Browser-Daten. Server-weit abschalten:')} <code>{t('PGHL_REFERRALS_DISABLED=1')}</code>{t('; eigene Links per Umgebung:')} <code>{t('PGHL_REFERRALS')}</code> {t('(JSON). Anleitung:')} <code>docs/referrals.md</code>.
         </p>
         <div className="pl-global" data-tour="partner-links-toggle">
           <Check checked={v.enabled} onChange={(enabled) => put({ enabled }, enabled ? t('Partner-Links an') : t('Nur noch normale Anmelde-Links'))} label={<b>{t('Partner-Links verwenden')}</b>} />
@@ -208,7 +208,7 @@ export function PartnerLinks() {
                     <td data-label={t('Klicks')} className="num">
                       <b>{r.clicks}</b>
                       {r.partner_clicks > 0 && <div className="muted small">{t('{partner_clicks} als Partner-Link', { partner_clicks: r.partner_clicks })}</div>}
-                      {r.last_click_on && <div className="muted small">zuletzt {d(r.last_click_on)}</div>}
+                      {r.last_click_on && <div className="muted small">{t('zuletzt {date}', { date: d(r.last_click_on) })}</div>}
                     </td>
                   </tr>
                 );

@@ -1,6 +1,7 @@
 import { Children, Fragment, createContext, isValidElement, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type HTMLAttributes, type ReactElement, type ReactNode } from 'react';
 import { serverText, useT } from './i18n';
 import { LearnLink } from './tour/learn';
+import { pageDir } from './i18n/dir';
 
 // --- router --------------------------------------------------------------------
 export const BASE = '/app';
@@ -236,12 +237,15 @@ export function Field({ label, children, hint, tour }: { label: string; children
   );
 }
 
+/** On a right-to-left page a field follows what stands in it: an address or a phone number keeps its order. */
+const typedDir = (value: unknown) => (pageDir() < 0 && value ? 'auto' : undefined);
+
 export function Input({ value, onChange, ...rest }: Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value'> & { value: string | number | undefined | null; onChange: (v: string) => void }) {
-  return <input {...rest} value={value ?? ''} onChange={(e) => onChange(e.target.value)} />;
+  return <input {...rest} dir={rest.dir ?? typedDir(value)} value={value ?? ''} onChange={(e) => onChange(e.target.value)} />;
 }
 
 export function Textarea({ value, onChange, ...rest }: Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, 'onChange' | 'value'> & { value: string | undefined | null; onChange: (v: string) => void }) {
-  return <textarea {...rest} value={value ?? ''} onChange={(e) => onChange(e.target.value)} />;
+  return <textarea {...rest} dir={rest.dir ?? typedDir(value)} value={value ?? ''} onChange={(e) => onChange(e.target.value)} />;
 }
 
 /**
@@ -615,7 +619,7 @@ export function MergeHint() {
   const t = useT('core');
   return (
     <small className="muted">
-      {t('Platzhalter:')} {'{{contact.first_name}}'}, {'{{contact.last_name}}'}, {'{{contact.email}}'}, {'{{contact.phone}}'}, {`{{contact.custom.<${t('feld')}>}}`}, {'{{location.name}}'} – {t('Fallback mit')}{' '}
+      {t('Platzhalter:')} {'{{contact.first_name}}'}, {'{{contact.last_name}}'}, {'{{contact.email}}'}, {'{{contact.phone}}'}, {`{{contact.custom.<${t('feld')}>}}`}, {'{{location.name}}'}{t(' – ')}{t('Fallback mit')}{' '}
       {`{{contact.first_name|${t('du')}}}`}
     </small>
   );

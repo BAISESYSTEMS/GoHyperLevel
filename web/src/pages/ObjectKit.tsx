@@ -7,6 +7,7 @@ import { readCsvFile } from '../csv-file';
 import { MoreFields, useSimple } from '../areas/fields';
 import { anyFilled } from '../areas/fields-model';
 import { splitFields } from '../areas/easy-core';
+import { ltr } from '../i18n/dir';
 
 /**
  * Shared building blocks for companies, custom objects and the properties page: property inputs
@@ -94,7 +95,7 @@ export function PropValue({ def, value, users }: { def: FieldDef; value: any; us
     case 'email':
       return <a href={`mailto:${value}`}>{value}</a>;
     case 'phone':
-      return <a href={`tel:${value}`}>{value}</a>;
+      return <a href={`tel:${value}`}>{ltr(value)}</a>;
     case 'checkbox':
       return value ? <Badge tone="green">{tx('ja')}</Badge> : <Badge>{tx('nein')}</Badge>;
     case 'multiselect':
@@ -178,7 +179,7 @@ export function PropInput({ def, value, onChange, users }: { def: FieldDef; valu
               <Icon name="file" size={13} /> {value.name}
             </a>
           ) : typeof value === 'string' && value ? (
-            <span className="muted small">hochgeladen</span>
+            <span className="muted small">{tx('hochgeladen')}</span>
           ) : null}
           <label className="btn small secondary" style={{ cursor: 'pointer' }}>
             <Icon name="upload" size={13} /> {busy ? tx('Lädt…') : tx('Datei wählen')}
@@ -302,7 +303,7 @@ export function ViewsBar({ object, current, active, onApply }: { object: string;
             </button>
           }
         >
-          <Field label="Name">
+          <Field label={tx('Name')}>
             <Input value={name} onChange={setName} placeholder={tx('z. B. Kunden in Berlin')} autoFocus />
           </Field>
           <Check checked={shared} onChange={setShared} label={tx('Für alle im Team sichtbar')} />
@@ -359,7 +360,7 @@ export function Pager({ total, page, size, onPage }: { total: number; page: numb
         {tx('← Zurück')}
       </button>
       <span className="muted">
-        {tx('Seite')} {page + 1} von {Math.ceil(total / size)}
+        {tx('Seite')} {tx('{n} von {total}', { n: page + 1, total: Math.ceil(total / size) })}
       </span>
       <button className="btn small secondary" disabled={(page + 1) * size >= total} onClick={() => onPage(page + 1)}>
         {tx('Weiter →')}
@@ -618,7 +619,7 @@ function AssocEdit({ from, item, onDone }: { from: { type: string; id: string };
         </div>
       ) : (
         <p className="muted small" style={{ margin: '4px 0' }}>
-          {tx('Keine Labels für diese Verknüpfung – unter')} <Link to="properties">{tx('Eigenschaften')}</Link> anlegen.
+          {tx('Keine Labels für diese Verknüpfung – unter')} <Link to="properties">{tx('Eigenschaften')}</Link>{tx(' anlegen.')}
         </p>
       )}
       {canPrimary && <Check checked={primary} onChange={setPrimary} label={tx('Primäre Firma')} />}

@@ -217,7 +217,7 @@ export function LoginSettings() {
       ))}
     </div>
   );
-  const status = (k: string) => (data.data.ready[k] ? <Badge tone="green">bereit</Badge> : p.social[k].enabled ? <Badge tone="yellow">{t('Angaben fehlen')}</Badge> : <Badge>aus</Badge>);
+  const status = (k: string) => (data.data.ready[k] ? <Badge tone="green">{t('bereit')}</Badge> : p.social[k].enabled ? <Badge tone="yellow">{t('Angaben fehlen')}</Badge> : <Badge>{t('aus')}</Badge>);
 
   return (
     <div className="login-settings">
@@ -241,7 +241,7 @@ export function LoginSettings() {
               <Input type="number" min={1} max={365} value={p.session_days} onChange={(v) => set({ session_days: Number(v) })} />
             </Field>
             <Field label={t('E-Mail-Links senden über')}>
-              <Select value={p.mail_location_id} onChange={(v) => set({ mail_location_id: v })} options={[['', 'automatisch'], ...locations.map((l) => [l.id, l.name] as [string, string])]} />
+              <Select value={p.mail_location_id} onChange={(v) => set({ mail_location_id: v })} options={[['', t('automatisch')], ...locations.map((l) => [l.id, l.name] as [string, string])]} />
             </Field>
           </div>
           </MoreFields>
@@ -340,7 +340,7 @@ export function LoginSettings() {
                 {providers.map((x) => (
                   <tr key={x.id}>
                     <td>
-                      <strong>{x.name}</strong> {x.enabled ? <Badge tone="green">aktiv</Badge> : <Badge>aus</Badge>}
+                      <strong>{x.name}</strong> {x.enabled ? <Badge tone="green">{t('aktiv')}</Badge> : <Badge>{t('aus')}</Badge>}
                       <div className="muted small">{x.issuer}</div>
                     </td>
                     <td>{x.location_id ? locations.find((l) => l.id === x.location_id)?.name ?? t('Kunde') : t('Agentur')}</td>
@@ -399,7 +399,7 @@ export function LoginSettings() {
               {data.data.invites.map((i: any) => (
                 <div key={i.email} className="signin-row">
                   <span style={{ flex: 1 }}>
-                    {i.email} <span className="muted small">bis {d(i.expires_at)}</span>
+                    {i.email} <span className="muted small">{t('bis {date}', { date: d(i.expires_at) })}</span>
                   </span>
                   <button className="btn small ghost" onClick={async () => (await act(() => api.del(`/api/agency/login/invites/${encodeURIComponent(i.email)}`), t('Entfernt'))) && data.reload()}>
                     {t('Entfernen')}
@@ -407,7 +407,7 @@ export function LoginSettings() {
                 </div>
               ))}
               <div className="row" style={{ alignItems: 'flex-end' }}>
-                <Field label="E-Mail">
+                <Field label={t('E-Mail')}>
                   <Input type="email" value={invite.email} onChange={(v) => setInvite({ ...invite, email: v })} />
                 </Field>
                 <Check checked={invite.send} onChange={(v) => setInvite({ ...invite, send: v })} label={t('Link per E-Mail senden')} />

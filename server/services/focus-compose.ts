@@ -12,6 +12,7 @@ import { KPI_PRESETS, CHART_PRESETS } from './boards-presets.js';
 import { cleanConfig, type Described, type View, type WidgetDef, type WidgetRegistry } from './boards-widgets.js';
 import { rangeWords, type Lang } from './focus-rules.js';
 import type { App } from '../core/app.js';
+import { INTL, LANG_NAME_DE } from '../i18n/lang.js';
 
 export const MAX_TILES = 8;
 /** Widgets a view never contains: free text the model would write (notes), addresses, buttons and plugin frames. */
@@ -75,7 +76,7 @@ const names = (l: { id: string; name: string }[]) => l.slice(0, 20).map((x) => `
 
 export function focusPrompt(o: { today: string; tz: string; person: string; lang: Lang; catalogue: Described[]; context: FocusContext; history: string[]; request: string }): string {
   return [
-    `Heute ist ${o.today} (Zeitzone ${o.tz}). Person: ${o.person}. Sprache der Antwort: ${o.lang === 'en' ? 'Englisch' : o.lang === 'es' ? 'Spanisch' : 'Deutsch'}.`,
+    `Heute ist ${o.today} (Zeitzone ${o.tz}). Person: ${o.person}. Sprache der Antwort: ${LANG_NAME_DE[o.lang]}.`,
     '',
     '# Katalog der Widgets',
     describeCatalogue(o.catalogue),
@@ -266,7 +267,7 @@ export function sourceOf(def: WidgetDef, config: Record<string, unknown>, view: 
 const formatValue = (v: number, format: string, lang: Lang) => formatRaw(v, format, lang).replace(/[\u00a0\u202f]/g, ' ');
 
 function formatRaw(v: number, format: string, lang: Lang): string {
-  const locale = lang === 'en' ? 'en-GB' : lang === 'es' ? 'es-ES' : 'de-DE';
+  const locale = INTL[lang];
   const nf = (max: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: max });
   switch (format) {
     case 'money':

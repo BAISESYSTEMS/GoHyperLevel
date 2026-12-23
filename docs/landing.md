@@ -15,9 +15,9 @@ PGHL_CLOUD_WAITLIST=1                # optional: cloud waitlist mode – automat
 
 | Path | Page |
 | --- | --- |
-| `/` · `/de` | the landing page, English (primary, for X, Reddit and Hacker News links) and German; `/en` redirects to `/` |
-| `/vergleich` · `/de/vergleich` | the full feature × vendor comparison |
-| `/vergleich/highlevel` · `/de/vergleich/highlevel` | for people switching from HighLevel: price facts, what we offer instead, the importer |
+| `/` · `/de` · `/<language>` | the landing page, English (primary, for X, Reddit and Hacker News links), German and every language of `LANDING_LANGS` (`services/landing/langs.ts`); `/en` redirects to `/` |
+| `/vergleich` · `/<language>/vergleich` | the full feature × vendor comparison |
+| `/vergleich/highlevel` · `/<language>/vergleich/highlevel` | for people switching from HighLevel: price facts, what we offer instead, the importer |
 | `/sitemap.xml` | the six pages (plus `/cloud` with cloud mode); `/robots.txt` names it |
 
 **Only on the instance's own host.** A request for any other host – a client's white-label login domain, a cloud
@@ -68,33 +68,37 @@ The home page leads with the agentic side, in this order:
 7. **Built for AI agents** (`#ki-agenten`) – the live MCP tool count, the Codex/Claude Code snippet from
    [ai-tools.md](ai-tools.md) and eight cards (the agent on every page, custom agents, MCP, AI workflow steps, the voice
    agent, drafts, BYOK with fallback chain, your own subscription).
-8. **The Academy** (`#akademie`), **designs** (`#designs`) and **XR** (`#xr`) – spotlights with text and, once the screenshot
-   exists, the picture beside it (`shot-academy.webp`, `shot-themes.webp`, `shot-xr.webp`). The Academy shows its numbers as
-   tiles (14 chapters, 120+ module tours, 10 course lessons – `ACADEMY` in `landing-agentic-copy.ts`, checked against
-   `web/src/tour/catalog.ts` by the test); XR says exactly what [xr.md](xr.md) says, including that it is a beta not yet
-   tested on real hardware.
-9. **Replaces your stack** – per function the tools it replaces (plain text chips, no logos), the
-   cheapest entry price in the vendor's currency, and *Inklusive* / ◐ *Teilweise* (with the limit as a note, e.g. "no
-   listings management") / *Nur bei HyperLevel*; a total bar ("your tool stack" per currency – dollars are not
-   converted unless the research brings an ECB-based total with its source) against "€0 self-hosted · from €49.99 cloud".
-   Stacked cards on phones. From `web/public/landing/replaces.json`; left out while the file is missing.
-10. **Savings calculator** – two modes: a *typical tool mix* (HubSpot Starter, ClickFunnels, Kajabi, Calendly,
+8. **Learn, style, use anywhere** (`#einblicke`) – three tiles side by side: the Academy (`#akademie`), designs (`#designs`) and XR
+   (`#xr`), each with its picture once the screenshot exists (`shot-academy.webp`, `shot-themes.webp`, `shot-xr.webp`), one
+   paragraph and the details to open. The Academy's numbers (`ACADEMY` in `landing-agentic-copy.ts`) are checked against
+   `web/src/tour/catalog.ts` by the test; XR says exactly what [xr.md](xr.md) says, including that it is a beta not yet tested on
+   real hardware.
+9. **Savings calculator** – two modes: a *typical tool mix* (HubSpot Starter, ClickFunnels, Kajabi, Calendly,
    Mailchimp/ActiveCampaign – entry prices from the comparison research) and *coming from HighLevel* (plan, sub-accounts,
    white-label mobile app). Self-hosted or cloud on our side. It is a GET form: the URL carries the input, the server
    renders the result (and puts it into `og:title`), so a shared link shows the same number. A small inline script makes
    it live and keeps the share links (plain X, LinkedIn and Reddit intent URLs) in step.
+10. **Compared with other tools** (`#vergleich`) – four links to the pages below; the long tables are only there (since 1.0.83).
 11. Features (sixteen cards from the README, the automation card with the live trigger and action counts), DACH strengths
-   (GDPR, GoBD-minded invoicing, XRechnung/ZUGFeRD, SEPA, DATEV, hosting in Frankfurt, German, English & Spanish), the HighLevel
-   importer in three steps, HighLevel side by side, the comparison matrix, **Cloud or self-hosted?**, pricing,
-   **white-label on the Agency plan**, apps, **Open source – and open for contributions** (links to CONTRIBUTING.md, the
+   (GDPR, GoBD-minded invoicing, XRechnung/ZUGFeRD, SEPA, DATEV, hosting in Frankfurt, German, English & Spanish), pricing, apps,
+   **Open source – and open for contributions** (links to CONTRIBUTING.md, the
    good first issues and the repository, the CLA note), the one-command install with a copy button, FAQ (with the AI assistant, who
    maintains the data, AI optional, own subscription).
 12. **Apps** – the Android APK from this server (`/downloads/hyperlevel.apk`, version, size and SHA-256 from the latest upload,
    QR code to `/android`, how to allow unknown sources), the iPhone/iPad web app (add to home screen, what works) and XR
-   headsets and display glasses (a short card pointing to the XR spotlight). The download buttons carry the HyperLevel
+   headsets and display glasses (a short card pointing to the XR tile). The download buttons carry the HyperLevel
    mark (`/icon.svg`); the iPhone/iPad card says there is no native iOS app yet. No
    store badges: neither app is in a store. The Android robot is used under CC BY 3.0 (attribution in the footer and in
    NOTICE); iPhone/iPad get a neutral device icon, never the Apple logo.
+
+The comparison page (`/vergleich`) has the full matrix, **Replaces your stack** (`#tool-stack`, per function the tools it replaces, the
+cheapest entry price in the vendor's currency and *Inklusive* / *Teilweise* / *Nur bei HyperLevel*; from
+`web/public/landing/replaces.json`, left out while the file is missing), **Cloud or self-hosted?** and the reasons to switch per
+vendor. `/vergleich/highlevel` has HighLevel side by side, the importer in three steps (`#umzug`) and **white-label on the Agency
+plan** (`#white-label`).
+
+**Look:** boxes are for things you act on (prices, calculator, apps, waitlist); facts are plain lists with a hairline. Four
+shapes: pills for buttons, 14 px for controls and small pictures, 20 px for boxes, 32 px for the big panels. No small caps labels.
 
 ## Cloud waitlist mode
 
@@ -138,6 +142,7 @@ Everything on the page must be backed by the code or a dated source. When someth
 | Academy numbers | `ACADEMY` in `server/services/landing-agentic-copy.ts` (14 chapters, 120+ module tours without the course, 10 lessons, 10 groups) | `web/src/tour/catalog.ts` – the test fails when they drift |
 | Integration marks | `LOGOS` in `server/services/landing-logos.ts`, each with `via` | the integrations catalogue (plus what modules add) or the named file |
 | Texts (DE + EN) | `server/services/landing-copy.ts` and `landing-agentic-copy.ts` – one interface each, so a missing translation is a type error | – |
+| Texts (other languages) | one file per language, `server/services/landing/<code>.ts`, with every block (`LandingPack` in `pack.ts`) | – |
 
 Rules the copy follows: factual comparative advertising (no logos of other vendors, no claims that cannot be shown, every
 price with source and date, the disclaimer under every comparison and in the footer: *HyperLevel is an independent
@@ -215,7 +220,7 @@ the middle, runs a dashed line with a blue pulse from the mark to them, brings t
 a bubble: what bothers them about their CRM and tools today, then what HyperLevel does about it (numbers of tools, triggers
 and actions from the running code); the person keeps a check mark. It pauses while the crowd is off screen or the tab is
 hidden. With reduced motion one answer stands still; without the script the crowd stands still. The dialogues are in a list
-for screen readers, the crowd itself is `aria-hidden`. The dialogues live in `landing-crowd.ts` (de/en) – only claims the
+for screen readers, the crowd itself is `aria-hidden`. The dialogues live in `landing-crowd.ts` (de/en, the other languages in their own file) – only claims the
 product keeps.
 
 ## Security, speed, accessibility
@@ -240,3 +245,16 @@ with `landing-agentic-copy.ts` (one source of truth, the AI assistant, the reaso
 from `app.services.cloudWaitlist.view()` (`server/modules/cloud-waitlist.ts`). Hooks: `app.services.robotsExtra` (lines for
 `/robots.txt`, used for the `Sitemap:` line), `app.services.landingFetch` (test hook for the GitHub call),
 `app.services.landing` (`refreshStars`, `stats`, `matrix`).
+
+## Another language
+
+1. Write `server/services/landing/<code>.ts` (type `LandingPack`; copy an existing file). Keep every key, number and price; the texts keyed by
+   other texts (`waitlist`, `whyWaitlist`) must match this file's own wording.
+2. Add it to `PACKS` in `services/landing/index.ts` and the code to `LANDING_LANGS` in `langs.ts` (name in `LANG_NAMES`). From then on
+   the language has its addresses and stands in the menu, in `hreflang` and in the sitemap.
+3. A script without Latin letters gets its fonts and line heights in `langCss` (`landing-theme.ts`); `ar` is mirrored with `dir="rtl"`,
+   the CSS uses logical properties (`margin-inline-start`, not `margin-left`). Prices always go through `formatPrice` (`langs.ts`).
+4. `tests/landing.test.ts` compares every file with English: same entries, same numbers, no German left over.
+
+The waitlist form itself (with the consent text) exists in German, English and Spanish; other languages show the English form, marked as
+English. Research notes in the comparison tables stay in the original language, also marked. The social card is the English one.

@@ -140,7 +140,7 @@ export function LogoPreview({ shown }: { shown: Branding }) {
           <i style={{ width: 72 }} />
         </div>
         <div className="ap-live-main">
-          <b>Dashboard</b>
+          <b>{tx('Dashboard')}</b>
           <button className="btn small" type="button">
             {tx('Aktion')}
           </button>

@@ -539,6 +539,16 @@ describe('per-field analytics', () => {
     expect(a.days).toBe(7);
   });
 
+  // Funnel pages are sandboxed: from there a beacon only arrives as plain text, a JSON one would need a preflight it cannot pass (#62).
+  it('takes the report as plain text, the way the page sends it', async () => {
+    const count = () => t.app.db.get<any>('SELECT COUNT(*) AS n FROM form_events').n;
+    const before = count();
+    const r = await t.api.raw(`/api/public/forms/${formId}/track`, { method: 'POST', headers: { 'content-type': 'text/plain;charset=UTF-8', origin: 'null' }, body: JSON.stringify({ s: 'cccccccc01', e: [['o', '', 0]] }) });
+    expect(r.status).toBe(200);
+    expect(count()).toBe(before + 1);
+    expect(await (await t.api.raw(`/f/${formId}`)).text()).not.toMatch(/sendBeacon\([^;]*Blob/);
+  });
+
   it('ignores what is not a clean report, limits size and rate, and can be switched off', async () => {
     const count = () => t.app.db.get<any>('SELECT COUNT(*) AS n FROM form_events').n;
     const before = count();

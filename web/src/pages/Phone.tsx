@@ -7,6 +7,7 @@ import { CallTools, TransferModal } from './PhoneTools';
 import { Slot } from '../slots';
 import { MoreFields } from '../areas/fields';
 import { tr, useT } from '../i18n';
+import { ltr } from '../i18n/dir';
 
 /**
  * Browser phone (Twilio Voice JS SDK, loaded only when switched on): a floating dialer that stays
@@ -453,8 +454,8 @@ function IncomingPopup({ inc }: { inc: Incoming }) {
       <div className="muted small">
         <Icon name="callIn" size={14} /> {tx('Eingehender Anruf')}
       </div>
-      <div className="phone-who">{inc.name || inc.number}</div>
-      {inc.name && <div className="muted">{inc.number}</div>}
+      <div className="phone-who">{inc.name || ltr(inc.number)}</div>
+      {inc.name && <div className="muted">{ltr(inc.number)}</div>}
       <div className="phone-incoming-actions">
         <button className="btn phone-accept" onClick={acceptIncoming}>
           <Icon name="phone" size={16} /> {tx('Annehmen')}
@@ -496,8 +497,8 @@ function PhonePanel() {
       </div>
       {c ? (
         <div className="phone-call">
-          <div className="phone-who">{c.name || c.number}</div>
-          {c.name && <div className="muted">{c.number}</div>}
+          <div className="phone-who">{c.name || ltr(c.number)}</div>
+          {c.name && <div className="muted">{ltr(c.number)}</div>}
           <div className="phone-timer">{c.holding ? tx('Wird gehalten…') : c.state === 'open' && c.startedAt ? clock(Date.now() - c.startedAt) : c.state === 'ringing' ? tx('Klingelt…') : tx('Verbinde…')}</div>
           {keypad && <Keypad onKey={sendDigit} />}
           <div className="phone-controls">
@@ -550,7 +551,7 @@ function PhonePanel() {
           {p.held.map((h) => (
             <div key={h.callId} className="phone-held-row">
               <Icon name="pause" size={14} />
-              <span className="grow">{h.name || h.number}</span>
+              <span className="grow">{h.name || ltr(h.number)}</span>
               <button className="btn small" onClick={() => void resumeCall(h.callId)} disabled={!!c}>
                 {tx('Fortsetzen')}
               </button>

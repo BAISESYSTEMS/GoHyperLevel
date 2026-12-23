@@ -15,7 +15,7 @@
  *  - placeholders: a translation uses other {placeholders} than the German text
  *  - unused:       a catalog entry whose German text appears nowhere in its namespace's files any more, nor as a text the
  *                  server sends (error messages, document titles, units)
- *  - registry:     every namespace file exists, every catalog file is registered and every registered catalog exists
+ *  - registry:     every namespace file exists, every language has its loader and every catalog file belongs to a namespace
  * A namespace may hold part of a file: `pages/Feedback.tsx#FeedbackButton` checks only that component (the top-bar button of
  * a page that is otherwise not translated yet).
  * The TypeScript compiler (a dev dependency) parses the sources, so JSX, comments and types are told apart reliably.
@@ -42,6 +42,7 @@ export const ALLOW = new Set([
 
 const read = (rel, root) => readFileSync(join(root, rel), 'utf8');
 const exists = (rel, root) => existsSync(join(root, rel));
+const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 const kindOf = (file) => (file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
 const parse = (file, src) => ts.createSourceFile(file, src, ts.ScriptTarget.Latest, true, kindOf(file));
 const lineOf = (sf, node) => sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1;
@@ -76,31 +77,19 @@ function constsOf(sf) {
 }
 
 /**
- * Languages, the source language and the namespaces (with their files) from web/src/i18n/registry.ts; the catalog
- * loaders (CATALOGS) from web/src/i18n/catalogs.ts, or from the registry when there is no such file.
+ * Languages, the source language and the namespaces (with their files) from web/src/i18n/registry.ts; the catalogs are the
+ * files web/src/i18n/<lang>/<namespace>.ts – the app loads them through web/src/i18n/catalogs/<lang>.ts.
  */
 export function readRegistry(root = repoRoot) {
-  const regSf = parse('registry.ts', read(`${I18N}/registry.ts`, root));
-  const consts = constsOf(regSf);
-  let sf = regSf;
-  if (!consts.CATALOGS && exists(`${I18N}/catalogs.ts`, root)) {
-    sf = parse('catalogs.ts', read(`${I18N}/catalogs.ts`, root));
-    consts.CATALOGS = constsOf(sf).CATALOGS;
-  }
+  const consts = constsOf(parse('registry.ts', read(`${I18N}/registry.ts`, root)));
   const locales = Object.keys(literalValue(consts.LOCALES) ?? {});
   const source = literalValue(consts.SOURCE_LOCALE);
   const namespaces = literalValue(consts.NAMESPACES) ?? {};
-  /** CATALOGS: { en: { core: () => import('./en/core') } } → { en: { core: 'web/src/i18n/en/core.ts' } } */
+  /** { en: { core: 'web/src/i18n/en/core.ts' } } */
   const catalogs = {};
-  const cat = consts.CATALOGS;
-  const obj = cat && (ts.isObjectLiteralExpression(cat) ? cat : ts.isAsExpression(cat) || ts.isSatisfiesExpression(cat) ? cat.expression : undefined);
-  for (const p of obj?.properties ?? []) {
-    if (!ts.isPropertyAssignment(p) || !ts.isObjectLiteralExpression(p.initializer)) continue;
-    catalogs[propName(p)] = {};
-    for (const q of p.initializer.properties) {
-      const spec = q.initializer && /import\('([^']+)'\)/.exec(q.initializer.getText(sf))?.[1];
-      if (spec) catalogs[propName(p)][propName(q)] = `${I18N}/${spec.replace(/^\.\//, '')}.ts`;
-    }
+  for (const l of locales.filter((x) => x !== source)) {
+    catalogs[l] = {};
+    for (const ns of Object.keys(namespaces)) if (exists(`${I18N}/${l}/${ns}.ts`, root)) catalogs[l][ns] = `${I18N}/${l}/${ns}.ts`;
   }
   return { locales, source, namespaces, catalogs };
 }
@@ -258,19 +247,10 @@ export function checkTranslations(root = repoRoot, { todo = false } = {}) {
   // catalogs
   const catalogs = {};
   for (const l of targets) {
-    catalogs[l] = {};
-    for (const ns of Object.keys(reg.namespaces)) {
-      const rel = reg.catalogs[l]?.[ns];
-      if (!rel) continue;
-      if (!exists(rel, root)) add('registry', `${I18N}/registry.ts`, 0, `catalog ${rel} is registered but missing`);
-      else catalogs[l][ns] = readCatalog(rel, root);
-    }
+    catalogs[l] = Object.fromEntries(Object.entries(reg.catalogs[l]).map(([ns, rel]) => [ns, readCatalog(rel, root)]));
+    if (!exists(`${I18N}/catalogs/${l}.ts`, root)) add('registry', `${I18N}/registry.ts`, 0, `language ${l} has no ${I18N}/catalogs/${l}.ts, the app cannot load its catalogs`);
     const dir = `${I18N}/${l}`;
-    if (exists(dir, root))
-      for (const f of readdirSync(join(root, dir))) {
-        const rel = `${dir}/${f}`;
-        if (!Object.values(reg.catalogs[l] ?? {}).includes(rel)) add('registry', rel, 0, `catalog file is not registered in CATALOGS.${l}`);
-      }
+    if (exists(dir, root)) for (const f of readdirSync(join(root, dir))) if (!has(reg.namespaces, f.replace(/\.ts$/, ''))) add('registry', `${dir}/${f}`, 0, 'catalog file belongs to no namespace of registry.ts');
   }
 
   // sources
@@ -354,6 +334,12 @@ if (isMain) {
   const todoAt = args.indexOf('--todo');
   const all = checkTranslations(repoRoot, { todo: todoAt >= 0 });
   const findings = todoAt >= 0 ? all.filter((f) => f.rule === 'todo' || f.rule === 'missing') : all;
+  // Texts npm run i18n:fill put in as English until somebody translates them.
+  const lang = todoAt >= 0 ? args[todoAt + 1] : undefined;
+  if (lang && /^[a-z]{2}$/.test(lang) && existsSync(join(repoRoot, 'server/i18n', lang))) {
+    const files = [...readdirSync(join(repoRoot, 'web/src/i18n', lang)).map((f) => `web/src/i18n/${lang}/${f}`), ...readdirSync(join(repoRoot, 'server/i18n', lang)).map((f) => `server/i18n/${lang}/${f}`), `web/src/tour/handbook.${lang}.ts`];
+    for (const file of files) readFileSync(join(repoRoot, file), 'utf8').split('\n').forEach((l, i) => l.endsWith('// en') && findings.push({ rule: 'english', file, line: i + 1, text: l.trim().slice(0, 160), locale: lang }));
+  }
   if (args.includes('--json')) console.log(JSON.stringify(findings, null, 2));
   else if (!findings.length) console.log('i18n: every declared namespace is complete, nothing untranslated or unused.');
   else {

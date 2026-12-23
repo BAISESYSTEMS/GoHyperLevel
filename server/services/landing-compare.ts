@@ -1,5 +1,7 @@
 import { escapeHtml as h } from '../core/template.js';
 import type { Copy, Lang } from './landing-copy.js';
+import { packOf } from './landing/index.js';
+import { formatPrice } from './landing/langs.js';
 import { usdToEur } from './landing-calc.js';
 
 /**
@@ -168,7 +170,7 @@ export function displayValue(vendorId: string, cell: Cell): CellValue | 'unliste
 function priceText(v: Vendor, c: Copy): string {
   const paid = paidPlans(v)[0] ?? v.pricing.find((x) => x.price_month !== null && isPlan(x));
   if (!paid) return '–';
-  const money = new Intl.NumberFormat(c.locale, { style: 'currency', currency: paid.currency, currencyDisplay: 'narrowSymbol', minimumFractionDigits: paid.price_month! % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(paid.price_month!);
+  const money = formatPrice(c.locale, paid.currency, paid.price_month!);
   return `${c.matrix.from} ${money}`;
 }
 
@@ -184,12 +186,15 @@ export const matrixCss = (m: Matrix | undefined, idp = 'cmp') =>
 export function matrixHtml(m: Matrix | undefined, c: Copy, lang: Lang, brand: string, o: { idp?: string; full?: boolean } = {}): string {
   const idp = o.idp ?? 'cmp';
   if (!m) return `<p class="muted">${h(c.matrix.empty)}</p>`;
-  const label = (x: { label_de: string; label_en: string }) => (lang === 'de' ? x.label_de : x.label_en);
+  const names = packOf(lang)?.labels;
+  const label = (x: { id: string; label_de: string; label_en: string }, kind: 'categories' | 'features') => names?.[kind][x.id] ?? (lang === 'de' ? x.label_de : x.label_en);
+  // The research notes are German; a screen reader should read them as such.
+  const inGerman = lang === 'de' ? '' : ' lang="de" dir="ltr"';
   const vname = (v: Vendor) => (v.id === OUR_ID ? brand : v.name);
   const sources = new Map<string, string>();
   for (const v of m.vendors) if (v.source) sources.set(v.source, vname(v));
   const chips = [`<label class="chip"><input type="radio" name="${idp}-cat" value="" checked><span>${h(c.matrix.all)}</span></label>`]
-    .concat(m.categories.map((cat) => `<label class="chip"><input type="radio" name="${idp}-cat" id="${idp}-c-${cat.id}" value="${cat.id}"><span>${h(label(cat))}</span></label>`))
+    .concat(m.categories.map((cat) => `<label class="chip"><input type="radio" name="${idp}-cat" id="${idp}-c-${cat.id}" value="${cat.id}"><span>${h(label(cat, 'categories'))}</span></label>`))
     .join('');
   const head = `<tr><th scope="col" class="fcol">${h(c.matrix.vendorCol)}</th>${m.vendors.map((v) => `<th scope="col"${v.id === OUR_ID ? ' class="ours"' : ''}>${h(vname(v))}</th>`).join('')}</tr>`;
   const priceRow = `<tr class="price"><th scope="row" class="fcol">${h(c.matrix.priceRow)}</th>${m.vendors.map((v) => `<td${v.id === OUR_ID ? ' class="ours"' : ''}>${h(v.id === OUR_ID ? c.matrix.ourPrice : priceText(v, c))}</td>`).join('')}</tr>`;
@@ -206,13 +211,13 @@ export function matrixHtml(m: Matrix | undefined, c: Copy, lang: Lang, brand: st
             if (cell.source) sources.set(cell.source, vname(v));
             const note = cell.note ?? '';
             const tip = note ? ` title="${h(`${word[d]}: ${note}`)}"` : d === 'unlisted' ? ` title="${h(word[d])}"` : '';
-            const shown = o.full && note ? `<small class="cn">${cell.source ? `<a href="${h(cell.source)}" rel="noopener nofollow">${h(note)}</a>` : h(note)}</small>` : note ? `<span class="sr">: ${h(note)}</span>` : '';
+            const shown = o.full && note ? `<small class="cn"${inGerman}>${cell.source ? `<a href="${h(cell.source)}" rel="noopener nofollow">${h(note)}</a>` : h(note)}</small>` : note ? `<span class="sr"${inGerman}>: ${h(note)}</span>` : '';
             return `<td class="v-${d}${ours}"${tip}><span aria-hidden="true" class="sym">${SYMBOL[d]}</span><span class="sr">${h(word[d])}</span>${shown}</td>`;
           })
           .join('');
-        return `<tr data-cat="${cat.id}"><th scope="row" class="fcol">${h(label(f))}</th>${cells}</tr>`;
+        return `<tr data-cat="${cat.id}"><th scope="row" class="fcol">${h(label(f, 'features'))}</th>${cells}</tr>`;
       });
-      return `<tr class="cat" data-cat="${cat.id}"><th scope="rowgroup" colspan="${m.vendors.length + 1}" class="fcol">${h(label(cat))}</th></tr>${rows.join('')}`;
+      return `<tr class="cat" data-cat="${cat.id}"><th scope="rowgroup" colspan="${m.vendors.length + 1}" class="fcol">${h(label(cat, 'categories'))}</th></tr>${rows.join('')}`;
     })
     .join('');
   const legend = (['yes', 'partial', 'addon', 'no', 'unlisted'] as const).map((v) => `<span class="v-${v}"><span aria-hidden="true">${SYMBOL[v]}</span> ${h(word[v])}</span>`).join('');

@@ -4,6 +4,7 @@ import { ICONS, Icon, type IconName } from '../icons';
 import { Field, Input, Modal, act, navigate, toast } from '../ui';
 import type { ActionView } from './types';
 import { useT } from '../i18n';
+import { ltr } from '../i18n/dir';
 
 /**
  * The buttons of a "Schnellaktionen" widget. Everything they start goes through the regular routes as the person who
@@ -172,7 +173,7 @@ function WorkflowDialog({ action, onClose, onDone }: { action: ActionView; onClo
             .map((c) => (
               <li key={c.id}>
                 <button type="button" onClick={() => (setPicked([...picked, c]), setQ(''))}>
-                  {contactName(c)} <span className="muted small">{c.email || c.phone || ''}</span>
+                  {contactName(c)} <span className="muted small">{c.email || ltr(c.phone) || ''}</span>
                 </button>
               </li>
             ))}

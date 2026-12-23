@@ -6,6 +6,64 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
 
 ## [Unreleased]
 
+## [1.0.83] – 2026-12-23
+
+### Added
+- **Nine more languages: French, Brazilian Portuguese, Italian, Turkish, Indonesian, Hindi, Japanese, Korean and Arabic.** The
+  whole app, the guided tours and the handbook, the workflow catalogue, the messages and data texts the server sends to the web app
+  (error messages, template galleries, integrations, calculators, move assistant, workshop) and the user guides are available in all
+  of them, next to German, English and Spanish (Einstellungen → Mein Konto → Sprache). Arabic mirrors the page from right to left. The
+  AI page builder writes in every one of these languages. Public pages, contracts and what the app sends to your customers stay as
+  they were; the short spoken and companion texts speak English in the new languages for now. The languages come from one list
+  (`server/i18n/lang.ts`) and load only when somebody uses them. The translations were made with AI and checked by machine; corrections
+  by native speakers are welcome.
+- **The landing page (`PGHL_LANDING=1`) in twelve languages.** Each language has its own address (`/fr`, `/ja` …), a language menu, `hreflang`
+  links and its own page titles; Arabic runs from right to left. The waitlist form stays German, English and Spanish.
+- **`npm run i18n:fill`** keeps the other languages in step when somebody adds a text in German, English and Spanish
+  (`docs/translating.md`).
+- **New design "Luftig" (Airy).** A lighter look for the whole app, next to the existing ones (Einstellungen → Darstellung → Stil): no
+  borders, no lines between rows, no boxes inside boxes, a light sidebar that blends into the page, a top bar of plain icons, tabs as
+  pills, key figures on one surface and more white space. It works with every colour theme, light and dark.
+- **English demo data (`PGHL_DEMO_LANG=en`).** The demo seed (`npm run demo:seed`, demo mode at creation and at the nightly reset) can
+  write its sample data in English: the same six businesses, numbers and dates, with fictional names, `.example` addresses and reserved
+  phone numbers. German stays the default; the interface language is still chosen in the browser. Thanks to @hottweelz (#47, closes #25).
+- **Feedback menu: "Write an email".** When the branding has a support e-mail, the Feedback menu in the top bar offers it as a direct
+  way to write to the team.
+- **Customer pages in English and Hungarian:** *Settings → Company → Language of the customer pages* (`settings.guest_lang`)
+  switches the booking pages (plain and team calendars: booking, manage, payment return, routing forms, waiting list), the review
+  page and the contract signing pages (one or several signers) with their default e-mails. A contract can have its own language
+  (*Language of the contract page*); it is fixed when the contract is sent, so a signed page never changes its wording. The
+  contract text itself stays the business's own. Dates, times and amounts follow the language; error texts of the public
+  endpoints come back in English or Hungarian. One dictionary per language (`server/i18n/guest-en.ts`, `guest-hu.ts`), German
+  stays the default. Thanks to @Jobby-hub (#57).
+- **Hungarian forint (HUF)** in the currency lists of deals, team-calendar payments and ticket events (#57).
+
+### Changed
+- **Tasks: one line per task.** The list uses the whole width until a task is opened; next to an open task it stays one line per row.
+- **Landing page: about 40 % shorter and calmer.** The hero is one headline, one short paragraph and two buttons. Academy, designs and
+  XR share one row of tiles with their details to open. The long tables (tools it replaces, comparison matrix, HighLevel side by side,
+  cloud or self-hosted) live only on the comparison pages; the home page links to them. Facts are lists instead of boxes, the four
+  plans stand in one row, and corners come in four sizes instead of ten.
+
+### Fixed
+- **Labels that were never translated.** Some 250 labels that are the same in German and English (*Status*, *Team*, *Name*, *E-Mail* …)
+  and a few German tabs and badges now follow the chosen language. Words with two meanings have a text for each: the left alignment
+  in the e-mail designer read "Links" in English, a repeating task "All 2 weeks". Thanks to @lucaslhemery-rgb (#61).
+- **Form and page statistics count on funnel pages.** A form on a funnel page reported nothing: such pages are sandboxed, and the
+  browser dropped the report before sending it. Opens, submissions, time per question, abandoned forms and time on page arrive now.
+  Found and explained by @lucaslhemery-rgb (#62).
+- **What the app suggests typing works in every language.** The due day of `/aufgabe` in the team chat (tomorrow, demain, 明日 …), the
+  shapes of a flowchart that becomes a workflow ("Wait 2 days") and the column names of a contact list are understood in all twelve
+  languages, not only in German and English.
+- **A website check that is switched off no longer shows its last result.** The project stayed "not reachable" forever.
+- **Mailbox sync (IMAP): mail sorted into folders below the inbox arrives.** Only the inbox itself was read, so a message that a filter
+  had moved to a folder such as `INBOX.Support` never reached the conversations. Those folders are read now; junk, trash and archive
+  stay out.
+- **Cloud mode: prices reach Stripe as net or gross.** The pricing page said "plus VAT", but the Stripe prices carried no tax
+  behavior, so Stripe used the account's default, which reads euro amounts as including VAT. The prices now follow the setting
+  "net / gross"; a price made before is replaced at the next checkout, running subscriptions keep theirs. The cloud's products also
+  put the brand on the card statement instead of the account's name.
+
 ## [1.0.82] – 2026-12-20
 
 ### Added

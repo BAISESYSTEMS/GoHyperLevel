@@ -60,7 +60,7 @@ export function MetaSettings() {
     const r = await act(() => api.put('/api/settings/meta', patch), tx('Getrennt'));
     if (r) (s.setData(r), setResults({}));
   };
-  const status = (on: boolean, label?: string) => (on ? <Badge tone="green">verbunden{label ? ` · ${label}` : ''}</Badge> : <Badge>{tx('nicht eingerichtet')}</Badge>);
+  const status = (on: boolean, label?: string) => (on ? <Badge tone="green">{tx('verbunden')}{label ? ` · ${label}` : ''}</Badge> : <Badge>{tx('nicht eingerichtet')}</Badge>);
 
   return (
     <div className="meta-settings">
@@ -163,7 +163,7 @@ export function MetaSettings() {
             {busy === 'subscribe' ? tx('Abonniere…') : tx('Webhooks bei Meta abonnieren')}
           </button>
           <ProOnly>
-            <label className="row" style={{ alignItems: 'center', gap: 6, marginLeft: 'auto' }}>
+            <label className="row" style={{ alignItems: 'center', gap: 6, marginInlineStart: 'auto' }}>
               <span className="muted small">{tx('Graph-API')}</span>
               <span style={{ width: 90 }}>
                 <Input value={f.api_version} onChange={(v) => set({ api_version: v })} />

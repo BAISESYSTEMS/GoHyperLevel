@@ -27,7 +27,7 @@ function CategoryModal({ cat, onClose, onSaved }: { cat?: any; onClose: () => vo
         </>
       }
     >
-      <Field label="Name">
+      <Field label={t('Name')}>
         <Input value={c.name} onChange={(v) => setC({ ...c, name: v })} autoFocus />
       </Field>
       <Field label={t('Beschreibung (öffentlich)')}>
@@ -128,6 +128,7 @@ function ArticleEditor({ id, cats, onClose, onSaved }: { id?: string; cats: any[
 
 export function KnowledgeBase() {
   const t = useT('ai');
+  const th = useT('helpdesk'); // views of an article – "Aufrufe" in the ai catalog are calls of the model
   const info = useLoad(() => api.get('/api/kb/info'), []);
   const cats = useLoad(() => api.get<any[]>('/api/kb/categories'), []);
   const [status, setStatus] = useState('');
@@ -192,8 +193,8 @@ export function KnowledgeBase() {
                 <thead>
                   <tr>
                     <th>{t('Artikel')}</th>
-                    <th>Status</th>
-                    <th>{t('Aufrufe')}</th>
+                    <th>{t('Status')}</th>
+                    <th>{th('Aufrufe')}</th>
                     <th>{t('Hilfreich')}</th>
                     <th>{t('Geändert')}</th>
                   </tr>
@@ -211,7 +212,7 @@ export function KnowledgeBase() {
                               <>
                                 {' · '}
                                 <a href={a.url} target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()}>
-                                  ansehen
+                                  {t('ansehen')}
                                 </a>
                               </>
                             )}

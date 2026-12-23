@@ -12,6 +12,7 @@ import type { DataDict } from '../data.js';
  * "Abierta"). Names of deals, contacts, stages, pipelines, saved reports and the titles people type stay as they are.
  */
 export const BOARD_DATA_TEXTS: DataDict = {
+  name: 'BOARD_DATA_TEXTS',
   en: {
     'Dieses Widget („{v0}“) ist auf diesem Server nicht verfügbar.': 'This widget (“{v0}”) is not available on this server.',
     'Dieses Widget zeigt keine Daten.': 'This widget shows no data.',

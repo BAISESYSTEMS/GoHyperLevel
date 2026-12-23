@@ -1,3 +1,4 @@
+import { UI_LANGS, type UiLang } from '../i18n/lang.js';
 import type { Block } from './site-blocks.js';
 import { blockText, walkBlocks } from './site-layout.js';
 import { TEMPLATES } from './site-templates.js';
@@ -17,8 +18,9 @@ export type PageType = (typeof PAGE_TYPES)[number];
 export const GOALS = ['leads', 'booking', 'sale', 'info'] as const;
 export type Goal = (typeof GOALS)[number];
 export const TONES = ['freundlich', 'professionell', 'locker', 'premium', 'mutig'] as const;
-export const LANGS = ['de', 'en', 'es'] as const;
-export type Lang = (typeof LANGS)[number];
+/** The languages the AI writes pages in: those of the app. */
+export const LANGS = UI_LANGS;
+export type Lang = UiLang;
 export const LIMITS = { business: 300, offer: 600, audience: 300, extra: 2000, command: 600, pages: { landing: [1, 2], funnel: [2, 6], website: [2, 8] } as Record<PageType, [number, number]> };
 const LEGAL = ['impressum', 'datenschutz', 'widerruf', 'agb', 'barrierefreiheit'];
 /** Building blocks of a plan (what each page should have), for the plan stage. */
@@ -70,6 +72,15 @@ const LANG_RULE: Record<Lang, string> = {
   de: 'Alle Texte auf Deutsch.',
   en: 'All page texts in English (British spelling is fine).',
   es: 'Todos los textos en español neutro internacional („du“ = tú, „Sie“ = usted).',
+  fr: 'Tous les textes en français („du“ = tu, „Sie“ = vous ; le vouvoiement est la règle pour les clients).',
+  pt: 'Todos os textos em português do Brasil („du“ = você, „Sie“ = o senhor/a senhora, em tom formal).',
+  it: 'Tutti i testi in italiano („du“ = tu, „Sie“ = Lei).',
+  tr: 'Tüm metinler Türkçe („du“ = sen, „Sie“ = siz; müşterilere „siz“ demek olağandır).',
+  id: 'Semua teks dalam bahasa Indonesia („du“ = kamu, „Sie“ = Anda).',
+  hi: 'सभी पाठ हिन्दी में („du“ = तुम, „Sie“ = आप; ग्राहकों को „आप“ कहना सामान्य है)।',
+  ja: 'すべてのテキストを自然な日本語で（„du“ = 親しみやすい「です・ます」調、„Sie“ = 丁寧な敬語）。',
+  ko: '모든 텍스트는 자연스러운 한국어로(„du“ = 친근한 해요체, „Sie“ = 정중한 하십시오체).',
+  ar: 'جميع النصوص باللغة العربية الفصحى الحديثة والواضحة („du“ = مخاطبة ودّية، „Sie“ = مخاطبة رسمية).',
 };
 const ADDRESS_RULE = { du: 'Sprich Besucher mit „du“ an (klein geschrieben).', sie: 'Sprich Besucher mit „Sie“ an.' };
 const TYPE_RULE: Record<PageType, string> = {

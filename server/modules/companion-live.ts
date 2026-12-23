@@ -39,6 +39,7 @@ import { PURPOSES } from './ai-assistant.js';
 import { aiConnections } from './ai-connections.js';
 import type { CheckinHook } from './companion.js';
 import { PUSH_KINDS } from './push.js';
+import { langPick, INTL, LANG_ADDRESS_DE } from '../i18n/lang.js';
 
 /**
  * Jarvis live (1.0.54, docs/living-boards.md#jarvis-live): the companion reacts to what happens and takes initiative.
@@ -306,7 +307,7 @@ export const companionLiveModule: Module = {
     const draftFor = async (rc: Recipient, loc: string, trigger: string, msg: { title: string; say: string; action?: any }, facts: string) => {
       const type = DRAFT_TRIGGERS[trigger];
       if (!type || !LEVELS[rc.prefs.initiative].eventDrafts || !msg.action?.entity || !aiState(loc).ready || aiLeft(rc.user, loc) <= 0) return null;
-      const L = (de: string, en: string, es: string) => (rc.lang === 'en' ? en : rc.lang === 'es' ? es : de);
+      const L = langPick(rc.lang);
       const system = [
         `Du bist ${cmp().nameOf(rc.prefs, rc.user, loc)}, der Companion von ${String(app.services.brandName?.() ?? 'HyperLevel')}. Gerade ist etwas passiert; bereite die Antwort vor.`,
         `draft: der fertige Text (${type === 'review_reply' ? 'eine ruhige, freundliche öffentliche Antwort auf die Bewertung' : 'eine kurze, persönliche Nachricht an den Kontakt'}), ${L('auf Deutsch', 'in English', 'auf Spanisch (per tú)')}, ohne Platzhalter. say: ein gesprochener Satz, was passiert ist, und die Frage, ob du ihn schicken sollst – z. B. „Ich habe eine Antwort vorbereitet – soll ich sie schicken?“.`,
@@ -621,7 +622,7 @@ export const companionLiveModule: Module = {
       }, LIVE_MAX_MS);
       cap.unref?.();
       const system = [
-        `Du bist ${name}, der Companion von ${String(app.services.brandName?.() ?? 'HyperLevel')} – ruhig, freundlich, knapp, wie ein britischer Butler mit Geschäftssinn. Sprich ${lang === 'en' ? 'Englisch' : lang === 'es' ? 'Spanisch, per tú' : 'Deutsch, per du'}; ein bis drei Sätze.`,
+        `Du bist ${name}, der Companion von ${String(app.services.brandName?.() ?? 'HyperLevel')} – ruhig, freundlich, knapp, wie ein britischer Butler mit Geschäftssinn. Sprich ${LANG_ADDRESS_DE[lang]}; ein bis drei Sätze.`,
         'Für alles, was Daten der Person braucht oder etwas tun soll, rufe hyperlevel_agent mit der Bitte auf und fasse das Ergebnis kurz zusammen. Erfinde keine Zahlen.',
         'Du kannst nichts selbst bestätigen: Änderungen, Versand, Löschen und Zahlungen bestätigt die Person per Klick auf dem Bildschirm. Ein gesprochenes „ja“ ist keine Bestätigung – sag das, wenn die Person per Stimme bestätigen will.',
         'Verabschiedet sich die Person, rufe end_conversation auf.',
@@ -631,7 +632,7 @@ export const companionLiveModule: Module = {
       const session = new GeminiLiveSession({
         url: liveUrl(conn.apiKey, base),
         ws: make,
-        setup: setupMessage({ model: liveModel(conn.model), voice: DEFAULT_LIVE_VOICE, language: lang === 'en' ? 'en-GB' : lang === 'es' ? 'es-ES' : 'de-DE', system, tools: TOOLS }),
+        setup: setupMessage({ model: liveModel(conn.model), voice: DEFAULT_LIVE_VOICE, language: INTL[lang], system, tools: TOOLS }),
         timeoutMs: Number(app.services.companionLiveTimeoutMs ?? 8000),
         onEvent: (e) => {
           if (e.type === 'audio') ws.send(new Uint8Array(e.pcm));

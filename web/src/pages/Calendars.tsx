@@ -477,7 +477,7 @@ export function Calendars() {
                     {list.map((a) => (
                       <tr key={a.id}>
                         <td style={{ width: 120 }}>
-                          <span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: a.calendar_color, marginRight: 6 }} />
+                          <span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: a.calendar_color, marginInlineEnd: 6 }} />
                           {fmtTime(a.start_at)}–{fmtTime(a.end_at)}
                         </td>
                         <td>
@@ -491,9 +491,9 @@ export function Calendars() {
                         <td>
                           <Badge tone={STATUS[a.status]?.[1]}>{STATUS[a.status] ? t(STATUS[a.status][0]) : a.status}</Badge>
                         </td>
-                        <td style={{ textAlign: 'right' }}>
+                        <td style={{ textAlign: 'end' }}>
                           {a.status !== 'blocked' && (
-                            <div style={{ width: 170, marginLeft: 'auto' }}>
+                            <div style={{ width: 170, marginInlineStart: 'auto' }}>
                               <Select value={a.status} onChange={(v) => setStatus(a, v)} aria={t('Status')} options={Object.entries(STATUS).filter(([k]) => k !== 'blocked').map(([k, v]) => [k, t(v[0])])} />
                             </div>
                           )}
@@ -531,7 +531,7 @@ export function Calendars() {
               <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
                   <h2 style={{ margin: 0 }}>
-                    <span style={{ display: 'inline-block', width: 12, height: 12, borderRadius: 3, background: c.color, marginRight: 8 }} />
+                    <span style={{ display: 'inline-block', width: 12, height: 12, borderRadius: 3, background: c.color, marginInlineEnd: 8 }} />
                     {c.name} {!c.active && <Badge>{t('inaktiv')}</Badge>} <KindBadge t={typeOf(c.id)} />
                   </h2>
                   <span className="muted">{t('{min} Min. · {days} Tage/Woche · Vorlauf {hours} Std.', { min: c.duration, days: Object.keys(c.availability).length, hours: c.min_notice })}</span>

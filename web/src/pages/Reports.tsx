@@ -77,7 +77,7 @@ function NewDashboard({ onClose, onCreated }: { onClose: () => void; onCreated: 
         </button>
       }
     >
-      <Field label="Name">
+      <Field label={t('Name')}>
         <Input value={name} onChange={setName} autoFocus placeholder={t('z. B. Wochenüberblick')} />
       </Field>
       <Field label={t('Sichtbar für')}>
@@ -156,7 +156,7 @@ function Library({ meta }: { meta: Meta }) {
                 <Badge tone={r.visibility === 'private' ? 'gray' : 'blue'}>{t(VISIBILITY.find((v) => v[0] === r.visibility)?.[1] ?? '')}</Badge>
               </td>
               <td className="muted">{day(r.updated_at)}</td>
-              <td style={{ textAlign: 'right' }}>
+              <td style={{ textAlign: 'end' }}>
                 {r.can_edit && (
                   <button className="icon-btn" aria-label={t('Löschen')} onClick={async () => confirmAsk(t('„{name}“ löschen?', { name: r.name })) && (await act(() => api.del(`/api/reports/library/${r.id}`), t('Gelöscht'))) && reload()}>
                     <Icon name="trash" />
@@ -213,7 +213,7 @@ function Schedules() {
                     {s.last_sent_at ? dt(s.last_sent_at) : '–'}
                     {s.last_status && <div className="muted">{s.last_status}</div>}
                   </td>
-                  <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                  <td style={{ textAlign: 'end', whiteSpace: 'nowrap' }}>
                     <button className="btn small secondary" onClick={async () => setPreview(await api.get(`/api/reports/schedules/${s.id}/preview`).catch((e) => (act(() => Promise.reject(e)), null)))}>
                       {t('Vorschau')}
                     </button>{' '}

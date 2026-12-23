@@ -197,6 +197,7 @@ export default {
   'Idee für eine neue Funktion': 'An idea for a new feature',
   'Frage stellen': 'Ask a question',
   'Das Team antwortet dir': 'The team answers you',
+  'Per E-Mail schreiben': 'Write an email',
   'Meine Meldungen': 'My reports',
   '{n} offen': '{n} open',
   'Status und Antworten': 'Status and answers',

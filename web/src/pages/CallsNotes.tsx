@@ -83,7 +83,7 @@ export function CallMeta({ c }: { c: any }) {
           <Icon name="attribution" size={12} /> {attr}
         </div>
       )}
-      {c.wait_seconds > 0 && <div>wartete {dur(c.wait_seconds)}</div>}
+      {c.wait_seconds > 0 && <div>{t('wartete {time}', { time: dur(c.wait_seconds) })}</div>}
       {c.consent_announced ? <div title={t('Vor der Aufzeichnung wurde der Hinweis gesprochen')}>{t('Aufzeichnungshinweis gespielt')}</div> : null}
     </div>
   );

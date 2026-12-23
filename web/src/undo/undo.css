@@ -135,7 +135,9 @@
 }
 
 /* Aufgaben: big hit targets for the tick box and the delete button (the toast follows every tick) */
-.task-row { min-height: var(--undo-hit); flex-wrap: nowrap; gap: 8px; }
+.task-row { min-height: var(--undo-hit); flex-wrap: nowrap; gap: 8px; align-items: center; border-bottom: 1px solid var(--line); padding: 4px 0; }
+.task-row .task-due { color: var(--muted); }
+.task-row .task-due.late { color: var(--red); }
 .task-row > .grow { flex: 1 1 0; }
 .task-row > :not(.grow) { flex: none; }
 .task-row .check { min-height: var(--undo-hit); display: flex; align-items: center; gap: 12px; margin: 0; }

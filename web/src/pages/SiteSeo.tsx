@@ -55,7 +55,7 @@ function ExternalAudit() {
             <p>
               <strong style={{ fontSize: 24 }}>{r.score}</strong> / 100 <span className="muted small">· {r.url}</span>
             </p>
-            <ul className="small" style={{ paddingLeft: 18 }}>
+            <ul className="small" style={{ paddingInlineStart: 18 }}>
               {r.issues.map((i: any) => (
                 <li key={i.rule}>
                   <Badge tone={tone(i.level)}>{levelText[i.level]}</Badge> {i.message} <span className="muted">{i.hint}</span>
@@ -128,7 +128,7 @@ function SeoCheck({ funnel }: { funnel: any }) {
                           {t.plural(p.issues.length, { one: '{n} Befund', other: '{n} Befunde' })}
                         </button>
                         {open === p.id && (
-                          <ul className="small" style={{ margin: '8px 0 0', paddingLeft: 18 }}>
+                          <ul className="small" style={{ margin: '8px 0 0', paddingInlineStart: 18 }}>
                             {p.issues.map((i: any) => (
                               <li key={i.rule}>
                                 <Badge tone={tone(i.level)}>{levelText[i.level]}</Badge> {i.message} <span className="muted">{i.hint}</span>
@@ -251,7 +251,7 @@ function LocksCard({ funnel }: { funnel: any }) {
                   {l.hint && <div className="muted small">{l.hint}</div>}
                 </td>
                 <td className="muted small">{dt(l.updated_at)}</td>
-                <td style={{ textAlign: 'right' }}>
+                <td style={{ textAlign: 'end' }}>
                   <button className="btn small secondary" onClick={async () => confirmAsk(t('Passwortschutz für „{n}“ entfernen?', { n: nameOf(l.page_id) })) && (await act(() => api.del(`/api/funnels/${funnel.id}/locks/${l.id}`))) && locks.reload()}>
                     {t('Entfernen')}
                   </button>
@@ -303,7 +303,7 @@ function PagesCard({ funnel }: { funnel: any }) {
               <td>
                 {p.name} <span className="muted small">/{p.slug}</span> {p.start && <Badge tone="blue">{t('Startseite')}</Badge>} {p.offline && <Badge tone="red">{t('offline')}</Badge>}
               </td>
-              <td style={{ textAlign: 'right' }}>
+              <td style={{ textAlign: 'end' }}>
                 <div className="actions" style={{ justifyContent: 'flex-end' }}>
                   <button className="btn small secondary" disabled={i === 0} aria-label={t('{n} nach oben', { n: p.name })} onClick={() => move(i, -1)}>
                     ↑
@@ -407,7 +407,7 @@ export function SiteFonts({ funnelId }: { funnelId: string }) {
                 <td>
                   {f.family} <span className="muted small">{f.weight}{f.style === 'italic' ? ` ${t('kursiv')}` : ''} · {f.format.toUpperCase()}</span>
                 </td>
-                <td style={{ textAlign: 'right' }}>
+                <td style={{ textAlign: 'end' }}>
                   <button className="btn small secondary" onClick={async () => confirmAsk(t('Schrift „{n}“ löschen?', { n: f.family })) && (await act(() => api.del(`/api/site-fonts/${f.id}`))) && (fonts.reload(), use.reload())}>
                     {t('Löschen')}
                   </button>

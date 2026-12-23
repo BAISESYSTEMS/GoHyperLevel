@@ -46,7 +46,7 @@ export function cleanSteps(input: unknown, depth = 0): Step[] {
 }
 
 type Recipe = { name: string; trigger: any; steps: Omit<Step, 'id'>[]; settings?: Record<string, unknown> };
-const RECIPES: Record<string, Recipe> = {
+export const RECIPES: Record<string, Recipe> = {
   new_lead: {
     name: 'Neuer Lead: Willkommen + Follow-up',
     trigger: { type: 'form.submitted', config: {} },

@@ -119,7 +119,7 @@ function SubmissionsDialog({ assignment, onClose, onChanged }: { assignment: any
               {s.text && <p className="cr-pre" style={{ marginTop: 8 }}>{s.text}</p>}
               {s.has_file && (
                 <button className="btn small secondary" onClick={() => openAuthed(`/api/assignments/submissions/${s.id}/file`, s.file_name || 'abgabe')}>
-                  <Icon name="download" /> {s.file_name || t('Datei')} herunterladen
+                  <Icon name="download" /> {t('{name} herunterladen', { name: s.file_name || t('Datei') })}
                 </button>
               )}
               {s.feedback && <div className="cr-sub">{t('Rückmeldung:')} {s.feedback}</div>}

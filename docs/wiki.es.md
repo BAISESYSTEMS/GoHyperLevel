@@ -1,4 +1,4 @@
-[English](wiki.md) · **Español**
+[English](wiki.md) · **Español** · [Français](wiki.fr.md) · [Português](wiki.pt.md) · [Italiano](wiki.it.md) · [Türkçe](wiki.tr.md) · [Bahasa Indonesia](wiki.id.md) · [हिन्दी](wiki.hi.md) · [日本語](wiki.ja.md) · [한국어](wiki.ko.md) · [العربية](wiki.ar.md)
 
 <a id="wiki--team-knowledge-next-to-the-crm"></a>
 # Wiki: el conocimiento del equipo junto al CRM

@@ -294,7 +294,7 @@ function ConnectInfo() {
       <div className="card" data-tour="agent-connector">
         <h2>{tx('1. HyperLevel als Werkzeug in ChatGPT oder Claude (empfohlen)')}</h2>
         <p>
-          {tx('Du chattest in')} <strong>ChatGPT</strong> oder <strong>{tx('Claude.ai')}</strong> {tx('mit deinem eigenen Abo – HyperLevel ist dort ein Konnektor (MCP, Anmeldung per OAuth). Die Einrichtung steht auf der Seite')}{' '}
+          {tx('Du chattest in')} <strong>ChatGPT</strong> {tx('oder')} <strong>{tx('Claude.ai')}</strong> {tx('mit deinem eigenen Abo – HyperLevel ist dort ein Konnektor (MCP, Anmeldung per OAuth). Die Einrichtung steht auf der Seite')}{' '}
           <a href={`/app/${i.ai_tools_page}`} onClick={(e) => (e.preventDefault(), navigate(i.ai_tools_page))}>
             {tx('KI-Werkzeuge')}
           </a>
@@ -488,7 +488,7 @@ function Bridge() {
               <div key={d.id} className="row" style={{ alignItems: 'center', marginBottom: 6 }}>
                 <Badge tone={d.online ? 'green' : 'gray'}>{d.online ? tx('verbunden') : tx('offline')}</Badge>
                 <strong>{d.name}</strong>
-                <span className="muted small">zuletzt {d.last_seen_at ? ago(d.last_seen_at) : '–'}</span>
+                <span className="muted small">{tx('zuletzt {date}', { date: d.last_seen_at ? ago(d.last_seen_at) : '–' })}</span>
                 <Select value={d.cli} onChange={async (v) => (await act(() => api.patch(`/api/agent/bridge/devices/${d.id}`, { cli: v }))) && st.reload()} options={[['claude', 'Claude Code'], ['codex', 'Codex CLI']]} /* i18n-ignore (product names) */ />
                 <button className="btn small ghost" onClick={async () => confirmAsk(tx('Gerät entfernen?')) && (await act(() => api.del(`/api/agent/bridge/devices/${d.id}`))) && st.reload()}>
                   {tx('Entfernen')}

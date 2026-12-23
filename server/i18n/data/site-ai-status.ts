@@ -8,6 +8,7 @@ import type { DataDict } from '../data.js';
  * status.ts (AI_PROBLEM_TEXTS).
  */
 export const SITE_AI_STATUS_TEXTS: DataDict = {
+  name: 'SITE_AI_STATUS_TEXTS',
   en: {
     'Landingpage für meinen Malerbetrieb in Köln: kostenloses Angebot für Innenanstrich anfordern.': 'Landing page for my painting business in Cologne: request a free quote for interior painting.',
     'Funnel für einen Online-Kurs „Social Media für Handwerker“: Opt-in für ein Gratis-Video, dann Verkaufsseite und Danke-Seite.': 'Funnel for an online course “Social media for tradespeople”: opt-in for a free video, then a sales page and a thank-you page.',

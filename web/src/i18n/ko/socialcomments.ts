@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** Korean – socialcomments. */
+export default {
+  'Abbrechen': '취소',
+  'Antwort veröffentlicht': '답글을 게시했어요',
+  'Antworten': '답글',
+  'Ausblenden': '숨기기',
+  'Ausgeblendet': '숨김',
+  'Beitrag öffnen': '게시물 열기',
+  'Einblenden': '표시',
+  'Erst oben eine Seite verbinden.': '먼저 위에서 페이지를 연결해 주세요.',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'Facebook 및 Instagram (Meta 웹훅: 페이지 “feed”, Instagram “comments”)',
+  'Gespeichert': '저장했어요',
+  'KI-Vorschlag': 'AI 제안',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': '앱 → Nango에 활성 LinkedIn 연결이 없어요.',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': '앱 → Nango에 활성 YouTube 연결이 없어요.',
+  'Kommentare im Posteingang': '받은편지함의 댓글',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': '게시물에 달린 댓글은 대화에 “댓글” 채널로 들어와요. 공개 답글, 숨기기, AI 제안을 쓸 수 있어요.',
+  'LinkedIn-Organisation': 'LinkedIn 조직',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'LinkedIn 회사 페이지 (Nango 경유, 15분마다)',
+  'Organisations-ID, z. B. 12345678': '조직 ID, 예: 12345678',
+  'Schreibe…': '작성 중…',
+  'Sende…': '전송 중…',
+  'Wieder sichtbar': '다시 표시됨',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube (Nango 연결 경유, 15분마다)',
+  'Zuletzt abgerufen {when}': '마지막 가져오기: {when}',
+  'ausgeblendet': '숨김',
+  'Öffentlich antworten': '공개 답글',
+  'Öffentlich beantwortet {when}': '공개 답글 완료: {when}',
+  'Öffentliche Antwort unter dem Kommentar …': '댓글에 공개 답글…',
+  'Öffentliche Antwort': '공개 답글',
+} satisfies Catalog;

@@ -154,7 +154,7 @@ export default {
   'E-Mail-Text mit KI': 'Texto de correo con IA',
   Schreiben: 'Escribir',
   'Worüber soll der Beitrag gehen? Ich schreibe ihn mit Zwischenüberschriften – Fakten, die ich nicht kenne, markiere ich als [Platzhalter].': '¿De qué debe tratar la entrada? La escribo con subtítulos; los datos que no conozca los marco como [marcador].',
-  'Worum geht es in der E-Mail? Ich schreibe den Text dieses Blocks – Platzhalter wie {{contact.first_name|du}} bleiben erhalten.': '¿De qué trata el correo? Escribo el texto de este bloque; los marcadores como {{contact.first_name|du}} se conservan.',
+  'Worum geht es in der E-Mail? Ich schreibe den Text dieses Blocks – Platzhalter wie {{contact.first_name|du}} bleiben erhalten.': '¿De qué trata el correo? Escribo el texto de este bloque; los marcadores como {{contact.first_name|cliente}} se conservan.',
   Thema: 'Tema',
   'z. B. Wände streichen im Herbst': 'p. ej. pintar paredes en otoño',
   'z. B. Danke für deine Anfrage': 'p. ej. gracias por tu solicitud',

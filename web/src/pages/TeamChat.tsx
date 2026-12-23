@@ -580,8 +580,8 @@ function Conversation({ ch, me, people, online, store, bus, typing, markRead, pa
         <div className="ck-grow">
           <h2>
             {ch.kind === 'public' || ch.kind === 'private' ? ch.name : ch.label}
-            {ch.scope === 'agency' && !direct && <span className="badge blue" style={{ marginLeft: 8 }}>{t('Agentur')}</span>}
-            {ch.archived && <span className="badge gray" style={{ marginLeft: 8 }}>{t('archiviert')}</span>}
+            {ch.scope === 'agency' && !direct && <span className="badge blue" style={{ marginInlineStart: 8 }}>{t('Agentur')}</span>}
+            {ch.archived && <span className="badge gray" style={{ marginInlineStart: 8 }}>{t('archiviert')}</span>}
           </h2>
           {(ch.topic || direct) && (
             <span className="tc-topic">

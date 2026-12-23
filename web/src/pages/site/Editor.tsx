@@ -525,7 +525,7 @@ function SaveComponent({ node, onSave, onClose }: { node: Block; onSave(name: st
       }
     >
       <p className="muted small">{t('Eine Komponente ist ein Baustein, den du auf allen Seiten einsetzen kannst – z. B. ein Kontakt-Abschnitt. Änderst du sie, ändert sie sich überall. Hier auf der Seite wird der Block durch die Komponente ersetzt.')}</p>
-      <Field label="Name">
+      <Field label={t('Name')}>
         <Input value={name} onChange={setName} autoFocus />
       </Field>
     </Modal>
@@ -543,7 +543,7 @@ function ComponentEditor({ comp, funnel, onSaved, onDeleted }: { comp: any; funn
     <>
       <div className="row" style={{ marginBottom: 10, alignItems: 'end' }}>
         <div style={{ width: 300 }}>
-          <Field label="Name">
+          <Field label={t('Name')}>
             <Input value={name} onChange={setName} onBlur={() => name.trim() && name !== comp.name && act(() => api.patch(`/api/site-components/${comp.id}`, { name: name.trim() }), t('Umbenannt')).then(onSaved)} />
           </Field>
         </div>

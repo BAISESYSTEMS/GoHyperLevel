@@ -92,7 +92,7 @@ function VideoBadges({ v }: { v: VideoRow }) {
       {v.hls === 'failed' && <Badge tone="red">{t('HLS fehlgeschlagen')}</Badge>}
       {v.ai_status === 'running' && <Badge tone="blue">{t('KI-Untertitel laufen …')}</Badge>}
       {countOf(v.captions) > 0 && <Badge tone="purple">{countOf(v.captions)} {t('Untertitel')}</Badge>}
-      {countOf(v.lessons) > 0 && <Badge>{countOf(v.lessons)} {t('Lektion')}{countOf(v.lessons) === 1 ? '' : 'en'}</Badge>}
+      {countOf(v.lessons) > 0 && <Badge>{countOf(v.lessons)} {countOf(v.lessons) === 1 ? t('Lektion') : t('Lektionen')}</Badge>}
     </div>
   );
 }

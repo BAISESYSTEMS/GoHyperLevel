@@ -570,4 +570,7 @@ export default {
   'Finnland': 'Finland',
   'Geschäftskonto': 'Business account',
   'Privatkonto': 'Personal account',
+  'Rechnung festschreiben': 'Lock invoice',
+  'Gutschrift festschreiben': 'Lock credit note',
+  'unbekannt': 'unknown',
 } satisfies Catalog;

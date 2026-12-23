@@ -49,7 +49,7 @@ export function createStripe() {
     const m = init.method;
     if (p === '/v1/account') return json({ id: 'acct_cloud', settings: { dashboard: { display_name: 'Cloud Betreiber' } }, country: 'DE' });
     if (p === '/v1/products' && m === 'POST') {
-      const prod = { id: `prod_${++seq}`, name: params.get('name'), active: params.get('active') !== 'false' };
+      const prod = { id: `prod_${++seq}`, name: params.get('name'), statement_descriptor: params.get('statement_descriptor'), active: params.get('active') !== 'false' };
       store.products.set(prod.id, prod);
       return json(prod);
     }
@@ -59,7 +59,7 @@ export function createStripe() {
       return json(prod);
     }
     if (p === '/v1/prices' && m === 'POST') {
-      const price = { id: `price_${++seq}`, product: params.get('product'), unit_amount: Number(params.get('unit_amount')), currency: params.get('currency'), recurring: { interval: params.get('recurring[interval]') }, active: true, metadata: meta(params, 'metadata') };
+      const price = { id: `price_${++seq}`, product: params.get('product'), unit_amount: Number(params.get('unit_amount')), currency: params.get('currency'), recurring: { interval: params.get('recurring[interval]') }, tax_behavior: params.get('tax_behavior'), active: true, metadata: meta(params, 'metadata') };
       store.prices.set(price.id, price);
       return json(price);
     }

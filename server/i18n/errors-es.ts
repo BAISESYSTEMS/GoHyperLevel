@@ -2174,7 +2174,7 @@ export const ERRORS_ES: Record<string, string> = {
   "Die Abuse-Adresse ist ungültig": "La dirección de abuso no es válida",
   "Support-E-Mail ist ungültig": "El correo electrónico de soporte no es válido",
   "Das Konto ist schreibgeschützt – bitte zuerst die Zahlung erledigen oder ein Abo abschließen.": "La cuenta es de solo lectura – primero realiza el pago o contrata una suscripción.",
-  "{v0} ist für {v1} Nutzer. Für mehr Nutzer wechsle auf Cloud Team & Company – ohne Gebühr pro Nutzer.": "{v0} es para {v1} usuarios. Para más usuarios, cambia a Growth – sin cuota por usuario.",
+  "{v0} ist für {v1} Nutzer. Für mehr Nutzer wechsle auf Cloud Team & Company – ohne Gebühr pro Nutzer.": "{v0} es para {v1} usuarios. Para más usuarios, cambia a Cloud Team & Company – sin cuota por usuario.",
   "Diese E-Mail-Adresse hat schon ein Konto": "Esta dirección de correo electrónico ya tiene una cuenta",
   "Bitte mindestens einen Sub-Account auswählen": "Selecciona al menos una subcuenta",
   "Nutzer nicht gefunden": "Usuario no encontrado",

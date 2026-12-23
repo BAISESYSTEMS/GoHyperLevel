@@ -3,7 +3,7 @@ import { ago, api, d, money } from '../api';
 import { Icon } from '../icons';
 import { Badge, Check, CodeBox, Copy, Empty, Field, Input, Modal, Select, Spinner, Stat, Tabs, Textarea, act, confirmAsk, useLoad } from '../ui';
 import { MoreFields } from '../areas/fields';
-import { SAAS_STATUS } from './SaasBilling';
+import { SAAS_STATUS } from './SaasSubscription';
 import { SortableGrid } from '../sortable/Sortable';
 import { intlLocale, useT } from '../i18n';
 
@@ -437,7 +437,7 @@ function AccountEditor({ row, plans, onClose, onSaved }: { row: any; plans: any[
           </div>
           {f.mode === 'manual' ? (
             <>
-              <Field label="Status" hint={t('z. B. „pausiert“ sperrt das Konto auf nur lesen')}>
+              <Field label={t('Status')} hint={t('z. B. „pausiert“ sperrt das Konto auf nur lesen')}>
                 <Select value={f.status} onChange={(v) => setF({ ...f, status: v })} options={Object.entries(SAAS_STATUS).map(([k, [l]]) => [k, t(l)] as [string, string])} />
               </Field>
               <div className="actions">
@@ -501,11 +501,11 @@ function Accounts() {
             <tr>
               <th>{t('Sub-Account')}</th>
               <th>{t('Tarif')}</th>
-              <th>Status</th>
+              <th>{t('Status')}</th>
               <th>{t('Verlängerung')}</th>
               <th>{t('E-Mails')}</th>
               <th>SMS</th>
-              <th>KI</th>
+              <th>{t('KI')}</th>
               <th>{t('MRR')}</th>
               <th />
             </tr>
@@ -556,7 +556,7 @@ function Accounts() {
                   </td>
                   <td>{s.plan_name}</td>
                   <td>
-                    <Badge tone={s.status === 'done' ? 'green' : s.status === 'failed' ? 'red' : 'gray'}>{s.status === 'done' ? 'angelegt' : s.status === 'failed' ? t('Fehler') : t('wartet auf Zahlung')}</Badge>
+                    <Badge tone={s.status === 'done' ? 'green' : s.status === 'failed' ? 'red' : 'gray'}>{s.status === 'done' ? t('angelegt') : s.status === 'failed' ? t('Fehler') : t('wartet auf Zahlung')}</Badge>
                     {s.error && <div className="muted small">{s.error}</div>}
                   </td>
                   <td>

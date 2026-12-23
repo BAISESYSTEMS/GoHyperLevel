@@ -219,7 +219,7 @@ function PostList({ posts, onOpen }: { posts: any[]; onOpen: (p: any) => void })
             <th>{t('Wann')}</th>
             <th>{t('Kanal')}</th>
             <th>{t('Text')}</th>
-            <th>Status</th>
+            <th>{t('Status')}</th>
           </tr>
         </thead>
         <tbody>

@@ -677,7 +677,8 @@ export default {
   'Auch Zeiten, die noch nicht freigegeben sind': 'También los tiempos que aún no están aprobados',
   'Nichts abzurechnen – alle abrechenbaren Zeiten sind bereits berechnet': 'Nada que facturar: todos los tiempos facturables ya están facturados',
   ' (oder noch nicht freigegeben)': ' (o aún no aprobados)',
-  Einträgen: 'registros',
+  'Alle ': 'Cada ',
+  '{time} in {n} Einträgen': { one: '{time} en {n} registro', other: '{time} en {n} registros' },
   '{n} Einträge ·': { one: '{n} registro ·', other: '{n} registros ·' },
   ' (berechnet {hours})': ' (facturadas {hours})',
   'Für einen Teil fehlt ein Stundensatz (Projekt, Person oder Standard festlegen).': 'Falta una tarifa por hora para una parte (define una para el proyecto, la persona o la predeterminada).',
@@ -874,4 +875,5 @@ export default {
   // names of the built-in project templates (server/services/pm-templates.ts), shown through t()
   'Kunden-Onboarding': 'Onboarding de clientes',
   'Website-Projekt': 'Proyecto de sitio web',
+  'in {name}': 'en {name}',
 } satisfies Catalog;

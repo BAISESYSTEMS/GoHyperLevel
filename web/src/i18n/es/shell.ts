@@ -197,6 +197,7 @@ export default {
   'Idee für eine neue Funktion': 'Una idea para una nueva función',
   'Frage stellen': 'Hacer una pregunta',
   'Das Team antwortet dir': 'El equipo te responde',
+  'Per E-Mail schreiben': 'Escribir un correo',
   'Meine Meldungen': 'Mis avisos',
   '{n} offen': '{n} abiertos',
   'Status und Antworten': 'Estado y respuestas',

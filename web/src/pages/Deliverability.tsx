@@ -103,7 +103,7 @@ function Tables({ rep }: { rep: any }) {
                 <th>{t('Beschwerden')}</th>
                 <th>{t('Abmeldungen')}</th>
                 <th>{t('Öffnungen')}</th>
-                <th>Status</th>
+                <th>{t('Status')}</th>
               </tr>
             </thead>
             <tbody>

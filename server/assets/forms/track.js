@@ -1,5 +1,6 @@
 // Per-field analytics (docs/forms.md): which questions were seen, answered and how long it took, where people left.
 // No cookie, no address: a random id per visit; nothing is sent when the browser says "do not track".
+// Sent as plain text: a funnel page is sandboxed (opaque origin), and there a JSON beacon would need a preflight it cannot pass (#62).
 (function(){
 if(navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true)return;
 var SESS=Math.random().toString(36).slice(2,12)+Date.now().toString(36).slice(-4),viewed={},viewAt=0,evq=[];
@@ -7,7 +8,7 @@ function ev(k,f,ms){evq.push([k,f||'',Math.max(0,Math.min(Math.round(ms||0),6000
 function flush(){
   if(!evq.length)return;
   var body=JSON.stringify({s:SESS,e:evq.splice(0,60)});
-  try{navigator.sendBeacon('/api/public/forms/'+CFG.id+'/track',new Blob([body],{type:'application/json'}))}catch(x){}}
+  try{navigator.sendBeacon('/api/public/forms/'+CFG.id+'/track',body)}catch(x){}}
 // the questions of a screen the visitor can answer
 function inputs(i){return [].slice.call($.steps[i].querySelectorAll('.pf-q:not([hidden]):not([data-type=heading]):not([data-type=hidden])'))}
 function left(){

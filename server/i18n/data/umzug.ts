@@ -8,6 +8,7 @@ import type { DataDict } from '../data.js';
  * mapping and everything written into the account (tags, notes, drafts, wiki lists) stay German.
  */
 export const UMZUG_TEXTS: DataDict = {
+  name: 'UMZUG_TEXTS',
   en: {
     'Audiences, Kontakte mit Tags und Status, Segmente, Vorlagen': 'Audiences, contacts with tags and status, segments, templates',
     'API-Key': 'API key',

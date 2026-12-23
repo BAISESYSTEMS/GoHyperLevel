@@ -19,12 +19,30 @@ export interface PluralForms {
 }
 export type Catalog = Record<string, string | PluralForms>;
 
-/** `intl`: the formatting locale when the browser asks for no regional variant of the language. */
+export interface LocaleInfo {
+  /** The language's name in itself, as the menus show it. */
+  name: string;
+  /** The formatting locale when the browser asks for no regional variant of the language. */
+  intl: string;
+  /** Written from right to left: the whole page is mirrored (`dir="rtl"`). */
+  rtl?: true;
+}
+
+/** The languages of the app, in the order of the menus. The server has the same list: server/i18n/lang.ts. */
 export const LOCALES = {
   de: { name: 'Deutsch', intl: 'de-DE' },
   en: { name: 'English', intl: 'en-GB' },
   es: { name: 'Español', intl: 'es-ES' },
-} as const;
+  fr: { name: 'Français', intl: 'fr-FR' },
+  pt: { name: 'Português', intl: 'pt-BR' },
+  it: { name: 'Italiano', intl: 'it-IT' },
+  tr: { name: 'Türkçe', intl: 'tr-TR' },
+  id: { name: 'Bahasa Indonesia', intl: 'id-ID' },
+  hi: { name: 'हिन्दी', intl: 'hi-IN' },
+  ja: { name: '日本語', intl: 'ja-JP' },
+  ko: { name: '한국어', intl: 'ko-KR' },
+  ar: { name: 'العربية', intl: 'ar-AE', rtl: true },
+} as const satisfies Record<string, LocaleInfo>;
 export type Locale = keyof typeof LOCALES;
 export const SOURCE_LOCALE = 'de' satisfies Locale;
 
@@ -32,7 +50,7 @@ export const SOURCE_LOCALE = 'de' satisfies Locale;
  * Namespaces: the texts of a group of files (paths relative to web/src). `complete: true` means every text in those files
  * is translated into every language – `npm run i18n:check` fails on a missing one. `server: true` holds messages the
  * server sends (its error texts), which the check finds in server/ instead of web/src.
- * The metadata is read by the check only; the app itself uses CATALOGS (catalogs.ts).
+ * The metadata is read by the check only; the app itself loads <lang>/<namespace>.ts (catalogs/<lang>.ts).
  */
 export const NAMESPACES = {
   // + the "Aufs Canvas" button of record pages and editors (contact, company, deal pipeline, ticket, workflow), the
@@ -180,7 +198,7 @@ export const NAMESPACES = {
   accounting: { complete: true, files: ['pages/AccountingMore.tsx', 'pages/Accounting.tsx', 'pages/InvoiceLegal.tsx#toCents,fromCents,loc,ymd,STATE_LABEL,TYPE_LABEL,useInvoiceSettings,LockBar,FinaliseModal,StornoModal,CreditNoteModal,PaymentModal,PaymentsBox,LegalFields,DocsBox,AuditBox,ACTIONS,numberLabel', 'pages/AccountingBankSync.tsx', 'pages/InvoiceSettings.tsx', 'pages/boCommon.tsx'] },
   admin: { complete: true, files: ['pages/LoginSettings.tsx', 'pages/TeamInboxSettings.tsx', 'theme/BrandingLook.tsx', 'theme/Appearance.tsx', 'pages/SystemHealth.tsx', 'theme/themes.ts', 'pages/OAuthConnect.tsx#LABEL,CAL_LABEL,useOAuthReturn,startOAuth,OAuthApps', 'pages/Trash.tsx', 'areas/settings-nav.ts', 'pages/OAuthConsent.tsx', 'pages/MobileApp.tsx#mb,ApkUpload', 'theme/Profiles.tsx', 'theme/depts.ts'] },
   ads: { complete: true, files: ['pages/AdsWizard.tsx', 'pages/AdsAudiences.tsx', 'pages/AdsConnect.tsx', 'pages/AdsManager.tsx', 'pages/Ads.tsx', 'pages/AdsRules.tsx', 'pages/AdsConversions.tsx', 'pages/AdsKit.tsx'] },
-  agency: { complete: true, files: ['pages/Saas.tsx', 'pages/Agency.tsx', 'pages/Affiliates.tsx', 'pages/AgencyPlatform.tsx', 'pages/PartnerLinks.tsx', 'pages/SaasBilling.tsx', 'pages/AgencyLists.tsx'] },
+  agency: { complete: true, files: ['pages/Saas.tsx', 'pages/Agency.tsx', 'pages/Affiliates.tsx', 'pages/AgencyPlatform.tsx', 'pages/PartnerLinks.tsx', 'pages/SaasBilling.tsx', 'pages/SaasSubscription.tsx', 'pages/AgencyLists.tsx'] },
   agents: { complete: true, files: ['agent/AgentsPage.tsx', 'agent/AgentEditor.tsx', 'agent/Panel.tsx#isMac,store,applyEvent,argSummary,prettyResult,argLabel', 'agent/context.ts', 'agent/WorkflowStep.tsx', 'agent/voice.ts', 'agent/stream.ts'] },
   ai: { complete: true, files: ['pages/AiTools.tsx', 'pages/AiAssistant.tsx', 'pages/AiSubscriptions.tsx', 'pages/McpServers.tsx', 'pages/AiConnections.tsx', 'pages/CogneeAgency.tsx', 'pages/CogneeSettings.tsx', 'pages/KnowledgeBase.tsx', 'pages/AiProvider.tsx', 'pages/AiEffort.tsx', 'pages/CogneeKit.tsx'] },
   billing: { complete: true, files: ['pages/Dunning.tsx', 'pages/Sepa.tsx', 'pages/PaymentPlans.tsx', 'pages/SepaRuns.tsx', 'pages/Stripe.tsx#statusCache,stripeStatus,useStripe,EVENTS,SUB_EVENTS,CodeList,StripeSettings,useStripePayments,StripeInvoiceBox,useProductLinks,ProductBuyLink,ProductTriggerField', 'pages/BuyOffers.tsx'] },

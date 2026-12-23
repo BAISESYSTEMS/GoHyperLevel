@@ -5,6 +5,7 @@ import { Icon } from '../icons';
 import { useSession } from '../session';
 import { Empty, Link, PageHead, Spinner, useLoad } from '../ui';
 import { handbookMarkdown } from './handbook';
+import { useHandbookTexts } from './localize';
 import { Markdown } from './markdown';
 
 /** Scrolls to `#anchor` once the document is on screen. */
@@ -18,13 +19,13 @@ function useAnchor(ready: boolean) {
   }, [ready]);
 }
 
-/** A page from docs/ (or the README), read inside the app – in English the English twin of a German page (`growth.de` → `growth`), in Spanish its Spanish twin when there is one. */
+/** A page from docs/ (or the README), read inside the app – in English the English twin of a German page (`growth.de` → `growth`), in another language its version when there is one (`growth.es`). */
 export function DocViewer({ name }: { name: string }) {
   const t = useT('academy');
   const locale = useLocale();
   const page = locale !== 'de' ? name.replace(/\.de$/, '') : name;
-  // Spanish: the server sends the Spanish twin (docs/<page>.es.md) where there is one, else the English page
-  const doc = useLoad(() => api.get<{ name: string; title: string; markdown: string }>(`/api/academy/docs/${encodeURIComponent(page)}${locale === 'es' ? '?lang=es' : ''}`), [page, locale]);
+  // another language: the server sends its version of the page (docs/<page>.es.md) where there is one, else the English page
+  const doc = useLoad(() => api.get<{ name: string; title: string; markdown: string }>(`/api/academy/docs/${encodeURIComponent(page)}${locale === 'de' || locale === 'en' ? '' : `?lang=${locale}`}`), [page, locale]);
   useAnchor(!!doc.data);
   return (
     <div className="doc-view">
@@ -38,11 +39,12 @@ export function DocViewer({ name }: { name: string }) {
   );
 }
 
-/** The whole journey as a printable handbook (Drucken → „Als PDF speichern“) – in English when the app is in English. */
+/** The whole journey as a printable handbook (Drucken → „Als PDF speichern“), in the language of the app. */
 export function Handbook() {
   const t = useT('academy');
   const session = useSession();
   const locale = useLocale();
+  useHandbookTexts(locale);
   useAnchor(true);
   return (
     <div className="doc-view handbook" data-tour="handbook">

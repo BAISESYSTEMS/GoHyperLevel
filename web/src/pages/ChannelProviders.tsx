@@ -74,7 +74,7 @@ export function ProviderPanel({ kind, provider, onSaved }: { kind: 'mail' | 'sms
       <div className="row" style={{ alignItems: 'center', gap: 8 }}>
         <strong>{d.label}</strong>
         <SignupLink id={provider} />
-        {d.configured ? <Badge tone="green">eingerichtet</Badge> : <Badge>{t('unvollständig')}</Badge>}
+        {d.configured ? <Badge tone="green">{t('eingerichtet')}</Badge> : <Badge>{t('unvollständig')}</Badge>}
         {s.data.active === provider && <Badge tone="blue">{t('aktiv')}</Badge>}
       </div>
       <div className="grid2">

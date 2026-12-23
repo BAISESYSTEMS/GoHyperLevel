@@ -325,7 +325,7 @@ export default {
   'eine App mit Bot anlegen, unter': 'create an app with a bot, under',
   'Bot': 'Bot',
   'Message Content Intent': 'Message Content Intent',
-  'einschalten, Token kopieren. Direktnachrichten an den Bot und Nachrichten in den gewählten Kanälen werden Konversationen. Kostenlos.': 'switch it on and copy the token. Direct messages to the bot and messages in the chosen channels become conversations. Free.',
+  'einschalten, Token kopieren. Direktnachrichten an den Bot und Nachrichten in den gewählten Kanälen werden Konversationen. Kostenlos.': 'and copy the token. Direct messages to the bot and messages in the chosen channels become conversations. Free.',
   'MTIz…': 'MTIz…',
   'Kanal-IDs, die mitgelesen werden (Komma)': 'Channel IDs to read along (comma)',
   'Rechtsklick auf den Kanal → ID kopieren (Entwicklermodus). Leer = nur Direktnachrichten.': 'Right-click the channel → Copy ID (developer mode). Empty = direct messages only.',
@@ -498,4 +498,8 @@ export default {
   'Datei nicht mehr verfügbar': 'File no longer available',
   'bzw.': 'or',
   'verbunden': 'connected',
+  ' den': ' turn on the',
+  'bereit': 'ready',
+  'eingerichtet': 'set up',
+  'fehlgeschlagen: {error}': 'failed: {error}',
 } satisfies Catalog;

@@ -5,6 +5,7 @@ import { fmtDate, fmtTime, useT } from '../i18n';
 import { addDays, hm, minOf, wall, weekdayOf, zoned, type Appt, type Cal, type Issue } from './calview-model';
 import { MoreFields, useSimple } from '../areas/fields';
 import '../areas/easy-core.css';
+import { ltr } from '../i18n/dir';
 
 /**
  * The calendar view's dialogs: the appointment drawer (contact, notes, status, payment, series), booking from an empty slot (with
@@ -347,7 +348,7 @@ export function BookDialog({ slot, calendars, tz, onClose, onDone }: { slot: Slo
       ) : contact ? (
         <div className="cv-picked">
           <strong>{[contact.first_name, contact.last_name].filter(Boolean).join(' ') || contact.email}</strong>
-          <span className="muted small">{contact.email || contact.phone}</span>
+          <span className="muted small">{contact.email || ltr(contact.phone)}</span>
           <button type="button" className="btn small ghost" onClick={() => setContact(null)}>
             {t('Ändern')}
           </button>
@@ -361,7 +362,7 @@ export function BookDialog({ slot, calendars, tz, onClose, onDone }: { slot: Slo
             <div className="cv-found" role="listbox" aria-label={t('Treffer')}>
               {found.map((c) => (
                 <button key={c.id} type="button" role="option" aria-selected={false} onClick={() => (setContact(c), setQ(''))}>
-                  {[c.first_name, c.last_name].filter(Boolean).join(' ') || c.email} <span className="muted small">{c.email || c.phone}</span>
+                  {[c.first_name, c.last_name].filter(Boolean).join(' ') || c.email} <span className="muted small">{c.email || ltr(c.phone)}</span>
                 </button>
               ))}
             </div>
@@ -583,7 +584,7 @@ export function ApptDrawer({ id, tz, onClose, onChanged, teamCancel }: { id: str
               )}
               {c.phone && (
                 <p className="small">
-                  <a href={`tel:${c.phone}`}>{c.phone}</a>
+                  <a href={`tel:${c.phone}`}>{ltr(c.phone)}</a>
                 </p>
               )}
               {data.conversation_id && (

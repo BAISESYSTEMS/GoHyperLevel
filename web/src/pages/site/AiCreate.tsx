@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { Icon, type IconName } from '../../icons';
 import { api } from '../../api';
 import { Field, Input, Modal, Spinner, Textarea, act } from '../../ui';
-import { useT } from '../../i18n';
-import { Bubble, Chips, CostLine, Preview, RadioCards, Working, useAiStatus, usd, type Estimate } from './ai-kit';
+import { useLocale, useT } from '../../i18n';
+import { Bubble, Chips, CostLine, LanguagePick, Preview, RadioCards, Working, useAiStatus, usd, type Estimate } from './ai-kit';
 
 /**
  * Funnels & Websites → "Mit KI erstellen": a chat-style brief (suggestions, radio cards for page type, goal, tone, du/Sie and
@@ -28,10 +28,11 @@ interface Generated {
 
 export function SiteAiCreate({ onClose, onCreated }: { onClose(): void; onCreated(r: { funnel_id: string }): void }) {
   const t = useT('siteai');
+  const locale = useLocale();
   const status = useAiStatus();
   const [step, setStep] = useState<'brief' | 'plan' | 'review'>('brief');
   const [busy, setBusy] = useState('');
-  const [brief, setBrief] = useState({ business: '', offer: '', audience: '', extra: '', page_type: 'landing', goal: 'leads', tone: 'freundlich', address: 'du', language: 'de' });
+  const [brief, setBrief] = useState({ business: '', offer: '', audience: '', extra: '', page_type: 'landing', goal: 'leads', tone: 'freundlich', address: 'du', language: locale as string });
   const [plan, setPlan] = useState<Plan | null>(null);
   const [planCost, setPlanCost] = useState(0);
   const [gen, setGen] = useState<Generated | null>(null);
@@ -175,7 +176,7 @@ export function SiteAiCreate({ onClose, onCreated }: { onClose(): void; onCreate
           <RadioCards name="ai-tone" label={t('Ton')} small value={brief.tone} onChange={(v) => set({ tone: v })} options={TONES.map(([value, title]) => ({ value, title }))} />
           <div className="grid2">
             <RadioCards name="ai-address" label={t('Anrede')} small value={brief.address} onChange={(v) => set({ address: v })} options={[{ value: 'du', title: t('Du') }, { value: 'sie', title: t('Sie') }]} />
-            <RadioCards name="ai-lang" label={t('Sprache')} small value={brief.language} onChange={(v) => set({ language: v })} options={[{ value: 'de', title: t('Deutsch') }, { value: 'en', title: t('Englisch') }, { value: 'es', title: t('Spanisch') }]} />
+            <LanguagePick value={brief.language} onChange={(v) => set({ language: v })} />
           </div>
           <CostLine estimate={est} status={status.data} />
         </>

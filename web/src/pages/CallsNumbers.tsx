@@ -179,7 +179,7 @@ function BuyDialog({ reg, onClose, onBought }: { reg: any; onClose: () => void; 
       {pick && (
         <div style={{ marginTop: 8 }}>
           <h4 style={{ margin: '4px 0 8px' }}>
-            {phoneText(pick.phone_number)} einrichten
+            {t('{number} einrichten', { number: phoneText(pick.phone_number) })}
           </h4>
           {!regu ? (
             <Spinner />
@@ -358,8 +358,8 @@ function Pools({ reg, reload }: { reg: any; reload: () => void }) {
                 onClick={() => setEdit(p)}
                 side={
                   <>
-                    {!p.enabled && <Badge>aus</Badge>}
-                    <Badge tone="blue">{p.numbers.length} {t('Nummer')}{p.numbers.length === 1 ? '' : 'n'}</Badge>
+                    {!p.enabled && <Badge>{t('aus')}</Badge>}
+                    <Badge tone="blue">{p.numbers.length} {p.numbers.length === 1 ? t('Nummer') : t('Nummern')}</Badge>
                     <button
                       className="icon-btn"
                       aria-label={t('{name} löschen', { name: String(p.name) })}

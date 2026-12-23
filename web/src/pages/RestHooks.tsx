@@ -278,7 +278,7 @@ export function RestHooksPanel() {
             {log.data.total > log.data.deliveries.length && (
               <p style={{ textAlign: 'center' }}>
                 <button className="btn small secondary" onClick={() => setLimit(Math.min(200, limit + 50))}>
-                  {tx('Mehr laden (')}{log.data.deliveries.length} von {log.data.total})
+                  {tx('Mehr laden (')}{tx('{n} von {total}', { n: log.data.deliveries.length, total: log.data.total })})
                 </button>
               </p>
             )}

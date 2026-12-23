@@ -142,4 +142,5 @@ export default {
   'Ticket erstellen': 'Crear ticket',
   // accessibility: the thread as a message log
   Nachrichtenverlauf: 'Historial de mensajes',
+  'DND': 'No molestar',
 } satisfies Catalog;

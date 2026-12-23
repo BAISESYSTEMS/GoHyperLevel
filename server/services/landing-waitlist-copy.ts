@@ -1,4 +1,5 @@
 import type { Copy, Lang } from './landing-copy.js';
+import { fromPacks } from './landing/index.js';
 
 /**
  * Landing page in cloud waitlist mode (services/cloud-waitlist.ts): the texts that would sell the hosted cloud as available
@@ -7,7 +8,7 @@ import type { Copy, Lang } from './landing-copy.js';
  * of landing-copy.ts are keyed by that text, so tests/cloud-waitlist.test.ts notices when the original changes.
  */
 
-interface WaitlistCopy {
+export interface WaitlistCopy {
   description: string;
   hero: Pick<Copy['hero'], 'eyebrow' | 'sub' | 'badges' | 'ctaSelf' | 'ctaCloud'>;
   calc: Pick<Copy['calc'], 'cloud' | 'ourPlan'>;
@@ -29,11 +30,12 @@ interface WaitlistCopy {
 }
 
 const WAITLIST: Record<Lang, WaitlistCopy> = {
+  ...fromPacks((p) => p.waitlist),
   de: {
     description: 'Das freie Open-Source-Wachstums-Betriebssystem für agentische Solopreneure, Agenturen, kleine Unternehmen und Startups: CRM, Postfach, Funnels, Automationen und ein KI-Business-Developer – kostenlos selbst gehostet (AGPL), ohne Gebühr pro Nutzer. Eine gehostete Cloud ist geplant: Warteliste offen.',
     hero: {
       eyebrow: 'Open Source · Selbst gehostet kostenlos · Cloud bald verfügbar',
-      sub: 'Deine KI-Agenten lesen am Morgen deine Zahlen, finden den Deal, den du vergessen hast, und bereiten das Nachfassen vor – du bestätigst mit einem Klick. {b} ist Open Source und läuft kostenlos auf deinem eigenen Server; eine gehostete Cloud ist in Vorbereitung – trag dich auf die Warteliste ein.',
+      sub: 'Deine KI-Agenten lesen am Morgen deine Zahlen, finden den vergessenen Deal und bereiten das Nachfassen vor. Du bestätigst mit einem Klick. Open Source und kostenlos auf deinem Server, die gehostete Cloud ist in Vorbereitung.',
       badges: ['Open Source (AGPL)', 'Dein Agent oder AIOS dockt per MCP & REST an', 'Dein Claude- oder ChatGPT-Abo für deine Chats', 'Dein Server, deine Daten', 'DSGVO'],
       ctaSelf: 'Kostenlos selbst hosten',
       ctaCloud: 'Cloud: auf die Warteliste',
@@ -90,28 +92,28 @@ const WAITLIST: Record<Lang, WaitlistCopy> = {
     noteMarker: ' (Cloud: geplant, noch nicht verfügbar)',
   },
   en: {
-    description: 'The free, open-source growth OS for agentic solopreneurs, agencies, small businesses and startups: CRM, inbox, funnels, automations and an AI business developer – free to self-host (AGPL), no per-seat fee. A hosted cloud is planned: the waitlist is open.',
+    description: 'The free, open-source growth OS for agentic solopreneurs, agencies, small businesses and startups: CRM, inbox, funnels, automations and an AI business developer. Free to self-host (AGPL), no per-seat fees. A hosted cloud is planned, and the waitlist is open.',
     hero: {
       eyebrow: 'Open source · Self-host free · Cloud coming soon',
-      sub: 'Your AI agents read your numbers in the morning, spot the deal you forgot and prepare the follow-up – you confirm with one click. {b} is open source and runs free on your own server; a hosted cloud is being prepared – join the waitlist.',
-      badges: ['Open source (AGPL)', 'Plug in your agent or AIOS via MCP & REST', 'Your Claude or ChatGPT plan for your own chats', 'Your server, your data', 'GDPR'],
+      sub: 'Every morning your AI agents go through your numbers, spot the deal you forgot and draft the follow-up. You approve it with one click. Open source and free on your own server, with a hosted cloud on the way.',
+      badges: ['Open source (AGPL)', 'Plug in your own agent or AIOS via MCP & REST', 'Your Claude or ChatGPT plan for your own chats', 'Your server, your data', 'GDPR'],
       ctaSelf: 'Self-host for free',
       ctaCloud: 'Cloud: join the waitlist',
     },
     calc: { cloud: 'Cloud (planned)', ourPlan: { self: 'self-hosted $0', solo: 'Cloud Solo (planned)', team: 'Cloud Team & Company (planned)', agency: 'Cloud Agency (planned)' } },
-    dach: { 'Servers in the EU': 'Self-hosted on your server, wherever you choose. The planned cloud is to run in Frankfurt am Main.' },
+    dach: { 'Servers in the EU': 'Self-hosted on your own server, wherever you choose. The planned cloud will run in Frankfurt am Main.' },
     vsHl: {
       'Self-hosted $0 · Cloud Solo €49.99': 'Self-hosted $0 · Cloud Solo planned: €49.99',
       'Self-hosted $0 · Cloud Agency €199': 'Self-hosted $0 · Cloud Agency planned: €199',
       'self-hosted: your own provider keys, paid to the provider directly · cloud: SMS at cost, or your own keys': 'self-hosted: your own provider keys, paid to the provider directly · planned cloud: SMS at cost, or your own keys',
     },
     hlPage: {
-      description: 'The open-source GoHighLevel alternative. HighLevel costs $97 to $497 a month, the white-label app $497 extra. {b} is open source: $0 self-hosted, with white-label and SaaS mode. With a HighLevel import.',
+      description: 'The open-source GoHighLevel alternative. HighLevel costs $97 to $497 a month, the white-label app $497 extra. {b} is open source: $0 self-hosted, with white-label and SaaS mode. HighLevel import included.',
       message: 'White-label and SaaS mode self-hosted from $0. At HighLevel, SaaS mode starts at $497 a month, and the white-label mobile app costs another $497 a month.',
     },
     matrix: { ourPrice: '$0 · cloud planned' },
     choose: {
-      lead: 'Same software, every feature. Self-hosting works today – the cloud is planned.',
+      lead: 'Same software, every feature. Self-hosting works today, the cloud is planned.',
       cloud: {
         title: 'Cloud (planned)',
         price: 'Planned: Solo €49.99 · Team & Company €99.99 · Agency €199',
@@ -119,8 +121,8 @@ const WAITLIST: Record<Lang, WaitlistCopy> = {
           'Ready without a server, Docker or Linux skills.',
           'We will handle updates, security patches, server backups and TLS certificates.',
           'Planned location: Germany (Frankfurt am Main), with a data processing agreement (DPA).',
-          'AI allowance, push notifications and the apps are to work without any setup.',
-          'No limits on contacts, funnels or workflows (fair use for e-mails, AI and storage).',
+          'An AI allowance, push notifications and the apps will work out of the box.',
+          'No limits on contacts, funnels or workflows (fair use for emails, AI and storage).',
           'Agency plan: white-label and client sub-accounts.',
         ],
         verdict: 'Not available to order yet.',
@@ -129,23 +131,23 @@ const WAITLIST: Record<Lang, WaitlistCopy> = {
     },
     stack: { totalCloud: 'Cloud planned, from about €49.99/month' },
     pricing: {
-      lead: 'Free to self-host today. The cloud plans are planned and cannot be ordered yet: no per-seat fee, no contact limit, every feature in every plan – white-label and client accounts on the Agency plan only.',
-      vat: 'Planned prices, net plus VAT. Not available to order yet – there are no accounts and no payments yet.',
+      lead: 'Free to self-host today. The cloud plans are not available to order yet. What we are planning: no per-seat fees, no contact limits and every feature in every plan, with only white-label and client accounts reserved for the Agency plan.',
+      vat: 'Planned prices, excluding VAT. Not available to order yet: there are no accounts and no payments so far.',
       ctaCloud: 'Join the waitlist',
-      allFeatures: 'Every feature in every plan – white-label and client accounts on the Agency plan only.',
+      allFeatures: 'Every plan has every feature; only white-label and client accounts are reserved for the Agency plan.',
     },
-    wl: { h2: 'White-label: self-hosted today, planned in the cloud', lead: 'Your clients see your brand, not ours – free when you self-host today, and on the planned cloud Agency plan (planned at €199 a month).' },
+    wl: { h2: 'White-label: self-hosted today, planned in the cloud', lead: 'Your clients see your brand, not ours. Free today if you self-host, and later on the cloud Agency plan (planned at €199 a month).' },
     apps: {
       android: { firstStart: 'This APK connects to the {b} cloud, which is not open yet. For your own server, download the app from your instance at /android or build it with your address.' },
       ios: { note: 'A web app for iPhone and iPad, not an App Store app (there is no native iOS app yet) – you open it on your own instance at /app.' },
     },
     faq: {
       replace: {
-        'Is {b} really free?': ['Is {b} really free?', 'Self-hosted, yes: open source under AGPL-3.0, every feature, no user or contact limits. You pay for your server only. A hosted cloud is planned (from about €49.99 a month plus VAT) but cannot be ordered yet.'],
-        'Where is my data?': ['Where is my data?', 'On your own server – you choose where. The planned cloud is to run in Frankfurt am Main, Germany, with a data processing agreement.'],
-        'Is there a per-seat fee?': ['Is there a per-seat fee?', 'No. Self-hosted there is no user limit; the planned cloud plans Team & Company and Agency are to have unlimited users at the same price as well.'],
+        'Is {b} really free?': ['Is {b} really free?', 'If you self-host, yes: open source under AGPL-3.0, every feature, no user or contact limits. You only pay for your server. A hosted cloud is planned (from about €49.99 a month plus VAT) but cannot be ordered yet.'],
+        'Where is my data?': ['Where is my data?', 'On your own server, wherever you choose. The planned cloud will run in Frankfurt am Main, Germany, with a data processing agreement.'],
+        'Is there a per-seat fee?': ['Is there a per-seat fee?', 'No. There is no user limit when you self-host, and the planned Team & Company and Agency cloud plans will also include unlimited users at a flat price.'],
       },
-      insert: ['Can I use the cloud already?', 'Not yet. We are preparing the hosted cloud; there are no accounts and no payments yet. Join the waitlist – we will let you know as soon as it launches. Until then, self-host {b} for free.'],
+      insert: ['Can I use the cloud yet?', 'Not yet. We are preparing the hosted cloud; there are no accounts and no payments yet. Join the waitlist and we will let you know as soon as it launches. Until then, self-host {b} for free.'],
     },
     noteMarker: ' (cloud: planned, not available yet)',
   },
@@ -188,7 +190,7 @@ export function waitlistNote(note: string, lang: Lang): string {
  * "Why switch" paragraphs (landing-switch.ts) in waitlist mode: the phrases that quote cloud prices or the cloud's hosting, per vendor
  * and language, as [original, replacement] – the originals must stay in the texts (tests check it).
  */
-export const WHY_WAITLIST: Record<string, Record<Lang, [string, string][]>> = {
+const WHY: Record<string, Record<'de' | 'en', [string, string][]>> = {
   highlevel: {
     de: [
       ['Open Source, Self-Hosting, Hosting in Frankfurt, XRechnung', 'Open Source, Self-Hosting auf deinem eigenen Server, XRechnung'],
@@ -230,6 +232,8 @@ export const WHY_WAITLIST: Record<string, Record<Lang, [string, string][]>> = {
     ],
   },
 };
+
+export const WHY_WAITLIST: Record<string, Record<Lang, [string, string][]>> = Object.fromEntries(Object.entries(WHY).map(([v, t]) => [v, { ...t, ...fromPacks((p) => p.whyWaitlist[v] ?? []) }]));
 
 export function whyWaitlist(vendor: string, lang: Lang, text: string): string {
   return (WHY_WAITLIST[vendor]?.[lang] ?? []).reduce((t, [from, to]) => t.replace(from, to), text);

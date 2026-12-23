@@ -476,7 +476,7 @@ function StepCreative({ spec, set, setCre, ov }: { spec: Spec; set: (p: Partial<
             picked.map((m) => (
               <div key={m.upload_id} className="ads-role">
                 <span className="small">{media.find((x) => x.id === m.upload_id)?.name ?? m.upload_id}</span>
-                <Select value={m.role ?? 'marketing'} onChange={(v) => setCre({ media: picked.map((x) => (x.upload_id === m.upload_id ? { ...x, role: v } : x)) })} options={[['marketing', 'Querformat 1,91:1'], ['square', 'Quadrat 1:1'], ['logo', 'Logo 1:1']]} />
+                <Select value={m.role ?? 'marketing'} onChange={(v) => setCre({ media: picked.map((x) => (x.upload_id === m.upload_id ? { ...x, role: v } : x)) })} options={[['marketing', tx('Querformat 1,91:1')], ['square', tx('Quadrat 1:1')], ['logo', 'Logo 1:1']]} />
               </div>
             ))}
           {meta && media.some((u) => /^video\//.test(u.mime)) && <p className="muted small">{tx('Bei einem Video wähle zusätzlich ein Bild als Vorschau. Meta holt das Video über die öffentliche Adresse dieser Installation.')}</p>}
@@ -596,7 +596,7 @@ function Suggest({ spec, onUse }: { spec: Spec; onUse: (p: Partial<Spec['creativ
   return (
     <div className="ads-ai">
       <button type="button" className="btn small secondary" data-tour="ads-ai" onClick={() => setOpen(!open)}>
-        <Icon name="sparkles" size={14} /> {tx('KI-Vorschläge')} {open ? 'ausblenden' : 'holen'}
+        <Icon name="sparkles" size={14} /> {tx('KI-Vorschläge')} {open ? tx('ausblenden') : tx('holen')}
       </button>
       {open && (
         <div className="ads-ai-box">

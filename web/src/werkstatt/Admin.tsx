@@ -104,7 +104,7 @@ function SandboxCard({ s }: { s: Sandbox }) {
       <h3>{t('Sandbox für Skripte')}</h3>
       {s.ok ? (
         <p>
-          <Badge tone="green">bereit</Badge> {t('Node {node} · Netzwerk:', { node: s.node })}
+          <Badge tone="green">{t('bereit')}</Badge> {t('Node {node} · Netzwerk:', { node: s.node })}
           {s.network === 'namespace' ? t('eigener Netzwerk-Namensraum (stärkste Isolation)') : t('nur durch die Sperre im Prozess (Node blockiert das Netzwerk im Rechtemodell nicht selbst)')}
         </p>
       ) : (
@@ -358,7 +358,7 @@ function NewKey({ onAdd }: { onAdd: (k: { id: string; label: string; public_key:
         <Field label={t('Kennung')} hint={t('a-z, 0-9, . _ -')}>
           <Input value={id} onChange={setId} placeholder="acme-2026" />
         </Field>
-        <Field label="Name">
+        <Field label={t('Name')}>
           <Input value={label} onChange={setLabel} placeholder={t('Acme GmbH')} />
         </Field>
       </div>
@@ -417,7 +417,7 @@ export function FlagsTab() {
                       {t('{length} Personen · {length2} Sub-Accounts', { length: f.users.length, length2: f.locations.length })}
                     </div>
                   </td>
-                  <td>{f.on_for_me ? <Badge tone="green">an</Badge> : <Badge tone="gray">aus</Badge>}</td>
+                  <td>{f.on_for_me ? <Badge tone="green">{t('an')}</Badge> : <Badge tone="gray">{t('aus')}</Badge>}</td>
                   <td>
                     <button className="btn secondary small" onClick={() => setEdit(f)}>
                       {t('Bearbeiten')}
@@ -470,7 +470,7 @@ function FlagModal({ flag, data, onClose, onDone }: { flag?: Flag; data: FlagDat
       footer={
         <>
           {flag && (
-            <button className="btn danger" style={{ marginRight: 'auto' }} onClick={() => confirmAsk(t('Flag löschen? Die Funktion gilt danach als ausgeschaltet.')) && act(() => api.del(`/api/flags/${flag.name}`), t('Gelöscht')).then((x) => x && onDone())}>
+            <button className="btn danger" style={{ marginInlineEnd: 'auto' }} onClick={() => confirmAsk(t('Flag löschen? Die Funktion gilt danach als ausgeschaltet.')) && act(() => api.del(`/api/flags/${flag.name}`), t('Gelöscht')).then((x) => x && onDone())}>
               {t('Löschen')}
             </button>
           )}
@@ -484,7 +484,7 @@ function FlagModal({ flag, data, onClose, onDone }: { flag?: Flag; data: FlagDat
       }
     >
       {!flag && (
-        <Field label="Name" hint={t('a–z, 0–9, Punkt, Unterstrich, Bindestrich')}>
+        <Field label={t('Name')} hint={t('a–z, 0–9, Punkt, Unterstrich, Bindestrich')}>
           <Input value={name} onChange={setName} placeholder="core.mein-feature" />
         </Field>
       )}
@@ -594,7 +594,7 @@ function CoreCard({ r, onChange }: { r: CoreRow; onChange: () => void }) {
               <a href={x.url} target="_blank" rel="noreferrer noopener">
                 {t('PR #{number}', { number: x.number })}
               </a>{' '}
-              ({x.merged ? 'gemerged' : x.state === 'open' ? 'offen' : 'geschlossen'})
+              ({x.merged ? t('gemerged') : x.state === 'open' ? t('offen') : t('geschlossen')})
             </span>
           ))}
           {r.last_checked_at && <span className="muted"> {t('· geprüft {v0}', { v0: ago(r.last_checked_at) })}</span>}

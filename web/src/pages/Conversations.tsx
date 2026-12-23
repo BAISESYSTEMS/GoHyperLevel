@@ -212,7 +212,7 @@ export function Conversations({ initial }: { initial?: string }) {
                     <strong>{name(thread.data.contact)}</strong>
                   </Link>
                   <div className="muted small">
-                    {thread.data.contact.email} {thread.data.contact.phone} {thread.data.contact.dnd ? <Badge tone="red">DND</Badge> : null}
+                    {thread.data.contact.email} {thread.data.contact.phone} {thread.data.contact.dnd ? <Badge tone="red">{t('DND')}</Badge> : null}
                   </div>
                 </div>
                 <CallButton contactId={thread.data.contact.id} phone={thread.data.contact.phone} onStarted={thread.reload} />

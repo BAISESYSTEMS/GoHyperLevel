@@ -126,7 +126,7 @@ export function Project() {
             {v.links.length > 0 && (
               <p className="small">
                 {v.links.filter((l: any) => l.url).map((l: any, i: number) => (
-                  <a key={i} href={l.url} target="_blank" rel="noreferrer" style={{ marginRight: 10 }}>
+                  <a key={i} href={l.url} target="_blank" rel="noreferrer" style={{ marginInlineEnd: 10 }}>
                     {l.label} ↗
                   </a>
                 ))}

@@ -7,11 +7,12 @@ import { PERMISSIONS } from '../core/permissions.js';
 import { ICON_PACKS, THEME_IDS } from '../services/appearance-model.js';
 import { PLAN_INFO, defaultSettings } from '../services/cloud.js';
 import { CATALOG } from '../services/integrations-catalog.js';
-import { WAITLIST_ANCHOR } from '../services/cloud-waitlist.js';
+import { WAITLIST_ANCHOR, isWlLang } from '../services/cloud-waitlist.js';
 import { hasCalcQuery, parseCalc } from '../services/landing-calc.js';
 import { MIX, mixTools, parseMatrix, type Matrix } from '../services/landing-compare.js';
 import { parseStack } from '../services/landing-stack.js';
 import type { Lang } from '../services/landing-copy.js';
+import { LANDING_LANGS } from '../services/landing/langs.js';
 import type { ShotKey } from '../services/landing-agentic-copy.js';
 import { CSP, defaultCalc, pagePath, renderLanding, sitemapXml, type LandingData, type PageKind, type Shot } from '../services/landing-page.js';
 import { BUILTIN_ACTION_META } from '../services/wfx-catalog.js';
@@ -66,7 +67,7 @@ export function imageSize(b: Buffer): { w: number; h: number } | null {
 
 export const landingEnabled = () => process.env.PGHL_LANDING === '1';
 
-const ROUTES: [PageKind, Lang][] = (['home', 'compare', 'highlevel'] as PageKind[]).flatMap((k) => (['en', 'de'] as Lang[]).map((l) => [k, l] as [PageKind, Lang]));
+const ROUTES: [PageKind, Lang][] = (['home', 'compare', 'highlevel'] as PageKind[]).flatMap((k) => LANDING_LANGS.map((l) => [k, l] as [PageKind, Lang]));
 
 export const landingModule: Module = {
   name: 'landing',
@@ -196,7 +197,7 @@ export const landingModule: Module = {
       const apk = app.services.mobileAppInfo?.() as { version_name: string; size: number; sha256: string } | null | undefined;
       const p = prices();
       const home = pagePath('home', lang);
-      const waitlist = app.services.cloudWaitlist?.enabled() ? app.services.cloudWaitlist.view({ lang, back: home, plan: q.get('plan'), state: q.get('wl'), utm: q.get('utm_source') }) : undefined;
+      const waitlist = app.services.cloudWaitlist?.enabled() ? app.services.cloudWaitlist.view({ lang: isWlLang(lang) ? lang : 'en', back: home, plan: q.get('plan'), state: q.get('wl'), utm: q.get('utm_source') }) : undefined;
       const d: LandingData = {
         kind,
         lang,
@@ -210,7 +211,7 @@ export const landingModule: Module = {
         apk: apk ? { version: apk.version_name, size: apk.size, sha256: apk.sha256 } : undefined,
         qr: kind === 'home' ? { android: await qr(`${base}/android`), ios: await qr(`${base}/app`) } : { android: '', ios: '' },
         matrix: m,
-        stack: kind === 'home' ? parseStack(readJson('replaces.json')) : undefined,
+        stack: kind === 'compare' ? parseStack(readJson('replaces.json')) : undefined,
         calc,
         legal: legal(),
         shots: shots(),

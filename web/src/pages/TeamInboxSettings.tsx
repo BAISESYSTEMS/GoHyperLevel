@@ -110,7 +110,7 @@ function Rules({ tab }: { tab: string }) {
             </Field>
           </div>
           {a.pool === 'team' && (
-            <Field label="Team">
+            <Field label={tx('Team')}>
               <Select value={a.team_id} onChange={(v) => edit((d) => (d.assignment.team_id = v))} placeholder={tx('– Team wählen –')} options={teams.map((t) => [t.id, t.name])} />
             </Field>
           )}
@@ -297,7 +297,7 @@ function People() {
         <h3>{tx('Meine Verfügbarkeit')}</h3>
         <Availability userId="me" onChanged={list.reload} />
       </div>
-      <h3 className="tx-h">Team</h3>
+      <h3 className="tx-h">{tx('Team')}</h3>
       {!list.data ? (
         <Spinner />
       ) : (

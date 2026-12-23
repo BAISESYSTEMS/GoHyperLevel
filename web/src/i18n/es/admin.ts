@@ -605,4 +605,13 @@ export default {
   'Seiten & Funnels': 'Páginas y funnels',
   'KI': 'IA',
   'Einstellungen & Hilfe': 'Configuración y ayuda',
+  'bereit': 'listo',
+  'automatisch': 'automático',
+  'gut': 'bien',
+  'hoch': 'alto',
+  'kritisch': 'crítico',
+  'eingerichtet': 'configurado',
+  'Zeichen (quadratisch)': 'Símbolo (cuadrado)',
+  'bis {date}': 'hasta el {date}',
+  '{name} verbinden?': '¿Conectar {name}?',
 } satisfies Catalog;

@@ -12,6 +12,16 @@ const boxes: Record<string, { uid: number; source: Buffer; flags: Set<string> }[
   '[Gmail]/Gesendet': [{ uid: 5, flags: new Set(['\\Seen']), source: raw({ From: 'inhaber@me.example', To: 'Anna Partner <anna@sportbund.example>', Subject: 'Kooperation laufclub.example', 'Message-ID': '<s1@me>', Date: 'Thu, 01 Oct 2026 09:00:00 +0000' }, 'Hallo Anna …') }],
   '[Gmail]/Entwürfe': [{ uid: 3, flags: new Set(), source: raw({ From: 'inhaber@me.example', To: 'info@sportbund.example', Subject: 'Entwurf an Verband', 'Message-ID': '<d1@me>', Date: 'Fri, 02 Oct 2026 13:00:00 +0000' }, 'Noch nicht fertig') }],
 };
+/** A mailbox whose filters sort mail into folders below the inbox (Dovecot style). */
+const teamBoxes: typeof boxes = {
+  'INBOX': [{ uid: 1, flags: new Set(), source: raw({ From: 'a@kunde.example', To: 'team@me.example', Subject: 'Posteingang', 'Message-ID': '<t1>', Date: 'Fri, 02 Oct 2026 10:00:00 +0000' }, 'Text') }],
+  'INBOX.Support': [{ uid: 1, flags: new Set(), source: raw({ From: 'b@kunde.example', To: 'team@me.example', Subject: 'Hilfe', 'Message-ID': '<t2>', Date: 'Fri, 02 Oct 2026 10:00:00 +0000' }, 'Text') }],
+  'INBOX.Junk': [{ uid: 1, flags: new Set(), source: raw({ From: 'c@spam.example', To: 'team@me.example', Subject: 'Gewinn', 'Message-ID': '<t3>', Date: 'Fri, 02 Oct 2026 10:00:00 +0000' }, 'Text') }],
+  'INBOX.Trash': [{ uid: 1, flags: new Set(), source: raw({ From: 'd@alt.example', To: 'team@me.example', Subject: 'Weg', 'Message-ID': '<t4>', Date: 'Fri, 02 Oct 2026 10:00:00 +0000' }, 'Text') }],
+};
+const teamUse: Record<string, string> = { 'INBOX.Junk': '\\Junk' };
+const all = (path: string) => boxes[path] && !teamOpen ? boxes[path] : teamBoxes[path];
+let teamOpen = false;
 let logins = 0;
 const fake = (cfg: any): ImapLike => {
   let open = '';
@@ -21,20 +31,21 @@ const fake = (cfg: any): ImapLike => {
       logins++;
     },
     async list() {
+      if (cfg.auth.user === 'team@me.example') return Object.keys(teamBoxes).map((path) => ({ path, specialUse: teamUse[path] }));
       return [{ path: 'INBOX' }, { path: '[Gmail]/Gesendet', specialUse: '\\Sent' }, { path: '[Gmail]/Entwürfe', specialUse: '\\Drafts' }];
     },
     async getMailboxLock(path: string) {
       open = path;
-      const list = boxes[path];
+      const list = all(path);
       c.mailbox = { uidValidity: 7n, uidNext: (list.at(-1)?.uid ?? 0) + 1, exists: list.length };
       return { release() {} };
     },
     mailbox: false,
     async search() {
-      return boxes[open].map((m) => m.uid);
+      return all(open).map((m) => m.uid);
     },
     async *fetch(range: any) {
-      const list = boxes[open];
+      const list = all(open);
       const sel = Array.isArray(range) ? list.filter((m) => range.includes(m.uid)) : typeof range === 'string' && range !== '1:*' ? list.filter((m) => m.uid >= Number(range.split(':')[0]) || m === list.at(-1)) : list;
       for (const m of sel) yield m;
     },
@@ -100,5 +111,16 @@ describe('mailbox sync', () => {
     const list = (await t.api.get('/api/agency/mail-accounts')).data[0];
     expect(list.last_result).toMatchObject({ removed: 1 });
     expect(list.last_error).toBeNull();
+  });
+
+  it('reads folders below the inbox, but not junk or trash', async () => {
+    teamOpen = true;
+    const loc = (await t.api.post('/api/locations', { name: 'Team' })).data.id;
+    const acc = (await t.api.post('/api/agency/mail-accounts', { name: 'Team', host: 'imap.example.com', username: 'team@me.example', password: 'app-passwort', default_location_id: loc })).data;
+    expect((await t.api.post(`/api/agency/mail-accounts/${acc.id}/sync`)).data).toMatchObject({ created: 2 });
+    const convs = (await t.api.get('/api/conversations', { 'x-location-id': loc })).data;
+    expect(convs.map((c: any) => c.email).sort()).toEqual(['a@kunde.example', 'b@kunde.example']);
+    expect((await t.api.post(`/api/agency/mail-accounts/${acc.id}/sync`)).data).toMatchObject({ created: 0 });
+    teamOpen = false;
   });
 });

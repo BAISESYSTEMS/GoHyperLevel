@@ -1,5 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { startTestApp } from './helpers.js';
+import { cloudSettings, saveCloudSettings, statementDescriptor } from '../server/modules/cloud.js';
+import { planById } from '../server/modules/saas.js';
 import { KEY, WHSEC, browser, cloudKit, createStripe } from './cloud-fakes.js';
 
 const stripe = createStripe();
@@ -62,7 +64,8 @@ describe('cloud signup', () => {
     const sid = go.location.split('/').pop()!;
     const s = stripe.store.sessions.get(sid);
     expect(s).toMatchObject({ mode: 'subscription', customer_email: 'mia@muster.de', trial: 14, automatic_tax: 'true', tax_id_collection: 'true', billing_address_collection: 'required' });
-    expect(stripe.store.prices.get(s.price)).toMatchObject({ unit_amount: 95900, recurring: { interval: 'year' } });
+    expect(stripe.store.prices.get(s.price)).toMatchObject({ unit_amount: 95900, recurring: { interval: 'year' }, tax_behavior: 'exclusive' });
+    expect(stripe.store.products.get(stripe.store.prices.get(s.price).product).statement_descriptor).toBe('HYPERLEVEL');
     expect(s.metadata.cloud_signup_id).toBeTruthy();
     // Stripe: the customer paid; the webhook arrives before the customer is back.
     stripe.complete(sid);
@@ -92,6 +95,45 @@ describe('cloud signup', () => {
     // The password from the form is the login.
     const again = browser(t.base);
     expect((await again.api('POST', '/api/auth/login', { email: 'mia@muster.de', password: 'geheim1234' })).status).toBe(200);
+  });
+});
+
+describe('net and gross prices in Stripe', () => {
+  const priceOf = async () => stripe.store.prices.get(await t.app.services.saasPriceId(planById(t.app, 'cloud-solo'), 'month'));
+  const note = (price_note: 'net' | 'gross') => saveCloudSettings(t.app, { ...cloudSettings(t.app), price_note });
+
+  it('follows the pricing page and makes a new price when net/gross changes', async () => {
+    const net = await priceOf();
+    expect(net).toMatchObject({ unit_amount: 4999, tax_behavior: 'exclusive', active: true });
+    expect((await priceOf()).id).toBe(net.id);
+    try {
+      note('gross');
+      const gross = await priceOf();
+      expect(gross).toMatchObject({ unit_amount: 4999, tax_behavior: 'inclusive', active: true });
+      expect(gross.id).not.toBe(net.id);
+      expect(net.active).toBe(false);
+    } finally {
+      note('net');
+    }
+    expect((await priceOf()).tax_behavior).toBe('exclusive');
+  });
+
+  it('replaces a price from before net/gross was sent', async () => {
+    const old = await priceOf();
+    const synced = JSON.parse(t.app.db.get(`SELECT stripe_synced FROM saas_plans WHERE id = 'cloud-solo'`).stripe_synced);
+    delete synced.month.tax;
+    t.app.db.run(`UPDATE saas_plans SET stripe_synced = ? WHERE id = 'cloud-solo'`, JSON.stringify(synced));
+    const next = await priceOf();
+    expect(next.id).not.toBe(old.id);
+    expect(old.active).toBe(false);
+    expect(next).toMatchObject({ tax_behavior: 'exclusive', active: true });
+  });
+
+  it('puts a valid name on the card statement', () => {
+    expect(statementDescriptor('HyperLevel')).toBe('HYPERLEVEL');
+    expect(statementDescriptor('Müller & Söhne "Cloud" Software')).toBe('MULLER & SOHNE CLOUD S');
+    expect(statementDescriptor('AB')).toBe('');
+    expect(statementDescriptor('12345')).toBe('');
   });
 });
 

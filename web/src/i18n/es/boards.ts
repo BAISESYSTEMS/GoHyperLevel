@@ -268,4 +268,5 @@ export default {
   'Dieses Board wurde gelöscht.': 'Este tablero se ha eliminado.',
   'Alle {n} ansehen': 'Ver los {n}',
   '+ {n} weitere': '+ {n} más',
+  '{n} live': '{n} en vivo',
 } satisfies Catalog;
