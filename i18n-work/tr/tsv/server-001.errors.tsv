@@ -160,7 +160,7 @@ s159	Tür: receipt (mal girişi), issue (mal çıkışı) veya correction (düze
 s160	Referans tarihini YYYY-AA-GG biçiminde belirtin
 s161	En az bir kalem
 s162	provider: norman, lexware, sevdesk veya other
-s163	Varsayılan KDV: %0 ile %100 arası
+s163	Varsayılan USt: %0 ile %100 arası
 s164	Bilinmeyen belge “{v0}”
 s165	Biçim: pdf, html, md veya txt
 s166	Apple Team ID: 10 karakter (A–Z, 0–9)

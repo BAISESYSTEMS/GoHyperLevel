@@ -19,7 +19,7 @@ h2029	Müşteri
 h2030	Kişiyi arayın. Adı ve adresi faturaya yazılır.
 h2031	Konu nedir? Başlık, faturanın konusu olarak görünür.
 h2032	Kalemler
-h2033	Hizmet, miktar, net fiyat ve KDV. “Ürünler” bölümündeki ürünleri doğrudan ekleyebilirsiniz. Toplam kendiliğinden hesaplanır.
+h2033	Hizmet, miktar, net fiyat ve USt. “Ürünler” bölümündeki ürünleri doğrudan ekleyebilirsiniz. Toplam kendiliğinden hesaplanır.
 h2034	Vade ve ödeme
 h2035	Vade, notlar ve isterseniz bir ödeme linki. Stripe bağlıysa müşteri linkinde otomatik olarak “Şimdi öde” görünür.
 h2036	Yinelenen
@@ -53,7 +53,7 @@ h2063	Yeni ürün
 h2064	Bir ürün oluşturun, örneğin sabit fiyatlı bir hizmet.
 h2065	**+ Ürün** butonuna tıklayın.
 h2066	Fiyat
-h2067	Euro cinsinden net fiyat. KDV alanını boş bırakırsanız ayarlardaki değer kullanılır.
+h2067	Euro cinsinden net fiyat. USt alanını boş bırakırsanız ayarlardaki değer kullanılır.
 h2068	Bir fiyat girin.
 h2069	Tek seferlik veya abonelik
 h2070	Aylık veya yıllık seçerseniz abonelik ürünü olur; Stripe tutarı otomatik tahsil eder.

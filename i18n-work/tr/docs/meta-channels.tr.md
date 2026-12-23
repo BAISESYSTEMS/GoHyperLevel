@@ -32,7 +32,7 @@ WhatsApp Business (Cloud API), Facebook Messenger ve Instagram Direct doğrudan 
 4. HyperLevel'de **Ayarlar → Kanallar**: Telefon numarası ID'si, hesap ID'si ve token'ı girin → **Kaydet** → **Bağlantıyı test et** (görünen adı, numarayı ve kalite puanını gösterir).
 5. **Webhook:** uygulamada **WhatsApp → Configuration → Edit webhook** altında HyperLevel'deki **geri çağırma URL'sini (Callback URL)** (`https://<domain>/hooks/meta/<locationId>`) ve **Verify token** değerini girin → *Verify and save*. Ardından **`messages`** webhook alanına abone olun.
    Alternatif olarak HyperLevel'deki **“Meta'da webhook'lara abone ol”** butonu, geri çağırma URL'sini yalnızca bu WhatsApp hesabı için ayarlar (webhook override) ve uygulamayı hesaba abone eder. `messages` alanına yine de uygulamada abone olunmalıdır.
-6. Uygulamayı **Live** durumuna geçirin. Geliştirme modunda mesajlar yalnızca kayıtlı test numaralarına gider (“not allowed to send to this number” hatası).
+6. Uygulamayı **Live** durumuna geçirin. Geliştirme modunda mesajlar yalnızca kayıtlı test numaralarına gider (“Alıcı test numarası olarak onaylı değil” hatası).
 7. **WhatsApp Manager** içinde bir ödeme yöntemi ekleyin ve **şablonlar** oluşturun (kategori: Marketing, Utility veya Authentication). Onaylanan şablonlar birkaç dakika içinde HyperLevel'de görünür (liste 5 dakika önbellekte tutulur). Desteklenenler: metin başlıkları, görsel/video/belge başlıkları (https linkiyle), `{{1}}` veya `{{vorname}}` gibi adlandırılmış yer tutucular ve yanıt, telefon ve link butonları.
 
 <a id="3-facebook-messenger-and-instagram-direct"></a>
@@ -46,7 +46,7 @@ WhatsApp Business (Cloud API), Facebook Messenger ve Instagram Direct doğrudan 
 6. Sayfanın uygulamaya abone olması gerekir: HyperLevel'deki **“Meta'da webhook'lara abone ol”** bunu yapar (`POST /<page-id>/subscribed_apps`). Alternatif olarak uygulamanın Messenger ayarlarında “Add page” kullanın.
 7. Herkesten mesaj alabilmek için uygulamanın `pages_messaging` ve `instagram_manage_messages` izinlerinde **app review** onayına (Advanced Access) ihtiyacı vardır. O zamana kadar yalnızca uygulamada rolü olan kişilerle çalışır.
 
-Adlar Meta profilinden gelir (`first_name/last_name` veya `name/username`). İzin eksikse kişinin adı “Messenger contact” veya “Instagram contact” olur ve değiştirilebilir.
+Adlar Meta profilinden gelir (`first_name/last_name` veya `name/username`). İzin eksikse kişinin adı “Messenger-Kontakt” veya “Instagram-Kontakt” (Messenger/Instagram kişisi) olur ve değiştirilebilir.
 
 <a id="multiple-pages-and-instagram-accounts"></a>
 ## Birden fazla sayfa ve Instagram hesabı
@@ -54,8 +54,8 @@ Adlar Meta profilinden gelir (`first_name/last_name` veya `name/username`). İzi
 Bir alt hesap **birkaç Facebook sayfası** bağlayabilir (her biri bağlı bir Instagram hesabıyla), örneğin her şube veya marka için bir sayfa. **Ayarlar → Kanallar → Sayfalar ve Instagram hesapları** altında → *+ Başka sayfa*: Sayfa ID'sini, isteğe bağlı olarak Instagram hesap ID'sini ve **bu** sayfanın token'ını girin. *Bağlantıyı test et* tüm sayfaların adlarını ve kullanıcı adlarını okur, *Meta'da webhook'lara abone ol* ise her sayfayı abone eder.
 
 - **Gelen mesajlar:** her mesaj, Sayfa ID'si veya Instagram hesap ID'si (webhook'taki `entry.id`) üzerinden doğru sayfaya atanır. Aynı app secret'ı kullanan alt hesaplar arasında da böyledir.
-- **Gelen kutusu:** birden fazla sayfa varsa sayfa, mesajda alt kanal olarak görünür (“Messenger · Branch North”, “Instagram · @brand”) ve giriş alanı yanıtın hangi sayfadan gideceğini gösterir.
-- **Yanıtlama:** Facebook her sayfa için ayrı kişi ID'leri (PSID/IGSID) verir. HyperLevel kişinin hangi sayfaya yazdığını hatırlar ve **o sayfanın token'ıyla** yanıt verir. Bir sayfa kaldırılırsa kişilerine artık yanıt verilemez (“… is no longer connected” hatası).
+- **Gelen kutusu:** birden fazla sayfa varsa sayfa, mesajda alt kanal olarak görünür (“Messenger · Kuzey şubesi”, “Instagram · @marka”) ve giriş alanı yanıtın hangi sayfadan gideceğini gösterir.
+- **Yanıtlama:** Facebook her sayfa için ayrı kişi ID'leri (PSID/IGSID) verir. HyperLevel kişinin hangi sayfaya yazdığını hatırlar ve **o sayfanın token'ıyla** yanıt verir. Bir sayfa kaldırılırsa kişilerine artık yanıt verilemez (“… artık bağlı değil” hatası).
 - **Geçiş:** eski tek sayfa, güncelleme sırasında otomatik olarak listenin ilk sayfası oldu (`002-pages` geçişi) ve kişileri ona atanmış kaldı. `PUT /api/settings/meta` isteğindeki `page_id`, `page_token`, `ig_account_id` alanları hâlâ bu ilk sayfayı düzenler.
 - [Facebook değerlendirmeleri](reputation.md) için sayfalardan biri seçilir, [gelen kutusundaki yorumlar](social-comments.md) yorum yapılan gönderinin sayfasının token'ıyla yanıtlanır. [Yorumdan DM'e](comment-to-dm.md) ilk sayfayla çalışır.
 
@@ -96,10 +96,10 @@ Hiçbir alt hesaba ait olmayan ID'lere gelen mesajlar yok sayılır. İlgili not
 | Meta: “Callback URL could not be verified” | Verify token yanlış kopyalanmış, adrese https ile erişilemiyor veya bir proxy `/hooks/` yolunu engelliyor |
 | Gelen mesaj yok, “Henüz hiçbir şey alınmadı” | `messages` alanına abone olunmamış, sayfa abone edilmemiş, uygulama geliştirme modunda |
 | Sunucu günlüğünde 401 “Invalid signature” | HyperLevel'deki app secret uygulamayla eşleşmiyor |
-| “Access token invalid or expired” | Kısa ömürlü bir token kullanılmış: kalıcı bir sistem kullanıcısı token'ı girin |
-| “Outside the 24-hour window” | Bir şablon gönderin veya kişinin yazmasını bekleyin |
-| “Recipient is not allowed as a test number” | Uygulama hâlâ geliştirme modunda |
-| “…to unknown ID … ignored” | Ayarlardaki Telefon numarası ID'si/Sayfa ID'si/Instagram ID'sini kontrol edin |
+| “Erişim token'ı geçersiz veya süresi dolmuş” | Kısa ömürlü bir token kullanılmış: kalıcı bir sistem kullanıcısı token'ı girin |
+| “24 saatlik pencerenin dışında” | Bir şablon gönderin veya kişinin yazmasını bekleyin |
+| “Alıcı test numarası olarak onaylı değil” | Uygulama hâlâ geliştirme modunda |
+| “… bilinmeyen ID'ye … yok sayıldı” | Ayarlardaki Telefon numarası ID'si/Sayfa ID'si/Instagram ID'sini kontrol edin |
 
 <a id="api"></a>
 ## API

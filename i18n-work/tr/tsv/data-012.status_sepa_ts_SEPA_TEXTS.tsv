@@ -1,0 +1,76 @@
+d1077	Temel doğrudan borçlandırma (CORE)
+d1078	Ticari doğrudan borçlandırma (B2B)
+d1079	Yinelenen
+d1080	Tek seferlik
+d1081	İlk borçlandırma
+d1082	Takip eden borçlandırma
+d1083	Tek seferlik borçlandırma
+d1084	Son borçlandırma
+d1085	İmza bekliyor
+d1086	Aktif
+d1087	Askıya alındı
+d1088	İptal edildi
+d1089	Süresi doldu
+d1090	Kullanıldı (tek seferlik)
+d1091	Sona erdi (son borçlandırma)
+d1092	Ön bildirim yapıldı
+d1093	Bankaya iletildi
+d1094	Ödendi
+d1095	İade edildi
+d1096	Kaldırıldı
+d1097	Taslak
+d1098	Tamamlandı
+d1099	Silindi
+d1100	Doğrudan borçlandırma
+d1101	Havale
+d1102	Bakiye yetersiz
+d1103	Ödeyenin talebiyle iade (itiraz)
+d1104	Ödeyen itiraz etti (neden belirtilmedi)
+d1105	Neden belirtilmedi (banka)
+d1106	IBAN hatalı
+d1107	Hesap kapatılmış
+d1108	Hesap bloke
+d1109	Ödeyen tüketici (ticari doğrudan borçlandırma yapılamaz)
+d1110	Bu hesapta doğrudan borçlandırmaya izin yok
+d1111	Geçersiz ödeme işlemi
+d1112	Mükerrer gönderim
+d1113	Alacaklı bilinmiyor (alacaklı kimliğini kontrol edin)
+d1114	Geçerli talimat yok
+d1115	Talimat bilgileri eksik veya hatalı
+d1116	Ödeyen vefat etmiş
+d1117	BIC hatalı
+d1118	Yasal düzenleme gerekçeleri (ödeyenin hesabı)
+d1119	Yasal düzenleme gerekçeleri (ödeyenin adı/adresi)
+d1120	Yasal düzenleme gerekçeleri (alacaklının adı/adresi)
+d1121	Yasal düzenleme gerekçeleri
+d1122	Bankanın özel hizmeti (örn. doğrudan borçlandırma engeli)
+d1123	Alacaklının bankasına ulaşılamıyor
+d1124	Ödeyenin bankasına ulaşılamıyor
+d1125	Dosya geçersiz
+d1126	İptal talebi sonrası geri çağırma
+d1127	Alacaklı kimliği (Gläubiger-ID) eksik (SEPA → Ayarlar)
+d1128	Alacaklı kimliği (Gläubiger-ID) geçersiz
+d1129	Alacaklı hesabı: {v0}
+d1130	Alacaklı IBAN'ı eksik (SEPA → Ayarlar veya fatura ayarları)
+d1131	Ödeme alıcısının adı eksik
+d1132	IBAN eksik
+d1133	IBAN geçersiz (kontrol basamakları veya uzunluk hatalı)
+d1134	{v0} ülkesindeki hesaplar SEPA doğrudan borçlandırma sistemine dahil değil
+d1135	Doğrudan borçlandırma yalnızca euro ile yapılabilir (fatura para birimi: {v0})
+d1136	Talimatın süresi doldu (36 aydır tahsilat yok)
+d1137	Talimatta imza tarihi yok
+d1138	Talimattaki IBAN geçersiz
+d1139	Tek seferlik talimat: yalnızca bir doğrudan borçlandırma yapılabilir
+d1140	Vade en erken {v0} ({v1} gün ön bildirim, bir banka iş günü ön süre)
+d1141	{v0} banka iş günü değil (TARGET2) – sonraki: {v1}
+d1142	{v0} numaralı fatura tahsil edilemez (aktif talimat yok, zaten bir çalıştırmada veya açık değil)
+d1143	Fatura {v0}: {v1}
+d1144	Lütfen en az bir fatura seçin
+d1145	E-posta adresi yok, ön bildirimi lütfen kendiniz iletin: {v0}
+d1146	Tedarikçinin IBAN'ı geçersiz
+d1147	Tedarikçinin IBAN'ı eksik (belgeye girin)
+d1148	Belge para birimi: {v0}
+d1149	Tutar eksik
+d1150	Kişi yok
+d1151	Kişinin e-posta adresi yok; lütfen linki kendiniz iletin
+d1152	Gönderilemedi

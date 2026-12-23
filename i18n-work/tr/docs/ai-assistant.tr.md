@@ -12,7 +12,7 @@ Her alt hesabın **Claude** (Anthropic) veya **OpenAI** (GPT) tabanlı kendi AI 
 2. **Ayarlar → AI asistanı → Kurulum:** Anahtarı yapıştırın, **Bağlantıyı test et** seçeneğini kullanın (anahtarı Models API üzerinden kontrol eder, token harcamaz), **AI asistanını aç** kutusunu işaretleyin ve kaydedin.
 3. Bir model seçin: **Claude Sonnet 5.5** (varsayılan, hızlı ve ucuz), **Claude Opus 5.5** (en güçlü, daha pahalı) veya **Claude Haiku 4.5** (en ucuz).
 4. **Üslup ve kişilik** ve **Firmayla ilgili bilgiler** alanlarını doldurun.
-5. **Bilgi:** Soru ve yanıtları ve serbest metni güncel tutun. İsteğe bağlı olarak bu alt hesabın **proje profili** (kısa açıklama, açıklama, hedefler, web sitesi; notlar, sunucular veya depolar gönderilmez) ve Huniler ve sitelerdeki **SSS blokları** da gönderilir.
+5. **Bilgi:** Soru ve yanıtları ve serbest metni güncel tutun. İsteğe bağlı olarak bu alt hesabın **proje künyesi** (kısa açıklama, açıklama, hedefler, web sitesi; notlar, sunucular veya depolar gönderilmez) ve Huniler ve sitelerdeki **SSS blokları** da gönderilir.
 6. **Kullanım ve limit:** ABD doları cinsinden aylık limit (varsayılan $20) ve isteğe bağlı olarak token limiti.
 
 Anahtar şifrelenmiş olarak saklanır (sunucu sırrıyla AES-256-GCM) ve tarayıcıya asla geri gönderilmez. Yalnızca son dört karakteri gösterilir. Alternatif olarak ajans, ortam değişkeninde tüm alt hesaplar için tek bir anahtar belirleyebilir: `PGHL_ANTHROPIC_API_KEY` (alt hesabın kendi anahtarı yoksa geçerlidir; aylık limit yine alt hesap başına uygulanır).

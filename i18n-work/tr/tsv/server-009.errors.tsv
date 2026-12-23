@@ -64,12 +64,12 @@ s2475	Bu fatura için ihtar durdurma geçerli
 s2476	Bu faturaya ait bir ihtar zaten onay bekliyor
 s2477	Tüm ihtar seviyeleri kullanıldı
 s2478	Henüz ihtar gerekmiyor
-s2479	Takip kaydı bulunamadı
-s2480	Bu takip kaydı kapatıldı
+s2479	İhtar dosyası bulunamadı
+s2480	Bu dosya kapatıldı
 s2481	Mesaj gönderilemedi
-s2482	Bu takip kaydı yeniden denenemez
-s2483	Bu takip kaydı zaten kapatıldı
-s2484	Takip kaydında kişi veya ürün eksik
+s2482	Bu dosya için yeniden deneme yapılamaz
+s2483	Bu dosya zaten kapatıldı
+s2484	Dosyada kişi veya ürün eksik
 s2485	Yalnızca abonelik ürünleri (aylık/yıllık) yönetilebilir
 s2486	Yalnızca bu alt hesabın diğer aktif abonelik ürünlerine geçilebilir
 s2487	Yalnızca aynı para birimindeki ürünlere geçilebilir

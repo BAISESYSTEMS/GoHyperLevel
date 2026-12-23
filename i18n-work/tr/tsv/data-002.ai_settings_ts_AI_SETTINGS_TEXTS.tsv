@@ -60,7 +60,7 @@ d65	Özel (OpenAI uyumlu)
 d66	sunucu istiyorsa
 d67	fal panelinden alınan anahtar
 d68	Auth header'ı “Authorization: Key <API-anahtarı>”. Kuyruk adresi: https://queue.fal.run.
-d69	Sesli çıktı: kie.ai üzerinden ElevenLabs. Turbo 2.5 uygulamanın dilinde konuşur, sesler kie listesindendir (örn. Brian).
+d69	Seslendirme: kie.ai üzerinden ElevenLabs. Turbo 2.5 uygulamanın dilinde konuşur, sesler kie listesindendir (örn. Brian).
 d70	Gerçek zamanlı transkripsiyon (WebSocket, µ-law) ve Aura sesleri; telefon için en hızlı seçim. AB adresi: https://api.eu.deepgram.com. Aura'da ses, modelin kendisidir.
 d71	Canlı telefon görüşmeleri için çok düşük gecikme (µ-law 8 kHz akışı).
 d72	Konuşmacı ve dil tanımalı transkripsiyon; WebSocket ile gerçek zamanlı. AB adresi: https://api.eu.assemblyai.com. Model boş = sağlayıcının varsayılanı.
@@ -76,7 +76,7 @@ d81	Metin
 d82	Görselleri anlama
 d83	Görsel üretme
 d84	Video
-d85	Sesli çıktı
+d85	Seslendirme
 d86	Müzik
 d87	Transkripsiyon
 d88	AI ajanı (sohbet ve araçlar)
@@ -88,7 +88,7 @@ d93	Atölye: mini uygulama yapımı, değişiklikler, çekirdek özellik tanım�
 d94	Atölye: incelemede ikinci görüş (başka bir üst düzey model)
 d95	Embedding'ler (arama)
 d96	Video üretme
-d97	Sesli çıktı (TTS)
+d97	Seslendirme (TTS)
 d98	düşük
 d99	orta
 d100	yüksek

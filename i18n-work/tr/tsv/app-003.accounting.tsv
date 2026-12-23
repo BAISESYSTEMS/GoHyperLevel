@@ -1,0 +1,252 @@
+a386	Vergi uygulaması:
+a387	Standart vergilendirme
+a388	– faturadan alınmıştır, alacak dekontu bunu değiştirmez.
+a389	Vergi uygulaması
+a390	Faturadaki zorunlu metin
+a391	Zorunlu – ayrıca sizin ve müşterinin USt-IdNr. bilgisi gerekir.
+a392	Zorunlu – bu ibare olmadan fatura düzenlenemez.
+a393	Müşterinin USt-IdNr. bilgisi
+a394	Bu vergi uygulamasında zorunlu
+a395	DE123456789
+a396	Kontrol et
+a397	Leitweg-ID (kamu kurumları, B2G)
+a398	Kamu kurumlarına gönderilen XRechnung için
+a399	Müşteri referansı / sipariş numarası
+a400	Erken ödeme indirimi (yüzde / gün)
+a401	10 gün
+a402	Biçim doğru
+a403	· VIES:
+a404	geçerli
+a405	· VIES'e ulaşılamıyor
+a406	· VIES sorgusu Ayarlar → Faturalar altında açılabilir
+a407	geçersiz
+a408	Belgeler
+a409	UN/CEFACT CII – ZUGFeRD ve Factur-X biçimi
+a410	XRechnung (CII)
+a411	UBL 2.1
+a412	XRechnung (UBL)
+a413	ZUGFeRD 2.3 / Factur-X: gömülü e-fatura içeren PDF (EN 16931)
+a414	ZUGFeRD PDF
+a415	E-faturayı kontrol et
+a416	XRechnung ve ZUGFeRD, kesinleştirmeden itibaren kullanılabilir.
+a417	Arşivlendi (değiştirilemez, saklama süresi sonu {v0}):
+a418	SHA-256 {sha256}
+a419	UBL
+a420	CII
+a421	Tüm zorunlu bilgiler mevcut, EN 16931 / XRechnung 3.0 kuralları (kendi kontrolümüz) karşılanıyor.
+a422	henüz hazır değil
+a423	Önce taslak kesinleştirilir – bu önizleme, o aşamada nelerin eksik olacağını gösterir.
+a424	Eksik olanlar:
+a425	Kural ihlalleri:
+a426	Kontrol en önemli kuralları kapsar (zorunlu alanlar, toplamlar, vergi dökümü, kodlar) – ilk gerçek gönderimden önce resmî KoSIT doğrulayıcısının yerini tutmaz.
+a427	İşlem günlüğü
+a428	Bağlanamadı
+a429	Banka bağlandı – hareketler alınıyor
+a430	{added} yeni hareket, {matched} eşleştirildi
+a431	Yeni hareket yok
+a432	{bank} bağlantısı kesilsin mi? Bankadaki onay sona erdirilir. Daha önce alınan hareketler listede kalır.
+a433	Banka bağlantısı kesildi
+a434	Banka hesabını bağla
+a435	Ajans erişimi
+a436	Banka bağla
+a437	Dosya yüklemek yerine hareketleri otomatik alın:
+a438	Enable Banking
+a439	(lisanslı PSD2 hizmeti, salt okunur, neredeyse tüm Alman bankaları ve Sparkasse'ler) üzerinden.
+a440	Bunun için “Ajans erişimi” altında uygulama kimliğini ve özel anahtarı bir kez girin.
+a441	Bunu ajans bir kez kurar – lütfen ajansa sorun.
+a442	Ticari hesabınızı bankanızın girişiyle bağlayın: Hesaba işlenen hareketler bundan sonra 8 saatte bir kendiliğinden gelir ve açık faturalar ve belgelerle eşleştirilir. Erişim salt okunurdur – bu yolla havale yapılamaz. Onay en fazla 180 gün geçerlidir.
+a443	Bağlantıyı yöneticiler ve “Ayarlar” yetkisi olan kişiler kurabilir.
+a444	Onayın süresi doldu
+a445	Onay
+a446	gün sonra bitiyor
+a447	{v0} tarihine kadar aktif
+a448	Son alınma: {v0}
+a449	Hareketleri al: {v0}
+a450	Bakiye {v0}
+a451	Alınıyor …
+a452	Şimdi al
+a453	Yeniden bağla
+a454	Bağlantıyı kes: {bank}
+a455	Bağlantıyı kes
+a456	Bankaya geçiliyor …
+a457	Bankaya geç
+a458	Ülke
+a459	Banka ara
+a460	örn. Sparkasse, Volksbank, Commerzbank …
+a461	Bankalar
+a462	Beta
+a463	Banka bulunamadı.
+a464	Hesap türü
+a465	Birazdan doğrudan bankanızda giriş yapıp hareketlere erişimi onaylayacaksınız – HyperLevel banka şifrenizi hiçbir zaman görmez. Erişim salt okunurdur (bakiye ve hesaba işlenmiş hareketler) ve en geç
+a466	gün sonra sona erer. İlk alım, bu hesabın daha önce içe aktarılmış son hareketinden sonra başlar (yoksa 90 gün geriye gider) – böylece mükerrer kayıt oluşmaz.
+a467	Enable Banking – Ajans erişimi
+a468	Kurulum başına bir kez:
+a469	adresinde bir uygulama oluşturun (ortam:
+a470	Production
+a471	, kendi hesaplarınız için ücretsiz “restricted”) ve Redirect URL olarak aşağıdaki adresi girin. Enable Banking bu sırada bir özel anahtar (.pem) oluşturur – onu buraya yapıştırın; şifrelenmiş olarak saklanır ve bir daha gösterilmez.
+a472	Redirect URL (Enable Banking'e girin)
+a473	Uygulama kimliği (Application ID)
+a474	Özel anahtar (.pem)
+a475	Kayıtlı – yalnızca değiştirmek için doldurun.
+a476	•••••••• (kayıtlı)
+a477	Kuruldu
+a478	Henüz kurulmadı
+a479	Özel anahtar kaldırılsın mı? Bundan sonra hiçbir banka bağlantısı hareket alamaz.
+a480	Anahtarı kaldır
+a481	Faturalardaki gönderen
+a482	Bunlar § 14 UStG uyarınca zorunlu bilgilerdir – XRechnung için de gereklidir. Firma adı, e-posta ve telefon “Firma” bölümünden gelir.
+a483	Cadde/sokak ve numara
+a484	Posta kodu
+a485	Şehir
+a486	Ad veya kısaltma, örn. DE
+a487	DE
+a488	Vergi numarası
+a489	vergi dairesinden, örn. 12/345/67890
+a490	USt-IdNr. (KDV kimlik no)
+a491	reverse charge ve AB içi teslimlerde gereklidir
+a492	İrtibat kişisi (XRechnung için)
+a493	İrtibat kişisinin e-postası
+a494	İrtibat kişisinin telefonu
+a495	Alt bilgi
+a496	Şirket müdürü, sicil mahkemesi, ticaret sicil numarası …
+a497	Banka
+a498	faturada ve GiroCode'da (havale için QR) yer alır
+a499	PayPal.me adı (isteğe bağlı)
+a500	Vergi ve ödeme
+a501	Varsayılan USt (%)
+a502	Ödeme vadesi (gün)
+a503	Küçük işletme (§ 19 UStG) – KDV'siz, zorunlu ibareyle
+a504	Yeni faturalarda vergi uygulaması
+a505	Her fatura tek tek değiştirilebilir; zorunlu metin otomatik eklenir.
+a506	Kesinleştirme ve gönderme sırasında
+a507	Fatura PDF'ini e-postaya ekle
+a508	E-fatura ve kontroller
+a509	Sıkı kontrol: gönderen bilgileri (adres, vergi numarası veya USt-IdNr.) eksikse fatura kesinleştirilmez
+a510	Müşterinin USt-IdNr. bilgisini AB hizmeti VIES ile kontrol et (reverse charge, AB içi teslim)
+a511	Basit PDF yerine ZUGFeRD PDF ekle (PDF içinde e-fatura, EN 16931)
+a512	XRechnung'u (XML) ayrıca ekle
+a513	XRechnung biçimi
+a514	CII (ZUGFeRD / Factur-X gibi)
+a515	Kesinleştirilen faturalar ve bunların XRechnung'u veya ZUGFeRD PDF'i değiştirilemez biçimde arşivlenir (SHA-256), saklama süresi 8 yıldır.
+a516	Numara aralıkları
+a517	Numara ancak kesinleştirme sırasında verilir – sıralı ve boşluksuz olarak. Sonraki numara yalnızca artırılabilir.
+a518	Numara aralıklarını özelleştir
+a519	· sonraki numara: {v0}
+a520	Ön ek
+a521	Hane sayısı (0 = başa sıfır eklenmez)
+a522	Sonraki numara
+a523	son verilen: {last}
+a524	henüz verilmedi
+a525	Numaraya yılı ekle (RE-2026-1001)
+a526	Her yıl başlangıç numarasından yeniden başla
+a527	Başlangıç numarası (her yıl)
+a528	Bir “sonraki numara” değerini değiştirdiniz. Atlanan numaralar kullanılmadan kalır – bu geri alınamaz. Kaydedilsin mi?
+a529	Mali müşavir için hazırlık amaçlı basit muhasebe – sertifikalı bir muhasebe yazılımı değildir, GoBD sertifikası yoktur, vergi danışmanlığı değildir ve vergi dairesine (ELSTER) iletim yapmaz. Lütfen tüm raporları ve dışa aktarımları mali müşavirinizle netleştirin.
+a530	Basit muhasebe – mali müşavir için hazırlık. Sertifikalı yazılım değildir, GoBD sertifikası yoktur, ELSTER yoktur.
+a531	Dosya okunamadı
+a532	Yükleniyor …
+a533	Kişiyi kaldır
+a534	Kişi ara …
+a535	Genel bakış
+a536	Raporlar
+a537	Dışa aktarma ve kesinleştirme
+a538	Hesaplar
+a539	Ayarlar
+a540	Yeni
+a541	Kontrol edilecek
+a542	Tümü
+a543	Öneri
+a544	Yok sayıldı
+a545	EÜR (gelir-gider hesabı)
+a546	KDV ön beyannamesi (UStVA)
+a547	SuSa (mizan)
+a548	BWA (işletme raporu)
+a549	Açık kalemler
+a550	Faaliyet gelirleri
+a551	Faaliyet giderleri
+a552	Tahsil edilen KDV
+a553	İade alınan KDV
+a554	Ödenen indirilecek KDV
+a555	Vergi dairesine ödenen KDV
+a556	Varlıklar
+a557	Yükümlülükler
+a558	Özkaynak
+a559	Gelir
+a560	Gider
+a561	Küçük işletme (§ 19)
+a562	Küçük işletme (§ 19 UStG)
+a563	Standart vergilendirme (%19 / %7)
+a564	Tahakkuk esası (Soll)
+a565	Tahsilat esası (Ist)
+a566	Alacaklar (müşteriler)
+a567	Borçlar (tedarikçiler)
+a568	SKR03 (iş süreçlerine göre)
+a569	SKR04 (mali tablolara göre)
+a570	E-fatura (birebir okundu)
+a571	ZUGFeRD (birebir okundu)
+a572	Yapay zeka okudu – lütfen kontrol edin
+a573	elle
+a574	Elle
+a575	Yükleme
+a576	Cep telefonu
+a577	E-posta
+a578	Stripe
+a579	vergisiz
+a580	%0 / yok
+a581	Henüz açık (borç)
+a582	Banka ile
+a583	Nakit (kasa)
+a584	Şahsi hesaptan ödendi
+a585	Ad
+a586	Durum
+a587	özel
+a588	({date})
+a589	{doc} {number} kesinleştirildi
+a590	hazır
+a591	alacak dekontuna al
+a592	Ara fatura
+a593	Nihai fatura
+a594	Nihai fatura (ara faturaları düşer)
+a595	Havale
+a596	Doğrudan borçlandırma
+a597	Nakit
+a598	PayPal
+a599	Kart
+a600	Mahsup
+a601	oluşturuldu
+a602	tekliften oluşturuldu
+a603	kesinleştirildi
+a604	kesinleştirildi (sonradan devralındı)
+a605	güncelleme sırasında kesinleştirildi
+a606	gönderildi
+a607	gönderilemedi
+a608	değiştirildi
+a609	iptal edildi
+a610	alacak dekontu oluşturuldu
+a611	kısmi ödeme
+a612	ödendi
+a613	ödeme tutarı uyuşmuyor
+a614	XRechnung oluşturuldu ve arşivlendi
+a615	XRechnung eklenmedi
+a616	taslak silindi
+a617	taslak geçersiz kılındı
+a618	faturaya dönüştürüldü
+a619	kabul edildi
+a620	geçersiz kılındı
+a621	Almanya
+a622	Avusturya
+a623	Hollanda
+a624	Belçika
+a625	Lüksemburg
+a626	Fransa
+a627	İtalya
+a628	İspanya
+a629	Portekiz
+a630	İrlanda
+a631	Polonya
+a632	Danimarka
+a633	İsveç
+a634	Norveç
+a635	Finlandiya
+a636	Ticari hesap
+a637	Bireysel hesap

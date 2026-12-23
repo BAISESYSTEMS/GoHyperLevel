@@ -1,0 +1,315 @@
+a70	Hesap ekstresi içe aktar
+a71	{added} yeni hareket, {duplicates} zaten kayıtlı, {matched} eşleştirildi{v0}
+a72	, {skipped} atlandı
+a73	Yeniden eşleştir
+a74	Yeniden eşleştirildi
+a75	Ara …
+a76	Hareketler bağlı bankadan kendiliğinden gelir; bankanızın CSV dışa aktarımını veya CAMT.053 (XML) dosyasını buraya da yükleyebilirsiniz. Aynı dosyayı iki kez içe aktarmak mükerrer kayıt oluşturmaz. Öneriler ancak siz tıkladıktan sonra muhasebeleştirilir; esas alınan:
+a77	banka tarihi
+a78	Karşı taraf ve açıklama
+a79	Eşleştirme
+a80	Fatura
+a81	Belge
+a82	Kısmi ödeme ·
+a83	puan
+a84	Onayla
+a85	Başka belge
+a86	Eşleştir
+a87	Muhasebeleştir
+a88	Yok say
+a89	Sıfırla
+a90	Her şey tamam – veya henüz hesap ekstresi içe aktarılmadı.
+a91	Hareket yok.
+a92	Fatura eşleştir
+a93	Belge eşleştir
+a94	Numara veya ad ara
+a95	Muhasebeleştirildi
+a96	Açık fatura yok.
+a97	Açık belge yok.
+a98	Belgeler
+a99	Hareketi doğrudan muhasebeleştir
+a100	Gelir hesabı / karşı hesap
+a101	Gider hesabı / karşı hesap
+a102	örn. banka masrafları için 4970
+a103	Vergi
+a104	Hesaplanan ve indirilecek KDV kodlarında banka tutarı brüttür; vergi bu tutarın içinden ayrıştırılır.
+a105	Kayıt açıklaması (isteğe bağlı)
+a106	Başlangıç
+a107	Bitiş
+a108	Mali müşavir için hazırlık amaçlı genel bakış – vergi beyannamesi değildir, vergi dairesine iletim yapılmaz.
+a109	Toplam {v0}
+a110	Küçük işletme (KDV'siz)
+a111	Standart vergilendirme: hesaplanan KDV gelir, indirilecek KDV gider sayılır
+a112	Kâr / zarar
+a113	vergi kalemleri hariç {v0}
+a114	Duran varlık alımları (net)
+a115	amortisman planlaması yok
+a116	Şahsi çekişler / katkılar
+a117	Katkılar {v0}
+a118	Dönem
+a119	Yıl
+a120	Ay
+a121	Çeyrek
+a122	· Küçük işletme: KDV ön beyannamesi (UStVA) gerekmez
+a123	Kod (Kz.)
+a124	Açıklama
+a125	Matrah
+a126	Hesaplanan KDV {v0} − indirilecek KDV {v1}
+a127	Ödenecek KDV (Kz. 83)
+a128	KDV iadesi (Kz. 83)
+a129	Bu dönemde kayıt yok.
+a130	Hesap
+a131	Açılış
+a132	Borç
+a133	Alacak
+a134	Bakiye
+a135	Bakiye: borç pozitif, alacak negatif. Bilanço hesapları devredilir, sonuç hesapları (gelir-gider) mali yıla sıfırdan başlar.
+a136	Brüt kâr
+a137	Faaliyet sonucu
+a138	Giderler negatif gösterilir. Hesap gruplarına göre basit BWA – sektöre özel BWA değildir.
+a139	Tür
+a140	Rapor tarihi
+a141	Toplam açık
+a142	Vadesi gelmemiş
+a143	1–30 gün gecikmiş
+a144	30 günden fazla
+a145	Müşteri
+a146	Tedarikçi
+a147	Vade
+a148	Açık
+a149	Gecikmiş
+a150	gün
+a151	Açık kalem yok.
+a152	Mali müşavir için DATEV dışa aktarımı
+a153	kayıt,
+a154	satır ·
+a155	Lütfen önce “Ayarlar → DATEV” altında danışman ve müşteri numarasını girin.
+a156	Kayıt yığını (EXTF, CSV)
+a157	Belgeler (document.xml içeren ZIP)
+a158	Biçim: EXTF 700, kayıt yığını (Buchungsstapel; kategori 21, biçim sürümü 13), Windows-1252, noktalı virgül, BU koduyla vergi, belgelere belge linki (BEDI). Belge ZIP'inin içeriği: DATEV-
+a159	(Belegtransfer / Unternehmen online), gelen ve giden faturalarla birlikte. Masraf merkezi yoktur. Lütfen içe aktarmayı önceden mali müşavirinizle test edin; dışa aktarım DATEV sertifikalı değildir.
+a160	Kesinleştirme
+a161	Kesinleştirilen aylar kapanmıştır: Bu aylara artık hiçbir kayıt yapılamaz, ters kayıt da yapılamaz; düzeltmeler cari aya kaydedilir.
+a162	Bu işlem geri alınamaz.
+a163	{v1} tarihinde {v0} tarafından kesinleştirildi
+a164	{entries} kayıt
+a165	{v0}/{v1} sonuna kadarki tüm aylar kesinleştirilsin mi? Bu işlem geri alınamaz.
+a166	Kesinleştirildi
+a167	{v0}/{v1} sonuna kadar kesinleştir
+a168	Ay seç
+a169	/ 12 ay kesinleştirildi ({year}).
+a170	Arama
+a171	Numara veya ad
+a172	Grup
+a173	Kayıtlar
+a174	Aktif
+a175	{number} aktif
+a176	Hesap oluştur
+a177	Hesap oluşturuldu
+a178	Hesap numarası (4–8 hane)
+a179	BWA grubu (isteğe bağlı)
+a180	örn. other_costs
+a181	KDV ve mali yıl
+a182	Hesap planı:
+a183	(ilk muhasebe kaydından sonra değiştirilemez).
+a184	KDV
+a185	Vergilendirme yöntemi
+a186	Tahakkuk (Soll): fatura tarihine göre. Tahsilat (Ist): ancak ödeme alındığında.
+a187	Mali yılın başladığı ay
+a188	Otomatik muhasebeleştirme
+a189	HyperLevel'in kendiliğinden muhasebeleştirdikleri – her kaydın benzersiz bir anahtarı vardır ve hiçbir kayıt iki kez oluşmaz.
+a190	Faturalar, gönderildiğinde (alacak, hasılat, KDV; iptal edilen faturalarda ters kayıt)
+a191	Fatura ödemeleri (banka veya Stripe mahsup hesabı)
+a192	Stripe: banka hesabına aktarımlar, ücretler ve iadeler
+a193	Norman ile ilişkilendirilmiş faturaları atla (yoksa iki kez muhasebeleştirilir)
+a194	Önemli hesaplar
+a195	Otomatik kayıtlar bu hesapları kullanır. Varsayılan değerler seçilen hesap planına uygundur.
+a196	Danışman numarası (Beraternummer)
+a197	Müşteri numarası (Mandantennummer)
+a198	Ana hesap uzunluğu (Sachkontenlänge)
+a199	Genellikle 4. Hesap numaraları sıfırlarla tamamlanır.
+a200	Yığın adı (en fazla 30 karakter)
+a201	Gelen belgeler
+a202	Fotoğraflar ve PDF'ler yapay zeka tarafından otomatik okunsun (görüntü tanımalı bir AI bağlantısı gerekir)
+a203	İzin verilen gönderenler (her satıra bir adres veya @domain; boş = anahtara sahip herkes)
+a204	E-postayla yönlendirme: Bir yönlendirme hizmeti (Cloudflare Email Workers, Make, Zapier, n8n …) ekleri JSON olarak bu adrese gönderir. Anahtar yalnızca size aittir; şüphe halinde yenileyin.
+a205	Yeni anahtar oluşturulsun mu? Eski adres artık çalışmaz.
+a206	Yenilendi
+a207	Anahtarı yenile
+a208	Muhasebe
+a209	Basit muhasebe, mali müşavir için hazırlık · {v0}{v1}
+a210	· Küçük işletme
+a211	Belgeleri toplayın, kayıtları hazırlayın; mali müşavir için raporlar ve DATEV dışa aktarımı.
+a212	Muhasebeyi kur
+a213	Kurulum sırasında hesap planı oluşturulur. İlk muhasebe kaydına kadar değiştirilebilir. Ardından HyperLevel'deki faturalar ve ödemeler otomatik olarak muhasebeleştirilir (ayarlardan kapatılabilir).
+a214	Hesap planı
+a215	Mali müşavirinize hangisiyle çalıştığını sorun. Küçük işletmelerde en yaygın olanı SKR03'tür.
+a216	Fatura ayarlarında “küçük işletme” seçili.
+a217	Muhasebe kuruldu
+a218	Kur
+a219	{year} gelirleri
+a220	net, kayıt tarihine göre
+a221	{year} giderleri
+a222	Sonuç
+a223	{v0} kayıt
+a224	Açık alacaklar
+a225	Açık borçlar
+a226	Yapılacaklar
+a227	belge
+a228	belge
+a229	kontrol bekliyor
+a230	muhasebeleştirilmemiş banka hareketi
+a231	Kesinleştirilen son dönem:
+a232	henüz yok
+a233	DATEV:
+a234	danışman ve müşteri numarası girildi
+a235	danışman/müşteri numarası henüz eksik (Ayarlar)
+a236	Bütünlük
+a237	Kayıtlar değiştirilemez ve birbirine zincirlidir (SHA-256). Kontrol, zinciri yeniden hesaplar ve ilk kopukluğu bildirir.
+a238	Zinciri kontrol et
+a239	Eksik varsa faturaları, ödemeleri ve Stripe aktarımlarını sonradan muhasebeleştir
+a240	Sonradan muhasebeleştirildi
+a241	Otomatik kayıtları tamamla
+a242	Sorun yok: {checked} kayıt ve {documents} arşivlenmiş belge kontrol edildi.
+a243	Zincirde kopukluk, kayıt {broken_at}: {reason}
+a244	{year} yılının en büyük gider türleri
+a245	Değişiklik günlüğü
+a246	Kim, neyi, ne zaman yaptı – değiştirilemez, hiçbir zaman silinmez.
+a247	Henüz kayıt yok.
+a248	Belge yükle
+a249	PDF, fotoğraf (telefondan da olur), XRechnung veya ZUGFeRD. Her dosya sağlama toplamıyla birlikte hemen arşivlenir ve asla değiştirilmez. E-faturalar birebir okunur, fotoğrafları ve PDF'leri yapay zeka okur (görüntü tanımalı bir bağlantı kuruluysa); aksi halde değerleri elle girersiniz.
+a250	Brüt
+a251	Geliş
+a252	Açık belge yok. Bir belge yükleyin veya faturaları e-postayla yönlendirin (Ayarlar).
+a253	Belge yok sayılsın mı? Dosya arşivde kalır.
+a254	Yok sayıldı
+a255	Yok say
+a256	Orijinali görüntüle
+a257	Arşivlenen dosyanın SHA-256 değeri
+a258	SHA-256
+a259	Yeniden oku
+a260	Muhasebe kaydı:
+a261	({v0}). Değiştirmek için kaydı “Kayıtlar” altında iptal edin.
+a262	Fatura numarası
+a263	Fatura tarihi
+a264	Vade tarihi
+a265	Net (€)
+a266	Vergi (€)
+a267	Brüt (€)
+a268	Vergi oranı
+a269	Hesap (gider / duran varlık)
+a271	Ödendi
+a272	Reverse charge (§ 13b UStG) – tutar nettir, verginin borçlusu alıcıdır
+a273	Tedarikçinin alacak dekontu
+a274	Metin, belge, numara
+a275	Yevmiye defteri (CSV)
+a276	Yeni kayıt
+a277	No
+a278	Borç / Alacak
+a279	Ters kayıt
+a280	kayıt – dönemi veya aramayı daraltın.
+a281	Kayıt sonradan değiştirilemez; hataları ters kayıtla düzeltirsiniz.
+a282	{v0}/{v1} sonuna kadar kesinleştirilmiştir.
+a283	Kayıt tarihi
+a284	Kayıt açıklaması
+a285	örn. ofis malzemesi
+a286	Belge numarası
+a287	Tutar (€, brüt)
+a288	Satırı kaldır
+a289	+ Satır
+a290	Vergi kodu: Hesaplanan ve indirilecek KDV kodlarında tutar brüttür; vergi bu tutarın içinden ayrıştırılır ve vergi hesaplarına kaydedilir (reverse charge: net tutar). Kaydın borç ve alacağı denk olmalıdır; bunu sistem kontrol eder.
+a291	Kayıt {number}
+a292	{v0} · Belge
+a293	Önceki bir kaydın ters kaydı.
+a294	Bu kayıt iptal edildi.
+a295	Girildi: {v0}
+a296	Arşivlenmiş belge
+a297	Her kayıt bir öncekinin hash değerini taşır; böylece her değişiklik fark edilir.
+a298	Hash
+a299	… · önceki
+a300	{number} numaralı kaydı iptal et
+a301	İptal edildi
+a302	İptal et
+a303	silinmez: Borç ve alacağın yer değiştirdiği bir ters kayıt oluşturulur, ikisi de yevmiye defterinde görünmeye devam eder.
+a304	Ters kaydın tarihi
+a305	Kesinleştirilmiş bir ayda bu mümkün değildir; o zaman lütfen cari ayı seçin.
+a306	Neden
+a307	örn. yanlış hesap
+a308	Kesinleştirme sırasında alacak dekontu kesin numarasını alır
+a309	Kesinleştirme sırasında fatura kesin numarasını alır
+a310	– sıralı ve boşluksuz olarak.
+a311	Kendi numarasına sahip, {number} numaralı faturaya atıfta bulunan ve tutarları ters işaretli ({v0}) bir iptal faturası oluşturulur. Fatura bundan sonra iptal edilmiş sayılır, muhasebede ters kayıt yapılır. Bu işlem geri alınamaz.
+a312	Değişmemiş ✓ – sağlama toplamı (SHA-256) doğru
+a313	Dikkat: {v0} kesinleştirilmiş sürümden farklı
+a314	Bu taslak geçersiz kılındı; hiçbir zaman numara verilmedi.
+a315	· SHA-256 {v0}…
+a316	Kalemler, tutarlar ve müşteri bilgileri kilitlidir. Not metni, vade ve ödeme linki değiştirilebilir.
+a317	Düzeltme yalnızca iptal faturası veya alacak dekontuyla yapılabilir.
+a318	İptal eden belge:
+a319	İptal faturası
+a320	Tamamı için alacak dekontu düzenlendi – fatura kapalıdır, alacak dekontları yanında yer alır.
+a321	İlgili belge:
+a322	Sağlama toplamını kontrol et
+a323	Kesinleştirildi ve gönderildi
+a324	Fatura kesinleştirildi
+a325	Not: {v0}
+a326	Alacak dekontu
+a327	kesinleştirme ve gönderme
+a328	Kesinleştir ve gönder
+a329	Şimdi kesinleştir
+a330	Ardından e-postayla şu adrese gönderilir:
+a331	Bundan sonra:
+a332	Kalemler, tutarlar, müşteri bilgileri ve vergi uygulaması kilitlidir (yalnızca not metni ve vade değiştirilebilir).
+a333	Bir sağlama toplamı (SHA-256) ve bir anlık görüntü o anki durumu kayda geçirir.
+a334	Artık silinemez; düzeltmeyi yalnızca iptal faturası veya alacak dekontuyla yapabilirsiniz.
+a335	Henüz eksik olanlar:
+a336	Zorunlu bilgiler eksik (sıkı kontrol açık):
+a337	Lütfen kontrol edin:
+a338	Gönderenin adresini ve vergi numarasını Ayarlar → Faturalar altında tamamlayabilirsiniz.
+a339	İptal faturası oluşturuldu
+a340	İptal faturası oluşturuldu, gönderilemedi: {send_error}
+a341	{number} numaralı faturayı iptal et
+a342	İptal faturası oluştur
+a343	Neden (belgede yer alır)
+a344	örn. yanlış alıcı, hizmet verilmedi
+a345	İptal faturasını hemen e-postayla müşteriye gönder
+a346	Bu fatura için {v0} ödenmiş – iadeyi ayrıca siz yaparsınız.
+a347	Alacak dekontu taslak olarak oluşturuldu
+a348	{number} için alacak dekontu
+a349	Kalan tutar için dekont oluştur
+a350	Alacak dekontunu taslak olarak oluştur
+a351	Alacak dekontuna alınacak kalemleri seçin, miktarı ve fiyatı ayarlayın (pozitif girin – alacak dekontu bunu kesintiye dönüştürür). Alacak dekontunu daha sonra düzenleyebilir, ardından kesinleştirirsiniz. Alacak dekontuna alınabilecek kalan tutar: {v0}.
+a352	Kalem
+a353	Miktar
+a354	Net fiyat (€)
+a355	Net
+a356	Alacak dekontu net {v0} · brüt
+a357	– alacak dekontuna alınabilecek tutardan fazla
+a358	örn. iyi niyet jesti, miktar farkı
+a359	Ödeme kaydedildi
+a360	Ödeme kaydet
+a361	✓ Ödemeyi kaydet
+a362	Açık:
+a363	. Daha küçük bir tutar kısmi ödemedir; fatura bu durumda “kısmen ödendi” olarak kalır.
+a364	Tutar (€)
+a365	Ödeme tarihi
+a366	Müşteri erken ödeme indirimini düştü ({skonto_days} gün içinde ödemede %{v0}) – kalan tutar erken ödeme indirimi sayılır
+a367	Ödemeler
+a368	{v0} tarihinde ödendi.
+a369	Erken ödeme indirimi
+a370	geri alındı
+a371	Ödeme
+a372	Ödemeyi geri al
+a373	Ödeme geri alınsın mı? Fatura bundan sonra yeniden açık olur (ödeme, işlem günlüğünde satır olarak kalır).
+a374	Ödeme geri alındı
+a375	Hâlâ açık: {v0}
+a376	Fatura bilgileri
+a377	Ara faturaları düş
+a378	Yalnızca bu müşteriye ait, kesinleştirilmiş ve henüz hiçbir nihai faturada düşülmemiş ara faturalar.
+a379	{number} ({v0}) · {v1}
+a380	Düşülebilecek ara fatura bulunamadı.
+a381	Düşülen:
+a382	· ödenecek kalan {v0}
+a383	Teslim/hizmet tarihi
+a384	… bitiş (teslim/hizmet dönemi, isteğe bağlı)
+a385	Tarih girilmezse fatura tarihi teslim/hizmet tarihi sayılır (faturada da böyle yazar).

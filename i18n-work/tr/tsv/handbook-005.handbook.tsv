@@ -104,7 +104,7 @@ h767	Önce nazik bir hatırlatma, sonra ihtar seviyeleri; otomatik ilerler ama s
 h768	Basit muhasebe ve DATEV
 h769	Belgeleri yükleyin, banka hareketlerini eşleştirin, DATEV dışa aktarımını her ay mali müşavire gönderin. Muhasebe hazırlar, mali müşavir karar verir.
 h770	Kâr hesaplayıcı
-h771	49,99 €, 99,99 € ve 199 € fiyatlarında KDV, komisyonlar, maliyetler ve vergilerden sonra ne kalıyor? Gerçek rakamlarınızla bir senaryo oluşturun; bu bir tahmindir, vergi danışmanlığı değildir.
+h771	49,99 €, 99,99 € ve 199 € fiyatlarında USt, komisyonlar, maliyetler ve vergilerden sonra ne kalıyor? Gerçek rakamlarınızla bir senaryo oluşturun; bu bir tahmindir, vergi danışmanlığı değildir.
 h772	Kendinize bir test faturası yazın, bir ihtar seviyesini etkinleştirin ve kâr hesaplayıcıda üç paketinizle bir senaryo oluşturun.
 h773	**Kâr hesaplayıcı** bölümünü açın ve başlangıç için “HyperLevel kademeleri” şablonunu kullanın.
 h774	Zorunluluğa uyan e-faturalar yazma

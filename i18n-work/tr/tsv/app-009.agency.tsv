@@ -61,7 +61,7 @@ a2246	“{name}” anahtarı iptal edilsin mi?
 a2247	İptal et
 a2248	Henüz anahtar yok.
 a2249	MCP sunucusu (Claude ve diğer AI asistanları için)
-a2250	27 araç: projeler, proje özetleri, kişiler, pipeline'lar, fırsatlar, görevler, gelen kutusu, e-posta içe aktarma, sosyal gönderiler, işlem günlüğü. Her değişiklik işlem günlüğüne düşer (“MCP / AI”).
+a2250	27 araç: projeler, proje künyeleri, kişiler, pipeline'lar, fırsatlar, görevler, gelen kutusu, e-posta içe aktarma, sosyal gönderiler, işlem günlüğü. Her değişiklik işlem günlüğüne düşer (“MCP / AI”).
 a2251	Claude Code (terminal)
 a2252	Claude Desktop (JSON) ve REST API
 a2253	Claude Desktop / diğerleri (claude_desktop_config.json)

@@ -73,12 +73,12 @@ a14309	Kalem
 a14310	Miktar
 a14311	Birim
 a14312	Fiyat (€)
-a14313	KDV %
+a14313	USt %
 a14314	Toplam
 a14315	Kalemi kaldır
 a14316	Ürün ekle…
 a14317	Net
-a14318	KDV %{rate}
+a14318	USt %{rate}
 a14319	Toplam
 a14320	düşülen ara faturalar
 a14321	Kalan ödeme
@@ -123,11 +123,11 @@ a14359	Ürünler
 a14360	Faturalar ve teklifler için hizmetler ve fiyatlar
 a14361	Ürün
 a14362	Fiyat
-a14363	KDV
+a14363	USt
 a14364	Standart
 a14365	tek seferlik
 a14366	Silinsin mi?
 a14367	Henüz ürün yok.
 a14368	Net fiyat (€)
-a14369	KDV % (boş = varsayılan)
+a14369	USt % (boş = varsayılan)
 a14370	Ödeme linki (Stripe/PayPal, isteğe bağlı)

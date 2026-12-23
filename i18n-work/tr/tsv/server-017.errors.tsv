@@ -74,16 +74,16 @@ s4443	İlk tahsilattan sonra hesap bilgileri değiştirilemez, lütfen yeni bir 
 s4444	Hesap bilgilerini hesap sahibi link üzerinden girer
 s4445	Bu talimat zaten sona erdi
 s4446	Talimatın süresi doldu (36 ay tahsilat yapılmadı), lütfen yeni bir talimat kaydedin
-s4447	Tahsilat veya ödeme grubu bulunamadı
+s4447	Çalıştırma bulunamadı
 s4448	Kalem bulunamadı
-s4449	Yalnızca henüz bankaya iletilmemiş gruplar için
-s4450	Vade, yeni bir ön bildirim için çok yakın (en erken {v0}), lütfen grubu silip yeniden oluşturun
+s4449	Yalnızca henüz bankaya iletilmemiş çalıştırmalar için
+s4450	Vade, yeni bir ön bildirim için çok yakın (en erken {v0}), lütfen çalıştırmayı silip yeniden oluşturun
 s4451	Havaleler zaten hazır, dosya indirilmeyi bekliyor
-s4452	Bu grup zaten bankaya iletildi
-s4453	Vade ({v0}) çok yakın: banka dosyayı bir bankacılık günü önceden ister. Lütfen grubu silin ve yeni bir ön bildirimle yeniden oluşturun.
+s4452	Bu çalıştırma zaten bankaya iletildi
+s4453	Vade ({v0}) çok yakın: banka dosyayı bir bankacılık günü önceden ister. Lütfen çalıştırmayı silin ve yeni bir ön bildirimle yeniden oluşturun.
 s4454	Artık geçerli borçlandırma yok{v0}
-s4455	Bu grup zaten tamamlandı
-s4456	Grupta ödenmiş veya iade edilmiş borçlandırmalar var, lütfen kalemleri tek tek iade edildi olarak işaretleyin
+s4455	Bu çalıştırma zaten tamamlandı
+s4456	Çalıştırmada ödenmiş veya iade edilmiş borçlandırmalar var, lütfen kalemleri tek tek iade edildi olarak işaretleyin
 s4457	Geçersiz tarih
 s4458	Yalnızca doğrudan borçlandırmalar iade edilebilir
 s4459	Zaten iade edildi olarak işaretlendi

@@ -78,7 +78,7 @@ h3124	GoHighLevel'den veri taşıma
 h3125	Bir GHL alt hesabından kişileri, alanları, etiketleri, pipeline'ları ve fırsatları aktarır.
 h3126	Firma bilgilerini güncel tutma (künye, faturalar, e-posta alt bilgisi)
 h3127	E-postayı SMTP ile ve SMS'i kurma; aksi halde yalnızca kaydedilir
-h3128	Fatura numaraları, KDV ve banka bilgileri
+h3128	Fatura numaraları, USt ve banka bilgileri
 h3129	Özel alanlar, etiketler, API anahtarları ve webhook'lar
 h3130	Ücretsiz e-posta ve SMS gönderme
 h3131	Hukuki danışmanlık değildir

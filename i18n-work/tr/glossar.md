@@ -1135,3 +1135,28 @@ Ich habe nichts verstanden – bitte noch einmal sprechen. = Anlayamadım, lütf
 | Legt eine Aufgabe an. (Schritt) | Görev oluşturur. |
 | Startet, wenn … / Ein Kontakt … (Auslöser) | … tetiklenir: „Bir kişi formu doldurduğunda tetiklenir.“ |
 | Feldnamen, Kennungen, Code (contact_id, tags, items) | unverändert |
+
+## 7. Zweifelsfälle und Hinweise für den Einbau
+
+Stand der Übersetzung, nichts davon blockiert den Einbau.
+
+**Deutsch bleibt, weil `check` Klammern, Tags und Links wörtlich zählt.** Besser wäre beim Einbau:
+
+| ID | steht jetzt | besser |
+| --- | --- | --- |
+| a11396, a12928, a18557, a19302 | `{{contact.first_name\|du}}` | `{{contact.first_name\|değerli müşterimiz}}` |
+| a7196 | `{Passt?}` | `{Uygun mu?}` |
+| a11974, s668, s1953, s3649, s3944, s3985, s4076, s4086 | `https://-Adresse(n)` | `https:// adresi` |
+| d2288 | `<Zahl>` | `<sayı>` |
+| a20459 | `<kurzname>` | `<kisa-ad>` |
+| a4922 | `https://…/danke` | `https://…/tesekkurler` |
+| a3346, a7542, d12, d830, s2756, s2758 | `<Typ>`, `<projekt>`, `<ressource>`, `<kampagne>` | `<tür>`, `<proje>`, `<kaynak>`, `<kampanya>` |
+| s1013, s1878, s1885, s2915, s3866, s4291 | deutsche Wörter in `{ … }` | türkische Wörter |
+
+**Der Server setzt deutsche Wortteile ein** (Mehrzahl-Endung oder halbes Wort), die Sätze sind deshalb umschrieben: s432 (`server/services/wfx-http.ts`), s3024 (`server/modules/pm-costing.ts`), s3212 (`server/modules/saas.ts`), s3470 (`server/modules/telephony-numbers.ts`), s3689 und s3690 (`server/modules/werkstatt.ts`), s3790 (`server/services/ads-ops.ts`), s4013 (`server/services/contact-merge.ts`), dazu d2527, d2626, d2634, d2693.
+
+**Fest deutsch im Code, in jeder Sprache sichtbar:** einzelne Wörter in `AiTools.tsx`, `AgentsPage.tsx`, `ObjectKit.tsx`, `ChannelSettings.tsx`, `RestHooks.tsx` und die Endung „en“ in `Quizzes.tsx`; elf Namen von Push-Arten (`PUSH_KINDS` außerhalb von `push.ts`), einer davon wird in a9681 deutsch zitiert.
+
+**Deutsch gespeicherte Werte und Vorlagen** stehen mit türkischer Erklärung in Klammern: „Per Automation“, „Per App“, die Namen der HQ-Vorlage, die Vorlagen der E-Mail-Galerie, die Befehle `/aufgabe` und `/kontakt`.
+
+**Entscheidungen, die man anders treffen kann:** Pipeline bleibt Lehnwort. USt bleibt als Kürzel, „Umsatzsteuer“ und „MwSt.“ heißen KDV. Plugin heißt eklenti, Erweiterung (Menü) uzantı. Menüs fremder Programme stehen englisch, iPhone-Menüs türkisch.

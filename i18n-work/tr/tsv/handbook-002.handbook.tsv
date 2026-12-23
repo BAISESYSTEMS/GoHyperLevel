@@ -41,7 +41,7 @@ h215	Her faturanın durumu. Mavi bir **Norman** rozeti, faturanın zaten muhaseb
 h216	Teklifler ve abonelikler
 h217	Müşteri teklifleri online kabul edebilir. Abonelikler otomatik yinelenen faturalardır; hepsinin devam etmesi gerekip gerekmediğini kontrol edin.
 h218	Fatura bilgileri
-h219	Numara aralığı, KDV, ödeme vadesi ve çok önemlisi banka bilgileri ile vergi numarası. Hesap değişirse burada güncelleyin.
+h219	Numara aralığı, USt, ödeme vadesi ve çok önemlisi banka bilgileri ile vergi numarası. Hesap değişirse burada güncelleyin.
 h220	Stripe
 h221	Stripe ile müşteriler kartla, SEPA ile veya Apple/Google Pay ile öder. “Canlı” gerçek para demektir, “Test modu” değil.
 h222	Webhook'u kontrol edin

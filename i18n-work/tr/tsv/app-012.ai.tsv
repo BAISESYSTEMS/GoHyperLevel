@@ -153,7 +153,7 @@ a2999	Soruyu kaldır
 a3000	+ Soru ekle
 a3001	Ek bilgiler (serbest metin)
 a3002	Süreçler, koşullar, teslim süreleri, garanti, gizlilik notları … Şifre veya giriş bilgisi yazmayın.
-a3003	Proje profilini de gönder
+a3003	Proje künyesini de gönder
 a3004	Huniler ve sitelerdeki SSS bloklarını da gönder
 a3005	Sorular
 a3006	Her istekte iletişim bilgileri, son 20 mesaj ve bu bilgiler Claude'a gönderilir; anahtarlar, şifreler, kart numaraları ve IBAN'lar önceden çıkarılır. Bilgiler önbelleğe alınır (prompt caching), bu yüzden tekrarlanan istekler maliyetin yalnızca küçük bir kısmını tutar.

@@ -1,0 +1,336 @@
+a3672	Başarısız ödeme
+a3673	Hatırlatma gönderildi
+a3674	Hatırlatma gönder
+a3675	Ödeme yeniden denendi
+a3676	Şimdi yeniden tahsil et
+a3677	Erişim yeniden açıldı
+a3678	Erişim duraklatıldı
+a3679	Erişimi yeniden aç
+a3680	Erişimi duraklat
+a3681	Dosyayı neden kapatıyorsunuz? (örn. “havaleyle ödedi”)
+a3682	Dosya kapatıldı
+a3683	Dosyayı kapat
+a3684	Kişiyi aç
+a3685	eşleştirilmedi
+a3686	Ürün
+a3687	Denemeler
+a3688	İlk başarısız ödeme
+a3689	Sonraki deneme
+a3690	Erişim
+a3691	duraklatıldı
+a3692	Neden
+a3693	Yeniden ödendi
+a3694	Kapatıldı
+a3695	Geçmiş
+a3696	Henüz kayıt yok.
+a3697	Gönderildi
+a3698	Abonelik yönetimi linki
+a3699	Link, kişinin ödeme yöntemini, faturalarını ve aboneliğini giriş yapmadan kendisinin yönettiği bir sayfaya götürür. Yalnızca bu kişi için geçerlidir ve süresi dolar.
+a3700	Kişi ara
+a3701	Ad veya e-posta
+a3702	Değiştir
+a3703	Link oluştur
+a3704	E-postayla gönder
+a3705	SMS ile gönder
+a3706	Geçerlilik sonu: {v0}.
+a3707	{v0} ile gönderildi.
+a3708	Açık dosyalar
+a3709	Stripe denemeye devam ediyor
+a3710	Kesin olarak başarısız
+a3711	Erişim, ayara göre duraklatıldı
+a3712	Risk altındaki ciro
+a3713	30 günde geri kazanılan
+a3714	Stripe bağlı değil.
+a3715	Stripe webhook'u olmadan ihtar takibi başarısız ödemeleri göremez. Stripe'ı bağlayın:
+a3716	Ayarlar → Stripe
+a3717	; gerekli olaylar kılavuzda yazar.
+a3718	Abonelik ödemeleri için ihtar takibi kapalı (Ayarlar sekmesi).
+a3719	Abonelik ve taksitlerde başarısız ödemeler
+a3720	Kim ödemiyor? Her dosyada kişiye, kartını kendisinin güncelleyebileceği bir link içeren hatırlatmalar gönderilir.
+a3721	Açık ve başarısız
+a3722	Abonelik linki oluştur
+a3723	Kişi bilinmiyor
+a3724	Abonelik
+a3725	{v0} tarihinden beri ·
+a3726.one	{n} deneme
+a3726.other	{n} deneme
+a3727	· sonraki: {v0}
+a3728	Açık başarısız ödeme yok – her şey yolunda.
+a3729	Bu görünümde dosya yok.
+a3730	İhtar gönderildi
+a3731	{label} · Fatura {invoice_number}
+a3732	PDF'i görüntüle
+a3733	Silindi
+a3734	Sil
+a3735	Kaydet ve gönder
+a3736	Şimdi gönder
+a3737	Aynı ihtar bir kez daha gönderilsin mi?
+a3738	Yeniden gönderildi
+a3739	Yeniden gönder
+a3740	Fatura
+a3741	Önceki yazıların ihtar ücretleri
+a3742	İhtar ücreti
+a3743	Gecikme faizi
+a3744	Sabit tutar (§ 288 Abs. 5 BGB)
+a3745	Son ödeme tarihi
+a3746	gün gecikme
+a3747	Hata
+a3748	Konu
+a3749	Tutarlar ve son ödeme tarihi PDF'te yer alır; metni uyarlayabilirsiniz.
+a3750	{number} numaralı faturanın sonraki ihtarı şimdi {name} alıcısına gönderilsin mi?
+a3751	Taslak onay bekliyor
+a3752	İhtarı durdurma nedeni (örn. “ödeme anlaşması”)
+a3753	İhtar durduruldu
+a3754	İhtar durdurma kaldırıldı
+a3755	Fatura ihtar takibi kapalı.
+a3756	Siz açana kadar hiçbir şey göndermez; önce onaylı, sonra dilerseniz otomatik.
+a3757	Onaylı:
+a3758	Zamanı gelen ihtarlar, siz kontrol edip gönderene kadar burada bekler.
+a3759	Otomatik:
+a3760	Zamanı gelen ihtarlar hemen gönderilir. İhtar, fatura bazında durdurulabilir.
+a3761	Ayarlar
+a3762	Şimdi kontrol et (deneme çalıştırması)
+a3763	Onay bekliyor
+a3764	Kontrol edin, metni uyarlayın, gönderin veya silin.
+a3765	· Fatura
+a3766	Onaylanacak bir şey yok.
+a3767	Gecikmiş faturalar
+a3768	Ödeme süresi dolmuş açık faturalar.
+a3769	İhtar durdurmayı kaldır
+a3770	Taslak:
+a3771	İhtarı durdur
+a3772	gün gecikme ·
+a3773	{level_label} onay bekliyor
+a3774	Durum: {level_label}{v0}
+a3775	· sıradaki: {next_label} ({v0})
+a3776	· tüm seviyeler tamamlandı
+a3777	· ihtar durduruldu
+a3778	Gecikmiş fatura yok.
+a3779	Son gönderilenler
+a3780	Henüz ihtar gönderilmedi.
+a3781	Deneme çalıştırması
+a3782	İhtar takibi şu anda böyle çalışırdı – hiçbir şey gönderilmedi veya oluşturulmadı.
+a3783	gün gecikme · {v0}
+a3784	· ihtar durduruldu – atlanır
+a3785	Şu anda zamanı gelmiş ihtar yok.
+a3786	Müşteriler aboneliklerini kendilerine ait bir sayfada yönetir: ödeme yöntemini değiştirir, faturaları görüntüler, aboneliği duraklatır, iptal eder veya paketi değiştirir – giriş yapmadan, kişisel bir link üzerinden. Link, ihtar e-postalarında ve üye alanında (“Aboneliğim” bölümü) yer alır; tek tıkla siz de gönderebilirsiniz. Burada her abonelik için nelere izin verildiğini belirlersiniz.
+a3787	Abonelikler ve müşterilerin yapabilecekleri
+a3788	yıl
+a3789	ay
+a3790	İptal edilebilir
+a3791	Duraklatılabilir
+a3792	İptal ne zaman geçerli olur
+a3793	ödenen sürenin sonunda
+a3794	hemen
+a3795	Şu paketlere geçişe izin ver
+a3796	Yalnızca aynı para birimindeki diğer aktif abonelikler.
+a3797	Ürünlere git
+a3798	Henüz abonelik ürünü yok. Aylık veya yıllık ödemeli bir ürün oluşturun.
+a3799	Ayarlar kaydedildi
+a3800	Varsayılan değerlere dönülsün mü?
+a3801	Abonelik ve taksit ödemeleri
+a3802	Bir ödeme gerçekleşmediğinde ne olur.
+a3803	Varsayılan
+a3804	Abonelik ödemeleri için ihtar takibi aktif
+a3805	Tekrarlanan tahsilat denemeleri
+a3806	Stripe denemeleri kendisi tekrarlar (Smart Retries). Sayıyı ve süreyi Stripe panelinde Settings → Subscriptions and emails → Failed payments altında ayarlayın.
+a3807	HyperLevel açık faturayı belirtilen günlerde kendisi yeniden tahsil eder. Bu durumda Stripe'ın tekrar denemelerini kapatın.
+a3808	Stripe (Smart Retries)
+a3809	HyperLevel (kendi günleriniz)
+a3810	Başarısızlıktan sonraki deneme günleri
+a3811	Virgülle ayrılmış sayılar, örn. 1, 3, 5, 7
+a3812	Hatırlatma günleri (0 = hemen)
+a3813	Abonelik yönetimi linkini içeren e-posta. Virgülle ayrılmış sayılar, örn. 0, 3, 7
+a3814	Ayrıca SMS ile hatırlat
+a3815	Erişimi … gün sonra duraklat
+a3816	0 = ancak Stripe vazgeçtiğinde
+a3817	Kesin olarak başarısız olursa
+a3818	Erişimi koru
+a3819	Bu durumda aboneliği Stripe'ta da iptal et
+a3820	Kart güncelleme yolu
+a3821	HyperLevel sayfası + Stripe Checkout
+a3822	Stripe müşteri portalı
+a3823	Link geçerliliği (gün)
+a3824	E-posta ve SMS metinleri
+a3825	İlk mesaj
+a3826	Hatırlatma
+a3827	{label}: konu
+a3828	{label}: metin
+a3829	SMS metni
+a3830	Faturalar: hatırlatma ve ihtarlar
+a3831	Gecikmiş faturalar için seviyeler, ücretler ve gecikme faizi.
+a3832	Çalışma modu
+a3833	Onaylı başlayın: siz görmeden hiçbir şey gönderilmez.
+a3834	Kapalı
+a3835	Onaylı
+a3836	Otomatik gönder
+a3837	İki yazı arasındaki en az süre (gün)
+a3838	En düşük fatura tutarı (€)
+a3839	Küçük tutarlar için ihtar gönderilmez – esas alınan, henüz açık olan tutardır
+a3840	Ayrıca SMS ile bilgilendir
+a3841	Seviyeler
+a3842	{v0}. {label} – vadeden {days} gün sonra{v1}
+a3843	, {v0} ücret
+a3844	Ad
+a3845	Vadeden sonraki gün
+a3846	İhtar ücreti (€)
+a3847	Ödeme süresi (gün)
+a3848	Yer tutucular: {{invoice.number}}, {{invoice.total}}, {{invoice.due}}, {{invoice.url}}, {{notice.total}}, {{notice.fee}}, {{notice.prior_fees}}, {{notice.fees}}, {{notice.deadline}}, {{notice.pdf_url}}
+a3849	Önceki yazıların ihtar ücretlerini sonraki ihtarlarda da talep et
+a3850	Bu durumda 2. ihtar, 1. ihtarın henüz ödenmemiş ücretini belirtir ve onu da talep eder. Her seviyenin ücreti zaten o ana kadarki toplamsa kapatın.
+a3851	Gecikme faizi (§ 288 BGB)
+a3852	Gecikme faizi uygula
+a3853	Baz faiz oranı (yıllık %)
+a3854	Bundesbank – 1 Ocak ve 1 Temmuz'da değişir. Lütfen güncel tutun.
+a3855	Tüketiciler için ek oran (%)
+a3856	yasal: 5
+a3857	İşletmeler için ek oran (%)
+a3858	yasal: 9
+a3859	Müşteri türü
+a3860	otomatik (kişide firma varsa = işletme)
+a3861	her zaman tüketici
+a3862	her zaman işletme
+a3863	Faizin başladığı seviye
+a3864	İşletmelerde sabit tutar (€)
+a3865	§ 288 Abs. 5 BGB: 40 €, yalnızca işletmelere karşı
+a3866	Sabit tutarın başladığı seviye
+a3867	Bu hukuki danışmanlık değildir. Ücretler ve faizler sözleşmeye uygun olmalıdır; tüketicilerde ihtar ücretine yalnızca gerçek maliyet tutarında izin verilir.
+a3868	Ayarları kaydet
+a3869	İhtar takibi
+a3870	Abonelik ve taksitlerdeki başarısız ödemeleri yakalayın, gecikmiş faturaları nazikçe ve hukuka uygun şekilde takip edin; müşterileriniz de aboneliklerini kendileri yönetsin.
+a3871	Taksitli ödeme
+a3872	Başarısız ödemeler
+a3873	Faturalar
+a3874	Abonelik yönetimi
+a3875	Ad, firma veya e-posta
+a3876	Talimat kaydedildi
+a3877	Kağıt talimat kaydet
+a3878	Talimatı kaydet
+a3879	Kağıt üzerinde (veya PDF olarak) imzalı bulunan talimatlar için. Aslını son tahsilattan sonraki 14 ay boyunca saklayın.
+a3880	Hesap sahibi
+a3881	DE89 3704 0044 0532 0130 00
+a3882	BIC (isteğe bağlı)
+a3883	Avrupa Ekonomik Alanı dışında zorunlu (örn. CH, GB)
+a3884	İmza tarihi
+a3885	İmza yeri
+a3886	Doğrudan borçlandırma türü
+a3887	Temel doğrudan borçlandırma (CORE)
+a3888	Ticari doğrudan borçlandırma (B2B)
+a3889	Talimatın kapsamı
+a3890	Yinelenen ödemeler
+a3891	Tek seferlik ödeme
+a3892	Talimat referansı (isteğe bağlı)
+a3893	Boş bırakırsanız HyperLevel sıradaki numarayı verir. Kağıt talimattaki referans bununla birebir aynı olmalıdır.
+a3894	Hesap sahibinin adresi (Avrupa Ekonomik Alanı dışında zorunlu)
+a3895	Cadde/sokak ve numara
+a3896	Posta kodu
+a3897	Şehir
+a3898	Ülke (kısaltma)
+a3899	DE
+a3900	Çevrimiçi talimat oluşturuldu
+a3901	Çevrimiçi talimat iste
+a3902	Link e-postayla gönderildi.
+a3903	Gönderilmedi: {error}
+a3904	Linki kişiye iletin.
+a3905	Talimat linki: {reference}
+a3906	Geçerlilik sonu: {v0}. Kişi talimat metnini okur, hesabını girer ve onaylar; zaman, IP ağı, tarayıcı parmak izi ve metnin sağlama toplamı kaydedilir.
+a3907	Kişi, talimat metninin bulunduğu bir sayfaya giden kişisel bir link alır. Hesabını orada kendisi girer; siz IBAN'ı bundan sonra listede maskelenmiş olarak görürsünüz.
+a3908	Linki kişiye hemen e-postayla gönder
+a3909	SEPA talimatı
+a3910	Talimat neden sona eriyor? (örn. “müşteri iptal etti”)
+a3911	Talimat iptal edildi
+a3912	SEPA talimatı {reference}
+a3913	Talimat yeniden etkinleştirildi
+a3914	Yeniden etkinleştir
+a3915	Sonraki tahsilat yeniden normal (takip eden borçlandırma)
+a3916	Sonraki tahsilat sonuncu
+a3917	Son tahsilat değil
+a3918	İptal et
+a3919	(artık) eşleştirilmiş değil
+a3920	Sonraki doğrudan borçlandırma
+a3921	tek seferlik ödeme
+a3922	yinelenen ödemeler
+a3923	Adres
+a3924	İmzalandı
+a3925	{date}, {place}
+a3926	Kayıt yolu
+a3927	talimat linki üzerinden çevrimiçi
+a3928	içe aktarıldı
+a3929	Kağıt talimat
+a3930	İlk / son doğrudan borçlandırma
+a3931	Süre sonu
+a3932	{date} (36 ay tahsilat olmazsa)
+a3933	Sona erdi
+a3934	Talimat linki
+a3935	Geçerlilik sonu: {v0}
+a3936	Linkin süresi doldu.
+a3937	Yeni link gönderildi
+a3938	Yeni linki e-postayla gönder
+a3939	Yeni link oluşturuldu
+a3940	Yalnızca yeni link oluştur
+a3941	Onayın kanıtı
+a3942	Zaman
+a3943	IP ağı
+a3944	Tarayıcı parmak izi
+a3945	Metnin sağlama toplamı (SHA-256)
+a3946	Talimat metni
+a3947	Doğrudan borçlandırmalar
+a3948	iade {return_code}
+a3949	ön bildirim yapıldı
+a3950	vade {v0}
+a3951	Bu talimatla henüz doğrudan borçlandırma yapılmadı.
+a3952	Talimatlar
+a3953	Geçerli talimat olmadan doğrudan borçlandırma yapılamaz. 36 ay boyunca hiç tahsilat yapılmazsa talimatın süresi dolar.
+a3954	Referans, hesap sahibi, kişi
+a3955	Aktif
+a3956	İmza bekliyor
+a3957	Askıya alındı
+a3958	Sona erdi / süresi doldu
+a3959	Henüz talimat yok. Çevrimiçi talimat isteyin veya imzalı bir kağıt talimatı kaydedin.
+a3960	tek seferlik
+a3961	yinelenen
+a3962	· imza: {v0}
+a3963	· linkin süresi doldu
+a3964	Ücret: lütfen 3,50 gibi bir tutar girin
+a3965	Ödeme alıcısı
+a3966	Alacaklı kimliğini (Gläubiger-ID) Deutsche Bundesbank'tan ücretsiz alırsınız (online başvuru).
+a3967	Alacaklı kimlik numarası (Gläubiger-ID)
+a3968	örn. DE98ZZZ09999999999 – kontrol basamaklarıyla denetlenir
+a3969	Ödeme alıcısının adı
+a3970	Boş: {v0}
+a3971	Fatura ayarlarındaki ad
+a3972	Kendi IBAN'ınız
+a3973	Boş: {iban} (fatura ayarları)
+a3974	Doğrudan borçlandırmaların geldiği ve havalelerin çıktığı hesap
+a3975	Kendi BIC'iniz (isteğe bağlı)
+a3976	Varsayılan doğrudan borçlandırma türü
+a3977	Temel doğrudan borçlandırma (CORE) – tüketiciler ve firmalar
+a3978	Ticari doğrudan borçlandırma (B2B) – yalnızca firmalar, itiraz hakkı yok
+a3979	Ön bildirim
+a3980	Müşteri her tahsilattan önce tutarı ve tarihi öğrenir. Varsayılan süre 14 gündür; daha kısa bir süre (en az 1 gün) ancak talimatta yazıyorsa mümkündür – HyperLevel süreyi talimat metnine yazar.
+a3981	Ön süre (gün)
+a3982	Çalıştırma oluşturulurken ön bildirimi e-postayla gönder
+a3983	Yer tutucular: {{due_date}}, {{total}}, {{items}}, {{iban}} (maskelenmiş), {{mandate_reference}}, {{creditor_id}}, {{creditor_name}}, {{contact.first_name}}, {{location.name}}
+a3984	Talimatlar ve dosyalar
+a3985	Talimat referansının ön eki
+a3987	Talimat linki geçerliliği (gün)
+a3988	Toplu kayıt: hesap ekstresinde çalıştırma başına tek tutar (aksi halde her doğrudan borçlandırma ayrı ayrı – eşleştirmesi daha kolay)
+a3989	İade edilen borçlandırma için önerilen ücret (€)
+a3990	İade penceresinde önceden doldurulur; yalnızca gerçek banka masraflarını yansıtın.
+a3991	Tahsilat
+a3992	Çalıştırmalar
+a3993	Havaleler
+a3994	Kendi talimatınızla doğrudan borçlandırma yapın ve havale dosyaları oluşturun – ödeme sağlayıcısı olmadan. Dosyaları online bankacılıkta siz yüklersiniz.
+a3995	Aktif talimatlar
+a3996	{pending} imza bekliyor
+a3997	Tahsil edilebilir
+a3998	{count} fatura
+a3999	Bankaya iletildi, açık
+a4000	{count} doğrudan borçlandırma
+a4001	İade edilen borçlandırmalar (30 gün)
+a4002	Doğrudan borçlandırma için henüz hazır değil:
+a4003	Ayarlara git
+a4004	haftalık
+a4005	{n} haftada bir
+a4006	aylık
+a4007	yıllık
