@@ -1,0 +1,94 @@
+a18377	. Le due conversazioni diventano una sola.
+a18378	Confermo: {frozen_invoices} fatture definitive perdono il collegamento al contatto (il contenuto delle fatture resta invariato).
+a18379.one	{scanned} contatti verificati · {n} possibile duplicato
+a18379.other	{scanned} contatti verificati · {n} possibili duplicati
+a18380	Solo certi (email, telefono, nome + azienda)
+a18381	Nessun duplicato trovato. L'assistente verifica indirizzi email, numeri di telefono (in qualsiasi formato) e nomi presso la stessa azienda.
+a18382	Non verrà più suggerito
+a18383	Non è la stessa persona
+a18384	Unisci a quello da mantenere…
+a18385	Possibile duplicato:
+a18386	e altri {v0}
+a18387	Unisci…
+a18388	Voci salvate: il valore dell'opportunità si adegua
+a18389	Voci rimosse
+a18390	Voci
+a18391	Con le voci (prodotti, quantità, sconto, imposta) il valore dell'opportunità si calcola da solo, come totale netto.
+a18392	Netto inserito:
+a18393	Salvato: netto {v0} · USt {v1} · lordo {v2} – il valore dell'opportunità (
+a18394	) è il totale netto in unità intere.
+a18395	Salva voci
+a18396	Preventivi
+a18397	· Versione
+a18398	+ Crea preventivo
+a18399	Nota di conversazione salvata
+a18400	Note di conversazione
+a18401	Elimina nota
+a18402	Vuoi eliminare la nota di conversazione?
+a18403	+ Nota di conversazione
+a18404	Primo colloquio
+a18405	Riepilogo
+a18406	Passi successivi (uno per riga)
+a18407	Crea come attività per il responsabile
+a18408	Prodotto dal catalogo
+a18409	{label} a testo libero
+a18410	{label}: nome
+a18411	Quantità
+a18412	Prezzo ({currency})
+a18413	Sconto
+a18414	Tipo di sconto
+a18415	USt %
+a18416	Netto dopo lo sconto
+a18417	Netto
+a18418	Facoltativo (sceglie il cliente)
+a18419	Preselezionato
+a18420	Sposta su
+a18421	Sposta giù
+a18422	Rimuovi {label}
+a18423	Sequenze
+a18424	Passaggio {v0}{v1}
+a18425	· prosegue il {v0}
+a18426	dal {v0}
+a18427	Termina la sequenza per questa persona
+a18428	Vuoi terminare la sequenza per questa persona?
+a18429	Vendite
+a18430	Sequenze, preventivi, quote, duplicati e chi vede quali record
+a18431	Lun
+a18432	Mar
+a18433	Mer
+a18434	Gio
+a18435	Ven
+a18436	Sab
+a18437	Dom
+a18438	Chiamata
+a18439	Attiva
+a18440	In pausa
+a18441	In corso
+a18442	In attesa dell'attività
+a18443	Completata
+a18444	Pubblicità (con consenso)
+a18445	Passa dalla verifica del consenso: chi non ha dato il consenso non viene aggiunto. Ogni email ha un link di disiscrizione.
+a18446	Email personali 1:1 a persone con cui sei già in contatto, come scritte a mano.
+a18447	Nulla all'accettazione
+a18448	Emetti la fattura più tardi (dal preventivo accettato).
+a18449	Acconto
+a18450	All'accettazione il cliente riceve subito una fattura di acconto con link di pagamento.
+a18451	Importo intero
+a18452	All'accettazione parte subito la fattura per l'intero importo con link di pagamento.
+a18453	In attesa di approvazione
+a18454	Fatturato acquisito
+a18455	Opportunità vinte
+a18456	Certo
+a18457	Probabile
+a18458	Duplicati
+a18459	Quote e classifica
+a18460	Accesso e team
+a18461	Email
+a18462	Attività
+a18463	LinkedIn (manuale)
+a18464	Bozza
+a18465	inviato
+a18466	aperto
+a18467	firmato
+a18468	rifiutato
+a18469	annullato

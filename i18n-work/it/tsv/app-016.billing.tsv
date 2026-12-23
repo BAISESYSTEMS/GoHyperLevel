@@ -1,0 +1,336 @@
+a3672	Mancato pagamento
+a3673	Promemoria inviato
+a3674	Invia promemoria
+a3675	Nuovo tentativo di pagamento effettuato
+a3676	Riprova l'incasso ora
+a3677	Accesso ripreso
+a3678	Accesso in pausa
+a3679	Riprendi accesso
+a3680	Metti in pausa l'accesso
+a3681	Perché chiudi il caso? (ad es. “ha pagato con bonifico”)
+a3682	Caso chiuso
+a3683	Chiudi caso
+a3684	Apri contatto
+a3685	non associato
+a3686	Prodotto
+a3687	Tentativi
+a3688	Primo mancato pagamento
+a3689	Prossimo tentativo
+a3690	Accesso
+a3691	in pausa
+a3692	Motivo
+a3693	Regolarizzato
+a3694	Chiuso
+a3695	Cronologia
+a3696	Ancora nessuna voce.
+a3697	Inviato
+a3698	Link alla gestione dell'abbonamento
+a3699	Il link porta a una pagina in cui la persona gestisce da sola metodo di pagamento, fatture e abbonamento, senza login. Vale solo per questa persona e ha una scadenza.
+a3700	Cerca contatto
+a3701	Nome o email
+a3702	Cambia
+a3703	Crea link
+a3704	Invia per email
+a3705	Invia per SMS
+a3706	Valido fino al {v0}.
+a3707	Inviato via {v0}.
+a3708	Casi aperti
+a3709	Stripe sta ancora riprovando
+a3710	Non riuscito definitivamente
+a3711	Accesso in pausa come da impostazioni
+a3712	Fatturato a rischio
+a3713	Recuperato in 30 giorni
+a3714	Stripe non è connesso.
+a3715	Senza il webhook di Stripe i solleciti non rilevano i mancati pagamenti. Connetti Stripe in
+a3716	Impostazioni → Stripe
+a3717	; gli eventi necessari sono indicati nella guida.
+a3718	I solleciti per i pagamenti degli abbonamenti sono disattivati (scheda Impostazioni).
+a3719	Mancati pagamenti di abbonamenti e rate
+a3720	Chi non paga? Per ogni caso partono promemoria con un link con cui la persona aggiorna da sola la propria carta.
+a3721	Aperti e non riusciti
+a3722	Crea link abbonamento
+a3723	Contatto sconosciuto
+a3724	Abbonamento
+a3725	Dal {v0} ·
+a3726.one	{n} tentativo
+a3726.other	{n} tentativi
+a3727	· prossimo {v0}
+a3728	Nessun mancato pagamento aperto: ottimo.
+a3729	Nessun caso in questa vista.
+a3730	Sollecito inviato
+a3731	{label} · Fattura {invoice_number}
+a3732	Visualizza PDF
+a3733	Scartato
+a3734	Scarta
+a3735	Salva e invia
+a3736	Invia ora
+a3737	Inviare di nuovo lo stesso sollecito?
+a3738	Inviato di nuovo
+a3739	Invia di nuovo
+a3740	Fattura
+a3741	Spese di sollecito delle lettere precedenti
+a3742	Spese di sollecito
+a3743	Interessi di mora
+a3744	Importo forfettario (§ 288 Abs. 5 BGB)
+a3745	Termine di pagamento
+a3746	Giorni di ritardo
+a3747	Errore
+a3748	Oggetto
+a3749	Importi e scadenza sono nel PDF; il testo si può modificare.
+a3750	Inviare ora a {name} il prossimo sollecito per la fattura {number}?
+a3751	La bozza è pronta per l'approvazione
+a3752	Motivo del blocco solleciti (ad es. “accordo di pagamento”)
+a3753	Blocco solleciti attivato
+a3754	Blocco solleciti rimosso
+a3755	I solleciti per le fatture sono disattivati.
+a3756	Non parte nulla finché non li attivi: prima con approvazione, poi se vuoi in automatico.
+a3757	Con approvazione:
+a3758	I solleciti da inviare restano qui finché non li verifichi e li invii.
+a3759	Automatico:
+a3760	I solleciti da inviare partono subito. Puoi bloccarli per singola fattura.
+a3761	Impostazioni
+a3762	Verifica ora (simulazione)
+a3763	In attesa di approvazione
+a3764	Verifica, modifica il testo, invia o scarta.
+a3765	· Fattura
+a3766	Niente da approvare.
+a3767	Fatture scadute
+a3768	Fatture in sospeso con termine superato.
+a3769	Rimuovi blocco solleciti
+a3770	Bozza:
+a3771	Blocco solleciti
+a3772	giorni di ritardo ·
+a3773	{level_label} in attesa di approvazione
+a3774	Stato: {level_label}{v0}
+a3775	· prossimo: {next_label} ({v0})
+a3776	· tutti i livelli completati
+a3777	· blocco solleciti
+a3778	Nessuna fattura scaduta.
+a3779	Ultimi inviati
+a3780	Ancora nessun sollecito inviato.
+a3781	Simulazione
+a3782	Ecco come funzionerebbero ora i solleciti: non è stato inviato né creato nulla.
+a3783	giorni di ritardo · {v0}
+a3784	· blocco solleciti: viene saltata
+a3785	Al momento non c'è nessun sollecito da inviare.
+a3786	I clienti gestiscono il proprio abbonamento su una pagina dedicata: cambiano metodo di pagamento, vedono le fatture, mettono in pausa, disdicono o cambiano piano, senza login, tramite un link personale. Il link si trova nelle email di sollecito e nell'area membri (sezione “Il mio abbonamento”), e puoi inviarlo anche tu con un clic. Qui stabilisci per ogni abbonamento che cosa è consentito.
+a3787	Abbonamenti e cosa possono fare i clienti
+a3788	anno
+a3789	mese
+a3790	Disdetta consentita
+a3791	Pausa consentita
+a3792	Effetto della disdetta
+a3793	alla fine del periodo pagato
+a3794	subito
+a3795	Consenti il cambio di piano a
+a3796	Solo altri abbonamenti attivi nella stessa valuta.
+a3797	Vai ai prodotti
+a3798	Ancora nessun prodotto in abbonamento. Crea un prodotto con pagamento mensile o annuale.
+a3799	Impostazioni salvate
+a3800	Ripristinare i valori predefiniti?
+a3801	Pagamenti di abbonamenti e rate
+a3802	Cosa succede quando un pagamento non va a buon fine.
+a3803	Predefinito
+a3804	Attiva i solleciti per i pagamenti degli abbonamenti
+a3805	Nuovi tentativi di incasso
+a3806	Stripe riprova da solo (Smart Retries). Imposta numero e periodo nella dashboard di Stripe in Impostazioni → Abbonamenti ed email → Pagamenti non riusciti.
+a3807	HyperLevel riprova da solo a incassare la fattura in sospeso nei giorni indicati. In questo caso disattiva i nuovi tentativi di Stripe.
+a3808	Stripe (Smart Retries)
+a3809	HyperLevel (giorni scelti da te)
+a3810	Tentativi nei giorni … dopo il mancato pagamento
+a3811	Numeri separati da virgola, ad es. 1, 3, 5, 7
+a3812	Promemoria nei giorni … (0 = subito)
+a3813	Email con il link alla gestione dell'abbonamento. Numeri separati da virgola, ad es. 0, 3, 7
+a3814	Invia il promemoria anche per SMS
+a3815	Metti in pausa l'accesso dopo … giorni
+a3816	0 = solo quando Stripe rinuncia
+a3817	Se non riesce definitivamente
+a3818	Mantieni accesso
+a3819	In tal caso disdici l'abbonamento anche su Stripe
+a3820	Aggiornamento carta tramite
+a3821	Pagina HyperLevel + Stripe Checkout
+a3822	Portale clienti di Stripe
+a3823	Validità link (giorni)
+a3824	Testi delle email e degli SMS
+a3825	Primo messaggio
+a3826	Promemoria
+a3827	{label}: oggetto
+a3828	{label}: testo
+a3829	Testo SMS
+a3830	Fatture: promemoria e solleciti
+a3831	Livelli, spese e interessi di mora per le fatture scadute.
+a3832	Modalità
+a3833	Inizia con l'approvazione: non parte nulla senza che tu l'abbia visto.
+a3834	Disattivato
+a3835	Con approvazione
+a3836	Invia in automatico
+a3837	Intervallo minimo tra due lettere (giorni)
+a3838	Solo fatture da (€)
+a3839	Non sollecitare piccoli importi: conta l'importo ancora in sospeso
+a3840	Avvisa anche per SMS
+a3841	Livelli
+a3842	{v0}. {label} – {days} giorni dopo la scadenza{v1}
+a3843	, {v0} di spese
+a3844	Nome
+a3845	Giorni dopo la scadenza
+a3846	Spese di sollecito (€)
+a3847	Termine di pagamento (giorni)
+a3848	Segnaposto: {{invoice.number}}, {{invoice.total}}, {{invoice.due}}, {{invoice.url}}, {{notice.total}}, {{notice.fee}}, {{notice.prior_fees}}, {{notice.fees}}, {{notice.deadline}}, {{notice.pdf_url}}
+a3849	Richiedi nei solleciti successivi anche le spese delle lettere precedenti
+a3850	Il 2° sollecito riporta le spese del 1° sollecito ancora in sospeso e ne chiede il pagamento. Disattiva l'opzione se le spese di ogni livello sono già la somma fino a quel punto.
+a3851	Interessi di mora (§ 288 BGB)
+a3852	Calcola interessi di mora
+a3853	Tasso di base (% annuo)
+a3854	Bundesbank: cambia il 1° gennaio e il 1° luglio. Tienilo aggiornato.
+a3855	Maggiorazione consumatori (%)
+a3856	per legge 5
+a3857	Maggiorazione imprese (%)
+a3858	per legge 9
+a3859	Il cliente è considerato
+a3860	automatico (azienda nel contatto = impresa)
+a3861	sempre consumatore
+a3862	sempre impresa
+a3863	Interessi dal livello
+a3864	Importo forfettario per imprese (€)
+a3865	§ 288 Abs. 5 BGB: 40 €, solo verso le imprese
+a3866	Importo forfettario dal livello
+a3867	Questa non è una consulenza legale. Spese e interessi devono essere conformi al contratto; per i consumatori le spese di sollecito sono ammesse solo nella misura dei costi effettivi.
+a3868	Salva impostazioni
+a3869	Solleciti
+a3870	Gestisci i mancati pagamenti di abbonamenti e rate, sollecita le fatture scadute con cortesia e nel rispetto della legge, e lascia che i clienti gestiscano da soli il proprio abbonamento.
+a3871	Pagamento a rate
+a3872	Mancati pagamenti
+a3873	Fatture
+a3874	Gestione abbonamenti
+a3875	Nome, azienda o email
+a3876	Mandato salvato
+a3877	Registra mandato cartaceo
+a3878	Salva mandato
+a3879	Per i mandati firmati su carta (o in PDF). Conserva l'originale fino a 14 mesi dopo l'ultimo incasso.
+a3880	Titolare del conto
+a3881	DE89 3704 0044 0532 0130 00
+a3882	BIC (facoltativo)
+a3883	Obbligatorio fuori dal SEE (ad es. CH, GB)
+a3884	Firmato il
+a3885	Luogo della firma
+a3886	Tipo di addebito diretto
+a3887	Addebito diretto base (CORE)
+a3888	Addebito diretto tra imprese (B2B)
+a3889	Mandato per
+a3890	Pagamenti ricorrenti
+a3891	Un pagamento una tantum
+a3892	Riferimento del mandato (facoltativo)
+a3893	Lascia vuoto: HyperLevel assegna il numero successivo. Il riferimento sul mandato cartaceo deve essere identico.
+a3894	Indirizzo del titolare del conto (obbligatorio fuori dal SEE)
+a3895	Via e numero civico
+a3896	CAP
+a3897	Città
+a3898	Paese (sigla)
+a3899	DE
+a3900	Mandato online creato
+a3901	Richiedi mandato online
+a3902	Il link è stato inviato per email.
+a3903	Non inviato: {error}
+a3904	Inoltra il link alla persona.
+a3905	Link al mandato {reference}
+a3906	Valido fino al {v0}. La persona legge il testo del mandato, inserisce il proprio conto e conferma: vengono salvati data e ora, rete IP, impronta del browser e checksum del testo.
+a3907	La persona riceve un link personale a una pagina con il testo del mandato. Lì inserisce da sola il proprio conto; poi vedrai l'IBAN mascherato nell'elenco.
+a3908	Invia subito il link al contatto per email
+a3909	Mandato SEPA
+a3910	Perché termina il mandato? (ad es. “revocato dal cliente”)
+a3911	Mandato revocato
+a3912	Mandato SEPA {reference}
+a3913	Mandato sbloccato
+a3914	Sblocca
+a3915	Di nuovo addebito ricorrente normale
+a3916	Il prossimo incasso è l'ultimo
+a3917	Non è più l'ultimo incasso
+a3918	Revoca
+a3919	non (più) associato
+a3920	Prossimo addebito diretto
+a3921	un pagamento una tantum
+a3922	pagamenti ricorrenti
+a3923	Indirizzo
+a3924	Firmato
+a3925	{date}, {place}
+a3926	Registrato
+a3927	online tramite il link del mandato
+a3928	importato
+a3929	Mandato cartaceo
+a3930	Primo / ultimo addebito diretto
+a3931	Scade il
+a3932	{date} (36 mesi senza incassi)
+a3933	Terminato
+a3934	Link al mandato
+a3935	Valido fino al {v0}
+a3936	Il link è scaduto.
+a3937	Nuovo link inviato
+a3938	Invia nuovo link per email
+a3939	Nuovo link creato
+a3940	Crea solo un nuovo link
+a3941	Prova del consenso
+a3942	Data e ora
+a3943	Rete IP
+a3944	Impronta del browser
+a3945	Checksum del testo (SHA-256)
+a3946	Testo del mandato
+a3947	Addebiti diretti
+a3948	insoluto {return_code}
+a3949	preannunciato
+a3950	scadenza {v0}
+a3951	Ancora nessun addebito diretto con questo mandato.
+a3952	Mandati
+a3953	Senza un mandato valido non è possibile alcun addebito diretto. Un mandato scade se per 36 mesi non viene incassato nulla.
+a3954	Riferimento, titolare, contatto
+a3955	Attivo
+a3956	In attesa di firma
+a3957	Bloccato
+a3958	Terminato / scaduto
+a3959	Ancora nessun mandato. Richiedi un mandato online o registra un mandato cartaceo firmato.
+a3960	una tantum
+a3961	ricorrente
+a3962	· firmato {v0}
+a3963	· link scaduto
+a3964	Commissione: inserisci un importo come 3,50
+a3965	Beneficiario
+a3966	L'identificativo del creditore si ottiene gratis dalla Deutsche Bundesbank (richiesta online).
+a3967	Identificativo del creditore
+a3968	ad es. DE98ZZZ09999999999 – verificato con le cifre di controllo
+a3969	Nome del beneficiario
+a3970	Vuoto: {v0}
+a3971	Nome dalle impostazioni delle fatture
+a3972	Il tuo IBAN
+a3973	Vuoto: {iban} (impostazioni delle fatture)
+a3974	Il conto su cui arrivano gli addebiti diretti e da cui partono i bonifici
+a3975	Il tuo BIC (facoltativo)
+a3976	Tipo di addebito diretto predefinito
+a3977	Addebito diretto base (CORE) – consumatori e aziende
+a3978	Addebito diretto tra imprese (B2B) – solo aziende, senza diritto di rimborso
+a3979	Prenotifica
+a3980	Prima di ogni incasso il cliente viene informato di importo e data. Il termine standard è di 14 giorni; più breve (almeno 1 giorno) solo se è scritto nel mandato: HyperLevel inserisce il termine nel testo del mandato.
+a3981	Preavviso in giorni
+a3982	Invia la prenotifica per email alla creazione di una distinta
+a3983	Segnaposto: {{due_date}}, {{total}}, {{items}}, {{iban}} (mascherato), {{mandate_reference}}, {{creditor_id}}, {{creditor_name}}, {{contact.first_name}}, {{location.name}}
+a3984	Mandati e file
+a3985	Prefisso del riferimento del mandato
+a3987	Validità link del mandato (giorni)
+a3988	Accredito cumulativo: un solo importo per distinta sull'estratto conto (altrimenti ogni addebito diretto singolarmente, più facile da riconciliare)
+a3989	Commissione proposta per insoluto (€)
+a3990	Precompilata nella finestra dell'insoluto; addebita solo i costi bancari effettivi.
+a3991	Incasso
+a3992	Distinte
+a3993	Bonifici
+a3994	Incassa addebiti diretti con un tuo mandato e crea file di bonifici, senza provider di pagamento. I file li carichi nell'online banking.
+a3995	Mandati attivi
+a3996	{pending} in attesa di firma
+a3997	Incassabile
+a3998	{count} fatture
+a3999	Presentati, in sospeso
+a4000	{count} addebiti diretti
+a4001	Insoluti (30 giorni)
+a4002	Non ancora pronto per gli addebiti diretti:
+a4003	Vai alle impostazioni
+a4004	settimanale
+a4005	ogni {n} settimane
+a4006	mensile
+a4007	annuale

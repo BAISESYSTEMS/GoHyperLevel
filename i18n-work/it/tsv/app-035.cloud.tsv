@@ -1,0 +1,98 @@
+a8258	eliminato. Prima esporta ciò che ti serve (Dati e account → Esportazione, vale per tutti gli account).
+a8259	White label
+a8260	Vale per il tuo account e per tutti gli account clienti: nome, logo e colore compaiono al posto del marchio del provider.
+a8261	Dominio di accesso per {name}
+a8262	Dominio
+a8263	ad es. crm.kunde.de: crea presso il tuo provider DNS un record CNAME verso l'indirizzo del tuo provider. Il certificato arriva automaticamente appena il dominio punta lì. Vuoto = nessun dominio proprio.
+a8264	Account clienti
+a8265	Fino a {max} account clienti inclusi (fair use).
+a8266	Account clienti illimitati, senza costi aggiuntivi.
+a8267	Ogni account è completamente separato; i limiti di fair use valgono per account.
+a8268	Nuovo cliente
+a8269	Account
+a8270	Email
+a8271	Account principale
+a8272	HTTPS attivo
+a8273	in attesa del DNS
+a8274	Ancora nessun account cliente: crea il primo.
+a8275	Elimina account
+a8276	Eliminazione richiesta
+a8277	Fai eliminare l'account
+a8278	Il tuo abbonamento termina subito e l'account passa in sola lettura. Dopo un certo periodo
+a8279	tutti i dati vengono eliminati definitivamente
+a8280	– contatti, messaggi, file, utenti
+a8281	e tutti gli account clienti
+a8282	. Fino ad allora puoi ritirare l'eliminazione ed esportare tutto.
+a8283	Se accedi solo con Google, lascia vuoto il campo.
+a8284	Tutti i tuoi dati in un file ZIP: per ogni tabella un file JSON e uno CSV (contatti, attività, messaggi, fatture…) più i file che hai caricato, senza password né chiavi. Puoi farlo in qualsiasi momento, anche se l'account è in sola lettura.
+a8285	Scarica esportazione
+a8286	Accesso assistenza
+a8287	concesso fino al {v0}
+a8288	Per impostazione predefinita nessuno del provider può aprire il tuo account. Se vuoi aiuto, concedi l'accesso per un certo periodo. Ogni accesso compare nel tuo registro (Impostazioni → Registro).
+a8289	Accesso
+a8290	Concesso
+a8291	Revocato
+a8292	Revoca ora
+a8293	Contratti
+a8294	L'accordo sul trattamento dei dati (DPA) con la tua azienda, nella versione che hai accettato.
+a8295	DPA in PDF
+a8296	DPA in HTML
+a8297	Leggi le condizioni
+a8298	Leggi l'informativa sulla privacy
+a8299	Accettato:
+a8300	L'eliminazione è programmata per il {v0}. Fino ad allora puoi ritirarla.
+a8301	Termina il tuo abbonamento e, dopo un certo periodo, elimina definitivamente tutti i dati. Prima esporta ciò che vuoi conservare.
+a8302	Vuoi eliminare {email} dalla lista d'attesa? Non potrai annullare l'operazione.
+a8303	Nuove registrazioni, pagamenti e periodi di prova sono bloccati; la pagina dei prezzi e quella iniziale mostrano i piani previsti e il modulo per la lista d'attesa. I clienti esistenti continuano a lavorare normalmente.
+a8304	Il cloud è aperto: i clienti si registrano su /start. Il modulo non accetta iscrizioni; la lista qui sotto viene conservata.
+a8305	Le iscrizioni arrivano nel modulo {form_id} del sub-account “{v0}” (PGHL_LANDING_LOCATION){v1}: lì compaiono come contatti con prova del consenso. Qui vedi solo quelle arrivate in precedenza nella lista integrata.
+a8306	con double opt-in
+a8307	Le iscrizioni arrivano nella lista integrata qui sotto: email, nome e piano facoltativi, lingua, testo del consenso con data e ora, IP solo come hash. La lista non invia mai email da sola.
+a8308	Link alla privacy nel modulo: {privacy_url}
+a8309	Nessun link alla privacy impostato (PGHL_LANDING_PRIVACY_URL).
+a8310	Iscrizioni
+a8311	Ancora in dubbio
+a8312	Cerca (email o nome)
+a8313	Cerca nella lista d'attesa
+a8314	Esporta CSV
+a8315	Iscrizione
+a8316	Consenso
+a8317	Inglese
+a8318	Spagnolo
+a8319	Tedesco
+a8320	Ancora nessuno in lista d'attesa.
+a8321	Accesso ai dati e cancellazione (GDPR): elimina le singole iscrizioni; l'esportazione e ogni eliminazione compaiono nel registro. La lista integrata raccoglie senza double opt-in e non invia mai nulla da sola: il messaggio di lancio lo invii tu, una sola volta, senza altre comunicazioni promozionali.
+a8322	a prezzo di costo
+a8323	Limite di fair use raggiunto –
+a8324	oltre questa soglia si paga a prezzo di costo.
+a8325	contattaci se ti serve di più.
+a8326	Stato
+a8327	attivo
+a8328	disattivato
+a8329	Telefono
+a8330	Azienda / nome
+a8331	Clienti e white label
+a8332	Dati e account
+a8333	Cloud Team & Company
+a8334	1 ora
+a8335	24 ore
+a8336	7 giorni
+a8337	30 giorni
+a8338	per sub-account
+a8339	Indirizzo del logo (https://…)
+a8340	Colore d'accento (#rrggbb)
+a8341	ad es. Pixel CRM
+a8342	Test inviato a {to}
+a8343	Vuoi inviare ora il messaggio di lancio a {n} iscritti? Ognuno lo riceve una sola volta.
+a8344	{sent} inviati, {failed} non riusciti
+a8345	{sent} inviati
+a8346	Messaggio di lancio
+a8347	Quando il cloud è aperto, ogni iscritto riceve una sola email nella sua lingua: il cloud è aperto, un pulsante per registrarsi con il piano scelto e un link che elimina l'iscrizione.
+a8348	{pending} in attesa, {notified} già avvisati.
+a8349	Non ancora possibile: il cloud è in lista d'attesa. Prima configura Stripe, poi invia.
+a8350	Non ancora possibile: le nuove registrazioni sono in pausa (Impostazioni).
+a8351	Non ancora possibile: l'invio di email non è configurato. Il mittente delle email di sistema le salva soltanto (“log”).
+a8352	Anteprima
+a8353	Prima configura l'invio di email
+a8354	Inviami un test
+a8355	Invia a {n} iscritti

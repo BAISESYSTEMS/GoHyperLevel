@@ -1,0 +1,252 @@
+a386	Trattamento IVA:
+a387	Regime IVA ordinario
+a388	– ripreso dalla fattura, una nota di credito non lo cambia.
+a389	Trattamento IVA
+a390	Testo obbligatorio in fattura
+a391	Obbligatorio, insieme alla partita IVA (USt-IdNr.) tua e del cliente.
+a392	Obbligatorio: senza questa nota la fattura non è ammessa.
+a393	USt-IdNr. del cliente
+a394	Obbligatorio con questo trattamento IVA
+a395	DE123456789
+a396	Verifica
+a397	Leitweg-ID (enti pubblici, B2G)
+a398	Per XRechnung a committenti pubblici
+a399	Riferimento cliente / numero d'ordine
+a400	Sconto cassa (percentuale / giorni)
+a401	10 giorni
+a402	Formato ok
+a403	· VIES:
+a404	valida
+a405	· VIES non raggiungibile
+a406	· Verifica VIES attivabile in Impostazioni → Fatture
+a407	non valida
+a408	Documenti
+a409	UN/CEFACT CII: il formato di ZUGFeRD e Factur-X
+a410	XRechnung (CII)
+a411	UBL 2.1
+a412	XRechnung (UBL)
+a413	ZUGFeRD 2.3 / Factur-X: il PDF con fattura elettronica incorporata (EN 16931)
+a414	PDF ZUGFeRD
+a415	Verifica fattura elettronica
+a416	XRechnung e ZUGFeRD sono disponibili dopo la finalizzazione.
+a417	Archiviata (immodificabile, conservata fino al {v0}):
+a418	SHA-256 {sha256}
+a419	UBL
+a420	CII
+a421	Tutti i dati obbligatori sono presenti e le regole EN 16931 / XRechnung 3.0 (verifica interna) sono rispettate.
+a422	non ancora pronta
+a423	La bozza va prima finalizzata: questa anteprima mostra cosa mancherebbe.
+a424	Manca:
+a425	Violazioni delle regole:
+a426	La verifica copre le regole principali (campi obbligatori, totali, ripartizione delle imposte, codici), ma non sostituisce il validatore ufficiale KoSIT prima del primo invio reale.
+a427	Registro
+a428	Connessione non riuscita
+a429	Banca connessa: recupero dei movimenti in corso
+a430	{added} nuovi movimenti, {matched} abbinati
+a431	Nessun nuovo movimento
+a432	Disconnettere {bank}? L'autorizzazione presso la banca viene revocata. I movimenti già recuperati restano nella lista.
+a433	Banca disconnessa
+a434	Connetti conto bancario
+a435	Accesso agenzia
+a436	Connetti banca
+a437	Recupera i movimenti in automatico invece di caricare file, tramite
+a438	Enable Banking
+a439	(servizio PSD2 autorizzato, in sola lettura, quasi tutte le banche e casse di risparmio tedesche).
+a440	Per farlo, inserisci una sola volta l'ID app e la chiave privata in “Accesso agenzia”.
+a441	Lo configura l'agenzia una sola volta: chiedi a chi la gestisce.
+a442	Connetti il tuo conto aziendale con le credenziali della tua banca: i movimenti contabilizzati arrivano poi da soli ogni 8 ore e vengono confrontati con fatture e giustificativi in sospeso. Sola lettura: non è possibile fare bonifici. L'autorizzazione vale fino a 180 giorni.
+a443	Possono connettere gli admin e chi ha il permesso “Impostazioni”.
+a444	Autorizzazione scaduta
+a445	Scade tra
+a446	giorni
+a447	Attiva fino al {v0}
+a448	Ultimo recupero: {v0}
+a449	Recupera {v0}
+a450	Saldo {v0}
+a451	Recupero in corso…
+a452	Recupera ora
+a453	Riconnetti
+a454	Disconnetti {bank}
+a455	Disconnetti
+a456	Vai alla banca…
+a457	Vai alla banca
+a458	Paese
+a459	Cerca banca
+a460	ad es. Sparkasse, Volksbank, Commerzbank…
+a461	Banche
+a462	Beta
+a463	Nessuna banca trovata.
+a464	Tipo di conto
+a465	Ora accedi direttamente alla tua banca e autorizzi i movimenti: HyperLevel non vede mai la password della banca. L'accesso è in sola lettura (saldo e movimenti contabilizzati) e termina al più tardi dopo
+a466	giorni. Il primo recupero parte dopo l'ultimo movimento già importato per questo conto (altrimenti 90 giorni indietro), così non si creano duplicati.
+a467	Enable Banking – Accesso agenzia
+a468	Una volta per installazione: su
+a469	crea un'applicazione (ambiente
+a470	Production
+a471	, gratis per i tuoi conti in modalità “restricted”) e inserisci l'indirizzo qui sotto come URL di reindirizzamento. Enable Banking genera una chiave privata (.pem): incollala qui, viene salvata cifrata e non viene più mostrata.
+a472	URL di reindirizzamento (da inserire in Enable Banking)
+a473	ID app (Application ID)
+a474	Chiave privata (.pem)
+a475	Già salvata: compila solo per sostituirla.
+a476	•••••••• (salvata)
+a477	Configurato
+a478	Non ancora configurato
+a479	Rimuovere la chiave privata? Dopo nessuna connessione bancaria recupererà più i movimenti.
+a480	Rimuovi chiave
+a481	Mittente sulle fatture
+a482	Sono dati obbligatori secondo il § 14 UStG e per la XRechnung. Nome dell'azienda, email e telefono vengono da “Azienda”.
+a483	Via e numero civico
+a484	CAP
+a485	Città
+a486	Nome o sigla, ad es. DE
+a487	DE
+a488	Codice fiscale
+a489	dell'ufficio imposte (Finanzamt), ad es. 12/345/67890
+a490	USt-IdNr.
+a491	necessaria per reverse charge e cessioni intracomunitarie
+a492	Referente (per la XRechnung)
+a493	Email del referente
+a494	Telefono del referente
+a495	Piè di pagina
+a496	Amministratore, tribunale del registro, numero di registro delle imprese…
+a497	Banca
+a498	riportata in fattura e nel GiroCode (QR per il bonifico)
+a499	Nome PayPal.me (facoltativo)
+a500	Imposte e pagamento
+a501	USt % predefinita
+a502	Termine di pagamento (giorni)
+a503	Piccola impresa (§ 19 UStG): senza IVA, con nota obbligatoria
+a504	Trattamento IVA delle nuove fatture
+a505	Puoi cambiarlo per ogni singola fattura; il testo obbligatorio viene aggiunto automaticamente.
+a506	Alla finalizzazione e all'invio
+a507	Allega il PDF della fattura all'email
+a508	Fattura elettronica e verifiche
+a509	Verifica rigorosa: non finalizzare senza i dati completi del mittente (indirizzo, codice fiscale o partita IVA (USt-IdNr.))
+a510	Verifica la partita IVA (USt-IdNr.) del cliente con il servizio UE VIES (reverse charge, cessione intracomunitaria)
+a511	Allega il PDF ZUGFeRD invece del PDF semplice (fattura elettronica nel PDF, EN 16931)
+a512	Allega anche la XRechnung (XML)
+a513	Formato della XRechnung
+a514	CII (come ZUGFeRD / Factur-X)
+a515	Le fatture finalizzate e la relativa XRechnung o il PDF ZUGFeRD vengono archiviati in modo immodificabile (SHA-256) e conservati per 8 anni.
+a516	Serie di numerazione
+a517	Il numero viene assegnato solo alla finalizzazione, progressivo e senza salti. Il numero successivo si può solo aumentare.
+a518	Personalizza numerazione
+a519	· numero successivo: {v0}
+a520	Prefisso
+a521	Cifre (0 = senza zeri iniziali)
+a522	Numero successivo
+a523	ultimo assegnato: {last}
+a524	ancora nessuno assegnato
+a525	Anno nel numero (RE-2026-1001)
+a526	Ricomincia ogni anno dal numero iniziale
+a527	Numero iniziale (ogni anno)
+a528	Hai modificato un “numero successivo”. I numeri saltati restano inutilizzati e non si può tornare indietro. Salvare?
+a529	Contabilità light per preparare i dati per il commercialista: non è un software di contabilità certificato, non ha certificazione GoBD, non offre consulenza fiscale e non trasmette nulla all'ufficio imposte (ELSTER). Verifica tutte le analisi e gli export con il commercialista.
+a530	Contabilità light: preparazione per il commercialista. Non è un software certificato, non ha certificazione GoBD e non include ELSTER.
+a531	Impossibile leggere il file
+a532	Caricamento…
+a533	Rimuovi contatto
+a534	Cerca contatto…
+a535	Panoramica
+a536	Analisi
+a537	Export e blocco periodi
+a538	Conti
+a539	Impostazioni
+a540	Nuovo
+a541	Da verificare
+a542	Tutti
+a543	Suggerimento
+a544	Ignorato
+a545	Entrate/uscite (EÜR)
+a546	Dichiarazione IVA (USt-Voranmeldung)
+a547	Bilancio di verifica (SuSa)
+a548	Report gestionale (BWA)
+a549	Partite aperte
+a550	Entrate d'esercizio
+a551	Uscite d'esercizio
+a552	IVA incassata
+a553	IVA rimborsata
+a554	IVA a credito pagata
+a555	IVA versata all'ufficio imposte (Finanzamt)
+a556	Attivo
+a557	Passivo
+a558	Patrimonio netto
+a559	Ricavi
+a560	Costi
+a561	Piccola impresa (§ 19)
+a562	Piccola impresa (§ 19 UStG)
+a563	Regime IVA ordinario (19% / 7%)
+a564	IVA per competenza (Soll)
+a565	IVA per cassa (Ist)
+a566	Crediti (clienti)
+a567	Debiti (fornitori)
+a568	SKR03 (struttura per processi)
+a569	SKR04 (struttura per bilancio)
+a570	Fattura elettronica (lettura esatta)
+a571	ZUGFeRD (lettura esatta)
+a572	Letto dall'IA: da verificare
+a573	a mano
+a574	A mano
+a575	Caricamento
+a576	Cellulare
+a577	Email
+a578	Stripe
+a579	senza imposta
+a580	0% / senza
+a581	Ancora in sospeso (debito)
+a582	Tramite banca
+a583	Contanti (cassa)
+a584	Anticipato privatamente
+a585	Nome
+a586	Stato
+a587	personalizzato
+a588	il {date}
+a589	{doc} {number}: finalizzazione completata
+a590	pronta
+a591	accredita
+a592	Fattura di acconto
+a593	Fattura a saldo
+a594	Fattura a saldo (detrae gli acconti)
+a595	Bonifico
+a596	Addebito diretto
+a597	Contanti
+a598	PayPal
+a599	Carta
+a600	Compensazione
+a601	creata
+a602	creata da preventivo
+a603	finalizzata
+a604	finalizzata (ripresa a posteriori)
+a605	finalizzata con l'aggiornamento
+a606	inviata
+a607	invio non riuscito
+a608	modificata
+a609	stornata
+a610	nota di credito creata
+a611	pagamento parziale
+a612	pagata
+a613	il pagamento non corrisponde
+a614	XRechnung generata e archiviata
+a615	XRechnung non allegata
+a616	bozza eliminata
+a617	bozza scartata
+a618	convertito in fattura
+a619	accettato
+a620	scartato
+a621	Germania
+a622	Austria
+a623	Paesi Bassi
+a624	Belgio
+a625	Lussemburgo
+a626	Francia
+a627	Italia
+a628	Spagna
+a629	Portogallo
+a630	Irlanda
+a631	Polonia
+a632	Danimarca
+a633	Svezia
+a634	Norvegia
+a635	Finlandia
+a636	Conto aziendale
+a637	Conto privato

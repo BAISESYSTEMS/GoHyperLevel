@@ -1,0 +1,275 @@
+a9804	Cosa vendi?
+a9805	Contenuti digitali (download, corsi, software)
+a9806	Servizi
+a9807	Merci (con spedizione)
+a9808	Committente (il tuo cliente) – nome
+a9809	Committente – indirizzo
+a9810	Committente – rappresentato da
+a9811	Servizio (breve descrizione)
+a9812	ad es. fornitura e gestione del software CRM
+a9813	Aggiorna bozza
+a9814	Ancora da completare:
+a9815	. Nel testo questi punti appaiono come “[da completare: …]”.
+a9816	Markdown
+a9817	Copia testo
+a9818	Copia ospitata (per moduli, pagine di acquisto e checkout):
+a9819	– viene pubblicata solo dopo aver inserito il nome dell'azienda e un recapito.
+a9820	Applica a un sito web
+a9821	Crea la pagina “{label}”, o la sostituisce se contiene ancora il segnaposto “Inserisci qui”, e la collega nel footer.
+a9822	Scegli funnel / sito web…
+a9823	Applicato: {v0}
+a9824	creata
+a9825	aggiornata
+a9826	Nessuna modifica: la pagina ha già un testo proprio
+a9827	Applica
+a9828	Dati aziendali
+a9829	Questi dati servono a generare note legali (Impressum), informativa sulla privacy, informativa sul recesso e DPA. I campi lasciati vuoti appaiono nel testo come “[da completare: …]”: non viene inventato nulla.
+a9830	I campi sono stati precompilati con i dati aziendali del sub-account.
+a9831	Forma giuridica
+a9832	Azienda / nome
+a9833	Rappresentante legale (amministrazione / consiglio direttivo)
+a9834	Titolare
+a9835	Via e numero civico
+a9836	CAP
+a9837	Città
+a9838	Paese
+a9839	Sito web
+a9840	Tribunale del registro
+a9841	ad es. Amtsgericht München
+a9842	Numero di registro
+a9843	HRB 123456
+a9844	Partita IVA (USt-IdNr.)
+a9845	Inserisci solo se disponibile (piccola impresa: lascia vuoto).
+a9846	DE123456789
+a9847	Responsabile dei contenuti (§ 18 MStV)
+a9848	Solo per contenuti editoriali (blog, newsletter con contenuti).
+a9849	Titolo professionale e ordine
+a9850	Autorità di vigilanza
+a9851	Privacy
+a9852	Responsabile della protezione dei dati (nome)
+a9853	Solo se nominato.
+a9854	Contatto privacy (email)
+a9855	Hosting / posizione dei server
+a9856	ad es. provider di hosting, data center in Germania
+a9857	Autorità di controllo competente
+a9858	ad es. garante regionale per la protezione dei dati…
+a9859	Risoluzione delle controversie dei consumatori
+a9860	Partecipazione
+a9861	Nessuna disponibilità e nessun obbligo
+a9862	Disponibilità a partecipare a una procedura
+a9863	Nessuna vendita a consumatori (non indicare)
+a9864	Organismo di conciliazione (nome, indirizzo, sito web)
+a9865	Servizi utilizzati
+a9866	L'informativa sulla privacy cita solo ciò che usi davvero. Il rilevamento si basa sulle tue impostazioni e sui tuoi dati; qui puoi attivare a mano i servizi esterni a HyperLevel (ad es. uno strumento nel codice del tuo sito web che non è stato rilevato) o disattivare quelli rilevati.
+a9867	Servizio
+a9868	Rilevato
+a9869	Nel testo
+a9870	Scelta manuale
+a9871	sì
+a9872	no
+a9873	Automatico
+a9874	Cita sempre
+a9875	Non citare mai
+a9876	Tracker rilevati nel codice del sito web:
+a9877	Contenuti incorporati rilevati:
+a9878	Documenti
+a9879	Inserisci qui sopra almeno il nome dell'azienda e l'email o l'indirizzo, poi salva: si sbloccano le pagine ospitate e l'applicazione ai siti web. Puoi vedere le bozze in qualsiasi momento.
+a9880	Visualizza bozza
+a9881	Fonte esterna dei testi (facoltativa)
+a9882	Segnaposto per servizi come eRecht24. Finché non è configurata un'interfaccia, non viene recuperato nulla e si usano i modelli di HyperLevel.
+a9883	Usa la fonte esterna per note legali (Impressum) e privacy appena disponibile
+a9884	Provider
+a9885	ID progetto
+a9886	Chiave API
+a9887	Viene salvata cifrata e non viene più mostrata.
+a9888	Invio dell'email di conferma in corso
+a9889	Consenso salvato
+a9890	Revoca salvata
+a9891	Registra consenso
+a9892	Registra revoca
+a9893	Invia email di conferma
+a9894	Salva revoca
+a9895	Canale
+a9896	Tutti i canali
+a9897	Finalità
+a9898	Nessuna selezione = tutte le finalità
+a9899	Prova
+a9900	Come e quando la persona ha dato il consenso? Senza prova, un consenso non ha valore in tribunale.
+a9901	ad es. Consenso esplicito al telefono il 12.03.2026, chiamata annotata da…
+a9902	Testo del consenso (facoltativo)
+a9903	Desidero ricevere la newsletter via email.
+a9904	Link alla prova (facoltativo)
+a9905	Chiedi invece tramite double opt-in (la persona riceve un'email di conferma; conta solo il suo clic)
+a9906	Nota (facoltativa)
+a9907	ad es. Revocato via email il…
+a9908	Regola di invio:
+a9909	solo consensi confermati
+a9910	Contatti confermati e preesistenti senza prova
+a9911	Per questo contatto non c'è alcuna prova (fonte:
+a9912	sconosciuta
+a9913	{v0}dal {v1}
+a9914	“Non disturbare” è attivo: vale come revoca per tutti i canali.
+a9915	Blocco rimosso
+a9916	Rimuovi blocco (stato: sconosciuto)
+a9917	Conferma via email in attesa dal {v0}
+a9918	(scade il {v0})
+a9919	Email inviata di nuovo
+a9920	Invia di nuovo l'email
+a9921	Chiedi il consenso tramite double opt-in
+a9922	– utile solo se la persona lo ha chiesto prima o ha accettato di confermare il proprio consenso.
+a9923	Cronologia e prova
+a9924	Prova in PDF
+a9925	in CSV
+a9926	Link alla pagina delle preferenze
+a9927	Ancora nessun evento di consenso. Le nuove iscrizioni da moduli, webinar, API o importazioni appaiono qui con fonte, data, ora e testo.
+a9928	Richiesto (double opt-in)
+a9929	(versione {text_version})
+a9930	Rete IP {ip_net}
+a9931	Link alla prova
+a9932	Aggiornato
+a9933	confermati
+a9934	in attesa
+a9935	revocati
+a9936	preesistenti senza prova
+a9937	scaduti/rifiutati
+a9938	Email ({n} contatti con indirizzo)
+a9939	SMS ({n} contatti con numero)
+a9940	email di conferma in attesa di un clic.
+a9941	Regola per invii promozionali
+a9942	Campagne e automazioni verificano il consenso prima di ogni invio promozionale; i messaggi di servizio (fattura, appuntamento) sono esclusi.
+a9943	Chi riceve comunicazioni promozionali?
+a9944	Contatti confermati e contatti preesistenti senza prova (predefinito: per le liste esistenti non cambia nulla)
+a9945	Solo contatti con consenso confermato (consigliato)
+a9946	Nota: per i contatti preesistenti senza prova il rischio è tuo. Chi arriva ora da un modulo dovrebbe confermare tramite double opt-in; passa a “solo confermati” appena le tue liste sono in ordine.
+a9947	Ultima modifica: {v0}
+a9948	Double opt-in
+a9949	La persona riceve un'email con un link di conferma; solo il suo clic rende valido il consenso. Il link apre una pagina con un pulsante: gli scanner di posta che aprono i link non confermano nulla.
+a9950	Richiedi il double opt-in per
+a9951	Puoi cambiarlo per ogni modulo (Moduli → Impostazioni → Consenso).
+a9952	Email e pagina di conferma, scadenze
+a9953	Promemoria dopo … ore (0 = nessuno)
+a9954	Il link scade dopo … ore
+a9955	Oggetto dell'email di conferma
+a9956	Testo dell'email di conferma
+a9957	Segnaposto: {{contact.first_name}}, {{location.name}}, {{confirm_url}}, {{purpose_text}}, {{expires}}, {{consent_text}}. Il link {{confirm_url}} deve essere presente.
+a9958	Pagina di conferma
+a9959	Pulsante
+a9960	Dopo la conferma: intestazione
+a9961	…reindirizza a (facoltativo)
+a9962	Dopo la conferma: testo
+a9963	Link scaduto: intestazione
+a9964	Link scaduto: testo
+a9965	Le email promozionali contengono il link alla pagina delle preferenze (scelta di singoli canali e finalità) accanto a “Disiscriviti”
+a9966	Ultimi eventi
+a9967	Tutti gli eventi
+a9968	Ancora nessun evento di consenso.
+a9969	Quando
+a9970	Canale · Finalità
+a9971	Evento
+a9972	Richiesto
+a9973	Testi del consenso (versioni)
+a9974	Ogni testo visto da un visitatore viene salvato in modo immodificabile con un numero di versione e annotato nell'evento. Se il testo cambia, si crea una nuova versione.
+a9975	Ancora nessun testo salvato.
+a9976	Versione
+a9977	Dal
+a9978	Testo esatto
+a9979	Consenso
+a9980	Banner cookie
+a9981	Testi legali
+a9982	Checkout
+a9983	Anteprima (così un visitatore vede il banner)
+a9984	Anteprima del banner cookie
+a9985	Salvato: il testo è cambiato, il consenso verrà chiesto di nuovo a tutti i visitatori
+a9986	Chiedere di nuovo la scelta a tutti i visitatori alla prossima visita?
+a9987	La scelta verrà chiesta di nuovo a tutti
+a9988	Banner cookie (gestione dei consensi)
+a9989	Gestione dei consensi integrata per funnel, siti web, pagine di prenotazione, portali clienti e community, senza terze parti. Gli script con
+a9990	type="text/plain"
+a9991	vengono eseguiti solo dopo il consenso; fino ad allora video e mappe incorporati sono sostituiti da un segnaposto. Il banner sostituisce il precedente avviso delle statistiche visitatori: ce n'è sempre uno solo.
+a9992	Mostra il banner cookie su tutte le pagine pubbliche
+a9993	· Se cambiano il testo o le categorie, si crea una nuova versione e la scelta viene chiesta di nuovo a tutti i visitatori.
+a9994	Testi
+a9995	Pulsante “Accetta tutti”
+a9996	Pulsante “Solo necessari”
+a9997	Equivalente al pulsante di accettazione: rifiutare deve essere altrettanto semplice.
+a9998	Pulsante “Impostazioni”
+a9999	Pulsante “Salva selezione”
+a10000	Informativa sulla privacy (indirizzo)
+a10001	Lascia vuoto per omettere il link.
+a10002	https://… o /datenschutz
+a10003	Note legali (indirizzo)
+a10004	https://… o /impressum
+a10005	Categorie
+a10006	“Necessari” è sempre attivo. Le altre categorie sono disattivate in partenza e si attivano solo con un clic del visitatore.
+a10007	Necessari – descrizione
+a10008	{l} – nome
+a10009	{l} – descrizione
+a10010	Aspetto
+a10011	Layout
+a10012	Card
+a10013	Barra in basso
+a10014	Al centro (dialogo)
+a10015	Posizione (con card)
+a10016	In basso a sinistra
+a10017	In basso a destra
+a10018	In basso al centro
+a10019	Mostra un piccolo pulsante per riaprire il banner (la revoca deve essere sempre possibile)
+a10020	Etichetta del pulsante
+a10021	Aspetti tecnici
+a10022	Google Consent Mode v2: tutto parte da “denied” e viene aggiornato dopo la scelta
+a10023	Script senza categoria
+a10024	Script di terze parti sconosciuti, non contrassegnati con data-category.
+a10025	Blocca finché “Marketing” non è consentito (consigliato)
+a10026	Non intervenire (vengono gestiti solo gli script contrassegnati)
+a10027	La scelta vale … giorni
+a10028	Chiedi di nuovo a tutti
+a10029	Gestisci i tuoi script
+a10030	Inserisci gli script in questo modo nel codice head della pagina o in blocchi HTML. I cookie statistici e di copertura di HyperLevel seguono automaticamente la scelta.
+a10031	Prova delle scelte
+a10032	Ogni decisione viene registrata in forma pseudonima con versione, scelta, pagina e IP abbreviato e conservata per 3 anni.
+a10033	Ultimi 30 giorni: ancora nessuna scelta
+a10034	Ancora nessuna scelta registrata.
+a10035	Scelta
+a10036	Statistiche
+a10037	Marketing
+a10038	Media
+a10039	Pagina
+a10040	Pagina d'ordine secondo il diritto tedesco
+a10041	Per pagine di acquisto (/buy) e link di pagamento: il pulsante d'ordine indica l'obbligo di pagamento (§ 312j Abs. 3 BGB), le condizioni generali si accettano con una casella obbligatoria e, per contenuti digitali e servizi, l'inizio prima della scadenza del termine di recesso viene confermato espressamente. Entrambi vengono salvati con l'ordine insieme a data e ora, versione del testo e IP abbreviato.
+a10042	Applica le regole alle pagine di acquisto
+a10043	Testo del pulsante d'ordine
+a10044	Deve contenere “zahlungspflichtig” o “kostenpflichtig” e un termine che indichi l'ordine.
+a10045	Indirizzo delle condizioni generali
+a10046	Lascia vuoto: nessuna casella per le condizioni generali.
+a10047	Indirizzo dell'informativa sul recesso
+a10048	Lascia vuoto: {withdrawal}
+a10049	Lascia vuoto: quando i dati aziendali sono inseriti in “Testi legali”, il checkout rimanda all'informativa ospitata.
+a10050	Predefinito per i prodotti
+a10051	Dopo l'acquisto invia un'email di conferma con condizioni generali e informazioni sul recesso (supporto durevole)
+a10052	Testo della casella di rinuncia (contenuti digitali): “
+a10053	La nota IVA sulla pagina segue le impostazioni delle fatture (“Piccola impresa” secondo il § 19 UStG o “IVA di legge inclusa”).
+a10054	Eccezioni per prodotto
+a10055	Prodotto
+a10056	Tipo
+a10057	Come predefinito
+a10058	Accettazioni salvate
+a10059	Ancora nessun ordine con accettazione.
+a10060	Condizioni generali
+a10061	Rinuncia al recesso
+a10062	Messaggio di servizio (non promozionale): viene consegnato anche senza consenso promozionale e contrassegnato come tale
+a10063	Consenso dei contatti
+a10064	Cosa sai del consenso?
+a10065	Contatti preesistenti: nessuna prova (stato “sconosciuto”, solo annotazione della fonte)
+a10066	Ho una prova del consenso raccolta altrove
+a10067	Fai confermare tramite double opt-in (ogni persona riceve un'email di conferma)
+a10068	Origine della lista
+a10069	ad es. lista fiera 2026 o export dal vecchio CRM
+a10070	Come è stato dato il consenso? (obbligatorio per la prova)
+a10071	Annotazione (facoltativa)
+a10072	ad es. modulo di iscrizione del vecchio sito web, double opt-in nel vecchio sistema
+a10073	Scegli questa opzione solo se puoi dimostrarlo: l'annotazione compare nella prova di ogni contatto. Senza documentazione scegli “Contatti preesistenti”.
+a10074	Attenzione: anche un'email di conferma a indirizzi senza contatto precedente può essere considerata pubblicità non consentita. Usala solo se esiste una base giuridica.
+a10075	Note legali (Impressum)
+a10076	Dati identificativi obbligatori secondo il § 5 DDG.
+a10077	Informativa sulla privacy
+a10078	Si adatta ai moduli utilizzati (moduli web, webinar, tracciamento email, pagamenti, contenuti incorporati…).

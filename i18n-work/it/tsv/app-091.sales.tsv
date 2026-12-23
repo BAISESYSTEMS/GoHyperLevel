@@ -1,0 +1,350 @@
+a18026	Prima fai clic in un campo di testo, poi scegli il segnaposto
+a18027	Inserisci segnaposto
+a18028	Inserisci alla posizione del cursore
+a18029	Inizia dopo
+a18030	Attendi
+a18031	Giorni
+a18032	giorni
+a18033	Ore
+a18034	h
+a18035	Sposta su il passaggio
+a18036	Sposta giù il passaggio
+a18037	Rimuovi passaggio
+a18038	Invia come risposta nella stessa conversazione (senza nuovo oggetto)
+a18039	Oggetto
+a18040	Una domanda veloce su {{contact.company}}
+a18041	Ciao {{contact.first_name|}},\n\n…\n\nUn saluto\n{{user.first_name}}
+a18042	Variante {v0}
+a18043	Metà delle persone riceve questa versione; i campi vuoti usano il testo principale.
+a18044	Oggetto diverso
+a18045	Oggetto della variante
+a18046	Testo diverso (facoltativo)
+a18047	+ Variante A/B
+a18048	Attività di chiamata
+a18049	Attività LinkedIn
+a18050	Chiamata veloce: {{contact.first_name}}
+a18051	Collegati su LinkedIn
+a18052	Invia un biglietto
+a18053	Nota per il responsabile
+a18054	La sequenza attende finché l'attività non è completata
+a18055	…al massimo
+a18056	Numero massimo di giorni di attesa
+a18057	Sequenza salvata
+a18058	Modifica sequenza: {name}
+a18059	Nuova sequenza
+a18060	Nuovi clienti dopo la fiera
+a18061	Tipo di messaggi
+a18062	Avviso legale.
+a18063	La corrispondenza individuale parte senza verifica del consenso. È lecito solo se le email sono davvero corrispondenza personale: un contatto commerciale esistente, un'occasione concreta, un testo scritto su misura per la persona. La pubblicità identica inviata in massa resta comunque soggetta alle norme su concorrenza e protezione dei dati (UWG, GDPR). “Non disturbare”, disiscrizioni e link di disiscrizione restano validi. La responsabilità di questa classificazione è tua e viene registrata con il tuo nome. Questa non è consulenza legale.
+a18064	Confermato il {v0}.
+a18065	Confermo: queste email sono corrispondenza personale 1:1 e mi assumo la responsabilità della classificazione.
+a18066	Passaggi
+a18067	Descrizione, orari di invio e fine della sequenza
+a18068	Descrizione (facoltativa)
+a18069	Orari di invio
+a18070	Invia solo in questi orari (al di fuori, il passaggio attende la fascia successiva)
+a18071	Giorni della settimana
+a18072	Da
+a18073	A
+a18074	Fuso orario (vuoto = quello del sub-account)
+a18075	Europe/Berlin
+a18076	Quando termina la sequenza per una persona?
+a18077	Risponde
+a18078	Prenota un appuntamento
+a18079	Un'opportunità della persona cambia fase
+a18080	Un'opportunità della persona viene vinta o persa
+a18081	Disiscrizione, “Non disturbare” e consenso revocato terminano sempre la sequenza.
+a18082	Una serie inserisce sempre il link di disiscrizione in fondo a ogni email. Solo la “Corrispondenza individuale” può ometterlo.
+a18083	Inserisci il link di disiscrizione in fondo a ogni email
+a18084	Se non c'è una casella email personale, invia dalla casella condivisa del sub-account
+a18085	Aggiungi contatti: {name}
+a18086	Aggiungi
+a18087	Le email partono dalla tua casella, nei tuoi orari di invio. I contatti senza indirizzo email, con “Non disturbare” o (per la pubblicità) senza consenso vengono saltati ed elencati.
+a18088	Contatti con un tag
+a18089	Lista salvata
+a18090	Scegli tag…
+a18091	Scegli lista…
+a18092	, {length} saltati
+a18093	Passaggio
+a18094	Inviate
+a18095	Aperte
+a18096	Risposte
+a18097	(risposta nella conversazione)
+a18098	{tasks} attività
+a18099	Sequenza
+a18100	La sequenza è attiva
+a18101	Sequenza in pausa
+a18102	Vuoi eliminare la sequenza con tutti i contatti aggiunti e i dati?
+a18103	Aggiungi contatti
+a18104	Metti in pausa
+a18105	Attiva
+a18106	Corrispondenza individuale
+a18107	Pubblicità
+a18108	confermato il {v0}
+a18109	Aggiunti ·
+a18110	Email inviate
+a18111	Aperture (solo persone reali)
+a18112	Risposte ·
+a18113	Appuntamenti ·
+a18114	Le aperture vengono contate solo se nella casella email del mittente è attivo “Traccia aperture e clic” (Impostazioni → Email e SMS).
+a18115	Terminata per:
+a18116	Contatti aggiunti
+a18117	Ancora nessuno in questa sequenza.
+a18118	Prossimo passaggio
+a18119	Mittente
+a18120	Passaggio {v0} di {step_total} · {v1}
+a18121	Terminata
+a18122	Termina
+a18123	La tua casella email:
+a18124	· le aperture vengono contate
+a18125	· tracciamento delle aperture disattivato
+a18126	Non hai ancora connesso una casella email –
+a18127	Impostazioni → Email e SMS
+a18128	. Le sequenze con email inviano dalla tua casella.
+a18129	+ Nuova sequenza
+a18130	Limite giornaliero per persona (email da sequenze):
+a18131	Limite giornaliero
+a18132	Limite giornaliero salvato
+a18133	Crea la prima sequenza
+a18134	Con le sequenze contatti nuove persone in più passaggi (email, chiamata, LinkedIn) e ti fermi automaticamente appena qualcuno risponde.
+a18135	Aggiunti
+a18136	Appuntamenti
+a18137	· corrispondenza individuale
+a18138	attivi)
+a18139	Aggiunto alla sequenza
+a18140	Non aggiunto: {v0}
+a18141	Aggiungi a una sequenza
+a18142	Non c'è ancora nessuna sequenza attiva. Creane una in Vendite → Sequenze e attivala.
+a18143	Scegli sequenza…
+a18144	Sconti
+a18145	Totale netto
+a18146	USt
+a18147	Preventivo inviato
+a18148	Preventivo reso disponibile
+a18149	Invia preventivo {number}
+a18150	Rendi disponibile
+a18151	A
+a18152	. Il cliente riceve un link alla pagina del preventivo, dove sceglie e firma. Con l'invio il preventivo riceve il suo numero: dopo non si può più modificare (si può solo creare una nuova versione).
+a18153	Invia via email
+a18154	Il preventivo viene solo reso disponibile: il link lo inoltri tu (chat, telefono, una tua email).
+a18155	Oggetto (facoltativo)
+a18156	Preventivo {{quote.number}} da {{location.name}}
+a18157	Testo (facoltativo)
+a18158	Segnaposto: {{contact.first_name}}, {{quote.number}}, {{quote.title}}, {{quote.url}}, {{quote.total}}, {{quote.valid_until}}
+a18159	Vuoto = testo predefinito con il link
+a18160	Preventivo
+a18161	Preventivo salvato
+a18162	Preventivo {number}
+a18163	Vuoi eliminare la bozza?
+a18164	Salva e invia…
+a18165	Nuova versione creata
+a18166	Nuova versione
+a18167	Invia di nuovo
+a18168	Vuoi ritirare il preventivo? Il link mostrerà “ritirato”.
+a18169	Ritirato
+a18170	Ritira
+a18171	Fattura a saldo (bozza) creata
+a18172	Fattura (bozza) creata
+a18173	Crea fattura a saldo
+a18174	Crea fattura
+a18175	Scaduto
+a18176	· Opportunità “
+a18177	” · Versione
+a18178	valido fino al
+a18179	Copia link
+a18180	Apri pagina cliente
+a18181	Firmato:
+a18182	Fattura di acconto
+a18183	Fattura
+a18184	(bozza)
+a18185	Fattura a saldo (bozza)
+a18186	Pagata
+a18187	Valido fino al
+a18188	Introduzione (testo prima delle voci)
+a18189	Formato semplice: **grassetto**, - elenco, # intestazione
+a18190	Voci (per tutte le varianti)
+a18191	Totale netto delle voci fisse:
+a18192	Varianti tra cui scegliere
+a18193	+ Variante
+a18194	Con più varianti (ad es. “Base”, “Plus”) il cliente ne sceglie esattamente una; se è una sola, fa semplicemente parte del preventivo.
+a18195	Nome della variante
+a18196	Consigliato
+a18197	Prezzo di questa variante (ultimo salvataggio):
+a18198	Importo dovuto all'accettazione
+a18199	Acconto come
+a18200	Percentuale del totale
+a18201	Importo fisso netto
+a18202	Percentuale
+a18203	Importo netto ({cur})
+a18204	Dovuto all'accettazione (ultimo salvataggio):
+a18205	lordo (
+a18206	Imposta l'opportunità su “Vinta” all'accettazione
+a18207	Condizioni
+a18208	Termini di pagamento, tempi di consegna, note…
+a18209	I totali li calcola il server al salvataggio (arrotondamento come in fattura).
+a18210	Preventivo creato
+a18211	Per quale opportunità è il preventivo?
+a18212	Cerca opportunità o contatto…
+a18213	Nessuna opportunità aperta trovata. Prima creane una in Opportunità.
+a18214	Crea preventivo
+a18215	In attesa di risposta
+a18216	Accettati
+a18217	Valore ordini (lordo)
+a18218	Tasso di accettazione
+a18219	Tutti gli stati
+a18220	+ Nuovo preventivo
+a18221	Crea il primo preventivo
+a18222	I preventivi nascono da un'opportunità, con varianti, voci facoltative, acconto e firma su una pagina dedicata.
+a18223	Opportunità “
+a18224	· Versione {revision}
+a18225	Contratti
+a18226	Falli firmare online, con checksum e registro
+a18227	Modello
+a18228	Contratto
+a18229	Modelli
+a18230	Cliente
+a18231	Modificato
+a18232	Ancora nessun modello, ad es. contratto per sito web, contratto di manutenzione, accordo sul trattamento dei dati (DPA).
+a18233	Ancora nessun contratto.
+a18234	Nuovo contratto
+a18235	Contratto di esempio
+a18236	cambia
+a18237	Cerca contatto…
+a18238	Visualizza
+a18239	Vuoi annullare il contratto? Il link non funzionerà più.
+a18240	Annulla contratto
+a18241	Vuoi eliminare?
+a18242	Firmatario (contatto)
+a18243	Testo del contratto
+a18244	# Intestazione · - Elenco · **grassetto** · I segnaposto come {{contact.full_name}}, {{contact.company}}, {{location.name}} vengono compilati all'invio.
+a18245	Firma
+a18246	Rifiutato il {v0}.
+a18247	Non ancora inviato. Dopo l'invio il testo è definitivo: per modificarlo serve un nuovo contratto.
+a18248	Inviato il {v0}
+a18249	, aperto il {v0}
+a18250	, non ancora aperto
+a18251	Link per la firma
+a18252	Invia contratto
+a18253	Non inviato: {error}
+a18254	Messaggio ({{contract.url}} = link)
+a18255	{label} – motivazione
+a18256	{label} – commento (facoltativo)
+a18257	Approvato internamente: si può inviare
+a18258	Serve l'approvazione interna prima di inviare il preventivo
+a18259	Approvazione interna
+a18260	Non più valida: preventivo modificato
+a18261	Richiesta da
+a18262	Chiave API
+a18263	Approvato
+a18264	Rifiutato
+a18265	Può approvare: {approver_label}. Se poi il preventivo viene modificato, serve una nuova approvazione.
+a18266	Richiedi approvazione
+a18267	Approva
+a18268	Rifiuta
+a18269	Richiesta ritirata
+a18270	Ritira richiesta
+a18271	Approvazione richiesta
+a18272	Regola salvata
+a18273	Approvazione interna dei preventivi
+a18274	I preventivi oltre un limite richiedono un'approvazione
+a18275	Totale netto superiore a (€)
+a18276	Conta la variante più cara con tutte le voci facoltative.
+a18278	Sconto superiore a (%)
+a18279	Lo sconto più alto di una voce o dell'intero preventivo.
+a18281	Chi approva
+a18282	Team vendite
+a18283	Approvano le persone con il ruolo “Responsabile del team” in questo team.
+a18284	Scegli team
+a18285	Chi approva può approvare anche i propri preventivi (altrimenti serve sempre una seconda persona)
+a18286	Senza approvazione non parte nulla, nemmeno tramite chiavi API, MCP o workflow. Si può approvare solo dopo aver effettuato l'accesso a HyperLevel.
+a18287.one	{n} preventivo attende la tua approvazione
+a18287.other	{n} preventivi attendono la tua approvazione
+a18288	L'approvazione interna è attiva
+a18289	Regola di approvazione…
+a18290	Verifica
+a18291	Quote salvate
+a18292	Impostazione salvata
+a18293	{copied} quote copiate
+a18294	Quote {label}
+a18295	Copia dal periodo precedente
+a18296	Obiettivo in
+a18297	Opportunità
+a18298	per persona e team (
+a18299	). Lascia vuoto o 0 = nessuna quota. I team hanno un obiettivo proprio; il loro risultato è la somma dei membri.
+a18300	Obiettivo {name}
+a18301	Chi vede i numeri degli altri?
+a18302	Senza selezione: tutti, tranne le persone le cui opportunità sono limitate dall'accesso ai record (vedono solo i propri numeri).
+a18303	Predefinito
+a18304	Tutti vedono tutti
+a18305	Ognuno vede solo sé (e il proprio team)
+a18306	Nessuno (solo admin)
+a18307	Obiettivo
+a18308	Raggiunto
+a18309	Raggiungimento
+a18310	Stato
+a18311	Pipeline (ponderata)
+a18312	Manca ancora
+a18313	Mese
+a18314	Trimestre
+a18315	Periodo precedente
+a18316	Periodo successivo
+a18317	Tempo trascorso: {v0}%
+a18318	· ancora {days_left} giorni
+a18319	Imposta quote
+a18320	Le quote sono disattivate in questo sub-account.
+a18321	Persone
+a18322	Per questo periodo non ci sono ancora quote né opportunità vinte.
+a18323	Classifica
+a18324	Ancora nessuna opportunità vinta in questo periodo.
+a18325	(tu)
+a18326	nessuna quota
+a18327	Vedi solo la tua posizione –
+a18328	persone sono in classifica.
+a18329	Record
+a18330	Chi vede quali?
+a18331	Campi nascosti
+a18332	Visibilità {label}
+a18333	come predefinito
+a18334	Singoli campi personalizzati…
+a18335	Team salvato
+a18336	Team “{name}”
+a18337	Nuovo team
+a18338	Vuoi eliminare il team “{name}”? Le persone restano, viene meno solo l'assegnazione.
+a18339	Team eliminato
+a18340	Vendite Nord
+a18341	Membri
+a18342	Chi è nello stesso team vede i record degli altri con “Solo il team”.
+a18343	Membro
+a18344	Responsabile del team
+a18345	Regole di accesso salvate
+a18346	Per impostazione predefinita, chi ha accesso a un'area ne vede tutti i record. Qui stabilisci che i collaboratori vedano solo i propri o quelli del loro team, e quali campi restano nascosti. Admin, chiavi API e automazioni vedono sempre tutto.
+a18347	Accesso ai record
+a18348	Attiva le regole
+a18349	I record senza responsabile sono visibili a tutti (pool da cui attingere)
+a18350	Predefinito per tutti
+a18351	Eccezioni per persone e team
+a18352	Rimuovi eccezione
+a18353	Aggiungi eccezione per…
+a18354	Aggiungi
+a18355	Vale la regola più permissiva: una regola personale prevale su quella del team, che a sua volta prevale su quella predefinita. Con più team conta la più permissiva.
+a18356	Solo gli admin modificano queste regole.
+a18357	Team vendite
+a18358	+ Team
+a18359	I team raggruppano le persone: “Solo il team” mostra i record di tutti i membri, e le quote esistono anche per team.
+a18360	Responsabile del team
+a18361	ancora nessun membro
+a18362	nessun collegamento
+a18363	Mantieni questo
+a18364	Unisci contatti
+a18365	Uniti: puoi tornare indietro con “Annulla”
+a18366	Scambia ruoli
+a18367	Unisci
+a18368	” resta, “
+a18369	” confluisce nel primo e poi viene eliminato.
+a18370	Campo
+a18371	Mantieni (
+a18372	Acquisisci (
+a18373	Tag:
+a18374	(sempre entrambi insieme)
+a18375	Passa a “
+a18376	, {other_links} altri collegamenti

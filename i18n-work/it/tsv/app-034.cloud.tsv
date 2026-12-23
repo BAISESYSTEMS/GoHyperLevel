@@ -1,0 +1,348 @@
+a7910	Account creato
+a7911	Periodo di prova avviato
+a7912	Periodo di prova scaduto
+a7913	Periodo di prova prolungato
+a7914	Abbonamento attivato
+a7915	Pagina di pagamento aperta
+a7916	Pagamento non riuscito
+a7917	Pagamento recuperato
+a7918	Riattivato
+a7919	Sola lettura
+a7920	Abbonamento terminato
+a7921	Disdetto
+a7922	Disdetta ritirata
+a7923	Piano modificato
+a7924	Piano regalato
+a7925	Regalo terminato
+a7926	Eliminazione programmata
+a7927	Eliminazione ritirata
+a7928	Dati esportati
+a7929	Accesso assistenza concesso
+a7930	Aperto dall'assistenza
+a7931	Utente invitato
+a7932	Utente rimosso
+a7933	Account cliente creato
+a7934	Account cliente eliminato
+a7935	White label modificato
+a7936	Dominio modificato
+a7937	Condizioni accettate
+a7938	Email non riuscita
+a7939	Configurazione non riuscita
+a7940	Registrazione bloccata
+a7941	Impresa confermata
+a7942	Abuso segnalato
+a7943	Invio in pausa
+a7944	Invio riattivato
+a7945	Siti web offline
+a7946	Siti web di nuovo online
+a7947	Account bloccato
+a7948	Blocco rimosso
+a7949	Cloud Solo
+a7950	Cloud Agenzia
+a7951	Tutti gli stati
+a7952	Periodo di prova
+a7953	Attivo
+a7954	Regalato
+a7955	Pagamento in sospeso
+a7956	Solo
+a7957	Agenzia
+a7958	Email al mese
+a7959	SMS inclusi al mese
+a7960	0 = solo a prezzo di costo
+a7961	Chiamate IA incluse al mese
+a7962	con la tua chiave: le chiavi proprie dei clienti sono illimitate
+a7963	Spazio media in MB
+a7964	Chiamata IA
+a7965	Rappresentante legale
+a7966	Via e numero civico
+a7967	CAP e città
+a7968	Paese
+a7969	USt-IdNr.
+a7970	Registro delle imprese
+a7971	Provider di hosting e posizione dei server
+a7972	Email di questo mese
+a7973	SMS di questo mese
+a7974	Chiamate IA di questo mese
+a7975	Spazio media
+a7976	Panoramica
+a7977	Nome dell'applicazione
+a7978	Intestazione della pagina di accesso
+a7979	Testo della pagina di accesso
+a7980	Email dell'assistenza
+a7981	Disattivato: nessuno dell'assistenza può aprire il mio account
+a7982	PGHL_CLOUD_WAITLIST=1 è impostato.
+a7983	Stripe non è configurato: senza fatturazione il cloud resta automaticamente in lista d'attesa.
+a7984	Troppo caro
+a7985	Manca una funzione
+a7986	Passaggio a un altro provider
+a7987	Uso il self-hosting
+a7988	Non mi serve più
+a7989	Altro motivo
+a7990	Stripe è connesso
+a7991	Chiave in Agenzia → SaaS → Impostazioni
+a7992	Il secret del webhook è salvato
+a7993	senza webhook non vengono creati account dopo il pagamento
+a7994	Le registrazioni sono aperte
+a7995	Impostazioni → Registrazione
+a7996	Le email di sistema vengono inviate davvero (mittente con SMTP o servizio email, non “solo salvataggio”)
+a7997	Impostazioni → Dominio ed email
+a7998	I testi legali sono compilati per intero
+a7999.one	{n} documento con segnaposto da compilare
+a7999.other	{n} documenti con segnaposto da compilare
+a8000	Dominio cloud per <name>.domain impostato
+a8001	facoltativo, altrimenti basato sul percorso
+a8002	La pagina di registrazione SaaS (/signup) è disattivata
+a8003	in modalità cloud le registrazioni passano da /start
+a8004	Dominio dedicato per i siti web dei clienti impostato (PGHL_CLOUD_SITES_DOMAIN)
+a8005	altrimenti i siti web dei clienti sono raggiungibili solo tramite il loro dominio confermato, mai all'indirizzo di accesso
+a8006	Il backup esterno è configurato
+a8007	PGHL_BACKUP_S3_* e PGHL_BACKUP_KEY: stato in Agenzia → Sistema
+a8008	MRR
+a8009	ARR {v0}
+a8010	Clienti paganti
+a8011	{total} account in totale, {new_30d} nuovi in 30 giorni
+a8012	Periodi di prova
+a8013	ancora senza fatturato
+a8014	Prova → abbonamento
+a8015	{converted_90d} convertiti, {expired_90d} scaduti (90 giorni)
+a8016	Churn (30 giorni)
+a8017	{lost_30d} terminati
+a8018	di cui {read_only} in sola lettura
+a8019	Configurazione
+a8020	Vai alle impostazioni
+a8021	Clienti per piano
+a8022	Piano
+a8023	Account
+a8024	in prova)
+a8025	registrazioni con pagamento: configurazione non riuscita.
+a8026	Visualizza
+a8027	Ultimi eventi
+a8028	account eliminato
+a8029	Ancora nessun evento.
+a8030	Cliente
+a8031	annuale
+a8032	mensile
+a8033	senza Stripe
+a8034	· creato {v0}
+a8035	· in prova fino al {v0}
+a8036	· durata fino al {v0}
+a8037	· eliminazione {v0}
+a8038	utenti
+a8039	, {clients} account clienti
+a8040	· email
+a8041	· accesso assistenza
+a8042	fino al {v0}
+a8043	non concesso
+a8044	Motivo della disdetta:
+a8045	Apri l'account come assistenza
+a8046	Il cliente non ha concesso l'accesso all'assistenza
+a8047	Apri account
+a8048	Estendi il periodo di prova (giorni)
+a8049	Estendi
+a8050	Cambia piano
+a8051	Cambia
+a8052	Regala un piano (mesi, vuoto = senza scadenza)
+a8054	Regala
+a8055	Nota (solo per te)
+a8056	Cronologia
+a8057	Elimina account…
+a8058	Elimina subito e definitivamente tutti i dati e gli accessi (il cliente viene avvisato via email, l'abbonamento Stripe termina).
+a8059	Digita “{name}” per confermare
+a8060	Azienda, email…
+a8061	Tutti i piani
+a8062	Prova / durata
+a8063	disdetto
+a8064	Assistenza ammessa
+a8065	Nessun cliente trovato.
+a8066	I testi sono modelli con segnaposto e
+a8067	non costituiscono consulenza legale
+a8068	. Falli verificare e inserisci i tuoi dati in Impostazioni → Provider. Ogni modifica è una nuova versione; i clienti la vedono come “da confermare”. Segnaposto:
+a8069	Versione {version}
+a8070	{length} segnaposto da compilare
+a8071	Visualizza pagina
+a8072	Da compilare:
+a8073	Nuova versione pubblicata
+a8074	Pubblica come nuova versione
+a8075	{accepted} clienti hanno confermato questa versione
+a8076	Il sistema elimina le registrazioni in sospeso dopo 7 giorni e quelle non riuscite dopo 30 giorni (protezione dei dati).
+a8077	Quando
+a8078	Nuovo tentativo avviato
+a8079	Configura di nuovo
+a8080	Nessuna registrazione.
+a8081	Clienti
+a8082	Impostazioni
+a8083	Legale
+a8084	Registrazioni
+a8085	Abusi
+a8086	Lista d'attesa
+a8087	Pagina dei prezzi
+a8088	Pagina di registrazione
+a8089	{month} € al mese · {year} € all'anno ({permonth} € al mese)
+a8090	Copiato
+a8091	Prezzi e periodo di prova
+a8092	Tutte le funzioni sono incluse in ogni piano, senza costi per utente. Prezzi in euro al mese; se cambiano, valgono solo per i nuovi abbonamenti: quelli in corso mantengono il loro prezzo Stripe finché il cliente non cambia piano.
+a8093	Cloud {label} (€ al mese)
+a8094	Sconto per pagamento annuale (%)
+a8095	Periodo di prova (giorni, 0 = nessuno)
+a8096	Prezzi sulla pagina
+a8097	più IVA
+a8098	incl. IVA
+a8099	senza indicazione
+a8100	Richiedi i dati di pagamento già all'inizio (altrimenti la prova parte senza carta e poi l'account passa in sola lettura)
+a8101	Consenti nuove registrazioni
+a8102	Account clienti nel piano Agenzia (0 = illimitati)
+a8103	Fair use: gli account clienti di un'agenzia sono destinati ai suoi clienti, non alla rivendita del software.
+a8104	Fair use
+a8105	Limiti contro gli abusi, non blocchi di funzioni: i clienti vedono i propri consumi in Account cloud. Se lasci vuoto, non c'è limite. Contatti, utenti (tranne Solo) e funzioni non sono limitati.
+a8106	Limite
+a8107	illimitato
+a8108	Al raggiungimento del limite
+a8109	Blocca e mostra un avviso
+a8110	Riaddebita a prezzo di costo
+a8111	I tuoi costi per {label} (cent)
+a8112	Ricarico sul riaddebito (%)
+a8113	Mancato pagamento ed eliminazione
+a8114	Pagamento non riuscito → avviso ed email → periodo di tolleranza → account in sola lettura → esportazione proposta ed eliminazione annunciata → eliminazione definitiva. Si può esportare fino all'ultimo.
+a8115	Periodo di tolleranza fino alla “sola lettura” (giorni)
+a8116	Sola lettura fino all'annuncio dell'eliminazione (giorni)
+a8117	Dall'annuncio all'eliminazione (giorni)
+a8118	Eliminazione su richiesta del cliente dopo (giorni)
+a8119	Esempio: il pagamento non riesce → dopo
+a8120	giorni: sola lettura → dopo altri
+a8121	giorni: annuncio dell'eliminazione →
+a8122	giorni dopo: eliminazione (in totale
+a8123	giorni dopo il primo mancato pagamento).
+a8124	connesso
+a8125	non connesso
+a8126	Inserisci la chiave segreta e il secret del webhook in Agenzia → SaaS → Impostazioni oppure impostali come variabili d'ambiente (
+a8127	PGHL_CLOUD_STRIPE_SECRET_KEY
+a8128	PGHL_CLOUD_STRIPE_WEBHOOK_SECRET
+a8129	). HyperLevel crea da sé i prezzi in Stripe: non devi preparare alcun prodotto.
+a8130	Indirizzo del webhook in Stripe
+a8131	Eventi:
+a8132	Stripe Tax calcola l'IVA automaticamente (da attivare in Stripe alla voce Tax)
+a8133	Richiedi la partita IVA (USt-IdNr.), con reverse charge per i clienti aziendali in altri Paesi UE
+a8134	Solo aziende (B2B): alla registrazione richiedi nome dell'azienda e partita IVA (USt-IdNr.) oppure la conferma “Ordino come azienda”. Il modello delle condizioni generali dice “solo B2B”
+a8135	Protezione dagli abusi
+a8136	Senza captcha: campo nascosto, tempo minimo di compilazione, limite per indirizzo e conferma via email.
+a8137	Registrazioni all'ora per indirizzo
+a8138	Rifiuta indirizzi email temporanei
+a8139	Altri domini bloccati
+a8140	Uno per riga, ad es. wegwerf-mail.de
+a8141	Accesso con Google
+a8142	Attivo. L'URI di reindirizzamento nella console Google:
+a8143	Non ancora configurato: configura l'accesso con Google in Impostazioni → Accesso (SSO). URI di reindirizzamento:
+a8144	Dominio, mittente e contenuti iniziali
+a8145	Dominio cloud
+a8146	Facoltativo: i clienti ricevono <name>.<domain>. Per farlo, punta il record DNS *.<domain> a questo server: con il profilo Caddy ogni certificato arriva da solo alla prima visita. Vuoto = tutti accedono dall'indirizzo principale.
+a8147	Mittente delle email di sistema
+a8148	Da questo sub-account partono le email di conferma, di benvenuto e di pagamento.
+a8149	Automatico
+a8150	Contenuti iniziali dei nuovi account
+a8151	Uno snapshot con i tuoi modelli. Vuoto = pipeline e modelli predefiniti.
+a8152	Predefinito
+a8153	Pagina di stato
+a8154	Guida al self-hosting (0 €)
+a8155	Provider
+a8156	Questi dati compilano i segnaposto in condizioni generali, DPA, informativa sulla privacy e note legali (Impressum), nella scheda Legale.
+a8157	Modifiche non salvate
+a8158	Tutto salvato
+a8159	Iniziamo
+a8160	{done} di {total} completati
+a8161	anno
+a8162	mese
+a8163	Il tuo piano
+a8164	Una persona, tutte le funzioni.
+a8165	Utenti illimitati, tutte le funzioni.
+a8166	Utenti e account clienti illimitati, white label incluso.
+a8167	regalato
+a8168	Periodo di prova fino al {v0}
+a8169	– poi sola lettura, finché non scegli un piano
+a8170	Termina il {v0}
+a8171	Prossimo rinnovo: {v0}
+a8172	Regalato fino al {v0}
+a8173	Effettua il pagamento entro il {v0}: dopo, l'account passa in sola lettura.
+a8174	L'account è in sola lettura: tutto resta leggibile ed esportabile.
+a8175	Eliminazione programmata per il {v0}.
+a8176	Utenti illimitati
+a8177	{users} di {users2} utenti
+a8178	· {clients} account clienti
+a8179	Il tuo indirizzo:
+a8180	Piano e fatture
+a8181	Fair use: i tuoi consumi
+a8182	Tutte le funzioni sono disponibili in ogni piano. Solo le risorse costose hanno limiti, per sub-account e mese.
+a8183	Con una tua chiave IA (Impostazioni → Provider IA) paghi l'IA direttamente al tuo provider.
+a8184	Domande sul piano o sulla fattura?
+a8185	Disdici abbonamento
+a8186	Disdici a fine periodo
+a8187	Il tuo abbonamento “{name}” resta attivo fino al
+a8188	termine del periodo
+a8189	e poi l'account passa in sola lettura. Fino ad allora puoi ritirare la disdetta e in qualsiasi momento esportare tutti i dati.
+a8190	Perché vuoi disdire? (ci aiuta a migliorare)
+a8191	Vuoi aggiungere qualcosa? (facoltativo)
+a8192	più IVA (USt)
+a8193	incl. IVA (USt)
+a8194	Vuoi passare a “{name}” ({v0})? Il prezzo viene calcolato in proporzione.
+a8195	Il tuo piano è un regalo: le modifiche spettano al provider.
+a8196	Fatturazione
+a8197	Mensile
+a8198	Annuale
+a8199	attuale
+a8200	/ mese {note}
+a8201	{v0} all'anno
+a8202	Abbonati ora
+a8203	Abbonati a {name}
+a8204	Cambia intervallo
+a8205	Cambia
+a8206	Metodo di pagamento e indirizzo di fatturazione
+a8207	L'abbonamento continua
+a8208	Ritira disdetta
+a8209	Fatture
+a8210	Numero
+a8211	pagata
+a8212	in sospeso
+a8213	Ancora nessuna fattura: la prima arriva dopo il periodo di prova.
+a8214	Quando attivi un abbonamento, le tue fatture compaiono qui.
+a8215	Questo account non appartiene a nessun piano cloud.
+a8216	Questo account cliente è in sola lettura.
+a8217	Il tuo account cliente è gestito dalla tua agenzia.
+a8218	Il tuo account verrà eliminato il {v0}.
+a8219	Hai richiesto l'eliminazione.
+a8220	Prima esporta i tuoi dati oppure attiva un abbonamento.
+a8221	Ritira eliminazione
+a8222	Esporta dati
+a8223	Le nostre condizioni sono state aggiornate (
+a8224	). Leggile e conferma.
+a8225	Leggi
+a8226	Grazie
+a8227	Conferma
+a8228	Invito inviato
+a8229	Utente creato: copia il link di invito
+a8230	Invita utente
+a8231	Invia invito
+a8232	Nome (facoltativo)
+a8233	Può vedere l'area Personale (stipendi, assenze)
+a8234	Accesso a
+a8235	Vuoto = tutti i sub-account. Un accesso per un solo cliente vede le consuete aree clienti.
+a8236	(account principale)
+a8237	Team
+a8238	Utenti illimitati, senza costi per postazione.
+a8239	Utenti massimi nel tuo piano: {limit}. Per averne di più passa a Cloud Team & Company, senza costi per utente.
+a8240	Ruolo
+a8241	Titolare
+a8242	Membro
+a8243	invito inviato
+a8244	Personale
+a8245	· {length} sub-account
+a8246	Invito inviato di nuovo
+a8247	Link creato
+a8248	Invita di nuovo
+a8249	Vuoi rimuovere {v0}? L'accesso verrà eliminato.
+a8250	Rimosso
+a8251	Nuovo account cliente
+a8252	Nome del cliente
+a8253	Ogni cliente riceve un account proprio e separato, con pipeline e modelli, senza costi aggiuntivi.
+a8254	Elimina account cliente
+a8255	Elimina definitivamente
+a8256	“{name}” con {contacts} contatti e tutti i dati verrà
+a8257	subito e definitivamente

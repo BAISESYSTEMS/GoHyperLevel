@@ -1,0 +1,315 @@
+a70	Importa estratto conto
+a71	{added} nuovi movimenti, {duplicates} già presenti, {matched} abbinati{v0}
+a72	, {skipped} saltati
+a73	Abbina di nuovo
+a74	Abbinamento aggiornato
+a75	Cerca…
+a76	I movimenti arrivano da soli dalla banca collegata, oppure come export CSV della banca o CAMT.053 (XML) che carichi qui; importare due volte lo stesso file non crea duplicati. I suggerimenti vengono registrati solo dopo il tuo clic, con la
+a77	data bancaria
+a78	Controparte e causale
+a79	Abbinamento
+a80	Fattura
+a81	Giustificativo
+a82	Pagamento parziale ·
+a83	punti
+a84	Conferma
+a85	Scegli un altro
+a86	Abbina
+a87	Registra
+a88	Ignora
+a89	Reimposta
+a90	Tutto fatto, oppure non hai ancora importato nessun estratto conto.
+a91	Nessun movimento.
+a92	Abbina fattura
+a93	Abbina giustificativo
+a94	Cerca per numero o nome
+a95	Registrato
+a96	Nessuna fattura in sospeso.
+a97	Nessun giustificativo in sospeso.
+a98	Giustificativi
+a99	Registra direttamente il movimento
+a100	Conto di ricavo / contropartita
+a101	Conto di costo / contropartita
+a102	ad es. 4970 per spese bancarie
+a103	Imposta
+a104	Con i codici IVA a debito o a credito l'importo bancario è lordo; l'imposta viene scorporata.
+a105	Causale (facoltativa)
+a106	Dal
+a107	Al
+a108	Panoramica per preparare i dati per il commercialista: non è una dichiarazione fiscale e nulla viene trasmesso all'ufficio imposte (Finanzamt).
+a109	Totale {v0}
+a110	Piccola impresa (senza IVA)
+a111	Regime IVA ordinario: l'IVA a debito e l'IVA a credito contano come entrate o uscite
+a112	Utile / perdita
+a113	senza voci d'imposta {v0}
+a114	Acquisti di beni strumentali (netto)
+a115	nessun piano di ammortamento
+a116	Prelievi / versamenti privati
+a117	Versamenti {v0}
+a118	Periodo
+a119	Anno
+a120	Mese
+a121	Trimestre
+a122	· Piccola impresa: nessuna dichiarazione IVA periodica (USt-Voranmeldung) necessaria
+a123	Kz.
+a124	Nome
+a125	Base imponibile
+a126	IVA a debito {v0} − IVA a credito {v1}
+a127	IVA da versare (Kz. 83)
+a128	Rimborso (Kz. 83)
+a129	Nessuna registrazione nel periodo.
+a130	Conto
+a131	Apertura
+a132	Dare
+a133	Avere
+a134	Saldo
+a135	Saldo: Dare positivo, Avere negativo. I conti patrimoniali vengono riportati, i conti economici ripartono da zero a ogni esercizio.
+a136	Utile lordo
+a137	Risultato operativo
+a138	I costi sono mostrati in negativo. BWA semplice per gruppi di conti, non una BWA di settore.
+a139	Tipo
+a140	Aggiornato al
+a141	Totale in sospeso
+a142	Non scaduto
+a143	Scaduto da 1–30 giorni
+a144	oltre 30 giorni
+a145	Cliente
+a146	Fornitore
+a147	Scadenza
+a148	In sospeso
+a149	Scaduto
+a150	Giorni
+a151	Nessuna partita aperta.
+a152	Export DATEV per il commercialista
+a153	registrazioni,
+a154	righe ·
+a155	Inserisci prima il numero del commercialista e il numero cliente in “Impostazioni → DATEV”.
+a156	Lotto di registrazioni (EXTF, CSV)
+a157	Giustificativi (ZIP con document.xml)
+a158	Formato: EXTF 700, lotto di registrazioni (categoria 21, versione formato 13), Windows-1252, punto e virgola, imposta tramite codice BU, link (BEDI) ai giustificativi. Lo ZIP dei giustificativi contiene il file DATEV
+a159	(Belegtransfer / Unternehmen online) con fatture in entrata e in uscita. Nessun centro di costo. Testa prima l'importazione con il commercialista: l'export non è certificato DATEV.
+a160	Blocco periodi
+a161	I mesi bloccati sono chiusi: non è più possibile registrare nulla, nemmeno uno storno. Le correzioni vanno nel mese corrente.
+a162	Questa operazione non può essere annullata.
+a163	Bloccato da {v0} il {v1}
+a164	{entries} registrazioni
+a165	Bloccare tutti i mesi fino a {v0}/{v1} incluso? L'operazione non può essere annullata.
+a166	Bloccato
+a167	Blocca fino a {v0}/{v1}
+a168	Scegli il mese
+a169	su 12 mesi bloccati nel {year}.
+a170	Cerca
+a171	Numero o nome
+a172	Gruppo
+a173	Registrazioni
+a174	Attivo
+a175	{number} attivi
+a176	Crea conto
+a177	Conto creato
+a178	Numero di conto (4–8 cifre)
+a179	Gruppo nella BWA (facoltativo)
+a180	ad es. other_costs
+a181	IVA ed esercizio
+a182	Piano dei conti:
+a183	(non modificabile dopo la prima registrazione).
+a184	IVA
+a185	Metodo d'imposizione
+a186	Per competenza (Soll): in base alla data della fattura. Per cassa (Ist): solo al pagamento.
+a187	L'esercizio inizia a
+a188	Registrazione automatica
+a189	Cosa registra HyperLevel da solo: ogni registrazione ha una chiave univoca e non viene mai creata due volte.
+a190	Fatture all'invio (credito, ricavo, IVA; storno per le fatture stornate)
+a191	Pagamenti delle fatture (banca o conto transitorio Stripe)
+a192	Stripe: accrediti, commissioni e rimborsi
+a193	Salta le fatture collegate a Norman (altrimenti registrate due volte)
+a194	Conti principali
+a195	Le registrazioni automatiche usano questi conti. I valori predefiniti sono adatti al piano dei conti scelto.
+a196	Numero del commercialista
+a197	Numero cliente
+a198	Lunghezza dei numeri di conto
+a199	Di solito 4. I numeri di conto vengono completati con zeri.
+a200	Nome del lotto (max 30 caratteri)
+a201	Ricezione giustificativi
+a202	Fai leggere automaticamente foto e PDF all'IA (serve una connessione IA con riconoscimento immagini)
+a203	Mittenti consentiti (un indirizzo o @domain per riga; vuoto = chiunque abbia la chiave)
+a204	Inoltro via email: un servizio di inoltro (Cloudflare Email Workers, Make, Zapier, n8n…) invia gli allegati come JSON a questo indirizzo. La chiave è solo tua: rinnovala in caso di dubbio.
+a205	Generare una nuova chiave? Il vecchio indirizzo non funzionerà più.
+a206	Rinnovata
+a207	Rinnova chiave
+a208	Contabilità
+a209	Contabilità light, preparazione per il commercialista · {v0}{v1}
+a210	· Piccola impresa
+a211	Raccogli giustificativi, prepara registrazioni, analisi ed export DATEV per il commercialista.
+a212	Configura contabilità
+a213	Con la configurazione viene creato il piano dei conti. Puoi ancora cambiarlo fino alla prima registrazione. Dopo, le fatture e i pagamenti di HyperLevel vengono registrati automaticamente (disattivabile nelle impostazioni).
+a214	Piano dei conti
+a215	Chiedi al tuo commercialista quale usa. SKR03 è il più diffuso nelle piccole imprese.
+a216	Nelle impostazioni delle fatture è indicata la piccola impresa.
+a217	Contabilità configurata
+a218	Configura
+a219	Ricavi {year}
+a220	netto, per data di registrazione
+a221	Costi {year}
+a222	Risultato
+a223	{v0} registrazioni
+a224	Crediti in sospeso
+a225	Debiti in sospeso
+a226	Da fare
+a227	Giustificativo in attesa
+a228	Giustificativi in attesa
+a229	di verifica
+a230	Movimenti bancari non registrati
+a231	Bloccato fino a:
+a232	ancora nulla
+a233	DATEV:
+a234	Il numero del commercialista e il numero cliente sono inseriti
+a235	Mancano ancora il numero del commercialista o il numero cliente (Impostazioni)
+a236	Integrità
+a237	Le registrazioni sono immodificabili e concatenate (SHA-256). La verifica ricalcola la catena e segnala la prima interruzione.
+a238	Verifica catena
+a239	Registra a posteriori fatture, pagamenti e accrediti Stripe, se manca qualcosa
+a240	Registrato a posteriori
+a241	Recupera registrazioni
+a242	Tutto in ordine: {checked} registrazioni e {documents} giustificativi archiviati verificati.
+a243	Interruzione della catena in {broken_at}: {reason}
+a244	Principali tipi di costo {year}
+a245	Registro modifiche
+a246	Chi ha fatto cosa e quando: immodificabile, non viene mai eliminato.
+a247	Ancora nessuna voce.
+a248	Carica giustificativo
+a249	PDF, foto (anche dal cellulare), XRechnung o ZUGFeRD. Ogni file viene archiviato subito con un checksum e mai modificato. Le fatture elettroniche vengono lette con esattezza, foto e PDF dall'IA (se è configurata una connessione con riconoscimento immagini); altrimenti inserisci i valori a mano.
+a250	Lordo
+a251	Ricezione
+a252	Nessun giustificativo in sospeso: caricane uno o inoltra le fatture via email (Impostazioni).
+a253	Scartare il giustificativo? Il file resta archiviato.
+a254	Scartato
+a255	Scarta
+a256	Visualizza originale
+a257	SHA-256 del file archiviato
+a258	SHA-256
+a259	Leggi di nuovo
+a260	Registrato come
+a261	del {v0}. Per modificare, storna la registrazione in “Registrazioni”.
+a262	Numero fattura
+a263	Data fattura
+a264	Scadenza
+a265	Netto (€)
+a266	Imposta (€)
+a267	Lordo (€)
+a268	Aliquota
+a269	Conto (costo / bene strumentale)
+a271	Pagato
+a272	Reverse charge (§ 13b UStG): l'importo è netto, l'imposta è dovuta dal destinatario
+a273	Nota di credito del fornitore
+a274	Testo, giustificativo, numero
+a275	Libro giornale (CSV)
+a276	Nuova registrazione
+a277	N.
+a278	Dare / Avere
+a279	Storno
+a280	registrazioni: restringi il periodo o la ricerca.
+a281	Una registrazione non è più modificabile: gli errori si correggono con una registrazione di storno.
+a282	Bloccato fino a {v0}/{v1}.
+a283	Data di registrazione
+a284	Causale
+a285	ad es. materiale d'ufficio
+a286	Numero giustificativo
+a287	Importo (€, lordo)
+a288	Rimuovi riga
+a289	+ Riga
+a290	Codice IVA: con i codici IVA a debito e a credito l'importo è quello lordo, l'imposta viene scorporata e registrata sui conti IVA (reverse charge: importo netto). La registrazione deve quadrare: lo verifica il sistema.
+a291	Registrazione {number}
+a292	{v0} · Giustificativo
+a293	Storno di una registrazione precedente.
+a294	Questa registrazione è stata stornata.
+a295	Inserita {v0}
+a296	Giustificativo archiviato
+a297	Ogni registrazione contiene l'hash della precedente, così ogni modifica salta all'occhio.
+a298	Hash
+a299	… · precedente
+a300	Storna registrazione {number}
+a301	Stornata
+a302	Storna
+a303	non viene eliminata: si crea una registrazione inversa (Dare e Avere scambiati) ed entrambe restano visibili nel libro giornale.
+a304	Data della registrazione di storno
+a305	In un mese bloccato non è possibile: usa il mese corrente.
+a306	Motivo
+a307	ad es. conto errato
+a308	Con la finalizzazione la nota di credito riceve il suo numero definitivo
+a309	Con la finalizzazione la fattura riceve il suo numero definitivo
+a310	– progressivo e senza salti.
+a311	Viene creata una fattura di storno con un proprio numero, il riferimento a {number} e gli importi con segno invertito ({v0}). La fattura risulta poi stornata e in contabilità viene creata la registrazione inversa. L'operazione non può essere annullata.
+a312	Invariata ✓ – il checksum (SHA-256) corrisponde
+a313	Attenzione: {v0} non corrisponde alla versione finalizzata
+a314	Questa bozza è stata scartata: non è mai stato assegnato un numero.
+a315	· SHA-256 {v0}…
+a316	Voci, importi e dati del cliente sono bloccati. Restano modificabili la nota, la scadenza e il link di pagamento.
+a317	Per correggere serve una fattura di storno o una nota di credito.
+a318	Stornata da
+a319	Fattura di storno
+a320	Interamente accreditata: la fattura è chiusa, le note di credito sono riportate accanto.
+a321	Riferimento a
+a322	Verifica checksum
+a323	Finalizzata e inviata
+a324	Fattura finalizzata
+a325	Nota: {v0}
+a326	Nota di credito
+a327	finalizza e invia
+a328	Finalizza e invia
+a329	Finalizza ora
+a330	Poi viene inviata via email a
+a331	Da quel momento:
+a332	Voci, importi, dati del cliente e trattamento IVA sono bloccati (restano modificabili solo la nota e la scadenza).
+a333	Un checksum (SHA-256) e un'istantanea fissano lo stato attuale.
+a334	Non è più possibile eliminare: puoi correggere solo con una fattura di storno o una nota di credito.
+a335	Manca ancora:
+a336	Mancano dati obbligatori (la verifica rigorosa è attiva):
+a337	Da verificare:
+a338	Completa l'indirizzo e il codice fiscale del mittente in Impostazioni → Fatture.
+a339	Fattura di storno creata
+a340	Fattura di storno creata, invio non riuscito: {send_error}
+a341	Storna fattura {number}
+a342	Crea fattura di storno
+a343	Motivo (riportato sul documento)
+a344	ad es. destinatario errato, servizio non fornito
+a345	Invia subito la fattura di storno al cliente via email
+a346	Per questa fattura risultano pagati {v0}: il rimborso va disposto a parte.
+a347	Nota di credito creata come bozza
+a348	Nota di credito per {number}
+a349	Accredita importo residuo
+a350	Crea nota di credito come bozza
+a351	Scegli le voci da accreditare e adatta quantità e prezzo (inserisci valori positivi: la nota di credito li trasforma in detrazione). Puoi ancora modificare la nota di credito e poi finalizzarla. Ancora accreditabile: {v0}.
+a352	Voce
+a353	Quantità
+a354	Prezzo netto (€)
+a355	Netto
+a356	Nota di credito netto {v0} · lordo
+a357	– più di quanto ancora accreditabile
+a358	ad es. gesto commerciale, differenza di quantità
+a359	Pagamento registrato
+a360	Registra pagamento
+a361	✓ Salva pagamento
+a362	In sospeso:
+a363	. Un importo inferiore è un pagamento parziale: la fattura resta “parzialmente pagata”.
+a364	Importo (€)
+a365	Data di pagamento
+a366	Il cliente ha detratto lo sconto cassa ({v0}% per pagamento entro {skonto_days} giorni): il resto vale come sconto cassa
+a367	Pagamenti
+a368	Pagata il {v0}.
+a369	Sconto cassa
+a370	annullato
+a371	Pagamento
+a372	Annulla pagamento
+a373	Annullare il pagamento? La fattura torna in sospeso (il pagamento resta come riga nel registro).
+a374	Pagamento annullato
+a375	Ancora in sospeso: {v0}
+a376	Dati della fattura
+a377	Detrai fatture di acconto
+a378	Solo fatture di acconto finalizzate di questo cliente, non ancora detratte in una fattura a saldo.
+a379	{number} del {v0} · {v1}
+a380	Nessuna fattura di acconto detraibile trovata.
+a381	Detratto:
+a382	· ancora da pagare {v0}
+a383	Data della prestazione
+a384	… fino al (periodo della prestazione, facoltativo)
+a385	Se non indicata, la data della fattura vale come data della prestazione (così riportato in fattura).

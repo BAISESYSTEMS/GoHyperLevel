@@ -1,0 +1,266 @@
+a4008	ogni {n} mesi
+a4009	Accesso attivo
+a4010	Accesso revocato
+a4011	Scegli un prodotto.
+a4012	Rate: da 2 a 60.
+a4013	Intervallo: da 1 a 52 settimane.
+a4014	Intervallo: da 1 a 12 mesi.
+a4015	Rata: almeno 0,50 €.
+a4016	Prima rata: almeno 0,50 €, oppure lascia vuoto.
+a4017	Piano salvato
+a4018	Modifica piano rateale
+a4019	Nuovo piano rateale
+a4020	Gli acquisti esistenti mantengono le condizioni con cui sono stati fatti. La modifica vale per i nuovi acquisti.
+a4021	Prodotto *
+a4022	Il pagamento a rate è disponibile per i prodotti una tantum, non per gli abbonamenti.
+a4023	Nome (facoltativo)
+a4024	Appare sulla pagina di acquisto al posto della descrizione predefinita, ad es. “Comodamente in 3 rate”.
+a4025	Numero di rate *
+a4026	Importo per rata (lordo) *
+a4027	Intervallo
+a4028	Unità
+a4029	Mese/i
+a4030	Settimana/e
+a4031	Prima rata diversa (facoltativo)
+a4032	Ad esempio un acconto più alto. Vuoto = tutte le rate uguali.
+a4033	Se una rata non può essere incassata
+a4034	Offri sulla pagina di acquisto
+a4035	· totale {v0}
+a4036	Attenzione: il totale è inferiore al prezzo del prodotto ({v0}).
+a4037	Il totale è superiore al prezzo in un'unica soluzione ({v0}): è un ricarico per la rateizzazione. È consentito, ma deve essere ben visibile sulla pagina di acquisto.
+a4038	Acquisto a rate
+a4039	Terminare il piano rateale? Stripe non addebiterà altre rate (pagate finora: {paid_count} di {installments}).
+a4040	Piano rateale terminato
+a4041	Termina piano
+a4042	non ancora associato
+a4043	Piano
+a4044	Pagato
+a4045	{paid} di {total} rate · {v0} di {v1}
+a4046	In sospeso
+a4047	Avviato
+a4048	Completato
+a4049	Tentativi non riusciti
+a4050	{n} (ultimo {date})
+a4051	Rate pagate
+a4052	Rata
+a4053	Pagata il
+a4054	Apri ricevuta
+a4055	Ancora nessuna rata pagata.
+a4056	Attività in background in sospeso
+a4057	Imposta su Stripe la fine dopo l'ultima rata
+a4058	– tentativo
+a4059	, prossimo {v0}
+a4060	Eliminare il piano “{v0}”? Gli acquisti esistenti proseguono alle loro condizioni.
+a4061	Piano eliminato
+a4062	I clienti pagano a rate: Stripe incassa e si ferma da solo dopo l'ultima rata. L'accesso segue il pagamento.
+a4063	Stripe non è ancora connesso.
+a4064	Il pagamento a rate funziona con gli abbonamenti Stripe: in
+a4065	inserisci la tua chiave e configura il webhook (vedi guida).
+a4066	Acquisti in corso
+a4067	In mora
+a4068	Chiarisci il pagamento
+a4069	Ancora in sospeso (in corso + in mora)
+a4070	Acquisti
+a4071	Piani
+a4072	Acquisti a rate
+a4073	A che punto è ogni cliente? Con un clic vedi le rate pagate.
+a4074	Contatto non ancora noto
+a4075	{paid} di {total} rate pagate ({v0}) · dal {v1}
+a4076	Nessun acquisto con questo stato.
+a4077	Ancora nessun acquisto a rate. Crea un piano: apparirà sulla pagina di acquisto del prodotto.
+a4078	Ancora nessun prodotto una tantum
+a4079	Il pagamento a rate è disponibile per i prodotti con prezzo una tantum. Creane prima uno.
+a4080	Prezzo una tantum {v0}{v1}
+a4081	+ {v0}% USt
+a4082	+ Piano
+a4083	totale {total} · {running} in corso · {completed} completati · {defaulted} in mora
+a4084	Ancora nessun piano: i clienti pagano in un'unica soluzione.
+a4085	Distinta creata, prenotifiche inviate
+a4086	Distinta creata
+a4087	Fatture in sospeso con mandato
+a4088	Fatture definitive e in sospeso, in euro, di contatti con mandato attivo.
+a4089.one	Prenotifica {n} giorno prima.
+a4089.other	Prenotifica {n} giorni prima.
+a4090	Deseleziona tutto
+a4091	Seleziona tutto
+a4092	Nessuna fattura incassabile. Le fatture appaiono qui quando sono definitive e in sospeso e il contatto ha un mandato attivo.
+a4093	Mandato
+a4094	· scadenza {v0}
+a4095	Anteprima
+a4096	Per ogni tipo di addebito diretto e di sequenza viene creato un blocco separato nel file.
+a4097	Scadenza (data di incasso)
+a4098	Non prima del {v0}: un giorno lavorativo bancario (TARGET2)
+a4099	Blocco
+a4100	Numero
+a4101	Invia ora la prenotifica per email (disattivato: la comunico io, ad es. in fattura)
+a4102	Crea distinta
+a4103	e invia prenotifica
+a4104	La presentazione avviene solo nel passaggio successivo: viene creato il file (pain.008) che carichi nell'online banking.
+a4105	Insoluto registrato: la fattura è di nuovo in sospeso
+a4106	Insoluto {v0}
+a4107	Registra insoluto
+a4108	Il pagamento sulla fattura viene annullato ({v0}); la fattura torna in sospeso e si può incassare di nuovo o sollecitare.
+a4109	Motivo dell'insoluto (secondo la banca)
+a4110	Questo motivo termina il mandato: per altri addebiti diretti ne serve uno nuovo.
+a4111	Questo motivo blocca il mandato finché non hai verificato i dati e lo hai sbloccato.
+a4112	Commissione della banca (€)
+a4113	facoltativo
+a4114	Crea per il cliente una bozza di fattura con la commissione
+a4115	Distinta SEPA
+a4116	Presentata: il file è pronto
+a4117	Non inclusi nel file:\n{v0}
+a4118	Scarta distinta: motivo (facoltativo):
+a4119	Ritira distinta (ad es. “la banca ha rifiutato il file”):
+a4120	Distinta scartata
+a4121	Distinta ritirata
+a4122	Presenta e crea file
+a4123	Scarica XML
+a4124	Segnare come pagate tutte le {open} voci presentate?
+a4125	Segnato come pagato
+a4126	Segna tutto come pagato
+a4127	Prenotifica inviata di nuovo
+a4128	Invia di nuovo la prenotifica
+a4129	Ritira
+a4130	Scadenza
+a4131	Esecuzione
+a4132	Voci
+a4133	Messaggio (MsgId)
+a4134	Presentata
+a4135	non ancora
+a4136	File
+a4137	La prenotifica è partita. Presenta la distinta al più tardi un giorno lavorativo bancario prima della scadenza: viene creato il file che carichi nell'online banking.
+a4138	Destinatario
+a4139	Sequenza
+a4140	· prenotifica non riuscita:
+a4141	· prenotifica comunicata da te
+a4142	Segnato come eseguito
+a4143	Eseguito
+a4144	Insoluto
+a4145	Ogni distinta è un file per la banca. Qui registri gli addebiti diretti pagati e gli insoluti; la fattura si aggiorna in automatico.
+a4146	Ancora nessuna distinta.
+a4147	· presentata {v0}
+a4148	Riga {v0}: inserisci un importo come 120,00
+a4149	File dei bonifici creato
+a4150	Fatture ricevute in sospeso
+a4151	Giustificativi della contabilità registrati e non ancora pagati. Un giustificativo risulta pagato solo quando la riconciliazione bancaria trova il pagamento.
+a4152	La contabilità non è disponibile qui: usa l'elenco pagamenti.
+a4153	Nessuna fattura ricevuta in sospeso.
+a4154	Fornitore
+a4155	senza IBAN
+a4156	Elenco pagamenti
+a4157	Altri destinatari inseriti a mano, ad es. rimborsi o onorari.
+a4158	Aggiungi riga
+a4159	Nessuna riga.
+a4160	Importo (€)
+a4161	Causale
+a4162	Rimuovi riga
+a4163	Crea file
+a4164	pain.001.001.09 dal tuo conto (SEPA → Impostazioni).
+a4165	Data di esecuzione
+a4166	Giustificativi
+a4167	Crea file dei bonifici
+a4168	connesso
+a4169	non connesso
+a4170	Live
+a4171	Modalità di prova
+a4172	I clienti pagano le fatture con carta, SEPA, Apple Pay o Google Pay tramite “Paga ora”; i prodotti hanno un link di acquisto.
+a4173	Account:
+a4174	· verificato {v0}
+a4175	Secret Key
+a4176	Dashboard di Stripe → Sviluppatori → Chiavi API. Per provare usa prima la chiave di test (sk_test_…).
+a4177	salvata ({key_hint}) – lascia vuoto per mantenerla
+a4178	sk_live_… o sk_test_…
+a4179	configurato
+a4180	manca
+a4181	Configura webhook
+a4182	Dashboard di Stripe → Sviluppatori → Webhook → “Aggiungi endpoint”.
+a4183	URL dell'endpoint:
+a4184	Eventi:
+a4185	. Per i prodotti in abbonamento anche
+a4186	. Facoltativo
+a4187	: i rimborsi stornano le provvigioni degli affiliati.
+a4188	Inserisci qui sotto il “Signing Secret” (whsec_…) dell'endpoint.
+a4189	Webhook Signing Secret
+a4190	salvato – lascia vuoto per mantenerlo
+a4191	Dopo l'acquisto di un prodotto invia automaticamente la fattura (pagata) per email
+a4192	Testa connessione
+a4193	Disconnettere Stripe? “Paga ora” e i link di acquisto non saranno più attivi.
+a4194	Disconnesso
+a4195	Disconnetti
+a4196	✓ La connessione funziona
+a4197	– i pagamenti non sono ancora abilitati su Stripe
+a4198	Pagamento online
+a4199	Pagata con Stripe il {v0} ({v1}).
+a4200	Riferimento
+a4201	Addebito diretto SEPA avviato: risulterà pagata appena Stripe conferma l'incasso.
+a4202	Dopo l'invio il cliente vede “Paga ora” nel link cliente (carta, SEPA, Apple Pay…).
+a4203	Nessun pagamento Stripe.
+a4204	Il cliente può pagare subito con “Paga ora” dal link cliente.
+a4205	Con Stripe i clienti pagano direttamente online.
+a4206	Configura
+a4207	Link di acquisto
+a4208	Link di acquisto {name}
+a4209	Link di acquisto disattivato
+a4210	Configura link di acquisto
+a4211	Link di acquisto: {name}
+a4212	Pagina pubblica con “Acquista ora” → Stripe Checkout. Dopo il pagamento: contatto (riconosciuto dall'email), fattura pagata, tag e il trigger del workflow “Prodotto acquistato”.
+a4213	Nome breve nel link (facoltativo)
+a4214	ad es. “online-kurs” → /buy/online-kurs
+a4215	Tag per gli acquirenti
+a4216	vuoto = {v0} – serve ad es. a sbloccare i corsi
+a4217	kauf:<kurzname>
+a4218	Reindirizzamento dopo l'acquisto (facoltativo)
+a4219	ad es. pagina del corso o di ringraziamento; altrimenti mostriamo una nostra pagina di ringraziamento
+a4220	Link di acquisto attivo
+a4221	qualsiasi prodotto
+a4222	Codice creato
+a4223	Order bump
+a4224	– prodotto extra con casella da spuntare sulla pagina di acquisto
+a4225	nessun order bump
+a4226	Testo della casella
+a4227	Sì, aggiungi “{name}” per … (prezzo automatico)
+a4228	Descrizione (facoltativa)
+a4229	Perché ne vale la pena…
+a4230	One-click upsell
+a4231	– offerta subito dopo l'acquisto
+a4232	Gli upsell funzionano solo dopo acquisti una tantum, non dopo gli abbonamenti.
+a4233	nessun upsell
+a4234	Testo (facoltativo)
+a4235	Cosa riceve in più l'acquirente…
+a4236	Al momento dell'acquisto Stripe salva il metodo di pagamento; “Sì, aggiungi” addebita con un clic e invia una fattura separata. Se la banca richiede una conferma (3-D Secure), si prosegue su una normale pagina di pagamento Stripe.
+a4237	· {fallback} tramite pagina di pagamento
+a4238	Codici sconto
+a4239	Consenti i codici sconto di Stripe (Promotion Codes) sulla pagina di pagamento
+a4240	I codici propri valgono per i prodotti una tantum; per gli abbonamenti usa i coupon di Stripe.
+a4241	Codice
+a4242	Sconto
+a4243	Usato
+a4244	Valido fino al
+a4245	{code} attivo
+a4246	Elimina {code}
+a4247	CODICE, ad es. ESTATE20
+a4248	Nuovo codice
+a4249	Percentuale
+a4250	max utilizzi
+a4251	Utilizzi massimi
+a4252	+ Codice
+a4253	Gli acquirenti inseriscono il codice sulla pagina di acquisto; lo sconto appare come riga separata in fattura. Gli importi sono lordi.
+a4254	Caso aperto
+a4255	Pagamento non riuscito
+a4256	Nuovo tentativo effettuato
+a4257	Non riuscito definitivamente
+a4258	Carta aggiornata
+a4259	Metti in pausa l'accesso (riprende appena arriva il pagamento)
+a4260	Revoca accesso
+a4261	Mantieni accesso (solo notifica)
+a4262	Tutti gli acquisti
+a4263	In corso
+a4264	Prodotto in abbonamento: addebito Stripe {interval}; ogni rinnovo genera una fattura pagata e con la disdetta il tag viene rimosso.
+a4265	Finora proposto {n}× ·
+a4266	{n} accettati
+a4267	{n} rifiutati
+a4268	+ USt
+a4269	e
+a4270	pagato
+a4271	rimosso
+a4272	presentato
