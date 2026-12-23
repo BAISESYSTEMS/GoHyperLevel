@@ -1,0 +1,45 @@
+d899	bağlı
+d900	kalite {v0}
+d901	hesap “{v0}”
+d902	Business hesap kimliği eksik (şablonlar için gerekli)
+d903	sayfa “{v0}”
+d904	Uygulama abone edildi, webhook adresi ayarlandı
+d905	“{v0}” sayfasına abone olundu (Messenger ve Instagram)
+d906	Sayfaya abone olundu (Messenger ve Instagram)
+d907	Sayfaya abone olundu: yorumlar (feed) ve mesajlar
+d908	Instagram hesabına abone olundu: yorumlar (comments) ve mesajlar
+d909	webhook aktif
+d910	webhook başka bir yeri gösteriyor
+d911	webhook henüz ayarlanmadı
+d912	{v0} güncelleme bekliyor
+d913	{v0} sunucu
+d914	bağlanıyor …
+d915	Test mesajı gönderildi
+d916	Test mesajı gönderildi: {v0}
+d917	bakiye {v0}
+d918	Bağlandı
+d919	kanal “{v0}” ({v1})
+d920	kanal “{v0}”
+d921	hesap {v0}
+d922	API anahtarı
+d923	Webhook signing secret
+d924	Sunucu API token'ı
+d925	Configuration set (teslimat bildirimleri için)
+d926	SNS topic ARN (yalnızca bu bildirimleri kabul et)
+d927	Gönderim alan adı
+d928	Bölge
+d929	Gönderen (numara veya ad, en fazla 11 karakter)
+d930	+4930… veya firma
+d931	İmza gizli anahtarı (webhook'lar)
+d932	Workspace ID
+d933	SMS kanalı ID
+d934	Signature secret (imzalı webhook'lar)
+d935	Svix imzası (svix-id, svix-timestamp, svix-signature)
+d936	Webhook adresinde gizli anahtar (Postmark imzalamaz)
+d937	Amazon SNS imzası (sns.<region>.amazonaws.com sertifikası) + adreste anahtar
+d938	Webhook adresinde gizli anahtar
+d939	Webhook Signing Key ile HMAC imzası (timestamp + token)
+d940	İmza gizli anahtarı girilmişse HMAC imzası (X-Signature, X-Timestamp, X-Nonce); aksi halde adreste anahtar
+d941	Signing Key girilmişse HMAC imzası (messagebird-signature, messagebird-request-timestamp)
+d942	Girilmişse imzalı JWT (Signature Secret ile HS256, payload_hash)
+d943	X-Plivo-Signature-V2 (Auth Token ile HMAC): her zaman kontrol edilir

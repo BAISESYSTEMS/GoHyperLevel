@@ -1,0 +1,129 @@
+a19123	Onaylıyorum: {frozen_invoices} kesinleştirilmiş faturanın kişiyle ilişkisi kopar (fatura içeriği değişmez).
+a19124.one	{scanned} kişi kontrol edildi · {n} olası mükerrer kayıt
+a19124.other	{scanned} kişi kontrol edildi · {n} olası mükerrer kayıt
+a19125	Yalnızca kesin olanlar (e-posta, telefon, ad + firma)
+a19126	Mükerrer kayıt bulunamadı. Asistan e-posta adreslerini, telefon numaralarını (her yazım biçiminde) ve aynı firmadaki adları kontrol eder.
+a19127	Artık önerilmeyecek
+a19128	Aynı kişi değil
+a19129	Tutulan kişiye aktar…
+a19130	Olası mükerrer kayıt:
+a19131	ve {v0} kişi daha
+a19132	Birleştir…
+a19133	Kalemler kaydedildi, fırsat değeri buna göre güncellenir
+a19134	Kalemler kaldırıldı
+a19135	Kalemler
+a19136	Kalemlerle (ürünler, miktar, indirim, vergi) fırsat değeri net toplam olarak kendiliğinden oluşur.
+a19137	Girilenlere göre net:
+a19138	Kaydedilen: net {v0} · USt {v1} · brüt {v2}. Fırsat değeri (
+a19139	) küsuratsız net toplamdır.
+a19140	Kalemleri kaydet
+a19141	Teklifler
+a19142	· sürüm
+a19143	+ Teklif oluştur
+a19144	Görüşme notu kaydedildi
+a19145	Görüşme notları
+a19146	Notu sil
+a19147	Görüşme notu silinsin mi?
+a19148	+ Görüşme notu
+a19149	Ön görüşme
+a19150	Özet
+a19151	Sonraki adımlar (her satıra bir tane)
+a19152	Sorumlu için görev olarak oluştur
+a19153	Katalogdan ürün
+a19154	Serbest {label}
+a19155	{label}: ad
+a19156	Miktar
+a19157	Fiyat ({currency})
+a19158	İndirim
+a19159	İndirim türü
+a19160	USt %
+a19161	İndirim sonrası net
+a19162	Net
+a19163	İsteğe bağlı (müşteri seçer)
+a19164	Önceden işaretli
+a19165	Yukarı taşı
+a19166	Aşağı taşı
+a19167	Kaldır: {label}
+a19168	Diziler
+a19169	Adım {v0}{v1}
+a19170	· devam: {v0}
+a19171	{v0} tarihinden beri
+a19172	Diziyi bu kişi için bitir
+a19173	Dizi bu kişi için bitirilsin mi?
+a19174	Satış
+a19175	Diziler, teklifler, kotalar, mükerrer kayıtlar ve kimin hangi kayıtları gördüğü
+a19176	Pzt
+a19177	Sal
+a19178	Çar
+a19179	Per
+a19180	Cum
+a19181	Cmt
+a19182	Paz
+a19183	Çağrı
+a19184	Aktif
+a19185	Duraklatıldı
+a19186	Sürüyor
+a19187	Görev bekliyor
+a19188	Tamamlandı
+a19189	Reklam (rızayla)
+a19190	Rıza kontrolünden geçer: rıza vermemiş kişiler eklenmez. Her e-postada abonelikten çıkma linki bulunur.
+a19191	Zaten iletişimde olduğunuz kişilere, elle yazılmış gibi kişisel 1:1 e-postalar.
+a19192	Kabulde ödeme yok
+a19193	Faturayı daha sonra oluşturursunuz (kabul edilen tekliften).
+a19194	Ön ödeme
+a19195	Kabul edildiğinde müşteriye hemen ödeme linkli bir ön ödeme faturası gönderilir.
+a19196	Tutarın tamamı
+a19197	Kabul edildiğinde tutarın tamamı için ödeme linkli fatura hemen gönderilir.
+a19198	Onay bekliyor
+a19199	Kazanılan ciro
+a19200	Kazanılan fırsatlar
+a19201	Kesin
+a19202	Muhtemel
+a19203	Mükerrer kayıtlar
+a19204	Kotalar ve sıralama
+a19205	Erişim ve ekipler
+a19206	E-posta
+a19207	Görev
+a19208	LinkedIn (elle)
+a19209	Taslak
+a19210	gönderildi
+a19211	açıldı
+a19212	imzalandı
+a19213	reddedildi
+a19214	iptal edildi
+a19215	{n} gönderildi
+a19216	İste
+a19217	{date} tarihinde {name} tarafından istendi
+a19218	{name} tarafından onaylandı
+a19219	{name} tarafından reddedildi
+a19220	tutulan
+a19221	oluşturulma: {date}
+a19222	Ekipler
+a19223	net
+a19224	ödendi
+a19225	kişi eklendi
+a19226	Eklenen · {n} aktif
+a19227	net {amount} ve üzeri veya %{percent} ve üzeri indirim
+a19228	net {amount} ve üzeri
+a19229	%{percent} ve üzeri indirim
+a19230.one	Ekip · {n} üye
+a19230.other	Ekip · {n} üye
+a19231	Ekip: {name}
+a19232	Kalem
+a19233	tamamlandı
+a19234	sona erdi
+a19235	Görüntülendi
+a19236	Ajans yöneticileri
+a19237	Yönetim (Ayarlar)
+a19238	Faturalar ve ürünler
+a19239	Satış ekibi lideri
+a19240	Yanıt alındı
+a19241	Randevu alındı
+a19242	Fırsat aşaması değişti
+a19243	Fırsat kazanıldı veya kaybedildi
+a19244	Abonelikten çıktı veya “Rahatsız etmeyin”
+a19245	Rıza yok
+a19246	Elle bitirildi
+a19247	Gönderilemedi
+a19248	Kişi kaldırıldı
+a19249	Ekip üyesi artık mevcut değil

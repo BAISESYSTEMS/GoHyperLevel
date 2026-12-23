@@ -1,0 +1,220 @@
+a21426	{l}: başlangıç
+a21427	{l}: bitiş
+a21428	Ekip ayarları kaydedildi
+a21429	Takvim türü
+a21430	Yürüten
+a21431	Herkes katılır
+a21432	Bir saat ne zaman rezerve edilebilir?
+a21433	Müsaitlik: en az bir kişinin boş olduğu her saat. Dengeli: yalnızca boş kişi diğerlerinin belirgin biçimde önünde olmadığı sürece.
+a21434	En yüksek müsaitlik
+a21435	Dengeli dağıt
+a21436	Dağılım
+a21437	Ağırlıklı: ağırlığı yüksek olan orantılı olarak daha fazla randevu alır.
+a21438	Eşit
+a21439	Ağırlığa göre
+a21440	Randevu başına kontenjan
+a21441	Dolunca bekleme listesi
+a21442	Ara süre
+a21443	Boş = takvimde “Genel” altındaki gibi.
+a21444	Öncesinde ara (dk.)
+a21445	takvimdeki gibi
+a21446	Sonrasında ara (dk.)
+a21447	Stripe henüz bağlı değil.
+a21448	Ayarlar → Stripe
+a21449	– randevu alırken ödeme ancak ondan sonra açılabilir.
+a21450	Randevu alırken ödeme
+a21451	Yok, randevu ücretsiz
+a21452	Tam fiyat peşin
+a21453	Ön ödeme peşin
+a21454	Fiyat (brüt)
+a21455	Müşterinin randevunun tamamı için ödediği tutar
+a21456	Ön ödeme (brüt)
+a21457	Randevu alınırken ödenir
+a21458	Para birimi
+a21459	Vergi oranı (%)
+a21460	Boş = fatura ayarlarındaki varsayılan
+a21461	Varsayılan
+a21462	Faturadaki açıklama
+a21463	Boş = takvimin adı
+a21464	Saati ayırma süresi (dakika)
+a21465	Randevu ödeme için bu süre boyunca ayrılı kalır. Sonra yeniden boşa çıkar.
+a21466	İptal: iade
+a21467	Müşteri iptal süresi içinde (“Video ve kurallar” sekmesi) iptal ettiğinde geçerlidir.
+a21468	Stripe üzerinden otomatik iade et
+a21469	Elle: ekibe haber verilir
+a21470	İade yok
+a21471	Randevu ancak ödemeden sonra geçerli olur. Ardından faturalar bölümünde ödenmiş bir fatura oluşur. İptal ve iade metnini “Video ve kurallar” sekmesinde yazarsınız.
+a21472	Video linki
+a21473	Video linki yok
+a21474	Microsoft Teams
+a21475	Sabit yer veya link (“Genel”den)
+a21476	İptal ve yeniden planlama
+a21477	Müşteriler çevrimiçi iptal edebilir
+a21478	Müşteriler çevrimiçi yeniden planlayabilir
+a21479	İptal: … saat öncesine kadar
+a21480	0 = başlangıca kadar
+a21481	Yeniden planlama: … saat öncesine kadar
+a21482	İptal ve iade metni
+a21483	Randevu sayfasında ve randevunun kendi sayfasında görünür, örn. “24 saat öncesine kadar ücretsiz iptal edilebilir.”
+a21484	Rıza metni
+a21485	Onayda görüşme sahiplerinin adını belirt
+a21486	Birden fazla randevu süresi
+a21487	Seçilebilecek diğer süreler (dakika)
+a21488	Örneğin 60, 90: ziyaretçiler randevu sayfasında seçer. “Genel” altındaki süre ilk seçenektir. Ödemeli takvimlerde kullanılamaz.
+a21489	Tek seferde birden fazla randevu
+a21490	Rezervasyon başına randevu (en fazla)
+a21491	1 = şimdiye kadarki gibi. Ziyaretçiler birkaç saat seçip tek formla randevu alır: ya hepsi ya hiçbiri. Ödemeli takvimlerde kullanılamaz.
+a21492	Misafirler
+a21493	Rezervasyon başına misafir (en fazla)
+a21494	0 = kapalı. Misafirlere randevuyu içeren bir davet gider; kişi olarak kaydedilmezler.
+a21495	Bağlı: {v0}.
+a21496	Ekipte henüz kimse takvim bağlamadı (Ayarlar → Hesabım); o zamana kadar link olmaz.
+a21497	Zoom bağlı; her randevu için bir toplantı oluşturulur.
+a21498	Zoom henüz kurulmadı.
+a21499	Uygulamalar → Doğrudan bağlantılar
+a21500	Kişiye “Genel” sekmesindeki sabit yer veya link (yer / toplantı linki) iletilir.
+a21501	Henüz kimse yok. Aşağıdan kişi seçin.
+a21502	(ben)
+a21503	Google bağlı
+a21504	Outlook bağlı
+a21505	Bağlı takvim yok, yalnızca buradaki randevular sayılır
+a21506	bu takvime henüz bağlanmadı
+a21507	{name} adlı kişinin ağırlığı
+a21508	Kendi saatleri
+a21509	Saatler
+a21510	Yukarı taşı: {name}
+a21511	Kaldır: {name}
+a21512	Takviminiz bağlı
+a21513	Takvimimi bağla
+a21514	Yalnızca kendi saatlerinde randevu alınabilir (aksi halde takvimin saatleri geçerlidir)
+a21515	Kişi ekle
+a21516	Kişi ekle…
+a21517	Ekle
+a21518	Takvim bölümüne erişimi olan kişiler burada görünür (Ayarlar → Ekip).
+a21519	Bekleme listesi boş. Bir yer boşaldığında ilk sıradaki kişiye, randevu alma linki içeren bir e-posta gider.
+a21520	Bekleme listesi
+a21521	Yer teklif edildi
+a21522	Sorular randevu sayfasında iletişim bilgilerinin altında görünür. Yanıtlar randevuda, notta ve iş akışlarında yer alır (
+a21523	Henüz soru yok, örneğin “Konu nedir?”.
+a21524	Soru
+a21525	Yanıt seçenekleri (her satıra bir tane)
+a21526	Yardım metni (isteğe bağlı)
+a21527	Zorunlu alan
+a21528	Soruyu yukarı taşı
+a21529	Soruyu aşağı taşı
+a21530	Soruyu sil
+a21531	+ Soru ekle
+a21532	Koşul
+a21533	Yalnızca şu soru … ise sor
+a21534	Yeni seçmeli soruları önce kaydedin, sonra burada seçin.
+a21535	Her zaman sor
+a21536	… şöyle yanıtlandı
+a21537	Koşullar, daha önceki kayıtlı bir seçmeli veya evet/hayır sorusuyla çalışır.
+a21538	Yönlendirme formu tek bir soru sorar (“Size nasıl yardımcı olabiliriz?”) ve herkesi uygun takvime götürür. Yanıt sonrasında randevuda yer alır.
+a21539	Size nasıl yardımcı olabiliriz?
+a21540	+ Yönlendirme formu
+a21541	Henüz yönlendirme formu yok.
+a21542	Yanıtlar
+a21543	Aç ↗
+a21544	Devre dışı bırak
+a21545	Etkinleştir
+a21546	“{name}” silinsin mi?
+a21547	(takvim silindi)
+a21548	Yönlendirme formu {name}
+a21549	Yönlendirme formu: {name}
+a21550	Yeni yönlendirme formu
+a21551	Ad (yalnızca siz görürsünüz)
+a21552	Talep konusu
+a21553	Giriş metni (isteğe bağlı)
+a21554	Yanıt {v0}
+a21555	örn. Teklif almak istiyorum
+a21556	Yanıtı kaldır
+a21557	+ Yanıt
+a21558	Randevu sınırları
+a21559	Sınıra ulaşılınca gün (veya tüm hafta) randevu sayfasından kaybolur; iptal edilen randevular sayılmaz. 0 = sınırsız. Tekil randevular için geçerlidir; ekip türleri üyelerinin saatlerine göre çalışır.
+a21560	Günde en fazla … randevu
+a21561	Haftada en fazla … randevu (Pzt–Paz)
+a21562	Farklı günler
+a21563	Belirli tarihler için resmi tatil, izin veya özel açılış saatleri. O gün haftalık saatlerin yerine geçer; geçmiş günleri uygulama kendisi temizler.
+a21564	Kapalı (örn. resmi tatil)
+a21565	Farklı saatler
+a21566	Zaman aralığını kaldır
+a21567	+ Zaman aralığı
+a21568	Kaldır: {d}
+a21569	+ Gün ekle
+a21570	Hatırlatmalar
+a21571	En fazla 5 adet, örn. 24 saat ve 1 saat önce; e-posta ve/veya SMS ile. Randevu hatırlatma zamanından sonra alındıysa o hatırlatma atlanır; birkaçı çakışırsa yalnızca sıradaki gönderilir.
+a21572	SMS sağlayıcısı kurulmadı. SMS'ler ancak sağlayıcı şurada bağlandıktan sonra gönderilir:
+a21573	Ayarlar
+a21574	.
+a21575	Saat önce
+a21576	sa. önce
+a21577	SMS (sağlayıcı yok)
+a21578	Hatırlatmayı kaldır
+a21579	+ Hatırlatma
+a21580	E-posta: konu
+a21581	E-posta: metin
+a21582	SMS: metin
+a21583	Kısa tutun (en fazla 480 karakter). Boş = randevu ve yönetim linkini içeren standart metin.
+a21584	Hatırlatma: {{calendar.name}}, {{appointment.start_text}}. İptal/yeniden planlama: {{appointment.manage_url}}
+a21585	Takip mesajı gönder
+a21586	Gelmeyen kişilere mesaj gönder
+a21587	Randevunun bitişinden sonra geçen saat
+a21588	SMS (yalnızca SMS sağlayıcısı kuruluysa ve telefon numarası varsa)
+a21589	Görüşme sahipleri
+a21590	Video linki henüz oluşturuluyor
+a21591	Kişiye takvimdeki sabit yer iletildi
+a21592	Video linki oluşturulamadı
+a21593	Ön ödeme
+a21594	Yanıtlar ({length})
+a21595	İptal edildi, ödeme iade edildi
+a21596	İptal edildi; ödemeyi Stripe panelinden sizin iade etmeniz gerekiyor
+a21597	Randevu iptal edildi
+a21598	Randevuyu iptal et
+a21599	Kişiye e-posta gider, saat yeniden boşa çıkar
+a21600	ve görüşme sahipleri bilgilendirilir
+a21601	Neden (e-postada yer alır, isteğe bağlı)
+a21602	Ödemeyi iade et:
+a21603	(Stripe üzerinden)
+a21604	– ardından fatura iptal edilir.
+a21605	Randevu yeniden planlandı
+a21606	Randevuyu yeniden planla
+a21607	Şu an: {v0}
+a21608	Saat dilimi: {tz}
+a21609	Boş saatler
+a21610	Bu gün boş saat yok, başka bir gün seçin.
+a21611	Tekil
+a21612	Bildiğiniz randevu türü: tek kişi veya bir bütün olarak ekip.
+a21613	Sırayla dağıtım
+a21614	Randevu sırayla ekipte boş olan bir kişiye verilir.
+a21615	Toplu
+a21616	Herkesin boş olması gerekir; herkesle tek randevu.
+a21617	Randevu başına birden fazla katılımcı; kontenjan ve bekleme listesiyle.
+a21618	Kısa yanıt
+a21619	Uzun metin
+a21620	Seçim (tek)
+a21621	Onay kutusu
+a21622	Pazartesi
+a21623	Salı
+a21624	Çarşamba
+a21625	Perşembe
+a21626	Cuma
+a21627	Cumartesi
+a21628	Pazar
+a21629	Sorular
+a21630	Ödeme
+a21631	Randevu sonrası takip
+a21632	Bitişten birkaç saat sonra bir teşekkür mesajı: onaylanan ve “geldi” olarak işaretlenen randevular için, iptal edilen veya kaçırılanlar için değil. Yalnızca açıldıktan sonra biten randevularda geçerlidir. “Rahatsız etmeyin” dikkate alınır.
+a21633	Gelmedi
+a21634	Bir randevuyu “gelmedi” olarak işaretlediğinizde hemen gönderilir: randevu başına bir kez, yeni randevu linkiyle ({{appointment.booking_url}}). “Rahatsız etmeyin” dikkate alınır.
+a21635	Ödendi
+a21636	Ödeme alınmayacak
+a21637	İade edildi
+a21638	İade bekliyor
+a21639	{name}: Link, görüşme sahibinin bağlı {cal} takviminde oluşturulur.
+a21640	başlangıç
+a21641	bitiş
+a21642	azalt
+a21643	artır
+a21644	pasif
+a21645	Gün

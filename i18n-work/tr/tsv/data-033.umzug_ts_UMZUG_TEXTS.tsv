@@ -1,0 +1,157 @@
+d3189	Zoho: giriş reddedildi{v0}. Client ID, Client Secret, bölge ve kodu kontrol edin (kod yalnızca on dakika ve tek sefer geçerlidir)
+d3190	Zoho: refresh token eksik; lütfen yeniden bağlayın
+d3191	Self Client'tan alınan kod (Grant Token) eksik
+d3192	Zoho refresh token vermedi; kod yeni olmalı ve Self Client'ta “Generate Code” ile oluşturulmalı
+d3193	{v0} ({v1} Base{v2})
+d3194	Brevo hesabı
+d3195	Intercom Workspace'i
+d3196	Klaviyo hesabı
+d3197	KlickTipp hesabı
+d3198	ManyChat sayfası
+d3199	sevDesk (hesap {v0})
+d3200	Bugün {v0} API çağrısı hakkı kaldı
+d3201	Teachable okulu
+d3202	Zoho CRM organizasyonu
+d3203	Listeler
+d3204	Fırsat pipeline'ları
+d3205	Otomasyonlar
+d3206	Tablolar (özel nesne olur)
+d3207	Listeler (“Liste: …” etiketi olur)
+d3208	Randevu türleri
+d3209	Randevular (geçmiş ve gelecek, iptal edilenler dahil)
+d3210	Görevler (listelere göre, alt görevler hariç)
+d3211	Diziler
+d3212	Kişiler (kullanıcılar ve müşteri adayları)
+d3213	Görüşmeler (tüm mesajlarla)
+d3214	Yardım makaleleri
+d3215	Ürünler (kurs olarak)
+d3216	Teklifler (Offers)
+d3217	Satın almalar (kurs erişimleri)
+d3218	Kişiler (aktif)
+d3219	Müşteriler (tedarikçiler aktarılmaz)
+d3220	Belgeler (faturalar, alacak dekontları, teklifler …, taslaklar hariç)
+d3221	Audience'lar (listeler)
+d3222	Kişiler (her Audience için ayrı sayılır)
+d3223	Gönderilmiş kampanyalar (son 20 tanesi not olarak)
+d3224	Items (görevler, Subitems hariç)
+d3225	Durum özelliği olan veritabanları (proje olur)
+d3226	Bu veritabanlarındaki satırlar (görev olur)
+d3227	Durum özelliği olmayan veritabanları (özel nesne olur)
+d3228	Bu veritabanlarındaki satırlar (kayıt olur)
+d3229	Sayfalar (veritabanı satırları hariç)
+d3230	Aktiviteler
+d3231	Müşteri adayları (daha önce dönüştürülenler hariç)
+d3232	Aşamalar (fırsat aşamaları)
+d3233	Kişiler (organizasyonlar ve kişiler; tedarikçiler aktarılmaz)
+d3234	Faturalar (taslaklar dahil)
+d3235	Alacak dekontları (taslaklar dahil)
+d3236	Teklifler, sipariş onayları ve irsaliyeler (taslaklar dahil)
+d3237	{v0} (en az)
+d3238	Dijital ürünler
+d3239	Bültenler
+d3240	E-posta kampanyaları (diziler)
+d3241	Otomasyon kuralları
+d3242	Fiyat planları
+d3243	Kurs kayıtları (kurs başına sayılır)
+d3244	Gönderilen yanıtlar
+d3245	Kullanıcılar (tüm roller; müşteriler içe aktarılır)
+d3246	Destek talepleri (tüm yorumlarıyla)
+d3247	Firma
+d3248	ManyChat API'si kişi listesi vermiyor; kişiler dışa aktarma dosyasıyla gelir (“Dışa aktarma dosyası yükle” sekmesi)
+d3249	Özel alanlar okunamadı: {v0}
+d3250	“{v0}” tablosu: karşılığı olmayan alanlar (aktarılmadı): {v1}
+d3251	“{v0}” tablosu: ekler kopyalanmaz (adresleri Airtable'da iki saat sonra geçersiz olur), yalnızca dosya adları gelir
+d3252	Token hiçbir Base görmüyor. Token'ı oluştururken Base'lere izin verin (“schema.bases:read” ve “data.records:read” scope'ları).
+d3253	HyperLevel en fazla 50 özel nesne oluşturur; kalan tablolar atlanır. Base ID ile seçimi daraltabilirsiniz.
+d3254	Airtable, Base başına saniyede beş isteğe izin verir ve sınır aşılınca 30 saniye engeller; HyperLevel kendiliğinden yavaşlar ve gerektiğinde bekler.
+d3255	Tetikleyici bilinmiyor; “Elle” olarak ayarlandı
+d3256	“Listeye eklendi” tetikleyicisi “Kişi oluşturuldu” oldu; lütfen liste koşulunu ({v0}) etiket filtresi olarak yeniden kurun
+d3257	“{v0}” tetikleyicisinin karşılığı yok; “Elle” olarak ayarlandı
+d3258	“{v0}” adımı aktarılmadı ({v1})
+d3259	“{v0}” e-postası: API içeriği vermiyor, yer tutucu metin eklendi
+d3260	“Tarihe kadar bekle” sabit bir bekleme süresi olarak aktarıldı; lütfen kontrol edin
+d3261	etiket adı bilinmiyor
+d3262	Kaynaktan gelen alan adı; lütfen HyperLevel alanıyla eşleştirin
+d3263	alan bilinmiyor
+d3264	“{v0}” dallanması yeniden kurulmadı; lütfen Eğer/Değilse adımı olarak yeniden oluşturun
+d3265	“{v0}” türünün karşılığı yok
+d3266	API bu otomasyonun adımlarını vermedi; yalnızca adı ve durumu aktarıldı
+d3267	Otomasyonda dallanmalar vardı: HyperLevel taslağı düz bir sırayla ilerliyor, lütfen kontrol edin
+d3268	Otomasyon kaynakta pasifti
+d3269	API bu dizinin e-postalarını sunmuyor; lütfen metinleri orijinalinden ekleyin
+d3270	“{v0}” e-postası: içerik gelmedi
+d3271	Dizi kaynakta duraklatılmıştı
+d3272	“{v0}” takvimi oluşturulmadı: bu kurulumda randevu alma kullanılamıyor
+d3273	Randevular atlandı: “{v0}” takvimi oluşturulmadı
+d3274	Yanıtlar atlandı: “{v0}” formu oluşturulmadı (“Formlar” kısmını da ekleyin)
+d3275	Kişi öznitelikleri okunamadı: {v0}
+d3276	“{v0}” segmenti Brevo'da bir kural: mevcut üyelerin sabit listesi olarak aktarıldı (“{v1}” etiketi), dinamik kural olarak değil
+d3277	“{v0}” şablonunun Brevo'da HTML içeriği yok; lütfen yeniden hazırlayın
+d3278	HyperLevel her randevunun katılımcılarını ayrı bir çağrıyla okur; çok randevu varsa zaman alır. Deneme yalnızca ilklerini okur.
+d3279	Token sahibinin randevu türleri ve randevuları okunur. Diğer ekip üyeleri için taşımayı onların token'ıyla tekrarlayın.
+d3280	“{v0}” belgesi okunamadı: {v1}
+d3281	ClickUp, pakete göre dakikada 100 isteğe izin verir. HyperLevel kendiliğinden yavaşlar ve gerektiğinde bekler; çok görev varsa (özellikle yorumlarla, görev başına bir istek) taşıma buna göre uzun sürer. İstediğiniz zaman duraklatıp devam ettirebilirsiniz.
+d3282	Kit formları: ad ve standart alanlar aktarıldı; tasarımı, gömülü script'leri ve açılış sayfalarını yeniden hazırlamanız gerekir.
+d3283	Özel öznitelikler okunamadı: {v0}
+d3284	HyperLevel her görüşmenin mesajlarını tek tek okur (görüşme başına bir istek); Intercom dakikada çok sayıda isteğe izin verse de binlerce görüşmede zaman alır. Deneme yalnızca ilklerini okur.
+d3285	“{v0}” makalesi: görseller veya ekler hâlâ Intercom'da; aboneliği iptal etmeden önce indirip yeniden ekleyin
+d3286	Kajabi dersleri ve videoları API üzerinden vermiyor; kurslar oluşturuldu, yapılarını kurs yapısı dosyasıyla (CSV/JSON) sonradan yükleyebilirsiniz.
+d3287	Kajabi: {v0} ürün ({v1}) kurs değil, aktarılmadı
+d3288	Özel profil özellikleri: ilk profillerde {v0} farklı özellik görünüyor; sonradan ortaya çıkan diğerlerini denemeden sonra rapordan ekleyebilirsiniz.
+d3289	Profil özellikleri okunamadı: {v0}
+d3290	“{v0}” segmenti Klaviyo'da bir kural: mevcut üyelerin sabit listesi olarak aktarıldı (“{v1}” etiketi), dinamik kural olarak değil
+d3291	“{v0}” şablonu HTML vermiyor (Klaviyo düzenleyicisi); lütfen yeniden hazırlayın
+d3292	Flows: wiki'de referans listesi olarak {v0} Flow{v1} (“Umzug” bölümü). Bunları kendiniz yeniden kurmanız gerekir.
+d3293	KlickTipp, API üzerinden yalnızca aktif kişileri listeler: abonelikten çıkanlar bu listede yoktur, onlar CSV dışa aktarımıyla (“Status” sütunu) eklenir. KlickTipp ondalık alanları 100 ile çarpılmış tam sayı olarak verir.
+d3294	Belgeler yalnızca kişinin geçmişinde bir kayıt olarak gelir (numara, tarih, tutar, durum); HyperLevel'de fatura olmaz: fatura numarası almaz, kesinleştirilmez ve muhasebeyi değiştirmez. PDF'li orijinaller Lexware'de kalır; aboneliği iptal etmeden önce her şeyi dışa aktarın (saklama yükümlülüğü: 8 veya 10 yıl).
+d3295	Lexware Office saniyede iki isteğe ve sayfa başına 25 kayda izin verir; çok belge varsa taşıma buna göre uzun sürer. Duraklatıp devam ettirebilirsiniz.
+d3296	“{v0}” alanları okunamadı: {v1}
+d3297	“{v0}” segmentinin Mailchimp'te koşulları var: mevcut üyelerin sabit listesi olarak aktarıldı (“{v1}” etiketi), dinamik kural olarak değil
+d3298	“{v0}” şablonu okunamadı: {v1}
+d3299	ManyChat kişileri API üzerinden listeleyemiyor (yalnızca tek tek sorgulanabiliyor). Onları ManyChat'ten dosya olarak dışa aktarıp “Dışa aktarma dosyası yükle” bölümünden yükleyin; orada etiketleri, alanları ve opt-in sütunlarındaki rızayı alırlar.
+d3300	Flows: wiki'de referans listesi olarak {v0} Flow{v1} (“Umzug” bölümü). ManyChat içeriklerini vermiyor, bunları kendiniz yeniden kurmanız gerekir.
+d3301	“{v0}” panosu: karşılığı olmayan sütunlar (aktarılmadı): {v1}{v2}
+d3302	“{v0}” Doc'u: görseller monday.com'da kalır (linki metinde yazar); aboneliği iptal etmeden önce indirin
+d3303	“{v0}” Doc'u okunamadı: {v1}
+d3304	HyperLevel her Item için sütunları, Subitems ve Updates bölümlerini tek çağrıda okur (sayfa başına 50 Item). monday.com dakikadaki karmaşıklığı sınırlar; büyük panolarda taşıma otomatik olarak bekleyip sürer.
+d3305	“{v0}” veritabanı okunmadı: {v1}
+d3306	“{v0}” veritabanı: karşılığı olmayan özellikler (aktarılmadı): {v1}{v2}
+d3307	Sayfa içeriklerindeki {v0} görsel ve dosya Notion'da duruyor (adresleri bir saat sonra geçersiz olur); aboneliği iptal etmeden önce indirin
+d3308	“{v0}” veritabanı: karşılığı olmayan özellikler (aktarılmadı): {v1}
+d3309	“{v0}” sayfası okunamadı: {v1}
+d3310	Sayfalardaki {v0} görsel ve dosya Notion'da duruyor (adresleri bir saat sonra geçersiz olur); aboneliği iptal etmeden önce indirin
+d3311	Notion HyperLevel'e hiçbir veritabanı göstermiyor: Notion'da sayfayı veya veritabanını açın → “…” → “Connections” → entegrasyonunuzu ekleyin. Yalnızca paylaştıklarınız aktarılabilir.
+d3312	HyperLevel en fazla 50 özel nesne oluşturur; kalan veritabanları atlanır.
+d3313	HyperLevel her sayfanın bloklarını tek tek okur (Notion ortalama saniyede üç isteğe izin verir); çok sayfa varsa zaman alır. Taşımayı istediğiniz zaman duraklatıp devam ettirebilirsiniz.
+d3314	“{v0}” tablosu oluşturulmadı: bu kurulumda özel nesneler kullanılamıyor
+d3315	En fazla {v0} özel nesne olabilir; “{v1}” artık sığmıyor
+d3316	“{v0}”: {v1} sayısından fazla sütun var; kalanlar aktarılmadı
+d3317	“{v1}” içindeki “{v0}” sütunu oluşturulmadı: {v2}
+d3318	{v0}: “{v1}” alanındaki bir değer türe uymuyor ve atlandı ({v2})
+d3319	Kayıtlar atlandı: “{v0}” tablosu oluşturulmadı
+d3320	“{v0}” projesi: {v1} sayısından fazla durum var; kalanlar birleştirildi
+d3321	“{v0}” projesi oluşturulmadı: bu kurulumda proje yönetimi kullanılamıyor
+d3322	“{v1}” içindeki “{v0}” grubu oluşturulmadı: {v2}
+d3323	“{v0}” alanı oluşturulmadı: {v1}
+d3324	Görevler atlandı: “{v0}” projesi oluşturulmadı
+d3325	“{v0}” alt görevi atlandı: üst görev yok
+d3326	API çağrıları Salesforce org'unuzun günlük sınırından düşer (yaklaşık 500 kayıt başına 1 çağrı).
+d3327	Kişilerin alan listesi okunamadı; standart alanlar gelir, özel alanlar eksik kalır.
+d3328	Belgeler yalnızca kişinin geçmişinde bir kayıt olarak gelir (numara, tarih, tutar, durum); HyperLevel'de fatura olmaz: fatura numarası almaz, kesinleştirilmez ve muhasebeyi değiştirmez. PDF'li orijinaller sevDesk'te kalır; aboneliği iptal etmeden önce her şeyi dışa aktarın (saklama yükümlülüğü: 8 veya 10 yıl). Taslaklar aktarılmaz.
+d3329	{v0} oluşturulmadı: bu kurulumda wiki kullanılamıyor
+d3330	Destek talepleri atlandı: bu kurulumda yardım masası yok
+d3331	“{v0}” makalesi oluşturulmadı: bu kurulumda bilgi bankası kullanılamıyor
+d3332	Kurs erişimleri yalnızca daha önce aktarılmış kurslar için oluşturulur; “Kurslar” kısmını da ekleyin.
+d3333	“{v0}” tetikleyicisinin doğrudan karşılığı yok; “Elle” olarak ayarlandı
+d3334	“Form” tetikleyicisi: lütfen huni adımını form filtresinde yeniden kurun
+d3335	Kuralda {v0} tetikleyici vardı; yalnızca ilki aktarıldı ({v1})
+d3336	Etiket bilinmiyor
+d3337	“{v0}” işlemi: etiket adı bilinmiyor
+d3338	“{v0}” işlemi not olarak aktarıldı; dizi ayrı bir taslaktır, lütfen bağlayın
+d3339	“{v0}” işlemi not olarak aktarıldı; lütfen “Kurs erişimi” adımıyla değiştirin
+d3340	E-posta işlemi: metin systeme.io'da duruyor; lütfen yeniden ekleyin
+d3341	“{v0}” işleminin karşılığı yok
+d3342	Kuralda okunabilir işlem yoktu
+d3343	Kural systeme.io'da pasifti
+d3344	“{v0}” ürününün systeme.io'da fiyat planı yok; aktarılmadı
+d3345	“{v0}” ürünü her {v1} {v2} faturalandırılıyor; HyperLevel ay ve yıl biliyor, lütfen kontrol edin

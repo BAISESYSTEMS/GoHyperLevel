@@ -1,0 +1,554 @@
+a17789	daha
+a17790	“{name}” gösterge paneli oluşturuldu
+a17791	Oluşturuluyor …
+a17792	Şablondan gösterge paneli
+a17793	Yeni gösterge paneli
+a17794	örn. Haftalık genel bakış
+a17795	Kimler görebilir
+a17796	Ya da “Şablonlar” altından hazır birini seçin.
+a17797	Boş gösterge paneli
+a17798	Henüz kendi gösterge paneliniz yok. Bir şablonla başlayın, tek tıkla hazır:
+a17799	Gösterge paneli seç
+a17800	+ Yeni gösterge paneli …
+a17801	Rapor oluştur
+a17802	Henüz kayıtlı rapor yok.
+a17803	Görünürlük
+a17804	Değiştirildi
+a17805	“{name}” silinsin mi?
+a17806	Pazartesi
+a17807	Salı
+a17808	Çarşamba
+a17809	Perşembe
+a17810	Cuma
+a17811	Cumartesi
+a17812	Pazar
+a17813	Günlük
+a17814	Her {day}
+a17815	Her ayın {n}. günü
+a17816	{when}, saat {hour}:00
+a17817	Henüz zamanlama yok. Düzenli olarak özet göndermek için bir gösterge panelinde “E-postayla” seçeneğini seçin.
+a17818	Gösterge paneli / rapor
+a17819	Ne zaman
+a17820	Alıcılar
+a17821	Son
+a17822	duraklatıldı
+a17823	sonraki gönderim:
+a17824	Önizleme
+a17825	Gönderilen
+a17826	Şimdi gönder
+a17827	Duraklat
+a17828	Devam et
+a17829	Zamanlama silinsin mi?
+a17830	Zamanlama: {name}
+a17831	E-posta önizlemesi
+a17832	Raporlar
+a17833	Tüm bölümlere ait kendi analizleriniz: gösterge paneli, rapor veya e-posta olarak.
+a17834	+ Rapor
+a17835	Gösterge panelleri
+a17836	Kütüphane
+a17837	Şablonlar
+a17838	Zamanlamalar
+a17839	en az
+a17840	en fazla
+a17841	kaldır
+a17842	+ Değer
+a17843	Değer seçin
+a17844	Değer
+a17845	Filtreyi kaldır
+a17846	Gruplamayı kaldır
+a17847	Raporu kaydet
+a17848	Raporu güncelle
+a17849	Kopya olarak kaydet
+a17850	Gösterge paneline eklendi
+a17851	Gösterge paneline ekle
+a17852	Ekle
+a17853	+ Yeni gösterge paneli
+a17854	Yeni gösterge panelinin adı
+a17855	Yeni rapor
+a17856	Kullanılabilir veri kaynağı yok.
+a17857	Rapor kaydedildi
+a17858	Widget güncellendi
+a17859	Veri kaynağı
+a17860	Gösterim
+a17861	Metrikler
+a17862	Metriği kaldır
+a17863	+ Metrik
+a17864	Grafik ilk metriği, tablo tüm metrikleri gösterir.
+a17865	Gruplama
+a17866	+ Gruplama
+a17867	Filtre
+a17868	+ Filtre
+a17869	Dönem
+a17870	Önceki dönemle karşılaştır
+a17871	Gösterge panelinde bu dönemi koru
+a17872	Alt hesaplar
+a17873	Yalnızca bu alt hesap
+a17874	Tüm alt hesaplarım (ajans)
+a17875	En fazla (ilk N)
+a17876	boş = tümü
+a17877	Rapor başlığı
+a17878	Grafiği göster
+a17879	Tabloyu göster
+a17880	Grafik
+a17881	Tablo
+a17882	CSV oluşturuldu
+a17883	Widget'ı güncelle
+a17884	Gösterge paneline git
+a17885	Kütüphaneye kaydet
+a17886	Paylaşılan rapor: Değişiklikleri lütfen kopya olarak kaydedin.
+a17887	 · önceki dönem {dates}
+a17888	Taşı (ok tuşları, Shift ile: boyut)
+a17889	Oluşturucuda düzenle
+a17890	Kayıtlı raporu aç
+a17891	Raporu aç
+a17892	Widget'ı kaldır
+a17893	Başlık
+a17894	Kaldır
+a17895	Paylaş
+a17896	Paylaşım kaydedildi
+a17897	Bu gösterge panelini kimler görebilir?
+a17898	Herkes yalnızca kendi erişebildiği alt hesap ve bölümlerin sayılarını görür.
+a17899	Paylaşımı yalnızca gösterge panelini oluşturan kişi değiştirebilir.
+a17900	Artık varsayılan değil
+a17901	Artık varsayılan gösterge paneliniz
+a17902	Varsayılanım olmaktan çıkar
+a17903	Varsayılan gösterge panelim yap
+a17904	Zamanlama oluşturuldu
+a17905	E-postayla gönder: {name}
+a17906	Ne sıklıkla
+a17907	Haftalık
+a17908	Aylık
+a17909	Haftanın günü
+a17910	Gün
+a17911	Saat
+a17912	Rapordaki dönem
+a17913	Sıklığa uygun (dün / geçen hafta / geçen ay)
+a17914	Son 7 gün
+a17915	Son 30 gün
+a17916	Bu ay
+a17917	Geçen ay
+a17918	Bu çeyrek
+a17919	Bu yıl
+a17920	Virgülle ayrılmış e-posta adresleri. Gönderim, alt hesabın e-posta gönderimi üzerinden yapılır.
+a17921	patron@firma.com, satis@firma.com
+a17922	Widget ekle
+a17923	Yeni rapor hazırla
+a17924	Kütüphaneden
+a17925	Bu gösterge paneli (artık) yok veya sizinle paylaşılmamış.
+a17926	Özel
+a17927	· güncellendi
+a17928	TV modundan çık
+a17929	Varsayılan
+a17930	Yöneticiler
+a17931	+ Widget
+a17932	E-postayla
+a17933	TV modu
+a17934	“{name}” gösterge paneli silinsin mi?
+a17935	Gösterge paneli silindi
+a17936	Bu alt hesap
+a17937	Tüm alt hesaplar
+a17938	Otomatik yenileme
+a17939	Otomatik yenileme kapalı
+a17940	Otomatik yenileme: 1 dk.
+a17941	Otomatik yenileme: 5 dk.
+a17942	Otomatik yenileme: 15 dk.
+a17943	Otomatik yenileme: saatlik
+a17944	Önceki dönemle
+a17945	Güncellendi: {time}
+a17946	Taşımak için tutamaçtan sürükleyin, boyutu sağ alt köşeden değiştirin.
+a17947	Bu gösterge panelinde henüz widget yok.
+a17948	+ Widget ekle
+a17949	Metrik
+a17950	Çizgi
+a17951	Alan
+a17952	Sütunlar
+a17953	Yığılmış
+a17954	Çubuklar
+a17955	Pasta
+a17956	Halka
+a17957	Huni
+a17958	Isı haritası
+a17959	eşittir
+a17960	eşit değildir
+a17961	şunlardan biri
+a17962	şunlardan hiçbiri
+a17963	içerir
+a17964	içermez
+a17965	ile başlar
+a17966	boş
+a17967	boş değil
+a17968	büyüktür
+a17969	en az
+a17970	küçüktür
+a17971	en fazla
+a17972	arasında
+a17973	dönem içinde
+a17974	öncesinde
+a17975	sonrasında
+a17976	evet
+a17977	hayır
+a17978	etiketi var
+a17979	etiketi yok
+a17980	Gün
+a17981	Hafta
+a17982	Ay
+a17983	Çeyrek
+a17984	Yıl
+a17985	Yalnızca ben
+a17986	Bu alt hesabın ekibi
+a17987	Tüm yöneticiler (ajans)
+a17988	Sayı alanları
+a17989	Benzersiz say
+a17990	{label} (toplam)
+a17992	{label} (min.)
+a17993	{label} (maks.)
+a17994	{label} (benzersiz)
+a17995	Hafta {week}/{year}
+a17996	{hour}:00
+a17997	Özel …
+a17998	Başlangıç
+a17999	Bitiş
+a18000	Hata {status}
+a18001	Bugün
+a18002	Dün
+a18003	Bu hafta
+a18004	Geçen hafta
+a18005	Son 90 gün
+a18006	Son 365 gün
+a18007	Geçen çeyrek
+a18008	Geçen yıl
+a18009	Son 12 ay
+a18010	Tüm zamanlar
+a18011	Önceki dönem
+a18012	Sayı
+a18013	Pzt
+a18014	Sal
+a18015	Çar
+a18016	Per
+a18017	Cum
+a18018	Cmt
+a18019	Paz
+a18020	(yok)
+a18021	Evet
+a18022	Hayır
+a18023	Atanmadı
+a18024	Kişi
+a18025	Kişi yok
+a18026	Kişi: kaynak
+a18027	Bilinmiyor
+a18028	Kişi: etiketler
+a18029	Kişi: şehir
+a18030	Kişi: ülke
+a18031	Kişi: firma
+a18032	Kişi: sorumlu
+a18033	Kişi: oluşturulma tarihi
+a18034	Bekliyor
+a18035	Gönderildi
+a18036	Teslim edildi
+a18037	Okundu
+a18038	Kaydedildi
+a18039	Başarısız
+a18040	Alındı
+a18041	E-posta
+a18042	Canlı sohbet
+a18043	WhatsApp
+a18044	Messenger
+a18045	Instagram
+a18046	Çağrı
+a18047	Taslak
+a18048	Açık
+a18049	Ödendi
+a18050	Kabul edildi
+a18051	İptal edildi
+a18052	Alacak dekontu kesildi
+a18053	Kişiler
+a18054	Müşteri adayları ve müşteriler: kaynak, sorumlular, etiketler, köken.
+a18055	Kişi sayısı
+a18056	Oluşturulma tarihi
+a18057	Son aktivite
+a18058	Kaynak
+a18059	Sorumlu
+a18060	Şehir
+a18061	Ülke
+a18062	Firma
+a18063	Etiketler
+a18064	Rahatsız etmeyin
+a18065	E-postası var
+a18066	Telefonu var
+a18067	Fırsatı var
+a18068	Müşteri mi
+a18069	Müşteri
+a18070	Müşteri değil
+a18071	İlk kaynak (ilişkilendirme)
+a18072	İlişkilendirme
+a18073	İlk ortam (ilişkilendirme)
+a18074	İlk kampanya (ilişkilendirme)
+a18075	Son kaynak (ilişkilendirme)
+a18076	Aday → fırsat
+a18077	En az bir fırsatı olan kişilerin oranı
+a18078	Aday → müşteri
+a18079	Fırsatlar
+a18080	Fırsatlar: pipeline, aşama, durum, değer (para birimi dönüştürülmez), beklenen kapanış, kayıp nedeni, kazanılma/kaybedilme tarihi ve olasılık.
+a18081	Fırsat sayısı
+a18082	Kapanış tarihi
+a18083	Kazanılma tarihi
+a18084	Kaybedilme tarihi
+a18085	Aşama değişikliği tarihi
+a18086	Beklenen kapanış
+a18087	Pipeline
+a18088	Aşama
+a18089	Durum
+a18090	Kazanıldı
+a18091	Kaybedildi
+a18092	Vazgeçildi
+a18093	Kayıp nedeni
+a18094	Belirtilmemiş
+a18095	Para birimi
+a18096	Kapanış gecikti
+a18097	Gecikmiş
+a18098	Planında
+a18099	Ağırlıklı değer
+a18100	Olasılık
+a18101	Beklenen kapanışa kalan gün
+a18102	Kapanışa kadar gün
+a18103	Yaş
+a18104	Mevcut aşamada geçen gün
+a18105	Kazanma oranı
+a18106	Kazanılan ÷ (kazanılan + kaybedilen)
+a18107	Kazanılan ciro
+a18108	Açık pipeline değeri
+a18109	Ciro tahmini (ağırlıklı)
+a18110	Açık fırsatlar × aşamalarının olasılığı
+a18111	Kaybedilen ciro
+a18112	Kaybedilen fırsatların toplamı, kayıp nedenine göre gruplayın
+a18113	Ort. kazanılan fırsat değeri
+a18114	Fırsat hızı
+a18115	Oluşturmadan kazanmaya ort. gün
+a18116	Kazanılan fırsatlar
+a18117	Kaybedilen fırsatlar
+a18118	Görevler
+a18119	Kullanıcı başına görevler, açık/tamamlanan, gecikmiş.
+a18120	Görev sayısı
+a18121	Son tarih
+a18122	Tamamlanma tarihi
+a18123	Tamamlandı
+a18124	Tamamlanana kadar gün
+a18125	Tamamlanma oranı
+a18126	Randevular
+a18127	Takvim ve duruma göre alınan randevular, gelmeme oranı.
+a18128	Randevu sayısı
+a18129	Randevu tarihi
+a18130	Randevu alma tarihi
+a18131	Takvim
+a18132	Onaylandı
+a18133	Geldi
+a18134	Gelmedi
+a18135	İptal edildi
+a18136	Kaynak
+a18137	Süre
+a18138	Ön süre
+a18139	Gelmeme oranı
+a18140	Gelmeyen ÷ (gelen + gelmeyen)
+a18141	Gelme oranı
+a18142	İptal oranı
+a18143	Mesajlar
+a18144	Kanal ve kullanıcıya göre gelen ve giden mesajlar, açılmalar ve tıklamalar.
+a18145	Mesaj sayısı
+a18146	Gönderim/alım tarihi
+a18147	Kanal
+a18148	Yön
+a18149	Gelen
+a18150	Giden
+a18151	Gönderen
+a18152	Otomatik/sistem
+a18153	Doğrudan
+a18154	Açıldı
+a18155	Tıklandı
+a18156	Makine tarafından açıldı (sayılmaz)
+a18157	Açılma oranı (e-posta)
+a18158	Tıklama oranı (e-posta)
+a18159	Konuşmalar
+a18160	Kişi başına konuşmalar: yeni, okunmamış, yıldızlı.
+a18161	Konuşma sayısı
+a18162	Başlama tarihi
+a18163	Son mesaj
+a18164	Okunmamış
+a18165	Yıldızlı
+a18166	Okunmamış mesajlar
+a18167	Çağrılar
+a18168	Yön, kullanıcı ve duruma göre çağrılar, görüşme süresiyle.
+a18169	Çağrı sayısı
+a18170	Çağrı tarihi
+a18171	Cevapsız
+a18172	Sesli mesaj
+a18173	Meşgul
+a18174	Ulaşılamadı
+a18175	İptal edildi
+a18176	Çalıyor
+a18177	Sürüyor
+a18178	Bağlanıyor
+a18179	Yanıtlanmadı
+a18180	Ekip üyesi
+a18181	Atanmamış
+a18182	Görüşme süresi
+a18183	Yanıtlanma oranı
+a18184	Görüşme dakikaları
+a18185	Faturalar ve ödemeler
+a18186	Faturalar ve teklifler: ödenen ve açık tutarlar, abonelik faturaları.
+a18187	Belge sayısı
+a18188	Fatura tarihi
+a18189	Ödeme tarihi
+a18190	Tür
+a18191	Fatura
+a18192	Teklif
+a18193	Gecikmemiş
+a18194	Abonelik faturası
+a18195	Abonelik
+a18196	Tek seferlik
+a18197	Tutar (brüt)
+a18198	Tutar (net)
+a18199	Vergi
+a18200	Ödemeye kadar gün
+a18201	Ödenen ciro
+a18202	Açık faturalar
+a18203	Gecikmiş tutarlar
+a18204	Açık olan sayısı
+a18205	Ürüne göre ciro
+a18206	Fatura kalemleri (ürünler/hizmetler), miktar ve net ciroyla.
+a18207	Kalem sayısı
+a18208	Ürün/kalem
+a18209	(adsız)
+a18210	Fatura durumu
+a18211	Miktar
+a18212	Ciro (net)
+a18213	Ödenen ciro (net)
+a18214	Abonelikler (MRR)
+a18215	Yinelenen faturalar, aylığa çevrilmiş.
+a18216	Abonelik sayısı
+a18217	Oluşturulma tarihi
+a18218	Sonraki fatura
+a18219	Aralık
+a18220	Üç aylık
+a18221	Yıllık
+a18222	Aktif
+a18223	Sona erdi
+a18224	Aylık değer
+a18225	Aktif aboneliklerin aylık yinelenen cirosu (brüt)
+a18226	Aktif abonelikler
+a18227	Kampanyalar
+a18228	Kampanya başına alıcılar: gönderilen, açılan, tıklanan.
+a18229	Gönderim tarihi
+a18230	Kampanya
+a18231	Alıcı durumu
+a18232	Atlandı
+a18233	Açılma oranı
+a18234	Tıklama oranı
+a18235	Makine tarafından tıklandı (sayılmaz)
+a18236	Form gönderimleri
+a18237	Form başına gönderimler ve kaçının fırsata ve müşteriye dönüştüğü.
+a18238	Form gönderimleri
+a18239	Alınma tarihi
+a18240	Form
+a18241	Kişiler (benzersiz)
+a18242	Fırsata dönüşüm
+a18243	Fırsatı olan gönderenlerin oranı
+a18244	Müşteriye dönüşüm
+a18245	Kazanılan fırsatı veya ödenmiş faturası olan gönderenlerin oranı
+a18246	İlişkilendirme (temas noktaları)
+a18247	Kanal, kaynak, kampanya ve huniye göre ziyaretler, formlar, randevular ve satın almalar.
+a18248	Temas noktaları
+a18249	Zaman
+a18250	Ziyaret
+a18251	Randevu
+a18252	Sohbet
+a18253	Satın alma
+a18254	Yönlendiren
+a18255	Ortam
+a18256	Giriş sayfası
+a18257	Huni
+a18258	Kişiyle eşleşen
+a18259	Ziyaretçiler (benzersiz)
+a18260	Satış ortağı komisyonları
+a18261	Ortak, program ve duruma göre komisyonlar.
+a18262	Komisyonlar
+a18263	Onay tarihi
+a18264	Ödeme tarihi
+a18265	Ortak
+a18266	Program
+a18267	Beklemede
+a18268	Onaylandı
+a18269	Ödenen
+a18270	Geçersiz
+a18271	Satış
+a18272	Yinelenen
+a18273	Ters ibraz
+a18274	Elle
+a18275	Komisyon
+a18276	Ciro matrahı
+a18277	Kurs kayıtları
+a18278	Kurs başına katılımcılar, başlayan ve tamamlayan.
+a18279	Kayıtlar
+a18280	Kayıt tarihi
+a18281	Son aktivite
+a18282	Kurs
+a18283	Erişim kaldırıldı
+a18284	Erişim yolu
+a18285	Başlandı
+a18286	Başlanmadı
+a18287	Tamamlandı
+a18288	Tamamlanmadı
+a18289	Tamamlama oranı
+a18290	Başlama oranı
+a18291	Alt hesap
+a18292	Satış
+a18293	Aşamaya göre pipeline değeri, kazanma oranı, ağırlıklı ciro tahmini ve fırsat hızı.
+a18294	Aşamaya göre pipeline değeri
+a18295	Aşamaya göre ciro tahmini
+a18296	Aylara göre kazanılan ciro
+a18297	Beklenen kapanış ayına göre tahmin
+a18298	Nedene göre kaybedilen fırsatlar
+a18299	Sorumluya göre fırsatlar
+a18300	Pazarlama
+a18301	Kaynağa göre müşteri adayları, kampanya performansı ve form dönüşümü.
+a18302	Yeni müşteri adayları
+a18303	Kampanya açılma oranı
+a18304	Kaynağa göre müşteri adayları
+a18305	Haftalara göre müşteri adayları
+a18306	Kampanya performansı
+a18307	Form dönüşümü
+a18308	Ciro
+a18309	MRR, ay ve ürüne göre ciro, açık ve gecikmiş faturalar.
+a18310	Bunun gecikmiş kısmı
+a18311	Aylara göre ciro
+a18312	Müşteriye göre açık faturalar
+a18313	Aralığa göre MRR
+a18314	Aktivite
+a18315	Kullanıcıya göre çağrılar, mesajlar ve görevler, yoğun saatler.
+a18316	Giden mesajlar
+a18317	Tamamlanan görevler
+a18318	Çağrı yanıtlanma oranı
+a18319	Kullanıcıya göre çağrılar
+a18320	Kanala göre mesajlar
+a18321	Kullanıcıya göre görevler
+a18322	Haftanın gününe ve saate göre gelen mesajlar
+a18323	Takvime göre alınan randevular, gelmeme oranı ve doluluk.
+a18324	Takvime göre randevular
+a18325	Haftalara göre randevular
+a18326	Takvime göre gelmeme oranı
+a18327	Haftanın gününe ve saate göre randevular
+a18328	Hata bildirimleri
+a18329	Tüm kullanıcıların hata bildirimleri, soruları ve otomatik kaydedilen hataları (destek alt hesabı)
+a18330	Bildirim sayısı
+a18331	Hata
+a18332	Soru
+a18333	Otomatik kaydedildi
+a18334	Önem derecesi
+a18335	Küçük
+a18336	Rahatsız ediyor
+a18337	Engelliyor
+a18338	Kritik
+a18339	Tekrar sayısı
+a18340	Etkilenen kullanıcılar
+a18341	Çözülme oranı
+a18342	Ort. çözüm süresi (gün)
+a18343	Toplam tekrar sayısı

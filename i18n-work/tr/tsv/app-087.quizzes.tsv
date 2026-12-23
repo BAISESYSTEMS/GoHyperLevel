@@ -1,0 +1,240 @@
+a17489	Tek doğru yanıt
+a17490	Birden fazla doğru yanıt
+a17491	Doğru veya yanlış
+a17492	Geçtikten sonra
+a17493	Her denemeden sonra
+a17494	Hiçbir zaman
+a17495	Kurs tamamlandığında
+a17496	Belirli bir quiz geçildiğinde
+a17497	Yalnızca elle
+a17498	Geçti
+a17499	Lütfen düzeltin
+a17500	Kaldı
+a17501	Metin ve/veya dosya
+a17502	Yalnızca metin
+a17503	Yalnızca dosya
+a17504	Soru
+a17505	Yukarı taşı
+a17506	Aşağı taşı
+a17507	Tür
+a17508	Soru *
+a17509	Doğru yanıt
+a17510	Yanıt {v0} doğru
+a17511	Yanıt {v0}
+a17512	Yanıtı kaldır
+a17513	+ Yanıt
+a17514	İfade …
+a17515	Doğru yanıtlar (her satıra bir tane)
+a17516	Büyük/küçük harf, sondaki noktalama ve boşluklar önemli değildir. Boş = her yanıtı elle kontrol edersiniz.
+a17517	Her zaman elle kontrol et
+a17518	Puan ve açıklama
+a17519	Puan
+a17520	Açıklama (denemeden sonra gösterilir)
+a17521	Lütfen kurs ve ders seçin.
+a17522	En az bir soru.
+a17523	Her sorunun bir metni olmalı.
+a17524	Quiz kaydedildi
+a17525	Quiz: {title}
+a17526	Yeni quiz
+a17527	Kurs *
+a17528	Kurs seçin …
+a17529	Ders *
+a17530	Quiz bu dersin içeriğinin yerine geçer. Dersi önceden kursta oluşturun.
+a17531	Ders seçin …
+a17532	Önce kurs seçin
+a17533	1. modül bilgi testi
+a17534	Giriş ve kurallar
+a17535	Giriş metni (isteğe bağlı)
+a17536	Geçme notu (%)
+a17537	Deneme hakkı (0 = sınırsız)
+a17538	Çözümleri göster
+a17539	Quiz geçilene kadar sonraki ders kilitli kalır
+a17540	Soruları ve yanıtları karıştır
+a17541	Sorular ({length})
+a17542	+ Soru
+a17543	{name} adlı kişinin tüm denemeleri sıfırlansın mı? Kişi quize yeniden başlayabilir.
+a17544	Denemeler sıfırlandı
+a17545	Denemeler: {title}
+a17546	Sıfırla
+a17547	· Deneme
+a17548	Quizi henüz kimse denemedi.
+a17549	“{title}” quizi tüm denemeleriyle silinsin mi? Ders boş kalır.
+a17550	Quiz silindi
+a17551	Quizler
+a17552	Quiz, sorulardan oluşan bir derstir. Kendisi puanlar ve isterseniz geçilene kadar sonraki dersi kilitler.
+a17553	incelenecek
+a17554	Denemeler
+a17555	{max_attempts} deneme hakkı
+a17556	· sonraki dersi kilitler
+a17557	Kişi
+a17558	İlk quizi oluştur
+a17559	Henüz quiz yok. Kursunuzun bir dersinde oluşturun.
+a17560	Quiz ve sertifikalar
+a17561	Bilgiyi sınayın, ödevleri değerlendirin ve sertifika düzenleyin; hepsi doğrudan kurslarınızda.
+a17562	Kurslara git
+a17563	Şimdi incele
+a17564	Ödevler
+a17565	İncele
+a17566	Sertifikalar
+a17567	Dosya okunamadı
+a17568	seçildi ✓
+a17569	Lütfen quizi seçin.
+a17570	Şablon kaydedildi
+a17571	Sertifika: {name}
+a17572	Yeni sertifika şablonu
+a17573	Önizleme (PDF)
+a17574	Şablonun adı
+a17575	Geçerli kurs
+a17576	Boş = kendi şablonu olmayan tüm kurslar.
+a17577	Tüm kurslar
+a17578	Düzenle
+a17579	Quiz
+a17580	Quiz seçin …
+a17581	Şablon aktif
+a17582	Tasarım
+a17583	Adın üstündeki satır
+a17584	Adın altındaki metin
+a17585	Yer tutucular: {{course}} kurs, {{name}} ad, {{date}} tarih, {{score}} sonuç
+a17586	Düzenleyen (firma)
+a17587	İmza: ad
+a17588	İmza: unvan
+a17589	Vurgu rengi
+a17590	Biçim
+a17591	Yatay
+a17592	Dikey
+a17593	Numara aralığı
+a17594	Logo (PNG veya JPG)
+a17595	İmza görseli (PNG veya JPG)
+a17596	Alt bilgi (isteğe bağlı)
+a17597	Sertifikada quiz sonucunu belirt
+a17598	Düzenlenince PDF linki ve doğrulama sayfasıyla e-postayla gönder
+a17599	Sertifika düzenle
+a17600	Kişi ara *
+a17601	Ad veya e-posta
+a17602	Değiştir
+a17603	Şablon
+a17604	Boş = kursun şablonu.
+a17605	Varsayılan
+a17606	“{name}” şablonu silinsin mi? Daha önce düzenlenen sertifikalar geçerli kalır.
+a17607	Şablon silindi
+a17608	{number} numaralı sertifika iptal edilsin mi? Doğrulama sayfası onu geçersiz olarak gösterir. Neden (isteğe bağlı):
+a17609	Sertifika iptal edildi
+a17610	E-posta gönderildi
+a17611	Şablonlar
+a17612	Tasarım ve zamanlama. Şablon olmadan kurs sertifika düzenlemez.
+a17613	+ Şablon
+a17614	tüm kurslar
+a17615	İlk şablonu oluştur
+a17616	Henüz şablon yok, sertifika düzenlenmiyor.
+a17617	Düzenlenen sertifikalar
+a17618	Her birinin bir numarası, PDF'i ve herkese açık bir doğrulama sayfası vardır.
+a17619	Elle düzenle
+a17620	Doğrulama sayfası
+a17621	Yeniden gönder
+a17622	İptal et
+a17623	· iptal edildi: {revoked_reason}
+a17624	Henüz sertifika düzenlenmedi.
+a17625	İpucu: Bir kurs için şablon oluşturun, “Kurs tamamlandığında” seçeneğini seçin ve önizlemeye bakın. Sonrasında kurs sertifikaları kendiliğinden düzenler.
+a17626	Ödev kaydedildi
+a17627	Ödev: {title}
+a17628	Yeni ödev
+a17629	Ödev bu dersin içeriğinin yerine geçer.
+a17630	Uygulama ödevi: konseptiniz
+a17631	Talimatlar
+a17632	Markdown kullanılabilir: **kalın**, listeler, linkler.
+a17633	Teslim
+a17634	Ders ancak teslim geçer not alınca tamamlanmış sayılır
+a17635	Ödev geçilene kadar sonraki ders kilitli kalır
+a17636	Geri bildirim gönderildi
+a17637	Kişiye geri bildirim (isteğe bağlı)
+a17638	Teslimler: {title}
+a17639	· Teslim
+a17640	Dosya
+a17641	Geri bildirim:
+a17642	Henüz teslim yok.
+a17643	“{title}” ödevi tüm teslimleriyle silinsin mi?
+a17644	Ödev silindi
+a17645	Katılımcılar metin veya dosya teslim eder; siz inceler ve geri bildirim verirsiniz.
+a17646	+ Yeni ödev
+a17647	Teslimler (
+a17648	geçti ·
+a17649	inceleme bekliyor
+a17650	İlk ödevi oluştur
+a17651	Henüz ödev yok. Kursunuzun bir dersinde oluşturun.
+a17652	Puanlama kaydedildi
+a17653	, deneme
+a17654	(yanıt yok)
+a17655	Beklenen:
+a17656	Not:
+a17657	✓ Doğru
+a17658	✕ Yanlış
+a17659	Geri bildirim (isteğe bağlı)
+a17660	Puanlamayı tamamla
+a17661	Quizlerdeki kısa yanıtlar
+a17662	Elle puanladığınız yanıtlar. Quiz sonucu ancak bundan sonra kesinleşir.
+a17663	Sizi bekleyen kısa yanıt yok.
+a17664	Ödev teslimleri
+a17665	Teslimi inceleyin ve geri bildirim verin.
+a17666	, teslim
+a17667	Sizi bekleyen teslim yok.
+a17668	Hepsi incelendi. Yeni bir şey gelince bildirim alırsınız.
+a17669	Tüm değerlendirmeler
+a17670	5 üzerinden {n}
+a17671	Dönem
+a17672	Son 30 gün
+a17673	Son 90 gün
+a17674	Geçen yıl
+a17675	Ort. memnuniyet
+a17676	{count} değerlendirme
+a17677	Memnun (4–5)
+a17678	Yanıt oranı
+a17679	{sent} anket gönderildi
+a17680	Dağılım
+a17681	5 üzerinden {n}: {v0}
+a17682	Değerlendirme
+a17683	Destek talebi
+a17684	Sorumlu
+a17685	Henüz değerlendirme yok. Bir destek talebi çözüldükten sonra kişiye otomatik olarak bir link gider (Ayarlar → Destek → Memnuniyet).
+a17686	NPS anketini düzenle
+a17687	Yeni NPS anketi
+a17688	Ad (dahili)
+a17689	NPS Sonbahar
+a17690	Kanal
+a17691	Bu etiketlerden birine sahip kişilere
+a17692	Konu
+a17693	Mesaj
+a17694	Soru (anket sayfasında)
+a17695	…veya akıllı listeden
+a17696	– yok –
+a17697	Yanıtlar: {name}
+a17698	Henüz yanıt yok.
+a17699	“{name}” anketi şimdi uyan tüm kişilere gönderilsin mi? Daha önce alanlar tekrar almaz.
+a17700	{queued} kişiye gönderilecek (hedef kitlede {audience} kişi).
+a17701	+ NPS anketi
+a17702	Etiketler: {v0}
+a17703	Akıllı liste
+a17704	hedef kitle yok
+a17705	gönderiliyor
+a17706	NPS
+a17707	Destekleyen {promoters}, pasif {passives}, eleştiren {detractors}
+a17708	Yeni kişilere gönder
+a17709	Yanıtlar
+a17710	“{name}” yanıtlarıyla birlikte silinsin mi?
+a17711	İlk NPS anketini oluştur
+a17712	Net Promoter Score: müşterilerinize e-posta veya SMS ile sizi tavsiye etme olasılıklarını sorun.
+a17713	Anketler
+a17714	Çözülen destek talepleri sonrası memnuniyet (CSAT) ve tavsiye (NPS)
+a17715	{max} puandan {score} puan
+a17716	{n} soru · geçme notu %{percent}
+a17717	sınırsız
+a17718	{attempts} deneme · {passed} geçti
+a17719	{n} sertifika düzenlendi
+a17720	{{nps_link}} kişiye özel anket linkine dönüşür; ayrıca {{contact.first_name}}, {{location.name}}. “Rahatsız etmeyin” olarak işaretli kişilere hiçbir şey gitmez.
+a17721.one	{n} kişi
+a17721.other	{n} kişi
+a17722	İndir: {name}
+a17723.one	{n} teslim incelemenizi bekliyor.
+a17723.other	{n} teslim incelemenizi bekliyor.
+a17724	{promoters} destekleyen (9–10) · {passives} pasif · {detractors} eleştiren (0–6) · {total} kişiden {n} tanesi yanıt verdi
+a17725	Memnuniyet (CSAT)
+a17726	Tavsiye (NPS)

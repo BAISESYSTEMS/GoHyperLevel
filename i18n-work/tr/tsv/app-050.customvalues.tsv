@@ -1,0 +1,50 @@
+a11616	Özel değerler
+a11617	+ Yeni değer
+a11618	Bu alt hesabın genel yer tutucuları, örn. telefon numarası, çalışma saatleri veya indirim kodu. Değeri burada değiştirin; yer tutucuyu kullanan tüm e-posta, SMS, iş akışı, belge ve sayfalarda da değişir.
+a11619.one	Snapshot'tan gelen {n} değer içeriğinizi bekliyor.
+a11619.other	Snapshot'tan gelen {n} değer içeriğinizi bekliyor.
+a11620	Tümünü göster
+a11621	Ara…
+a11622	Ara
+a11623	Klasör
+a11624	Tüm klasörler
+a11625	İlk değeri oluştur
+a11626	Henüz özel değer yok.
+a11627	Klasörsüz
+a11628	Değer eksik
+a11629	(boş)
+a11630	Düzenle
+a11631	Sil
+a11632	“{name}” silinsin mi? Yer tutucuyu kullanan metinlerde bu yerde artık hiçbir şey görünmez.
+a11633	Oluşturuldu
+a11634	Kaydedildi
+a11635	Yeni özel değer
+a11636	Özel değeri düzenle
+a11637	Kaydet
+a11638	Ad
+a11639	örn. Telefon destek hattı
+a11640	Anahtar
+a11641	Metinde: {placeholder}
+a11642	Değer
+a11643	Klasör (isteğe bağlı)
+a11644	örn. İletişim
+a11645	Not (isteğe bağlı)
+a11646	Snapshot'ta yanında durur; müşteriniz buraya ne yazılacağını anlar.
+a11647	Değeri snapshot'a dahil et (yoksa yalnızca yer tutucu)
+a11648	Deneyin
+a11649	Bizi arayın:
+a11650	Yer tutuculu metin
+a11651	Önizleme
+a11652	Form hedefi “Özel değeri ayarla”
+a11653	Bir form alanı, gönderildiğinde bir özel değerin üzerine yazar; örn. ekibin haftanın kampanya kodunu belirlediği dahili bir form. Girdi dışarıdan gelir: bunu yalnızca kontrolünüzdeki formlarda kullanın.
+a11654	Form seç
+a11655	Form
+a11656	Alan seç
+a11657	Alan
+a11658	Özel değer seç
+a11659	Özel değer
+a11660	Hedef ekle
+a11661	Hedef eklendi
+a11662	Hedefi sil
+a11663	{form} → {field}, {key} değerini ayarlar
+a11664	telefon_hatti

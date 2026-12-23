@@ -1,0 +1,171 @@
+s5018	Bu teklif gönderilmeden önce dahili onay gerektiriyor ({v0})
+s5019	Dahili onay hâlâ bekleniyor ({v0})
+s5020	Teklif onaydan sonra değiştirildi, lütfen yeniden onaylatın ({v0})
+s5021	Net toplam {v0}, {v1} sınırının üzerinde
+s5022	İndirim {v0}, {v1} sınırının üzerinde
+s5023	Net toplam {v0}, {v1} sınırının üzerinde; indirim {v2}, {v3} sınırının üzerinde
+s5024	Ajans henüz Enable Banking kurulumunu yapmadı (Muhasebe → Banka → Banka bağla → Ajans)
+s5025	Nango henüz kurulmadı: Ajans → Entegrasyonlar → Kurulum → Nango.
+s5026	{v0} geçersiz görünüyor (örn. {v1})
+s5027	Webhook signing secret
+s5028	Sunucu API token'ı
+s5029	Configuration set (teslimat bildirimleri için)
+s5030	SNS topic ARN (yalnızca bu bildirimleri kabul et)
+s5031	Gönderim alan adı
+s5032	Bölge
+s5033	Gönderen (numara veya ad, en fazla 11 karakter)
+s5034	+4930… veya firma
+s5035	İmza gizli anahtarı (webhook'lar)
+s5036	Workspace ID
+s5037	SMS kanalı ID
+s5038	Signature secret (imzalı webhook'lar)
+s5039	Zaten bu dizide
+s5040	“Rahatsız etmeyin” açık
+s5041	E-posta adresi yok
+s5042	Rıza yok
+s5043	Rıza henüz onaylanmadı (çift onay bekleniyor)
+s5044	Reklama izin yok: {v0}
+s5045	Rıza geri çekildi
+s5046	Kanıtlanmış rıza yok (yalnızca rızası onaylanmış kişiler)
+s5047	Rızanın onay süresi doldu
+s5048	Geçerli rıza yok
+s5049	“Rahatsız etmeyin” (DND) açık
+s5050	Gönderen: ad eksik (Ayarlar → Alt hesap)
+s5051	Gönderen: cadde/sokak eksik, lütfen adresi Ayarlar → Faturalar altında tamamlayın
+s5052	Gönderen: posta kodu eksik (Ayarlar → Faturalar)
+s5053	Gönderen: şehir eksik (Ayarlar → Faturalar)
+s5054	Gönderen: vergi numarası veya USt-IdNr. eksik (Ayarlar → Faturalar)
+s5055	Gönderen: irtibat kişisinin telefon numarası eksik (XRechnung için zorunlu; Ayarlar → Faturalar)
+s5056	Gönderen: irtibat kişisinin e-postası eksik (XRechnung için zorunlu; Ayarlar → Faturalar)
+s5057	Müşteri: ad eksik
+s5058	Müşteri: cadde/sokak eksik
+s5059	Müşteri: posta kodu eksik
+s5060	Müşteri: şehir eksik
+s5061	IBAN eksik (Ayarlar → Faturalar), XRechnung için ödeme bilgileri gerekir
+s5062	Müşteri: e-posta adresi eksik (alıcının elektronik adresi zorunludur)
+s5063	USt-IdNr. belirtilmedi
+s5064	“{v0}” geçerli bir AB USt-IdNr. ülke kodu değil (örn. DE, AT, FR, NL)
+s5065	Biçim, {v0} ülke kodlu bir USt-IdNr. ile uyuşmuyor
+s5066	Alman USt-IdNr. numarasının kontrol basamağı hatalı
+s5067	Biçim: ana adres (2–12 rakam), isteğe bağlı -alt adres, -kontrol basamakları (örn. 04011000-1234512345-35)
+s5068	Kontrol basamakları hatalı (beklenen: {v0})
+s5069	Leitweg-ID: {v0}
+s5070	Leitweg-ID: {v0}, lütfen müşterinize sorun
+s5071	Her kalemin bir açıklaması olmalı
+s5072	“{v0}” seçiliyken kalemler KDV içeremez (%0)
+s5073	“{v0}” seçiliyken vergi notu zorunludur (örn. “{v1}”)
+s5074	Vergi notunda hâlâ “…” yer tutucusu var, lütfen ilgili hükmü girin (örn. Nr. 21b)
+s5075	“{v0}” seçiliyken USt-IdNr. numaranız fatura ayarlarında kayıtlı olmalı
+s5076	“{v0}” seçiliyken müşterinin USt-IdNr. numarası zorunludur
+s5077	Her iki USt-IdNr. de Almanya'ya ait; reverse charge / AB içi teslim yalnızca başka bir ülkedeki müşteriler için uygundur
+s5078	Nihai faturada düşülmüş ara fatura yok
+s5079	Gönderen: tam adres (cadde/sokak, posta kodu, şehir) eksik
+s5080	Gönderen: vergi numarası veya USt-IdNr. eksik (§ 14 UStG uyarınca zorunlu bilgi)
+s5081	Alıcı: ad eksik
+s5082	Alıcı: adres (cadde/sokak, posta kodu, şehir) eksik, 250 € ve üzerinde zorunlu
+s5083	Standart vergilendirme (%19 / %7)
+s5084	Küçük işletme (§ 19 UStG)
+s5085	Reverse charge (verginin borçlusu alıcıdır)
+s5086	AB içi teslim (KDV'den istisna)
+s5087	Üçüncü ülkeye ihracat (KDV'den istisna)
+s5088	Diğer KDV istisnası (§ 4 UStG)
+s5089	KDV yuvarlaması nedeniyle alacak dekontunun tutarı {v0}, açık kalan tutar {v1} (lütfen elle kapatın)
+s5090	Vade
+s5091	Boyut
+s5092	Yazı boyutu
+s5093	Kenar çubuğu stili
+s5094	En-boy oranı
+s5095	Çözüm
+s5096	Anahtar kelimeler
+s5097	Gecikme
+s5098	Puan azalması (%)
+s5099	Puan azalması: gün
+s5100	En yüksek değer
+s5101	En yüksek devir
+s5102	Son tarih
+s5103	Sorumlular
+s5104	Ödeme alıcısının adı
+s5105	Ön bildirim süresi (gün)
+s5106	Ön bildirimin konusu
+s5107	Ön bildirimin metni
+s5108	Talimat linkinin geçerliliği (gün)
+s5109	İade edilen borçlandırma ücreti (sent)
+s5110	Konuşma tanıma dili
+s5111	Kayıtta eklenen etiketler
+s5112	Odanın adı
+s5113	Kaydın adı
+s5114	Bekleme odası metni
+s5115	Bitişten sonraki metin
+s5116	Başlangıçlar arası süre (dakika)
+s5117	Oturum başına kontenjan
+s5118	Başladıktan sonra giriş (dakika)
+s5119	Yüzey
+s5120	Eğrilik
+s5121	Çakışma kontrolü takvimleri
+s5122	Outlook takvimi
+s5123	Google Takvim
+s5124	Kie görev uç noktası
+s5125	Sorgu yolu
+s5126	Güvenlik incelemesi
+s5127	İkinci görüş
+s5128	fırsat alanları için lütfen bir pipeline seçin
+s5129	aşama bu pipeline'a ait değil
+s5130	{v0}: zorunlu “{v1}” özelliği eşleştirmede eksik
+s5131	{v0}: {v1} ile {v2} arasında bir sayı
+s5132	{v0}: yanıt JSON değil
+s5133	{v0}: geçersiz yanıt
+s5134	{v0}: giriş reddedildi
+s5135	{v0}: lütfen /api/v1/… gibi bir yol belirtin
+s5136	{v0}: yalnızca https:// kullanılabilir (tarayıcılar karışık içeriği engeller)
+s5137	{v0} erişim bilgilerini reddediyor (401), lütfen kontrol edin
+s5138	MCP sunucusu {v0} isteğine zamanında yanıt vermedi.
+s5139	Formülde “{v0}” eksik
+s5140	En düşük seviye: 1 ile {v0} arası
+s5141	Son günlerde aktif: 1 ile {v0} arası
+s5142	Şu kadar gündür aktif değil: 1 ile {v0} arası
+s5143	Yeşil eşiği: {v0} ile {v1} arası
+s5144	Sarı eşiği: {v0} ile {v1} arası
+s5145	Puan düşüşü: {v0} ile {v1} arası
+s5146	Aktivitesiz gün: {v0} ile {v1} arası
+s5147	Vergi oranı: {v0} ile {v1} arası
+s5148	En uzun süre (dakika): {v0} ile {v1} arası
+s5149	En fazla konuşma turu: {v0} ile {v1} arası
+s5150	Klip sayısı: {v0}–{v1}
+s5151	En az uzunluk (saniye): {v0}–{v1}
+s5152	En fazla uzunluk (saniye): {v0}–{v1}
+s5153	Altyazılar: {v0}
+s5154	Kanca stili: {v0}
+s5155	Sonucun indirilmesi: {v0}
+s5156	Referans dosyası: {v0}
+s5157	kie.ai (görev): {v0}
+s5158	kie.ai (sorgu): {v0}
+s5159	Trustpilot girişi: {v0}
+s5160	Plan geçerli bir JSON değil.
+s5161	Eklenti geçerli bir JSON değil.
+s5162	İnceleme geçerli bir JSON değil.
+s5163	Tanım geçerli bir JSON değil.
+s5164	Maliyet oranlarını yalnızca yönetim görür
+s5165	Maliyet oranlarını yalnızca yönetim değiştirir
+s5166	Bütçeleri yalnızca yönetim değiştirir
+s5167	Bütçeleri yalnızca yönetim kaldırır
+s5168	Kârlılığı yalnızca yönetim görür
+s5169	Konuşmalar
+s5170	Takvimler
+s5171	Kişiler
+s5172	Görevler ve projeler
+s5173	Kampanyalar ve şablonlar
+s5174	Otomasyonlar
+s5175	Huniler ve siteler
+s5176	Kurslar ve üye alanı
+s5177	Formlar
+s5178	Faturalar ve ürünler
+s5179	Değerlendirmeler
+s5180	Destek (destek talepleri, bilgi bankası, anketler)
+s5181	Canvas (beyaz tahtalar ve tasarım)
+s5182	Muhasebe (belgeler, muhasebe kayıtları, raporlar)
+s5183	Stok ve satın alma
+s5184	Personel (çalışanlar, izinler)
+s5185	Wiki ve belgeler
+s5186	Ekip sohbeti
+s5187	Office (belgeler, e-tablolar, sunumlar, PDF)
+s5188	Alt hesap ayarları

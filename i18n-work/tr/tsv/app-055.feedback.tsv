@@ -1,0 +1,269 @@
+a12064	Görsel okunamadı
+a12065	Dosya okunamadı
+a12066	Görsel çok büyük
+a12067	Ekran görüntüsü
+a12068	Ekran görüntüsünü kaldır
+a12069	Ekran görüntüsü yapıştırın (
+a12070	Ctrl
+a12071	), dosya seçin
+a12072	veya ekranı yakalayın
+a12073	– isteğe bağlı
+a12074	Dosya seç
+a12075	Ekranı yakala
+a12076	Görsel hazırlanıyor…
+a12077	yok
+a12078	Tanılama verileri
+a12079	birlikte gönderilecek
+a12080	– tümü kaldırıldı
+a12081	Gizle
+a12082	Görüntüle
+a12083	Geri yükle
+a12084	Tümünü kaldır
+a12085	Kaldır: {v0}
+a12086	Yalnızca teknik bilgiler; form içeriği, şifre veya anahtar yok. Hatayı hızlıca bulmamıza yardımcı olur.
+a12087	Ajans yöneticisi
+a12088	Müşteri girişi
+a12089	Lütfen isteğinize bir başlık verin
+a12090	Lütfen sorunuzu yazın
+a12091	Lütfen ne olduğunu kısaca anlatın
+a12092	Teşekkürler!
+a12093	İsteğiniz istek listesinde
+a12094	{v0} bize ulaştı
+a12095	Soru
+a12096	Geri bildirim
+a12097	Artık başkaları ona oy verebilir.
+a12098	Talep numarası
+a12099	– ekip yanıt verdiğinde veya durum değiştiğinde size haber verilir.
+a12100	İsteği görüntüle
+a12101	“Geri bildirimlerim” bölümünde görüntüle
+a12102	İstek gönder
+a12103	Soru sor
+a12104	Hata bildir
+a12105	Gönderiliyor…
+a12106	Tür
+a12107	örn. Faturadan doğrudan randevu almak
+a12108	Neyi başarmak istiyorsunuz? Buna ne sıklıkla ihtiyacınız var?
+a12109	Bölüm
+a12110	İstekler, adınız ve alt hesabınız olmadan tüm kullanıcılara görünür. Başkaları oy verebilir.
+a12111	Sorunuz
+a12112	Ne oldu?
+a12113	Nasıl … yapabilirim?
+a12114	örn. Bir kişiyi kaydederken yükleme simgesi hiç durmuyor.
+a12115	Ne bekliyordunuz?
+a12116	Yeniden oluşturma adımları
+a12117	Ne kadar kötü?
+a12118	Ayarlar
+a12119	Hataları otomatik bildir
+a12120	– tarayıcıdaki teknik hatalar içerik olmadan ekibe iletilir
+a12121	(yöneticiler için varsayılan)
+a12122	Ekip yanıt verdiğinde veya durum değiştiğinde e-posta
+a12123	Push bildirimlerini Ayarlar → Hesabım altından ayarlarsınız.
+a12124	Geri bildirimlerim
+a12125	Hata bildirimleriniz, sorularınız ve istekleriniz; durumları ve ekibin yanıtlarıyla.
+a12126	İstek listesi
+a12127	{v0} · güncelleme: {v1}
+a12128	· Sürüm {version}
+a12129	· birleştirildi: #{number}
+a12130	Yeni
+a12131	Henüz geri bildirim yok. Çalışmayan bir şey mi fark ettiniz? Ekran görüntüsüyle tek tıkla bildirin.
+a12132	Şu anda burada bir şey yok.
+a12133	Henüz yanıt yok; size haber verilecek.
+a12134	Durum:
+a12135	Ekran görüntüsünü aç
+a12136	Ekip için ek bilgiler…
+a12137	Gönderildi
+a12138	Gönderilen tanılama verileri
+a12139	“Geri bildirimlerim” bölümüne git
+a12140	← Geri bildirimlerim
+a12141	{v0} · bildirim: {v1}
+a12142	· Android uygulaması
+a12143	Yeniden aç
+a12144	Bu geri bildirim şununla
+a12145	birleştirildi; bilgilendirmeler oradan gelecek.
+a12146	Uygulandı
+a12147	Çözüldü
+a12148	· sürüm:
+a12149	Ekibin gerekçesi:
+a12150	Hata
+a12151	Geri bildiriminiz
+a12152	Otomatik kaydedildi, ayrıntıları ekip görür.
+a12153	Beklenen
+a12154	Adımlar
+a12155	Geçmiş
+a12156	Geri bildirimi yeniden aç
+a12157	Yeniden açıldı
+a12158	Hâlâ ne çalışmıyor?
+a12159	Tanılama verisi yok
+a12160	– bildiren kişi kaldırdı
+a12161	Tarayıcı, web'in daha eski bir sürümüyle çalışıyordu (sayfa yeniden yüklenmemiş).
+a12162	ekran
+a12163	Hata mesajı ve stack
+a12164	Tarayıcıdaki son hatalar ({length})
+a12165	Başarısız istekler ({length})
+a12166	Ağ
+a12167	Son oluşumlar ({length})
+a12168	İstek
+a12169	Hatalar ve istekler
+a12170	Oylar
+a12171	oluştu
+a12172	Kullanıcılar
+a12173	Bildirenler
+a12174	Alt hesaplar
+a12175	{version} sürümünde uygulandı
+a12176	{version} sürümünde çözüldü
+a12177	Mükerrer, aslı:
+a12178	Mükerrerler:
+a12179	Mükerrer olarak, aslı …
+a12180	Tamamlandığı sürüm …
+a12181	Çözüldüğü sürüm …
+a12182	Herkese açık yanıtla
+a12183	Reddet
+a12184	Yeniden görünür
+a12185	Gizlendi
+a12186	İstek listesinde göster
+a12187	İstek listesinden gizle
+a12188	Etkilenen kullanıcılar
+a12189	etkilendi
+a12190	Etkilenen alt hesaplar ({length})
+a12191	Oy verildi ({votes})
+a12192	Ekran görüntüleri ({length})
+a12193	Tanılama
+a12194	Yorumlar ve yanıtlar (herkese açık)
+a12195	Bildiren kişinin gördüğü
+a12196	Mükerrer olarak işaretle
+a12197	Birleştirildi
+a12198	Birleştir
+a12199	, oylar
+a12200	ve oluşumlar asıl kayda taşınır ve bilgilendirmeler oradan yapılır. Bu destek talebi “Mükerrer” olur.
+a12201	Aslını ara (başlık veya #numara)
+a12202	#12 veya anahtar kelime
+a12203	Kaydedildi, bildirenlere haber verilecek
+a12204	Kaydet ve bilgilendir
+a12205	Sürüm
+a12206	örn. 2.4.1, “Yenilikler” bölümünde görünür
+a12207	“Yenilikler” için satır (isteğe bağlı)
+a12208	Metin yoksa orada isteğin başlığı görünür.
+a12209	Metin yoksa hata yalnızca “hata düzeltmesi” olarak sayılır; geri bildirim başlıkları gizli kalır.
+a12210	Zaten yayında (aksi halde durum “Çözüldü”)
+a12211	Hata raporu olan etkilenen kullanıcılar
+a12212	Yazar ve oy veren herkes
+a12213	Bildirenlerin tümü ({length})
+a12214	uygulama içinde, push ve e-postayla mesaj alır.
+a12215	Yanıt gönderildi
+a12216	Yanıt
+a12217	İsteğin altında herkese görünür; yazara bildirim gider.
+a12218	Bildiren kişi bunu “Geri bildirimlerim” altında görür ve push + e-posta alır.
+a12219	Reddedildi
+a12220	Gerekçe (herkese açık)
+a12221	Bildiren kişi veya oy verenlerin tümü görür.
+a12222	Oylar / oluşumlar
+a12223	Başlangıç
+a12224	Son
+a12225	· Android
+a12226	{votes} oy
+a12227	otomatik
+a12228	Hata bildirimleri için destek alanı
+a12229	Kullanıcılarınızın tüm hata bildirimleri, soruları, istekleri ve otomatik kaydedilen hatalar bu alt hesapta destek talebi olur: “Hatalar ve istekler” pipeline'ı, yardım masasının SLA'sıyla. Bildirenler orada (giriş e-postasıyla) kişi olur ama erişim almaz.
+a12230	Alt hesap
+a12231	Otomatik: ilk raporda “{name} Support” oluştur
+a12232	Destek taleplerini aç
+a12233	Kuruldu
+a12234	Şimdi kur
+a12235	Beklenmeyen sunucu hatalarını (5xx) otomatik olarak destek talebi şeklinde kaydet: stack, route ve istek ID'siyle, istek içeriği olmadan
+a12236	Tarayıcı ve uygulama hatalarını kabul et (her kullanıcı kendisi karar verir; yöneticilerde varsayılan olarak açık)
+a12237	Açık geri bildirimler
+a12238	Açık otomatik hatalar
+a12239	Açık istekler
+a12240	Açık geri bildirim yok.
+a12241	Henüz istek yok.
+a12242	Açık, otomatik kaydedilmiş hata yok.
+a12243	Claude/Codex MCP ile ön değerlendirme yapar:
+a12244	Oyu geri al ({votes} oy)
+a12245	Oy ver ({votes} oy)
+a12246	Oyu geri al
+a12247	Oy ver
+a12248	Oy verildi
+a12249	sizin isteğiniz
+a12250	gizlendi
+a12251	Sürüm {version}
+a12252	Gerekçe: {reason}
+a12253	İsteklerde ara…
+a12254	Tüm bölümler
+a12255	Tüm durumlar
+a12256	Yalnızca benimkiler ve oy verdiklerim
+a12257	Filtreye uyan istek yok.
+a12258	Henüz istek yok, ilk siz olun!
+a12259	Henüz bir şey yok.
+a12260	İstek listesinden gelen yeni özellikler ve çözülen hatalar burada sürüm numarasıyla görünür.
+a12261.one	ve {n} hata düzeltmesi daha
+a12261.other	ve {n} hata düzeltmesi daha
+a12262.one	{n} hata düzeltmesi
+a12262.other	{n} hata düzeltmesi
+a12263	İstek listesine git
+a12264	← İstek listesi
+a12265	gönderim: {date}
+a12266	· sizin isteğiniz
+a12267	#{number} numaralı talepte düzenle
+a12268	Birleştirildiği kayıt:
+a12269	– oylar ve yorumlar orada sayılır.
+a12270	Uygulandığı sürüm:
+a12271	Reddedildi: {reason}
+a12272	Açıklama yok.
+a12273	Yorumlar
+a12274	Buna neden ihtiyacınız var? Ek bilgiler planlamaya yardımcı olur.
+a12275	Yorum kaydedildi
+a12276	Yorum yap
+a12277	{name} sırada ne yapabilmeli? İsteklere oy verin veya kendiniz bir şey önerin.
+a12278	Yenilikler
+a12279	Otomatik kaydedildi
+a12280	Sayfa
+a12281	Alt hesap ve rol
+a12282	Uygulama sürümü
+a12283	Tarayıcı ve sistem
+a12284	Pencere
+a12285	Son hatalar
+a12286	Başarısız istekler
+a12287	İyileştirme isteği
+a12288	İşimi aksatıyor
+a12289	Beni engelliyor
+a12290	Kritik: veriler yanlış veya herkes etkileniyor
+a12291	Açık
+a12292	Tamamlandı
+a12293	Rol
+a12294	Dikkat
+a12295	Tarayıcı
+a12296	Cihaz
+a12297	İstek ID
+a12298	User agent
+a12299	İlk / son kez
+a12300	Dil / dilim
+a12301	Küçük
+a12302	Engelliyor
+a12303	Kritik
+a12304	Önem derecesi
+a12305	Gerekçe
+a12306	En çok istenenler
+a12307	En sık hatalar
+a12308	En çok oy alan
+a12309	En yeni
+a12310	Duruma göre
+a12311	Tüm istekler
+a12312	Yol haritası
+a12313	Durum
+a12314	CRM
+a12315	Pazarlama
+a12316	Siteler ve huniler
+a12317	Otomasyonlar
+a12318	Destek
+a12319	Ciro
+a12320	Yapay zeka
+a12321	Uygulama
+a12322	Ajans
+a12323	Diğer
+a12324	Fikir
+a12325	Planlandı
+a12326	Devam ediyor
+a12327	Bitti
+a12328	Onaylandı
+a12329	Yayınlandı
+a12330	Mükerrer

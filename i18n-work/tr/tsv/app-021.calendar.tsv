@@ -1,0 +1,120 @@
+a5380	Tür ve ekip
+a5381	Sorular
+a5382	Ödeme
+a5383	Video ve kurallar
+a5384	Pazartesi
+a5385	Salı
+a5386	Çarşamba
+a5387	Perşembe
+a5388	Cuma
+a5389	Cumartesi
+a5390	Pazar
+a5391	onaylandı
+a5392	iptal edildi
+a5393	geldi
+a5394	gelmedi
+a5395	kapalı
+a5396	Takvim kaydedildi
+a5397	Oluşturuldu. Şimdi tür, ekip ve soruları ayarlayın
+a5398	Takvim: {name}
+a5399	Yeni takvim
+a5400	Genel
+a5401	Müsaitlik
+a5402	Onay ve hatırlatma
+a5403	Takip
+a5404	CRM
+a5405	Google/Outlook senkronizasyonu
+a5406	Ön görüşme
+a5407	URL yolu
+a5408	otomatik
+a5409	Yer / toplantı linki
+a5410	örn. Jitsi linki (ücretsiz): https://meet.jit.si/deine-firma
+a5411	Süre (dk.)
+a5412	Aralık (dk.)
+a5413	Başlangıç saatleri arasındaki süre
+a5414	Ara süre (dk.)
+a5415	Ön süre (sa.)
+a5416	en erken bu kadar saat önceden
+a5417	Randevu alınabilen süre (gün)
+a5418	Renk
+a5419	Telefon numarası iste
+a5420	Görüşme konusunu sor
+a5421	Randevudan sonra yönlendirilecek adres (isteğe bağlı)
+a5422	https://…/danke
+a5423	Ortak müsaitlik
+a5424	Aynı grup adını taşıyan takvimler birbirinin saatlerini kapatır (örn. tek kişi, birkaç randevu türü)
+a5425	örn. paul
+a5426	{day}: başlangıç
+a5427	{day}: bitiş
+a5428	Zaman aralığı
+a5429	Kişiye onay e-postası
+a5430	Konu
+a5431	Metin
+a5432	Ekibe e-postayla bildir (firma e-postasına)
+a5433	Ek olarak:
+a5434	Randevuda eklenecek etiketler
+a5435	Şu pipeline'da fırsat oluştur
+a5436	– yok –
+a5437	Aşama
+a5438	Diğer her şey için: “Randevu alındı” tetikleyicili bir iş akışı.
+a5439	Veya iCal ile: kendi takviminizdeki dolu zamanları aktarın
+a5440	Google Takvim → Settings → takviminiz → “Secret address in iCal format” adresini kopyalayın. Outlook: takvimi yayınlayın → ICS linki. Apple: takvimi paylaşın → herkese açık link. Oradaki etkinlikler randevu sayfasında o zamanları kapatır (10 dakikada bir senkronize edilir).
+a5441	iCal adresleri (her satıra bir tane)
+a5442	Kaydet ve şimdi senkronize et
+a5443	Son senkronizasyon {date}: {n} dolu zaman
+a5444	Alınan randevuları Google/Outlook/Apple'da göster
+a5445	Bu özel adresi Google Takvim'de “Other calendars → From URL” (Outlook: “Add calendar → From the internet”) altına ekleyin. Adresi bilen randevuları görür; kimseyle paylaşmayın.
+a5446	Yeni adres oluşturulsun mu? Eskisi artık çalışmaz.
+a5447	Yeni adres oluştur
+a5448	Eklendi
+a5449	Randevu ekle
+a5450	Takvim
+a5451	Zamanı kapat (kişi olmadan)
+a5452	Başlangıç
+a5453	Bitiş
+a5454	İzin
+a5455	Ad
+a5456	Soyad
+a5457	{n} kontenjan + bekleme listesi
+a5458	{n} kontenjan
+a5459	Ön ödeme: {amount}, peşin
+a5460	{amount} peşin
+a5461	sabit yer
+a5462.one	{n} soru
+a5462.other	{n} soru
+a5463	Randevular
+a5464	Takvim görünümü
+a5465	Takvimler ({n})
+a5466	Yönlendirme formları
+a5467	Hizmet menüleri
+a5468	Etkinlikler ve biletler
+a5469	Kiralama
+a5470	Yaklaşan
+a5471	Geçmiş (90 gün)
+a5472	Yeniden planla
+a5473	İptal et…
+a5474	Serbest bırak
+a5475	Randevu yok.
+a5476	pasif
+a5477	{min} dk. · haftada {days} gün · ön süre {hours} sa.
+a5478	Devre dışı bırak
+a5479	Etkinleştir
+a5480	Takvim ve tüm randevuları silinsin mi?
+a5481	Randevu sayfası: {name}
+a5482	Takvim oluştur
+a5483	Henüz takvim yok. Takvim olunca müşteriler çevrimiçi randevu alabilir.
+a5484	Google veya Outlook hesabıyla (önerilen)
+a5485	{calendar}: {name} ({email})
+a5486	Google Takvim
+a5487	Outlook takvimi
+a5488	bağlı
+a5489	Hata
+a5490	zamanı kapatır ve randevuları ekler
+a5491	dolu zamanları kapatır
+a5492	son: {date}
+a5493	iCal adresi olmadan çift yönlü senkronizasyon için
+a5494	Ayarlar → Hesabım
+a5495	altında kendi Google veya Microsoft hesabınızı bağlayın ve bu takvimi seçin.
+a5496.one	+ {n} bölüm daha
+a5496.other	+ {n} bölüm daha
+a5497	Randevu sınırları

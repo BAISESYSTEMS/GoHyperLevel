@@ -1,0 +1,193 @@
+a11811	E-posta tasarımcısı
+a11812	Bloklar
+a11813	Düzen
+a11814.one	{n} sütun
+a11814.other	{n} sütun
+a11815	İçerik
+a11816	Başlık
+a11817	Metin
+a11818	Görsel
+a11819	Buton
+a11820	Ayırıcı
+a11821	Boşluk
+a11822	Sosyal medya
+a11823	Video
+a11824	Alt bilgi
+a11825	Bölümlerim
+a11826	Eklemek için sürükleyin veya tıklayın
+a11827	Sil: {name}
+a11828	“{name}” bölümü silinsin mi?
+a11829	Yeniden kullanmak için bir bölüme tıklayın → “Kaydet”.
+a11830	Şablonlar
+a11831	Yer tutucu ekle
+a11832	Yer tutucu ekle…
+a11833	Özel alanlar
+a11834	Ad (yoksa “du”)
+a11835	Ad
+a11836	Soyad
+a11837	Adres
+a11838	Şehir
+a11839	Web sitesi
+a11840	Kendi firmanız
+a11841	Firma adı
+a11842	Diğer
+a11843	Abonelikten çıkma linki (adres)
+a11844	Önce bir metin alanına tıklayın, sonra yer tutucuyu seçin
+a11845	Örnek Firma
+a11846	Örnek Şehir
+a11847	Firmanız
+a11848	Örnek Sokak No: 1, 12345 Örnek Şehir
+a11849	Varsayılan
+a11850	Varsayılanı kullan
+a11851	Kalın
+a11852	İtalik
+a11853	Link
+a11854	Madde işaretli liste
+a11855	• Liste
+a11856	Numaralı liste
+a11857	1. Liste
+a11858	link metni
+a11859	Link adresi
+a11860	Ekle
+a11861	**kalın**, *italik*, [metin](https://…); “- ” veya “1. ” ile başlayan satırlar listeye dönüşür.
+a11862	Görünüm
+a11863	Hizalama
+a11864	Sol
+a11865	Orta
+a11866	Sağ
+a11867	Üst/alt boşluk
+a11868	Yan boşluk
+a11869	Yazı boyutu
+a11870	Metin rengi
+a11871	Arka plan
+a11872	Boyut
+a11873	Büyük
+a11874	Orta
+a11875	Küçük
+a11876	Görsel adresi
+a11877	Yüklenenler
+a11878	Alternatif metin
+a11879	Görseller engellendiğinde gösterilir ve sesli okunur.
+a11880	Link (isteğe bağlı)
+a11881	Genişlik (boş = tam genişlik)
+a11882	tam
+a11883	Yazı
+a11884	https://…, mailto:… veya tel:…
+a11885	Buton rengi
+a11886	Yazı rengi
+a11887	Köşe yuvarlaklığı
+a11888	Tam genişlik
+a11889	Renk
+a11890	Kalınlık
+a11891	Genişlik
+a11892	Yükseklik
+a11893	Simgeler
+a11894	Metin linkleri
+a11895	Ağ
+a11896	+ Link
+a11897	Video linki
+a11898	YouTube linklerinde küçük resim otomatik eklenir.
+a11899	Küçük resim (isteğe bağlı)
+a11900	Görsel alt yazısı
+a11901	Satır içi stillerle kendi HTML'iniz. Script, form ve iframe'ler kaldırılır.
+a11902	Kampanyalarda zorunlu: firma adı, adres ve abonelikten çıkma linki. Kişiye özel abonelikten çıkma linki gönderim sırasında eklenir.
+a11903	Bilgilendirme metni
+a11904	Abonelikten çıkma linkinin metni
+a11905	Tercih linki (isteğe bağlı)
+a11906	Boş = “Einstellungen” (tercih merkezi etkinse).
+a11907	Sütunlar
+a11908	Telefonda sütunlar alt alta dizilir.
+a11909	Üst/alt iç boşluk
+a11910	Yan iç boşluk
+a11911	Bölüm olarak kaydet
+a11912	Çoğalt
+a11913	Bölüm
+a11914	Bölümü taşı (sürükleyin)
+a11915	Yukarı taşı
+a11916	Bölümü yukarı taşı
+a11917	Aşağı taşı
+a11918	Bölümü aşağı taşı
+a11919	Bölümü çoğalt
+a11920	Bölümü sil
+a11921	Sil (Delete)
+a11922	Bloğu buraya sürükleyin
+a11923	Blokları soldan buraya sürükleyin veya dokunun.
+a11924	Şablonla başlayın
+a11925	E-posta ayarları
+a11926	Önizleme metni (preheader)
+a11927	Gelen kutusunda konunun yanında görünür.
+a11928	örn. Yalnızca bu hafta: %20 indirim
+a11929	Yazı tipi
+a11930	Kontrol
+a11931	Konu
+a11932	Geri al (Ctrl+Z)
+a11933	Geri al
+a11934	Yinele (Ctrl+Y)
+a11935	Yinele
+a11936	Masaüstü
+a11937	Cep telefonu
+a11938	Önizleme
+a11939	Test
+a11940	Kaydediliyor…
+a11941	Kaydedildi ✓
+a11942	Kapat (Esc)
+a11943	Ayarlar
+a11944	Seçimi kaldır
+a11945	Kaydedilmemiş değişiklikler silinsin mi?
+a11946	Dosya 8 MB'tan büyük
+a11947	Görsel seç
+a11948	Yükleniyor…
+a11949	Görsel yükle
+a11950	Yüklenenler kullanılamıyor ({error}). Görsel adresini doğrudan girin.
+a11951	Henüz görsel yüklenmedi.
+a11952	Şablon seç
+a11953	Boş başla
+a11954	Kendi bloklarınızı bir araya getirin
+a11955	Mevcut tasarım şablonla değiştirilsin mi?
+a11956	Kaydedildi; henüz e-posta gönderimi (SMTP) kurulmadı
+a11957	Test e-postası gönderildi: {to}
+a11958	Test e-postası gönder
+a11959	Kime
+a11960	Yer tutucular örnek verilerle (Max Mustermann) doldurulur; konuya [TEST] eklenir.
+a11961	Bölümü kaydet
+a11962	Kaydedilen bölümleri (örn. logolu üst bilgi) solda “Bölümlerim” altında, bu alt hesabın tüm e-postalarında bulursunuz.
+a11963	Bölüm kaydedildi
+a11964	HTML bloğu
+a11965	Önizleme: tasarımcıyı açar
+a11966	Tasarımı düzenle
+a11967	Tasarım kaldırılıp yeniden düz metin olarak yazılsın mı?
+a11968	Metin olarak yaz
+a11969	E-posta tasarımcısıyla hazırlandı. Şu gibi yer tutucular
+a11970	gönderim sırasında doldurulur.
+a11971	E-posta tasarımcısıyla tasarla
+a11972	Merhaba {{contact.first_name|du}},\n\nmetniniz buraya gelecek. **Kalın**, *italik* ve [linkler](https://example.com) araç çubuğundan eklenir.
+a11973	Hemen göz at
+a11974	Videoyu izle
+a11975	▶ Videoyu izle
+a11976	<p style="margin:0">Kendi HTML'iniz</p>
+a11977	Bize kaydolduğunuz için bu e-postayı alıyorsunuz.
+a11978	Abonelikten çık
+a11979	E-posta boş
+a11980	Kampanyalarda abonelikten çıkma linki ve firma adresi içeren bir alt bilgi bloğu gerekir
+a11981	Alt bilgide firma adresi eksik
+a11982	Alt bilgi bloğu yoksa firma adı, adres ve abonelikten çıkma linki otomatik eklenir
+a11983	“{label}” butonu: link eksik veya geçersiz (https://, mailto: veya tel:)
+a11984	Görsel: adres https:// ile başlamalı
+a11985	Görsel linki https://, mailto: veya tel: ile başlamalı
+a11986	Bir görsel bloğunda henüz görsel yok (gönderilmez)
+a11987	Alternatif metni olmayan görsel var (görseller engellendiğinde önemli)
+a11988	Video: link eksik veya geçersiz
+a11989	Geçerli adresi olmayan sosyal medya linkleri çıkarılır
+a11990	İpucu: Önizleme metni (preheader) gelen kutusunda konunun yanında görünür
+a11991	Bülten
+a11992	Kapak görseli, giriş, yan yana iki yazı, sosyal medya linkleri
+a11993	Teklif
+a11994	Butonlu ve geri sayım metinli büyük indirim duyurusu
+a11995	Etkinlik daveti
+a11996	İki sütunda zaman/yer bilgisi ve kayıt butonu içeren davet
+a11997	Değerlendirme isteği
+a11998	Büyük butonla kısa bir Google değerlendirmesi ricası
+a11999	Hoş geldiniz
+a12000	Yeni kişilere üç sonraki adımla karşılama
+a12001	Sade mektup
+a12002	Yalnızca metin, kişisel bir e-posta gibi

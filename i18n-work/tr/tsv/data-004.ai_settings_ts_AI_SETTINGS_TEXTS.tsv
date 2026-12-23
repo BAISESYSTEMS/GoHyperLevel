@@ -1,0 +1,179 @@
+d200	400'den fazla model için tek anahtar; listede her modelin fiyatı görünür. HyperLevel, OpenRouter'a HTTP-Referer ve X-OpenRouter-Title ile uygulama olarak kendini tanıtır (uygulama ilişkilendirmesi, kullanıcı verisi yok).
+d201	API anahtarı
+d202	Küresel uç nokta: Mistral burada işleme yeri belirlemez. AB içinde işleme için “Mistral AI – AB uç noktası” seçin (aynı anahtar).
+d203	Web aramasıyla yanıt verir; (ajan için) araç çağrılarını tüm modeller desteklemez.
+d204	Azure kaynağının anahtarı
+d205	Adres: https://<ressource>.openai.azure.com, model = deployment adı. Sonunda …/openai/v1 varsa yeni v1 API'si kullanılır.
+d206	Requesty API anahtarı
+d207	LLM ağ geçidi: listede model başına fiyatlarla, birçok sağlayıcı için tek anahtar (Scaleway gibi AB'de barındırılanlar dahil).
+d208	AI Gateway anahtarı
+d209	Sağlayıcı önekli model ID'leri (anthropic/claude-sonnet-5.5). Listede model başına fiyatlar görünür.
+d210	Cloudflare API token'ı (Workers AI: Read)
+d211	Adresteki {account_id} yerine Cloudflare hesap ID'nizi yazın. Workers AI modellerinin adı @cf/sağlayıcı/model, diğer sağlayıcıların modelleri sağlayıcı/model biçimindedir (faturalandırma Cloudflare üzerinden).
+d212	Nebius API anahtarı
+d213	Novita API anahtarı
+d214	Hyperbolic API anahtarı
+d215	SambaNova API anahtarı
+d216	Featherless API anahtarı
+d217	Çok geniş açık kaynak model seçimi (20.000'den fazla), çoğunlukla sabit ücretli abonelikle. Liste uzun, üstten arayın.
+d218	Venice API anahtarı
+d219	Gizlilik odaklı sağlayıcı. Venice, verileri nasıl işlediğini docs.venice.ai/overview/privacy adresinde açıklar; durumunuza uyup uymadığını oradan kontrol edin.
+d220	Uluslararası platform (api.moonshot.ai). İşleme AB'de değil, Moonshot'ta yapılır.
+d221	Z.ai API anahtarı
+d222	Genel API (paas/v4). “GLM Coding Plan”ın yalnızca kodlama araçları için ayrı bir erişimi vardır ve buraya ait değildir. İşleme AB'de değil, Z.ai'de yapılır.
+d223	sk-… (bölgenin Model Studio anahtarı)
+d224	Anahtarlar yalnızca kendi bölgelerinde geçerlidir. Yeni hesaplar Workspace ID içeren bir adres kullanır (https://<workspace>.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1, ABD: https://dashscope-us.aliyuncs.com/compatible-mode/v1); bu durumda buraya girin. API üzerinden model listesi yoktur.
+d225	MiniMax API anahtarı
+d226	MiniMax'e göre MiniMax-M3.1-Flash-Preview şu anda yalnızca “M Plan” ve “MiniMax Code” üzerinden sunuluyor, bu API üzerinden değil.
+d227	Cohere (uyumluluk API'si)
+d228	Cohere API anahtarı
+d229	Cohere'in OpenAI uyumlu katmanı: sohbet (araçlarla), embedding ve transkripsiyon. Desteklenmeyenler arasında n, logit_bias, parallel_tool_calls vardır.
+d230	AI21 API anahtarı
+d231	Jamba modelleri: yanıt başına en fazla 4096 çıktı token'ı.
+d232	kie.ai (Claude modelleri)
+d233	kie.ai API anahtarı (medya için olanla aynı)
+d234	kie.ai, Anthropic API'sini kullanır (adres https://api.kie.ai/anthropic, Bearer ile kimlik doğrulama). Model ID'leri Anthropic'inkilerle aynıdır. kie.ai'nin GPT ve Gemini sohbet modellerinin her biri için ayrı bir adres vardır; bunları “Özel” olarak ekleyebilirsiniz.
+d235	IONOS token'ı (Token Manager)
+d236	Token'ı IONOS Datacenter Designer'da “Management → Token Manager” altından oluşturursunuz. Yeni müşterilerin bunun için önce bir Public Cloud sözleşmesi yapması gerekir.
+d237	Almanya
+d238	IONOS'a göre işleme yalnızca Almanya'da yapılır; girdileriniz eğitim için kullanılmaz.
+d239	STACKIT auth token'ı
+d240	STACKIT portalında “AI Model Serving → Auth Tokens” altından bir auth token oluşturun. Model ID'si listede yazar (biçim: sağlayıcı/model).
+d241	AB
+d242	STACKIT'e göre tamamen Avrupa'daki veri merkezlerinde barındırılır ve GDPR uyumludur; istekler saklanmaz.
+d243	OVHcloud AI Endpoints anahtarı
+d244	Anahtarı OVHcloud Manager'da Public Cloud → AI & Machine Learning → AI Endpoints altından oluşturursunuz. Anahtar olmadan çok düşük bir limit geçerlidir (dakikada 2 istek).
+d245	Fransa
+d246	OVHcloud'a göre altyapı Gravelines'da (Fransa) çalışır; veriler ne saklanır ne de aktarılır. Ürün sayfasında kullanılabilirlik “Worldwide (non-EU)” olarak geçer; ülkenizin dahil olup olmadığını oradan kontrol edin.
+d247	Scaleway API secret key
+d248	Scaleway'e göre Avrupa'daki veri merkezlerinde barındırılır.
+d249	Mistral AI – AB uç noktası
+d250	Mistral API anahtarı (Mistral AI ile aynı)
+d251	“Mistral AI” ile aynı hesap ve aynı anahtar, ancak api.eu.mistral.ai üzerinden. %10 ek ücretlidir. Kullanılamayanlar: Agents, Batch ve dosyalar; araç olarak yalnızca fonksiyon çağrıları (AI ajanının ihtiyaç duyduğu). Modeller bölgeye göre değişir; neyin kullanılabildiğini liste gösterir.
+d252	Bölgesel çıkarım: İşleme AB ve EFTA ülkelerindeki veri merkezlerinde yapılır. Hesap yönetimi ve faturalandırma Mistral'de bu bölgenin dışında kalır.
+d253	genellikle boş
+d254	Ajan için araç desteği olan bir model seçin (örn. llama3.1, qwen2.5).
+d255	vLLM / LiteLLM proxy'si
+d256	Proxy anahtarı (ayarlanmışsa)
+d257	Amazon Bedrock, Vertex AI ve diğerleri için de: LiteLLM bunları OpenAI API'sine çevirir.
+d258	Özel (OpenAI uyumlu)
+d259	sunucu istiyorsa
+d260	fal panelinden alınan anahtar
+d261	Auth header'ı “Authorization: Key <API-anahtarı>”. Kuyruk adresi: https://queue.fal.run.
+d262	Seslendirme: kie.ai üzerinden ElevenLabs. Turbo 2.5 uygulamanın dilinde konuşur, sesler kie listesindendir (örn. Brian).
+d263	Gerçek zamanlı transkripsiyon (WebSocket, µ-law) ve Aura sesleri; telefon için en hızlı seçim. AB adresi: https://api.eu.deepgram.com. Aura'da ses, modelin kendisidir.
+d264	Canlı telefon görüşmeleri için çok düşük gecikme (µ-law 8 kHz akışı).
+d265	Konuşmacı ve dil tanımalı transkripsiyon; WebSocket ile gerçek zamanlı. AB adresi: https://api.eu.assemblyai.com. Model boş = sağlayıcının varsayılanı.
+d266	Speech kaynağının anahtarı
+d267	Azure portalında “Keys and Endpoint” altında görünen adres, örn. https://germanywestcentral.api.cognitive.microsoft.com. Ses, Neural sesin adıdır (de-DE-KatjaNeural).
+d268	AIza… (Text-to-Speech ve Speech-to-Text yetkili API anahtarı)
+d269	Google projesinde “Text-to-Speech” ve “Speech-to-Text” Cloud API'lerini etkinleştirin. Gemini sesleri için “Google Gemini” bağlantısını kullanın.
+d270	Yerel ses sunucusu (Kokoro, Piper, Whisper …)
+d271	OpenAI API'siyle uyumlu herhangi bir sunucu (/v1/audio/speech ve /v1/audio/transcriptions): Kokoro-FastAPI, openedai-speech (Piper), Speaches / faster-whisper-server, whisper.cpp, LocalAI. Yerel adreslere bir ajans yöneticisi izin verir.
+d272	Özel (HTTP)
+d273	hizmet istiyorsa
+d274	Metin
+d275	Görselleri anlama
+d276	Görsel üretme
+d277	Video
+d278	Seslendirme
+d279	Müzik
+d280	Transkripsiyon
+d281	AI ajanı (sohbet ve araçlar)
+d282	Hızlı AI metinleri (AI asistanı, iş akışları, telefon …)
+d283	Özetler
+d284	AI iş akışı oluşturucu (iş akışı tasarlama ve değiştirme)
+d285	Funnel & Website AI (sayfalar, huniler, blog ve e-posta metinleri)
+d286	Atölye: mini uygulama yapımı, değişiklikler, çekirdek özellik tanımı (üst düzey model)
+d287	Atölye: incelemede ikinci görüş (başka bir üst düzey model)
+d288	Embedding'ler (arama)
+d289	Video üretme
+d290	Seslendirme (TTS)
+d291	düşük
+d292	orta
+d293	yüksek
+d294	en yüksek (xhigh)
+d295	Atölye: yapım, değişiklik, çekirdek özellik önerileri
+d296	Atölye: güvenlik incelemesi ve ikinci görüş
+d297	Hızlı AI metinleri (AI asistanı, iş akışları …)
+d298	AI telefon ajanı
+d299	Daha yüksek düşünme seviyesi daha çok token harcar ve daha uzun sürer, ama sonuçlar daha iyi olur. Telefon ajanı ve hızlı metinler için çoğu zaman daha düşük bir seviye yeterlidir.
+d300	Anthropic (AI asistanından)
+d301	OpenAI (AI asistanından)
+d302	OpenAI (ajans, AI araçları)
+d303	Anthropic (sunucu anahtarı)
+d304	OpenAI (sunucu anahtarı)
+d305	ChatGPT aboneliğim
+d306	Kaydedildi. Bu sağlayıcının kontrol edilecek bir model listesi yok; anahtar ilk görevde kontrol edilir.
+d307	Bağlandı, ancak “{v0}” modeli sağlayıcının listesinde yok (yine de serbest metin yazılabilir).
+d308	Bağlandı, ancak model test aracını kullanmadı. AI ajanı için lütfen araç desteği (tool calling) olan bir model seçin.
+d309	Bağlantı çalışıyor.
+d310	GPT-5 mini: hızlı ve ucuz (önerilir)
+d311	GPT-5.1: en güçlü, daha pahalı
+d312	GPT-5 nano: en ucuz, daha basit
+d313	GPT-4.1 mini: düşünme adımı yok, çok hızlı (sohbet, telefon)
+d314	Claude Sonnet 5.5: hızlı ve ucuz (önerilir)
+d315	Claude Opus 5.5: en güçlü, daha pahalı
+d316	Claude Haiku 4.5: en ucuz, daha basit
+d317	(okunamıyor, lütfen yeniden girin)
+d318	Yanıt önerisi
+d319	Özet
+d320	Canlı sohbet botu
+d321	E-posta taslağı
+d322	AI iş akışı oluşturucu
+d323	Bağlantı testi
+d324	Video dönüştürme
+d325	Uygulamada sesle yazma
+d326	Değerlendirme yanıtı
+d327	Snapshot çevirisi
+d328	AI ajanı
+d329	AI ajanı (otomatik)
+d330	AI ile AI ajanı oluşturma
+d331	Görüşme analizi
+d332	Companion check-in
+d333	Companion'ın kendi girişimi
+d334	Companion gelişim özeti
+d335	Odak modu
+d336	AI metin yazarı (blog, e-posta)
+d337	Atölye: plan
+d338	Atölye: yapım
+d339	Atölye: güvenlik incelemesi
+d340	Atölye: ikinci görüş
+d341	Atölye: çekirdek özellik tanımı
+d342	AI ajanı sohbetlerim
+d343	Yalnızca tarayıcıda ajanla bizzat yazıştığınızda; otomatik çalıştırmalarda asla.
+d344	AI asistanı işlemlerim
+d345	Kendiniz başlattığınız yanıt önerileri, özetler ve AI yardımları.
+d346	Atölye görevlerim
+d347	Atölyede bir şey yaptırdığınızda; yalnızca üst düzey bir modelle (model kontrolü).
+d348	Abonelik kişisel olarak size aittir: burada yalnızca siz kullanabilirsiniz; diğer kişiler, ajans yöneticileri, API anahtarları, iş akışları ve otomatik çalıştırmalar asla kullanamaz.
+d349	Kullanım ChatGPT paketinizin limitinden düşer (Plus pakette tüm uygulamalar için ortak 5 saatlik limit geçerlidir). Bu uygulamanın ne kadar tüketebileceğini ChatGPT'de “Usage” altından belirlersiniz.
+d350	Sunucu işleticisi abonelikle girişi kapattı (PGHL_SUBSCRIPTION_SIGNIN=off).
+d351	Bu kurulum barındırılan bir hizmet olarak çalışıyor. OpenAI, ücretli veya barındırılan uygulamalarda “ChatGPT ile giriş yap” özelliğine yalnızca kendi onayından sonra izin verir. Onay gelene kadar lütfen yerel Bridge'i (Codex CLI) veya bir API anahtarını kullanın.
+d352	Bir ajans yöneticisi “ChatGPT ile giriş yap” özelliğini kapattı.
+d353	Anthropic, üçüncü taraf sağlayıcıların kendi uygulamalarında Claude ile giriş sunmasına ve Free, Pro veya Max giriş bilgileriyle istek göndermesine izin vermiyor. Bu yüzden HyperLevel'de “Claude ile giriş yap” özelliği yoktur.
+d354	ChatGPT son seferde girişi kabul etmedi, lütfen yeniden giriş yapın.
+d355	Giriş yaptınız, ancak ChatGPT aboneliğinizin kullanılmasına izin vermediniz.
+d356	ChatGPT girişinizin süresi doldu veya giriş iptal edildi. Lütfen yeniden giriş yapın.
+d357	OpenAI bu kaydı artık tanımıyor. Lütfen bağlantıyı kesip yeniden giriş yapın.
+d358	ChatGPT girişi kabul edilmedi, lütfen yeniden giriş yapın.
+d359	Bağlandı, ancak “{v0}” paketinizin model listesinde yok. Lütfen başka bir model seçin.
+d360	Bağlantı çalışıyor, model yanıt verdi.
+d361	Bağlantı yalnızca burada kesildi. OpenAI'daki onayın iptali doğrulanamadı; uygulamayı chatgpt.com → Settings → Usage altından kaldırabilirsiniz.
+d362	Lütfen önce Ayarlar → AI sağlayıcıları (BYOK) altından bir sağlayıcı bağlayın
+d363	Wiki ve belgeler
+d364	Ekip wikisinin sayfaları (özel alanlar ve çöp kutusu hariç) ve alt hesabın belge kayıtları (başlık, tür, özet).
+d365	Notlar
+d366	Kişilere eklenmiş notlar (metin ve kişinin adı).
+d367	Notlar çoğu zaman kişisel veri içerir.
+d368	Destek talepleri, yardım masası ve bilgi bankası
+d369	Geçmişi ve dahili notlarıyla destek talepleri, ayrıca bilgi bankasının yayınlanmış makaleleri.
+d370	Destek talepleri müşterilerin mesajlarını, yani kişisel verileri içerir.
+d371	Kurs içerikleri
+d372	Kurslarınızın yayınlanmış dersleri (yalnızca metin; video ve katılımcı verisi yok).
+d373	Yazışma geçmişleri (e-posta/sohbet)
+d374	Gelen kutusundaki mesajlar (e-posta, SMS, sohbet, WhatsApp …), konuşma ve ay bazında birleştirilmiş, taslaklar hariç.
+d375	Konuşmalar kişiseldir ve gizli bilgiler içerebilir.
+d376	Kişiler (kişisel veri)
+d377	Kişilerin temel verileri: ad, firma, şehir, ülke, kaynak, etiketler, özel alanlar (posta adresi ve doğum tarihi yok).
+d378	Dikkat: kişisel veri. Yalnızca veri işleme ve hukuki dayanak netleştiyse etkinleştirin.

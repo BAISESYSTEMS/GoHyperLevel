@@ -1,112 +1,111 @@
-s2916	Geçersiz Google Client ID (…apps.googleusercontent.com)
-s2917	Geçersiz Microsoft uygulama ID'si (GUID)
-s2918	Geçersiz kiracı (common, organizations, consumers veya kiracı ID'si)
-s2919	İşletme Profili yalnızca Google'da vardır
-s2920	“{v0}”: kullanıcının bu alt hesaba erişimi yok
-s2921	“{v0}”: dosya bulunamadı (önce yükleyin)
-s2922	“{v0}” benzersiz olmalı, “{v1}” zaten var
-s2923	“{v0}” standart bir özelliktir
-s2924	“{v0}” ayrılmış bir ad, lütfen başka bir dahili ad seçin
-s2925	Bu dahili ad zaten var
-s2926	Özellik bulunamadı
-s2927	Dahili ad: yalnızca a-z, 0-9 ve _
-s2928	Bu grup zaten var
-s2929	Yalnızca kendi görünümünüzü değiştirebilirsiniz
-s2930	Yalnızca kendi görünümünüzü silebilirsiniz
-s2931	Dosyayı düzenleme için yalnızca giriş yapmış kişiler kilitleyebilir
-s2932	Başkasının kilidini yalnızca yöneticiler devralabilir
-s2933	Kilit başka birine ait
-s2934	Yanıt verilen yorum bulunamadı
-s2935	resolved doğru veya yanlış olmalı
-s2936	Yalnızca kendi yorumlarınız değiştirilebilir
-s2937	Yalnızca kendi yorumlarınız silinebilir
-s2938	version bir sürüm numarası olmalı
-s2939	Geçersiz hücre aralığı
-s2940	writes yalnızca tablolarda (xlsx) vardır, diğer durumlarda commands kullanın
-s2941	Hiçbir değişiklik belirtilmedi (commands veya writes)
-s2942	base_version bir sürüm numarası olmalı
-s2943	Siz düzenlerken {v0} yeni bir sürüm kaydetti, lütfen tekrar deneyin
-s2944	Dönüştürme yalnızca sunumlarda vardır (from=deckcraft)
-s2945	Dosya içeriği eksik
-s2946	Bu, düzenleyicinin biçiminde bir sunum değil
-s2947	Düzenleyici sunumları kendi biçiminde kaydeder; dönüştürme için Office motoru (PGHL_OFFICE_BIN_DIR) eksik. Lütfen düzenleyicide “File → Export → PowerPoint Presentation (.pptx)” seçeneğini kullanın (düzenleyicinin menüsü).
-s2948	Dosya zaten bir PDF
-s2949	name metin olmalı
-s2950	data Base64 metni olmalı
-s2951	data geçerli bir Base64 değil
-s2952	{v0} geçersiz
-s2953	Dosyayı açtığınızdan beri daha yeni bir sürüm var ({v0}, kaydeden: {v1}). Yine de yeni sürüm olarak kaydedilsin mi?
-s2954	Ad çok uzun
-s2955	Tür eksik: docx, xlsx, pptx veya pdf
-s2956	text metin olmalı (en fazla 200.000 karakter)
-s2957	rows bir satır listesi olmalı
-s2958	Geçersiz sürüm numarası
-s2959	Bu zaten güncel sürüm
-s2960	Zaten süren bir yedekleme veya geri yükleme testi var
-s2961	Geçiş anahtarları yalnızca tarayıcıda giriş yapılmışken kullanılabilir
-s2962	Geçiş anahtarları ajans tarafından kapatıldı
-s2963	Hesap başına en fazla {v0} geçiş anahtarı
-s2964	İsteğin süresi doldu, lütfen tekrar deneyin
-s2965	Bu geçiş anahtarı zaten kayıtlı
-s2966	Bu sizin tek giriş yönteminiz. Önce bir şifre belirleyin
-s2967	Geçiş anahtarıyla giriş burada kapalı
-s2968	Ödeme bulunamadı
-s2969	Client ID: PayPal geliştirici görünümünde (Apps & Credentials) yazdığı gibi
-s2970	Webhook ID: PayPal geliştirici görünümündeki webhook'un ID'si
-s2971	API anahtarı: live_ veya test_ ile başlar (Mollie → Developers → API keys)
-s2972	Böyle bir ödeme sağlayıcısı yok (Stripe: Ayarlar → Stripe)
-s2973	Lütfen API anahtarını girin
-s2974	Henüz kayıtlı erişim bilgisi yok
-s2975	PayPal bu hesap için kurulmadı
-s2976	Geçersiz PayPal imzası
-s2977	Mollie bu hesap için kurulmadı
-s2978	Geçersiz başlangıç tarihi
-s2979	Geçersiz bitiş tarihi
-s2980	Fatura numaralarını HyperLevel kesinleştirme sırasında sırayla ve boşluksuz verir
-s2981	Ara ve nihai faturalar yalnızca faturalarda vardır
-s2982	Ara faturalar yalnızca bir nihai faturada düşülebilir
-s2983	Düşülecek bir ara fatura yok
-s2984	Numara zaten kullanılıyor
-s2985	{v0} şu anda gönderiliyor, lütfen biraz bekleyin
-s2986	Kişinin e-posta adresi yok
-s2987	Kişinin telefon numarası yok
-s2988	Belge iptal edildi
-s2989	Fatura kesinleştirildi ({v0}), ancak gönderim başarısız oldu: {v1}
-s2990	{v0}. Geçerli bir USt-IdNr. olmadan {v1} kullanılamaz
-s2991	Kesinleştirilmiş fatura {v0}: “{v1}” artık değiştirilemez. Faturayı iptal edip yenisini yazın. Yalnızca not metni, vade, ödeme linki ve abonelik hâlâ ayarlanabilir.
-s2992	Geçersiz fatura tarihi
-s2993	Yalnızca faturalar yinelenebilir
-s2994	Bu otomatik oluşturulmuş bir fatura, abonelik şablonda yer alır
-s2995	Kesinleştirilmiş faturalar silinmez (saklama yükümlülüğü). Bunun yerine iptal edin: {v0}
-s2996	Yalnızca taslaklar silinebilir, diğerlerini iptal edin veya geçersiz kılın
-s2997	ids: pipeline listesini yeni sırasıyla belirtin
-s2998	Fırsat değeri fırsatın kalemlerinden hesaplanır, lütfen orada değiştirin
-s2999	Eklentiler giriş gerektirir (API anahtarı yeterli değil).
-s3000	Bu işleve eklentiler için izin verilmiyor.
-s3001	Bu işleve {v0} için izin verilmiyor.
-s3002	Eklentiyi yalnızca yazarı veya bir yönetici değiştirebilir.
-s3003	Örnek bulunamadı
-s3004	Lütfen istenen yetkileri onaylayın.
-s3005	Örnek kontrolden geçemedi: {v0}
-s3006	Eklentinin henüz kontrol edilmiş bir sürümü yok.
-s3007	Eklenti devre dışı.
-s3008	Tüm alt hesap için “Ayarlar” yetkisi gerekir.
-s3009	Eklenti zaten daha geniş bir kapsamda paylaşılıyor.
-s3010	Ajans genelinde yalnızca yöneticiler paylaşabilir.
-s3011	Eklenti zaten pazaryerinde.
-s3012	Eklentiyi {v0} bölümünden yalnızca bir yönetici geri çeker.
-s3013	Ajans genelindeki paylaşımı yalnızca yöneticiler geri alır.
-s3014	Eklenti tüm alt hesaba ait, bunun için “Ayarlar” yetkisi gerekir.
-s3015	Ajans genelindeki eklentiler burada yalnızca kapatılabilir (anahtarla), kaldırılamaz.
-s3016	{v0} bölümünden yalnızca bir yönetici siler.
-s3017	Eklentinin henüz sürümü yok.
-s3018	{v0} Lütfen paketi yine de yüklemek istediğinizi onaylayın (accept_unverified).
-s3019	Lütfen istenen yetkileri onaylayın.
-s3020	Kontrol başarısız oldu: {v0}
-s3021	Eklenti burada aktif değil.
-s3022	Eklenti çok sık çağrı yapıyor, lütfen biraz bekleyin.
-s3023	Eklentide böyle bir giriş noktası yok.
-s3024	{v0}: yalnızca yönetim
+s2917	Geçersiz Google Client ID (…apps.googleusercontent.com)
+s2918	Geçersiz Microsoft uygulama ID'si (GUID)
+s2919	Geçersiz kiracı (common, organizations, consumers veya kiracı ID'si)
+s2920	İşletme Profili yalnızca Google'da vardır
+s2921	“{v0}”: kullanıcının bu alt hesaba erişimi yok
+s2922	“{v0}”: dosya bulunamadı (önce yükleyin)
+s2923	“{v0}” benzersiz olmalı, “{v1}” zaten var
+s2924	“{v0}” standart bir özelliktir
+s2925	“{v0}” ayrılmış bir ad, lütfen başka bir dahili ad seçin
+s2926	Bu dahili ad zaten var
+s2927	Özellik bulunamadı
+s2928	Dahili ad: yalnızca a-z, 0-9 ve _
+s2929	Bu grup zaten var
+s2930	Yalnızca kendi görünümünüzü değiştirebilirsiniz
+s2931	Yalnızca kendi görünümünüzü silebilirsiniz
+s2932	Dosyayı düzenleme için yalnızca giriş yapmış kişiler kilitleyebilir
+s2933	Başkasının kilidini yalnızca yöneticiler devralabilir
+s2934	Kilit başka birine ait
+s2935	Yanıt verilen yorum bulunamadı
+s2936	resolved doğru veya yanlış olmalı
+s2937	Yalnızca kendi yorumlarınız değiştirilebilir
+s2938	Yalnızca kendi yorumlarınız silinebilir
+s2939	version bir sürüm numarası olmalı
+s2940	Geçersiz hücre aralığı
+s2941	writes yalnızca tablolarda (xlsx) vardır, diğer durumlarda commands kullanın
+s2942	Hiçbir değişiklik belirtilmedi (commands veya writes)
+s2943	base_version bir sürüm numarası olmalı
+s2944	Siz düzenlerken {v0} yeni bir sürüm kaydetti, lütfen tekrar deneyin
+s2945	Dönüştürme yalnızca sunumlarda vardır (from=deckcraft)
+s2946	Dosya içeriği eksik
+s2947	Bu, düzenleyicinin biçiminde bir sunum değil
+s2948	Düzenleyici sunumları kendi biçiminde kaydeder; dönüştürme için Office motoru (PGHL_OFFICE_BIN_DIR) eksik. Lütfen düzenleyicide “File → Export → PowerPoint Presentation (.pptx)” seçeneğini kullanın (düzenleyicinin menüsü).
+s2949	Dosya zaten bir PDF
+s2950	name metin olmalı
+s2951	data Base64 metni olmalı
+s2952	data geçerli bir Base64 değil
+s2953	{v0} geçersiz
+s2954	Dosyayı açtığınızdan beri daha yeni bir sürüm var ({v0}, kaydeden: {v1}). Yine de yeni sürüm olarak kaydedilsin mi?
+s2955	Ad çok uzun
+s2956	Tür eksik: docx, xlsx, pptx veya pdf
+s2957	text metin olmalı (en fazla 200.000 karakter)
+s2958	rows bir satır listesi olmalı
+s2959	Geçersiz sürüm numarası
+s2960	Bu zaten güncel sürüm
+s2961	Zaten süren bir yedekleme veya geri yükleme testi var
+s2962	Geçiş anahtarları yalnızca tarayıcıda giriş yapılmışken kullanılabilir
+s2963	Geçiş anahtarları ajans tarafından kapatıldı
+s2964	Hesap başına en fazla {v0} geçiş anahtarı
+s2965	İsteğin süresi doldu, lütfen tekrar deneyin
+s2966	Bu geçiş anahtarı zaten kayıtlı
+s2967	Bu sizin tek giriş yönteminiz. Önce bir şifre belirleyin
+s2968	Geçiş anahtarıyla giriş burada kapalı
+s2969	Ödeme bulunamadı
+s2970	Client ID: PayPal geliştirici görünümünde (Apps & Credentials) yazdığı gibi
+s2971	Webhook ID: PayPal geliştirici görünümündeki webhook'un ID'si
+s2972	API anahtarı: live_ veya test_ ile başlar (Mollie → Developers → API keys)
+s2973	Böyle bir ödeme sağlayıcısı yok (Stripe: Ayarlar → Stripe)
+s2974	Lütfen API anahtarını girin
+s2975	Henüz kayıtlı erişim bilgisi yok
+s2976	PayPal bu hesap için kurulmadı
+s2977	Geçersiz PayPal imzası
+s2978	Mollie bu hesap için kurulmadı
+s2979	Geçersiz başlangıç tarihi
+s2980	Geçersiz bitiş tarihi
+s2981	Fatura numaralarını HyperLevel kesinleştirme sırasında sırayla ve boşluksuz verir
+s2982	Ara ve nihai faturalar yalnızca faturalarda vardır
+s2983	Ara faturalar yalnızca bir nihai faturada düşülebilir
+s2984	Düşülecek bir ara fatura yok
+s2985	Numara zaten kullanılıyor
+s2986	{v0} şu anda gönderiliyor, lütfen biraz bekleyin
+s2987	Kişinin e-posta adresi yok
+s2988	Kişinin telefon numarası yok
+s2989	Belge iptal edildi
+s2990	Fatura kesinleştirildi ({v0}), ancak gönderim başarısız oldu: {v1}
+s2991	{v0}. Geçerli bir USt-IdNr. olmadan {v1} kullanılamaz
+s2992	Kesinleştirilmiş fatura {v0}: “{v1}” artık değiştirilemez. Faturayı iptal edip yenisini yazın. Yalnızca not metni, vade, ödeme linki ve abonelik hâlâ ayarlanabilir.
+s2993	Geçersiz fatura tarihi
+s2994	Yalnızca faturalar yinelenebilir
+s2995	Bu otomatik oluşturulmuş bir fatura, abonelik şablonda yer alır
+s2996	Kesinleştirilmiş faturalar silinmez (saklama yükümlülüğü). Bunun yerine iptal edin: {v0}
+s2997	Yalnızca taslaklar silinebilir, diğerlerini iptal edin veya geçersiz kılın
+s2998	ids: pipeline listesini yeni sırasıyla belirtin
+s2999	Fırsat değeri fırsatın kalemlerinden hesaplanır, lütfen orada değiştirin
+s3000	Eklentiler giriş gerektirir (API anahtarı yeterli değil).
+s3001	Bu işleve eklentiler için izin verilmiyor.
+s3002	Bu işleve {v0} için izin verilmiyor.
+s3003	Eklentiyi yalnızca yazarı veya bir yönetici değiştirebilir.
+s3004	Örnek bulunamadı
+s3005	Lütfen istenen yetkileri onaylayın.
+s3006	Örnek kontrolden geçemedi: {v0}
+s3007	Eklentinin henüz kontrol edilmiş bir sürümü yok.
+s3008	Eklenti devre dışı.
+s3009	Tüm alt hesap için “Ayarlar” yetkisi gerekir.
+s3010	Eklenti zaten daha geniş bir kapsamda paylaşılıyor.
+s3011	Ajans genelinde yalnızca yöneticiler paylaşabilir.
+s3012	Eklenti zaten pazaryerinde.
+s3013	Eklentiyi {v0} bölümünden yalnızca bir yönetici geri çeker.
+s3014	Ajans genelindeki paylaşımı yalnızca yöneticiler geri alır.
+s3015	Eklenti tüm alt hesaba ait, bunun için “Ayarlar” yetkisi gerekir.
+s3016	Ajans genelindeki eklentiler burada yalnızca kapatılabilir (anahtarla), kaldırılamaz.
+s3017	{v0} bölümünden yalnızca bir yönetici siler.
+s3018	Eklentinin henüz sürümü yok.
+s3019	{v0} Lütfen paketi yine de yüklemek istediğinizi onaylayın (accept_unverified).
+s3020	Lütfen istenen yetkileri onaylayın.
+s3021	Kontrol başarısız oldu: {v0}
+s3022	Eklenti burada aktif değil.
+s3023	Eklenti çok sık çağrı yapıyor, lütfen biraz bekleyin.
+s3024	Eklentide böyle bir giriş noktası yok.
 s3025	Belgeleri yalnızca muhasebeye erişimi olan kişiler ilişkilendirebilir
 s3026	Belgeleri yalnızca muhasebeye erişimi olan kişiler görebilir
 s3027	Durum eksik

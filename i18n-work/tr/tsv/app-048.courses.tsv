@@ -1,0 +1,40 @@
+a11463	0:00 Giriş\n2:30 En önemli noktalar\n7:45 Alıştırma
+a11464	Dersin tamamlanmış sayılacağı izlenme oranı: %…
+a11465	Boş veya 0: yalnızca “Tamamla” butonuna tıklanınca. %80–95 uygundur.
+a11466	yalnızca tıklamayla
+a11467	Öğrenme yolu erişime açıldı
+a11468	Öğrenme yolundaki tüm kursları erişime açar. Öğrenme yolunu geri alırsanız yalnızca onun üzerinden gelen erişimler kalkar.
+a11469	Öğrenme yolunda henüz kimse yok.
+a11470	Kişi
+a11471	· başlangıç: {date}
+a11472	 · tamamlandı
+a11473	{name} adlı kişiden öğrenme yolu geri alınsın mı?
+a11474	Geri alındı
+a11475	Öğrenme yolu kaydedildi
+a11476	Öğrenme yolunu düzenle
+a11477	Yeni öğrenme yolu
+a11478	Bu öğrenme yolundaki kurslar
+a11479	Buradaki sıra, öğrenme sırasıdır.
+a11480	Yukarı taşı
+a11481	Aşağı taşı
+a11482	Henüz kurs seçilmedi.
+a11483	+ Kurs ekle
+a11484	Açılma kuralı
+a11485	Sırayla: sonraki kurs ancak öncekinde yeterince ilerlenince açılır
+a11486	… yani yüzde kaçtan itibaren?
+a11487	100 = kurs tamamen bitmiş. Yalnızca öğrenme yolu üzerinden gelen erişimler için geçerlidir; bir kursu ayrıca satın alan kişi asla kilitlenmez.
+a11488	Bu etiketlerden birini alan kişi öğrenme yoluna hemen erişir.
+a11489	Kendi etiketi yoksa öğrenme yolu “pfad:<adresse>” etiketini verir.
+a11490	+ Öğrenme yolu
+a11491	Öğrenme yolu, birkaç kursu tek bir programda toplar (örneğin “Temel bilgiler → İleri düzey → Uygulama”); isterseniz sabit bir sırayla.
+a11492	Henüz öğrenme yolu yok.
+a11493	Önce kurs oluşturun; öğrenme yolu kurslardan oluşur.
+a11494	sırayla
+a11495	tamamlandı
+a11496	kilitli
+a11497.one	{n} katılımcı, {done} tamamlayan
+a11497.other	{n} katılımcı, {done} tamamlayan
+a11498	“{title}” öğrenme yolu silinsin mi? Kurslar ve erişimler korunur.
+a11499	Öğrenme yolu silindi
+a11500.one	{n} kurs
+a11500.other	{n} kurs

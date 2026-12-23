@@ -1,0 +1,294 @@
+a15942	Ad, örn. plaka
+a15943	Seçenekler (virgülle)
+a15944	Zorunlu
+a15945	Benzersiz
+a15946	Özelliği kaldır
+a15947	Oluşturuldu, uygulanamayan: {v0}
+a15948	{plural} oluşturuldu
+a15949	Özellik oluşturuldu
+a15950	Düzenle: {plural}
+a15951	Yeni nesne
+a15952	“{plural}” nesnesi, {records} kaydın tümüyle silinsin mi?
+a15953	Nesne oluştur
+a15954	Ad (tekil) *
+a15955	Araç
+a15956	Ad (çoğul)
+a15957	Araçlar
+a15958	Bu nesne ne için?
+a15959	Gösterim özelliği
+a15960	Kaydın listelerde ve ilişkilerde görünen adı
+a15961	Benzersiz (örn. plaka)
+a15962	Metin, e-posta, telefon, URL, sayı veya tarih
+a15963	Simge
+a15964	Simge {n}
+a15965	Özellikler
+a15966	Gösterim
+a15967	benzersiz
+a15968	+ Özellik
+a15969	Gruplar, açıklamalar ve değişiklikler:
+a15970	Özellikleri yönet →
+a15971	Gösterim özelliği (
+a15972	) her zaman bulunur. Diğerlerini şimdi veya sonra Özellikler altında ekleyin.
+a15973	+ Bir özellik daha
+a15974	Nesneler
+a15975	Kişiler, firmalar ve fırsatların yanında kendi kayıt türleriniz, örn. araçlar, sözleşmeler, gayrimenkuller
+a15976	+ Nesne
+a15977	Standart nesne
+a15978	Firmalar
+a15979	Fırsatlar
+a15980	Kayıtlar ·
+a15981	Ad, simge ve özellikleri belirleyin
+a15982	{singular} oluştur
+a15983	{singular} oluşturuldu
+a15984	Zaten vardı, güncellendi
+a15985	Nesne bulunamadı.
+a15986	adsız
+a15987	{total} kayıt
+a15988	← Nesneler
+a15989	Nesne
+a15990	İçe aktarma
+a15991	Dışa aktarma
+a15992	Ara: {plural}…
+a15993	Filtre
+a15994	Sütunlar
+a15995	Arama ve filtreye uyan kayıt yok.
+a15996	Henüz {plural} yok.
+a15997	İçe aktar: {plural} (CSV)
+a15998	Özellik adlarının bulunduğu başlık satırı (
+a15999	). Benzersiz özelliklerde aynı değer varsa yeni kayıt açılmaz, mevcut kayıt güncellenir.
+a16000	Adsız {singular}
+a16001	· oluşturuldu {v0} · değiştirildi {v1}
+a16002	{singular} silinsin mi? İlişkiler ve notlar da silinir.
+a16003	Aktivite
+a16004	Notlar ({n})
+a16005	İlişki etiketi (isteğe bağlı)
+a16006	herhangi bir özel nesne
+a16007	Özellik
+a16008	herhangi
+a16009	Yeni değer (boş = herhangi biri)
+a16010	örn. customer
+a16011	Yalnızca bu etikete sahip kişiler
+a16012	Yalnızca birincil firması bu olan kişiler
+a16013	İş akışı, kayıtla ilişkili kişiler için başlar. Yer tutucular:
+a16014	Değer veya {{contact.…}}
+a16015	Hangi kayıt
+a16016	Tetikleyicideki kayıt
+a16017	Kişiyle ilişkili tümü
+a16018	Kişinin birincil firması
+a16019	Yalnızca şu etiketliler (isteğe bağlı)
+a16020	Değerler
+a16021	Yeni değerler
+a16022	Aynı alan adı = mevcut firma güncellenir
+a16023	Benzersiz özellikler yinelenen kayıtları önler
+a16024	Kaydı bul
+a16025	Bir özelliğe göre
+a16026	eşittir
+a16027	E-posta adresleri alan adına dönüştürülür
+a16028	Uyan yoksa oluştur
+a16029	Kişiyle ilişkilendir
+a16030	Kişinin birincil firması olarak
+a16031	evet
+a16032	hayır
+a16033	Dosya
+a16034	Dosya seç
+a16035	Dosyayı kaldır
+a16036	Görünümü sil: {name}
+a16037	“{name}” görünümü silinsin mi?
+a16038	Görünüm kaydedildi
+a16039	Değişiklikleri kaydet
+a16040	Görünümü kaydet
+a16041	örn. Berlin'deki müşteriler
+a16042	Ekipteki herkese görünür
+a16043	Arama, filtreler, sütunlar ve sıralama kaydedilir.
+a16044	← Geri
+a16045	Sayfa
+a16046	İleri →
+a16047	İçe aktar
+a16048	yeni,
+a16049	güncellendi,
+a16050	atlandı.
+a16051	Algılanan sütunlar:
+a16052	Satır
+a16053	…veya yapıştırın
+a16054	İş akışlarını tetikle
+a16055	+ İlişkilendir
+a16056	Henüz ilişki yok.
+a16057	Birincil
+a16058	Birincil firma
+a16059	Birincil (orada)
+a16060	Etiketler / birincil
+a16061	İlişkiyi düzenle
+a16062	İlişkiyi kaldır
+a16063	“{name}” ile ilişki kaldırılsın mı?
+a16064	değiştir
+a16065	Birincil firma olarak
+a16066	İlişkili
+a16067	İlişkilendir
+a16068	Bu ilişki için etiket yok. Oluşturma yeri:
+a16069	Bu kaydın birincil firması
+a16070	Henüz aktivite yok.
+a16071	Not…
+a16072	Notu kaydet
+a16073	Otomasyon
+a16074	Not silinsin mi?
+a16075	sil
+a16076	Henüz bilgi yok. “Düzenle” ile doldurun.
+a16077	Fırsat özellikleri
+a16078	Özellikler kaydedildi
+a16079	Özellikleri kaydet
+a16080	Firma oluşturuldu
+a16081	Zaten var ({domain}), güncellendi
+a16082	Yeni firma
+a16083	Ad *
+a16084	Örnek Ticaret
+a16085	Alan adı
+a16086	Bu e-posta alan adına sahip kişiler ilişkilendirilir
+a16087	Sektör
+a16088	Büyüklük
+a16089	Aşama
+a16090	Sorumlu
+a16091	Şehir
+a16092	Firma ayarları
+a16093	Kişileri e-posta alan adına göre firmalarla otomatik ilişkilendir (gmail.com, web.de gibi ücretsiz e-postalarda asla)
+a16094	Bilinmeyen firma alan adları için otomatik firma oluştur
+a16095	Kişideki “Firma” alanından firma oluştur ve birincil olarak ilişkilendir
+a16096	Kişideki “Firma” alanı her zaman birincil firmanın adını gösterir; alanı değiştirirseniz uyan firma birincil olur.
+a16097	{contacts} kişi kontrol edildi · {companies} firma
+a16098	Tüm kişileri şimdi eşleştir
+a16099	{total} firma
+a16100	Ayarlar
+a16101	+ Firma
+a16102	Ad, alan adı, şehir, sektör…
+a16103	İlk firmayı oluştur
+a16104	Arama ve filtreye uyan firma yok.
+a16105	Henüz firma yok. Firma adı veya firma e-postası olan kişiler otomatik eşleştirilir.
+a16106	Firmaları içe aktar (CSV)
+a16107	Örn. Name, Domain, Branche, Größe, Telefon, Webseite, Ort içeren başlık satırı; özel özellikler kendi adlarıyla. Aynı alan adı (yoksa aynı ad) iki kez oluşturulmaz, güncellenir.
+a16108	Name;Domain;Branche
+a16109	Firmaları birleştir
+a16110	Seçilen firma,
+a16111	firmasıyla birleştirilir: kişiler, fırsatlar, notlar ve boş alanlar buraya taşınır, ardından seçilen firma silinir.
+a16112	Firma ara…
+a16113	“{name}”, “{name2}” ile birleştirilsin mi?
+a16114	Birleştirildi
+a16115	Başka firma bulunamadı.
+a16116	Oluşturuldu: {v0}
+a16117	· Kaynak: {source}
+a16118	← Firmalar
+a16119	Birleştir
+a16120	Firma silinsin mi? Kişiler ve fırsatlar kalır.
+a16121	Fırsat değeri
+a16122	Fırsat (kaybedilenler hariç)
+a16123	Açık görevler
+a16124	Görevler ({n})
+a16125	Firmadaki değişiklikler ve ilişkili tüm kişilerin aktivitesi.
+a16126	Firma için yeni görev
+a16127	Son tarih
+a16128	Görev oluştur
+a16129	son tarih: {date}
+a16130	Kişilerin açık görevleri
+a16131	Görev yok.
+a16132	Kişiler, fırsatlar ve dahası
+a16133	“{label}” özelliği
+a16134	Yeni özellik
+a16135	Ad *
+a16136	örn. sözleşme bitişi
+a16137	Dahili ad
+a16138	Sonradan değiştirilemez
+a16139	Boş = addan türetilir
+a16140	Tür
+a16141	Grup
+a16142	grupsuz
+a16143	Seçenekler (her satıra bir tane)
+a16144	Bronz\nGümüş\nAltın
+a16145	Alanın altında yardım metni olarak görünür
+a16146	Zorunlu alan
+a16147	Benzersiz (iki kayıt aynı değeri alamaz)
+a16148	Kişi özellikleri, kişilerin özel alanlarıdır. Yer tutucu:
+a16149	Grubu yeniden adlandır
+a16150	Yeni grup
+a16151	örn. Satış
+a16152	İlişki etiketleri
+a16153	Kayıtların nasıl bağlandığını anlatın, örn. kişi ↔ firma: “Karar verici”, “Fatura alıcısı”.
+a16154	{name} etiketini sil
+a16155	“{name}” etiketi silinsin mi? Tüm ilişkilerden kalkar.
+a16156	Henüz etiket yok.
+a16157	{type} ile
+a16158	ile…
+a16159	Etiket, örn. Karar verici
+a16160	Etiket oluştur
+a16161	Etiket oluşturuldu
+a16162	Kişiler, firmalar, fırsatlar ve özel nesneler için özel alanlar; gruplar ve ilişki etiketleriyle
+a16163	Özellik ara…
+a16164	+ Grup
+a16165	Ad
+a16166	Henüz özel özellik yok:
+a16167	Standart özellikler ({length})
+a16168	Standart
+a16169	Özel nesne · dahili ad {key}
+a16170	özel özellik ·
+a16171	Gruplar
+a16172	Değerler kişi sayfasında ve şu yer tutucularda görünür:
+a16173	Değerleri pipeline'daki fırsat penceresinde düzenlersiniz.
+a16174	Git:
+a16175	Firmalara git →
+a16176	{label} grubunu yeniden adlandır
+a16177	{label} grubunu sil
+a16178	“{label}” grubu silinsin mi? Özellikler kalır (grupsuz).
+a16179	Seçenekler
+a16180	Düzenle: {label}
+a16181	Sil: {label}
+a16182	“{label}” silinsin mi? Değerler kişide kayıtlı kalır.
+a16183	“{label}” silinsin mi? Kayıtlı değerler kaldırılır.
+a16184	Değiştirildi
+a16185	Çok satırlı metin
+a16186	Sayı
+a16187	Para birimi (€)
+a16188	Seçim
+a16189	Çoklu seçim
+a16190	Onay kutusu
+a16191	Kullanıcı
+a16192	Abone
+a16193	Müşteri adayı
+a16194	Fırsat
+a16195	Müşteri
+a16196	Marka savunucusu
+a16197	Diğer
+a16198	İlişkiler
+a16199	Web sitesi
+a16200	Adres
+a16201	Ülke
+a16202	Metin
+a16203	Tarih
+a16204	Tarih ve saat
+a16205	URL
+a16206	E-posta
+a16207	Telefon
+a16208	Oluşturuldu
+a16209	Ad
+a16210	Posta kodu
+a16211	Açıklama
+a16212	Kişiler
+a16213	MQL
+a16214	SQL
+a16215	Firma (metin, birincil firmayla eşitlenir)
+a16216	Doğum günü
+a16217	Büyüklük (çalışan sayısı)
+a16218	Yaşam döngüsü aşaması
+a16219	Soyad
+a16220	Kaynak
+a16221	Durum
+a16222	Ad
+a16223	Değer
+a16224	Kişi
+a16225	Firma
+a16226	Fırsat
+a16227	yüklendi
+a16228	Sayfa {page} / {pages}
+a16229	.
+a16230	anahtar
+a16231	dahili ad
+a16232	ornek.com
+a16233	sozlesme_sonu
+a16234.one	{n} kişi
+a16234.other	{n} kişi

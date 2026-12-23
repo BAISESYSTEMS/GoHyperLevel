@@ -1,0 +1,235 @@
+d577	HyperLevel kâr hesaplayıcı
+d579	Kâr hesaplayıcının girdileri
+d580	Fiyatlandırma modeli
+d581	Fiyatlar net (USt hariç) veya brüt (son müşterinin gördüğü gibi Alman USt'si dahil)
+d582	Müşteri karması olan paketler (ekip büyüklüğüne göre kademeler, ajans seviyeleri, konum modeli …)
+d583	Paket / kademe
+d584	Paketin adı (örn. Solo, Team, Ajans Pro)
+d585	Bu paketteki müşteri oranı; tüm paketlerin oranları %100'e ölçeklenir
+d586	Müşteri başına aylık sabit fiyat (kademe fiyatı, kullanıcı başına değil)
+d587	Temel fiyata dahil birimler (konum, kullanıcı veya müşteri hesabı)
+d588	Dahil olanları aşan her ek birimin fiyatı (kademe fiyatı)
+d589	Tavan: en yüksek aylık fiyat (0 = tavan yok)
+d590	Yeni müşteri başına tek seferlik kurulum ücreti
+d591	Bu pakette müşteri başına ortalama kullanıcı (kullanıcı başına maliyetler için)
+d592	Bu pakette müşteri başına ortalama birim; 0 = müşteri ayarları (dağılım veya ortalama) geçerlidir
+d593	Bu paketin müşteri başına ek değişken maliyetleri (örn. white label uygulaması)
+d594	Paketle ilgili not (örn. “2–99 kullanıcı”, “5 müşteriye kadar”)
+d595	Yıllık ödeme
+d596	Yıllık peşin ödeyen müşterilerin oranı
+d597	Yıllık ödemede indirim (%16,7 = iki ay ücretsiz)
+d598	Ek paketler (eklenebilir)
+d599	Ek paket
+d600	Ad
+d601	Aylık fiyat
+d602	Bunu satın alan müşterilerin oranı
+d603	Fiyat müşteri başına değil, birim (konum/kullanıcı) başına geçerlidir
+d604	Müşteriler
+d605	Tekil hesap için ödeme yapan müşteri sayısı (“… müşteriyle ne kazanırım?”)
+d606	Dağılım belirtilmediğinde müşteri başına ortalama birim (konum/kullanıcı/hesap)
+d607	Müşteri başına birim dağılımı, örn. %40'ı 1 konumlu, %10'u 30 konumlu (tavan ve dahil birimler doğrusal etki etmediği için ortalamadan daha isabetli)
+d608	Birim oranı
+d609	Birimler
+d610	Müşteri oranı
+d611	Kurumsal müşteri (B2B) oranı; diğer AB ülkelerindeki müşterilerde KDV için önemlidir
+d612	Diğer AB ülkelerindeki müşterilerin oranı (B2B: USt'siz Reverse Charge, B2C: o ülkenin USt'si)
+d613	Aylık iptal oranı
+d614	Müşteri değeri (LTV) için müşteri ömrünün üst sınırı, örn. iptal oranı 0 olduğunda
+d615	Büyüme eğrisi (12/24/36 aylık tahmin için)
+d616	Başlangıçtaki müşteri sayısı
+d617	Aylık yeni müşteri
+d618	Aylık yeni müşteri artışı (örn. 2 = her ay %2 daha fazla yeni müşteri)
+d619	Tahmin süresi
+d620	KDV
+d621	Yurt içi KDV oranı (19, 7 veya 0)
+d622	Küçük işletme (§ 19 UStG): cirodan USt alınmaz ama indirilecek KDV de yoktur; alımlar brüt tutara mal olur
+d623	Diğer AB ülkelerindeki bireysel müşteriler için USt oranı (One-Stop-Shop, ortalama)
+d624	Alımların indirilecek KDV oranı (yalnızca küçük işletmeler için geçerli)
+d625	Maliyet
+d626	Değişken maliyetler (müşteri sayısıyla artar)
+d627	Ödeme sağlayıcısı
+d628	Pay ve ücretleriyle ödeme yöntemleri (yaklaşık değerler, sağlayıcıdan kontrol edin); ücret her tahsilatın brüt tutarından alınır
+d629	Ödeme yöntemi
+d630	Ödemelerdeki pay
+d631	Brüt tutarın yüzdesi (Stripe, AB kartları: %1,5)
+d632	Tahsilat başına sabit tutar (Stripe: 0,25 €)
+d633	Tahsilat başına azami ücret (0 = yok)
+d634	Barındırma
+d635	{v0}: müşteri başına, aylık
+d636	{v0}: kullanıcı başına, aylık
+d637	{v0}: birim (konum/hesap) başına, aylık
+d638	AI token'ları
+d639	E-posta/SMS
+d640	Destek
+d641	Müşteri başına aylık destek dakikası
+d642	Desteğin saatlik ücreti (tam maliyet)
+d643	Diğer
+d644	Müşteri başına aylık diğer değişken maliyetler
+d645	Net cironun yüzdesi olarak diğer değişken maliyetler
+d646	Ortaklık/tavsiye komisyonu
+d647	Yönlendirilen müşterilerin net cirosunun yüzdesi olarak komisyon (sürekli)
+d648	Ortaklar üzerinden gelen müşterilerin oranı
+d649	Uygulama mağazası
+d650	Net cironun yüzdesi olarak mağaza ücreti (Apple/Google: %15–30)
+d651	Bir uygulama mağazası üzerinden ödeyen müşterilerin oranı (bu durumda ödeme ücreti alınmaz)
+d652	Aylık sabit maliyetler (net)
+d653	Sunucu ve yazılım araçları
+d654	Yan giderler dahil maaşlar (işletme sahibinin maaşı hariç)
+d655	Sigortalar
+d656	Pazarlama (sürekli)
+d657	Diğer sabit maliyetler (muhasebe, ofis …)
+d658	Tek seferlik başlangıç yatırımı (yalnızca tahmin; ilk ay düşülür)
+d659	Yeni müşteri başına maliyet (CAC: reklam, satış, onboarding)
+d660	Vergiler (tahminidir, vergi danışmanlığı değildir)
+d661	Şirket türü: şahıs işletmesi (ESt), GmbH/UG (KSt) veya vergi yok (vergi öncesi sonuç)
+d662	§ 32a EStG gelir vergisi tarifesi (temel tarife)
+d663	Tarife değerlerinin vergilendirme yılı (yalnızca etiket; 2024–2026 hazır gelir, değerleri tek başına “year” yükler)
+d664	Temel muafiyet: buraya kadar vergi yok
+d665	Birinci artan oranlı bölgenin sonu
+d666	İkinci artan oranlı bölgenin sonu (sonrasında üst vergi oranı)
+d667	Buradan itibaren en üst vergi oranı uygulanır
+d668	2. bölge: y² katsayısı ((a·y + b)·y)
+d669	2. bölge: y katsayısı
+d670	3. bölge: z² katsayısı ((a·z + b)·z + c)
+d671	3. bölge: z katsayısı
+d672	3. bölge: sabit tutar
+d673	Katsayı olarak üst vergi oranı (0,42)
+d674	Üst vergi oranı: düşülecek tutar
+d675	Katsayı olarak en üst vergi oranı (0,45)
+d676	En üst vergi oranı: düşülecek tutar
+d677	Dayanışma vergisi
+d678	Gelir vergisinin yüzdesi
+d679	Gelir vergisi muafiyet sınırı (tekil beyan; ortak beyanda iki katı)
+d680	Geçiş bölgesi: muafiyet sınırını aşan tutarın en fazla bu yüzdesi
+d681	Kilise vergisi
+d682	Kilise vergisini hesapla
+d683	Gelir vergisinin yüzdesi (Bavyera ve Baden-Württemberg'de 8, diğerlerinde 9)
+d684	Tekil beyan yerine ortak beyan (Splitting tarifesi)
+d685	Yıllık diğer vergiye tabi gelirler (örn. maaş, eş); kâr bunun üzerine eklenir
+d686	Sigorta primleri dışında yıllık diğer indirimler (özel harcamalar, muafiyetler)
+d687	Sabit aylık tutar olarak sağlık, bakım ve emeklilik sigortası (yalnızca şahıs işletmesi; vergiyi ve kârı azaltır)
+d688	Ticaret vergisi
+d689	Ticaret vergisini hesapla (serbest meslek sahipleri ödemez: kapatın)
+d690	Belediye çarpanı
+d691	Vergi matrah katsayısı
+d692	Şahıs işletmelerinde muafiyet tutarı (sermaye şirketlerinde yoktur)
+d693	Ticari kazanca yıllık eklemeler
+d694	§ 35 EStG'ye göre gelir vergisinden mahsup: matrah tutarının katı (şahıs işletmesi)
+d695	Sermaye şirketi (GmbH/UG)
+d696	Kurumlar vergisi
+d697	Kurumlar vergisi üzerinden dayanışma vergisi
+d698	Vergi sonrası kârın işletme sahibine dağıtılan oranı
+d699	Kâr dağıtımında stopaj (Abgeltungsteuer), ayrıca üzerinden dayanışma vergisi
+d700	Matris
+d701	Satırlar: müşteri sayıları
+d702	Sütunlar: price = “plan_index” paketinin temel fiyatı, factor = tüm fiyatlar tek katsayıyla, plan = her sütunda bir paket
+d703	columns=price için sütunlar: aylık temel fiyatlar
+d704	Fiyat
+d705	columns=factor için sütunlar: fiyat katsayıları (1 = güncel fiyatlar)
+d706	Katsayı
+d707	columns=price seçiliyken temel fiyatı değiştirilen paket (0 = ilki)
+d708	Duyarlılık analizi (Tornado) için sapma
+d709	€/ay
+d710	aylık %
+d711	ay
+d712	dk.
+d713	€/sa.
+d714	€/yıl
+d715	Tahminidir, vergi danışmanlığı değildir
+d716	Paket {v0}
+d717	{v0}/birim
+d718	{v0} tek seferlik
+d720	%100 (güncel)
+d721	Güncel fiyatlar
+d722	Müşteri ödemeleri (brüt)
+d723	Net ciro
+d724	Ödeme ücretleri
+d725	Ortak komisyonu
+d726	Uygulama mağazası ücreti
+d727	Destek ve müşteri bakımı
+d728	Diğer değişken maliyetler
+d729	Değişken maliyetler sonrası
+d730	Sunucu ve araçlar
+d731	Maaşlar
+d732	Pazarlama
+d733	Diğer sabit maliyetler
+d734	Müşteri kazanımı (CAC)
+d735	EBIT (vergi öncesi)
+d736	Gelir vergisi
+d737	Kâr dağıtımı vergisi
+d738	Sigorta primleri (sağlık/emeklilik)
+d739	Net kâr
+d740	Müşteri sayısı
+d741	Fiyatlar
+d742	İptal oranı
+d743	Müşteri başına birim
+d744	Ek paket satışları
+d745	Destek yükü
+d746	Yeni müşteri başına maliyet (CAC)
+d747	Sabit maliyetler
+d748	Paketlerin müşteri karması toplamda %{v0} ediyor, %100'e ölçeklenir.
+d749	Birim dağılımı toplamda %{v0} ediyor, %100'e ölçeklenir.
+d750	Ödeme yöntemleri toplamda %{v0} ediyor, %100'e ölçeklenir.
+d751	Küçük işletme: yıllık ciro 100.000 € üzerine çıkarsa küçük işletme düzenlemesi hemen sona erer (§ 19 UStG).
+d752	Küçük işletme: yıllık ciro 25.000 € üzerindeyse küçük işletme düzenlemesi ertesi yıl uygulanmaz (§ 19 UStG).
+d753	GmbH/UG: sabit maliyetlerde (maaşlar) müdür maaşı yok; bu maaş kârı azaltır ve kişisel olarak vergilendirilir.
+d754	Şahıs işletmesi: sağlık/emeklilik sigortası (sigorta primleri) girilmediği için net kâr olduğundan yüksek görünüyor.
+d755	Brüt ciro
+d756	Net ciro
+d757	EBIT (sabit maliyetler sonrası)
+d758	Net kâr (vergi sonrası)
+d759	Marj (net kârın ciroya oranı, %)
+d760	{v0} müşteri ({v1}) ile: net ciro {v2}/ay ({v3}/yıl), değişken maliyetler sonrası {v4}, EBIT {v5}/ay, net kâr {v6}/ay ({v7}/yıl{v8}). Başabaş noktası: {v9}. Tahminidir, vergi danışmanlığı değildir.
+d761	{v0} müşteriyle: net ciro {v1}/ay ({v2}/yıl), değişken maliyetler sonrası {v3}, EBIT {v4}/ay, net kâr {v5}/ay ({v6}/yıl{v7}). Başabaş noktası: {v8}. Tahminidir, vergi danışmanlığı değildir.
+d762	, marj {v0}
+d763	bu fiyatlarla hiçbir zaman
+d764	{v0} müşteriden itibaren
+d765	{v0} müşteriden itibaren
+d766	Müşteri başına aylık ciro (net)
+d767	Aylık net ciro
+d768	Aylık değişken maliyetler sonrası
+d769	Aylık EBIT
+d770	Aylık vergiler
+d771	Aylık net kâr
+d772	Yıllık net kâr
+d773	Marj (net kârın ciroya oranı)
+d774	Başabaş noktası (müşteri, vergi öncesi)
+d775	Başabaş noktası (müşteri, vergi sonrası)
+d776	Müşteri değeri (LTV)
+d777	LTV / CAC
+d778	Müşteri başına geri kazanım (ay)
+d779	12 ay sonra MRR
+d780	24 ay sonra MRR
+d781	36 ay sonra MRR
+d782	36 ay sonra kümülatif kâr
+d783	Toplamda kâra geçiş ayı
+d784	{v0} ay
+d785	Aylık brüt ciro
+d786	Yıllık brüt ciro
+d787	Yıllık net ciro
+d788	Yıllık değişken maliyetler sonrası
+d789	Aylık EBIT (sabit maliyetler sonrası)
+d790	Yıllık EBIT (sabit maliyetler sonrası)
+d791	Aylık net kâr (vergi sonrası)
+d792	Yıllık net kâr (vergi sonrası)
+d793	Brüt fiyatlar (USt dahil)
+d794	Net fiyatlar (USt hariç)
+d795	Küçük işletme (USt yok)
+d796	%{v0} USt
+d797	Bu fiyatlarla hiçbir müşteri kendi maliyetini karşılamıyor, başabaş noktası yok. Fiyatı artırın veya değişken maliyetleri düşürün. Tahminidir, vergi danışmanlığı değildir.
+d798	Vergi öncesi başabaş noktası {v0} müşteriden itibaren{v1} (sabit maliyetler {v3} iken aylık net ciro {v2}). Tahminidir, vergi danışmanlığı değildir.
+d799	Vergi öncesi başabaş noktası {v0} müşteriden itibaren{v1} (sabit maliyetler {v3} iken aylık net ciro {v2}). Tahminidir, vergi danışmanlığı değildir.
+d800	, vergi ve sigorta primleri sonrası {v0} müşteriden itibaren
+d801	HyperLevel kademeleri (öneri)
+d802	Ekip büyüklüğüne göre fiyat kademeleri (Solo 49 €, Team 99 €, Firma 199 €) ve ajans seviyeleri (Start 99 €, Pro 249 €, SaaS 449 €); her biri dahil konumlar, kademe fiyatı ve tavanla. Müşteri karması paketlere dağılır; tüm fiyatlar serbestçe değiştirilebilir.
+d803	HyperLevel konum modeli (3 konum dahil 49 €, +10 €, tavan 499 €)
+d804	Firma başına aylık 49 €, 3 konum dahil; her ek konum 10 €, en fazla 499 €. Müşteri başına konum dağılımı, tavanın nasıl etki ettiğini gösterir.
+d805	Kullanıcı başına SaaS
+d806	Koltuk başına klasik abonelik: kullanıcı başına aylık 12 €, müşteri başına ortalama 8 kullanıcı; maliyetler kullanıcı sayısıyla artar (yapay zeka, barındırma). Sütunlar kullanıcı başı fiyatı değiştirir.
+d807	Ajans retainer'ı
+d808	Müşteriler için aylık hizmet: Temel 1.500 €, Standart 2.500 €, Premium 4.500 € artı kurulum ücreti. Hizmet yükü, maliyetlerde müşteri başına saat olarak yer alır (destek dakikası × saatlik ücret). Sütunlar paketlerdir.
+d809	Kurs/topluluk
+d810	Bireysel müşteriler için 29 € üyelik (USt dahil son fiyat), %40'ı indirimli yıllık ödüyor, bir kısım müşteri AB'den; kart, PayPal ve doğrudan borçlandırma ile ödeme, ek paket olarak koçluk görüşmesi. İptal oranı kurumsal müşterilere göre daha yüksek.
+d811	Zanaat işleri
+d812	Aylık işler “müşteri” sayılır: %100 iptal oranı her işin yeni olduğu anlamına gelir; iş bedeli (USt dahil son fiyat) kurulum ücreti olarak girilir. İş başına maliyetler: çalışma süresi (destek dakikası × saatlik ücret) ve malzeme. Sütunlar iş bedelini değiştirir.
+d813	API anahtarı

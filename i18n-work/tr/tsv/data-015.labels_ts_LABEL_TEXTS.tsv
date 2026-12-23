@@ -1,0 +1,318 @@
+d1401	Gösterge paneli
+d1402	Konuşmalar
+d1403	Takvimler
+d1404	Kişiler
+d1405	Görevler ve projeler
+d1406	Fırsatlar
+d1407	Kampanyalar ve şablonlar
+d1408	Otomasyonlar
+d1409	Huniler ve siteler
+d1410	Kurslar ve üye alanı
+d1411	Formlar
+d1412	Faturalar ve ürünler
+d1413	Değerlendirmeler
+d1414	Social Planner
+d1415	Destek (destek talepleri, bilgi bankası, anketler)
+d1416	Canvas (beyaz tahtalar ve tasarım)
+d1417	Muhasebe (belgeler, muhasebe kayıtları, raporlar)
+d1418	Stok ve satın alma
+d1419	Personel (çalışanlar, izinler)
+d1420	Wiki ve belgeler
+d1421	Ekip sohbeti
+d1422	Office (belgeler, e-tablolar, sunumlar, PDF)
+d1423	Alt hesap ayarları
+d1424	Herkes görür
+d1425	Yalnızca ekip
+d1426	Yalnızca kendi kayıtları
+d1427	Firmalar
+d1428	Fırsatlar
+d1429	Görevler
+d1430	E-posta
+d1431	Telefon
+d1432	Adres (şehir, posta kodu, ülke dahil)
+d1433	Doğum tarihi
+d1434	Web sitesi
+d1435	Tüm özel alanlar
+d1436	Tutar
+d1437	Kaynak
+d1438	Açıklama
+d1439	Son mesajın önizlemesi
+d1440	Aynı e-posta adresi
+d1441	Aynı telefon numarası
+d1442	Aynı ad ve aynı firma
+d1443	Aynı firmada çok benzer ad
+d1444	Net toplam {v0}, {v1} sınırının üzerinde
+d1445	İndirim {v0}, {v1} sınırının üzerinde
+d1446	Yalnızca elle verilir
+d1447	Toplanan puanlar
+d1448	Ulaşılan seviye
+d1449	Yazılan gönderiler
+d1450	Yazılan yorumlar
+d1451	Alınan beğeniler
+d1452	Tamamlanan kurslar
+d1453	Katılınan canlı görüşmeler
+d1454	Tamamlanan meydan okumalar
+d1455	Üyelik günü
+d1456	Art arda aktif gün
+d1457	Cihaza push bildirimi
+d1458	Topluluktaki zil
+d1459	Otomatik (yapay zeka seçer)
+d1460	Yüzü takip et
+d1461	Tam görüntü (bulanık kenar)
+d1462	Üst üste iki konuşmacı
+d1463	Ekran + konuşmacı
+d1464	Yok
+d1465	Standart
+d1466	Kelime kelime
+d1467	Mor kutu
+d1468	Yeşil kutu
+d1469	Tek büyük kelime
+d1470	Hafif
+d1471	Beyaz kutu
+d1472	Klasik
+d1473	Koyu
+d1474	Sarı
+d1475	Kırmızı
+d1476	Dış çizgi
+d1477	Sarı dış çizgi
+d1478	Dikey 9:16
+d1479	Kare 1:1
+d1480	Yatay 16:9
+d1481	İngilizce
+d1482	Almanca
+d1483	İspanyolca
+d1484	Fransızca
+d1485	İtalyanca
+d1486	Portekizce
+d1487	Felemenkçe
+d1488	Lehçe
+d1489	Türkçe
+d1490	Kendi sağlayıcınız (HTTP şablonu)
+d1491	OpenAI uyumlu konuşma sunucusu
+d1492	Hızlı transkripsiyon
+d1493	{v0} (kendi uç noktanız)
+d1494	{v0} (sürüm gerekli: owner/name:hash)
+d1495	{v0} (en iyi kalite)
+d1496	{v0} (etkileyici anlatım)
+d1497	{v0} (etkileyici anlatım, 40'tan fazla dil)
+d1498	{v0} (hızlı, uygun fiyatlı)
+d1499	{v0} – hızlı ve uygun fiyatlı
+d1500	{v0} (uygun fiyatlı)
+d1501	{v0} (hızlı)
+d1502	{v0} (en hızlı)
+d1503	Wizper (Whisper v3, hızlı)
+d1504	{v0} (görsel düzenleme)
+d1505	{v0} (düzenleme)
+d1506	{v0} (görselden videoya)
+d1507	{v0} – görselden videoya
+d1508	{v0} (görselde yazı)
+d1509	{v0} (sesli)
+d1510	{v0} (stil talimatıyla)
+d1511	{v0} (transkripsiyon)
+d1512	{v0} (müzik)
+d1513	İçeriksiz kontrol isteği (HEAD)
+d1514	Tarayıcının veya e-posta programının önceden yüklemesi
+d1515	Güvenlik tarayıcısı (örn. Defender, Mimecast, Proofpoint)
+d1516	Bot veya link önizlemesi
+d1517	E-posta sağlayıcısının görsel proxy'si (örn. Gmail, Yahoo)
+d1518	Apple Mail gizlilik koruması (görselleri önceden yükler)
+d1519	Tarayıcı kimliği yok
+d1520	Gönderimden hemen sonra yüklendi (önceden yükleme)
+d1521	Gönderimden hemen sonra tıklandı (güvenlik tarayıcısı)
+d1522	Saniyeler içinde birden fazla link (tarayıcı yazılım)
+d1523	Tarayıcı değil (tipik üst bilgiler eksik)
+d1524	Yeni müşteri adayı: karşılama + takip
+d1525	Randevu alındı: etiket + görev
+d1526	Gelmeyen kişi: yeniden randevu aldır
+d1527	Randevudan sonra: değerlendirme iste
+d1528	Fırsat kazanıldı: müşteriyi etiketle
+d1529	Cevapsız çağrı: SMS ile dönüş + geri arama görevi
+d1530	SLA aşıldı: yüksek öncelik + ekibi bilgilendir
+d1531	Yeni destek talebi: alındı onayı
+d1532	Uygulama olayı: kişiyi etiketle + görev
+d1533	Terk edilen sepet serisi
+d1534	Yeni müşteri adaylarını inceleyen, eksik bilgileri tamamlayan ve takip görevleri oluşturan bir satış asistanı.
+d1535	Her pazartesi saat 8'de açık fırsatlar ve gecikmiş görevler hakkında e-postayla rapor.
+d1536	Destek taleplerini yanıtlayan bir destek ajanı: yalnızca taslak hazırlar, hiçbir şey göndermez.
+d1537	Biri iletişim formunu doldurduğunda: “lead” etiketini ekle, hoş geldiniz e-postası gönder ve henüz randevu alınmadıysa iki gün sonra takip et.
+d1538	Satın almadan sonra: teşekkür e-postası gönder, yedi gün sonra değerlendirme iste.
+d1539	3 yıldız ve altındaki bir değerlendirmede: ekip için görev oluştur ve ekibi e-postayla bilgilendir.
+d1540	Doğum gününde saat 9'da içten bir kutlama e-postası gönder.
+d1541	Notlar
+d1542	Mesajlar
+d1543	Aktiviteler
+d1544	Randevular
+d1545	Faturalar
+d1546	Sözleşmeler
+d1547	Destek talepleri
+d1548	Teklifler
+d1549	Çağrılar
+d1550	Form yanıtları
+d1551	Rıza kanıtları
+d1552	Diziler
+d1553	İzleme ve çerezler
+d1554	Bilinmiyor
+d1555	Onay bekleniyor
+d1556	Onaylandı
+d1557	Geri çekildi
+d1558	Reddedildi
+d1559	Çift onay (double opt-in) bekleniyor
+d1560	Onay süresi doldu
+d1561	Sıfırlandı (kanıtsız)
+d1562	Eski kayıt (kanıtsız)
+d1563	“Rahatsız etmeyin” (DND) açık
+d1564	Kazanılan ciro
+d1565	Kazanılan fırsatlar
+d1566	Kotaya ulaşıldı
+d1567	Önde
+d1568	Planda
+d1569	Geride
+d1570	Ulaşılamadı
+d1571	Kota yok
+d1572	Son {v0} gün
+d1573	Son {v0} gün: {v1}
+d1574	“{v0}” kampanyası: {v1}
+d1575	{v0} için alıcı sayısı: {v1}
+d1576	Geri dönme oranı {v0} (kritik eşik: {v1})
+d1577	Geri dönme oranı {v0} (uyarı eşiği: {v1})
+d1578	Spam şikayetleri {v0} (kritik eşik: {v1})
+d1579	Spam şikayetleri {v0} (uyarı eşiği: {v1})
+d1580	Abonelikten çıkma oranı {v0} (kritik eşik: {v1})
+d1581	Abonelikten çıkma oranı {v0} (uyarı eşiği: {v1})
+d1582	Çok fazla adrese teslimat yapılamıyor. Adresleri kontrol edin (Teslim edilebilirlik → Adres kontrolü), eski veya satın alınmış listeleri kullanmayın ve tekrar tekrar soft bounce veren kişileri hariç tutun.
+d1583	Çok fazla alıcı e-postayı spam olarak işaretliyor. Yalnızca rıza veren kişilere gönderin, abonelikten çıkma linkini kolayca görünür tutun, daha seyrek ve daha ilgili içerik yazın.
+d1584	Birçok kişi abonelikten çıkıyor. Konu ve içeriği alıcıların beklentisine uyarlayın, gönderim sıklığını azaltın veya listeyi segmentlere ayırın.
+d1585	Blog yazısı
+d1586	LinkedIn gönderisi
+d1587	X dizisi
+d1588	Instagram açıklaması
+d1589	Facebook gönderisi
+d1590	YouTube açıklaması ve 10 başlık
+d1591	Podcast bölüm notları
+d1592	Topluluk gönderisi
+d1593	Ders tanıtımı
+d1594	Videonun dili
+d1595	Blog modülü eksik
+d1596	Kampanyalar eksik
+d1597	Social Planner eksik
+d1598	Topluluk grubu yok
+d1599	Kurs dersi yok
+d1600	Blog taslağı
+d1601	Kampanya taslağı
+d1602	Social Planner'da planlandı
+d1603	Social Planner'da taslak
+d1604	YouTube stüdyosunda
+d1605	Projede belge olarak
+d1606	Toplulukta yayınlandı
+d1607	Zaten derste
+d1608	Derste tanıtım metni
+d1609	Ders videosu olarak klip
+d1610	Görsel
+d1611	Video
+d1612	Metinden konuşmaya
+d1613	Müzik ve ses
+d1614	Konuşmadan metne
+d1615	Avusturya Postası
+d1616	Diğer
+d1617	İkinci kişideki “Rahatsız etmeyin” ayarı birleştirilen kişi için de geçerli olur.
+d1618	Yalnızca ikinci kişiye ait {v0} kayıt (örn. üyelikler, kurs erişimleri, puanlar) silinir; “Geri al” ile geri gelir.
+d1619	{v0} kesinleştirilmiş fatura ilişkisini kaybeder (rolleri değiştirirseniz korunur).
+d1620	{v0} kesinleştirilmiş fatura ilişkisini kaybeder (rolleri değiştirirseniz korunur).
+d1621	sorunsuz
+d1622	veri yetersiz
+d1623	Uyarı
+d1624	kritik
+d1625	Açılmalar
+d1626	Tıklamalar
+d1627	Ciro
+d1628	Kazanan: varyant {v0}.
+d1629	Kazanan: varyant {v0} (sizin seçiminiz).
+d1630	Kazanan: varyant {v0} (veri yok, özgün sürüm gönderiliyor).
+d1631	Test gönderimi tamamlandı. Karar tarihi: {v0}.
+d1632	Test gönderimi tamamlandı. Karar bekleme süresinden sonra verilecek.
+d1633	Test, gönderimle birlikte başlar.
+d1634	İkiden az varyant
+d1635	Test için alıcı sayısı çok az (en az {v0})
+d1636	elle seçildi
+d1637	açılma veya tıklama yok, özgün sürüm gönderiliyor
+d1638	eşitlik: sonraki metriğe göre belirlendi
+d1639	en iyi varyant
+d1640	Herkes açtı veya tıkladı, hatırlatılacak kimse yok
+d1641	Bu gönderenden şimdiye kadar yalnızca {v0} e-posta gönderildi. Yeni gönderenlerin ve alan adlarının “ısınması” gerekir: ilk 2–4 haftada günde az sayıda e-postayla başlayın ve her gün artırın, yoksa spam klasörüne daha çabuk düşerler. Bu kampanya için öneri: saatte en fazla {v1} e-posta veya önce listenin bir bölümüne (örn. son zamanlarda aktif olan kişilere) gönderin.
+d1642	Bu gönderenden şimdiye kadar yalnızca {v0} e-posta gönderildi. Yeni gönderenlerin ve alan adlarının “ısınması” gerekir: ilk 2–4 haftada günde az sayıda e-postayla başlayın ve her gün artırın, yoksa spam klasörüne daha çabuk düşerler. Bu hızla gönderim temkinli başlar.
+d1643	Ocak {v0}
+d1644	Şubat {v0}
+d1645	Mart {v0}
+d1646	Nisan {v0}
+d1647	Mayıs {v0}
+d1648	Haziran {v0}
+d1649	Temmuz {v0}
+d1650	Ağustos {v0}
+d1651	Eylül {v0}
+d1652	Ekim {v0}
+d1653	Kasım {v0}
+d1654	Aralık {v0}
+d1655	İletişim formları ve talepler
+d1656	Bülten / e-posta pazarlaması
+d1657	Hizmet sağlayıcı üzerinden e-posta gönderimi
+d1658	SMS gönderimi
+d1659	Stripe üzerinden ödemeler
+d1660	Faturalar ve muhasebe
+d1661	Online randevu alma
+d1662	Takvim senkronizasyonu (Google / Microsoft)
+d1663	Webinarlar
+d1664	Canlı sohbet
+d1665	Topluluk ve üye alanı
+d1666	Telefon sistemi (Twilio)
+d1667	AI telefon ajanı
+d1668	AI özellikleri (metinler, asistan)
+d1669	Ortaklık programı
+d1670	Google değerlendirmeleri
+d1671	Yerleşik kaynak ölçümü (çerez, üçüncü taraf olmadan)
+d1672	Çerez bandı / rıza yönetimi
+d1673	Çalışan verileri (personel)
+d1674	Meta pikseli (Facebook / Instagram)
+d1675	Google Ads (dönüşüm izleme)
+d1676	TikTok pikseli
+d1677	YouTube videoları
+d1678	Vimeo videoları
+d1679	Google Fonts (Google'dan yüklenir)
+d1680	Calendly / Typeform / diğer gömülü içerikler
+d1681	Tüm açık fırsatların toplamı
+d1682	Açık fırsatlar × aşamalarının olasılığı
+d1683	Açık fırsat sayısı
+d1684	Kazanılan ÷ (kazanılan + kaybedilen)
+d1685	Kazanılan fırsatların toplamı
+d1686	Yeni oluşturulan kişiler
+d1687	Henüz tamamlanmamış tüm görevler
+d1688	Son tarihi geçmiş açık görevler
+d1689	Dönem içinde tamamlanan görevler
+d1690	Okunmamış mesajı olan konuşmalar
+d1691	Dönem içinde alınan randevular
+d1692	Gelmeyen ÷ (gelen + gelmeyen)
+d1693	Dönem içinde ödenen faturalar (brüt)
+d1694	Gönderilmiş, henüz ödenmemiş faturalar
+d1695	Vadeye göre açık faturalar
+d1696	Aktif aboneliklerden aylık yinelenen ciro
+d1697	Dönem içinde gelen formlar
+d1698	Dönem içindeki telefon görüşmeleri
+d1699	Dönem içinde gönderilen mesajlar
+d1700	Hâlâ üzerinde çalışılan destek talepleri
+d1701	Sürelerine uyulan destek talepleri
+d1702	Destek talepleri sonrası ortalama puan (1–5)
+d1703	Yeni kişilerin zaman içindeki seyri
+d1704	Kişilerin geldiği kaynaklar
+d1705	Aşamaya göre açık fırsatların değeri (huni)
+d1706	Son 12 ayda kazanılan fırsatlar
+d1707	Beklenen kapanışa göre açık fırsatlar: ağırlıklı tahmin ve tam değer
+d1708	Fırsatlar neden kaybediliyor (sayı ve değer)
+d1709	Kimin kaç açık fırsatı var
+d1710	Son 12 ayda ödenen faturalar
+d1711	Ciroyu hangi ürünler getiriyor
+d1712	Faturalandırma aralığına göre abonelikler
+d1713	Alınan randevuların zaman içindeki seyri
+d1714	E-posta, SMS, sohbet …
+d1715	Kimin kaç açık görevi var
+d1716	Yeni, açık, çözüldü …
+d1717	Yeni destek talebi girişi
+d1718	Çalışan başına telefon görüşmesi

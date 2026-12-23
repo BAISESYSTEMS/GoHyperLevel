@@ -1,0 +1,300 @@
+d1895	Solo kokpit
+d1896	Güne dair her şey tek bakışta: metrikler, görevleriniz, randevular, gelen kutusu ve hızlı işlemler.
+d1897	Satış
+d1898	Pipeline, tahmin, kazanma oranı ve ilgi bekleyen fırsatlar.
+d1899	Ajans genel bakışı
+d1900	Müşteriler, ciro ve iş yükü göz önünde: kişiler, faturalar, abonelikler, destek talepleri ve son görüşmeler.
+d1901	Destek
+d1902	Destek talepleri, son tarihler ve memnuniyet: neler açık, neler acil ve işler nasıl gidiyor.
+d1903	Projeler
+d1904	Proje planlamadaki görevler, randevular ve son tarihler: kim neye bakıyor, neler gecikti.
+d1905	Pazarlama
+d1906	Ajans
+d1907	Diğer
+d1908	Sayılar ve grafikler
+d1909	Listeler ve pipeline
+d1910	Planlama ve gelen kutusu
+d1911	Bilgi ve notlar
+d1912	İşlemler
+d1913	Yerleştirmeler ve eklentiler
+d1914	Metrik
+d1915	Büyük gösterilen tek bir sayı ve önceki dönemle karşılaştırması, örn. açık pipeline değeri, yeni kişiler, ödenen ciro.
+d1916	Gösterge paneli
+d1917	Veya aşağıdan kayıtlı bir rapor seçin.
+d1918	Açık pipeline değeri
+d1919	Ciro tahmini (ağırlıklı)
+d1920	Açık fırsatlar
+d1921	Kazanma oranı
+d1922	Kazanılan ciro
+d1923	Yeni kişiler
+d1924	Açık görevler
+d1925	Gecikmiş görevler
+d1926	Tamamlanan görevler
+d1927	Okunmamış görüşmeler
+d1928	Randevular
+d1929	Gelmeme oranı
+d1930	Ödenen ciro
+d1931	Açık faturalar
+d1932	Gecikmiş faturalar
+d1933	Form gönderimleri
+d1934	Çağrılar
+d1935	Giden mesajlar
+d1936	Açık destek talepleri
+d1937	SLA oranı
+d1938	Müşteri memnuniyeti (CSAT)
+d1939	Kayıtlı rapor
+d1940	Yukarıdaki metriğin yerine geçer.
+d1941	Dönem
+d1942	Varsayılan
+d1943	Bugün
+d1944	Dün
+d1945	Bu hafta
+d1946	Son 7 gün
+d1947	Son 30 gün
+d1948	Son 90 gün
+d1949	Bu ay
+d1950	Geçen ay
+d1951	Bu çeyrek
+d1952	Son 12 ay
+d1953	Bu yıl
+d1954	Tüm zamanlar
+d1955	Önceki dönemle karşılaştırma
+d1956	Önceki dönemle
+d1957	Yok
+d1958	Özel sorgu
+d1959	Grafik
+d1960	Rapor verileriniz üzerinden çizgi, sütun, çubuk veya pasta grafiği; örn. aylık ciro, kaynağa göre kişiler, aşamaya göre pipeline.
+d1961	Haftalara göre yeni kişiler
+d1962	Kaynağa göre kişiler
+d1963	Aşamaya göre pipeline
+d1964	Aylara göre kazanılan ciro
+d1965	Kapanış ayına göre tahmin
+d1966	Kayıp nedenleri
+d1967	Sorumluya göre açık fırsatlar
+d1968	Aylara göre ciro
+d1969	Ürüne göre ciro
+d1970	Aralığa göre MRR
+d1971	Haftalara göre randevular
+d1972	Kanala göre mesajlar
+d1973	Kişiye göre açık görevler
+d1974	Duruma göre destek talepleri
+d1975	Haftalara göre destek talepleri
+d1976	Kişiye göre çağrılar
+d1977	Yukarıdaki grafiğin yerine geçer.
+d1978	Gösterim
+d1979	Çizgi
+d1980	Alan
+d1981	Sütunlar
+d1982	Çubuklar
+d1983	Pasta
+d1984	Halka
+d1985	Huni
+d1986	Liste
+d1987	Liste veya tablo hâlinde kişiler, fırsatlar, görevler ya da destek talepleri; kayıtlı filtreyle, örn. “5.000 € üzeri açık fırsatlar”.
+d1988	Ne gösterilsin?
+d1989	Fırsatlar
+d1990	Kişiler
+d1991	Görevler
+d1992	Destek talepleri
+d1993	Satır
+d1994	Tablo
+d1995	Sıralama
+d1996	Önce en büyük değer
+d1997	Son değiştirilenler
+d1998	En uzun süredir dokunulmayanlar
+d1999	Ad
+d2000	Son aktivite
+d2001	Öncelik
+d2002	Durum
+d2003	Açık
+d2004	Kazanıldı
+d2005	Kaybedildi
+d2006	Tümü
+d2007	Pipeline
+d2008	En düşük değer (€)
+d2009	En yüksek değer (€)
+d2010	En az … gündür dokunulmamış
+d2011	Etiket
+d2012	Arama metni
+d2013	Kayıtlı liste
+d2014	Son tarih
+d2015	Bugün ve gecikmiş
+d2016	Gecikmiş
+d2017	Gelecek 7 gün
+d2018	Tüm açık olanlar
+d2019	Proje
+d2020	Çözüldü
+d2021	Çözüldü veya kapalı
+d2022	Acil
+d2023	Yüksek
+d2024	Normal
+d2025	Düşük
+d2026	Yalnızca benimkiler
+d2027	Mini Kanban: her aşamada sayı, değer ve en büyük fırsatlar.
+d2028	Fırsatlar
+d2029	Boş = ilk pipeline.
+d2030	Aşamaya göre fırsatlar
+d2031	Günlere göre gruplanmış sıradaki randevular.
+d2032	Takvim
+d2033	Kaç gün ilerisi
+d2034	Boş = tüm takvimler.
+d2035	Gelen kutusu
+d2036	Önizlemeli son görüşmeler; tek tıkla Konuşmalar bölümünde açılır.
+d2037	Konuşmalar
+d2038	Görüşmeler
+d2039	Yalnızca okunmamışlar
+d2040	Kanal
+d2041	E-posta
+d2042	Site sohbeti
+d2043	Proje planlamadaki görevler: “bugünkü görevlerim”, gecikmişler veya gelecek haftanınkiler; buradan işaretleyip tamamlayabilirsiniz.
+d2044	Kişiler ve görevler
+d2045	Yalnızca benim görevlerim
+d2046	Boş = tüm projeler.
+d2047	Tamamlananları da göster
+d2048	Wiki sayfası
+d2049	Wiki'den bir sayfa doğrudan panoda, örn. kontrol listesi, kurallar veya haftalık hedefler.
+d2050	Wiki ve belgeler
+d2051	Not
+d2052	Markdown ile serbest metin: hedefler, notlar, linkler, ekibe bir selam.
+d2053	Metin
+d2054	**Kalın**, *italik*, - listeler, [linkler](https://…)
+d2055	Yerleştirme
+d2056	Bir sayfa yerleştirin (video, belge, takvim, Looker Studio …); yalnızca bir yöneticinin onayladığı adreslerden.
+d2057	Adres (https)
+d2058	Hızlı işlemler
+d2059	Otomasyon başlatan, form veya sayfa açan ya da hızlıca görev veya kişi oluşturan butonlar.
+d2060	Butonlar
+d2061	Yazı
+d2062	İşlem
+d2063	Görev oluştur
+d2064	Kişi oluştur
+d2065	Otomasyon başlat
+d2066	Form aç
+d2067	Sayfayı aç
+d2068	Otomasyon
+d2069	Form
+d2070	Sayfa
+d2071	Proje planlama
+d2072	Raporlar
+d2073	Faturalar ve teklifler
+d2074	Kâr hesaplayıcı
+d2075	Otomasyonlar
+d2076	Ekip sohbeti
+d2077	Simge
+d2078	Kayıtlı bir kâr hesaplayıcı senaryosunun sonucu: net kâr, ciro, marj ve başabaş noktası.
+d2079	Faturalar ve ürünler
+d2080	Senaryo
+d2081	Eklenti widget'ı
+d2082	Atölyeden yüklenmiş bir eklentinin widget'ı; sandbox içinde yalıtılmış olarak çalışır.
+d2083	Kota: hedef gerçekleşmesi
+d2084	Bu ay veya çeyrekte sizin (ya da tüm ekibin) kotada nerede olduğunuz: ulaşılan, hedef, gerçekleşme (%), ağırlıklı pipeline.
+d2085	Kapsam
+d2086	Ben
+d2087	Herkes birlikte
+d2088	Ay
+d2089	Çeyrek
+d2090	Kazanılan fırsatlar
+d2091	Satış sıralaması
+d2092	Bu ay veya çeyrekte en çok kimin kazandığı: kişiler veya ekipler, kota ve gerçekleşmeyle.
+d2093	Kim
+d2094	Kişiler
+d2095	Ekipler
+d2096	Sayı
+d2097	Huni analizi
+d2098	Hunilerinizin ve sitelerinizin ziyaretçi, dönüşüm ve ciro karşılaştırması; huninin her sayfasındaki kaybı huni düzenleyicisinde görürsünüz.
+d2099	Huniler ve siteler
+d2100	sayı
+d2101	ciro
+d2102	kişiler
+d2103	metrik
+d2104	değer
+d2105	grafik
+d2106	eğri
+d2107	ciro eğrisi
+d2108	çizgi
+d2109	çubuk
+d2110	sütunlar
+d2111	daire
+d2112	pasta grafiği
+d2113	trend
+d2114	rapor
+d2115	liste
+d2116	tablo
+d2117	fırsatlar
+d2118	opportunities
+d2119	görevler
+d2120	filtre
+d2121	açık fırsatlar
+d2122	aşamalar
+d2123	satış
+d2124	huni
+d2125	randevular
+d2126	takvim
+d2127	bugün
+d2128	hafta
+d2129	gelen kutusu
+d2130	inbox
+d2131	mesajlar
+d2132	konuşmalar
+d2133	görüşmeler
+d2134	okunmamış
+d2135	mailler
+d2136	yapılacaklar
+d2137	gecikmiş
+d2138	planlayıcı
+d2139	projeler
+d2140	tamamlama
+d2141	sayfa
+d2142	belge
+d2143	bilgi
+d2144	kontrol listesi
+d2145	kılavuz
+d2146	not
+d2147	metin
+d2148	not
+d2149	hedef
+d2150	yerleştirme
+d2151	embed
+d2152	video
+d2153	hızlı işlem
+d2154	buton
+d2155	button
+d2156	işlem
+d2157	otomasyon
+d2158	form
+d2159	yeni
+d2160	oluştur
+d2161	kâr hesaplayıcı
+d2162	kâr
+d2163	marj
+d2164	başabaş
+d2165	senaryo
+d2166	hesaplama
+d2167	fiyat
+d2168	atölye
+d2169	pazaryeri
+d2170	kota
+d2171	satış
+d2172	target
+d2173	quota
+d2174	sıralama
+d2175	leaderboard
+d2176	yarışma
+d2177	web sitesi
+d2178	dönüşüm
+d2179	ziyaretçi
+d2180	terk
+d2181	Panoda widget yok.
+d2182	En fazla {v0} widget.
+d2183	“{v0}” widget'ı yok.
+d2184	“{v0}” eklenti widget'ını kullanır; yükleme sırasında bunun zaten mevcut olması gerekir.
+d2185	Metin içeren {v0} not da yayınlanacak; lütfen içinde ad, iletişim bilgisi veya dahili bilgi olmadığını kontrol edin.
+d2186	Metin içeren {v0} not da yayınlanacak; lütfen içlerinde ad, iletişim bilgisi veya dahili bilgi olmadığını kontrol edin.
+d2187	{v0} sayfalarını yerleştirir. Panoyu yükleyen kişi bunları yalnızca yönetici adresi onayladıysa görür.
+d2188	Hızlı işlem butonları içerir. Panonun yüklendiği alt hesaptaki otomasyonlar ve formlar yeniden eşleştirilmelidir.
+d2189	Yalnızca yapılandırma, kod yok. Herkes sayıları ve listeleri kendi yetkileriyle görür.
+d2190	“{v0}” verilerini okur (yalnızca kişinin kendisinin görebildiklerini)
+d2191	{v0} sayfalarını gösterir
+d2192	Hızlı işlem butonları var
+d2193	Formlar
+d2194	Alt hesap verileri

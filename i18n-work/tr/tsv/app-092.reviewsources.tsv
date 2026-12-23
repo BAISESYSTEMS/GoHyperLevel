@@ -1,0 +1,71 @@
+a18702	(yalnızca yıldız)
+a18703	Alındı
+a18704	Tüm platformlar
+a18705	Görüntüle
+a18706	Yanıt yayınlandı
+a18707	Yanıt
+a18708	Yanıtlar
+a18709	Yanıtla: {platform}
+a18710	Platforma göre puan
+a18711	Değerlendirme
+a18712	Değerlendirmeleri içe aktar: {platform}
+a18713	Değerlendirmeler
+a18714	Başlık satırlı CSV: author, rating, text, date, link, id (Almanca başlıklar da olur: Name, Sterne, Kommentar, Datum).
+a18715	CSV dosyası seç
+a18716	Bu platform API'si üzerinden yanıt vermeye izin vermiyor: Metin kopyalanır ve platform açılır.
+a18717	Taslak kaydedildi
+a18718	Taslağı kaydet
+a18719	Önce şu bölümde bir Facebook sayfası bağlayın: Ayarlar → Kanallar.
+a18720	Genel
+a18721	İçe aktarma
+a18722	İçe aktar
+a18723	İçe aktarıldı
+a18724	AI yanıtı öner
+a18725	Yeni değerlendirmeleri bildir (“Değerlendirme alındı” tetikleyicisi)
+a18726	Henüz kayıtlı değerlendirme yok.
+a18727	Platforma göre filtrele
+a18728	Platform bağla
+a18729	Platform
+a18730	Yazıyor…
+a18731	Sayfa seçin…
+a18732	Güncelleme
+a18733	Metin kopyalandı, platforma yapıştırın
+a18734	Trustpilot, Facebook, ProvenExpert, Yelp, Tripadvisor; ya da içe aktarmayla Jameda, Kununu ve benzerleri: tüm değerlendirmeler tek yerde, AI yanıt taslaklarıyla.
+a18735	Bağla
+a18736	Bağlanıyor…
+a18737	Bağlandı. İlk alım: {error}
+a18738	Bağlandı
+a18739	Otomatik teslimatlar için webhook (POST, JSON)
+a18740	Diğer platformlar
+a18741	platformda
+a18742	kapalı
+a18743	5 yıldız üzerinden {n}
+a18744	Aç: {platform}
+a18745	Şimdi al: {platform}
+a18746	Duraklat: {platform}
+a18747	Bağlantıyı kes: {platform}
+a18748	{platform} bağlantısı kesilsin mi? Kayıtlı değerlendirmeler silinir.
+a18749	Herkese açık yanıtla
+a18750	API üzerinden
+a18751	… veya buraya yapıştırın
+a18752	İçe aktarma (CSV, RSS, webhook)
+a18753	Kendi istekleriniz
+a18754	Sayfanın değerlendirmeleri/tavsiyeleri, Graph API üzerinden “Ayarlar → Kanallar” altındaki sayfa token'ı ile alınır (izin: pages_read_user_content, yanıtlamak için pages_manage_engagement).
+a18755	Trustpilot Business API (API key) üzerinden herkese açık değerlendirmeler. API secret ve bir business user girişiyle HyperLevel doğrudan yanıtlar.
+a18756	ProvenExpert API'si genel puanı ve sayıyı verir (widget, istatistik). Tek tek değerlendirmeler içe aktarmayla gelir (ProvenExpert'in CSV dışa aktarımı); yanıtlar ProvenExpert üzerinde yazılır.
+a18757	Yelp Fusion API (API key): puan, sayı ve en yeni alıntılar, salt okunur. Yelp kalıcı saklamaya izin vermez: HyperLevel yalnızca son alımda gelenleri tutar. Yanıtlar biz.yelp.com üzerinden verilir.
+a18758	Tripadvisor Content API (API key, izin listesindeki alan adı): puan, sayı ve en yeni beş değerlendirme, salt okunur. Yanıtlar Tripadvisor Management Center'dan verilir.
+a18759	Resmî API'si olmayan platformlar için (Jameda, Kununu, Golocal, …): CSV yükleyin, bir RSS/Atom akışına abone olun veya değerlendirmeleri webhook ile gönderin (örn. Zapier/Make'ten). Yanıtlar platformda yazılır.
+a18760	Sayfa ID'si
+a18761	“Ayarlar → Kanallar” altında bağlı sayfalardan biri
+a18762	Trustpilot'taki alan adı
+a18763	Business unit ID (isteğe bağlı)
+a18764	Boşsa alan adıyla aranır
+a18765	API secret (yanıtlamak için)
+a18766	Business user (e-posta, yanıtlamak için)
+a18767	Business user şifresi
+a18768	Profil linki
+a18769	Business ID veya alias
+a18770	Dil
+a18771	Profil linki (yanıtlamak için)
+a18772	RSS/Atom akışı (isteğe bağlı)

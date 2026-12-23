@@ -1,0 +1,119 @@
+a23127	Düzenleyici görünümü
+a23128	Liste
+a23129	Zorunlu alan eksik: {field}
+a23130	Konu ve metin eksik
+a23131	Metin eksik
+a23132	En az bir etiket girin
+a23133	Alan seç
+a23134	Süre eksik
+a23135	Tarih eksik
+a23136	Koşul eksik
+a23137	Koşul tamamlanmamış (alan veya değer eksik)
+a23138	Pipeline seç
+a23139	Durum seç
+a23140	Başlık eksik
+a23141	URL eksik veya http(s):// ile başlamıyor
+a23142	İş akışı seç
+a23143	En az bir kanal seçin
+a23144	En az iki yol oluşturun
+a23145	Atlama hedefi (artık) yok, adımda yeniden seçin
+a23146.one	{n} bilgi daha eksik, kırmızıyla işaretli
+a23146.other	{n} bilgi daha eksik, kırmızıyla işaretli
+a23147.one	{n} adım tamamlanmamış, çalıştırılırsa başarısız olur. Yine de etkinleştirilsin mi?
+a23147.other	{n} adım tamamlanmamış, çalıştırılırsa başarısız olur. Yine de etkinleştirilsin mi?
+a23148	Pano dolu veya engelli (tarayıcı depolaması).
+a23149	Pano boş.
+a23150.one	{n} adım kopyalandı, bu veya başka bir iş akışına yapıştırın
+a23150.other	{n} adım kopyalandı, bu veya başka bir iş akışına yapıştırın
+a23151	Bir adım kendi içine taşınamaz.
+a23152	Adım kaldırılsın mı?
+a23153.one	{n} adım yapıştırıldı, kaydetmeyi unutmayın
+a23153.other	{n} adım yapıştırıldı, kaydetmeyi unutmayın
+a23154	Taşıma: istediğiniz yerde “Buraya taşı” seçeneğini seçin. Esc ile vazgeçilir.
+a23155	Taşıma: mavi bir noktaya tıklayın. Esc ile vazgeçilir.
+a23156	Yapıştırıldı, lütfen kontrol edin
+a23157	Anladım
+a23158	Adımlar yapıştırıldı (henüz kaydedilmedi). Şu başvurular burada yok, lütfen adımlarda yeniden seçin:
+a23159	Çoğalt
+a23160	Taşı …
+a23161	Devam et
+a23162	Duraklat
+a23163	Ctrl
+a23164	Delete
+a23165	Duraklatıldı, atlanacak. Devam ettirmek için tıklayın.
+a23166	Aktif. Duraklatmak için tıklayın (adım o zaman atlanır).
+a23167	Adım aktif
+a23168	duraklatıldı
+a23169	Duraklatıldı
+a23170	Diğer işlemler
+a23171	Adımın işlemleri
+a23172	Buraya taşı
+a23173	Kaynak: “{name}”
+a23174.one	{n} adımı yapıştır
+a23174.other	{n} adımı yapıştır
+a23175	Tetikleyici
+a23176	Tetikleyici ekle
+a23177	ayarlarla / filtrelerle
+a23178	filtresiz
+a23179	Bitiş
+a23180	Henüz kurulmadı
+a23181.one	{n} bilgi eksik
+a23181.other	{n} bilgi eksik
+a23182	Son çalıştırmalardan: tamamlanan, hata, atlanan, şu an burada bekleyen
+a23183	Buraya ekle
+a23184	İşlem ekle …
+a23185.one	Kopyalanan {n} adımı yapıştır
+a23185.other	Kopyalanan {n} adımı yapıştır
+a23186	Buraya adım ekle
+a23187	İş akışı canvas'ı
+a23188	Canvas
+a23189	İş akışı canvas'ı: ok tuşları adımlar arasında geçer, Enter bir adımı açar, + ve − yakınlaştırır, F sığdırır, ? tüm tuşları gösterir.
+a23190	Buraya not ekle
+a23191	Sona yapıştır
+a23192	Sığdır
+a23193	Sığdır (F)
+a23194	Canvas araçları
+a23195	Not ekle (N)
+a23196	İstatistikler
+a23197	Tüm adımları yeniden otomatik yerleştir (notlar kalır)
+a23198	Düzenle
+a23199	Klavye kısayolları
+a23200	Klavye kısayolları (?)
+a23201.one	Son {n} çalıştırmanın sayıları
+a23201.other	Son {n} çalıştırmanın sayıları
+a23202	Yakınlaştırma
+a23203	Yakınlaştır
+a23204	Yakınlaştır (+)
+a23205	%100 boyutuna sıfırla
+a23206	%100 boyutuna sıfırla (0)
+a23207	Uzaklaştır
+a23208	Uzaklaştır (−)
+a23209	Bu adımdaki değişiklikler silinsin mi?
+a23210	Bu adım duraklatıldı: akış bu adımı atlar ve bunu işlem günlüğüne yazar.
+a23211	Taşımak için sürükleyin
+a23212	Renk: {color}, geçiş yap: {next}
+a23213	Sarı
+a23214	Mavi
+a23215	Yeşil
+a23216	Pembe
+a23217	Mor
+a23218	Notu sil
+a23219	Not …
+a23220	Canvas'ta klavye kısayolları
+a23221	Fare: arka planı sürüklemek görünümü kaydırır, tekerlek veya iki parmak yakınlaştırır, adımlar ve notlar sürüklenebilir. Sağ tıklama menüyü açar.
+a23222	Akışta sonraki / önceki adıma
+a23223	Yandaki en yakın adıma (diğer kulvar)
+a23224	Shift + ok tuşları
+a23225	Görünümü kaydır
+a23226	Adımı aç (ayarlar sağda)
+a23227	Yakınlaştırma
+a23228	%100'e
+a23229	Tümünü sığdır
+a23230	Adımı duraklat / devam ettir
+a23231	Adımı kopyala · seçili adımdan sonra yapıştır
+a23232	Adımı çoğalt
+a23233	Adımı sil
+a23234	Not ekle
+a23235	Shift + F10
+a23236	Adımın menüsü
+a23237	Taşımadan vazgeç, menüyü veya kenar çubuğunu kapat

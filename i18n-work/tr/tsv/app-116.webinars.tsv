@@ -1,0 +1,268 @@
+a22248	Dosya yükle
+a22249	Link (MP4, WebM veya HLS)
+a22250	YouTube
+a22251	Vimeo
+a22252	Video stüdyosu
+a22253	sabit saat
+a22254	Tek seferlik oturum
+a22255	Just in time
+a22256	anında
+a22257	Webinara katıldı
+a22258	Webinarı kaçırdı
+a22259	Teklife tıkladı
+a22260	Tekliften sonra satın aldı
+a22261	Kaydı izledi
+a22262	Dakika
+a22263	Saat
+a22264	Gün
+a22265	Temel bilgiler
+a22266	Oturumlar
+a22267	Kayıt
+a22268	Oda ve teklif
+a22269	Hatırlatmalar
+a22270	Analiz
+a22271	Pzt
+a22272	Sal
+a22273	Çar
+a22274	Per
+a22275	Cum
+a22276	Cmt
+a22277	Paz
+a22278	Link
+a22279	Europe/Berlin
+a22280	Yüklenen dosya
+a22281	Video stüdyosu klibi
+a22282	Video stüdyosu yüklemesi
+a22283	Henüz video yok
+a22284	Hata {status}
+a22285	Video yüklendi
+a22286	Video kaynağı
+a22287	Video oturum saatinde oynar: kayıtlı herkes için aynı anda ve kimse ileri saramaz.
+a22288	Video dosyası
+a22289	MP4, MOV, WebM, MKV veya Ogg. Büyük dosyalar parçalar halinde yüklenir.
+a22290	İlerleme
+a22291	Şu anki: {v0}
+a22292	Video linki
+a22293	MP4/WebM dosyasına veya HLS oynatma listesine (.m3u8) doğrudan https linki. Chrome ve Firefox HLS'yi yalnızca isteğe bağlı hls.js ile oynatır; bkz. docs/webinars.md.
+a22294	YouTube linki veya video ID'si
+a22295	Vimeo linki veya video ID'si
+a22296	Gömülü videolar doğru saniyeden başlar ama sonrasında eşitlenmez; tam bir akış için dosya daha iyidir.
+a22297	Video stüdyosundan
+a22298	Bu alt hesabın hazır klipleri ve yüklemeleri.
+a22299	Video seçin …
+a22300	Webinar
+a22301	Başlık *
+a22302	Kayıt sayfasında görünür. Boş satırlar paragrafları ayırır.
+a22303	Konuşmacı
+a22304	Erika Muster
+a22305	Fotoğraf (link)
+a22306	Bir görselin https adresi, örn. medya kütüphanesinden.
+a22307	Kayıt sayfasının adresi
+a22308	Yalnızca küçük harf, rakam ve kısa çizgi.
+a22309	Video
+a22310	Süre
+a22311	Dakika veya dd:ss, örn. 45 veya 45:30. Dosyalarda sayfa süreyi kendisi okur.
+a22312	Lütfen dakika (45) veya dd:ss (45:30) olarak girin.
+a22313	Haftanın günleri
+a22314	Sabit saatler
+a22315	Örneğin her pazartesi ve perşembe saat 19:00.
+a22316	Sabit gün ve saatler sun
+a22317	Saatler
+a22318	Saat
+a22319	Ne kadar ileriye (gün)
+a22320	Tek seferlik oturumlar
+a22321	Belirli günler; sabit saatlere ek olarak veya onların yerine.
+a22322	Tarih ve saat
+a22323	Diğer oturum türleri, saat dilimi ve kontenjan
+a22324	Saat dilimi
+a22325	Aşağıdaki saatler bu saat diliminde geçerlidir. Ziyaretçiler oturumları otomatik olarak kendi saat dilimlerinde görür.
+a22326	Oturumların saat dilimi
+a22327	alt hesapla aynı ({v0})
+a22328	Sonraki başlangıç her zaman birkaç dakika sonradır; örneğin 9 ile 21 arasında her 15 dakikada bir.
+a22329	Düzenli başlangıç saatleri sun
+a22330	Her … dakikada bir
+a22331	Başlangıç
+a22332	Bitiş
+a22333	Hangi günler
+a22334	Anında başlat
+a22335	Kaydolan doğrudan odaya girer; video o kişi için en baştan başlar.
+a22336	“Şimdi başla” seçeneğini sun
+a22337	Kapalı günler
+a22338	Bu günlerde oturum yoktur (resmî tatiller, izin). Bir dönem … ile … arasını kapsar.
+a22339	Bitiş (isteğe bağlı)
+a22340	Kontenjan ve giriş
+a22341	Oturum başına kontenjan
+a22342	0 = sınırsız. Dolan oturum kayıt sayfasında dolu olarak görünür.
+a22343	Başladıktan sonra giriş
+a22344	Geç gelen, videonun o anki yerinden katılır.
+a22345	yalnızca zamanında
+a22346	başladıktan sonraki 5 dakika içinde
+a22347	başladıktan sonraki 15 dakika içinde
+a22348	başladıktan sonraki 30 dakika içinde
+a22349	başladıktan sonraki 60 dakika içinde
+a22350	bitene kadar
+a22351	Yaklaşan oturumlar
+a22352	Ziyaretçiler oturumları böyle görür; burada {tz} saat diliminde.
+a22353	Şimdi başla
+a22354	Henüz oturum ayarlanmadı.
+a22355	Kayıt sayfası
+a22356	Ziyaretçiler bir oturum seçip ad ve e-posta girer. Sayfa webinarı her zaman “otomatik” olarak belirtir.
+a22357	Rıza
+a22358	Zorunlu alan. Bilgilerin ne için kullanılacağını açıklayın.
+a22359	Telefon numarası iste (SMS hatırlatmaları için)
+a22360	Telefon numarası zorunlu
+a22361	SMS rıza metni
+a22362	Yalnızca bir numara girildiğinde ve en az bir SMS hatırlatması ayarlandığında görünür.
+a22363	Kayıttan sonraki teşekkür metni
+a22364	Her kayıtta ekibe e-postayla haber ver
+a22365	Başlık (isteğe bağlı)
+a22366	Büyük başlık olarak webinar başlığının yerine geçer. Webinar otomatik olduğu için burada “Canlı” (“Live”) ifadesine izin verilmez.
+a22367	Buton metni
+a22368	Kayıttan sonra yönlendirme (isteğe bağlı)
+a22369	Bir https linki, örn. kendi teşekkür sayfanız.
+a22370	Etiketler kişiye eklenir ve otomasyonları tetikler (“Etiket eklendi”).
+a22371	Kayıt sırasında
+a22372	Katılım, teklif ve kayıt videosu etiketleri
+a22373	Kayıt yapan formlar
+a22374	Bu formlardan birini dolduran kişi otomatik olarak sıradaki boş oturuma kaydedilir; kendi formu olan huni sayfaları için kullanışlıdır.
+a22375	Henüz form yok.
+a22376	Siteye ekleme
+a22377	Kayıt sayfasına doğrudan link verilebilir veya “HTML” bloğu olarak bir huni sayfasına gömülebilir; yüksekliğini kendisi ayarlar.
+a22378	Huni sayfası için gömme kodu
+a22379	Oda
+a22380	Bu ifade değiştirilebilir, ancak asla “canlı” (“live”) yapılamaz (§ 5 UWG uyarınca yanıltıcıdır).
+a22381	Odadaki ifade
+a22382	Otomatik webinar
+a22383	Webinar kaydının ifadesi
+a22384	Kayıt
+a22385	Bekleme odası metni
+a22386	Bitişten sonraki metin
+a22387	Odayı şu dakikadan test et
+a22388	Önizlemenin başlangıç dakikası
+a22389	Önizlemeyi aç ↗
+a22390	Önizleme kaydedilmiş hali gösterir; hiçbir şeyi saymaz ve kaydetmez.
+a22391	Sorular, sayaç ve notlar
+a22392	İzleyiciler ekibe soru sorabilir (sorular Konuşmalar bölümüne, “Sohbet” kanalına düşer)
+a22393	“Odadaki kişi” sayacını göster; her zaman gerçek sayıdır, şişirmenin bir yolu yoktur
+a22394	Belirli zamanlarda otomatik sohbet mesajları göster
+a22395	Bu mesajların her biri odada sabit “Otomatik mesaj” notunu taşır; asla gerçek izleyicilerin mesajı gibi görünmez.
+a22396	Zaman
+a22397	Mesaj
+a22398	+ Mesaj
+a22399	Anketler
+a22400	Seçilen zamanda odada görünen, yanıt seçenekli bir soru. Her kişi bir kez yanıtlayabilir; sonuç gerçektir.
+a22401	Soru
+a22402	Anketi kaldır
+a22403	Yanıtlar (her satıra bir tane)
+a22404	Birden fazla yanıt seçilebilir
+a22405	Yanıtladıktan sonra sonucu göster
+a22406	+ Anket
+a22407	Teklif
+a22408	Seçilen zamanda videonun üzerinde beliren, bir ürüne, forma veya linke götüren buton.
+a22409	Odada teklifi göster
+a22410	Görüneceği an
+a22411	Teklifin zamanı
+a22412	Buton üzerindeki metin
+a22413	Yönlendirdiği yer
+a22414	Ürün
+a22415	Form
+a22416	Adres
+a22417	Ürün seçin …
+a22418	Form seçin …
+a22419	Dakika cinsinden süre sınırı (0 = yok)
+a22420	Süre sınırı gerçektir: süre dolunca buton, webinar kaydında da dahil, kimse için çalışmaz.
+a22421	Webinar kaydında da göster (süre sınırı devam ettiği sürece)
+a22422	Bitişten sonra kayıtlı kişiler webinarı “Kayıt” notuyla serbestçe izleyip ileri sarabilir.
+a22423	Webinar kaydını sun
+a22424	Bitişten sonra erişim süresi (saat)
+a22425	Onay
+a22426	Kayıttan hemen sonra gider; takvim dosyası (.ics) ve odaya özel linkle. Yer tutucular: {MERGE}
+a22427	Konu
+a22428	Her hatırlatma kayıt başına bir kez gider; kayıttan önceye denk gelen zamanlar için asla gönderilmez. SMS yalnızca SMS hatırlatmasını kabul edenlere gider. “Rahatsız etmeyin” e-posta ve SMS için geçerlidir.
+a22429	Başlarken
+a22430	Başlamadan önce
+a22431	Sayı
+a22432	Hatırlatmayı kaldır
+a22433	Metinleri gör ve değiştir
+a22434	E-posta metni
+a22435	SMS metni (en fazla 320 karakter)
+a22436	+ Hatırlatma
+a22437	Video boyunca odadaki izleyiciler
+a22438	{v0}: {viewers} kişi (%{v1})
+a22439	Anında başlayanlar (tümü)
+a22440	Analiz yüklenemedi.
+a22441	Kayıtlar
+a22442	{cancelled} iptal
+a22443	Katılan
+a22444	Katılım oranı {v0}
+a22445	Ort. izleme süresi
+a22446	videonun %{avg_watch_pct} kadarı
+a22447	Teklife tıklamalar
+a22448	{cta_unique} kişi
+a22449	Satın almalar
+a22450	Satışa dönüşüm {v0}
+a22451	Ciro
+a22452	Görüntülenme
+a22453	Sorular
+a22454	İzleyiciler ne kadar kalıyor?
+a22455	Videonun bu noktasında odada olan katılımcıların oranı. Geç girenler girdikleri andan itibaren sayılır.
+a22456	Odada henüz kimse olmadı.
+a22457	Katılım
+a22458	Tıklamalar
+a22459	Anında başlayan
+a22460	dolu
+a22461	–
+a22462	iptal edildi
+a22463	katıldı
+a22464	kayıtlı
+a22465	satın aldı: {price}
+a22466	tıkladı
+a22467	Henüz kayıt yok.
+a22468	Yanıtlar
+a22469	Kayıtlı kişiler
+a22470	Tüm oturumlar
+a22471	Yalnızca katılanlar
+a22472	Yalnızca gelmeyenler
+a22473	{total} kayıt
+a22474	İzlenen
+a22475	Anında, {v0}
+a22476	gelmedi
+a22477	Kayıt yok.
+a22478	Ekibe sorular
+a22479	· dakika: {v0}
+a22480	Konuşmalar'da yanıtla →
+a22481	Henüz soru yok. Sorular Konuşmalar bölümüne de düşer.
+a22482	Webinar oluşturuldu
+a22483	Yeni webinar
+a22484	Videoyu, oturumları ve metinleri sonra düzenleyicide ayarlarsınız. Yeni webinar önce taslaktır; kimse görmez.
+a22485	Otomatik webinarlarla daha fazla müşteri
+a22486	Konuşmacı (isteğe bağlı)
+a22487	Kopya oluşturuldu (taslak olarak)
+a22488	“{title}” tüm kayıtları ve analizleriyle silinsin mi?
+a22489	Webinarlar
+a22490	Video oturum saatinde oynar: kayıtlı herkes için aynı anda. Kayıt sayfası, hatırlatmalar, sorular, anketler ve teklifle.
+a22491	İlk webinarı oluştur
+a22492	Henüz webinar yok. Bir video yükleyin, oturumları seçin; kayıtları sayfa alsın.
+a22493	Webinar
+a22494	Sonraki oturum
+a22495	Değiştirildi
+a22496	Yayınlandı
+a22497	Anında / Just in time
+a22498	({n} açık)
+a22499	Sil: {title}
+a22500	← Tüm webinarlar
+a22501	Kaydedildi ✓
+a22502	Taslağa alındı, sayfaya artık erişilemiyor
+a22503	Taslağa geri al
+a22504	Yayınla
+a22505	Yayınlamak için eksik olanlar:
+a22506	Videoyu ve oturumları “Temel bilgiler” ve “Oturumlar” sekmelerinde kaydedersiniz.
+a22507	Böyle bir sekme yok.
+a22508	Kaydedilmemiş değişiklikler
+a22509	+ Saat
+a22510	+ Tarih
+a22511	+ Kapalı gün
+a22512	https://…/foto.jpg
+a22513	{n} dakika
+a22514	Ürün (satış sayfası)
+a22515	Form / sipariş formu

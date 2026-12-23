@@ -1,197 +1,218 @@
-a1601	Yönetici hesabı kimliği (MCC, isteğe bağlı)
-a1602	Yalnızca müşteri hesapları bir yönetici hesabının altındaysa
-a1603	Google uygulaması mevcut
-a1604	Google uygulaması eksik
-a1605	Google uygulamasını (OAuth client) şuradan girersiniz:
-a1606	Ajans → Entegrasyonlar
-a1607	bölümü. Aynı yerde şu yönlendirme URI'si de kayıtlı olmalı ve “Google Ads API” kapsamı etkin olmalıdır:
-a1608	Yeni doğrulama token'ı oluşturulsun mu? Ardından Meta'ya da girilmesi gerekir.
-a1609	Yeni token
-a1610	Doğrulama token'ını yenile
-a1611	Reklamlar
-a1612	Meta ve Google'da kampanya oluşturun ve yönetin; her şey duraklatılmış olarak oluşturulur, yalnızca sizin onayınızla etkinleştirilir.
-a1613	+ Yeni kampanya
-a1614	Onaylar ({length})
-a1615	API anahtarları, MCP istemcileri ve AI ajanı asla kendi başına para harcamaz, burada onay ister. Değişikliği inceleyip karar verin.
-a1616	Talep kanalı:
-a1617	· {v0} · geçerlilik sonu: {v1}
-a1618	İncele ve onayla
-a1619	İstek reddedilsin mi? Hiçbir şey değiştirilmez.
-a1620	Reddet
-a1621	Durum, bütçe ve rakamları Meta ve Google'dan yeniden yükle
-a1622	Yükleniyor …
-a1623	Reklam hesabı bağla
-a1624	Kampanyaları doğrudan burada oluşturup yönetmek için Meta Ads veya Google Ads bağlayın.
-a1625	{v0} gösterim · {v1} tıklama
-a1626	CRM'deki müşteri adayları
-a1627	reklam platformuna göre: {v0}
-a1628	Harcama ÷ CRM'deki müşteri adayları
-a1629	ROAS
-a1630	Ciro ÷ harcama
-a1631	İlk kampanyayı oluştur
-a1632	Henüz kampanya yok. Bir tane oluşturun; duraklatılmış olarak başlar, hiçbir harcama yapılmaz.
-a1633	Tıklamalar
-a1634	CTR
-a1635	Adaylar (CRM)
-a1636	CPL
-a1637	· reklam hesabından
-a1638	/ gün
-a1639	Düzelt
-a1640	“{name}” taslağı silinsin mi?
-a1641	Duraklat
-a1642	Etkinleştir
-a1643	Yeni taslak olarak kopyala
-a1644	Kopya taslak olarak oluşturuldu
-a1645	Çoğalt
-a1646	CRM'deki müşteri adayları şu parametreyle eşleştirilir:
-a1647	(İlişkilendirme modülü).
-a1648	Bütçe değiştirildi
-a1649	Onayı incele
-a1650	Onaylandı ve uygulandı
-a1651	Onayla ve uygula
-a1652	. “Onayla” dediğinizde işlem hemen
-a1653	tarafında uygulanır ve işlem günlüğüne kaydedilir.
-a1654	toplamda
-a1655	/ gün
-a1656	ayarlanan bütçe
-a1657	Kampanya etkinleştirilsin mi?
-a1658	Evet, şimdi etkinleştir
-a1659	Meta (Facebook ve Instagram)
-a1660	etkinleştirilecek.
-a1661	Bundan sonra
-a1662	para harcanacak
-a1663	– en fazla {budget}. Kampanyayı istediğiniz zaman duraklatabilirsiniz.
-a1664	Bütçeyi değiştir
-a1665	Yeni bütçe ({unit}, €)
-a1666	Önceki: {v0} {unit}
-a1667	Önceki bütçe bilinmiyor, lütfen “Yenile” butonuna basın
-a1668	Daha fazla harcama
-a1669	Daha az harcama
-a1670	Alt hesabın günlük sınırı geçerlidir (Bağlantılar). Değişiklik platformda hemen etkili olur ve işlem günlüğüne kaydedilir.
-a1671	Başlangıç
-a1672	Bitiş
-a1673	7 gün
-a1674	30 gün
-a1675	90 gün
-a1676	Yıl
-a1677	Günlük harcama
-a1678	{v0} – {v1} arasında günlük harcama, en yüksek gün {v2}: {v3}
-a1679	{v0}: {v1} · {v2} tıklama
-a1680	Aday sayma ölçütü
-a1681	Son temas
-a1682	İlk temas
-a1683	Rakamlar alındı
-a1684	Alınıyor…
-a1685	Şimdi al
-a1686	Bu dönem için henüz reklam verisi yok. Veriler her gün alınır; “Şimdi al” ile hemen de alabilirsiniz.
-a1687	Harcamayı, müşteri adayı başına maliyeti ve ROAS'ı görmek için Meta Ads veya Google Ads bağlayın.
-a1688	Ciro
-a1689	bu müşteri adaylarının ödenen faturaları
-a1690	Adaylar (platform)
-a1691	CRM adayları ve ciro şu parametreyle eşleştirilir:
-a1692	: kampanyanın adı veya ID'si (örn.
-a1693	Meta'da,
-a1694	Google'da).
-a1695	Son alım: {v0} · {campaigns} kampanya
-a1696	Salt okunur erişim: kampanya bazında günlük harcama, gösterim, tıklama ve müşteri adayı.
-a1697	Conversions API (isteğe bağlı): müşteri adaylarını ve satın almaları Meta'ya geri bildir
-a1698	Lead (formdan, randevudan veya sohbetten gelen yeni kişi) ve Purchase (ödenen fatura) gönder
-a1699	Piksel/Dataset ID
-a1700	CAPI token'ı (isteğe bağlı)
-a1701	boş = yukarıdaki erişim token'ı
-a1702	Test kodu (isteğe bağlı)
-a1703	Events Manager'dan, yalnızca test için
-a1704	Yalnızca Meta reklamlarından gelen kişileri gönder (fbclid veya utm_source facebook/instagram)
-a1705	E-posta, telefon ve ad yalnızca SHA-256 özeti olarak gönderilir. Bunun için yasal bir dayanağa (rıza) ihtiyacınız vardır; docs/growth.md içindeki gizlilik notlarına bakın.
-a1706	Bağlantıyı test et
-a1707	30 günlük veriyi al
-a1708	Bağlantı kesilip saklanan reklam rakamları silinsin mi?
-a1709	Gönderilen dönüşümler
-a1710	Olay
-a1711	Yayındaki kampanyalar için kurallar
-a1712	Örnek: “Müşteri adayı başına maliyet 25 € üzerindeyse duraklat”. Her 30 dakikada bir güncel rakamlarla kontrol edilir. Kurallar yalnızca duraklatabilir veya bildirim gönderebilir; asla etkinleştirmez ya da bütçe artırmaz.
-a1713	Deneme
-a1714	+ Kural
-a1715	Deneme:
-a1716	kampanya kontrol edildi,
-a1717	{length} tanesi tetiklenirdi:
-a1718	hiçbiri tetiklenmezdi.
-a1719	” ·
-a1720	(değer
-a1721	duraklat
-a1722	bildir
-a1723	Hiçbir şey değiştirilmedi.
-a1724	Henüz kural yok.
-a1725	Kural
-a1726	Kapsam
-a1727	Tetiklenme
-a1728	tek kampanya
-a1729	tüm aktif kampanyalar
-a1730	Meta ve Google
-a1731	{times_triggered}× · son: {v0}
-a1732	Aç
-a1733	Değiştir
-a1734	“{name}” kuralı silinsin mi?
-a1735	Geçmiş
-a1736	Sonuç
-a1737	Kuralı değiştir
-a1738	Yeni kural
-a1739	Eğer
-a1740	eşittir
-a1741	büyüktür
-a1742	küçüktür
-a1743	Değer ({unit})
-a1744	O zaman
-a1745	Kampanyayı duraklat
-a1746	Yalnızca bildir (işlem günlüğü, olay)
-a1747	Kapsam
-a1748	tüm aktif kampanyalar (Meta ve Google)
-a1749	tüm aktif Meta kampanyaları
-a1750	tüm aktif Google kampanyaları
-a1751	Kural açık
-a1752	Ad (isteğe bağlı)
-a1753	örn. CPL 25 € üzerindeyse duraklat
-a1754	Dönem (gün)
-a1755	Son 1–30 gün
-a1756	En az harcama (€)
-a1757	Az veriyle karar verilmesini önler
-a1758	Müşteri adayları CRM'den (İlişkilendirme) sayılır, aksi halde platformun bildirdiği sayı kullanılır. Aday yoksa o ana kadarki harcama maliyet sayılır; yani “25 € üzeri” kuralı, hiç aday yokken 25 €'da da devreye girer.
-a1759	Google Ads: çevrimdışı dönüşümler
-a1760	Google Ads bağlı değil
-a1761	Kazanılan fırsatlar, formlar, randevular ve ödenen faturalar Google'a dönüşüm olarak geri gönderilir; kişinin tıklama kimliğiyle (gclid, gbraid, wbraid) ve isterseniz potansiyel müşteriler için gelişmiş dönüşümler olarak (e-posta ve telefon yalnızca SHA-256 özeti olarak).
-a1762	Yalnızca pazarlama izni olan kişiler
-a1763	(Rıza → İzleme ve çerezler) yüklenir.
-a1764	Önce Google Ads'i bağlayın:
-a1765	Reklamlar → Bağlantılar
-a1766	(veya yukarıda “Google Ads” altına erişim bilgilerini girin).
-a1767	Dönüşümleri otomatik yükle
-a1768	Dönüşüm işlemi
-a1769	customers/{v0}/conversionActions/… veya yalnızca ID
-a1771	Değer (isteğe bağlı)
-a1772	Yalnızca bu formlar (isteğe bağlı)
-a1773	tüm formlar
-a1774	Potansiyel müşteriler için gelişmiş dönüşümler: özetlenmiş e-posta/telefonu da gönder (tıklama kimliği olmayan adaylar dahil)
-a1775	Belirtilmemişse kullanılacak para birimi
-a1776	Doğrulama çalıştırması (validate_only)
-a1777	Şimdi yükle
-a1778	yüklendi ·
-a1779	bekliyor ·
-a1780	hata ·
-a1781	· son: {v0}
-a1782	İşlem günlüğü ({length})
-a1783	Yeniden dene
-a1784	Tekrar
-a1785	Google'da doğrulama çalıştırması
-a1786	Google her şeyi kabul etti; doğrulama çalıştırmasında hiçbir şey kaydedilmez.
-a1787	Google sorun bildiriyor (doğrulama çalıştırmasında hiçbir şey kaydedilmez):
-a1788	Bekleyen dönüşüm yok; test e-postasıyla bir örnek kontrol edildi.
-a1789	Tıklama oranı (CTR)
-a1790	yüklendi
-a1791	Erişim token'ı (sistem kullanıcısı, ads_read)
-a1792	act_1234567890 – Meta Business Suite → Ad accounts
-a1793	123-456-7890 (Google Ads'te sağ üstte)
-a1794	Google Ads → Tools → API Center
-a1795	Randevu başına sabit değer (isteğe bağlı).
-a1796	Posta kodu
-a1797	Yönetici hesabı kimliği (isteğe bağlı)
-a1798	·
+a1630	Yalnızca müşteri hesapları bir yönetici hesabının altındaysa
+a1631	Google uygulaması mevcut
+a1632	Google uygulaması eksik
+a1633	Google uygulamasını (OAuth client) şuradan girersiniz:
+a1634	Ajans → Entegrasyonlar
+a1635	bölümü. Aynı yerde şu yönlendirme URI'si de kayıtlı olmalı ve “Google Ads API” kapsamı etkin olmalıdır:
+a1636	Yeni doğrulama token'ı oluşturulsun mu? Ardından Meta'ya da girilmesi gerekir.
+a1637	Yeni token
+a1638	Doğrulama token'ını yenile
+a1639	Reklamlar
+a1640	Meta ve Google'da kampanya oluşturun ve yönetin; her şey duraklatılmış olarak oluşturulur, yalnızca sizin onayınızla etkinleştirilir.
+a1641	+ Yeni kampanya
+a1642	Onaylar ({length})
+a1643	API anahtarları, MCP istemcileri ve AI ajanı asla kendi başına para harcamaz, burada onay ister. Değişikliği inceleyip karar verin.
+a1644	Talep kanalı:
+a1645	· {v0} · geçerlilik sonu: {v1}
+a1646	İncele ve onayla
+a1647	İstek reddedilsin mi? Hiçbir şey değiştirilmez.
+a1648	Reddet
+a1649	Durum, bütçe ve rakamları Meta ve Google'dan yeniden yükle
+a1650	Yükleniyor …
+a1651	Reklam hesabı bağla
+a1652	Kampanyaları doğrudan burada oluşturup yönetmek için Meta Ads veya Google Ads bağlayın.
+a1653	{v0} gösterim · {v1} tıklama
+a1654	CRM'deki müşteri adayları
+a1655	reklam platformuna göre: {v0}
+a1656	Harcama ÷ CRM'deki müşteri adayları
+a1657	ROAS
+a1658	Ciro ÷ harcama
+a1659	İlk kampanyayı oluştur
+a1660	Henüz kampanya yok. Bir tane oluşturun; duraklatılmış olarak başlar, hiçbir harcama yapılmaz.
+a1661	Tıklamalar
+a1662	CTR
+a1663	Adaylar (CRM)
+a1664	CPL
+a1665	· reklam hesabından
+a1666	/ gün
+a1667	Düzelt
+a1668	“{name}” taslağı silinsin mi?
+a1669	Duraklat
+a1670	Etkinleştir
+a1671	Yeni taslak olarak kopyala
+a1672	Kopya taslak olarak oluşturuldu
+a1673	Çoğalt
+a1674	CRM'deki müşteri adayları şu parametreyle eşleştirilir:
+a1675	(İlişkilendirme modülü).
+a1676	Bütçe değiştirildi
+a1677	Onayı incele
+a1678	Onaylandı ve uygulandı
+a1679	Onayla ve uygula
+a1680	. “Onayla” dediğinizde işlem hemen
+a1681	tarafında uygulanır ve işlem günlüğüne kaydedilir.
+a1682	toplamda
+a1683	/ gün
+a1684	ayarlanan bütçe
+a1685	Kampanya etkinleştirilsin mi?
+a1686	Evet, şimdi etkinleştir
+a1687	Meta (Facebook ve Instagram)
+a1688	etkinleştirilecek.
+a1689	Bundan sonra
+a1690	para harcanacak
+a1691	– en fazla {budget}. Kampanyayı istediğiniz zaman duraklatabilirsiniz.
+a1692	Bütçeyi değiştir
+a1693	Yeni bütçe ({unit}, €)
+a1694	Önceki: {v0} {unit}
+a1695	Önceki bütçe bilinmiyor, lütfen “Yenile” butonuna basın
+a1696	Daha fazla harcama
+a1697	Daha az harcama
+a1698	Alt hesabın günlük sınırı geçerlidir (Bağlantılar). Değişiklik platformda hemen etkili olur ve işlem günlüğüne kaydedilir.
+a1699	Başlangıç
+a1700	Bitiş
+a1701	7 gün
+a1702	30 gün
+a1703	90 gün
+a1704	Yıl
+a1705	Günlük harcama
+a1706	{v0} – {v1} arasında günlük harcama, en yüksek gün {v2}: {v3}
+a1707	{v0}: {v1} · {v2} tıklama
+a1708	Aday sayma ölçütü
+a1709	Son temas
+a1710	İlk temas
+a1711	Rakamlar alındı
+a1712	Alınıyor…
+a1713	Şimdi al
+a1714	Bu dönem için henüz reklam verisi yok. Veriler her gün alınır; “Şimdi al” ile hemen de alabilirsiniz.
+a1715	Harcamayı, müşteri adayı başına maliyeti ve ROAS'ı görmek için Meta Ads veya Google Ads bağlayın.
+a1716	Ciro
+a1717	bu müşteri adaylarının ödenen faturaları
+a1718	Adaylar (platform)
+a1719	CRM adayları ve ciro şu parametreyle eşleştirilir:
+a1720	: kampanyanın adı veya ID'si (örn.
+a1721	Meta'da,
+a1722	Google'da).
+a1723	Son alım: {v0} · {campaigns} kampanya
+a1724	Salt okunur erişim: kampanya bazında günlük harcama, gösterim, tıklama ve müşteri adayı.
+a1725	Conversions API (isteğe bağlı): müşteri adaylarını ve satın almaları Meta'ya geri bildir
+a1726	Lead (formdan, randevudan veya sohbetten gelen yeni kişi) ve Purchase (ödenen fatura) gönder
+a1727	Piksel/Dataset ID
+a1728	CAPI token'ı (isteğe bağlı)
+a1729	boş = yukarıdaki erişim token'ı
+a1730	Test kodu (isteğe bağlı)
+a1731	Events Manager'dan, yalnızca test için
+a1732	Yalnızca Meta reklamlarından gelen kişileri gönder (fbclid veya utm_source facebook/instagram)
+a1733	E-posta, telefon ve ad yalnızca SHA-256 özeti olarak gönderilir. Bunun için yasal bir dayanağa (rıza) ihtiyacınız vardır; docs/growth.md içindeki gizlilik notlarına bakın.
+a1734	Bağlantıyı test et
+a1735	30 günlük veriyi al
+a1736	Bağlantı kesilip saklanan reklam rakamları silinsin mi?
+a1737	Gönderilen dönüşümler
+a1738	Olay
+a1739	Yayındaki kampanyalar için kurallar
+a1740	Örnek: “Müşteri adayı başına maliyet 25 € üzerindeyse duraklat”. Her 30 dakikada bir güncel rakamlarla kontrol edilir. Kurallar yalnızca duraklatabilir veya bildirim gönderebilir; asla etkinleştirmez ya da bütçe artırmaz.
+a1741	Deneme
+a1742	+ Kural
+a1743	Deneme:
+a1744	kampanya kontrol edildi,
+a1745	{length} tanesi tetiklenirdi:
+a1746	hiçbiri tetiklenmezdi.
+a1747	” ·
+a1748	(değer
+a1749	duraklat
+a1750	bildir
+a1751	Hiçbir şey değiştirilmedi.
+a1752	Henüz kural yok.
+a1753	Kural
+a1754	Kapsam
+a1755	Tetiklenme
+a1756	tek kampanya
+a1757	tüm aktif kampanyalar
+a1758	Meta ve Google
+a1759	{times_triggered}× · son: {v0}
+a1760	Aç
+a1761	Değiştir
+a1762	“{name}” kuralı silinsin mi?
+a1763	Geçmiş
+a1764	Sonuç
+a1765	Kuralı değiştir
+a1766	Yeni kural
+a1767	Eğer
+a1768	eşittir
+a1769	büyüktür
+a1770	küçüktür
+a1771	Değer ({unit})
+a1772	O zaman
+a1773	Kampanyayı duraklat
+a1774	Yalnızca bildir (işlem günlüğü, olay)
+a1775	Kapsam
+a1776	tüm aktif kampanyalar (Meta ve Google)
+a1777	tüm aktif Meta kampanyaları
+a1778	tüm aktif Google kampanyaları
+a1779	Kural açık
+a1780	Ad (isteğe bağlı)
+a1781	örn. CPL 25 € üzerindeyse duraklat
+a1782	Dönem (gün)
+a1783	Son 1–30 gün
+a1784	En az harcama (€)
+a1785	Az veriyle karar verilmesini önler
+a1786	Müşteri adayları CRM'den (İlişkilendirme) sayılır, aksi halde platformun bildirdiği sayı kullanılır. Aday yoksa o ana kadarki harcama maliyet sayılır; yani “25 € üzeri” kuralı, hiç aday yokken 25 €'da da devreye girer.
+a1787	Google Ads: çevrimdışı dönüşümler
+a1788	Google Ads bağlı değil
+a1789	Kazanılan fırsatlar, formlar, randevular ve ödenen faturalar Google'a dönüşüm olarak geri gönderilir; kişinin tıklama kimliğiyle (gclid, gbraid, wbraid) ve isterseniz potansiyel müşteriler için gelişmiş dönüşümler olarak (e-posta ve telefon yalnızca SHA-256 özeti olarak).
+a1790	Yalnızca pazarlama izni olan kişiler
+a1791	(Rıza → İzleme ve çerezler) yüklenir.
+a1792	Önce Google Ads'i bağlayın:
+a1793	Reklamlar → Bağlantılar
+a1794	(veya yukarıda “Google Ads” altına erişim bilgilerini girin).
+a1795	Dönüşümleri otomatik yükle
+a1796	Dönüşüm işlemi
+a1797	customers/{v0}/conversionActions/… veya yalnızca ID
+a1799	Değer (isteğe bağlı)
+a1800	Yalnızca bu formlar (isteğe bağlı)
+a1801	tüm formlar
+a1802	Potansiyel müşteriler için gelişmiş dönüşümler: özetlenmiş e-posta/telefonu da gönder (tıklama kimliği olmayan adaylar dahil)
+a1803	Belirtilmemişse kullanılacak para birimi
+a1804	Doğrulama çalıştırması (validate_only)
+a1805	Şimdi yükle
+a1806	yüklendi ·
+a1807	bekliyor ·
+a1808	hata ·
+a1809	· son: {v0}
+a1810	İşlem günlüğü ({length})
+a1811	Yeniden dene
+a1812	Tekrar
+a1813	Google'da doğrulama çalıştırması
+a1814	Google her şeyi kabul etti; doğrulama çalıştırmasında hiçbir şey kaydedilmez.
+a1815	Google sorun bildiriyor (doğrulama çalıştırmasında hiçbir şey kaydedilmez):
+a1816	Bekleyen dönüşüm yok; test e-postasıyla bir örnek kontrol edildi.
+a1817	Tıklama oranı (CTR)
+a1818	yüklendi
+a1819	Erişim token'ı (sistem kullanıcısı, ads_read)
+a1820	act_1234567890 – Meta Business Suite → Ad accounts
+a1821	123-456-7890 (Google Ads'te sağ üstte)
+a1822	Google Ads → Tools → API Center
+a1823	Randevu başına sabit değer (isteğe bağlı).
+a1824	Posta kodu
+a1825	Yönetici hesabı kimliği (isteğe bağlı)
+a1826	·
+a1827	engellendi
+a1828	bitiş
+a1829	toplam
+a1830	/ {total} kişi aktarılacak
+a1831	AI önerileri al
+a1832	AI önerilerini gizle
+a1833	Bağlantı çalışıyor
+a1834	Son 30 gün alındı
+a1835	Alındı
+a1836	Kapatıldı
+a1837	Reddedildi
+a1838	Etkinleştirildi
+a1839	Kuyruk işlendi
+a1840	Test hesabı
+a1841	Yönetici hesabı
+a1842	Yatay 1,91:1
+a1843	Kare 1:1
+a1844	Logo 1:1
+a1845	Fırsat kazanıldı
+a1846	Form gönderildi
+a1847	Randevu alındı
+a1848	Fatura ödendi

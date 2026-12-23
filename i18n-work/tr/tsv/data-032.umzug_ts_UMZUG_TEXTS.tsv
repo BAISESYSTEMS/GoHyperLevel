@@ -1,0 +1,165 @@
+d3024	Formlar → formlar (lütfen kontrol edin)
+d3025	Türü, zorunluluk bilgisi ve seçenekleriyle sorular; sona bir rıza onay kutusu eklenir. Her formun adı “… (aus Typeform, bitte prüfen)” olur.
+d3026	Yanıtlar → form yanıtları
+d3027	Tarih ve sütun olarak sorularla; bildirim ve iş akışı olmadan. Bunun için “Formlar” kısmı gerekir (şimdi veya önceki bir taşımadan).
+d3028	E-postası olan yanıtlayanlar → kişiler
+d3029	Typeform'da pazarlama izni bilgisi yoktur: kişiler rıza kanıtına “ohne Werbeeinwilligung” notuyla yazılır; bülten ancak yeni bir rızadan sonra gönderilir. Bu kısım olmadan yanıtlar yalnızca mevcut kişilere (aynı e-posta) eşleştirilir.
+d3030	Formlar
+d3031	Yanıtlar
+d3032	Takvim olarak randevu türleri, katılımcıları ve yanıtlarıyla tüm randevular
+d3033	Calendly → Integrations → “API & Webhooks” → “Personal access tokens” → “Generate token”
+d3034	Calendly'de “Integrations” → “API & Webhooks” → “Personal access tokens” altında bir token oluşturup kopyalayın.
+d3035	Token'ı buraya yapıştırın. HyperLevel yalnızca okur ve Calendly'de hiçbir şeyi değiştirmez.
+d3036	Takvimler pasif olarak, e-posta ve hatırlatmalar olmadan gelir: saatleri ve metinleri kontrol edin, takvimleri etkinleştirin, ardından Calendly linklerini değiştirin. Taşımadan sonra token'ı Calendly'den silin.
+d3037	Diğer ekip üyelerinin randevuları (her üyenin kendi randevuları vardır; onların token'ıyla tekrarlayın) ve ekip atamaları
+d3038	Yönlendirme formları, iş akışları, e-posta metinleri ve hatırlatmalar, anketler (Polls), Calendly üzerinden ödemeler ve gömülü randevu sayfaları
+d3039	Takvim bağlantıları (Google, Outlook): HyperLevel'de yeniden bağlayın; randevu sayfasının tasarımı
+d3040	Calendly'de pazarlama izni bilgisi yoktur: randevu alan herkes rıza kanıtına “ohne Werbeeinwilligung” notuyla yazılır
+d3041	Randevu türleri → takvimler (pasif)
+d3042	Süre, açıklama, yer, haftalık saatler ve tek tek günlerin özel saatleri gelir. Takvimler pasiftir, onay e-postası ve hatırlatma yoktur; hiçbir şey kendiliğinden yayına girmez.
+d3043	Randevular → randevular
+d3044	Geçmiş, gelecek ve iptal edilen randevular, katılımcı başına bir tane; randevu sorularının yanıtları notlarda yer alır. Hiçbir şey gönderilmez.
+d3045	Randevu alan herkes kişi olur (veya aynı e-postalı mevcut kişiye eşleştirilir); pazarlama izni olmadan: bülten ancak yeni bir rızadan sonra gönderilir.
+d3046	Randevu türleri → takvimler
+d3047	Randevular
+d3048	Kişi ve firma olarak müşteriler, kişilerin geçmişi olarak belgeler
+d3049	Lexware Office → Settings → Public API (app.lexware.de/addons/public-api) → “Create key”
+d3050	Lexware Office'te (lexoffice) app.lexware.de/addons/public-api altında yeni bir API anahtarı oluşturup kopyalayın.
+d3051	Anahtarı buraya yapıştırın. HyperLevel yalnızca okur ve Lexware'de hiçbir şeyi değiştirmez.
+d3052	Taşımadan sonra anahtarı Lexware'den silin. Önemli: faturaların ve belgelerin yasal olarak 8 veya 10 yıl saklanması gerekir; aboneliğinizi iptal etmeden önce bunları dışa aktarın (örn. DATEV dışa aktarımı veya PDF'ler) ve muhasebeye erişiminizi koruyun.
+d3053	Faturalar, alacak dekontları ve diğer tüm belgeler HyperLevel'e fatura olarak GELMEZ, yalnızca kişide bir geçmiş kaydı olarak gelir (numara, tarih, tutar, durum): PDF, kalemler ve HyperLevel numara serisinde fatura numarası olmadan
+d3054	Muhasebenin kendisi: tedarikçi belgeleri, muhasebe kayıtları, ödemeler, hesaplar, KDV ön beyannameleri ve kasa defteri
+d3055	Ürün ve hizmet kalemleri, belge şablonları, yinelenen faturalar ve ödeme koşulları
+d3056	Tedarikçiler (yalnızca müşteriler aktarılır) ve arşivlenmiş kişiler; belge taslakları
+d3057	Lexware'de pazarlama izni bilgisi yoktur: müşteriler rıza kanıtına “ohne Werbeeinwilligung” notuyla yazılır; fatura ve destek mesajları gönderilir, bülten ancak yeni bir rızadan sonra
+d3058	Müşteriler → kişiler ve firmalar
+d3059	Şirket, ana irtibat kişisi kişi olacak şekilde firmaya dönüşür (diğer kişiler de ek kişi olur); müşteri numarası, vergi numarası ve USt-IdNr. alan olarak gelir.
+d3060	Belgeler → kişilerin geçmişi (yalnızca görüntüleme)
+d3061	Geçmişe kayıt olarak faturalar, alacak dekontları, teklifler, sipariş onayları, irsaliyeler ve ihtarlar. Bunun için “Müşteriler” kısmı gerekir (şimdi veya önceki bir taşımadan).
+d3062	Belgeler → kişilerin geçmişi
+d3063	sevDesk → Settings → Users → kullanıcınız → “API token” (yalnızca yöneticiler görür)
+d3064	32 karakter
+d3065	sevDesk'te Settings → Users altında kullanıcınızı açın: API token'ı orada yazar (32 karakter, yalnızca yöneticiler görebilir).
+d3066	Token'ı buraya yapıştırın. HyperLevel yalnızca okur ve sevDesk'te hiçbir şeyi değiştirmez.
+d3067	Taşımadan sonra token'ı sevDesk'te yeniden oluşturun. Önemli: faturaların ve belgelerin yasal olarak 8 veya 10 yıl saklanması gerekir; aboneliğinizi iptal etmeden önce bunları dışa aktarın (PDF'ler, DATEV dışa aktarımı) ve muhasebeye erişiminizi koruyun.
+d3068	Muhasebenin kendisi: tedarikçi belgeleri, muhasebe kayıtları, banka hesapları ve işlemler, KDV, kasa defteri ve ihtar takibi
+d3069	Ürünler ve kalemler, şablonlar, yinelenen faturalar, etiketler ve özel kategoriler; belge taslakları
+d3070	Tedarikçiler (yalnızca müşteriler ve potansiyel müşteriler aktarılır)
+d3071	sevDesk'te pazarlama izni bilgisi yoktur: müşteriler rıza kanıtına “ohne Werbeeinwilligung” notuyla yazılır; fatura ve destek mesajları gönderilir, bülten ancak yeni bir rızadan sonra
+d3072	Müşteriler ve potansiyel müşteriler → kişiler ve firmalar
+d3073	Organizasyon hem firma hem kişi olur, kişileri firmanın kişileri olur; potansiyel müşteriler “Interessent” etiketini alır. Müşteri numarası, vergi numarası ve USt-IdNr. alan olarak gelir.
+d3074	Geçmişe kayıt olarak faturalar, alacak dekontları, teklifler, sipariş onayları ve irsaliyeler. Bunun için “Müşteriler” kısmı gerekir (şimdi veya önceki bir taşımadan).
+d3075	Kişiler (CSV)
+d3076	Kişi/abone listenizin dışa aktarımı: bir veya birkaç CSV dosyası, ZIP olarak da olur.
+d3077	Pipeline, aşama, değer ve kişiyle fırsatlarınızın dışa aktarımı.
+d3078	Kurs yapısı (CSV veya JSON)
+d3079	Kurs yapısı: course, module, lesson, video_url, text sütunları veya courses → modules → lessons yapısında JSON.
+d3080	Katılımcılar ve erişimler (CSV)
+d3081	Kimin hangi kursu var: e-posta, kurs, tarih, isteğe bağlı ilerleme.
+d3082	Şablonlarınızın veya Broadcast'lerinizin HTML dosyaları, ZIP olarak da olur.
+d3083	Özel alanlar
+d3084	Liste/segment eşleştirmeleri
+d3085	Akıllı listeler
+d3086	Fırsatlar
+d3087	Kişisi olmayan fırsatlar
+d3088	Geçmiş
+d3089	Kurslar
+d3090	Dersler
+d3091	Kurs erişimleri
+d3092	Rıza kanıtları
+d3093	Referans listeleri (wiki)
+d3094	Destek talebi geçmişi
+d3095	Yardım kategorileri
+d3096	Görüşmeler (gelen kutusu)
+d3097	Gelen kutusundaki mesajlar
+d3098	Görüşmelerden notlar
+d3099	Projeler
+d3100	Özel proje alanları
+d3101	Projelerdeki görevler
+d3102	Görev yorumları
+d3103	Wiki sayfaları
+d3104	Özel nesneler
+d3105	Özel nesnelerdeki kayıtlar
+d3106	Kayıtlar arası ilişkiler
+d3107	Form yanıtları
+d3108	Takvimler (pasif)
+d3109	Kurs erişimleri yalnızca daha önce aktarılmış kişiler için oluşturulur; “Kişiler” kısmını da ekleyin.
+d3110	“{v0}” içinde e-posta sütunu bulamadım; e-postası ve telefonu olmayan kişiler atlanır.
+d3111	Kurs erişimleri gerektiğinde kişileri kendisi oluşturur (e-postayla).
+d3112	Şuradan devam edildi: “{v0}”
+d3113	Deneme başlatıldı
+d3114	İçe aktarma başlatıldı
+d3115	Deneme bitti, hiçbir şey yazılmadı
+d3116	Tamamlandı
+d3117	Duraklatıldı. “Devam et” ile aynı yerden sürer
+d3118	İptal edildi: {v0}
+d3119	Geri alma: {v0}
+d3120	tamamlandı
+d3121	{v0} tarafına erişilemiyor: {v1}
+d3122	Deneme: “{v0}” {v1} kayıttan sonra durduruldu; gerçek içe aktarma hepsini okur.
+d3123	{v0}: atlandı – {v1}
+d3124	{v0}: tamamlandı
+d3125	{v0}: {v1} {v2} aktarılmadı – {v3}
+d3126	Bir kurs kalıyor, çünkü o zamandan beri kayıt olanlar var.
+d3127	Bir pipeline kalıyor, çünkü içinde taşımadan gelmeyen fırsatlar var.
+d3128	Bir otomasyon kalıyor, çünkü bu arada etkinleştirildi.
+d3129	{v0} kişi kalıyor, çünkü o zamandan beri mesaj, fatura, randevu veya form yanıtı var.
+d3130	Bir takvim kalıyor, çünkü içinde taşımadan gelmeyen randevular var.
+d3131	Bir destek talebi kalıyor, çünkü bu arada yanıtlandı.
+d3132	Wiki'de bir referans listesi
+d3133	İçe aktarılan bir wiki sayfası
+d3134	{v0} kalıyor, çünkü bu arada düzenlendi.
+d3135	{v0} kalıyor, çünkü altında sizin sayfalarınız var.
+d3136	Kayıtlar kalıyor, çünkü bu arada onlara not yazıldı.
+d3137	Bir özel nesne kalıyor, çünkü içinde taşımadan gelmeyen kayıtlar var.
+d3138	Görevler kalıyor, çünkü taşımadan beri üzerlerinde çalışıldı (zaman, yorum, ek, bağımlılık veya sizin eklediğiniz alt görevler).
+d3139	Bir proje kalıyor, çünkü içinde taşımadan gelmeyen görevler var.
+d3140	Mailchimp Audience dışa aktarımı algılandı
+d3141	Pipedrive dışa aktarımı algılandı
+d3142	{v0} satırdan fazla; lütfen dosyayı bölün
+d3143	“{v0}” geçerli bir JSON değil
+d3144	İç içe ZIP arşivleri desteklenmiyor
+d3145	Arşivde CSV, JSON veya HTML dosyası yok
+d3146	Excel dosyalarını okuyamıyorum; lütfen Excel'de “Farklı kaydet → CSV UTF-8” seçin
+d3147	Bu bir ikili dosyaya benziyor; CSV, JSON, HTML veya ZIP bekleniyor
+d3148	“{v0}” boş
+d3149	Bu geçerli bir ZIP dosyası değil
+d3150	ZIP64 arşivleri desteklenmiyor; lütfen dosyaları tek tek yükleyin
+d3151	Arşivde {v0} adetten fazla dosya var
+d3152	ZIP dizini bozuk
+d3153	Arşiv şifre korumalı
+d3154	“{v0}” {v1} MB sınırından büyük
+d3155	ZIP girdisi bozuk
+d3156	ZIP dosyası yarım kalmış
+d3157	“{v0}” açılamıyor (bozuk veya çok büyük)
+d3158	“{v0}” desteklenmeyen bir sıkıştırma yöntemi kullanıyor
+d3159	Arşiv açıldığında çok büyük
+d3160	{v0} sınırına ulaşıldı; lütfen sonra devam edin
+d3161	{v0} şu hatayla yanıt veriyor: {v1}
+d3162	{v0}: erişim bilgileri geçersiz veya süresi dolmuş
+d3163	{v0}: şunun için yetki eksik: {v1}{v2}
+d3164	{v0} tarafında yok: {v1}
+d3165	Bilinmeyen kayıt türü: {v0}
+d3166	ActiveCampaign adresi geçersiz; örn. https://meinekonto.api-us1.com
+d3167	Adres https://meinekonto.api-us1.com biçiminde olmalı (Settings → Developer)
+d3168	Airtable: Base ID “app” ile başlar ve Base'inizin adresinde yazar (airtable.com/appXXXXXXXXXXXXXX/…)
+d3169	Airtable: bu Base'e token ile erişilemiyor; token'a Base için izin verin (“schema.bases:read” ve “data.records:read” scope'ları)
+d3170	ClickUp: bu Workspace ID sizin erişiminize ait değil
+d3171	ClickUp: erişiminiz hiçbir Workspace'e ait değil
+d3172	Bölge “us”, “eu” veya “au” olur; Intercom hesabında yazdığı gibi (Settings → Workspace → Data hosting)
+d3173	Kajabi: Client ID veya Client secret geçersiz
+d3174	Bu özel (private) anahtar değil; o “pk_” ile başlar (altı karakterlik “Public API Key” yeterli değil)
+d3175	KlickTipp: kullanıcı adı veya şifre geçersiz
+d3176	Mailchimp API anahtarı “-us12” veya benzeri bir ekle (veri merkezi) biter; lütfen anahtarın tamamını yapıştırın
+d3177	monday.com: API çağrıları için günlük sınıra ulaşıldı; yarın devam edin (taşıma kaldığı yerden sürer)
+d3178	monday.com: yetki eksik ({v0})
+d3179	Pipedrive alan adı geçersiz görünüyor; yalnızca “.pipedrive.com” öncesindeki kısım, örn. firmam
+d3180	Salesforce org adresiniz geçersiz görünüyor; My Domain adresi bekleniyor, örn. https://meinefirma.my.salesforce.com
+d3181	Salesforce: access token'ın süresi doldu; lütfen yenisini girin (veya Client ID ve Client secret kullanın)
+d3182	Salesforce: giriş reddedildi{v0}. Client ID, Client secret ve çalıştırma kullanıcılı “Client Credentials Flow” ayarını kontrol edin
+d3183	Salesforce: API çağrılarının günlük sınırına ulaşıldı; yarın “Devam et” ile sürdürün
+d3184	Ya Client ID ve Client secret ya da bir access token girin
+d3185	Typeform: veri merkezi “us” (varsayılan) veya “eu” olur
+d3186	Zendesk alt alan adı geçersiz görünüyor; yalnızca “.zendesk.com” öncesindeki kısım, örn. firmam
+d3187	Zendesk: bu erişim bir temsilciye veya yöneticiye değil, bir müşteriye ait
+d3188	Zoho bölgesi şunlardan biridir: {v0}. Zoho'ya giriş yaptığınız adresin sonudur (zoho.eu → eu)

@@ -1150,32 +1150,30 @@ Stand der Übersetzung, nichts davon blockiert den Einbau.
 
 | ID | steht jetzt | besser |
 | --- | --- | --- |
-| a11396, a12928, a18557, a19302 | `{{contact.first_name\|du}}` | `{{contact.first_name\|değerli müşterimiz}}` |
-| a7196 | `{Passt?}` | `{Uygun mu?}` |
-| a11974, s668, s1953, s3649, s3944, s3985, s4076, s4086 | `https://-Adresse(n)` | `https:// adresi` |
-| d2288 | `<Zahl>` | `<sayı>` |
-| a20459 | `<kurzname>` | `<kisa-ad>` |
-| a4922 | `https://…/danke` | `https://…/tesekkurler` |
-| a3346, a7542, d12, d830, s2756, s2758 | `<Typ>`, `<projekt>`, `<ressource>`, `<kampagne>` | `<tür>`, `<proje>`, `<kaynak>`, `<kampanya>` |
-| s1013, s1878, s1885, s2915, s3866, s4291 | deutsche Wörter in `{ … }` | türkische Wörter |
+| a11972, a13523, a19337, a20093 | `{{contact.first_name\|du}}` | `{{contact.first_name\|değerli müşterimiz}}` |
+| a7729 | `{Passt?}` | `{Uygun mu?}` |
+| a12550, s669, s1954, s3652, s3950, s3991, s4083, s4093 | `https://-Adresse(n)` | `https:// adresi` |
+| d2954 | `<Zahl>` | `<sayı>` |
+| a21286 | `<kurzname>` | `<kisa-ad>` |
+| a5422 | `https://…/danke` | `https://…/tesekkurler` |
+| a3801, a8077, d205, d1153, s2757, s2759 | `<Typ>`, `<projekt>`, `<ressource>`, `<kampagne>` | `<tür>`, `<proje>`, `<kaynak>`, `<kampanya>` |
+| s1014, s1879, s1886, s2916, s3872, s4298 | deutsche Wörter in `{ … }` | türkische Wörter |
 
-**Der Server setzt deutsche Wortteile ein** (Mehrzahl-Endung oder halbes Wort), die Sätze sind deshalb umschrieben: s432 (`server/services/wfx-http.ts`), s3024 (`server/modules/pm-costing.ts`), s3212 (`server/modules/saas.ts`), s3470 (`server/modules/telephony-numbers.ts`), s3689 und s3690 (`server/modules/werkstatt.ts`), s3790 (`server/services/ads-ops.ts`), s4013 (`server/services/contact-merge.ts`), dazu d2527, d2626, d2634, d2693.
+**Der Server setzt die Mehrzahl-Endung „s“ ein** (Bericht des Umzugs), das passt für Deutsch, Englisch und Spanisch. Die türkischen Sätze sind deshalb umschrieben: d3193, d3292, d3300, d3359.
 
-**Fest deutsch im Code, in jeder Sprache sichtbar:** einzelne Wörter (oder, von, aus, bis, seit, einschalten, anlegen …) in rund 30 Dateien unter `web/src`, die Endung „en“ in `Quizzes.tsx`; elf Namen von Push-Arten (`PUSH_KINDS` außerhalb von `push.ts`), einer davon wird in a9681 deutsch zitiert; die Meta-Fehlertexte in `server/services/meta.ts`; die Auswahlwerte der Workflow-Schritte (rund 110, zum Beispiel „Selbst schreiben“, „Werktage“, „Stichpunkte“), weil `web/src/pages/WorkflowTools.tsx` sie ohne `t()` zeigt und `server/i18n/workflow-catalog.ts` sie nicht übersetzt. Dazu die Stufen der Feature-Flags (`server/services/flags.ts`), der Hinweis auf den fehlenden GitHub-Token (`server/modules/werkstatt-core.ts`), die Meldung zur abgelehnten Denkstufe (`server/services/openai.ts`, `anthropic.ts`, `agent-llm.ts`), das erste Lager „Hauptlager“ (`server/services/inv-stock.ts`) und die öffentlichen Kundenseiten für Rechnung, Kauf und Bestellung (`/i/…`, `/buy/…`, `server/modules/stripe.ts`, `store-public.ts`). Einzelne Wörter mitten im Satz auch in `SepaRuns.tsx:334` (angelegt), `SalesSequences.tsx:303` (aufgenommen), `QuoteApproval.tsx:97` (am), `InvoiceLegal.tsx:96` (festschreiben) und `Accounting.tsx:515` (von).
+**Fest deutsch im Code, in jeder Sprache sichtbar:** die Auswahlwerte der Workflow-Schritte (rund 110, zum Beispiel „Selbst schreiben“, „Werktage“, „Stichpunkte“), weil `web/src/pages/WorkflowTools.tsx` sie ohne `t()` zeigt und `server/i18n/workflow-catalog.ts` sie nicht übersetzt; die Regeln der E-Rechnungs-Prüfung (`server/services/einvoice-validate.ts`); die Prüfungen für SEO und Barrierefreiheit (`server/services/site-seo.ts`, `server/modules/site-a11y.ts`); das erste Lager „Hauptlager“ (`server/services/inv-stock.ts`) und die öffentlichen Kundenseiten für Rechnung, Kauf und Bestellung (`/i/…`, `/buy/…`, `server/modules/stripe.ts`, `store-public.ts`).
 
-**31 Kurztexte kopiert `kit.mjs` auf Deutsch**, weil neben Platzhaltern keine zwei Buchstaben am Stück stehen. In `texts.json` sind sie nach dem `build` von Hand türkisch eingetragen; ein neuer `build` setzt sie wieder auf Deutsch. Das betrifft jede Sprache, Englisch und Spanisch haben hier eigene Texte.
+**32 Kurztexte kopiert `kit.mjs` auf Deutsch**, weil neben Platzhaltern keine zwei Buchstaben am Stück stehen. In `texts.json` sind sie nach dem `build` von Hand türkisch eingetragen; ein neuer `build` setzt sie wieder auf Deutsch. Das betrifft jede Sprache, Englisch und Spanisch haben hier eigene Texte.
 
 | ID | Deutsch | Türkisch |
 | --- | --- | --- |
-| a270, a1770, a2085, a3986, a5394, a6476, a7813, a7816, a7826, a7831, a7862, a8053, a9013, a12540, a15955, a16572, a16575, a18277, a18280, a21043, a21797, a22644 | `z. B. …` | `örn. …` |
-| a9692, a11780, a12828, a22698 | `„{…}“` | `“{…}”` |
-| a12612 | `(7 T.)` | `(7 gün)` |
-| a13366 | `{n} T.` | `{n} gün` |
-| a13690 | `Neuer Lead: {{contact.name}}` | `Yeni müşteri adayı: {{contact.name}}` |
-| a17271 | `Ø {label}` | `Ort. {label}` |
-| d526 | `{v0} % ({v1})` | `%{v0} ({v1})` |
-
-**Fehler im Code, der den Titel „Angebot … senden“ trifft:** `web/src/pages/SalesQuotes.tsx:70` ersetzt mit `/s+/g` jedes „s“ statt der Leerzeichen (gemeint ist `/\s+/g`), auf Deutsch steht dort „Angebot 2026-001 enden“. Der türkische Text a18149 enthält deshalb kein „s“.
+| a270, a1798, a2135, a4472, a5893, a7003, a8348, a8351, a8361, a8366, a8397, a8606, a9569, a13127, a16674, a17290, a17293, a19022, a19025, a21876, a22639, a23509 | `z. B. …` | `örn. …` |
+| a10251, a12356, a13423, a23563 | `„{…}“` | `“{…}”` |
+| a13199 | `(7 T.)` | `(7 gün)` |
+| a1259, a13966 | `{n} T.` | `{n} gün` |
+| a14315 | `Neuer Lead: {{contact.name}}` | `Yeni müşteri adayı: {{contact.name}}` |
+| a17991 | `Ø {label}` | `Ort. {label}` |
+| d719 | `{v0} % ({v1})` | `%{v0} ({v1})` |
 
 **Fehler in den Original-Anleitungen:** `docs/werkstatt.md` und `docs/werkstatt.es.md` verweisen beim Kernfeature auf Schritt 9, richtig ist Schritt 10 (so steht es im Türkischen). `docs/backoffice.md` nennt im Bereich Personal einen Reiter „Vacation accounts“, den `web/src/pages/Hr.tsx` nicht hat (im Türkischen wie im Original).
 
@@ -1183,9 +1181,9 @@ Stand der Übersetzung, nichts davon blockiert den Einbau.
 
 **Wörter, die der Code nur auf Deutsch oder Englisch versteht.** Die Texte nennen deshalb die Wörter, die wirklich wirken:
 
-- Gesprochenes Ende im Companion (`web/src/companion/vad.ts`): „thanks“, „stop“, „bye“ (a9715). Für Türkisch ergänzen: teşekkürler, dur, bu kadar.
-- Text des Bestell-Buttons (`server/modules/checkout-law.ts`): nur mit „zahlungspflichtig“ oder „kostenpflichtig“ (a10044, s2145, h3150).
-- Platzhalter in den Rechtstexten (`server/services/legal-texts.ts`): „[bitte ergänzen: …]“ (a9815, a9829, h3148).
+- Gesprochenes Ende im Companion (`web/src/companion/vad.ts`): „thanks“, „stop“, „bye“ (a10274). Für Türkisch ergänzen: teşekkürler, dur, bu kadar.
+- Text des Bestell-Buttons (`server/modules/checkout-law.ts`): nur mit „zahlungspflichtig“ oder „kostenpflichtig“ (a10604, s2146, h3150).
+- Platzhalter in den Rechtstexten (`server/services/legal-texts.ts`): „[bitte ergänzen: …]“ (a10375, a10389, h3148).
 - Abmelden per SMS (`server/services/messaging.ts`): STOP, STOPP, ABMELDEN.
 
 **Entscheidungen, die man anders treffen kann:** Pipeline bleibt Lehnwort. USt bleibt als Kürzel, „Umsatzsteuer“ und „MwSt.“ heißen KDV. Plugin heißt eklenti, Erweiterung (Menü) uzantı. Menüs fremder Programme stehen englisch, iPhone-Menüs türkisch.

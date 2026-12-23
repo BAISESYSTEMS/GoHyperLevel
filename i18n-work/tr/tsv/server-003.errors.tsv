@@ -1,243 +1,243 @@
-s673	Lütfen dijital içeriğin hemen sunulmasını ve cayma hakkınızın sona ermesini onaylayın.
-s674	Lütfen hizmetin cayma süresi dolmadan başlamasını onaylayın.
-s675	E-posta adresi henüz doğrulanmadı
-s676	Google uygulaması eksik
-s677	Google ID token'ı göndermedi
-s678	Google doğrulanmış bir e-posta adresi iletmedi
-s679	Lütfen bir topluluk grubu seçin
-s680	Bu topluluk grubu bu alt hesapta yok
-s681	Bu grup, topluluk sayfasından üye kabul etmiyor
-s682	“{v0}” seviyesi yok
-s683	“{v1}” içinde “{v0}” rozeti yok
-s684	Kişi hiçbir toplulukta değil, mesaj kendisine ulaşmaz
-s685	{v0}, “{v1}” üyesi değil
-s686	“{v0}” kanalı yok
-s687	{v0} e-postasına sahip kişi yok
-s688	Bu kişinin grupta üyeliği yok
-s689	badge belirtin (ad veya ID)
-s690	“{v0}” rozeti bulunamadı
-s691	Uygulama işlemi seçilmedi
-s692	Yapay zeka için görev yok
-s693	Bu bağlama işlemi başka bir oturuma ait
-s694	{v0}: token eksik (Uygulamalar → Doğrudan bağlantılar)
-s695	Mailchimp: API key, -us21 gibi bir veri merkeziyle bitmiyor
-s696	Sipariş eksik (#1001 gibi numara veya ID)
-s697	Geçersiz sipariş numarası (örn. #1001)
-s698	Zoom: erişim bilgileri alınamadı, Account ID, Client ID ve Secret değerlerini kontrol edin
-s699	HubSpot özelliği “{v0}” geçersiz (küçük harfli dahili ad, örn. lifecyclestage)
-s700	HubSpot: kişi zaten var, ancak ID bildirilmedi
-s701	Arama için HubSpot ID veya e-posta eksik
-s702	Geçersiz HubSpot ID (yalnızca rakam)
-s703	Değiştirilecek özellik belirtilmedi
-s704	Mailchimp: API key eksik
-s705	Mailchimp: API key eksik (Uygulamalar → Doğrudan bağlantılar)
-s706	Audience eksik veya geçersiz (adımda ya da varsayılan Audience olarak)
-s707	E-posta geçersiz
-s708	Merge tag “{v0}” geçersiz (en fazla 10 karakter, örn. COMPANY)
-s709	Brevo: API key eksik
-s710	Brevo: API key eksik (Uygulamalar → Doğrudan bağlantılar)
-s711	Brevo özniteliği “{v0}” geçersiz (büyük harf, rakam, _)
-s712	Shopify: token eksik (Uygulamalar → Doğrudan bağlantılar)
-s713	Geçersiz indirim kodu (3–41 karakter: A–Z, 0–9, _ ve -)
-s714	İndirim değeri 0'dan büyük olmalı
-s715	Yüzde indirimi en fazla 100 olabilir
-s716	Geçersiz sipariş numarası (yalnızca rakam, örn. 1234)
-s717	Stripe bu alt hesapta bağlı değil (Ayarlar → Stripe).
-s718	E-posta veya ad eksik
-s719	Geçersiz tutar (en az 0,50)
-s720	Tutar çok yüksek
-s721	Geçersiz para birimi (örn. eur)
-s722	Yönlendirme https:// ile başlamalı
-s723	Randevu ID'si eksik veya geçersiz (Calendly URI değeri: …/scheduled_events/<id>)
-s724	Form ID'si eksik veya geçersiz (Typeform URL'sinde bulunur: …/to/<id>)
-s725	Geçersiz yanıt ID'si
-s726	Geçersiz toplantı sahibi (e-posta veya kullanıcı ID'si)
-s727	Son tarih “{v0}” bir tarih değil
-s728	Notion özelliği “{v0}”: “{v1}” bir sayı değil
-s729	Notion özelliği “{v0}” (tür: {v1}) buradan doldurulamaz
-s730	Veritabanında başlık sütunu yok
-s731	Notion veritabanında “{v0}” sütunu yok (mevcut olanlar: {v1})
-s732	“{v0}” bir sütun değil (A, B, … AA)
-s733	Kanal eksik (adımda ya da varsayılan kanal olarak)
-s734	Metin yok
-s735	Geçersiz Teams webhook URL'si (beklenen: …webhook.office.com/… veya bir Workflows webhook URL'si)
-s736	Teams: webhook artık yok ({v0}), yeni URL girin
-s737	Link https:// ile başlamalı
-s738	Liste eksik (adımda ya da varsayılan liste olarak)
-s739	Proje veya workspace eksik
-s740	Liste eksik veya geçersiz (yalnızca rakam)
-s741	Base eksik (adımda ya da varsayılan base olarak)
-s742	Notion bu alt hesapta kurulmadı (Uygulamalar → Doğrudan bağlantılar → Notion).
-s743	Veritabanı linki veya ID'si eksik ya da geçersiz
-s744	Google Sheets kullanılamıyor
-s745	E-tablo linki veya ID'si eksik ya da geçersiz
-s746	Sütun belirtilmedi
-s747	Hücre belirtilmedi
-s748	Birden fazla Google bağlantısı var, lütfen birini seçin
-s749	Bağlı Google takvimi yok (Ayarlar → Hesabım → Google veya Outlook takvimi). Alternatif olarak bir Nango entegrasyonu belirtin
-s750	Google erişimi yok, bağlantıyı yeniden kurun
-s751	Alan belirtilmedi
-s752	Geçersiz {v0} webhook URL'si
-s753	{v0}: webhook artık yok ({v1}), yeni URL girin
-s754	Bildirim için metin yok
-s755	{v0} bu alt hesapta kurulmadı (Uygulamalar → Doğrudan bağlantılar).
-s756	Geçersiz sayfa ID'si
-s757	Notion sayfası eksik veya geçersiz
-s758	Notion için metin yok
-s759	Çalıştırmada kişi yok
-s760	Kural: gün sayısını belirtin (en az 1)
-s761	Discord doğrudan mesaj kanalı açmadı
-s762	Olayda fatura yok, lütfen “Fatura” alanını doldurun
-s763	Gönderilmedi
-s764	{v0} kurulmadı ({v1})
-s765	Gönderen e-postası eksik ({v0})
-s766	Nesne bulunamadı
-s767	“{v0}” “{v1}” başka bir kayda ait, değiştirilmedi
-s768	GitHub token'ı yok (Ayarlar → AI araçları → Codex için GitHub)
-s769	Repository eksik
-s770	Codex için görev eksik
-s771	GitHub'a ulaşılamıyor
-s772	GitHub token'ı yok
-s773	Bu e-posta adresine sahip çalışan bulunamadı
-s774	Stok kalemi bulunamadı (article_id veya sku belirtin)
-s775	Posta kutusu seçilmedi (Ayarlar → E-posta ve SMS → “Bağlı posta kutusu” sağlayıcısı)
-s776	Bu posta kutusunun gönderim izni yok
-s777	Posta kutusunun e-posta adresi belirlenemedi
-s778	{v0} ortak posta kutusuna erişim yok. Exchange yönetim merkezinde tam erişim veya “Send as” yetkisi verin
-s779	{v0} hesabı bu posta kutusunun hesabı ({v1}) değil, lütfen aynı hesapla bağlanın
-s780	Geçersiz dönüş (state eksik)
-s781	Geçersiz dönüş (state eşleşmiyor)
-s782	Giriş çok uzun sürdü, lütfen yeniden bağlayın.
-s783	MCP aracı seçilmedi
-s784	Metin ve şablon seçilmedi
-s785	24 saatlik pencerenin dışında ve şablon seçilmedi
-s786	Body geçerli bir JSON olmalı
-s787	{v0} nesnesi bulunamadı
-s788	Nesne seçilmedi
-s789	Hizmet dönemi: bitiş başlangıçtan önce
-s790	Düşülecek ara faturalar: ID listesi
-s791	“{v0}” eklentisi bu alt hesapta herkes için aktif değil (veya kapatılmış).
-s792	Eklentide “{v0}” işlemi yok.
-s793	Eklentiyi kuran kullanıcı artık mevcut değil.
-s794	Tetikleyicide görev yok, lütfen bir görev tetikleyicisi kullanın
-s795	Durum seç
-s796	Zamanlamayı oluşturan kişi artık yok
-s797	Feed alınamıyor ({v0})
-s798	“{v0}” dizisi bulunamadı
-s799	Dizi seçilmedi
-s800	{v0} kurulmadı (Ayarlar → E-posta ve SMS)
-s801	Social Planner kullanılamıyor
-s802	“{v0}” kanalı bulunamadı{v1}
-s803	Otomatik atama kapalı (Ayarlar → Ekip gelen kutusu)
-s804	Lütfen bir kişi seçin
-s805	Feed yanıtı: {v0}
-s806	RSS/Atom feed'i değil
-s807	Bitmiş iş (örn. “Shorts hazır” tetikleyicisinden {{event.jobId}}) ve video linki yok
-s808	Video linki eksik (örn. {{contact.custom.video_url}})
-s809	Geçersiz kayıt dosyası
-s810	Kayıt dosyası çok büyük
-s811	Twilio: kayıt alınamıyor (HTTP {v0})
-s812	Geçersiz kayıt adresi
-s813	Kayıt bu Twilio hesabına ait değil
-s814	Lütfen bir webinar seçin
-s815	Webinar bu alt hesapta yok
-s816	Geçersiz tarih/saat
-s817	“{v0}” değeri bir sayı değil
-s818	Değer boş
-s819	Fırsat bulunamadı
-s820	Geçerli bir kanal değil (all, email, sms, whatsapp, call, chat)
-s821	Atanacak ekip üyesi yok
-s822	Tüm ağırlıklar 0
-s823	Veriler geçerli bir JSON nesnesi değil
-s824	“{v0}” bir sayı değil
-s825	Tutar 0'dan büyük olmalı
-s826	Sözleşme şablonu bulunamadı
-s827	Social Planner kullanılamıyor
-s828	Gönderi için metin yok
-s829	“{v0}” sayfası bulunamadı
-s830	%{v0} vergi oranı desteklenmiyor (19, 7 veya 0)
-s831	Bilinmeyen vergi kodu “{v0}”
-s832	Dönüşüm işlemi: “customers/1234567890/conversionActions/987654321” veya yalnızca işlem ID'si (Google Ads → Goals → Conversions → işlem → adres çubuğundaki ctId)
-s833	{v0}: değer 0 veya daha büyük bir sayı (≥ 0) olmalı
-s834	{v0}: dönüşüm işlemi eksik
-s835	{v0}: Nango kurulmadı (Ajans → Entegrasyonlar → Nango). Alternatif olarak alandaki Nango entegrasyonunu kaldırıp bir token girin.
-s836	{v0} için geçersiz değer
-s837	PGHL_BACKUP_KEY 32 bayt olmalı: 64 Hex karakteri (openssl rand -hex 32) veya Base64
-s838	Şifrelenmiş bir HyperLevel yedeği değil (tanımlayıcı eksik)
-s839	Bu yedek başka bir anahtar gerektiriyor (Key ID {v0}), PGHL_BACKUP_KEY veya PGHL_BACKUP_KEY_PREVIOUS değerini kontrol edin
-s840	Yedek hasarlı veya değiştirilmiş (sağlama toplamı tutmuyor)
-s841	Bucket'ta henüz yedek yok
-s842	nesne değil
-s843	“{v0}” widget'ı: geçersiz alan adı “{v1}”
-s844	“{v0}” widget'ı: “{v1}” alanı iki kez var
-s845	“{v0}” widget'ı: “{v1}” alanı için options veya optionsFrom gerekir
-s846	“{v0}” widget'ı: “{v1}” (list) alanı için item gerekir (tek düzey)
-s847	Widget türü “{v0}” geçersiz (a–z, 0–9, _; harfle başlamalı)
-s848	“{v0}” widget'ı: size.w/h 1–12 arasında olmalı
-s849	Widget türü “{v0}” zaten kullanılıyor ({v1})
-s850	Müşteri numarası alanı: bir özel alanın anahtarı (harf, rakam, _)
-s851	sevDesk kullanıcısı: yalnızca rakam
-s852	Birim: yalnızca rakam
-s853	Görsel çok büyük, lütfen daha küçük bir alan veya ölçek seçin
-s854	Geçersiz alt hesap ID'si
-s855	Engellenen alan adları: yalnızca alan adı, örn. wegwerf-mail.de
-s856	Cloud alan adı: lütfen yalnızca alan adını belirtin, örn. cloud.example.com
-s857	Dataset adı için geçersiz alt hesap ID'si
-s858	Cognee'den gelen Dataset ID geçersiz
-s859	Cognee sunucusunun adresi eksik
-s860	Geçersiz adres, örn. https://cognee.example.com veya http://cognee:8000
-s861	Yalnızca http:// veya https://
-s862	Adreste erişim bilgisi olmamalı, aşağıdaki alanlara girilir
-s863	Adresi ? ve # olmadan belirtin
-s864	Kendi ağınızın dışında lütfen https:// kullanın, aksi halde erişim bilgileri şifresiz gönderilir
-s865	Topluluk üye alanı kullanılamıyor
-s866	Görsel okunamadı
-s867	Yalnızca PNG, JPG, GIF veya WebP görseller
-s868	Görsel {v0} MB'tan büyük
-s869	Uyandırma sözcüğü çok kısa, en az dört harf olmalı, örn. “Hey Max”.
-s870	Üslup: nötr, samimi veya resmi
-s871	Herkes için varsayılanı yöneticiler ve ayarlara erişimi olan kişiler belirler.
-s872	Bilinmeyen ses sağlayıcısı
-s873	Durum yoklamaları: kapalı, belirli aralıklarla veya sabit saatlerde
-s874	Durum yoklaması aralığı: 5 ile 1440 dakika arası
-s875	Saatleri lütfen HH:MM biçiminde girin, örn. 08:30
-s876	Günde en fazla {v0} saat
-s877	Sessiz saatleri lütfen HH:MM biçiminde girin
-s878	Konuşma modu: 0 ile 30 saniye arası
-s879	İnisiyatif: çekingen, dengeli veya çok proaktif
-s880	Büyüme brifinginin saatini lütfen HH:MM biçiminde girin, örn. 08:00
-s881	Öncelik: hemen veya toplu
-s882	Composio'dan geçersiz dönüş (state eksik)
-s883	Composio'dan geçersiz dönüş (state eşleşmiyor)
-s884	Composio'dan geçersiz dönüş
-s885	Bağlama işlemi çok uzun sürdü, lütfen yeniden başlatın
-s886	Bu bağlama işlemi başka bir oturuma ait, lütfen yeniden başlatın
-s887	allow bir liste olmalı
-s888	Geçersiz kayıt: {v0}
-s889	{v0}: erişim reddedildi ({v1}), token'ı/paylaşımı kontrol edin{v2}
-s890	{v0}: bulunamadı ({v1}){v2}
-s891	{v0}: çok fazla istek, lütfen daha sonra tekrar deneyin
-s892	ffmpeg başarısız oldu
-s893	Ses okunamadı (videoda ses kanalı var mı?)
-s894	Video otomatik yazıya dökme için çok uzun (en fazla {v0} dakika)
-s895	Konuşma algılanmadı
-s896	“{v0}” alanı sizin için gizli
-s897	Demo girişi oluşturulamadı
-s898	Tasarım geçerli bir JSON değil
-s899	Tasarım eksik veya geçersiz
-s900	En fazla 100 bölüm
-s901	En fazla 400 blok
-s902	Sonuç yalnızca özel alanlara (custom.…) yazılabilir
-s903	IBAN geçersiz, GiroCode oluşturulamaz
-s904	Alıcı adı eksik, GiroCode oluşturulamaz
-s905	Tutar 0,01 ile 999.999.999,99 euro arasında olmalı
-s906	Ödeme bilgileri bir GiroCode için çok uzun
-s907	Ön ek: harf, rakam ve - _ . / karakterlerinden en fazla 14 tane
-s908	Basamak sayısı: 0 ile 10 arası bir tam sayı
-s909	Başlangıç numarası: 0 ile 999.999.999 arası bir tam sayı
-s910	“Her yıl başlangıç numarasından yeniden başla” yalnızca numarada yıl varsa kullanılabilir, aksi halde numaralar iki kez verilir
-s911	{v0}: lütfen tarih olarak belirtin (YYYY-AA-GG)
-s912	Dahili hata: ZUGFeRD eki okunamıyor
-s913	Yeni anahtar: 64 Hex karakteri bekleniyor
-s914	Posta kutusunun bağlantısı kesildi
-s915	Bu posta kutusuna artık erişim yok
+s673	Lütfen genel şartları okuyup kabul ettiğinizi onaylayın.
+s674	Lütfen dijital içeriğin hemen sunulmasını ve cayma hakkınızın sona ermesini onaylayın.
+s675	Lütfen hizmetin cayma süresi dolmadan başlamasını onaylayın.
+s676	E-posta adresi henüz doğrulanmadı
+s677	Google uygulaması eksik
+s678	Google ID token'ı göndermedi
+s679	Google doğrulanmış bir e-posta adresi iletmedi
+s680	Lütfen bir topluluk grubu seçin
+s681	Bu topluluk grubu bu alt hesapta yok
+s682	Bu grup, topluluk sayfasından üye kabul etmiyor
+s683	“{v0}” seviyesi yok
+s684	“{v1}” içinde “{v0}” rozeti yok
+s685	Kişi hiçbir toplulukta değil, mesaj kendisine ulaşmaz
+s686	{v0}, “{v1}” üyesi değil
+s687	“{v0}” kanalı yok
+s688	{v0} e-postasına sahip kişi yok
+s689	Bu kişinin grupta üyeliği yok
+s690	badge belirtin (ad veya ID)
+s691	“{v0}” rozeti bulunamadı
+s692	Uygulama işlemi seçilmedi
+s693	Yapay zeka için görev yok
+s694	Bu bağlama işlemi başka bir oturuma ait
+s695	{v0}: token eksik (Uygulamalar → Doğrudan bağlantılar)
+s696	Mailchimp: API key, -us21 gibi bir veri merkeziyle bitmiyor
+s697	Sipariş eksik (#1001 gibi numara veya ID)
+s698	Geçersiz sipariş numarası (örn. #1001)
+s699	Zoom: erişim bilgileri alınamadı, Account ID, Client ID ve Secret değerlerini kontrol edin
+s700	HubSpot özelliği “{v0}” geçersiz (küçük harfli dahili ad, örn. lifecyclestage)
+s701	HubSpot: kişi zaten var, ancak ID bildirilmedi
+s702	Arama için HubSpot ID veya e-posta eksik
+s703	Geçersiz HubSpot ID (yalnızca rakam)
+s704	Değiştirilecek özellik belirtilmedi
+s705	Mailchimp: API key eksik
+s706	Mailchimp: API key eksik (Uygulamalar → Doğrudan bağlantılar)
+s707	Audience eksik veya geçersiz (adımda ya da varsayılan Audience olarak)
+s708	E-posta geçersiz
+s709	Merge tag “{v0}” geçersiz (en fazla 10 karakter, örn. COMPANY)
+s710	Brevo: API key eksik
+s711	Brevo: API key eksik (Uygulamalar → Doğrudan bağlantılar)
+s712	Brevo özniteliği “{v0}” geçersiz (büyük harf, rakam, _)
+s713	Shopify: token eksik (Uygulamalar → Doğrudan bağlantılar)
+s714	Geçersiz indirim kodu (3–41 karakter: A–Z, 0–9, _ ve -)
+s715	İndirim değeri 0'dan büyük olmalı
+s716	Yüzde indirimi en fazla 100 olabilir
+s717	Geçersiz sipariş numarası (yalnızca rakam, örn. 1234)
+s718	Stripe bu alt hesapta bağlı değil (Ayarlar → Stripe).
+s719	E-posta veya ad eksik
+s720	Geçersiz tutar (en az 0,50)
+s721	Tutar çok yüksek
+s722	Geçersiz para birimi (örn. eur)
+s723	Yönlendirme https:// ile başlamalı
+s724	Randevu ID'si eksik veya geçersiz (Calendly URI değeri: …/scheduled_events/<id>)
+s725	Form ID'si eksik veya geçersiz (Typeform URL'sinde bulunur: …/to/<id>)
+s726	Geçersiz yanıt ID'si
+s727	Geçersiz toplantı sahibi (e-posta veya kullanıcı ID'si)
+s728	Son tarih “{v0}” bir tarih değil
+s729	Notion özelliği “{v0}”: “{v1}” bir sayı değil
+s730	Notion özelliği “{v0}” (tür: {v1}) buradan doldurulamaz
+s731	Veritabanında başlık sütunu yok
+s732	Notion veritabanında “{v0}” sütunu yok (mevcut olanlar: {v1})
+s733	“{v0}” bir sütun değil (A, B, … AA)
+s734	Kanal eksik (adımda ya da varsayılan kanal olarak)
+s735	Metin yok
+s736	Geçersiz Teams webhook URL'si (beklenen: …webhook.office.com/… veya bir Workflows webhook URL'si)
+s737	Teams: webhook artık yok ({v0}), yeni URL girin
+s738	Link https:// ile başlamalı
+s739	Liste eksik (adımda ya da varsayılan liste olarak)
+s740	Proje veya workspace eksik
+s741	Liste eksik veya geçersiz (yalnızca rakam)
+s742	Base eksik (adımda ya da varsayılan base olarak)
+s743	Notion bu alt hesapta kurulmadı (Uygulamalar → Doğrudan bağlantılar → Notion).
+s744	Veritabanı linki veya ID'si eksik ya da geçersiz
+s745	Google Sheets kullanılamıyor
+s746	E-tablo linki veya ID'si eksik ya da geçersiz
+s747	Sütun belirtilmedi
+s748	Hücre belirtilmedi
+s749	Birden fazla Google bağlantısı var, lütfen birini seçin
+s750	Bağlı Google takvimi yok (Ayarlar → Hesabım → Google veya Outlook takvimi). Alternatif olarak bir Nango entegrasyonu belirtin
+s751	Google erişimi yok, bağlantıyı yeniden kurun
+s752	Alan belirtilmedi
+s753	Geçersiz {v0} webhook URL'si
+s754	{v0}: webhook artık yok ({v1}), yeni URL girin
+s755	Bildirim için metin yok
+s756	{v0} bu alt hesapta kurulmadı (Uygulamalar → Doğrudan bağlantılar).
+s757	Geçersiz sayfa ID'si
+s758	Notion sayfası eksik veya geçersiz
+s759	Notion için metin yok
+s760	Çalıştırmada kişi yok
+s761	Kural: gün sayısını belirtin (en az 1)
+s762	Discord doğrudan mesaj kanalı açmadı
+s763	Olayda fatura yok, lütfen “Fatura” alanını doldurun
+s764	Gönderilmedi
+s765	{v0} kurulmadı ({v1})
+s766	Gönderen e-postası eksik ({v0})
+s767	Nesne bulunamadı
+s768	“{v0}” “{v1}” başka bir kayda ait, değiştirilmedi
+s769	GitHub token'ı yok (Ayarlar → AI araçları → Codex için GitHub)
+s770	Repository eksik
+s771	Codex için görev eksik
+s772	GitHub'a ulaşılamıyor
+s773	GitHub token'ı yok
+s774	Bu e-posta adresine sahip çalışan bulunamadı
+s775	Stok kalemi bulunamadı (article_id veya sku belirtin)
+s776	Posta kutusu seçilmedi (Ayarlar → E-posta ve SMS → “Bağlı posta kutusu” sağlayıcısı)
+s777	Bu posta kutusunun gönderim izni yok
+s778	Posta kutusunun e-posta adresi belirlenemedi
+s779	{v0} ortak posta kutusuna erişim yok. Exchange yönetim merkezinde tam erişim veya “Send as” yetkisi verin
+s780	{v0} hesabı bu posta kutusunun hesabı ({v1}) değil, lütfen aynı hesapla bağlanın
+s781	Geçersiz dönüş (state eksik)
+s782	Geçersiz dönüş (state eşleşmiyor)
+s783	Giriş çok uzun sürdü, lütfen yeniden bağlayın.
+s784	MCP aracı seçilmedi
+s785	Metin ve şablon seçilmedi
+s786	24 saatlik pencerenin dışında ve şablon seçilmedi
+s787	Body geçerli bir JSON olmalı
+s788	{v0} nesnesi bulunamadı
+s789	Nesne seçilmedi
+s790	Hizmet dönemi: bitiş başlangıçtan önce
+s791	Düşülecek ara faturalar: ID listesi
+s792	“{v0}” eklentisi bu alt hesapta herkes için aktif değil (veya kapatılmış).
+s793	Eklentide “{v0}” işlemi yok.
+s794	Eklentiyi kuran kullanıcı artık mevcut değil.
+s795	Tetikleyicide görev yok, lütfen bir görev tetikleyicisi kullanın
+s796	Durum seç
+s797	Zamanlamayı oluşturan kişi artık yok
+s798	Feed alınamıyor ({v0})
+s799	“{v0}” dizisi bulunamadı
+s800	Dizi seçilmedi
+s801	{v0} kurulmadı (Ayarlar → E-posta ve SMS)
+s802	Social Planner kullanılamıyor
+s803	“{v0}” kanalı bulunamadı{v1}
+s804	Otomatik atama kapalı (Ayarlar → Ekip gelen kutusu)
+s805	Lütfen bir kişi seçin
+s806	Feed yanıtı: {v0}
+s807	RSS/Atom feed'i değil
+s808	Bitmiş iş (örn. “Shorts hazır” tetikleyicisinden {{event.jobId}}) ve video linki yok
+s809	Video linki eksik (örn. {{contact.custom.video_url}})
+s810	Geçersiz kayıt dosyası
+s811	Kayıt dosyası çok büyük
+s812	Twilio: kayıt alınamıyor (HTTP {v0})
+s813	Geçersiz kayıt adresi
+s814	Kayıt bu Twilio hesabına ait değil
+s815	Lütfen bir webinar seçin
+s816	Webinar bu alt hesapta yok
+s817	Geçersiz tarih/saat
+s818	“{v0}” değeri bir sayı değil
+s819	Değer boş
+s820	Fırsat bulunamadı
+s821	Geçerli bir kanal değil (all, email, sms, whatsapp, call, chat)
+s822	Atanacak ekip üyesi yok
+s823	Tüm ağırlıklar 0
+s824	Veriler geçerli bir JSON nesnesi değil
+s825	“{v0}” bir sayı değil
+s826	Tutar 0'dan büyük olmalı
+s827	Sözleşme şablonu bulunamadı
+s828	Social Planner kullanılamıyor
+s829	Gönderi için metin yok
+s830	“{v0}” sayfası bulunamadı
+s831	%{v0} vergi oranı desteklenmiyor (19, 7 veya 0)
+s832	Bilinmeyen vergi kodu “{v0}”
+s833	Dönüşüm işlemi: “customers/1234567890/conversionActions/987654321” veya yalnızca işlem ID'si (Google Ads → Goals → Conversions → işlem → adres çubuğundaki ctId)
+s834	{v0}: değer 0 veya daha büyük bir sayı (≥ 0) olmalı
+s835	{v0}: dönüşüm işlemi eksik
+s836	{v0}: Nango kurulmadı (Ajans → Entegrasyonlar → Nango). Alternatif olarak alandaki Nango entegrasyonunu kaldırıp bir token girin.
+s837	{v0} için geçersiz değer
+s838	PGHL_BACKUP_KEY 32 bayt olmalı: 64 Hex karakteri (openssl rand -hex 32) veya Base64
+s839	Şifrelenmiş bir HyperLevel yedeği değil (tanımlayıcı eksik)
+s840	Bu yedek başka bir anahtar gerektiriyor (Key ID {v0}), PGHL_BACKUP_KEY veya PGHL_BACKUP_KEY_PREVIOUS değerini kontrol edin
+s841	Yedek hasarlı veya değiştirilmiş (sağlama toplamı tutmuyor)
+s842	Bucket'ta henüz yedek yok
+s843	nesne değil
+s844	“{v0}” widget'ı: geçersiz alan adı “{v1}”
+s845	“{v0}” widget'ı: “{v1}” alanı iki kez var
+s846	“{v0}” widget'ı: “{v1}” alanı için options veya optionsFrom gerekir
+s847	“{v0}” widget'ı: “{v1}” (list) alanı için item gerekir (tek düzey)
+s848	Widget türü “{v0}” geçersiz (a–z, 0–9, _; harfle başlamalı)
+s849	“{v0}” widget'ı: size.w/h 1–12 arasında olmalı
+s850	Widget türü “{v0}” zaten kullanılıyor ({v1})
+s851	Müşteri numarası alanı: bir özel alanın anahtarı (harf, rakam, _)
+s852	sevDesk kullanıcısı: yalnızca rakam
+s853	Birim: yalnızca rakam
+s854	Görsel çok büyük, lütfen daha küçük bir alan veya ölçek seçin
+s855	Geçersiz alt hesap ID'si
+s856	Engellenen alan adları: yalnızca alan adı, örn. wegwerf-mail.de
+s857	Cloud alan adı: lütfen yalnızca alan adını belirtin, örn. cloud.example.com
+s858	Dataset adı için geçersiz alt hesap ID'si
+s859	Cognee'den gelen Dataset ID geçersiz
+s860	Cognee sunucusunun adresi eksik
+s861	Geçersiz adres, örn. https://cognee.example.com veya http://cognee:8000
+s862	Yalnızca http:// veya https://
+s863	Adreste erişim bilgisi olmamalı, aşağıdaki alanlara girilir
+s864	Adresi ? ve # olmadan belirtin
+s865	Kendi ağınızın dışında lütfen https:// kullanın, aksi halde erişim bilgileri şifresiz gönderilir
+s866	Topluluk üye alanı kullanılamıyor
+s867	Görsel okunamadı
+s868	Yalnızca PNG, JPG, GIF veya WebP görseller
+s869	Görsel {v0} MB'tan büyük
+s870	Uyandırma sözcüğü çok kısa, en az dört harf olmalı, örn. “Hey Max”.
+s871	Üslup: nötr, samimi veya resmi
+s872	Herkes için varsayılanı yöneticiler ve ayarlara erişimi olan kişiler belirler.
+s873	Bilinmeyen ses sağlayıcısı
+s874	Durum yoklamaları: kapalı, belirli aralıklarla veya sabit saatlerde
+s875	Durum yoklaması aralığı: 5 ile 1440 dakika arası
+s876	Saatleri lütfen HH:MM biçiminde girin, örn. 08:30
+s877	Günde en fazla {v0} saat
+s878	Sessiz saatleri lütfen HH:MM biçiminde girin
+s879	Konuşma modu: 0 ile 30 saniye arası
+s880	İnisiyatif: çekingen, dengeli veya çok proaktif
+s881	Büyüme brifinginin saatini lütfen HH:MM biçiminde girin, örn. 08:00
+s882	Öncelik: hemen veya toplu
+s883	Composio'dan geçersiz dönüş (state eksik)
+s884	Composio'dan geçersiz dönüş (state eşleşmiyor)
+s885	Composio'dan geçersiz dönüş
+s886	Bağlama işlemi çok uzun sürdü, lütfen yeniden başlatın
+s887	Bu bağlama işlemi başka bir oturuma ait, lütfen yeniden başlatın
+s888	allow bir liste olmalı
+s889	Geçersiz kayıt: {v0}
+s890	{v0}: erişim reddedildi ({v1}), token'ı/paylaşımı kontrol edin{v2}
+s891	{v0}: bulunamadı ({v1}){v2}
+s892	{v0}: çok fazla istek, lütfen daha sonra tekrar deneyin
+s893	ffmpeg başarısız oldu
+s894	Ses okunamadı (videoda ses kanalı var mı?)
+s895	Video otomatik yazıya dökme için çok uzun (en fazla {v0} dakika)
+s896	Konuşma algılanmadı
+s897	“{v0}” alanı sizin için gizli
+s898	Demo girişi oluşturulamadı
+s899	Tasarım geçerli bir JSON değil
+s900	Tasarım eksik veya geçersiz
+s901	En fazla 100 bölüm
+s902	En fazla 400 blok
+s903	Sonuç yalnızca özel alanlara (custom.…) yazılabilir
+s904	IBAN geçersiz, GiroCode oluşturulamaz
+s905	Alıcı adı eksik, GiroCode oluşturulamaz
+s906	Tutar 0,01 ile 999.999.999,99 euro arasında olmalı
+s907	Ödeme bilgileri bir GiroCode için çok uzun
+s908	Ön ek: harf, rakam ve - _ . / karakterlerinden en fazla 14 tane
+s909	Basamak sayısı: 0 ile 10 arası bir tam sayı
+s910	Başlangıç numarası: 0 ile 999.999.999 arası bir tam sayı
+s911	“Her yıl başlangıç numarasından yeniden başla” yalnızca numarada yıl varsa kullanılabilir, aksi halde numaralar iki kez verilir
+s912	{v0}: lütfen tarih olarak belirtin (YYYY-AA-GG)
+s913	Dahili hata: ZUGFeRD eki okunamıyor
+s914	Yeni anahtar: 64 Hex karakteri bekleniyor
+s915	Posta kutusunun bağlantısı kesildi

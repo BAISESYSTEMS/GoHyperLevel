@@ -1,0 +1,186 @@
+s4832	Geçersiz shard
+s4833	Bot çok fazla sunucuda bulunuyor (sharding gerekli)
+s4834	Geçersiz API sürümü
+s4835	Geçersiz intent'ler
+s4836	“Message Content” ayrıcalıklı intent'i eksik. Discord Developer Portal'da Bot bölümünden açın
+s4837	Slack uygulaması kaldırılmış
+s4838	Slack kanalı bulunamadı (kanal ID'sini kontrol edin)
+s4839	Bot kanalda değil. Slack'te ilgili kanala /invite @<bot> yazın
+s4840	Slack kanalı arşivlenmiş
+s4841	Slack uygulamasında bir yetki eksik (chat:write, reactions:write)
+s4842	Slack'e çok fazla istek gönderildi. Lütfen biraz bekleyin
+s4843	Slack'e geri bildirim gönderilemedi: {v0}
+s4844	Slack'ten yanıt alınamadı: {v0}
+s4845	Abonelik silindi
+s4846	Abonelik devre dışı bırakıldı
+s4847	Abonelik duraklatılmış veya devre dışı
+s4848	Hedef {v0} kez 410 Gone yanıtı verdi, otomatik olarak devre dışı bırakıldı
+s4849	Zaman aşımı
+s4850	Yanıt çok büyük
+s4851	Composio isteği reddetti{v0}
+s4852	Composio API anahtarı geçersiz (Ajans → Entegrasyonlar veya Uygulamalar → Composio bölümünü kontrol edin).
+s4853	Composio: kota veya bakiye tükendi{v0}
+s4854	Composio erişime izin vermiyor{v0}
+s4855	Composio'da bulunamadı{v0}
+s4856	Uygulamanın yanıtı Composio'da çok uzun sürdü. Lütfen tekrar deneyin.
+s4857	Bu işlem artık Composio'da yok{v0}
+s4858	Composio'ya çok fazla istek gönderildi. Lütfen biraz bekleyin.
+s4859	Composio'da veya uygulamada şu anda bir sorun var{v0}
+s4860	Composio hatası ({v0}){v1}
+s4861	Composio zamanında yanıt vermedi. Lütfen tekrar deneyin.
+s4862	Composio'ya ulaşılamıyor. Lütfen sunucunun internet bağlantısını kontrol edin.
+s4863	Composio kimlik doğrulama yapılandırması oluşturmadı.
+s4864	Composio giriş linki göndermedi.
+s4865	Composio tetikleyici oluşturmadı.
+s4866	Composio henüz kurulmadı: Ajans → Entegrasyonlar → Kurulum (veya Uygulamalar → Composio → Ayarlar).
+s4867	{v0}: anahtar geçersiz. Lütfen “Modelleri bağla” altından bağlantıyı kontrol edin.
+s4868	{v0}: sağlayıcıda ödeme sorunu var (bakiye tükenmiş olabilir mi?).
+s4869	{v0}: bu anahtarın modeli kullanma yetkisi yok{v1}
+s4870	{v0}: model veya adres bulunamadı{v1}
+s4871	{v0}: istek çok büyük. Lütfen yeni bir sohbet başlatın.
+s4872	{v0}: çok fazla istek gönderildi veya kota tükendi. Lütfen biraz bekleyin.
+s4873	{v0} şu anda aşırı yoğun. Lütfen birazdan tekrar deneyin.
+s4874	{v0} tarafında şu anda bir sorun var. Lütfen daha sonra tekrar deneyin.
+s4875	{v0} isteği reddetti ({v1}){v2}
+s4876	{v0}: anahtar geçersiz veya modeli kullanma yetkisi yok{v1}
+s4877	{v0} tarafında şu anda bir sorun var ({v1}). Lütfen daha sonra tekrar deneyin.
+s4878	{v0} isteği reddetti{v1}
+s4879	{v0} bir metin modeli değil (sohbet yapılamaz).
+s4880	Model zamanında yanıt vermedi. Lütfen tekrar deneyin.
+s4881	{v0} erişilemiyor ({v1}).
+s4882	{v0}: “{v1}” modeli “{v2}” düşünme seviyesini kabul etmiyor ({v3}). Lütfen başka bir model seçin veya Ayarlar → AI sağlayıcıları → Düşünme seviyesi altından seviyeyi değiştirin.
+s4883	Yanıt akışında hata
+s4884	Model bu isteği güvenlik nedeniyle reddetti.
+s4885	Beklenmeyen bir yanıt alındı: {v0}.
+s4886	Sağlayıcı yanıtı filtreledi.
+s4887	Anthropic API anahtarı geçersiz. Lütfen Ayarlar → AI asistanı altından kontrol edin.
+s4888	Anthropic hesabında ödeme sorunu var (bakiye tükenmiş olabilir mi?). Lütfen Anthropic Console'da kontrol edin.
+s4889	Bu API anahtarının seçili modeli kullanma yetkisi yok.
+s4890	Seçili model bu anahtar için kullanılamıyor.
+s4891	Yapay zekaya gönderilen istek çok büyük. Lütfen bilgi içeriğini kısaltın.
+s4892	{v0} için çok fazla istek gönderildi. Lütfen biraz bekleyip tekrar deneyin.
+s4893	Anthropic hatası ({v0}){v1}
+s4894	Yapay zeka zamanında yanıt vermedi. Lütfen tekrar deneyin.
+s4895	Yapay zeka bu isteği güvenlik nedeniyle reddetti.
+s4896	Yapay zekanın yanıtı yarıda kesildi. Lütfen tekrar deneyin.
+s4897	{v0} erişilemiyor. Lütfen sunucunun internet bağlantısını kontrol edin.
+s4898	OpenAI hesabında bakiye kalmadı (insufficient_quota). Lütfen platform.openai.com → Billing altından kontrol edin.
+s4899	OpenAI API anahtarı geçersiz. Lütfen Ayarlar → AI asistanı altından kontrol edin.
+s4900	Bu OpenAI anahtarının seçili modeli kullanma yetkisi yok (proje veya organizasyon yetkilerini kontrol edin).
+s4901	Seçili OpenAI modeli bu anahtar için kullanılamıyor.
+s4902	OpenAI hatası ({v0}){v1}
+s4903	Kayıtlı bir OpenAI API anahtarı yok (Ayarlar → AI asistanı).
+s4904	ChatGPT aboneliği: {v0}
+s4905	ChatGPT paketinizin (veya bu uygulama için belirlenen) kullanım sınırına ulaşıldı. Sınırı şu adresten kontrol edip değiştirebilirsiniz: {v0}.
+s4906	ChatGPT paketiniz, çalışma alanınız veya bir politika, uygulamalarda kullanıma izin vermiyor. Bunun yerine bir API anahtarı kullanın (Ayarlar → AI sağlayıcıları).
+s4907	Kullanım şu anda kontrol edilemedi. Lütfen birazdan tekrar deneyin.
+s4908	Model veya istek, ChatGPT paketlerinin uygulamalarda desteklemediği bir şey kullanıyor{v0}.
+s4909	Bu API, ChatGPT paketleri için erişime açık değil.
+s4910	Giriş kabul edilmedi. Lütfen bağlantıyı kesip yeniden giriş yapın.
+s4911	Giriş kabul edilmedi. Lütfen Ayarlar → AI sağlayıcıları altından yeniden giriş yapın.
+s4912	Bir politika isteği reddetti (örn. izin verilen bölge).
+s4913	Bir politika isteği reddetti{v0}.
+s4914	ChatGPT'ye şu anda ulaşılamıyor. Lütfen birazdan tekrar deneyin.
+s4915	İstek reddedildi ({v0}){v1}
+s4916	ChatGPT yanıt akışı göndermedi.
+s4917	Yanıt tamamlanmadan kesildi. Lütfen tekrar deneyin.
+s4918	ChatGPT girişine şu anda ulaşılamıyor (OpenAI yapılandırması doğrulanamıyor). Lütfen daha sonra tekrar deneyin.
+s4919	Lütfen girişten sonra tarayıcının yönlendiği adresi yapıştırın.
+s4920	Bu, girişten sonraki adres değil. O adres http://127.0.0.1:1455/auth/callback?code=… ile başlar
+s4921	Bu adres başlattığınız girişe ait değil (“state” kodu uyuşmuyor). Lütfen girişi yeniden başlatın ve yeni tarayıcı sekmesindeki adresi yapıştırın.
+s4922	ChatGPT'de onay vermeyi reddettiniz. Onayınız olmadan HyperLevel aboneliğinizi kullanamaz. Girişi istediğiniz zaman yeniden başlatabilirsiniz.
+s4923	ChatGPT girişi iptal etti ({v0}).
+s4924	Adreste kod (“code=…”) eksik. Lütfen adres çubuğundaki adresin tamamını kopyalayın.
+s4925	ChatGPT kaydı tamamlamadı (adreste geçerli bir client_id yok). Lütfen girişi yeniden başlatın.
+s4926	OpenAI'a şu anda ulaşılamıyor. Lütfen birazdan tekrar deneyin.
+s4927	ChatGPT girişinizin süresi doldu veya giriş iptal edildi. Lütfen yeniden giriş yapın.
+s4928	OpenAI bu kaydı artık tanımıyor. Lütfen bağlantıyı kesip yeniden giriş yapın.
+s4929	OpenAI girişi reddetti{v0}
+s4930	OpenAI geçersiz bir yanıt gönderdi. Lütfen yeniden giriş yapın.
+s4931	Kimlik şu anda doğrulanamadı (OpenAI anahtarlarına ulaşılamıyor). Lütfen daha sonra tekrar deneyin.
+s4932	ChatGPT kimliği doğrulanamadı. Lütfen yeniden giriş yapın.
+s4933	ChatGPT'ye şu anda ulaşılamıyor.
+s4934	ChatGPT beklenmeyen bir model listesi gönderdi.
+s4935	ChatGPT aboneliğiniz bağlı değil. Lütfen Ayarlar → AI sağlayıcıları altından giriş yapın.
+s4936	Yenilenen giriş başka bir ChatGPT hesabına ait. Lütfen yeniden giriş yapın.
+s4937	ChatGPT doğrulanabilir bir kimlik göndermedi. Lütfen yeniden giriş yapın.
+s4938	Bu giriş, öncekinden farklı bir ChatGPT hesabına ait. Lütfen önce bağlantıyı kesin.
+s4939	Giriş yaptınız ancak HyperLevel'in ChatGPT aboneliğinizi kullanmasına izin vermediniz. Girişi yeniden başlatın ve yetki sorulduğunda izin verin.
+s4940	Seslendirme için sağlayıcı yok: Ayarlar → AI sağlayıcıları altında “Seslendirme” özellikli bir bağlantı ekleyin (örn. OpenAI, ElevenLabs, Deepgram, Cartesia, Azure, Google veya yerel bir ses sunucusu).
+s4941	Konuşma tanıma için sağlayıcı yok: Ayarlar → AI sağlayıcıları altında “Transkripsiyon” özellikli bir bağlantı ekleyin (örn. OpenAI, Deepgram, ElevenLabs, AssemblyAI, Groq veya yerel bir Whisper sunucusu).
+s4942	{v0} seslendirme yapamıyor
+s4943	{v0} transkripsiyon yapamıyor
+s4944	{v0} transkripsiyon yapamıyor (özel HTTP sağlayıcıları yalnızca seslendirme içindir)
+s4945	{v0}: yanıt çok geç geliyor
+s4946	{v0} ses çıktısı göndermedi
+s4947	Ses çıktısı indirilemedi (HTTP {v0})
+s4948	Sağlayıcı ses dosyası göndermedi
+s4949	{v0} metin göndermedi
+s4950	{v0} ses çıktısını WAV olarak vermiyor. Lütfen telefon görüşmeleri için “Kayıtlı turlar” seçeneğini seçin
+s4951	Lütfen bir ses seçin (Cartesia, ses listesinden bir ses ID'si gerektirir)
+s4952	Cartesia bir ses ID'si gerektirir. Lütfen “Ses” altından bir ses seçin
+s4953	AssemblyAI yükleme adresi göndermedi
+s4954	AssemblyAI iş ID'si göndermedi
+s4955	AssemblyAI: gerçek zamanlı token alınamadı (HTTP {v0})
+s4956	Azure Speech: kaynağın adresi eksik (https://<region>.api.cognitive.microsoft.com)
+s4957	Azure OpenAI: lütfen model olarak deployment adını girin
+s4958	Google Speech-to-Text yalnızca WAV, MP3, FLAC, WebM ve Ogg biçimlerini destekler. Bu kayıt farklı bir biçimde
+s4959	Bu bağlantıda sunucu adresi eksik
+s4960	Deepgram bunu yapamıyor
+s4961	Cartesia bunu yapamıyor
+s4962	Azure Speech bunu yapamıyor
+s4963	Google Speech bunu yapamıyor
+s4964	Deepgram: WebSocket hatası
+s4965	AssemblyAI: WebSocket hatası
+s4966	ElevenLabs: WebSocket hatası
+s4967	Yapay zeka yanıtı iki kez kullanılamaz durumda ({v0})
+s4968	Yapay zekanın yanıtı çok uzun sürdü
+s4969	Issuer/Discovery URL'si geçersiz
+s4970	Issuer URL'sini ?… veya #… olmadan girin
+s4971	Discovery belgesi: “{v0}” eksik veya https adresi değil
+s4972	Issuer uyuşmuyor, belgede belirtilen: {v0}
+s4973	Discovery belgesi: userinfo_endpoint geçersiz
+s4974	Sağlayıcı JSON ile yanıt vermiyor (HTTP {v0})
+s4975	Twilio bu numarayı ancak yasal belgeler uygun olduğunda satıyor ({v0}). {v1}
+s4976	Twilio konsolunda adresi ve Regulatory Bundle'ı oluşturun (Phone Numbers → Regulatory Compliance) ve burada seçin.
+s4977	Çok fazla mesaj: Telegram {v0} saniye ara vermenizi istiyor
+s4978	ChatGPT model listesi isteğini reddetti ({v0}){v1}
+s4979	AssemblyAI yalnızca transkripsiyon yapabilir
+s4980	Canlı hizmet zamanında yanıt vermedi
+s4981	Canlı hizmete ulaşılamıyor
+s4982	Canlı hizmet bağlantıyı sonlandırdı
+s4983	Canlı hizmet bağlantıyı sonlandırdı: {v0}
+s4984	Canlı hizmetten geçersiz mesaj geldi
+s4985	Kural sınırına ulaşıldı (saatte {v0})
+s4986	Hesap sınırına ulaşıldı (saatte {v0} özel yanıt)
+s4987	Üç denemeden sonra vazgeçildi
+s4988	İptal edildi (yeniden başlatma mı oldu?)
+s4989	Adresler yüklenemedi: {v0}
+s4990	Regulatory Bundle'lar yüklenemedi: {v0}
+s4991	Bu giriş linkinin süresi dolmuş veya link daha önce kullanılmış. Lütfen yeniden bağlayın.
+s4992	Uygulamaya giriş iptal edildi veya reddedildi.
+s4993	Composio'dan gelen geri bildirim bu bağlantı denemesiyle uyuşmuyor.
+s4994	Composio anahtarı bu arada değiştirilmiş. Lütfen yeniden bağlayın.
+s4995	Composio bu alt hesap için böyle bir hesap tanımıyor.
+s4996	Composio beklenenden farklı bir uygulama bildiriyor.
+s4997	Composio beklenenden farklı bir alt hesap bildiriyor.
+s4998	Bağlantı aktif değil.
+s4999	GitHub token'ı geçersiz veya süresi dolmuş.
+s5000	GitHub erişime izin vermiyor (token yetkileri: issue okuma ve yazma var mı?){v0}
+s5001	Depo bulunamadı veya token'ın bu depoyu görme yetkisi yok.
+s5002	Bu depoda issue'lar kapalı.
+s5003	GitHub hatası ({v0}){v1}
+s5004	GitHub bu kurulumda kullanılamıyor.
+s5005	Henüz kayıtlı bir GitHub token'ı yok{v0}: Ayarlar → AI araçları → “Codex için GitHub” yolunu izleyip token'ı girin. Tanım yine de oluşturulur; issue'yu daha sonra Atölye → Çekirdek özellikler altından açarsınız.
+s5006	 (alt hesap: “{v0}”)
+s5007	Henüz bir depo belirlenmedi: Atölye → Politikalar → Çekirdek özellikler → “GitHub deposu” alanına (sahip/ad) girin. Tanım yine de oluşturulur.
+s5008	Randevu alınamadı ({v0} {v1}): {v2}
+s5009	Maalesef bu saat (artık) müsait değil.
+s5010	SMS gönderilemedi: {v0}
+s5011	Kendi sesiniz devre dışı kaldı ({v0}), Twilio sesiyle devam ediliyor
+s5012	Kendi sesiniz yerine Twilio sesi kullanılıyor: {v0}
+s5013	Konuşma tanıma yeniden bağlandı: {v0}
+s5014	Aktarma başarısız oldu ({v0})
+s5015	{v0} (HTTP {v1}): anahtarı kontrol edin
+s5016	{v0} (HTTP {v1}): bakiye yükleyin
+s5017	{v0} (HTTP {v1}): sınıra ulaşıldı

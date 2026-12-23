@@ -1,0 +1,264 @@
+d3497	Analiz ediliyor
+d3498	Plan hazır
+d3499	Onay bekliyor
+d3500	Oluşturuluyor
+d3501	Bitti
+d3502	Başarısız
+d3503	İptal edildi
+d3504	Reddedildi
+d3505	Geri alındı
+d3506	Atölye
+d3507	Pazaryeri
+d3508	Kurulum
+d3509	Mini uygulama
+d3510	düşük
+d3511	orta
+d3512	yüksek
+d3513	en yüksek (xhigh)
+d3514	Yapay zeka: {v0} · düşünme seviyesi {v1}{v2}
+d3515	gönderilmedi
+d3516	Yapay zeka kurulmadı (Ayarlar → AI asistanı).
+d3517	Plan kullanılamaz durumdaydı ({v0}), yapay zeka düzeltiyor (deneme {v1} / {v2}).
+d3518	Yapay zeka isteği analiz ediyor …
+d3519	Plan düzeltiliyor (deneme {v0} / {v1})
+d3520	Yapay zeka isteği analiz ediyor
+d3521	Yapay zeka {v0} denemede de kullanılabilir bir plan üretemedi ({v1}). Lütfen isteği daha ayrıntılı anlatın veya Ayarlar → AI sağlayıcıları altında seçili modelin yapılandırılmış yanıt (JSON) verebildiğini kontrol edin.
+d3522	Yapay zeka {v0} denemede de kullanılabilir bir plan üretemedi ({v1}). Lütfen isteği daha ayrıntılı anlatın veya Ayarlar → AI sağlayıcıları altında seçili modelin yapılandırılmış yanıt (JSON) verebildiğini kontrol edin.
+d3523	İşlemler ve işler politika gereği kapalı; bu eklenti bu haliyle oluşturulamaz.
+d3524	Betikler politika gereği kapalı; eklenti bildirimsel adımlardan oluşmalı.
+d3525	Betik sandbox'ı bu sunucuda kullanılamıyor; sunucu mantığı yalnızca bildirimsel olarak mümkün.
+d3526	Plan: {v0} – {v1}
+d3527	{v0}: Planınız hazır
+d3528	Hata
+d3529	Analiz başarısız: {v0}
+d3530	{v0}: Plan başarısız oldu
+d3531	{v0}: “{v1}” hazır
+d3532	{v0}: Yapım başarısız
+d3533	Şimdi görüntüle
+d3534	Yapay zeka eklentiyi elden geçiriyor (deneme {v0} / {v1}) …
+d3535	Yapay zeka eklentiyi yazıyor …
+d3536	Eklenti elden geçiriliyor (deneme {v0} / {v1})
+d3537	Yapay zeka eklentiyi yazıyor
+d3538	Çıktı kullanılamaz durumdaydı: {v0}
+d3539	Güvenlik incelemesi ve öz test çalışıyor
+d3540	Kontroller başarılı{v0}.
+d3541	 ({v0} not)
+d3542	Kontrol sorun buldu:
+d3543	Kontrol sorun buldu:\n{v0}
+d3544	Eklenti {v0} denemede de otomatik kontrolden geçemedi:
+d3545	Eklenti {v0} denemede de otomatik kontrolden geçemedi:
+d3546	Eklenti {v0} denemede de otomatik kontrolden geçemedi:\n{v1}
+d3547	Eklenti {v0} denemede de otomatik kontrolden geçemedi:\n{v1}
+d3548	Yapay zeka {v0} denemede de kullanılabilir bir eklenti üretemedi ({v1}). Ayarlar → AI sağlayıcıları altında modelin uzun, yapılandırılmış yanıt (JSON) verebildiğini kontrol edin veya daha güçlü bir model seçin.
+d3549	Yapay zeka {v0} denemede de kullanılabilir bir eklenti üretemedi ({v1}). Ayarlar → AI sağlayıcıları altında modelin uzun, yapılandırılmış yanıt (JSON) verebildiğini kontrol edin veya daha güçlü bir model seçin.
+d3550	“{v1}” alt hesabında {v0} adım oluşturuluyor …
+d3551	“{v1}” alt hesabında {v0} adım oluşturuluyor …
+d3552	Sunucu mantığı politika gereği kapalı; işlemler ve işler oluşturulamaz.
+d3553	İlk sürüm
+d3554	“{v0}” eklentisi artık sizin için aktif: özel, yalnızca bu alt hesapta.
+d3555	Eklenti artık yok.
+d3556	Değişiklik: {v0}
+d3557	Sürüm {v0} aktif. Eski sürüm, sürüm listesinde kalır (geri dönmek mümkün).
+d3558	Sürüm {v0} kontrol edildi{v1}. Lütfen eklenti sayfasında etkinleştirin.
+d3559	 ve yeni yetkiler istiyor ({v0})
+d3560	Yapım başarısız: {v0}
+d3561	Yapay zeka her alt hesap için ayrı açılır: Ayarlar → AI asistanını açın ve “AI sağlayıcıları” altına bir bağlantı ekleyin (Anthropic, OpenAI veya OpenRouter gibi OpenAI uyumlu herhangi bir hizmet). Ya da ajans herkes için bir bağlantı ekler.
+d3562	Yapay zeka kurulmadı.
+d3563	API anahtarı
+d3564	Talep oluşturuldu.
+d3565	Yapım başladı.
+d3566	{v0} planı onayladı; bir yöneticinin onayı bekleniyor.
+d3567	Talep sahibi
+d3568	{v0}: Onay gerekiyor – {v1}
+d3569	{v0} ({v1}) “{v2}” yaptırmak istiyor{v3}.
+d3570	 – tahmini AI maliyeti {v0} $
+d3571	Onayla
+d3572	Reddet
+d3573	İptal edildi, plan yeniden oluşturuluyor.
+d3574	Talep oluşturuldu (yeni plan).
+d3575	İptal edildi.
+d3576	Onaylayan: {v0}.
+d3577	{v0}: Onaylandı, “{v1}” oluşturuluyor
+d3578	{v0} talebi onayladı.
+d3579	Reddedildi: {v0}
+d3580	Reddedildi.
+d3581	Reddeden: {v0}{v1}.
+d3582	{v0}: Reddedildi – “{v1}”
+d3583	{v0} talebi reddetti.
+d3584	Geri alındı: {v0} öğe kaldırıldı{v1}.
+d3585	, {v0} tanesi kaldırılamadı
+d3586	Değişiklik talebi oluşturuldu.
+d3587	İstek çok kısa (en az bir cümle).
+d3588	Deneme: Yapay zekaya istek gönderilmedi, hiçbir şey kaydedilmedi ve harcanmadı.
+d3589	Sunucu yapım sırasında yeniden başlatıldı; lütfen talebi tekrar başlatın.
+d3590	{v0} “{v1}” kapatıldı
+d3591	{v0} “Sürümü geri al” ile önceki sürüm yeniden çalışır.
+d3592	Sürümü geri al
+d3593	{v0}: Yapım yalnızca yöneticilere açık (politika).
+d3594	Bu alt hesap için erişim yok.
+d3595	{v0} bölümünde yalnızca yöneticiler yapım yapabilir. Size bu yetkinin verilip verilemeyeceğini ajansınıza sorun.
+d3596	{v0} bölümünde yalnızca ayarlara erişimi olan ekip üyeleri yapım yapabilir.
+d3597	{v0} ABD doları
+d3598	{v0} aylık bütçesi {v1} ({v2} / {v3}{v4}). Bir yönetici bunu {v5} → Politikalar altından artırabilir.
+d3599	tükendi
+d3600	bu talep için yetersiz
+d3601	, tahmini {v0}
+d3602	GPT-6 Sol, Astra, Claude Opus 5.5 veya Fable 5.5
+d3603	Kontrol kapalı
+d3604	{v0} (yeni sürüm)
+d3605	şu anda “{v0}” ayarlı
+d3606	şu anda hiçbir model ayarlı değil
+d3607	Atölye için üst düzey bir model gerekir (örn. {v0}); {v1}. {v2}
+d3608	Ayarlar → AI sağlayıcıları altında “Atölye” için uygun bir model seçin ({v0}).
+d3609	Bir yöneticiden Ayarlar → AI sağlayıcıları ({v0}) altında “Atölye” için uygun bir model eklemesini isteyin.
+d3610	İkinci görüş için henüz ikinci bir model ayarlanmadı: Ayarlar → AI sağlayıcıları → “Atölye: ikinci görüş” eşleştirmesinde başka bir üst düzey model seçin.
+d3611	İkinci görüş, eklentiyi yazan veya ilk inceleyen modelden (“{v0}”) farklı bir modelden gelmelidir. AI sağlayıcıları altında “Atölye: ikinci görüş” için başka bir üst düzey model seçin.
+d3612	Pazaryerinde yayınlama ve Pazaryerinden yükleme
+d3613	HyperLevel imzalı eklentileri yükleme
+d3614	Güvenlik incelemesinde ikinci görüş
+d3615	Gelişmiş kademeli açma (alt hesapların yüzdesi)
+d3616	{v0} bir Pro özelliğidir ve HyperLevel Pro lisansı gerektirir (docs/werkstatt.md → Lizenz). Eklenti oluşturma ve kullanma lisanssız da çalışmaya devam eder.
+d3617	Kişileri okuma
+d3618	Kişilerinizin adları, e-postaları, telefonları, etiketleri, notları ve görevleri
+d3619	Kişileri değiştirme
+d3620	Kişi oluşturma ve değiştirme, etiket atama
+d3621	Not yazma
+d3622	Kişilere not ekleme
+d3623	Görevleri okuma
+d3624	Son tarihi ve kişisiyle görevleriniz
+d3625	Görev oluşturma ve değiştirme
+d3626	Görev oluşturma, değiştirme ve tamamlama
+d3627	Konuşmaları okuma
+d3628	Kişilerinizle mesajlar (e-posta, SMS, sohbet …)
+d3629	Fırsatları okuma
+d3630	Değeri ve aşamasıyla fırsatlar ve pipeline'lar
+d3631	Fırsatları değiştirme
+d3632	Fırsatları taşıma, durum ve değer değiştirme
+d3633	Randevuları okuma
+d3634	Alınan randevular ve takvimler
+d3635	Firmaları okuma
+d3636	Özellikleriyle firmalar
+d3637	Firmaları değiştirme
+d3638	Firma oluşturma ve değiştirme
+d3639	Destek taleplerini okuma
+d3640	Destek bölümünün talepleri
+d3641	Faturaları okuma
+d3642	Tutarlarıyla faturalar ve teklifler
+d3643	Özel nesneleri okuma
+d3644	Özel nesnelerinizin kayıtları
+d3645	Özel nesneleri değiştirme
+d3646	Özel nesnelerinizde kayıt oluşturma
+d3647	Raporları analiz etme
+d3648	Tüm rapor veri kaynakları üzerinde analizler
+d3649	Yapay zekayı kullanma
+d3650	Alt hesabın AI sağlayıcısıyla metin üretme (token harcar)
+d3651	Satış ve fırsatlar
+d3652	Kişiler ve görevler
+d3653	İletişim
+d3654	Raporlar ve rakamlar
+d3655	Yapay zeka ve özetler
+d3656	Müşteri hizmetleri
+d3657	Pazarlama
+d3658	Diğer
+d3659	Yetkiler gerekli olanla sınırlı (yazmadan önce okuma)
+d3660	Dışarıya veri sızmıyor (ağ, gezinme, görseller, üçüncü taraflara aktarım)
+d3661	Dış kaynak veya betik yok
+d3662	Tehlikeli API ve kod gizleme yok (eval, dinamik kod, kodlanmış dizeler)
+d3663	Kişisel veriler ölçülü gösteriliyor ve saklanıyor
+d3664	Yazma erişimleri açıklamayla örtüşüyor ve sınırlı
+d3665	AI çağrıları kişi verilerini yalnızca veri olarak iletiyor; sonuçlar yazma erişimi tetiklemiyor
+d3666	Davranış açıklamayla örtüşüyor
+d3667	Hatalar ve boş veriler ele alınıyor; sonsuz döngü yok
+d3668	Kullanılmayan yetkiler: {v0}.
+d3669	{v0} yetki, tümü kodda kullanılıyor.
+d3670	{v0} yetki, tümü kodda kullanılıyor.
+d3671	Otomatik kontrol yasak erişimler buldu.
+d3672	Eklenti dış host bildiriyor.
+d3673	Kodda ağ, gezinme veya dış adres yok.
+d3674	Dış host'lar: {v0}.
+d3675	Dış kaynak yok.
+d3676	Yasak API bulunmadı.
+d3677	Yazma yetkileri: {v0}.
+d3678	Yalnızca okuma erişimi.
+d3679	Eklenti yapay zeka kullanıyor ve yazma yetkisi var; AI yanıtları yazma erişimi tetiklememeli.
+d3680	Yapay zeka ile yazma erişimi arasında etkileşim yok.
+d3681	Sandbox içindeki öz test hatasız çalıştı.
+d3682	Öz test hata bildirdi.
+d3683	 – Yapay zeka: {v0}
+d3684	Değerlendirilmedi.
+d3685	Bu kurulumun kendi anahtarı
+d3686	Doğrulanmamış: Bu paket imzalı değil, HyperLevel'den geldiği kanıtlanamıyor. Nereden geldiğini kontrol edin ve istenen yetkileri dikkatle okuyun.
+d3687	Paketteki imza eksik; paket yüklenmeyecek.
+d3688	Doğrulanmamış: Paket, bu kurulumun güvenmediği “{v0}” anahtarıyla imzalanmış. HyperLevel'den geldiği kanıtlanamıyor.
+d3689	İmza içerikle eşleşmiyor: paket imzalandıktan sonra değiştirilmiş veya sahte. Yüklenmeyecek.
+d3690	{v0}/{v1} işleyici
+d3691	Arayüz sorunsuz
+d3692	Arayüzde hata var
+d3693	{v0}/{v1} giriş noktası
+d3694	Örnek eklenti
+d3695	İçe aktarıldı
+d3696	Sayfa
+d3697	“{v0}” paneli
+d3698	“{v0}” widget'ı
+d3699	“{v0}” iş akışı işlemi
+d3700	“{v0}” işi
+d3701	Yeni yetki: {v0} – onayınız gerekiyor.
+d3702	Yeni yetkiler: {v0} – onayınız gerekiyor.
+d3703	Azalan yetkiler: {v0}.
+d3704	Yeni: {v0}.
+d3705	Kaldırılan: {v0}.
+d3706	Arayüz: {v0} yeni satır, {v1} satır silindi.
+d3707	Sunucu mantığı: {v0} yeni satır, {v1} satır silindi.
+d3708	Bildirimsel adımlar uyarlandı.
+d3709	Önceki sürüme göre içerikte değişiklik yok.
+d3710	Bir yönetici tarafından kapatıldı.
+d3711	otomatik kapatıldı: {v0}
+d3712	{v1} dakikada {v0} hata (tüm çağrıların %{v2} kadarı)
+d3713	Çok yavaş: {v1} dakikada ortalama {v0} ms (sınır {v2} ms, {v3} çağrı)
+d3714	Siz
+d3715	“{v0}” için güncelleme
+d3716	Sürüm {v0}
+d3717	Kişilerimin doğum günlerinden önce otomatik hatırlatma almak istiyorum.
+d3718	Doğum günü hatırlatmaları
+d3719	Bir kişinin doğum günü geldiğinde her sabah görev oluşturur ve yaklaşan doğum günlerini gösterir.
+d3720	Doğum günleri
+d3721	Günlük doğum günü görevleri oluştur
+d3722	Hangi fırsatların tıkandığını bir bakışta görmek istiyorum.
+d3723	Fırsat trafik lambası
+d3724	Açık fırsatları trafik lambası gibi gösterir: ilerliyor, sessizleşiyor, takıldı; toplamlar ve en eski fırsatlarla birlikte.
+d3725	Kişi sayfasında yapay zeka notları benim için özetlesin.
+d3726	Kişi notları özeti
+d3727	Bir kişinin notlarını yapay zekayla birkaç maddede özetler, doğrudan kişi sayfasında.
+d3728	Kısaca notlar
+d3729	Bir formdan sonra otomatik olarak takip görevi oluşsun; otomasyonlarımda bir adım olarak.
+d3730	Takip görevi
+d3731	Kişi için kendi başlığıyla bir takip görevi oluşturan otomasyon adımı.
+d3732	Takip görevi oluştur
+d3733	Başlık (yer tutucu kullanılabilir)
+d3734	Otomasyon (iş akışı)
+d3735	taslak olarak oluşturulur; kontrol ettikten sonra kendiniz açarsınız
+d3736	Özel kişi alanı
+d3737	Özel nesne
+d3738	Kişi/firma/nesne özelliği
+d3739	Rapor
+d3740	Gösterge paneli
+d3741	AI ajanı
+d3742	otomatik yanıt ve zamanlama olmadan, özel olarak oluşturulur
+d3743	Şablon (e-posta/SMS)
+d3744	Form
+d3745	Pipeline
+d3746	Etiket
+d3747	Adım {v0} / {v1}: {v2}
+d3748	Adım {v0}/{v1}: {v2} “{v3}” oluşturuldu.
+d3749	Adım {v0}/{v1} ({v2}) başarısız: {v3}
+d3750	Adım {v0} ({v1}): {v2}
+d3751	{v0} geçerli bir JSON değil.
+d3752	Plan
+d3753	Eklenti
+d3754	{v0} numaralı adımın params_json değeri
+d3755	Plan bir nesne değil.
+d3756	Seviye eksik (1 veya 2).
+d3757	Özet eksik.
+d3758	Seviye 1 için en az bir adım gerekir.
+d3759	Adım {v0}: {v1}
+d3760	Manifest: {v0}

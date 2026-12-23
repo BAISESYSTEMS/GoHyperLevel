@@ -1,0 +1,385 @@
+a13281	Düşük
+a13282	Normal
+a13283	Yüksek
+a13284	Acil
+a13285	E-posta
+a13286	SMS
+a13287	Canlı sohbet
+a13288	WhatsApp
+a13289	{n} dk.
+a13290	{n} sa.
+a13291	{n} gün
+a13292	SLA tutturuldu
+a13293	SLA kaçırıldı
+a13294	Yanıt
+a13295	SLA duraklatıldı
+a13296	Çözüm
+a13297	{kind} gecikti · {time}
+a13298	{kind} süresi dolmak üzere · {time}
+a13299	{kind}: {time} kaldı
+a13300	İlk yanıt son tarihi: {first} · çözüm son tarihi: {resolution}
+a13301	Kişi seçildi
+a13302	değiştir
+a13303	Ad, e-posta veya telefon…
+a13304	Destek talebi oluşturuldu
+a13305	Yeni destek talebi
+a13306	Destek talebi oluştur
+a13307	Konu
+a13308	boş = son mesajın konusu
+a13309	Konu nedir?
+a13310	boş = kişinin son mesajı
+a13311	Öncelik
+a13312	Kategori
+a13313	– otomatik –
+a13314	Sorumlu
+a13315	– kurallara göre –
+a13316	Son tarih (isteğe bağlı)
+a13317.one	{n} destek talebi silinsin mi?
+a13317.other	{n} destek talebi silinsin mi?
+a13318.one	{n} talep tek talepte birleştirilsin mi? İlk seçilen kalır.
+a13318.other	{n} talep tek talepte birleştirilsin mi? İlk seçilen kalır.
+a13319	Birleştirildi
+a13320.one	{n} destek talebi değiştirildi
+a13320.other	{n} destek talebi değiştirildi
+a13321	seçildi
+a13322	Durum ayarla…
+a13323	Öncelik…
+a13324	Ata…
+a13325	– kimse –
+a13326	Ekip…
+a13327	– ekip yok –
+a13328	+ Etiket
+a13329	Birleştir
+a13330	Destek talebi
+a13331	 · SLA duraklatıldı
+a13332	kişi yok
+a13333	Destek talebi #{number} “{subject}”
+a13334	Buraya sürükleyin
+a13335	Ara: konu, kişi, #numara…
+a13336	Açık
+a13337	Çözüldü
+a13338	Kapalı
+a13339	Tüm öncelikler
+a13340	Tüm sorumlular
+a13341	Bana atananlar
+a13342	Atanmadı
+a13343	Tüm ekipler
+a13344	Ekipsiz
+a13345	Tüm kategoriler
+a13346	SLA: tümü
+a13347	Risk altında
+a13348	Süresi dolmak üzere
+a13349	Aşıldı
+a13350	Tüm kaynaklar
+a13351	Son değiştirilen
+a13352	Sıralama
+a13353	Önce SLA
+a13354	En yeni
+a13355	Numara
+a13356	Görünüm
+a13357	Liste
+a13358	Kanban
+a13359	· paylaşılan
+a13360	Görünümü sil: {name}
+a13361	“{name}” görünümü silinsin mi?
+a13362	Görünümün adı
+a13363	Tüm ekibe görünür olsun mu? (Vazgeç = yalnızca ben)
+a13364	Görünüm kaydedildi
+a13365	☆ Görünümü kaydet
+a13366	Filtreleri sıfırla
+a13367.one	{n} destek talebi
+a13367.other	{n} destek talebi
+a13368	Tümünü seç
+a13369	SLA
+a13370	Değiştirildi
+a13371	Talebi seç: {number}
+a13372	İlk talebi oluştur
+a13373	Bu filtrelere uyan destek talebi yok.
+a13374	Açık destek talebi yok, her şey tamam.
+a13375	Açık (birikmiş)
+a13376	Yeni
+a13377	Talep geçmişi: günlük açık, yeni ve çözülen
+a13378	Açık:
+a13379	Yeni:
+a13380	Çözülen:
+a13381	Açık destek talebi yok.
+a13382	Son 7 gün
+a13383	Son 30 gün
+a13384	Son 90 gün
+a13385	Açık destek talepleri
+a13386	{n} atanmamış
+a13387	SLA aşıldı
+a13388.one	{n} talebin süresi dolmak üzere
+a13388.other	{n} talebin süresi dolmak üzere
+a13389	İlk yanıt SLA oranı
+a13390	{met} tutturuldu · {missed} kaçırıldı
+a13391	Çözüm SLA oranı
+a13392	Ort. ilk yanıt
+a13393.one	{n} yeni destek talebi
+a13393.other	{n} yeni destek talebi
+a13394	Ort. çözüm süresi
+a13395	{n} çözüldü
+a13396	Memnuniyet (CSAT)
+a13397.one	{pct} memnun · {n} değerlendirme
+a13397.other	{pct} memnun · {n} değerlendirme
+a13398	henüz değerlendirme yok
+a13399	NPS
+a13400	{promoters} destekleyen · {detractors} eleştiren
+a13401	henüz yanıt yok
+a13402	Geçmiş
+a13403	Duruma göre açık talepler
+a13404	Önceliğe göre açık talepler
+a13405	Sorumluya göre açık talepler
+a13406	{urgent} yüksek/acil · {overdue} gecikmiş
+a13407	Ekip üyesi
+a13408	Bekliyor
+a13409	Yüksek/acil
+a13410	Gecikmiş
+a13411	Çözülen (7 gün)
+a13412	E-posta, sohbet, WhatsApp, formlar, telefon ve müşteri portalından gelen müşteri talepleri
+a13413	Bilgi bankası
+a13414	+ Destek talebi
+a13415	Genel bakış
+a13416	İş yükü
+a13417	Durum: {status}
+a13418	Atanan kişi: {name}
+a13419	Atama kaldırıldı
+a13420	 (ekip: {team})
+a13421	 · otomatik
+a13422	Değerlendirme: {face} {score}/5 – {label}
+a13424	Memnuniyet anketi gönderildi
+a13425	Destek talebi oluşturuldu ·
+a13426	Müşteri portalı
+a13427	Form
+a13428	İş akışı
+a13429	Müşteri portalı · 
+a13430	Otomatik yanıt
+a13431	kaydedildi (gönderim sağlayıcısı yok)
+a13432	Dahili not ·
+a13433	Otomasyon
+a13434	başarısız
+a13435	gönderildi
+a13436	Gönderilmedi: {error}
+a13437	Not kaydedildi
+a13438	Kaydedildi (gönderim sağlayıcısı kurulmadı)
+a13439	Gönderildi
+a13440	Yanıtla
+a13441	Dahili not
+a13442	Hazır yanıt…
+a13443	Yalnızca ekip görür…
+a13444	{name} adlı kişiye yanıt…
+a13445	Uygun makaleler:
+a13446	(taslak)
+a13447	Sonraki durum: değişmesin
+a13448	sonrası: {name}
+a13449	Notu kaydet
+a13450	#{number} ile birleştir
+a13451	birleştir
+a13452	Seçilen taleplerin geçmişi, etiketleri ve kişisi bu talebe taşınır; diğerleri kapatılır.
+a13453	Ara (konu, kişi, #numara)…
+a13454	Uyan destek talebi yok.
+a13455	Talep listesine git
+a13456	← Destek talepleri
+a13457	oluşturuldu
+a13458	Çözüldü olarak işaretle
+a13459	Birleştirildiği talep:
+a13460	Özellikler
+a13461	↻ Ekipte sıradaki
+a13462	Ekip / Kuyruk
+a13463	Son tarih
+a13464	Konuşmayı aç
+a13465	İlk yanıt
+a13466	(geç)
+a13467	son tarih {date}
+a13468	duraklatıldı (müşteri bekleniyor)
+a13469	Memnuniyet
+a13470	Anket gönderildi
+a13471	– henüz yanıt yok.
+a13472	Çözümden sonra otomatik gönderilir.
+a13473	Anketi yeniden gönder
+a13474	Anket gönder
+a13475	Kişinin diğer talepleri
+a13476	çözüldü
+a13477	açık
+a13478	Destek talebi #{number} kalıcı olarak silinsin mi?
+a13479	Talebi sil
+a13480	Talebi düzenle
+a13481	Bu çağrıdan destek talebi
+a13482	Pipeline kaydedildi
+a13483	Destek talebi pipeline'ları
+a13484	Yeni pipeline
+a13485	İşlemde
+a13486	Müşteri bekleniyor
+a13487	+ Pipeline
+a13488	Her aşamanın bir anlamı vardır: açık aşamalarda SLA işler, “Bekliyor” çözüm süresini duraklatır (işaretliyse), “Çözüldü” memnuniyet anketini gönderir.
+a13489	Pipeline'ı düzenle
+a13490	Pipeline silinsin mi? (yalnızca talep yoksa mümkün)
+a13491	Aşamalar
+a13492	SLA'yı duraklat
+a13493	Yukarı taşı
+a13494	Aşağı taşı
+a13495	Aşamayı kaldır
+a13496	Yeni aşama
+a13497	+ Aşama
+a13498	Açık / devam ediyor
+a13499	Ekip kaydedildi
+a13500	Ekipler / Kuyruklar
+a13501	+ Ekip
+a13502	üye yok
+a13503	Sırayla dağıtım
+a13504	elle
+a13505	İçe aktarma
+a13506	Henüz ekip yok. Ekipler talepleri sırayla dağıtır (round robin) ve kuyruk görevi görür.
+a13507	Ekibi düzenle
+a13508	Yeni ekip
+a13509	“{name}” ekibi silinsin mi?
+a13510	örn. 1. seviye destek
+a13511	Üyeler
+a13512	Yeni talepleri sırayla ata (round robin)
+a13513	Hazır yanıtlar
+a13514	Merhaba {{contact.first_name|}},\n\n…\n\nSaygılarımızla\n{{agent.name}}
+a13515	+ Hazır yanıt
+a13516	Sık sorulan sorular için hazır yanıtlar, talebe tek tıkla eklenir.
+a13517	Hazır yanıtı düzenle
+a13518	Yeni hazır yanıt
+a13519	Hazır yanıt silinsin mi?
+a13520	Kısaltma (isteğe bağlı)
+a13521	teşekkür
+a13522	Metin
+a13523	Yer tutucular: {{contact.first_name}}, {{contact.name}}, {{ticket.number}}, {{ticket.subject}}, {{ticket.status}}, {{agent.name}}, {{location.name}}. Yedek değer: {{contact.first_name|du}}
+a13524	SLA ve saatler
+a13525	Ekipler ve atama
+a13526	E-posta → Destek talebi
+a13527	Portal ve yardım merkezi
+a13528	Sağlık puanı
+a13529	Önceliğe göre SLA hedefleri
+a13530	Yeni taleplerde SLA sürelerini ölç
+a13531	İlk yanıt (sa.)
+a13532	Çözüm (sa.)
+a13533	Sayım
+a13534	İlk yanıt: {priority}
+a13535	Çözüm: {priority}
+a13536	Çalışma saatleri
+a13537	Kesintisiz (7/24)
+a13538	“Çalışma saatleri”: gece, hafta sonu ve tatil günlerinde saat durur (saat dilimi
+a13539	). 8 sa. = bir iş günü. 0 = hedef yok.
+a13540	“Süresi dolmak üzere” uyarısı (sürenin yüzdesi)
+a13541	Aşılınca devredilecek ekip
+a13542	– yeniden dağıtma –
+a13543	Aşılınca sorumluya e-posta ve anlık bildirim gönder
+a13544	Aşılınca önceliği bir seviye yükselt
+a13545	Daha fazla üst birime aktarma için otomasyonlar: “SLA süresi dolmak üzere” / “SLA aşıldı” tetikleyicileri ile “Talebi güncelle” ve “Ekibe bildir” işlemleri.
+a13546	Çalışma saatleri
+a13547	{day}: başlangıç
+a13548	–
+a13549	{day}: bitiş
+a13550	kapalı
+a13551	Tatil / kapalı günler (YYYY-AA-GG, virgülle ayrılmış)
+a13552	Kategoriler (virgülle ayrılmış)
+a13553	Yeni taleplerin ataması
+a13554	Kural
+a13555	Elle: kimse otomatik atanmaz
+a13556	Varsayılan ekipte sırayla
+a13557	Kategoriye göre, yoksa sırayla
+a13558	Varsayılan ekip
+a13559	– yok –
+a13560	Kategori kuralları
+a13561	veya kişi
+a13562	Kuralı kaldır
+a13563	+ Kural
+a13564	Pazartesi
+a13565	Salı
+a13566	Çarşamba
+a13567	Perşembe
+a13568	Cuma
+a13569	Cumartesi
+a13570	Pazar
+a13571	E-postalardan otomatik destek talebi
+a13572	Destek posta kutusu
+a13573	Destek adresinizi (örn. support@firma.de) yönlendirmeyle bu URL'ye iletin (Cloudflare Email Workers, ImprovMX, Mailgun …): her e-posta destek talebi olur veya açık talebe eklenir.
+a13574	Yeni URL oluşturulsun mu? Eskisi artık çalışmaz.
+a13575	Yeni URL oluşturuldu
+a13576	Yeni URL oluştur
+a13577	Normal gelen e-postalar (Ayarlar → E-posta ve SMS)
+a13578	Yalnızca Konuşmalar'da, destek talebi yok
+a13579	Bir kural uyarsa destek talebi
+a13580	Gelen her e-posta destek talebi olur
+a13581	Şu adreslere (virgülle ayrılmış)
+a13582	support@firma.de, hilfe@firma.de
+a13583	…veya konu şunu içeriyorsa
+a13584	yardım, yardim, sorun, şikayet, sikayet
+a13585	…veya gönderen alan adı
+a13586	Yeni taleplerin önceliği
+a13587	Posta kutusu senkronizasyonundan (IMAP) gelen e-postaları da kontrol et: şu andan itibaren, eski e-postalar hariç
+a13588	Konusunda “[Ticket #123]” bulunan yanıtlar ve açık talebi olan kişilerin yeni mesajları her zaman talebe eklenir; SMS, sohbet ve WhatsApp'tan gelenler de.
+a13589	Alındı onayı
+a13590	E-posta, form ve müşteri portalından gelen taleplerde otomatik onay gönder
+a13591	Hazır yanıtlardaki gibi yer tutucular, örn. {{ticket.number}}
+a13592	Memnuniyet anketi (CSAT)
+a13593	Talep çözüldükten sonra değerlendirme linki gönder (1–5 + yorum)
+a13594	Kanal
+a13595	Talepteki gibi (e-posta, yoksa SMS)
+a13596	Gecikme (dakika)
+a13597	Müşteri portalı “Taleplerim”
+a13598	Üye alanında göster (liste, yeni talep, yanıtlama, durum)
+a13599	E-postası olan her kişi giriş yapabilir (yoksa yalnızca talebi veya kursu olanlar)
+a13600	Üye alanı /portal/… adresindedir (Kurslar → Üye alanı). Müşteri dahili notları asla görmez.
+a13601	Herkese açık yardım merkezi
+a13602	Yardım merkezini herkese aç
+a13603	Adres (/help/…)
+a13604	firma
+a13605	Firma Yardım Merkezi
+a13606	Karşılama
+a13607	Alttaki not (“Bir şey bulamadınız mı?”)
+a13608	Bize yazın, seve seve yardımcı oluruz.
+a13609	SEO başlığı / açıklaması
+a13610	Google için başlık
+a13611	Google için açıklama
+a13612	Özel alan adı (isteğe bağlı)
+a13613	örn. hilfe.firma.de, CNAME bu sunucuya. Bağlı web sitesi alan adlarında yardım merkezi /help altında kendiliğinden görünür.
+a13614	Müşteri sağlık puanı
+a13615	Sağlık puanını hesapla (Kişiler'de sütun ve filtre, kişi sayfasında kart, “Sağlık puanı düştü” tetikleyicisi)
+a13616	Sinyal
+a13617	Ağırlık
+a13618	Pay
+a13619	Ağırlık: {signal}
+a13620	Her sinyal 0–100 puan verir (örn. 0 açık talep = 100, talep başına −25; CSAT 5 = 100, 1 = 0). Verisi olmayan sinyaller (henüz NPS yok, e-posta yok) sayılmaz.
+a13621	Yeşil için en az
+a13622	Sarı için en az (altı kırmızı)
+a13623	“Düştü” sayılacak azalma
+a13624	Aktivite: aktivite olmadan … gün sonra 0 puan
+a13625.one	{n} kişinin puanı yeniden hesaplandı
+a13625.other	{n} kişinin puanı yeniden hesaplandı
+a13626	Tümünü şimdi yeniden hesapla
+a13627	Gecikmiş destek talepleri (SLA)
+a13628	Son memnuniyet (CSAT)
+a13629	Son NPS
+a13630	Son aktiviteden bu yana geçen gün
+a13631	Gecikmiş faturalar
+a13632	Fırsat durumu
+a13633	E-posta açılmaları/tıklamaları
+a13634	{{contact.name}} adlı kişiden soru
+a13635	kurallara göre
+a13636	Tetikleyicideki destek talebini değiştirir (yoksa kişinin en yeni açık talebini).
+a13637	değişmesin
+a13638	↑ bir seviye yükselt
+a13639	örn. Otomatik üst birime aktarıldı
+a13640	Sorumluya e-posta ve anlık bildirim gönder
+a13641	Yalnızca şu anda
+a13642	herhangi bir renk
+a13643	sarı
+a13644	kırmızı
+a13645	herhangi
+a13646	Yeni durum
+a13647	herhangi
+a13648	Atanan kişi
+a13649	Süre
+a13650	ilk yanıt veya çözüm
+a13651	İpucu: her talep iş akışını başlatsın diye Ayarlar altında “Kişi birden fazla kez girebilir” kutusunu işaretleyin.
+a13652	Her form gönderiminde destek talebi oluştur (destek)
+a13653	“Konu” (veya “Talep”) alanı talebin konusu, tüm yanıtlar açıklaması olur. Formda e-posta veya telefon alanı gerekir.
+a13654	{{csat_link}} zorunludur: e-postada onun yerinde beş smiley butonu görünür. Link imzalıdır ve yalnızca bu destek talebi için geçerlidir.
+a13655	herkes
+a13656	Ekipler
+a13657	musteri.com
+a13658	yardim.firma.com

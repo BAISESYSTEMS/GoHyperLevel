@@ -1,0 +1,109 @@
+d85	Platform
+d86	Tür
+d87	Hedef
+d88	Bütçe
+d89	Dönem
+d90	Konumlar
+d91	Yaş ve cinsiyet
+d92	İlgi alanları
+d93	Anahtar kelimeler
+d94	Diller
+d95	Kendi hedef kitleleriniz
+d96	Anlık form
+d97	Link
+d98	İzleme
+d99	Web sitesine linkli reklam
+d100	Anlık formlu aday reklamı
+d101	Arama ağı (duyarlı arama ağı reklamı)
+d102	Müşteri adayı kazan
+d103	Web sitesi ziyaretçileri
+d104	Dönüşümler / satışlar
+d105	Erişim
+d106	Günde {v0} (süre boyunca en fazla {v1})
+d107	Günde {v0}
+d108	Toplam {v0}
+d109	etkinleştirmeden itibaren, bitiş tarihi yok
+d110	–
+d111	etkinleştirmeden {v0} tarihine kadar
+d112	başlangıç: {v0}, bitiş açık
+d113	{v0} yaş · tümü
+d114	{v0} yaş · erkekler
+d115	{v0} yaş · kadınlar
+d116	yok (geniş hedef kitle)
+d117	tümü
+d118	UTM parametresi yok
+d119	Daha fazla bilgi
+d120	Kaydol
+d121	Bize ulaşın
+d122	Teklif al
+d123	Hemen başvur
+d124	İndir
+d125	Abone ol
+d126	Hemen randevu al
+d127	Hemen satın al
+d128	Hemen sipariş ver
+d129	Teklifi kaçırma
+d130	Kampanya duraklatılmış olarak oluşturulur: siz (onay vererek) etkinleştirene kadar hiç harcama yapılmaz.
+d131	{v0} henüz bağlı değil (Reklamlar → Bağlantılar)
+d132	Erişim yalnızca okumaya izin veriyor, lütfen yeniden bağlayın ve “Reklamları yönet” iznini verin
+d133	Kampanya adı eksik
+d134	Bütçe eksik
+d135	Bütçe bu alt hesabın günlük sınırını ({v0} €) aşıyor: sınırı Reklamlar → Bağlantılar bölümünden ayarlayın
+d136	Toplam bütçe için bitiş tarihi gerekir
+d137	Bitiş, başlangıçtan sonra olmalı
+d138	Bitiş, başlangıçtan önce
+d139	Bitiş tarihi geçmişte
+d140	Link eksik: bir huni sayfası seçin veya adres girin
+d141	Facebook sayfası eksik: Reklamlar → Bağlantılar bölümünden seçin (reklam sayfanın adıyla görünür)
+d142	Web sitesinden aday toplamak için Meta pikseli gerekir (Bağlantılar); alternatif olarak bir anlık form seçin
+d143	Dönüşümler için Meta pikseli gerekir (Reklamlar → Bağlantılar)
+d144	Anlık form eksik: birini seçin veya oluşturun
+d145	Konum eksik: en az bir ülke veya şehir
+d146	Ana metin eksik
+d147	Başlık eksik
+d148	Görsel veya video eksik
+d149	“{v0}” adlı bir buton yok
+d150	Erişim hedefi yalnızca web sitesi reklamıyla kullanılabilir
+d151	Erişim hedefi yalnızca Meta'da var: Google için trafik veya müşteri adayı seçin
+d152	Konum eksik: en az bir hedef bölge (Google konumu)
+d153	Anahtar kelimeler eksik
+d154	En az 3 başlık (her biri en fazla 30 karakter)
+d155	En az 2 açıklama (her biri en fazla 90 karakter)
+d156	Bir başlık 30 karakterden uzun
+d157	Bir açıklama 90 karakterden uzun
+d158	En fazla 15 başlık
+d159	En fazla 4 açıklama
+d160	Yol 1: en fazla 15 karakter
+d161	Yol 2: en fazla 15 karakter
+d162	Performance Max: en az 3 başlık (her biri en fazla 30 karakter)
+d163	Performance Max: en az 1 uzun başlık (en fazla 90 karakter)
+d164	Performance Max: en az 2 açıklama (biri en fazla 60, diğerleri 90 karakter)
+d165	Bir uzun başlık 90 karakterden uzun
+d166	Performance Max: bir açıklama en fazla 60 karakter olmalı
+d167	Performance Max: firma adı eksik (en fazla 25 karakter)
+d168	Firma adı: en fazla 25 karakter
+d169	Performance Max: yatay bir görsel (1,91:1) eksik
+d170	Performance Max: kare bir görsel (1:1) eksik
+d171	Performance Max: bir logo (1:1) eksik
+d172	Seçilen bir hedef kitle bu platform için (artık) mevcut değil
+d173	Huni bulunamadı
+d174	Huni sayfası bulunamadı
+d175	Geçersiz link, https:// ile başlamalı
+d176	“{v0}” hedef kitlesi henüz hazır değil
+d177	Seçilen bir görsel veya video artık medya kütüphanesinde yok
+d178	Ana metin yaklaşık 125 karakterden sonra “… devamı” ile kısaltılır
+d179	Başlık yaklaşık 40 karakterden sonra kesilir
+d180	Açıklama yaklaşık 30 karakterden sonra kesilir
+d181	Meta, AB için reklamdan yararlananı ve reklamın ödeyenini ister: belirtilmezse sayfanın adı kullanılır
+d182	İlgi alanları ile kendi hedef kitleleriniz birlikte uygulanır (VE): bu, hedef kitleyi daraltır
+d183	İlgi alanı veya hedef kitle olmadan Meta kişileri kendisi seçer (geniş): bu çoğu zaman iyi sonuç verir ama daha fazla bütçe gerektirir
+d184	Bazı başlıklar yineleniyor
+d185	Performance Max dönüşüme göre optimize eder: yalnızca trafik için arama ağı daha uygundur
+d186	Google Ads'te dönüşüm izleme kurulmadan “Dönüşümler” optimizasyonu çalışmaz: önce dönüşümleri kurun
+d187	Etkinleştir: “{v0}” ({v1}). Bu andan itibaren para harcanır
+d188	Etkinleştir: “{v0}” ({v1}). Bu andan itibaren para harcanır (günde en fazla {v2})
+d189	Etkinleştir: “{v0}” ({v1}). Bu andan itibaren para harcanır (toplamda en fazla {v2})
+d190	“{v0}” bütçesi ({v1}): günde {v2} → {v3}
+d191	“{v0}” bütçesi ({v1}): toplam {v2} → {v3}
+d192	“{v0}” bütçesi ({v1}): yeni tutar günde {v2}
+d193	“{v0}” bütçesi ({v1}): yeni toplam {v2}

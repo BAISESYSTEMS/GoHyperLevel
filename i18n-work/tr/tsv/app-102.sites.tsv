@@ -1,0 +1,113 @@
+a20942	Henüz yazı yok. Yazılar şu adreste görünür:
+a20943	, RSS akışında ve site haritasında da yer alır.
+a20944	Yeni yazı
+a20945	Taslak olarak başlar; ancak “Yayınla” ile görünür olur.
+a20946	örn. … için 5 ipucu
+a20947	Hedef
+a20948	herhangi bir form
+a20949	herhangi bir takvim
+a20950	herhangi bir ürün
+a20951	Hedef sayfa
+a20952	veya bir adres (örn. /p/funnel/tesekkurler)
+a20953	Adres girin…
+a20954	https://… veya /p/…
+a20955	Dağılım
+a20956	Anlamlılık
+a20957	Bayes: Bu varyantın A'dan (orijinal) daha iyi dönüşüm sağlama olasılığı
+a20958	Daha iyi olma olasılığı
+a20959	Kazanan
+a20960	Dağılım: {key}
+a20961.one	{n} sayfa görüntülenmesi
+a20961.other	{n} sayfa görüntülenmesi
+a20962	Varyantı düzenle
+a20963	Varyantı düzenle: {key}
+a20964	{key} varyantı kazanan olarak uygulansın mı? {effect} Test sona erer.
+a20965	Sayfa olduğu gibi kalır.
+a20966	Varyantın içeriği canlı sayfa olur.
+a20967	Varyantı sil
+a20968	{key} varyantı silinsin mi?
+a20969	Varyant silindi
+a20970	Kazanan uygulandı, sayfa güncellendi
+a20971	Testin adı
+a20972	▶ Testi başlat
+a20973	▶ Devam et
+a20974	Duraklat
+a20975	Test kazanan seçilmeden bitirilsin mi? Sayfa olduğu gibi kalır, varyantlar arşivlenir.
+a20976	Bitir
+a20977	Test tüm verileriyle birlikte silinsin mi?
+a20978	Taslak: Varyantları düzenleyin, hedefi ve dağılımı belirleyin, sonra başlatın. O zamana kadar herkes orijinali görür.
+a20979	{date} tarihinden beri sürüyor. Her ziyaretçi hep aynı varyantı görür (kişisel veri içermeyen çerez); botlar sayılmaz.
+a20980	Duraklatıldı: herkes orijinali (A) görür, hiçbir şey sayılmaz.
+a20981	{date} tarihinde sona erdi. Kazanan: {key} varyantı.
+a20982	{date} tarihinde kazanan olmadan sona erdi.
+a20983	Hedef kaydedildi
+a20984	Hedefi kaydet
+a20985	Hedef:
+a20986	tekil, botlar hariç
+a20987	Genel dönüşüm oranı
+a20988	Sonuç
+a20989	Varyant {key}
+a20990	anlamlı biçimde önde (%95)
+a20991	henüz net bir kazanan yok
+a20992	Henüz veri az: Sonuçlar ancak varyant başına yaklaşık 100 ziyaretçi ve 10 dönüşümden itibaren güvenilirdir. O zamana kadar rastlantı, sayıları çok oynatabilir.
+a20993	{key} varyantı anlamlı biçimde daha iyi (z testi, %95). Onu kazanan olarak uygulayabilirsiniz.
+a20994	+ Varyant {key} (sayfanın kopyası)
+a20995	Toplam: {n}
+a20996	Dağılım kaydedildi
+a20997	Dağılımı kaydet
+a20998	Sil
+a20999	Artış (uplift) = A'ya göre oran · anlamlılık: çift yönlü z testi, %95
+a21000	{name} – varyant {key}
+a21001	“{name}” için A/B testi
+a21002	Bu sayfanın ikinci bir sürümünü orijinale karşı test edin: B varyantını kopya olarak oluştururuz, siz de örneğin başlığı veya butonu değiştirirsiniz. Ziyaretçiler belirlediğiniz dağılıma göre ayrılır ve hep aynı varyantı görür. Hedefe ulaşanlar sayılır.
+a21003	Test oluşturuldu, şimdi B varyantını düzenleyin
+a21004	A/B testi oluştur
+a21005	Önceki testler
+a21006	{date} tarihinde bitti
+a21007	Form gönderildi
+a21008	Randevu alındı
+a21009	Satın alma (Stripe ödeme linki)
+a21010	Hedef sayfa ziyaret edildi
+a21011	Taslak
+a21012	çalışıyor
+a21013	duraklatıldı
+a21014	Orijinal
+a21015	henüz erken
+a21016	daha iyi ✓
+a21017	daha kötü
+a21018	net bir fark yok
+a21019	/blog/yazi-basligi
+a21020	Sistem (varsayılan)
+a21021	Modern (nötr)
+a21022	Hümanist
+a21023	Geometrik
+a21024	Yuvarlak ve sıcak
+a21025	Klasik (serif)
+a21026	Serif (Georgia)
+a21027	Slab serif
+a21028	Monospace
+a21029	Fotoğraf, rol ve kısa tanıtımla iletişim kişileri: “Hakkımızda” için.
+a21030	Projeler ve referanslar
+a21031	Görsel, kategori ve açıklamalı referanslar; kategoriye göre filtrelenebilir.
+a21032	Ürünler
+a21033	Görsel, fiyat ve satın alma butonlu teklifler (ürünlerinize ve Stripe'a bağlı).
+a21034	Müşteri yorumları
+a21035	Ad, fotoğraf ve yıldızlı alıntılar: ana sayfa ve teklif sayfaları için.
+a21036	Konuya göre gruplanmış sorular ve yanıtlar: birden çok sayfa için tek yerden yönetilir.
+a21037	İş ilanları
+a21038	Yer, tür ve açıklamasıyla açık pozisyonlar, her birinin kendi sayfası var.
+a21039	Rol
+a21040	Departman
+a21041	Fotoğraf
+a21042	Kısa tanıtım
+a21043	Kategori
+a21044	Tamamlanma
+a21045	Müşteri
+a21046	Satın alma butonu için ürün
+a21047	Rozet (örn. “Yeni”)
+a21048	Görev / şehir
+a21049	Yıldız
+a21050	Konu
+a21051	Pozisyon adı
+a21052	Şehir
+a21053	Başvuru adresi

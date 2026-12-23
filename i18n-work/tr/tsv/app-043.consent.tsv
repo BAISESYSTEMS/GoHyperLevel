@@ -1,69 +1,273 @@
-a10079	Cayma bilgilendirmesi
-a10080	Örnek cayma formuyla; dijital içerikler, hizmetler veya mallar için.
-a10081	Veri işleme sözleşmesi (AVV)
-a10082	Verilerini işlediğiniz müşteriler için GDPR md. 28 uyarınca taslak.
-a10083	İşleme faaliyetleri kaydı (VVT)
-a10084	GDPR md. 30 uyarınca taslak, iç dokümantasyon.
-a10085	Onaylandı
-a10086	Onay bekleniyor
-a10087	Geri çekildi
-a10088	Bilinmiyor
-a10089	Rıza verildi
-a10090	Onaylandı (çift onay)
-a10091	Reddedildi
-a10092	Onay süresi doldu
-a10093	Sıfırlandı
-a10094	Eski kayıt (kanıtsız)
-a10095	Form
-a10096	Huni
-a10097	Webinar
-a10098	Topluluk
-a10099	İçe aktarma
-a10100	API
-a10101	Elle
-a10102	Abonelikten çıkma linki
-a10103	Tercih sayfası
-a10104	Onay linki
-a10105	Sipariş
-a10106	Sistem
-a10107	Bülten
-a10108	Reklam ve teklifler
-a10109	Webinar bildirimleri
-a10110	Hizmet ve sözleşme
-a10111	Harici medya
-a10112	tüm amaçlar
-a10113	E-posta
-a10114	SMS
-a10115	WhatsApp
-a10116	Telefon
-a10117	İzleme
-a10118	Formlar
-a10119	Yalnızca rıza alan formlar (Form → Ayarlar → Rıza).
-a10120	Huniler ve siteler
-a10121	Bir huni sayfasında doldurulan formlar.
-a10122	Webinar kaydı
-a10123	Webinarın kayıt sayfası (hatırlatmalar için rıza).
-a10124	Topluluk kaydı
-a10125	Rıza metni içeren katılım sayfası.
-a10126	İçe aktarmalar
-a10127	“Çift onay (double opt-in)” seçilen içe aktarmalar için geçerlidir.
-a10128	API üzerinden rızayla oluşturulan kişiler.
-a10129	Süresi doldu
-a10130	Eski kayıt
-a10131	Reklam
-a10132	Hizmet
-a10133	tümü
-a10134	Tümü kabul edildi
-a10135	Yalnızca zorunlu olanlar
-a10136	Kendi seçimi
-a10137	Arka plan
-a10138	Metin
-a10139	Vurgu (butonlar)
-a10140	Vurgu üzerindeki metin
-a10141	Cayma bilgisi yok (örn. B2B veya ücretsiz)
-a10142	Dijital içerikler: onay kutusuyla cayma hakkından feragat
-a10143	Hizmet: onay kutusuyla hemen ifa talebi
-a10144	Kargolu mal: 14 gün cayma hakkı, onay kutusu yok
-a10145	Dijital içerikler
-a10146	Hizmet
-a10147	Hukuki danışmanlık değildir, lütfen kontrol edin. Buradaki tüm metinler ve ön ayarlar Alman hukukuna (GDPR, UWG, TDDDG, BGB) göre hazırlanmış şablonlardır. Bunları bir avukata veya veri koruma görevlinize kontrol ettirin.
+a10364	Ne satıyorsunuz?
+a10365	Dijital içerikler (indirmeler, kurslar, yazılım)
+a10366	Hizmetler
+a10367	Mallar (kargoyla gönderim)
+a10368	İş sahibi (müşteriniz) – ad
+a10369	İş sahibi – adres
+a10370	İş sahibi – temsil eden
+a10371	Hizmet (kısa açıklama)
+a10372	örn. CRM yazılımının sağlanması ve işletilmesi
+a10373	Taslağı güncelle
+a10374	Tamamlanması gerekenler:
+a10375	. Metinde bu yerler “[bitte ergänzen: …]” (lütfen tamamlayın) olarak görünür.
+a10376	Markdown
+a10377	Metni kopyala
+a10378	Barındırılan kopya (formlar, satın alma sayfaları ve ödeme sayfası için):
+a10379	– ancak firma adı ve bir iletişim yolu girildiğinde yayınlanır.
+a10380	Bir web sitesine uygula
+a10381	“{label}” sayfasını oluşturur veya sayfada hâlâ “Hier einfügen” (buraya ekleyin) yer tutucusu duruyorsa sayfayı değiştirir ve alt bilgide linkini verir.
+a10382	Huni / web sitesi seçin …
+a10383	Uygulandı: {v0}
+a10384	oluşturuldu
+a10385	güncellendi
+a10386	Hiçbir şey değişmedi, sayfanın zaten kendi metni var
+a10387	Uygula
+a10388	Firma bilgileri
+a10389	Künye, gizlilik politikası, cayma bilgilendirmesi ve veri işleme sözleşmesi (AVV) bu bilgilerden oluşturulur. Boş bıraktığınız alanlar metinde “[bitte ergänzen: …]” (lütfen tamamlayın) olarak görünür; hiçbir şey uydurulmaz.
+a10390	Alanlar, alt hesabın firma bilgileriyle önceden dolduruldu.
+a10391	Şirket türü
+a10392	Firma / ad
+a10393	Temsile yetkili (şirket müdürü / yönetim kurulu)
+a10394	İşletme sahibi
+a10395	Cadde/sokak ve numara
+a10396	Posta kodu
+a10397	Şehir
+a10398	Ülke
+a10399	Web sitesi
+a10400	Sicil mahkemesi
+a10401	örn. Amtsgericht München
+a10402	Sicil numarası
+a10403	HRB 123456
+a10404	USt-IdNr. (KDV kimlik no)
+a10405	Yalnızca varsa girin (küçük işletmeler: boş bırakın).
+a10406	DE123456789
+a10407	İçerikten sorumlu kişi (§ 18 MStV)
+a10408	Yalnızca editoryal içeriklerde (blog, içerikli bülten).
+a10409	Meslek unvanı ve meslek odası
+a10410	Denetim makamı
+a10411	Veri koruma
+a10412	Veri koruma görevlisi (ad)
+a10413	Yalnızca atandıysa.
+a10414	Veri koruma iletişimi (e-posta)
+a10415	Barındırma / sunucu konumu
+a10416	örn. barındırma sağlayıcısı, Almanya'da veri merkezi
+a10417	Yetkili denetim makamı
+a10418	örn. eyalet veri koruma makamı (Landesbeauftragte/r für Datenschutz …)
+a10419	Tüketici uyuşmazlıklarının çözümü
+a10420	Katılım
+a10421	Katılmaya hazır değil, yükümlü de değil
+a10422	Bir çözüm sürecine katılmaya hazır
+a10423	Tüketicilerle iş yapılmıyor (metinde belirtilmez)
+a10424	Uzlaştırma kurumu (ad, adres, web sitesi)
+a10425	Kullanılan hizmetler
+a10426	Gizlilik politikası yalnızca gerçekten kullandığınız hizmetleri belirtir. Hizmetler ayarlarınızdan ve verilerinizden algılanır; HyperLevel dışındaki hizmetleri (örn. web sitenizin kodunda olup algılanmayan bir aracı) burada elle açabilir veya algılananları kapatabilirsiniz.
+a10427	Hizmet
+a10428	Algılandı
+a10429	Metinde
+a10430	Elle belirle
+a10431	evet
+a10432	hayır
+a10433	Otomatik
+a10434	Her zaman belirt
+a10435	Hiç belirtme
+a10436	Web sitesi kodunda algılanan izleyiciler:
+a10437	Algılanan gömülü içerikler:
+a10438	Belgeler
+a10439	Yukarıya en az firma adını ve e-postayı veya adresi girip kaydedin; bundan sonra barındırılan sayfalar ve web sitelerine uygulama açılır. Taslakları istediğiniz zaman görüntüleyebilirsiniz.
+a10440	Taslağı görüntüle
+a10441	Harici metin kaynağı (isteğe bağlı)
+a10442	eRecht24 gibi hizmetler için yer tutucu. Bir API bağlantısı kurulmadığı sürece hiçbir şey alınmaz ve HyperLevel'in şablonları kullanılır.
+a10443	Kullanılabilir olduğunda künye ve gizlilik metni için harici kaynağı kullan
+a10444	Sağlayıcı
+a10445	Proje ID'si
+a10446	API anahtarı
+a10447	Şifrelenmiş olarak saklanır ve bir daha gösterilmez.
+a10448	Onay e-postası gönderiliyor
+a10449	Rıza kaydedildi
+a10450	Geri çekme kaydedildi
+a10451	Rıza kaydı ekle
+a10452	Geri çekme kaydı ekle
+a10453	Onay e-postası gönder
+a10454	Geri çekmeyi kaydet
+a10455	Kanal
+a10456	Tüm kanallar
+a10457	Amaç
+a10458	Hiçbir kutu işaretli değil = tüm amaçlar
+a10459	Kanıt
+a10460	Kişi nasıl ve ne zaman onay verdi? Kanıtsız bir rıza mahkemede değersizdir.
+a10461	örn. 12.03.2026 tarihinde telefonda açıkça onay verdi, görüşmeyi not eden: …
+a10462	Rızanın tam metni (isteğe bağlı)
+a10463	Bülteni e-postayla almak istiyorum.
+a10464	Kanıt linki (isteğe bağlı)
+a10465	Bunun yerine çift onay (double opt-in) ile iste (kişi bir onay e-postası alır; ancak kendi tıklaması geçerli sayılır)
+a10466	Not (isteğe bağlı)
+a10467	örn. E-postayla geri çekti, tarih: …
+a10468	Gönderim kuralı:
+a10469	yalnızca onaylanmış rızalar
+a10470	onaylanmış kişiler ve kanıtsız eski kayıtlar
+a10471	Bu kişi için kanıt yok (kaynak:
+a10472	bilinmiyor
+a10473	{v0}{v1} tarihinden beri
+a10474	“Rahatsız etmeyin” açık; bu, tüm kanallar için rızanın geri çekilmesi sayılır.
+a10475	Engel kaldırıldı
+a10476	Engeli kaldır (durum: bilinmiyor)
+a10477	E-posta onayı {v0} tarihinden beri bekleniyor
+a10478	(süresi {v0} tarihinde dolar)
+a10479	E-posta yeniden gönderildi
+a10480	E-postayı yeniden gönder
+a10481	Çift onay (double opt-in) ile rıza iste
+a10482	– yalnızca kişi bunu önceden istediyse veya onayını doğrulamayı kabul ettiyse anlamlıdır.
+a10483	Geçmiş ve kanıt
+a10484	Kanıt (PDF)
+a10485	CSV olarak
+a10486	Tercih sayfasının linki
+a10487	Henüz rıza olayı yok. Formlar, webinarlar, API veya içe aktarmalar üzerinden gelen yeni kayıtlar burada kaynak, zaman ve metinle görünür.
+a10488	İstendi (çift onay)
+a10489	(sürüm {text_version})
+a10490	IP ağı {ip_net}
+a10491	Kanıt linki
+a10492	Güncellendi
+a10493	onaylandı
+a10494	bekliyor
+a10495	geri çekildi
+a10496	kanıtsız eski kayıt
+a10497	süresi doldu/reddedildi
+a10498	E-posta (adresi olan {n} kişi)
+a10499	SMS (numarası olan {n} kişi)
+a10500	onay e-postası tıklanmayı bekliyor.
+a10501	Reklam için gönderim kuralı
+a10502	Kampanyalar ve otomasyonlar her reklam gönderiminden önce rızayı kontrol eder; hizmet mesajları (fatura, randevu) bunun dışındadır.
+a10503	Reklamı kim alır?
+a10504	Onaylanmış kişiler ve kanıtsız eski kayıtlar (varsayılan, mevcut listeler için hiçbir şey değişmez)
+a10505	Yalnızca rızası onaylanmış kişiler (önerilir)
+a10506	Not: Kanıtsız eski kayıtların riskini siz taşırsınız. Bir form üzerinden yeni gelenler çift onay (double opt-in) ile onay vermelidir; listeleriniz temiz olur olmaz “yalnızca onaylanmış” seçeneğine geçin.
+a10507	Son değişiklik: {v0}
+a10508	Çift onay (double opt-in)
+a10509	Kişi, onay linki içeren bir e-posta alır; rıza ancak kişinin tıklamasıyla geçerli olur. Link, butonlu bir sayfa açar; linkleri açan e-posta güvenlik tarayıcıları hiçbir şeyi onaylamaz.
+a10510	Çift onay (double opt-in) istenecek yerler
+a10511	Bunu her form için ayrı ayarlayabilirsiniz (Formlar → Ayarlar → Rıza).
+a10512	Onay e-postası, onay sayfası ve süreler
+a10513	Hatırlatma: … saat sonra (0 = yok)
+a10514	Linkin süresi … saat sonra dolar
+a10515	Onay e-postasının konusu
+a10516	Onay e-postasının metni
+a10517	Yer tutucular: {{contact.first_name}}, {{location.name}}, {{confirm_url}}, {{purpose_text}}, {{expires}}, {{consent_text}}. {{confirm_url}} linki mutlaka yer almalıdır.
+a10518	Onay sayfası
+a10519	Buton
+a10520	Onaydan sonra: başlık
+a10521	…yönlendirme adresi (isteğe bağlı)
+a10522	Onaydan sonra: metin
+a10523	Linkin süresi dolmuşsa: başlık
+a10524	Linkin süresi dolmuşsa: metin
+a10525	Reklam e-postalarında “Abonelikten çık” yanında tercih sayfasının linki de yer alır (kanallar ve amaçlar tek tek seçilir)
+a10526	Son olaylar
+a10527	Tüm olaylar
+a10528	Henüz rıza olayı yok.
+a10529	Ne zaman
+a10530	Kanal · amaç
+a10531	Olay
+a10532	İstendi
+a10533	Rıza metinleri (sürümler)
+a10534	Bir ziyaretçinin gördüğü her metin, sürüm numarasıyla değiştirilemez biçimde saklanır ve olayda belirtilir. Metin değişirse yeni bir sürüm oluşur.
+a10535	Henüz kayıtlı metin yok.
+a10536	Sürüm
+a10537	Başlangıç
+a10538	Tam metin
+a10539	Rıza
+a10540	Çerez bandı
+a10541	Yasal metinler
+a10542	Ödeme sayfası
+a10543	Önizleme (ziyaretçi bandı böyle görür)
+a10544	Çerez bandı önizlemesi
+a10545	Kaydedildi: metin değişti, tüm ziyaretçilere yeniden sorulacak
+a10546	Tüm ziyaretçilere bir sonraki ziyaretlerinde seçimleri yeniden sorulsun mu?
+a10547	Herkese yeniden sorulacak
+a10548	Çerez bandı (rıza yönetimi)
+a10549	Huniler, web siteleri, randevu sayfaları, müşteri ve topluluk portalları için yerleşik rıza yönetimi, üçüncü taraf sağlayıcı olmadan. Betiklerden
+a10550	type="text/plain"
+a10551	içerenler ancak onaydan sonra çalışır; gömülü videolar ve haritalar o zamana kadar bir yer tutucuyla değiştirilir. Bant, ziyaretçi istatistiğinin şimdiye kadarki bildiriminin yerini alır; her zaman yalnızca bir tane vardır.
+a10552	Çerez bandını herkese açık tüm sayfalarda göster
+a10553	· Metin veya kategoriler değişirse yeni bir sürüm oluşur ve tüm ziyaretçilere yeniden sorulur.
+a10554	Metinler
+a10555	“Tümünü kabul et” butonu
+a10556	“Yalnızca zorunlu olanlar” butonu
+a10557	Kabul butonuyla eşdeğerdir; reddetmek de aynı derecede kolay olmalıdır.
+a10558	“Ayarlar” butonu
+a10559	“Seçimi kaydet” butonu
+a10560	Gizlilik politikası (adres)
+a10561	Linki göstermemek için boş bırakın.
+a10562	https://… veya /datenschutz
+a10563	Künye (adres)
+a10564	https://… veya /impressum
+a10565	Kategoriler
+a10566	“Zorunlu” her zaman açıktır. Diğerleri başlangıçta kapalıdır ve ancak ziyaretçinin tıklamasıyla açılır.
+a10567	Zorunlu – açıklama
+a10568	{l} – ad
+a10569	{l} – açıklama
+a10570	Görünüm
+a10571	Düzen
+a10572	Kart
+a10573	Altta çubuk
+a10574	Ortada (iletişim kutusu)
+a10575	Konum (kart için)
+a10576	Sol alt
+a10577	Sağ alt
+a10578	Alt orta
+a10579	Bandı yeniden açmak için küçük bir buton göster (rıza her zaman geri çekilebilmelidir)
+a10580	Butonun yazısı
+a10581	Teknik
+a10582	Google Consent Mode v2: her şey “denied” olarak başlar ve seçimden sonra güncellenir
+a10583	Kategorisi olmayan betikler
+a10584	data-category ile işaretlenmemiş, bilinmeyen üçüncü taraf betikleri.
+a10585	“Pazarlama” izni verilene kadar engelle (önerilir)
+a10586	Müdahale etme (yalnızca işaretli betikler yönetilir)
+a10587	Seçim … gün geçerlidir
+a10588	Herkese yeniden sor
+a10589	Kendi betiklerinizi yönetin
+a10590	Betikleri sayfanın head koduna veya HTML bloklarına bu şekilde ekleyin. HyperLevel'in kendi istatistik ve erişim ölçümü çerezleri seçime otomatik olarak uyar.
+a10591	Seçimlerin kanıtı
+a10592	Her karar; sürüm, seçim, sayfa ve kısaltılmış IP ile takma adlı olarak kayda geçirilir ve 3 yıl saklanır.
+a10593	Son 30 gün: henüz seçim yok
+a10594	Henüz kayda geçirilmiş seçim yok.
+a10595	Seçim
+a10596	İstatistikler
+a10597	Pazarlama
+a10598	Medya
+a10599	Sayfa
+a10600	Alman hukukuna göre sipariş sayfası
+a10601	Satın alma sayfaları (/buy) ve ödeme linkleri için: Sipariş butonu ödeme yükümlülüğünü belirtir (§ 312j Abs. 3 BGB), genel şartlar (AGB) zorunlu bir onay kutusuyla kabul edilir, dijital içeriklerde ve hizmetlerde cayma süresi dolmadan başlanması açıkça onaylanır. Her ikisi de zaman, metin sürümü ve kısaltılmış IP ile siparişe kaydedilir.
+a10602	Kuralları satın alma sayfalarına uygula
+a10603	Sipariş butonunun metni
+a10604	“zahlungspflichtig” (ödeme yükümlülüğü doğuran) veya “kostenpflichtig” (ücretli) sözcüğünü ve sipariş bildiren bir sözcüğü içermelidir.
+a10605	Genel şartların (AGB) adresi
+a10606	Boş bırakılırsa: genel şartlar (AGB) için onay kutusu yok.
+a10607	Cayma bilgilendirmesinin adresi
+a10608	Boş bırakılırsa: {withdrawal}
+a10609	Boş bırakın: Firma bilgileri “Yasal metinler” altına girilir girilmez ödeme sayfası barındırılan bilgilendirmeye link verir.
+a10610	Ürünler için varsayılan
+a10611	Satın almadan sonra genel şartlar (AGB) ve cayma bilgilerini içeren bir onay e-postası gönder (kalıcı veri saklayıcısı)
+a10612	Feragat onay kutusunun tam metni (dijital içerikler): “
+a10613	Sayfadaki KDV notu fatura ayarlarına göre belirlenir (§ 19 UStG uyarınca “küçük işletme” veya “yasal KDV dahil”).
+a10614	Ürün bazında farklı ayar
+a10615	Ürün
+a10616	Tür
+a10617	Varsayılan gibi
+a10618	Kayıtlı onaylar
+a10619	Henüz onay içeren sipariş yok.
+a10620	Genel şartlar (AGB)
+a10621	Cayma hakkından feragat
+a10622	Hizmet mesajı (reklam değil): reklam rızası olmadan da iletilir ve hizmet mesajı olarak işaretlenir
+a10623	Kişilerin rızası
+a10624	Rıza hakkında ne biliyorsunuz?
+a10625	Eski kayıtlar: kanıt yok (durum “bilinmiyor”, yalnızca kaynak notu)
+a10626	Rıza, başka bir yolla kanıtlanabilir biçimde elimde mevcut
+a10627	Çift onay (double opt-in) ile onaylat (her kişi bir onay e-postası alır)
+a10628	Listenin kaynağı
+a10629	örn. fuar listesi 2026 veya eski CRM'den dışa aktarım
+a10630	Rıza nasıl verildi? (kanıt için zorunlu)
+a10631	Not (isteğe bağlı)
+a10632	örn. eski web sitesinin kayıt formu, eski sistemde çift onay (double opt-in)
+a10633	Bunu yalnızca belgeleyebiliyorsanız seçin; not, her kişinin kanıtında yer alır. Belgeniz yoksa “Eski kayıtlar” seçeneğini seçin.
+a10634	Dikkat: Daha önce iletişim kurulmamış adreslere gönderilen bir onay e-postası bile izinsiz reklam sayılabilir. Bunu yalnızca hukuki bir dayanağı varsa kullanın.
+a10635	Künye
+a10636	§ 5 DDG uyarınca hizmet sağlayıcı bilgileri.

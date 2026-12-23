@@ -1,0 +1,349 @@
+a18773	Önce bir metin alanına tıklayın, sonra yer tutucuyu seçin
+a18774	Yer tutucu ekle
+a18775	İmlecin bulunduğu yere ekle
+a18776	Başlangıç gecikmesi
+a18777	Bekleme
+a18778	gün
+a18779	gün
+a18780	Saat
+a18781	sa.
+a18782	Adımı yukarı taşı
+a18783	Adımı aşağı taşı
+a18784	Adımı kaldır
+a18785	Aynı konuşmada yanıt olarak gönder (yeni konu olmadan)
+a18786	Konu
+a18787	{{contact.company}} hakkında kısa bir soru
+a18788	Merhaba {{contact.first_name|}},\n\n…\n\nSaygılarımla\n{{user.first_name}}
+a18789	Varyant {v0}
+a18790	Kişilerin yarısı bu sürümü alır; boş alanlarda ana metin kullanılır.
+a18791	Farklı konu
+a18792	Varyantın konusu
+a18793	Farklı metin (isteğe bağlı)
+a18794	+ A/B varyantı
+a18795	Çağrı görevi
+a18796	LinkedIn görevi
+a18797	Kısaca ara: {{contact.first_name}}
+a18798	LinkedIn'de bağlantı kur
+a18799	Kart gönder
+a18800	Sorumlu için not
+a18801	Görev tamamlanana kadar dizi bekler
+a18802	…en fazla
+a18803	En fazla bekleme süresi (gün)
+a18804	Dizi kaydedildi
+a18805	Diziyi düzenle: {name}
+a18806	Yeni dizi
+a18807	Fuar sonrası yeni müşteriler
+a18808	Mesajların türü
+a18809	Yasal uyarı.
+a18810	Bire bir yazışma rıza kontrolü yapılmadan gönderilir. Buna yalnızca e-postalar gerçekten kişisel yazışmaysa izin verilir: mevcut bir iş bağlantısı, somut bir vesile, kişiye özel hazırlanmış bir metin. Toplu olarak gönderilen, aynı içerikli reklamlar bu durumda da rekabet ve veri koruma hukukuna (UWG, GDPR) tabidir. “Rahatsız etmeyin”, abonelikten çıkmalar ve abonelikten çıkma linki geçerliliğini korur. Bu sınıflandırmanın sorumluluğu size aittir; sınıflandırma adınızla birlikte kayda geçirilir. Bu, hukuki danışmanlık değildir.
+a18811	{v0} tarihinde onaylandı.
+a18812	Onaylıyorum: Bu e-postalar kişisel 1:1 yazışmadır ve bu sınıflandırmanın sorumluluğunu üstleniyorum.
+a18813	Adımlar
+a18814	Açıklama, gönderim saatleri ve dizinin sonu
+a18815	Açıklama (isteğe bağlı)
+a18816	Gönderim saatleri
+a18817	Yalnızca bu saatlerde gönder (bu saatlerin dışında adım bir sonraki zaman aralığını bekler)
+a18818	Haftanın günleri
+a18819	Başlangıç
+a18820	Bitiş
+a18821	Saat dilimi (boş = alt hesabın saat dilimi)
+a18822	Europe/Berlin
+a18823	Dizi bir kişi için ne zaman biter?
+a18824	Kişi yanıt verdiğinde
+a18825	Kişi randevu aldığında
+a18826	Kişinin bir fırsatının aşaması değiştiğinde
+a18827	Kişinin bir fırsatı kazanıldığında veya kaybedildiğinde
+a18828	Abonelikten çıkma, “Rahatsız etmeyin” ve geri çekilen rıza diziyi her zaman sona erdirir.
+a18829	Seride her e-postanın altında mutlaka abonelikten çıkma linki yer alır. Yalnızca “Bire bir yazışma” bu linki içermeyebilir.
+a18830	Her e-postanın altına abonelikten çıkma linki ekle
+a18831	Kendi posta kutusu yoksa alt hesabın ortak posta kutusundan gönder
+a18832	{name} dizisine kişi ekle
+a18833	Ekle
+a18834	E-postalar sizin posta kutunuzdan ve gönderim saatlerinizde gider. E-posta adresi olmayan, “Rahatsız etmeyin” açık olan veya (reklamda) rızası bulunmayan kişiler atlanır ve listelenir.
+a18835	Bir etikete sahip kişiler
+a18836	Kayıtlı liste
+a18837	Etiket seçin…
+a18838	Liste seçin…
+a18839	, {length} atlandı
+a18840	Adım
+a18841	Gönderildi
+a18842	Açıldı
+a18843	Yanıtlar
+a18844	(konuşmada yanıt)
+a18845	{tasks} görev
+a18846	Dizi
+a18847	Dizi aktif
+a18848	Dizi duraklatıldı
+a18849	Dizi, tüm katılım kayıtları ve rakamlarıyla birlikte silinsin mi?
+a18850	Kişi ekle
+a18851	Duraklat
+a18852	Etkinleştir
+a18853	Bire bir yazışma
+a18854	Reklam
+a18855	{v0} tarihinde onaylandı
+a18856	Gönderilen e-postalar
+a18857	Açılmalar (yalnızca gerçek kişiler)
+a18858	Yanıtlar ·
+a18859	Randevular ·
+a18860	Açılmalar yalnızca gönderenlerin posta kutusunda “Açılma ve tıklamaları izle” açıksa sayılır (Ayarlar → E-posta ve SMS).
+a18861	Bitiş nedenleri:
+a18862	Eklenen kişiler
+a18863	Bu dizide henüz kimse yok.
+a18864	Sonraki adım
+a18865	Gönderen
+a18866	Adım {v0} / {step_total} · {v1}
+a18867	Sona erdi
+a18868	Bitir
+a18869	Posta kutunuz:
+a18870	· açılmalar sayılıyor
+a18871	· açılma izleme kapalı
+a18872	Henüz bir posta kutusu bağlamadınız:
+a18873	Ayarlar → E-posta ve SMS
+a18874	. E-posta içeren diziler kendi posta kutunuzdan gönderilir.
+a18875	+ Yeni dizi
+a18876	Kişi başına günlük sınır (dizilerdeki e-postalar):
+a18877	Günlük sınır
+a18878	Günlük sınır kaydedildi
+a18879	İlk diziyi oluştur
+a18880	Dizilerle yeni kişilere birkaç adımda ulaşırsınız: e-posta, çağrı, LinkedIn. Biri yanıt verir vermez dizi otomatik olarak durur.
+a18881	Eklenen
+a18882	Randevular
+a18883	· bire bir yazışma
+a18884	aktif)
+a18885	Diziye eklendi
+a18886	Eklenmedi: {v0}
+a18887	Diziye ekle
+a18888	Henüz aktif bir dizi yok. Satış → Diziler altında bir dizi oluşturup etkinleştirin.
+a18889	Dizi seçin…
+a18890	İndirimler
+a18891	Net toplam
+a18892	USt
+a18893	Teklif gönderildi
+a18894	Teklif paylaşıma açıldı
+a18895	Teklifi gönder {number}
+a18896	Paylaşıma aç
+a18897	Kime:
+a18898	. Müşteri, teklif sayfasına giden bir link alır, orada seçimini yapar ve imzalar. Teklif gönderilirken numarasını alır; sonrasında artık değiştirilemez (yalnızca yeni bir sürüm oluşturulabilir).
+a18899	E-postayla gönder
+a18900	Teklif yalnızca paylaşıma açılır, linki kendiniz iletirsiniz (sohbet, telefon, kendi e-postanız).
+a18901	Konu (isteğe bağlı)
+a18902	{{location.name}}: {{quote.number}} numaralı teklifiniz
+a18903	Metin (isteğe bağlı)
+a18904	Yer tutucular: {{contact.first_name}}, {{quote.number}}, {{quote.title}}, {{quote.url}}, {{quote.total}}, {{quote.valid_until}}
+a18905	Boş = linki içeren varsayılan metin
+a18906	Teklif
+a18907	Teklif kaydedildi
+a18908	Teklif {number}
+a18909	Taslak silinsin mi?
+a18910	Kaydet ve gönder…
+a18911	Yeni sürüm oluşturuldu
+a18912	Yeni sürüm
+a18913	Yeniden gönder
+a18914	Teklif geri çekilsin mi? Linkte artık “geri çekildi” yazar.
+a18915	Geri çekildi
+a18916	Geri çek
+a18917	Nihai fatura (taslak) oluşturuldu
+a18918	Fatura (taslak) oluşturuldu
+a18919	Nihai fatura oluştur
+a18920	Fatura oluştur
+a18921	Süresi doldu
+a18922	· Fırsat “
+a18923	” · sürüm
+a18924	geçerlilik sonu:
+a18925	Linki kopyala
+a18926	Müşteri sayfasını aç
+a18927	İmzalayan:
+a18928	Ön ödeme faturası
+a18929	Fatura
+a18930	(taslak)
+a18931	Nihai fatura (taslak)
+a18932	Ödendi
+a18933	Geçerlilik sonu
+a18934	Giriş (kalemlerden önceki metin)
+a18935	Basit biçim: **kalın**, - madde, # başlık
+a18936	Kalemler (tüm varyantlar için)
+a18937	Sabit kalemlerin net toplamı:
+a18938	Seçilebilir varyantlar
+a18939	+ Varyant
+a18940	Birden fazla varyant varsa (örn. “Temel”, “Plus”) müşteri tam olarak birini seçer; tek varyant varsa bu doğrudan teklifin parçasıdır.
+a18941	Varyantın adı
+a18942	Önerilen
+a18943	Bu varyantın fiyatı (kaydedilen hali):
+a18944	Kabulde ödenecek tutar
+a18945	Ön ödeme türü
+a18946	Toplam tutarın yüzdesi
+a18947	Sabit net tutar
+a18948	Yüzde
+a18949	Net tutar ({cur})
+a18950	Kabulde ödenecek (kaydedilen hali):
+a18951	brüt (
+a18952	Kabulde fırsatı “Kazanıldı” olarak işaretle
+a18953	Koşullar
+a18954	Ödeme vadesi, teslim süresi, notlar …
+a18955	Toplamları kaydederken sunucu hesaplar (yuvarlama faturadaki gibidir).
+a18956	Teklif oluşturuldu
+a18957	Teklif hangi fırsat için?
+a18958	Fırsat veya kişi ara…
+a18959	Açık fırsat bulunamadı. Önce Fırsatlar altında bir fırsat oluşturun.
+a18960	Teklif oluştur
+a18961	Yanıt bekliyor
+a18962	Kabul edildi
+a18963	Sipariş değeri (brüt)
+a18964	Kabul oranı
+a18965	Tüm durumlar
+a18966	+ Yeni teklif
+a18967	İlk teklifi oluştur
+a18968	Teklifler bir fırsattan oluşturulur: varyantlar, isteğe bağlı kalemler, ön ödeme ve kendine ait bir sayfada imza ile.
+a18969	Fırsat “
+a18970	· sürüm {revision}
+a18971	Sözleşmeler
+a18972	Sağlama toplamı ve işlem günlüğüyle online imzalatın
+a18973	Şablon
+a18974	Sözleşme
+a18975	Şablonlar
+a18976	Müşteri
+a18977	Değiştirildi
+a18978	Henüz şablon yok, örn. web sitesi sözleşmesi, bakım sözleşmesi, veri işleme sözleşmesi (AVV).
+a18979	Henüz sözleşme yok.
+a18980	Yeni sözleşme
+a18981	Örnek sözleşme
+a18982	değiştir
+a18983	Kişi ara…
+a18984	Görüntüle
+a18985	Sözleşme iptal edilsin mi? Link artık çalışmaz.
+a18986	İptal et
+a18987	Silinsin mi?
+a18988	İmzacı (kişi)
+a18989	Sözleşme metni
+a18990	# başlık · - liste · **kalın** · {{contact.full_name}}, {{contact.company}}, {{location.name}} gibi yer tutucular gönderim sırasında doldurulur.
+a18991	İmza
+a18992	{v0} tarihinde reddedildi.
+a18993	Henüz gönderilmedi. Gönderildikten sonra metin sabittir; değişiklik yalnızca yeni bir sözleşmeyle yapılabilir.
+a18994	{v0} tarihinde gönderildi
+a18995	, {v0} tarihinde açıldı
+a18996	, henüz açılmadı
+a18997	İmza linki
+a18998	Sözleşmeyi gönder
+a18999	Gönderilmedi: {error}
+a19000	Mesaj ({{contract.url}} = link)
+a19001	{label} – gerekçe
+a19002	{label} – yorum (isteğe bağlı)
+a19003	Dahili olarak onaylandı, gönderilebilir
+a19004	Teklif gönderilmeden önce dahili onay gerekli
+a19005	Dahili onay
+a19006	Güncel değil: teklif değiştirildi
+a19007	API anahtarı
+a19008	Onaylandı
+a19009	Reddedildi
+a19010	Onay yetkisi: {approver_label}. Teklif daha sonra değiştirilirse yeni bir onay gerekir.
+a19011	Onay iste
+a19012	Onayla
+a19013	Reddet
+a19014	İstek geri çekildi
+a19015	İsteği geri çek
+a19016	Onay istendi
+a19017	Kural kaydedildi
+a19018	Tekliflerin dahili onayı
+a19019	Belirli bir sınırın üzerindeki teklifler onay gerektirir
+a19020	Net toplam şu tutarı aşarsa (€)
+a19021	Tüm isteğe bağlı kalemlerle birlikte en pahalı varyant esas alınır.
+a19023	İndirim şu oranı aşarsa (%)
+a19024	Bir kalemin veya tüm teklifin en yüksek indirimi.
+a19026	Onaylayan
+a19027	Satış ekibi
+a19028	Bu ekipte “Ekip lideri” rolündeki kişiler onaylar.
+a19029	Ekip seçin
+a19030	Onaylayanlar kendi tekliflerini kendileri onaylayabilir (aksi halde her zaman ikinci bir kişi)
+a19031	Onay olmadan hiçbir şey gönderilmez; bu, API anahtarları, MCP ve iş akışları için de geçerlidir. Onay yalnızca HyperLevel'de giriş yapılarak verilebilir.
+a19032.one	{n} teklif onayınızı bekliyor
+a19032.other	{n} teklif onayınızı bekliyor
+a19033	Dahili onay açık
+a19034	Onay kuralı…
+a19035	İncele
+a19036	Kotalar kaydedildi
+a19037	Ayar kaydedildi
+a19038	{copied} kota alındı
+a19039	Kotalar {label}
+a19040	Önceki dönemden al
+a19041	Hedef:
+a19042	fırsat sayısı
+a19043	olarak, kişi ve ekip başına (
+a19044	). Boş veya 0 = kota yok. Ekiplerin kendi hedefi vardır; ulaştıkları değer, üyelerinin toplamıdır.
+a19045	Hedef: {name}
+a19046	Diğerlerinin rakamlarını kim görür?
+a19047	Seçim yapılmazsa: herkes, fırsatları kayıt erişimiyle kısıtlanmış kişiler hariç (onlar yalnızca kendilerini görür).
+a19048	Varsayılan
+a19049	Herkes herkesi görür
+a19050	Herkes yalnızca kendisini (ve ekibini) görür
+a19051	Kimse (yalnızca yöneticiler)
+a19052	Hedef
+a19053	Ulaşılan
+a19054	Gerçekleşme
+a19055	Durum
+a19056	Pipeline (ağırlıklı)
+a19057	Eksik kalan
+a19058	Ay
+a19059	Çeyrek
+a19060	Önceki dönem
+a19061	Sonraki dönem
+a19062	Geçen süre: %{v0}
+a19063	· {days_left} gün kaldı
+a19064	Kota belirle
+a19065	Kotalar bu alt hesapta kapalı.
+a19066	Kişiler
+a19067	Bu dönemde henüz kota da kazanılan fırsat da yok.
+a19068	Sıralama
+a19069	Bu dönemde henüz bir şey kazanılmadı.
+a19070	(siz)
+a19071	kota yok
+a19072	Yalnızca kendi sıranızı görürsünüz; sıralamada
+a19073	kişi var.
+a19074	Kayıt
+a19075	Kim hangilerini görür?
+a19076	Gizlenen alanlar
+a19077	Görünürlük: {label}
+a19078	varsayılan gibi
+a19079	Tek tek özel alanlar…
+a19080	Ekip kaydedildi
+a19081	“{name}” ekibi
+a19082	Yeni ekip
+a19083	“{name}” ekibi silinsin mi? Kişiler kalır, yalnızca ekip ataması kaldırılır.
+a19084	Ekip silindi
+a19085	Kuzey satış ekibi
+a19086	Üyeler
+a19087	Aynı ekipteki kişiler, “Yalnızca ekip” seçiliyken birbirlerinin kayıtlarını görür.
+a19088	Üye
+a19089	Ekip lideri
+a19090	Erişim kuralları kaydedildi
+a19091	Varsayılan olarak, bir bölüme erişimi olan herkes oradaki tüm kayıtları görür. Burada, çalışanların yalnızca kendi kayıtlarını veya ekiplerinin kayıtlarını görmesini sağlar ve hangi alanların gizli kalacağını belirlersiniz. Yöneticiler, API anahtarları ve otomasyonlar her zaman her şeyi görür.
+a19092	Kayıt erişimi
+a19093	Kuralları aç
+a19094	Sorumlusu olmayan kayıtları herkes görür (üstlenilecek kayıtlar havuzu)
+a19095	Herkes için varsayılan
+a19096	Kişiler ve ekipler için istisnalar
+a19097	İstisnayı kaldır
+a19098	Şunun için istisna ekle…
+a19099	Ekle
+a19100	En geniş kural geçerlidir: kişinin kendi kuralı varsa bu kural ekip kuralından, ekip kuralı da varsayılandan önce gelir. Birden fazla ekipte en geniş olan sayılır.
+a19101	Bu kuralları yalnızca yöneticiler değiştirir.
+a19102	Satış ekipleri
+a19103	+ Ekip
+a19104	Ekipler kişileri bir araya getirir: “Yalnızca ekip” tüm ekip üyelerinin kayıtlarını gösterir, kotalar ekip başına da belirlenebilir.
+a19105	Ekip lideri
+a19106	henüz üye yok
+a19107	ilişkili kayıt yok
+a19108	Bunu tut
+a19109	Kişileri birleştir
+a19110	Birleştirildi; “Geri al” ile geri alabilirsiniz
+a19111	Rolleri değiştir
+a19112	Birleştir
+a19113	” kalır, “
+a19114	” ona aktarılır ve ardından silinir.
+a19115	Alan
+a19116	Tutulan (
+a19117	Aktarılan (
+a19118	Etiketler:
+a19119	(her zaman ikisi birlikte)
+a19120	Taşınacağı kişi “
+a19121	, {other_links} ilişki daha
+a19122	. İki konuşma tek konuşma olur.

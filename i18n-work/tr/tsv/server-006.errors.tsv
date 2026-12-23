@@ -1,228 +1,228 @@
-s1707	Bu hedef kitlenin benzer kitleleri (lookalike) hâlâ duruyor, önce onları silin
-s1708	Meta henüz bağlı değil
-s1709	Google Ads henüz bağlı değil
-s1710	Kampanya bulunamadı
-s1711	Kampanya henüz oluşturulmadı, önce kontrol edip oluşturun
-s1712	Oluşturulmuş bir kampanya burada artık değiştirilemez. Bütçe ve durum liste üzerinden, diğer her şey Meta veya Google Ads içinde değiştirilir
-s1713	Oluşturulmuş bir kampanyayı lütfen Meta veya Google Ads içinde silin, burada duraklatabilirsiniz
-s1714	Bütçe (amount_cents) eksik
-s1715	Henüz bağlı reklam hesabı yok
-s1716	Bu işlem yalnızca arayüzde giriş yapılmışken mümkündür; API anahtarı, MCP veya ajan ile yapılamaz
-s1717	Meta App ID: yalnızca rakam
-s1718	Meta App Secret geçersiz görünüyor
-s1719	Developer token geçersiz görünüyor
-s1720	Bağlama yalnızca tarayıcıda giriş yapılmışken mümkündür
-s1721	Ajans henüz bir Meta uygulaması kaydetmedi (Reklamlar → Bağlantılar → Ajans)
-s1722	Ajans henüz bir Google uygulaması kaydetmedi (Ajans → Entegrasyonlar)
-s1723	Google Ads developer token'ı eksik (Reklamlar → Bağlantılar → Ajans)
-s1724	Bu reklam hesabına bu erişimle ulaşılamıyor
-s1725	Bu Facebook sayfasına bu erişimle ulaşılamıyor
-s1726	Lütfen önce bir reklam hesabı seçin
-s1727	Bu piksel reklam hesabına ait değil
-s1728	Bu Google Ads hesabına bu erişimle ulaşılamıyor
-s1729	Dönüşüm işlemi olan en az bir olayı açın
-s1730	Çevrimdışı dönüşümler kapalı
-s1731	Kayıt bulunamadı
-s1732	Google Ads bağlı değil (Reklamlar → Bağlantılar)
-s1733	Bu anahtarın yalnızca okuma yetkisi var
-s1734	Verify token eşleşmiyor
-s1735	hub.challenge eksik
-s1736	Geçersiz imza
-s1737	Lütfen önce bir Facebook sayfası seçin (Reklamlar → Bağlantılar) ve “Aday formları” seçeneğiyle bağlayın
-s1738	Müşteri adayı içe aktarma kapalı
-s1739	Anında formlar için bir Facebook sayfası gerekir: Reklamlar → Bağlantılar altından “Aday formları” seçeneğiyle bağlayın
-s1740	Gizlilik linki: https:// ile başlayan bir adres
-s1741	Teşekkür linki: https:// ile başlayan bir adres
-s1742	Form bulunamadı
-s1743	Form “{v0}” kampanyasında kullanılıyor
-s1744	Alt hesap başına en fazla 50 kural
-s1745	Kural bulunamadı
-s1746	AI asistanı kullanılamıyor
-s1747	Lütfen neyin tanıtıldığını kısaca açıklayın veya bir huni sayfası seçin
-s1748	Yapay zeka kullanılabilir öneri üretmedi, lütfen tekrar deneyin
-s1749	Reklam hesabı ID'si: yalnızca rakam (act_123… de olur)
-s1750	Pixel/Dataset ID: yalnızca rakam
-s1751	Conversions API için Pixel/Dataset ID eksik
-s1752	Pazarlama izni yok, gönderilmedi
-s1753	Lütfen geçerli bir e-posta adresi girin
-s1754	Bu e-posta adresi bu programa zaten kayıtlı
-s1755	Kod zaten kullanılıyor
-s1756	IBAN geçersiz
-s1757	Komisyon: sent cinsinden tutar ≥ 0
-s1758	Hedef link: lütfen https:// ile girin
-s1759	Adres zaten kullanılıyor
-s1760	Satış ortağı seçin
-s1761	Ödemesi zaten yapıldı, lütfen elle bir ters kayıt oluşturun
-s1762	Açık bir ödemeye dahil, önce o ödemeyi silin
-s1763	SEPA dosyası için IBAN'ınız eksik (Ayarlar → Faturalar)
-s1764	Geçerli IBAN'ı olan ödeme yok
-s1765	Program seçin
-s1766	Lütfen sayfayı yenileyip tekrar deneyin.
-s1767	Çok fazla deneme, lütfen daha sonra tekrar deneyin.
-s1768	Lütfen koşulları onaylayın.
-s1769	Çok fazla deneme, lütfen birkaç dakika sonra tekrar deneyin.
-s1770	Lütfen geçerli bir e-posta adresi girin.
-s1771	Bu linkin süresi dolmuş veya link daha önce kullanılmış.
-s1772	Link https:// veya / ile başlamalı
-s1773	Duyuru bulunamadı
-s1774	Yalnızca giriş yapmış kişiler için
-s1775	Görsel adresi https:// ile başlamalı
-s1776	“{v0}” için erişim yok
-s1777	Bu alan adı zaten kullanılıyor
-s1778	Snapshot bulunamadı
-s1779	Giriş e-postası zaten kullanılıyor
-s1780	Hedef alt hesap için erişim yok
-s1781	Yalnızca giriş yaparak kullanılabilir: bir AI ajanı bir kişiye aittir.
-s1782	Ajanın ne yapması gerektiğini bir iki cümleyle açıklayın.
-s1783	AI ajanı kullanılamıyor.
-s1784	Kısa sürede çok fazla AI taslağı, lütfen birkaç dakika sonra tekrar deneyin.
-s1785	AI taslağı bulunamadı
-s1786	Bu AI taslağı zaten kaydedildi.
-s1787	Bridge token'ı eksik
-s1788	Bu Bridge artık eşleştirilmiş değil, lütfen yeniden eşleştirin.
-s1789	Bridge bu ajans için kapalı.
-s1790	Eşleştirme yalnızca tarayıcıda giriş yapılmışken mümkündür.
-s1791	Bridge bu ajans için kapalı (ajans yöneticisi: AI ajanları → Bridge).
-s1792	Cihaz bulunamadı
-s1793	Model: lütfen model ID'sini CLI'nin tanıdığı biçimde yazın (örn. claude-sonnet-5-5).
-s1794	Bridge betiği bulunamadı
-s1795	Kod geçersiz veya süresi dolmuş, lütfen HyperLevel'de yeni bir kod oluşturun.
-s1796	Kod zaten kullanıldı.
-s1797	Hesap bulunamadı
-s1798	İş bulunamadı
-s1799	Token geçersiz veya iş sona ermiş
-s1800	Bridge şu anda bağlı değil. Bilgisayarınızda “gohigh-bridge” programını başlatın.
-s1801	Bridge zamanında yanıt vermedi.
-s1802	Lütfen en az bir araç seçin.
-s1803	Yalnızca giriş yaparak (API anahtarıyla olmaz)
-s1804	Anahtarları lütfen tarayıcıda giriş yapmışken oluşturun.
-s1805	Custom GPT işlemleri bu ajans için kapalı.
-s1806	Gönderme, silme ve ödemeleri yalnızca bir ajans yöneticisi onaylayabilir.
-s1807	Anahtar bulunamadı
-s1808	Konuşma bulunamadı
-s1809	Zamanlamalar liste olarak verilmeli
-s1810	Bu model bağlantısı burada yok (veya metin üretemiyor).
-s1811	Model: lütfen sağlayıcının model ID'sini girin.
-s1812	Gönderme, silme ve ödemeler için onay isteğini yalnızca bir ajans yöneticisi kapatabilir.
-s1813	“Ajans ekibi” seçeneğini yalnızca yöneticiler seçebilir.
-s1814	Gelen kutusundaki otomatik yanıt için “Ayarlar” yetkisi gerekir.
-s1815	Lütfen otomatik yanıt için en az bir kanal seçin.
-s1816	Ajan bulunamadı
-s1817	Yalnızca giriş yaparak
-s1818	Bu ajanı yalnızca onu oluşturan kişi değiştirebilir.
-s1819	Şablon bulunamadı
-s1820	Bu, dışa aktarılmış bir AI ajanı değil (format “gohigh-agent”).
-s1821	Zamanlama bulunamadı
-s1822	contact_id eksik (veya bloke zaman için blocked = true)
-s1823	Durum yalnızca confirmed, showed veya noshow olabilir. İptal için ghl_cancel_appointment kullanın
-s1824	Değiştirilecek bir şey yok: start, end, status, title veya notes belirtin
-s1825	Değiştirilecek bir şey yok
-s1826	Kişinin e-posta adresi yok
-s1827	AI ajanının bunu yapmasına izin yok, lütfen arayüzde kendiniz yapın.
-s1828	Çok fazla not var, lütfen önce eskileri silin (remember action delete).
-s1829	Görsel (PNG, JPG, WebP, GIF), CSV, metin, Markdown ve JSON dosyalarına izin verilir.
-s1830	Dosya boş
-s1831	Dosya çok büyük (en fazla 8 MB)
-s1832	Dosya bulunamadı
-s1833	ChatGPT aboneliğiniz bağlı değil, ajana açılmamış veya burada kullanılamıyor (yalnızca siz, tarayıcıdaki sohbette). Ayarlar → AI sağlayıcıları bölümünü kontrol edin.
-s1834	Bağlı metin modeli yok. Lütfen Ayarlar → AI sağlayıcıları (BYOK) altında bir bağlantı oluşturun, örn. OpenAI, Anthropic, Gemini, OpenRouter, Groq veya yerel bir model (Ollama).
-s1835	Bridge kullanılamıyor.
-s1836	Bridge yalnızca kendi sohbetinizde çalışır, otomasyonlarda çalışmaz.
-s1837	AI ajanı bu alt hesap için kapalı (Ayarlar → AI ajanı).
-s1838	Mesaj eksik
-s1839	Ajan bu konuşmada hâlâ çalışıyor, lütfen bekleyin veya durdurun.
-s1840	Bu onay size ait değil.
-s1841	Otomasyonlardan gelen onaylar için lütfen AI ajanları → Onaylar bölümünde karar verin.
-s1842	Bu onay zaten kullanıldı veya süresi doldu.
-s1843	Onayın süresi doldu, lütfen görevi yeniden verin.
-s1844	Geçersiz onay kodu.
-s1845	İşlem değişti, lütfen yeniden kontrol edin.
-s1846	Bu onay artık konuşmanın durumuyla uyuşmuyor.
-s1847	Bu onay zaten kullanıldı.
-s1848	{v0} aracı bulunamadı
-s1849	Bu araç gönderim, silme veya ödeme yapıyor; bunun için onay yok.
-s1850	Bu erişim yalnızca okuma yapabilir.
-s1851	Ajan için kimlik doğrulama gerekir (API anahtarı: POST /api/agent/run).
-s1852	Anahtar kullanırken lütfen agent_id belirtin (ajan, onu oluşturan kişinin yetkileriyle çalışır).
-s1853	Ajan bulunamadı veya erişime açılmamış
-s1854	Onay bulunamadı
-s1855	AI asistanı kapalı (Ayarlar → AI asistanı).
-s1856	{v0} API anahtarı kayıtlı değil (Ayarlar → AI asistanı).
-s1857	Kişi bulunamadı
-s1858	conversation_id veya contact_id eksik
-s1859	Konuşma bulunamadı
-s1860	Pipeline bulunamadı
-s1861	Aşama bulunamadı
-s1862	Fırsatlar için lütfen bir pipeline seçin
-s1863	Bu bir Anthropic API anahtarına benzemiyor (sk-ant- ile başlar).
-s1864	Açmak için lütfen önce bir {v0}API anahtarı girin.
-s1865	Lütfen önce bir API anahtarı girin.
-s1866	Özetlenecek mesaj henüz yok
-s1867	Yapay zekanın özeti kullanılamaz durumdaydı ({v0}), lütfen tekrar deneyin.
-s1868	Takvim erişime açık değil. İzin verilenler: {v0}
-s1869	Bağlantı bulunamadı
-s1870	Milyon token başına fiyat: 0–1000 ABD doları
-s1871	HTTP şablonu yalnızca “Özel (HTTP)” için kullanılır.
-s1872	HTTP şablonu: geçerli bir JSON değil.
-s1873	HTTP şablonu: “url” eksik.
-s1874	HTTP şablonu: en fazla 16 KB.
-s1875	Yerel ağlara yalnızca bir ajans yöneticisi izin verebilir.
-s1876	Lütfen Azure kaynağının adresini girin (https://<name>.openai.azure.com).
-s1877	Lütfen sunucunun adresini girin (örn. https://…/v1).
-s1878	Adres hâlâ {geschweiften Klammern} (süslü parantez) içinde bir yer tutucu içeriyor, lütfen onu hesap veya workspace ID'nizle değiştirin.
-s1879	{v0} için adres sabittir.
-s1880	Anahtarın adreste (query) gönderilmesi yalnızca görsel, video ve ses sağlayıcılarında mümkündür.
-s1881	Lütfen anahtar için header adını belirtin.
-s1882	Lütfen anahtar için URL parametresinin adını belirtin (örn. key).
-s1883	Geçersiz parametre adı.
-s1884	Geçersiz header adı.
-s1885	Ek header'lar {"Name": "Wert"} biçiminde (ad: değer)
-s1886	“{v0}” header'ına izin verilmiyor.
-s1887	Yetenekler liste olarak verilmeli
-s1888	Lütfen en az bir yetenek seçin.
-s1889	{v0} bir metin sağlayıcısı değil, metin için lütfen OpenAI uyumlu bir bağlantı oluşturun.
-s1890	Yetenek başına modeller {"text": "…"} biçiminde
-s1891	Model “{v0}”: lütfen sağlayıcının model ID'sini girin (harf, rakam, . _ - : / @ +).
-s1892	Lütfen metin modeli olarak deployment adını girin.
-s1893	Anahtar boşluk içeriyor veya çok uzun.
-s1894	Bu bir Anthropic anahtarına benzemiyor (sk-ant- ile başlar).
-s1895	Lütfen API anahtarını girin.
-s1896	Webhook gizli anahtarı yalnızca görsel, video ve ses sağlayıcılarında bulunur.
-s1897	Webhook gizli anahtarı boşluk içeriyor veya çok uzun.
-s1898	Ajans bağlantılarını yalnızca bir yönetici yönetir.
-s1899	Ajans eşleştirmesini yalnızca bir yönetici değiştirir.
-s1900	“{v0}” şunu yapamaz: {v1}.
-s1901	Ajansın düşünme seviyesini yalnızca bir yönetici değiştirir.
-s1902	Bilinmeyen bölüm: {v0} (izin verilenler: {v1}).
-s1903	Model: lütfen OpenAI model ID'sini girin, örn. gpt-5-mini
-s1904	Bu bir OpenAI API anahtarına benzemiyor (sk- ile başlar).
-s1905	Lütfen önce bir OpenAI API anahtarı girin.
-s1906	Proje bulunamadı
-s1907	Adres: 3–48 karakter, yalnızca a–z, 0–9 ve kısa çizgi; başta veya sonda çizgi olmaz.
-s1908	Bu adres zaten kullanılıyor.
-s1909	AI Studio uygulamaları için özel alan adı bulutta henüz yok, /apps/ adresini kullanın.
-s1910	Bu alan adı zaten kullanılıyor.
-s1911	Build başarısız, hiçbir şey yayınlanmadı: {v0}
-s1912	Bu uygulama artık yayında değil.
-s1913	Önizlemenin süresi doldu, lütfen yeniden yükleyin
-s1914	Henüz build yok
-s1915	Alt hesap başına en fazla 50 proje.
-s1916	Sürüm bulunamadı
-s1917	Bağlı metin modeli yok, lütfen Ayarlar → AI sağlayıcıları altında bir bağlantı (Claude, OpenAI, OpenRouter …) oluşturun.
-s1918	Bu projede zaten bir istek çalışıyor.
-s1919	Abonelik girişi kişiseldir ve yalnızca tarayıcıda giriş yapılmışken çalışır (API anahtarıyla olmaz).
-s1920	Çok fazla giriş denemesi, lütfen bir saat sonra tekrar deneyin.
-s1921	Girişin süresi dolmuş veya giriş başlatılmamış, lütfen “ChatGPT ile giriş yap” butonuna yeniden tıklayın.
-s1922	Bu girişte çok fazla deneme yapıldı, lütfen yeniden başlatın.
-s1923	Giriş sürdürülemiyor, lütfen yeniden başlatın.
-s1924	Bağlı bir ChatGPT aboneliğiniz yok.
-s1925	Model: lütfen listeden model ID'sini seçin.
-s1926	ChatGPT aboneliğiniz bağlı değil.
-s1927	Anahtar geçersiz veya iptal edilmiş
-s1928	Anahtar yalnızca tarayıcıda giriş yapılmışken oluşturulabilir
-s1929	Bilinmeyen anahtar, lütfen bir alt hesap anahtarı (pghl_…) yapıştırın
-s1930	Bu anahtar başka bir alt hesaba ait
-s1931	Bilinmeyen anahtar (pghla_… veya pghl_…)
-s1932	Bu adres için instance bulunamadı
-s1933	TXT kaydı eksik: {v0}.{v1} → "{v2}"
-s1934	Instance, /.well-known/gohyperlevel-app.json isteğine yanıt vermiyor
+s1708	Bu hedef kitlenin benzer kitleleri (lookalike) hâlâ duruyor, önce onları silin
+s1709	Meta henüz bağlı değil
+s1710	Google Ads henüz bağlı değil
+s1711	Kampanya bulunamadı
+s1712	Kampanya henüz oluşturulmadı, önce kontrol edip oluşturun
+s1713	Oluşturulmuş bir kampanya burada artık değiştirilemez. Bütçe ve durum liste üzerinden, diğer her şey Meta veya Google Ads içinde değiştirilir
+s1714	Oluşturulmuş bir kampanyayı lütfen Meta veya Google Ads içinde silin, burada duraklatabilirsiniz
+s1715	Bütçe (amount_cents) eksik
+s1716	Henüz bağlı reklam hesabı yok
+s1717	Bu işlem yalnızca arayüzde giriş yapılmışken mümkündür; API anahtarı, MCP veya ajan ile yapılamaz
+s1718	Meta App ID: yalnızca rakam
+s1719	Meta App Secret geçersiz görünüyor
+s1720	Developer token geçersiz görünüyor
+s1721	Bağlama yalnızca tarayıcıda giriş yapılmışken mümkündür
+s1722	Ajans henüz bir Meta uygulaması kaydetmedi (Reklamlar → Bağlantılar → Ajans)
+s1723	Ajans henüz bir Google uygulaması kaydetmedi (Ajans → Entegrasyonlar)
+s1724	Google Ads developer token'ı eksik (Reklamlar → Bağlantılar → Ajans)
+s1725	Bu reklam hesabına bu erişimle ulaşılamıyor
+s1726	Bu Facebook sayfasına bu erişimle ulaşılamıyor
+s1727	Lütfen önce bir reklam hesabı seçin
+s1728	Bu piksel reklam hesabına ait değil
+s1729	Bu Google Ads hesabına bu erişimle ulaşılamıyor
+s1730	Dönüşüm işlemi olan en az bir olayı açın
+s1731	Çevrimdışı dönüşümler kapalı
+s1732	Kayıt bulunamadı
+s1733	Google Ads bağlı değil (Reklamlar → Bağlantılar)
+s1734	Bu anahtarın yalnızca okuma yetkisi var
+s1735	Verify token eşleşmiyor
+s1736	hub.challenge eksik
+s1737	Geçersiz imza
+s1738	Lütfen önce bir Facebook sayfası seçin (Reklamlar → Bağlantılar) ve “Aday formları” seçeneğiyle bağlayın
+s1739	Müşteri adayı içe aktarma kapalı
+s1740	Anında formlar için bir Facebook sayfası gerekir: Reklamlar → Bağlantılar altından “Aday formları” seçeneğiyle bağlayın
+s1741	Gizlilik linki: https:// ile başlayan bir adres
+s1742	Teşekkür linki: https:// ile başlayan bir adres
+s1743	Form bulunamadı
+s1744	Form “{v0}” kampanyasında kullanılıyor
+s1745	Alt hesap başına en fazla 50 kural
+s1746	Kural bulunamadı
+s1747	AI asistanı kullanılamıyor
+s1748	Lütfen neyin tanıtıldığını kısaca açıklayın veya bir huni sayfası seçin
+s1749	Yapay zeka kullanılabilir öneri üretmedi, lütfen tekrar deneyin
+s1750	Reklam hesabı ID'si: yalnızca rakam (act_123… de olur)
+s1751	Pixel/Dataset ID: yalnızca rakam
+s1752	Conversions API için Pixel/Dataset ID eksik
+s1753	Pazarlama izni yok, gönderilmedi
+s1754	Lütfen geçerli bir e-posta adresi girin
+s1755	Bu e-posta adresi bu programa zaten kayıtlı
+s1756	Kod zaten kullanılıyor
+s1757	IBAN geçersiz
+s1758	Komisyon: sent cinsinden tutar ≥ 0
+s1759	Hedef link: lütfen https:// ile girin
+s1760	Adres zaten kullanılıyor
+s1761	Satış ortağı seçin
+s1762	Ödemesi zaten yapıldı, lütfen elle bir ters kayıt oluşturun
+s1763	Açık bir ödemeye dahil, önce o ödemeyi silin
+s1764	SEPA dosyası için IBAN'ınız eksik (Ayarlar → Faturalar)
+s1765	Geçerli IBAN'ı olan ödeme yok
+s1766	Program seçin
+s1767	Lütfen sayfayı yenileyip tekrar deneyin.
+s1768	Çok fazla deneme, lütfen daha sonra tekrar deneyin.
+s1769	Lütfen koşulları onaylayın.
+s1770	Çok fazla deneme, lütfen birkaç dakika sonra tekrar deneyin.
+s1771	Lütfen geçerli bir e-posta adresi girin.
+s1772	Bu linkin süresi dolmuş veya link daha önce kullanılmış.
+s1773	Link https:// veya / ile başlamalı
+s1774	Duyuru bulunamadı
+s1775	Yalnızca giriş yapmış kişiler için
+s1776	Görsel adresi https:// ile başlamalı
+s1777	“{v0}” için erişim yok
+s1778	Bu alan adı zaten kullanılıyor
+s1779	Snapshot bulunamadı
+s1780	Giriş e-postası zaten kullanılıyor
+s1781	Hedef alt hesap için erişim yok
+s1782	Yalnızca giriş yaparak kullanılabilir: bir AI ajanı bir kişiye aittir.
+s1783	Ajanın ne yapması gerektiğini bir iki cümleyle açıklayın.
+s1784	AI ajanı kullanılamıyor.
+s1785	Kısa sürede çok fazla AI taslağı, lütfen birkaç dakika sonra tekrar deneyin.
+s1786	AI taslağı bulunamadı
+s1787	Bu AI taslağı zaten kaydedildi.
+s1788	Bridge token'ı eksik
+s1789	Bu Bridge artık eşleştirilmiş değil, lütfen yeniden eşleştirin.
+s1790	Bridge bu ajans için kapalı.
+s1791	Eşleştirme yalnızca tarayıcıda giriş yapılmışken mümkündür.
+s1792	Bridge bu ajans için kapalı (ajans yöneticisi: AI ajanları → Bridge).
+s1793	Cihaz bulunamadı
+s1794	Model: lütfen model ID'sini CLI'nin tanıdığı biçimde yazın (örn. claude-sonnet-5-5).
+s1795	Bridge betiği bulunamadı
+s1796	Kod geçersiz veya süresi dolmuş, lütfen HyperLevel'de yeni bir kod oluşturun.
+s1797	Kod zaten kullanıldı.
+s1798	Hesap bulunamadı
+s1799	İş bulunamadı
+s1800	Token geçersiz veya iş sona ermiş
+s1801	Bridge şu anda bağlı değil. Bilgisayarınızda “gohigh-bridge” programını başlatın.
+s1802	Bridge zamanında yanıt vermedi.
+s1803	Lütfen en az bir araç seçin.
+s1804	Yalnızca giriş yaparak (API anahtarıyla olmaz)
+s1805	Anahtarları lütfen tarayıcıda giriş yapmışken oluşturun.
+s1806	Custom GPT işlemleri bu ajans için kapalı.
+s1807	Gönderme, silme ve ödemeleri yalnızca bir ajans yöneticisi onaylayabilir.
+s1808	Anahtar bulunamadı
+s1809	Konuşma bulunamadı
+s1810	Zamanlamalar liste olarak verilmeli
+s1811	Bu model bağlantısı burada yok (veya metin üretemiyor).
+s1812	Model: lütfen sağlayıcının model ID'sini girin.
+s1813	Gönderme, silme ve ödemeler için onay isteğini yalnızca bir ajans yöneticisi kapatabilir.
+s1814	“Ajans ekibi” seçeneğini yalnızca yöneticiler seçebilir.
+s1815	Gelen kutusundaki otomatik yanıt için “Ayarlar” yetkisi gerekir.
+s1816	Lütfen otomatik yanıt için en az bir kanal seçin.
+s1817	Ajan bulunamadı
+s1818	Yalnızca giriş yaparak
+s1819	Bu ajanı yalnızca onu oluşturan kişi değiştirebilir.
+s1820	Şablon bulunamadı
+s1821	Bu, dışa aktarılmış bir AI ajanı değil (format “gohigh-agent”).
+s1822	Zamanlama bulunamadı
+s1823	contact_id eksik (veya bloke zaman için blocked = true)
+s1824	Durum yalnızca confirmed, showed veya noshow olabilir. İptal için ghl_cancel_appointment kullanın
+s1825	Değiştirilecek bir şey yok: start, end, status, title veya notes belirtin
+s1826	Değiştirilecek bir şey yok
+s1827	Kişinin e-posta adresi yok
+s1828	AI ajanının bunu yapmasına izin yok, lütfen arayüzde kendiniz yapın.
+s1829	Çok fazla not var, lütfen önce eskileri silin (remember action delete).
+s1830	Görsel (PNG, JPG, WebP, GIF), CSV, metin, Markdown ve JSON dosyalarına izin verilir.
+s1831	Dosya boş
+s1832	Dosya çok büyük (en fazla 8 MB)
+s1833	Dosya bulunamadı
+s1834	ChatGPT aboneliğiniz bağlı değil, ajana açılmamış veya burada kullanılamıyor (yalnızca siz, tarayıcıdaki sohbette). Ayarlar → AI sağlayıcıları bölümünü kontrol edin.
+s1835	Bağlı metin modeli yok. Lütfen Ayarlar → AI sağlayıcıları (BYOK) altında bir bağlantı oluşturun, örn. OpenAI, Anthropic, Gemini, OpenRouter, Groq veya yerel bir model (Ollama).
+s1836	Bridge kullanılamıyor.
+s1837	Bridge yalnızca kendi sohbetinizde çalışır, otomasyonlarda çalışmaz.
+s1838	AI ajanı bu alt hesap için kapalı (Ayarlar → AI ajanı).
+s1839	Mesaj eksik
+s1840	Ajan bu konuşmada hâlâ çalışıyor, lütfen bekleyin veya durdurun.
+s1841	Bu onay size ait değil.
+s1842	Otomasyonlardan gelen onaylar için lütfen AI ajanları → Onaylar bölümünde karar verin.
+s1843	Bu onay zaten kullanıldı veya süresi doldu.
+s1844	Onayın süresi doldu, lütfen görevi yeniden verin.
+s1845	Geçersiz onay kodu.
+s1846	İşlem değişti, lütfen yeniden kontrol edin.
+s1847	Bu onay artık konuşmanın durumuyla uyuşmuyor.
+s1848	Bu onay zaten kullanıldı.
+s1849	{v0} aracı bulunamadı
+s1850	Bu araç gönderim, silme veya ödeme yapıyor; bunun için onay yok.
+s1851	Bu erişim yalnızca okuma yapabilir.
+s1852	Ajan için kimlik doğrulama gerekir (API anahtarı: POST /api/agent/run).
+s1853	Anahtar kullanırken lütfen agent_id belirtin (ajan, onu oluşturan kişinin yetkileriyle çalışır).
+s1854	Ajan bulunamadı veya erişime açılmamış
+s1855	Onay bulunamadı
+s1856	AI asistanı kapalı (Ayarlar → AI asistanı).
+s1857	{v0} API anahtarı kayıtlı değil (Ayarlar → AI asistanı).
+s1858	Kişi bulunamadı
+s1859	conversation_id veya contact_id eksik
+s1860	Konuşma bulunamadı
+s1861	Pipeline bulunamadı
+s1862	Aşama bulunamadı
+s1863	Fırsatlar için lütfen bir pipeline seçin
+s1864	Bu bir Anthropic API anahtarına benzemiyor (sk-ant- ile başlar).
+s1865	Açmak için lütfen önce bir {v0}API anahtarı girin.
+s1866	Lütfen önce bir API anahtarı girin.
+s1867	Özetlenecek mesaj henüz yok
+s1868	Yapay zekanın özeti kullanılamaz durumdaydı ({v0}), lütfen tekrar deneyin.
+s1869	Takvim erişime açık değil. İzin verilenler: {v0}
+s1870	Bağlantı bulunamadı
+s1871	Milyon token başına fiyat: 0–1000 ABD doları
+s1872	HTTP şablonu yalnızca “Özel (HTTP)” için kullanılır.
+s1873	HTTP şablonu: geçerli bir JSON değil.
+s1874	HTTP şablonu: “url” eksik.
+s1875	HTTP şablonu: en fazla 16 KB.
+s1876	Yerel ağlara yalnızca bir ajans yöneticisi izin verebilir.
+s1877	Lütfen Azure kaynağının adresini girin (https://<name>.openai.azure.com).
+s1878	Lütfen sunucunun adresini girin (örn. https://…/v1).
+s1879	Adres hâlâ {geschweiften Klammern} (süslü parantez) içinde bir yer tutucu içeriyor, lütfen onu hesap veya workspace ID'nizle değiştirin.
+s1880	{v0} için adres sabittir.
+s1881	Anahtarın adreste (query) gönderilmesi yalnızca görsel, video ve ses sağlayıcılarında mümkündür.
+s1882	Lütfen anahtar için header adını belirtin.
+s1883	Lütfen anahtar için URL parametresinin adını belirtin (örn. key).
+s1884	Geçersiz parametre adı.
+s1885	Geçersiz header adı.
+s1886	Ek header'lar {"Name": "Wert"} biçiminde (ad: değer)
+s1887	“{v0}” header'ına izin verilmiyor.
+s1888	Yetenekler liste olarak verilmeli
+s1889	Lütfen en az bir yetenek seçin.
+s1890	{v0} bir metin sağlayıcısı değil, metin için lütfen OpenAI uyumlu bir bağlantı oluşturun.
+s1891	Yetenek başına modeller {"text": "…"} biçiminde
+s1892	Model “{v0}”: lütfen sağlayıcının model ID'sini girin (harf, rakam, . _ - : / @ +).
+s1893	Lütfen metin modeli olarak deployment adını girin.
+s1894	Anahtar boşluk içeriyor veya çok uzun.
+s1895	Bu bir Anthropic anahtarına benzemiyor (sk-ant- ile başlar).
+s1896	Lütfen API anahtarını girin.
+s1897	Webhook gizli anahtarı yalnızca görsel, video ve ses sağlayıcılarında bulunur.
+s1898	Webhook gizli anahtarı boşluk içeriyor veya çok uzun.
+s1899	Ajans bağlantılarını yalnızca bir yönetici yönetir.
+s1900	Ajans eşleştirmesini yalnızca bir yönetici değiştirir.
+s1901	“{v0}” şunu yapamaz: {v1}.
+s1902	Ajansın düşünme seviyesini yalnızca bir yönetici değiştirir.
+s1903	Bilinmeyen bölüm: {v0} (izin verilenler: {v1}).
+s1904	Model: lütfen OpenAI model ID'sini girin, örn. gpt-5-mini
+s1905	Bu bir OpenAI API anahtarına benzemiyor (sk- ile başlar).
+s1906	Lütfen önce bir OpenAI API anahtarı girin.
+s1907	Proje bulunamadı
+s1908	Adres: 3–48 karakter, yalnızca a–z, 0–9 ve kısa çizgi; başta veya sonda çizgi olmaz.
+s1909	Bu adres zaten kullanılıyor.
+s1910	AI Studio uygulamaları için özel alan adı bulutta henüz yok, /apps/ adresini kullanın.
+s1911	Bu alan adı zaten kullanılıyor.
+s1912	Build başarısız, hiçbir şey yayınlanmadı: {v0}
+s1913	Bu uygulama artık yayında değil.
+s1914	Önizlemenin süresi doldu, lütfen yeniden yükleyin
+s1915	Henüz build yok
+s1916	Alt hesap başına en fazla 50 proje.
+s1917	Sürüm bulunamadı
+s1918	Bağlı metin modeli yok, lütfen Ayarlar → AI sağlayıcıları altında bir bağlantı (Claude, OpenAI, OpenRouter …) oluşturun.
+s1919	Bu projede zaten bir istek çalışıyor.
+s1920	Abonelik girişi kişiseldir ve yalnızca tarayıcıda giriş yapılmışken çalışır (API anahtarıyla olmaz).
+s1921	Çok fazla giriş denemesi, lütfen bir saat sonra tekrar deneyin.
+s1922	Girişin süresi dolmuş veya giriş başlatılmamış, lütfen “ChatGPT ile giriş yap” butonuna yeniden tıklayın.
+s1923	Bu girişte çok fazla deneme yapıldı, lütfen yeniden başlatın.
+s1924	Giriş sürdürülemiyor, lütfen yeniden başlatın.
+s1925	Bağlı bir ChatGPT aboneliğiniz yok.
+s1926	Model: lütfen listeden model ID'sini seçin.
+s1927	ChatGPT aboneliğiniz bağlı değil.
+s1928	Anahtar geçersiz veya iptal edilmiş
+s1929	Anahtar yalnızca tarayıcıda giriş yapılmışken oluşturulabilir
+s1930	Bilinmeyen anahtar, lütfen bir alt hesap anahtarı (pghl_…) yapıştırın
+s1931	Bu anahtar başka bir alt hesaba ait
+s1932	Bilinmeyen anahtar (pghla_… veya pghl_…)
+s1933	Bu adres için instance bulunamadı
+s1934	TXT kaydı eksik: {v0}.{v1} → "{v2}"
+s1935	Instance, /.well-known/gohyperlevel-app.json isteğine yanıt vermiyor

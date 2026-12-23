@@ -1,0 +1,361 @@
+a17072	yeni durum “{status}”
+a17073	durum “{status}”
+a17074	etiket “{tag}”
+a17075	en az “{priority}” öncelik
+a17076	atanan: {person}
+a17077	başlık “{text}” içeriyor
+a17078	“{name}” görevini oluştur
+a17079	durumu “{status}” yap
+a17080	sorumlu ata: {person}
+a17081	sorumlu ekle: {person}
+a17082	öncelik “{priority}”
+a17083	“{tag}” etiketini ekle
+a17084	bildirim gönder
+a17085	Eğer {trigger}{conditions}: {actions}
+a17086	Otomasyonlar
+a17087	Bir görevde bir şey olduğunda planlama sonraki adımı kendiliğinden atar.
+a17088	{name} aktif
+a17089	× çalıştı
+a17090	· son hata:
+a17091	“{name}” otomasyonu silinsin mi?
+a17092	Henüz otomasyon yok. Örnek: “Bir görev tamamlandığında → ‘Fatura yaz’ takip görevini oluştur”.
+a17093	+ Yeni otomasyon
+a17094	Otomasyonu düzenle
+a17095	Yeni otomasyon
+a17096	örn. Tamamlanınca faturalandır
+a17097	Eğer …
+a17098	Yalnızca şu koşulda (isteğe bağlı)
+a17099	Yeni durum
+a17100	fark etmez
+a17101	En düşük öncelik
+a17102	Atanan kişi
+a17103	Başlık şunu içerir
+a17104	O zaman …
+a17105	İşlem {n}
+a17106	İşlemi kaldır
+a17107	Özel görev …
+a17108	{{title}} = tetikleyen görevin başlığı
+a17109	Son tarih (kaç gün sonra)
+a17110	Atanacak yer
+a17111	Tetikleyen görevdekilerle aynı
+a17112	Görevi oluşturan
+a17113	Herhangi bir “{status}” durumu
+a17114	Nasıl
+a17115	Ek olarak ata
+a17116	Tek sorumlu olarak ata
+a17117	Kim
+a17118	Metin (isteğe bağlı)
+a17119	+ Bir işlem daha
+a17120	Şablonlar
+a17121	Tekrar tekrar ihtiyaç duyduğunuz projeler ve görevler: yapısı, başlangıca göre tarihleri ve bağımlılıklarıyla.
+a17122	Bu projeyi şablon olarak kaydet
+a17123	Şablonun adı
+a17124	Şablon kaydedildi
+a17125	Şablon olarak kaydet
+a17126	Proje şablonları
+a17127	hazır gelen
+a17128.one	{n} görev
+a17128.other	{n} görev
+a17129	“{name}” şablonu silinsin mi?
+a17130	Görev şablonları
+a17131.one	 · {n} gün içinde son tarih
+a17131.other	 · {n} gün içinde son tarih
+a17132.one	 · {n} alt görev
+a17132.other	 · {n} alt görev
+a17133	Henüz görev şablonu yok. Bir görevde “Şablon olarak” butonuna tıklayın veya burada oluşturun.
+a17134	+ Görev şablonu
+a17135	Yeni görev şablonu
+a17136	{{title}} = tetikleyen görevin başlığı (otomasyonlarda)
+a17137	Alt görevler (her satıra bir tane)
+a17138	Kontrol listesi (her satıra bir madde)
+a17139	Bu projedeki saatlik ücretler
+a17140	Sıra: kişinin projedeki ücreti → projenin ücreti → kişinin ücreti → Zaman takibi altındaki varsayılan ücret.
+a17141	ücret yok
+a17142	€ / sa.
+a17143	Ücretleri yönetim değiştirir.
+a17144	Saatlik ücret (euro)
+a17145	Projeyi yönet
+a17146	{name} (kopya)
+a17147	Arşivle
+a17148	“{name}” projesi silinsin mi?\n\nTamam = görevleri “Genel” projesine taşı.\nİptal = hiçbir şey yapma.
+a17149	Görevler de silinsin mi?\n\nTamam = projeyi VE tüm görevleri sil.\nİptal = görevleri “Genel” projesine taşı.
+a17150	Proje silindi
+a17151	“Genel”, projesi olmayan tüm görevleri toplar; silinemez ve arşivlenemez.
+a17152	Projeyi çoğalt
+a17153	Kopyanın adı
+a17154	Görevleri alt görevleri, bağımlılıkları ve bölümleriyle birlikte kopyala
+a17155	Proje çoğaltıldı
+a17156	Durum değiştirildi
+a17157	Görev tamamlandı
+a17158	Görev gecikti
+a17159	Görev oluşturuldu
+a17160	Görev atandı
+a17161	Görev oluştur (şablondan)
+a17162	Etiket ekle
+a17163	Bildirim gönder
+a17164	Yalnızca şu projede (isteğe bağlı)
+a17165	her proje
+a17166	Yeni durum (isteğe bağlı)
+a17167	önce bir proje seçin
+a17168	Veya kategori
+a17169	Yalnızca şu kişiye atanmışsa (isteğe bağlı)
+a17170	herkes
+a17171	{{contact.first_name}} gibi yer tutucular kullanabilirsiniz
+a17172	Boş = “Genel” projesi
+a17173	Boş = tetikleyicideki görev (yalnızca görev tetikleyicilerinde)
+a17174	Durum (projedeki adı)
+a17175	örn. İncelemede
+a17176	Zamanlayıcı, zaman çizelgesi, raporlar ve faturalandırma doğrudan görevlerde ve projelerde.
+a17177	Süre girişi
+a17178	Zaman çizelgesi
+a17179	Raporlar
+a17180	Faturalandırma
+a17181	Proje seçin…
+a17182	Görevsiz (yalnızca proje)
+a17183	Süreyle ilgili not (isteğe bağlı)
+a17184	Bir saniyeden kısa, kaydedilmedi
+a17185	Durdur
+a17186	Başlat
+a17187	Bugün kaydedilen:
+a17188	· Kişi başına aynı anda yalnızca bir zamanlayıcı çalışır, yenisi eskisini durdurur.
+a17189	Son iki hafta
+a17190	Kimin süreleri
+a17191	+ Sonradan süre ekle
+a17192	Henüz süre yok. Zamanlayıcıyı başlatın veya sonradan süre ekleyin.
+a17193	Görevsiz
+a17194	Not…
+a17195	Zamanlayıcı çok uzun çalıştığı için otomatik durduruldu, lütfen süreyi kontrol edin
+a17196	otomatik durduruldu
+a17197	Faturalandırılabilir
+a17198	Sonradan süre ekle
+a17199	Giriş şekli
+a17200	Başlangıç – bitiş
+a17201	örn. 1:30, 1,5h veya 45m
+a17202	Başlangıç
+a17203	Bitiş
+a17204	Ben
+a17205	Aynı kişinin saat belirtilen kayıtları çakışamaz (ayarlanabilir).
+a17206	Onaya sunulanlar
+a17207	· hafta başlangıcı:
+a17208	Görüntüle
+a17209	Önceki hafta
+a17210	Sonraki hafta
+a17211	 (ben)
+a17212	Görev / proje
+a17213	{title}, {day}: süre gir
+a17214	Bu hafta henüz süre girilmedi.
+a17215	toplam, bunun
+a17216	Hafta teslim edildi
+a17217	Haftayı teslim et
+a17218	Not (isteğe bağlı)
+a17219	Not
+a17220	Onaylandı
+a17221	Onayla
+a17222	Reddedildi
+a17223	Reddet
+a17224	Yeniden açıldı
+a17225	Bu hafta
+a17226	ve kilitli
+a17227	 – yönetim yeniden açabilir
+a17228	Haftanın kayıtları
+a17229	Süre gir
+a17230	Evet
+a17231	Hayır
+a17232	Toplam
+a17233	Kayıtlar
+a17234	Saat dağılımı:
+a17235	CSV dışa aktar
+a17236	Bu dönemde süre yok.
+a17237	Çubuğun koyu kısmı faturalandırılabilir süredir.
+a17238	Henüz hiçbir faturada yer almayan, faturalandırılabilir ve tamamlanmış süreler, proje bazında. “Faturalandır” bir fatura taslağı oluşturur; bunu Faturalar bölümünde kontrol edip gönderirsiniz.
+a17239	Henüz onaylanmamış süreler de dahil
+a17240	Faturalandırılacak bir şey yok, tüm faturalandırılabilir süreler zaten faturalandı
+a17241	 (veya henüz onaylanmadı)
+a17242.one	{n} kayıt ·
+a17242.other	{n} kayıt ·
+a17243	 (faturalanan: {hours})
+a17244	Bir kısmı için saatlik ücret eksik (projeye, kişiye veya varsayılan olarak belirleyin).
+a17245	Faturalandır
+a17246	Faturalandır: {name}
+a17247	Fatura taslağı {number} oluşturuldu ({amount})
+a17248	Fatura taslağı oluştur
+a17249	Faturanın başlığı
+a17250	“Proje adı (dönem)” için boş bırakın
+a17251	Kalem gruplaması
+a17252	Her kayıt ayrı
+a17253	Faturadaki not
+a17254	Onaylanmamış süreler de dahil
+a17255.one	{n} kayıt faturalandırılacak.
+a17255.other	{n} kayıt faturalandırılacak.
+a17256	 Her kayıt {n} dakikanın katlarına yukarı yuvarlanır.
+a17257	Fatura, siz gönderene kadar taslak olarak kalır. İptal edilirse süreler yeniden serbest kalır.
+a17258	Haftalık kapasite (saat)
+a17259	İş yükü görünümünün temeli
+a17260	Zamanlayıcıları otomatik durdurma süresi (saat)
+a17261	Unutulan zamanlayıcılar gece boyunca çalışmaya devam etmez
+a17262	Süreler faturalandırılmadan önce zaman çizelgeleri onaylanmalı
+a17263	Bir kişinin çakışan sürelerine izin ver
+a17264	Varsayılan saatlik ücret (€)
+a17265	Ne projenin ne de kişinin ücreti varsa kullanılır
+a17266	Yukarı yuvarlama adımı
+a17267	Faturalandırırken her kayıt yukarı yuvarlanır
+a17268.one	{n} dakika
+a17268.other	{n} dakika
+a17269	Tam süre
+a17270	Faturalardaki vergi oranı (%)
+a17271	Boş = faturaların varsayılanı
+a17272	Kişi başına saatlik ücretler
+a17273	Kişinin kendi ücretinin olmadığı tüm projelerde geçerlidir. Proje bazındaki ücretleri proje ayarlarından belirlersiniz.
+a17274	Onaya gönderildi
+a17275	Proje
+a17276	Görev
+a17277	{label}: {used} / {total}
+a17278	Saat
+a17279	Bütçe
+a17280	Bütçe belirlenmedi.
+a17281	Bütçe ve maliyet
+a17282	Kalan
+a17283	Son tarihe kadar plan
+a17284	Para
+a17285	{date} tarihinden itibaren kalan para bütçesi (euro).
+a17286	{date} tarihinden itibaren kalan saat.
+a17287	Bütçe kaydedildi
+a17288	Saat bütçesi
+a17289	Projede kaydedilen tüm saatler sayılır.
+a17291	Para bütçesi (€ net)
+a17292	Sürenin saatlik ücretle faturalandırılabilir değeri.
+a17294	Uyarı eşikleri (%)
+a17295	Her eşik bir kez haber verir: zil, anlık bildirim, işlem günlüğü ve “Proje bütçesi: eşiğe ulaşıldı” iş akışı tetikleyicisi.
+a17296	Dış maliyetler para bütçesine dahil edilir
+a17297	Kimse seçilmediyse: projenin sorumlusu ve yönetim.
+a17298	Bütçeyi kaydet
+a17299	Bütçe kaldırılsın mı?
+a17300	Bütçe kaldırıldı
+a17301	Bütçeyi kaldır
+a17302	Maliyet kaydedildi
+a17303	Boş = tedarikçi ve belge numarası
+a17304	örn. stok fotoğraf, baskı, hosting
+a17305	Tutar (€ net)
+a17306	Boş = belgenin net tutarı
+a17307	Kategori (isteğe bağlı)
+a17308	Muhasebeden belge (isteğe bağlı)
+a17309	Tedarikçi veya numara ara
+a17310	Belge seçin
+a17311	Belge yok
+a17312	+ Maliyet ekle
+a17313	Henüz dış maliyet yok.
+a17314	İşlemler
+a17315	Belge:
+a17316	“{name}” maliyetini sil
+a17317	Maliyet silinsin mi?
+a17318	Bu proje için retainer yok. Retainer'ları “Kârlılık → Retainer” altında oluşturursunuz.
+a17319	/ ay ·
+a17320	Bu ay
+a17321	Retainer'lara git
+a17322	Dış maliyetler
+a17323	Retainer
+a17324	Bütçeyi değiştir
+a17325	Bütçe belirle
+a17326	Bu proje için bütçe belirlenmedi. Bunu yönetim yapar.
+a17327	Yolunda
+a17328	Eşiğe ulaşıldı
+a17329	Aşıldı
+a17330	Kârlılık
+a17331	Proje ve müşteri bazında ciro, maliyet ve marj; bütçeler, retainer'lar ve dış maliyetlerle birlikte.
+a17332	Genel bakış
+a17333	Bütçeler
+a17334	Maliyet
+a17335	Ciro, maliyet ve marjı yönetim görür (“Ayarlar” bölümü). Bütçeleri, retainer'ları ve dış maliyetleri diğer sekmelerde bulursunuz.
+a17336	projeye göre
+a17337	müşteriye göre
+a17338	Ciro (
+a17339	faturalandı)
+a17340	Maliyet (zaman + dış maliyet)
+a17341	Marj
+a17342	Marj (cironun yüzdesi)
+a17343	Bazı kişiler için dahili maliyet oranı eksik; süreleri 0 € maliyetle sayılıyor.
+a17344	Maliyet oranlarını belirle
+a17345	Bu dönemde süre, maliyet veya retainer faturası yok.
+a17346	Faturalanan ciro
+a17347	Açık ciro
+a17348	Marj %
+a17349	Bütçe:
+a17350	mevcut retainer döneminde
+a17351	Maliyet oranı eksik
+a17352	bunun dış maliyeti
+a17353	Ciro = faturalanan süre (faturadaki ücretle) + retainer faturaları + faturalandırılabilir, henüz açık süre (güncel saatlik ücretle). Maliyet = saat × dahili maliyet oranı + dış maliyetler. İptal edilen faturalar sayılmaz.
+a17354	Henüz hiçbir projenin bütçesi yok. Bütçeyi projede “Bütçe ve maliyet” altından belirlersiniz.
+a17355	Retainer, sabit fiyatlı aylık bir saat kontenjanıdır. Ay kapanışı, sabit ücret ve ek saatlerle bir fatura taslağı oluşturur ve kalan saatleri kuralınıza göre devreder.
+a17356	+ Yeni retainer
+a17357	Henüz retainer yok.
+a17358	sona erdi
+a17359	aşım
+a17360	kapatılacak
+a17361	Ay kapatıldı, fatura taslağı oluşturuldu
+a17362	Retainer “{name}”
+a17363	Kontenjan
+a17364	karşılığı
+a17365	aylık
+a17366	Ek saatler
+a17367	{amount} / sa.
+a17368	faturalandırılmaz
+a17369	Kalan saatler
+a17370	En fazla {hours} devredilir
+a17371	Süre
+a17372	başlangıç: {month}
+a17373	 – bitiş: {month}
+a17374	 · otomatik kapanır
+a17375	şu ana kadar:
+a17376	 ({hours} devir dahil)
+a17377	Kullanılabilir (kontenjan + devir)
+a17378	Kullanılan
+a17379	Sonraki aya devir
+a17380	Fatura taslağı:
+a17381	net
+a17382	{hours} henüz onaylanmadı, yine de dahil et
+a17383	Ayı kapat
+a17384	Kapatılan aylar
+a17385	Henüz kapatılan ay yok.
+a17386	Kullanılabilir
+a17387	Devir
+a17388	Fatura
+a17389	iptal edildi, yeniden kapatılabilir
+a17390	Retainer sonlandırılsın mı? Açık aylar son aya kadar kapatılabilir.
+a17391	Retainer sonlandırıldı
+a17392	Bitir
+a17393	Retainer silinsin mi?
+a17394	Retainer kaydedildi
+a17395	Retainer'ı düzenle
+a17396	Yeni retainer
+a17397	örn. Web sitesi bakımı
+a17398	Proje (isteğe bağlı)
+a17399	Proje seçilmezse müşterinin tüm projelerindeki süreler sayılır.
+a17400	Müşterinin tüm projeleri
+a17401	Boş = projenin müşterisi.
+a17402	Faturayı alacak kişi.
+a17403	Seçilen kişi
+a17404	Değiştir
+a17405	Kişi ara…
+a17406	Aylık saat
+a17407	Aylık fiyat (€ net)
+a17408	Ek saat ücreti (€ / sa.)
+a17409	Boş = ek saatler faturalandırılmaz.
+a17410	En fazla devir (saat)
+a17411	İlk ay
+a17412	Son ay (isteğe bağlı)
+a17413	Geçmiş ayları otomatik kapat (ay başında fatura taslağı)
+a17414	Faturadaki not (isteğe bağlı)
+a17415	Maliyet oranı kaydedildi
+a17416	Bir saatin size dahili maliyeti (maaş, yan giderler, ofis); müşteriye faturaladığınız saatlik ücretten ayrıdır. Yalnızca yönetim görür ve değiştirir.
+a17417	Varsayılan maliyet oranı (€ / sa.)
+a17418	Maliyet oranı (€ / sa.)
+a17419	Maliyet oranı: {name}
+a17420	Varsayılan ({amount})
+a17421	Dahili maliyet oranları
+a17422	Kalan saatler yanar
+a17423	En fazla N saat devredilir
+a17424	Sınırsız devir
+a17425	Müşteri onboarding
+a17426	Web sitesi projesi
+a17427	konum: {name}
+a17428	{n} kayıtta {time}

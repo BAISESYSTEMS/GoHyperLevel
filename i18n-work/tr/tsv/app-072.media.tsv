@@ -1,0 +1,359 @@
+a15222	Otomatik (yapay zeka seçer)
+a15223	Yüzü takip et
+a15224	Tam görüntü (bulanık kenar)
+a15225	Üst üste iki konuşmacı
+a15226	Ekran + konuşmacı
+a15227	Varsayılan
+a15228	Kelime kelime
+a15229	Mor kutu
+a15230	Yeşil kutu
+a15231	Tek büyük kelime
+a15232	Hafif
+a15233	Yok
+a15234	Tam görüntü (bulanık arka plan)
+a15235	Kişiyi takip et (kırpma)
+a15236	Otomatik
+a15237	Blog yazısı
+a15238	Bülten
+a15239	LinkedIn gönderisi
+a15240	X dizisi
+a15241	Instagram açıklaması
+a15242	Facebook gönderisi
+a15243	YouTube açıklaması ve 10 başlık
+a15244	Podcast bölüm notları
+a15245	Topluluk gönderisi
+a15246	Ders tanıtımı
+a15247	Yazılıyor …
+a15248	Öneri
+a15249	Pzt
+a15250	Sal
+a15251	Çar
+a15252	Per
+a15253	Cum
+a15254	Cmt
+a15255	Paz
+a15256	Dosya yüklemeleri
+a15257	Dublaj
+a15258	Altyazı stilleri
+a15259	Kadraj
+a15260	Bekliyor
+a15261	Çalışıyor
+a15262	Bitti
+a15263	İptal edildi
+a15264	Lütfen önce Ayarlar → AI sağlayıcıları (BYOK) altında bir sağlayıcı bağlayın
+a15265	Bağlantının varsayılanı
+a15266	Tümü
+a15267	Metin modelleri
+a15268	Yerel ve proxy
+a15269	Görsel, video ve ses
+a15270	Konuşma
+a15271	Özel
+a15272	AB'de barındırma
+a15273	uygun fiyatlı
+a15274	hızlı
+a15275	yerel
+a15276	Abonelikle giriş
+a15277	Dosya {maxMb} MB sınırından büyük
+a15278	Videoyu buraya sürükleyin veya
+a15279	dosya seçin
+a15280	MP4, MOV, WebM, MKV – en fazla
+a15281	{v0} GB
+a15282	{maxMb} MB
+a15283	Video stüdyosu
+a15284	Uzun videolar, yapay zekanın seçtiği altyazılı Shorts videolarına dönüşür. İnceleyin, düzenleyin ve doğrudan Social Planner'da planlayın.
+a15285	Henüz bağlı değil
+a15286	Video stüdyosu kesim için OpenShorts kullanır: HyperLevel'in yanında kendi sunucunuzda veya openshorts.app üzerinden.
+a15287	OpenShorts'u bağla
+a15288	Bunu ajans, Entegrasyonlar altında kurar.
+a15289	Videolardan Shorts
+a15290	Otomatik pilot
+a15291	YouTube stüdyosu
+a15292	AI Shorts
+a15293	OpenShorts yanıtı: {error}
+a15294	İşler
+a15295	kendiliğinden güncellenir
+a15296	Henüz Shorts yok. Link ekleyin veya video yükleyin; OpenShorts en iyi anları bulur.
+a15297	· {origin} üzerinden
+a15298	Klip
+a15299	Klip
+a15300	· en iyi puan {best_score}
+a15301	· {planned_count} planlandı
+a15302	Yüklendi, OpenShorts işe başlıyor
+a15303	İş başlatıldı
+a15304	Yeni Shorts
+a15305	Dosya
+a15306	Video linki
+a15307	Bu OpenShorts kurulumu YouTube linklerini kabul etmiyor, lütfen dosyayı yükleyin.
+a15308	YouTube videosu veya doğrudan video dosyası (MP4)
+a15309	Başlık (isteğe bağlı)
+a15310	örn. Podcast 12. bölüm
+a15311	Klip sayısı
+a15312	Altyazı
+a15313	Diğer seçenekler
+a15314	Düzen
+a15315	Klip uzunluğu
+a15316	Biçim
+a15317	Kanca stili
+a15318	İlk saniyelerde kanca metnini göster
+a15319	AI dublaj (ElevenLabs)
+a15320	OpenShorts videonun dilini kendisi algılar; ardından seçilen dilde dublaj yapılır.
+a15321	Yok, orijinal ses
+a15322	Dil: OpenShorts otomatik algılar. AI dublaj bir ElevenLabs anahtarıyla kullanılabilir (Ajans → Entegrasyonlar).
+a15323	Bu videonun haklarına sahibim
+a15324	Yükleniyor … %{v0}
+a15325	Yükleniyor …
+a15326	Başlatılıyor …
+a15327	Shorts oluştur
+a15328	openshorts.app üzerinde çalışır (GPU, her 8 dakikalık video için yaklaşık 1 dakika).
+a15329	Sunucunuzda çalışır: her 8 dakikalık video için 5–8 dakika sürer.
+a15330	Klipler OpenShorts'ta şu süre boyunca saklanır: {v0}. Zamanında planlayın veya indirin.
+a15331	Tüm işlere dön
+a15332	İş ve klipleri video stüdyosundan kaldırılsın mı? Planlanmış gönderiler Social Planner'da kalır.
+a15333	Başlatıldı
+a15334	← Tüm işler
+a15335	Kaynağı aç
+a15336	AI Short
+a15337	· {v0} · Altyazı: {v1}
+a15338	· dublaj: {dub_language}
+a15339	Yine de işle
+a15340	Durumu al
+a15341	Yeniden değerlendirme
+a15342	OpenShorts klipleri kesip bitirdikçe ilk klipler burada görünür.
+a15343	Klip yok.
+a15344	Henüz klip yok.
+a15345	Projede Belgeler altına kaydedildi
+a15346	“{title}” klibi kaldırılsın mı?
+a15347	Kaldırıldı
+a15348	Viral puanı: 100 üzerinden {score}
+a15349	İşleniyor …
+a15350	· {planned}× planlandı
+a15351	· belge olarak kaydedildi
+a15352	Son işlemler:
+a15353	Social Planner'da planla
+a15354	Social Planner eksik
+a15355	Planla
+a15356	İndir
+a15357	Projeye belge olarak kaydet
+a15358	Klibi kaldır
+a15359	Klibi düzenle
+a15360	Metinleri kaydet
+a15361	YouTube için {length}/100 karakter
+a15362	Hashtag'ler
+a15363	boşlukla ayırın
+a15364	#pazarlama #ipuçları
+a15365	Son işlem yap
+a15366	OpenShorts'ta çalışır; ardından klip yenisiyle değiştirilir.
+a15367	Altyazılar yeniden ekleniyor
+a15368	Altyazı ekle
+a15369	Dil seçin
+a15370	Dublaj yapılıyor
+a15371	Dublaj yap
+a15372	Kadraj değiştiriliyor
+a15373	Kadrajı değiştir
+a15374	{v0} üzerinde şimdi yayınlansın mı?
+a15375	Yayınlanıyor
+a15376	Social Planner'da taslak olarak
+a15377	Planlandı
+a15378	Şimdi yayınla
+a15379	Taslak olarak kaydet
+a15380	Social Planner henüz bağlı değil (Ajans → Entegrasyonlar → Postiz).
+a15381	Postiz videoyu HyperLevel'den alır; bunun için HyperLevel'e https üzerinden herkese açık erişilebilmelidir (PGHL_BASE_URL).
+a15382	Bu alt hesabın kanalları
+a15383	Henüz kanal yok. Social Planner'da bağlayın (YouTube, TikTok, Instagram …).
+a15384	YouTube başlığı
+a15385	/ {limit} karakter ({label})
+a15386	karakter
+a15387	Ne zaman
+a15388	Planla
+a15389	Hemen yayınla
+a15390	Taslak olarak (Postiz'de onaylayın)
+a15391	Zaman
+a15392	analiz ediliyor …
+a15393	çalışıyor …
+a15394	Analiz sürüyor, OpenShorts videoyu yazıya döküyor
+a15395	Videoyu analiz et
+a15396	Uzun bir YouTube videosu için başlık fikirleri, bölümlü açıklama ve AI küçük resimleri.
+a15397	Analiz et
+a15398	Bu OpenShorts sürümü YouTube videolarını analiz etmiyor. Bir işin yeniden değerlendirmesinden gelen açıklamalar ve başlıklar yine de burada yer alır.
+a15399	Henüz analiz yok.
+a15400	Analiz silinsin mi?
+a15401	OpenShorts videoyu indirip yazıya döküyor, bu birkaç dakika sürer.
+a15402	Başarısız
+a15403	Analizi sil
+a15404	Yeniden değerlendirmeden
+a15405	AI asistanı tarafından transkriptten yazıldı.
+a15406	İşe git
+a15407	Yeni başlıklar …
+a15408	Açıklama yazılıyor …
+a15409	Küçük resimler çiziliyor …
+a15410	Çalışıyor …
+a15411	Öneri
+a15412	İstek, örn. “daha kısa ve içinde sayı olsun”
+a15413	Yeni başlıklar geliyor
+a15414	Yeni başlıklar
+a15415	Seçilen başlık
+a15416	Bölümlü açıklama
+a15417	Açıklamayı kopyala
+a15418	Yeniden yazılıyor
+a15419	Yeniden yaz
+a15420	Yazılıyor
+a15421	Açıklama oluştur
+a15422	Küçük resimler
+a15423	İsteğe bağlı: stil, renkler, konu …
+a15424	Küçük resimler çiziliyor
+a15425	Oluştur
+a15426	Küçük resim {v0}
+a15427	Senaryolar yazılıyor
+a15428	Üründen AI Short
+a15429	OpenShorts senaryo yazar ve AI oyuncu, ses, B-roll ve altyazılı bir video oluşturur; şu an İngilizce veya İspanyolca.
+a15430	Ürün veya web sitesi linki
+a15431	… veya açıklama
+a15432	Ne sunuyorsunuz, kime, onu özel kılan ne
+a15433	İngilizce
+a15434	İspanyolca
+a15435	Stil
+a15436	Doğal (UGC)
+a15437	Açıklayıcı
+a15438	Sürpriz
+a15439	Hikaye
+a15440	Önce/sonra
+a15441	Oyuncu
+a15442	Kadın
+a15443	Erkek
+a15444	Senaryolar
+a15445	Senaryo yaz
+a15446	Videoyu oluşturmak için OpenShorts'a fal.ai ve ElevenLabs anahtarları gerekir (Ajans → Entegrasyonlar → OpenShorts). Senaryolar anahtarsız da yazılır.
+a15447	Henüz senaryo yok.
+a15448	Video oluşturuluyor, “Videolardan Shorts” altında görünecek
+a15449	Senaryolar yazılıyor …
+a15450	Senaryo {v0}
+a15451	Uygun fiyatlı (yakl. 0,65 $)
+a15452	Premium (yakl. 2 $)
+a15453	Video oluştur
+a15454	Oluşturulan videolar:
+a15455	Video
+a15456	Bağlantı çalışıyor
+a15457	OpenShorts (Video stüdyosu)
+a15458	Uzun videolardan altyazılı Shorts keser. HyperLevel'in yanında kendi sunucunuzda (şablon: deploy/openshorts/docker-compose.yml) veya openshorts.app'in barındırılan API'si ile.
+a15459	Adres
+a15460	Kendi sunucunuzda: Docker ağındaki arka uç, örn. http://openshorts:8000 · barındırılan: https://api.openshorts.app
+a15461	API anahtarı (yalnızca openshorts.app)
+a15462	openshorts.app → Hesap → API keys (osk_…). Kendi sunucunuzdaysa boş kalır; o zaman arka ucu herkese açık yapmayın.
+a15463	•••••••• {key_hint} (kayıtlı)
+a15464	Dublaj ve AI Shorts için kendi anahtarlarınız (isteğe bağlı)
+a15465	Gemini (veya LLM_BASE_URL) OpenShorts'un kendi ortamında tanımlıdır. OpenShorts, ElevenLabs ve fal.ai anahtarlarını yalnızca istek başına kabul eder; HyperLevel bunları şifreli saklar ve her istekle gönderir.
+a15466	Gemini hesabı oluştur
+a15467	ElevenLabs anahtarı
+a15468	Başka dillere AI dublaj ve AI Shorts için sesler
+a15469	•••••••• {elevenlabs_hint} (kayıtlı)
+a15470	fal.ai anahtarı
+a15471	AI Shorts için AI oyuncular, dudak senkronlu video ve B-roll
+a15472	•••••••• {fal_hint} (kayıtlı)
+a15473	En fazla dosya boyutu (MB)
+a15474	OpenShorts en fazla 2048 MB kabul eder
+a15475	Alt hesap başına çalışan işler
+a15476	Kaydet ve test et
+a15477	Bağlantıyı test et
+a15478	Hata
+a15479	bağlı
+a15480	· paket {plan}
+a15481	· {minutes_remaining} dakika kaldı
+a15482	Kendi sunucunuzda{v0}
+a15483	· kendi LLM {local_llm}
+a15484	Tamamlanma bildirimleri imzalı bir webhook ile gelir; HyperLevel ayrıca düzenli olarak kontrol eder.
+a15485	HyperLevel'e {base_url} adresinden herkese açık erişilemiyor: durum sorgulanarak alınır (20 sn'de bir), Postiz klipleri ancak https adresiyle alabilir.
+a15486	OpenShorts işleri şu süre boyunca saklar: {v0} (JOB_RETENTION_SECONDS).
+a15487	Bu kurulumda YouTube linkleri kapalı.
+a15488	Henüz test edilmedi.
+a15489	Video linki (yer tutucu kullanılabilir)
+a15490	YouTube veya doğrudan MP4 adresi
+a15491	Video: {{contact.first_name}}
+a15492	Kanca metnini göster
+a15493	Bu alt hesabın video stüdyosunda bir iş başlatır. İş bitince aynı kişi için “Shorts hazır” tetikleyicisi çalışır.
+a15494	Yapay zeka stüdyosu
+a15495	Görsel, video, müzik ve konuşma: kendi AI sağlayıcınızla ve sunduğu her modelle.
+a15496	Görsel
+a15497	Ses
+a15498	Özel sağlayıcılar
+a15499	Metinden konuşmaya
+a15500	Konuşmadan metne
+a15501	Müzik ve ses
+a15502	örn. Ahşap masada bir kahve fincanının ürün fotoğrafı, sabah ışığı, sığ alan derinliği
+a15503	örn. Sabah saatinde bir kafede yavaş kamera hareketi, fincandan buhar yükseliyor, sıcak ışık
+a15504	örn. Neşeli akustik gitar, 100 BPM, reklam videosu için, vokalsiz
+a15505	Seslendirilecek metin …
+a15506	İsteğe bağlı: geçen teknik terimler veya adlar
+a15507	Henüz bir şey oluşturulmadı. Solda neye ihtiyacınız olduğunu anlatın; sonuç burada görünür ve kayıtlı kalır.
+a15508	Ayarlar uygulandı, düzenleyip yeniden oluşturun
+a15509	Gelişmiş parametreler: geçerli bir JSON değil
+a15510	Kie görevi: body geçerli bir JSON değil
+a15511	İş başlatıldı
+a15512	Sağlayıcı
+a15513	Model
+a15514	Bir öneri veya sağlayıcının herhangi bir model ID'si
+a15515	Model ID'si
+a15516	HTTP şablonu
+a15517	Henüz şablon yok, “Özel sağlayıcılar” altında oluşturun
+a15518	En yeni şablon
+a15519	Kie görevi: kendi uç noktanızı JSON ile çağırın
+a15520	Uç nokta
+a15521	örn. /api/v1/veo/generate veya /api/v1/jobs/createTask
+a15522	/api/v1/jobs/createTask
+a15523	JSON body
+a15524	callBackUrl değerini HyperLevel kendisi ayarlar
+a15526	Sorgulama yolu (isteğe bağlı)
+a15527	Varsayılan: /api/v1/jobs/recordInfo veya …/record-info
+a15528	Kayıt (ses veya video, en fazla 25 MB)
+a15529	Yükleniyor…
+a15530	Dosya seç
+a15531	Not (isteğe bağlı)
+a15532	Açıklama (prompt)
+a15533	Negatif prompt (isteğe bağlı)
+a15534	örn. yazı, filigran, bulanık
+a15535	En-boy oranı
+a15536	Süre (sn)
+a15537	Seed
+a15538	rastgele
+a15539	Başlangıç görseli (görselden videoya)
+a15540	Referans görsel (görseli düzenle)
+a15541	Görsel seç
+a15542	Referans destekleyen modeller:
+a15543	Süre (saniye, isteğe bağlı)
+a15544	Ses
+a15545	Liste veya kendi Voice ID'niz
+a15546	Varsayılan ses
+a15547	Dil (isteğe bağlı)
+a15548	Gelişmiş parametreler (JSON)
+a15550	Sağlayıcıya olduğu gibi iletilir ve yukarıdaki alanların yerine geçer; böylece modelin tanıdığı her seçenek kullanılabilir.
+a15551	Yazıya dök
+a15552	Oluştur
+a15553	Maliyetler sağlayıcıdaki hesabınıza yansır.
+a15554	Varyasyon başlatıldı
+a15555	Yeniden başlatıldı
+a15556	Medya kütüphanesine kaydedildi
+a15557	Link kopyalandı. E-posta veya huni düzenleyicisinde “Görsel” altına yapıştırın ya da yüklemelerden seçin
+a15558	İndir
+a15559	Kütüphanede ✓
+a15560	Kütüphaneye ekle
+a15561	Sosyal gönderi
+a15562	Medya kütüphanesine kaydet ve linki kopyala
+a15563	E-postaya/huniye
+a15564	Metni kopyala
+a15565	Aynı ayarlarla yeniden oluştur
+a15566	Yeniden
+a15567	Aynı prompt, yeni seed
+a15568	Varyasyon
+a15569	Ayarları forma aktar
+a15570	Sonuç silinsin mi? Medya kütüphanesindeki kopyalar korunur.
+a15571	Social Planner'da taslak olarak oluşturuldu
+a15572	Sosyal gönderide kullan
+a15573	Taslak olarak oluştur
+a15574	Social Planner henüz bağlı değil (Ajans → Entegrasyonlar).
+a15575	Kanallar
+a15576	Uygun bağlı kanal yok.
+a15577	Video medya kütüphanesine kaydedilir ve taslak olarak planlanır; Social Planner'da onaylayın.
+a15578	Görsel medya kütüphanesine kaydedilir ve taslak olarak planlanır; Social Planner'da onaylayın.
+a15579	Diğer tüm sağlayıcılar, kod yazmadan
+a15580	HTTP şablonu, HyperLevel'in bir hizmeti nasıl çağıracağını açıklar: adres, üst bilgiler ve şunun gibi yer tutucular içeren bir JSON body:
+a15581	veya
+a15582	, ayrıca dosya URL'sinin yanıtta nerede olduğu ve eşzamansız hizmetlerde durumun nasıl sorgulanacağı. Anahtarı Ayarlar → AI sağlayıcıları (BYOK) altında “Özel sağlayıcı (HTTP)” bağlantısı olarak girersiniz.

@@ -1,0 +1,47 @@
+a21664	Bilet türleri olan etkinlikler: alıcılar tür ve adet seçer, her biletin giriş için kendi QR kodu vardır.
+a21665	Standart
+a21666	Etkinlik
+a21667	Henüz biletli etkinlik yok.
+a21668	pasif
+a21669	{sold} satıldı · {checked} giriş yaptı
+a21670	Rapor
+a21671	“{name}” silinsin mi?
+a21672	Bilet türü
+a21673	Satılan
+a21674	Giriş yapan
+a21675	Ayrılan
+a21676	Kalan
+a21677	Ciro
+a21678	Tükendi
+a21679	Toplam
+a21680	Kaydedildi
+a21681	Etkinliği düzenle
+a21682	Yeni etkinlik
+a21683	Kaydet
+a21684	örn. Yaz şenliği 2027
+a21685	Başlangıç
+a21686	Yer
+a21687	Açıklama
+a21688	Bitiş
+a21689	Para birimi
+a21690	Vergi oranı (%)
+a21691	Boş = faturalardaki varsayılan
+a21692	Linkteki kısa ad
+a21693	Boş = addan oluşturulur
+a21694	Biletleri herkese açık sat
+a21695	Bilet türleri
+a21696	Bilet türü {n}
+a21697	Bilet türünün adı
+a21698	örn. ayakta, VIP
+a21699	Fiyat ({cur}, brüt)
+a21700	Boş veya 0 = ücretsiz
+a21701	Kontenjan
+a21702	Boş = sınırsız
+a21703	Satış başlangıcı
+a21704	Satış bitişi
+a21705	Boş = etkinlik başlayana kadar
+a21706	Sipariş başına en fazla
+a21707	Boş = 10
+a21708	Bilet türünün açıklaması
+a21709	Satışta
+a21710	Bilet türünü kaldır

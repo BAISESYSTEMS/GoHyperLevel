@@ -1,0 +1,468 @@
+a16616	Görevler
+a16617	Proje planlamayı aç
+a16618	Yeni görev…
+a16619	Son tarih
+a16620	Ekle
+a16621	Açık
+a16622	Bugün tamamlanan
+a16623	Tamamlandı
+a16624	Ayrıntılar
+a16625	Bugün henüz tamamlanan bir şey yok.
+a16626	Yapılacak iş yok, hepsi tamam.
+a16627	Ayrıntıları görmek için bir görevde › simgesine dokunun.
+a16628	Listeye dön
+a16629	‹ Görevler
+a16630	Tamamlandı olarak işaretle
+a16631	Kişi:
+a16632	Görevi sil
+a16633	Bugün
+a16634	Yarın
+a16635	Dün
+a16636	{h} sa. {m} dk.
+a16637	{h} sa.
+a16638	{m} dk.
+a16639	Proje planlamaya git
+a16640	Proje planlama
+a16641	Siz ve ekibiniz için projeler, görevler, tarihler ve süreler.
+a16642	Görevlerim
+a16643	Zaman takibi
+a16644	+ Yeni proje
+a16645	Aktif
+a16646	Duraklatıldı
+a16647	Tamamlandı
+a16648	Arşivlendi
+a16649	Arşiv
+a16650	Proje ara…
+a16651	Proje ara
+a16652	Proje bulunamadı.
+a16653	Burada henüz bir şey yok. Boş olarak veya “Müşteri onboarding” gibi bir şablondan proje oluşturun.
+a16654	Varsayılan
+a16655	Müşteri portalında
+a16656	%{n} tamamlandı
+a16657	tamamlandı
+a16658	gecikmiş
+a16659	sıradaki son tarih
+a16660	sa.
+a16661	Lütfen saatlik ücreti sayı olarak girin
+a16662	Yeni proje
+a16663	Proje oluştur
+a16664	örn. Yılmaz Ltd. web sitesi yenileme
+a16665	Şablon
+a16666.one	{n} görev, tarihler başlangıca göre.
+a16666.other	{n} görev, tarihler başlangıca göre.
+a16667	Şablon; görevleri, alt görevleri, bağımlılıkları ve durumları birlikte getirir.
+a16668	Boş proje
+a16669	 (özel)
+a16670	Başlangıç tarihi
+a16671	Kişi (müşteri)
+a16672	Fırsat
+a16673	Saatlik ücret (€, isteğe bağlı)
+a16675	Süreler faturalandırılabilir
+a16676	Projelere git
+a16677	← Projeler
+a16678	Sorumlu:
+a16679	sa. kaydedildi
+a16680	+ Görev
+a16681	Kayıtlı görünüm
+a16682	Görünümler …
+a16683	 (ekip)
+a16684	Görünümü kaydet
+a16685	Kayıtlı görünümü sil
+a16686	Görünüm silindi
+a16687	Görünüm kaydedildi
+a16688	Görünüm türünü (liste, pano …), tüm filtreleri, gruplamayı ve sıralamayı hatırlar.
+a16689	örn. Açık görevlerim
+a16690	Tüm ekiple paylaş
+a16691	Yeni görev
+a16692	Ne yapılacak?
+a16693	Son tarih
+a16694	Sorumlu
+a16695	Bölüm
+a16696	Bölüm yok
+a16697	Tamamla: {title}
+a16698	Zamanlayıcıyı durdur
+a16699	Zamanlayıcıyı başlat
+a16700	Zamanlayıcıyı durdur: {title}
+a16701	Zamanlayıcıyı başlat: {title}
+a16702	Tüm projelerde size atanan her şey.
+a16703	Projeye göre filtrele
+a16704	Tüm projeler
+a16705	Kendim için yeni görev…
+a16706	Takip edilen
+a16707	Yapılacak iş yok, şu an size atanmış bir şey bulunmuyor.
+a16708	Liste
+a16709	Pano
+a16710	Takvim
+a16711	Gantt
+a16712	İş yükü
+a16713	Ayarlar
+a16714	Gecikmiş
+a16715	Bu hafta
+a16716	Sonra
+a16717	Tarihsiz
+a16718	Yok
+a16719	Düşük
+a16720	Normal
+a16721	Yüksek
+a16722	Acil
+a16723	Öncelik: {label}
+a16724	Sorumlular
+a16725	Ata
+a16726.one	{n} kişi
+a16726.other	{n} kişi
+a16727	Kişi ara…
+a16728	Kişi ara
+a16729	Ekipte henüz kimse yok.
+a16730	Kimse
+a16731	başlangıç: {date}
+a16732	Son tarih: {date}, saat {time}
+a16733	Son tarih: {date}
+a16734	Kaldır: {label}
+a16735	Ara: {label}…
+a16736	Ara: {label}
+a16737	Görev ekle…
+a16738.one	{n} bağımlı görev de kaydırıldı
+a16738.other	{n} bağımlı görev de kaydırıldı
+a16739.one	{n} tamamlanmış görev değişmeden kalır
+a16739.other	{n} tamamlanmış görev değişmeden kalır
+a16740	Görev ara
+a16741	Filtre
+a16742	Tüm kişiler
+a16743	Benimkiler
+a16744	Atanmadı
+a16745	Tüm durumlar
+a16746	Yapılacak
+a16747	Devam ediyor
+a16748	Öncelik
+a16749	Tüm öncelikler
+a16750	Tüm son tarihler
+a16751	Gelecek 7 gün
+a16752	Gelecek 30 gün
+a16753	Tüm etiketler
+a16754	Tamamlananları göster
+a16755	Sıfırla
+a16756	Alt görevleri kart olarak göster
+a16757	Filtre etkin
+a16758	Taşımak için kartları sürükleyin · Alt + ← / → seçili kartı taşır
+a16759.one	{name}, {n} görev
+a16759.other	{name}, {n} görev
+a16760	“{name}” içine görev ekle
+a16761	Görev başlığı
+a16762	“{title}” görevi
+a16763	Alt görevler
+a16764	Kontrol listesi
+a16765	Başka bir görevi bekliyor
+a16766	Görev yok
+a16767	Bölümsüz
+a16768	Sırala: {label}
+a16769	{updated} değiştirildi, {failed} değiştirilemedi: {error}
+a16770	Grupla
+a16771	Gruplama
+a16772	Son tarih
+a16773	Sırala
+a16774	Sıralama ölçütü
+a16775	Elle
+a16776	Değiştirildi
+a16777	Artan
+a16778	Azalan
+a16779	Seçimi kaldır
+a16780	Tümünü seç
+a16781	Görev listesi
+a16782	Efor
+a16783	genişlet
+a16784	daralt
+a16785	Seç: {title}
+a16786	Yeniden aç: {title}
+a16787	Alt görevleri genişlet
+a16788	Alt görevleri daralt
+a16789	Sorumlular: {title}
+a16790	Öncelik: {title}
+a16791	Son tarih: {title}
+a16792	 – buraya sürükleyin veya aşağıdan ekleyin
+a16793	“{label}” içine görev ekle…
+a16794	Filtrelere uyan görev yok.
+a16795	Bu projede henüz görev yok.
+a16796	Toplu düzenleme
+a16797	seçildi
+a16798	Durum belirle
+a16799	Durum belirlendi
+a16800	Durum…
+a16801	Kişi ekle
+a16802	Atandı
+a16803	Ata…
+a16804	Öncelik belirle
+a16805	Öncelik belirlendi
+a16806	Öncelik…
+a16807	Bölüm belirle
+a16808	Bölüm belirlendi
+a16809	Bölüm…
+a16810	Son tarih belirle
+a16811	Son tarih belirlendi
+a16812	Etiket eklendi
+a16813.one	{n} görev silinsin mi?
+a16813.other	{n} görev silinsin mi?
+a16814	+ Etiket
+a16815	Görünüm
+a16816	Ay
+a16817	Hafta
+a16818	{date} tarihine görev ekle
+a16819	Tarihsiz görevler
+a16820	Tarihsiz (
+a16821	Son tarih belirlemek için bir günün üzerine sürükleyin.
+a16822	Tüm görevlerin tarihi var.
+a16823	{n}. hafta
+a16824	Bağımlılık oluşturuldu
+a16825	Gantt yükleniyor…
+a16826	Tüm görevler zaten mümkün olan en erken tarihe planlanmış
+a16827.one	{n} görev, bağımlılıkların izin verdiği en erken tarihe çekilecek:\n\n{list}\n\nŞimdi uygulansın mı?
+a16827.other	{n} görev, bağımlılıkların izin verdiği en erken tarihe çekilecek:\n\n{list}\n\nŞimdi uygulansın mı?
+a16828	Otomatik planlandı
+a16829.one	{n} gün
+a16829.other	{n} gün
+a16830	Bolluk: {days}
+a16831	 (kritik yol)
+a16832	Gün
+a16833	Kritik yol
+a16834	 · bitiş: {date}
+a16835	Referans plan
+a16836	Tamamlananları gizle
+a16837	Uyulmayan bağımlılıklar var; “Otomatik planla” bunları çözer
+a16838	Çakışma
+a16839	Çakışmalar
+a16840	Referans planı yönet
+a16841	Referans plan belirlendi
+a16842	Güncel tarihleri yeni referans plan olarak kaydet
+a16843	Güncel tarihleri referans plan olarak kaydet
+a16844	Referans plan silinsin mi?
+a16845	Referans plan silindi
+a16846	Referans planı sil
+a16847	Referans plan, bugünkü tarihleri karşılaştırma için saklar. Sonradan kaydırılan görevlerin altında ince gri bir çubuk görünür.
+a16848	Otomatik planla
+a16849	Henüz tarih yok, grafikte sürükleyerek bir aralık çizin
+a16850	tarihsiz
+a16851	Zamanlama: her görev için bir çubuk, bağımlılıklar için oklar
+a16852.one	, {lag} gün
+a16852.other	, {lag} gün
+a16853	 – uyulmadı
+a16854	Bağımlılık oluşturmak için sürükleyin (diğer görev bunu bekler)
+a16855	Bağımlılık
+a16856	Tür
+a16857	Gün cinsinden gecikme payı
+a16858	Gün cinsinden gecikme payı (negatif = örtüşme)
+a16859	gün
+a16860	Uyulmuyor; “Otomatik planla” ardıl görevi kaydırır.
+a16861	Bağımlılık kaldırıldı
+a16862	Bağımlılığı kaldır
+a16863	Lejant
+a16864	Kilometre taşı
+a16865	Çubuğu sürükle = taşı · kenarı sürükle = süre · uçtaki noktayı başka bir göreve sürükle = bağımlılık · ardıl görevler otomatik kayar
+a16866	Bitiş → başlangıç
+a16867	Başlangıç → başlangıç
+a16868	Bitiş → bitiş
+a16869	Başlangıç → bitiş
+a16870	İş yükü yükleniyor…
+a16871	Dört hafta geri
+a16872	Dört hafta ileri
+a16873	Kapsam
+a16874	Bu proje
+a16875	Bu dönemde efor tahmini yok. Tarihli görevlere bir tahmin girin; kimin ne zaman ne kadar işi olduğu burada görünür.
+a16876	Kişi başına iş yükü
+a16877	Kişi
+a16878	Toplam
+a16879	görev
+a16880	planlanan: {time}
+a16881	planlanmış iş yok
+a16882	, kaydedilen: {time}
+a16883	Dönem kapasitesi: {time}
+a16884	Günlük saatler; her görevin süresine eşit dağıtılır (hafta sonu hariç). Kapasite:
+a16885	sa., kişi başına haftalık (
+a16886	günlük) – Zaman takibi → Ayarlar bölümünden değiştirilebilir. Hücrenin altındaki koyu çubuk, kaydedilen süreyi gösterir.
+a16887	Yükleniyor…
+a16888	Üst görevler
+a16889	Yeniden aç
+a16890	Henüz tamamlanmamış bir görevi bekliyor.
+a16891	Açıklama ekle…
+a16892	{title} tamamlandı
+a16893	Alt görev ekle…
+a16894	Kontrol listesi ekle
+a16895	Yorumlar
+a16896	Zaman
+a16897	Aktivite
+a16898	Özellikler
+a16899	Takip edenler
+a16900	Başlangıç
+a16901	Süresiz gün (Gantt'ta ◆)
+a16902	Tahmin
+a16903	örn. 2h veya 1:30
+a16904	Tahmini efor
+a16905	Lütfen eforu “2h”, “1:30” veya “45m” biçiminde girin
+a16906	/
+a16907	kaydedildi
+a16908	Yineleme
+a16909	Müşteri
+a16910	Görünürlük
+a16911	Yalnızca dahili (müşteri portalında gizli)
+a16912	İlişkiler
+a16913	Çoğaltıldı
+a16914	Çoğalt
+a16915	Görev şablonu olarak kaydedildi
+a16916	Şablon olarak
+a16917	Görev tüm alt görevleriyle birlikte silinsin mi?
+a16918	Görev silinsin mi?
+a16919	 · değiştirilme: {date}
+a16920	 · proje faturalandırılmıyor
+a16921	Kontrol listeleri
+a16922	Kontrol listesinin başlığı
+a16923	Kontrol listesini sil
+a16924	Kontrol listesi silinsin mi?
+a16925	Madde
+a16926	Maddeyi kaldır
+a16927	Madde ekle…
+a16928	Bağımlılık türü
+a16929	Bağımlılıklar
+a16930	Bekliyor
+a16931	Engelliyor
+a16932	Bunun bekleyeceği görevi arayın…
+a16933	Öncül görev ara
+a16934	Bağımlılık yok. “
+a16935	” şu demek: bu görev ancak diğeri bitince başlar.
+a16936	Dosya çok büyük (en fazla {size})
+a16937	Dosya okunamadı
+a16938	Dosya eklendi
+a16939	Ekler
+a16940	Kaldır: {name}
+a16941	Dosya yükle
+a16942	Link
+a16943	Ad (isteğe bağlı)
+a16944	Linkin adı
+a16945	Link eklendi
+a16946	Ekle
+a16947	Kişilerden bahset
+a16948	(düzenlendi)
+a16949	Yorum silinsin mi?
+a16950	Yorumu düzenle
+a16951	Henüz yorum yok. @ ile ekip arkadaşlarınızdan bahsedin, onlara bildirim gider.
+a16952	Yorum yazın… @ ile birinden bahsedin
+a16953	Yorum yap
+a16954	Ctrl + Enter gönderir
+a16955	kimse
+a16956	boş
+a16957	görevi oluşturdu
+a16958	başlığı değiştirdi: “{from}” → “{to}”
+a16959	durumu değiştirdi: {from} → {to}
+a16960	görevi tamamladı ({status})
+a16961	önceliği değiştirdi: {from} → {to}
+a16962	başlangıcı değiştirdi: {from} → {to}
+a16963	son tarihi değiştirdi: {from} → {to}
+a16964	tarih aralığını değiştirdi: {from} → {to}
+a16965	 (nedeni: “{cause}”)
+a16966	sorumluları değiştirdi: {from} → {to}
+a16967	görevi taşıdı: {from} → {to}
+a16968	yinelemeyi değiştirdi: {from} → {to}
+a16969	bir sonraki yinelemeyi oluşturdu
+a16970	yorum yaptı
+a16971	“{name}” ekledi
+a16972	“{name}” için bağımlılık oluşturdu
+a16973	Süre faturalandırıldı (fatura: {number})
+a16974	“{kind}” değerini değiştirdi
+a16975	Henüz aktivite yok.
+a16976	Sistem
+a16977	Toplam kaydedilen:
+a16978	Süre, örn. 1:30 veya 45m
+a16979	Süre
+a16980	Not (isteğe bağlı)
+a16981	faturalandırılabilir
+a16982	Süre kaydedildi
+a16983	Kaydet
+a16984	çalışıyor …
+a16985	faturalandırılmaz
+a16986	teslim edildi
+a16987	onaylandı
+a16988	reddedildi
+a16989	Kaydı sil
+a16990	Zaman kaydı silinsin mi?
+a16991	Henüz kaydedilmiş süre yok.
+a16992	Günlük
+a16993.one	Her gün
+a16993.other	{n} günde bir
+a16994	Haftalık
+a16995.one	Her hafta
+a16995.other	{n} haftada bir
+a16996	Aylık
+a16997.one	Her ay
+a16997.other	{n} ayda bir
+a16998	 ayın {day}. günü
+a16999	Yıllık
+a17000.one	Her yıl
+a17000.other	{n} yılda bir
+a17001	, tamamlanmadan itibaren
+a17002	, bitiş: {date}
+a17003	Tekrarla
+a17004	Hiçbir zaman
+a17005	Haftanın günleri
+a17006	Sayım başlangıcı
+a17007	Son tarih (sabit ritim)
+a17008	Tamamlanma
+a17009	Bitiş
+a17010	Belirli sayıdan sonra
+a17011	Belirli bir tarihte
+a17012	Sayı
+a17013	Bitiş tarihi
+a17014	Pzt
+a17015	Sal
+a17016	Çar
+a17017	Per
+a17018	Cum
+a17019	Cmt
+a17020	Paz
+a17021	Genel
+a17022	Sorumlu
+a17023	Proje rengi
+a17024	Saatlik ücret (€)
+a17025	Kişinin kendi ücreti yoksa bu projedeki süreler için geçerlidir
+a17026	Hedef tarih
+a17027	Proje bir kişiye, firmaya veya fırsata bağlıdır; böylece onların kayıtlarında ve müşteri portalında görünür.
+a17028	Yalnızca iş günlerini planla (taşırken ve Gantt'ta hafta sonları sayılmaz)
+a17029	Bu projedeki süreler varsayılan olarak faturalandırılabilir
+a17030	Müşteri portalında paylaş (salt okunur: pano, ilerleme, kilometre taşları)
+a17031	Bağlı müşteri bu projeyi üye alanında “Projelerim” altında görür. Dahili görevler (görevde “Yalnızca dahili” olarak işaretlenenler), yorumlar, süreler ve saatlik ücretler gizli kalır.
+a17032	Bir kişi, firma veya fırsat bağlanmadıkça projeyi kimse görmez.
+a17033	Her projenin kendi durumları vardır; bunlar panodaki sütunlardır. Kategori, görevin açık mı, devam ediyor mu, tamamlanmış mı sayılacağını belirler.
+a17034	Renk: {name}
+a17035	Durum adı
+a17036	Kategori: {name}
+a17037	Yukarı taşı
+a17038	Aşağı taşı
+a17039	Sil: {name}
+a17040	Yeni durum, örn. “Müşteri bekleniyor”
+a17041	Yeni durumun adı
+a17042	Kategori
+a17043	“{name}” durumunu sil
+a17044	Bu durumdaki görevler şu duruma geçer:
+a17045	Hedef durum
+a17046	Durum silindi
+a17047	Bölümler
+a17048	Bölümler listeyi ve Gantt grafiğini düzenler, örn. aşamalara göre: konsept, uygulama, teslim onayı.
+a17049	Bölüm adı
+a17050	“{name}” bölümü silinsin mi? Görevler korunur.
+a17051	Bölüm silindi
+a17052	Yeni bölüm
+a17053	Yeni bölümün adı
+a17054	Özel alanlar
+a17055	Her görevde ek bilgiler, örn. “Müşteri onayı” (onay kutusu) veya “Bütçe” (sayı).
+a17056	Metin
+a17057	Sayı
+a17058	Seçim: {options}
+a17059	Onay kutusu
+a17060	yalnızca bu proje
+a17061	tüm projeler
+a17062	“{name}” alanı değerleriyle birlikte silinsin mi?
+a17063	Alan silindi
+a17064	Alanın adı
+a17065	Alanın türü
+a17066	Seçim
+a17067	Seçenekler, virgülle ayırın
+a17068	Seçenekler
+a17069	Kapsam
+a17070	Yalnızca bu proje
+a17071	oluşturan kişi

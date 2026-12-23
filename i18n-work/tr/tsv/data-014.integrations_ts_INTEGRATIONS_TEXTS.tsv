@@ -1,0 +1,80 @@
+d1321	Personal Access Token
+d1322	Varsayılan base (ID)
+d1323	Airtable: kayıt oluştur
+d1324	Airtable: kayıt güncelle
+d1325	HubSpot'ta kişi oluşturun veya güncelleyin; aracı hizmet gerekmez.
+d1326	Uygulamalar → Doğrudan bağlantılar altında özel bir HubSpot uygulamasının token'ı (Settings → Integrations → Private Apps, yetki crm.objects.contacts.write) veya bir Nango entegrasyonu.
+d1327	HubSpot → Settings → Integrations → Private Apps → uygulama oluşturun → “crm.objects.contacts.read” ve “.write” scope'ları.
+d1328	Erişim token'ını (pat-…) buraya girin ve “Bağlantıyı test et” butonuna basın.
+d1329	İş akışında “HubSpot: kişi oluştur” veya “… güncelle”.
+d1330	HubSpot: kişi oluştur
+d1331	HubSpot: kişi güncelle
+d1332	Bağlandı; kişiler okunabiliyor
+d1333	Bir Mailchimp Audience'a etiketleriyle kişi ekleyin veya güncelleyin.
+d1334	Uygulamalar → Doğrudan bağlantılar altında API Key (Mailchimp → Account → Extras → API keys, -us21 benzeri bir ekle biter); isteğe bağlı olarak varsayılan Audience; veya bir Nango entegrasyonu.
+d1335	Mailchimp → Profile → Extras → API keys → “Create A Key”.
+d1336	Audience ID, Audience → Settings → “Audience name and defaults” altında yazar.
+d1337	İş akışında “Mailchimp: Audience'a ekle”; yalnızca rızası olan kişiler için.
+d1338	Varsayılan Audience (ID)
+d1339	Mailchimp: Audience'a ekle
+d1340	Brevo'da (eski adıyla Sendinblue) kişi oluşturun veya güncelleyin ve listelere atayın.
+d1341	Uygulamalar → Doğrudan bağlantılar altında API Key (Brevo → SMTP & API → API keys); isteğe bağlı olarak varsayılan listeler.
+d1342	Brevo → profil adı → SMTP & API → API keys → yeni key oluşturun.
+d1343	Liste ID'leri Contacts → Lists altında yazar.
+d1344	İş akışında “Brevo: kişi ekle”; yalnızca rızası olan kişiler için.
+d1345	Varsayılan listeler (ID'ler, virgülle ayrılmış)
+d1346	Brevo: kişi ekle
+d1347	Shopify Admin API üzerinden indirim kodu oluşturun ve siparişleri alın.
+d1348	Uygulamalar → Doğrudan bağlantılar altında mağaza adresi (name.myshopify.com) ve kendi uygulamanızın Admin API erişim token'ı (shpat_…, write_discounts, read_orders izinleri); veya bir Nango entegrasyonu.
+d1349	Shopify admin → Settings → Apps and sales channels → Develop apps → Create an app → “write_discounts” ve “read_orders” Admin API scope'ları → yükleyin.
+d1350	“Admin API access token” değerini (shpat_…) ve name.myshopify.com adresini buraya girin.
+d1351	60 günden eski siparişler için ayrıca read_all_orders izni gerekir.
+d1352	Mağaza adresi
+d1353	mein-shop.myshopify.com
+d1354	Admin API token'ı
+d1355	API sürümü
+d1356	Boş = {v0}.
+d1357	Shopify: indirim kodu oluştur
+d1358	Shopify: sipariş al
+d1359	WooCommerce mağazasından siparişleri alın.
+d1360	Uygulamalar → Doğrudan bağlantılar altında mağaza adresi (https://…) ile Consumer Key ve Secret (WooCommerce → Settings → Advanced → REST API, okuma izni).
+d1361	WooCommerce → Settings → Advanced → REST API → “Add key” (izin: Read).
+d1362	Consumer Key (ck_…) ve Secret'ı (cs_…) mağaza adresiyle birlikte buraya girin. Mağazaya https ile erişilebilmeli.
+d1363	https://mein-shop.de
+d1364	WooCommerce: sipariş al
+d1365	Bağlandı; siparişler okunabiliyor
+d1366	Bağlandı; yanıt alındı
+d1367	İş akışından Calendly randevularını iptal edin, örn. CRM'deki bir iptalden sonra.
+d1368	Uygulamalar → Doğrudan bağlantılar altında Personal Access Token (Calendly → Integrations → API & Webhooks) veya bir Nango entegrasyonu.
+d1369	Calendly → Integrations → API & Webhooks → “Personal Access Token” oluşturun.
+d1370	Randevu ID'si örneğin bir Calendly webhook'undan gelir (gelen webhook tetikleyicisi: event.uri alanı). Calendly'de ücretli “Webhook subscriptions” özelliği gerekir.
+d1371	İş akışında “Calendly: randevu iptal et”.
+d1372	Calendly: randevu iptal et
+d1373	Typeform'dan yanıtları alın ve iş akışında kullanın.
+d1374	Uygulamalar → Doğrudan bağlantılar altında Personal Access Token (Typeform → Account → Personal tokens, responses:read, forms:read izinleri) veya bir Nango entegrasyonu.
+d1375	Typeform → Account → “Personal tokens” → “Responses: Read” izinli token (soru başlıkları için “Forms: Read” de).
+d1376	AB hesapları adres olarak https://api.eu.typeform.com girer.
+d1377	İş akışında “Typeform: yanıt al”: webhook'tan gelen yanıt ID'siyle, en yeni yanıtla veya arama yoluyla.
+d1378	API adresi (yalnızca AB)
+d1379	Typeform: yanıt al
+d1380	İş akışından Zoom toplantısı oluşturun ve katılım linkini iletin.
+d1381	Uygulamalar → Doğrudan bağlantılar altında Server-to-Server OAuth uygulamasının Account ID, Client ID ve Client Secret değerleri (Zoom App Marketplace, yetki meeting:write:meeting:admin) ile toplantı sahibinin e-postası; veya bir Nango entegrasyonu.
+d1382	marketplace.zoom.us → Develop → Build App → “Server-to-Server OAuth” → “meeting:write:meeting:admin” scope'u → etkinleştirin.
+d1383	Account ID, Client ID ve Client Secret'ı, ayrıca toplantı sahibi olacak Zoom kullanıcısının e-postasını buraya girin.
+d1384	İş akışında “Zoom: toplantı oluştur”; {{var.zoom_join_url}} değerini kişiye gönderin.
+d1385	Account ID
+d1386	Client ID
+d1387	Client Secret
+d1388	Toplantı sahibi (e-posta)
+d1389	Server-to-Server uygulamalarının kendi kullanıcısı yoktur; toplantı sahibi belirtilmelidir.
+d1390	Zoom: toplantı oluştur
+d1391	Bağlandı; erişim bilgileri geçerli
+d1392	Olayda e-posta veya telefon numarası yok: alan eşleştirmesini kontrol edin
+d1393	Bilinmeyen biçim
+d1394	Bilinmeyen tetikleyici
+d1395	Olay başka bir alt hesaba ait
+d1396	Tetikleyici duraklatıldı
+d1397	Account SID
+d1398	Auth Token
+d1399	Twilio numarası
+d1400	Yönlendirme numarası (cep telefonunuz)

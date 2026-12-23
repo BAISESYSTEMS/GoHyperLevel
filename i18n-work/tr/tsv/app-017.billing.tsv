@@ -1,266 +1,336 @@
-a4008	{n} ayda bir
-a4009	Erişim aktif
-a4010	Erişim kaldırıldı
-a4011	Lütfen bir ürün seçin.
-a4012	Taksit: 2 ile 60 arası.
-a4013	Aralık: 1 ile 52 hafta arası.
-a4014	Aralık: 1 ile 12 ay arası.
-a4015	Taksit: en az 0,50 €.
-a4016	İlk taksit: en az 0,50 € girin veya boş bırakın.
-a4017	Plan kaydedildi
-a4018	Taksit planını düzenle
-a4019	Yeni taksit planı
-a4020	Mevcut satın almalar, satın alındıkları koşulları korur. Değişiklik yeni satın almalar için geçerlidir.
-a4021	Ürün *
-a4022	Taksitli ödeme tek seferlik ürünler için vardır, abonelikler için yoktur.
-a4023	Ad (isteğe bağlı)
-a4024	Satın alma sayfasında standart açıklamanın yerine görünür, örn. “3 rahat taksitle”.
-a4025	Taksit sayısı *
-a4026	Taksit tutarı (brüt) *
-a4027	Aralık
-a4028	Birim
-a4029	Ay
-a4030	Hafta
-a4031	Farklı ilk taksit (isteğe bağlı)
-a4032	Örneğin daha yüksek bir ön ödeme. Boş = tüm taksitler eşit.
-a4033	Bir taksit tahsil edilemezse
-a4034	Satın alma sayfasında sun
-a4035	· toplam {v0}
-a4036	Dikkat: Toplam, ürünün fiyatının ({v0}) altında.
-a4037	Toplam, tek seferlik fiyatın ({v0}) üzerinde; bu bir taksit farkıdır. Buna izin verilir, ancak satın alma sayfasında açıkça görünmelidir.
-a4038	Taksitli satın alma
-a4039	Taksit planı sonlandırılsın mı? Stripe bundan sonra başka taksit çekmez (şimdiye kadar ödenen: {paid_count} / {installments}).
-a4040	Taksit planı sonlandırıldı
-a4041	Planı sonlandır
-a4042	henüz eşleştirilmedi
-a4043	Plan
-a4044	Ödendi
-a4045	{paid} / {total} taksit · {v0} / {v1}
-a4046	Açık
-a4047	Başlatıldı
-a4048	Tamamlandı
-a4049	Başarısız denemeler
-a4050	{n} (son: {date})
-a4051	Ödenen taksitler
-a4052	Taksit
-a4053	Ödeme tarihi
-a4054	Belgeyi aç
-a4055	Henüz taksit ödenmedi.
-a4056	Arka planda bekleyen görevler
-a4057	Stripe'ta son taksitten sonra bitişi ayarla
-a4058	– deneme
-a4059	, sonraki: {v0}
-a4060	“{v0}” planı silinsin mi? Mevcut satın almalar kendi koşullarıyla devam eder.
-a4061	Plan silindi
-a4062	Müşteriler taksitle öder; Stripe tahsil eder ve son taksitten sonra kendiliğinden durur. Erişim ödemeyi izler.
-a4063	Stripe henüz bağlı değil.
-a4064	Taksitli ödeme Stripe abonelikleri üzerinden yürür:
-a4065	bölümünde anahtarınızı girin ve webhook'u kurun (kılavuza bakın).
-a4066	Süren satın almalar
-a4067	Aksadı
-a4068	Ödemeyi netleştir
-a4069	Henüz açık (süren + aksayan)
-a4070	Satın almalar
-a4071	Planlar
-a4072	Taksitli satın almalar
-a4073	Kim ne kadarını ödedi? Tıklayınca ödenen taksitler görünür.
-a4074	Kişi henüz belli değil
-a4075	{paid} / {total} taksit ödendi ({v0}) · başlangıç: {v1}
-a4076	Bu durumda satın alma yok.
-a4077	Henüz taksitli satın alma yok. Bir plan oluşturun; plan ürünün satın alma sayfasında görünür.
-a4078	Henüz tek seferlik ürün yok
-a4079	Taksitli ödeme, tek seferlik fiyatı olan ürünler için vardır. Önce bir tane oluşturun.
-a4080	Tek seferlik fiyat {v0}{v1}
-a4081	+ %{v0} USt
-a4082	+ Plan
-a4083	toplam {total} · {running} sürüyor · {completed} tamamlandı · {defaulted} aksadı
-a4084	Henüz plan yok, müşteriler tek seferde öder.
-a4085	Çalıştırma oluşturuldu, ön bildirimler gönderildi
-a4086	Çalıştırma oluşturuldu
-a4087	Talimatı olan açık faturalar
-a4088	Aktif talimatı olan kişilerin kesinleştirilmiş, açık ve euro cinsinden faturaları.
-a4089.one	Ön bildirim {n} gün önceden.
-a4089.other	Ön bildirim {n} gün önceden.
-a4090	Seçimi kaldır
-a4091	Tümünü seç
-a4092	Tahsil edilebilir fatura yok. Faturalar, kesinleştirilip açık duruma geldiğinde ve kişinin aktif bir talimatı olduğunda burada görünür.
-a4093	Talimat
-a4094	· vade {v0}
-a4095	Önizleme
-a4096	Dosyada her doğrudan borçlandırma türü ve sıra türü için ayrı bir blok oluşur.
-a4097	Vade (tahsilat tarihi)
-a4098	En erken {v0} – bir banka iş günü (TARGET2)
-a4099	Blok
-a4100	Adet
-a4101	Ön bildirimi şimdi e-postayla gönder (kapalı: kendim bildiriyorum, örn. faturada)
-a4102	Çalıştırma oluştur
-a4103	ve ön bildirim gönder
-a4104	Bankaya iletim ancak sonraki adımda yapılır: O zaman, internet bankacılığında yükleyeceğiniz dosya (pain.008) oluşturulur.
-a4105	İade edilen borçlandırma kaydedildi, fatura yeniden açık
-a4106	İade edilen borçlandırma {v0}
-a4107	İade edilen borçlandırmayı kaydet
-a4108	Faturadaki ödeme geri alınır ({v0}); fatura bundan sonra yeniden açıktır, tekrar tahsil edilebilir veya tekrar ihtar gönderilebilir.
-a4109	İade nedeni (bankaya göre)
-a4110	Bu neden talimatı sona erdirir; sonraki doğrudan borçlandırmalar için yeni bir talimat gerekir.
-a4111	Bu neden, siz bilgileri kontrol edip yeniden etkinleştirene kadar talimatı askıya alır.
-a4112	Banka ücreti (€)
-a4113	isteğe bağlı
-a4114	Ücreti müşteriye fatura taslağı olarak oluştur
-a4115	SEPA çalıştırması
-a4116	Bankaya iletildi, dosya hazır
-a4117	Dosyada olmayanlar:\n{v0}
-a4118	Çalıştırmayı sil – neden (isteğe bağlı):
-a4119	Çalıştırmayı geri çek (örn. “banka dosyayı reddetti”):
-a4120	Çalıştırma silindi
-a4121	Çalıştırma geri çekildi
-a4122	İlet ve dosya oluştur
-a4123	XML indir
-a4124	İletilen {open} kalemin tümü ödendi olarak işaretlensin mi?
-a4125	Ödendi olarak işaretlendi
-a4126	Tümü ödendi
-a4127	Ön bildirim yeniden gönderildi
-a4128	Ön bildirimi yeniden gönder
-a4129	Geri çek
-a4130	Vade
-a4131	Gerçekleştirme
-a4132	kalem
-a4133	Mesaj (MsgId)
-a4134	Bankaya iletildi
-a4135	henüz değil
-a4136	Dosya
-a4137	Ön bildirim gönderildi. Çalıştırmayı en geç vadeden bir banka iş günü önce iletin: O zaman, internet bankacılığında yükleyeceğiniz dosya oluşturulur.
-a4138	Alıcı
-a4139	Sıra türü
-a4140	· ön bildirim gönderilemedi:
-a4141	· ön bildirimi siz ilettiniz
-a4142	Gerçekleştirildi olarak işaretlendi
-a4143	Gerçekleştirildi
-a4144	İade edilen borçlandırma
-a4145	Her çalıştırma, banka için bir dosyadır. Ödenen ve iade edilen doğrudan borçlandırmaları buraya girersiniz; fatura otomatik güncellenir.
-a4146	Henüz çalıştırma yok.
-a4147	· bankaya iletildi: {v0}
-a4148	Satır {v0}: lütfen 120,00 gibi bir tutar girin
-a4149	Havale dosyası oluşturuldu
-a4150	Açık gelen faturalar
-a4151	Muhasebedeki muhasebeleştirilmiş, henüz ödenmemiş belgeler. Bir belge ancak banka eşleştirmesi ödemeyi bulduğunda ödenmiş sayılır.
-a4152	Muhasebe burada kullanılamıyor. Ödeme listesini kullanın.
-a4153	Açık gelen fatura yok.
-a4154	Tedarikçi
-a4155	IBAN yok
-a4156	Ödeme listesi
-a4157	Elle eklenen diğer alıcılar, örn. iadeler veya hizmet ücretleri.
-a4158	Satır ekle
-a4159	Satır yok.
-a4160	Tutar (€)
-a4161	Ödeme açıklaması
-a4162	Satırı kaldır
-a4163	Dosya oluştur
-a4164	pain.001.001.09, kendi hesabınızdan (SEPA → Ayarlar).
-a4165	Gerçekleştirme tarihi
-a4166	Belgeler
-a4167	Havale dosyası oluştur
-a4168	bağlı
-a4169	bağlı değil
-a4170	Canlı
-a4171	Test modu
-a4172	Müşteriler faturaları “Şimdi öde” ile kart, SEPA, Apple Pay veya Google Pay üzerinden öder; ürünler bir satın alma linki alır.
-a4173	Hesap:
-a4174	· kontrol: {v0}
-a4175	Secret key
-a4176	Stripe paneli → Developers → API keys. Denemek için önce test anahtarını (sk_test_…) kullanın.
-a4177	kayıtlı ({key_hint}) – korumak için boş bırakın
-a4178	sk_live_… veya sk_test_…
-a4179	kuruldu
-a4180	eksik
-a4181	Webhook'u kur
-a4182	Stripe paneli → Developers → Webhooks → “Add endpoint”.
-a4183	Uç nokta URL'si:
-a4184	Olaylar:
-a4185	. Abonelik ürünleri için ayrıca
-a4186	. İsteğe bağlı
-a4187	: iadeler satış ortağı komisyonlarını iptal eder.
-a4188	Uç noktanın “Signing secret” değerini (whsec_…) aşağıya girin.
-a4189	Webhook signing secret
-a4190	kayıtlı – korumak için boş bırakın
-a4191	Ürün satın alındıktan sonra (ödenmiş) faturayı otomatik olarak e-postayla gönder
-a4192	Bağlantıyı test et
-a4193	Stripe bağlantısı kesilsin mi? “Şimdi öde” ve satın alma linkleri bundan sonra kapalı olur.
-a4194	Bağlantı kesildi
-a4195	Bağlantıyı kes
-a4196	✓ Bağlantı çalışıyor
-a4197	– ödemeler Stripe'ta henüz etkinleştirilmedi
-a4198	Online ödeme
-a4199	{v0} tarihinde Stripe üzerinden ödendi ({v1}).
-a4200	Referans
-a4201	SEPA doğrudan borçlandırma başlatıldı. Stripe parayı onayladığında ödenmiş olur.
-a4202	Gönderdikten sonra müşteri, müşteri linkinde “Şimdi öde” butonunu görür (kart, SEPA, Apple Pay …).
-a4203	Stripe ödemesi yok.
-a4204	Müşteri, müşteri linkinde “Şimdi öde” ile hemen ödeyebilir.
-a4205	Stripe ile müşteriler doğrudan online öder.
-a4206	Kur
-a4207	Satın alma linki
-a4208	Satın alma linki {name}
-a4209	Satın alma linki kapalı
-a4210	Satın alma linkini ayarla
-a4211	Satın alma linki: {name}
-a4212	“Hemen satın al” butonlu herkese açık sayfa → Stripe Checkout. Ödemeden sonra: kişi (e-postadan tanınır), ödenmiş fatura, etiket ve “Ürün satın alındı” iş akışı tetikleyicisi.
-a4213	Linkteki kısa ad (isteğe bağlı)
-a4214	örn. “online-kurs” → /buy/online-kurs
-a4215	Alıcılar için etiket
-a4216	boş = {v0}; bununla örn. kursları erişime açarsınız
-a4217	kauf:<kurzname>
-a4218	Satın alma sonrası yönlendirme (isteğe bağlı)
-a4219	örn. kurs veya teşekkür sayfası; yoksa biz bir teşekkür sayfası gösteririz
-a4220	Satın alma linki aktif
-a4221	herhangi bir ürün
-a4222	Kod oluşturuldu
-a4223	Order bump
-a4224	– satın alma sayfasında onay kutusu olarak ek ürün
-a4225	order bump yok
-a4226	Onay kutusu metni
-a4227	Evet, “{name}” ürününü … karşılığında ekle (fiyat otomatik)
-a4228	Açıklama (isteğe bağlı)
-a4229	Neden değer …
-a4230	Tek tıkla upsell
-a4231	– satın almadan hemen sonra teklif
-a4232	Upsell yalnızca tek seferlik satın almalardan sonra mümkündür, aboneliklerden sonra değil.
-a4233	upsell yok
-a4234	Metin (isteğe bağlı)
-a4235	Alıcının ek olarak aldığı …
-a4236	Stripe satın alma sırasında ödeme yöntemini kaydeder; “Evet, ekle” tek tıkla tahsil eder ve ayrı bir fatura gönderir. Banka onay isterse (3-D Secure) normal bir Stripe ödeme sayfası üzerinden devam edilir.
-a4237	· {fallback} ödeme sayfası üzerinden
-a4238	İndirim kodları
-a4239	Ödeme sayfasında Stripe kupon kodlarına (promotion codes) izin ver
-a4240	Kendi kodlarınız tek seferlik ürünler içindir; abonelikler için Stripe kuponlarını kullanın.
-a4241	Kod
-a4242	İndirim
-a4243	Kullanılan
-a4244	Geçerlilik sonu
-a4245	{code} aktif
-a4246	Sil: {code}
-a4247	KOD, örn. YAZ20
-a4248	Yeni kod
-a4249	Yüzde
-a4250	en fazla kullanım
-a4251	En fazla kullanım sayısı
-a4252	+ Kod
-a4253	Alıcılar kodu satın alma sayfasında girer; indirim faturada ayrı bir satır olarak yer alır. Tutarlar brüttür.
-a4254	Dosya açıldı
-a4255	Ödeme başarısız
-a4256	Yeniden denendi
-a4257	Kesin olarak başarısız
-a4258	Kart güncellendi
-a4259	Erişimi duraklat (ödeme yapılınca geri gelir)
-a4260	Erişimi kaldır
-a4261	Erişimi koru (yalnızca bildir)
-a4262	Tüm satın almalar
-a4263	Sürüyor
-a4264	Abonelik ürünü: Stripe {interval} tahsilat yapar; her yenileme ödenmiş bir fatura oluşturur, iptalde etiket yeniden kaldırılır.
-a4265	Şimdiye kadar {n} kez sunuldu ·
-a4266	{n} kabul edildi
-a4267	{n} reddedildi
-a4268	+ USt
-a4269	ve
-a4270	ödendi
-a4271	kaldırıldı
-a4272	bankaya iletildi
+a4158	Başarısız ödeme
+a4159	Hatırlatma gönderildi
+a4160	Hatırlatma gönder
+a4161	Ödeme yeniden denendi
+a4162	Şimdi yeniden tahsil et
+a4163	Erişim yeniden açıldı
+a4164	Erişim duraklatıldı
+a4165	Erişimi yeniden aç
+a4166	Erişimi duraklat
+a4167	Dosyayı neden kapatıyorsunuz? (örn. “havaleyle ödedi”)
+a4168	Dosya kapatıldı
+a4169	Dosyayı kapat
+a4170	Kişiyi aç
+a4171	eşleştirilmedi
+a4172	Ürün
+a4173	Denemeler
+a4174	İlk başarısız ödeme
+a4175	Sonraki deneme
+a4176	Erişim
+a4177	duraklatıldı
+a4178	Neden
+a4179	Yeniden ödendi
+a4180	Kapatıldı
+a4181	Geçmiş
+a4182	Henüz kayıt yok.
+a4183	Gönderildi
+a4184	Abonelik yönetimi linki
+a4185	Link, kişinin ödeme yöntemini, faturalarını ve aboneliğini giriş yapmadan kendisinin yönettiği bir sayfaya götürür. Yalnızca bu kişi için geçerlidir ve süresi dolar.
+a4186	Kişi ara
+a4187	Ad veya e-posta
+a4188	Değiştir
+a4189	Link oluştur
+a4190	E-postayla gönder
+a4191	SMS ile gönder
+a4192	Geçerlilik sonu: {v0}.
+a4193	{v0} ile gönderildi.
+a4194	Açık dosyalar
+a4195	Stripe denemeye devam ediyor
+a4196	Kesin olarak başarısız
+a4197	Erişim, ayara göre duraklatıldı
+a4198	Risk altındaki ciro
+a4199	30 günde geri kazanılan
+a4200	Stripe bağlı değil.
+a4201	Stripe webhook'u olmadan ihtar takibi başarısız ödemeleri göremez. Stripe'ı bağlayın:
+a4202	Ayarlar → Stripe
+a4203	; gerekli olaylar kılavuzda yazar.
+a4204	Abonelik ödemeleri için ihtar takibi kapalı (Ayarlar sekmesi).
+a4205	Abonelik ve taksitlerde başarısız ödemeler
+a4206	Kim ödemiyor? Her dosyada kişiye, kartını kendisinin güncelleyebileceği bir link içeren hatırlatmalar gönderilir.
+a4207	Açık ve başarısız
+a4208	Abonelik linki oluştur
+a4209	Kişi bilinmiyor
+a4210	Abonelik
+a4211	{v0} tarihinden beri ·
+a4212.one	{n} deneme
+a4212.other	{n} deneme
+a4213	· sonraki: {v0}
+a4214	Açık başarısız ödeme yok, her şey yolunda.
+a4215	Bu görünümde dosya yok.
+a4216	İhtar gönderildi
+a4217	{label} · Fatura {invoice_number}
+a4218	PDF'i görüntüle
+a4219	Silindi
+a4220	Sil
+a4221	Kaydet ve gönder
+a4222	Şimdi gönder
+a4223	Aynı ihtar bir kez daha gönderilsin mi?
+a4224	Yeniden gönderildi
+a4225	Yeniden gönder
+a4226	Fatura
+a4227	Önceki yazıların ihtar ücretleri
+a4228	İhtar ücreti
+a4229	Gecikme faizi
+a4230	Sabit tutar (§ 288 Abs. 5 BGB)
+a4231	Son ödeme tarihi
+a4232	gün gecikme
+a4233	Hata
+a4234	Konu
+a4235	Tutarlar ve son ödeme tarihi PDF'te yer alır; metni uyarlayabilirsiniz.
+a4236	{number} numaralı faturanın sonraki ihtarı şimdi {name} alıcısına gönderilsin mi?
+a4237	Taslak onay bekliyor
+a4238	İhtarı durdurma nedeni (örn. “ödeme anlaşması”)
+a4239	İhtar durduruldu
+a4240	İhtar durdurma kaldırıldı
+a4241	Fatura ihtar takibi kapalı.
+a4242	Siz açana kadar hiçbir şey göndermez; önce onaylı, sonra dilerseniz otomatik.
+a4243	Onaylı:
+a4244	Zamanı gelen ihtarlar, siz kontrol edip gönderene kadar burada bekler.
+a4245	Otomatik:
+a4246	Zamanı gelen ihtarlar hemen gönderilir. İhtar, fatura bazında durdurulabilir.
+a4247	Ayarlar
+a4248	Şimdi kontrol et (deneme çalıştırması)
+a4249	Onay bekliyor
+a4250	Kontrol edin, metni uyarlayın, gönderin veya silin.
+a4251	· Fatura
+a4252	Onaylanacak bir şey yok.
+a4253	Gecikmiş faturalar
+a4254	Ödeme süresi dolmuş açık faturalar.
+a4255	İhtar durdurmayı kaldır
+a4256	Taslak:
+a4257	İhtarı durdur
+a4258	gün gecikme ·
+a4259	{level_label} onay bekliyor
+a4260	Durum: {level_label}{v0}
+a4261	· sıradaki: {next_label} ({v0})
+a4262	· tüm seviyeler tamamlandı
+a4263	· ihtar durduruldu
+a4264	Gecikmiş fatura yok.
+a4265	Son gönderilenler
+a4266	Henüz ihtar gönderilmedi.
+a4267	Deneme çalıştırması
+a4268	İhtar takibi şu anda böyle çalışırdı. Hiçbir şey gönderilmedi veya oluşturulmadı.
+a4269	gün gecikme · {v0}
+a4270	· ihtar durduruldu, atlanır
+a4271	Şu anda zamanı gelmiş ihtar yok.
+a4272	Müşteriler aboneliklerini giriş yapmadan, kişisel bir link üzerinden kendilerine ait bir sayfada yönetir: ödeme yöntemini değiştirir, faturaları görüntüler, aboneliği duraklatır, iptal eder veya paketi değiştirir. Link, ihtar e-postalarında ve üye alanında (“Aboneliğim” bölümü) yer alır; tek tıkla siz de gönderebilirsiniz. Burada her abonelik için nelere izin verildiğini belirlersiniz.
+a4273	Abonelikler ve müşterilerin yapabilecekleri
+a4274	yıl
+a4275	ay
+a4276	İptal edilebilir
+a4277	Duraklatılabilir
+a4278	İptal ne zaman geçerli olur
+a4279	ödenen sürenin sonunda
+a4280	hemen
+a4281	Şu paketlere geçişe izin ver
+a4282	Yalnızca aynı para birimindeki diğer aktif abonelikler.
+a4283	Ürünlere git
+a4284	Henüz abonelik ürünü yok. Aylık veya yıllık ödemeli bir ürün oluşturun.
+a4285	Ayarlar kaydedildi
+a4286	Varsayılan değerlere dönülsün mü?
+a4287	Abonelik ve taksit ödemeleri
+a4288	Bir ödeme gerçekleşmediğinde ne olur.
+a4289	Varsayılan
+a4290	Abonelik ödemeleri için ihtar takibi aktif
+a4291	Tekrarlanan tahsilat denemeleri
+a4292	Stripe denemeleri kendisi tekrarlar (Smart Retries). Sayıyı ve süreyi Stripe panelinde Settings → Subscriptions and emails → Failed payments altında ayarlayın.
+a4293	HyperLevel açık faturayı belirtilen günlerde kendisi yeniden tahsil eder. Bu durumda Stripe'ın tekrar denemelerini kapatın.
+a4294	Stripe (Smart Retries)
+a4295	HyperLevel (kendi günleriniz)
+a4296	Başarısızlıktan sonraki deneme günleri
+a4297	Virgülle ayrılmış sayılar, örn. 1, 3, 5, 7
+a4298	Hatırlatma günleri (0 = hemen)
+a4299	Abonelik yönetimi linkini içeren e-posta. Virgülle ayrılmış sayılar, örn. 0, 3, 7
+a4300	Ayrıca SMS ile hatırlat
+a4301	Erişimi … gün sonra duraklat
+a4302	0 = ancak Stripe vazgeçtiğinde
+a4303	Kesin olarak başarısız olursa
+a4304	Erişimi koru
+a4305	Bu durumda aboneliği Stripe'ta da iptal et
+a4306	Kart güncelleme yolu
+a4307	HyperLevel sayfası + Stripe Checkout
+a4308	Stripe müşteri portalı
+a4309	Link geçerliliği (gün)
+a4310	E-posta ve SMS metinleri
+a4311	İlk mesaj
+a4312	Hatırlatma
+a4313	{label}: konu
+a4314	{label}: metin
+a4315	SMS metni
+a4316	Faturalar: hatırlatma ve ihtarlar
+a4317	Gecikmiş faturalar için seviyeler, ücretler ve gecikme faizi.
+a4318	Çalışma modu
+a4319	Onaylı başlayın: siz görmeden hiçbir şey gönderilmez.
+a4320	Kapalı
+a4321	Onaylı
+a4322	Otomatik gönder
+a4323	İki yazı arasındaki en az süre (gün)
+a4324	En düşük fatura tutarı (€)
+a4325	Küçük tutarlar için ihtar gönderilmez; henüz açık olan tutar esas alınır
+a4326	Ayrıca SMS ile bilgilendir
+a4327	Seviyeler
+a4328	{v0}. {label} – vadeden {days} gün sonra{v1}
+a4329	, {v0} ücret
+a4330	Ad
+a4331	Vadeden sonraki gün
+a4332	İhtar ücreti (€)
+a4333	Ödeme süresi (gün)
+a4334	Yer tutucular: {{invoice.number}}, {{invoice.total}}, {{invoice.due}}, {{invoice.url}}, {{notice.total}}, {{notice.fee}}, {{notice.prior_fees}}, {{notice.fees}}, {{notice.deadline}}, {{notice.pdf_url}}
+a4335	Önceki yazıların ihtar ücretlerini sonraki ihtarlarda da talep et
+a4336	Bu durumda 2. ihtar, 1. ihtarın henüz ödenmemiş ücretini belirtir ve onu da talep eder. Her seviyenin ücreti zaten o ana kadarki toplamsa kapatın.
+a4337	Gecikme faizi (§ 288 BGB)
+a4338	Gecikme faizi uygula
+a4339	Baz faiz oranı (yıllık %)
+a4340	Bundesbank: 1 Ocak ve 1 Temmuz'da değişir. Lütfen güncel tutun.
+a4341	Tüketiciler için ek oran (%)
+a4342	yasal: 5
+a4343	İşletmeler için ek oran (%)
+a4344	yasal: 9
+a4345	Müşteri türü
+a4346	otomatik (kişide firma varsa = işletme)
+a4347	her zaman tüketici
+a4348	her zaman işletme
+a4349	Faizin başladığı seviye
+a4350	İşletmelerde sabit tutar (€)
+a4351	§ 288 Abs. 5 BGB: 40 €, yalnızca işletmelere karşı
+a4352	Sabit tutarın başladığı seviye
+a4353	Bu hukuki danışmanlık değildir. Ücretler ve faizler sözleşmeye uygun olmalıdır; tüketicilerde ihtar ücretine yalnızca gerçek maliyet tutarında izin verilir.
+a4354	Ayarları kaydet
+a4355	İhtar takibi
+a4356	Abonelik ve taksitlerdeki başarısız ödemeleri yakalayın, gecikmiş faturaları nazikçe ve hukuka uygun şekilde takip edin; müşterileriniz de aboneliklerini kendileri yönetsin.
+a4357	Taksitli ödeme
+a4358	Başarısız ödemeler
+a4359	Faturalar
+a4360	Abonelik yönetimi
+a4361	Ad, firma veya e-posta
+a4362	Talimat kaydedildi
+a4363	Kağıt talimat kaydet
+a4364	Talimatı kaydet
+a4365	Kağıt üzerinde (veya PDF olarak) imzalı bulunan talimatlar için. Aslını son tahsilattan sonraki 14 ay boyunca saklayın.
+a4366	Hesap sahibi
+a4367	DE89 3704 0044 0532 0130 00
+a4368	BIC (isteğe bağlı)
+a4369	Avrupa Ekonomik Alanı dışında zorunlu (örn. CH, GB)
+a4370	İmza tarihi
+a4371	İmza yeri
+a4372	Doğrudan borçlandırma türü
+a4373	Temel doğrudan borçlandırma (CORE)
+a4374	Ticari doğrudan borçlandırma (B2B)
+a4375	Talimatın kapsamı
+a4376	Yinelenen ödemeler
+a4377	Tek seferlik ödeme
+a4378	Talimat referansı (isteğe bağlı)
+a4379	Boş bırakırsanız HyperLevel sıradaki numarayı verir. Kağıt talimattaki referans bununla birebir aynı olmalıdır.
+a4380	Hesap sahibinin adresi (Avrupa Ekonomik Alanı dışında zorunlu)
+a4381	Cadde/sokak ve numara
+a4382	Posta kodu
+a4383	Şehir
+a4384	Ülke (kısaltma)
+a4385	DE
+a4386	Çevrimiçi talimat oluşturuldu
+a4387	Çevrimiçi talimat iste
+a4388	Link e-postayla gönderildi.
+a4389	Gönderilmedi: {error}
+a4390	Linki kişiye iletin.
+a4391	Talimat linki: {reference}
+a4392	Geçerlilik sonu: {v0}. Kişi talimat metnini okur, hesabını girer ve onaylar; zaman, IP ağı, tarayıcı parmak izi ve metnin sağlama toplamı kaydedilir.
+a4393	Kişi, talimat metninin bulunduğu bir sayfaya giden kişisel bir link alır. Hesabını orada kendisi girer; siz IBAN'ı bundan sonra listede maskelenmiş olarak görürsünüz.
+a4394	Linki kişiye hemen e-postayla gönder
+a4395	SEPA talimatı
+a4396	Talimat neden sona eriyor? (örn. “müşteri iptal etti”)
+a4397	Talimat iptal edildi
+a4398	SEPA talimatı {reference}
+a4399	Talimat yeniden etkinleştirildi
+a4400	Yeniden etkinleştir
+a4401	Sonraki tahsilat yeniden normal (takip eden borçlandırma)
+a4402	Sonraki tahsilat sonuncu
+a4403	Son tahsilat değil
+a4404	İptal et
+a4405	(artık) eşleştirilmiş değil
+a4406	Sonraki doğrudan borçlandırma
+a4407	tek seferlik ödeme
+a4408	yinelenen ödemeler
+a4409	Adres
+a4410	İmzalandı
+a4411	{date}, {place}
+a4412	Kayıt yolu
+a4413	talimat linki üzerinden çevrimiçi
+a4414	içe aktarıldı
+a4415	Kağıt talimat
+a4416	İlk / son doğrudan borçlandırma
+a4417	Süre sonu
+a4418	{date} (36 ay tahsilat olmazsa)
+a4419	Sona erdi
+a4420	Talimat linki
+a4421	Geçerlilik sonu: {v0}
+a4422	Linkin süresi doldu.
+a4423	Yeni link gönderildi
+a4424	Yeni linki e-postayla gönder
+a4425	Yeni link oluşturuldu
+a4426	Yalnızca yeni link oluştur
+a4427	Onayın kanıtı
+a4428	Zaman
+a4429	IP ağı
+a4430	Tarayıcı parmak izi
+a4431	Metnin sağlama toplamı (SHA-256)
+a4432	Talimat metni
+a4433	Doğrudan borçlandırmalar
+a4434	iade {return_code}
+a4435	ön bildirim yapıldı
+a4436	vade {v0}
+a4437	Bu talimatla henüz doğrudan borçlandırma yapılmadı.
+a4438	Talimatlar
+a4439	Geçerli talimat olmadan doğrudan borçlandırma yapılamaz. 36 ay boyunca hiç tahsilat yapılmazsa talimatın süresi dolar.
+a4440	Referans, hesap sahibi, kişi
+a4441	Aktif
+a4442	İmza bekliyor
+a4443	Askıya alındı
+a4444	Sona erdi / süresi doldu
+a4445	Henüz talimat yok. Çevrimiçi talimat isteyin veya imzalı bir kağıt talimatı kaydedin.
+a4446	tek seferlik
+a4447	yinelenen
+a4448	· imza: {v0}
+a4449	· linkin süresi doldu
+a4450	Ücret: lütfen 3,50 gibi bir tutar girin
+a4451	Ödeme alıcısı
+a4452	Alacaklı kimliğini (Gläubiger-ID) Deutsche Bundesbank'tan ücretsiz alırsınız (online başvuru).
+a4453	Alacaklı kimlik numarası (Gläubiger-ID)
+a4454	örn. DE98ZZZ09999999999 (kontrol basamaklarıyla denetlenir)
+a4455	Ödeme alıcısının adı
+a4456	Boş: {v0}
+a4457	Fatura ayarlarındaki ad
+a4458	Kendi IBAN'ınız
+a4459	Boş: {iban} (fatura ayarları)
+a4460	Doğrudan borçlandırmaların geldiği ve havalelerin çıktığı hesap
+a4461	Kendi BIC'iniz (isteğe bağlı)
+a4462	Varsayılan doğrudan borçlandırma türü
+a4463	Temel doğrudan borçlandırma (CORE): tüketiciler ve firmalar
+a4464	Ticari doğrudan borçlandırma (B2B): yalnızca firmalar, itiraz hakkı yok
+a4465	Ön bildirim
+a4466	Müşteri her tahsilattan önce tutarı ve tarihi öğrenir. Varsayılan süre 14 gündür; daha kısa bir süre (en az 1 gün) ancak talimatta yazıyorsa mümkündür. HyperLevel süreyi talimat metnine yazar.
+a4467	Ön süre (gün)
+a4468	Çalıştırma oluşturulurken ön bildirimi e-postayla gönder
+a4469	Yer tutucular: {{due_date}}, {{total}}, {{items}}, {{iban}} (maskelenmiş), {{mandate_reference}}, {{creditor_id}}, {{creditor_name}}, {{contact.first_name}}, {{location.name}}
+a4470	Talimatlar ve dosyalar
+a4471	Talimat referansının ön eki
+a4473	Talimat linki geçerliliği (gün)
+a4474	Toplu kayıt: hesap ekstresinde çalıştırma başına tek tutar (aksi halde her doğrudan borçlandırma ayrı ayrı, eşleştirmesi daha kolay)
+a4475	İade edilen borçlandırma için önerilen ücret (€)
+a4476	İade penceresinde önceden doldurulur; yalnızca gerçek banka masraflarını yansıtın.
+a4477	Tahsilat
+a4478	Çalıştırmalar
+a4479	Havaleler
+a4480	Ödeme sağlayıcısı olmadan, kendi talimatınızla doğrudan borçlandırma yapın ve havale dosyaları oluşturun. Dosyaları internet bankacılığında siz yüklersiniz.
+a4481	Aktif talimatlar
+a4482	{pending} imza bekliyor
+a4483	Tahsil edilebilir
+a4484	{count} fatura
+a4485	Bankaya iletildi, açık
+a4486	{count} doğrudan borçlandırma
+a4487	İade edilen borçlandırmalar (30 gün)
+a4488	Doğrudan borçlandırma için henüz hazır değil:
+a4489	Ayarlara git
+a4490	haftalık
+a4491	{n} haftada bir
+a4492	aylık
+a4493	yıllık

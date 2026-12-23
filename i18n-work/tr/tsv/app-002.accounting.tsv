@@ -207,109 +207,110 @@ a276	Yeni kayıt
 a277	No
 a278	Borç / Alacak
 a279	Ters kayıt
-a280	kayıt. Dönemi veya aramayı daraltın.
-a281	Kayıt sonradan değiştirilemez; hataları ters kayıtla düzeltirsiniz.
-a282	{v0}/{v1} sonuna kadar kesinleştirilmiştir.
-a283	Kayıt tarihi
-a284	Kayıt açıklaması
-a285	örn. ofis malzemesi
-a286	Belge numarası
-a287	Tutar (€, brüt)
-a288	Satırı kaldır
-a289	+ Satır
-a290	Vergi kodu: Hesaplanan ve indirilecek KDV kodlarında tutar brüttür; vergi bu tutarın içinden ayrıştırılır ve vergi hesaplarına kaydedilir (reverse charge: net tutar). Kaydın borç ve alacağı denk olmalıdır; bunu sistem kontrol eder.
-a291	Kayıt {number}
-a292	{v0} · Belge
-a293	Önceki bir kaydın ters kaydı.
-a294	Bu kayıt iptal edildi.
-a295	Girildi: {v0}
-a296	Arşivlenmiş belge
-a297	Her kayıt bir öncekinin hash değerini taşır; böylece her değişiklik fark edilir.
-a298	Hash
-a299	… · önceki
-a300	{number} numaralı kaydı iptal et
-a301	İptal edildi
-a302	İptal et
-a303	silinmez: Borç ve alacağın yer değiştirdiği bir ters kayıt oluşturulur, ikisi de yevmiye defterinde görünmeye devam eder.
-a304	Ters kaydın tarihi
-a305	Kesinleştirilmiş bir ayda bu mümkün değildir; o zaman lütfen cari ayı seçin.
-a306	Neden
-a307	örn. yanlış hesap
-a308	Kesinleştirme sırasında alacak dekontu kesin numarasını alır
-a309	Kesinleştirme sırasında fatura kesin numarasını alır
-a310	– sıralı ve boşluksuz olarak.
-a311	Kendi numarasına sahip, {number} numaralı faturaya atıfta bulunan ve tutarları ters işaretli ({v0}) bir iptal faturası oluşturulur. Fatura bundan sonra iptal edilmiş sayılır, muhasebede ters kayıt yapılır. Bu işlem geri alınamaz.
-a312	Değişmemiş ✓ – sağlama toplamı (SHA-256) doğru
-a313	Dikkat: {v0} kesinleştirilmiş sürümden farklı
-a314	Bu taslak geçersiz kılındı; hiçbir zaman numara verilmedi.
-a315	· SHA-256 {v0}…
-a316	Kalemler, tutarlar ve müşteri bilgileri kilitlidir. Not metni, vade ve ödeme linki değiştirilebilir.
-a317	Düzeltme yalnızca iptal faturası veya alacak dekontuyla yapılabilir.
-a318	İptal eden belge:
-a319	İptal faturası
-a320	Tamamı için alacak dekontu düzenlendi. Fatura kapalıdır, alacak dekontları yanında yer alır.
-a321	İlgili belge:
-a322	Sağlama toplamını kontrol et
-a323	Kesinleştirildi ve gönderildi
-a324	Fatura kesinleştirildi
-a325	Not: {v0}
-a326	Alacak dekontu
-a327	kesinleştirme ve gönderme
-a328	Kesinleştir ve gönder
-a329	Şimdi kesinleştir
-a330	Ardından e-postayla şu adrese gönderilir:
-a331	Bundan sonra:
-a332	Kalemler, tutarlar, müşteri bilgileri ve vergi uygulaması kilitlidir (yalnızca not metni ve vade değiştirilebilir).
-a333	Bir sağlama toplamı (SHA-256) ve bir anlık görüntü o anki durumu kayda geçirir.
-a334	Artık silinemez; düzeltmeyi yalnızca iptal faturası veya alacak dekontuyla yapabilirsiniz.
-a335	Henüz eksik olanlar:
-a336	Zorunlu bilgiler eksik (sıkı kontrol açık):
-a337	Lütfen kontrol edin:
-a338	Gönderenin adresini ve vergi numarasını Ayarlar → Faturalar altında tamamlayabilirsiniz.
-a339	İptal faturası oluşturuldu
-a340	İptal faturası oluşturuldu, gönderilemedi: {send_error}
-a341	{number} numaralı faturayı iptal et
-a342	İptal faturası oluştur
-a343	Neden (belgede yer alır)
-a344	örn. yanlış alıcı, hizmet verilmedi
-a345	İptal faturasını hemen e-postayla müşteriye gönder
-a346	Bu fatura için {v0} ödenmiş. İadeyi ayrıca siz yaparsınız.
-a347	Alacak dekontu taslak olarak oluşturuldu
-a348	{number} için alacak dekontu
-a349	Kalan tutar için dekont oluştur
-a350	Alacak dekontunu taslak olarak oluştur
-a351	Alacak dekontuna alınacak kalemleri seçin, miktarı ve fiyatı ayarlayın (pozitif girin; alacak dekontu bunu kesintiye dönüştürür). Alacak dekontunu daha sonra düzenleyebilir, ardından kesinleştirirsiniz. Alacak dekontuna alınabilecek kalan tutar: {v0}.
-a352	Kalem
-a353	Miktar
-a354	Net fiyat (€)
-a355	Net
-a356	Alacak dekontu net {v0} · brüt
-a357	– alacak dekontuna alınabilecek tutardan fazla
-a358	örn. iyi niyet jesti, miktar farkı
-a359	Ödeme kaydedildi
-a360	Ödeme kaydet
-a361	✓ Ödemeyi kaydet
-a362	Açık:
-a363	. Daha küçük bir tutar kısmi ödemedir; fatura bu durumda “kısmen ödendi” olarak kalır.
-a364	Tutar (€)
-a365	Ödeme tarihi
-a366	Müşteri erken ödeme indirimini düştü ({skonto_days} gün içinde ödemede %{v0}); kalan tutar erken ödeme indirimi sayılır
-a367	Ödemeler
-a368	{v0} tarihinde ödendi.
-a369	Erken ödeme indirimi
-a370	geri alındı
-a371	Ödeme
-a372	Ödemeyi geri al
-a373	Ödeme geri alınsın mı? Fatura bundan sonra yeniden açık olur (ödeme, işlem günlüğünde satır olarak kalır).
-a374	Ödeme geri alındı
-a375	Hâlâ açık: {v0}
-a376	Fatura bilgileri
-a377	Ara faturaları düş
-a378	Yalnızca bu müşteriye ait, kesinleştirilmiş ve henüz hiçbir nihai faturada düşülmemiş ara faturalar.
-a379	{number} ({v0}) · {v1}
-a380	Düşülebilecek ara fatura bulunamadı.
-a381	Düşülen:
-a382	· ödenecek kalan {v0}
-a383	Teslim/hizmet tarihi
-a384	… bitiş (teslim/hizmet dönemi, isteğe bağlı)
-a385	Tarih girilmezse fatura tarihi teslim/hizmet tarihi sayılır (faturada da böyle yazar).
+a280	Kayıt sonradan değiştirilemez; hataları ters kayıtla düzeltirsiniz.
+a281	{v0}/{v1} sonuna kadar kesinleştirilmiştir.
+a282	Kayıt tarihi
+a283	Kayıt açıklaması
+a284	örn. ofis malzemesi
+a285	Belge numarası
+a286	Tutar (€, brüt)
+a287	Satırı kaldır
+a288	+ Satır
+a289	Vergi kodu: Hesaplanan ve indirilecek KDV kodlarında tutar brüttür; vergi bu tutarın içinden ayrıştırılır ve vergi hesaplarına kaydedilir (reverse charge: net tutar). Kaydın borç ve alacağı denk olmalıdır; bunu sistem kontrol eder.
+a290	Kayıt {number}
+a291	{v0} · Belge
+a292	Önceki bir kaydın ters kaydı.
+a293	Bu kayıt iptal edildi.
+a294	Girildi: {v0}
+a295	Arşivlenmiş belge
+a296	Her kayıt bir öncekinin hash değerini taşır; böylece her değişiklik fark edilir.
+a297	Hash
+a298	… · önceki
+a299	{number} numaralı kaydı iptal et
+a300	İptal edildi
+a301	İptal et
+a302	silinmez: Borç ve alacağın yer değiştirdiği bir ters kayıt oluşturulur, ikisi de yevmiye defterinde görünmeye devam eder.
+a303	Ters kaydın tarihi
+a304	Kesinleştirilmiş bir ayda bu mümkün değildir; o zaman lütfen cari ayı seçin.
+a305	Neden
+a306	örn. yanlış hesap
+a307	Kesinleştirme sırasında alacak dekontu kesin numarasını alır
+a308	Kesinleştirme sırasında fatura kesin numarasını alır
+a309	– sıralı ve boşluksuz olarak.
+a310	Kendi numarasına sahip, {number} numaralı faturaya atıfta bulunan ve tutarları ters işaretli ({v0}) bir iptal faturası oluşturulur. Fatura bundan sonra iptal edilmiş sayılır, muhasebede ters kayıt yapılır. Bu işlem geri alınamaz.
+a311	Değişmemiş ✓ – sağlama toplamı (SHA-256) doğru
+a312	Dikkat: {v0} kesinleştirilmiş sürümden farklı
+a313	Bu taslak geçersiz kılındı; hiçbir zaman numara verilmedi.
+a314	· SHA-256 {v0}…
+a315	Kalemler, tutarlar ve müşteri bilgileri kilitlidir. Not metni, vade ve ödeme linki değiştirilebilir.
+a316	Düzeltme yalnızca iptal faturası veya alacak dekontuyla yapılabilir.
+a317	İptal eden belge:
+a318	İptal faturası
+a319	Tamamı için alacak dekontu düzenlendi. Fatura kapalıdır, alacak dekontları yanında yer alır.
+a320	İlgili belge:
+a321	Sağlama toplamını kontrol et
+a322	Kesinleştirildi ve gönderildi
+a323	Fatura kesinleştirildi
+a324	Not: {v0}
+a325	Alacak dekontu
+a326	Kesinleştir ve gönder
+a327	Şimdi kesinleştir
+a328	Ardından e-postayla şu adrese gönderilir:
+a329	Bundan sonra:
+a330	Kalemler, tutarlar, müşteri bilgileri ve vergi uygulaması kilitlidir (yalnızca not metni ve vade değiştirilebilir).
+a331	Bir sağlama toplamı (SHA-256) ve bir anlık görüntü o anki durumu kayda geçirir.
+a332	Artık silinemez; düzeltmeyi yalnızca iptal faturası veya alacak dekontuyla yapabilirsiniz.
+a333	Henüz eksik olanlar:
+a334	Zorunlu bilgiler eksik (sıkı kontrol açık):
+a335	Lütfen kontrol edin:
+a336	Gönderenin adresini ve vergi numarasını Ayarlar → Faturalar altında tamamlayabilirsiniz.
+a337	İptal faturası oluşturuldu
+a338	İptal faturası oluşturuldu, gönderilemedi: {send_error}
+a339	{number} numaralı faturayı iptal et
+a340	İptal faturası oluştur
+a341	Neden (belgede yer alır)
+a342	örn. yanlış alıcı, hizmet verilmedi
+a343	İptal faturasını hemen e-postayla müşteriye gönder
+a344	Bu fatura için {v0} ödenmiş. İadeyi ayrıca siz yaparsınız.
+a345	Alacak dekontu taslak olarak oluşturuldu
+a346	{number} için alacak dekontu
+a347	Kalan tutar için dekont oluştur
+a348	Alacak dekontunu taslak olarak oluştur
+a349	Alacak dekontuna alınacak kalemleri seçin, miktarı ve fiyatı ayarlayın (pozitif girin; alacak dekontu bunu kesintiye dönüştürür). Alacak dekontunu daha sonra düzenleyebilir, ardından kesinleştirirsiniz. Alacak dekontuna alınabilecek kalan tutar: {v0}.
+a350	Kalem
+a351	Miktar
+a352	Net fiyat (€)
+a353	Net
+a354	Alacak dekontu net {v0} · brüt
+a355	– alacak dekontuna alınabilecek tutardan fazla
+a356	örn. iyi niyet jesti, miktar farkı
+a357	Ödeme kaydedildi
+a358	Ödeme kaydet
+a359	✓ Ödemeyi kaydet
+a360	Açık:
+a361	. Daha küçük bir tutar kısmi ödemedir; fatura bu durumda “kısmen ödendi” olarak kalır.
+a362	Tutar (€)
+a363	Ödeme tarihi
+a364	Müşteri erken ödeme indirimini düştü ({skonto_days} gün içinde ödemede %{v0}); kalan tutar erken ödeme indirimi sayılır
+a365	Ödemeler
+a366	{v0} tarihinde ödendi.
+a367	Erken ödeme indirimi
+a368	geri alındı
+a369	Ödeme
+a370	Ödemeyi geri al
+a371	Ödeme geri alınsın mı? Fatura bundan sonra yeniden açık olur (ödeme, işlem günlüğünde satır olarak kalır).
+a372	Ödeme geri alındı
+a373	Hâlâ açık: {v0}
+a374	Fatura bilgileri
+a375	Ara faturaları düş
+a376	Yalnızca bu müşteriye ait, kesinleştirilmiş ve henüz hiçbir nihai faturada düşülmemiş ara faturalar.
+a377	{number} ({v0}) · {v1}
+a378	Düşülebilecek ara fatura bulunamadı.
+a379	Düşülen:
+a380	· ödenecek kalan {v0}
+a381	Teslim/hizmet tarihi
+a382	… bitiş (teslim/hizmet dönemi, isteğe bağlı)
+a383	Tarih girilmezse fatura tarihi teslim/hizmet tarihi sayılır (faturada da böyle yazar).
+a384	Vergi uygulaması:
+a385	Standart vergilendirme
+a386	– faturadan alınmıştır, alacak dekontu bunu değiştirmez.

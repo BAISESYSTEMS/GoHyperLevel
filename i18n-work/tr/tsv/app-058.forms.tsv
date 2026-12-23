@@ -1,0 +1,348 @@
+a12422	Formlar ve anketler
+a12423	Müşteri adayları doğrudan CRM'e düşer ve iş akışlarını başlatır
+a12424	Şablonlar
+a12425	+ Form
+a12426	Tür
+a12427	Alanlar
+a12428	Form gönderimleri
+a12429	Değiştirildi
+a12430	Anket
+a12431	Form
+a12432	Aç ↗
+a12433	Şablondan başlayın
+a12434	Boş form
+a12435	Henüz form yok. İletişim formundan NPS anketine, quizden teklif talebine kadar yirmiden fazla hazır şablon var.
+a12436	Yeni form
+a12437	İletişim formu
+a12438	Anket (çok adımlı)
+a12439	← Formlar
+a12440	Form silinsin mi?
+a12441	Tasarım ve akış
+a12442	Puan ve sonuç
+a12443	Ayarlar
+a12444	Analiz
+a12445	Paylaş / Göm
+a12446	Form gönderimleri ({n})
+a12447	— Sayfa sonu —
+a12448	Yukarı
+a12449	Aşağı
+a12450	Yeni alan
+a12451	+ Alan
+a12452	Metin
+a12453	Yazı
+a12454	Kayıt yeri
+a12455	Kişi alanı, özel alan veya yalnızca form gönderimi
+a12456	Yalnızca gönderim
+a12457	Alan anahtarı
+a12458	Seçenekler (her satıra bir tane)
+a12459	İzin verilen dosya türleri (boş = görseller, PDF, Office, ZIP)
+a12460	Yer tutucu
+a12461	Zorunlu alan
+a12462	Alanı kaldır
+a12463	Önizleme (kaydedince güncellenir)
+a12464	Önizleme
+a12465	Ad (dahili)
+a12466	Başlık (herkese açık)
+a12467	Buton metni
+a12468	Teşekkür metni
+a12469	…veya şuraya yönlendir
+a12470	Yeni müşteri adayları için etiketler
+a12471	Fırsat oluşturulacak pipeline
+a12472	– yok –
+a12473	Aşama
+a12474	Her form gönderiminde ekibe e-postayla haber ver
+a12475	Bildirim adresi (boş = firma e-postası)
+a12476	Doğrudan link
+a12477	Herhangi bir web sitesine gömün (WordPress, Wix…)
+a12478	Yükseklik otomatik ayarlanır
+a12479	Kendi hunilerinizde “Form” bloğunu seçin. Sayfadaki UTM parametreleri de kaydedilir.
+a12480	Yanıtlar
+a12481	Henüz form gönderimi yok.
+a12482	PDF
+a12483	İlerlemeyi kaydet: ziyaretçiler sonra devam edebilir
+a12484	Dosya
+a12485	Özel alan: {label}
+a12486	E-posta
+a12487	Telefon
+a12488	Çok satırlı
+a12489	Seçim (açılır liste)
+a12490	Seçim (seçenek düğmesi)
+a12491	Onay kutusu (bir veya birkaç)
+a12492	Tarih
+a12493	Sayı
+a12494	Rıza (GDPR)
+a12495	Dosya yükleme
+a12496	Gizli alan
+a12497	Başlık
+a12498	— Sayfa sonu (anket) —
+a12499	Puanlama (yıldız)
+a12500	Tavsiye (NPS 0–10)
+a12501	Ölçek / Kaydırıcı
+a12502	Görsel seçimi
+a12503	Sıralama (dizme)
+a12504	Tarih aralığı (başlangıç – bitiş)
+a12505	İmza
+a12506	Ödeme (Stripe)
+a12507	Hesaplayıcı (hesaplanan sonuç)
+a12508	+ Koşullu göster…
+a12509	Şu durumda göster:
+a12510	Değer
+a12511	Koşulu kaldır
+a12512	eşittir
+a12513	eşit değildir
+a12514	içerir
+a12515	büyüktür
+a12516	en az
+a12517	küçüktür
+a12518	en fazla
+a12519	dolu
+a12520	boş
+a12521	Kişi: ad
+a12522	Kişi: soyad
+a12523	Kişi: ad soyad
+a12524	Kişi: e-posta
+a12525	Kişi: telefon
+a12526	Kişi: firma
+a12527	Kişi: adres
+a12528	Kişi: şehir
+a12529	Kişi: posta kodu
+a12530	Kişi: web sitesi
+a12531	Sorunun altındaki not (isteğe bağlı)
+a12532	Yıldız sayısı
+a12533	0'dan (“hiç olası değil”) 10'a kadar ölçek. Analizde 9–10 destekleyen, 0–6 eleştiren sayılır.
+a12534	Sol yazı
+a12535	Olası değil
+a12536	katılmıyorum
+a12537	Sağ yazı
+a12538	Çok olası
+a12539	katılıyorum
+a12540	Başlangıç
+a12541	Bitiş
+a12542	Adım aralığı
+a12543	Görünüm
+a12544	Dokunarak seçilen sayı sırası
+a12545	Kaydırıcı
+a12546	En küçük değer (isteğe bağlı)
+a12547	En büyük değer (isteğe bağlı)
+a12548	Birden fazla görsel seçilebilsin
+a12549	Her seçeneğe görsel
+a12550	Seçenekler yukarıda (her satıra bir tane). Görseller: web adresi (https://-Adresse) veya yüklenen dosya.
+a12551	Yukarıya seçenekleri girin, ardından her birine görsel ekleyebilirsiniz.
+a12552	Ziyaretçiler seçenekleri (yukarıda, her satıra bir tane) sürükleyerek veya ok tuşlarıyla taşıyarak kendi sıralarına dizer.
+a12553	Görsel olarak elle çizilmiş imza (PNG, en fazla 200 KB). Form gönderiminde görürsünüz.
+a12554	İki tarih: başlangıç ve bitiş. Formüllerde gün sayısı olarak geçer (iki gün de dahil).
+a12555	Ödemesi alınacak ürün
+a12556	Ürünleri Ciro → Ürünler bölümünden oluşturursunuz. Form gönderildikten sonra Stripe ödeme sayfası açılır.
+a12557	– ürün seçin –
+a12558	ay
+a12559	yıl
+a12560	Stripe henüz bağlı değil (Ayarlar → Stripe). O zamana kadar form gönderimi kaydedilir ama ödeme alınmaz.
+a12561	Ürün olmadan form neyin ödeneceğini bilemez.
+a12562	Formül
+a12563	Diğer soruların alan anahtarlarıyla (aşağıdaki butonlar ekler), örn. adet * 12,5, veya “Puan ve sonuç” altındaki değişkenlerle hesap yapar.
+a12564	adet * fiyat * 1.19
+a12565	Kullanılabilir değerler
+a12566	Puan durumu
+a12567	Gösterim
+a12568	Euro tutarı
+a12569	Yüzde
+a12570	+ − * / % işlemleri, parantezler, karşılaştırmalar (
+a12571	koşul ? doğruysa : değilse
+a12572	ile min, max, sum, avg, round, floor, ceil, abs, sqrt, pow ve if(koşul, doğruysa, değilse) kullanılabilir. Ondalık sayılar nokta veya virgülle yazılır; işlev bağımsız değişkenlerini “, ” (virgül ve boşluk) ile ayırın.
+a12573	toplam puandır. Sonuç, sorunun altında anında görünür.
+a12574	Analiz için puanlar
+a12575	Puan: {option}
+a12576	Önce seçenekleri girin.
+a12577	Sayının puandaki ağırlığı
+a12578	Yanıt × ağırlık puana eklenir. Boşsa sayılmaz.
+a12579	sayılmaz
+a12580	Formüllerde ve sonuçlarda puanın adı
+a12581	Atlamalar (mantık)
+a12582	Sayfa {n}: {first}
+a12583	Son (gönder)
+a12584.one	{n} yıldız
+a12584.other	{n} yıldız
+a12585	Atlama yoksa sıradaki soruya geçilir. Atlama varsa yanıt, doğrudan sonraki bir soruya veya sona götürür.
+a12586	Yanıt şuysa:
+a12587	– değer –
+a12588	şuraya geç:
+a12589	Atlamayı kaldır
+a12590	+ Atlama
+a12591	Klasik düzende sayfadan sayfaya atlanır (sorular arasında sayfa sonu). Sorudan soruya atlamak için “Sorular teker teker” düzenini seçin.
+a12592	Form şablondan oluşturuldu
+a12593	Form şablonları
+a12594	Şablon ara …
+a12595	Şablon ara
+a12596	Kategori
+a12597	Uygun şablon yok.
+a12598	Soru soru
+a12599	Klasik
+a12600.one	{n} alan
+a12600.other	{n} alan
+a12601	Şablonu kullan
+a12602	{name}: ürün seçin
+a12603	Bu şablonda bir ödeme alanı var. Hangi ürünün ödemesi alınsın?
+a12604	Önce Ciro → Ürünler bölümünden bir ürün oluşturun.
+a12605	Form oluştur
+a12606	Genel
+a12607	Koçluk
+a12608	Etkinlikler
+a12609	Zanaat ve hizmet
+a12610	Pazarlama
+a12611	Personel
+a12612	Mağaza
+a12613	Destek
+a12614	Anketler
+a12615	Satış
+a12616	Sorular teker teker
+a12617	Atlamalar
+a12618	Puan ve analiz
+a12619	Hesaplayıcı
+a12620	Ödeme
+a12621	Düzen ve akış
+a12622	Düzen
+a12623	Klasik: bir sayfadaki tüm sorular alt alta
+a12624	Sorular teker teker: büyük, klavyeyle ve yumuşak geçişlerle
+a12625	Ziyaretçiler Enter (ileri), seçim sorularında A–Z harfleri ve Alt + ok tuşlarını kullanır. Atlamalar (“mantık”) bu durumda sorudan soruya işler.
+a12626	İlerleme çubuğunu göster
+a12627	Seçimden sonra otomatik olarak sıradaki soruya geç
+a12628	Hoş geldiniz
+a12629	Başlayalım
+a12630	İlk sorudan önce karşılama ekranı
+a12631	Buton
+a12632	Puanlar ve değişkenler
+a12633	Seçim sorusundaki her seçenek puan verebilir (alanda “Analiz için puanlar” altında), sayılar bir ağırlıkla hesaba katılabilir. Toplamın adı
+a12634	. Özel değişkenler bununla hesaplamayı sürdürür, örn.
+a12635	Değişken adı
+a12636	Değişkeni kaldır
+a12637	+ Değişken
+a12638	değer
+a12639	Sonuçlar
+a12640	Ziyaretçiler bir değişkenin değerine göre gönderimden sonra farklı bir sonuç görür, etiket alır veya yönlendirilir. Uyan ilk satır geçerlidir. Metinlerde
+a12641	ifadesi değeri ekler.
+a12642	Gönderimden sonra hesaplanan değerleri göster (puan, değişkenler)
+a12643	Eğer
+a12644	en az
+a12645	en fazla
+a12646	Sonucu kaldır
+a12647	Yönlendirme adresi (isteğe bağlı)
+a12648	Kişiye eklenecek etiket (isteğe bağlı)
+a12649	örn. quiz:uzman
+a12650	+ Sonuç
+a12651	İş akışlarını “Form puanlandı” (
+a12652	) ve ödeme alanlarında “Form ödemesi yapıldı” (
+a12653	Kart üzerinde metin: kontrast {ratio} : 1. En az 4,5 : 1 rahat okunur.
+a12654	Arka plan üzerinde metin: kontrast {ratio} : 1. En az 4,5 : 1 rahat okunur.
+a12655	Buton: kontrast {ratio} : 1. En az 4,5 : 1 rahat okunur.
+a12656	Kart üzerinde vurgu rengi: kontrast {ratio} : 1. İşaretlemeler için en az 3 : 1 gerekir.
+a12657	Tasarım önizlemesi
+a12658	Size nasıl yardımcı olabiliriz?
+a12659	A · Danışmanlık
+a12660	B · Teklif
+a12661	İleri
+a12662	Tasarım
+a12663	Tasarım şablonları
+a12664	Yazı tipi
+a12665	Sistem yazı tipi
+a12666	Vurgu (butonlar, seçim)
+a12667	Kart / Soru
+a12668	Arka plan
+a12669	Standart
+a12670	Koyu
+a12671	Minimal
+a12672	Sıcak
+a12673	Okyanus
+a12674	Orman
+a12675	Pastel
+a12676	Zarif
+a12677	Yüksek kontrast
+a12678	Canlı renkli
+a12679	Serif (kitap)
+a12680	Yuvarlak
+a12681	Hümanist
+a12682	Daktilo
+a12683	Hizalama
+a12684	Sola hizalı
+a12685	Ortalanmış
+a12686	Okunabilirliğe göre otomatik olarak siyah veya beyaz.
+a12687	otomatik
+a12688	Yuvarlaklık: {n} px
+a12689	Yuvarlaklık
+a12690	Arka plan görseli (isteğe bağlı)
+a12691	Karartma: %{n}
+a12692	Görsel üzerindeki metnin okunmasını kolaylaştırır.
+a12693	Karartma
+a12694	Okunabilirlik
+a12695	Önizleme renkleri, yazı tipini ve yuvarlaklığı hemen gösterir. Gerçek form (kaydettikten sonra):
+a12696	Form önizlemesi
+a12697	Turnstile anahtarları kaydedildi
+a12698	Spam koruması
+a12699	Gizli bir honeypot alanı her zaman açıktır ve ziyaretçiye hiçbir yük getirmez. Ayrıca kendi Cloudflare anahtarlarınızla göze batmayan bir captcha olan Cloudflare Turnstile'ı açabilirsiniz.
+a12700	Bu formda Turnstile iste
+a12701	Bunun için önce aşağıya anahtarları girin.
+a12702	Turnstile anahtarları (bu müşterinin tüm formları için)
+a12703	Site key
+a12704	Cloudflare panelinde Turnstile altında bulunur.
+a12705	Secret key
+a12706	Kaydedildi ({hint}). Korumak için boş bırakın.
+a12707	Şifrelenmiş olarak saklanır ve bir daha gösterilmez.
+a12708	Anahtarları kaydet
+a12709	Anahtarlar kaldırılsın mı? Turnstile tüm formlarda kapatılır.
+a12710	Anahtarlar kaldırıldı
+a12711	Anahtarları kaldır
+a12712	Gizlilik: Turnstile şu adresten bir betik yükler:
+a12713	ve bu sırada IP adresini Cloudflare'e iletir. Bunu çerez/rıza bandınıza (“zorunlu” veya güvenlik kategorisi) ve gizlilik politikanıza ekleyin. Cloudflare'e ulaşılamazsa form hiçbir şey kabul etmez (sessizce geçiş yoktur).
+a12714	Son 7 gün
+a12715	Son 30 gün
+a12716	Son 90 gün
+a12717	Son 180 gün
+a12718	Bu formun tüm görüntülenme verileri silinsin mi? Form gönderimleri kalır.
+a12719	Analiz sıfırlandı
+a12720	Analizi sıfırla
+a12721	Görüntülenme
+a12722	başladı
+a12723	gönderdi
+a12724	Tamamlama oranı
+a12725	Yarıda bırakma
+a12726	ort. gönderme süresi
+a12727	Bu dönemde henüz görüntülenme yok. Ziyaretçiler formu açtıkça analiz dolar.
+a12728	En çok “{label}” sorusunda bırakılıyor ({n}×).
+a12729	En uzun süren: “{label}” (ort. {time}).
+a12730	Huni
+a12731	Açıldı
+a12732	Başlandı
+a12733	Gönderildi
+a12734	Soru bazında
+a12735	Soru
+a12736	Görüldü
+a12737	Yanıtlandı
+a12738	Burada bırakan
+a12739	Ort. süre
+a12740	Günlük
+a12741	Günlük görüntülenme ve form gönderimi
+a12742	{day}: {opened} görüntülenme, {submitted} form gönderimi
+a12743	Gizlilik dostu sayım: çerez ve IP adresi kullanılmaz, her görüntülenmeye rastgele bir ziyaret kimliği verilir. “Do Not Track” ve “Global Privacy Control” dikkate alınır. Görüntülenme verileri 180 gün sonra silinir.
+a12744	{m} dk. {s} sn.
+a12745	Puan
+a12746	Ödendi
+a12747	Ödeme bekliyor
+a12748	{time} içinde dolduruldu
+a12749	Reklam rızası
+a12750	Bir form gönderimi, ancak bu açıksa ve kişi “Rıza” alanını kendisi işaretlediyse bülten veya reklam rızası sayılır. Alanın metni, kanıt olarak zaman, kaynak ve kısaltılmış IP ile saklanır. Alışılmış “Verilerimin işlenmesini kabul ediyorum” kutusu bunun için yeterli değildir.
+a12751	Bu form e-posta reklamı için rıza alır
+a12752	Formda henüz “Rıza (GDPR)” türünde bir alan yok; bu alan olmadan hiçbir şey kaydedilmez. “Alanlar” altından bir tane ekleyin ve reklam metnini yazın, örn. “Bülteni almak istiyorum ve istediğim zaman abonelikten çıkabilirim.”
+a12753	Reklam rızası hangi alanda?
+a12754	İlk rıza alanı
+a12755	Ne için
+a12756	Bülten
+a12757	Reklam ve teklifler
+a12758	Ayrıca şunlar için
+a12759	Bunun için formda kişinin telefon numarası bulunmalı. Alanın metni kanalı belirtmeli.
+a12760	SMS reklamı
+a12761	WhatsApp reklamı
+a12762	Çift onay (double opt-in)
+a12763	Rıza geçerli olmadan önce linkli bir onay e-postası gönderilir. Varsayılan seçim Ayarlar → Rıza ve hukuk altındadır.
+a12764	Ayarlardaki gibi
+a12765	Her zaman iste
+a12766	İsteme
+a12767	Değişken {name}

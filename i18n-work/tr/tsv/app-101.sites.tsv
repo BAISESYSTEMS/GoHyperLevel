@@ -1,0 +1,358 @@
+a20593	Arama alanını göster (arama açıksa)
+a20594	Dil değiştiriciyi göster
+a20595	Menüler
+a20596	üst ve alt bilgi için gezinme
+a20597	“{name}” menüsü
+a20598	“{name}” menüsü silinsin mi?
+a20599	Menüyü sil
+a20600	Yeni menü (ad)
+a20601	main, footer …
+a20602	Menü oluştur
+a20603	Alt bilgi
+a20604	menüler, linkler ve hukuki bilgiler içeren sütunlar
+a20605	Alt bilgiyi göster (künye, gizlilik ve çerez ayarları linkleriyle)
+a20606	Metin (örn. © 2026 Firma)
+a20607	{n}. sütun: başlık
+a20608	Özel linkler
+a20609	Sütunu kaldır
+a20610	+ Sütun
+a20611	Diller
+a20612	birden fazla dilde sayfalar, Google için hreflang
+a20613	Varsayılan dil (kod)
+a20614	{n}. dil: kod
+a20615	{n}. dil: ad
+a20616	{n}. dili kaldır
+a20617	+ Dil
+a20618	Bir sayfanın çevirisini düzenleyicide “Sayfa düzeni” altından oluşturursunuz; çeviri aynı grup anahtarını alır ve hreflang ile ilişkilendirilir.
+a20619	Arama ve hata sayfası
+a20620	Site içi aramayı aç (/search sayfası, üst bilgide arama alanı)
+a20621	Özel 404 sayfası
+a20622	Bu web sitesinde, bir yol bulunamadığında gösterilecek sayfa. Seçim yapılmazsa sitenin tasarımında sade bir not görünür.
+a20623	Varsayılan not
+a20624	Sayfa bulunamadı
+a20625	çerezsiz, rıza gerektirmez
+a20626	Sayfa görüntülenmelerini, sayfada kalma süresini ve adım başına dönüşümleri say
+a20627	“Do Not Track” ve Global Privacy Control tercihlerine uy
+a20628	Saklama süresi, gün (30–730)
+a20629	Ziyaretçiler yalnızca her gün değişen bir hash ile sayılır (çerez yok, IP adresi saklanmaz). Yine de erişim ölçümünden gizlilik politikanızda bahsedin.
+a20630	Değişikliklerinizle önizleme
+a20631	Tasarım önizlemesi
+a20632	Koleksiyonlar
+a20633	+ Yeni koleksiyon
+a20634	Koleksiyon, kendine özgü alanları olan benzer içeriklerin listesidir: ekip, projeler, ürünler, müşteri yorumları, açık pozisyonlar. Kayıtları bir kez girersiniz; web sitesi onları liste halinde gösterir (“Koleksiyon” bloğu) ve her kayda kendi adresi olan ayrı bir sayfa verir. Kayıtlar site haritasında ve site içi aramada yer alır.
+a20635	İlk koleksiyonu oluştur
+a20636	Henüz koleksiyon yok.
+a20637	{n} yayınlandı
+a20638	Toplam {n}
+a20639.one	{n} alan
+a20639.other	{n} alan
+a20640	Yeni koleksiyon
+a20641	Koleksiyon şablonu
+a20642	Alanlar:
+a20643	Listenin yolunu da belirler, örn. /team.
+a20644	örn. Referanslar
+a20645	Örnek kayıtlar oluştur (göz atmak için; sonra kendi verilerinizle değiştirin)
+a20646	← Tüm koleksiyonlar
+a20647	Listeyi görüntüle ↗
+a20648.one	“{name}” koleksiyonu {n} kaydıyla birlikte silinsin mi? Onu gösteren bloklar boş kalır.
+a20648.other	“{name}” koleksiyonu {n} kaydıyla birlikte silinsin mi? Onu gösteren bloklar boş kalır.
+a20649	Koleksiyon silindi
+a20650	Kayıtlar ({n})
+a20651	Alanlar
+a20652	Liste ve detay sayfası
+a20653	Ara …
+a20654	Kayıtlarda ara
+a20655	Tüm durumlar
+a20656	Yayınlandı
+a20657	Henüz kayıt yok.
+a20658	Durum
+a20659	Görüntülenme
+a20660	(başlıksız)
+a20661	Yayından kaldır
+a20662	Yayınla
+a20663	Taslak olarak çoğaltıldı
+a20664	Çoğalt
+a20665	Sil: {item}
+a20666	“{name}” silinsin mi?
+a20667	– seçin –
+a20668	Etiket + Enter
+a20669	– ürün yok –
+a20670	– yok –
+a20671	https://… veya /yol
+a20672	Yeni: {kind}
+a20673	Düzenle: {kind}
+a20674	Yol (boş = başlıktan)
+a20675	Adres: {path}
+a20676	otomatik oluşturulur
+a20677	Taslak, görünmüyor
+a20678	Alanlar, her kayıtta neleri dolduracağınızı belirler.
+a20679	Anahtar (örn.
+a20680	) şablonlardaki yer tutucudur:
+a20681	Kayıt eklendikten sonra bir alanın türünü artık değiştiremezsiniz.
+a20682	Anahtar
+a20683	Tür
+a20684	Seçenekler (her satıra bir tane)
+a20685	Zorunlu alan
+a20686	Filtre olarak sun
+a20687	+ Alan
+a20688	Alanlar kaydedildi
+a20689	Alanları kaydet
+a20690	Sıra
+a20691	Yayınlama
+a20692	Sütunlar (ızgara)
+a20693	Sayfa başına kayıt
+a20694	Sıralama ölçütü
+a20695	Başlık alanı
+a20696	Görsel alanı
+a20697	– yok –
+a20698	Kısa metin alanı
+a20699	Karttaki ek bilgiler (en fazla üç alan)
+a20700	Listenin üstündeki giriş metni
+a20701	Ayrı liste sayfası {path}
+a20702	Her kayıt için ayrı sayfa {path}
+a20703	Site haritasına ve site içi aramaya ekle
+a20704	Listenin SEO başlığı
+a20705	Listenin SEO açıklaması
+a20706	Ayarları kaydet
+a20707	Detay sayfası şablonu
+a20708	Her kaydın sayfası böyle görünür. Çift süslü parantez içindeki metinler kaydın değerleriyle değiştirilir:
+a20709	Ürün alanları:
+a20710	Önce bir sayfa oluşturun.
+a20711	{name} – detay sayfası
+a20712	Detay sayfası varsayılan şablona sıfırlansın mı?
+a20713	Sıfırlandı
+a20714	Varsayılan şablon
+a20715	Metin (tek satır)
+a20716	Uzun metin (Markdown)
+a20717	E-posta
+a20718	Telefon
+a20719	Tarih
+a20720	Evet/Hayır
+a20721	Seçim
+a20722	Etiketler
+a20723	Ürün (satın alma butonu)
+a20724	Değerlendirme (1–5 yıldız)
+a20725	Yönlendirme oluşturuldu
+a20726	Yeni yönlendirme
+a20727	Kaynak, bu web sitesinin bir yolu (
+a20728	) veya sonunda yıldız olan bir kalıptır (
+a20729	). Hedefte
+a20730	(veya
+a20731	), yıldızın yakaladığı kısmın yerini tutar:
+a20732	. Hedef bir yol veya https adresidir.
+a20733	Nereden (yol)
+a20734	/eski-sayfa veya /blog/*
+a20735	Nereye (yol veya adres)
+a20736	/yeni-sayfa veya https://…
+a20737	Adres parametrelerini (?utm_source=…) koru
+a20738	Liste içe aktar
+a20739	Kurallar
+a20740	{n}/{max} · ilk eşleşen kural geçerlidir, tam yollar kalıplardan önce gelir
+a20741	Henüz yönlendirme yok.
+a20742	Nereden
+a20743	Nereye
+a20744	Kalıp
+a20745	Bu yolda bir sayfa var. Sayfa önceliklidir, yönlendirme devreye girmez.
+a20746	son: {date}
+a20747	Yönlendirmeyi sil: {path}
+a20748	{path} yolundan yapılan yönlendirme silinsin mi?
+a20749	Test et
+a20750	Bir yol girin
+a20751	Kural
+a20752	) şuraya yönlendiriyor:
+a20753	Hiçbir kural eşleşmiyor; sayfa normal şekilde sunulur (veya 404 sayfası gösterilir).
+a20754	Bulunamayan adresler
+a20755	Listeyi temizle
+a20756	Ziyaretçilerin açmaya çalıştığı ama var olmayan adresler, çoğu zaman eski linkler. Tek tıklamayla yönlendirin.
+a20757	Bekleyen bir şey yok.
+a20758	{n}× · son: {date}
+a20759	Yönlendir …
+a20760	{path} adresini listeden kaldır
+a20761	Yönlendirmeleri içe aktar
+a20762	{created} oluşturuldu, {skipped} atlandı, {errors} hata
+a20763	{created} oluşturuldu, {skipped} atlandı
+a20764	İçe aktar
+a20765	Her satıra bir yönlendirme:
+a20766	veya
+a20767	(virgül veya sekme de olur, örneğin bir tablodan). Şu işaretle başlayan satırlar:
+a20768	yorum sayılır.
+a20769	/eski-sayfa /yeni-sayfa\n/blog/* /dergi/$1 301\n/teklif https://example.com/angebot 302
+a20770	Yönlendirmeyi düzenle
+a20771	Adres parametrelerini koru
+a20772	301 – kalıcı (Google yeni adresi benimser)
+a20773	302 – geçici
+a20774	307 – geçici, yöntem korunur
+a20775	308 – kalıcı, yöntem korunur
+a20776	/eski-sayfa
+a20777	/dergi/$1
+a20778	/eski /yeni
+a20779	/eski /yeni 302
+a20780	Her bulgu bir puan düşürür. 100, otomatik kontrol edilebilen her şeyin yolunda olduğu anlamına gelir.
+a20781.one	{n} hata
+a20781.other	{n} hata
+a20782.one	{n} uyarı
+a20782.other	{n} uyarı
+a20783.one	{n} not
+a20783.other	{n} not
+a20784	Uyarı
+a20785	Not
+a20786	Sorun bulunmadı.
+a20787	Nasıl düzeltilir:
+a20788	Bloğa git
+a20789	Kontrol ediliyor …
+a20790	Erişilebilirliği kontrol et
+a20791	“Barrierefreiheit” sayfası oluşturuldu
+a20792	Erişilebilirlik (BFSG)
+a20793	Yeniden kontrol et
+a20794	Alternatif metinler, kontrastlar, başlık sırası, form etiketleri, link metinleri, sayfa dili ve içeriğe atlama linki kontrol edilir. Otomatik testler olası sorunların yaklaşık üçte birini bulur; “Elle kontrol” listesi bunları tamamlar.
+a20795	Tüm web sitesi
+a20796	Sayfayı düzenle
+a20797	Elle kontrol
+a20798	Erişilebilirlik beyanı
+a20799	BFSG, 28 Haziran 2025'ten beri online ticaret, tüketicilere yönelik randevu ve ödeme adımları ile belirli hizmetler için geçerlidir. Mikro işletmeler (10'dan az çalışan ve en fazla 2 Mn € ciro) hizmetlerde muaftır. Bu, firma bilgileriniz ve kontrol sonuçlarından oluşturulan bir taslaktır; gerekirse hukuki açıdan inceletin.
+a20800	Taslağı görüntüle
+a20801	Yayınlanan beyan ↗
+a20802	Erişilebilirlik beyanı – taslak
+a20803	Markdown olarak kopyala
+a20804	Yayınlanan sayfayı değiştir
+a20805	“Barrierefreiheit” sayfası olarak oluştur
+a20806	Eksik bilgiler var:
+a20807	Bunları “Rıza ve hukuk” altına girin ve taslağı yeniden oluşturun.
+a20808	Beyan önizlemesi
+a20809	CSV indir
+a20810	7 gün
+a20811	30 gün
+a20812	90 gün
+a20813	12 ay
+a20814	Bu web sitesi için sayım kapalı (Tasarım → İstatistikler). Yeni veri eklenmiyor.
+a20815	Ziyaretçiler
+a20816	Dönüşümler
+a20817	Ziyaretçilerin {pct} kadarı
+a20818	Son adıma ulaşanlar
+a20819	ilk sayfadan
+a20820	yalnızca bir sayfa
+a20821	Ciro (sayfalardaki satın almalar)
+a20822	İlişkilendirme: {amount} (son temas)
+a20823	Seçilen dönemde henüz görüntülenme yok. Ziyaretçiler çerezsiz ve rıza gerekmeden sayılır; botlar ve “Do Not Track” kullanan ziyaretçiler sayılmaz.
+a20824	Huni adımları
+a20825.one	{n} ziyaretçi, ilk sayfanın {pct} kadarı
+a20825.other	{n} ziyaretçi, ilk sayfanın {pct} kadarı
+a20826.one	{n} ziyaretçi
+a20826.other	{n} ziyaretçi
+a20827	Sayfada ort. {time}
+a20828	Ort. %{n} kaydırıldı
+a20829	dönüşüm
+a20830	A/B testi “{name}”
+a20831	sona erdi
+a20832	önde: {name}
+a20833	Varyant
+a20834	Oran
+a20835	Artış (uplift)
+a20836	Henüz az ziyaretçi var; sonuç güvenilir değil.
+a20837	{n} kişi devam ediyor ({pct})
+a20838	{pct} ayrılıyor
+a20839	“Devam”, aynı gün huninin daha sonraki bir sayfasını gören ziyaretçileri sayar. Dönüşümler bu sayfadan başlayan formlar, randevular ve satın almalardan gelir.
+a20840	Günlük ziyaretçi
+a20841	{day}: {visitors} ziyaretçi, {conversions} dönüşüm
+a20842	Kaynaklar ve cihazlar
+a20843	İlişkilendirmeye göre ciro
+a20844	Kişileri CRM'e bu huni üzerinden gelen ödenmiş faturalar (Stripe dahil); modele göre ilk veya son temasa yazılır (Reklam → İlişkilendirme).
+a20845	Model
+a20846	Müşteri adayları
+a20847	Kazanılan fırsatlar
+a20848	Ciro
+a20849	İlk temas
+a20850	Son temas
+a20851	Sayım çerez kullanmadan yapılır: adres ve tarayıcıdan üretilen, her gün değişen bir hash kullanılır, adresin kendisi asla saklanmaz; saklama süresi {n} gün. Erişim ölçümünden gizlilik politikanızda bahsedin.
+a20852	Formlar
+a20853	Randevular
+a20854	Satın almalar
+a20855	Tamamdır, web siteniz hazır
+a20856	Web sitesine git
+a20857	şablondan oluşturuldu:
+a20858	yeni bir form
+a20859.one	örnek kayıtlı {n} koleksiyon
+a20859.other	örnek kayıtlı {n} koleksiyon
+a20860	Künye ve gizlilik politikası firma bilgilerinizden oluşturuldu ({kinds}).
+a20861	Henüz eksik olanlar:
+a20862	Metinleri, görselleri ve renkleri düzenleyicide değiştirirsiniz. Örnek metinler yer tutucudur, lütfen kendi metinlerinizi yazın.
+a20863	Şablon: {name}
+a20864	Şablonlar
+a20865	Ara: koç, restoran, webinar …
+a20866	Şablonlarda ara
+a20867	Siteler ve huniler
+a20868	Yalnızca web siteleri
+a20869	Yalnızca huniler
+a20870	Kategoriler
+a20871	Tümü ({n})
+a20872	{name} şablonunu görüntüle
+a20873	Aramaya uyan şablon yok.
+a20874	← Tüm şablonlar
+a20875	Şablon sayfası
+a20876	Önizleme: {name}
+a20877	Web sitenizin adı
+a20878	örn. Yılmaz Koçluk
+a20879	Seçim yapmazsanız şablon, rıza alanı olan uygun bir form oluşturur.
+a20880	Yeni form oluştur
+a20881	İlk takvimi kullan
+a20882	Henüz takvim yok, sonra seçin
+a20883	Faturalar → Ürünler altındaki ürün; satın alma butonu Stripe bağlanınca görünür.
+a20884	Sonra seç
+a20885	Örnek kayıtlar oluştur (ekip, projeler, yorumlar …)
+a20886	Hukuki sayfaları ({pages}) firma bilgilerinden oluştur
+a20887	Künye
+a20888	Gizlilik
+a20889	Cayma hakkı
+a20890	Bu şablonun kullandıkları:
+a20891	bir form
+a20892	bir takvim
+a20893	bir ürün
+a20894	Oluşturuluyor …
+a20895	Web sitesi oluştur
+a20896	Huni oluştur
+a20897	Sonradan her şeyi düzenleyicide değiştirebilirsiniz. Örnek metinler yer tutucudur.
+a20898	Blog ayarları
+a20899	Blog sayfasının başlığı
+a20900	Giriş metni (Google için de)
+a20901	Şu konularda ipuçları …
+a20902	Sayfa başına yazı
+a20903	Yayınlandı 🎉
+a20904	Yayın tarihi: {date}
+a20905	Taslak kaydedildi
+a20906	Kaydedilmemiş değişiklikler silinsin mi?
+a20907	← Tüm yazılar
+a20908	Görüntüle ↗
+a20909	Önizleme linki ↗
+a20910	Şimdi yayınla
+a20911	Adres
+a20912	Kısa açıklama
+a20913	Genel bakışta, başlığın altında ve RSS akışında görünür. Boş = metnin başlangıcı.
+a20914	Kapak görseli
+a20915	## Ara başlık\n\nMetniniz …
+a20916	Yazar
+a20917	Planlandı
+a20918	Yayın tarihi
+a20919	Tarih (boş = şimdi)
+a20920	Planlanan yazılar belirlenen zamanda otomatik yayına girer.
+a20921.one	Şimdiye kadar {n} görüntülenme.
+a20921.other	Şimdiye kadar {n} görüntülenme.
+a20922	SEO ve sosyal medya
+a20923	Google için başlık
+a20924	{n}/{max} karakter
+a20925	Google için açıklama
+a20926	Sosyal medya görseli (boş = kapak görseli)
+a20927	“{name}” yazısı silinsin mi?
+a20928	+ Yeni yazı
+a20929	Yayınlandı ({n})
+a20930	Planlandı ({n})
+a20931	Taslaklar ({n})
+a20932	Blogu görüntüle ↗
+a20933	RSS linkini kopyala
+a20934	Ayarlar
+a20935	Herkese açık adres:
+a20936	– bloga sayfalarınızdan link verin, örneğin bir butonla veya alt bilgide
+a20937	“blog” yoluna sahip sayfa blogun arkasında kalıyor; ikisine de ihtiyacınız varsa sayfayı yeniden adlandırın.
+a20938	Gönderi
+a20939	değiştirildi: {date}
+a20940	İlk yazıyı yazın
+a20941	Bu durumda yazı yok.

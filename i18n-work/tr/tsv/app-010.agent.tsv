@@ -1,136 +1,136 @@
-a2434	Salt okunur
-a2435	Değişiklikten önce sor
-a2436	Randevu al
-a2437	Otonom
-a2438	çalışıyor
-a2439	tamamlandı
-a2440	engellendi
-a2441	bekliyor
-a2442	çalıştırılmadı
-a2443	çalışıyor …
-a2444	Hata
-a2445	engellendi (salt okunur)
-a2446	reddedildi
-a2447	onaya sunuldu
-a2448	açık
-a2449	Geri al: {label}
-a2450	Geri al
-a2451	Girdiler
-a2452	Sonuç
-a2453	İş akışı
-a2454	Zamanlama
-a2455	Otomatik yanıt
-a2456	Uygulama
-a2457	MCP
-a2458	Odak
-a2459	Onay
-a2460	Dışarıya gider veya geri alınamaz, lütfen kontrol edin
-a2461	Bir değişiklik var, lütfen onaylayın
-a2462	Alıcı
-a2463	Çalıştır
-a2464	Reddet
-a2465	evet
-a2466	hayır
-a2467	Bilgi (CC)
-a2468	Konu
-a2469	Metin
-a2470	Mesaj
-a2471	Ad
-a2472	Başlık
-a2473	Ad
-a2474	Soyad
-a2475	E-posta
-a2476	Telefon
-a2477	Firma
-a2478	Tutar
-a2479	Değer
-a2480	Toplam (cent)
-a2481	Fiyat (cent)
-a2482	Son tarih
-a2483	Başlangıç
-a2484	Bitiş
-a2485	Tarih
-a2486	Durum
-a2487	Etiketler
-a2488	Etiket
-a2489	Kanal
-a2490	Açıklama
-a2491	Notlar
-a2492	Not
-a2493	Kişi
-a2494	Fırsat
-a2495	Pipeline
-a2496	Aşama
-a2497	Fatura
-a2498	Sorumlu
-a2499	Sunucuya bağlanılamıyor. Ağınızı kontrol edip tekrar deneyin.
-a2500	Oturumunuzun süresi doldu, lütfen yeniden giriş yapın.
-a2501	Sunucu şu anda yanıt vermiyor. Birazdan tekrar deneyin.
-a2502	Yeniden gönder
-a2503	Durduruldu.
-a2504	Anlayamadım, lütfen tekrar söyleyin.
-a2505	{name}: en fazla 8 MB
-a2506	Not: Seçilen model görselleri göremez.
-a2507	Bridge: başlatılıyor …
-a2508	Bridge: {device} bekleniyor …
-a2509	Bridge: bilgisayarınız bekleniyor …
-a2510	Bridge: {device} üzerinde çalışıyor (aboneliğiniz)
-a2511	Bridge: bilgisayarınızda çalışıyor (aboneliğiniz)
-a2512	Açıldı: {name}
-a2513	AI ajanı
-a2514	HyperLevel Agent
-a2515	Ajan seç
-a2516	Geçmiş
-a2517	Yeni sohbet
-a2518	Küçült
-a2519	Tam ekran
-a2520	Kapat (Esc)
-a2521	Kapat
-a2522	Bu sohbetin modeli
-a2523	Model seç
-a2524	Varsayılan
-a2525	Aboneliğim (Bridge)
-a2526	model yok
-a2527	Bridge üzerinden aboneliğim
-a2528	Bridge üzerinden aboneliğim (çevrimdışı)
-a2529	Bu konuşma ChatGPT aboneliğinizi kullanıyor; kullanımı ve limitleri ChatGPT'de yönetirsiniz
-a2530	ChatGPT aboneliğiniz · kullanım ↗
-a2531	Güvenlik modu
-a2532	Bağlam da gönderiliyor, kapatmak için tıklayın
-a2533	Bağlam kapatıldı
-a2534	Sayfa: {name}
-a2535	Konuşmalarınız
-a2536	Henüz konuşma yok.
-a2537	sizi bekliyor
-a2538	Sil
-a2539	Henüz AI modeli bağlanmadı.
-a2540	Ayarlar → AI sağlayıcıları
-a2541	Bridge
-a2542	bir anahtar girin (OpenAI, Anthropic, Gemini, OpenRouter, Groq, Ollama …) veya kendi ChatGPT/Claude aboneliğinizi şununla kullanın:
-a2543	Kaldır: {name}
-a2544	Veya başka bir şey yazın …
-a2545	{name} için bir soru veya görev yazın …
-a2546	Ajana sorun veya bir görev verin …
-a2547	Ajana mesaj
-a2548	Dosya ekle (CSV, görsel, metin)
-a2549	Dosya ekle
-a2550	Kaydı bitir (dokunun veya bırakın)
-a2551	Konuşun: dokunun veya basılı tutun
-a2552	Kaydı bitir
-a2553	Sesle giriş
-a2554	Konuş
-a2555	Sesli okumayı durdur
-a2556	Sesli okuma açık, kapatmak için tıklayın
-a2557	Yanıtları sesli oku
-a2558	Sesli okumayı kapat
-a2559	Sesli okumayı aç
-a2560	Kayıt · {n} sn.
-a2561	Algılanıyor …
-a2562	Enter gönderir · Shift+Enter yeni satır
-a2563	Durdur
-a2564	Durdur
-a2565	Gönder
-a2566	yazıyor
-a2567	Lütfen önce bir saat seçin.
-a2568	Lütfen “{calendar}” takviminde {slot} saatine randevu alın.
-a2569	Seçildi: {slot}
+a2509	Salt okunur
+a2510	Değişiklikten önce sor
+a2511	Randevu al
+a2512	Otonom
+a2513	çalışıyor
+a2514	tamamlandı
+a2515	engellendi
+a2516	bekliyor
+a2517	çalıştırılmadı
+a2518	çalışıyor …
+a2519	Hata
+a2520	engellendi (salt okunur)
+a2521	reddedildi
+a2522	onaya sunuldu
+a2523	açık
+a2524	Geri al: {label}
+a2525	Geri al
+a2526	Girdiler
+a2527	Sonuç
+a2528	İş akışı
+a2529	Zamanlama
+a2530	Otomatik yanıt
+a2531	Uygulama
+a2532	MCP
+a2533	Odak
+a2534	Onay
+a2535	Dışarıya gider veya geri alınamaz, lütfen kontrol edin
+a2536	Bir değişiklik var, lütfen onaylayın
+a2537	Alıcı
+a2538	Çalıştır
+a2539	Reddet
+a2540	evet
+a2541	hayır
+a2542	Bilgi (CC)
+a2543	Konu
+a2544	Metin
+a2545	Mesaj
+a2546	Ad
+a2547	Başlık
+a2548	Ad
+a2549	Soyad
+a2550	E-posta
+a2551	Telefon
+a2552	Firma
+a2553	Tutar
+a2554	Değer
+a2555	Toplam (cent)
+a2556	Fiyat (cent)
+a2557	Son tarih
+a2558	Başlangıç
+a2559	Bitiş
+a2560	Tarih
+a2561	Durum
+a2562	Etiketler
+a2563	Etiket
+a2564	Kanal
+a2565	Açıklama
+a2566	Notlar
+a2567	Not
+a2568	Kişi
+a2569	Fırsat
+a2570	Pipeline
+a2571	Aşama
+a2572	Fatura
+a2573	Sorumlu
+a2574	Sunucuya bağlanılamıyor. Ağınızı kontrol edip tekrar deneyin.
+a2575	Oturumunuzun süresi doldu, lütfen yeniden giriş yapın.
+a2576	Sunucu şu anda yanıt vermiyor. Birazdan tekrar deneyin.
+a2577	Yeniden gönder
+a2578	Durduruldu.
+a2579	Anlayamadım, lütfen tekrar söyleyin.
+a2580	{name}: en fazla 8 MB
+a2581	Not: Seçilen model görselleri göremez.
+a2582	Bridge: başlatılıyor …
+a2583	Bridge: {device} bekleniyor …
+a2584	Bridge: bilgisayarınız bekleniyor …
+a2585	Bridge: {device} üzerinde çalışıyor (aboneliğiniz)
+a2586	Bridge: bilgisayarınızda çalışıyor (aboneliğiniz)
+a2587	Açıldı: {name}
+a2588	AI ajanı
+a2589	HyperLevel Agent
+a2590	Ajan seç
+a2591	Geçmiş
+a2592	Yeni sohbet
+a2593	Küçült
+a2594	Tam ekran
+a2595	Kapat (Esc)
+a2596	Kapat
+a2597	Bu sohbetin modeli
+a2598	Model seç
+a2599	Varsayılan
+a2600	Aboneliğim (Bridge)
+a2601	model yok
+a2602	Bridge üzerinden aboneliğim
+a2603	Bridge üzerinden aboneliğim (çevrimdışı)
+a2604	Bu konuşma ChatGPT aboneliğinizi kullanıyor; kullanımı ve limitleri ChatGPT'de yönetirsiniz
+a2605	ChatGPT aboneliğiniz · kullanım ↗
+a2606	Güvenlik modu
+a2607	Bağlam da gönderiliyor, kapatmak için tıklayın
+a2608	Bağlam kapatıldı
+a2609	Sayfa: {name}
+a2610	Konuşmalarınız
+a2611	Henüz konuşma yok.
+a2612	sizi bekliyor
+a2613	Sil
+a2614	Henüz AI modeli bağlanmadı.
+a2615	Ayarlar → AI sağlayıcıları
+a2616	Bridge
+a2617	bir anahtar girin (OpenAI, Anthropic, Gemini, OpenRouter, Groq, Ollama …) veya kendi ChatGPT/Claude aboneliğinizi şununla kullanın:
+a2618	Kaldır: {name}
+a2619	Veya başka bir şey yazın …
+a2620	{name} için bir soru veya görev yazın …
+a2621	Ajana sorun veya bir görev verin …
+a2622	Ajana mesaj
+a2623	Dosya ekle (CSV, görsel, metin)
+a2624	Dosya ekle
+a2625	Kaydı bitir (dokunun veya bırakın)
+a2626	Konuşun: dokunun veya basılı tutun
+a2627	Kaydı bitir
+a2628	Sesle giriş
+a2629	Konuş
+a2630	Sesli okumayı durdur
+a2631	Sesli okuma açık, kapatmak için tıklayın
+a2632	Yanıtları sesli oku
+a2633	Sesli okumayı kapat
+a2634	Sesli okumayı aç
+a2635	Kayıt · {n} sn.
+a2636	Algılanıyor …
+a2637	Enter gönderir · Shift+Enter yeni satır
+a2638	Durdur
+a2639	Durdur
+a2640	Gönder
+a2641	yazıyor
+a2642	Lütfen önce bir saat seçin.
+a2643	Lütfen “{calendar}” takviminde {slot} saatine randevu alın.
+a2644	Seçildi: {slot}

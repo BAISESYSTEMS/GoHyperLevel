@@ -1,0 +1,199 @@
+a21205	Ödeme bekliyor
+a21206	Ödendi
+a21207	İptal edildi
+a21208	İade edildi
+a21209	Açık
+a21210	İşleniyor
+a21211	Kargoya verildi
+a21212	Teslim edildi
+a21213	İptal edildi
+a21214	Fiziksel ürün (kargolu)
+a21215	Dijital (kargosuz)
+a21216	Hediye kartı
+a21217	Siparişin tamamı iade edilsin mi? Para ödeme sağlayıcısı üzerinden geri gider, hediye kartıyla ödenen kısım yine hediye kartına yüklenir.
+a21218	Sipariş {number}
+a21219	Sipariş
+a21220	Kargo: {name}
+a21221	hediye kartıyla ödenen kısım
+a21222	Alıcı
+a21223	Ödeme
+a21224	iade edildi: {amount}
+a21225	Fatura {number}
+a21226	Fatura kesinleştirilmedi: {error}
+a21227	Tutar uyuşmuyor: {text}
+a21228	Satılan hediye kartları: {codes}
+a21229	Kargo
+a21230	Kargo firması
+a21231	Takip numarası
+a21232	Kargoyu takip et
+a21233	Alıcıya kargoya verildiğini e-postayla bildir
+a21234	Kargoya verildi olarak işaretlendi
+a21235	Kargoya verildi olarak işaretle
+a21236	Takip numarasını kaydet
+a21237	İade et
+a21238	Onay gönderildi
+a21239	Onayı yeniden gönder
+a21240	Sipariş iptal edildi
+a21241	Siparişi iptal et
+a21242	Alıcının sayfası
+a21243	Filtre
+a21244	Tüm siparişler
+a21245	Kargolanacak
+a21246	Ara: numara, e-posta, ad, takip numarası
+a21247	Sipariş ara
+a21248	Henüz sipariş yok. Mağazadan biri alışveriş yaptığında sipariş burada görünür.
+a21249	No
+a21250	Ürün kaydedildi
+a21251	Mağazada yayınla
+a21252	Tür
+a21253	Kısa ad (ürün sayfasının linki)
+a21254	Hediye kartları çok amaçlı hediye çeki olarak KDV'siz satılır (§ 3 Abs. 15 UStG); vergi ancak kullanıldığında doğar. Satılan her adet için fiyatı kadar bir hediye kartı oluşur.
+a21255	Görseller (her satıra bir adres, https:// veya /uploads/…)
+a21256	Gram cinsinden ağırlık (ağırlığa göre kargo için)
+a21257	Sıra
+a21258	Stokta yokken de sat
+a21259	Koleksiyonlar
+a21260	Varyantlar (Stok ve satın alma bölümünden) – net fiyat € olarak, boş = ürün fiyatı
+a21261	stok takibi yok
+a21262	stokta {n} adet
+a21263	Fiyat: {name}
+a21264	Varyantları (beden, renk vb.) ve stoku Stok ve satın alma bölümünde oluşturursunuz: bir stok kalemini bu ürünle ilişkilendirip ona varyant ekleyin.
+a21265	Yayınlandı
+a21266	Mağazadan kaldırıldı
+a21267	Ürünlere git
+a21268	Henüz ürün yok. Ciro → Ürünler altında ürün oluşturup burada yayınlayın.
+a21269	Ürün
+a21270	Net fiyat
+a21271	Varyantlar / stok
+a21272	Mağazada
+a21273	Abonelik – yalnızca satın alma linki
+a21274	Yayınla: {name}
+a21275	Koleksiyon oluşturuldu
+a21276	Yeni koleksiyon, örn. Sofra ürünleri
+a21277	Koleksiyonun adı
+a21278	Koleksiyonlar ürünleri gruplar; “Ürün listesi” bloğu bir koleksiyonu veya tüm ürünleri gösterir.
+a21279	“{name}” koleksiyonu silinsin mi? Ürünler kalır.
+a21280	Koleksiyonu düzenle
+a21281	Kısa ad (“Ürün listesi” bloğu için)
+a21282	Ayarlar kaydedildi
+a21283	Mağaza açık (ödeme sayfası ve ürün blokları herkese açık)
+a21284	Mağazanın adı
+a21285	Linklerdeki kısa ad
+a21286	/store/<kurzname>/checkout – boşsa: alt hesabın ID'si
+a21287	Teslimat ülkeleri
+a21288	Kargo seçenekleri
+a21289	Fiyatlar brüttür. Sabit ücret veya ağırlığa göre (… g'a kadar kademeler); ülke belirtilmezse seçenek tüm teslimat ülkeleri için geçerlidir. Kargo ücretine paketteki ürünlerin KDV'si uygulanır.
+a21290	Hesaplama
+a21291	Sabit
+a21292	Ağırlığa göre
+a21293	Fiyat (€)
+a21294	en fazla gram
+a21295	Kademeyi kaldır
+a21296	+ Kademe
+a21297	Ülkeler (örn. DE, AT – boş = tümü)
+a21298	Ücretsiz kargo alt sınırı (€, brüt)
+a21299	Teslimat süresi
+a21300	örn. 2–4 iş günü
+a21301	Kargo seçeneğini kaldır
+a21302	+ Kargo seçeneği
+a21303	Siparişler
+a21304	Sipariş numarası ön eki
+a21305	Sepet terk edilme süresi (dakika)
+a21306	E-postası olan ve siparişi olmayan sepetler için “Ödeme sayfası terk edildi” tetikleyicisini başlatır
+a21307	Hediye kartlarının geçerlilik süresi (ay, 0 = sınırsız)
+a21308	Bildirim gönderilecek adres (ekip e-postası, isteğe bağlı)
+a21309	Sipariş butonunun üstündeki not
+a21310	örn. 2 iş günü içinde kargoda
+a21311	Genel şartları onaylat (adres: Rıza ve hukuk → Ödeme sayfası)
+a21312	Ayarları kaydet
+a21313	Ürünler
+a21314	Ayarlar
+a21315	Online mağaza
+a21316	Varyantlı ürünler, sepet ve ödeme sayfası, kargo, faturalı siparişler; ödemeler Stripe, PayPal veya Mollie ile alınır.
+a21317	Ödeme sayfasının linki
+a21318	Ödenen siparişler
+a21319	Ciro
+a21320	Ödeme yöntemleri
+a21321	Ayarlar → Stripe ve ödemeler
+a21322	Mağaza henüz kapalı. Ayarlar altından açın, kargo seçeneklerini belirleyin ve ürünleri yayınlayın; web sitenizde ürünleri “Ürün listesi” ve “Ürün detayı” blokları gösterir.
+a21323	Aktif
+a21324	Tükendi
+a21325	Süresi doldu
+a21326	Engellendi
+a21327	Düzenlendi
+a21328	Kullanıldı
+a21329	Geri yüklendi
+a21330	Düzeltme
+a21331	elle
+a21332	Hediye kartı düzenlendi
+a21333	Hediye kartı düzenle
+a21334	Düzenle
+a21335	Tutar (€)
+a21336	Geçerlilik sonu (isteğe bağlı)
+a21337	Kimin için (ad)
+a21338	Hediye edilen kişinin e-postası
+a21339	Mesaj (e-postada yer alır)
+a21340	Dahili not
+a21341	Kodu e-postayla gönder
+a21342	Hediye kartları çok amaçlı hediye çeki sayılır: KDV ancak kullanıldığında doğar (§ 3 Abs. 15 UStG).
+a21343	Bakiye düzeltildi
+a21344	toplam: {amount}
+a21345	devam eden ödemeler için ayrılan: {amount}
+a21346	geçerlilik sonu: {date}
+a21347	süresiz
+a21348	kimin için: {who}
+a21349	Kayıt
+a21350	Referans
+a21351	Bakiyeyi düzelt
+a21352	Yön
+a21353	düş
+a21354	yükle
+a21355	Neden
+a21356	örn. mağazada kullanıldı
+a21357	Muhasebeleştir
+a21358	E-posta gönderildi
+a21359	Kodu yeniden gönder
+a21360	Hediye kartı engellensin mi? Artık kullanılamaz.
+a21361	Engelle
+a21362	Engel kaldırıldı
+a21363	Engeli kaldır
+a21364	Hediye kartları
+a21365	Kodlu ve bakiyeli hediye kartları; online mağazada, faturalarda ve randevu alırken kullanılabilir.
+a21366	Açık bakiye
+a21367	henüz kullanılmadı, bilançoda borç olarak görünür
+a21368	Ara: kod, ad, e-posta
+a21369	Hediye kartı ara
+a21370	Henüz hediye kartı yok. Elle düzenleyin veya online mağazada satın (ürün türü “Hediye kartı”).
+a21371	Kod
+a21372	Bakiye
+a21373	Değer
+a21374	Kimin için
+a21375	Geçerlilik sonu
+a21376	Kaynak
+a21377	PayPal kaydedildi ve kontrol edildi
+a21378	bağlı
+a21379	kurulmadı
+a21380	Orders API v2: PayPal hesabı, kart ve uygun alıcılar için “Sonra öde” ile taksitli ödeme. Erişim bilgileri: developer.paypal.com → Apps & Credentials.
+a21381	Client ID
+a21382	Secret
+a21383	Ortam
+a21384	Sandbox (test)
+a21385	Canlı
+a21386	Webhook ID
+a21387	Bu adresle bir webhook oluşturun, olaylar: {events}
+a21388	Webhook adresi
+a21389	PayPal'da “Sonra öde” seçeneğini sun
+a21390	Kaydet ve kontrol et
+a21391	PayPal bağlantısı kesilsin mi? Erişim bilgileri silinir.
+a21392	Bağlantı kesildi
+a21393	Bağlantıyı kes
+a21394	Mollie kaydedildi ve kontrol edildi
+a21395	Payments API: iDEAL, SEPA havalesi, kartlar, Klarna, Bancontact vb.; DACH bölgesinde ve Hollanda'da yaygındır. API anahtarını (test_… veya live_…) Mollie panelinde Developers altında bulursunuz.
+a21396	API anahtarı
+a21397	Ödeme yöntemleri (hiçbiri seçilmezse Mollie panelinde etkin olanların tümü)
+a21398	Mollie ödemeleri {url} adresine bildirir; HyperLevel adresi her ödemeyle birlikte gönderir, sizin girmeniz gerekmez.
+a21399	Mollie bağlantısı kesilsin mi? API anahtarı silinir.
+a21400	Diğer ödeme sağlayıcıları
+a21401	Faturalar, satın alma linkleri, randevular ve online mağaza bağlı tüm sağlayıcıları sunar. Hediye kartları ödeme sayfasında kullanılabilir.
+a21402	Terk edilen sepetler
+a21403	Paketleme fişi

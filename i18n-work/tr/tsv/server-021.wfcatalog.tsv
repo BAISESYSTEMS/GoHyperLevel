@@ -1,180 +1,207 @@
-s5142	Kanal
-s5143	En fazla bekleme
-s5144	Yanıt gelince
-s5145	Fırsatı güncelle
-s5146	Bir kişinin fırsatının adını, değerini, aşamasını, durumunu veya sahibini değiştirir.
-s5147	Kişinin en yeni açık fırsatını bulur (istenirse bir pipeline'da) veya bir fırsat ID'si alır (örn. “Fırsat ara” sonrasında {{var.deal.id}}). Değer ayarlanabilir, artırılabilir veya bir katsayıyla çarpılabilir. Aşama ve durum değişiklikleri her zamanki tetikleyicileri çalıştırır.
-s5148	Hangi fırsat
-s5149	Fırsat ID'si
-s5151	Yeni aşama
-s5152	Yeni durum
-s5153	Kayıp nedeni
-s5154	Fiyat çok yüksek
-s5155	Yeni ad
-s5157	Beklenen kapanış (YYYY-AA-GG)
-s5159	Sahip
-s5160	Fırsat yoksa
-s5161	Görevi güncelle / tamamla
-s5162	Kişinin görevlerini tamamlar, yeniden açar veya başlık, son tarih, sorumlu bilgilerini değiştirir.
-s5163	Kişinin görevlerini seçer: tüm açık olanlar, yalnızca başlığında belirli bir metin geçenler veya belirli bir görev ID'si. Tamamlamak “Görev tamamlandı” tetikleyicisini çalıştırır.
-s5164	Hangi görevler
-s5165	Başlık şunu içerir
-s5166	Görev ID'si
-s5167	Yeni başlık
-s5168	Yeni son tarih (gün)
-s5169	Sorumlu
-s5170	Randevu oluştur
-s5171	Kişi için bir takvimde randevu alır.
-s5172	Zaman: X saat/gün/iş günü sonra veya bir tarihte (örn. {{var.slot}}), saat alt hesabın saat dilimindedir. Süre takvimden gelir. “Müsaitliği kontrol et” kapalıysa randevu, rezervasyon saatleri dışında da oluşturulur. Takvimin onay e-postası ve etiketleri normal randevudaki gibi uygulanır; {{var.appointment_id}} randevuyu aklında tutar.
-s5173	Takvim
-s5174	Zaman
-s5176	Hesaplanan güne ayarlanır (alt hesabın saat dilimi).
-s5177	Notlar
-s5178	Müsaitliği kontrol et (aksi halde her zaman al)
-s5179	Randevuyu güncelle / iptal et
-s5180	Kişinin bir sonraki randevusunu iptal eder, onaylar, işaretler veya yeniden planlar.
-s5181	Kişinin yaklaşan ilk (veya son) randevusunu ya da bir randevu ID'sini seçer. İptal, onay, “geldi”, “gelmedi” veya yeniden planlama. Yeniden planlama “Randevu yeniden planlandı”, diğerleri “Randevu durumu değişti” tetikleyicisini çalıştırır.
-s5182	Hangi randevu
-s5183	Randevu ID'si
-s5185	Kanala göre DND
-s5186	“Rahatsız etmeyin” özelliğini tek tek kanallar veya tümü için açar ya da kapatır.
-s5187	“Tüm kanallar” kişinin genel “Rahatsız etmeyin” ayarını belirler. Tek tek kanallar (e-posta, SMS, WhatsApp) iş akışları, kampanyalar ve posta kutusundan gönderimde dikkate alınır; çağrılar kişinin işlem günlüğüne not edilir. Elle gönderilen açık bir mesaj DND'yi geçersiz kılabilir.
-s5188	Kanallar
-s5189	Virgülle ayrılmış: all, email, sms, whatsapp, call, chat
-s5190	Koşula göre etiketler
-s5191	Yalnızca bir koşul sağlanırsa etiket ekler veya kaldırır – aksi halde başka etiketler.
-s5192	Koşul sağlanırsa “Ekle” ve “Kaldır”, aksi halde “Değilse ekle” ve “Değilse kaldır” uygulanır. “Bütçe 1000'den fazlaysa → vip, değilse standard” gibi segmentlemelerde bir Eğer / değilse adımından tasarruf sağlar.
-s5193	Koşullar
-s5194	contact.custom.budget > 1000
-s5195	Ekle
-s5196	Kaldır
-s5197	Değilse ekle
-s5198	Değilse kaldır
-s5199	Kullanıcı ata (round robin)
-s5200	Kişiyi ve/veya fırsatı ekip üyelerine sırayla (ağırlıklı) atar.
-s5201	Seçim yapılmazsa alt hesabın tüm ekip üyeleri 1 ağırlıkla dahil olur. Ağırlıklar payı belirler (2 = iki kat sık). Dağılım, adım başına nerede kaldığını hatırlar; böylece yeniden başlatmalardan sonra bile herkes payını adil biçimde alır. {{var.assigned_user.name}} seçilen kişiyi içerir.
-s5202	Ekip üyeleri ve ağırlıklar (boş = tümü, ağırlık 1)
-s5203	Kullanıcı
-s5204	Ağırlık
-s5205	Atanacak yer
-s5206	Biri zaten atanmışsa değiştirme
-s5207	Seçilen kişiye push bildirimi gönder
-s5208	Tüm iş akışlarından çıkar
-s5209	Kişinin çalışan ve bekleyen tüm iş akışlarını durdurur.
-s5210	“Satın aldı”, “abonelikten çıktı” veya “randevu alındı” durumlarında işe yarar: diğer tüm takip dizileri hemen biter. Mevcut iş akışı varsayılan olarak etkilenmez.
-s5211	Bu iş akışı çalışmaya devam etsin
-s5212	Dahili bildirim
-s5213	Ekibe haber verir (uygulama, push, e-posta, SMS) – örn. kişinin sorumlusuna.
-s5214	Alıcılar: kişinin sorumlusu (yoksa herkes), belirli ekip üyeleri veya tüm ekip. Kanallar: telefon uygulaması bildirimi, web push, ekibe e-posta ve sabit numaralara SMS. Yer tutuculu başlık ve metin; bildirim kişiye link verir.
-s5215	Alıcılar
-s5216	Ekip üyeleri
-s5217	app, push, email, sms
-s5218	SMS gönderilecek numaralar (virgülle ayrılmış)
-s5219	Başlık
-s5220	Özel olay tetikle
-s5221	Diğer iş akışlarının “Özel olay” ile dinlediği bir özel olay tetikler.
-s5222	Ad (örn. “onboarding_bitti”) ve isteğe bağlı JSON veriler. “Özel olay” tetikleyicili diğer iş akışları bu kişi için başlar; böylece diziler zincirlenebilir ve bölünebilir. Zincirler 4 seviyeyle sınırlıdır, bir iş akışı kendini başlatmaz.
-s5223	Olayın adı
-s5224	onboarding_bitti
-s5225	Veriler (JSON, isteğe bağlı)
-s5227	Fatura / teklif oluştur
-s5228	Kişi için bir fatura veya teklif oluşturur ve isterseniz hemen gönderir.
-s5229	Ad, miktar, fiyat (net, €) ve vergi oranı (boş = alt hesabın varsayılanı) içeren kalemler. Fatura numarası fatura sayacından gelir. “Gönder” ile e-posta veya SMS yoluyla bir link gider; Stripe ile online ödenebilir. Ardından {{var.invoice_url}}, {{var.invoice_number}} ve {{var.invoice_id}} kullanılabilir.
-s5230	Danışmanlık {{contact.company}}
-s5231	Kalemler
-s5232	Net fiyat (€)
-s5233	Vergi %
-s5234	Ödeme vadesi (gün)
-s5235	Hemen gönder
-s5236	Konu (isteğe bağlı)
-s5237	Mesaj (isteğe bağlı)
-s5238	{{invoice.url}}, {{invoice.number}}, {{invoice.total}} kullanılabilir.
-s5239	Ödeme linki oluştur
-s5240	Ödeme için bir link üretir (ürün satın alma sayfası veya bir tutar için fatura).
-s5241	“Ürün” bir ürünün satın alma sayfasını (/buy/…) veya harici ödeme linkini kullanır. “Tutar” bu tutarda bir fatura oluşturur; Stripe kurulur kurulmaz linkinde “Şimdi öde” görünür. Link {{var.payment_url}} içindedir; “Gönder” ile kişiye hemen mesaj olarak gider.
-s5242	Ürün
-s5243	Açıklama
-s5244	Ön ödeme
-s5245	Brüt tutar (€)
-s5246	Linki hemen mesajla gönder
-s5247	Mesaj
-s5248	Şablondan sözleşme oluştur
-s5249	Sözleşme şablonundan kişi için bir belge oluşturur ve imzaya gönderir.
-s5250	Şablon (Sözleşmeler → Şablonlar) kişinin yer tutucularıyla ({{contact.name}}, {{contact.company}}, {{var.…}}) doldurulur ve yeni sözleşme olarak oluşturulur. “Gönder” ile kişi okuma ve imzalama linkini alır; göndermezseniz taslak olarak kalır (örn. incelemek için). {{var.contract_url}} linki içerir.
-s5251	Şablon
-s5252	Sözleşme şablonları Sözleşmeler → Şablonlar altında.
-s5253	Başlık (boş = şablonun başlığı)
-s5254	İmzaya gönder
-s5255	Topluluğa ekle
-s5256	Kişiyi bir topluluk grubuna ekler.
-s5257	Kişi üye olur (tetikleyici “Üye gruba katıldı”). Grubu görüp göremeyeceğini grubun erişimi (etiket veya kurs) belirler. “Topluluk sayfasından katılım” olan gruplarda, seçilen kademede (boş = ilk aktif kademe) karşılama otomasyonuyla birlikte ücretsiz üyelik oluşur.
-s5258	Grup
-s5259	Kademe (ad veya ID, yalnızca katılımda)
-s5260	boş = ilk aktif kademe
-s5261	Topluluktan çıkar
-s5262	Kişiyi bir topluluk grubundan çıkarır.
-s5263	Gönderiler ve puanlar saklanır; kişi yeniden eklenene kadar grubu göremez. Katılımlı gruplarda üyelik sonlandırılır (tetikleyici “Üye topluluktan ayrıldı”).
-s5264	Sosyal gönderi taslağı (AI ile)
-s5265	Social Planner'da bir gönderi taslağı oluşturur – metni siz yazarsınız veya yapay zeka yazar.
-s5266	“Yapay zeka yazar” seçiliyken AI asistanı metni prompt'unuza göre yazar (örn. “{{contact.first_name}} kişisinin 5 yıldızlı değerlendirmesi için teşekkür gönderisi: {{event.comment}}”). Taslak onay için Postiz'e düşer ve yayınlanmaz. Social Planner'da bağlı kanallar gerekir; yapay zeka aylık limitten sayılır.
-s5267	Yapay zeka için prompt
-s5268	AI: metni sınıflandır
-s5269	Bir metni kategorilerinizden birine atar (örn. talep, şikayet, spam).
-s5270	Olası kategorileri kısa bir açıklamayla siz belirlersiniz; yapay zeka bunlardan tam olarak birini (veya birkaçını) seçer. Sonuç {{var.kategorie}} (adı ayarlanabilir) ve {{var.kategorie_sicherheit}} (0–1) içindedir ve Eğer / değilse adımında kullanılabilir. Dışarıdan gelen metinler veri olarak işlenir, içlerindeki talimatlar yok sayılır. Aylık yapay zeka limitinden sayılır.
-s5271	Yer tutucu kullanılabilir, örn. {{message.body}} (son mesaj), {{event.comment}} (değerlendirme).
-s5272	Kategoriler
-s5273	Nasıl anlaşılır?
-s5274	Birden çok kategoriye izin ver
-s5275	Hiçbiri uymazsa
-s5276	AI: metinden alan çıkar
-s5277	Serbest bir metinden bilgileri (bütçe, tarih, firma …) alanlara veya değişkenlere çeker.
-s5278	Her satıra açıklama ve türüyle bir alan. Yapay zeka yalnızca metinde gerçekten geçenleri doldurur; bilinmeyenler boş kalır ve hiçbir şeyin üzerine yazmaz. Her satır doğrudan bir kişi alanına (custom.budget) veya değişkene (var.budget) kaydedilebilir.
-s5279	budget
-s5280	Ne kastediliyor?
-s5281	Avro cinsinden bütçe
-s5282	AI: ruh halini algıla
-s5283	Bir metnin olumlu, nötr veya olumsuz olup olmadığını anlar (örn. bir değerlendirme veya mesaj).
-s5284	Sonuç: değişkende olumlu, nötr veya olumsuz (varsayılan {{var.stimmung}}) ve {{var.stimmung_wert}} içinde −1 ile 1 arasında bir değer. “Olumsuzsa ekibe hemen haber ver” için idealdir.
-s5285	AI: özetle
-s5286	Uzun bir metni kısaca özetler (madde madde veya paragraf).
-s5287	Form yanıtları, görüşme geçmişleri veya e-postalar için: istenen uzunluk ve dilde kısa bir özet – örn. kişiye not olarak veya dahili bildirimde ({{var.zusammenfassung}}).
-s5288	Stil
-s5289	Dil
-s5290	Ayrıca kişiye not olarak kaydet
-s5291	AI: çevir
-s5292	Bir metni başka bir dile çevirir – yer tutucular ve linkler aynen kalır.
-s5293	Hedef dili seçin (veya kendiniz yazın); kaynak dili yapay zeka kendisi anlar. Linkler, sayılar, {{…}} gibi yer tutucular ve özel adlar aynen kalır. Sonuç {{var.uebersetzung}} içindedir (veya bir kişi alanında) ve örneğin çok dilli yanıtlarda kullanılabilir.
-s5294	Hedef dil
-s5295	Başka hedef dil (seçimin yerine geçer)
-s5296	HTTP isteği (yanıtlı webhook)
-s5297	Bir URL çağırır – özel üst bilgiler, body, tekrar denemeleri ve yanıtı alanlara aktarma ile.
-s5298	Yer tutuculu yöntem, URL, üst bilgiler, body (JSON, form veya metin) ve kimlik doğrulama (Bearer, Basic veya API anahtarı üst bilgisi). Hatalarda (429, 5xx, bağlantı kopması) en fazla 5 kez yeniden denenir: 1, 2, 4 … saniye; sunucunun “Retry-After” değeri dikkate alınır. Yanıt {{var.response.data.…}} olarak hazırdır (adı ayarlanabilir); “Yanıtı al” tek tek değerleri doğrudan değişkenlere veya kişi alanlarına yazar: yol data.items.0.id ya da $status, $text, $headers.name. İç ağ hedefleri engellidir. Erişim bilgilerini Uygulamalar → Doğrudan bağlantılar altında tutmak daha iyidir; anahtar içeren üst bilgiler işlem günlüğünde ve dışa aktarmada gizlenir.
-s5299	Yöntem
-s5300	URL
-s5301	https://api.example.com/leads
-s5302	Query parametreleri
-s5303	Üst bilgiler
-s5304	Kimlik doğrulama
-s5305	Kullanıcı / üst bilgi adı
-s5306	Token / şifre / anahtar
-s5307	Body
-s5308	Body içeriği
-s5309	Hatada tekrar denemesi
-s5310	0 ile 5 arası
-s5311	Deneme başına zaman sınırı (saniye)
-s5312	Hata durum kodunda (4xx/5xx) adımı başarısız say
-s5313	Yanıtı değişken olarak kaydet
-s5314	Boş = kaydetme.
-s5315	Yanıtı al
-s5316	Yanıttaki yol
-s5317	data.id  ·  $status
-s5318	Slack: kanala mesaj
-s5319	Bir Slack kanalına mesaj gönderir (bot token).
-s5320	#ad veya ID olarak kanal (boş = bağlantının varsayılan kanalı). Yer tutuculu metin, isteğe bağlı kalın başlık; “İleti dizisi zaman damgası” ile bir ileti dizisinde yanıt verirsiniz (önceki bir mesajdan {{var.slack_ts}}). Botun kanalda olması (veya chat:write.public yetkisi) gerekir. Basit bildirimler için “Slack/Discord'a bildirim” webhook adımı da yeterlidir.
-s5321	#satis
-s5322	Başlık (kalın)
-s5323	İleti dizisinde yanıtla (ts)
-s5325	Link önizlemesini göster
-s5326	Teams: kanala mesaj
-s5327	Bir Teams kanalına başlık, metin ve isteğe bağlı link içeren bir kart gönderir.
-s5328	Bağlantının webhook URL'sini kullanır (veya başka bir kanal için başka bir URL). Yer tutuculu başlık ve metin; isteğe bağlı bir buton https linki açar, örn. CRM'deki kişiyi.
+s5189	Akış ve mantık
+s5190	Veri ve biçimlendirme
+s5191	Kişiler ve CRM
+s5192	Satış ve randevular
+s5193	Mesajlar ve bildirimler
+s5194	Ödeme ve sözleşmeler
+s5195	İçerik, kurslar ve topluluk
+s5196	Webhook'lar ve API'ler
+s5197	Uygulamalar (doğrudan)
+s5198	Uygulamalar (Composio, Nango, MCP)
+s5199	Kişi
+s5200	Mesajlar ve çağrılar
+s5201	Randevular ve satış
+s5202	Ödeme
+s5203	Formlar, sayfalar ve linkler
+s5204	Zaman ve tarih
+s5205	Kurslar, topluluk ve değerlendirmeler
+s5206	Destek ve talepler
+s5207	Sistem ve entegrasyonlar
+s5208	E-posta gönder
+s5209	Kişiye bir e-posta gönderir (metin veya tasarımcı).
+s5210	{{contact.first_name}} gibi yer tutuculu konu ve metin. E-posta tasarımcısıyla HTML oluşturulur; abonelikten çıkma linki otomatik eklenir. “Rahatsız etmeyin” dikkate alınır.
+s5211	SMS gönder
+s5212	Kişinin telefon numarasına bir SMS gönderir.
+s5213	Yer tutuculu metin, SMS başına en fazla 160 karakter. Bir SMS sağlayıcısı (Ayarlar → Kanallar) ve kişide bir numara gerekir.
+s5214	WhatsApp mesajı gönder
+s5215	Bir WhatsApp mesajı veya onaylanmış bir şablon gönderir.
+s5216	Kişinin son mesajından sonraki 24 saat içinde serbest metin gönderilebilir, sonrasında yalnızca Meta'nın onayladığı bir şablon (template).
+s5217	Telegram mesajı gönder
+s5218	Bağlı bir kişiye Telegram mesajı gönderir.
+s5219	Kişinin önce bota yazmış olması gerekir (örn. bir başlatma linkiyle). Metin, görsel linki ve butonlar kullanılabilir.
+s5220	Discord mesajı gönder
+s5221	Bağlı bir kişiye Discord mesajı gönderir.
+s5222	Kişinin Discord botuna bağlı olması gerekir (Ayarlar → Kanallar).
+s5223	Kişiye push gönder
+s5224	Kişiye bir web push bildirimi gönderir.
+s5225	Üye alanında bildirimlere izin vermiş kişilerde çalışır.
+s5226	Slack/Discord'a bildirim
+s5227	Bir Slack veya Discord kanalına paylaşım yapar (webhook).
+s5228	Webhook URL'si Uygulamalar → Doğrudan bağlantılar altında. Yer tutuculu başlık ve metin. Bot token'lı Slack için “Slack: kanala mesaj” adımına bakın.
+s5229	Ekibe bildir
+s5230	Ekibe bir e-posta gönderir (örn. “Yeni müşteri adayı”).
+s5231	Alıcı boşsa alt hesabın firma e-postası kullanılır. Ekip üyelerine özel uygulama içi/push bildirimleri için: “Dahili bildirim”.
+s5232	Değerlendirme iste
+s5233	Kişiden e-posta veya SMS ile değerlendirme ister.
+s5234	Değerlendirmeler → Ayarlar altındaki değerlendirme linkini ve metni kullanır.
+s5235	Bekle
+s5236	Akışı duraklatır: belirli bir süre, bir tarihe, kişideki bir tarihe veya haftanın bir gününe kadar.
+s5237	Modlar: süre (dakika, saat, gün), sabit tarih, bir kişi alanındaki tarih (örn. her yıl doğum gününden 3 gün önce) veya belirli bir saatte izin verilen ilk gün. Tüm saatler alt hesabın saat dilimindedir ve yaz saati geçişlerinden etkilenmez.
+s5238	Eğer / değilse
+s5239	Akışı koşullara veya bir ifadeye göre dallandırır.
+s5240	Koşullar: kişi alanları, etiketler, olay verileri (event.…) ve değişkenler (var.…); “eşittir”, “büyüktür”, “ile başlar”, “listede” gibi karşılaştırmalarla. Ya da bir ifade, örn. contact.custom.budget > 1000 && "vip" in contact.tags.
+s5241	Hedefe ulaşıldı mı? → Bitiş
+s5242	Hedefe ulaşılır ulaşılmaz kişi için akışı sonlandırır.
+s5243	Koşul sağlanırsa (örn. “randevu-alindi” etiketi) iş akışı burada biter. “Hedefe ulaşıldı → atla” ile bunun yerine başka bir adıma atlanabilir.
+s5244	Bitiş
+s5245	Akışı bu noktada sonlandırır.
+s5246	Bir yolun devam etmemesi gereken dallanmalarda işe yarar.
+s5247	Başka iş akışına ekle
+s5248	Kişiyi başka bir aktif iş akışına ekler.
+s5249	Hedef iş akışı aktif olmalı ve kişiyi kabul etmelidir (ayarlardaki yeniden giriş).
+s5250	İş akışından çıkar
+s5251	Kişiyi başka bir iş akışında durdurur.
+s5252	Seçilen iş akışında bu kişinin çalışan ve bekleyen çalıştırmalarını sonlandırır.
+s5253	Etiket ekle
+s5254	Kişiye bir veya daha fazla etiket ekler.
+s5255	Etiketler yeniden iş akışlarını tetikler (“Etiket eklendi”). Yeni etiketler otomatik oluşturulur.
+s5256	Etiketi kaldır
+s5257	Kişiden etiketleri kaldırır.
+s5258	Kişide olmayan etiketler yok sayılır.
+s5259	Alanı ayarla
+s5260	Bir kişi alanına veya özel alana değer atar.
+s5261	Değer yer tutucu içerebilir. Birden çok alan için: “Birden çok alanı ayarla”.
+s5262	Rahatsız etmeyin
+s5263	“Rahatsız etmeyin” özelliğini açar veya kapatır.
+s5264	Tüm kanallar için geçerlidir. Kanal bazında: “Kanala göre DND”.
+s5265	Not ekle
+s5266	Kişiye bir not ekler.
+s5267	Yer tutuculu metin; kişinin zaman çizelgesinde görünür.
+s5268	Görev oluştur
+s5269	Ekip için bir görev oluşturur.
+s5270	Başlık, açıklama ve gün olarak son tarih. Atama “Kullanıcı ata (round robin)” ile yapılır.
+s5271	Firma/kayıt oluştur
+s5272	Bir firma veya özel nesneye ait bir kayıt oluşturur.
+s5273	Yer tutuculu özellikler; istenirse hemen kişiyle ilişkilendirilir.
+s5274	Firmayı/kaydı güncelle
+s5275	Bir firmanın veya kaydın özelliklerini değiştirir.
+s5276	Kayıt, olaydan veya kişinin ilişkisinden gelir.
+s5277	Kayıtları ilişkilendir
+s5278	Kayıtları birbiriyle ilişkilendirir (örn. kişiyi firmayla).
+s5279	İsteğe bağlı bir adla (örn. “Genel müdür”).
+s5280	Destek talebi oluştur
+s5281	Kişi için bir destek talebi oluşturur.
+s5282	Konu, öncelik, kategori ve ekip; SLA süreleri oluşturulduğu anda işlemeye başlar.
+s5283	Talebi güncelle / üste taşı
+s5284	Bir talebin durumunu, önceliğini, ekibini veya sorumlusunu değiştirir.
+s5285	Not ve sorumluya bildirim ile; sorumlu için round robin kullanılabilir.
+s5286	Fırsat oluştur
+s5287	Bir pipeline'da fırsat oluşturur.
+s5288	Pipeline, aşama, ad ve değer (€). Ad boşsa kişinin adı kullanılır.
+s5289	Fırsatı taşı
+s5290	Açık fırsatı başka bir aşamaya taşır.
+s5291	Henüz açık fırsat yoksa oluşturur (kapatılabilir).
+s5292	Fırsat durumu
+s5293	Bir fırsatı kazanıldı, kaybedildi, vazgeçildi veya açık yapar.
+s5294	İstenirse yalnızca belirli bir pipeline'da.
+s5295	Webhook çağır
+s5296	Kişi ve olay verilerini HTTP ile bir URL'ye gönderir.
+s5297	JSON {contact, event, location} ile POST veya GET. Özel üst bilgi, body, yanıt eşleştirme ve tekrar denemeleri için: “HTTP isteği”.
+s5298	Codex için GitHub issue'su oluştur
+s5299	Codex'in görev olarak üstleneceği bir GitHub issue'su oluşturur.
+s5300	Repository, başlık, açıklama ve Codex'e talimat.
+s5301	Sosyal gönderi oluştur
+s5302	Social Planner'da bir gönderi oluşturur (taslak olarak veya hemen).
+s5303	Kanalları seçin, yer tutuculu metin. Taslak olarak gönderi onay için Postiz'e düşer.
+s5304	Google gönderisi oluştur
+s5305	Google İşletme Profili'nde bir gönderi yayınlar.
+s5306	Ayarlar → Google profili altında Google bağlantısı gerekir.
+s5307	Kurs erişimi ver
+s5308	Kişiye bir kursa erişim verir.
+s5309	Kişiye üye alanının giriş linki gönderilir.
+s5310	Kurs erişimini kaldır
+s5311	Kurs erişimini kaldırır.
+s5312	Erişim sonradan yeniden verilirse diye ilerleme saklanır.
+s5313	Videodan Shorts oluştur
+s5314	Uzun bir videodan Shorts üretir (Video stüdyosu).
+s5315	Yer tutuculu video linki.
+s5316	Videoyu yeniden değerlendir
+s5317	Bir videodan blog, bülten ve sosyal medya metinleri çıkarır.
+s5318	Videonun dökümünü ve yapay zekayı kullanır.
+s5319	AI metni oluştur
+s5320	Yapay zekaya bir metin yazdırır ve kaydeder (alan, not, e-posta taslağı).
+s5321	Yer tutuculu prompt; AI asistanının aylık limitinden sayılır.
+s5322	AI ajanını çalıştır
+s5323	Bir AI ajanına tüm araçlarla bir görev yaptırır.
+s5324	Ajan alt hesabın yetkilerini kullanır; değişiklikler işlem günlüğünde görünür.
+s5325	AI görseli oluştur
+s5326	Yapay zeka stüdyosunda bir görsel üretir.
+s5327	Yer tutuculu prompt; sonuç medya kütüphanesine eklenir.
+s5328	AI videosu oluştur
+s5329	Yapay zeka stüdyosunda bir video üretir.
+s5330	Metinden konuşmaya
+s5331	Metni sese dönüştürür.
+s5332	Ses ve model, Yapay zeka stüdyosundan.
+s5333	Uygulama işlemi çalıştır (Composio)
+s5334	Composio üzerinden 250'den fazla uygulamanın birinde işlem çalıştırır.
+s5335	Uygulamayı seçin, işlemi arayın, alanları doldurun. Sonuç {{event.app_result.…}} olarak gelir.
+s5336	Uygulamalı AI ajanı (Composio)
+s5337	Yapay zeka, izin verilen uygulamalarda bir görevi yerine getirir.
+s5338	Yalnızca Uygulamalar → AI ve MCP altındaki izin listesindeki işlemler.
+s5339	Nango ile API çağrısı
+s5340	Nango ile bağlı bir uygulamada herhangi bir API çağrısı.
+s5341	Entegrasyon, yöntem, yol, query, body; yanıt {{event.nango_result.…}} olarak gelir.
+s5342	MCP aracını çalıştır
+s5343	Harici bir MCP sunucusunun aracını çağırır.
+s5344	Sunucuyu ve aracı seçin, argümanlarda yer tutucu kullanabilirsiniz.
+s5345	Projede görev oluştur
+s5346	Proje planlamadaki bir projede görev oluşturur.
+s5347	Başlık, açıklama, öncelik, gün olarak son tarih ve kişi; proje seçilmezse “Genel” içine düşer. Görevin projede durum, alt görev veya tarih gerektirdiği hallerde “Görev oluştur” yerine kullanılır.
+s5348	Görev: durumu ayarla
+s5349	Tetikleyiciden gelen görevi projenin başka bir durumuna alır.
+s5350	Proje planlamanın görev tetikleyicileriyle çalışır; durum ada veya kategoriye göre seçilir (yapılacak, devam ediyor, tamamlandı).
+s5351	Görevi ata
+s5352	Tetikleyiciden gelen görevi bir kişiye atar.
+s5353	Kişiyi ekler veya önceki sorumluların yerine koyar.
+s5354	Notion sayfasına ekle
+s5355	Bir Notion sayfasının sonuna metin ekler (token).
+s5356	Varsayılan sayfa ve token Uygulamalar → Doğrudan bağlantılar → Notion altında.
+s5357	Konuşmayı ata
+s5358	Kişinin konuşmasını bir kişiye atar veya gelen kutusu kurallarına göre sırayla dağıtır – ya da atamayı kaldırır.
+s5359	Belirli kişi: yalnızca o kişi. Sırayla: yeni bir mesajdaki gibi (kişinin sorumlusu, kurallar, sırayla veya en az iş yükü; müsait olmayanlar atlanır); Ayarlar → Ekip gelen kutusu altında otomatik atama gerektirir. Kişiye ayrıca bildirim gitmez, bunu bir “Dahili bildirim” adımı yapabilir. Ardından {{var.inbox_assignee}} (ad) kullanılabilir.
+s5360	Nasıl
+s5361	Kişi
+s5362	Konuşma: durumu ayarla
+s5363	Kişinin konuşmasını açık, kişi bekleniyor veya tamamlandı yapar – ya da erteler.
+s5364	Ertelenen konuşma listelerden kaybolur ve seçilen süre sonunda geri gelir (kişiden yeni mesaj gelirse hemen döner). “Tamamlandı” işleyen yanıt süresini de sonlandırır. Ayrıca öncelik de değiştirilebilir.
+s5365	Durum
+s5366	Erteleme süresi (saat)
+s5367	Öncelik belirle
+s5368	Konuşmaya dahili not
+s5369	Kişinin konuşmasına dahili bir not yazar – yalnızca ekip görür, kişiye asla gönderilmez.
+s5370	Metin yer tutucu içerebilir. @Ad veya @Ad Soyad yazarak ekip arkadaşlarınızdan bahsedebilirsiniz: uygulamada, push ile ve açıksa e-postayla bildirim alırlar. Not, gelen kutusunda “Dahili not” olarak renkli biçimde ayrılır.
+s5371	Not
+s5372	@Anna lütfen takip eder misiniz: {{contact.first_name}} teklifi sordu
+s5373	Eklenti işlemi çalıştır
+s5374	Atölyedeki veya Pazaryeri'ndeki bir eklentinin işlemini çalıştırır.
+s5375	Yalnızca tüm alt hesapta aktif olan eklentiler (özel olanlar asla). İşlem, eklentiyi kuran kişinin yetkileriyle çalışır; girişler {{contact.first_name}} gibi yer tutucular içerebilir.
+s5376	Değişkenleri ayarla
+s5377	Değerleri bu çalıştırmanın geri kalanı için aklında tutar ({{var.name}}).
+s5378	Değişkenler yalnızca kişinin bu çalıştırması için geçerlidir ve beklemeler boyunca korunur. Değer yer tutucu içerebilir (örn. {{contact.custom.budget}}). “Sayı” veya “Liste/JSON” seçilirse değer dönüştürülür. Sonraki adımlar değişkeni {{var.name}} olarak, koşullar ise “var.name” alanı olarak okur.
+s5379	Değişkenler
+s5380	Ad
+s5381	summe
+s5382	Değer
+s5384	Tür
+s5385	Metni biçimlendir
+s5386	Büyük/küçük harf, değiştirme, bölme, ayıklama, kısaltma, telefon numarasını standartlaştırma …
+s5387	Bir değere metin işlemi uygular ve sonucu kaydeder. “Böl” bir liste döndürür (ikinci alanda konum verilirse tek bir parça). “Ayıkla” bir düzenli ifade alır (varsa grup 1); iç içe tekrarlı tehlikeli kalıplar reddedilir. Örnek: giriş {{contact.phone}}, işlem “Telefon numarasını standartlaştır” → +49…
+s5388	İşlem
+s5389	Metin
+s5390	Yer tutucu kullanılabilir.
+s5391	Değer 1
+s5392	İşleme göre: aranan metin, kalıp, ayırıcı, sayı, uzunluk, eklenecek metin …
+s5393	Değer 2
+s5394	Yeni metin / konum (split) / grup (extract) / uzunluk (substring) / dolgu karakteri / son ek
+s5395	Sonucun kaydedileceği yer
+s5396	Değişken (örn. var.summe → sonraki adımlarda {{var.summe}}) veya bir kişi alanı.

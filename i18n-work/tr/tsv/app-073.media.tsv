@@ -1,0 +1,237 @@
+a15583	Henüz “Özel sağlayıcı” türünde bağlantı yok; şablonları yine de şimdiden oluşturabilirsiniz.
+a15584	+ Şablon
+a15585	Örneği aç
+a15586	Tür
+a15587	“{name}” şablonu silinsin mi?
+a15588	Üst bilgiler: geçerli bir JSON değil
+a15589	Şablon kaydedildi
+a15590	Şablonu düzenle
+a15591	Yeni HTTP şablonu
+a15592	örn. Ofisteki ComfyUI
+a15593	https://… veya /yol (bağlantının temel adresinden itibaren); {{api_key}} kullanılabilir
+a15594	Yöntem
+a15595	Üst bilgiler (JSON)
+a15596	Anahtar bağlantıdan alınır; buraya yalnızca ek bilgileri yazın
+a15597	Yer tutucular: {{prompt}} {{negative_prompt}} {{aspect_ratio}} {{duration}} {{seed}} {{voice}} {{language}} {{model}} {{image_url}} {{audio_url}} {{params.feld}}
+a15599	Sonuç yolu
+a15600	örn. images[0].url veya output[*]
+a15601	Sonuç türü
+a15602	bir URL
+a15603	Base64 verisi
+a15604	Metin yolu (yazıya dökme)
+a15605	Eşzamansız: sonuç hazır olana kadar durumu sorgula
+a15606	Sorgulama adresi
+a15607	ilk yanıttaki değerlerle, örn. https://api.example.com/v1/tasks/{{response.id}}
+a15608	Durum yolu
+a15609	Tamamlanma koşulu …
+a15610	Değerleri virgülle ayırın
+a15611	succeeded, completed
+a15612	Aralık (sn)
+a15613	Hata yolu
+a15614	Hata koşulu …
+a15615	Hata mesajı yolu
+a15616	Sorguda sonuç yolu (isteğe bağlı)
+a15617	yukarıdaki gibi
+a15618	Kendi anahtarınızla (BYOK) fal.ai, kie.ai, Replicate, OpenAI, Google Gemini, Stability, ElevenLabs, Runway, Luma veya HTTP şablonuyla başka herhangi bir hizmeti kullanırsınız. Ücreti doğrudan sağlayıcınız faturalandırır.
+a15619	Ayarlara git
+a15620	AI görseli oluştur
+a15621	Yeniden oluştur
+a15622	Bir öneri seçin veya herhangi bir model ID'si girin
+a15623	Görselde ne olsun?
+a15624	örn. Bitkili aydınlık bir ofis, güler yüzlü bir ekip, fotoğraf stili, doğal renkler
+a15625	Oluşturuluyor …
+a15626	Sağlayıcıya göre maliyet: {v0}
+a15627	AI bağlantısı
+a15628	Alt hesabın varsayılanı
+a15629	Model (isteğe bağlı)
+a15630	Metin (yer tutucu kullanılabilir)
+a15631	Merhaba {{contact.first_name}}, aramızda olmanız ne güzel!
+a15632	Ses (ID)
+a15633	örn. nova (OpenAI), Kore (Gemini) veya ElevenLabs Voice ID'si
+a15634	Prompt (yer tutucu kullanılabilir)
+a15635	Kısa klip: {{contact.company}} ürünü masada, yumuşak kamera hareketi
+a15636	{{contact.first_name}} için hoş geldiniz görseli, samimi, aydınlık
+a15637	Süre (saniye)
+a15638	Sonuç
+a15639	Yalnızca Yapay zeka stüdyosunda
+a15640	Kişinin özel bir alanına (link)
+a15641	Kişiye ekli not olarak
+a15642	Sosyal gönderi taslağı olarak
+a15643	Alan
+a15644	Alan seçin…
+a15645	Bağlı kanal yok (Social Planner)
+a15646	Gönderi metni
+a15647	Alt hesabın anahtarıyla arka planda çalışır. Sonuç hazır olunca medya kütüphanesine ve seçilen hedefe kaydedilir; ardından aynı kişi için “AI medyası hazır” tetikleyicisi çalışır.
+a15648	Dosya 25 MB'tan büyük
+a15649	Hata {status}
+a15650	{text} Yeniden değerlendirme, AI asistanıyla yazar.
+a15651	AI asistanını kur
+a15652	Lütfen ajanstan kurmasını isteyin.
+a15653	Yeniden değerlendirme, iş tamamlanınca kullanılabilir.
+a15654	Yapay zeka yazıyor, bu bir iki dakika sürer
+a15655	Bu videodan şunları üret …
+a15656	AI asistanı transkriptten ve en iyi kliplerden yararlanarak yazar. Siz bir içerikte
+a15657	Uygula
+a15658	butonuna tıklamadan hiçbir şey yayınlanmaz. Her içerik bir AI çağrısı sayılır.
+a15659	zaten oluşturuldu
+a15660	İçerik seçin
+a15661	1 içerik oluştur
+a15662	{length} içerik oluştur
+a15663	çalışıyor, liste kendiliğinden güncellenir
+a15664	Blog, bülten ve dersteki klipler HyperLevel'e link verir; okuyucuların görebilmesi için HyperLevel'e https üzerinden herkese açık erişilebilmelidir.
+a15665	Henüz bir şey oluşturulmadı. Yukarıdan içerik seçip oluşturun.
+a15666	Yeniden oluşturulsun mu? Uygulanan içerik yerinde kalır; burada yeni metin görünür.
+a15667	Yeniden oluşturulsun mu? Değişiklikleriniz yenisiyle değiştirilecek.
+a15668	“{label}” yeniden değerlendirmeden kaldırılsın mı? Daha önce uygulananlar korunur.
+a15669	· düzenlendi
+a15670	Yapay zeka yazıyor …
+a15671	Yeniden oluştur
+a15672	Daha az göster
+a15673	Metnin tamamını göster
+a15674	Uygulandı
+a15675	{text} (tekrar)
+a15676	YouTube videosunu yerleştir
+a15677	En iyi klibi yerleştir
+a15678	Videosuz
+a15679	Blog taslağı olarak oluştur
+a15680	Kampanya taslağı olarak oluştur
+a15681	Social Planner'a taslak olarak ekle
+a15682	YouTube stüdyosuna aktar
+a15683	Toplulukta paylaş
+a15684	Gönderi, grup üyelerine hemen görünür. Şimdi paylaşılsın mı?
+a15685	Klibi derse ekle
+a15686	Henüz blogu olan bir web sitesi yok; Siteler ve huniler altında bir web sitesi oluşturun.
+a15687	Instagram'da en iyi klip Reel olarak paylaşılır; bunun için HyperLevel'e https üzerinden erişilebilmelidir.
+a15688	Bu alt hesabın Social Planner'ında uygun kanal ({platforms}) yok. Metni kopyalayın veya orada bir kanal bağlayın.
+a15689	Henüz topluluk grubu yok.
+a15690	Ders seçin
+a15691	Henüz kurs dersi yok.
+a15692	Tekrar uygula
+a15693	{length} karakter
+a15694	her satıra bir kayıt
+a15695	her satırda “00:00 Başlık”; ilk bölüm 00:00'da başlar
+a15696	Metin (Markdown, ara başlıklar ## ile)
+a15697	Giriş metni (“Merhaba Ad,” ifadesinden sonra)
+a15698	Öne çıkan maddeler
+a15699	Madde {v0}
+a15700	Gönderi {v0}
+a15701	Gönderiyi kaldır
+a15702	+ Gönderi
+a15703	Açıklamanın giriş metni
+a15704	Düzenle: {label}
+a15705	Kaynaklar kontrol edildi
+a15706	Otomatik planlama: klipler ve sosyal metinler belirlenen saatlerde onaysız yayınlanır. Blog ve bülten taslak kalır. Açılsın mı?
+a15707	Aktif
+a15708	Kapalı
+a15709	Bir YouTube kanalının veya podcast'in yeni videoları otomatik olarak Shorts'a dönüşür. En iyi klipler ve yeniden değerlendirme içerikleri sonraki günlere yayılarak Social Planner'a eklenir.
+a15710	Kaynaklar
+a15711	YouTube kanalı
+a15712	Podcast (RSS)
+a15713	Kanal ID'si UC… veya https://www.youtube.com/channel/UC…
+a15714	Kaynağı kaldır
+a15715	+ Kaynak
+a15716	YouTube: kanal ID'si “Share → Copy channel ID” altında bulunur (@adlar çalışmaz). Podcast'lerde videolu bölüm veya YouTube linki gerekir; yalnızca sesli bölümler atlanır. Otomatik pilot ilk alımda mevcut videoları hafızaya alır; yalnızca yeniler işlenir.
+a15717	Onay
+a15718	Onaya sunulan taslaklar
+a15719	önerilir
+a15720	Her şey Social Planner'a taslak olarak eklenir; onayı Postiz'de siz verirsiniz.
+a15721	Otomatik planla
+a15722	Klipler ve sosyal metinler belirlenen saatlerde onaysız yayınlanır.
+a15723	Video başına en iyi klip sayısı
+a15724	Günde en fazla video
+a15725	İş başına klip (OpenShorts)
+a15726	Saatler
+a15727	örn. 10:00, 17:30: her saat için bir gönderi
+a15728	Haftanın günleri
+a15729	Klipler video destekleyen kanallara (YouTube Shorts, TikTok, Instagram …), metinler uygun platforma gider
+a15730	Social Planner'da henüz kanal yok.
+a15731	Social Planner bağlı değil; klipler video stüdyosunda kalır.
+a15732	Postiz klipleri HyperLevel'den alır; bunun için HyperLevel'e https üzerinden herkese açık erişilebilmelidir.
+a15733	Blog taslaklarının yeri
+a15734	Bülten ve sosyal metinler her zaman taslak olarak aktarılır; YouTube, bölüm notları, topluluk ve ders içerikleri işin “Yeniden değerlendirme” sekmesinde bekler.
+a15735	– bloga aktarma –
+a15736	Bildirim gönder
+a15737	Ekibe anlık bildirim
+a15738	Firma adresine e-posta
+a15739	Şimdi kontrol et
+a15740	Durum
+a15741	Son kontrol: {v0} · 10 dakikada bir
+a15742	Henüz kontrol edilmedi.
+a15743	kontrol: {v0}
+a15744	henüz kontrol edilmedi
+a15745	· son: “{last_item}”
+a15746	İşlem günlüğü
+a15747	Otomatik pilotun yaptıkları burada görünür: yeni videolar, planlanan klipler, uyarılar.
+a15748	İş
+a15749	“Shorts hazır” tetikleyicisinden sonra {{event.jobId}} uygundur
+a15750	… veya video linki (yer tutucu kullanılabilir)
+a15751	Tamamlanmış iş yoksa: önce Shorts, sonra yeniden değerlendirme
+a15752	İçerikler
+a15753	Hiçbir şey seçilmezse alt hesaba uyan her şey
+a15754	İçerikleri AI asistanı yazar (AI limitine dahildir). Video stüdyosunda “Yeniden değerlendirme” sekmesinde onay bekler; hiçbir şey otomatik yayınlanmaz.
+a15755	Sağlayıcı ara …
+a15756	Sağlayıcı ara
+a15757	Filtreler
+a15758	Sağlayıcı türü
+a15759	{length2} sağlayıcıdan {length} tanesi
+a15760	ChatGPT ile giriş yap
+a15761	API anahtarı yerine ChatGPT paketiniz: kişiseldir; ajanınız, asistanınız ve atölye için kullanılır.
+a15762	Claude ile bağlan
+a15763	Bilgisayarınızda Pro veya Max aboneliğinizle Claude Code (Bridge).
+a15764	Önerilen
+a15765	{note} Kaynak: {source}
+a15766	AB'de barındırma ·
+a15767	Abonelikle kullanılabilir
+a15768	Gateway
+a15769	Canlı
+a15770	Yaklaşık değer ≈ 1 Mn token başına {v0} / {v1} ·
+a15771	Anahtar isteğe bağlı
+a15772	Belgeler ↗
+a15773	Bu aramaya uyan sağlayıcı yok. OpenAI uyumlu her adres “Özel” seçeneğiyle de çalışır.
+a15774	“{id}” artık varsayılan model
+a15775	{v0} modelleri
+a15776	Model ara …
+a15777	Model ara
+a15778	Yükleniyor …
+a15779	Liste kullanılamıyor:
+a15780	Bu sağlayıcının API üzerinden model listesi yok; burada öneriler yer alır. Bağlantı formunda istediğiniz model ID'sini kendiniz yazabilirsiniz.
+a15781	Bu sağlayıcı listesinde fiyat belirtmiyor. Kendi fiyatlarınızı (maliyet tahmini için) formda “Gelişmiş” altına girebilirsiniz.
+a15782	Bağlam
+a15783	1 Mn başına girdi
+a15784	1 Mn başına çıktı
+a15785	Nitelikler
+a15786	Görseller
+a15787	Araçlar
+a15788	Varsayılan yap
+a15789	Sonuç yok.
+a15790	{total} modelden {length} tanesi gösteriliyor; listeyi daraltmak için yukarıdan arayın.
+a15791	{length} model.
+a15792	Fiyatlar, sağlayıcının belirttiği şekliyle milyon token başına ABD dolarıdır; kendi fiyatlarınızı girmediğiniz sürece HyperLevel maliyet tahmininde bunları kullanır.
+a15793	{n} Mn
+a15794	{n} B
+a15795	ücretsiz
+a15796	tamamlandı
+a15797	yakl. {n} sn.
+a15798	Yapay zeka karar versin
+a15799	Varsayılan (15–60 sn.)
+a15800	1–3 dk.
+a15801	{n} sa.
+a15802	Bağlantı kesildi
+a15803	Bölümler
+a15804	{length} / {max} karakter
+a15805	{length} / {max} karakter, hashtag'ler dahil
+a15806	yok
+a15807	Kısa açıklama
+a15808	SEO başlığı
+a15809	Meta açıklaması
+a15810	Konu
+a15811	Önizleme metni
+a15812	Buton metni
+a15813	Buton linki (boş = video)
+a15814	Açıklama metni
+a15815	Aktarılıyor
+a15816	Başlatılıyor
+a15817	Yanıt bekliyor
+a15818	Sırada
+a15819	Devam ediyor
+a15820	Son işlemler

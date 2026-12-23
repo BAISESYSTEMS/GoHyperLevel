@@ -1,0 +1,177 @@
+d1144	composio.dev'de bir hesap açın (ücretsiz başlangıç seçeneği var) ve Settings → API Keys altında bir proje anahtarı oluşturun.
+d1145	Anahtarı Ajans → Entegrasyonlar → Kurulum → Composio altına girin ve “Bağlantıyı test et” butonuna basın.
+d1146	Alt hesapta Uygulamalar → Composio: uygulamayı arayıp “Bağla” butonuna basın; giriş Composio'da yapılır, ardından HyperLevel'e dönülür.
+d1147	İş akışlarında “Uygulama işlemi çalıştır (Composio)” işlemini veya “Uygulama olayı (Composio)” tetikleyicisini kullanın.
+d1148	Composio anahtarı yok
+d1149	Hazır: henüz bağlı uygulama yok
+d1150	1 uygulama: {v0}
+d1151	Ajans anahtarı {v0}
+d1152	Ajans anahtarı {v0} (ortam değişkeni)
+d1153	Gelen kutusunda Telegram botu: mesajlar, fotoğraflar, sesli mesajlar, belgeler; müşteri adayı kaynağı olarak t.me/<bot>?start=<kampagne> derin linkleri.
+d1154	@BotFather'dan aldığınız bot token'ını Ayarlar → Diğer kanallar altına girin, ardından “Webhook ayarla”.
+d1155	Bot token'ı yok
+d1156	Webhook henüz ayarlanmadı
+d1157	Topluluk sunucunuz için bot: doğrudan mesajlar, seçilen kanallar ve /support gelen kutusuna düşer, yanıtlar geri gider.
+d1158	Ayarlar → Diğer kanallar altında Discord Developer Portal'dan alınan bot token'ı (Message Content Intent açık).
+d1159	Slack (ekip)
+d1160	Yeni müşteri mesajları bir Slack kanalında ileti dizisi olarak görünür; dizideki yanıtlar müşteriye geri gider.
+d1161	Ayarlar → Diğer kanallar altında bot token'ı (xoxb-…), kanal ID'si ve Signing Secret; veya yalnızca bir Incoming Webhook adresi.
+d1162	Kurulmadı
+d1163	Webhook ile bildirimler
+d1164	Slack'ten yanıtlar açık
+d1165	Yalnızca bildirimler; yanıtlar için Signing Secret eksik
+d1166	E-posta sağlayıcıları (Resend, Postmark, SES, Brevo, Mailgun)
+d1167	Teslimat bildirimleriyle (teslim edildi, bounce, spam → “Rahatsız etmeyin”) e-posta API'si üzerinden işlemsel gönderim; isteğe bağlı olarak gelen postalar webhook ile.
+d1168	Ayarlar → E-posta ve SMS altında sağlayıcının API anahtarı ve doğrulanmış gönderen adresi; webhook adresini sağlayıcıya girin.
+d1169	SMTP aktif
+d1170	API sağlayıcısı seçilmedi
+d1171	{v0} eksik
+d1172	Bildirimler geliyor
+d1173	henüz teslimat bildirimi yok
+d1174	SMS sağlayıcıları (seven.io, Bird, Vonage, Plivo)
+d1175	Twilio yerine Avrupalı ve küresel sağlayıcılar üzerinden SMS; teslimat raporları ve gelen SMS'lerle.
+d1176	Ayarlar → E-posta ve SMS altında sağlayıcının API erişimi ve gönderen; webhook adresini sağlayıcıya girin.
+d1177	Twilio aktif
+d1178	HTTP gateway aktif
+d1179	Kişilere web push
+d1180	Huni ziyaretçileri tarayıcı bildirimlerine izin verir; iş akışı işlemi “Kişiye push gönder”.
+d1181	Gerek yok; yalnızca Ayarlar → Diğer kanallar altından açın (kendi VAPID anahtarları).
+d1182	Kapalı
+d1183	{v0} abonelik, {v1} kişiye bağlı
+d1184	Nango (kendi OAuth uygulamaları)
+d1185	Nango üzerinden girişle yüzlerce API (bulutta veya kendi sunucunuzda): ajansın kendi OAuth uygulamaları, alt hesap başına bağlantı, iş akışlarında, yapay zeka için ve MCP üzerinden proxy ile API çağrıları.
+d1186	Ajans: Ajans → Entegrasyonlar → Kurulum → Nango altında Nango adresi + Secret Key ve Nango Dashboard'da her sağlayıcı için bir kez OAuth uygulaması. Alt hesaplar: yalnızca Uygulamalar → Nango altında “Bağla”.
+d1187	Nango Cloud'da hesap açın veya Nango'yu kendiniz barındırın (docker compose --profile nango).
+d1188	Nango Dashboard'da her sağlayıcı için kendi OAuth uygulamanızla (Client ID/Secret) bir entegrasyon oluşturun.
+d1189	HyperLevel'de Ajans → Entegrasyonlar → Kurulum → Nango altına adresi ve Secret Key'i girip “Bağlantıyı test et” butonuna basın.
+d1190	Alt hesapta Uygulamalar → Nango: entegrasyonu seçip “Bağla”. Ardından “Nango ile API çağrısı” iş akışı adımını kullanın.
+d1191	Nango kurulmadı
+d1192	{v0} bağlı: {v1}
+d1193	Hazır: henüz bağlı bir şey yok
+d1194	Nango erişimi yok
+d1195	Harici MCP sunucuları
+d1196	Herhangi bir MCP sunucusu (GitHub, Notion, Linear, Atlassian, Zapier, Make, Stripe, Supabase, Sentry, Cloudflare, AnythingMCP …) iş akışları, AI ajanı ve HyperLevel'in /mcp'si üzerinden Claude/Codex için araç olur.
+d1197	Ajans → MCP sunucuları veya Uygulamalar → MCP sunucuları altında sunucu adresi ve sunucuya göre token veya “Bağla” (OAuth); araçları tek tek onaylayın.
+d1198	Hazır: henüz MCP sunucusu yok
+d1199	1 sunucu, 1 araç
+d1200	1 sunucu, {v0} araç
+d1201	{v0} sunucu, {v1} araç
+d1202	1 sunucu, henüz onaylanan araç yok
+d1203	{v0} sunucu, henüz onaylanan araç yok
+d1204	1 ajans sunucusu
+d1205	{v0} ajans sunucusu
+d1206	Hazır: henüz ajans sunucusu yok
+d1207	Posta kutusu senkronizasyonu: Gmail ve Outlook
+d1208	Resmi Gmail ve Microsoft Graph API'leriyle Gelen kutusu, Gönderildi ve Taslaklar; HyperLevel'den kendi posta kutunuzla yanıt; iki yönlü arşivleme ve etiketler.
+d1209	Ajansın Google/Microsoft OAuth uygulaması (Ajans → Entegrasyonlar); Ayarlar → E-posta ve SMS → Posta kutusu bağla altından bağlayın. İsteğe bağlı push: Pub/Sub veya Graph bildirimleri.
+d1210	Bağlı posta kutusu yok
+d1211	{v0} posta kutusu ({v1})
+d1212	{v0} posta kutusu ({v1})
+d1213	{v0} posta kutusu bağlı
+d1214	{v0} posta kutusu bağlı
+d1215	Hazır: Ayarlar altından posta kutusu bağlayın
+d1216	Lexware Office (canlı senkronizasyon)
+d1217	sevDesk (canlı senkronizasyon)
+d1218	Kesinleştirilen faturaları ve alacak dekontlarını otomatik aktarın (kişi, kalemler, vergi oranları, PDF), gelen ödemeleri geri alın.
+d1219	Kesinleştirilen faturaları ve alacak dekontlarını otomatik aktarın (kişi, kalemler, vergi oranları), gelen ödemeleri geri alın.
+d1220	Uygulamalar → Muhasebe altında API anahtarı (Lexware Office Public API).
+d1221	Uygulamalar → Muhasebe altında API token'ı (sevDesk).
+d1222	Bağlı değil
+d1223	Duraklatıldı
+d1224	{v0} hatalı belge
+d1225	Test başarısız: {v0}
+d1226	Bağlandı; anahtar yalnızca gönderebiliyor, bu yüzden gönderen alan adı kontrol edilemiyor
+d1227	Bağlandı; faturalar aktarılıyor
+d1228	Eksik
+d1229	Kaydedildi
+d1230	Bağlı
+d1231	{v0} olarak bağlı
+d1232	Bağlı: {v0}
+d1233	Bağlı ({v0})
+d1234	Nango entegrasyonu (token yerine OAuth)
+d1235	İsteğe bağlı: Nango'daki entegrasyonun adı (Uygulamalar → Nango). Bu durumda çağrılar OAuth ile Nango üzerinden gider ve token alanı boş kalır.
+d1236	örn. trello
+d1237	İş akışlarından doğrudan bir Slack kanalına bildirim; Composio ve bot gerekmez.
+d1238	İş akışlarından doğrudan bir Discord kanalına bildirim; Composio ve bot gerekmez.
+d1239	Uygulamalar → Doğrudan bağlantılar altında Slack Incoming Webhook URL'si (şifrelenmiş olarak saklanır).
+d1240	Uygulamalar → Doğrudan bağlantılar altında Discord Incoming Webhook URL'si (şifrelenmiş olarak saklanır).
+d1241	Slack'te: api.slack.com/apps → uygulama oluşturun → “Incoming Webhooks” özelliğini açın → “Add New Webhook to Workspace” → kanal seçin.
+d1242	Webhook URL'sini Uygulamalar → Doğrudan bağlantılar → Slack altına girip test edin.
+d1243	İş akışına “Slack/Discord'a bildirim” adımını ekleyin.
+d1244	Discord'da: Server settings veya Edit channel → Integrations → Webhooks → “New Webhook” → URL'yi kopyalayın.
+d1245	Uygulamalar → Doğrudan bağlantılar → Discord altına girip test edin.
+d1246	Incoming Webhook URL'si
+d1247	Slack → Apps → “Incoming Webhooks” → kanal seçin → webhook URL'sini kopyalayın.
+d1248	Discord → Edit channel → Integrations → Webhooks → New Webhook → URL'yi kopyalayın.
+d1249	Slack/Discord'a bildirim
+d1250	Slack: gönderildi
+d1251	Discord: gönderildi
+d1252	İş akışlarından notları, müşteri adayı bilgilerini veya AI metinlerini bir Notion sayfasına ekleyin; kendi entegrasyon token'ınızla.
+d1253	Uygulamalar → Doğrudan bağlantılar altında Internal Integration Token (secret_…/ntn_…) ve varsayılan sayfa; sayfa entegrasyonla paylaşılmış olmalı.
+d1254	notion.so/my-integrations: yeni bir dahili entegrasyon oluşturup secret'ı kopyalayın.
+d1255	Hedef sayfayı Notion'da açın → ••• → Connections → entegrasyonu ekleyin.
+d1256	Token'ı ve sayfa linkini Uygulamalar → Doğrudan bağlantılar → Notion altına girip test edin.
+d1257	Entegrasyon token'ı
+d1258	notion.so/my-integrations → New integration (internal) → “Internal Integration Secret”.
+d1259	Varsayılan sayfa (link veya ID)
+d1260	Sayfada: ••• → Connections → entegrasyonunuzu ekleyin.
+d1261	Notion sayfasına ekle
+d1262	Sayfaya erişilebiliyor
+d1263	Kişileri bir Google E-Tablosuna aktarın veya oradan içe aktarın; ajansın Google OAuth uygulamasıyla.
+d1264	Uygulamalar → Doğrudan bağlantılar altında Google ile bağlanın (ajansın, ek yönlendirme URI'si …/oauth/google/sheets/callback tanımlı Google OAuth uygulaması gerekir).
+d1265	Ajans: Google Cloud Console'da Google Sheets API'yi etkinleştirin ve OAuth uygulamasına https://<alan-adiniz>/oauth/google/sheets/callback yönlendirme URI'sini ekleyin.
+d1266	Alt hesapta Uygulamalar → Doğrudan bağlantılar → Google Sheets → “Google ile bağlan”.
+d1267	Dışa aktarma yeni bir e-tablo (veya yeni bir sekme) oluşturur; içe aktarma ilk satırı sütun adları olarak okur (E-posta, Ad, Telefon …).
+d1268	Bağlı: {v0}
+d1269	Google hesabı
+d1270	Hazır: Google ile bağlanın
+d1271	Google OAuth uygulaması eksik (ajans)
+d1272	Slack (bot token'ı)
+d1273	Kanal başına webhook URL'si yerine bir bot token'ı ile istediğiniz Slack kanalına mesaj gönderin.
+d1274	Uygulamalar → Doğrudan bağlantılar altında chat:write izinli bir Slack uygulamasının bot token'ı (xoxb-…); isteğe bağlı varsayılan kanal.
+d1275	api.slack.com/apps: yeni uygulama → OAuth & Permissions → Bot Token Scope “chat:write” (davet edilmediği kanallar için “chat:write.public” de) → uygulamayı yükleyin.
+d1276	“Bot User OAuth Token” değerini (xoxb-…) buraya girin; isteğe bağlı olarak #satis gibi bir varsayılan kanal.
+d1277	İş akışında “Slack: kanala mesaj”: kanal ve yer tutuculu metin.
+d1278	Bot token'ı
+d1279	Varsayılan kanal
+d1280	# ile kanal adı veya kanal ID'si.
+d1281	#satis veya C0123456
+d1282	Slack: kanala mesaj
+d1283	{v0} olarak bağlı, çalışma alanı: {v1}
+d1284	Workflows veya Incoming Webhook ile bir Teams kanalına kart olarak mesaj gönderin.
+d1285	Uygulamalar → Doğrudan bağlantılar altında kanalın webhook URL'si (Teams → kanal → Workflows “Post to a channel when a webhook request is received”).
+d1286	Teams'te kanalda: ••• → Workflows → “Post to a channel when a webhook request is received” akışını kurun (veya hâlâ varsa “Incoming Webhook” bağlayıcısını kullanın).
+d1287	Oluşturulan URL'yi buraya girin ve “Bağlantıyı test et” butonuna tıklayın.
+d1288	İş akışında “Teams: kanala mesaj”.
+d1289	Webhook URL'si
+d1290	Teams: kanala mesaj
+d1291	Test mesajı gönderildi
+d1292	Trello listelerinde kart oluşturun, örn. her yeni sipariş için.
+d1293	Uygulamalar → Doğrudan bağlantılar altında API Key ve Token (trello.com/power-ups/admin); isteğe bağlı olarak varsayılan listenin ID'si.
+d1294	trello.com/power-ups/admin → yeni Power-Up → API Key; orada “Token” oluşturun.
+d1295	Key ve Token'ı buraya girin; liste ID'si bir kartın JSON'unda (…/c/…​.json → idList) yazar veya Trello API ile alınır.
+d1296	İş akışında “Trello: kart oluştur”.
+d1297	API Key
+d1298	Varsayılan liste (ID)
+d1299	Trello: kart oluştur
+d1300	Asana projelerinde görev oluşturun.
+d1301	Uygulamalar → Doğrudan bağlantılar altında Personal Access Token (app.asana.com/0/my-apps); isteğe bağlı olarak varsayılan proje ve Workspace.
+d1302	app.asana.com → profil resmi → My settings → Apps → “Personal access tokens” → yeni token.
+d1303	Token'ı buraya girin; proje ID'si (gid) projenin URL'sindedir: …/0/<proje-gid>/list.
+d1304	İş akışında “Asana: görev oluştur”.
+d1305	Erişim token'ı
+d1306	Varsayılan proje (gid)
+d1307	Workspace (gid, yalnızca proje yoksa)
+d1308	Asana: görev oluştur
+d1309	ClickUp listelerinde görev oluşturun.
+d1310	Uygulamalar → Doğrudan bağlantılar altında kişisel API token'ı (ClickUp → Settings → Apps, pk_ ile başlar); isteğe bağlı olarak varsayılan liste.
+d1311	ClickUp → avatar → Settings → Apps → “API Token” oluşturun (pk_…).
+d1312	Liste ID'si: liste URL'sinde veya “Copy link” ile (…/li/<id>).
+d1313	İş akışında “ClickUp: görev oluştur”.
+d1314	API token'ı
+d1315	ClickUp: görev oluştur
+d1316	Airtable tablolarında kayıt oluşturun veya güncelleyin.
+d1317	Uygulamalar → Doğrudan bağlantılar altında Personal Access Token (airtable.com/create/tokens, data.records:read ve :write izinleri) ve Base ID (app…).
+d1318	airtable.com/create/tokens: base'iniz için “data.records:read” ve “data.records:write” izinli bir token oluşturun.
+d1319	Base ID (app…), base'in URL'sinde veya API belgelerinde yazar.
+d1320	İş akışında “Airtable: kayıt oluştur/güncelle”.

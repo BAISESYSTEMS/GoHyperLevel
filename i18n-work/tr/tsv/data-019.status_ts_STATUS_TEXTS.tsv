@@ -1,0 +1,56 @@
+d1808	Twilio numarası
+d1809	Yönlendirme numarası (cep telefonunuz)
+d1810	Vicki – kadın (Amazon Polly, neural)
+d1811	Daniel – erkek (Amazon Polly, neural)
+d1812	Google Neural2 F – kadın
+d1813	Google Neural2 C – kadın
+d1814	Google Neural2 B – erkek
+d1815	Google Neural2 D – erkek
+d1816	Google WaveNet F – kadın
+d1817	Google WaveNet B – erkek
+d1818	Kart
+d1819	SEPA doğrudan borçlandırma
+d1820	Sonra öde
+d1821	Kredi kartı
+d1822	SEPA havalesi
+d1823	PayPal (Mollie üzerinden)
+d1824	Faturalar
+d1825	Alacak dekontları / fatura düzeltmeleri
+d1826	İptal faturaları
+d1827	Teklifler
+d1828	Standart vergilendirme (%19 / %7)
+d1829	Küçük işletme (§ 19 UStG)
+d1830	Reverse charge (verginin borçlusu alıcıdır)
+d1831	AB içi teslim (KDV'den istisna)
+d1832	Üçüncü ülkeye ihracat (KDV'den istisna)
+d1833	Diğer KDV istisnası (§ 4 UStG)
+d1834	Kişi
+d1835	Kişiler
+d1836	Fırsat
+d1837	Fırsatlar
+d1838	Görev
+d1839	Görevler
+d1840	Firma
+d1841	Firmalar
+d1842	E-posta açıldı
+d1843	E-postadaki linke tıklandı
+d1844	Form dolduruldu
+d1845	Sayfa ziyareti (ilişkilendirme)
+d1846	Randevu alındı
+d1847	Mesaj alındı (tüm kanallar)
+d1848	Canlı sohbet mesajı
+d1849	WhatsApp mesajı
+d1850	SMS alındı
+d1851	E-posta yanıtı alındı
+d1852	Telefon görüşmesi yapıldı
+d1853	Fırsat oluşturuldu
+d1854	DNS henüz şu hedefi göstermiyor: {v0} (bulunan: {v1})
+d1855	bu sunucu
+d1856	yok
+d1857	Alan adı sunucuda zaten başka bir site tarafından kullanılıyor.
+d1858	HTTPS etkin: {v0}
+d1859	nginx yapılandırması reddedildi: {v0}
+d1860	Sertifika başarısız: {v0}
+d1861	Alan adını doğrulayın: “{v0}” adlı TXT kaydını “{v1}” değeriyle oluşturun. Site, kontrolden sonra başlar (10 dakikada bir veya “yenile” ile hemen).
+d1862	Proje (planlama)
+d1863	Projeler (planlama)

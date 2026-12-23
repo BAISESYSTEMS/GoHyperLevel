@@ -1,301 +1,386 @@
-a9205	+ Avantaj
-a9206	Kanalların kilidini aç
-a9207	Bir kanal belirli bir seviyeden itibaren veya yalnızca belirli kademelere açık olabilir. Henüz açamayanlar nedenini görür. Ekip ve moderatörler her şeyi görür.
-a9208	· yalnızca ekip
-a9209	En baştan
-a9210	{n}. seviyeden itibaren
-a9211	Grupta henüz kanal yok.
-a9212	Dosya 8 MB'tan büyük.
-a9213	“{title}” avantajı
-a9214	Yeni avantaj
-a9215	Avantaj silinsin mi?
-a9216	Tür
-a9217	Açılma koşulu
-a9218	Seviye {n}: {name}
-a9219	örn. Tüm kurslarda %20 indirim
-a9220	Kupon kodu
-a9221	Boşluksuz. İlgili indirim kodunu ürünlerde veya Katılım → İndirim kodları altında oluşturursunuz.
-a9222	Link (https://)
-a9223	Şu anki:
-a9224	PDF, ZIP, görseller, Office dosyaları, en fazla 8 MB
-a9225	Dosya seç
-a9226	Üyeler için not (isteğe bağlı)
-a9227	örn. Yıl sonuna kadar geçerli
-a9228	{from} – {to} · {days} gün · Hedef: {goal} check-in
-a9229	Sürüyor
-a9230	Yakında başlıyor
-a9231	Sona erdi
-a9232	Katılımcılar
-a9233	{n} kişi tamamladı
-a9234	Yeni meydan okuma
-a9235	Süreli bir görev, örn. “30 gün yazı yazma”. Üyeler her gün check-in yapar, puan toplar ve ayrı bir sıralamada yer alır.
-a9236	+ Meydan okuma oluştur
-a9237	“{title}” meydan okuması
-a9238	“{title}” meydan okuması tüm check-in'leriyle silinsin mi?
-a9239	Simge
-a9240	Açıklama (Markdown)
-a9241	İlk gün
-a9242	Son gün
-a9243	{days} gün
-a9244	Hedef: check-in sayısı
-a9245	Boş = tüm günler
-a9246	Taslak (üyeler göremez)
-a9247	Check-in başına puan
-a9248	Boş = grup varsayılanı
-a9249	Tamamlama bonusu
-a9250	Tamamlayınca verilen rozet
-a9251	yok
-a9252	Hatırlatma saati
-a9253	Boş = hatırlatma yok
-a9254	Check-in sırasında kısa bir metin iste
-a9255	Günlük görevler (isteğe bağlı)
-a9256	Üyeler günün görevini görür. Görevi olmayan günler yalnızca check-in günüdür.
-a9257	{day}. gün
-a9258	Görev, gün {day}
-a9259	Not (isteğe bağlı)
-a9260	Not, gün {day}
-a9261	Katılımcılar: {title}
-a9262	Check-in'ler
-a9263	Seri
-a9264	En iyi seri
-a9265	tamamlandı
-a9266	Canlı görüşme açıldı
-a9267	Canlı görüşme
-a9268	· {attendees} kişi katıldı
-a9269	· Kayıt çevrimiçi
-a9270	Kayıt
-a9271	Canlı odalı
-a9272	Etkinlik, doğrudan toplulukta kendi video odası (Jitsi) olan bir canlı görüşmeye dönüşür. Katılan kişi katılmış sayılır ve puan alır. Sonrasında kaydı gönderi olarak eklersiniz.
-a9273	Video sunucusu:
-a9274	. Kendi Jitsi sunucunuzu girmek için: grup ayarları → Canlı. Oda başlangıçtan 15 dakika önce açılır; kısa süre önce tüm üyelere hatırlatma gider.
-a9275	+ Yeni canlı görüşme
-a9276	Yaklaşan etkinlikler
-a9277	Yaklaşan etkinlik yok.
-a9278	Geçmiş etkinlikler
-a9279	Yeni canlı görüşme
-a9280	Canlı görüşme oluşturuldu
-a9281	örn. Soru-cevap oturumu
-a9282	Bitiş (isteğe bağlı, yoksa 1 saat)
-a9283	Açıklama (isteğe bağlı)
-a9284	Yeni etkinlik tüm üyelere bildirilir.
-a9285	Kayıt: {title}
-a9286	Gönderi olarak yayınla
-a9287	Kaydı YouTube (liste dışı), Vimeo veya Loom'a yükleyip linki yapıştırın. Kayıt, toplulukta gönderi olarak ve etkinliğin canlı sayfasında görünür.
-a9288	Video linki
-a9289	Gönderi başlığı
-a9290	İlk uygun kanal
-a9291	Tüm üyelere bildirim gönder
-a9292	Katılanlar: {title}
-a9293	Henüz kimse yok.
-a9294	Puan kazandıranlar
-a9295	Gönderi, yorum ve beğeni puanlarını Ayarlar altında belirlersiniz. Burada kurs, canlı görüşme ve meydan okuma puanları yer alır (0 = yok).
-a9296	Kurs tamamlandı
-a9297	Canlı görüşmeye katılındı
-a9298	Meydan okuma check-in'i
-a9299	Meydan okuma tamamlandı
-a9300	Elle puan ver
-a9301	Sıralama her ay sıfırlansın
-a9302	Aylık sıfırlamayla “Bu ay” ayın 1'inden itibaren sayılır, böylece yeni gelenlerin de şansı olur. Toplam puan ve seviyeler korunur. Önceki ayın ilk 3'üne bildirim gider ve burada arşivde listelenir.
-a9303	Aylık sıralama (takvim ayı)
-a9304	Arşiv
-a9305	{v0}{pts} puan
-a9306	Kime
-a9307	(şu an {points} puan)
-a9308	Puan (eksi değer düşer)
-a9309	Neden (isteğe bağlı)
-a9310	İçe ve dışa aktarma
-a9311	Üyeleri içe aktar
-a9312	Gönderileri içe aktar
-a9313	Dışa aktar
-a9314	Skool'dan taşıma
-a9315	Bitti.
-a9316	yeni oluşturuldu,
-a9317	bilinen kişi eklendi,
-a9318	atlandı
-a9319	, {points} başlangıç puanı verildi
-a9320	, {mails} e-posta gönderildi
-a9321	. Bu kişiler artık e-posta adresleriyle giriş yapabilir.
-a9322	Üyelerinizin CSV dosyası
-a9323	Ad veya ad/soyad, e-posta, üyelik tarihi, kademe gibi sütunlar; adlarını kendimiz tanırız (İngilizce olanlar ve Skool dışa aktarımları da).
-a9324	CSV dosyası seç
-a9325	… veya buraya yapıştırın
-a9326	Name,Email,Joined\nAnna Muster,anna@example.de,2023-03-14
-a9327	Kontrol ediliyor …
-a9328	Kontrol et (hiçbir şey kaydedilmez)
-a9329	Tarih: otomatik algıla
-a9330	Tarih: gün/ay/yıl
-a9331	Tarih: ay/gün/yıl
-a9332	{n} yeni
-a9333	bilinen kişi
-a9334	zaten üye
-a9335	geçersiz
-a9336	{n} yinelenen
-a9337	Sütun eşleştirme
-a9338	yok
-a9339	Kademeleri eşleştir
-a9340	Dosyadaki bu adlarda bir kademeniz yok. Hangi kademeye alınacaklarını seçin; aksi halde ilk ücretsiz kademeye girerler.
-a9341	Varsayılan kademe
-a9342	Satır
-a9343	Gösterilen: ilk 60. Toplam:
-a9344	satır. Sorunlu olanlar en üstte.
-a9345	Seçenekler
-a9346	Dosyadaki puanları başlangıç bakiyesi olarak aktar
-a9347	Kademenin kurslarını erişime aç
-a9348	Herkese topluluk linkini içeren bir e-posta gönder
-a9349	Yeni kişiler için iş akışlarını başlat (yoksa içe aktarma sessiz kalır)
-a9350	Bu kişilerle iletişime geçme ve onları kaydetme hakkım var (örn. topluluğuma kendileri katıldığı için).
-a9351	İçe aktarılıyor …
-a9352	{v0} kişiyi içe aktar
-a9353	Bitti:
-a9354	gönderi içe aktarıldı,
-a9355	atlandı (yinelenen veya sorunlu).
-a9356	Her Markdown dosyası (.md) bir gönderi olur. Başlık ve tarih en üstte iki
-a9357	-satırı arasında yer alır:
-a9358	(bir üyenin e-postası),
-a9359	. Başlık yoksa ilk üst başlık kullanılır. Gönderiler eski tarihleriyle, bildirimsiz ve puansız görünür.
-a9360	Markdown dosyalarını seç
-a9361	{length} dosya seçildi
-a9362	En fazla 500 dosya, her biri en fazla 120 KB
-a9363	Varsayılan kanal
-a9364	Tarihi dosyadan al
-a9365	Dosya
-a9366	Not
-a9367	Gönderileri içe aktar
-a9368	Ad, soyad, e-posta, katılım tarihi, kademe, seviye, puan ve durum içeren CSV; yedekleme veya taşıma için.
-a9369	Üyeleri CSV olarak indir
-a9370	Tüm gönderileri yorumlar, yazar, kanal ve tarihle içeren JSON.
-a9371	Gönderileri JSON olarak indir
-a9372	Skool'un herkese açık bir API'si yok. Tek yol, Skool'un üye listesini dışa aktarma işlevidir. Taşıma şöyle yapılır:
-a9373	Skool'da grup yöneticisi olarak şuraya gidin:
-a9374	Settings → Members
-a9375	(yönetici bölümü) ve üye listesi için şunu seçin:
-a9376	Export CSV
-a9377	. Skool dosyayı size e-postayla gönderir veya indirmenizi sağlar.
-a9378	Burada şu bölümde:
-a9379	dosyayı seçin. Adlar, e-posta adresleri ve katılım tarihi tanınır. Ne olacağını önceden tam olarak görmek için
-a9380	Kontrol et
-a9381	butonunu kullanın.
-a9382	Skool kademelerini kendi kademelerinizle eşleştirin ve üyelere linki içeren bir e-posta gidip gitmeyeceğine karar verin.
-a9383	Saklamak istediğiniz gönderileri Markdown dosyaları olarak kopyalayın (gönderi başına bir dosya, en üstte
-a9384	bulunsun) ve şu bölümden içe aktarın:
-a9385	Ücret ödeyen üyeler aboneliklerini sizde yeniden oluşturur; bunun için onlara katılım sayfasının davet linkini gönderin. Ödeme bilgileri Skool'dan taşınamaz.
-a9386	Skool'daki etiketler zaman zaman değişir. Adımlar, ekran görüntüsü ipuçlarıyla birlikte docs/community.md dosyasında da yer alır.
-a9387	İçe aktarmaya git
-a9388	Hoş geldiniz
-a9389	Toplu mesajlar
-a9390	Ortaklık programı
-a9391	Karşılama mesajı
-a9392	Her yeni üye, topluluğun gelen kutusunda hemen özel bir mesaj alır (bildirimle ve izin verilmişse anlık bildirimle). Yanıtlar size “Mesajlar” altında ulaşır.
-a9393	Yeni üyeleri mesajla karşıla
-a9394	Gönderen
-a9395	Örneğin adınız. Boş = “Ekip”.
-a9396	Yer tutucular: {{name}}, {{first_name}}, {{group}}
-a9397	Karşılama gönderisi
-a9398	Ekip adına yazılan ve yeni üyeden bahseden bir gönderi; böylece üye gruptan ilk yanıtlarını alır.
-a9399	Her yeni üye için bir gönderi yaz
-a9400	Yer tutucular: {{name}}, {{mention}} (üyeden bahseder), {{group}}
-a9401	“Buradan başlayın”
-a9402	Her üyenin okuyana kadar akışın en üstünde gördüğü bir gönderi. Ayrıca sabitlemeniz önerilir.
-a9403	Hiçbiri
-a9404	Kart başlığı
-a9405	Başlangıç kontrol listesi
-a9406	Akışta “Nasıl başlanır”: üye bir maddeyi tamamladığında madde kendiliğinden işaretlenir.
-a9407	Yeni üyelere kontrol listesini göster
-a9408	Katılımdan sonra … gün göster
-a9409	Madde {v0}
-a9410	Kaldır: madde {v0}
-a9411	+ Madde ekle
-a9412	Toplu mesaj planlansın mı?
-a9413	Toplu mesaj şimdi gönderilsin mi?
-a9414	{members} üyeye ulaşacak{v0}.
-a9415	({email} kişiye e-postayla)
-a9416	Planlandı
-a9417	Gönderildi
-a9418	Yeni toplu mesaj
-a9419	Üyelerin tümüne veya bir kısmına mesaj: e-postayla (kampanyalarınız üzerinden), telefona anlık bildirim olarak ve zilde bir kayıt olarak.
-a9420	Konu
-a9421	örn. Yeni kurs yayında
-a9422	Nereye
-a9423	Kime
-a9424	Seçim yapılmazsa mesaj tüm üyelere gider (engellenenlere asla).
-a9425	Yalnızca bu kademeler
-a9426	En düşük seviye
-a9427	Son … günde aktif
-a9428	… gündür aktif değil
-a9429	Geri kazanmak için
-a9430	Sonra gönder (isteğe bağlı)
-a9431	Ulaşılacak
-a9432	üye –
-a9433	kişiye e-postayla,
-a9434	kişinin cihazına anlık bildirimle.
-a9435	Alıcıları say
-a9436	Planla
-a9437	Şimdiye kadar gönderilenler
-a9438	Planlandı
-a9439	zaman: {v0}
-a9440	alıcı ·
-a9441	· {push_devices} cihaz
-a9442	Henüz gönderim yok.
-a9443	Üyeler yeni üye getirsin
-a9444	Topluluğu bir ortaklık programına bağlayın: üyeler üye alanında kendi linklerini alır, biri bu linkle katılıp satın aldığında komisyon ödersiniz (hesaplama ve ödeme tüm ortaklarda olduğu gibi).
-a9445	Hiçbiri (ortaklık sayfası kapalı)
-a9446	Programın linkleri herkese açık sayfaya yönlendirir
-a9447	Ortaklık programlarını yönet
-a9448	Program oluştur
-a9449	Henüz ortaklık programı yok. Bir program oluşturun (komisyon, çerez süresi, ödeme) ve sonra buraya dönün.
-a9450	Üyeler için nasıl işler
-a9451	Üye alanında şu sekme görünür:
-a9452	🤝 Ortaklık
-a9453	. “Ortak ol” butonuna bir tıklama kişisel linki oluşturur; üyeler ayrıca tıklamaları, kayıtları, satışları ve komisyonlarını görür.
-a9454	programdaki ortak
-a9455	Komisyonlar, onay ve ödeme: Satış → Ortaklar
-a9456	Programın kayıt sayfası (topluluk olmadan)
-a9457	Posta kutusu
-a9458	Şikâyet edilen mesajlar
-a9459	Yöneticiler ve moderatörler
-a9460	Üye işlevleri
-a9461	Ekiple görüşmeler
-a9462	Üyeler, üye alanındaki “Ekibe yaz” ile ekibe yazar. Yazdıkları her şeyi burada görür ve “Ekip” olarak (veya seçtiğiniz adla) yanıtlarsınız. Üyeler arasındaki özel mesajları okumazsınız.
-a9463	+ Yeni mesaj
-a9464	Henüz mesaj yok.
-a9465	Bir üyeye yeni mesaj
-a9466	{name} ile mesajlar
-a9467	Henüz bir şey yazılmadı.
-a9468	Mesajınız
-a9469	Gönderen adı
-a9470	Boş = “Ekip”
-a9471	Şikâyet eden: {name}
-a9472	Şikâyet edilen mesajın yazarı:
-a9473	Sorun yok
-a9474	Mesaj kaldırıldı
-a9475	Mesajı kaldır
-a9476	{name} engellensin ve mesaj kaldırılsın mı?
-a9477	Göndereni engelle
-a9478	Şikâyet edilen mesaj yok. Üyeler, görüşmedeki menüden (⋯) mesaj şikâyet eder.
-a9479	Yöneticiler ve moderatörler
-a9480	Rolü olan üyelerin üye alanında ayrı bir “Moderasyon” sayfası olur: gönderi ve yorumları gizleyebilir, silebilir veya sabitleyebilir, şikâyetleri işleyebilirler. Yöneticiler ayrıca katılım isteklerine karar verir. Rozet taşırlar ve herkese açık sayfada görünürler.
-a9481	Moderatör
-a9482	{name} adlı üyenin rolü kaldırılsın mı?
-a9483	Rol kaldırıldı
-a9484	Rolü kaldır
-a9485	Henüz kimse yok. Herhangi bir üyeyi moderatör olarak atayabilirsiniz.
-a9486	+ Rol ver
-a9487	Rol ver
-a9488	Rol
-a9489	Moderatör – içerikleri denetler
-a9490	Yönetici – ayrıca katılım istekleri
-a9491	Özel mesajlar
-a9492	Grup üyeleri birbirine özel mesaj yazabilir, engelleyebilir ve mesajları şikâyet edebilir. Spam'e karşı sınırlar vardır.
-a9493	Özel mesajlara izin ver
-a9494	Saatte en fazla
-a9495	Günde yeni görüşme
-a9496	Üyeleri görünür yap
-a9497	Kimler burada, nereden geliyoruz? Her üye kendisiyle ilgili neyin görüneceğine kendisi karar verir (çevrimiçi noktası, haritadaki yer, aktivite).
-a9498	Arama ve seviye filtreli üye dizini
-a9499	“Şu an çevrimiçi” bölümünü göster
-a9500	Üye haritası (yalnızca şehir, yalnızca izin verenler; harici harita hizmeti olmadan)
-a9501	Videolar ve canlı görüşmeler
-a9502	Üyeler gönderilerde video yükleyebilir (sunucunuzda ayarlanan boyuta kadar) veya link ekleyebilir. Canlı görüşmeler Jitsi üzerinden yapılır.
-a9503	Gönderilerde video yüklemeye izin ver (yoksa yalnızca YouTube, Vimeo, Loom linkleri)
-a9504	Kendi Jitsi sunucunuz (isteğe bağlı)
-a9505	Boş = meet.jit.si veya sunucunuzun PGHL_JITSI_URL ayarı. Yalnızca https://adresse biçiminde, yol olmadan.
+a9374	Kurslar: {list}
+a9375	Etiketler: {list}
+a9376	Yeni grup
+a9377	Genel, Tanışma ve Duyurular (yalnızca ekip) kanallarıyla başlar. Erişim: üye alanındaki herkes, değiştirilebilir.
+a9378	örn. Mastermind
+a9379	Açıklama (isteğe bağlı)
+a9380	Üye alanı
+a9381	Topluluk adresi
+a9382	Üyeler, kurslarda olduğu gibi e-posta adresleriyle giriş yapar (giriş linki). Yalnızca bir grup üzerinden (etiket veya kurs) erişimi olanlar da giriş yapabilir.
+a9383	Günlük özet
+a9384	Üyelere okunmamış bildirimlerini günde bir kez e-postayla gönder
+a9385	Gönderim saati
+a9386	Alt hesabın saat dilimine göre. Gönderim Ayarlar → E-posta ve SMS (SMTP) üzerinden yapılır; üyeler bu e-postaları profillerinden kapatabilir.
+a9387	{h}:00
+a9388	Üye alanında kanallar, gönderiler, etkinlikler ve sıralama içeren gruplar
+a9389	+ Yeni grup
+a9390	Gruplar
+a9391	Şikâyetler
+a9392	Ayarlar
+a9393	Aktif
+a9394	Arşivlendi
+a9395	üye ·
+a9396	gönderi
+a9397	· {upcoming_events} etkinlik
+a9398	açık şikâyet
+a9399	İlk grubu oluştur
+a9400	Henüz topluluk yok. Bir grup oluşturun: üyeler gönderi yazar, yorum yapar, puan toplar ve etkinliklerinizi üye alanında görür.
+a9401	Kalıcı olarak silinsin mi?
+a9402	Şikâyet reddedildi
+a9403	Gizlendi
+a9404	Açık
+a9405	Çözüldü
+a9406	Reddedildi
+a9407	Üyeler, üye alanında gönderileri ve yorumları şikâyet eder. Belirlenen şikâyet sayısına ulaşılınca, siz karar verene kadar içerik otomatik olarak gizlenir.
+a9408	{kind}, grup: “{group}”
+a9409	Gönderi
+a9410	Yorum
+a9411	açık
+a9412	çözüldü
+a9413	reddedildi
+a9414	gizlendi
+a9415	Şikâyet eden:
+a9416	silinmiş bir kişi
+a9417	· Neden: “{reason}”
+a9418	İçerik bu arada silinmiş.
+a9419	Görüntüle
+a9420	Sorun yok (şikâyeti reddet)
+a9421	Gizle
+a9422	Açık şikâyet yok. 🎉
+a9423	Gönderi yayınlandı
+a9424	Ekip olarak gönderi
+a9425	Yayınla
+a9426	Kanal
+a9427	@handle bir üyeden bahseder (kullanıcı adı Üyeler sekmesinde yazar).
+a9428	Üste sabitle
+a9429	Gruptaki tüm üyelere bildirim gönder (zil + günlük e-posta)
+a9430	Yorum (yanıtlarıyla birlikte) silinsin mi?
+a9431	Yanıt yayınlandı
+a9432	Yanıtla
+a9433	Göster
+a9434	(Ekip)
+a9435	· Kişiyi aç
+a9436	yorum
+a9437	– Üyeler bu gönderiyi görmüyor.
+a9438	Henüz yok.
+a9439	Yanıtlanan: {v0}
+a9440	Ekip olarak yanıtla
+a9441	Yorum yerine gönderiye yanıt
+a9442	“{title}” gönderisi tüm yorumlarıyla silinsin mi? Bu gönderiden kazanılan puanlar iptal olur.
+a9443	+ Ekip olarak gönderi
+a9444	Tüm kanallar
+a9445	Görünür
+a9446	Sabitlendi
+a9447	· {length} görsel
+a9448	Sabitleme kaldırıldı
+a9449	Sabitlemeyi kaldır
+a9450	Sabitle
+a9451	Yeniden görünür
+a9452	İlk gönderiyi yazın
+a9453	Henüz gönderi yok
+a9454	bu filtreyle
+a9455	Kanal kaydedildi
+a9456	“{name}” kanalı silinsin mi? Gönderileri “{name2}” kanalına taşınacak.
+a9457	Kanal silindi
+a9458	Kanal oluşturuldu
+a9459	Kanallar gönderileri düzenler (örn. Genel, Sorular, Başarılar). Kategoriler, kenar çubuğunda kanalları gruplar. “Yalnızca ekip” = üyeler okur ve yorum yapar ama gönderi yazamaz.
+a9460	Emoji
+a9461	Kategori
+a9462	Yalnızca ekip
+a9463	Emoji, kanal {v0}
+a9464	Ad, kanal {v0}
+a9465	Kategori, kanal {v0}
+a9466	isteğe bağlı
+a9467	Açıklama, kanal {v0}
+a9468	Kanala yalnızca ekip yazar: {v0}
+a9469	yukarı
+a9470	aşağı
+a9471	Yeni kanal
+a9472	örn. Sorular
+a9473	+ Kanal
+a9474	Engellendi
+a9475	Engel kaldırıldı
+a9476	Üye ara…
+a9477	İçe / dışa aktar
+a9478	Üyeler, grubu ilk kez açtıklarında burada görünür. Kimlerin erişebileceğini “Ayarlar” belirler.
+a9479	Üye
+a9480	Seviye
+a9481	Puan
+a9482	Gönderi / yorum
+a9483	Üyelik tarihi
+a9484	Son görülme
+a9485	engellendi
+a9486	Engeli kaldır
+a9487	Engelle
+a9488	Henüz kimse yok.
+a9489	Engelle: {v0}
+a9490	Engellenen üyeler grubu artık göremez (diğer gruplar ve kurslar kalır). Engeli istediğiniz zaman kaldırabilirsiniz.
+a9491	Neden (yalnızca ekip görür)
+a9492	Üyenin tüm gönderi ve yorumlarını gizle
+a9493	7 gün
+a9494	30 gün
+a9495	Dönemdeki puan
+a9496	Bu dönemde henüz puan yok.
+a9497	Etkinlik kaydedildi
+a9498	Etkinliği düzenle
+a9499	Yeni etkinlik
+a9500	örn. Canlı soru-cevap
+a9501	Başlangıç
+a9502	Bitiş
+a9503	boş = 1 saat
+a9504	Link (Zoom, Jitsi, Google Meet …)
+a9505	https:// ile başlamalıdır. Üyeler “Katıl” butonunu görür.
+a9506	Açıklama (isteğe bağlı, Markdown)
+a9507	Grup üyelerine bildirim gönder
+a9508	+ Etkinlik
+a9509	Yaklaşan
+a9510	Geçmiş
+a9511	Etkinlikler, “Katıl” linki ve takvim dosyasıyla (.ics) grubun takviminde görünür.
+a9512	“{title}” etkinliği silinsin mi?
+a9513	Geçmiş etkinlik yok.
+a9514	Planlanmış etkinlik yok.
+a9515	Grup
+a9516	Adres
+a9517	Markdown; üye alanında “Grup hakkında” bölümünde görünür.
+a9518	Kapak görseli
+a9519	Arşivlendi (üyeler göremez)
+a9520	Erişim
+a9521	Grubu kimler görebilir?
+a9522	Üyeler herkese açık sayfadan katılır. Kademeleri, fiyatları, soruları ve onayı “Katılım” sekmesinden ayarlarsınız.
+a9523	Bu kursların katılımcıları
+a9524	Henüz kurs yok.
+a9525	Bu etiketlerden birine sahip kişiler
+a9526	örn. topluluk; form, satın alma veya iş akışıyla atanır. Bu kişiler kursları olmasa da üye alanına giriş yapabilir.
+a9527	Üye alanına giriş yapabilen herkes (aktif kurs erişimi veya etiket/kurs üzerinden başka bir gruba erişim).
+a9528	Moderasyon
+a9529	Kelime filtresi
+a9530	Tam kelimeler aranır, büyük/küçük harf fark etmez; kelime* bu şekilde başlayan tüm kelimeleri yakalar.
+a9531	Kelime + Enter
+a9532	Eşleşme olursa
+a9533	*** ile değiştir
+a9534	Gönderiyi reddet
+a9535	Gönderi / saat
+a9536	üye başına, 0 = sınırsız
+a9537	Yorum / saat
+a9538	Otomatik gizleme eşiği
+a9539	şikâyet, 0 = hiçbir zaman
+a9540	Puan ve seviyeler
+a9541	Gönderi başına puan
+a9542	Yorum başına puan
+a9543	Alınan “Beğen” başına puan
+a9544	Seviye adı {v0}
+a9545	Seviye puanı {v0}
+a9546	Seviyeye ulaşınca kurs aç (isteğe bağlı)
+a9547	{name} seviyesinden itibaren
+a9548	Kurs seçin…
+a9549	+ Kurs açma kuralı
+a9550	Bu seviyeye ulaşan kişi kursa erişim kazanır (kaynak “Topluluk seviyesi”). Ayrıca “Seviyeye ulaşıldı” iş akışı tetikleyicisi çalışır.
+a9551	“{name}” grubu tüm gönderileri, puanları ve etkinlikleriyle silinsin mi?
+a9552	Grup silindi
+a9553	Grubu sil
+a9554	Topluluğa git
+a9555	gönderi ·
+a9556	üye alanında ↗
+a9557	← Topluluk
+a9558	Kanallar
+a9559	Üyeler ({n})
+a9560	Etkinlikler
+a9561	Sıralama
+a9562	Katılım
+a9563	Sayılar
+a9564	Büyüme
+a9565	Etkinleştirme
+a9566	Mesajlar
+a9567	tüm gruplar
+a9568	Seviye (boş = tümü)
+a9570	Üyeler şu anda şöyle katılıyor:
+a9571	Katılım sayfası, kademeler, ödeme ve onay ancak erişimi “Topluluk sayfasından katılım” olarak ayarladığınızda çalışır. Şu anda içeride olan herkes ücretsiz üye olarak kalır.
+a9572	Erişim “Topluluk sayfasından katılım” olarak değiştirilsin mi? Gruptakiler ücretsiz üye olarak kalır.
+a9573	Erişim değiştirildi
+a9574	Şimdi değiştir
+a9575	Herkese açık sayfa
+a9576	Kademeler ({n})
+a9577	İstekler
+a9578	Üyelikler
+a9579	Davet linkleri
+a9580	İndirim kodları
+a9581	Sayfa
+a9582	Potansiyel üyelerin gördüğü sayfa budur: giriş yapmadan açılır; kapak görseli veya video, açıklama, fiyatlar ve katılım formu içerir.
+a9583	Herkese açık sayfa erişime açık
+a9584	Yalnızca küçük harf, rakam ve kısa çizgi.
+a9585	Sayfa linki
+a9586	Kısa açıklama (tek satır)
+a9587	örn. Birlikte daha hızlı büyüyün
+a9588	Video (YouTube, Vimeo, Loom veya MP4 linki)
+a9589	Hakkımızda (Markdown)
+a9590	Sayfayı görüntüle ↗
+a9591	Kimler katılabilir, neler sorarsınız ve kendinizi nasıl güvenceye alırsınız?
+a9592	İstekleri önce onayla (“İstekler” altındaki bekleme sırası)
+a9593	Üye sayısını göster
+a9594	Yöneticileri ve moderatörleri göster
+a9595	İndirim kodlarına doğrudan Stripe ödeme sayfasında da izin ver
+a9596	Katılım soruları (en fazla 3)
+a9597	Yanıtlar kişi kaydında (özel alan olarak) ve istekte görünür.
+a9598	örn. Hedefiniz nedir?
+a9599	Soru {v0}
+a9600	Zorunlu
+a9601	Kaldır: soru {v0}
+a9602	+ Soru ekle
+a9603	Rıza metni (katılımda onay kutusu)
+a9604	örn. E-postayla yeniliklerden haberdar olmak istiyorum.
+a9605	Genel şartların linki
+a9606	Gizlilik politikası linki
+a9607	Katılım sonrası metni
+a9608	örn. Hoş geldiniz! Gelen kutunuza bakın.
+a9609	Arama motorları ve dizin
+a9610	Sayfada Google ve sosyal ağlar için başlık, açıklama, önizleme görseli ve yapılandırılmış veriler bulunur.
+a9611	Arama motorları sayfayı dizine ekleyebilir
+a9612	Arama sonuçlarındaki başlık
+a9613	{name} – Topluluk
+a9614	Arama sonuçlarındaki açıklama
+a9615	Herkese açık dizinde göster
+a9616	Dizindeki kategori
+a9617	örn. İş, Fitness, Sanat
+a9618	Stripe henüz bağlı değil. Ücretli kademeler ancak Ayarlar → Ödeme altında Stripe anahtarınızı girdikten sonra satın alınabilir.
+a9619	Öne çıkan
+a9620	Kapalı
+a9621	Ücretsiz
+a9622	gün deneme
+a9623	Üyeler
+a9624	· {length} kurs
+a9625	· ödeme sorunlarında {grace_days} gün ek süre
+a9626	Yeni kademe
+a9627	Kademe, kendi fiyatı olan bir erişimdir: ücretsiz, aylık veya yıllık (deneme süreli) ya da tek seferlik (ömür boyu). Fiyatlar ürünlerinizden gelir.
+a9628	+ Kademe oluştur
+a9629	“{name}” kademesi silinsin mi?
+a9630	/ ay
+a9631	/ yıl
+a9632	“{name}” kademesi
+a9633	örn. Pro
+a9634	Açıklama (tek satır)
+a9635	Avantajlar (her satıra bir tane, en fazla 8)
+a9636	Fiyat
+a9637	Ürün seçilmezse kademe ücretsizdir. Ürünü Satış → Ürünler altında oluşturursunuz (aylık, yıllık veya tek seferlik ödeme).
+a9638	Ürün (aylık veya tek seferlik)
+a9639	Yıllık seçenek (isteğe bağlı)
+a9640	yok
+a9641	Ücretsiz deneme süresi (gün)
+a9642	Yalnızca aylık veya yıllık ödemede.
+a9643	Ödeme sorunlarında ek süre (gün)
+a9644	Başarısız bir ödemeden sonra erişim bu süre boyunca açık kalır.
+a9645	Şu kurslara erişim sağlar
+a9646	Bu kademedeki üyelerin etiketleri
+a9647	“Öne çıkan” olarak vurgula
+a9648	Sayfada sun
+a9649	Kademe
+a9650	· istek: {v0}
+a9651	· Kod {coupon_code}
+a9652	· Davet “{invite}”
+a9653	Onaylandı
+a9654	Onayla
+a9655	Reddet
+a9656	ödeme bekleniyor
+a9657	Açık istek yok. Biri katılım sayfasını doldurduğunda (ve “İstekleri önce onayla” etkinse) yeni istekler burada görünür.
+a9658	Reddet: {v0} adlı kişinin isteği
+a9659	Reddedildi
+a9660	Kişiye not (birlikte gönderilir, isteğe bağlı)
+a9661	Ad veya e-posta …
+a9662	Tüm durumlar
+a9663	+ Kişi ekle
+a9664	Kişi
+a9665	Başlangıç
+a9666	Kademe değiştirildi
+a9667	{v0} tarihine kadar
+a9668	{v0} topluluktan çıkarılsın mı?
+a9669	Erişim sona erdi
+a9670	Bitir
+a9671	Yeniden aktif
+a9672	Yeniden erişime aç
+a9673	Üyelik yok.
+a9674	Kişi ekle
+a9675	Eklendi
+a9676	Ekle
+a9677	Kişi hemen üye olur (ücretsiz, onaysız) ve topluluk linkini içeren bir e-posta alır.
+a9678	E-posta adresi
+a9679	Ad (isteğe bağlı)
+a9680	İlk aktif kademe
+a9681	Link oluşturuldu
+a9682	Yeni davet linki
+a9683	Her link, onun üzerinden kimin geldiğini ve ödeme yapıp yapmadığını gösterir. Ortaklar, bültenler veya sosyal medya gönderileri için idealdir.
+a9684	Ad (yalnızca siz görürsünüz)
+a9685	örn. Instagram profil linki
+a9686	Sayfada seçildiği gibi
+a9687	Özel deneme süresi (gün)
+a9688	En fazla kullanım sayısı
+a9689	Bitiş tarihi (isteğe bağlı)
+a9690	Onaysız kabul et
+a9691	Link oluştur
+a9692	Linkleriniz
+a9693	· {pending} bekliyor
+a9694	· {uses}/{max_uses} kullanıldı
+a9695	· {v0} tarihine kadar
+a9696	Kapatıldı
+a9697	Açık
+a9698	Kapat
+a9699	Aç
+a9700	Linki sil
+a9701	Link silinsin mi?
+a9702	Henüz link yok.
+a9703	Kod oluşturuldu
+a9704	Yeni indirim kodu
+a9705	Aylık veya yıllık ödemeli ücretli kademelerde geçerlidir. İndirim Stripe ödeme sayfasında düşülür.
+a9706	Stripe henüz bağlı değil. İndirim kodları ancak Stripe ile çalışır.
+a9707	Kod
+a9708	HOSGELDIN20
+a9709	Ad (isteğe bağlı)
+a9710	İndirim
+a9711	Yüzde
+a9712	Euro tutarı
+a9713	Euro
+a9714	Ne kadar süreyle
+a9715	Yalnızca ilk ödeme
+a9716	Birkaç ay
+a9717	Süresiz
+a9718	Ay
+a9719	Yalnızca bu kademe için
+a9720	Tüm ücretli kademeler
+a9721	Kod oluştur
+a9722	Kodlarınız
+a9723	{uses} kez kullanıldı
+a9724	Kodu sil
+a9725	{code} kodu silinsin mi?
+a9726	Henüz kod yok.
+a9727	Rozetler
+a9728	Avantajlar ve kilit açma
+a9729	Meydan okumalar
+a9730	Canlı görüşmeler
+a9731	Puan ve sıralama
+a9732	Elle
+a9733	{n} verildi
+a9734	Ver
+a9735	Yeni rozet
+a9736	Rozetler profilde görünür. Elle verebilir veya bir kurala göre kendiliğinden kazanılmasını sağlayabilirsiniz (örn. 10 gönderi, art arda 30 gün aktiflik).
+a9737	+ Rozet oluştur
+a9738	Kontrol edildi
+a9739	Kuralları şimdi herkes için kontrol et
+a9740	“{name}” rozeti
+a9741	“{name}” rozeti silinsin mi? Tüm üyelerden kaldırılacak.
+a9742	Simge (emoji)
+a9743	örn. Başından beri burada
+a9744	Renk (isteğe bağlı)
+a9745	Bonus puan
+a9746	Nasıl kazanılır?
+a9747	Eşik değeri
+a9748	Şimdiden kimler hak ediyor?
+a9749	{preview} üye
+a9750	“{name}” rozetini ver
+a9751	Neden (isteğe bağlı, yalnızca siz görürsünüz)
+a9752	Rozeti olanlar ({n})
+a9753	· otomatik
+a9754	Geri alındı
+a9755	Geri al
+a9756	Hangi seviyede ne açılır
+a9757	Kursları Ayarlar → Seviye altında belirlersiniz. Burada kupon kodları, indirilebilir dosyalar, linkler ve metinler ile kilitli kanallar (sağda) eklenir.
+a9758	{points} puandan itibaren
+a9759	🎓 Kurs: {c}
+a9760	💬 Kanal: {c}

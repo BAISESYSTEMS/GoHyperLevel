@@ -1,0 +1,416 @@
+a23238	Otomasyonlar
+a23239	İş akışları: Tetikleyici → İşlemler, bekleme süreleri ve Eğer/Değilse ile
+a23240	İçe aktar
+a23241	Tümünü dışa aktar
+a23242	+ İş akışı
+a23243	İş akışı
+a23244	Tetikleyici
+a23245	Aktif / toplam
+a23246	Değiştirildi
+a23247.one	{n} adım
+a23247.other	{n} adım
+a23248	duraklatıldı
+a23249	İlk iş akışınızı oluşturun
+a23250	Henüz otomasyon yok.
+a23251	Yeni iş akışı
+a23252	Boş başla
+a23253	…veya bir şablonla:
+a23254	← İş akışları
+a23255	Duraklat
+a23256	▶ Etkinleştir
+a23257	Test çalıştırması
+a23258	Kaydedildi ✓
+a23259	Akış
+a23260	Geçmiş ({n})
+a23261	Sürümler
+a23262	Ayarlar
+a23263	Bir taslak var, hazırlayan:
+a23264	biri
+a23265	Taslağı görüntüle / yayınla
+a23266	Tetikleyici:
+a23267	filtreli
+a23268	filtresiz
+a23269	Bitiş
+a23270	Bir adım seçin.
+a23271	+ Adım
+a23272	Burada {n}
+a23273	Yukarı
+a23274	Adım kaldırılsın mı?
+a23275	Evet
+a23276	Hayır
+a23277	Her öğe için
+a23278.one	{n} satır
+a23278.other	{n} satır
+a23279	Şablon {name}
+a23280	{date} {time} zamanına kadar
+a23281.one	{field} tarihine kadar ({offset} gün)
+a23281.other	{field} tarihine kadar ({offset} gün)
+a23282	{field} tarihine kadar
+a23283	veya
+a23284	ve
+a23285.one	{n} gün
+a23285.other	{n} gün
+a23286.one	{n} saat
+a23286.other	{n} saat
+a23287.one	{n} dakika
+a23287.other	{n} dakika
+a23288	Başlatıldı
+a23289	Devam tarihi
+a23290	İşlem günlüğü
+a23291	Durdur
+a23292	Bu iş akışında henüz kimse yok.
+a23293	Kişiler iş akışından birden fazla kez geçebilir
+a23294	Hata olursa dur (yoksa sonraki adıma geç)
+a23295	JSON olarak dışa aktar
+a23296	İş akışı silinsin mi?
+a23297	İş akışını sil
+a23298	Etiket (boş = herhangi)
+a23299	Form
+a23300	herhangi bir form
+a23301	Takvim
+a23302	herhangi bir takvim
+a23303	Yeni durum
+a23304	herhangi
+a23305	herhangi
+a23306	tümü
+a23307	onaylandı
+a23308	iptal edildi
+a23309	geldi
+a23310	gelmedi
+a23311	Aşamaya
+a23312	Kanal
+a23313	Canlı sohbet
+a23314	Yön
+a23315	gelen ve giden
+a23316	Gelen (yanıtlandı)
+a23317	Giden (bağlandı)
+a23318	En fazla yıldız (örn. 3 = kötü değerlendirmeler)
+a23319	Tetikleyici link
+a23320	Saat
+a23321	Her yıl tekrarla
+a23322	Yalnızca URL şunu içeriyorsa (isteğe bağlı)
+a23323	Webhook URL'si (email, phone, first_name… içeren POST JSON)
+a23324	Önce kaydedin.
+a23325	Tarih alanı
+a23326	Doğum günü
+a23327	Alan: {name}
+a23328	Gün önce (−) / sonra (+)
+a23329	Önce Social Planner'da bir kanal bağlayın.
+a23330	Kanallar
+a23331	Metin
+a23332	Yayınla
+a23333	Taslak olarak, ancak Postiz'de onaylandıktan sonra
+a23334	Hemen yayınla
+a23335	Veya bir ifade (isteğe bağlı)
+a23336	Doldurulursa yalnızca ifade geçerlidir, örn. contact.custom.budget > 1000 && 'vip' in contact.tags
+a23337	Aşama
+a23338	ilk aşama
+a23339	Şablon yükle
+a23340	Konu
+a23341	İçerik
+a23342	Uygulandı, iş akışını kaydetmeyi unutmayın
+a23343	Metin HTML biçiminde
+a23344	SMS metni
+a23345.one	{n} karakter
+a23345.other	{n} karakter
+a23346	Bekle
+a23347	bir süre
+a23348	bir tarihe kadar
+a23349	kişiye ait bir tarihe kadar (örn. doğum günü)
+a23350	sonraki hafta günü/saate kadar
+a23351	Süre
+a23352	Birim
+a23353	Dakika
+a23354	Saat
+a23355	Gün
+a23356	Saat (alt hesabın saat dilimi)
+a23357	Bu zaman zaten geçmişse akış hemen devam eder.
+a23358	Koşul sağlanırsa (örn. “termin-gebucht” etiketi), iş akışı bu kişi için burada biter.
+a23359	Alan
+a23360	Değer (yer tutucu kullanılabilir)
+a23361	“Rahatsız etmeyin” özelliğini aç
+a23362	Ad (isteğe bağlı)
+a23363	Değer
+a23364	Para birimi (boş = EUR)
+a23365	Beklenen kapanış: … gün içinde (isteğe bağlı)
+a23366	Açık fırsat yoksa oluştur
+a23367	Kazanıldı
+a23368	Kaybedildi
+a23369	Vazgeçildi
+a23370	Açık
+a23371	Yalnızca şu pipeline'da (isteğe bağlı)
+a23372	Kayıp nedeni
+a23373	Yer tutucu kullanılabilir. Boş = “Per Automation”.
+a23374	Geri dönüş yok
+a23375	Son tarih (kaç gün sonra)
+a23376	Kime (boş = firma e-postası)
+a23377	JSON olarak {contact, event, location} alır
+a23378	Yöntem
+a23379	Ad
+a23380	Soyad
+a23381	Şehir
+a23382	Adres
+a23383	Posta kodu
+a23384	Ülke
+a23385	Web sitesi
+a23386	Rahatsız etmeyin (1/0)
+a23387	Pzt
+a23388	Sal
+a23389	Çar
+a23390	Per
+a23391	Cum
+a23392	Cmt
+a23393	Paz
+a23394	Adım ekle
+a23395	Katalog yüklenemedi:
+a23396	Kategoriler
+a23397	{n} işlem arasında ara …
+a23398	İşlem ara
+a23399	İşlemler
+a23400	İşlem bulunamadı. Başka arama sözcükleri veya “Tümü” seçeneğini deneyin.
+a23401	Soldan bir işlem seçin, ne yaptığı burada görünür.
+a23402	Testte de gerçekten çalışır
+a23403	Gereken:
+a23404	Sonrasında kullanılabilir:
+a23405	+ Ekle
+a23406	Bu adım ne yapıyor?
+a23407	Sonraki adımlarda bu yer tutucuyla kullanın
+a23408	Akıştaki ad (isteğe bağlı)
+a23409	Akışta ve işlem günlüğünde görünür, adım çoksa işe yarar.
+a23410	örn. Bütçeyi kontrol et
+a23411	Değişken
+a23412	Kişi alanı
+a23413	sonuc
+a23414	Değişken adı
+a23415	Alan seçin…
+a23416	Alan seçin veya custom.<alan-anahtarı>
+a23417	boş = alt hesabın saat dilimi
+a23418	İfade dili: fonksiyonlar ve örnekler
+a23419	Erişim:
+a23420	Örnekler:
+a23421	Birden çok satır:
+a23422	bir değişkene yazar.
+a23423	Şunlar yok:
+a23424	, ağ veya dosya erişimi; en fazla 150 ms işlem süresi.
+a23425	Fonksiyon ara …
+a23426	Fonksiyon ara
+a23427	Fonksiyon bulunamadı.
+a23428	Satırı kaldır
+a23429	+ Satır
+a23431	Adım seçin…
+a23432	İş akışı seçin…
+a23433	Ekip üyesi bulunamadı.
+a23434	Grup seçin…
+a23435	Webinar seçin…
+a23436	herhangi bir webinar
+a23437	Ürün seçin…
+a23438	Şablon seçin…
+a23439	Ayar yok.
+a23440	Örnek ekle
+a23441	alanları bir örnekle doldurur
+a23442	Koşul şu durumda sağlanır:
+a23443	tümü geçerliyse
+a23444	biri geçerliyse
+a23445	Alan, örn. tag, var.toplam
+a23446	Koşulu kaldır
+a23447	+ Koşul
+a23448	var / içerir
+a23449	yok
+a23450	eşittir
+a23451	eşit değildir
+a23452	içerir
+a23453	ile başlar
+a23454	ile biter
+a23455	şunlardan biri
+a23456	şunlardan hiçbiri
+a23457	boş
+a23458	boş değil
+a23459	büyüktür
+a23460	en az
+a23461	küçüktür
+a23462	en fazla
+a23463	arasında
+a23464	kalıba uyar
+a23465	tarih şundan önce
+a23466	tarih şundan sonra
+a23467	now veya 2026-12-01
+a23468	Tetikleyici ve verileri hakkında daha fazlası
+a23469	Ek filtreler (aktif)
+a23470	Ek filtreler
+a23471	İş akışı yalnızca bu koşullar sağlanırsa başlar (yukarıdaki ayarlara ek olarak).
+a23472	Olay alanları:
+a23473	kişi alanları ise örn.
+a23474	Filtreler şu durumda geçerli:
+a23475	Doğru/yanlış; örn. event.amount > 100 && contact.city == 'Köln'
+a23476	tamamlandı
+a23477	başarısız
+a23478	bekliyor
+a23479	çalışıyor
+a23480	durduruldu
+a23481	Henüz çalışan adım yok.
+a23482	çalıştırılmadı
+a23483	hesaplandı
+a23484	atlandı (duraklatılmış)
+a23485	Girdiler ve çıktılar
+a23486	Girdi
+a23487	Çıktı
+a23488	Ayarlandı
+a23489	Akış sonundaki değişkenler ({n})
+a23490	İşlem günlüğü: {name}
+a23491	İşlem günlüğü yüklenemedi:
+a23492	başlatıldı: {date}
+a23493	devam: {date}
+a23494	{label}: geçerli bir JSON nesnesi değil
+a23495	Olay
+a23496	Değişkenler
+a23497	Lütfen bir kişi seçin
+a23498	Çalışıyor …
+a23499	▶ Test çalıştırmasını başlat
+a23500	İş akışını örnek verilerle, hiçbir şey göndermeden veya değiştirmeden baştan sona dener. Hesaplama, biçimlendirme, kod, arama ve akış adımları gerçekten çalışır; dışarıya etkisi olan adımlar yalnızca ne yapacaklarını gösterir.
+a23501	Örnek kişi (Erika Muster)
+a23502	Gerçek bir kişiyi oku (değiştirilmez)
+a23503	Kişi ara …
+a23504	Kişi ara
+a23505	Seçilen:
+a23506	Kaydedilmemiş değişikliklerimle test et
+a23507	Örnek verileri düzenle
+a23508	Kişi verilerinin üzerine yaz (JSON, isteğe bağlı)
+a23510	Olay ({{event.…}}, JSON)
+a23511	Değişkenlere ön değer ver ({{var.…}}, JSON, isteğe bağlı)
+a23512	Henüz test çalıştırması yok. Soldan verileri seçip başlatın.
+a23513	tamamlandı
+a23514	beklerdi
+a23515	{n} çalıştırılmadı
+a23516.one	{n} hata
+a23516.other	{n} hata
+a23517	Split testleri
+a23518	Yol
+a23519	Atandı
+a23520	Sürüyor
+a23521	Tamamlandı
+a23522	Hedefe ulaşıldı
+a23523	Oran
+a23524	“Hedefe ulaşıldı”, sonradan “Hedefe ulaşıldı mı?” veya “Hedefe atlama” adımını geçen kişileri sayar. Yol başına yaklaşık 30 kişiden itibaren sayılar anlamlı olur.
+a23525	Taslak olarak kaydedildi, yayındaki sürümde henüz hiçbir şey değişmedi
+a23526	Taslak düzenleyiciye yüklendi, kaydedin veya yayınlayın
+a23527	Taslak yayınlansın mı? Mevcut iş akışının yerini hemen alır.
+a23528	Yayınlandı
+a23529	Düzenleyicide “Kaydet” iş akışını hemen değiştirir. Daha büyük değişiklik hazırlayacaksanız bunları taslak olarak kaydedin, test çalıştırmasıyla deneyin ve ancak ondan sonra yayınlayın. Her yayın, notlu bir sürüm olur.
+a23530	Taslak yok.
+a23531	Değişikliklerimi taslak olarak kaydet
+a23532	Güncel hali taslak olarak kaydet
+a23533	Taslağı düzenleyiciye yükle
+a23534	Taslak silinsin mi?
+a23535	Sil
+a23536	Sürüm notu (isteğe bağlı)
+a23537	örn. konu satırı için split testi
+a23538	Taslağı yayınla
+a23539	Sürümler ({n})
+a23540	Henüz sürüm yok, bir sonraki kayıtta oluşur.
+a23541	güncel
+a23542	Görüntüle
+a23543	Taslak olarak geri yükle
+a23544	Sistem
+a23545	Sürüm {n}
+a23546	Tetikleyici: {name}
+a23547	Dosya çok büyük (2 MB üzeri)
+a23548	Bu geçerli bir JSON değil
+a23549	İş akışını içe aktar
+a23550	İçe aktarılıyor …
+a23551	Dışa aktarma dosyası veya metni (“gohigh-workflow” biçimi). İçe aktarılan iş akışları taslaktır, asla aktif olmaz. Pipeline, form vb. başvuruları sonradan kontrol edin (notlar burada görünür).
+a23552	Dışa aktarma dosyası seç
+a23553	veya JSON yapıştırın
+a23554	yeni
+a23555	değiştirildi
+a23556	kaldırıldı
+a23557	taşındı
+a23558	var
+a23559	içinde değil
+a23560	uyuyor
+a23561	önce
+a23562	sonra
+a23564	önceki: {name}
+a23565	“{name}” için değişiklik önerisi
+a23566	Öneri: {name}
+a23567	Farklı ifade et
+a23568	Kaydediliyor …
+a23569	Taslak olarak kaydet
+a23570	Taslak olarak oluştur
+a23571	Yapay zekanın oluşturduğu
+a23572	Özet yok.
+a23573.one	Taslak kataloğa uyana kadar yapay zeka kendini {n} kez düzeltti.
+a23573.other	Taslak kataloğa uyana kadar yapay zeka kendini {n} kez düzeltti.
+a23574	Önce kurun veya kontrol edin
+a23575	Notlar
+a23576	{n} yeni
+a23577	{n} değiştirildi
+a23578	{n} kaldırıldı
+a23579	{n} taşındı
+a23580	Bu iş akışının zaten bir taslağı var. Bu öneri onun yerini alacak; öneri mevcut taslağın üzerine kuruludur.
+a23581	Hiçbir şey yayına girmez.
+a23582	Değişiklik, iş akışının taslağı olarak kaydedilir. Düzenleyicide inceleyip kendiniz yayınlarsınız.
+a23583	İş akışı taslak olarak, pasif şekilde oluşturulur. İnceleyin, test çalıştırmasını deneyin ve kendiniz etkinleştirin.
+a23584	İş akışını AI ile değiştir
+a23585	AI ile iş akışı oluştur
+a23586	Yapay zeka oluşturuyor …
+a23587	Değişiklik öner
+a23588	Taslak oluştur
+a23589	Yapay zeka henüz kurulmadı.
+a23590	Bir anahtarı şurada kaydedin:
+a23591	Ayarlar → AI asistanı
+a23592	veya şurada:
+a23593	AI sağlayıcıları (BYOK)
+a23594	istediğiniz bir sağlayıcıyı bağlayın. Orada “İş akışları” kullanımını bir modele atayabilirsiniz.
+a23595	Düzenleyicide kaydedilmemiş değişiklikleriniz var. Yapay zeka kayıtlı hali temel alır; değişikliklerin de dahil olması için önce kaydedin.
+a23596	Neyin değişmesi gerektiğini anlatın, örneğin “İki yerine üç gün bekle ve öncesinde bir SMS gönder”.
+a23597	Ne olacağını bir iki cümleyle anlatın: ne zaman başlayacağını ve ardından ne yapılacağını.
+a23598	Ne değişsin?
+a23599	Birisi iletişim formunu doldurduğunda …
+a23600	Yapay zekaya talimat
+a23601	Tıklayabileceğiniz örnekler:
+a23602	Bu en fazla bir dakika sürer. Taslak kataloğa uymazsa yapay zeka kendini en fazla iki kez düzeltir.
+a23603	{provider} üzerinden çalışır.
+a23604	{provider} üzerinden, kendi anahtarınızla çalışır.
+a23605	Yalnızca talimatınız, iş akışı kataloğu, pipeline, form, kurs ve benzerlerinin adları ve mevcut iş akışı gönderilir; kişi verisi gönderilmez.
+a23606	Yalnızca talimatınız, iş akışı kataloğu ile pipeline, form, kurs ve benzerlerinin adları gönderilir; kişi verisi gönderilmez.
+a23607	AI ile oluştur
+a23608	AI ile değiştir
+a23609	Hataları yok say ve devam et
+a23610	Hata yalnızca işlem günlüğüne yazılır, akış devam eder.
+a23611	Hata yönetimi
+a23612	Bir adım başarısız olursa
+a23613	Hata olursa: başka bir iş akışı başlat
+a23614	Seçilen iş akışı aynı kişi için çalışır; {{event.error.message}}, {{event.error.step}} ve {{event.error.workflow}} orada kullanılabilir. Aktif olmalı ve tetikleyicisi “Elle” olmalıdır.
+a23615	– yok –
+a23616	{name} (aktif değil)
+a23617	(silinmiş iş akışı)
+a23618	Ekibe zil ile bildir (başarısız adımı içeren anlık bildirim)
+a23619	Ekibe e-postayla bildir (firma e-postasına; adım, hata ve kişi bilgisiyle)
+a23620	Saatte en fazla 10 bildirim; anlık bildirimi Hesabım → “İş akışı hataları” altından açın.
+a23621	Çalıştırmayı başarısız adımdan sürdürür; önceki adımlar yeniden çalışmaz
+a23622	Yine başarısız oldu, işlem günlüğüne bakın
+a23623	Çalıştırma sürdürüldü
+a23624	Hatadan itibaren yeniden dene
+a23625.one	{n} çalıştırma başarısız oldu.
+a23625.other	{n} çalıştırma başarısız oldu.
+a23626	{n} yeniden denendi, {failed} yine başarısız
+a23627	{n} yeniden denendi
+a23628	Tümünü hatadan itibaren yeniden dene
+a23629	Akış ve mantık
+a23630	Veri ve biçimlendirme
+a23631	Kişiler ve CRM
+a23632	Satış ve randevular
+a23633	Mesajlar ve bildirimler
+a23634	Ödeme ve sözleşmeler
+a23635	İçerik, kurslar ve topluluk
+a23636	Yapay zeka
+a23637	Webhook'lar ve API'ler
+a23638	Uygulamalar (doğrudan)
+a23639	Uygulamalar (Composio, Nango, MCP)
+a23640	Kişi
+a23641	Mesajlar ve çağrılar
+a23642	Randevular ve satış
+a23643	Ödeme
+a23644	Formlar, sayfalar ve linkler
+a23645	Zaman ve tarih
+a23646	Kurslar, topluluk ve değerlendirmeler

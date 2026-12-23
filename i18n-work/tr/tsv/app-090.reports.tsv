@@ -1,0 +1,200 @@
+a18344	Özellik istekleri
+a18345	İstek listesi: oylar, bölümler ve uygulama
+a18346	İstek sayısı
+a18347	Bölüm
+a18348	Oylar
+a18349	İstek
+a18350	Toplam oy
+a18351	Hayata geçirilme oranı
+a18352	Destek talepleri
+a18353	Durum, öncelik, sorumlular, yanıt ve çözüm süreleri ile SLA bilgili destek talepleri
+a18354	Destek talebi sayısı
+a18355	İlk yanıt tarihi
+a18356	Çözülme tarihi
+a18357	Kapatılma tarihi
+a18358	Durum (aşama)
+a18359	Durum türü
+a18360	Öncelik
+a18361	Kategori
+a18362	Kategorisiz
+a18363	Ekip
+a18364	Ekipsiz
+a18365	Destek talebi pipeline'ı
+a18366	İlk yanıt (dakika)
+a18367	Çözüm süresi (dakika)
+a18368	SLA ihlali
+a18369	İhlal edildi
+a18370	Uyuldu
+a18371	SLA ilk yanıt ihlali
+a18372	SLA çözüm ihlali
+a18373	CSAT puanı
+a18374	SLA oranı
+a18375	SLA'lı taleplerden ne ilk yanıtı ne de çözümü geciken taleplerin oranı
+a18376	Çözüm oranı
+a18377	Ort. ilk yanıt
+a18378	Ort. çözüm süresi
+a18379	Memnuniyet (CSAT)
+a18380	Çözülen taleplerden sonra verilen 1–5 puanlar
+a18381	Değerlendirme sayısı
+a18382	Puanlama tarihi
+a18383	Değerlendirme
+a18384	Puan (seviye)
+a18385	Memnun (4–5)
+a18386	Memnun
+a18387	Memnun değil
+a18388	Yorum
+a18389	Ort. puan
+a18390	Memnun oranı
+a18391	Tavsiye (NPS)
+a18392	NPS anketlerine verilen 0–10 yanıtlar
+a18393	Yanıt sayısı
+a18394	Yanıtlanma tarihi
+a18395	Grup
+a18396	Destekleyen (9–10)
+a18397	Pasif (7–8)
+a18398	Eleştiren (0–6)
+a18399	Anket
+a18400	Destekleyen yüzdesi eksi eleştiren yüzdesi
+a18401	Müşteri sağlık puanı
+a18402	Kişi başına güncel sağlık puanı (0–100, trafik ışığı)
+a18403	Hesaplanma tarihi
+a18404	Sağlık puanı
+a18405	Trafik ışığı
+a18406	Yeşil
+a18407	Sarı
+a18408	Kırmızı
+a18409	Değişim
+a18410	Ort. sağlık puanı
+a18411	Firmalar
+a18412	Sektör, boyut, aşama, sorumlu ve ilişkili fırsatların değeriyle firmalar
+a18413	Firma sayısı
+a18414	Değiştirilme tarihi
+a18415	Ad
+a18416	Sektör
+a18417	Sektörsüz
+a18418	Boyut
+a18419	Aşamasız
+a18420	Şehir
+a18421	Alan adı
+a18422	Fırsat değeri (kaybedilenler hariç)
+a18423	Kazanılan fırsat değeri
+a18424	Açık fırsat değeri
+a18425	Özel özellikler
+a18426	Firma başına ort. fırsat değeri
+a18427	Fırsatı olan firmalar
+a18428	İlişkili kişiler
+a18429	Aday puanları
+a18430	Kişi ve model başına güncel puan, eşik değeriyle (örn. MQL/SQL)
+a18431	Puanlanan kişiler
+a18432	Model
+a18433	Eşik
+a18434	Tüm eşiklerin altında
+a18435	Puan
+a18436	Ana puan
+a18437	Son değiştirilen
+a18438	Ort. puan
+a18439	Bir eşiğin üzerinde
+a18440	Bir eşiğin üzerindekilerin oranı
+a18441	Zaman kayıtları
+a18442	Proje, kişi, görev ve güne göre kaydedilen çalışma süresi: toplam ve faturalandırılabilir.
+a18443	Kayıt sayısı
+a18444	Tarih
+a18445	Kişi
+a18446	Proje
+a18447	Projesiz
+a18448	Görev
+a18449	Görevsiz
+a18450	Faturalandırılabilir
+a18451	Faturalandırılamaz
+a18452	Faturalandırıldı
+a18453	Onay
+a18454	Onaya gönderildi
+a18455	Reddedildi
+a18456	Zamanlayıcı
+a18457	API / Yapay zeka
+a18458	Saat
+a18459	Toplam saat
+a18460	Faturalandırılabilir saat
+a18461	Faturalandırılabilir oranı
+a18462	Planlama projeleri
+a18463	Durum, müşteri ve görev sayılarıyla projeler.
+a18464	Proje sayısı
+a18465	Hedef tarih
+a18466	Duraklatıldı
+a18467	Arşivlendi
+a18468	Sorumlu
+a18469	Kimse
+a18470	Açık görevler
+a18471	Kaydedilen saat
+a18472	Ekip gelen kutusu: Konuşmalar
+a18473	Sorumlu, ekip, durum, öncelik, yanıt süresi sınırı ve ilk yanıta kadar geçen süreyle konuşmalar; kişi başına hacim için.
+a18474	Sorumlu
+a18475	Yanıt süresi aşıldı
+a18476	Aşıldı
+a18477	Sorunsuz
+a18478	Yanıtımızı bekliyor
+a18479	Yanıtlandı
+a18480	Ertelendi
+a18481	İlk yanıta kadar (dakika)
+a18482	Açık oranı
+a18483	Ekip gelen kutusu: Yanıtlar
+a18484	Yanıtlanan her mesaj; yanıt süresi (çalışma saatleri içinde), kişi, süre sınırı ve SLA ile. Yanıt süreleri, kişi başına hacim ve SLA oranı için.
+a18485	Mesajın alındığı tarih
+a18486	Yanıtlayan
+a18487	Sonuç
+a18488	Yanıtsız çözüldü
+a18489	Otomatik kapatıldı
+a18490	Süre kaçırıldı
+a18491	Yanıt süresi (dakika)
+a18492	Ort. yanıt süresi
+a18493	En uzun yanıt süresi
+a18494	Video stüdyosu: Yeniden kullanılan içerikler
+a18495	İçerik sayısı
+a18496	Üretilme tarihi
+a18497	Uygulanma tarihi
+a18498	Üretiliyor
+a18499	Hazır
+a18500	Uygulandı
+a18501	Düzenlendi
+a18502	Başlatma yolu
+a18503	Uygulanma oranı
+a18504	Video stüdyosu: İşler
+a18505	İş sayısı
+a18506	Bitiş tarihi
+a18507	Link
+a18508	Dosya
+a18509	AI Short
+a18510	Klipler
+a18511	Tamamlanma süresi
+a18512	Başarı oranı
+a18513	Video stüdyosu: Klipler
+a18514	Klip sayısı
+a18515	Viralite (0–100)
+a18516	Uzunluk (saniye)
+a18517	Planlandı
+a18518	Yayınlanma
+a18519	Metin düzenlendi
+a18520	Belge olarak kaydedildi
+a18521	Planlananların oranı
+a18522	Video stüdyosu: Yayınlanan klipler
+a18523	Gönderi sayısı
+a18524	Planlanan tarih
+a18525	Planlandı
+a18526	Hemen
+a18527	Kanallar
+a18528	Klibin viralitesi
+a18529	tüm veriler
+a18530	Gösterge paneli
+a18531	saat {hour}:00
+a18532	Sonraki yanıt
+a18533	1 – hiç memnun değil
+a18534	2 – memnun değil
+a18535	3 – nötr
+a18536	4 – memnun
+a18537	5 – çok memnun
+a18538	Pazarlama nitelikli (MQL)
+a18539	Satış nitelikli (SQL)
+a18540	Çözüme kadar gün
+a18541	{label} (nesne)
+a18542	{label} sayısı
+a18543	“{label}” özel nesnesinin kayıtları

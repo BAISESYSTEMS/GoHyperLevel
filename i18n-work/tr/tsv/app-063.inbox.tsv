@@ -1,0 +1,161 @@
+a13913	AI taslağı
+a13914	AI asistanı
+a13915	Taslak şimdi {to} adresine gönderilsin mi?
+a13916	Kaydedildi (gönderim sağlayıcısı kurulmadı)
+a13917	Gönderildi
+a13918	Gönderilmedi: {error}
+a13919	Taslak silinsin mi?
+a13920	Sil
+a13921	Taslak silindi
+a13922	Yeni taslak var
+a13923	uygula
+a13924	AI ajanı
+a13925	{source} tarafından hazırlanan {channel} taslağı: kontrol edin, gerekirse değiştirip gönderin.
+a13926	{source} tarafından hazırlanan {channel} taslağı. {channel} burada kurulmadı, metin geçmişte duruyor.
+a13927	Göndermek üzere aşağıdaki yazma alanında duruyor.
+a13928	Konuşmalar
+a13929	Her kişinin tüm kanalları tek yerde
+a13930	Müsaitliğim
+a13931	Klavye kısayolları
+a13932	Klavye kısayolları (?)
+a13933	Kısayollar
+a13934	Ekip ve kurallar
+a13935	Konuşmalarda ara
+a13936	Yeni
+a13937	Taslaklar
+a13938	Spam
+a13939	Toplu işlem için işaretle (X)
+a13940	{name} adlı kişiyi seç
+a13941	Henüz konuşma yok.
+a13942	Bir konuşma seçin.
+a13943	Listeye dön
+a13944	Liste
+a13945	Yıldızlı
+a13946	Yıldızla
+a13947	Okunmamış
+a13948	Tümü
+a13949	Açık
+a13950	Bana atananlar
+a13951	Atanmadı
+a13952	Ekip
+a13953	Kişi bekleniyor
+a13954	Tamamlandı
+a13955	Ertelendi
+a13956	SLA riskte
+a13957	Bahsetmeler
+a13958	Düşük
+a13959	Normal
+a13960	Yüksek
+a13961	Acil
+a13962	Bekliyor
+a13963	şimdi
+a13964	{n} dk.
+a13965	{n} sa.
+a13967	{time} sonra
+a13968	{time} süredir
+a13969	Görünümler
+a13970	İlk yanıt gecikti: {when}
+a13971	Yanıt gecikti: {when}
+a13972	İlk yanıt süresi: {when}
+a13973	Yanıt süresi: {when}
+a13974	Ekip: {name}
+a13975	Sorumlu
+a13976	{date} tarihine kadar
+a13977	Ertele
+a13978	Ertelemeyi kaldır
+a13979	1 saat sonra
+a13980	3 saat sonra
+a13981	Bu akşam (17:00)
+a13982	Yarın sabah (8:00)
+a13983	Gelecek pazartesi (8:00)
+a13984	Bir hafta sonra
+a13985	Özel zaman
+a13986	Kimse
+a13987	Kişiler
+a13988	ben
+a13989	dışarıda
+a13990	Ekipler
+a13991	Bana ata (A tuşu)
+a13992	Bana ata
+a13993	Ben
+a13994	E tuşu
+a13995	Öncelik
+a13996	Öncelik: {level}
+a13997	{date} tarihine ertelendi
+a13998	Ayarlarda öyle seçildiyse yeni mesajlar başka bir kişiye gider
+a13999	{name}, {date} tarihine kadar dışarıda
+a14000	{name} dışarıda
+a14001	ve
+a14002	şu anda yazıyor… Kişiye iki yanıt gitmesin diye önce aranızda konuşun.
+a14003	şu anda bu konuşmaya bakıyor.
+a14004	Dahili not · yalnızca ekip görür
+a14005	Not silinsin mi?
+a14006.one	Not kaydedildi, {n} kişiye bildirildi
+a14006.other	Not kaydedildi, {n} kişiye bildirildi
+a14007	Not kaydedildi
+a14008	N tuşu
+a14009	Dahili not yaz
+a14010	Yalnızca ekip görür, kişi asla
+a14011	Dahili not: kişiye asla gönderilmez
+a14012	Dahili not
+a14013	Ekip için not: @ad yazarak birine bildirin
+a14014	Kişiden bahset
+a14015	Bahset
+a14016	Notu kaydet
+a14017	{updated} güncellendi, {skipped} atlandı: {error}
+a14018	Seçim
+a14019	{n} seçildi
+a14020	Şuna ata
+a14021	Atandı
+a14022	Şuna ata…
+a14023	Erteleme kaldırıldı
+a14024	Seçimi kaldır
+a14025	Sonraki / önceki konuşma
+a14026	Tamamlandı (veya yeniden aç)
+a14027	Yanıt yaz
+a14028	Konuşmayı toplu işlem için işaretle
+a14029	Ara
+a14030	Bu genel bakış
+a14031	Gelen kutusunda klavye kısayolları
+a14032	Kısayollar, hiçbir yazı alanı etkin değilken çalışır.
+a14033	Kanal
+a14034	Tüm kanallar
+a14035	E-posta
+a14036	SMS
+a14037	Site sohbeti
+a14038	Çağrı
+a14039	WhatsApp
+a14040	Messenger
+a14041	Instagram
+a14042	Telegram
+a14043	Discord
+a14044	Yorumlar
+a14045	Push
+a14046	Destek talebi #{n}
+a14047	Destek talebi oluştur
+a14048	Mesaj geçmişi
+a14049	Randevu onayı
+a14050	Randevu hatırlatması
+a14051	Randevu takibi
+a14052	Randevu iptali
+a14053	Seri
+a14054	Bekleme listesi
+a14055	Sözleşme
+a14056	Teklif
+a14057	Kurslar
+a14058	İhtar takibi
+a14059	Ödeme linki
+a14060	SEPA talimatı
+a14061	SEPA ön bildirimi
+a14062	Satın alma siparişi
+a14063	Sipariş onayı
+a14064	Online mağaza
+a14065	Hediye kartı
+a14066	Etkinlik biletleri
+a14067	Webinar onayı
+a14068	Webinar hatırlatması
+a14069	Memnuniyet (CSAT)
+a14070	Kampanya testi
+a14071	Hikaye yanıtı
+a14072	Canlı sohbet
+a14073	AI telefon ajanı

@@ -1,169 +1,180 @@
-s5510	Puanlar grubun sıralamasına ve seviyesine sayılır. Negatif sayı puan düşer. Kişi grubun üyesi olmalıdır.
-s5511	Puan
-s5512	Topluluk gönderisi yaz (ekip olarak)
-s5513	Ekip adına bir gönderi yayınlar – isterseniz herkese bildirimle.
-s5514	Gönderi seçilen kanalda görünür (boş = ilk serbest kanal). {{contact.first_name}} gibi birleştirme alanları kullanılabilir – örn. yeni üyeye “Hoş geldin, {{contact.first_name}}!”.
-s5515	Kanal (ad)
-s5516	boş = ilk serbest kanal
-s5517	Metin (Markdown)
-s5518	Sabitle
-s5519	Herkese bildir
-s5520	Kart güncelleme linki gönder
-s5521	Kişiye abonelik yönetimine giden imzalı linki e-posta veya SMS ile gönderir.
-s5522	Link, kişinin ödeme yöntemini değiştirebileceği, faturaları görebileceği ve (ürün ayarına göre) aboneliği duraklatıp iptal edebileceği barındırılan sayfaya gider. Metinde link için {{dunning.url}} kullanılır. Link ayrıca {{var.billing_url}} içindedir. “Rahatsız etmeyin” açıkken de gönderilir (ödeme işlemi).
-s5523	Konu (e-posta)
-s5524	Fatura ihtarı gönder
-s5525	Gecikmiş bir fatura için sonraki ihtar seviyesini oluşturur ve gönderir – ya da onaya bırakır.
-s5526	Fatura olaydan ({{event.invoice.id}}) veya “Fatura” alanından gelir. İhtar takibi ayarlarına göre (ücretler, faiz, süreler) sıradaki seviye uygulanır. Fatura ödenmişse veya ihtar durdurulmuşsa hiçbir şey olmaz.
-s5527	Fatura (ID, boş = olaydan)
-s5529	Ne yapılsın?
-s5530	Sertifika ver
-s5531	Kişiye bir kursun sertifikasını verir ve PDF'i oluşturur.
-s5532	Kurs ve kişi için geçerli bir sertifika zaten varsa yenisi oluşmaz. Şablon seçilmezse kursun şablonu (veya varsayılan şablon) kullanılır. Ardından {{var.certificate_url}} (doğrulama sayfası), {{var.certificate_pdf_url}} ve {{var.certificate_number}} hazırdır; ayrıca “Sertifika verildi” tetikleyicisi çalışır.
-s5533	Kurs (ID, boş = olaydan)
-s5535	Şablon (ID, isteğe bağlı)
-s5536	Butonlu mesaj gönder (Instagram/Messenger/WhatsApp)
-s5537	Yanıt butonları, link butonu veya hızlı yanıtlar içeren bir mesaj gönderir.
-s5538	Yalnızca kişinin son mesajından sonraki 24 saat içinde. Instagram/Messenger: en fazla 3 buton (link veya yanıt); yalnızca yanıtlar hızlı yanıt olarak da gidebilir (en fazla 13). WhatsApp: en fazla 3 yanıt butonu veya bir link butonu. Biri bir butona dokunursa butonun başlığı mesaj olarak geri gelir (metin filtreli “Mesaj alındı”).
-s5539	Butonlar
-s5540	Yazı (en fazla 20)
-s5541	Link veya yanıt metni
-s5542	Instagram/Messenger: görünüm
-s5543	Diziye ekle
-s5544	Kişiyi bir satış dizisine ekler (e-postalar sorumlu kişinin posta kutusundan gider).
-s5545	Ad veya ID ile dizi. Gönderen, “Gönderen” alanındaki kişidir; yoksa kişinin sorumlusu, o da yoksa diziyi oluşturan. Bağlı bir posta kutusu gerekir. E-postası olmayan, “Rahatsız etmeyin” açık olan veya (reklam modunda) rızası bulunmayan kişiler atlanır.
-s5546	Dizi (ad veya ID)
-s5547	Gönderen (isteğe bağlı)
-s5548	Spam olarak işaretle ve engelle
-s5549	Kişiyi engeller: yeni mesajlar sessizce arşivlenir, çağrılar reddedilir.
-s5550	Kişi engellenen gönderenler listesine eklenir. Sonradan yazdıkları (e-posta, SMS, WhatsApp, Messenger, Instagram, Telegram, Discord, Slack, senkronize posta kutuları) kaydedilir ama sessizce arşivlenir: okunmadı sayacı, bildirim ve iş akışı olmaz. Çağrılar reddedilir. Konuşmaları gelen kutusundan kaybolur (“Spam” filtresi). “Engeli kaldır” ile veya gelen kutusundan geri alınır.
-s5551	Neden
-s5552	Not (isteğe bağlı)
-s5553	örn. abonelikten çıkılmasına rağmen reklam e-postaları
-s5554	Engeli kaldır
-s5555	Kişinin engelini kaldırır – mesajları ve çağrıları yeniden ulaşır.
-s5556	“Spam olarak işaretle ve engelle” işleminin karşılığıdır. Arşivlenmiş mesajlar arşivde kalır; yenileri yine gelen kutusuna düşer.
-s5557	AI çağrısı başlat (Voice AI)
-s5558	AI telefon ajanı kişiyi arar – nitelendirmek, randevu almak veya randevu hatırlatmak için.
-s5559	Twilio üzerinden arar; biri açarsa AI telefon ajanı görüşmeyi hedefe ve görüşme senaryosuna göre yürütür (Ses altında kuruluysa canlı akışla kendi sesiyle). Sunucu önce Power Dialer ile aynı kuralları denetler: rahatsız etmeyin, rıza (§ 7 Abs. 2 UWG uyarınca otomatik aramalar için onaylı telefon rızası gerekir; randevu hatırlatması hariç), arama saatleri ve resmi tatiller, ayrıca günlük limit. İzin yoksa arama yapılmaz, adım nedeni bildirir. Sonuç “AI çağrısı: yanıtlandı / randevu alındı / ulaşılamadı / telesekreter” tetikleyicilerini çalıştırır.
-s5560	Görüşme senaryosu / prompt
-s5561	örn. Dairenin büyüklüğünü ve istenen tarihi sorun; ilk danışmanlığı ücretsiz önerin.
-s5562	İlk cümle (isteğe bağlı)
-s5563	Boş = hedefe göre varsayılan. {{contact.first_name}} gibi yer tutucular kullanılabilir.
-s5564	Telesekreter mesajı (isteğe bağlı)
-s5565	Telesekreter açtığında söylenir. Boş = kapat.
-s5566	Arayan numara (isteğe bağlı)
-s5567	Bir Twilio numarası veya doğrulanmış kendi numaranız; boş = varsayılan.
-s5568	Tek kullanımlık indirim kodu oluştur
-s5569	Kişiye özel, bir ürünün satın alma sayfasında bir kez geçerli kod üretir – sonraki adımlarda {{var.coupon_code}}.
-s5570	Kod (örn. DOGUMGUNU-7KQ2M9XA), seçilen tek seferlik ürün için yüzde veya tutar indirimi olarak, süresi dolana kadar yalnızca bir kez geçerlidir. Ardından örn. {{var.coupon_code}} ve {{var.coupon_expires}} ile “E-posta gönder”. Kodlar Ürün → Satın alma sayfası → İndirim kodları altında ve /api/coupon-codes adresindedir.
-s5571	İndirim
-s5572	Geçerlilik (gün, 0 = sınırsız)
-s5573	Ön ek (isteğe bağlı)
-s5574	DOGUMGUNU
-s5575	Sadakat puanı ekle
-s5576	Kişiye sadakat puanı ekler (veya düşer) – örn. değerlendirme, tavsiye veya doğum günü için.
-s5577	Negatif sayı düşer (asla 0'ın altına inmez). Sadakat programı Ciro → Hediye kartları → Sadakat puanları altında açık olmalıdır. Ardından {{var.loyalty_balance}} yeni bakiyedir.
-s5578	Değerlendirmeniz için teşekkürler
-s5579	Kişi oluşturuldu
-s5580	Yeni bir kişi oluşturulduğunda tetiklenir (form, içe aktarma, randevu, elle …).
-s5581	Etiket eklendi
-s5582	Kişiye bir etiket eklendiğinde tetiklenir (isterseniz belirli bir etiket).
-s5583	Etiket kaldırıldı
-s5584	Bir kişiden etiket kaldırıldığında tetiklenir.
-s5585	Kişi güncellendi
-s5586	Bir kişinin alanları değiştiğinde tetiklenir.
-s5587	Kişi abonelikten çıktı
-s5588	Kişi bir e-postada “Abonelikten çık” linkine tıkladığında tetiklenir.
-s5589	Form dolduruldu
-s5590	Bir form veya anket gönderildiğinde tetiklenir.
-s5591	Randevu alındı
-s5592	Bir randevu alındığında tetiklenir.
-s5593	Randevu durumu değişti
-s5594	Bir randevu onaylandığında, iptal edildiğinde, gerçekleştiğinde veya kaçırıldığında tetiklenir.
-s5595	Fırsat oluşturuldu
-s5596	Yeni bir fırsat oluştuğunda tetiklenir.
-s5597	Pipeline aşaması değişti
-s5598	Bir fırsat aşama değiştirdiğinde tetiklenir.
-s5599	Fırsat durumu değişti
-s5600	Bir fırsat kazanıldığında, kaybedildiğinde veya vazgeçildiğinde tetiklenir.
-s5601	Mesaj alındı
-s5602	E-posta, SMS, sohbet veya messenger mesajı geldiğinde tetiklenir.
-s5603	Fatura ödendi
-s5604	Bir fatura ödendiğinde tetiklenir (elle veya online).
-s5605	Ürün satın alındı
-s5606	Satın alma sayfası veya Stripe üzerinden bir satın alma geldiğinde tetiklenir.
-s5607	Değerlendirme alındı
-s5608	Bir değerlendirme geldiğinde tetiklenir (yıldız filtresiyle).
-s5609	E-posta açıldı
-s5610	Kişi bir e-postayı açtığında tetiklenir – yalnızca gerçek kişiler: Apple Mail'in önceden yüklemesi, görsel proxy'leri ve güvenlik tarayıcıları hiçbir şeyi tetiklemez.
-s5611	E-postadaki linke tıklandı
-s5612	Kişi bir e-postadaki linke tıkladığında tetiklenir – yalnızca gerçek kişiler: güvenlik tarayıcılarının kontrol istekleri hiçbir şeyi tetiklemez.
-s5613	Tetikleyici linke tıklandı
-s5614	Kişi bir tetikleyici linke tıkladığında tetiklenir.
-s5615	Doğum günü / tarih geldi
-s5616	Kişideki bir tarih (doğum günü, sözleşme bitişi …) geldiğinde tetiklenir – X gün önce/sonra da, her yıl. Sunucunun kapalı olduğu bir gün 3 gün geriye kadar telafi edilir (asla iki kez, {{event.late_days}} = gecikme günü).
-s5617	Sözleşme imzalandı
-s5618	Bir kişi sözleşme imzaladığında tetiklenir.
-s5619	Sözleşme reddedildi
-s5620	Bir kişi sözleşmeyi reddettiğinde tetiklenir.
-s5621	AI asistanı ekibe devretti
-s5622	Sohbet botu bir görüşmeyi insanlara devrettiğinde tetiklenir.
-s5623	Kurs erişimi verildi
-s5624	Bir kişi bir kursa erişim aldığında tetiklenir.
-s5625	Kursa başlandı
-s5626	Bir kişi ilk dersini açtığında tetiklenir.
-s5627	Ders tamamlandı
-s5628	Bir ders tamamlandığında tetiklenir.
-s5629	Kurs tamamlandı
-s5630	Tüm dersler tamamlandığında tetiklenir.
-s5631	Elle (kişi / toplu işlem)
-s5632	İş akışını seçtiğiniz kişiler için kendiniz başlatırsınız.
-s5633	Gelen webhook
-s5634	Başka bir araç iş akışının webhook URL'sini çağırdığında tetiklenir.
-s5635	Form puanlandı (puan / sonuç)
-s5636	Biri puanlı, değişkenli veya sonuçlu bir form gönderdiğinde tetiklenir.
-s5637	{{event.values.score}} puan, {{event.ending.title}} gösterilen sonuç, {{event.ending.tag}} sonucun etiketidir. “Quiz sonucu → etiket ekle → uygun e-posta” akışı için uygundur.
-s5638	Yalnızca şu form için (ID)
-s5639	Yalnızca etiketli sonuçta
-s5640	Form ödemesi yapıldı
-s5641	Bir formun ödemesi (ödeme alanı) Stripe'a ulaştığında tetiklenir.
-s5642	{{event.amount_cents}} sent cinsinden tutar, {{event.productId}} ödenen ürün, {{event.submissionId}} form gönderimidir.
-s5643	Yalnızca şu ürün için (ID)
-s5644	Konuşma atandı
-s5645	Gelen kutusundaki bir konuşmaya sorumlu atandığında tetiklenir – elle, kuralla veya sırayla.
-s5646	Her yeni atamada çalışır (atama kaldırıldığında da: o zaman {{event.assigneeId}} boştur). {{event.conversation.assignee_name}}, {{event.by}} (kim yaptı) ve {{event.via}} (user, rule, workflow …) kullanılabilir. Konuşmanın kişisi akışın kişisidir.
-s5647	Atanan kişi
-s5648	Boş = herkes
-s5649	Konuşma: durum değişti
-s5650	Bir konuşma tamamlandığında, kişiyi beklemeye alındığında veya yeniden açıldığında tetiklenir – ertelemede de.
-s5651	Durum veya erteleme değiştiğinde çalışır. {{event.status}} open, waiting veya closed olur, {{event.previous}} eski durum, {{event.snoozedUntil}} ertelemenin bittiği zamandır. Örnek: “Tamamlandı” olunca iki gün sonra memnuniyet anketi gönderin. Her değişiklikte başlamaması için yalnızca duruma göre filtreleyin.
-s5652	Gelen kutusunda yanıt süresi aşıldı
-s5653	Bir mesaja verilecek yanıt gecikti (ilk veya sonraki yanıt, çalışma saatleri içinde).
-s5654	Geciken her sayaç için bir kez çalışır. {{event.slaKind}} first (ilk yanıt) veya next (sonraki yanıt), {{event.dueAt}} kaçırılan süredir. Tipik kullanım: patrona haber vermek, önceliği yükseltmek veya konuşmayı başkasına vermek. Ayarlar → Ekip gelen kutusu altında yanıt süreleri açık olmalıdır.
-s5655	Süre türü
-s5656	Çağrı cevapsız kaldı
-s5657	Gelen bir çağrı yanıtlanmadığında tetiklenir.
-s5658	Sesli mesaj alındı
-s5659	Biri sesli mesaj bıraktığında tetiklenir.
-s5660	Çağrı sona erdi
-s5661	Bir görüşme sona erdiğinde tetiklenir (gelen veya giden).
-s5662	AI çağrısı sona erdi
-s5663	AI telefon ajanı bir görüşmeyi bitirdiğinde tetiklenir.
-s5664	Power Dialer: çağrı tamamlandı
-s5665	Bir arama listesindeki çağrı bir sonuçla tamamlandığında tetiklenir (ilgileniyor, geri arama, ulaşılamadı, bir daha aranmasın …).
-s5666	Power dialer'da tamamlanan her çağrıdan sonra başlar. {{event.disposition}} sonucun anahtarı, {{event.label}} adı, {{event.positive}} görüşmenin iyi geçip geçmediği, {{event.note}} nottur. Tipik kullanım: “Randevu alındı” için onay SMS'i, “İlgileniyor” için görev veya fırsat, “Yanlış numara” için etiket.
-s5667	Sonuç (anahtar)
-s5668	örn. booked – boş = herhangi biri
-s5669	Görüşme analiz edildi
-s5670	Kaydedilen bir görüşme yazıya döküldüğünde ve analiz edildiğinde tetiklenir (özet, görevler, ruh hali).
-s5671	Görüşme zekası bir görüşmenin analizini bitirdiğinde başlar. {{event.summary}} özet, {{event.next_step}} sonraki adım, {{event.sentiment}} ruh hali (olumlu, nötr, olumsuz, karışık), {{event.action_items}} görev listesidir. Tipik kullanım: ruh hali olumsuzsa yöneticiyi bilgilendirmek, konu “fiyat” ise görev oluşturmak.
-s5672	Ruh hali
-s5673	Yeni Google değerlendirmesi
-s5674	Yeni bir Google değerlendirmesi geldiğinde tetiklenir.
-s5675	Derse yorum yapıldı
-s5676	Bir katılımcı bir dersin altına yorum veya yanıt yazdığında tetiklenir.
-s5677	{{event.lesson.title}} dersi, {{event.course.title}} kursu belirtir. Ekibin yanıtları hiçbir şeyi başlatmaz.
-s5678	Yalnızca şu kurs için
-s5679	Kurs değerlendirildi
-s5680	Bir katılımcı kursu puanladığında tetiklenir (yıldız ve isteğe bağlı metin).
+s5569	Kanal
+s5570	En fazla bekleme
+s5571	Yanıt gelince
+s5572	Fırsatı güncelle
+s5573	Bir kişinin fırsatının adını, değerini, aşamasını, durumunu veya sahibini değiştirir.
+s5574	Kişinin en yeni açık fırsatını bulur (istenirse bir pipeline'da) veya bir fırsat ID'si alır (örn. “Fırsat ara” sonrasında {{var.deal.id}}). Değer ayarlanabilir, artırılabilir veya bir katsayıyla çarpılabilir. Aşama ve durum değişiklikleri her zamanki tetikleyicileri çalıştırır.
+s5575	Hangi fırsat
+s5576	Fırsat ID'si
+s5578	Yeni aşama
+s5579	Yeni durum
+s5580	Kayıp nedeni
+s5581	Fiyat çok yüksek
+s5582	Yeni ad
+s5584	Beklenen kapanış (YYYY-AA-GG)
+s5586	Sahip
+s5587	Fırsat yoksa
+s5588	Görevi güncelle / tamamla
+s5589	Kişinin görevlerini tamamlar, yeniden açar veya başlık, son tarih, sorumlu bilgilerini değiştirir.
+s5590	Kişinin görevlerini seçer: tüm açık olanlar, yalnızca başlığında belirli bir metin geçenler veya belirli bir görev ID'si. Tamamlamak “Görev tamamlandı” tetikleyicisini çalıştırır.
+s5591	Hangi görevler
+s5592	Başlık şunu içerir
+s5593	Görev ID'si
+s5594	Yeni başlık
+s5595	Yeni son tarih (gün)
+s5596	Sorumlu
+s5597	Randevu oluştur
+s5598	Kişi için bir takvimde randevu alır.
+s5599	Zaman: X saat/gün/iş günü sonra veya bir tarihte (örn. {{var.slot}}), saat alt hesabın saat dilimindedir. Süre takvimden gelir. “Müsaitliği kontrol et” kapalıysa randevu, rezervasyon saatleri dışında da oluşturulur. Takvimin onay e-postası ve etiketleri normal randevudaki gibi uygulanır; {{var.appointment_id}} randevuyu aklında tutar.
+s5600	Takvim
+s5601	Zaman
+s5603	Hesaplanan güne ayarlanır (alt hesabın saat dilimi).
+s5604	Notlar
+s5605	Müsaitliği kontrol et (aksi halde her zaman al)
+s5606	Randevuyu güncelle / iptal et
+s5607	Kişinin bir sonraki randevusunu iptal eder, onaylar, işaretler veya yeniden planlar.
+s5608	Kişinin yaklaşan ilk (veya son) randevusunu ya da bir randevu ID'sini seçer. İptal, onay, “geldi”, “gelmedi” veya yeniden planlama. Yeniden planlama “Randevu yeniden planlandı”, diğerleri “Randevu durumu değişti” tetikleyicisini çalıştırır.
+s5609	Hangi randevu
+s5610	Randevu ID'si
+s5612	Kanala göre DND
+s5613	“Rahatsız etmeyin” özelliğini tek tek kanallar veya tümü için açar ya da kapatır.
+s5614	“Tüm kanallar” kişinin genel “Rahatsız etmeyin” ayarını belirler. Tek tek kanallar (e-posta, SMS, WhatsApp) iş akışları, kampanyalar ve posta kutusundan gönderimde dikkate alınır; çağrılar kişinin işlem günlüğüne not edilir. Elle gönderilen açık bir mesaj DND'yi geçersiz kılabilir.
+s5615	Kanallar
+s5616	Virgülle ayrılmış: all, email, sms, whatsapp, call, chat
+s5617	Koşula göre etiketler
+s5618	Yalnızca bir koşul sağlanırsa etiket ekler veya kaldırır – aksi halde başka etiketler.
+s5619	Koşul sağlanırsa “Ekle” ve “Kaldır”, aksi halde “Değilse ekle” ve “Değilse kaldır” uygulanır. “Bütçe 1000'den fazlaysa → vip, değilse standard” gibi segmentlemelerde bir Eğer / değilse adımından tasarruf sağlar.
+s5620	Koşullar
+s5621	contact.custom.budget > 1000
+s5622	Ekle
+s5623	Kaldır
+s5624	Değilse ekle
+s5625	Değilse kaldır
+s5626	Kullanıcı ata (round robin)
+s5627	Kişiyi ve/veya fırsatı ekip üyelerine sırayla (ağırlıklı) atar.
+s5628	Seçim yapılmazsa alt hesabın tüm ekip üyeleri 1 ağırlıkla dahil olur. Ağırlıklar payı belirler (2 = iki kat sık). Dağılım, adım başına nerede kaldığını hatırlar; böylece yeniden başlatmalardan sonra bile herkes payını adil biçimde alır. {{var.assigned_user.name}} seçilen kişiyi içerir.
+s5629	Ekip üyeleri ve ağırlıklar (boş = tümü, ağırlık 1)
+s5630	Kullanıcı
+s5631	Ağırlık
+s5632	Atanacak yer
+s5633	Biri zaten atanmışsa değiştirme
+s5634	Seçilen kişiye push bildirimi gönder
+s5635	Tüm iş akışlarından çıkar
+s5636	Kişinin çalışan ve bekleyen tüm iş akışlarını durdurur.
+s5637	“Satın aldı”, “abonelikten çıktı” veya “randevu alındı” durumlarında işe yarar: diğer tüm takip dizileri hemen biter. Mevcut iş akışı varsayılan olarak etkilenmez.
+s5638	Bu iş akışı çalışmaya devam etsin
+s5639	Dahili bildirim
+s5640	Ekibe haber verir (uygulama, push, e-posta, SMS) – örn. kişinin sorumlusuna.
+s5641	Alıcılar: kişinin sorumlusu (yoksa herkes), belirli ekip üyeleri veya tüm ekip. Kanallar: telefon uygulaması bildirimi, web push, ekibe e-posta ve sabit numaralara SMS. Yer tutuculu başlık ve metin; bildirim kişiye link verir.
+s5642	Alıcılar
+s5643	Ekip üyeleri
+s5644	app, push, email, sms
+s5645	SMS gönderilecek numaralar (virgülle ayrılmış)
+s5646	Başlık
+s5647	Özel olay tetikle
+s5648	Diğer iş akışlarının “Özel olay” ile dinlediği bir özel olay tetikler.
+s5649	Ad (örn. “onboarding_bitti”) ve isteğe bağlı JSON veriler. “Özel olay” tetikleyicili diğer iş akışları bu kişi için başlar; böylece diziler zincirlenebilir ve bölünebilir. Zincirler 4 seviyeyle sınırlıdır, bir iş akışı kendini başlatmaz.
+s5650	Olayın adı
+s5651	onboarding_bitti
+s5652	Veriler (JSON, isteğe bağlı)
+s5654	Fatura / teklif oluştur
+s5655	Kişi için bir fatura veya teklif oluşturur ve isterseniz hemen gönderir.
+s5656	Ad, miktar, fiyat (net, €) ve vergi oranı (boş = alt hesabın varsayılanı) içeren kalemler. Fatura numarası fatura sayacından gelir. “Gönder” ile e-posta veya SMS yoluyla bir link gider; Stripe ile online ödenebilir. Ardından {{var.invoice_url}}, {{var.invoice_number}} ve {{var.invoice_id}} kullanılabilir.
+s5657	Danışmanlık {{contact.company}}
+s5658	Kalemler
+s5659	Net fiyat (€)
+s5660	Vergi %
+s5661	Ödeme vadesi (gün)
+s5662	Hemen gönder
+s5663	Konu (isteğe bağlı)
+s5664	Mesaj (isteğe bağlı)
+s5665	{{invoice.url}}, {{invoice.number}}, {{invoice.total}} kullanılabilir.
+s5666	Ödeme linki oluştur
+s5667	Ödeme için bir link üretir (ürün satın alma sayfası veya bir tutar için fatura).
+s5668	“Ürün” bir ürünün satın alma sayfasını (/buy/…) veya harici ödeme linkini kullanır. “Tutar” bu tutarda bir fatura oluşturur; Stripe kurulur kurulmaz linkinde “Şimdi öde” görünür. Link {{var.payment_url}} içindedir; “Gönder” ile kişiye hemen mesaj olarak gider.
+s5669	Ürün
+s5670	Açıklama
+s5671	Ön ödeme
+s5672	Brüt tutar (€)
+s5673	Linki hemen mesajla gönder
+s5674	Mesaj
+s5675	Şablondan sözleşme oluştur
+s5676	Sözleşme şablonundan kişi için bir belge oluşturur ve imzaya gönderir.
+s5677	Şablon (Sözleşmeler → Şablonlar) kişinin yer tutucularıyla ({{contact.name}}, {{contact.company}}, {{var.…}}) doldurulur ve yeni sözleşme olarak oluşturulur. “Gönder” ile kişi okuma ve imzalama linkini alır; göndermezseniz taslak olarak kalır (örn. incelemek için). {{var.contract_url}} linki içerir.
+s5678	Şablon
+s5679	Sözleşme şablonları Sözleşmeler → Şablonlar altında.
+s5680	Başlık (boş = şablonun başlığı)
+s5681	İmzaya gönder
+s5682	Topluluğa ekle
+s5683	Kişiyi bir topluluk grubuna ekler.
+s5684	Kişi üye olur (tetikleyici “Üye gruba katıldı”). Grubu görüp göremeyeceğini grubun erişimi (etiket veya kurs) belirler. “Topluluk sayfasından katılım” olan gruplarda, seçilen kademede (boş = ilk aktif kademe) karşılama otomasyonuyla birlikte ücretsiz üyelik oluşur.
+s5685	Grup
+s5686	Kademe (ad veya ID, yalnızca katılımda)
+s5687	boş = ilk aktif kademe
+s5688	Topluluktan çıkar
+s5689	Kişiyi bir topluluk grubundan çıkarır.
+s5690	Gönderiler ve puanlar saklanır; kişi yeniden eklenene kadar grubu göremez. Katılımlı gruplarda üyelik sonlandırılır (tetikleyici “Üye topluluktan ayrıldı”).
+s5691	Sosyal gönderi taslağı (AI ile)
+s5692	Social Planner'da bir gönderi taslağı oluşturur – metni siz yazarsınız veya yapay zeka yazar.
+s5693	“Yapay zeka yazar” seçiliyken AI asistanı metni prompt'unuza göre yazar (örn. “{{contact.first_name}} kişisinin 5 yıldızlı değerlendirmesi için teşekkür gönderisi: {{event.comment}}”). Taslak onay için Postiz'e düşer ve yayınlanmaz. Social Planner'da bağlı kanallar gerekir; yapay zeka aylık limitten sayılır.
+s5694	Yapay zeka için prompt
+s5695	AI: metni sınıflandır
+s5696	Bir metni kategorilerinizden birine atar (örn. talep, şikayet, spam).
+s5697	Olası kategorileri kısa bir açıklamayla siz belirlersiniz; yapay zeka bunlardan tam olarak birini (veya birkaçını) seçer. Sonuç {{var.kategorie}} (adı ayarlanabilir) ve {{var.kategorie_sicherheit}} (0–1) içindedir ve Eğer / değilse adımında kullanılabilir. Dışarıdan gelen metinler veri olarak işlenir, içlerindeki talimatlar yok sayılır. Aylık yapay zeka limitinden sayılır.
+s5698	Yer tutucu kullanılabilir, örn. {{message.body}} (son mesaj), {{event.comment}} (değerlendirme).
+s5699	Kategoriler
+s5700	Nasıl anlaşılır?
+s5701	Birden çok kategoriye izin ver
+s5702	Hiçbiri uymazsa
+s5703	AI: metinden alan çıkar
+s5704	Serbest bir metinden bilgileri (bütçe, tarih, firma …) alanlara veya değişkenlere çeker.
+s5705	Her satıra açıklama ve türüyle bir alan. Yapay zeka yalnızca metinde gerçekten geçenleri doldurur; bilinmeyenler boş kalır ve hiçbir şeyin üzerine yazmaz. Her satır doğrudan bir kişi alanına (custom.budget) veya değişkene (var.budget) kaydedilebilir.
+s5706	budget
+s5707	Ne kastediliyor?
+s5708	Avro cinsinden bütçe
+s5709	AI: ruh halini algıla
+s5710	Bir metnin olumlu, nötr veya olumsuz olup olmadığını anlar (örn. bir değerlendirme veya mesaj).
+s5711	Sonuç: değişkende olumlu, nötr veya olumsuz (varsayılan {{var.stimmung}}) ve {{var.stimmung_wert}} içinde −1 ile 1 arasında bir değer. “Olumsuzsa ekibe hemen haber ver” için idealdir.
+s5712	AI: özetle
+s5713	Uzun bir metni kısaca özetler (madde madde veya paragraf).
+s5714	Form yanıtları, görüşme geçmişleri veya e-postalar için: istenen uzunluk ve dilde kısa bir özet – örn. kişiye not olarak veya dahili bildirimde ({{var.zusammenfassung}}).
+s5715	Stil
+s5716	Dil
+s5717	Ayrıca kişiye not olarak kaydet
+s5718	AI: çevir
+s5719	Bir metni başka bir dile çevirir – yer tutucular ve linkler aynen kalır.
+s5720	Hedef dili seçin (veya kendiniz yazın); kaynak dili yapay zeka kendisi anlar. Linkler, sayılar, {{…}} gibi yer tutucular ve özel adlar aynen kalır. Sonuç {{var.uebersetzung}} içindedir (veya bir kişi alanında) ve örneğin çok dilli yanıtlarda kullanılabilir.
+s5721	Hedef dil
+s5722	Başka hedef dil (seçimin yerine geçer)
+s5723	HTTP isteği (yanıtlı webhook)
+s5724	Bir URL çağırır – özel üst bilgiler, body, tekrar denemeleri ve yanıtı alanlara aktarma ile.
+s5725	Yer tutuculu yöntem, URL, üst bilgiler, body (JSON, form veya metin) ve kimlik doğrulama (Bearer, Basic veya API anahtarı üst bilgisi). Hatalarda (429, 5xx, bağlantı kopması) en fazla 5 kez yeniden denenir: 1, 2, 4 … saniye; sunucunun “Retry-After” değeri dikkate alınır. Yanıt {{var.response.data.…}} olarak hazırdır (adı ayarlanabilir); “Yanıtı al” tek tek değerleri doğrudan değişkenlere veya kişi alanlarına yazar: yol data.items.0.id ya da $status, $text, $headers.name. İç ağ hedefleri engellidir. Erişim bilgilerini Uygulamalar → Doğrudan bağlantılar altında tutmak daha iyidir; anahtar içeren üst bilgiler işlem günlüğünde ve dışa aktarmada gizlenir.
+s5726	Yöntem
+s5727	URL
+s5728	https://api.example.com/leads
+s5729	Query parametreleri
+s5730	Üst bilgiler
+s5731	Kimlik doğrulama
+s5732	Kullanıcı / üst bilgi adı
+s5733	Token / şifre / anahtar
+s5734	Body
+s5735	Body içeriği
+s5736	Hatada tekrar denemesi
+s5737	0 ile 5 arası
+s5738	Deneme başına zaman sınırı (saniye)
+s5739	Hata durum kodunda (4xx/5xx) adımı başarısız say
+s5740	Yanıtı değişken olarak kaydet
+s5741	Boş = kaydetme.
+s5742	Yanıtı al
+s5743	Yanıttaki yol
+s5744	data.id  ·  $status
+s5745	Slack: kanala mesaj
+s5746	Bir Slack kanalına mesaj gönderir (bot token).
+s5747	#ad veya ID olarak kanal (boş = bağlantının varsayılan kanalı). Yer tutuculu metin, isteğe bağlı kalın başlık; “İleti dizisi zaman damgası” ile bir ileti dizisinde yanıt verirsiniz (önceki bir mesajdan {{var.slack_ts}}). Botun kanalda olması (veya chat:write.public yetkisi) gerekir. Basit bildirimler için “Slack/Discord'a bildirim” webhook adımı da yeterlidir.
+s5748	#satis
+s5749	Başlık (kalın)
+s5750	İleti dizisinde yanıtla (ts)
+s5752	Link önizlemesini göster
+s5753	Teams: kanala mesaj
+s5754	Bir Teams kanalına başlık, metin ve isteğe bağlı link içeren bir kart gönderir.
+s5755	Bağlantının webhook URL'sini kullanır (veya başka bir kanal için başka bir URL). Yer tutuculu başlık ve metin; isteğe bağlı bir buton https linki açar, örn. CRM'deki kişiyi.

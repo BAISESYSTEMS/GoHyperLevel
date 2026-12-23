@@ -1,38 +1,367 @@
-a10889	0:00 Giriş\n2:30 En önemli noktalar\n7:45 Alıştırma
-a10890	Dersin tamamlanmış sayılacağı izlenme oranı: %…
-a10891	Boş veya 0: yalnızca “Tamamla” butonuna tıklanınca. %80–95 uygundur.
-a10892	yalnızca tıklamayla
-a10893	Öğrenme yolu erişime açıldı
-a10894	Öğrenme yolundaki tüm kursları erişime açar. Öğrenme yolunu geri alırsanız yalnızca onun üzerinden gelen erişimler kalkar.
-a10895	Öğrenme yolunda henüz kimse yok.
-a10896	Kişi
-a10897	· başlangıç: {date}
-a10898	 · tamamlandı
-a10899	{name} adlı kişiden öğrenme yolu geri alınsın mı?
-a10900	Geri alındı
-a10901	Öğrenme yolu kaydedildi
-a10902	Öğrenme yolunu düzenle
-a10903	Yeni öğrenme yolu
-a10904	Bu öğrenme yolundaki kurslar
-a10905	Buradaki sıra, öğrenme sırasıdır.
-a10906	Yukarı taşı
-a10907	Aşağı taşı
-a10908	Henüz kurs seçilmedi.
-a10909	+ Kurs ekle
-a10910	Açılma kuralı
-a10911	Sırayla: sonraki kurs ancak öncekinde yeterince ilerlenince açılır
-a10912	… yani yüzde kaçtan itibaren?
-a10913	100 = kurs tamamen bitmiş. Yalnızca öğrenme yolu üzerinden gelen erişimler için geçerlidir; bir kursu ayrıca satın alan kişi asla kilitlenmez.
-a10914	Bu etiketlerden birini alan kişi öğrenme yoluna hemen erişir.
-a10915	Kendi etiketi yoksa öğrenme yolu “pfad:<adresse>” etiketini verir.
-a10916	+ Öğrenme yolu
-a10917	Öğrenme yolu, birkaç kursu tek bir programda toplar (örneğin “Temel bilgiler → İleri düzey → Uygulama”); isterseniz sabit bir sırayla.
-a10918	Henüz öğrenme yolu yok.
-a10919	Önce kurs oluşturun; öğrenme yolu kurslardan oluşur.
-a10920	sırayla
-a10921	tamamlandı
-a10922	kilitli
-a10923.one	{n} katılımcı, {done} tamamlayan
-a10923.other	{n} katılımcı, {done} tamamlayan
-a10924	“{title}” öğrenme yolu silinsin mi? Kurslar ve erişimler korunur.
-a10925	Öğrenme yolu silindi
+a11110	elle
+a11111	etiket
+a11112	iş akışı
+a11113	satın alma
+a11114	Topluluk seviyesi
+a11115	yakında başlıyor
+a11116	çalışıyor
+a11117	sona erdi
+a11118	Almanca
+a11119	İngilizce
+a11120	Fransızca
+a11121	İspanyolca
+a11122	İtalyanca
+a11123	Türkçe
+a11124	Lehçe
+a11125	Felemenkçe
+a11126	Portekizce
+a11127	Rusça
+a11128	Ukraynaca
+a11129	Arapça
+a11130.one	{n} dersten {done} tanesi
+a11130.other	{n} dersten {done} tanesi
+a11131	Giriş linki gönderildi
+a11132	Giriş linki kaydedildi (e-posta gönderimi kurulmadı)
+a11133	Giriş linki
+a11134	E-posta gönderimi henüz kurulmadı (Ayarlar → E-posta ve SMS), bu yüzden e-posta gitmedi. Denemek için bu linki açabilirsiniz; 30 dakika geçerlidir ve yalnızca bir kez kullanılır.
+a11135	Ders kaydedildi
+a11136	Ders
+a11137	Önizleme
+a11138	Kaydedildi ✓
+a11139	Video
+a11140	✓ {kind} üye alanına gömülecek
+a11141	Tanınmayan biçim. Üyeler videonun linkini görür.
+a11142	YouTube, Vimeo veya Loom linki ya da bir MP4 dosyası (https://…)
+a11143	Süre (dakika)
+a11144	… gün sonra aç
+a11145	üyenin kursa başlamasından itibaren
+a11146	hemen
+a11147	Modül
+a11148	Yayınlandı (üyeler görebilir)
+a11149	Metin
+a11150	Bu derste ne anlatılıyor?
+a11151	İndirilebilir dosyalar
+a11152	“{title}” dersi silinsin mi? Bu derse ait ilerleme kaybolur.
+a11153	Dersi sil
+a11154	Önizleme: {title}
+a11155	Modül kaydedildi
+a11156	Modüldeki tüm dersler için geçerlidir (örn. 7 = kurs başlangıcından bir hafta sonra). Dersler ayrıca daha geç açılabilir.
+a11157	Yayınlandı
+a11158.one	“{title}” modülü, içindeki {n} dersle birlikte silinsin mi?
+a11158.other	“{title}” modülü, içindeki {n} dersle birlikte silinsin mi?
+a11159	Modülü sil
+a11160	Derste kaydedilmemiş değişiklikler var. Silinsin mi?
+a11161	· {n}. günden itibaren
+a11162	Modülü yukarı taşı
+a11163	Modülü aşağı taşı
+a11164	{n}. günden itibaren
+a11165	Dersi yukarı taşı
+a11166	Dersi aşağı taşı
+a11167	+ Ders
+a11168	+ Modül
+a11169	Soldan bir ders veya modül seçin.
+a11170	Video dosyası
+a11171	Ders {n}
+a11172	Modül {n}
+a11173	Erişim açıldı
+a11174	Zaten erişimi vardı
+a11175	Katılımcı ekle
+a11176	Kişi ara
+a11177	Ad veya e-posta
+a11178	Erişim ver
+a11179	Veya e-postayla yeni kişi ekleyin (kişi yoksa oluşturulur):
+a11180	Ad (isteğe bağlı)
+a11181	+ Katılımcı
+a11182	Erişimi olanlar
+a11183	Erişim kaldırıldı
+a11184	Erişim etiketler, satın almalar ve iş akışları yoluyla da otomatik verilir (Ayarlar ve erişim).
+a11185	Katılımcı
+a11186	Katılımcılar ({n})
+a11187	Kaynak
+a11188	Başlangıç
+a11189	İlerleme
+a11190	Son aktivite
+a11191	tamamlandı
+a11192	hiç
+a11193	Giriş linkini e-postayla gönder
+a11194	{name} adlı kişinin erişimi kaldırılsın mı?
+a11195	Erişimi kaldır
+a11196	Yeniden erişime açıldı
+a11197	Yeniden erişime aç
+a11198	İlk katılımcıyı ekle
+a11199	Kimsenin erişimi kaldırılmadı.
+a11200	Henüz katılımcı yok.
+a11201.one	Kaydedildi. Bu etikete sahip {n} kişinin artık erişimi var
+a11201.other	Kaydedildi. Bu etikete sahip {n} kişinin artık erişimi var
+a11202	Kurs
+a11203	Üye alanındaki adres
+a11204	Markdown kullanılabilir (**kalın**, listeler, linkler)
+a11205	Kapak görseli (16:9)
+a11206	Taslak (üyeler göremez)
+a11207	Erişim
+a11208	Bu etiketlerle erişim
+a11209	Bu etiketlerden birini alan herkesin erişimi hemen açılır (form, iş akışı, içe aktarma, satın alma). Örn. kurs:mein-kurs veya kauf:produkt.
+a11210	Etiket kaldırılınca erişim de kalkar (yalnızca etiketle verildiyse)
+a11211	Bu ürünler satın alınınca erişim
+a11212	Henüz ürün oluşturulmadı (Ciro → Ürünler).
+a11213	Ayrıca: “Katılımcılar” altında elle, “Kurs erişimi ver” iş akışı işlemiyle veya API/MCP üzerinden.
+a11214	Erişim açılınca karşılama e-postası gönder
+a11215	Konu
+a11216	Yer tutucular: {{contact.first_name}}, {{course.title}}, {{portal_url}}, {{location.name}}
+a11217	Başka müşteriye kopyala…
+a11218	Kopyalandı: {name}. Tüm modül ve dersler dahil, katılımcılar hariç
+a11219	“{title}” kursu tüm dersleri, katılımcıları ve ilerleme kayıtlarıyla silinsin mi?
+a11220	Kurs silindi
+a11221	Kursu sil
+a11222	Kurslara dön
+a11223	Kurs yayınlandı
+a11224	Kurs yeniden taslak
+a11225.one	{n} ders ·
+a11225.other	{n} ders ·
+a11226.one	{n} katılımcı ·
+a11226.other	{n} katılımcı ·
+a11227	üye alanında ↗
+a11228	← Kurslar
+a11229	Taslağa al
+a11230	Yayınla
+a11231	İçerik
+a11232	Tartışma
+a11233	Değerlendirmeler
+a11234	Kohortlar
+a11235	Analiz
+a11236	Ayarlar ve erişim
+a11237	Üye alanı
+a11238	Adres
+a11239	Aç ↗
+a11240	· Üyeler e-posta adresleriyle giriş yapar ve bir giriş linki alır (30 dakika geçerli, tek kullanımlık); şifre gerekmez. Bunun için Ayarlar → E-posta ve SMS altında gönderim kurulmuş olmalıdır.
+a11241	Özel kısa adres (isteğe bağlı)
+a11242	örn. akademi → /portal/akademi
+a11243	akademi
+a11244	Karşılama metni
+a11245	Giriş sayfasında ve kursların üstünde görünür.
+a11246	Görünüm
+a11247	Boş = alt hesabın markalaması (ajans ayarlarındaki logo ve renk).
+a11248	Sıfırla
+a11249	Logo
+a11250	Şu an: alt hesabın logosu.
+a11251	Destek e-postası
+a11252	Soruları olan üyelere gösterilir.
+a11253	Kurslar
+a11254	Üye alanlı online kurslar; erişim etiket, satın alma, iş akışı veya elle
+a11255	Video kitaplığı
+a11256	+ Yeni kurs
+a11257	Öğrenme yolları
+a11258	Yayında
+a11259.one	{n} modül ·
+a11259.other	{n} modül ·
+a11260.one	{n} ders
+a11260.other	{n} ders
+a11261	 · {n} dk.
+a11262.one	{n} katılımcı
+a11262.other	{n} katılımcı
+a11263	 · {n} tamamlayan
+a11264	İlk kursu oluştur
+a11265	Henüz kurs yok. Video, metin ve indirilebilir dosyalar içeren modül ve dersler oluşturun; üyeler kendi üye alanlarında öğrenir.
+a11266	Yeni kurs
+a11267	İlk modül ve bir dersle taslak olarak başlar.
+a11268	örn. Sosyal Medyaya Hızlı Başlangıç
+a11269	Kişinin erişimini kaldırır; ilerlemesi kayıtlı kalır.
+a11270	Kursu kişinin erişimine açar. Kişi üye alanına e-posta adresiyle giriş yapar.
+a11271	tüm kurslar
+a11272	kaldırıldı
+a11273.one	{done}/{n} ders ·
+a11273.other	{done}/{n} ders ·
+a11274	son görülme: {time}
+a11275	henüz giriş yapmadı
+a11276	· kaynak: {source}
+a11277	Giriş linki gönder
+a11278	“{title}” erişimi kaldırılsın mı?
+a11279	erişimi kaldır
+a11280	yeniden erişime aç
+a11281	Yok.
+a11282	Kurs erişimi ver…
+a11283	Kurs erişimi ver
+a11284	Yanıtınız (“Eğitmen” rozetiyle görünür, kişiye bildirim gider)
+a11285	Yanıt
+a11286	Yanıt yayınlandı
+a11287	Yanıtla
+a11288	Eğitmen
+a11289	gizlendi
+a11290	yanıtsız
+a11291	Yanıtı düzenle
+a11292	Göster
+a11293	Gizle
+a11294.one	Yorum ve {n} yanıtı silinsin mi?
+a11294.other	Yorum ve {n} yanıtı silinsin mi?
+a11295	Yorum silinsin mi?
+a11296	Bu kursta tartışma kapalı (Ayarlar ve erişim). Mevcut yorumlar kayıtlı kalır.
+a11297	Yanıtsız sorular
+a11298	Tüm yorumlar
+a11299	Gizlendi
+a11300	Tüm dersler
+a11301	Ara …
+a11302	Yorumlarda ara
+a11303	Yanıtsız soru yok, harika.
+a11304	Yorum bulunamadı.
+a11305	Yeniden görünür
+a11306	5 yıldızdan {n}
+a11307	yayınlandı
+a11308	onay bekliyor
+a11309	reddedildi
+a11310	Yanıtınız:
+a11311	Değerlendirmeye yanıt
+a11312	Eğitmenin herkese açık yanıtı
+a11313	Geri çekildi
+a11314	Geri çek
+a11315	Reddet
+a11316	Yanıtı değiştir
+a11317	Yanıt kaydedildi
+a11318	Bu değerlendirme kalıcı olarak silinsin mi?
+a11319.one	{n} yayınlanmış değerlendirme
+a11319.other	{n} yayınlanmış değerlendirme
+a11320	 · {n} onay bekliyor
+a11321	Yıldız dağılımı
+a11322	Tüm değerlendirmeler
+a11323	Onay bekliyor
+a11324	Reddedildi
+a11325	Bu kurs için değerlendirmeler kapalı.
+a11326	Yeni değerlendirmeler hemen görünür.
+a11327	Yeni değerlendirmeler ancak onayınızdan sonra görünür.
+a11328	Bu görünümde değerlendirme yok.
+a11329	Kohort kaydedildi
+a11330	Kohortu düzenle
+a11331	Yeni kohort
+a11332	örn. “Sonbahar 2026”
+a11333	Başlangıç
+a11334	Zamana yayılı açılma (drip) bu günden itibaren sayılır.
+a11335	Bitiş (isteğe bağlı)
+a11336	Kontenjan (0 = sınırsız)
+a11337	sınırsız
+a11338	Topluluk grubu (isteğe bağlı)
+a11339	Kohort üyeleri kurs sayfasında bu sohbetin linkini görür.
+a11340	Yok
+a11341	Kanal
+a11342	Grubun ilk kanalı
+a11343	Kohorta eklendi
+a11344	Katılımcılar: {name}
+a11345	Kişinin e-postası
+a11346	Ekle
+a11347	Gerekirse kişiyi ve kurs erişimini oluşturur. Zaten kursta olanlar bu kohorta taşınır.
+a11348	Bu kohortta henüz kimse yok.
+a11349	Kohorttan çıkarıldı
+a11350	+ Kohort
+a11351	Kohort, birlikte başlayan bir gruptur. Modüllerin açılması (“… gün sonra”) kayıt gününden değil, kohortun başlangıcından itibaren sayılır.
+a11352	 Yeni katılımcılar otomatik olarak sıradaki açık kohorta alınır.
+a11353	 Otomatik atama: Ayarlar ve erişim.
+a11354	Henüz kohort yok. Kohort olmadan açılma süresi kayıttan itibaren sayılır.
+a11355	dolu
+a11356	Topluluk sohbeti
+a11357	 – {date}
+a11358	 / {n}
+a11359	“{name}” kohortu silinsin mi? Katılımcıların kurs erişimi korunur, ancak süre kendi kayıt tarihlerinden sayılır.
+a11360	Kohort silindi
+a11361	Hata {status}
+a11362	Tüm katılımcılar
+a11363	Kohort: {name}
+a11364	CSV olarak indir
+a11365	başlayan
+a11366	Kursu tamamlayan
+a11367	Ort. ilerleme
+a11368	sa.
+a11369	İzleme süresi (kişi başı ort. {min} dk.)
+a11370.one	{n} değerlendirme
+a11370.other	{n} değerlendirme
+a11371	, {n} onay bekliyor
+a11372	Yorumlar
+a11373	, {n} yanıtsız
+a11374	Çoğu kişi “{title}” dersinde bırakıyor: önceki dersi açanların {pct} kadarı bu dersi açmıyor.
+a11375	Dersler
+a11376	Henüz yayınlanmış ders yok.
+a11377	Açıldı
+a11378	Tamamlandı
+a11379	Bırakma
+a11380	İzlenen video
+a11381	Nerede bırakıyorlar?
+a11382.one	Her bölüme ulaşan izleyici oranı (toplam {n} izleyici)
+a11382.other	Her bölüme ulaşan izleyici oranı (toplam {n} izleyici)
+a11383	Bölüme ulaşan izleyicilerin oranı (solda başlangıç, sağda bitiş)
+a11384	Quiz sonuçları
+a11385	Quiz
+a11386	Denemeler
+a11387	Ort. puan
+a11388	Ort. en iyi deneme
+a11389	Geçen (en az {pct})
+a11390	Son 12 hafta
+a11391	Haftalık yeni katılımcı ve tamamlama
+a11392	{date} haftası: {enrolled} yeni, {completed} tamamlayan
+a11393	Mavi: yeni katılımcılar, yeşil: tamamlamalar. “Bırakma”, önceki dersi açıp bu dersi açmayanların oranıdır.
+a11394	Ayarlar kaydedildi
+a11395	Tartışma, değerlendirmeler, kohortlar
+a11396	Derslerin altında tartışma
+a11397	Katılımcı değerlendirmeleri
+a11398	Değerlendirmeleri ancak onayımdan sonra göster
+a11399	Değerlendirme için gereken ilerleme: %…
+a11400	Yeni katılımcıları sıradaki açık kohorta otomatik ata
+a11401	Yükleme tamamlanmadı
+a11402	HLS
+a11403	HLS oluşturuluyor …
+a11404	HLS başarısız
+a11405	AI altyazıları hazırlanıyor …
+a11406	Altyazılar
+a11407	Yükleniyor
+a11408	Kapak görseli yok
+a11409	Altyazılar kaydedildi
+a11410	Kapak görseli kaydedildi
+a11411	Ad kaydedildi
+a11412	Dosya okunamıyor
+a11413	Altyazı dosyası 1 MB'tan büyük
+a11414	Yükleme tamamlanmadı ({done} / {total}). Aynı dosyayı yeniden yükleyin, kaldığı yerden devam eder.
+a11415	Kapak görseli
+a11416	Bunun için sunucuda ffmpeg gerekir
+a11417	Kapak görseli videodan alındı
+a11418	Şu anki kareyi kullan
+a11419	Kendi görselinizi yükleyin
+a11420	Bu sunucuda ffmpeg yüklü değil: kapak görselleri yalnızca yüklenebilir ve video, Range istekleriyle MP4 olarak sunulur.
+a11421	, yapay zeka
+a11422	{label} altyazısını sil
+a11423	“{label}” altyazısı silinsin mi?
+a11424	Altyazı silindi
+a11425	Henüz altyazı yok. Üyeler altyazıları oynatıcıda açıp kapatabilir.
+a11426	Görünen ad (isteğe bağlı)
+a11427	WebVTT veya SRT dosyası
+a11428	Ayarlar → AI sağlayıcıları: konuşma tanımayı kurun
+a11429	Yazıya dökme sürüyor, birkaç dakika sürer
+a11430	Yapay zeka yazıya döküyor …
+a11431	Yapay zeka ile altyazı oluştur
+a11432	Son deneme başarısız:
+a11433	AI altyazıları, Ayarlar → AI sağlayıcıları altındaki konuşma tanımayı kullanır (“Konuşma tanıma” yeteneği). O olmadan yalnızca dosya yükleyebilirsiniz.
+a11434	Streaming
+a11435	Dönüştürme sürüyor
+a11436	HLS'yi yeniden oluştur
+a11437	HLS'ye dönüştür (360p/720p …)
+a11438	HLS ile kalite bağlantıya göre uyarlanır. HLS olmadan oynatıcı MP4 dosyasını doğrudan oynatır; çoğu kurs için bu yeterlidir.
+a11439	Kullanıldığı yerler
+a11440.one	“{name}” videosu silinsin mi? {n} dersten kaldırılacak.
+a11440.other	“{name}” videosu silinsin mi? {n} dersten kaldırılacak.
+a11441	“{name}” videosu silinsin mi?
+a11442	Video silindi
+a11443	Videoyu sil
+a11444	Video {n} MB'tan büyük (sınır: PGHL_COURSE_VIDEO_MB)
+a11445	Video yüklendi
+a11446	Video seç
+a11447	Video yükle
+a11448	veya buraya sürükleyin. MP4, MOV, WebM, MKV veya Ogg, en fazla {max}. Büyük dosyalar parçalar halinde yüklenir; bağlantı koparsa aynı yükleme kaldığı yerden devam eder.
+a11449	Bu sunucuda ffmpeg yüklü değil. Videolar yine oynar (Range istekleriyle MP4); videodan kapak görseli, HLS ve AI altyazıları için ffmpeg gerekir.
+a11450	Üyeler yalnızca kısa süre geçerli, kişiye özel linkler alır ({h} sa.); video başka sitelere gömülemez.
+a11451	Henüz video yüklenmedi.
+a11452	 · {pct} yüklendi
+a11453	Seç
+a11454	Ayrıntılar
+a11455	Barındırılan video
+a11456	Kaldığı yerden devam, hız ayarı, altyazı ve kişiye özel linkler sunan kendi video dosyanız. Aşağıdaki linkten önceliklidir.
+a11457	Video …
+a11458	Video seçilmedi
+a11459	Başka video
+a11460	Video seçin veya yükleyin
+a11461	Bölümler
+a11462	Her bölüm için bir satır: “0:00 Giriş”. Üyeler oynatıcıda oraya atlayabilir.

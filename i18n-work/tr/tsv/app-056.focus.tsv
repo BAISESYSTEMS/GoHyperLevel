@@ -1,0 +1,75 @@
+a12331	Odak
+a12332	Odaktan çık
+a12333	Normal görünüme dön
+a12334	Normal görünüme dön (Esc)
+a12335	Menüyü aç
+a12336	Günaydın
+a12337	Merhaba
+a12338	İyi akşamlar
+a12339	Soru sor
+a12340	Yanıtları sesli oku
+a12341	Yapay zeka görünümü hazırlıyor
+a12342	Yapay zeka olmadan: sık sorulan sorular için sabit kurallar
+a12343	Öneriler
+a12344	Açık fırsatlar
+a12345	Bu ayın cirosu
+a12346	Neler gecikti?
+a12347	Bugünkü randevular
+a12348	Bu haftanın yeni kişileri
+a12349	Okunmamış mesajlar
+a12350	Son sorulanlar
+a12351	Son sorular
+a12352	Yanıtı tekrar göster
+a12353	Tekrar sor
+a12354	Tekrar dene
+a12355	Görünümü hazırlıyorum …
+a12357	Sesli oku
+a12358	Okumayı durdur
+a12359	Bu bir görev. Odak yalnızca gösterir, hiçbir şeyi değiştirmez. HyperLevel Agent bunu sizin için yapabilir.
+a12360	Agent'ta devam et
+a12361	Yapay zeka tarafından hazırlandı
+a12362	Sabit kurallara göre hazırlandı
+a12363	Bu saatlik yapay zeka sınırına ulaşıldı, sabit kurallara göre hazırlandı
+a12364	Tüm sayılar canlı olarak verilerinizden, yetkilerinizle
+a12365	Pano olarak kaydet
+a12366	Kaydediliyor …
+a12367	Odak modundan kaydedildi
+a12368	Pano olarak kaydedildi: “{name}”
+a12369	Panoyu aç
+a12370	Sorunuz
+a12371	Sor
+a12372	Dinliyorum …
+a12373	Dinliyorum … {s} sn.
+a12374	Yazıya döküyorum …
+a12375	Anlayamadım, lütfen tekrar söyleyin.
+a12376	Kaydı bitir
+a12377	Konuşun (tuşu basılı tutun veya dokunun)
+a12378	{name} ile odak modu: sorun ve işleri yaptırın
+a12379	{name} ile
+a12380	{name} ile odak
+a12381	{name} sizin için ne yapabilir?
+a12382	Acil ne var?
+a12383	Bunu yapayım mı: {title}? Lütfen “Çalıştır” butonuna kendiniz dokunun; sesle onay vermem.
+a12384	Onay yalnızca “Çalıştır” butonuna tıklayarak verilir; sesle veya metinle onay vermem.
+a12385	dinliyor …
+a12386	düşünüyor …
+a12387	konuşuyor …
+a12388	“{phrase}” bekliyor
+a12389	hazır
+a12390	{name}: Companion ve check-in ayarları
+a12391	{n} yeni
+a12392	Uyandırma sözcüğünü kapat
+a12393	{name} acil olanlara bakıyor …
+a12394	{name} çalışıyor …
+a12395	Ajanın bunun için bir AI modeline ihtiyacı var (Ayarlar → AI sağlayıcıları).
+a12396	Hiçbir şey duymadım; mikrofona dokunup konuşun.
+a12397	{name} dinliyor …
+a12398	{name} asistanına sorun …
+a12399	{name} asistanına sorun, örn. “Acil ne var?” veya “Anna'ya faturayı hatırlat”
+a12400	Konuşma: tuşu basılı tutun veya dokunun, ya da Alt+J
+a12401	Kaynak
+a12402	Kaynak: {source} – aç
+a12403	Ekranda tıklayarak onaylamanız bekleniyor: {title}. Sözlü onay hiçbir şeyi onaylamaz.
+a12404	Hata
+a12405	Tamamlandı.
+a12406	Gerçek zamanlı ses şu anda kullanılamıyor, klasik sesi kullanıyorum. {reason}

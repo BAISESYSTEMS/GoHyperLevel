@@ -1,0 +1,35 @@
+a14710	Ürün satın alındı
+a14711	Görev tamamlandı
+a14712	Mesaj alındı
+a14713	Çağrı cevapsız kaldı
+a14714	Değerlendirme alındı
+a14715	Herhangi bir olay
+a14716	Bir kişi oluşturuldu (form, API, içe aktarma, sohbet …).
+a14717	Bir kişinin alanları değişti.
+a14718	Bir kişiye etiket eklendi.
+a14719	Bir fırsat oluşturuldu.
+a14720	Bir fırsat başka bir aşamaya geçti.
+a14721	Bir fırsat “kazanıldı” olarak işaretlendi.
+a14722	Bir fırsat “kaybedildi” olarak işaretlendi.
+a14723	Bir form veya anket gönderildi.
+a14724	Bir randevu alındı.
+a14725	Bir randevu iptal edildi (Google/Outlook üzerinden de).
+a14726	Bir fatura ödendi (elle veya Stripe ile).
+a14727	Bir ürünün ödemesi satın alma linkiyle yapıldı.
+a14728	Bir görev tamamlandı olarak işaretlendi.
+a14729	Bir e-posta, SMS, sohbet veya WhatsApp mesajı geldi.
+a14730	Gelen bir çağrı yanıtlanmadı.
+a14731	Bir değerlendirme geldi (kendi isteğiniz, Google veya Trustpilot gibi başka bir platform).
+a14732	Alt hesabın tüm olayları; isteğe bağlı olarak bir olay türleri listesiyle sınırlanır.
+a14733	Yalnızca bu etiket
+a14734	Yalnızca bu pipeline (ID)
+a14735	Yalnızca bu aşama (ID)
+a14736	Yalnızca bu form (ID)
+a14737	Yalnızca bu takvim (ID)
+a14738	Yalnızca bu ürün (ID)
+a14739	Yalnızca bu kanal (email, sms, chat, whatsapp, messenger, instagram)
+a14740	Yalnızca bu olaylar (liste, boş = tümü)
+a14741	API anahtarı (Lexware Office Public API)
+a14742	API token'ı (sevDesk)
+a14743	Lexware Office → Einstellungen → Erweiterungen → Public API → “Schlüssel erstellen” (API erişimli paket).
+a14744	sevDesk → Einstellungen → Benutzer → kullanıcınız → API token'ı (32 karakter).

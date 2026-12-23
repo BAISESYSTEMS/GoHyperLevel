@@ -1,218 +1,242 @@
-a1022	). Bağlı: takvim
-a1023	· işletme profili
-a1024	· posta kutusu
-a1025	Uygulama kimliği (Client ID)
-a1026	Microsoft Entra admin center → App registrations → New registration
-a1027	Client secret (değer)
-a1028	Certificates & secrets → New client secret. Şifrelenmiş olarak saklanır.
-a1029	Kiracı (tenant)
-a1030	common = iş ve kişisel hesaplar; organizations = yalnızca iş hesapları; veya kiracı kimliği
-a1031	Yönlendirme URI'si (“Web” platformu)
-a1032	API izinleri (delegated): Calendars.ReadWrite, offline_access, openid, email; posta kutuları için Mail.ReadWrite, Mail.Send (paylaşılan posta kutuları: .Shared) – bazı kiracılarda yönetici onayı gerekir. Bağlı: takvim
-a1033	Kalıcı olarak silinsin mi?
-a1034	Kalıcı olarak silindi
-a1035	Çöp kutusu boşaltıldı
-a1036	Kalıcı olarak sil
-a1037	Çöp kutusundaki her şey
-a1038	şimdi gerçekten silinecek ve bir daha
-a1039	geri yüklenemeyecek
-a1040	Çöp kutusu
-a1041	Silinenler burada {keep} gün kalır ve bağlı her şeyle birlikte geri yüklenebilir.
-a1042	Geçmiş
-a1043	Çöp kutusunu boşalt
-a1044	Çöp kutusunda ara …
-a1045	Çöp kutusunda ara
-a1046	Türe göre filtrele
-a1047	Tüm türler
-a1048	{v0}, {v1}, silen:
-a1049	siz
-a1050	· {v0} gün kaldı
-a1051	Birlikte geri gelecekler: {kids_text}
-a1052	Geri yükle: {v0}
-a1053	Geri yükle
-a1054	yalnızca {actor} veya bir yönetici
-a1055	Kalıcı olarak sil: {v0}
-a1056	Çöp kutusunda eşleşen bir şey yok.
-a1057	Çöp kutusu boş. Silinen kişiler, görevler, fırsatlar ve daha fazlası burada görünür.
-a1058	Saklama süresi kaydedildi
-a1059	Çöp kutusunda ve geçmişte saklama süresi
-a1060	Gün
-a1061	İstek bulunamadı
-a1062	Uygulamaya git
-a1063	Yönlendiriliyor …
-a1064	Dönüş:
-a1065	). Bu pencereyi birazdan kapatabilirsiniz.
-a1066	, MCP sunucusu üzerinden şuraya erişmek istiyor:
-a1067	– örneğin kişileri, fırsatları, görevleri ve gelen kutusunu okumak
-a1068	ve değiştirmek
-a1069	. Her değişiklik işlem günlüğüne kaydedilir.
-a1070	Yanıtın gideceği adres
-a1071	Bilinmeyen adres – yalnızca bu bağlantıyı az önce kendiniz başlattıysanız izin verin.
-a1072	Erişim
-a1073	Tüm ajans
-a1074	tüm alt hesaplar, proje oluşturma, işlem günlüğü
-a1075	yalnızca bu alt hesap
-a1076	Yetkiler
-a1077	Okuma ve yazma
-a1078	Salt okunur
-a1079	Girişinizle AI uygulaması bağlayamazsınız; bunun için alt hesapta “Ayarlar” yetkisi gerekir. Lütfen ajansınıza başvurun.
-a1080	Reddet
-a1081	İzin ver
-a1082	Giriş yapan:
-a1083	). Uygulamanın bağlantısını istediğiniz zaman Ayarlar → AI araçları bölümünden kesebilirsiniz.
-a1084	Lütfen APK dosyasını seçin
-a1085	Hata {status}
-a1086	{version_name} sürümü yayında
-a1087	Yeni uygulama sürümü yükle (ajans)
-a1088	Yeni uygulama sürümü
-a1089	İmzalı release APK'sı, paket:
-a1090	. Hemen şu adreste görünür:
-a1091	; uygulama güncellemeyi bildirir.
-a1092	Güncel: {version_name} ({version_code}).
-a1093	APK dosyası
-a1094	Sürüm kodu (versionCode)
-a1095	Sürüm adı
-a1096	Yenilikler neler?
-a1097	Yükleniyor…
-a1098	App Links: imza sertifikasının SHA-256 değeri
-a1099	Geçerli: {v0}
-a1100	Henüz yok. İmza sertifikanızın parmak izini girene kadar App Links kapalıdır.
-a1101	AB:CD:EF:… (keytool -list -v -keystore …)
-a1102	: {kept} bölüm görünür kalır, {size} tanesi gizlenir. Gösterge paneli ve Ayarlar her zaman kalır.
-a1103	Ne ile çalışıyorsunuz?
-a1104	Sonra
-a1105	Uygula
-a1106	Bir başlangıç profili seçin; menünün geri kalanı gizlenir. Bu yalnızca bir görünümdür: hiçbir şey silinmez, yetkiler aynı kalır ve “Tüm bölümleri göster” ile her şey geri gelir.
-a1107	Hoş geldiniz! Ne ile çalıştığınızı seçin; uzun uzun aramayasınız diye menüde geri kalan her şeyi gizleriz. Bunu istediğiniz zaman Ayarlar → Görünüm bölümünden değiştirebilirsiniz.
-a1108	Menüyü uyarla
-a1109	Her şeye ihtiyacınız yok mu? Bir başlangıç profili seçin (ajans, koç ve kurslar, zanaat, e-ticaret, satış) ve kullanmadığınız bölümleri gizleyin.
-a1110	Güncel: {label}.
-a1111	Profil seç
-a1112	Keycloak
-a1113	İstemci türü “OpenID Connect”, Client authentication açık; gruplar “Group Membership” mapper'ı ile (“groups” token claim'i, tam yol olmadan).
-a1114	Authentik
-a1115	“OAuth2/OpenID” sağlayıcısı, gizli (confidential) tür; gruplar varsayılan olarak “groups” claim'indedir.
-a1116	Authelia
-a1117	Zitadel
-a1118	“Code” + PKCE kullanan web uygulaması; ID token'da proje rollerini etkinleştirin (“Assert Roles on Authentication”).
-a1119	Okta
-a1120	“OIDC – Web Application” uygulama entegrasyonu; Authorization Server'da bir “groups” claim'i oluşturun.
-a1121	Yalnızca kendi kiracınız için bir uygulama kaydı. Token yapılandırması: isteğe bağlı “email” claim'i ve grup claim'i (ID'ler). Entra email_verified göndermez; bu yüzden “E-posta adreslerine güven” seçeneği gerekir.
-a1122	Google Workspace
-a1123	Google Cloud'da “Web application” türünde OAuth istemcisi. İzin verilen alan adlarını mutlaka girin; yoksa her Google hesabı girebilir.
-a1124	Diğer OIDC sağlayıcısı
-a1125	OpenID Connect discovery destekleyen her sağlayıcı (/.well-known/openid-configuration).
-a1126	Pazartesi
-a1127	Salı
-a1128	Çarşamba
-a1129	Perşembe
-a1130	Cuma
-a1131	Cumartesi
-a1132	Pazar
-a1133	Site sohbeti
-a1134	Bu ay
-a1135	Geçen ay
-a1136	Tüm zamanlar
-a1137	Logo
-a1138	Kenar çubuğu için geniş logo (PNG, SVG, WebP).
-a1139	Koyu kenar çubukları için logo
-a1140	Örneğin beyaz versiyon. Yoksa yukarıdaki logo kullanılır.
-a1141	Yalnızca simge gösteren dar kenar çubuğu için; en iyisi 128 × 128.
-a1142	Koyu kenar çubukları için amblem
-a1143	Yoksa yukarıdaki amblem kullanılır.
-a1144	Favicon
-a1145	Tarayıcı sekmesindeki simge (PNG, SVG, WebP). Favicon yoksa amblem kullanılır.
-a1146	Kullanıcılar temayı ve açık/koyu modu değiştirebilir
-a1147	Kullanıcılar vurgu rengini değiştirebilir
-a1148	Kullanıcılar bölüm renklerini değiştirebilir
-a1149	Kullanıcılar kenar çubuğunu (tam/dar) değiştirebilir
-a1150	Kullanıcılar simge paketini değiştirebilir
-a1151	Kullanıcılar yoğunluğu ve yazı boyutunu değiştirebilir
-a1152	Kullanıcılar stil ve pencereleri (şekiller, yazı tipi, arka plan) değiştirebilir
-a1153	Kullanıcılar görünen bölümleri değiştirebilir
-a1154	Bölüm rengi yok; her şey vurgu renginde.
-a1155	Renkli simgeler, açık olan tarafta ve sayfa başlığında bir şerit.
-a1156	Tonlu menü öğeleri ve tonlu sayfa başlığı.
-a1157	Açık menü öğesinde ve sayfa başlığında renk geçişi.
-a1158	Vurgu renginizin etrafındaki renkler; sakin bir bütün görünüm.
-a1159	Eşit dağılımlı ve canlı; ayırt etmesi en kolayı.
-a1160	Aynı dağılım, ama daha yumuşak.
-a1161	Varsayılan: net çizgiler.
-a1162	İnce, hafif çizgiler.
-a1163	Piksel ızgarası gibi köşeli.
-a1164	Bölüm renginde yumuşak dolgulu çizgiler.
-a1165	Menü için elle çizilmiş, dolgulu simgeler.
-a1166	Fırsatlar
-a1167	Mesajlar
-a1168	Görevler
-a1169	Faturalar
-a1170	Otomasyon çalıştırmaları
-a1171	HyperLevel Standart
-a1172	Net, mavi, koyu kenar çubuğu; bildiğiniz HyperLevel.
-a1173	Kuzey ışıkları
-a1174	Serin mavi-gri, sakin ve sade.
-a1175	Grafit
-a1176	Renk tonu olmayan nötr gri; içerik ön planda.
-a1177	Kum
-a1178	Keten tonlu sıcak açık görünüm, uzun günler için rahat.
-a1179	Orman
-a1180	Derin yeşil, doğal ve odaklı.
-a1181	Okyanus
-a1182	Petrol mavisi ve turkuaz, ferah ve geniş.
-a1183	Patlıcan moru
-a1184	Sıcak vurgulu koyu mor.
-a1185	Gece yarısı
-a1186	OLED ekranlar için gerçek siyah; açık modda net bir gümüş tonu.
-a1187	Kağıt
-a1188	Kağıttaki mürekkep gibi yüksek kontrast, açık kenar çubuğuyla.
-a1189	Solar
-a1190	Yumuşak krem ve deniz mavisi; eski bir favori tema gibi göz yormaz.
-a1191	Fiyort
-a1192	Kutup mavileri, serin ve derli toplu.
-a1193	Vampir
-a1194	Mor ve pembe tonlu koyu; açık modda yumuşak bir alacakaranlık.
-a1195	Moka
-a1196	Pastel ve yumuşak: gündüz latte, gece moka.
-a1197	Rosé
-a1198	Koyu yaban mersiniyle soluk pembe, sıcak ve modern.
-a1199	Neon gece
-a1200	Mavi-mor bir şehir gecesi; gündüz serin bir gök mavisi.
-a1201	Kontrast
-a1202	En yüksek okunabilirlik (WCAG AAA): saf siyah ve beyaz, kalın çizgiler.
-a1203	Pastel
-a1204	Leylak ve nane tülleri; geceleri yumuşak bir koyu mor.
-a1205	Kurumsal mavi
-a1206	Ajans işleri ve müşteri görüşmeleri için ciddi bir lacivert.
-a1207	Terakota
-a1208	Kil ve bakır tonunda sıcak bir görünüm; davetkar ve sağlam.
-a1209	Google Takvim
-a1210	Outlook takvimi
-a1211	Takvim
-a1212	Ciro
-a1213	Back office
-a1214	Otomasyonlar
-a1215	Pazarlama
-a1216	Destek
-a1217	Kalın, yuvarlatılmış çizgiler.
-a1218	Tema ve açık/koyu
-a1219	Kenar çubuğu (tam/dar)
-a1220	Yoğunluk ve yazı boyutu
-a1221	Stil ve pencereler (şekiller, yazı tipi, arka plan)
-a1222	Müşteri yönetimi: gelen kutusu, pipeline, kampanyalar, sayfalar, raporlar ve faturalar.
-a1223	Koç ve kurslar
-a1224	Bilgi satışı: kurslar, topluluk, randevular, huniler, e-posta ve ödemeler.
-a1225	Yerel işletme / zanaat
-a1226	Talepler, randevular, teklifler ve faturalar; ayrıca değerlendirmeler ve basit bir web sitesi.
-a1227	E-ticaret
-a1228	Alıcı kazanın ve elde tutun: huniler, ürünler, satış ortakları, ilişkilendirme, destek ve değerlendirmeler.
-a1229	Satış ekibi
-a1230	Pipeline, çağrılar, firmalar ve nesneler, aday puanlama, sözleşmeler ve analizler.
-a1231	Her şey
-a1232	Hiçbir şeyi gizleme; tüm bölümler menüde kalır.
-a1233	Ana sayfa ve CRM
-a1234	Sayfalar
-a1235	Araçlar
-a1236	Gösterge paneli ve CRM
-a1237	Sayfalar ve huniler
-a1238	Yapay zeka
-a1239	Ayarlar ve yardım
+a1026	). Bağlı: takvim
+a1027	· işletme profili
+a1028	· posta kutusu
+a1029	Uygulama kimliği (Client ID)
+a1030	Microsoft Entra admin center → App registrations → New registration
+a1031	Client secret (değer)
+a1032	Certificates & secrets → New client secret. Şifrelenmiş olarak saklanır.
+a1033	Kiracı (tenant)
+a1034	common = iş ve kişisel hesaplar; organizations = yalnızca iş hesapları; veya kiracı kimliği
+a1035	Yönlendirme URI'si (“Web” platformu)
+a1036	API izinleri (delegated): Calendars.ReadWrite, offline_access, openid, email; posta kutuları için Mail.ReadWrite, Mail.Send (paylaşılan posta kutuları: .Shared) – bazı kiracılarda yönetici onayı gerekir. Bağlı: takvim
+a1037	Kalıcı olarak silinsin mi?
+a1038	Kalıcı olarak silindi
+a1039	Çöp kutusu boşaltıldı
+a1040	Kalıcı olarak sil
+a1041	Çöp kutusundaki her şey
+a1042	şimdi gerçekten silinecek ve bir daha
+a1043	geri yüklenemeyecek
+a1044	Çöp kutusu
+a1045	Silinenler burada {keep} gün kalır ve bağlı her şeyle birlikte geri yüklenebilir.
+a1046	Geçmiş
+a1047	Çöp kutusunu boşalt
+a1048	Çöp kutusunda ara …
+a1049	Çöp kutusunda ara
+a1050	Türe göre filtrele
+a1051	Tüm türler
+a1052	{v0}, {v1}, silen:
+a1053	siz
+a1054	· {v0} gün kaldı
+a1055	Birlikte geri gelecekler: {kids_text}
+a1056	Geri yükle: {v0}
+a1057	Geri yükle
+a1058	yalnızca {actor} veya bir yönetici
+a1059	Kalıcı olarak sil: {v0}
+a1060	Çöp kutusunda eşleşen bir şey yok.
+a1061	Çöp kutusu boş. Silinen kişiler, görevler, fırsatlar ve daha fazlası burada görünür.
+a1062	Saklama süresi kaydedildi
+a1063	Çöp kutusunda ve geçmişte saklama süresi
+a1064	Gün
+a1065	İstek bulunamadı
+a1066	Uygulamaya git
+a1067	Yönlendiriliyor …
+a1068	Dönüş:
+a1069	). Bu pencereyi birazdan kapatabilirsiniz.
+a1070	, MCP sunucusu üzerinden şuraya erişmek istiyor:
+a1071	– örneğin kişileri, fırsatları, görevleri ve gelen kutusunu okumak
+a1072	ve değiştirmek
+a1073	. Her değişiklik işlem günlüğüne kaydedilir.
+a1074	Yanıtın gideceği adres
+a1075	Bilinmeyen adres – yalnızca bu bağlantıyı az önce kendiniz başlattıysanız izin verin.
+a1076	Erişim
+a1077	Tüm ajans
+a1078	tüm alt hesaplar, proje oluşturma, işlem günlüğü
+a1079	yalnızca bu alt hesap
+a1080	Yetkiler
+a1081	Okuma ve yazma
+a1082	Salt okunur
+a1083	Girişinizle AI uygulaması bağlayamazsınız; bunun için alt hesapta “Ayarlar” yetkisi gerekir. Lütfen ajansınıza başvurun.
+a1084	Reddet
+a1085	İzin ver
+a1086	Giriş yapan:
+a1087	). Uygulamanın bağlantısını istediğiniz zaman Ayarlar → AI araçları bölümünden kesebilirsiniz.
+a1088	Lütfen APK dosyasını seçin
+a1089	Hata {status}
+a1090	{version_name} sürümü yayında
+a1091	Yeni uygulama sürümü yükle (ajans)
+a1092	Yeni uygulama sürümü
+a1093	İmzalı release APK'sı, paket:
+a1094	. Hemen şu adreste görünür:
+a1095	; uygulama güncellemeyi bildirir.
+a1096	Güncel: {version_name} ({version_code}).
+a1097	APK dosyası
+a1098	Sürüm kodu (versionCode)
+a1099	Sürüm adı
+a1100	Yenilikler neler?
+a1101	Yükleniyor…
+a1102	App Links: imza sertifikasının SHA-256 değeri
+a1103	Geçerli: {v0}
+a1104	Henüz yok. İmza sertifikanızın parmak izini girene kadar App Links kapalıdır.
+a1105	AB:CD:EF:… (keytool -list -v -keystore …)
+a1106	: {kept} bölüm görünür kalır, {size} tanesi gizlenir. Gösterge paneli ve Ayarlar her zaman kalır.
+a1107	Ne ile çalışıyorsunuz?
+a1108	Sonra
+a1109	Uygula
+a1110	Bir başlangıç profili seçin; menünün geri kalanı gizlenir. Bu yalnızca bir görünümdür: hiçbir şey silinmez, yetkiler aynı kalır ve “Tüm bölümleri göster” ile her şey geri gelir.
+a1111	Hoş geldiniz! Ne ile çalıştığınızı seçin; uzun uzun aramayasınız diye menüde geri kalan her şeyi gizleriz. Bunu istediğiniz zaman Ayarlar → Görünüm bölümünden değiştirebilirsiniz.
+a1112	Menüyü uyarla
+a1113	Her şeye ihtiyacınız yok mu? Bir başlangıç profili seçin (ajans, koç ve kurslar, zanaat, e-ticaret, satış) ve kullanmadığınız bölümleri gizleyin.
+a1114	Güncel: {label}.
+a1115	Profil seç
+a1116	Keycloak
+a1117	İstemci türü “OpenID Connect”, Client authentication açık; gruplar “Group Membership” mapper'ı ile (“groups” token claim'i, tam yol olmadan).
+a1118	Authentik
+a1119	“OAuth2/OpenID” sağlayıcısı, gizli (confidential) tür; gruplar varsayılan olarak “groups” claim'indedir.
+a1120	Authelia
+a1121	Zitadel
+a1122	“Code” + PKCE kullanan web uygulaması; ID token'da proje rollerini etkinleştirin (“Assert Roles on Authentication”).
+a1123	Okta
+a1124	“OIDC – Web Application” uygulama entegrasyonu; Authorization Server'da bir “groups” claim'i oluşturun.
+a1125	Yalnızca kendi kiracınız için bir uygulama kaydı. Token yapılandırması: isteğe bağlı “email” claim'i ve grup claim'i (ID'ler). Entra email_verified göndermez; bu yüzden “E-posta adreslerine güven” seçeneği gerekir.
+a1126	Google Workspace
+a1127	Google Cloud'da “Web application” türünde OAuth istemcisi. İzin verilen alan adlarını mutlaka girin; yoksa her Google hesabı girebilir.
+a1128	Diğer OIDC sağlayıcısı
+a1129	OpenID Connect discovery destekleyen her sağlayıcı (/.well-known/openid-configuration).
+a1130	Pazartesi
+a1131	Salı
+a1132	Çarşamba
+a1133	Perşembe
+a1134	Cuma
+a1135	Cumartesi
+a1136	Pazar
+a1137	Site sohbeti
+a1138	Bu ay
+a1139	Geçen ay
+a1140	Tüm zamanlar
+a1141	Logo
+a1142	Kenar çubuğu için geniş logo (PNG, SVG, WebP).
+a1143	Koyu kenar çubukları için logo
+a1144	Örneğin beyaz versiyon. Yoksa yukarıdaki logo kullanılır.
+a1145	Yalnızca simge gösteren dar kenar çubuğu için; en iyisi 128 × 128.
+a1146	Koyu kenar çubukları için amblem
+a1147	Yoksa yukarıdaki amblem kullanılır.
+a1148	Favicon
+a1149	Tarayıcı sekmesindeki simge (PNG, SVG, WebP). Favicon yoksa amblem kullanılır.
+a1150	Kullanıcılar temayı ve açık/koyu modu değiştirebilir
+a1151	Kullanıcılar vurgu rengini değiştirebilir
+a1152	Kullanıcılar bölüm renklerini değiştirebilir
+a1153	Kullanıcılar kenar çubuğunu (tam/dar) değiştirebilir
+a1154	Kullanıcılar simge paketini değiştirebilir
+a1155	Kullanıcılar yoğunluğu ve yazı boyutunu değiştirebilir
+a1156	Kullanıcılar stil ve pencereleri (şekiller, yazı tipi, arka plan) değiştirebilir
+a1157	Kullanıcılar görünen bölümleri değiştirebilir
+a1158	Bölüm rengi yok; her şey vurgu renginde.
+a1159	Renkli simgeler, açık olan tarafta ve sayfa başlığında bir şerit.
+a1160	Tonlu menü öğeleri ve tonlu sayfa başlığı.
+a1161	Açık menü öğesinde ve sayfa başlığında renk geçişi.
+a1162	Vurgu renginizin etrafındaki renkler; sakin bir bütün görünüm.
+a1163	Eşit dağılımlı ve canlı; ayırt etmesi en kolayı.
+a1164	Aynı dağılım, ama daha yumuşak.
+a1165	Varsayılan: net çizgiler.
+a1166	İnce, hafif çizgiler.
+a1167	Piksel ızgarası gibi köşeli.
+a1168	Bölüm renginde yumuşak dolgulu çizgiler.
+a1169	Menü için elle çizilmiş, dolgulu simgeler.
+a1170	Fırsatlar
+a1171	Mesajlar
+a1172	Görevler
+a1173	Faturalar
+a1174	Otomasyon çalıştırmaları
+a1175	HyperLevel Standart
+a1176	Net, mavi, koyu kenar çubuğu; bildiğiniz HyperLevel.
+a1177	Kuzey ışıkları
+a1178	Serin mavi-gri, sakin ve sade.
+a1179	Grafit
+a1180	Renk tonu olmayan nötr gri; içerik ön planda.
+a1181	Kum
+a1182	Keten tonlu sıcak açık görünüm, uzun günler için rahat.
+a1183	Orman
+a1184	Derin yeşil, doğal ve odaklı.
+a1185	Okyanus
+a1186	Petrol mavisi ve turkuaz, ferah ve geniş.
+a1187	Patlıcan moru
+a1188	Sıcak vurgulu koyu mor.
+a1189	Gece yarısı
+a1190	OLED ekranlar için gerçek siyah; açık modda net bir gümüş tonu.
+a1191	Kağıt
+a1192	Kağıttaki mürekkep gibi yüksek kontrast, açık kenar çubuğuyla.
+a1193	Solar
+a1194	Yumuşak krem ve deniz mavisi; eski bir favori tema gibi göz yormaz.
+a1195	Fiyort
+a1196	Kutup mavileri, serin ve derli toplu.
+a1197	Vampir
+a1198	Mor ve pembe tonlu koyu; açık modda yumuşak bir alacakaranlık.
+a1199	Moka
+a1200	Pastel ve yumuşak: gündüz latte, gece moka.
+a1201	Rosé
+a1202	Koyu yaban mersiniyle soluk pembe, sıcak ve modern.
+a1203	Neon gece
+a1204	Mavi-mor bir şehir gecesi; gündüz serin bir gök mavisi.
+a1205	Kontrast
+a1206	En yüksek okunabilirlik (WCAG AAA): saf siyah ve beyaz, kalın çizgiler.
+a1207	Pastel
+a1208	Leylak ve nane tülleri; geceleri yumuşak bir koyu mor.
+a1209	Kurumsal mavi
+a1210	Ajans işleri ve müşteri görüşmeleri için ciddi bir lacivert.
+a1211	Terakota
+a1212	Kil ve bakır tonunda sıcak bir görünüm; davetkar ve sağlam.
+a1213	Google Takvim
+a1214	Outlook takvimi
+a1215	Takvim
+a1216	Ciro
+a1217	Back office
+a1218	Otomasyonlar
+a1219	Pazarlama
+a1220	Destek
+a1221	Kalın, yuvarlatılmış çizgiler.
+a1222	Tema ve açık/koyu
+a1223	Kenar çubuğu (tam/dar)
+a1224	Yoğunluk ve yazı boyutu
+a1225	Stil ve pencereler (şekiller, yazı tipi, arka plan)
+a1226	Müşteri yönetimi: gelen kutusu, pipeline, kampanyalar, sayfalar, raporlar ve faturalar.
+a1227	Koç ve kurslar
+a1228	Bilgi satışı: kurslar, topluluk, randevular, huniler, e-posta ve ödemeler.
+a1229	Yerel işletme / zanaat
+a1230	Talepler, randevular, teklifler ve faturalar; ayrıca değerlendirmeler ve basit bir web sitesi.
+a1231	E-ticaret
+a1232	Alıcı kazanın ve elde tutun: huniler, ürünler, satış ortakları, ilişkilendirme, destek ve değerlendirmeler.
+a1233	Satış ekibi
+a1234	Pipeline, çağrılar, firmalar ve nesneler, aday puanlama, sözleşmeler ve analizler.
+a1235	Her şey
+a1236	Hiçbir şeyi gizleme; tüm bölümler menüde kalır.
+a1237	Ana sayfa ve CRM
+a1238	Sayfalar
+a1239	Araçlar
+a1240	Gösterge paneli ve CRM
+a1241	Sayfalar ve huniler
+a1242	Yapay zeka
+a1243	Ayarlar ve yardım
+a1244	Gösterge paneli
+a1245	firma.com
+a1246	com.firma.login
+a1247	{date} tarihine kadar
+a1248	{name} bağlansın mı?
+a1249	iyi
+a1250	yüksek
+a1251	kritik
+a1252	Odak halkası
+a1253	– {unset} / özel karışım –
+a1254	Simge (kare)
+a1255	otomatik
+a1256	Müşteri: {name}
+a1257	Bağlanamadı
+a1258	{n} sa.
+a1261	Her zaman ulaşılabilir
+a1262	Çalışma saatleri kaydedildi
+a1263	Son 7 gün
+a1264	Son 30 gün
+a1265	Son 90 gün
+a1266	Açık
+a1267	Kişi bekleniyor
+a1268	Tamamlandı
+a1269	Atanmadı

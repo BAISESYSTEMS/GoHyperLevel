@@ -1,0 +1,92 @@
+a10062	Üye uygulaması
+a10063	Üye alanı, müşterinizin adı, rengi ve logosuyla yüklenebilen bir uygulamadır (PWA). Üyeler tarayıcıda “Yükle” veya “Ana ekrana ekle” seçeneğine dokunur ve mesaj, bahsetme ve yanıtlar için anlık bildirim alır.
+a10064	Grup linki (paylaşmak için veya QR kod olarak)
+a10065	Ad ve logo, alt hesabın markalamasından gelir (Ajans → Markalama). Android'de uygulama kısayol olarak yüklüyse link doğrudan uygulamada açılır. Ayrıntılar docs/community.md dosyasında.
+a10066	Dönem:
+a10067	Son 7 gün
+a10068	Son 30 gün
+a10069	Son 90 gün
+a10070	Geçen yıl
+a10071	{new_in_range} yeni · {left_in_range} ayrılan
+a10072	Bugün aktif
+a10073	Günde ort. {n}
+a10074	Etkileşim
+a10075	{members} üyeden {mau} tanesi son 30 günde aktif
+a10076	MRR (net)
+a10077	Yıllık {v0}
+a10078	Ödeme yapan
+a10079	{trialing} deneme süresinde{v0}
+a10080	{n} ödeme bekliyor
+a10081	Üye kaybı
+a10082	Ödeme yapan · tüm üyeler {v0}
+a10083	Deneme → abonelik
+a10084	{started} başladı · {converted} dönüştü · {lost} kaybedildi
+a10085	Günlük gönderi
+a10086	Günde {n} yorum
+a10087	katılım isteği sizi bekliyor.
+a10088	İstekleri “Katılım → İstekler” altında bulabilirsiniz.
+a10089	Gün sonunda topluluktaki herkes.
+a10090	Yeni ve ayrılan
+a10091	Her gün kimin katıldığı ve kimin ayrıldığı (iptal, başarısız ödeme, çıkarma).
+a10092	Yeni
+a10093	Ayrılan
+a10094	Günlük aktif üye
+a10095	O gün topluluğu açanlar.
+a10096	Günlük gönderi ve yorum
+a10097	Kademeye göre ciro
+a10098	Aylık yinelenen, net (yıllık ücretler 12'ye bölünür; deneme süreleri ve tek seferlik ödemeler hariç).
+a10099	MRR
+a10100	Henüz kademeli üyelik yok.
+a10101	Devam eden denemeler ücretliye dönünce ayda {v0} daha gelecek. Dönemdeki tek seferlik ödemeler: {v1}.
+a10102	En aktif üyeler
+a10103	Dönemdeki puana göre.
+a10104	Bu dönemde henüz kimse puan toplamadı.
+a10105	Üye ara
+a10106	Ad veya e-posta (en az 2 karakter)
+a10107	Seç
+a10108	Üye alanındaki herkes
+a10109	Belirli kursların katılımcıları
+a10110	Belirli etiketlere sahip kişiler
+a10111	Topluluk sayfasından katılım
+a10112	üye alanındaki herkes
+a10113	ücretsiz
+a10114	aylık
+a10115	yıllık
+a10116	tek seferlik
+a10117	İndir
+a10118	Link
+a10119	Metin
+a10120	Ad
+a10121	Soyad
+a10122	Üyelik tarihi
+a10123	Kişi biliniyor
+a10124	Zaten üye
+a10125	Geçersiz
+a10126	Yinelenen
+a10127	Profili doldur (fotoğraf veya metin)
+a10128	Kendini tanıt (gönderi)
+a10129	Bir gönderi yaz
+a10130	Bir gönderiye yorum yap
+a10131	Bir “Beğen” ver
+a10132	Bir meydan okumaya katıl
+a10133	“Buradan başlayın” gönderisini oku
+a10134	Özel madde (üye işaretler)
+a10135	Telefona anlık bildirim
+a10136	Topluluktaki zil
+a10137	E-posta
+a10138	Ad
+a10139	Etiketler
+a10140	Telefon
+a10141	Deneme süresi
+a10142	Ödeme bekliyor
+a10143	Sona erdi
+a10144	Onay bekliyor
+a10145	Ödeme bekliyor
+a10146	Taslak
+a10147	Tümü
+a10148	Toplam
+a10149	Kaldır
+a10150	ve
+a10151	Topluluk
+a10152	Yönetici
+a10153	benim-kulubum
