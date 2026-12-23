@@ -127,7 +127,8 @@ export function apptVars(app: App, appt: any, cal: CalendarRow) {
   return {
     appointment: {
       ...appt,
-      start_text: formatInTz(appt.start_at, cal.timezone) + ` (${cal.timezone})`,
+      // In the customer-page language: the default messages around a booking go to the customer.
+      start_text: formatInTz(appt.start_at, cal.timezone, {}, guestT(guestLangOf(app, cal.location_id)).intl) + ` (${cal.timezone})`,
       manage_url: `${app.baseUrl()}/book/manage/${appt.manage_token}`,
       // Team calendars (modules/teamcal*.ts): who hosts, and the video link made for this appointment.
       ...(app.services.teamcalVars?.(appt) ?? {}),
@@ -195,11 +196,13 @@ export function beginBooking(app: App, cal: CalendarRow, input: BookInput) {
     const row = app.db.get('SELECT * FROM appointments WHERE id = ?', appt.id) ?? appt;
     const vars = { contact: contactVars(getContact(app, cal.location_id, contact.id)), ...apptVars(app, row, cal) };
     if (cal.settings.confirmation_email) {
+      // An untouched default text comes in the customer-page language, a text of the business's own stays as it is.
+      const g = guestT(guestLangOf(app, cal.location_id));
       void sendToContact(app, cal.location_id, {
         contactId: contact.id,
         channel: 'email',
-        subject: render(cal.settings.confirmation_subject, vars),
-        body: render(cal.settings.confirmation_body, vars),
+        subject: render(g(cal.settings.confirmation_subject), vars),
+        body: render(g(cal.settings.confirmation_body), vars),
         source: 'Terminbestätigung',
         ignoreDnd: true,
       });
@@ -619,11 +622,12 @@ export const calendarsModule: Module = {
         const a = db.get<any>('SELECT * FROM appointments WHERE id = ?', row.id)!;
         const cal = parseJson(db.get<CalendarRow>('SELECT * FROM calendars WHERE id = ?', a.calendar_id)!, ['availability', 'settings']);
         const vars = { contact: contactVars(getContact(app, a.location_id, a.contact_id)), ...apptVars(app, a, cal) };
+        const g = guestT(guestLangOf(app, a.location_id));
         await sendToContact(app, a.location_id, {
           contactId: a.contact_id,
           channel: 'email',
-          subject: render(cal.settings.reminder_subject || DEFAULT_SETTINGS.reminder_subject, vars),
-          body: render(cal.settings.reminder_body || DEFAULT_SETTINGS.reminder_body, vars),
+          subject: render(g(cal.settings.reminder_subject || DEFAULT_SETTINGS.reminder_subject), vars),
+          body: render(g(cal.settings.reminder_body || DEFAULT_SETTINGS.reminder_body), vars),
           source: 'Terminerinnerung',
           ignoreDnd: true,
         });

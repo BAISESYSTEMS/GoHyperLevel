@@ -489,6 +489,123 @@ export const GUEST_TEXTS: Record<string, [en: string, hu: string]> = {
       'Hello {name},\n\n"{title}" has now been signed by everyone. You can view the contract with all signatures and save it as a PDF here:\n{url}\n\nBest regards\n{location}',
       "Kedves {name}!\n\nA(z) „{title}” dokumentumot mindenki aláírta. Itt megtekintheti az összes aláírással, és PDF-be is mentheti:\n{url}\n\nÜdvözlettel:\n{location}",
     ],
+  // Booking messages to the customer: the default texts of a calendar (an untouched one is translated) and the team calendar mails.
+  "Termin bestätigt: {{calendar.name}}": [
+    "Appointment confirmed: {{calendar.name}}",
+    "Időpont visszaigazolva: {{calendar.name}}",
+  ],
+  "Hallo {{contact.first_name|du}},\n\ndein Termin „{{calendar.name}}“ am {{appointment.start_text}} ist bestätigt.\n{{calendar.meeting_location}}\n\nTermin verwalten oder absagen: {{appointment.manage_url}}\n\nBis bald!\n{{location.name}}": [
+    "Hello {{contact.first_name|there}},\n\nyour appointment \"{{calendar.name}}\" on {{appointment.start_text}} is confirmed.\n{{calendar.meeting_location}}\n\nManage or cancel your appointment: {{appointment.manage_url}}\n\nSee you soon!\n{{location.name}}",
+    "Kedves {{contact.first_name|Ügyfelünk}}!\n\nA(z) „{{calendar.name}}” időpontját ({{appointment.start_text}}) visszaigazoljuk.\n{{calendar.meeting_location}}\n\nAz időpont kezelése vagy lemondása: {{appointment.manage_url}}\n\nHamarosan találkozunk!\n{{location.name}}",
+  ],
+  "Erinnerung: {{calendar.name}} am {{appointment.start_text}}": [
+    "Reminder: {{calendar.name}} on {{appointment.start_text}}",
+    "Emlékeztető: {{calendar.name}}, {{appointment.start_text}}",
+  ],
+  "Hallo {{contact.first_name|du}},\n\nkurze Erinnerung an deinen Termin am {{appointment.start_text}}.\n{{calendar.meeting_location}}\n\nAbsagen oder verschieben: {{appointment.manage_url}}": [
+    "Hello {{contact.first_name|there}},\n\na quick reminder of your appointment on {{appointment.start_text}}.\n{{calendar.meeting_location}}\n\nCancel or reschedule: {{appointment.manage_url}}",
+    "Kedves {{contact.first_name|Ügyfelünk}}!\n\nEmlékeztetjük az időpontjára: {{appointment.start_text}}.\n{{calendar.meeting_location}}\n\nLemondás vagy áthelyezés: {{appointment.manage_url}}",
+  ],
+  "Erinnerung: {{calendar.name}} am {{appointment.start_text}}. Absagen/verschieben: {{appointment.manage_url}} – {{location.name}}": [
+    "Reminder: {{calendar.name}} on {{appointment.start_text}}. Cancel/reschedule: {{appointment.manage_url}} – {{location.name}}",
+    "Emlékeztető: {{calendar.name}}, {{appointment.start_text}}. Lemondás/áthelyezés: {{appointment.manage_url}} – {{location.name}}",
+  ],
+  "Danke für den Termin: {{calendar.name}}": [
+    "Thank you for your appointment: {{calendar.name}}",
+    "Köszönjük a részvételt: {{calendar.name}}",
+  ],
+  "Hallo {{contact.first_name|du}},\n\nvielen Dank für unseren Termin „{{calendar.name}}“ am {{appointment.start_text}}. Wenn du Fragen hast, antworte einfach auf diese Nachricht.\n\n{{location.name}}": [
+    "Hello {{contact.first_name|there}},\n\nthank you for our appointment \"{{calendar.name}}\" on {{appointment.start_text}}. If you have any questions, just reply to this message.\n\n{{location.name}}",
+    "Kedves {{contact.first_name|Ügyfelünk}}!\n\nKöszönjük, hogy részt vett a(z) „{{calendar.name}}” időponton ({{appointment.start_text}}). Ha kérdése van, egyszerűen válaszoljon erre az üzenetre.\n\n{{location.name}}",
+  ],
+  "Danke für den Termin „{{calendar.name}}“ am {{appointment.start_text}}. Bei Fragen melde dich gern. {{location.name}}": [
+    "Thank you for the appointment \"{{calendar.name}}\" on {{appointment.start_text}}. Any questions? Just get in touch. {{location.name}}",
+    "Köszönjük a(z) „{{calendar.name}}” időpontot ({{appointment.start_text}}). Kérdés esetén keressen minket bátran. {{location.name}}",
+  ],
+  "Schade, wir haben dich vermisst": [
+    "Sorry we missed you",
+    "Sajnáljuk, hogy nem találkoztunk",
+  ],
+  "Hallo {{contact.first_name|du}},\n\nbei deinem Termin „{{calendar.name}}“ am {{appointment.start_text}} haben wir dich leider nicht erreicht. Hier kannst du einen neuen Termin buchen: {{appointment.booking_url}}\n\n{{location.name}}": [
+    "Hello {{contact.first_name|there}},\n\nunfortunately we missed you at your appointment \"{{calendar.name}}\" on {{appointment.start_text}}. You can book a new appointment here: {{appointment.booking_url}}\n\n{{location.name}}",
+    "Kedves {{contact.first_name|Ügyfelünk}}!\n\nSajnos a(z) „{{calendar.name}}” időponton ({{appointment.start_text}}) nem találkoztunk. Itt foglalhat új időpontot: {{appointment.booking_url}}\n\n{{location.name}}",
+  ],
+  "Wir haben dich beim Termin am {{appointment.start_text}} vermisst. Neuen Termin buchen: {{appointment.booking_url}} – {{location.name}}": [
+    "We missed you at your appointment on {{appointment.start_text}}. Book a new one: {{appointment.booking_url}} – {{location.name}}",
+    "Sajnos nem találkoztunk a(z) {{appointment.start_text}} időpontban. Új időpont foglalása: {{appointment.booking_url}} – {{location.name}}",
+  ],
+  "Hallo,": [
+    "Hello,",
+    "Jó napot!",
+  ],
+  "Hallo {name},": [
+    "Hello {name},",
+    "Kedves {name}!",
+  ],
+  "Termin": [
+    "Appointment",
+    "Időpont",
+  ],
+  "Dein Video-Link: {name}": [
+    "Your video link: {name}",
+    "Videós link az időpontjához: {name}",
+  ],
+  "hier ist der Link zu deinem Termin am {date}:": [
+    "here is the link to your appointment on {date}:",
+    "itt találja az időpontjához tartozó linket ({date}):",
+  ],
+  "Termin verwalten: {url}": [
+    "Manage your appointment: {url}",
+    "Az időpont kezelése: {url}",
+  ],
+  "Termin abgesagt: {name}": [
+    "Appointment cancelled: {name}",
+    "Időpont lemondva: {name}",
+  ],
+  "leider müssen wir deinen Termin am {date} absagen.": [
+    "unfortunately we have to cancel your appointment on {date}.",
+    "sajnos le kell mondanunk az Ön időpontját ({date}).",
+  ],
+  "Einen neuen Termin findest du hier: {url}": [
+    "You can find a new appointment here: {url}",
+    "Új időpontot itt talál: {url}",
+  ],
+  "dein Termin am {date} ist abgesagt.": [
+    "your appointment on {date} has been cancelled.",
+    "az Ön időpontját ({date}) lemondtuk.",
+  ],
+  "Deine Zahlung wird erstattet (das dauert bei der Bank ein paar Tage).": [
+    "Your payment will be refunded (this takes a few days at the bank).",
+    "A befizetett összeget visszatérítjük (a banknál ez néhány napig tart).",
+  ],
+  "Über eine mögliche Erstattung melden wir uns.": [
+    "We will get in touch about a possible refund.",
+    "Az esetleges visszatérítésről jelentkezni fogunk.",
+  ],
+  "Neuen Termin buchen: {url}": [
+    "Book a new appointment: {url}",
+    "Új időpont foglalása: {url}",
+  ],
+  "Termin verschoben: {name}": [
+    "Appointment rescheduled: {name}",
+    "Időpont áthelyezve: {name}",
+  ],
+  "dein Termin findet jetzt am {date} statt.": [
+    "your appointment now takes place on {date}.",
+    "az Ön időpontja áthelyezésre került, az új időpont: {date}.",
+  ],
+  "Platz frei: {name}": [
+    "Place available: {name}",
+    "Felszabadult egy hely: {name}",
+  ],
+  "bei {name} am {date} ist ein Platz frei geworden. Du kannst ihn 24 Stunden lang buchen:": [
+    "a place has become available for {name} on {date}. You can book it for the next 24 hours:",
+    "felszabadult egy hely: {name}, {date}. A következő 24 órában foglalhatja le:",
+  ],
+  "Wer zuerst bucht, bekommt den Platz.": [
+    "First come, first served.",
+    "Aki előbb foglal, azé a hely.",
+  ],
 };
 
 /**
