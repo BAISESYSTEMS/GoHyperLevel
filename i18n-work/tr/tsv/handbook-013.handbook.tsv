@@ -25,7 +25,7 @@ h2035	Vade, notlar ve isterseniz bir ödeme linki. Stripe bağlıysa müşteri l
 h2036	Yinelenen
 h2037	Faturayı abonelik şablonuna dönüştürür: tarihi gelince sıradaki fatura otomatik oluşturulup gönderilir.
 h2038	Fatura bilgileri
-h2039	Hizmet tarihi, vergi durumu (Reverse Charge, küçük işletme § 19, vergiden muaf; zorunlu metin otomatik eklenir), müşterinin USt-IdNr. ve Leitweg-ID bilgileri, erken ödeme indirimi, ara ve son fatura.
+h2039	Hizmet tarihi, vergi durumu (Reverse Charge, küçük işletme § 19, KDV'den istisna; zorunlu metin otomatik eklenir), müşterinin USt-IdNr. ve Leitweg-ID bilgileri, erken ödeme indirimi, ara ve son fatura.
 h2040	Fatura bilgileri, faturanın düzenleyicisindedir (tekliflerde yoktur).
 h2041	Kesinleştirme ve gönderme
 h2042	Kesinleştirme, sıradaki numarayı verir; kalemleri, tutarları ve müşteri bilgilerini kilitler (GoBD). “Gönder” faturayı kesinleştirir ve PDF ekiyle e-postayla yollar. Bundan sonra düzeltme yalnızca iptal veya alacak dekontuyla yapılır.
@@ -148,8 +148,8 @@ h2158	Seçtiğiniz dönem için EÜR (nakit giriş ve çıkışına göre), metr
 h2159	KDV ön beyannamesi
 h2160	Burada 81, 86 ve 66 gibi metrikleri ve ay, çeyrek veya yıl için ödenecek tutarı görürsünüz. Hiçbir şey iletilmez; bunu mali müşaviriniz yapar.
 h2161	DATEV dışa aktarımı
-h2162	DATEV biçimindeki kayıt yığını (EXTF) ve DATEV-document.xml içeren ZIP içindeki belgeler mali müşavirinize gider; her kayıt bir belge linkiyle kendi belgesine işaret eder. Önce ayarlara müşavir ve mükellef numarasını girin, içe aktarmayı da mali müşavirinizle test edin.
-h2163	Dönem kilidi
+h2162	DATEV biçimindeki kayıt yığını (EXTF) ve DATEV-document.xml içeren ZIP içindeki belgeler mali müşavirinize gider; her kayıt bir belge linkiyle kendi belgesine işaret eder. Önce ayarlara danışman ve müşteri numarasını girin, içe aktarmayı da mali müşavirinizle test edin.
+h2163	Kesinleştirme
 h2164	Tamamlanan ayları kesinleştirirsiniz: ardından o aylara kayıt yapılamaz, ters kayıt bile. Bu işlem **geri alınamaz**; bu yüzden {brand} onay ister.
 h2165	Otomasyon ve hesaplar
 h2166	Burada neyin otomatik kaydedileceğini belirlersiniz: faturalar, ödemeler ve Stripe ödeme aktarımları. Norman da kullanıyorsanız, hiçbir şey iki kez kaydedilmesin diye onun faturalarını atlayın.

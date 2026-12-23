@@ -109,11 +109,11 @@ s2784	Otomatik görseller kurulmadı (PGHL_PLUGIN_SCREENSHOTS=1 ve PGHL_CHROMIUM
 s2785	{v0} için yapay zeka gerekiyor: {v1}
 s2786	Yalnızca otomatik kontrolden geçen bir sürüm incelenebilir.
 s2787	Yapay zeka kullanılabilir bir inceleme vermedi ({v0}).
-s2788	Önce güvenlik kontrolünü yapın, ikinci görüş ondan sonra gelir.
+s2788	Önce güvenlik incelemesini yapın, ikinci görüş ondan sonra gelir.
 s2789	Devre dışı bir eklenti yayınlanamaz.
-s2790	Önce güvenlik kontrolünü yapın.
+s2790	Önce güvenlik incelemesini yapın.
 s2791	Bu sürüm artık geçerli değil.
-s2792	Güvenlik kontrolü başarısız oldu, eklenti yayınlanmayacak.
+s2792	Güvenlik incelemesi başarısız oldu, eklenti yayınlanmayacak.
 s2793	Yayınlamadan önce başka bir üst düzey modelin ikinci görüşü eksik, lütfen önce alın (politika).
 s2794	İkinci görüş olumsuz çıktı, eklenti yayınlanmayacak.
 s2795	path eksik

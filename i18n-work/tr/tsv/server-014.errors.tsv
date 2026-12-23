@@ -41,27 +41,27 @@ s3683	Lütfen sürümü 0.0.25 biçiminde girin.
 s3684	wish_id veya text eksik.
 s3685	accept_permissions: true eksik, kullanıcının plandaki yetkileri kabul etmesi gerekir.
 s3686	{v0} eksik.
-s3687	review_id eksik, önce “review” işlemiyle kontrol ettirin.
+s3687	review_id eksik, önce “review” işlemiyle inceletin.
 s3688	Yapay zeka kurulmadı (Ayarlar → AI asistanı).
 s3689	Yapay zeka {v0} deneme sonunda da kullanılabilir bir plan üretemedi ({v2}). Lütfen isteğinizi {v1} ayrıntılı biçimde anlatın veya Ayarlar → AI sağlayıcıları altından seçili modelin yapılandırılmış yanıt (JSON) verip veremediğini kontrol edin.
 s3690	Yapay zeka {v0} deneme sonunda da kullanılabilir bir eklenti üretemedi ({v2}). Ayarlar → AI sağlayıcıları altından modelin uzun, yapılandırılmış yanıt (JSON) verip veremediğini kontrol edin veya {v1} güçlü modellerden birini seçin.
 s3691	Sunucu mantığı politika gereği kapalı, işlemler ve arka plan işleri oluşturulamaz.
 s3692	Eklenti artık yok.
 s3693	Lütfen isteğinizi bir iki cümleyle anlatın.
-s3694	Zaten iki iş sürüyor, lütfen biri bitene kadar bekleyin.
-s3695	Bu iş onay beklemiyor.
+s3694	Zaten iki talep işleniyor, lütfen biri bitene kadar bekleyin.
+s3695	Bu talep onay beklemiyor.
 s3696	Şunun için yetkiniz yok: {v0}. Planı bir yönetici onaylayabilir.
 s3697	Lütfen plandaki yetkileri onaylayın.
 s3698	Lütfen planın oluşturacağı bölümleri onaylayın.
-s3699	Oluşturma için giriş gerekir (API anahtarı yeterli değil).
+s3699	Yapım için giriş gerekir (API anahtarı yeterli değil).
 s3700	Yalnızca tamamlanmış veya başarısız bir plan yeniden oluşturulabilir.
-s3701	Bu iş zaten çalışıyor veya sona erdi.
-s3702	Bu iş onay beklemiyor.
+s3701	Bu talep zaten işleniyor veya sona erdi.
+s3702	Bu talep onay beklemiyor.
 s3703	Geri alma kurulumlar için geçerlidir. Eklentiyi eklentinin kendisinden kaldırırsınız.
-s3704	Bu iş hâlâ sürüyor.
+s3704	Bu talep hâlâ işleniyor.
 s3705	Eklentinin henüz etkin bir sürümü yok.
 s3706	Lütfen değişikliği daha ayrıntılı anlatın.
-s3707	Oluşturma sırasında sunucu yeniden başlatıldı, lütfen işi tekrar başlatın.
+s3707	Yapım sırasında sunucu yeniden başlatıldı, lütfen talebi tekrar başlatın.
 s3708	AI asistanı kullanılamıyor.
 s3709	Bu iş akışı AI ile değiştirmek için çok büyük (60 KB üzeri), lütfen daha küçük parçalar halinde değiştirin.
 s3710	Lütfen iş akışının ne yapması gerektiğini bir iki cümleyle anlatın.

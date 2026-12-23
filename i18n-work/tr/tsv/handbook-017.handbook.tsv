@@ -1,41 +1,41 @@
 h2622	İçe aktarma ve paylaşma
 h2623	Eklenti tek bir JSON dosyasıdır. Başka bir kurulumdan eklenti içe aktarabilir (aynı şekilde kontrol edilir) ve kendi eklentilerinizi dışa aktarabilirsiniz.
 h2624	Sürüm başına mühürler
-h2625	Her sürümde mühürler bulunur: statik kontrol, öz testler (her giriş noktası için), güvenlik kontrolü, ikinci görüş, imza ile model ve düşünme seviyesi. Ayrıca neyin değiştiğinin özeti de vardır; yeni sürüm kötü çalışırsa tek tıkla önceki sürüme dönersiniz.
+h2625	Her sürümde mühürler bulunur: statik kontrol, öz testler (her giriş noktası için), güvenlik incelemesi, ikinci görüş, imza ile model ve düşünme seviyesi. Ayrıca neyin değiştiğinin özeti de vardır; yeni sürüm kötü çalışırsa tek tıkla önceki sürüme dönersiniz.
 h2626	“Eklentilerim” altında bir eklenti açın: her sürüm mühürlerini orada gösterir.
 h2627	Politikalar
 h2628	Yalnızca yöneticiler için: kimlerin yaptırabileceği (tek tek kişiler veya alt hesaplar dahil), onay gerekip gerekmediği, bütçe, sunucu mantığı ve çok hata veya yavaş yanıt durumunda acil kapatma.
-h2629	Asgari model
+h2629	En düşük model
 h2630	Hangi üst düzey modellerin yapıp kontrol edebileceği: GPT-6 Sol, Astra, Claude Opus 5.5, Fable 5.5; daha yeni sürümler ve kendi desenleriniz de olabilir. Ayrıca ikinci görüş ve imzalı paketler (Pro).
 h2631	Politikaları açın: hangi modellerin yapabileceğini orada belirlersiniz.
-h2632	Yönetici olmayanların işleri burada kararınızı bekler. Uygulamada bildirim, “Onayla/Reddet” seçenekli push bildirimi ve e-posta alırsınız.
+h2632	Yönetici olmayanların talepleri burada kararınızı bekler. Uygulamada bildirim, “Onayla/Reddet” seçenekli push bildirimi ve e-posta alırsınız.
 h2633	Özellikler (feature flag'ler)
 h2634	Çekirdek özellikler burada aşama aşama kullanıma açılır: önce seçilen kişilere, sonra alt hesaplara, sonra bir yüzdeye, sonra herkese.
 h2635	Çekirdek özellikler
 h2636	Popüler eklentileri çekirdek özellik olarak önerirsiniz: yapay zeka bir tanım yazar, bundan Codex veya Claude için bir GitHub issue'su oluşur. Durumu burada izlenir.
-h2637	Bir isteği yaptırma: planı, izinleri ve maliyeti önceden görüp onaylama
-h2638	Yapımı canlı izleme ve hazır eklentiyi test ettirme, puanlama ve değiştirtme
+h2637	Bir isteği yaptırma: planı, yetkileri ve maliyeti önceden görüp onaylama
+h2638	Yapımı canlı izleme ve hazır eklentiyi deneme, puanlama ve değiştirtme
 h2639	Kimlerin yaptırabileceğini, yöneticinin ne zaman onay verdiğini ve aylık bütçenin nasıl işlediğini bilme
 h2640	Atölye
 h2641	Pazaryeri
-h2642	Yöneticilerin güvenlik kontrolünden sonra yayınladığı eklentiler burada bulunur. Her alt hesap bunları izinleri onaylayarak kendisi yükler.
+h2642	Yöneticilerin güvenlik incelemesinden sonra yayınladığı eklentiler burada bulunur. Her alt hesap bunları yetkileri onaylayarak kendisi yükler.
 h2643	Arama ve sıralama
 h2644	Ada veya anahtar kelimeye göre arayın; popülerliğe, puana veya yeniliğe göre sıralayın.
 h2645	Satış, kişiler, iletişim, raporlar, yapay zeka, destek, pazarlama: sayı, kategoride kaç eklenti olduğunu gösterir.
 h2646	Eklentiler
-h2647	Her kartta puan, yükleme sayısı, izinlerin riski ve eklentinin sizde olup olmadığı ya da bekleyen bir güncelleme görünür.
-h2648	Pazaryerinde henüz hiçbir şey yayınlanmadı. Yöneticiler eklentileri atölyeden yayınlar.
+h2647	Her kartta puan, yükleme sayısı, yetkilerin riski ve eklentinin sizde olup olmadığı ya da bekleyen bir güncelleme görünür.
+h2648	Pazaryerinde henüz hiçbir şey yayınlanmadı. Yöneticiler eklentileri Atölye bölümünden yayınlar.
 h2649	Bir eklenti açma
-h2650	Ayrıntı sayfasında görseller, canlı önizleme, izinler ve değerlendirmeler gösterilir.
+h2650	Ayrıntı sayfasında görseller, canlı önizleme, yetkiler ve değerlendirmeler gösterilir.
 h2651	Bir **eklentiye** tıklayın.
 h2652	Bir eklenti yayınlandığında kartına tıklayarak açarsınız.
 h2653	Eklenti burada kendi sandbox'ında uydurma örnek verilerle çalışır; gerçek verilerinize erişemez.
 h2654	Yükleme
-h2655	Yüklemeden önce her izni riskiyle birlikte görür ve açıkça onaylarsınız. Tüm alt hesap için “Ayarlar” yetkisi gerekir, yalnızca kendiniz için gerekmez.
-h2656	Bir eklentiye sahip olan herkes 1 ile 5 yıldız arasında puan verebilir. Güncellemeler değişiklik metnini gösterir; yeni izinler yeniden onay gerektirir.
+h2655	Yüklemeden önce her yetkiyi riskiyle birlikte görür ve açıkça onaylarsınız. Tüm alt hesap için “Ayarlar” yetkisi gerekir, yalnızca kendiniz için gerekmez.
+h2656	Bir eklentiye sahip olan herkes 1 ile 5 yıldız arasında puan verebilir. Güncellemeler değişiklik metnini gösterir; yeni yetkiler yeniden onay gerektirir.
 h2657	Eklentileri bulma, önceden örnek verilerle canlı inceleme ve puanlama
 h2658	Yüklerken bir eklentinin neler yapabildiğini tam olarak görme ve istediğiniz zaman kaldırma
-h2659	Yönetici olarak bir eklentiyi AI güvenlik kontrolünden sonra yayınlama
+h2659	Yönetici olarak bir eklentiyi AI güvenlik incelemesinden sonra yayınlama
 h2660	Pazaryeri
 h2661	Posta kutusu bağlama
 h2662	Burada bir Gmail veya Outlook posta kutusunu resmi API'ler üzerinden bağlarsınız; IMAP şifresi ve SMTP gerekmez. Ön koşul: ajansın Google/Microsoft uygulamasını girmiş olması.

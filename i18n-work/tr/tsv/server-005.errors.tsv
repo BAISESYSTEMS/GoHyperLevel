@@ -477,7 +477,7 @@ s1686	Bu dönemde muhasebe kaydı yok
 s1687	Hesap planı ilk muhasebe kaydından sonra değiştirilemez
 s1688	Vergilendirme: “soll” (tahakkuk esaslı) veya “ist” (tahsilat esaslı)
 s1689	Danışman numarası: yalnızca rakam (4–7 basamak)
-s1690	Mükellef numarası: yalnızca rakam
+s1690	Müşteri numarası: yalnızca rakam
 s1691	Muhasebe hesap numarası uzunluğu: 4 ile 8 arası
 s1692	{v0}: {v1} numaralı hesap yok veya devre dışı
 s1693	Bu hesap numarası zaten var

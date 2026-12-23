@@ -20,10 +20,10 @@ d1179	İptal faturaları
 d1180	Teklifler
 d1181	Standart vergilendirme (%19 / %7)
 d1182	Küçük işletme (§ 19 UStG)
-d1183	Reverse charge (vergi borçlusu alıcıdır)
-d1184	AB içi teslimat (vergiden muaf)
-d1185	Üçüncü ülkeye ihracat teslimatı (vergiden muaf)
-d1186	Diğer vergi muafiyeti (§ 4 UStG)
+d1183	Reverse charge (verginin borçlusu alıcıdır)
+d1184	AB içi teslim (KDV'den istisna)
+d1185	Üçüncü ülkeye ihracat (KDV'den istisna)
+d1186	Diğer KDV istisnası (§ 4 UStG)
 d1187	Kişi
 d1188	Kişiler
 d1189	Fırsat

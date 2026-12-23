@@ -124,22 +124,22 @@ h2599	Sonuçları medya kütüphanesine, sosyal medya gönderilerine, e-postalar
 h2600	Başka herhangi bir hizmeti HTTP şablonuyla bağlama
 h2601	Yapay zeka stüdyosu
 h2602	Atölye
-h2603	İstekler burada inşa edilir. Ne istediğinizi anlatırsınız, yapay zeka bir plan önerir, siz onaylarsınız, sonra yapılır. Her şey önce yalnızca sizin ve alt hesabınız için geçerlidir.
+h2603	İstekler burada gerçeğe dönüşür. Ne istediğinizi anlatırsınız, yapay zeka bir plan önerir, siz onaylarsınız, sonra yapım başlar. Her şey önce yalnızca sizin ve alt hesabınız için geçerlidir.
 h2604	Yaptırma
-h2605	Bir işi buradan başlatırsınız. İstek listesindeki bir istekte doğrudan “Yaptır” butonuna veya gönderdikten hemen sonra açılan “Teşekkürler!” penceresine de tıklayabilirsiniz.
+h2605	Yeni bir talebi buradan başlatırsınız. İstek listesindeki bir istekte veya gönderdikten hemen sonra açılan “Teşekkürler!” penceresinde de doğrudan “Yaptır” butonuna tıklayabilirsiniz.
 h2606	Bütçe ve kurallar
-h2607	Her alt hesabın aylık bir AI bütçesi vardır. Burada ne kadarının kullanıldığını, kimlerin yaptırabileceğini ve önce bir yöneticinin onayının gerekip gerekmediğini görürsünüz. Bütçe tükenince yeni iş başlamaz.
+h2607	Her alt hesabın aylık bir AI bütçesi vardır. Burada ne kadarının kullanıldığını, kimlerin yaptırabileceğini ve önce bir yöneticinin onayının gerekip gerekmediğini görürsünüz. Bütçe tükenince yeni bir şey başlamaz.
 h2608	Üst düzey model ve düşünme seviyesi
 h2609	Kod yazıp kontrol etmeyi yalnızca üst düzey bir model yapabilir (örn. GPT-6 Sol, Astra, Claude Opus 5.5 veya Fable 5.5). Daha zayıf bir model bağlıysa ne yapılacağı burada yazar; kod gerektirmeyen kurulumlar yine çalışır.
-h2610	Bir yapay zeka bağlanır bağlanmaz, hangi modelin hangi düşünme seviyesiyle yaptığı burada görünür.
+h2610	Bir yapay zeka bağlanır bağlanmaz, yapımın hangi model ve hangi düşünme seviyesiyle yürüdüğü burada yazar.
 h2611	Sizin için yeni
 h2612	Planınız hazır olduğunda, bir yönetici onayladığında veya reddettiğinde ya da yapım bittiğinde gelen bildirimler.
 h2613	Planınız hazır olur olmaz veya bir yönetici karar verince burada bir bildirim görünür; push ve e-posta olarak da gelir.
-h2614	İşleriniz
-h2615	Tüm işler durumlarıyla: plan hazır, onay bekliyor, yapılıyor, tamamlandı. Tıklayınca plan, izinler, maliyet ve işlem günlüğü açılır; yapım sırasında adımlar canlı görünür.
-h2616	Henüz iş yok. Üstteki “Yaptır” butonuna tıklayın.
+h2614	Talepleriniz
+h2615	Tüm talepler durumlarıyla: plan hazır, onay bekliyor, oluşturuluyor, bitti. Tıklayınca plan, yetkiler, maliyet ve işlem günlüğü açılır; yapım sırasında adımlar canlı görünür.
+h2616	Henüz talep yok. Üstteki “Yaptır” butonuna tıklayın.
 h2617	Eklentilerim
-h2618	Hazır mini uygulamalar: izinleri, sürümleri, sağlık durumu ve puanıyla. Denemelik örnekleri ve içe/dışa aktarmayı da burada bulursunuz.
+h2618	Hazır mini uygulamalar: yetkileri, sürümleri, sağlık durumu ve puanıyla. Denemelik örnekleri ve içe/dışa aktarmayı da burada bulursunuz.
 h2619	**Eklentilerim** butonuna tıklayın.
 h2620	Örnekleri deneme
-h2621	Hazır eklentiler: bir sonucun nasıl göründüğünü gösterir. Kurmadan önce izinleri görür ve onaylarsınız. Önce yalnızca sizin için çalışırlar ve istediğiniz zaman kaldırılabilirler.
+h2621	Hazır eklentiler: bir sonucun nasıl göründüğünü gösterir. Kurmadan önce yetkileri görür ve onaylarsınız. Önce yalnızca sizin için çalışırlar ve istediğiniz zaman kaldırılabilirler.
