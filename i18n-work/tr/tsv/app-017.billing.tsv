@@ -95,7 +95,7 @@ a4100	Adet
 a4101	Ön bildirimi şimdi e-postayla gönder (kapalı: kendim bildiriyorum, örn. faturada)
 a4102	Çalıştırma oluştur
 a4103	ve ön bildirim gönder
-a4104	Bankaya iletim ancak sonraki adımda yapılır: O zaman, online bankacılıkta yükleyeceğiniz dosya (pain.008) oluşturulur.
+a4104	Bankaya iletim ancak sonraki adımda yapılır: O zaman, internet bankacılığında yükleyeceğiniz dosya (pain.008) oluşturulur.
 a4105	İade edilen borçlandırma kaydedildi – fatura yeniden açık
 a4106	İade edilen borçlandırma {v0}
 a4107	İade edilen borçlandırmayı kaydet
@@ -128,7 +128,7 @@ a4133	Mesaj (MsgId)
 a4134	Bankaya iletildi
 a4135	henüz değil
 a4136	Dosya
-a4137	Ön bildirim gönderildi. Çalıştırmayı en geç vadeden bir banka iş günü önce iletin: O zaman, online bankacılıkta yükleyeceğiniz dosya oluşturulur.
+a4137	Ön bildirim gönderildi. Çalıştırmayı en geç vadeden bir banka iş günü önce iletin: O zaman, internet bankacılığında yükleyeceğiniz dosya oluşturulur.
 a4138	Alıcı
 a4139	Sıra türü
 a4140	· ön bildirim gönderilemedi:

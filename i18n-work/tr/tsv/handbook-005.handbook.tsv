@@ -98,7 +98,7 @@ h761	SLA'ları gerçekçi olacak şekilde ayarlama
 h762	Bilgi bankasını en sık sorulan sorularla doldurma
 h763	Faturalar, gömülü e-faturalı PDF (ZUGFeRD) veya XRechnung olarak gider. Kesinleştirilen faturalar değiştirilemez; düzeltme alacak dekontuyla yapılır.
 h764	SEPA doğrudan borçlandırma
-h765	Kartı olmayan müşteriler için: SEPA talimatını online alın, borçlandırma dosyası oluşturun, online bankacılığa yükleyin. Ödeme sağlayıcısı gerekmez.
+h765	Kartı olmayan müşteriler için: SEPA talimatını online alın, borçlandırma dosyası oluşturun, internet bankacılığına yükleyin. Ödeme sağlayıcısı gerekmez.
 h766	İhtar takibi
 h767	Önce nazik bir hatırlatma, sonra ihtar seviyeleri; otomatik ilerler ama son seviye sizin onayınızla gider.
 h768	Basit muhasebe ve DATEV

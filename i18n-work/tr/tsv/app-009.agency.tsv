@@ -48,7 +48,7 @@ a2233	açık
 a2234	Ödendi olarak işaretlendi
 a2235	Ortak ödemesi silinsin mi? Komisyonlar onaylı kalır.
 a2236	Henüz ortak ödemesi yok. “Ödemeleri oluştur”, alt sınırı geçen onaylı komisyonları satış ortağı başına toplar.
-a2237	SEPA dosyasını (pain.001) online bankacılığınıza yükleyin; dosya Ayarlar → Faturalar bölümündeki IBAN'ınızı kullanır. Ardından ödemeleri “Ödendi” olarak işaretleyin.
+a2237	SEPA dosyasını (pain.001) internet bankacılığınıza yükleyin; dosya Ayarlar → Faturalar bölümündeki IBAN'ınızı kullanır. Ardından ödemeleri “Ödendi” olarak işaretleyin.
 a2238	Ajans anahtarları
 a2239	Tüm projeler için geçerlidir (alt hesap seçimi:
 a2240	). REST API ve MCP sunucusu içindir. Kullanıcılar ve anahtarlar bunlarla yönetilemez.
