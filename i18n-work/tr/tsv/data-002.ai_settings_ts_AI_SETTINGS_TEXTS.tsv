@@ -32,7 +32,7 @@ d37	AI21 API anahtarı
 d38	Jamba modelleri: yanıt başına en fazla 4096 çıktı token'ı.
 d39	kie.ai (Claude modelleri)
 d40	kie.ai API anahtarı (medya için olanla aynı)
-d41	kie.ai, Anthropic arayüzünü kullanır (adres https://api.kie.ai/anthropic, Bearer ile kimlik doğrulama). Model ID'leri Anthropic'inkilerle aynıdır. kie.ai'nin GPT ve Gemini sohbet modellerinin her biri için ayrı bir adres vardır; bunları “Özel” olarak ekleyebilirsiniz.
+d41	kie.ai, Anthropic API'sini kullanır (adres https://api.kie.ai/anthropic, Bearer ile kimlik doğrulama). Model ID'leri Anthropic'inkilerle aynıdır. kie.ai'nin GPT ve Gemini sohbet modellerinin her biri için ayrı bir adres vardır; bunları “Özel” olarak ekleyebilirsiniz.
 d42	IONOS token'ı (Token Manager)
 d43	Token'ı IONOS Datacenter Designer'da “Management → Token Manager” altından oluşturursunuz. Yeni müşterilerin bunun için önce bir Public Cloud sözleşmesi yapması gerekir.
 d44	Almanya
@@ -55,7 +55,7 @@ d60	genellikle boş
 d61	Ajan için araç desteği olan bir model seçin (örn. llama3.1, qwen2.5).
 d62	vLLM / LiteLLM proxy'si
 d63	Proxy anahtarı (ayarlanmışsa)
-d64	Amazon Bedrock, Vertex AI ve diğerleri için de: LiteLLM bunları OpenAI arayüzüne çevirir.
+d64	Amazon Bedrock, Vertex AI ve diğerleri için de: LiteLLM bunları OpenAI API'sine çevirir.
 d65	Özel (OpenAI uyumlu)
 d66	sunucu istiyorsa
 d67	fal panelinden alınan anahtar
@@ -69,7 +69,7 @@ d74	Azure portalında “Keys and Endpoint” altında görünen adres, örn. ht
 d75	AIza… (Text-to-Speech ve Speech-to-Text yetkili API anahtarı)
 d76	Google projesinde “Text-to-Speech” ve “Speech-to-Text” Cloud API'lerini etkinleştirin. Gemini sesleri için “Google Gemini” bağlantısını kullanın.
 d77	Yerel ses sunucusu (Kokoro, Piper, Whisper …)
-d78	OpenAI arayüzlü herhangi bir sunucu (/v1/audio/speech ve /v1/audio/transcriptions): Kokoro-FastAPI, openedai-speech (Piper), Speaches / faster-whisper-server, whisper.cpp, LocalAI. Yerel adreslere bir ajans yöneticisi izin verir.
+d78	OpenAI API'siyle uyumlu herhangi bir sunucu (/v1/audio/speech ve /v1/audio/transcriptions): Kokoro-FastAPI, openedai-speech (Piper), Speaches / faster-whisper-server, whisper.cpp, LocalAI. Yerel adreslere bir ajans yöneticisi izin verir.
 d79	Özel (HTTP)
 d80	hizmet istiyorsa
 d81	Metin

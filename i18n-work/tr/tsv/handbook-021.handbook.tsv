@@ -61,7 +61,7 @@ h3268	Hedefi yalnızca birden çok alt hesap varsa görürsünüz; yoksa her şe
 h3269	Dört adım
 h3270	Kaynağı seçin, bağlayın veya dosya yükleyin, önizlemeyi kontrol edin, taşımayı başlatın. Üstteki adımlardan istediğiniz zaman geri dönebilirsiniz.
 h3271	Kaynağı seçin
-h3272	24 araç arayüzü üzerinden bağlıdır: Mailchimp, Klaviyo, Brevo ve KlickTipp'ten Zendesk, Salesforce ve Zoho'ya, monday.com, ClickUp, Notion, Airtable, Typeform, Calendly, Lexware Office ve sevDesk'e kadar. Birçoğunda erişim olmadan da olur: dışa aktarma dosyasını yükleyerek (CSV, JSON, HTML veya ZIP).
+h3272	24 araç API üzerinden bağlıdır: Mailchimp, Klaviyo, Brevo ve KlickTipp'ten Zendesk, Salesforce ve Zoho'ya, monday.com, ClickUp, Notion, Airtable, Typeform, Calendly, Lexware Office ve sevDesk'e kadar. Birçoğunda erişim olmadan da olur: dışa aktarma dosyasını yükleyerek (CSV, JSON, HTML veya ZIP).
 h3273	“Yeni veri taşıma” ile kaynak listesini yeniden açın.
 h3274	Bağlayın veya yükleyin
 h3275	API anahtarıyla (şifrelenmiş saklanır ve yalnızca taşıma için okunur) veya dışa aktarma dosyasıyla. Sağda anahtarı nerede bulacağınız, altta ise nelerin taşınmayacağı yazar.

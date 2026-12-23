@@ -36,7 +36,7 @@ a7448	– devamı arka planda gelecek
 a7449	“{name}” bağlantısı kesilsin mi? Erişim kaldırılacak. Daha önce senkronize edilen e-postalar konuşmalarda kalır.
 a7450	Bağlantı kesildi
 a7451	Posta kutusu bağla (Gmail / Outlook)
-a7452	Google ve Microsoft'un resmi arayüzleri üzerinden, IMAP/SMTP şifresi olmadan. Yanıtlama, arşivleme ve etiketler iki yönde de geçerlidir.
+a7452	Google ve Microsoft'un resmi API'leri üzerinden, IMAP/SMTP şifresi olmadan. Yanıtlama, arşivleme ve etiketler iki yönde de geçerlidir.
 a7453	Ajans henüz bir Google veya Microsoft uygulaması kaydetmedi (
 a7454	Ajans → Entegrasyonlar → Google ve Microsoft
 a7455	). Kılavuz:

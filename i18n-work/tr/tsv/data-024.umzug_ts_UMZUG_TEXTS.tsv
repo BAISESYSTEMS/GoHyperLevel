@@ -40,10 +40,10 @@ d2139	Kullanıcı adı
 d2140	KlickTipp girişiniz (en iyisi yalnızca taşıma için ayrı bir kullanıcı)
 d2141	Şifre
 d2142	Bu kullanıcının şifresi; şifrelenmiş olarak saklanır ve yalnızca taşıma için okunur
-d2143	Arayüz “Premium” veya üstü paketlerde bulunur. En iyisi KlickTipp'te “Account” → “Users” altında taşıma için ayrı bir kullanıcı oluşturun; sonrasında şifresini kolayca değiştirebilir veya kullanıcıyı silebilirsiniz.
+d2143	API “Premium” veya üstü paketlerde bulunur. En iyisi KlickTipp'te “Account” → “Users” altında taşıma için ayrı bir kullanıcı oluşturun; sonrasında şifresini kolayca değiştirebilir veya kullanıcıyı silebilirsiniz.
 d2144	Bu kullanıcının kullanıcı adını ve şifresini buraya girin. HyperLevel bunlarla giriş yapar (yalnızca bellekte kalan bir oturum açılır) ve sadece okur; KlickTipp'te hiçbir şey değişmez.
-d2145	Abonelikten çıkanlar arayüzün listesinde yer almaz. Bu kişileri ayrıca CSV olarak dışa aktarın (Contacts → “Export”) ve dosyayı “Dışa aktarma dosyası yükle” bölümünden yükleyin; kimlerin “Rahatsız etmeyin” olacağını orada durum belirler.
-d2146	Abonelikten çıkan kişiler (arayüz yalnızca aktif olanları verir, bunlar için CSV dışa aktarımını kullanın)
+d2145	Abonelikten çıkanlar API'nin listesinde yer almaz. Bu kişileri ayrıca CSV olarak dışa aktarın (Contacts → “Export”) ve dosyayı “Dışa aktarma dosyası yükle” bölümünden yükleyin; kimlerin “Rahatsız etmeyin” olacağını orada durum belirler.
+d2146	Abonelikten çıkan kişiler (API yalnızca aktif olanları verir, bunlar için CSV dışa aktarımını kullanın)
 d2147	Smart Tag'ler (kurallardan hesaplanır) ve koşullu etiket sorguları
 d2148	E-posta metinleri, bültenler, kampanyalar ve otomasyonlar (kampanya oluşturucu okunamıyor, HyperLevel'de iş akışı olarak yeniden kurun)
 d2149	Kayıt süreçleri ve formlar, açılış sayfaları ve istatistikler
@@ -51,12 +51,12 @@ d2150	Ondalık alanlar (100 ile çarpılmış tam sayı olarak gelir) ve alan t�
 d2151	Kişiler, alanlar ve etiketler
 d2152	Onaylanmış opt-in (zaman bilgisiyle) kanıta onaylanmış rıza olarak, diğerlerinin tümü eski kayıt olarak yazılır; “Pending” durumundakiler kişi onaylayana kadar “Rahatsız etmeyin” olarak kalır.
 d2153	Contacts → “Export” (tüm alanlarla CSV). Abonelikten çıkanlar da burada yer alır; kimlerin “Rahatsız etmeyin” olacağını “Status” sütunu belirler.
-d2154	Dışa aktarma dosyasından kanalları, etiketleri ve alanlarıyla kişiler; ayrıca arayüz üzerinden etiketler ve Flow listesi
+d2154	Dışa aktarma dosyasından kanalları, etiketleri ve alanlarıyla kişiler; ayrıca API üzerinden etiketler ve Flow listesi
 d2155	ManyChat → Settings → “API” → “Generate Your API Key” (Pro paketi)
-d2156	ManyChat'te sol altta “Settings” → “API” → “Generate Your API Key” (arayüz Pro paketine dahildir). Anahtarı buraya yapıştırın; sayfa numarası, iki nokta ve token ile başlar.
-d2157	Arayüz kişileri listeleyemiyor. Bu yüzden onları ManyChat'ten dosya olarak dışa aktarın (Contacts → “Export” veya toplu işlem menüsü) ve dosyayı “Dışa aktarma dosyası yükle” bölümünden yükleyin: adlar, e-posta, telefon, etiketler, özel alanlar ve opt-in sütunları da gelir.
+d2156	ManyChat'te sol altta “Settings” → “API” → “Generate Your API Key” (API, Pro paketine dahildir). Anahtarı buraya yapıştırın; sayfa numarası, iki nokta ve token ile başlar.
+d2157	API kişileri listeleyemiyor. Bu yüzden onları ManyChat'ten dosya olarak dışa aktarın (Contacts → “Export” veya toplu işlem menüsü) ve dosyayı “Dışa aktarma dosyası yükle” bölümünden yükleyin: adlar, e-posta, telefon, etiketler, özel alanlar ve opt-in sütunları da gelir.
 d2158	HyperLevel anahtarla etiketleri oluşturur ve Flow'larınızın referans listesini wiki'ye yazar. Yalnızca okuma yapılır; ManyChat'te hiçbir şey değişmez.
-d2159	Arayüz üzerinden kişiler (ManyChat liste sunmuyor, dışa aktarma dosyasını kullanın)
+d2159	API üzerinden kişiler (ManyChat liste sunmuyor, dışa aktarma dosyasını kullanın)
 d2160	Flow'ların içeriği (mesajlar, koşullar, butonlar): wiki'ye referans listesi olarak yalnızca adlar ve klasörler gelir
 d2161	Konuşma geçmişi, canlı sohbet mesajları ve Broadcast istatistikleri
 d2162	Kanal bağlantıları (Instagram, WhatsApp, Messenger, Telegram) ve şablonlar: bunları HyperLevel'de yeniden kurarsınız; bir kişinin kanal kimlikleri (örn. Instagram ID) yalnızca ManyChat'te geçerlidir
@@ -80,7 +80,7 @@ d2179	Ekler ve görseller (dosyalar Zendesk'te kalır; adları destek talebinde 
 d2180	Makrolar, tetikleyiciler, otomasyonlar, görünümler, SLA politikaları ve raporlar: HyperLevel'de hazır yanıt, iş akışı ve SLA olarak yeniden kurun
 d2181	Temsilciler ve gruplar (ekip üyelerini HyperLevel'de kendiniz oluşturursunuz; talebin sorumlusu not olarak yazılır)
 d2182	Memnuniyet puanları, Talk çağrıları ve destek talepleri dışındaki sohbet dökümleri
-d2183	Çok dilli makale çevirileri (yardım merkezi arayüzünün verdiği makaleler gelir); tüm makaleler taslak olarak alınır
+d2183	Çok dilli makale çevirileri (yardım merkezi API'sinin verdiği makaleler gelir); tüm makaleler taslak olarak alınır
 d2184	Müşteriler → kişiler
 d2185	Zendesk'te reklam rızası bilgisi yoktur: rıza kanıtında “keine Werbeeinwilligung” yazar; pazarlama mesajları ancak yeni bir rızadan sonra gönderilir. Destek mesajları etkilenmez.
 d2186	Yorumlarıyla destek talepleri

@@ -38,7 +38,7 @@ h2658	Yüklerken bir eklentinin neler yapabildiğini tam olarak görme ve istedi
 h2659	Yönetici olarak bir eklentiyi AI güvenlik kontrolünden sonra yayınlama
 h2660	Pazaryeri
 h2661	Posta kutusu bağlama
-h2662	Burada bir Gmail veya Outlook posta kutusunu resmi arayüzler üzerinden bağlarsınız; IMAP şifresi ve SMTP gerekmez. Ön koşul: ajansın Google/Microsoft uygulamasını girmiş olması.
+h2662	Burada bir Gmail veya Outlook posta kutusunu resmi API'ler üzerinden bağlarsınız; IMAP şifresi ve SMTP gerekmez. Ön koşul: ajansın Google/Microsoft uygulamasını girmiş olması.
 h2663	Gmail / Google Workspace veya Outlook / Microsoft 365. Outlook'ta ayrıca hesabınızın erişebildiği ortak bir posta kutusu (Shared Mailbox) da belirtebilirsiniz.
 h2664	Kimin için ve ne kadar erişim
 h2665	Alt hesaba ait posta kutusu tüm ekibindir. Kişisel posta kutusunu yalnızca siz kullanırsınız; hangi e-postanın hangi alt hesaba gideceğini kurallar belirler. Erişim: tam erişim, salt okunur veya yalnızca gönderme.

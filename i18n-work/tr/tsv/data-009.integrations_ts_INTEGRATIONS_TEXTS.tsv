@@ -62,7 +62,7 @@ d881	1 ajans sunucusu
 d882	{v0} ajans sunucusu
 d883	Hazır: henüz ajans sunucusu yok
 d884	Posta kutusu senkronizasyonu: Gmail ve Outlook
-d885	Resmi Gmail ve Microsoft Graph arayüzleriyle Gelen kutusu, Gönderildi ve Taslaklar; HyperLevel'den kendi posta kutunuzla yanıt; iki yönlü arşivleme ve etiketler.
+d885	Resmi Gmail ve Microsoft Graph API'leriyle Gelen kutusu, Gönderildi ve Taslaklar; HyperLevel'den kendi posta kutunuzla yanıt; iki yönlü arşivleme ve etiketler.
 d886	Ajansın Google/Microsoft OAuth uygulaması (Ajans → Entegrasyonlar); Ayarlar → E-posta ve SMS → Posta kutusu bağla altından bağlayın. İsteğe bağlı push: Pub/Sub veya Graph bildirimleri.
 d887	Bağlı posta kutusu yok
 d888	{v0} posta kutusu ({v1})

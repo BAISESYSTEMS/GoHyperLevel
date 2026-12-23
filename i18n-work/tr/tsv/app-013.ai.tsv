@@ -208,7 +208,7 @@ a3341	. “Live” işaretli sağlayıcılar telefon görüşmesinde akışla ç
 a3342	Bilgi belleği (Cognee)
 a3343	HyperLevel'i kendi barındırdığınız bir
 a3344	Cognee
-a3345	sunucusuna (bilgi grafiği, Apache-2.0) REST arayüzü üzerinden bağlar. Her alt hesap, veri paylaşıp paylaşmayacağına ve hangi verileri paylaşacağına kendisi karar verir (varsayılan: kapalı). Her alt hesabın kendi dataset'leri olur (
+a3345	sunucusuna (bilgi grafiği, Apache-2.0) REST API'si üzerinden bağlar. Her alt hesap, veri paylaşıp paylaşmayacağına ve hangi verileri paylaşacağına kendisi karar verir (varsayılan: kapalı). Her alt hesabın kendi dataset'leri olur (
 a3346	gh_<ID>_<Typ>
 a3347	); diğer dataset'ler hiçbir zaman okunmaz veya yazılmaz. Kurulum, sunucu ayarları ve gönderilen veriler:
 a3348	Cognee sunucusunda

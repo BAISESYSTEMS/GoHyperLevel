@@ -165,7 +165,7 @@ a9368	Ad, soyad, e-posta, katılım tarihi, kademe, seviye, puan ve durum içere
 a9369	Üyeleri CSV olarak indir
 a9370	Tüm gönderileri yorumlar, yazar, kanal ve tarihle içeren JSON.
 a9371	Gönderileri JSON olarak indir
-a9372	Skool'un herkese açık bir arayüzü (API) yok. Tek yol, Skool'un üye listesini dışa aktarma işlevidir. Taşıma şöyle yapılır:
+a9372	Skool'un herkese açık bir API'si yok. Tek yol, Skool'un üye listesini dışa aktarma işlevidir. Taşıma şöyle yapılır:
 a9373	Skool'da grup yöneticisi olarak şuraya gidin:
 a9374	Settings → Members
 a9375	(yönetici bölümü) ve üye listesi için şunu seçin:

@@ -213,7 +213,7 @@ s2888	{v0} sürüm kodu güncel sürümden daha eski ({v1})
 s2889	Henüz uygulama yüklenmedi
 s2890	Geçersiz paket adı (örn. tr.firmaniz.crm)
 s2891	Geçersiz son tarih (ISO tarih bekleniyor)
-s2892	Uygulama erişimi yalnızca uygulama arayüzü için geçerlidir
+s2892	Uygulama erişimi yalnızca uygulama API'si için geçerlidir
 s2893	Bu cihazda oturum kapatıldı, lütfen uygulamada yeniden giriş yapın
 s2894	Bu cihazdan çok fazla istek, lütfen biraz bekleyin
 s2895	Eşleştirme yalnızca girişle yapılabilir (anahtar veya uygulama token'ıyla olmaz)

@@ -57,7 +57,7 @@ d2578	Gönderilen yanıtlar
 d2579	Kullanıcılar (tüm roller; müşteriler içe aktarılır)
 d2580	Destek talepleri (tüm yorumlarıyla)
 d2581	Firma
-d2582	ManyChat arayüzü kişi listesi vermiyor; kişiler dışa aktarma dosyasıyla gelir (“Dışa aktarma dosyası yükle” sekmesi)
+d2582	ManyChat API'si kişi listesi vermiyor; kişiler dışa aktarma dosyasıyla gelir (“Dışa aktarma dosyası yükle” sekmesi)
 d2583	Özel alanlar okunamadı: {v0}
 d2584	“{v0}” tablosu: karşılığı olmayan alanlar (aktarılmadı): {v1}
 d2585	“{v0}” tablosu: ekler kopyalanmaz (adresleri Airtable'da iki saat sonra geçersiz olur), yalnızca dosya adları gelir
@@ -102,13 +102,13 @@ d2623	Profil özellikleri okunamadı: {v0}
 d2624	“{v0}” segmenti Klaviyo'da bir kural: mevcut üyelerin sabit listesi olarak aktarıldı (“{v1}” etiketi), dinamik kural olarak değil
 d2625	“{v0}” şablonu HTML vermiyor (Klaviyo düzenleyicisi); lütfen yeniden hazırlayın
 d2626	Flows: wiki'de referans listesi olarak {v0} Flow{v1} (“Umzug” bölümü). Bunları kendiniz yeniden kurmanız gerekir.
-d2627	KlickTipp arayüz üzerinden yalnızca aktif kişileri listeler: abonelikten çıkanlar bu listede yoktur, onlar CSV dışa aktarımıyla (“Status” sütunu) eklenir. KlickTipp ondalık alanları 100 ile çarpılmış tam sayı olarak verir.
+d2627	KlickTipp, API üzerinden yalnızca aktif kişileri listeler: abonelikten çıkanlar bu listede yoktur, onlar CSV dışa aktarımıyla (“Status” sütunu) eklenir. KlickTipp ondalık alanları 100 ile çarpılmış tam sayı olarak verir.
 d2628	Belgeler yalnızca kişinin geçmişinde bir kayıt olarak gelir (numara, tarih, tutar, durum); HyperLevel'de fatura olmaz: fatura numarası almaz, kesinleştirilmez ve muhasebeyi değiştirmez. PDF'li orijinaller Lexware'de kalır; aboneliği iptal etmeden önce her şeyi dışa aktarın (saklama yükümlülüğü: 8 veya 10 yıl).
 d2629	Lexware Office saniyede iki isteğe ve sayfa başına 25 kayda izin verir; çok belge varsa taşıma buna göre uzun sürer. Duraklatıp devam ettirebilirsiniz.
 d2630	“{v0}” alanları okunamadı: {v1}
 d2631	“{v0}” segmentinin Mailchimp'te koşulları var: mevcut üyelerin sabit listesi olarak aktarıldı (“{v1}” etiketi), dinamik kural olarak değil
 d2632	“{v0}” şablonu okunamadı: {v1}
-d2633	ManyChat kişileri arayüz üzerinden listeleyemiyor (yalnızca tek tek sorgulanabiliyor). Onları ManyChat'ten dosya olarak dışa aktarıp “Dışa aktarma dosyası yükle” bölümünden yükleyin; orada etiketleri, alanları ve opt-in sütunlarındaki rızayı alırlar.
+d2633	ManyChat kişileri API üzerinden listeleyemiyor (yalnızca tek tek sorgulanabiliyor). Onları ManyChat'ten dosya olarak dışa aktarıp “Dışa aktarma dosyası yükle” bölümünden yükleyin; orada etiketleri, alanları ve opt-in sütunlarındaki rızayı alırlar.
 d2634	Flows: wiki'de referans listesi olarak {v0} Flow{v1} (“Umzug” bölümü). ManyChat içeriklerini vermiyor, bunları kendiniz yeniden kurmanız gerekir.
 d2635	“{v0}” panosu: karşılığı olmayan sütunlar (aktarılmadı): {v1}{v2}
 d2636	“{v0}” Doc'u: görseller monday.com'da kalır (linki metinde yazar); aboneliği iptal etmeden önce indirin
