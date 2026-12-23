@@ -40,7 +40,7 @@ h3401	Dahili onay
 h3402	İsterseniz belirli bir tutarın veya indirimin üzerindeki teklifler bir rolün, örneğin yöneticinin onayını gerektirir. Teklif ancak ondan sonra gönderilebilir; API veya AI araçlarıyla da önceden gönderilemez.
 h3403	Kutu, bir onay kuralı devreye girdiğinde teklifte görünür (kural: teklif listesinin üstündeki “Onay kuralı…”).
 h3404	Kabulden sonra
-h3405	İmzayla birlikte sözleşme ve ayarlandıysa ön ödeme faturası oluşur. Daha sonra bundan, ön ödemenin düşüldüğü kapanış faturasını oluşturursunuz.
+h3405	İmzayla birlikte sözleşme ve ayarlandıysa ön ödeme faturası oluşur. Daha sonra bundan, ön ödemenin düşüldüğü nihai faturayı oluşturursunuz.
 h3406	Buton, bir teklif kabul edildiğinde görünür.
 h3407	Fırsattaki kalemleri yönetme; fırsat değeri buna göre güncellenir
 h3408	Alternatifleri ve isteğe bağlı kalemleri olan bir teklif oluşturma

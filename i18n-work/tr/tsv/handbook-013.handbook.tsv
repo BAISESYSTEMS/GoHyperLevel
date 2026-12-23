@@ -25,7 +25,7 @@ h2035	Vade, notlar ve isterseniz bir ödeme linki. Stripe bağlıysa müşteri l
 h2036	Yinelenen
 h2037	Faturayı abonelik şablonuna dönüştürür: tarihi gelince sıradaki fatura otomatik oluşturulup gönderilir.
 h2038	Fatura bilgileri
-h2039	Hizmet tarihi, vergi durumu (Reverse Charge, küçük işletme § 19, KDV'den istisna; zorunlu metin otomatik eklenir), müşterinin USt-IdNr. ve Leitweg-ID bilgileri, erken ödeme indirimi, ara ve son fatura.
+h2039	Hizmet tarihi, vergi durumu (Reverse Charge, küçük işletme § 19, KDV'den istisna; zorunlu metin otomatik eklenir), müşterinin USt-IdNr. ve Leitweg-ID bilgileri, erken ödeme indirimi, ara ve nihai fatura.
 h2040	Fatura bilgileri, faturanın düzenleyicisindedir (tekliflerde yoktur).
 h2041	Kesinleştirme ve gönderme
 h2042	Kesinleştirme, sıradaki numarayı verir; kalemleri, tutarları ve müşteri bilgilerini kilitler (GoBD). “Gönder” faturayı kesinleştirir ve PDF ekiyle e-postayla yollar. Bundan sonra düzeltme yalnızca iptal veya alacak dekontuyla yapılır.

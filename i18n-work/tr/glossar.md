@@ -137,6 +137,11 @@ Endungen an Eigennamen: HyperLevel'e/'i/'in/'de/'den · Stripe'a/'ı/'ın/'ta/'t
 - **KI und Handy:** Prompt → prompt · Seed → seed · Companion → Companion (Name) · Check-in → check-in · iPhone-Menüs heißen wie bei Apple auf Türkisch: Teilen → Paylaş, „Zum Home-Bildschirm“ → “Ana Ekrana Ekle”, „Als Web-App öffnen“ → “Web Uygulaması Olarak Aç”, „Hinzufügen“ → “Ekle”, Einstellungen → Mitteilungen = Ayarlar → Bildirimler.
 - **Kurse und Community:** Aufgabe (im Kurs) → ödev · Einreichung → teslim · Teilnehmer → katılımcı · Stufe → kademe · Abzeichen → rozet · Challenge → meydan okuma · Live-Call → canlı görüşme.
 - **Aufgaben:** Fällig/Fälligkeit einer Aufgabe → son tarih (bei Rechnungen: vade).
+- **Lager:** Artikel → stok kalemi · Artikelnummer → stok kodu · Hauptartikel → ana kalem · Mindestbestand → asgari stok · Lagerort → depo · Wareneingang/Warenausgang → stok girişi/stok çıkışı.
+- **Rechnung und Steuer:** Abschlagsrechnung → ara fatura · Schlussrechnung → nihai fatura · Anzahlungsrechnung → ön ödeme faturası · steuerfrei → KDV'den istisna · innergemeinschaftliche Lieferung → AB içi teslim · USt-Voranmeldung → KDV ön beyannamesi (UStVA) · Beraternummer/Mandantennummer → danışman numarası/müşteri numarası.
+- **Recht:** AGB → genel şartlar (AGB) · Rechtstexte → yasal metinler · Cookie-Banner → çerez bandı · Einwilligung widerrufen → rızayı geri çekmek, Widerrufsrecht → cayma hakkı, Schlüssel oder Link widerrufen → iptal et · Altbestand → eski kayıtlar.
+- **Werkstatt:** Auftrag → talep · Berechtigung → yetki · Sicherheitsprüfung → güvenlik incelemesi (Captcha: güvenlik kontrolü) · Bau → yapım · Stufe → seviye · Spezifikation → tanım · Mindest-Modell → en düşük model.
+- **Menschen, Ergänzung:** Personalbüro → insan kaynakları · Kursleitung → eğitmen · Gastgeber → görüşme sahibi (Zoom: toplantı sahibi) · Bearbeiter → sorumlu.
 
 ## 5. Feste Kurztexte
 
@@ -1156,7 +1161,9 @@ Stand der Übersetzung, nichts davon blockiert den Einbau.
 
 **Der Server setzt deutsche Wortteile ein** (Mehrzahl-Endung oder halbes Wort), die Sätze sind deshalb umschrieben: s432 (`server/services/wfx-http.ts`), s3024 (`server/modules/pm-costing.ts`), s3212 (`server/modules/saas.ts`), s3470 (`server/modules/telephony-numbers.ts`), s3689 und s3690 (`server/modules/werkstatt.ts`), s3790 (`server/services/ads-ops.ts`), s4013 (`server/services/contact-merge.ts`), dazu d2527, d2626, d2634, d2693.
 
-**Fest deutsch im Code, in jeder Sprache sichtbar:** einzelne Wörter (oder, von, aus, bis, seit, einschalten, anlegen …) in rund 30 Dateien unter `web/src`, die Endung „en“ in `Quizzes.tsx`; elf Namen von Push-Arten (`PUSH_KINDS` außerhalb von `push.ts`), einer davon wird in a9681 deutsch zitiert; die Meta-Fehlertexte in `server/services/meta.ts`; die Auswahlwerte der Workflow-Schritte (rund 110, zum Beispiel „Selbst schreiben“, „Werktage“, „Stichpunkte“), weil `web/src/pages/WorkflowTools.tsx` sie ohne `t()` zeigt und `server/i18n/workflow-catalog.ts` sie nicht übersetzt.
+**Fest deutsch im Code, in jeder Sprache sichtbar:** einzelne Wörter (oder, von, aus, bis, seit, einschalten, anlegen …) in rund 30 Dateien unter `web/src`, die Endung „en“ in `Quizzes.tsx`; elf Namen von Push-Arten (`PUSH_KINDS` außerhalb von `push.ts`), einer davon wird in a9681 deutsch zitiert; die Meta-Fehlertexte in `server/services/meta.ts`; die Auswahlwerte der Workflow-Schritte (rund 110, zum Beispiel „Selbst schreiben“, „Werktage“, „Stichpunkte“), weil `web/src/pages/WorkflowTools.tsx` sie ohne `t()` zeigt und `server/i18n/workflow-catalog.ts` sie nicht übersetzt. Dazu die Stufen der Feature-Flags (`server/services/flags.ts`), der Hinweis auf den fehlenden GitHub-Token (`server/modules/werkstatt-core.ts`), die Meldung zur abgelehnten Denkstufe (`server/services/openai.ts`, `anthropic.ts`, `agent-llm.ts`), das erste Lager „Hauptlager“ (`server/services/inv-stock.ts`) und die öffentlichen Kundenseiten für Rechnung, Kauf und Bestellung (`/i/…`, `/buy/…`, `server/modules/stripe.ts`, `store-public.ts`).
+
+**Fehler in den Original-Anleitungen:** `docs/werkstatt.md` und `docs/werkstatt.es.md` verweisen beim Kernfeature auf Schritt 9, richtig ist Schritt 10 (so steht es im Türkischen). `docs/backoffice.md` nennt im Bereich Personal einen Reiter „Vacation accounts“, den `web/src/pages/Hr.tsx` nicht hat (im Türkischen wie im Original).
 
 **Deutsch gespeicherte Werte und Vorlagen** stehen mit türkischer Erklärung in Klammern: „Per Automation“, „Per App“, die Namen der HQ-Vorlage, die Vorlagen der E-Mail-Galerie, die Befehle `/aufgabe` und `/kontakt`.
 
