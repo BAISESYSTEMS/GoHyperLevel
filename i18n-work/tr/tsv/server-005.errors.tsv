@@ -1,0 +1,496 @@
+s1211	Veri yok
+s1212	Bu bölüme yalnızca okuma erişimi var
+s1213	Kopyalanacak adım yok
+s1214	Çok derin iç içe geçmiş
+s1215	Dönem, bitişinden sonra başlıyor
+s1216	Kampanya şu anda oluşturuluyor
+s1217	Yalnızca http(s) adresleri.
+s1218	Lütfen bir ad girin
+s1219	Lütfen en az bir üye girin
+s1220	Lütfen en az bir kriter oluşturun
+s1221	Düzenlenecek şekil yok
+s1222	Lütfen bugün ne yaptığınızı kısaca yazın.
+s1223	Lütfen bir mesaj yazın.
+s1224	Lütfen < ve > kullanmadan yazın
+s1225	Lütfen hediye kartı kodunu girin
+s1226	Lütfen bir kod girin
+s1227	Lütfen yanıtlayın: {v0}
+s1228	Lütfen 1 ile 5 arası yıldız verin
+s1229	Lütfen en az bir sonuç oluşturun
+s1230	Zaten mükerrer olarak işaretlendi
+s1231	Lütfen bir ses veya video dosyası belirtin
+s1232	Yalnızca teklifler faturaya dönüştürülebilir
+s1233	Akışta en az bir adım olmalı
+s1234	{v0}: lütfen bir anons girin
+s1235	Office motoru ({v0}) isteği reddetti: {v1}
+s1236	Yalnızca ödenmiş ödemeler iade edilebilir
+s1237	Yalnızca kendi maliyetlerinizi düzenleyebilirsiniz; diğerlerini yönetim düzenler
+s1238	Başlangıç, bitişten sonra
+s1239	Projede en az bir “Yapılacak” durumu olmalı
+s1240	Bitiş ayı başlangıç ayından önce
+s1241	Bu kategoride durum yok
+s1242	Lütfen imzalayın
+s1243	Lütfen adı belirtin
+s1244	Lütfen hesap sahibinin adını belirtin
+s1245	Yalnızca engellenmiş talimatlar yeniden onaylanabilir
+s1246	Zaten ödendi olarak işaretlendi
+s1247	Yalnızca gönderilmiş kayıtlar ödendi olarak işaretlenebilir
+s1248	Lütfen en az bir belge veya satır belirtin
+s1249	Yalnızca PNG, JPG, WebP veya SVG
+s1250	Lütfen yanıtlayın: {v0}
+s1251	Sabit yer veya link girilmedi
+s1252	Yalnızca kendi mesajlarınızı düzenleyebilirsiniz
+s1253	Ödenmedi: {v0}, {v1}
+s1254	Lütfen bir soru girin
+s1255	Adım sayısı
+s1256	Adım
+s1257	Dosya adı
+s1258	Kayıt açıklaması
+s1259	Belge numarası
+s1260	Not
+s1261	Neden
+s1262	Açıklama
+s1263	Hesap numarası
+s1264	Grup
+s1265	Akıllı liste
+s1266	Ülke
+s1267	Arama
+s1268	Gizlilik linki
+s1269	Teşekkür linki
+s1270	Başlık
+s1271	Açıklama
+s1272	Teşekkür başlığı
+s1273	Teşekkür metni
+s1274	Test kodu
+s1275	Hedef link
+s1276	Koşullar
+s1277	Başlık
+s1278	Firma adı
+s1279	Saat dilimi
+s1280	Hedef alt hesap
+s1281	Bildirim
+s1282	Mesaj
+s1283	Onay
+s1284	Saat
+s1285	İş
+s1286	Renk
+s1287	Rol
+s1288	Talimatlar
+s1289	Model bağlantısı
+s1290	Model
+s1291	Bilgi
+s1292	Tür
+s1293	Not
+s1294	API anahtarı
+s1295	Konuşma
+s1296	Adres
+s1297	Bağlantı
+s1298	Anahtar
+s1299	{v0}: tür
+s1300	Tür 1
+s1301	Tür 2
+s1302	SEO başlığı
+s1303	SEO açıklaması
+s1304	Kısa açıklama
+s1305	Yazar
+s1306	İstek
+s1307	Çağrı
+s1308	Bump başlığı
+s1309	Bump metni
+s1310	Upsell başlığı
+s1311	Upsell metni
+s1312	Notlar
+s1313	Yazıya dökme bağlantısı
+s1314	Terimler
+s1315	Transkript
+s1316	Yorum
+s1317	Numara
+s1318	Konu
+s1319	Test kişisi
+s1320	Kişi
+s1321	Gerekçe
+s1322	Kötüye kullanım adresi
+s1323	E-posta
+s1324	Şifre
+s1325	Gönderen
+s1326	Kategori
+s1327	İkinci firma
+s1328	Görev
+s1329	Olay
+s1330	Sayfa
+s1331	İşlem
+s1332	Tablo
+s1333	Sekme
+s1334	Kanıt
+s1335	Korunacak kayıt
+s1336	Birleştir
+s1337	Buton metni
+s1338	Kaynak
+s1339	İmzalayan {v0}: ad
+s1340	İmzalayan {v0}: rol
+s1341	Alıcı
+s1342	Firma
+s1343	Ürün
+s1344	Ön ek
+s1345	Konu
+s1346	Hedef kitle
+s1347	Topluluk grubu
+s1348	Kanal
+s1349	Karşılama
+s1350	Destek e-postası
+s1351	Soru
+s1352	Ad (tekil)
+s1353	Ad (çoğul)
+s1354	Gösterim özelliği
+s1355	Klasör
+s1356	Değer
+s1357	/support yanıtı
+s1358	Özet
+s1359	Gönderen adı
+s1360	Gönderen e-postası
+s1361	Yanıt adresi
+s1362	Herkese açık not
+s1363	Bildirilme tarihi
+s1364	Giderilme tarihi
+s1365	Görsel URL'si
+s1366	Buton linki
+s1367	Arama terimi
+s1368	Oluşturulma tarihi
+s1369	İlk yanıt tarihi
+s1370	Çözülme tarihi
+s1371	Kapatılma tarihi
+s1372	Puanlama tarihi
+s1373	Yanıtlanma tarihi
+s1374	Hesaplanma tarihi
+s1375	Ad
+s1376	Soyad
+s1377	Personel numarası
+s1378	Açıklama notu
+s1379	Madde
+s1380	Kısaltma
+s1381	Ürün numarası
+s1382	Birim
+s1383	Tedarikçi
+s1384	Notlar
+s1385	Harici ID
+s1386	Fatura numarası
+s1387	Ekstre
+s1388	Posta adresi
+s1389	Temsilci
+s1390	Hizmet
+s1391	Belge
+s1392	Seviye {v0}: ad
+s1393	Ödül {v0}: ad
+s1394	Ödül {v0}: ürün
+s1395	Kullanıcı
+s1396	Kendi adresiniz
+s1397	Kural değeri
+s1398	Pub/Sub konusu
+s1399	Hizmet hesabı
+s1400	Ortak posta kutusu
+s1401	İmza
+s1402	Araç
+s1403	Hedef
+s1404	Şablon
+s1405	Dil
+s1406	Kampanya
+s1407	Seviye
+s1408	Telefon
+s1409	Webhook imza anahtarı
+s1410	Dahili ad
+s1411	Vergi notu
+s1412	Müşteri referansı
+s1413	Ödeme linki
+s1414	Seviye adı
+s1415	Başlangıç
+s1416	Bitiş
+s1417	Claude oturumu
+s1418	Codex görevi
+s1419	Link adı
+s1420	Metrik
+s1421	Oturum
+s1422	AI ajanı
+s1423	Kılavuz
+s1424	Geri bildirim
+s1425	Giriş metni
+s1426	Adet
+s1427	Fiyat
+s1428	Depozito
+s1429	Asgari süre
+s1430	Azami süre
+s1431	Ödemeye kadar rezervasyon süresi (dakika)
+s1432	Taslak
+s1433	Platform
+s1434	Koşullar linki
+s1435	Paket
+s1436	Kategori {v0}: ad
+s1437	Yazı tipi
+s1438	Yol
+s1439	Kanal ID'si
+s1440	Metin (gönderi {v0})
+s1441	LinkedIn organizasyonu
+s1442	Kısa ad
+s1443	Issuer URL
+s1444	Cadde/sokak
+s1445	Posta kodu
+s1446	Şehir
+s1447	Takip numarası
+s1448	Takip linki
+s1449	Yönlendirme
+s1450	Başlama tarihi
+s1451	Son mesaj
+s1452	Tamamlanma tarihi
+s1453	Mesajın alındığı tarih
+s1454	Dosya linki
+s1455	Anons
+s1456	Kayıt uyarısı
+s1457	Proje adı
+s1458	Todoist projesi
+s1459	Todoist bölümü
+s1460	Bölüm
+s1461	Seçici
+s1462	Video linki
+s1463	Ürün linki
+s1464	Ses
+s1465	Senaryo
+s1466	İlk cümle
+s1467	Sesli mesaj metni
+s1468	Stil
+s1469	Dosya
+s1470	Sağlayıcı
+s1471	Randevu
+s1472	Değişiklik isteği
+s1473	Talimat
+s1474	Seçim
+s1475	Bölüm
+s1476	Alıntı
+s1477	Asistanın adı
+s1478	Üslup
+s1479	Olgular
+s1480	Devir metni
+s1481	SMS metni
+s1482	KDV
+s1483	Ödeme ücretleri
+s1484	Ortak komisyonu
+s1485	Uygulama mağazası ücreti
+s1486	AI token'ları
+s1487	E-posta/SMS
+s1488	Destek ve müşteri bakımı
+s1489	Diğer değişken maliyetler
+s1490	Sunucu ve araçlar
+s1491	Maaşlar
+s1492	Sigortalar
+s1493	Diğer sabit maliyetler
+s1494	Müşteri kazanımı (CAC)
+s1495	Gelir vergisi
+s1496	Dayanışma vergisi
+s1497	Kilise vergisi
+s1498	Kurumlar vergisi
+s1499	Ticaret vergisi
+s1500	Kâr dağıtımı vergisi
+s1501	Sigorta primleri (sağlık/emeklilik)
+s1502	Paket adı (örn. Solo, Ekip, Ajans Pro)
+s1503	Paket notu (örn. “2–99 kullanıcı”, “en fazla 5 müşteri hesabı”)
+s1504	Fiyat müşteri başına değil, birim (konum/kullanıcı) başına geçerlidir
+s1505	Tekil hesap için ödeme yapan müşteri sayısı (“… müşteriyle ne kazanırım?”)
+s1506	Başlangıçtaki müşteri
+s1507	Tahmin süresi
+s1508	Küçük işletme (§ 19 UStG): ciroda KDV yoktur, indirilecek KDV de yoktur; alımlar brüt tutarla maliyete girer
+s1509	Vergi değerlerinin ait olduğu yıl (yalnızca yazı; 2024–2026 hazır gelir, değerleri tek başına “year” yükler)
+s1510	Kilise vergisini hesapla
+s1511	Ayrı beyan yerine ortak beyan (bölme tarifesi)
+s1512	Ticaret vergisini hesapla (serbest meslek sahipleri ödemez: kapatın)
+s1513	columns=price durumunda temel fiyatı değiştirilecek paket (0 = ilki)
+s1514	{v0} (boş = sınırsız)
+s1515	Deneme süresi (gün)
+s1516	Yıllık indirim (%)
+s1517	Fiyat {v0} (aylık, sent olarak)
+s1518	{v0} başına maliyet
+s1519	Ek süre (gün)
+s1520	Salt okunur modda saklama süresi (gün)
+s1521	Silinmeye kadar süre (gün)
+s1522	Kendi isteğiyle silmede süre (gün)
+s1523	Saat ve adres başına kayıt sayısı
+s1524	Müşteri hesabı sayısı (0 = sınırsız)
+s1525	Gönderen alt hesap
+s1526	Durum sayfası
+s1527	Self-hosting kılavuzunun linki
+s1528	Sağlayıcı: {v0}
+s1529	{v0}: kalem tutarı
+s1530	{v0}: net fiyat
+s1531	{v0}: vergiye tabi tutar
+s1532	{v0}: vergi tutarı
+s1533	Ne oldu?
+s1534	Ne bekliyordunuz?
+s1535	Adımlar
+s1536	“Yenilikler” metni
+s1537	Alan adı
+s1538	Yer tutucu
+s1539	Koşul
+s1540	Yazı
+s1541	Formül
+s1542	Seviyenin adı
+s1543	Çalışan
+s1544	Haftalık kapasite
+s1545	Yukarı yuvarlama
+s1546	Varsayılan saatlik ücret
+s1547	Zamanlayıcının azami süresi
+s1548	Varsayılan maliyet oranı
+s1549	Maliyet oranı
+s1550	Proje
+s1551	Tutar
+s1552	Kontrol listesi
+s1553	Kişi: kaynak
+s1554	Kişi: şehir
+s1555	Kişi: ülke
+s1556	Kişi: firma
+s1557	Kişi: oluşturulma tarihi
+s1558	Son aktivite
+s1559	Şehir
+s1560	İlk kaynak (ilişkilendirme)
+s1561	İlk ortam (ilişkilendirme)
+s1562	İlk kampanya (ilişkilendirme)
+s1563	Son kaynak (ilişkilendirme)
+s1564	Tamamlanma tarihi
+s1565	Kazanılma tarihi
+s1566	Kaybedilme tarihi
+s1567	Aşama değişikliği tarihi
+s1568	Beklenen kapanış
+s1569	Kayıp nedeni
+s1570	Para birimi
+s1571	Son tarih
+s1572	Randevu tarihi
+s1573	Randevu alma tarihi
+s1574	Kaynak
+s1575	Gönderim/alım tarihi
+s1576	Çağrı tarihi
+s1577	Fatura tarihi
+s1578	Ödeme tarihi
+s1579	Ürün/kalem
+s1580	Oluşturulma tarihi
+s1581	Sonraki fatura
+s1582	Gönderim tarihi
+s1583	Alınma tarihi
+s1584	Zaman
+s1585	Giriş sayfası
+s1586	Onay tarihi
+s1587	Ödeme tarihi
+s1588	Kayıt tarihi
+s1589	Son aktivite
+s1590	Erişim yolu
+s1591	Kendi notlarınız
+s1592	Kapanış selamı
+s1593	Aylık fiyat
+s1594	Yıllık fiyat
+s1595	Bilet türünün adı
+s1596	Bilet türünün açıklaması
+s1597	Form
+s1598	Veda sözü
+s1599	Stil talimatı
+s1600	Anket {v0}: soru
+s1601	Mesaj {v0}
+s1602	Mesaj {v0}: ad
+s1603	Hatırlatma {v0}: konu
+s1604	Hatırlatma {v0}: metin
+s1605	Hatırlatma {v0}: SMS metni
+s1606	Teklif: başlık
+s1607	Teklif: metin
+s1608	Teklif: buton metni
+s1609	Buton metni
+s1610	Rıza metni
+s1611	SMS rızası
+s1612	Teşekkür metni
+s1613	Onay mesajının konusu
+s1614	Onay mesajının metni
+s1615	Konuşmacının adı
+s1616	Dahili hata
+s1617	Çok fazla istek, lütfen biraz bekleyin
+s1618	Bulunamadı
+s1619	Geçersiz tarih veya saat
+s1620	Dahili hata (Request ID {v0})
+s1621	API anahtarları yalnızca alt hesap uç noktaları için geçerlidir
+s1622	Geçersiz API anahtarı
+s1623	CSRF koruması: header eksik
+s1624	Yalnızca yöneticiler için
+s1625	Alt hesap seçilmedi (x-location-id)
+s1626	Bu alt hesap için erişim yok
+s1627	Alt hesap bulunamadı
+s1628	Geçersiz değer: metin veya sayı bekleniyor
+s1629	Geçersiz alan adı
+s1630	Bu kayıt zaten var
+s1631	Zorunlu bir bilgi eksik veya boş{v0}
+s1632	Bağlantılı kayıt artık mevcut değil
+s1633	Geçersiz değer
+s1634	Bu işleme izin verilmiyor
+s1635	İstek çok büyük
+s1636	Geçersiz JSON
+s1637	{v0} eksik
+s1638	{v0} çok uzun
+s1639	Harici hizmete şu anda ulaşılamıyor veya yanıt vermiyor, lütfen daha sonra tekrar deneyin
+s1640	{v0}: lütfen YYYY-AA-GG biçiminde girin
+s1641	{v0} geçersiz
+s1642	Bu kılavuz yalnızca ajans içindir
+s1643	Kılavuz bulunamadı
+s1644	Alıştırma firması yok
+s1645	Muhasebe henüz kurulmadı
+s1646	Dosya 8 MB'tan büyük
+s1647	Dosya içeriği eksik (data veya content)
+s1648	Dosya çok büyük
+s1649	Dosya başına en fazla 20.000 hesap hareketi
+s1650	Hesap hareketi bulunamadı
+s1651	Bu hesap hareketi zaten tamamlandı
+s1652	Bu hesap hareketi için öneri yok, lütfen bir belge seçin veya elle muhasebeleştirin
+s1653	Fatura bulunamadı
+s1654	Bu fatura taslak durumunda veya iptal edilmiş
+s1655	Tutar açık fatura tutarından yüksek, lütfen elle muhasebeleştirin
+s1656	Belge bulunamadı
+s1657	Bu belge zaten ödendi
+s1658	Tutar belgedeki tutardan yüksek, lütfen elle muhasebeleştirin
+s1659	Lütfen bir hesap seçin
+s1660	Bilinmeyen vergi kodu
+s1661	Yalnızca yok sayılan veya eşleştirilen hesap hareketleri sıfırlanabilir
+s1662	Dosya boş
+s1663	XML dosyası geçerli bir fatura değil
+s1664	Dosyanın içeriği dosya türüyle uyuşmuyor
+s1665	Arşivlenen dosya sunucuda yok
+s1666	Belge muhasebeleştirilmiş, değiştirmek için lütfen muhasebe kaydını iptal edin
+s1667	Belge silindi
+s1668	Geçersiz tutar
+s1669	{v0} numaralı hesap yok
+s1670	Kalemler: en fazla 20
+s1671	Bu belge tamamlanmış
+s1672	Muhasebeleştirilmiş belgeler silinemez, lütfen muhasebe kaydını iptal edin
+s1673	Bu belge zaten muhasebeleştirildi
+s1674	Bu belge silinmiş
+s1675	Lütfen bir hesap seçin (gider veya duran varlık)
+s1676	{v0} numaralı hesap bir gider veya duran varlık hesabı değil
+s1677	Fatura tarihi eksik
+s1678	Tutar eksik
+s1679	Belgenin para birimi {v0}, lütfen önce euro tutarını girin
+s1680	%{v0} vergi oranı desteklenmiyor (19, 7 veya 0), lütfen elle muhasebe kaydı girin
+s1681	Yanlış anahtar
+s1682	Muhasebe kurulmadı
+s1683	Gönderen onaylı değil
+s1684	Ek yok
+s1685	Geçersiz yıl
+s1686	Bu dönemde muhasebe kaydı yok
+s1687	Hesap planı ilk muhasebe kaydından sonra değiştirilemez
+s1688	Vergilendirme: “soll” (tahakkuk esaslı) veya “ist” (tahsilat esaslı)
+s1689	Danışman numarası: yalnızca rakam (4–7 basamak)
+s1690	Mükellef numarası: yalnızca rakam
+s1691	Muhasebe hesap numarası uzunluğu: 4 ile 8 arası
+s1692	{v0}: {v1} numaralı hesap yok veya devre dışı
+s1693	Bu hesap numarası zaten var
+s1694	Bu hesap ayarlarda atanmış, lütfen önce orada başka bir hesap seçin
+s1695	Muhasebe kaydı bulunamadı
+s1696	postings eksik
+s1697	Akıllı liste bulunamadı
+s1698	Müşteri listelerini reklam platformlarına yalnızca bir kişi arayüzden aktarabilir
+s1699	Hedef kitle bulunamadı
+s1700	{v0} bağlı değil (Reklamlar → Bağlantılar)
+s1701	Erişim yalnızca okumaya izin veriyor, lütfen yeniden bağlayın ve “Reklamları yönet” iznini verin
+s1702	Lütfen kişilerin verilerinin reklam amacıyla kullanılmasına izin verdiğini onaylayın (consent)
+s1703	Listedeki hiçbir kişide aktarılabilecek bir e-posta adresi veya telefon numarası yok
+s1704	Benzer kitleler (lookalike) tamamlanmış Meta müşteri listeleri için oluşturulabilir
+s1705	Benzerlik: %1 ile %20 arası (0,01–0,2)
+s1706	Hedef kitle “{v0}” kampanyasında kullanılıyor

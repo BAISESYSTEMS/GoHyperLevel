@@ -1,0 +1,231 @@
+s4371	Bu hafta zaten onaylandı
+s4372	Hâlâ çalışan bir zamanlayıcı var, lütfen önce durdurun
+s4373	Bu haftaya hiç süre girilmemiş
+s4374	Süreleri yalnızca yönetim onaylayabilir
+s4375	Bu hafta henüz onaya gönderilmedi
+s4376	Kişi belirtin (projenin ücreti projenin kendisinde yazar)
+s4377	Saat ücreti eksik
+s4378	Proje veya zaman kayıtları belirtin
+s4379	Onaylanmış, faturalanabilir süre bulunamadı
+s4380	Faturalanabilir süre bulunamadı
+s4381	Çok fazla kayıt, lütfen dönemi daraltın
+s4382	Kayıtlar farklı müşterilere ait, lütfen proje bazında faturalayın
+s4383	Kayıtlı bir saat ücreti yok (proje, kişi veya varsayılan), lütfen önce bir ücret belirleyin
+s4384	Dönem: en fazla 120 gün
+s4385	Postiz'e ulaşılamıyor: {v0}
+s4386	Postiz: API anahtarı geçersiz
+s4387	Postiz: çok fazla istek, lütfen birkaç dakika sonra tekrar deneyin
+s4388	Ekip lideri için satış ekibini seçin
+s4389	Yalnızca taslaklar onay gerektirir
+s4390	Bu teklif onay gerektirmiyor
+s4391	Onay zaten istendi
+s4392	Bu teklif zaten onaylandı
+s4393	Kimse onaylayamıyor: “{v0}” rolüne sahip bir kişi yok
+s4394	Onay bulunamadı
+s4395	Yalnızca “{v0}” rolüne sahip olanlar onaylayabilir
+s4396	Bu istek için zaten karar verildi
+s4397	Teklif artık taslak değil
+s4398	Teklif, istekten sonra değiştirildi, lütfen yeniden onay istenmesini sağlayın
+s4399	Lütfen ret için bir neden belirtin
+s4400	Yalnızca isteği yapan kişi geri çekebilir
+s4401	Geçerlilik sonu: tarihi YYYY-AA-GG biçiminde girin
+s4402	Gönderildikten sonra teklif değiştirilemez, yeni bir sürüm oluşturun
+s4403	Para birimi: EUR gibi üç harfli kod
+s4404	Teklif tamamlandı
+s4405	Ön ödeme için her seçeneğin bir tutarı olmalı
+s4406	Teklif şu anda gönderiliyor, lütfen biraz bekleyin
+s4407	Kişinin e-posta adresi yok. E-posta olmadan gönderin ve linki kendiniz iletin
+s4408	Kişinin telefon numarası yok
+s4409	Toplam tutar negatif olamaz
+s4410	Gönderim başarısız oldu: {v0}
+s4411	Kabul edilen bir teklif olduğu gibi kalır, zaten imzalanmış
+s4412	Bu teklif artık yanıtlanamaz
+s4413	Bu teklif zaten kabul edildi
+s4414	Bu teklifin süresi doldu
+s4415	Bu teklif artık kabul edilemez
+s4416	Lütfen ad ve soyadınızı girin
+s4417	Lütfen kabulü onaylayın
+s4418	Teklifin tutarı yok
+s4419	Bu teklif zaten yanıtlandı
+s4420	Bu e-posta adresine ait, size atanmamış bir kişi zaten var, lütfen ekibe sorun
+s4421	Bu telefon numarasına ait, size atanmamış bir kişi zaten var, lütfen ekibe sorun
+s4422	Bunu yalnızca yöneticiler (ve “Ayarlar” bölümüne sahip, erişimi kısıtlanmamış üyeler) değiştirebilir
+s4423	Geçersiz sayı
+s4424	Lütfen bilgilerinizin saklanmasını kabul edin
+s4425	Bu teklif için şu anda rezervasyon yapılamıyor
+s4426	Çevrimiçi ödeme henüz kurulmadı (Ayarlar → Stripe ve ödemeler)
+s4427	Kullanılamıyor: {v0} {v1}
+s4428	SEPA talimatı bulunamadı
+s4429	Boş talimat referansı bulunamadı, lütfen kendiniz bir referans girin
+s4430	{v0} talimat referansı zaten kullanılıyor
+s4431	BIC geçersiz (8 veya 11 karakter)
+s4432	{v0} hesapları için BIC zorunlu
+s4433	{v0} hesapları için hesap sahibinin şehri ve ülkesi zorunlu
+s4434	Ülke: iki harfli ülke kodu (örn. DE)
+s4435	Lütfen bir kişi seçin
+s4436	Lütfen imza tarihini girin (YYYY-AA-GG)
+s4437	İmza tarihi gelecekte
+s4438	Çevrimiçi talimat için önce alacaklı kimliğini (Gläubiger-ID) girin (SEPA → Ayarlar)
+s4439	Yalnızca hâlâ imza bekleyen talimatlar için
+s4440	Bu talimat zaten verildi veya artık geçerli değil
+s4441	Bu talimat zaten verildi
+s4442	Tek seferlik talimatta sonraki tahsilat olmaz
+s4443	İlk tahsilattan sonra hesap bilgileri değiştirilemez, lütfen yeni bir talimat kaydedin
+s4444	Hesap bilgilerini hesap sahibi link üzerinden girer
+s4445	Bu talimat zaten sona erdi
+s4446	Talimatın süresi doldu (36 ay tahsilat yapılmadı), lütfen yeni bir talimat kaydedin
+s4447	Tahsilat veya ödeme grubu bulunamadı
+s4448	Kalem bulunamadı
+s4449	Yalnızca henüz bankaya iletilmemiş gruplar için
+s4450	Vade, yeni bir ön bildirim için çok yakın (en erken {v0}), lütfen grubu silip yeniden oluşturun
+s4451	Havaleler zaten hazır, dosya indirilmeyi bekliyor
+s4452	Bu grup zaten bankaya iletildi
+s4453	Vade ({v0}) çok yakın: banka dosyayı bir bankacılık günü önceden ister. Lütfen grubu silin ve yeni bir ön bildirimle yeniden oluşturun.
+s4454	Artık geçerli borçlandırma yok{v0}
+s4455	Bu grup zaten tamamlandı
+s4456	Grupta ödenmiş veya iade edilmiş borçlandırmalar var, lütfen kalemleri tek tek iade edildi olarak işaretleyin
+s4457	Geçersiz tarih
+s4458	Yalnızca doğrudan borçlandırmalar iade edilebilir
+s4459	Zaten iade edildi olarak işaretlendi
+s4460	Yalnızca bankaya iletilmiş veya ödenmiş borçlandırmalar iade edilebilir
+s4461	Lütfen bir iade nedeni (kod) seçin
+s4462	Ücret: 0 ile 100 € arası
+s4463	İşlem tarihi geçmişte
+s4464	Kendi hesabınız: {v0}
+s4465	Kendi IBAN'ınız eksik (SEPA → Ayarlar veya fatura ayarları)
+s4466	Seçilen bir belge (artık) açık değil
+s4467	{v0}: alıcının adı eksik
+s4468	{v0}: BIC geçersiz
+s4469	{v0}: {v1} hesapları için BIC zorunlu
+s4470	{v0}: tutar 0'dan büyük olmalı
+s4471	Dosya başına en fazla 1000 havale
+s4472	Dizi aktif değil, önce etkinleştirin
+s4473	{v0} gönderim için bir posta kutusu bağlamamış (Ayarlar → E-posta ve SMS → Posta kutusu bağla). Dizi, e-postaları kişinin kendi posta kutusundan gönderir
+s4474	Yapay zeka {v0} denemede geçerli bir sonuç ({v1}) üretemedi: {v2}
+s4475	“{v0}” alan anahtarı: küçük harf, rakam ve _, harfle başlamalı ({v1} … olamaz)
+s4476	“{v0}” alanı iki kez geçiyor
+s4477	“{v0}” alanı (seçim) için en az bir seçenek gerekir
+s4478	En az bir alan
+s4479	“{v0}”: lütfen https:// ile başlayan bir adres (veya medya kütüphanesinden bir görsel) girin
+s4480	“{v0}”: geçerli bir e-posta adresi değil
+s4481	“{v0}”: geçerli bir telefon numarası değil
+s4482	“{v0}”: tarih YYYY-AA-GG biçiminde olmalı
+s4483	“{v0}”: lütfen seçeneklerden birini seçin
+s4484	“{v0}”: ürün bulunamadı
+s4485	Sayfada çok fazla blok var (en fazla {v0})
+s4486	Bloklar eksik
+s4487	Sayfa çok büyük
+s4488	“{v0}” menü adı: yalnızca küçük harf, rakam, - ve _
+s4489	“{v0}” sıralaması yok
+s4490	Filtre çok büyük
+s4491	Lütfen “{v0}” için bir varyant seçin
+s4492	SVG {v0} KB'tan büyük
+s4493	Görsel 1 MB'tan büyük
+s4494	Bu randevuda misafir öngörülmüyor
+s4495	En fazla {v0} {v1}
+s4496	Misafirler arasında geçersiz e-posta adresi: {v0}
+s4497	Bu randevu çevrimiçi iptal edilemez, lütfen doğrudan iletişime geçin
+s4498	Çevrimiçi iptal randevudan {v0} saat öncesine kadar yapılabilir, lütfen doğrudan iletişime geçin
+s4499	Randevu zaten başladı
+s4500	Bu randevu artık yeniden planlanamaz
+s4501	Bu randevu çevrimiçi yeniden planlanamaz, lütfen doğrudan iletişime geçin
+s4502	Çevrimiçi yeniden planlama randevudan {v0} saat öncesine kadar yapılabilir, lütfen doğrudan iletişime geçin
+s4503	Bu randevu için bekleme listesi yok
+s4504	Bu randevuda hâlâ boş yer var, lütfen doğrudan randevu alın
+s4505	Bu randevunun bekleme listesinde zaten kayıtlısınız
+s4506	Bu teklif yok.
+s4507	Teklifin süresi doldu.
+s4508	Bu takvim artık yok.
+s4509	Maalesef bu yer artık boş değil.
+s4510	Teklif zaten kullanıldı.
+s4511	En fazla 50 üye
+s4512	Seçilen kişilerden birinin bu alt hesabın takvimlerine erişimi yok
+s4513	Bir kişi listede iki kez var
+s4514	Maalesef bu randevu dolu
+s4515	Bu kişi bu takvime ait değil
+s4516	Bu kişi o saatte müsait değil
+s4517	Her sorunun bir metni olmalı
+s4518	“{v0}” sorusu: en az iki yanıt seçeneği gerekir
+s4519	“{v0}” sorusu: koşul daha önceki bir seçim veya evet/hayır sorusuna bağlı olmalı
+s4520	“{v0}” sorusu: koşulda belirtilen yanıt “{v1}” sorusunda yok
+s4521	Üç harfli kod olarak para birimi (EUR)
+s4522	Para iadesi: none, auto veya manual
+s4523	Fiyat en az 0,50 olmalı (Stripe alt sınırı)
+s4524	Ön ödeme en az 0,50 olmalı ve fiyattan küçük olmalı
+s4525	Bilinmeyen takvim türü, olası değerler: {v0}
+s4526	En fazla 20 soru
+s4527	Aynı anda birden çok randevu yalnızca ödemesiz takvimlerde alınabilir
+s4528	Birden çok randevu süresi yalnızca ödemesiz takvimlerde kullanılabilir
+s4529	“{v0}” için geçersiz seçim
+s4530	“{v0}” sorusunun yanıtı çok uzun
+s4531	Bu takvim için çevrimiçi ödeme henüz kurulmadı (Ayarlar → Stripe)
+s4532	Tutar çevrimiçi ödeme için çok küçük
+s4533	Stripe kurulmadı, iade Stripe Dashboard üzerinden yapılmalı
+s4534	Hiçbir ev sahibi Google takvimi bağlamadı (Ayarlar → Hesabım)
+s4535	Hiçbir ev sahibi Outlook takvimi bağlamadı (Ayarlar → Hesabım)
+s4536	Microsoft bir Teams linki döndürmedi (Teams lisansı olmayan hesap olabilir mi?)
+s4537	Zoom kurulmadı (Uygulamalar → Doğrudan bağlantılar → Zoom)
+s4538	Bunu yalnızca kanalı oluşturan kişi (veya ajans) yapabilir
+s4539	Bu kanalın üyesi değilsiniz
+s4540	Adda en az 2 harf veya rakam olmalı
+s4541	Ad çok uzun (en fazla {v0} karakter)
+s4542	Kanalları yalnızca giriş yapmış kişiler oluşturabilir
+s4543	Tüm ajans için kanalları yalnızca ajans oluşturabilir
+s4544	En fazla {v0} kanal
+s4545	Doğrudan mesajlar yalnızca giriş yapınca kullanılabilir
+s4546	Lütfen en az bir başka kişi seçin
+s4547	Bu kişiye buradan yazamazsınız
+s4548	Çok fazla mesaj, lütfen biraz bekleyin
+s4549	Mesaj çok uzun (en fazla {v0} karakter)
+s4550	Mesaj boş
+s4551	Yanıtladığınız mesaj artık yok
+s4552	Dosya bulunamadı, lütfen yeniden yükleyin
+s4553	Yalnızca kendi mesajlarınızı silebilirsiniz
+s4554	Tepkiler yalnızca giriş yapınca verilebilir
+s4555	Lütfen bir emoji seçin
+s4556	Mesaj başına en fazla 20 farklı tepki
+s4557	En fazla {v0} sabitlenmiş mesaj
+s4558	Dosya adı eksik
+s4559	Çalışma saatleri: saatleri HH:MM biçiminde girin
+s4560	Kural: hedef (kişi veya ekip) eksik
+s4561	En fazla 50 kural
+s4562	Bu kişinin bu alt hesabın konuşmalarına erişimi yok
+s4563	Geçersiz erteleme zamanı
+s4564	Erteleme zamanı geçmişte
+s4565	En fazla bir yıl ertelenebilir
+s4566	Bilinmeyen öncelik (low, normal, high veya urgent)
+s4567	Not boş
+s4568	Not çok uzun (en fazla 10.000 karakter)
+s4569	Notu yalnızca yazan kişi (veya bir yönetici) silebilir
+s4570	Bu etkinlik için bilet kalmadı
+s4571	“{v0}”: yalnızca {v1} adet kaldı
+s4572	“{v0}”: sipariş başına en fazla {v1}
+s4573	Bu etkinlik için çevrimiçi ödeme henüz kurulmadı (Ayarlar → Stripe ve ödemeler)
+s4574	{v0}: geçerli bir zaman değil
+s4575	Para birimi: {v0}
+s4576	Fiyat: 0 ile 100.000 € arasında, tam sent olarak
+s4577	Fiyat: 0 (ücretsiz) veya en az {v0} €
+s4578	Etkinlik başına en fazla {v0} bilet türü
+s4579	Adet: tam sayı
+s4580	Lütfen en az bir bilet seçin
+s4581	Sipariş başına en fazla {v0} bilet
+s4582	Çalışanın bu alt hesaba erişimi yok
+s4583	Geçersiz son tarih
+s4584	Konuşma başka bir kişiye ait
+s4585	Destek talebinin bir kişisi yok, lütfen önce bir kişi atayın
+s4586	Birleştirilecek destek talepleri eksik
+s4587	Todoist kurulmadı veya kapalı
+s4588	ManyChat arayüzü kişi listesi vermiyor, kişiler dışa aktarma dosyasıyla gelir (“Dışa aktarma dosyası yükle” sekmesi)
+s4589	Bu bölüme erişiminiz yok
+s4590	Yalnızca kendi değişikliklerinizi geri alabilirsiniz. Yönetici her şeyi geri alabilir
+s4591	Bu kaydın süresi doldu, artık geri yüklenemez
+s4592	Bu zaten geri alındı
+s4593	Bu değişiklik geri alınamaz
+s4594	İlişkili bir kayıt artık yok (örn. kişi silindi). Önce onu geri yükleyin
+s4595	Geri yüklenemiyor: bu arada aynı değerlere sahip bir kayıt oluştu
+s4596	“{v0}” bu değişiklikten sonra yeniden değiştirildi. Yine de geri yüklensin mi?
+s4597	Yalnızca yöneticiler kalıcı olarak silebilir
+s4598	Bu, çöp kutusunda değil
+s4599	Önceki hâli artık otomasyonun sürüm geçmişinde yok (son 50 sürüm saklanır)
+s4600	Wiki sayfası kalıcı olarak silindi
+s4601	Panonun yedeklenen hâli artık yok (sürüm geçmişi son 30 otomatik yedeği saklar)

@@ -1,0 +1,229 @@
+s2184	Stripe bir ödeme sayfası döndürmedi
+s2185	Geçersiz oturum
+s2186	Henüz bir ödeme hesabı yok, önce bir abonelik alın.
+s2187	Abonelik zaten sona erdi
+s2188	Abonelik zaten başladı. Deneme süresi yalnızca devam ederken uzatılabilir.
+s2189	Devam eden bir Stripe aboneliği var. Lütfen önce aboneliği sonlandırın (müşteri: iptal eder, veya Stripe panelinden), ardından paketi hediye edin.
+s2190	Müşteri destek erişimine onay vermedi (Ayarlar → Bulut hesabı → Destek erişimi).
+s2191	Onaylamak için firma adını aynen yazın
+s2192	Gönderen alt hesap bulunamadı
+s2193	Metin çok kısa
+s2194	Metin çok uzun
+s2195	Kayıt bulunamadı
+s2196	Yalnızca ödemesi olan başarısız kayıtlar yeniden denenebilir
+s2197	Bu alan adı, bu alt hesabın hiçbir web sitesine atanmadı
+s2198	Bekleme listesi modu: bulut paketleri yalnızca mevcut bulut müşterileri içindir. Yeni bulut hesapları ve ödemeler engellendi.
+s2199	Bu hesap bir bulut paketine ait değil
+s2200	Bu giriş tek bir müşteri hesabına aittir, yönetim ajansınızdadır.
+s2201	Bunu yalnızca hesap sahibi yapabilir
+s2202	Depolama sınırına ulaşıldı: paketiniz medya için {v0} MB içerir (adil kullanım). Dosya silin veya daha fazlası için bize yazın.
+s2203	Bu müşteri hesabı desteğe açılmadı. Müşteri erişimi Ayarlar → Bulut hesabı altından açar.
+s2204	Bulut modunda bu liste yalnızca tek bir alt hesabı gösterir: lütfen birini seçin (müşteri verileri ayrıdır).
+s2205	Bu yalnızca arayüzde giriş yaparak yapılabilir, anahtarla yapılamaz.
+s2206	Bilgi belleğini ajans kendisi açar, lütfen oraya başvurun.
+s2207	Cognee kullanıcısının e-posta adresi eksik
+s2208	Cognee kullanıcısının şifresi eksik
+s2209	{v0} alt hesap hâlâ veri paylaşıyor ve {v1} kayıt/silme işlemi bekliyor. Önce orada belleği kapatıp “Cognee'deki verileri sil” seçeneğini kullanın, yoksa veriler sunucuda kalır ve artık silinemez.
+s2210	Önce Cognee sunucusunun adresini ve erişim bilgilerini girin.
+s2211	Önce ajansın Cognee sunucusunu kurun.
+s2212	Cognee'de hâlâ bu alt hesabın verileri var. Önce “Cognee'deki verileri sil”, sonra erişimi değiştirin. Veriler önceki Cognee kullanıcısına ait.
+s2213	Cognee'de hâlâ bu alt hesabın verileri var. Önce “Cognee'deki verileri sil”, sonra erişimi kaldırın.
+s2214	Bu alt hesapta bilgi belleği açık değil (Ayarlar → Bellek).
+s2215	Bu alt hesapta üyeler belleğe soru soramaz.
+s2216	Bu seçim için bellekte paylaşılan veri yok (veya bölümleriniz buna izin vermiyor).
+s2217	Cognee sunucusu henüz kurulmadı (Ajans → Entegrasyonlar → Kurulum).
+s2218	Cognee sunucusunda erişim denetimi yok. Bu giderilene kadar arama engellendi.
+s2219	Belleğe çok fazla soru soruldu, lütfen biraz bekleyin.
+s2220	Bu alt hesapta “Belleğe alınan notlar” onaylı değil (Ayarlar → Bellek).
+s2221	Belleğe not alma yetkiniz yok (Ayarlar veya Wiki).
+s2222	Belleğe alınan notlar için erişim yok.
+s2223	Not bulunamadı
+s2224	Bilgi belleği açık değil.
+s2225	Cognee sunucusu henüz kurulmadı.
+s2226	Lütfen onaylayın (confirm: true). Cognee'deki veriler kalıcı olarak silinecek.
+s2227	Önce paylaşımı sonlandırın: {v0}
+s2228	Bu bölüm sizin veya paketiniz için erişime açık değil
+s2229	Kanal bulunamadı
+s2230	Mesaj bulunamadı
+s2231	Sayfa bulunamadı
+s2232	Grup bulunamadı
+s2233	Meydan okuma bulunamadı
+s2234	Karşılama gönderisinin kanalı bulunamadı
+s2235	“Buradan başlayın” gönderisi bulunamadı
+s2236	Satış ortaklığı programı bulunamadı
+s2237	Yalnızca grup üyeleri yönetici veya moderatör olabilir
+s2238	Video: yükleme tamamlanmadı veya size ait değil
+s2239	Video: ya link ya da dosya
+s2240	Bu grupta video yükleme kapalı, lütfen bir link ekleyin.
+s2241	Anket bulunamadı
+s2242	Bu grupta yükleme kapalı
+s2243	Sayfa çok uzun süre açık kaldı. Lütfen yeniden yükleyin.
+s2244	Yükleme bulunamadı
+s2245	Rozet bulunamadı
+s2246	Grup başına en fazla 60 rozet olabilir
+s2247	Puan: -10000 ile 10000 arasında bir sayı (0 olamaz)
+s2248	Bu kişi grubun üyesi değil
+s2249	Avantaj bulunamadı
+s2250	Grup başına en fazla 100 avantaj olabilir
+s2251	Bu avantaj bir indirme değil
+s2252	Toplu duyuru bulunamadı
+s2253	Yalnızca planlanmış toplu duyurular geri çekilebilir
+s2254	Lütfen listedeki kişilerle iletişime geçme ve bilgilerini saklama hakkınız olduğunu onaylayın (örn. topluluğunuza kendileri katıldıkları için)
+s2255	İçe aktarılacak bir şey yok. Tüm satırlar geçersiz, yinelenen veya zaten üye
+s2256	Bu istek artık açık değil
+s2257	Bu katılım linki geçersiz veya süresi doldu, lütfen katılımı yeniden başlatın
+s2258	Bu ürün seçilen üyeliğe ait değil
+s2259	Bu katılım artık açık değil
+s2260	Bu davet linki tükendi, lütfen link olmadan katılın
+s2261	Bu seviyede hâlâ {v0} üye veya açık istek var, lütfen bunun yerine devre dışı bırakın
+s2262	Kişi veya e-posta adresi belirtin
+s2263	Üyelik bulunamadı
+s2264	Bu üyelik aktif değil
+s2265	Bu üyelik zaten aktif
+s2266	Davet bulunamadı
+s2267	İndirim kodu bulunamadı
+s2268	Üye alanı kullanılamıyor
+s2269	Lütfen bir kanal seçin.
+s2270	Bu kanal sizin için hâlâ kilitli.
+s2271	Böyle bir üye alanı yok
+s2272	Simge bulunamadı
+s2273	Bildirimler bu sunucuda kurulmadı
+s2274	Link https:// ile başlamalı (örn. Zoom veya Jitsi)
+s2275	{v0}: geçersiz tarih
+s2276	Kurs bulunamadı
+s2277	Kanal bu gruba ait değil
+s2278	Başlangıç eksik
+s2279	Boyut: {v0} veya bir sayı
+s2280	Sorumlu: kullanıcının bu alt hesaba erişimi yok
+s2281	Ad veya alan adı belirtin
+s2282	{v0} alan adı zaten “{v1}” firmasına ait
+s2283	Firma bulunamadı
+s2284	Ad boş olamaz
+s2285	{v0} alan adı zaten “{v1}” firmasına ait. Firmalar birleştirilsin mi?
+s2286	Aynı anda en fazla 20.000 satır
+s2287	Ad, alan adı veya web sitesi sütunu eksik
+s2288	Companion bir kişiye bağlıdır, lütfen giriş yapın.
+s2289	Gerçek zamanlı ses için API anahtarlı bir “Google Gemini” bağlantısı oluşturun (Ayarlar → AI sağlayıcıları).
+s2290	Zaten süren bir gerçek zamanlı görüşme var.
+s2291	Şu anda çok fazla gerçek zamanlı görüşme var, lütfen birazdan tekrar deneyin.
+s2292	Bu bağlantı yok veya sesli çıktı veremiyor
+s2293	Check-in bulunamadı
+s2294	ids: seçilen firmaları belirtin
+s2295	Composio modülü yüklü değil.
+s2296	AI asistanı yüklü değil.
+s2297	Yapay zeka için henüz hiçbir uygulama işlemi onaylanmadı (Uygulamalar → Composio → AI ve MCP).
+s2298	tool eksik (mode=search sonucundaki slug)
+s2299	mode connections, search veya execute olmalı
+s2300	Tetikleyici bulunamadı
+s2301	Bu uygulama bu alt hesapta bağlı değil (Uygulamalar → Composio → Bağla).
+s2302	Olay başka bir uygulamaya ait.
+s2303	Ayarlar uymuyor: {v0}
+s2304	Composio API anahtarı doğru görünmüyor (Composio → Settings → API Keys).
+s2305	{v0} işlemi AI ve MCP için onaylanmadı (Uygulamalar → Composio → AI ve MCP).
+s2306	{v0} bu alt hesapta bağlı değil (Uygulamalar → Composio → Bağla).
+s2307	{v0} için girdiler uymuyor: {v1}
+s2308	Composio bir webhook secret döndürmedi.
+s2309	Henüz Composio API anahtarı girilmedi.
+s2310	Uygulamalar yalnızca tarayıcıda giriş yapılmışken bağlanabilir.
+s2311	{v0} için bağlantı gerekmez, işlemler hemen çalışır.
+s2312	Composio'da {v0} için hazır bir giriş yok. Composio panelinde “Auth Configs” altında bir tane oluşturun (örn. kendi OAuth uygulamanızla) ve tekrar deneyin.
+s2313	{v0} işlemi AI ve MCP için onaylanmadı.
+s2314	Google Sheets bağlı değil (Uygulamalar → Doğrudan bağlantılar).
+s2315	Ajansın Google OAuth uygulaması eksik (Ajans → Entegrasyonlar).
+s2316	Google erişiminin süresi doldu veya erişim geri çekildi, lütfen Google Sheets'i yeniden bağlayın.
+s2317	Bağlama yalnızca tarayıcıda giriş yapılmışken yapılabilir.
+s2318	Ajans henüz bir Google OAuth uygulaması eklemedi (Ajans → Entegrasyonlar).
+s2319	Geçersiz tablo linki veya ID
+s2320	Google bir tablo oluşturmadı.
+s2321	İlk satırda “E-posta” veya “Telefon” sütunu bulunamadı.
+s2322	Önce erişim bilgilerini kaydedin.
+s2323	Anahtar: harf, rakam ve : _ . - /
+s2324	Lütfen kanıtı belirtin (örn. “12.03. tarihinde telefonda onay verdi”). Kanıtsız bir rıza değersizdir
+s2325	Bu onay artık açık değil
+s2326	E-posta gönderilemedi (kişinin e-posta adresi yok veya gönderim kurulmadı)
+s2327	ids: seçilen kişileri belirtin
+s2328	name: dosya adı eksik
+s2329	Dosya türüne izin verilmiyor (görseller, PDF, metin, CSV, Word, Excel, PowerPoint, OpenDocument)
+s2330	Dosya çok büyük (en fazla {v0} MB)
+s2331	İçerik dosya türüne uymuyor
+s2332	Not bu kişiye ait değil
+s2333	Kişi başına en fazla {v0} dosya
+s2334	Kişi belgeleri için depolama alanı dolu
+s2335	Dosyayı yalnızca yükleyen kişi değiştirebilir
+s2336	Dosyayı yalnızca yükleyen kişi silebilir
+s2337	“{v0}” alanı sizin için gizli, değiştiremezsiniz
+s2338	Geçersiz anahtarlar
+s2339	Kişi bildirimlere izin vermedi
+s2340	Link https:// ile başlamalı
+s2341	Ulaşılabilen cihaz yok (bildirim aboneliği iptal edildi)
+s2342	Ad, e-posta veya telefon belirtin
+s2343	Anahtarda yalnızca a-z, 0-9 ve _ olabilir
+s2344	Bu anahtar zaten var
+s2345	Abonelikten çıkma linki geçersiz
+s2346	Gönderimden sonra imzacılar artık değiştirilemez
+s2347	En fazla {v0} imzacı
+s2348	İmzacı {v0}: geçersiz
+s2349	İmzacı {v0}: e-posta adresi eksik veya geçersiz
+s2350	İmzacı {v0}: bu e-posta adresi zaten listede
+s2351	İmzacı bulunamadı
+s2352	İmza sırası şu anda bu kişide değil
+s2353	Bu sözleşme tamamlandı
+s2354	Birden fazla imzacılı sözleşmeler e-postayla gönderilir
+s2355	Bu sözleşme, imzacıların kişisel linkleri üzerinden imzalanır
+s2356	Bu sözleşme zaten tamamlandı
+s2357	Sıra henüz sizde değil. İmzalayabileceğiniz zaman size e-posta göndereceğiz
+s2358	Zaten yanıt verdiniz
+s2359	Lütfen imzayı onaylayın
+s2360	İmza eksik
+s2361	İmzalanan sözleşmeler değişmeden kalır
+s2362	Gönderimden sonra metin artık değiştirilemez. Yenisini oluşturun veya iptal edin
+s2363	Yalnızca taslak veya iptal edilmiş sözleşmeler silinebilir
+s2364	Önce bir kişi seçin
+s2365	Şifre çok uzun
+s2366	Çok fazla deneme, lütfen biraz bekleyin
+s2367	Bu hesap için çok fazla başarısız deneme, lütfen 15 dakika sonra tekrar deneyin
+s2368	Çok fazla başarısız deneme, lütfen 15 dakika sonra tekrar deneyin
+s2369	Bu e-posta zaten kullanılıyor
+s2370	Kendi yönetici rolünüzü kaldıramazsınız
+s2371	Kendinizi silemezsiniz
+s2372	Son alt hesap silinemez
+s2373	API anahtarlarıyla anahtar oluşturulamaz
+s2374	URL http(s):// ile başlamalı
+s2375	İndirim kodları yalnızca tek seferlik ürünlerde geçerlidir
+s2376	İndirim: sent cinsinden tutar eksik
+s2377	Adet: 1 ile {v0} arası
+s2378	Geçerlilik: 0 (sınırsız) ile 3650 gün arası
+s2379	Yapay zeka kullanılabilir bir kurs taslağı vermedi, lütfen tekrar deneyin
+s2380	Kurs taslağı eksik veya boş
+s2381	Kohort bulunamadı
+s2382	Ders bulunamadı
+s2383	Yalnızca ekibin kendi yanıtları değiştirilebilir
+s2384	Öğrenme yolu bulunamadı
+s2385	Kişi veya geçerli bir e-posta belirtin
+s2386	Öğrenme yolunda henüz kurs yok
+s2387	Topluluk grubu bulunamadı
+s2388	Bu kohort dolu
+s2389	Video bulunamadı
+s2390	Geçersiz süre
+s2391	Görsel 2 MB'tan büyük
+s2392	Dosya içeriği görsel türüne uymuyor
+s2393	ffmpeg olmadan videodan kapak görseli alınamaz, bir görsel yükleyin.
+s2394	ffmpeg videodan görsel alamadı
+s2395	Altyazı dosyası {v0} KB'tan büyük
+s2396	Altyazı bulunamadı
+s2397	İndirme dosyası bulunamadı
+s2398	Video URL'si https:// ile başlamalı
+s2399	Video bulunamadı veya yüklemesi henüz tamamlanmadı
+s2400	Bu adres zaten kullanılıyor
+s2401	Modül bulunamadı
+s2402	Modül bu kursa ait değil
+s2403	Ders bu kursa ait değil
+s2404	Önizleme kullanılamıyor
+s2405	Taksitli ödeme yalnızca tek seferlik ürünlerde vardır (abonelikte yoktur)
+s2406	Ürün başına en fazla 6 plan
+s2407	Plan bulunamadı
+s2408	Satın alma bulunamadı
+s2409	Satın almaya henüz bir kişi atanmadı
+s2410	Bu plan zaten sona erdi
+s2411	Böyle bir ödeme planı (artık) yok
+s2412	Taksitli ödeme yalnızca tek seferlik ürünlerde vardır

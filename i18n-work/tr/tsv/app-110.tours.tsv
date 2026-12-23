@@ -29,7 +29,7 @@ a20905	Test modu
 a20906.one	{n} kanal
 a20906.other	{n} kanal
 a20907	otomatik atama
-a20908	E-posta → destek talebi
+a20908	E-posta → Destek talebi
 a20909	Yardım merkezi herkese açık
 a20910.one	Sorumlusu olmayan {n} açık destek talebi
 a20910.other	Sorumlusu olmayan {n} açık destek talebi
@@ -131,7 +131,7 @@ a21002	Google/Microsoft ile giriş (OAuth)
 a21003	OAuth uygulaması yok
 a21004	Posta kutusu senkronizasyonu (IMAP)
 a21005	Posta kutusu yok
-a21006	Supabase yansısı
+a21006	Supabase aynası
 a21007	Todoist senkronizasyonu
 a21008	SaaS modu (ajans Stripe'ı)
 a21009	Webhook signing secret eksik

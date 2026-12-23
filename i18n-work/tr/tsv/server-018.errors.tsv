@@ -1,0 +1,160 @@
+s4602	VIES'e şu anda ulaşılamıyor
+s4603	VIES {v0} durum koduyla yanıt verdi
+s4604	VIES'e ulaşılamıyor: {v0}
+s4605	Dil: {v0}
+s4606	Yönlendirme numarası: lütfen +49… biçiminde girin
+s4607	say geçersiz
+s4608	{v0} aracına burada izin verilmiyor
+s4609	args geçersiz
+s4610	args: bilinmeyen alan {v0}
+s4611	args.{v0} geçersiz
+s4612	args.{v0} çok uzun
+s4613	args.date geçersiz
+s4614	args.time geçersiz
+s4615	args.email geçersiz
+s4616	args.first_name geçersiz
+s4617	args.last_name geçersiz
+s4618	{v0}: args.{v1} eksik
+s4619	Teknik hata
+s4620	Hata
+s4621	Bu AI bağlantısı artık yok veya bunu yapamıyor, lütfen Ayarlar → AI sağlayıcıları altından kontrol edin
+s4622	Metin çok uzun (en fazla {v0} karakter)
+s4623	Bu bir ses kaydı değil (izin verilenler: WebM, Ogg, MP3, WAV, M4A, FLAC)
+s4624	{v0}: lütfen sağlayıcının model ID'sini kullanın (harf, rakam, . _ - : / @ +).
+s4625	{v0}: geçersiz karakterler
+s4626	{v0}: lütfen de veya de-DE gibi bir dil kodu girin
+s4627	Aktarım: otomatik, canlı yayın veya kayıt turları
+s4628	{v0}: {v1} ile {v2} arasında bir sayı bekleniyor
+s4629	{v0}: Otomatik bir webinar “canlı” olarak adlandırılamaz (yanıltıcı reklam, § 5 UWG). Örneğin “Otomatik webinar” veya “Webinar” kullanın.
+s4630	{v0}: lütfen https:// ile başlayan tam bir adres girin
+s4631	{v0}: yalnızca https:// ile başlayan adreslere izin verilir
+s4632	{v0}: erişim bilgileri adrese yazılmaz
+s4633	{v0} numaralı anket: soru eksik
+s4634	{v0} numaralı anket: en az iki yanıt gerekir
+s4635	{v0} numaralı mesaj: metin eksik
+s4636	Teklif: hedef eksik
+s4637	Teklif: hedef bir ürün, form veya link olmalı
+s4638	Teklif: lütfen bir ürün seçin
+s4639	Teklif: lütfen bir form seçin
+s4640	Teklif: lütfen bir link girin
+s4641	Teklif: başlık veya metin eksik
+s4642	Bu webinar henüz yayınlanmadı
+s4643	Kişinin e-posta adresi yok, adres olmadan onay gönderilemez
+s4644	Bu webinar için “Anında başlat” ayarlanmadı
+s4645	Şu anda randevu alınabilecek bir oturum yok
+s4646	Bu oturum artık yok, lütfen başka birini seçin
+s4647	Maalesef bu oturum dolu, lütfen başka birini seçin
+s4648	Kayıt artık kullanılamıyor
+s4649	Bu webinarda sorular kapalı
+s4650	Soru çok uzun (en fazla 1000 karakter)
+s4651	Zaten çok soru sordunuz, ekip size dönüş yapacak
+s4652	Sonraki soruyu sormadan önce lütfen biraz bekleyin
+s4653	Lütfen bir yanıt seçin
+s4654	Bu ankette yalnızca bir yanıt verilebilir
+s4655	Girdi geçerli bir JSON değil.
+s4656	Girdi çok büyük.
+s4657	Bu özellik için “{v0}” yetkiniz yok.
+s4658	Bu özellik eklentilere veri sağlamıyor.
+s4659	Yanıt çok büyük, lütfen limit/offset ile filtreleyin.
+s4660	“key”: a-z, 0-9 ve . _ : -, en fazla 80 karakter.
+s4661	Değer çok büyük (en fazla {v0} KB).
+s4662	Eklentinin depolama alanı dolu (en fazla {v0} anahtar).
+s4663	Eklentinin depolama alanı dolu.
+s4664	“prompt” eksik.
+s4665	“prompt” çok uzun (en fazla 20.000 karakter).
+s4666	Eklenti bugün yapay zekayı yeterince kullandı, lütfen bir saat sonra tekrar deneyin.
+s4667	Dosya çok büyük.
+s4668	Bu geçerli bir JSON dosyası değil.
+s4669	Bu bir eklenti paketi değil (format “gohigh-plugin” eksik).
+s4670	Bu paketin biçimi {v0}, desteklenen biçim: {v1}.
+s4671	Pakette sürüm yok.
+s4672	Paketteki manifest geçersiz: {v0}
+s4673	{v0} metin olmalı.
+s4674	{v0} geçerli bir JSON değil.
+s4675	Plan bir nesne değil.
+s4676	Aşama eksik (1 veya 2).
+s4677	Özet eksik.
+s4678	Manifest eksik.
+s4679	Karar eksik.
+s4680	Teknik tanım eksik.
+s4681	Sürüm bu eklentiye ait değil.
+s4682	Bu sürüm kontrolden geçmedi ve etkinleştirilemez.
+s4683	Bu sürüm yeni yetkiler istiyor. Paylaşılan bir eklentide bunu yalnızca bir yönetici onaylar.
+s4684	Eklenti bulunamadı.
+s4685	Eklentinin etkin bir sürümü yok.
+s4686	Bu sürüm geri yüklenemez.
+s4687	Geri dönülebilecek, kontrolden geçmiş eski bir sürüm yok.
+s4688	Eklentiler için sunucu mantığı kapalı (politika).
+s4689	Betikler politika gereği kapalı, yalnızca bildirimsel eklentiler çalışır.
+s4690	Betik sandbox'ı bu sunucuda kullanılamıyor: {v0}
+s4691	Bu eklentinin sunucu mantığı yok.
+s4692	“{v0}” eksik veya geçersiz.
+s4693	“{v0}” eksik.
+s4694	“{v0}” sayı olmalı.
+s4695	“{v0}” şunlardan biri olmalı: {v1}.
+s4696	“{v0}” lütfen tarih olarak girin: 2025-01-31 veya 2025-01-31T09:00:00Z.
+s4697	“custom” nesne olmalı.
+s4698	“{v0}” özel alanı: yalnızca a-z, 0-9 ve _.
+s4699	“key” dahili nesne adıdır, örn. p_projekte.
+s4700	“query” eksik.
+s4701	“query” çok büyük.
+s4702	“{v0}” nesne olmalı.
+s4703	“{v0}” liste olmalı.
+s4704	Bilinmeyen yapı taşı “{v0}”, olası değerler: {v1}.
+s4705	“Kim oluşturabilir”: admins, team veya everyone.
+s4706	Geçersiz host: {v0} (yalnızca ad, örn. cdn.example.com).
+s4707	Güvenilen anahtarları liste olarak girin.
+s4708	Anahtar ID'si: 2–40 karakter (a-z, 0-9, . _ -).
+s4709	“{v0}” anahtar ID'si iki kez var.
+s4710	“{v0}” açık anahtarı geçerli bir Ed25519 anahtarı değil (base64 veya PEM).
+s4711	Lütfen depoyu sahip/ad biçiminde girin, örn. acme/gohigh.
+s4712	GitHub erişimi için alt hesap bulunamadı.
+s4713	Sandbox başlatılamadı: {v0}
+s4714	Sandbox beklenmedik şekilde sonlandı ({v0}).{v1}
+s4715	Paketteki imza eksik, paket yüklenmeyecek.
+s4716	İmza içerikle eşleşmiyor: paket imzalandıktan sonra değiştirilmiş veya sahte. Yüklenmeyecek.
+s4717	{v0} sürümü zaten var.
+s4718	Geçersiz manifest: {v0}
+s4719	Başlık çok uzun (en fazla {v0} karakter)
+s4720	Sayfa çok uzun (en fazla {v0} karakter)
+s4721	Üst sayfa bulunamadı
+s4722	Sayfa bu arada {v0} tarafından değiştirildi (sürüm {v1}). Lütfen yenileyin veya “Üzerine yaz” ile kendi halinizi koruyun.
+s4723	Bir sayfa kendisinin veya alt sayfalarının altında olamaz
+s4724	Çalıştırma başına {v0} adım sınırına ulaşıldı (sonsuz döngü mü?), çalıştırma durduruldu
+s4725	Bir iş akışı kendi hata iş akışı olamaz
+s4726	Hata iş akışı bulunamadı
+s4727	Yalnızca durmuş (başarısız) çalıştırmalar yeniden denenebilir
+s4728	İş akışı aktif değil, önce etkinleştirin, sonra yeniden deneyin
+s4729	Bu API anahtarının kullanıcısı artık yok
+s4730	Bu API anahtarının kullanıcısının artık alt hesaba erişimi yok
+s4731	Anahtarlar bir kullanıcıya yalnızca giriş yapılmışken bağlanabilir
+s4732	Bu kullanıcının alt hesaba erişimi yok
+s4733	Anahtarları yöneticilere yalnızca ajans yöneticileri bağlayabilir
+s4734	Bu kullanıcının sizde olmayan bölümlere erişimi var
+s4735	since: son yanıttaki cursor veya "latest"
+s4736	Tarih: YYYY-MM-DD veya ISO zamanı
+s4737	Takip tarihi en fazla 5 yıl sonrası olabilir
+s4738	state: due, waiting veya all
+s4739	file.data: Base64
+s4740	Posta kutusu: {v0}
+s4741	çalışıyor
+s4742	Konuşmalar
+s4743	Takvimler
+s4744	Kişiler
+s4745	Görevler ve projeler
+s4746	Kampanyalar ve şablonlar
+s4747	Otomasyonlar
+s4748	Huniler ve siteler
+s4749	Kurslar ve üye alanı
+s4750	Formlar
+s4751	Faturalar ve ürünler
+s4752	Değerlendirmeler
+s4753	Destek (destek talepleri, bilgi bankası, anketler)
+s4754	Canvas (beyaz tahtalar ve tasarım)
+s4755	Muhasebe (belgeler, muhasebe kayıtları, raporlar)
+s4756	Stok ve satın alma
+s4757	Personel (çalışanlar, devamsızlıklar)
+s4758	Wiki ve belgeler
+s4759	Ekip sohbeti
+s4760	Office (belgeler, e-tablolar, sunumlar, PDF)
+s4761	Alt hesap ayarları

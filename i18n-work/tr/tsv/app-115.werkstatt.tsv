@@ -72,7 +72,7 @@ a21744	AI düzeltme turları
 a21745	Model kullanılamaz bir yanıt verirse veya bir kontrol başarısız olursa hata kendisine iletilir ve bu kadar kez daha deneyebilir (0–4). Sonrasında yapım, okunabilir bir mesajla durur; işlem günlüğü saklanır.
 a21746	Acil kapatma
 a21747	Hatalar
-a21748	dakika içinde
+a21748	Süre (dakika)
 a21749	Tüm çağrılara oranı (0,1–1)
 a21750	Ortalama yanıt süresi (ms, 0 = kapalı)
 a21751	en erken … çağrı sonra

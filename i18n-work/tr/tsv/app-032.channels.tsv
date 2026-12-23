@@ -95,10 +95,10 @@ a7507	Tanıtım ve sosyal bildirimleri (Gmail kategorileri) atla
 a7508	Yeni gelen postalar otomasyonları başlatır (“Mesaj alındı”)
 a7509	Hangi posta hangi alt hesaba gider
 a7510	Kişisel posta kutuları yalnızca bir kuralla eşleşeni (ilk eşleşen kural geçerli) veya geri kalan her şeyi varsayılan alt hesaba aktarır. Böylece CRM'e özel hiçbir şey girmez.
-a7511	Adres şu
-a7512	Alan adı şu
-a7513	Konu şunu içerir
-a7514	Metin şunu içerir
+a7511	Adres eşittir
+a7512	Alan adı eşittir
+a7513	Konu içerir
+a7514	Metin içerir
 a7515	örn. musteri.com
 a7516	Kuralı kaldır
 a7517	+ Kural

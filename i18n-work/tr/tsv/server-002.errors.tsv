@@ -1,0 +1,374 @@
+s299	Haftanın günleri liste olarak verilmeli
+s300	Rıza kuralı: “rıza defteri” veya “sıkı”
+s301	“{v0}” sonucu iki kez var
+s302	“{v0}” sonucu: bilinmeyen tür
+s303	Baz faiz oranı: yüzde −2 ile 20 arası
+s304	Mod: off, approval veya auto
+s305	Alanlar eksik
+s306	İki alan aynı ID değerine sahip: “{v0}”
+s307	Değişkenler: liste bekleniyor
+s308	Sonuçlar: liste bekleniyor
+s309	“{v0}”: en az {v1}
+s310	{v0}: renk #rrggbb biçiminde olmalı
+s311	Seed: 0 veya daha büyük bir tam sayı
+s312	Kie uç noktası: /api/v1/veo/generate gibi bir yol belirtin
+s313	Sorgu yolu: /api/v1/veo/record-info gibi bir yol belirtin
+s314	Kod: 6 ile 32 arası harf ve rakam
+s315	Ağırlıklar 0 ile 100 arasında olmalı
+s316	En az bir sinyalin ağırlığı olmalı
+s317	En az bir açık aşama
+s318	Ayarlar eksik
+s319	“{v0}” adım ID'si iki kez var
+s320	Resmi tatiller liste olarak verilmeli
+s321	A/B testi: en az iki varyant (A ve B)
+s322	Gün: 1 veya daha büyük bir tam sayı belirtin
+s323	Segment: bilinmeyen koşul “{v0}”
+s324	“{v0}” WhatsApp şablonu: {v1}
+s325	En az bir işlem
+s326	{v0}: {v1} ile {v2} arasında bir sayı
+s327	{v0}: sayı bekleniyor
+s328	Durum: aktif, duraklatıldı, tamamlandı veya arşivlendi
+s329	Saatlik ücret: 0 ile 10.000.000 sent arası
+s330	Projede en az bir “Tamamlandı” durumu olmalı
+s331	Kategori: todo, active veya done
+s332	Sıra: her durumu tam bir kez belirtin
+s333	Sıra: her bölümü tam bir kez belirtin
+s334	Başlangıç ayı YYYY-AA biçiminde
+s335	Bitiş ayı YYYY-AA biçiminde
+s336	Ay YYYY-AA biçiminde
+s337	Kontrol listeleri: liste bekleniyor
+s338	Süre: sayı bekleniyor
+s339	Bitiş veya süre belirtin
+s340	Süre (dakika veya saat) ya da başlangıç ve bitiş belirtin
+s341	En az bir dakika
+s342	Süre bir dakika ile 24 saat arasında olmalı
+s343	Karar: approve, reject veya reopen
+s344	Dönem: bitiş başlangıçtan önce
+s345	Postiz ({v0}): {v1}
+s346	Tutar sınırı: 0 veya daha yüksek sent
+s347	İndirim sınırı: %0 ile %100 arası
+s348	Rol: admin, leitung, finance veya team_lead
+s349	Tutar veya indirim sınırı belirtin
+s350	Kendi teklifinizi ikinci bir kişi onaylar
+s351	Talimat türü: RCUR (yinelenen) veya OOFF (tek seferlik)
+s352	“{v0}”: 1 ile 5 yıldız arası
+s353	Ayarlar: nesne bekleniyor
+s354	Filtre: bir nesne belirtin
+s355	Ödeme: none, full veya deposit
+s356	Sorular liste olarak verilmeli
+s357	Grupların ve derslerin süresi sabittir
+s358	Zoom katılım linki göndermedi
+s359	Atama: kişiler liste olarak verilmeli
+s360	Resmi tatiller liste olarak (YYYY-AA-GG)
+s361	Bilinmeyen durum (open, waiting veya closed)
+s362	İptal edildi: {v0}, {v1}
+s363	“{v0}”: satış bitişi satış başlangıcından önce
+s364	Bilet türleri: liste bekleniyor
+s365	Geri alma: bilinmeyen tür “{v0}”
+s366	Geri yükleme başarısız: {v0}
+s367	Takvimler liste olarak verilmeli
+s368	say, action, args alanları bekleniyor
+s369	Konuşma hızı: 0,5 ile 2 arası
+s370	Telefon: Twilio veya kendi sağlayıcınız
+s371	Yanıta kadar duraklama: 300 ile 2500 ms arası
+s372	{v0}: liste bekleniyor
+s373	Anketler: liste bekleniyor
+s374	Anket {v0}: nesne bekleniyor
+s375	Otomatik mesajlar: liste bekleniyor
+s376	Mesaj {v0}: nesne bekleniyor
+s377	Hatırlatma {v0}: nesne bekleniyor
+s378	Teklif: nesne bekleniyor
+s379	Ayarlar: nesne bekleniyor
+s380	Kayıt: nesne bekleniyor
+s381	Oda: nesne bekleniyor
+s382	Hatırlatmalar: nesne bekleniyor
+s383	Toplantı kaydı: nesne bekleniyor
+s384	Etiketler: nesne bekleniyor
+s385	Adım {v0} ({v1}): {v2}
+s386	Alt hesap başına bütçeleri nesne olarak belirtin.
+s387	İzin verilen host adlarını liste olarak belirtin.
+s388	Sunucu mantığı: script, declarative veya off.
+s389	Model ailelerini liste olarak belirtin.
+s390	En az bir adım
+s391	Bu adım için bir kişi gerekir
+s392	grant: member, remove, tier, badge veya points
+s393	Zoom: Account ID, Client ID ve Client Secret girin
+s394	Zoom: erişim bilgileri eksik (Uygulamalar → Doğrudan bağlantılar)
+s395	Zoom: yanıtta katılım linki yok
+s396	Teams yanıtı: {v0}{v1}
+s397	Trello: API key ve token girin
+s398	Trello: API key ve token eksik (Uygulamalar → Doğrudan bağlantılar)
+s399	Kural: bilinmeyen tür ({v0})
+s400	Kural: asgari değer belirtin
+s401	action: list, create, update, delete, events veya test
+s402	En az bir buton
+s403	Puan: 0 dışında bir tam sayı
+s404	Fatura türü: standard, partial veya final
+s405	“{v0}” eklentisi: {v1}
+s406	action: list, summary, suggest veya reply
+s407	action: list, reply, hide veya suggest
+s408	Twilio erişim bilgileri eksik
+s409	En az bir kalem belirtin
+s410	Vurgu rengi #rrggbb biçiminde olmalı
+s411	Gizlenen bölümler liste olarak verilmeli
+s412	“{v0}” widget'ı için label ve description gerekir
+s413	“{v0}” widget'ı: bilinmeyen kategori “{v1}”
+s414	Seviye {v0} için seviye {v1} değerinden daha fazla puan gerekir
+s415	En az bir saat
+s416	Rol: Business Developer veya Asistan
+s417	5 ile 1440 dakika sonra yanıtsız sayılır
+s418	Bir bölümde 1 ile 3 arası sütun olur
+s419	Erken ödeme indirimi: %0,01 ile %30 arası
+s420	Erken ödeme indirimi: süre tam gün olarak (1 ile 365 arası)
+s421	İzin verilen yöntemler: GET, POST, PUT, PATCH, DELETE veya *
+s422	FCM kimlik doğrulaması başarısız ({v0})
+s423	{v0}: {command, params} bekleniyor
+s424	{v0}: {range, values} bekleniyor
+s425	Aralıklar liste olarak verilmeli
+s426	Limitler nesne olarak verilmeli
+s427	{v0}: rengi #rrggbb biçiminde belirtin
+s428	Giriş reddedildi
+s429	En az iki kategori belirtin
+s430	Sıfıra bölme
+s431	Split testi için en az iki yol gerekir
+s432	{v0} {v1}{v2}: {v3} ({v4} denem{v5})
+s433	Düzen: nesne bekleniyor
+s434	En az bir panel belirtin
+s435	PDF çapraz referans tablosu okunamıyor
+s436	PDF kataloğu okunamıyor
+s437	Bilinmeyen tur
+s438	Hesap planı: skr03 veya skr04
+s439	Hesap numarası: 4 ile 8 arası rakam
+s440	Platform: meta veya google
+s441	Durum: paused veya active
+s442	Bilinmeyen platform
+s443	Yönetici hesabı ID'si: 10 rakam
+s444	daily_budget veya lifetime_budget belirtin
+s445	Bilinmeyen durum
+s446	Bilinmeyen saat dilimi
+s447	CLI: codex veya claude
+s448	Durduruldu.
+s449	add veya remove belirtin
+s450	bot_status: active veya paused
+s451	Bilinmeyen sağlayıcı
+s452	Bilinmeyen kullanım: {v0}
+s453	Sağlayıcı: anthropic veya openai
+s454	kind: domain veya code
+s455	content: generic veya preview
+s456	Bilinmeyen nesne türü: {v0}
+s457	Bilinmeyen nesne türü
+s458	Bilinmeyen kaynak
+s459	auto_apply: off veya layout
+s460	scope: personal veya shared
+s461	team_access: view veya edit
+s462	bp: md veya sm
+s463	Gelen çağrılar: bilinmeyen ayar
+s464	Bilinmeyen Twilio bölgesi
+s465	{v0} liste olarak verilmeli
+s466	Bilinmeyen varyant
+s467	to: task veya deal
+s468	Bilinmeyen şablon
+s469	Gün: 1 ile 90 arası
+s470	{v0}: evet veya hayır
+s471	Bilinmeyen veri türü: {v0}
+s472	Rol: admin veya moderator
+s473	Bilinmeyen işlem
+s474	İşlem: approve veya reject
+s475	Durum: visible veya hidden
+s476	Yaşam döngüsü aşaması: {v0}
+s477	status: done veya dismissed
+s478	Bilinmeyen firma
+s479	Bilinmeyen uygulama
+s480	Bilinmeyen uygulama olayı
+s481	Bilinmeyen işlem: {v0}
+s482	Bilinmeyen bağlantı
+s483	Bilinmeyen kanal
+s484	Bilinmeyen kişi
+s485	Bilinmeyen push hizmeti
+s486	from/body eksik
+s487	Kanal: email veya sms
+s488	Bilinmeyen akıllı liste
+s489	Bilinmeyen başlangıç şablonu
+s490	{v0}: bilinmeyen seçim
+s491	Bilinmeyen SNS topic
+s492	Bilet kodu: en az 10 karakter
+s493	Yüzde: 0 ile 100 arası.
+s494	Eşleştirme: {v0}
+s495	Vergi kimlik numarası: 11 rakam
+s496	İzin günü: 0 ile 60 arası
+s497	Haftalık saat: 0 ile 80 arası
+s498	Durum: active veya inactive
+s499	Devreden izin: 0 ile 120 gün arası
+s500	Düzeltme: -120 ile 120 gün arası
+s501	Tür: onboarding veya offboarding
+s502	decision: approved veya rejected
+s503	q: en az iki karakter
+s504	Profil: en16931 veya xrechnung
+s505	USt-IdNr. numaranız: {v0}
+s506	Ödeme vadesi: 0 ile 365 gün arası
+s507	Bilinmeyen vergi uygulaması
+s508	E-fatura biçimi: cii veya ubl
+s509	Bilinmeyen kategori
+s510	Durum: draft veya published
+s511	Bilinmeyen erişim seviyesi
+s512	Kişi kuralı: all veya known
+s513	Puan: 1 ile 5 yıldız arası.
+s514	contact_id veya contact belirtin
+s515	Bilinmeyen paket
+s516	Bilinmeyen kanal: {v0}
+s517	contact_id veya conversation_id belirtin
+s518	Bilinmeyen entegrasyon
+s519	Renk: {v0} veya boş
+s520	Bilinmeyen amaç
+s521	Bilinmeyen nesne
+s522	Bilinmeyen pipeline
+s523	status veya category belirtin
+s524	files: {v0} iki kez var
+s525	Bilinmeyen relay token
+s526	bilinmiyor
+s527	Biçim: png veya svg
+s528	Geçme sınırı: %1 ile %100 arası
+s529	scope: user veya team
+s530	Bilinmeyen sağlayıcı: {v0}
+s531	Bilinmeyen veri kaynağı
+s532	1 ile 5 yıldız arası
+s533	stage veya status belirtin
+s534	status: active veya paused
+s535	Ek süre: 0 ile 60 gün arası
+s536	{v0} için bir görsel gerekir
+s537	Bilinmeyen gönderim durumu
+s538	Kısa ad: en az 3 karakter
+s539	Bilinmeyen sistem e-postası
+s540	Bilinmeyen etiket
+s541	Beklenmeyen yanıt
+s542	assignee veya team_id belirtin
+s543	user_id veya team_id belirtin
+s544	Bilinmeyen ekip
+s545	Bilinmeyen destek talebi türü
+s546	Bilinmeyen alan adı
+s547	Düzen: sections veya projects
+s548	Yön: both veya push
+s549	Görevler: mine veya all
+s550	Varsayılan: auto veya off
+s551	Önce {v0} bağlantısını kurun
+s552	force: true veya false
+s553	Saklama süresi: 1 ile 365 gün arası
+s554	job_id veya url belirtin
+s555	Altyazı stili: {v0}
+s556	Yanlış job
+s557	status: draft veya published
+s558	Bilinmeyen işlem.
+s559	Reddedildi: {v0}
+s560	Reddedildi.
+s561	Kod adımı: {v0}
+s562	Bilinmeyen tür
+s563	format: md veya pdf
+s564	Bilinmeyen iş akışı
+s565	Bilinmeyen adım: {v0}
+s566	İptal edildi.
+s567	Bilinmeyen model
+s568	Bilinmeyen bot modu
+s569	reply boş
+s570	Süre: 5 ile 1440 dakika arası
+s571	{v0}: {v1} ile {v2} saat arası
+s572	elements: en az bir öğe
+s573	Görünen ad: en az 2 karakter
+s574	Gizlendi.
+s575	Hedef: en az 1 gün
+s576	Puan: 0 ile 1000 arası
+s577	Hatırlatma: saat 0 ile 23 arası
+s578	Görev: gün 1 ile {v0} arası
+s579	Bonus puan: 0 ile 1000 arası
+s580	Kural: {v0}
+s581	Tür: {v0}
+s582	Seviye: 1 ile {v0} arası
+s583	{v0}: 1 ile {v1} arası
+s584	Anket: en az iki yanıt
+s585	Taksit: 2 ile {v0} arası
+s586	Aralık: 1 ile 52 hafta arası
+s587	Aralık: 1 ile 12 ay arası
+s588	Soru {v0}: en az iki yanıt
+s589	İhtar seviyeleri: 1 ile 4 arası
+s590	Bilinmeyen yazı tipi
+s591	Kendi sağlayıcınız: {v0}
+s592	Süre: 1 ile {v0} saniye arası
+s593	Replicate: iptal edildi
+s594	{v0}: {v1} ile {v2} arası
+s595	{v0}: 0 ile 525600 dakika arası
+s596	Bilinmeyen atama
+s597	Seçim alanı: en az bir seçenek
+s598	Durum: active veya ended
+s599	Üslup: {v0}
+s600	Hitap: sie veya du
+s601	Doğrudan borçlandırma türü: CORE veya B2B
+s602	Talimat türü: RCUR veya OOFF
+s603	Strateji: availability veya equal
+s604	Dağıtım: even veya weighted
+s605	Atama: bilinmeyen mod
+s606	Atama: bilinmeyen kişi grubu
+s607	Resmi tatiller: YYYY-AA-GG biçiminde
+s608	Bilinmeyen destek talebi pipeline'ı
+s609	Bilinmeyen mod
+s610	action bilinmiyor
+s611	say boş
+s612	Seviye 1 için en az bir adım gerekir.
+s613	Adım {v0}: {v1}
+s614	Adımlar: {v0}
+s615	Bilinmeyen model ailesi: {v0}.
+s616	Coding ajanı: codex veya claude.
+s617	contact_id veya email belirtin
+s618	tier_id belirtin
+s619	{v0} yanıtı: {v1}{v2}
+s620	segment_id veya definition belirtin
+s621	Müşterinin USt-IdNr. numarası: {v0}
+s622	attempt_id veya submission_id belirtin
+s623	{v0} numarasına SMS: {v1}
+s624	page_id veya title belirtin
+s625	{v0} yanıtı: {v1}
+s626	Kişi eşleştirme: auto veya collective
+s627	Muhasebe kategorisi: 8f8664a8-fd86-11e1-a21f-0800200c9a66 gibi bir ID
+s628	{v0}: 0 ile 10.000 sent arası
+s629	Bilinmeyen veri türü
+s630	Bilinmeyen ajan
+s631	Bilinmeyen ses motoru
+s632	Bilinmeyen blok: {v0}
+s633	Bilinmeyen hedef alan: {v0}
+s634	Bilinmeyen entegrasyon: {v0}
+s635	Deneme süresi: 0 ile 365 gün arası
+s636	{v0}: {v1} ile {v2} arası
+s637	Bilinmeyen hesaplama türü {v0}
+s638	Bilinmeyen işlem {v0}
+s639	Bilinmeyen arama {v0}
+s640	{v0}: boş kayıt
+s641	PDF'te startxref yok
+s642	PDF'te trailer yok
+s643	Veri anahtarı 32 bayt (64 Hex karakteri) uzunluğunda olmalı
+s644	Bilinmeyen veri anahtarı, data.key.previous eksik olabilir mi?
+s645	Mühürlenmiş bir değer değil
+s646	Sunucu yoğun, lütfen birazdan tekrar deneyin
+s647	Dahili hata: DATEV dışa aktarımında satır uzunluğu
+s648	Geçersiz istek (state eşleşmiyor)
+s649	Ajansın Meta uygulaması eksik
+s650	Lütfen bağlanırken reklam yetkilerine izin verin (ads_management ve ads_read)
+s651	Ajansın Google uygulaması eksik
+s652	Lütfen bağlanırken Google Ads erişimine izin verin
+s653	Google kalıcı erişim vermedi, lütfen yeniden bağlayın
+s654	“{v0}” sahibinin artık bu alt hesaba erişimi yok.
+s655	Ajan bulunamadı (iş akışı adımında bir ajan seçin)
+s656	Görev tanımı eksik
+s657	Alanı custom.<alan-anahtarı> biçiminde belirtin
+s658	{v0} alanı burada kullanılamaz
+s659	ChatGPT aboneliği yalnızca api.openai.com için kullanılabilir.
+s660	associations.cascade: geçersiz ad
+s661	associations: “{v0}” türü geçersiz (p_ özel nesnelere ayrılmıştır)
+s662	{v0} kişi ID'si döndürmedi
+s663	Lexware Office belge ID'si döndürmedi
+s664	sevDesk: “ilgili kişi” için kullanıcı bulunamadı
+s665	sevDesk ID döndürmedi
+s666	sevDesk: kullanıcı bulunamadı
+s667	Geçerli bir adres değil: {v0}
+s668	Yalnızca takvim adresleri (https://- veya webcal://-Adressen)
+s669	Dahili adreslere izin verilmiyor
+s670	Takvim çok büyük
+s671	iCal dosyası değil
+s672	Lütfen genel işlem koşullarını okuyup kabul ettiğinizi onaylayın.

@@ -1,0 +1,257 @@
+s3644	Gönderen numarası: bir Twilio numarası veya doğrulanmış kendi numaranız
+s3645	Çok fazla istek, lütfen bir dakika bekleyin
+s3646	{v0}: bu bağlantı yok veya bunu yapamıyor (Ayarlar → AI sağlayıcıları).
+s3647	Medya kütüphanesindeki dosya bulunamadı
+s3648	Dosya çok büyük
+s3649	Lütfen herkese açık bir web adresi girin (https://-Adresse)
+s3650	Ses: geçersiz karakterler
+s3651	Bağlantı: geçersiz
+s3652	Bağlantı ve sağlayıcı uyuşmuyor
+s3653	Sağlayıcı: geçersiz
+s3654	Konuşma sentezi için “{v0}” bağlantısı yok, Ayarlar → AI sağlayıcıları altından oluşturun.
+s3655	Kişisel ayarlar yalnızca giriş yapmış kişiler içindir
+s3656	Bu webinar yok (veya şu anda yayında değil)
+s3657	Bu link geçersiz
+s3658	Bu kayıt iptal edildi
+s3659	Bu önizleme linki geçersiz veya süresi dolmuş
+s3660	Geçersiz
+s3661	Video şu anda erişime açık değil
+s3662	Bu webinara ait dosya yok
+s3663	Kaydolmak için lütfen bilgilerinizin işlenmesini kabul edin
+s3664	Webinar bulunamadı
+s3665	Teklif: ürün bu alt hesapta yok
+s3666	Teklif: form bu alt hesapta yok
+s3667	Video: yükleme bu webinara ait değil veya henüz tamamlanmadı
+s3668	Video: klip bu alt hesabın video stüdyosunda yok
+s3669	Video: video bu alt hesabın video stüdyosunda yok
+s3670	Yeni webinar taslak olarak başlar. Video, süre ve oturumlar ayarlanınca yayınlayabilirsiniz
+s3671	Alt hesap başına en fazla 200 webinar
+s3672	Henüz yayınlamaya hazır değil: {v0}
+s3673	Dosya {v0} MB'tan büyük (sınır PGHL_WEBINAR_MAX_MB ile ayarlanabilir)
+s3674	Bu bir video dosyası değil (MP4, MOV, WebM, MKV, Ogg)
+s3675	GitHub kurulmadı.
+s3676	Eklenti zaten çekirdeğe dahil.
+s3677	Eklentinin sürümü yok.
+s3678	Bu eklenti için zaten devam eden bir öneri var.
+s3679	Lütfen hedef sürümü 0.0.25 biçiminde girin.
+s3680	Teknik tanım için yapay zeka gerekiyor: {v0}
+s3681	Yapay zeka kullanılabilir bir teknik tanım üretemedi ({v0}).
+s3682	Bu issue zaten var.
+s3683	Lütfen sürümü 0.0.25 biçiminde girin.
+s3684	wish_id veya text eksik.
+s3685	accept_permissions: true eksik, kullanıcının plandaki yetkileri kabul etmesi gerekir.
+s3686	{v0} eksik.
+s3687	review_id eksik, önce “review” işlemiyle kontrol ettirin.
+s3688	Yapay zeka kurulmadı (Ayarlar → AI asistanı).
+s3689	Yapay zeka {v0} deneme sonunda da kullanılabilir bir plan üretemedi ({v2}). Lütfen isteğinizi {v1} ayrıntılı biçimde anlatın veya Ayarlar → AI sağlayıcıları altından seçili modelin yapılandırılmış yanıt (JSON) verip veremediğini kontrol edin.
+s3690	Yapay zeka {v0} deneme sonunda da kullanılabilir bir eklenti üretemedi ({v2}). Ayarlar → AI sağlayıcıları altından modelin uzun, yapılandırılmış yanıt (JSON) verip veremediğini kontrol edin veya {v1} güçlü modellerden birini seçin.
+s3691	Sunucu mantığı politika gereği kapalı, işlemler ve arka plan işleri oluşturulamaz.
+s3692	Eklenti artık yok.
+s3693	Lütfen isteğinizi bir iki cümleyle anlatın.
+s3694	Zaten iki iş sürüyor, lütfen biri bitene kadar bekleyin.
+s3695	Bu iş onay beklemiyor.
+s3696	Şunun için yetkiniz yok: {v0}. Planı bir yönetici onaylayabilir.
+s3697	Lütfen plandaki yetkileri onaylayın.
+s3698	Lütfen planın oluşturacağı bölümleri onaylayın.
+s3699	Oluşturma için giriş gerekir (API anahtarı yeterli değil).
+s3700	Yalnızca tamamlanmış veya başarısız bir plan yeniden oluşturulabilir.
+s3701	Bu iş zaten çalışıyor veya sona erdi.
+s3702	Bu iş onay beklemiyor.
+s3703	Geri alma kurulumlar için geçerlidir. Eklentiyi eklentinin kendisinden kaldırırsınız.
+s3704	Bu iş hâlâ sürüyor.
+s3705	Eklentinin henüz etkin bir sürümü yok.
+s3706	Lütfen değişikliği daha ayrıntılı anlatın.
+s3707	Oluşturma sırasında sunucu yeniden başlatıldı, lütfen işi tekrar başlatın.
+s3708	AI asistanı kullanılamıyor.
+s3709	Bu iş akışı AI ile değiştirmek için çok büyük (60 KB üzeri), lütfen daha küçük parçalar halinde değiştirin.
+s3710	Lütfen iş akışının ne yapması gerektiğini bir iki cümleyle anlatın.
+s3711	Bu AI taslağı zaten uygulandı.
+s3712	Bu AI denemesi geçerli bir iş akışı üretmedi.
+s3713	İş akışı taslak olarak oluşturulmadı.
+s3714	Değiştirilmek istenen iş akışı artık yok.
+s3715	Bu bir iş akışı dışa aktarımı değil (“workflow.steps” alanı eksik)
+s3716	Bu geçerli bir JSON değil
+s3717	Dışa aktarma dosyasında iş akışı yok
+s3718	Olay adı eksik
+s3719	Veriler çok büyük (50 KB üzeri)
+s3720	Kişi bulunamadı (create=true ile oluşturulur)
+s3721	Yardım merkezi bu sunucuda kurulmadı
+s3722	AI asistanı bu sunucuda kullanılamıyor
+s3723	Sayfa bulunamadı (silinmiş veya erişim yok)
+s3724	Alt hesap başına en fazla 50 bölüm
+s3725	Bu bölüm için erişim yok
+s3726	İzin verilenler: görseller (PNG, JPG, GIF, WebP), PDF, metin/CSV, Office belgeleri ve ZIP
+s3727	Dosya gönderilmedi
+s3728	Tek seferde en fazla {v0} dosya
+s3729	“{v0}” 1 MB'tan büyük
+s3730	Yalnızca çöp kutusundaki sayfalar kalıcı olarak silinebilir
+s3731	Sayfa çöp kutusunda değil
+s3732	Sayfa bu arada değiştirildi, lütfen yenileyin.
+s3733	Orada kontrol listesi yok
+s3734	Favoriler yalnızca giriş yapınca kullanılabilir
+s3735	Sayfa başına en fazla 10 aktif link
+s3736	title veya page_id eksik
+s3737	Bölüm bulunamadı
+s3738	PDF dışa aktarma kullanılamıyor
+s3739	Kopyalama ve yapıştırma için iş akışı içe aktarma modülü gerekir
+s3740	Tek seferde en fazla {v0} adım
+s3741	Bunlar kopyalanmış iş akışı adımları değil (“{v0}” biçimi)
+s3742	Üst klasör bulunamadı
+s3743	Bir klasör kendi içine konamaz
+s3744	En fazla {v0} düzey
+s3745	En fazla 300 klasör
+s3746	Klasör bulunamadı
+s3747	ids: seçilen iş akışlarını belirtin
+s3748	İletişim bilgisi bulunamadı (e-posta, telefon veya ad)
+s3749	Bu dönemde muhasebe kayıtlarına ait belge yok
+s3750	DATEV arşiv başına en fazla {v0} belge kabul eder, lütfen daha kısa bir dönem seçin
+s3751	“{v0}” borç hesabı hesap planında yok
+s3752	“{v0}” alacak hesabı hesap planında yok
+s3753	{v0} hesabı devre dışı
+s3754	Borç ve alacak hesabı farklı olmalı
+s3755	Tutar 0'dan büyük olmalı (sent cinsinden, tam sayı)
+s3756	Tutar çok büyük
+s3757	Geçersiz net/vergi
+s3758	Net + vergi tutara eşit değil
+s3759	{v0} hesabı ({v1}) “{v2}” vergi kodunu otomatik kaydeder, lütfen bu vergi kodunu veya başka bir hesap seçin
+s3760	“{v0}” vergi kodu bir gelir hesabında kullanılmalı, şu hesapta değil: {v1}
+s3761	İndirilecek KDV bir gider veya duran varlık hesabında kullanılmalı, şu hesapta değil: {v0}
+s3762	{v0} vergi hesabı hesap planında eksik (Ayarlar → Hesapları eşleştir)
+s3763	Muhasebe henüz kurulmadı, lütfen önce hesap planını seçin (Muhasebe → Ayarlar).
+s3764	Muhasebe kaydı açıklaması eksik
+s3765	Çok fazla muhasebe satırı (en fazla 200)
+s3766	Muhasebe kaydı tarihi izin verilen aralığın dışında
+s3767	{v0} dönemi kesinleştirildi, yalnızca açık aylara kayıt yapılabilir (düzeltmeler ters kayıtla).
+s3768	{v0} hesabı hesap planında eksik
+s3769	Muhasebe kaydı dengeli değil (borç ≠ alacak)
+s3770	Bu muhasebe kaydı zaten ters kayıtla iptal edildi
+s3771	Ters kayıt yeniden iptal edilemez, lütfen yeni kayıt girin
+s3772	Dönem: tarihi YYYY-AA-GG biçiminde girin
+s3773	Geçerli ID'si olmayan müşteri adayı
+s3774	Geçersiz tarih: {v0}
+s3775	Geçersiz kampanya ID'si
+s3776	Huni sayfası bulunamadı
+s3777	Geçersiz link, https:// ile başlamalı
+s3778	“{v0}” dosyası medya kütüphanesinde yok
+s3779	“{v0}” 15 MB'tan büyük
+s3780	Meta videoyu herkese açık bir https adresinden alır. PGHL_BASE_URL değerini herkese açık adrese ayarlayın veya görsel kullanın
+s3781	Video için ayrıca bir küçük resim gerekir
+s3782	Görsel veya video eksik
+s3783	Kampanya zaten oluşturuldu
+s3784	Henüz hazır değil: {v0}
+s3785	Lütfen önce kontrol sonucuna bakın (review_hash eksik)
+s3786	Kampanya kontrolden sonra değiştirildi, lütfen yeniden kontrol edin
+s3787	{v0} bağlı değil
+s3788	Bütçe 0'dan büyük olmalı
+s3789	Günlük bütçe bu alt hesabın limitinin üzerinde ({v0})
+s3790	Meta, günlük bütçe ile toplam bütçe arasında geçişe izin vermiyor. Bu kampanyanın bütçe türü: {v0} (Tages = günlük, Gesamt = toplam)
+s3791	Toplam bütçe bu alt hesabın limitinin üzerinde ({v0})
+s3792	Bütçe eksik
+s3793	Lütfen onaylayın: {v0}
+s3794	Onaylara yalnızca arayüzdeki bir kişi karar verebilir
+s3795	Bu onay için zaten karar verildi
+s3796	Onayın süresi doldu, lütfen yeniden isteyin
+s3797	Araç çok uzun sürdü.
+s3798	Araç kullanılamıyor
+s3799	Burada onay bekleyen bir şey yok.
+s3800	Ajanın süre sınırı doldu, lütfen daha küçük bir görevle devam edin.
+s3801	Ajan yalnızca geçerli alt hesapta çalışır.
+s3802	Yalnızca contacts/<id> gibi dahili yollara izin verilir.
+s3803	Arama terimi çok kısa.
+s3804	text eksik
+s3805	Dosya bulunamadı (yalnızca bu sohbetteki dosyalar).
+s3806	Lütfen bir CSV dosyası kullanın.
+s3807	Takvimler: ID listesi bekleniyor
+s3808	Tarihi YYYY-AA-GG biçiminde girin
+s3809	En fazla 200 soru ve yanıt
+s3810	Lütfen saati HH:MM biçiminde girin
+s3811	Geçersiz token sınırı
+s3812	Anahtar kelimeler liste olarak girilmeli
+s3813	Görüşme başına bot yanıtı: 1 ile 50 arası
+s3814	Geçerli bir JSON değil
+s3815	reply geçersiz
+s3816	confidence geçersiz
+s3817	handoff geçersiz
+s3818	handoff_reason geçersiz
+s3819	buying_intent geçersiz
+s3820	intent_summary geçersiz
+s3821	lead geçersiz
+s3822	lead.{v0} geçersiz
+s3823	lead.email geçersiz
+s3824	lead.phone geçersiz
+s3825	lead.first_name geçersiz
+s3826	lead.last_name geçersiz
+s3827	summary geçersiz
+s3828	next_step geçersiz
+s3829	Geçersiz dosya yolu: {v0}
+s3830	dist/ ve node_modules/ ayrılmış yollardır.
+s3831	Geçersiz ID
+s3832	Dosya bulunamadı: {v0}
+s3833	Dosya çok büyük (en fazla {v0} KB).
+s3834	Çok fazla dosya (en fazla {v0}).
+s3835	Seri bulunamadı
+s3836	Tekrar kuralı eksik
+s3837	Serideki bir randevu çakışıyor
+s3838	Serideki {v0} randevu çakışıyor
+s3839	Randevu bu seriye ait değil
+s3840	Bu seri iptal edildi
+s3841	Tekrar kuralı eksik, sonlandırmak için seriyi iptal edin
+s3842	Harici (off-site) yedekleme eksik kurulmuş, eksik olan: {v0}
+s3843	PGHL_BACKUP_S3_ENDPOINT: lütfen https:// ile başlayan bir adres girin
+s3844	Bu pano sizin için salt okunur
+s3845	Geri alınacak başka bir şey yok
+s3846	Yinelenecek bir şey yok
+s3847	“{v0}” metin olmalı
+s3848	“{v0}” geçerli bir adres değil
+s3849	“{v0}” sayı olmalı
+s3850	“{v0}” değeri {v1} ile {v2} arasında olmalı
+s3851	“{v0}” evet veya hayır olmalı
+s3852	“{v0}” listedeki değerlerden biri olmalı
+s3853	“{v0}”: “{v1}” değerine izin verilmiyor (izin verilenler: {v2})
+s3854	“{v0}” geçerli bir ID değil
+s3855	“{v0}” liste olmalı
+s3856	“{v0}” metinlerden oluşan bir liste olmalı
+s3857	“{v0}”: “{v1}” değerine izin verilmiyor
+s3858	“{v0}” geçersiz bir ID içeriyor
+s3859	“{v0}”: en fazla {v1} kayıt
+s3860	“{v0}” #{v1} bir kayıt değil
+s3861	“{v0}” nesne olmalı
+s3862	“{v0}” çok büyük
+s3863	{v0} saatleri: saat aralıkları listesi bekleniyor
+s3864	{v0} günündeki saat aralığı: “başlangıç”, “bitiş” değerinden önce olmalı (HH:MM)
+s3865	{v0} günündeki saat aralıkları çakışıyor
+s3866	Farklı günler: {Datum: Zeitfenster} nesnesi bekleniyor (tarih: saat aralığı)
+s3867	“{v0}” farklı günü: tarihi YYYY-AA-GG biçiminde girin
+s3868	En fazla {v0} farklı gün
+s3869	En fazla {v0} hatırlatma
+s3870	{v0} sa. öncesi için iki hatırlatma var, lütfen yalnızca birini bırakın
+s3871	{v0}: e-posta veya SMS seçin
+s3872	En fazla 20 üye
+s3873	Kişilerden biri bu alt hesapta yok
+s3874	{v0} geçerli bir numara değil (biçim: +49…)
+s3875	Bekleme müziği artık yok
+s3876	Bilinmeyen taşma hedefi
+s3877	Taşma: geçerli bir numara değil (biçim: +49…)
+s3878	Taşma: lütfen başka bir çağrı grubu seçin
+s3879	{v0} alanı eksik
+s3880	Geçersiz title veya next_step
+s3881	Geçersiz listeler
+s3882	sentiment geçersiz
+s3883	En fazla 20 ölçüt
+s3884	{v0} numaralı ölçüt: ad eksik
+s3885	“{v0}” ölçütü: geçersiz anahtar
+s3886	“{v0}” ölçüt anahtarı iki kez geçiyor
+s3887	scores eksik
+s3888	Ölçütler için puan yok
+s3889	WhatsApp kurulmadı
+s3890	{v0} bulunamadı (silinmiş veya başka bir alt hesapta)
+s3891	Erişim yok
+s3892	Yüklenemedi
+s3893	Bunu yalnızca pano sahibi (veya ajans) yapabilir
+s3894	İstek başına en fazla {v0} değişiklik
+s3895	at: “{v0}” öğesi bulunamadı
+s3896	Ok: “{v0}” öğesi bulunamadı
+s3897	Geçersiz medya adresi
+s3898	Dosya artık mevcut değil
+s3899	ChatGPT verilen yetkileri onaylamadı. Lütfen yeniden giriş yapın.
+s3900	ChatGPT eksik erişim bilgileri gönderdi. Lütfen yeniden giriş yapın.

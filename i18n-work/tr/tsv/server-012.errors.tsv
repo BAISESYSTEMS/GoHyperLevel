@@ -1,0 +1,247 @@
+s3158	Raporu yalnızca oluşturan kişi silebilir
+s3159	Gösterge paneli bulunamadı
+s3160	Geçersiz dönem
+s3161	Bu gösterge panelini yalnızca görüntüleyebilirsiniz
+s3162	Gösterge panelini yalnızca oluşturan kişi silebilir
+s3163	En az bir e-posta adresi
+s3164	En fazla 20 alıcı
+s3165	Geçersiz e-posta adresi: {v0}
+s3166	Bir gösterge paneli veya rapor seçin
+s3167	custom: geçersiz JSON
+s3168	Bilinmeyen tetikleyici
+s3169	Kişi bulunamadı. contact_id, email veya phone belirtin
+s3170	“{v0}” aşaması bulunamadı. Mevcut olanlar: {v1}
+s3171	tags eksik
+s3172	“{v0}” pipeline'ı bulunamadı
+s3173	items eksik (en az bir kalem)
+s3174	target_url geçerli bir adres değil
+s3175	target_url http(s):// ile başlamalı
+s3176	Bilinmeyen tetikleyici “{v0}”. Bkz. GET /api/hooks/triggers
+s3177	Alt hesap başına en fazla {v0} abonelik
+s3178	Abonelik bulunamadı
+s3179	Tetikleyici eksik
+s3180	Kısa sürede çok fazla öneri, lütfen bir saat sonra tekrar deneyin
+s3181	Yapay zeka metin vermedi, lütfen tekrar deneyin
+s3182	Taslak boş. Silmek için silme işlevini kullanın
+s3183	Hiç kişi seçilmedi
+s3184	Aynı anda en fazla {v0} kişi
+s3185	{v0} tarafına erişilemiyor: {v1}
+s3186	Bilinmeyen platform. Kullanılabilecekler: {v0}
+s3187	{v0}: yalnızca https adresleri
+s3188	Bu Facebook sayfası Ayarlar → Kanallar altında bağlı değil
+s3189	Platform artık kullanılamıyor
+s3190	Alt hesap başına en fazla 30 değerlendirme kaynağı
+s3191	CSV içe aktarma yalnızca içe aktarma kaynaklarında vardır
+s3192	Değerlendirme bulunamadı. İlk satırda author, rating, text, date gibi sütun adları olmalı
+s3193	Kaynak kapalı
+s3194	AI yanıtları kullanılamıyor
+s3195	{v0} burada API üzerinden yanıta izin vermiyor, lütfen platformda yanıtlayın
+s3196	En az bir bölüm seçin
+s3197	Roller yalnızca giriş yapılmışken değiştirilebilir, anahtarla değiştirilemez
+s3198	Bu adda bir rol zaten var
+s3199	Rol bulunamadı
+s3200	Üye seçilmedi (yöneticiler her zaman tüm yetkilere sahiptir)
+s3201	Hesap henüz oluşturulmadı
+s3202	Giriş silindi
+s3203	Ajans yöneticileri için davet linki yoktur
+s3204	Ajans Stripe'ı bağlı değil (Ajans → SaaS → Ayarlar)
+s3205	“{v0}” paketi bulunamadı
+s3206	Secret Key: sk_live_, sk_test_ veya rk_… ile başlar (Stripe → Developers → API keys)
+s3207	Signing Secret: whsec_ ile başlar (Stripe → Webhooks → Endpoint → Signing secret)
+s3208	E-posta gönderimi için alt hesap bulunamadı
+s3209	Genel şartlar linki: lütfen https:// ile girin
+s3210	Henüz kayıtlı bir Secret Key yok
+s3211	Secret Key: sk_live_, sk_test_ veya rk_… ile başlar
+s3212	“{v0}” için fiyat yok: {v1} (Monats = aylık, Jahres = yıllık)
+s3213	Paket bulunamadı
+s3214	Ajans Stripe'ı bağlı değil
+s3215	Paket hâlâ kullanılıyor. Önce alt hesapları başka pakete geçirin veya paketi yalnızca devre dışı bırakın
+s3216	Stripe aboneliklerinde durum Stripe'tan gelir
+s3217	Bu alt hesabın zaten bir Stripe aboneliği var, paketi değiştirmeniz yeterli
+s3218	Stripe aboneliği olmadan dönem sonu yoktur, “hemen sona erdir” seçeneğini seçin
+s3219	Önce Stripe aboneliğini sonlandırın (hemen veya dönem sonunda), ardından paketi kaldırın
+s3220	Bu hesap için bir Stripe aboneliği yok, lütfen ajansınıza başvurun
+s3221	İptal için lütfen ajansınıza başvurun
+s3222	SaaS Stripe'ı kurulmadı
+s3223	Geçersiz Stripe imzası: {v0}
+s3224	Kişinin e-posta adresi yok, lütfen linki kendiniz iletin
+s3225	Dosya gönderim sırasında oluşur, lütfen önce çalıştırmayı gönderin
+s3226	Dizi bulunamadı
+s3227	Lütfen “birebir yazışma” durumunu açıkça onaylayın (legal_ack): E-postaların kişisel 1:1 yazışma olduğunu garanti eder ve hukuki sorumluluğunu üstlenirsiniz
+s3228	Kişileri yalnızca kendiniz için ekleyebilirsiniz
+s3229	user_id eksik: anahtarla çalışırken, posta kutusundan gönderim yapılacak kişi belirtilmelidir
+s3230	Böyle bir liste yok
+s3231	Kişi veya adım bulunamadı
+s3232	Kayıt bulunamadı
+s3233	Bu kayıt zaten sona erdi
+s3234	En fazla {v0} kategori
+s3235	Kategori {v0}: geçersiz
+s3236	Kategori {v0}: en fazla {v1} hizmet
+s3237	Kategori {v0}: “{v1}” takvimi yok
+s3238	Kısa ad: yalnızca a–z, 0–9 ve tire (en fazla 60 karakter)
+s3239	Bu kısa ad zaten kullanılıyor
+s3240	Böyle bir hizmet menüsü (artık) yok
+s3241	Burada böyle bir hizmet yok
+s3242	Bu kişi bu hizmeti sunmuyor
+s3243	Bu hizmet tamamen dolu
+s3244	Web sitesi/huni bulunamadı
+s3245	Bu sayfa zaten yayınlandı.
+s3246	page_id eksik
+s3247	Geri yükleme noktası bulunamadı
+s3248	Sayfa artık yok.
+s3249	Konu ne olsun? Bir başlık veya tek cümle yeterli.
+s3250	Kısa sürede çok fazla AI metni, lütfen birkaç dakika sonra tekrar deneyin.
+s3251	Sayfa planı geçerli değil: {v0}
+s3252	Lütfen sayfada ne olması gerektiğini kısaca anlatın.
+s3253	Bölümle ne yapılsın? (örn. “daha kısa”, “SSS ekle”, “samimi dille”)
+s3254	Lütfen sayfanın bir bölümünü seçin (bölümü olmayan sayfalarda önce “Bölümlere dönüştür”).
+s3255	Bu AI taslağı zaten oluşturuldu.
+s3256	Bu bölüm artık sayfada yok, lütfen komutu yeniden çalıştırın.
+s3257	Koleksiyon bulunamadı
+s3258	“{v0}” yolu kullanılamaz
+s3259	“{v0}” yoluna sahip bir sayfa zaten var
+s3260	“{v0}” yoluna sahip bir koleksiyon zaten var
+s3261	Web sitesi başına en fazla {v0} koleksiyon
+s3262	Kayıtlar varken “{v0}” alanının türü değiştirilemez, yeni bir alan oluşturun
+s3263	Koleksiyon başına en fazla {v0} kayıt
+s3264	Yol eksik
+s3265	Bu yol başka bir kayıtta zaten kullanılıyor
+s3266	Önce bir kayıt oluşturun, sonra görülecek bir şey olur
+s3267	En fazla 200 bileşen
+s3268	Bileşen bulunamadı
+s3269	Bir bileşen kendisini içeremez
+s3270	Yazı tipi adı eksik
+s3271	Yazı tipi dosyası 3 MB'tan büyük
+s3272	Alt hesap başına en fazla 40 yazı tipi dosyası
+s3273	Yazı tipi bulunamadı
+s3274	“{v0}” yazı tipi yüklenmedi
+s3275	Lütfen web sitesinin her sayfasını tam olarak bir kez belirtin
+s3276	Çok fazla deneme, lütfen birkaç dakika sonra tekrar deneyin.
+s3277	Şifre yanlış.
+s3278	Web sitesi başına en fazla {v0} yönlendirme
+s3279	Bu kaynak için zaten bir yönlendirme var
+s3280	Yönlendirme bulunamadı
+s3281	Dil: en veya fr gibi bir kısaltma
+s3282	Sayfa bu dilde zaten var
+s3283	Bu, bu sayfanın kendi dili
+s3284	Adres eksik
+s3285	Sayfaya erişilemiyor: {v0}
+s3286	Geçersiz adres
+s3287	Bilinmeyen tür
+s3288	Sayfada henüz soru ve yanıt içeren bir SSS bloğu yok
+s3289	Slack kurulumu henüz tamamlanmadı
+s3290	Özel akıllı listeler yalnızca girişle vardır. API anahtarıyla her liste paylaşılır
+s3291	Alt hesap başına en fazla {v0} akıllı liste
+s3292	Bu akıllı listeyi yalnızca oluşturan kişi (veya paylaşılıyorsa bir yönetici) değiştirebilir
+s3293	Listeyi yalnızca oluşturan kişi paylaşabilir veya özel yapabilir
+s3294	Bu akıllı listeyi yalnızca oluşturan kişi (veya paylaşılıyorsa bir yönetici) silebilir
+s3295	Geçersiz zaman (Post {v0})
+s3296	{v0} Nango üzerinden bağlı değil (Uygulamalar → Nango)
+s3297	LinkedIn için önce kuruluşu girin
+s3298	Yanıt eksik
+s3299	Meta kanalları kullanılamıyor
+s3300	{v0} API üzerinden gizlemeye izin vermiyor, lütfen platformda silin
+s3301	Kategori bulunamadı
+s3302	Önce kanalları seçin
+s3303	Önce kategoriye gönderi ekleyin
+s3304	Kategori başına en fazla 500 gönderi
+s3305	Gönderi bulunamadı
+s3306	Kategoride gönderi yok
+s3307	Social Planner henüz bağlı değil (Ajans → Entegrasyonlar)
+s3308	En az bir kanal seçin
+s3309	Kanal bu alt hesaba ait değil
+s3310	{v0}: lütfen doğrudan Postiz'de paylaşın
+s3311	{v0} Postiz'de devre dışı
+s3312	{v0}. bölüm {v1} için çok uzun (en fazla {v2} karakter)
+s3313	Zaman eksik
+s3314	Seçilen zaman geçmişte
+s3315	https:// ile başlayan bir adres girin
+s3316	Postiz bildiriyor: anahtar bağlı değil
+s3317	Geçersiz dönem
+s3318	Tek seferde en fazla üç ay
+s3319	Gönderinin tarihi eksik
+s3320	Zaten yayınlandı, lütfen doğrudan platformda silin
+s3321	Bu platform buradan bağlanamaz
+s3322	Çok fazla giriş denemesi, lütfen biraz bekleyin
+s3323	Bu giriş yöntemi kurulmadı
+s3324	Bu giriş yöntemi bu sayfada yok
+s3325	Lütfen bağlamak istediğiniz hesapla giriş yapmış olarak kalın
+s3326	Bu {v0} hesabı zaten başka bir girişe bağlı
+s3327	Süresi doldu, lütfen yeniden giriş yapın
+s3328	Çok fazla başarısız deneme, lütfen yeniden giriş yapın
+s3329	Hesap bağlama yalnızca tarayıcıda giriş yapılmışken yapılabilir
+s3330	Bu giriş yöntemi burada bağlanamaz
+s3331	Bu sizin tek giriş yönteminiz. Önce bir şifre veya geçiş anahtarı oluşturun
+s3332	Zaten bir şifreniz var, mevcut şifrenizle değiştirin
+s3333	Kısa ad: küçük harf, rakam, tire (google/microsoft/github/apple olamaz)
+s3334	Bu kısa ad zaten kullanılıyor
+s3335	Issuer URL https:// ile başlamalı
+s3336	Entra ID: issuer'ı kendi kiracı ID'nizle girin (common/organizations olmaz)
+s3337	Scope'lar boşlukla ayrılır, “openid” zorunludur
+s3338	{v0}: alt hesap bulunamadı
+s3339	@{v0} zaten “{v1}” için atanmış
+s3340	Google Workspace: izin verilen alan adlarını girin (yoksa her Google hesabı giriş yapabilir)
+s3341	Bir müşterinin girişi ajans yöneticisi oluşturamaz
+s3342	Bilinmeyen bileşen (izin verilenler: {v0})
+s3343	Olay kaydı bulunamadı
+s3344	Lütfen neler olduğunu yazın (herkese açık gösterilir)
+s3345	Böyle bir mağaza (artık) yok
+s3346	Lütfen geçerli bir e-posta adresi girin
+s3347	Sepet boş
+s3348	Çok fazla sipariş denemesi, lütfen bir saat sonra tekrar deneyin
+s3349	Maalesef bu ülkeye teslimat yapmıyoruz
+s3350	Lütfen genel şartları kabul edin
+s3351	Lütfen bir ödeme yöntemi seçin
+s3352	Tutar online ödeme için çok küçük
+s3353	Hediye kartı için girilen e-posta geçersiz
+s3354	Abonelik ürünleri sepette değil, yalnızca satın alma linkleriyle (Stripe aboneliği) alınabilir
+s3355	Bu kısa ad başka bir üründe zaten kullanılıyor
+s3356	Böyle bir koleksiyon yok
+s3357	Geçersiz varyant fiyatı
+s3358	Kısa ad eksik
+s3359	Bu kısa ad bir koleksiyonda zaten kullanılıyor
+s3360	Koleksiyon bulunamadı
+s3361	Takip linki: lütfen https:// ile girin
+s3362	Sipariş ancak ödendikten sonra gönderilebilir
+s3363	Bu sipariş için online ödeme yok
+s3364	Onay ancak sipariş ödendikten sonra alınabilir
+s3365	Bu kısa ad kullanılamaz
+s3366	Yönlendirme: lütfen https:// ile girin
+s3367	Stripe bu hesap için kurulmadı
+s3368	Online ödeme kurulmadı
+s3369	Ödeme sayfasındaki tutar açık tutarla uyuşmuyor
+s3370	Supabase aynası kurulmadı
+s3371	Adres: lütfen https:// ile girin
+s3372	Kaydedildi, ancak Supabase beklendiği gibi yanıt vermiyor: {v0}. Tablolar oluşturuldu mu (SQL aşağıda)?
+s3373	Metin {{link}} içermeli, yoksa kimse giriş yapamaz
+s3374	ids: seçilen etiketleri belirtin
+s3375	Yeniden adlandırma tam olarak bir etiket için yapılır
+s3376	“{v0}” zaten var. Birleştirmek için “Birleştir” seçeneğini kullanın
+s3377	Birleştirmek için en az bir başka etiket seçin
+s3378	Etiket bulunamadı
+s3379	Bu adda bir kategori zaten var
+s3380	En fazla 200 kategori
+s3381	Bu yalnızca girişle yapılabilir
+s3382	Bunu yalnızca kişinin kendisi veya yöneticiler değiştirebilir
+s3383	Geçersiz çalışma saatleri
+s3384	Devamsızlığın başlangıcını ve bitişini belirtin
+s3385	Tek seferde en fazla bir yıl
+s3386	Çok fazla deneme, lütfen birkaç dakika sonra tekrar deneyin
+s3387	Bu randevu ücretli, lütfen randevu sayfasından alın: {v0}/book/{v1}
+s3388	Lütfen randevuyu randevu sayfasından alın, zorunlu sorular var: {v0}/book/{v1}
+s3389	Randevu sırasında ödeme için Stripe kurulmalı (Ayarlar → Stripe)
+s3390	Henüz bir Google veya Outlook takvimi bağlamadınız (Ayarlar → Hesabım)
+s3391	En az bir yanıt seçeneği
+s3392	En fazla 12 yanıt seçeneği
+s3393	Her yanıt seçeneğinde metin olmalı
+s3394	“{v0}”: takvim bulunamadı
+s3395	Komutlar yalnızca girişle vardır
+s3396	Lütfen bir başlık belirtin, örn. “/aufgabe Teklif gönder morgen @Anna” (morgen = yarın)
+s3397	Başlık çok uzun (en fazla 300 karakter)
+s3398	Bunun için “Kişiler ve görevler” yetkisi gerekiyor
+s3399	Lütfen bir ad, e-posta adresi veya telefon numarası belirtin, örn. “/kontakt Müller”
+s3400	“{v0}” için kişi bulunamadı
+s3401	HyperLevel Agent bu sunucuda kullanılamıyor
+s3402	Soru çok uzun (en fazla 4000 karakter)
+s3403	Bağlı bir metin modeli yok. Lütfen Ayarlar → AI sağlayıcıları (BYOK) altında bir bağlantı oluşturun.
+s3404	Bu, ajanın bir yanıtı değil

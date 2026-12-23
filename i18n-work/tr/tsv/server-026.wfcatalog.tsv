@@ -1,0 +1,148 @@
+s6010	Segment ID'si
+s6011	Kampanyalar → Segmentler'den; boş = izlenen her segment
+s6012	Kişi bir segmentten çıktı
+s6013	Bir kişi bir segmentin koşullarını artık karşılamadığında tetiklenir (örn. satın aldı).
+s6014	“Katılma ve ayrılmaları izle” açık segmentlerde “Kişi bir segmente girdi” tetikleyicisinin karşılığıdır. Tipik kullanım: biri artık hedef kitleye dahil değilse bekleme döngüsünü bitirmek.
+s6015	Boş = izlenen her segment
+s6016	Ödeme sayfası terk edildi (sepet terk etme)
+s6017	Biri bir ürünün Stripe ödeme sayfasını açıp ödemediğinde tetiklenir – oturumun süresi dolmuştur.
+s6018	Stripe, ödenmeyen bir ödeme sayfasını 24 saat sonra kapatır ve “checkout.session.expired” bildirir (olay Stripe webhook'unda etkin olmalıdır). Kişi e-posta adresinden tanınır; adres, ödeme sayfasında girildiyse veya satın alma linki bir kişiye aitse bilinir. Bilinmeyen adresler yalnızca Kampanyalar → Teslim edilebilirlik → Ayarlar altında izin verilmişse kişi oluşturur. Kişiye “warenkorbabbruch” etiketi eklenir (satın alınca kaldırılır). Reklam e-postaları için burada da geçerli rıza gerekir. {{event.product_name}}, {{event.recovery_url}} (satın alma sayfasının linki), {{event.amount_cents}} ve {{event.currency}} olaydadır.
+s6019	Proje bütçesi: eşiğe ulaşıldı
+s6020	Bir proje bir bütçe eşiğine ulaştığında tetiklenir (örn. saatlerin veya para bütçesinin %80'i ya da %100'ü).
+s6021	{{event.project.name}}, {{event.kind}} (hours veya amount), {{event.threshold}} (% olarak eşik), {{event.percent}}, {{event.used}} ve {{event.budget}} (sırasıyla saat veya sent). Projenin müşterisi için başlar; müşterisi olmayan projeler iş akışı başlatmaz.
+s6022	Yalnızca şu proje için (ID)
+s6023	Bütçe
+s6024	Yalnızca şu eşikte (%)
+s6025	Teklif: onay istendi
+s6026	Tutar veya indirim sınırını aşan bir teklif için dahili onay istendiğinde tetiklenir.
+s6027	{{event.quote.title}}, {{event.quote.deal_id}}, {{event.approval.reasons}} veya {{event.approval.status}} ve {{event.approval.comment}}. Teklifin kişisi için başlar.
+s6028	Teklif: onay kararı verildi
+s6029	Bir teklif dahili olarak onaylandığında veya reddedildiğinde tetiklenir ({{event.approval.status}}: approved / rejected).
+s6030	SEPA talimatı verildi
+s6031	Bir SEPA doğrudan borçlandırma talimatı kaydedildiğinde veya online verildiğinde tetiklenir.
+s6032	{{event.mandate.reference}}, {{event.mandate.scheme}} (CORE/B2B), {{event.mandate.kind}} (RCUR/OOFF) ve {{event.mandate.source}} (paper/online) hazırdır; örn. karşılama e-postası veya “doğrudan borçlandırma” etiketi için.
+s6033	SEPA doğrudan borçlandırma iade edildi
+s6034	Bir tahsilat geri döndüğünde (iade edilen borçlandırma) tetiklenir – fatura yeniden açıktır.
+s6035	{{event.code}} (örn. AM04), {{event.label}}, {{event.amount_cents}}, {{event.fee_cents}} ve {{event.invoice.number}} hazırdır; örn. “Müşteriyi ara” görevi için.
+s6036	Mağaza: sipariş verildi
+s6037	Biri online mağazada sipariş verdiğinde tetiklenir – ödeme henüz beklemededir.
+s6038	{{event.order.number}}, {{event.order.total_cents}}, {{event.order.currency}}, {{event.order.items}} (kalemler) ve {{event.order.status_url}} (sipariş durumu) hazırdır.
+s6039	Yalnızca şu ürünü içerenler (ID)
+s6040	Mağaza: sipariş ödendi
+s6041	Bir mağaza siparişinin ödemesi geldiğinde tetiklenir – fatura kesilmiştir.
+s6042	{{event.order.number}}, {{event.order.total_cents}}, {{event.invoiceId}}, {{event.provider}} (stripe, paypal, mollie, giftcard) ve {{event.order.items}} hazırdır; örn. teşekkür dizisi veya etiket için.
+s6043	Mağaza: sipariş kargolandı
+s6044	Bir mağaza siparişi kargolandı olarak işaretlendiğinde tetiklenir (takip numarasıyla).
+s6045	{{event.order.number}}, {{event.order.carrier_label}}, {{event.order.tracking_number}} ve {{event.order.tracking_url}} hazırdır; örn. SMS veya birkaç gün sonra değerlendirme isteği için.
+s6046	Giden mesaj gönderildi
+s6047	Kişiye e-posta, SMS, sohbet veya WhatsApp mesajı gittiğinde tetiklenir – elle, kampanya, yapay zeka veya sistem tarafından.
+s6048	{{event.message.body}}, {{event.message.subject}}, {{event.message.channel}}, {{event.sender}} (user, workflow, campaign, ai, system) ve {{event.userName}} kullanılabilir. İş akışı mesajları yalnızca “Gönderen: İş akışı” veya “Tümü, iş akışları dahil” ile sayılır; böylece akışlar birbirini tetiklemez. Çağrıların kendi tetikleyicisi vardır.
+s6049	Ekip üyesi yanıtladı
+s6050	Ekipten biri kişiye yazdığında tetiklenir – gelen kutusunda, kişide, uygulamada veya API/MCP üzerinden.
+s6051	Tipik kullanım: hatırlatma iş akışını bitirmek, durum ayarlamak, fırsat aşamasını değiştirmek veya görevi kapatmak. {{event.userId}} ve {{event.userName}} kimin yanıtladığını, {{event.message.body}} ne yazdığını söyler.
+s6052	Ekip üyesi
+s6053	Yeni sosyal medya yorumu (Facebook/Instagram/YouTube/LinkedIn)
+s6054	Biri gönderilerinizden birine yorum yaptığında tetiklenir – yorum gelen kutusundadır (“Yorumlar” kanalı).
+s6055	Kişi yorumu yapandır (oluşturulur veya tanınır). {{event.platform}} facebook, instagram, youtube veya linkedin, {{event.text}} yorum, {{event.permalink}} gönderinin linkidir. Tipik kullanım: sosyal medya ekibine görev, etiket, AI önerisini inceletmek.
+s6056	AI çağrısı: yanıtlandı
+s6057	Giden bir AI çağrısını bir kişi yanıtladığında tetiklenir (randevu alınmadan).
+s6058	{{event.goal}} hedef (qualify, book, remind), {{event.summary}} görüşme özeti, {{event.outcome}} ajanın sonucu, {{event.appointmentId}} alınan randevudur. Tipik kullanım: ulaşılamadı → iki gün sonra yeniden ara veya SMS gönder; randevu alındı → onay.
+s6059	AI çağrısı: randevu alındı
+s6060	Giden bir AI çağrısında randevu alındığında tetiklenir.
+s6061	AI çağrısı: ulaşılamadı
+s6062	Giden AI çağrısı yanıtlanmadığında tetiklenir (cevap yok, meşgul, reddedildi, başarısız).
+s6063	AI çağrısı: telesekreter
+s6064	Giden AI çağrısında telesekreter açtığında tetiklenir.
+s6065	Sözleşme: imzacı imzaladı
+s6066	Birden çok imzacılı sözleşmelerde bir kişi kendi bölümünü imzaladığında tetiklenir.
+s6067	Birden çok imzacılı bir imza sürecinde her imzada tetiklenir (rol, ad, e-posta, pozisyon, kalan imzalar). Son imzaysa ayrıca “Sözleşme imzalandı” da çalışır. {{event.signer.role}}, {{event.signer.name}}, {{event.remaining}} ve {{event.contract.title}} olaydadır.
+s6068	Sadakat puanı eklendi
+s6069	Bir kişi sadakat puanı aldığında tetiklenir – ödenen faturayla, elle veya iş akışıyla.
+s6070	{{event.points}} (bu ekleme), {{event.balance}} (bakiye), {{event.lifetime}} (toplam biriken), {{event.tier}} ve {{event.reason}} olaydadır.
+s6071	Sadakat kademesine ulaşıldı
+s6072	Bir kişi biriken puanlarıyla yeni bir kademeye ulaştığında tetiklenir (örn. Gümüş veya Altın).
+s6073	{{event.tier}} (yeni kademe), {{event.previous}} (önceki) ve {{event.lifetime}} olaydadır; örn. tek kullanımlık indirim kodlu teşekkür e-postası için.
+s6074	Yalnızca bu kademe
+s6075	Kademenin adı, boş = herhangi biri
+s6076	Etkinlik bileti sipariş edildi
+s6077	Bir etkinlik için bilet siparişi onaylandığında tetiklenir (ücretsizse hemen, ücretliyse ödeme gelince).
+s6078	Bir bilet siparişi onaylandığında başlar. {{event.count}} bilet sayısı, {{event.amount_cents}} sent cinsinden tutar, {{event.eventId}} etkinliktir. Tipik kullanım: “katılımcı” etiketi eklemek, bir gün önce hatırlatmak.
+s6079	add_business_days ile aynı
+s6080	İş günü ekler (Pzt–Cum)
+s6081	Takvim günü ekler (saat değişiminde de saat aynı kalır)
+s6082	Saat ekler (geçen süre)
+s6083	Ay ekler (31 Ocak + 1 ay = 28/29 Şubat)
+s6084	Ortalama
+s6085	Evet/hayır değerine çevirir
+s6086	İlk harfi büyütür
+s6087	Yukarı yuvarlar
+s6088	Bir aralıkla sınırlar
+s6089	Boş olmayan ilk değer
+s6090	Listeleri veya metinleri birleştirir
+s6091	İçeriyor mu?
+s6092	Eşleşmeleri sayar
+s6093	Tarih okur (ISO, GG.AA.YYYY …) → ISO (UTC)
+s6094	minutes|hours|days|weeks|months|years cinsinden fark
+s6095	İki tarih arasındaki tam takvim günü
+s6096	Bununla bitiyor mu?
+s6097	Tümü için geçerli mi?
+s6098	Koşulu sağlayan öğeleri tutar
+s6099	Uyan ilk öğe
+s6100	İlk öğe
+s6101	İç içe listeleri açar (bir düzey)
+s6102	Aşağı yuvarlar
+s6103	Para birimi olarak, örn. 1.234,50 €
+s6104	Biçimlendirilmiş, örn. "DD.MM.YYYY HH:mm", "date", "long"
+s6105	Metin olarak sayı, örn. 1.234,50
+s6106	Bir yol üzerinden değer okur
+s6107	Anahtar başına sayar → nesne
+s6108	a ? b : c gibi
+s6109	Tam sayı (ondalığı keser)
+s6110	Boş mu? (null, "", [], {})
+s6111	Sayı mı?
+s6112	Cumartesi/pazar mı?
+s6113	Listeyi metne çevirir
+s6114	JSON metnini değere çevirir (hatada null)
+s6115	JSON metni olarak değer
+s6116	Alan adları
+s6117	Son öğe
+s6118	küçük harf
+s6119	Her öğeyi dönüştürür
+s6120	En büyük değer (listeden de)
+s6121	En küçük değer (listeden de)
+s6122	Şimdi (ISO, UTC)
+s6123	Metni sayıya çevirir (1.234,56 da)
+s6124	Soldan doldurur
+s6125	Sağdan doldurur
+s6126	Telefon numarasını standartlaştır
+s6127	Üs alma
+s6128	0 ile 1 arasında (1 hariç) rastgele sayı
+s6129	Rastgele tam sayı (sınırlar dahil)
+s6130	Sayı dizisi (üst sınır hariç, en fazla 10.000)
+s6131	Listeyi tek değere indirger
+s6132	İlk eşleşme (veya grup)
+s6133	Tüm eşleşmeleri değiştirir
+s6134	Düzenli ifade uyuyor mu? (tehlikeli kalıplar reddedilir)
+s6135	Tekrarlar (en fazla 100.000 karakter)
+s6136	Tüm eşleşmeleri değiştirir (düzenli ifade olmadan)
+s6137	Ters çevrilmiş kopya
+s6138	Yuvarlar (matematiksel)
+s6139	Kesit
+s6140	URL kısa adı
+s6141	En az biri için geçerli mi?
+s6142	Sıralanmış kopya
+s6143	Anahtara göre sıralar
+s6144	Metni listeye böler
+s6145	Karekök
+s6146	Bununla başlıyor mu?
+s6147	Metne çevirir
+s6148	HTML'yi temizler
+s6149	Alt dize
+s6150	Toplam
+s6151	Her sözcüğün ilk harfini büyütür
+s6152	Alt hesabın saat diliminde bugünün tarihi (YYYY-MM-DD)
+s6153	Baştaki ve sondaki boşlukları siler
+s6154	Yinelenenleri kaldırır
+s6155	BÜYÜK HARF
+s6156	Haftanın günü (Pazartesi …)
+s6157	Yapay zeka

@@ -18,7 +18,7 @@ a14254	Teklif
 a14255	Alacak dekontu
 a14256	İptal faturası
 a14257	Ara fatura
-a14258	Kapanış faturası
+a14258	Nihai fatura
 a14259	adet
 a14260	sa.
 a14261	gün
@@ -96,9 +96,9 @@ a14332	aç
 a14333	Fatura taslak olarak oluşturuldu
 a14334	{number} numaralı teklifi faturaya dönüştür
 a14335	Fatura oluştur
-a14336	Kalemler, müşteri ve vergi uygulaması tekliften alınır; faturada teklife atıf yapılır. Kesinleştirmeden önce faturayı yine düzenleyebilirsiniz. Bir teklif birden çok kez dönüştürülebilir (örn. ara ve kapanış faturası).
+a14336	Kalemler, müşteri ve vergi uygulaması tekliften alınır; faturada teklife atıf yapılır. Kesinleştirmeden önce faturayı yine düzenleyebilirsiniz. Bir teklif birden çok kez dönüştürülebilir (örn. ara ve nihai fatura).
 a14337	Fatura türü
-a14338	Kapanış faturası (ara faturaları düşer)
+a14338	Nihai fatura (ara faturaları düşer)
 a14339	Abonelik kaydedildi
 a14340	Abonelik sona erdirildi
 a14341	Yinelenen (abonelik)

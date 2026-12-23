@@ -165,8 +165,8 @@ a800	Uyarıda ve gecikmede sorumlu kişiye bildir
 a801	Ayrıca e-postayla
 a802	Kaçırılan süreler ayrıca “Gelen kutusunda yanıt süresi aşıldı” iş akışı tetikleyicisini başlatır.
 a803	Çalışma saatleri
-a804	{l} başlangıcı
-a805	{l} bitişi
+a804	{l}: başlangıç
+a805	{l}: bitiş
 a806	Temizlik
 a807	… gün yanıt gelmezse otomatik çöz (0 = hiçbir zaman)
 a808	Son mesajımız bu kadar süre yanıtsız kalırsa uygulanır.

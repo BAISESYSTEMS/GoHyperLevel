@@ -1,0 +1,172 @@
+s5329	Buton metni
+s5330	Buton linki (https)
+s5331	Başka webhook URL'si (isteğe bağlı)
+s5332	Trello: kart oluştur
+s5333	Bir Trello listesinde kart oluşturur.
+s5334	Liste (ID) boşsa bağlantının varsayılan listesi. Yer tutuculu başlık ve açıklama, isteğe bağlı son tarih ve etiket ID'leri (virgülle ayrılmış). Ardından {{var.trello_card_url}} ve {{var.trello_card_id}} hazırdır.
+s5335	Liste (ID)
+s5336	Açıklama
+s5337	Son tarih
+s5339	Tarih veya yer tutucu; boş = son tarih yok.
+s5340	veya … gün sonra
+s5341	Etiket ID'leri (virgülle ayrılmış)
+s5342	Konum
+s5343	İsteğe bağlı: örn. ID'yi/linki bir kişi alanına yazın (custom.trello_link). Her zaman değişken olarak da kullanılabilir.
+s5344	Asana: görev oluştur
+s5345	Bir Asana projesinde görev oluşturur.
+s5346	Proje (gid) boşsa varsayılan proje. Yer tutuculu başlık/notlar, tarih olarak son tarih, sorumlu için “me”, e-posta veya gid. Ardından {{var.asana_task_url}}.
+s5347	Proje (gid)
+s5348	Sorumlu
+s5349	me  ·  ad@firma.com
+s5350	ClickUp: görev oluştur
+s5351	Bir ClickUp listesinde görev oluşturur.
+s5352	Liste (ID) boşsa varsayılan liste. Öncelik 1 (acil) ile 4 (düşük) arası, sorumlular kullanıcı ID'si olarak, etiketler virgülle ayrılmış. Ardından {{var.clickup_task_url}}.
+s5353	Öncelik
+s5354	Sorumlular (kullanıcı ID'leri)
+s5355	Etiketler
+s5356	Airtable: kayıt oluştur
+s5357	Bir Airtable tablosunda kayıt oluşturur.
+s5358	Base boşsa varsayılan base. Tablo ad veya ID olarak. Her satıra bir alan (tam olarak sütun adı) ve yer tutuculu bir değer; Airtable metinleri uygun biçime çevirir (typecast). Ardından {{var.airtable_record_id}}.
+s5359	Base (ID)
+s5360	Müşteri adayları
+s5361	Airtable'daki alan adı
+s5363	Airtable: kayıt güncelle
+s5364	Bir Airtable kaydını günceller – ID ile veya bir alan üzerinden aranarak; yoksa isteğe bağlı olarak oluşturur.
+s5365	Ya kayıt ID'si (recXXXX, örn. {{var.airtable_record_id}}) ya da arama değeriyle bir arama alanı (ilk eşleşen değiştirilir). “Bulunamazsa oluştur” bunu upsert yapar. {{var.airtable_found}} kayıt bulunup bulunmadığını gösterir.
+s5366	Kayıt ID'si
+s5368	veya arama alanı
+s5369	Arama değeri
+s5370	Bulunamazsa oluştur
+s5371	Notion: veritabanı kaydı oluştur
+s5372	Bir Notion veritabanında kayıt (sayfa) oluşturur.
+s5373	Link veya ID olarak veritabanı – entegrasyonla paylaşılmış olmalı (Notion → ••• → Connections). Başlık, başlık sütununu doldurur; diğer satırlar sütunları adlarına göre doldurur (metin, sayı, seçim, çoklu seçim, durum, onay kutusu, tarih, e-posta, telefon, URL). Ardından {{var.notion_page_url}}.
+s5374	Veritabanı (link veya ID)
+s5375	Diğer sütunlar
+s5376	Sütun
+s5377	Google Sheets: satır ekle
+s5378	Bir Google e-tablosunun en altına yeni satır ekler.
+s5379	Alt hesabın Google bağlantısını kullanır (Uygulamalar → Doğrudan bağlantılar → Google Sheets → “Google ile bağlan”). Link veya ID olarak e-tablo, isteğe bağlı sekme. Aşağıdaki her satır soldan sağa bir sütundur (A, B, C …); değerlerde yer tutucu kullanılabilir. “=” ile başlayan metinler formül değil metin olarak kaydedilir.
+s5380	E-tablo (link veya ID)
+s5381	Sekme
+s5382	Sayfa1 (boş = ilk sekme)
+s5383	Sütunlar (soldan)
+s5384	Google Sheets: satır güncelle
+s5385	Bir sütundaki değere göre satırı bulur ve hücreleri değiştirir – ya da satır ekler.
+s5386	Arama sütunu (örn. B) ve arama değeri (örn. {{contact.email}}): eşleşen ilk satır değiştirilir (büyük/küçük harf fark etmez). Aşağıda her satıra yeni değerli bir sütun (harf). “Bulunamazsa ekle” upsert yapar: yeni satırda belirtilen sütunlardaki hücreler ve arama sütunundaki arama değeri yer alır.
+s5387	Arama sütunu
+s5388	Hücreleri ayarla
+s5389	Bulunamazsa ekle
+s5390	Google Takvim: etkinlik oluştur
+s5391	Google Takvim'de bir randevu oluşturur (bağlı takvim veya Nango).
+s5392	Bağlı bir Google takvimi kullanır (Ayarlar → Hesabım → Google veya Outlook takvimi); tek takvim varsa o kullanılır. Takvim ID'si “primary” = ana takvim. Zaman: X saat/gün sonra veya bir tarihte, ayrıca dakika olarak süre. Adım aynı verilerle tekrarlanırsa (hata sonrası yeniden deneme) ikinci bir randevu oluşmaz. Katılımcı varsa Google davetiyeyi e-postayla gönderir. Ardından {{var.gcal_event_url}}.
+s5393	Bağlantı
+s5394	Boş = tek bağlı Google bağlantısı
+s5395	Veya Nango entegrasyonu
+s5396	google-calendar
+s5397	Takvim ID'si
+s5398	Yer / link
+s5400	Boş = hesaplanan zamanın saati.
+s5401	Süre (dakika)
+s5402	Katılımcı (e-posta, isteğe bağlı)
+s5403	HubSpot: kişi oluştur
+s5404	HubSpot'ta bir kişi oluşturur – mevcut kişi (aynı e-posta) güncellenir.
+s5405	E-posta zorunludur. Boş alanlar aktarılmaz. Diğer özellikler dahili adlarıyla (HubSpot → Settings → Properties), örn. lifecyclestage = lead. Kişi zaten varsa güncellenir; onay kutusundaki işareti kaldırırsanız değişmez. Ardından {{var.hubspot_contact_id}}.
+s5406	E-posta
+s5407	Ad
+s5408	Soyad
+s5409	Telefon
+s5410	Firma
+s5411	Diğer özellikler
+s5412	Dahili ad
+s5413	lifecyclestage
+s5414	Mevcut kişiyi güncelle
+s5415	HubSpot: kişi güncelle
+s5416	Bir HubSpot kişisinin özelliklerini değiştirir – ID veya e-posta ile bulunur.
+s5417	Ya HubSpot ID'sini ya da aramak için e-postayı girin. Yalnızca doldurulan özellikler değiştirilir. “Bulunamazsa oluştur” upsert yapar (e-posta gerekir). {{var.hubspot_found}} kişinin zaten var olup olmadığını gösterir.
+s5418	HubSpot ID'si
+s5420	veya aramak için e-posta
+s5421	Mailchimp: Audience'a ekle
+s5422	Bir e-posta adresini Mailchimp audience'ına ekler (veya günceller), isteğe bağlı olarak etiketlerle.
+s5423	Yalnızca rızası olan kişiler için! “E-postayla onay (double opt-in)” açıkken Mailchimp önce bir onay e-postası gönderir. Abonelikten çıkmış üyeler çıkmış olarak kalır. Merge etiketleri (FNAME, LNAME, PHONE, …) alanlardan doldurulur; diğerleri satırlarla eklenir. Etiketler virgülle ayrılır. Ardından {{var.mailchimp_status}}.
+s5424	Audience (ID)
+s5425	Yeni üyelerin durumu
+s5426	Etiketler (virgülle ayrılmış)
+s5427	musteri, bulten
+s5428	Diğer merge etiketleri
+s5429	Etiket
+s5430	COMPANY
+s5431	Brevo: kişi ekle
+s5432	Brevo'da bir kişi oluşturur veya günceller ve listelere ekler.
+s5433	Yalnızca rızası olan kişiler için! Liste ID'leri virgülle ayrılır (boş = bağlantının varsayılan listeleri). Telefon numarası uluslararası biçime çevrilir (SMS özniteliği). Diğer öznitelikler büyük harfli adlarıyla (örn. COMPANY). Ardından {{var.brevo_contact_id}}.
+s5434	Listeler (ID, virgülle ayrılmış)
+s5435	Diğer öznitelikler
+s5436	Öznitelik
+s5437	Shopify: indirim kodu oluştur
+s5438	Shopify mağazasında yüzdelik veya tutar olarak bir indirim kodu üretir.
+s5439	Kod boşsa HyperLevel bir kod üretir (tekrarda aynı kalır, ikinci bir kod oluşmaz). Yüzde veya mağazanın para biriminde sabit tutar; isteğe bağlı asgari sipariş tutarı, gün olarak geçerlilik ve kullanım sınırı. Varsayılan: müşteri başına bir kez. Ardından {{var.discount_code}}, örn. bir e-postada.
+s5440	Kod (boş = otomatik)
+s5441	HOSGELDIN10
+s5442	Shopify yönetimindeki başlık
+s5443	Hoş geldin indirimi {{contact.name}}
+s5444	Asgari sipariş tutarı
+s5445	Geçerlilik (gün)
+s5446	Toplam kullanım sınırı
+s5447	Müşteri başına bir kez
+s5448	Shopify: sipariş al
+s5449	Bir Shopify siparişini okur (numara veya ID): durum, kargo, toplam, kalemler.
+s5450	#1001 gibi sipariş numarası veya uzun sipariş ID'si. Sonuç çıkmazsa iş akışı devam eder ve {{var.shopify_found}} yanlış olur; bunu bir koşulla kontrol edin. Ardından: shopify_order_status (paid, pending, refunded …), shopify_fulfillment (fulfilled, unfulfilled …), shopify_order_total, shopify_order_items, shopify_order_email.
+s5451	Sipariş (numara veya ID)
+s5453	WooCommerce: sipariş al
+s5454	Bir WooCommerce siparişini okur: durum, toplam, kalemler, ödeme yöntemi.
+s5455	WooCommerce'te sipariş numarası siparişin ID'sidir. Sonuç çıkmazsa iş akışı devam eder ve {{var.woo_found}} yanlış olur. Ardından: woo_order_status (pending, processing, completed, refunded …), woo_order_total, woo_order_items, woo_order_email, woo_payment_method.
+s5456	Sipariş numarası
+s5458	Calendly: randevu iptal et
+s5459	Bir Calendly randevusunu iptal eder ve isterseniz nedeni misafire bildirir.
+s5460	Randevu ID'si veya URI'si (…/scheduled_events/<id>), genellikle “Gelen webhook” tetikleyicisiyle gelen bir Calendly webhook'undan (örn. {{event.payload.event}}). Neden misafire gider. İptal geri alınamaz.
+s5461	Randevu (URI veya ID)
+s5463	Neden (misafire gider)
+s5464	Typeform: yanıt al
+s5465	Bir Typeform yanıtını getirir (ID ile, aramayla veya en yenisini) ve değişken olarak sunar.
+s5466	Typeform URL'sindeki form ID'si. Yanıt ID'si varsa (örn. Typeform webhook'undan) tam o yanıt; yoksa “Arama” ile (örn. kişinin e-postası) ilk eşleşen; ikisi de yoksa en yenisi. Yanıtlar {{var.typeform.<referenz>}} olarak (her sorunun referansı: Typeform → Question → Settings) ve toplu halde {{var.typeform_text}} olarak (“Soru: Yanıt”) hazırdır.
+s5467	Form ID'si
+s5468	AbC123xY
+s5469	Yanıt ID'si
+s5471	veya yanıtlarda arama
+s5472	Zoom: toplantı oluştur
+s5473	Planlanmış bir Zoom toplantısı oluşturur ve katılım linkini verir.
+s5474	Konu, zaman (X saat/gün sonra veya bir tarihte, ayrıca saat) ve süre. Toplantı sahibi boşsa bağlantının sahibi. Bekleme odasıyla (varsayılan) toplantı sahibi katılımcıları tek tek içeri alır. Ardından {{var.zoom_join_url}}, {{var.zoom_meeting_id}} ve {{var.zoom_password}}. Adım bir hatadan sonra tekrarlanırsa ikinci bir toplantı oluşabilir; Zoom buna karşı koruma sunmuyor.
+s5475	Konu
+s5476	Toplantı sahibi (e-posta, boş = varsayılan)
+s5477	Bekleme odası
+s5478	Stripe: müşteri oluştur
+s5479	Stripe'ta bir müşteri oluşturur – aynı e-postaya sahip mevcut müşteri varsa HyperLevel onu kullanır.
+s5480	Alt hesabın Stripe anahtarını kullanır. “Mevcut müşteriyi kullan” ile (varsayılan) yinelenen kayıt oluşmaz. Ardından {{var.stripe_customer_id}}, örn. bir kişi alanında saklanır. Canlı anahtarla gerçek müşteriler oluşur.
+s5481	Mevcut müşteriyi kullan
+s5482	Stripe: ödeme linki oluştur
+s5483	Bir tutar için tek seferlik veya abonelik olarak Stripe ödeme linki üretir.
+s5484	Ürün, fiyat ve ödeme linki oluşturur (adım tekrarlanırsa yinelenen kayıt olmaz). Virgüllü veya noktalı tutar (örn. 49,90). İsteğe bağlı abonelik (hafta/ay/yıl), seçilebilir adet ve ödeme sonrası yönlendirme. Ardından {{var.stripe_payment_link}}, örn. bir mesajda. Ödeme Stripe'ta görünür; HyperLevel bunu fatura olarak kaydetmez, bunun için Ödeme bölümündeki “Fatura oluştur / ödeme linki” kullanılır. Canlı anahtarla linkler gerçektir.
+s5485	Ürün adı
+s5486	Tutar
+s5487	Yinelenen
+s5488	Seçilebilir en fazla adet (0 = sabit 1)
+s5489	Ödeme sonrası yönlendirme (https)
+s5490	Kişiyi webinara kaydet
+s5491	Kişiyi bir webinarın sıradaki boş oturumuna kaydeder – onay ve hatırlatmalarla.
+s5492	Kişinin e-posta adresi olmalıdır. Takvim dosyası ve kişisel link içeren onayı ve webinar ayarına göre hatırlatmaları alır. “Anında başlat”, şu andan itibaren özel bir oturum oluşturur (yalnızca webinar bunu sunuyorsa). Kişi bu oturuma zaten kayıtlıysa hiçbir şey iki kez olmaz. Ardından {{var.webinar_join_url}} ve {{var.webinar_session}} kullanılabilir.
+s5493	Webinar
+s5494	Yalnızca yayınlanmış webinarlar
+s5495	Oturum
+s5496	Onay e-postası gönderme
+s5497	Topluluk rozeti ver
+s5498	Üyeye bir rozet verir (bir kez; bildirim ve varsa bonus puanlarla).
+s5499	Rozet ada veya ID'ye göre seçilir. Kişi grubun üyesi olmalıdır. Rozet zaten varsa hiçbir şey olmaz. “Rozet alındı” tetikleyicisini çalıştırır.
+s5500	Topluluk grubu
+s5501	Rozet (ad veya ID)
+s5502	Neden (isteğe bağlı)
+s5503	Topluluk mesajı gönder (ekip olarak)
+s5504	Üyeye toplulukta özel bir mesaj yazar – bildirim ve push ile.
+s5505	Mesaj topluluğun posta kutusunda görünür (gönderen “Ekip” veya verdiğiniz ad). Üye yanıtlayabilir; yanıtlarını toplulukta Mesajlar altında ve “Topluluk mesajı alındı” tetikleyicisi olarak görürsünüz. {{contact.first_name}} gibi birleştirme alanları kullanılabilir.
+s5506	Gönderen
+s5507	Ekip
+s5508	Topluluk puanı ver
+s5509	Üyeye puan ekler (veya düşer) – seviye atlatabilir.

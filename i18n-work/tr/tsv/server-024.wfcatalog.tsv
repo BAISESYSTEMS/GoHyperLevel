@@ -1,0 +1,178 @@
+s5681	{{event.rating}} yıldız sayısıdır (1–5), {{event.status}} pending veya published olur. “5 yıldızda Google değerlendirmesi iste” akışı için uygundur.
+s5682	En az yıldız
+s5683	Öğrenme yolu açıldı
+s5684	Biri bir öğrenme yoluna erişim aldığında tetiklenir (etiket, satın alma veya elle).
+s5685	{{event.path.title}} öğrenme yolunu, {{event.source}} erişimin nasıl geldiğini belirtir (tag, purchase, manual, api).
+s5686	Yalnızca şu öğrenme yolu için (ID)
+s5687	Öğrenme yolu tamamlandı
+s5688	Biri bir öğrenme yolundaki tüm kursları tamamladığında tetiklenir.
+s5689	{{event.path.title}} öğrenme yolunu belirtir. Sertifika, tebrik e-postası veya devam teklifi için uygundur.
+s5690	Kohorta katılındı
+s5691	Biri bir kursun kohortuna atandığında tetiklenir (elle veya otomatik).
+s5692	{{event.cohort.name}} kohortun adı, {{event.cohort.starts_at}} başlangıç günüdür (YYYY-AA-GG).
+s5693	Topluluk gönderisi oluşturuldu
+s5694	Bir topluluk grubunda gönderi yazıldığında tetiklenir.
+s5695	Üye gruba katıldı
+s5696	Bir üye grubu ilk kez açtığında tetiklenir.
+s5697	Seviyeye ulaşıldı
+s5698	Bir üye bir topluluk seviyesine ulaştığında tetiklenir.
+s5699	Yeni satış ortağı
+s5700	Yeni bir ortak kaydolduğunda tetiklenir.
+s5701	Komisyon oluşturuldu
+s5702	Bir ortak için komisyon oluştuğunda tetiklenir.
+s5703	Firma oluşturuldu
+s5704	Yeni bir firma oluşturulduğunda tetiklenir.
+s5705	Firma güncellendi
+s5706	Bir firma değiştirildiğinde tetiklenir.
+s5707	Firma özelliği değişti
+s5708	Bir firmanın belirli bir özelliği değiştiğinde tetiklenir.
+s5709	Kayıt (özel nesne) oluşturuldu
+s5710	Özel bir nesnede kayıt oluştuğunda tetiklenir.
+s5711	Kayıt (özel nesne) güncellendi
+s5712	Bir kayıt değiştirildiğinde tetiklenir.
+s5713	Kayıt özelliği değişti
+s5714	Bir kaydın bir özelliği değiştiğinde tetiklenir.
+s5715	Aday puanı eşiğe ulaştı
+s5716	Aday puanı bir eşiği aştığında tetiklenir (örn. “sıcak”).
+s5717	Aday puanı değişti
+s5718	Aday puanı değiştiğinde tetiklenir.
+s5719	Destek talebi oluşturuldu
+s5720	Bir destek talebi oluştuğunda tetiklenir.
+s5721	Destek talebi durumu değişti
+s5722	Bir destek talebinin durumu değiştiğinde tetiklenir.
+s5723	Destek talebi atandı
+s5724	Bir destek talebine sorumlu atandığında tetiklenir.
+s5725	SLA süresi dolmak üzere
+s5726	Bir SLA süresi dolmak üzereyken tetiklenir.
+s5727	SLA aşıldı
+s5728	Bir SLA süresi aşıldığında tetiklenir.
+s5729	Sağlık puanı düştü
+s5730	Müşterinin sağlık puanı daha kötü bir banda düştüğünde tetiklenir.
+s5731	Görev tamamlandı
+s5732	Bir görev tamamlandı olarak işaretlendiğinde tetiklenir.
+s5733	Webhook alındı (alan eşleştirmeli)
+s5734	Harici bir sistem özel bir URL'ye JSON gönderdiğinde tetiklenir; alanlar kişiye eşlenir.
+s5735	Shorts hazır (Video stüdyosu)
+s5736	Video stüdyosu Shorts ürettiğinde tetiklenir.
+s5737	Uygulama olayı (Composio)
+s5738	Bağlı bir uygulama bir olay bildirdiğinde tetiklenir (Composio).
+s5739	Telegram botu başlatıldı
+s5740	Biri Telegram botunu başlattığında tetiklenir.
+s5741	E-posta teslim edilemedi (bounce)
+s5742	Bir e-posta yerine ulaşmadığında tetiklenir.
+s5743	E-posta spam olarak bildirildi
+s5744	Alıcı bir e-postayı spam olarak bildirdiğinde tetiklenir.
+s5745	AI medyası hazır (Yapay zeka stüdyosu)
+s5746	Yapay zeka stüdyosundan bir görsel, video veya ses hazır olduğunda tetiklenir.
+s5747	Reklamdan yeni müşteri adayı (Meta Lead Ads)
+s5748	Facebook veya Instagram anlık formundan gelen bir müşteri adayı kişi olarak eklendiğinde tetiklenir.
+s5749	Bir müşteri adayı içe aktarılır aktarılmaz Reklam Yöneticisi'nden gelir (Pazarlama → Reklamlar). Form, kampanya ve platform filtreleri vardır; boş = her aday. {{event.campaignName}}, {{event.adName}}, {{event.formName}} ve form yanıtları ({{event.answers}}) olayda bulunur; {{event.created}} kişinin yeni olup olmadığını gösterir.
+s5750	Boş = her form
+s5751	Kampanya ID'si
+s5752	Boş = her kampanya
+s5753	Platform
+s5754	Alan değişti (eski → yeni)
+s5755	Bir kişi alanı veya özel alan yeni bir değer aldığında tetiklenir.
+s5756	Bir alan gerçekten değiştiğinde başlar; değişiklik kişide, form, içe aktarma, API veya bir iş akışıyla yapılmış olabilir. Alan boş = her alan. “Eski değer” ve “Yeni değer” ile belirli bir geçişi yakalayabilirsiniz (örn. durum “açık”tan “ödendi”ye). Eski ve yeni değer {{event.old}} ve {{event.new}} içinde, alan adı {{event.field}} içindedir. Bir iş akışı kendi değişiklikleriyle kendini başlatmaz, zincirler 4 seviyeyle sınırlıdır.
+s5757	Boş veya * = her alan; özel alanlar custom.<alan-anahtarı> olarak
+s5758	Eski değer (isteğe bağlı)
+s5759	Yeni değer (isteğe bağlı)
+s5760	Yalnızca alan artık boşsa
+s5761	Sorumlu değişti
+s5762	Bir kişiye başka bir sorumlu (sahip) atandığında tetiklenir.
+s5763	“Sorumlu” her değiştiğinde başlar; örn. yeni ekip üyesine görev veya bildirim göndermek için. {{event.old}} ve {{event.new}} kullanıcı ID'lerini içerir.
+s5764	Doğum günü
+s5765	Kişinin doğum gününde – veya X gün önce/sonra – seçilen saatte tetiklenir.
+s5766	Kişideki “Doğum günü” bilgisini okur (YYYY-AA-GG veya GG.AA.YYYY). Fark: negatif = doğum gününden önceki günler, pozitif = sonraki. Kişi başına yılda bir kez, alt hesabın saat diliminde; 29 Şubat diğer yıllarda 28 sayılır. Yıl biliniyorsa {{event.age}} yaştır. Sunucu o saatte kapalıysa gün telafi edilir: 3 gün geriye kadar, asla iki kez değil, yalnızca o gün zaten var olan kişiler için ve iş akışı (yeniden) etkinleştirilmeden önceki günler için değil; {{event.late_days}} kaç gün geciktiğini söyler.
+s5767	Gün önce (−) / sonra (+)
+s5768	Saat
+s5769	Boş = alt hesabın saat dilimi
+s5770	Yıl dönümü (müşteri olalı …)
+s5771	Bir tarihin yıl dönümünde her yıl tetiklenir – varsayılan “Kişi kayıt tarihi”.
+s5772	Tarih alanı: “Kişi oluşturuldu” (varsayılan), doğum günü veya özel bir tarih alanı (custom.<alan-anahtarı>). En az N yıl (varsayılan 1), böylece oluşturulduğu gün hiçbir şey olmaz. {{event.years}} yıl sayısını verir. Kaçırılan bir gün (sunucu kapalı) 3 gün geriye kadar telafi edilir, {{event.late_days}} = gecikme günü.
+s5773	created_at  ·  date_of_birth  ·  custom.sozlesme_baslangici
+s5774	En az yıl
+s5775	Zamanlama (cron)
+s5776	Uygun tüm kişiler için zamanlamaya göre başlar, örn. pazartesileri saat 9'da.
+s5777	Beş alan: dakika saat gün ay haftanın günü, örn. “0 9 * * 1-5” (hafta içi 9:00), “*/30 * * * *” (30 dakikada bir), “0 8 1 * *” (ayın 1'inde 8:00) veya @daily gibi kısaltmalar. Alt hesabın (veya seçilen) saat diliminde hesaplanır ve yaz saatinden etkilenmez: geçiş yüzünden var olmayan bir saat hemen sonrasında, iki kez yaşanan saat yalnızca bir kez çalışır. Başlangıçta filtrelere (etiketler, ek filtre) uyan tüm kişiler çalışır, en fazla “En fazla” değeri kadar (5000'e kadar); “Kişiler iş akışından birden fazla kez geçebilir” açık değilse bir kişi iş akışından yalnızca bir kez geçer. Kaçırılan çalışmalar (sunucu kapalı) 10 dakikaya kadar telafi edilir.
+s5778	Zamanlama
+s5779	Yalnızca tüm bu etiketlere sahip kişiler
+s5780	Yalnızca bu etiketlerden birine sahip kişiler
+s5781	Bu etiketler olmadan
+s5782	Başlangıç başına en fazla kişi
+s5783	Form yarıda bırakıldı
+s5784	Biri bir forma e-posta veya telefon yazıp göndermediğinde tetiklenir.
+s5785	Bu tetikleyici aktif bir iş akışında yer aldığı anda form; adı, e-postayı ve telefonu yazıldıkça kaydeder (yalnızca bu alanlar). Form ayarlanan süre içinde gönderilmezse iş akışı başlar: mevcut kişi için veya “formular-abgebrochen” etiketiyle oluşturulan yeni bir kişi için; “Kişi oluşturuldu” iş akışları çalışmaz. Gizlilik: yalnızca formunuzun bilgilendirme metni bunu belirtiyorsa kullanın. Saklanan kısmi bilgiler 3 gün sonra silinir.
+s5786	Form
+s5787	Boş = herhangi biri
+s5788	Göndermeden … dakika sonra yarıda bırakılmış sayılır
+s5789	Sayfa ziyaret edildi
+s5790	Tanınan bir kişi huni/web sitesi sayfalarınızdan birini açtığında tetiklenir.
+s5791	Kişi, ilişkilendirme ziyaretçi çerezinden (yalnızca rızayla yerleştirilir) tanınır; yani daha önceki bir form, randevu veya satın alma sonrasında. Filtreler: huni, sayfa veya yolun bir kısmı. Kişi ve sayfa başına 30 dakikada en fazla bir kez.
+s5792	Huni
+s5793	Huni ID'si, boş = herhangi biri
+s5794	Sayfa
+s5795	Sayfa ID'si, boş = herhangi biri
+s5796	Yol şunu içerir
+s5797	/fiyatlar
+s5798	Ödeme başarısız
+s5799	Stripe üzerinden bir ödeme veya abonelik yenilemesi başarısız olduğunda tetiklenir.
+s5800	Stripe'tan gelir (Stripe webhook'unda checkout.session.async_payment_failed ve invoice.payment_failed olayları etkin olmalıdır). İhtar/güncelleme e-postası için idealdir. {{event.amount_cents}}, {{event.reason}} ve aboneliklerde {{event.attempt}} kullanılabilir.
+s5801	Ürün ID'si, boş = herhangi biri
+s5802	Ödeme iade edildi
+s5803	Bir Stripe ödemesi tamamen veya kısmen iade edildiğinde tetiklenir.
+s5804	charge.refunded webhook olayı. “Yalnızca tam iadeler” kısmi iadeleri dışarıda bırakır. {{event.amount_cents}} iade edilen tutardır.
+s5805	Yalnızca tam iadeler
+s5806	Abonelik iptal edildi / sona erdi
+s5807	Bir Stripe aboneliği bittiğinde tetiklenir (iptal veya çok sayıda başarısız ödeme).
+s5808	customer.subscription.deleted webhook olayı. Satın almaya bağlı haklar (etiket, kurs erişimi) bu sırada zaten kaldırılmıştır; burada örneğin bir geri kazanma e-postası gönderebilirsiniz.
+s5809	Randevuya gelinmedi
+s5810	Bir randevu “gelmedi” olarak işaretlendiğinde tetiklenir.
+s5811	“Randevu durumu değişti → gelmedi” için kısayol, takvim filtresiyle. {{appointment.*}} kullanılabilir.
+s5812	Boş = herhangi biri
+s5813	Randevu iptal edildi
+s5814	Bir randevu iptal edildiğinde tetiklenir (kişi veya ekip tarafından).
+s5815	“Randevu durumu değişti → iptal edildi” için kısayol, takvim filtresiyle.
+s5816	Randevu yeniden planlandı
+s5817	Bir randevu yeni bir zamana alındığında tetiklenir.
+s5818	{{event.previousStart}} eski başlangıç, {{appointment.start_at}} yeni başlangıçtır.
+s5819	Randevu yakında başlıyor
+s5820	Onaylanmış bir randevudan X dakika önce tetiklenir – kendi hatırlatmalarınız için.
+s5821	Başlangıç ayarlanan dakika içindeyse (varsayılan 60) her randevu için bir kez çalışır. Yerleşik randevu hatırlatmasını tamamlar, örn. SMS veya WhatsApp ile.
+s5822	Başlangıçtan önceki dakika
+s5823	Görev gecikti
+s5824	Bir kişiyle ilgili görev zamanında tamamlanmadığında tetiklenir.
+s5825	Proje planlamadan gelir: son tarih geçer geçmez ve görev açık kalırsa her görev ve tarih için bir kez (saatsiz tarihler ertesi günden sayılır); yalnızca kişisi olan görevler iş akışını başlatır. {{event.task.title}} görevi, {{event.projectId}} projeyi belirtir. Tipik kullanım: sorumluya hatırlatmak veya üst seviyeye taşımak.
+s5826	Mesaj yanıtsız
+s5827	Gelen bir mesaja X dakika boyunca yanıt verilmediğinde tetiklenir.
+s5828	Bir konuşmadaki son mesajın kişiden gelip gelmediğini ve ayarlanan süredir (varsayılan 60 dakika) kimsenin yanıt vermediğini kontrol eder. Mesaj başına bir kez; 7 günden eski konuşmalar artık bildirilmez. Tipik kullanım: ekibe hatırlatma, “size döneceğiz” notu.
+s5829	Yanıtsız geçen süre (dakika)
+s5830	Fatura gecikti
+s5831	Gönderilen bir fatura ödeme vadesini X gün aştığında tetiklenir.
+s5832	Fatura henüz ödenmemişse ve ödeme vadesi ayarlanan gün kadar (varsayılan 1) aşılmışsa fatura başına bir kez; alt hesabın saat diliminde takvim günü: 1, saat fark etmeksizin vade gününden sonraki günden itibaren demektir. Birden çok iş akışıyla ödeme hatırlatması ve ihtar seviyeleri için {{event.invoice.number}} ve {{event.invoice.total_cents}} kullanılabilir.
+s5833	Vadeden sonraki gün
+s5834	Özel olay
+s5835	API, MCP, Zapier/Make veya başka bir iş akışından gelen özel bir olayla tetiklenir.
+s5836	Tetikleme: POST /api/custom-events {name, contact_id|email|phone, data}, ghl_emit_event MCP aracı veya “Özel olay tetikle” adımı. Ad boş = herhangi biri. Veriler {{event.<feld>}} altındadır.
+s5837	siparis_kargolandi
+s5838	Yinelenen fatura oluşturuldu
+s5839	Bir abonelik/seri faturası otomatik oluşturulduğunda tetiklenir.
+s5840	Yinelenen bir fatura sıradaki tarihine ulaştığında oluşur. {{event.invoice.*}} kullanılabilir.
+s5841	Teklif kabul edildi
+s5842	Bir kişi bir teklifi kabul ettiğinde tetiklenir.
+s5843	Kişi teklif linkinde “Kabul et”e tıkladığında oluşur. {{event.invoice.*}} teklifi içerir.
+s5844	Memnuniyet puanlandı (CSAT)
+s5845	Bir müşteri destek talebi sonrasında yardımı puanladığında tetiklenir.
+s5846	{{event.score}} (1–5) ve {{event.comment}}; ek filtreyle örn. “event.score 3'ten küçük” → geri arama görevi.
+s5847	NPS yanıtı alındı
+s5848	Bir kişi bir NPS anketini yanıtladığında tetiklenir.
+s5849	{{event.score}} (0–10) ve {{event.comment}}; ek filtreyle tavsiye edenleri ve eleştirenleri ayırın.
+s5850	Kurs erişimi kaldırıldı
+s5851	Bir kursa erişim sona erdiğinde tetiklenir.
+s5852	Erişim kaldırıldığında oluşur (elle, iş akışı, biten abonelik). Kurs filtresi ek filtrelerle yapılır (event.courseId).
+s5853	Belge muhasebeleştirildi (Muhasebe)
+s5854	Muhasebede bir belge kaydedildiğinde tetiklenir.
+s5855	Belge geldi (Muhasebe)
+s5856	Gelen belgelere bir belge düştüğünde tetiklenir (yükleme, e-posta veya tarama).
+s5857	Stok asgari seviyenin altında (Stok)
+s5858	Bir ürünün stoğu asgari seviyenin altına düştüğünde tetiklenir – kişi, ürünün tedarikçisidir.

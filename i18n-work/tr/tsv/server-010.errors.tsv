@@ -1,0 +1,239 @@
+s2677	Sayım bulunamadı
+s2678	Bu sayım zaten tamamlandı
+s2679	lines: en fazla 5000 satırlık bir liste
+s2680	Geçersiz sayılan miktar
+s2681	Sipariş bulunamadı
+s2682	En fazla 200 kalem
+s2683	{v0} için miktar 0'dan büyük olmalı
+s2684	Geçersiz alış fiyatı
+s2685	Lütfen bir tedarikçi belirtin (kişi veya ad)
+s2686	Sipariş zaten verildi
+s2687	E-postayla göndermek için siparişte kişilerden bir tedarikçi olmalı
+s2688	Tedarikçinin e-posta adresi yok
+s2689	Bu sipariş tamamlandı
+s2690	Bu sipariş için mal girişi yapılamaz
+s2691	lines: miktarlı en az bir kalem
+s2692	Kalem bulunamadı
+s2693	Hiçbir miktar kaydedilmedi
+s2694	Bu sipariş zaten tamamlandı
+s2695	Mal girişi zaten yapıldı, sipariş artık iptal edilemez
+s2696	Yalnızca gönderilmiş veya ödenmiş faturalar zarar olarak yazılabilir
+s2697	İrtibat kişisinin e-postası: lütfen geçerli bir adres girin
+s2698	IBAN geçersiz, lütfen kontrol edin
+s2699	BIC geçersiz
+s2700	Sonraki numara: bir tam sayı
+s2701	{v0}: {v1} numarası zaten kullanılıyor. Sonraki numara {v2} değerinden büyük olmalı (numaralar iki kez kullanılmaz)
+s2702	{v0} numaralı fatura zaten kesinleştirildi
+s2703	Yardım merkezi bulunamadı
+s2704	Bekleme listesi şu anda kullanılamıyor
+s2705	Bilinmeyen dil. İzin verilenler: {v0}
+s2706	En fazla 10 puanlama modeli
+s2707	Model bulunamadı
+s2708	Model duraklatıldı
+s2709	Kişi bulunamadı (contact_id veya email)
+s2710	Huni bulunamadı
+s2711	Lütfen önce “Rıza ve hukuk” altında firma bilgilerini (ad, adres veya e-posta) girin
+s2712	Lütfen geçerli bir e-posta girin
+s2713	Yöneticiler için iki faktörlü giriş zorunlu, lütfen önce kurun
+s2714	Giriş oturumunun süresi doldu, lütfen yeniden giriş yapın
+s2715	Lütfen kodu girin veya geçiş anahtarıyla onaylayın
+s2716	Çok fazla başarısız deneme, lütfen yeniden giriş yapın
+s2717	Apple anahtarı: .p8 dosyasının içeriğini yapıştırın (BEGIN PRIVATE KEY …)
+s2718	Geçersiz e-posta
+s2719	Bu e-posta için zaten bir hesap var
+s2720	Yeni hesaplar kapalı. Önce kaydı “Yalnızca davetle” olarak ayarlayın
+s2721	Euro başına puan: 0'dan büyük, en fazla 100
+s2722	Seviyeler: en fazla 10
+s2723	Ödüller: en fazla 20
+s2724	Ödül {v0}: puan eksik
+s2725	Ödül {v0}: tek seferlik ürün bulunamadı
+s2726	Ödül {v0}: indirim %1 ile %100 arası
+s2727	Ödül {v0}: değer en az 100 sent
+s2728	Puan: 0 dışında bir tam sayı (en fazla ±100000)
+s2729	Sadakat programı kapalı
+s2730	Ödül bulunamadı
+s2731	Hediye kartları kullanılamıyor
+s2732	E-posta linkiyle giriş burada kapalı
+s2733	@{v0} için “{v1}” ile giriş zorunlu
+s2734	Bu linkin süresi doldu veya link zaten kullanıldı, yenisini isteyin
+s2735	Bu link artık geçerli değil
+s2736	Bu adres için bir hesap yok
+s2737	Geçersiz sunucu
+s2738	Şifre eksik (Gmail için: uygulama şifresi)
+s2739	Kural: bilinmeyen alan
+s2740	Kural: proje bulunamadı
+s2741	Posta kutusuna erişimin süresi doldu veya erişim geri çekildi, lütfen yeniden bağlayın
+s2742	body eksik
+s2743	Bu posta kutusundan gönderim yapılamaz (yalnızca okuma erişimi)
+s2744	Bu posta kutusu değiştirilemez (yalnızca okuma veya gönderme erişimi)
+s2745	Bu posta kutusu okunamaz (yalnızca gönderme erişimi)
+s2746	Posta kutusu bulunamadı
+s2747	Arşivlenecek bir şey yok (değiştirebileceğiniz bir posta kutusunun gelen kutusunda e-posta yok)
+s2748	Geri getirilecek bir şey yok
+s2749	Değiştirilecek bir şey yok (add / remove)
+s2750	Bu konuşmadaki hiçbir e-posta, değiştirebileceğiniz bir posta kutusunda değil
+s2751	Taslak bulunamadı
+s2752	Planlanmış mesaj bulunamadı
+s2753	Doğrudan sağlayıcıda arama yapmak için mailbox_id belirtin
+s2754	Arama metni eksik
+s2755	Ek bulunamadı
+s2756	Geçersiz Pub/Sub konusu (projects/<projekt>/topics/<name>)
+s2757	Geçersiz hedef kitle
+s2758	Hizmet hesabı bir e-posta adresi değil (…@<projekt>.iam.gserviceaccount.com)
+s2759	Posta kutusu hazır değil
+s2760	clientState uyuşmuyor
+s2761	Bu yalnızca tarayıcıda giriş yapılmışken yapılabilir
+s2762	Geçersiz ortak posta kutusu adresi
+s2763	Ortak posta kutuları yalnızca Microsoft'ta vardır
+s2764	Bu alt hesabın ayarları için erişim yok
+s2765	Ajans henüz bir {v0} uygulaması eklemedi (Ajans → Entegrasyonlar)
+s2766	Kural: alt hesap bulunamadı veya erişim yok
+s2767	Klasörler liste olarak (en fazla 100)
+s2768	Kurallar yalnızca kişisel posta kutularında vardır. Alt hesap posta kutusu her zaman kendi alt hesabına aittir
+s2769	Varsayılan alt hesap yalnızca kişisel posta kutularında vardır
+s2770	Alt hesap bulunamadı veya erişim yok
+s2771	Erişimin süresi doldu veya erişim geri çekildi, lütfen yeniden bağlayın
+s2772	Pazaryeri giriş gerektirir (API anahtarı yeterli değil).
+s2773	Eklenti bulunamadı
+s2774	Tüm alt hesap için “Ayarlar” yetkisi gerekir. Yalnızca kendiniz için de yükleyebilirsiniz.
+s2775	Lütfen eklentinin istediği yetkileri onaylayın.
+s2776	Sunucu mantığı politika gereği kapalı, bu eklentinin ise buna ihtiyacı var.
+s2777	Bu eklentinin betik sandbox'ına ihtiyacı var, bu özellik burada kullanılamıyor veya kapalı.
+s2778	Eklenti, yöneticinin henüz onaylamadığı harici ana makineler kullanıyor: {v0}.
+s2779	Eklenti burada yüklü değil.
+s2780	Yeni sürüm ek yetkiler istiyor, lütfen onaylayın.
+s2781	Yalnızca eklentiyi yükleyenler puan verebilir.
+s2782	Görsel bulunamadı
+s2783	Eklenti başına en fazla dört kendi görseliniz olabilir.
+s2784	Otomatik görseller kurulmadı (PGHL_PLUGIN_SCREENSHOTS=1 ve PGHL_CHROMIUM) veya çekim başarısız oldu. Bir görsel yükleyin veya canlı önizlemeyi kullanın.
+s2785	{v0} için yapay zeka gerekiyor: {v1}
+s2786	Yalnızca otomatik kontrolden geçen bir sürüm incelenebilir.
+s2787	Yapay zeka kullanılabilir bir inceleme vermedi ({v0}).
+s2788	Önce güvenlik kontrolünü yapın, ikinci görüş ondan sonra gelir.
+s2789	Devre dışı bir eklenti yayınlanamaz.
+s2790	Önce güvenlik kontrolünü yapın.
+s2791	Bu sürüm artık geçerli değil.
+s2792	Güvenlik kontrolü başarısız oldu, eklenti yayınlanmayacak.
+s2793	Yayınlamadan önce başka bir üst düzey modelin ikinci görüşü eksik, lütfen önce alın (politika).
+s2794	İkinci görüş olumsuz çıktı, eklenti yayınlanmayacak.
+s2795	path eksik
+s2796	path /api/ ile başlamalı (örn. /api/contacts)
+s2797	Bu yol ghl_api üzerinden engellendi (giriş, kişiler, anahtarlar, token'lar, oturumlar, OAuth, yedekler)
+s2798	method şunlardan biri olmalı: {v0}
+s2799	MCP sunucusu bulunamadı
+s2800	Bu sunucu için henüz bir OAuth istemcisi kayıtlı değil. Önce “Bağla” butonuna tıklayın.
+s2801	Bu sunucu için OAuth kurulmadı.
+s2802	“{v0}” girişinin süresi doldu, lütfen yeniden bağlayın.
+s2803	“{v0}” girişinin süresi doldu, lütfen yeniden bağlayın ({v1})
+s2804	“{v0}” için kayıtlı bir token yok.
+s2805	“{v0}” her kullanıcı için ayrı bağlanır, iş akışlarında ve API anahtarlarıyla kullanılamaz.
+s2806	“{v0}” burada henüz bağlı değil. MCP sunucuları altında “Bağla” butonuna tıklayın.
+s2807	{v0} aracı “{v1}” için onaylanmadı.
+s2808	“{v0}” MCP istemcileri için onaylanmadı.
+s2809	“{v0}” AI ajanı için onaylanmadı.
+s2810	“{v0}” araç listesini yeniden yükleyin, {v1} eksik.
+s2811	Adreste hâlâ <zone> gibi yer tutucular var, lütfen değiştirin.
+s2812	Geçersiz header adı
+s2813	Geçersiz token
+s2814	“İç ağ” iznini yalnızca ajans verebilir.
+s2815	Token şunlar için geçerli: {v0}
+s2816	Geçersiz scope'lar
+s2817	Geçersiz istemci ID
+s2818	MCP sunucuları yalnızca HyperLevel'de giriş yapılmışken kurulabilir.
+s2819	enabled, araç adlarından oluşan bir liste olmalı
+s2820	Bu sunucu OAuth girişi kullanmıyor.
+s2821	En fazla {v0} MCP sunucusu
+s2822	share: "*" veya alt hesap ID'lerinden oluşan bir liste
+s2823	Bu sunucuyu ajans bağlar.
+s2824	Bu sunucuyu ajans yönetir.
+s2825	location_id eksik
+s2826	Yalnızca tarayıcıda giriş yapılmışken
+s2827	Bu isteğin süresi doldu, lütfen uygulamada yeniden bağlanın.
+s2828	Tüm ajansa erişimi yalnızca yöneticiler verebilir
+s2829	Bu alt hesap için “Ayarlar” yetkiniz yok
+s2830	Geçersiz veya süresi dolmuş token
+s2831	OAuth token'ları yalnızca MCP sunucusu (/mcp) için geçerlidir
+s2832	Bu bağlantı salt okunurdur
+s2833	Bu bağlantı yalnızca tek bir alt hesap için geçerlidir
+s2834	“{v0}” aşaması bulunamadı. Mevcut olanlar: {v1}
+s2835	Fırsat bulunamadı
+s2836	{v0} için argümanlar bir nesne olmalı
+s2837	“{v0}” parametresi {v1} olmalı
+s2838	Geçersiz ajans anahtarı
+s2839	Ajans anahtarıyla buna izin verilmiyor
+s2840	Anahtarlar yalnızca giriş yapılmışken oluşturulur
+s2841	MCP: lütfen POST kullanın (Streamable HTTP, JSON)
+s2842	Anahtar veya token geçersiz ya da süresi dolmuş
+s2843	Authorization: Bearer <API-anahtarı-veya-OAuth-token> eksik
+s2844	location_id eksik. Ajans erişiminde lütfen location_id belirtin (ghl_list_projects sonucundan)
+s2845	Özet eksik
+s2846	Fırsat başka bir kişiye ait
+s2847	Not bulunamadı
+s2848	App Secret eksik (Ayarlar → Kanallar)
+s2849	WhatsApp kurulmadı (Ayarlar → Kanallar)
+s2850	WhatsApp Business hesap ID'si eksik (Ayarlar → Kanallar)
+s2851	{v0} kurulmadı (Ayarlar → Kanallar)
+s2852	Şablonlar yalnızca WhatsApp'ta vardır
+s2853	“{v0}”{v1} şablonu bulunamadı veya onaylanmadı
+s2854	{v0} için çok uzun: {v1} karakter, en fazla {v2}
+s2855	24 saatlik pencere kapandı, lütfen onaylı bir şablon gönderin
+s2856	24 saatlik pencere kapandı. {v0} üzerinden ancak kişi yeniden yazınca devam edilebilir
+s2857	{v0}: {v1} hesabı bağlı değil (Ayarlar → Kanallar)
+s2858	WhatsApp artık bağlı değil
+s2859	Geçersiz medya ID
+s2860	Beklenmeyen medya adresi
+s2861	Dosya alınamıyor: {v0}
+s2862	Dosya alınamıyor (çok fazla yönlendirme)
+s2863	Dosya artık Meta'da mevcut değil
+s2864	Dosya alınamıyor ({v0})
+s2865	Dosya önizleme için çok büyük
+s2866	{v0}: yalnızca rakam
+s2867	{v0} geçersiz görünüyor
+s2868	{v0} {v1} zaten bağlı
+s2869	Alt hesap başına en fazla {v0} sayfa
+s2870	Verify Token: 8–100 karakter, yalnızca harf, rakam ve - _ . ~
+s2871	Sayfa ID'si veya Instagram hesap ID'si eksik
+s2872	Sayfa token'ı eksik
+s2873	Henüz hiçbir kanal tam olarak girilmedi (ID + token)
+s2874	App Secret eksik, o olmadan gelen mesajlar reddedilir
+s2875	WhatsApp Business hesap ID'si eksik
+s2876	Herkese açık bir https adresi gerekir (PGHL_BASE_URL)
+s2877	Geçersiz alan adı (örn. “firma.com”)
+s2878	Çalışan bir ısınma planı yok
+s2879	Galeri şablonları yalnızca e-posta kampanyalarında vardır
+s2880	En fazla 200 segment
+s2881	Bir segment kendisini içeremez
+s2882	Segment “{v0}” kampanyasında kullanılıyor
+s2883	Segment “{v0}” segmentinin bir parçası
+s2884	APK eksik (dosya body içinde ham veri olarak, content-type: application/vnd.android.package-archive)
+s2885	Bu bir APK dosyası değil
+s2886	x-version-code eksik (tam sayı ≥ 1)
+s2887	Lütfen x-changelog değerini URL kodlu gönderin
+s2888	{v0} sürüm kodu güncel sürümden daha eski ({v1})
+s2889	Henüz uygulama yüklenmedi
+s2890	Geçersiz paket adı (örn. tr.firmaniz.crm)
+s2891	Geçersiz son tarih (ISO tarih bekleniyor)
+s2892	Uygulama erişimi yalnızca uygulama arayüzü için geçerlidir
+s2893	Bu cihazda oturum kapatıldı, lütfen uygulamada yeniden giriş yapın
+s2894	Bu cihazdan çok fazla istek, lütfen biraz bekleyin
+s2895	Eşleştirme yalnızca girişle yapılabilir (anahtar veya uygulama token'ıyla olmaz)
+s2896	Cihazlar yalnızca giriş yapılmışken veya uygulamadan yönetilebilir
+s2897	Buradan çıkış yalnızca uygulamadan yapılabilir. Tarayıcıda: Hesabım → Cihazlar (uygulama)
+s2898	Telefon sistemi bu sunucuda kullanılamıyor
+s2899	Kanal: sms veya whatsapp (e-posta taslakları: ghl_draft_email)
+s2900	contact_id konuşmayla eşleşmiyor
+s2901	Kişinin telefon numarası yok, {v0} taslağı oluşturulamaz
+s2902	Body çok büyük (en fazla 256 KB)
+s2903	{v2} üzerinden {v0} {v1}, AI ve MCP için onaylanmadı (Uygulamalar → Nango → Onaylar).
+s2904	{v0} bu alt hesapta bağlı değil (Uygulamalar → Nango → Bağla).
+s2905	Nango erişimi yalnızca giriş yapılmışken değiştirilebilir
+s2906	Nango secret key doğru görünmüyor (Nango → Environment Settings → Secret Key).
+s2907	Secret Key eksik
+s2908	Webhook imza anahtarı doğru görünmüyor.
+s2909	Connect UI adresi: {v0}
+s2910	Bu entegrasyon Nango'da kurulmadı (ajans, Nango panelinde oluşturur).
+s2911	Nango bir Connect linki döndürmedi. Ajans → Entegrasyonlar → Nango altında Connect UI adresini girin.
+s2912	Onaylar yalnızca HyperLevel'de giriş yapılmışken değiştirilebilir.
+s2913	Geçersiz imza
+s2914	mode integrations veya request olmalı
+s2915	visits, { Bereich: Anzahl } nesnesi olarak (bölüm: sayı)

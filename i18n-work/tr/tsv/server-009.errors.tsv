@@ -1,0 +1,264 @@
+s2413	İndirim kodları taksitli ödemede geçerli değil. Lütfen “tek seferlik” seçin veya kodu girmeyin
+s2414	Destek talebi bulunamadı
+s2415	Metinde {{nps_link}} yer tutucusu olmalı
+s2416	Lütfen etiketler veya bir akıllı liste seçin
+s2417	Nesne türü bulunamadı
+s2418	Geçersiz simge
+s2419	Dahili ad: p_ ve ardından a-z, 0-9, _
+s2420	“{v0}” adlı bir nesne zaten var
+s2421	En fazla {v0} özel nesne
+s2422	Görüntüleme özelliği: metin, e-posta, telefon, URL, sayı veya tarih türünde bir özellik seçin
+s2423	{v0} içinde hâlâ {v1} kayıt var. Silmek için onaylayın (force=1)
+s2424	Özelliklere uyan sütun yok ({v0})
+s2425	Özel değer bulunamadı
+s2426	{v0}: lütfen metin girin
+s2427	{v0} çok uzun (en fazla {v1} karakter)
+s2428	Ad eksik
+s2429	Anahtar: yalnızca küçük harf, rakam ve alt çizgi, harfle başlamalı (örn. telefon_hatti)
+s2430	“{v0}” anahtarı zaten var
+s2431	Alt hesap başına en fazla {v0} özel değer
+s2432	Anahtar: yalnızca küçük harf, rakam ve alt çizgi, harfle başlamalı
+s2433	Değer eksik
+s2434	Alan bulunamadı
+s2435	Bu alan metin döndürmüyor
+s2436	Özel değer bulunamadı. Önce oluşturun, sonra hedef olarak seçin
+s2437	Bu hedef zaten var
+s2438	Hedef bulunamadı
+s2439	Fırsat bulunamadı
+s2440	ids: seçilen fırsatları belirtin
+s2441	Aşama bu pipeline'a ait değil
+s2442	stage_id eksik
+s2443	En fazla {v0} akıllı etiket
+s2444	Akıllı etiket bulunamadı
+s2445	Demo hazırlanıyor, lütfen birkaç saniye sonra tekrar deneyin.
+s2446	Yükleme yalnızca tarayıcıda veya ajans anahtarıyla yapılabilir
+s2447	Dosya eksik (güncelleme paketi body içinde ham veri olarak)
+s2448	x-version eksik (örn. 1.2.0)
+s2449	x-signature: .sig dosyasının içeriği (Base64)
+s2450	Lütfen x-notes değerini URL kodlu gönderin
+s2451	Kaynak: akıllı liste, etiketler veya seçilen kişiler
+s2452	Lütfen en az bir etiket seçin
+s2453	Lütfen en az bir kişi seçin
+s2454	Sesli mesaj bulunamadı
+s2455	Çağrı listesi bulunamadı
+s2456	Lütfen geri aramanın tarihini ve saatini belirtin
+s2457	Geri arama zamanı geçmişte
+s2458	Geri arama bir yıldan daha ileri bir tarihte
+s2459	Kişi bulunamadı
+s2460	Sesli mesaj yalnızca giden çağrılarda bırakılabilir
+s2461	Lütfen bir sesli mesaj seçin (Çağrılar → Ses, tür “Sesli mesaj bırakma”)
+s2462	“{v0}” kanal ID değeri geçersiz (kanala sağ tıklayın → Copy ID)
+s2463	Bot token'ı geçersiz görünüyor (Developer Portal → Bot → Reset Token)
+s2464	Kişi henüz Discord üzerinden yazmadı
+s2465	Discord için çok uzun: {v0} karakter, en fazla {v1}
+s2466	Kişide “Rahatsız etmeyin” açık
+s2467	Link: lütfen https:// ile girin
+s2468	{v0} projesi yok
+s2469	Bu link zaten başka bir projeye atanmış
+s2470	Böyle bir proje yok
+s2471	Bu ihtar zaten işlendi
+s2472	Ödeme hatırlatması bulunamadı
+s2473	Yalnızca taslaklar değiştirilebilir
+s2474	Fatura açık değil
+s2475	Bu fatura için ihtar durdurma geçerli
+s2476	Bu faturaya ait bir ihtar zaten onay bekliyor
+s2477	Tüm ihtar seviyeleri kullanıldı
+s2478	Henüz ihtar gerekmiyor
+s2479	Takip kaydı bulunamadı
+s2480	Bu takip kaydı kapatıldı
+s2481	Mesaj gönderilemedi
+s2482	Bu takip kaydı yeniden denenemez
+s2483	Bu takip kaydı zaten kapatıldı
+s2484	Takip kaydında kişi veya ürün eksik
+s2485	Yalnızca abonelik ürünleri (aylık/yıllık) yönetilebilir
+s2486	Yalnızca bu alt hesabın diğer aktif abonelik ürünlerine geçilebilir
+s2487	Yalnızca aynı para birimindeki ürünlere geçilebilir
+s2488	Geçersiz e-posta adresi
+s2489	Çok fazla test e-postası, lütfen birkaç dakika sonra tekrar deneyin
+s2490	Bölüm eksik
+s2491	En fazla 200 kayıtlı bölüm
+s2492	external_id eksik
+s2493	messages eksik
+s2494	Çağrı başına en fazla 500 mesaj
+s2495	Yalnızca taslaklar silinebilir
+s2496	{v0} geçersiz görünüyor{v1}
+s2497	{v0}: geçerli bir e-posta adresi değil
+s2498	{v0}: lütfen tüm zorunlu alanları doldurun
+s2499	Gönderen e-postası eksik, sağlayıcıda doğrulanmış olmalı
+s2500	{v0} kurulumu henüz tamamlanmadı
+s2501	SNS imzası geçersiz
+s2502	Beklenmeyen onay adresi
+s2503	SNS aboneliği onaylanmadı
+s2504	Bu kodla bir destek talebi yok
+s2505	YYYY-AA-GG biçiminde tarih
+s2506	Bilinmeyen durum. İzin verilenler: neu, bestaetigt, in_arbeit, behoben, ausgeliefert, abgelehnt (istekler: {v0})
+s2507	duplicate_of eksik (aslının ID veya talep numarası)
+s2508	Çok fazla hata bildirimi, lütfen biraz bekleyin
+s2509	İstek bulunamadı
+s2510	Az önce çok fazla geri bildirim gönderdiniz, lütfen biraz bekleyin
+s2511	Burada yanıt veremezsiniz
+s2512	Bu geri bildirim yeniden açılamaz
+s2513	Bu istek birleştirildi, lütfen hedef istek için oy verin
+s2514	Bu istek birleştirildi
+s2515	ids: seçilen alanları belirtin
+s2516	Bilinmeyen alan
+s2517	Ad: a-z, 0-9 ve . _ -, harfle başlamalı (2–60 karakter).
+s2518	Bu bayrak zaten var.
+s2519	Bayrak bulunamadı
+s2520	Kısa sürede çok fazla soru, lütfen bir dakika bekleyin
+s2521	Lütfen ne öğrenmek istediğinizi kısaca yazın.
+s2522	Çok büyük
+s2523	Çok fazla istek, lütfen birkaç dakika sonra tekrar deneyin
+s2524	Tek bir taslak için çok fazla bilgi
+s2525	Bu linkin süresi doldu
+s2526	Lütfen ödenecek bir ürün seçin
+s2527	Site Key doğru görünmüyor (Cloudflare panelinde Turnstile altında bulunur)
+s2528	Secret Key doğru görünmüyor
+s2529	“{v0}”: “{v1}” kişi alanı korumalı, bir form bu alanı dolduramaz
+s2530	Form gönderimi bulunamadı
+s2531	“{v0}”: dosya eksik
+s2532	“{v0}”: dosya türüne izin verilmiyor (görseller, PDF, Office, ZIP, TXT)
+s2533	“{v0}”: dosya boyutu sınırı aşıldı: {v1} {v2}
+s2534	“{v0}”: dosya içeriği dosya türüne uymuyor
+s2535	Lütfen “{v0}” alanını doldurun
+s2536	Önce Turnstile anahtarlarını girin (Formlar → Güvenlik)
+s2537	Bir hedef seçin: form, randevu, satın alma veya sayfa
+s2538	Hedef sayfa, test edilen sayfadan farklı olmalı
+s2539	Hedef sayfa bulunamadı
+s2540	Bir hedef sayfa veya hedef URL seçin
+s2541	En fazla 4 varyant (A–D)
+s2542	Test bulunamadı
+s2543	Varyant bulunamadı
+s2544	Bu sayfa için zaten açık bir test var
+s2545	Test sona erdi
+s2546	Dağılımın toplamı %100 olmalı (şu an %{v0})
+s2547	A varyantı yayındaki sayfadır, lütfen “İçerik” sekmesinde düzenleyin
+s2548	A varyantı (orijinal) silinemez
+s2549	Test sona erdi, yeni bir test oluşturun
+s2550	En az iki varyant gerekli
+s2551	Test çalışmıyor
+s2552	Bu testin kazananı zaten belli oldu
+s2553	Varyant seçin
+s2554	Alan adı zaten bağlı
+s2555	Bu, uygulamanın kendi adresi
+s2556	Bu yol zaten kullanılıyor
+s2557	Yapay zeka stüdyosu için erişim yok
+s2558	Yapay zeka stüdyosu bu pakete dahil değil
+s2559	Hâlâ çalışıyor, lütfen önce iptal edin
+s2560	Sonuç bulunamadı
+s2561	Bir sosyal medya gönderisine yalnızca görseller ve videolar eklenebilir
+s2562	Social Planner kullanılamıyor
+s2563	Dosya eksik
+s2564	Dosya {v0} MB'tan büyük
+s2565	Tür eksik
+s2566	En fazla 50 şablon
+s2567	Yalnızca arayüzde
+s2568	Zaten süren bir içe aktarma var
+s2569	Hediye kartı bulunamadı
+s2570	Ne alıcı e-postası ne de kişi var. Hediye kartı kime gitsin?
+s2571	Alıcı e-postası geçersiz
+s2572	Son kullanma tarihi gelecekte olmalı
+s2573	Geçersiz son kullanma tarihi
+s2574	Tutar eksik (pozitif: yükle, negatif: düş)
+s2575	En fazla {v0} düşülebilir
+s2576	Böyle bir hediye kartı kodu yok
+s2577	Bu faturada açık tutar yok
+s2578	Lütfen depoyu sahip/ad biçiminde girin, örn. acme/website
+s2579	Bu bir GitHub token'ına benzemiyor (github_pat_… veya ghp_…).
+s2580	GitHub'a ulaşılamıyor.
+s2581	Google İşletme Profili bağlı değil (Ayarlar → Değerlendirmeler)
+s2582	Google erişiminin süresi doldu, lütfen İşletme Profili'ni yeniden bağlayın
+s2583	Önce İşletme Profili'nin konumunu seçin (Ayarlar → Değerlendirmeler)
+s2584	Google İşletme Profili bağlı değil
+s2585	Geçersiz hesap veya konum
+s2586	Konum bu hesaba ait değil
+s2587	Bu değerlendirme bağlı İşletme Profili'nden gelmiyor, lütfen önce “Şimdi al” butonuna tıklayın
+s2588	Görsel URL'si https:// ile başlamalı
+s2589	Bilinmeyen buton türü
+s2590	“{v0}” için link eksik (https://…)
+s2591	Google'a ulaşılamıyor: {v0}
+s2592	Google değerlendirmeleri kurulmadı (bir Google hesabı bağlayın veya API anahtarı ve Place ID girin)
+s2593	API anahtarı geçersiz (genellikle “AIza” ile başlar)
+s2594	Place ID geçersiz (örn. ChIJ…)
+s2595	Önce API anahtarını girin
+s2596	Health-Score kapalı
+s2597	Bu şablon bu alt hesapta zaten yüklendi
+s2598	Geçersiz maaş (sent cinsinden)
+s2599	IBAN geçersiz
+s2600	Çalışan bulunamadı
+s2601	“Personel (çalışanlar, devamsızlıklar)” için erişim yok. Bu bölüm bu giriş için ayrıca açılmalı
+s2602	Geçersiz eyalet
+s2603	Devredilebilecek en fazla gün sayısı: 0 ile 60 arası
+s2604	Hassas verilere erişebilen kişilerin listesini yalnızca yöneticiler ve halihazırda yetkili olanlar değiştirebilir
+s2605	Kişilerden birinin bu alt hesaba erişimi yok
+s2606	Bu girişin alt hesaba erişimi yok
+s2607	Bu giriş zaten başka bir çalışana ait
+s2608	Geçersiz e-posta adresi
+s2609	İstihdam türü: {v0}
+s2610	Çalışma günleri, 1 (Pazartesi) ile 7 (Pazar) arasında bir liste olarak
+s2611	Geçersiz eyalet (örn. BE, BY, NW)
+s2612	Yöneticinin alt hesaba erişimi yok
+s2613	Lütfen hassas alanları PUT /api/hr/employees/:id/sensitive üzerinden değiştirin
+s2614	Dosya sunucuda eksik
+s2615	Belge bulunamadı
+s2616	Talep bulunamadı
+s2617	Devamsızlık türü: {v0}
+s2618	Lütfen dönemi YYYY-AA-GG biçiminde belirtin
+s2619	Bir talep en fazla bir yılı kapsayabilir
+s2620	Çalışan aktif değil
+s2621	Geçmişteki izni yalnızca İK girebilir
+s2622	Bu dönemde iş günü yok (hafta sonu, resmi tatil veya çalışılmayan gün)
+s2623	{v0} tarihinde zaten bir devamsızlık var
+s2624	Bu talep için karar zaten verildi
+s2625	Kendi taleplerinizi onaylayamazsınız
+s2626	Talepler hakkında yalnızca İK ve yöneticiler karar verebilir
+s2627	Bu talep artık aktif değil
+s2628	Yalnızca kendi talepleriniz geri çekilebilir
+s2629	Başlamış veya geçmiş devamsızlıkları yalnızca İK değiştirebilir
+s2630	Yalnızca açık veya onaylanmış talepler değiştirilebilir
+s2631	Kendi onaylanmış devamsızlıklarınızı değiştiremezsiniz
+s2632	Geçersiz dönem (from/to, YYYY-AA-GG biçiminde)
+s2633	Tek seferde en fazla bir yıl
+s2634	En az bir madde gerekli
+s2635	En fazla 60 madde
+s2636	Vade: -730 ile 730 gün arası
+s2637	Lütfen bir şablon seçin
+s2638	Madde bulunamadı
+s2639	Kontrol listesi bulunamadı
+s2640	Çalışan verilerini yalnızca yöneticiler ve hassas veriler için yetkilendirilmiş kişiler silebilir
+s2641	Girişiniz henüz bir çalışanla eşleştirilmedi
+s2642	Girişiniz henüz bir çalışanla eşleştirilmedi, lütfen İK'ya başvurun
+s2643	Bu madde size ait değil
+s2644	En az bir bölüm seçin
+s2645	Kayıtlı token okunamıyor, lütfen yeniden girin
+s2646	HubSpot'a ulaşılamıyor ({v0} saniye içinde yanıt yok), lütfen daha sonra tekrar deneyin
+s2647	HubSpot şu anda kullanılamıyor ({v0}), lütfen daha sonra tekrar deneyin
+s2648	HubSpot token'ı kontrol edilemedi: {v0}
+s2649	Şu anda süren bir içe aktarma var
+s2650	Bu içe aktarma sürmüyor
+s2651	Kural artık mevcut değil
+s2652	İş akışı bulunamadı
+s2653	Alt hesap başına en fazla 100 kural
+s2654	Meta kurulmadı (Ayarlar → Kanallar)
+s2655	Instagram kurulmadı (Ayarlar → Kanallar)
+s2656	Facebook kurulmadı (Ayarlar → Kanallar)
+s2657	{v0}. “comments” alanına Meta uygulamasında Webhooks → Instagram altından da abone olunabilir
+s2658	Ne Facebook sayfası ne de Instagram hesabı kuruldu (Ayarlar → Kanallar)
+s2659	Henüz test verisi alınmadı
+s2660	İmza eksik veya geçersiz
+s2661	İş akışı aktif değil
+s2662	İletişim bilgisi bulunamadı (e-posta, telefon veya ad). Alan eşleştirmesini kontrol edin
+s2663	Bu kişi engellenmiş değil
+s2664	Bu depo konumu zaten var
+s2665	Depo konumu bulunamadı
+s2666	Bu depo konumunda hâlâ mal var, lütfen önce başka konuma aktarın
+s2667	Depo konumunda stok hareketleri var, lütfen silmek yerine devre dışı bırakın
+s2668	Ürün numarası: harf, rakam ve . - _ / kullanılabilir
+s2669	{v0} ürün numarası zaten var
+s2670	EAN geçerli değil (doğru kontrol basamağıyla 8, 12, 13 veya 14 rakam)
+s2671	Geçersiz minimum stok
+s2672	Geçersiz yeniden sipariş miktarı
+s2673	Bir ürün kendi varyantı olamaz
+s2674	Ana ürün bulunamadı
+s2675	Ürünün stok hareketleri var, lütfen silmek yerine devre dışı bırakın
+s2676	Ürün bir siparişte yer alıyor, lütfen silmek yerine devre dışı bırakın

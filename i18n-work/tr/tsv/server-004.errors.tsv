@@ -1,0 +1,295 @@
+s916	Gönderen artık mevcut değil
+s917	Adres eksik veya çok uzun
+s918	Geçersiz adres (örn. https://mcp.example.com/mcp)
+s919	Yalnızca http(s) adresleri
+s920	Erişim bilgileri adrese yazılmaz, token olarak girin
+s921	Adres # içermemeli
+s922	{v0} sağlayıcısı “{v1}” kullanılamıyor
+s923	“{v0}” bir https linki olmalı
+s924	Yedek model “{v0}”: lütfen sağlayıcının model ID'sini kullanın.
+s925	En fazla {v0} yedek model
+s926	İzinler bir liste olmalı
+s927	En fazla 100 izin
+s928	Geçersiz yol kalıbı: {v0} (/ ile başlar, boşluk ve ? içermez)
+s929	Yol eksik (örn. /user)
+s930	Yol çok uzun
+s931	Geçersiz yol: / ile başlamalı, boşluk, ? veya # içermemeli
+s932	Geçersiz yol (.. kullanılamaz)
+s933	Geçersiz yol
+s934	Yöntem GET, POST, PUT, PATCH veya DELETE olmalı
+s935	Query geçerli bir JSON değil
+s936	Query bir nesne olmalı
+s937	Header'lar bir nesne olmalı
+s938	Geçersiz header adı: {v0}
+s939	{v0} header'ına izin verilmiyor, kimlik doğrulamayı Nango yapar
+s940	{v0} header'ı: geçersiz değer
+s941	Geçersiz adres (örn. https://api.nango.dev)
+s942	Adres erişim bilgisi, ? veya # içermemeli
+s943	Geçersiz URL
+s944	Hedef bir iç ağda olduğu için engellendi
+s945	Geçersiz istek (state eksik)
+s946	Geçersiz istek (state okunamıyor)
+s947	Giriş çok uzun sürdü, lütfen yeniden bağlayın
+s948	Giriş başka bir oturuma ait, lütfen yeniden bağlayın
+s949	{v0}: parametreler çok derin iç içe geçmiş
+s950	{v0}: çok fazla değer
+s951	{v0}: “{v1}” parametresine izin verilmiyor (dosya ve adresleri sunucu belirler)
+s952	{v0}: metin çok uzun
+s953	commands bir liste olmalı
+s954	Tek seferde en fazla {v0} komut
+s955	{v0}: geçersiz komut adı
+s956	{v0}: “{v1}” burada kullanılamaz, açma, kaydetme ve dışa aktarmayı HyperLevel yapar
+s957	{v0}: params bir nesne olmalı
+s958	writes bir liste olmalı
+s959	Tek seferde en fazla {v0} aralık
+s960	{v0}: geçersiz hücre aralığı (örn. A1 veya A1:C3)
+s961	{v0}: values bir satır listesi olmalı
+s962	{v0}: hücre değerleri metin, sayı, doğru/yanlış değeri veya boş olmalı
+s963	{v0}: geçersiz sayfa adı
+s964	Kayıp nedenleri: liste bekleniyor
+s965	En fazla 20 kayıp nedeni
+s966	Beklenen kapanış: tarihi YYYY-AA-GG biçiminde belirtin
+s967	Para birimi: EUR, USD veya CHF gibi üç harfli bir kod belirtin
+s968	Kayıp nedeni eksik
+s969	Kayıp nedeni eksik, lütfen fırsatın neden kaybedildiğini belirtin
+s970	Görev şablonu artık mevcut değil
+s971	En fazla beş eşik
+s972	Geçersiz tarih: {v0}
+s973	{v0} true veya false olmalı
+s974	cursors değeri boards, all veya off olmalı
+s975	Lütfen giriş tarihini belirtin (YYYY-AA-GG)
+s976	Lütfen ilk günü belirtin (YYYY-AA-GG)
+s977	Geçersiz çıkış tarihi
+s978	Geçersiz son gün
+s979	Çıkış tarihi giriş tarihinden sonra olmalı
+s980	Son gün ilk günden önce olamaz
+s981	Lütfen gece sayısını belirtin
+s982	Lütfen gün sayısını belirtin
+s983	Tek seferde en fazla {v0} {v1}
+s984	Facebook sayfası bağlı değil (Ayarlar → Kanallar)
+s985	Facebook sayfası bağlı değil
+s986	Trustpilot: Business Unit ID veya alan adı eksik
+s987	Trustpilot: bu alan adına ait firma bulunamadı
+s988	Trustpilot girişi: erişim token'ı yok
+s989	Feed yüklenemiyor
+s990	Değerlendirme isteği gönderilmedi
+s991	S3: UploadId alınamadı
+s992	S3 yüklemesini tamamlama {v0}: {v1}
+s993	{v0}: lütfen 0 ile 100.000 arasında bir tutar belirtin
+s994	{v0}: lütfen 0 veya daha büyük bir tam sayı girin (boş = sınırsız)
+s995	Paket adı eksik
+s996	Geçersiz fiyat
+s997	Para birimi ISO kodu olarak, örn. EUR
+s998	{v0}: lütfen bir tam sayı girin
+s999	Alıcı hesabı: {v0}
+s1000	Kaynak eksik, örn. /eski-sayfa
+s1001	Kaynak: yalnızca boşluk, ? ve # içermeyen bir yol (örn. /eski-sayfa veya /blog/*)
+s1002	Ana sayfa yönlendirilemez
+s1003	Bu yol uygulamaya ait olduğu için yönlendirilemez
+s1004	Hedef eksik: /yeni-sayfa gibi bir yol veya bir https adresi
+s1005	Hedef: boşluk ve özel karakter olmaz
+s1006	Hedef geçerli bir adres değil
+s1007	Hedef: / ile başlayan bir yol (örn. /yeni-sayfa) veya bir https adresi
+s1008	Slack'e ulaşılamıyor: {v0}
+s1009	Geçersiz telefon numarası
+s1010	Geçerli bir snapshot dosyası değil (version 1)
+s1011	Snapshot: {v0} bir liste olmalı
+s1012	GitHub: hesap okunamıyor
+s1013	Kutucuk sırası { Raster: [Schlüssel …] } nesnesi olarak (ızgara: anahtarlar)
+s1014	En fazla {v0} kutucuk sırası
+s1015	Kutucuk sırası için geçersiz ızgara ID'si
+s1016	Kutucuk sırası anahtar listesi olarak verilmeli
+s1017	Sıra başına en fazla {v0} kutucuk
+s1018	Geçersiz kutucuk anahtarı
+s1019	Kutucuk sıraları çok büyük
+s1020	Geçersiz Base32
+s1021	{v0} satırdan fazla, lütfen dosyayı bölün
+s1022	“{v0}” geçerli bir JSON değil
+s1023	İç içe ZIP arşivleri desteklenmiyor
+s1024	Arşivde CSV, JSON veya HTML dosyası yok
+s1025	Excel dosyaları okunamıyor, lütfen Excel'de “Save as → CSV UTF-8” seçeneğini seçin
+s1026	Bu bir ikili dosyaya benziyor, CSV, JSON, HTML veya ZIP bekleniyor
+s1027	“{v0}” boş
+s1028	En fazla {v0} özel nesne olabilir, “{v1}” artık sığmıyor
+s1029	Bilinmeyen kayıt türü: {v0}
+s1030	Bu geçerli bir ZIP dosyası değil
+s1031	ZIP64 arşivleri desteklenmiyor, lütfen dosyaları tek tek yükleyin
+s1032	Arşivde {v0} adetten fazla dosya var
+s1033	ZIP dizini bozuk
+s1034	Arşiv şifre korumalı
+s1035	“{v0}” {v1} MB sınırından büyük
+s1036	ZIP girdisi bozuk
+s1037	ZIP dosyası yarım kalmış
+s1038	“{v0}” açılamıyor (bozuk veya çok büyük)
+s1039	“{v0}” desteklenmeyen bir sıkıştırma yöntemi kullanıyor
+s1040	Arşiv açıldığında çok büyük
+s1041	Yapay zeka geçerli bir JSON döndürmedi
+s1042	Örnekleme hızları pozitif olmalı
+s1043	WAV biçimi desteklenmiyor (biçim {v0}, {v1} bit)
+s1044	Ses biçimi canlı olarak çalınamıyor, lütfen WAV/PCM gönderin veya kayıt turlarını kullanın
+s1045	WAV dosyası değil
+s1046	Geçersiz VAPID anahtarı
+s1047	Geçersiz cihaz anahtarı (p256dh)
+s1048	Geçersiz cihaz gizli anahtarı (auth)
+s1049	Mesaj Web Push için çok uzun
+s1050	“{v0}” için adım yok.
+s1051	Çok fazla çağrı (en fazla {v0}).
+s1052	Anahtar bir Ed25519 anahtarı değil.
+s1053	AI asistanı kullanılamıyor (Ayarlar → AI asistanı).
+s1054	En az bir alan belirtin
+s1055	Yapay zeka özet üretmedi
+s1056	Yapay zeka çeviri üretmedi
+s1057	Değişken belirtilmedi
+s1058	“{v0}”: “{v1}” bir sayı değil
+s1059	“{v0}”: geçerli bir JSON değil
+s1060	A (“{v0}”) bir sayı değil
+s1061	B (“{v0}”) bir sayı değil
+s1062	0'a göre değişim tanımsız
+s1063	Sonuç bir sayı değil
+s1064	E-posta ve telefon aynı anda boş kalamaz
+s1065	Kaynak geçerli bir JSON değil
+s1066	Yol belirtilmedi
+s1067	Kayıt belirtilmedi
+s1068	Geçersiz alan anahtarı
+s1069	Oluşturmak için bilgiler eksik (e-posta, telefon veya ad)
+s1070	Atlama hedefi bulunamadı, lütfen adımı yeniden seçin
+s1071	Lütfen hedef için bir koşul belirtin
+s1072	Liste çok büyük (100 KB üzeri)
+s1073	Lütfen bir koşul belirtin
+s1074	Zaman aralığında önümüzdeki 8 hafta içinde izin verilen bir gün yok
+s1075	{v0} içinde tarih yok
+s1076	URL geçersiz
+s1077	Body geçerli bir JSON değil (yer tutucular doldurulduktan sonra)
+s1078	Body çok büyük (1 MB üzeri)
+s1079	Geçersiz değişken adı “{v0}” (harf, rakam, _)
+s1080	{v0}: “{v1}” geçersiz ({v2}–{v3})
+s1081	{v0}: “{v1}” adım aralığı geçersiz
+s1082	{v0}: “{v1}” aralığı ters
+s1083	Zamanlama: beş alan bekleniyor: dakika saat gün ay haftanın günü (örn. 0 9 * * 1-5)
+s1084	Geçersiz alan {v0}
+s1085	Bilinmeyen alan {v0}
+s1086	Alan seçilmedi
+s1087	Konusu ve metni olmayan e-posta, hiçbir şey gönderilmedi
+s1088	Metni olmayan SMS, hiçbir şey gönderilmedi
+s1089	Webhook URL'si eksik
+s1090	Hedef iş akışı aktif değil
+s1091	Geçersiz XML
+s1092	XML çok büyük
+s1093	XML çok derin iç içe geçmiş
+s1094	{v0} bir sayı olmalı
+s1095	{v0}: x, y, z içeren bir nesne bekleniyor
+s1096	Düzende çok fazla panel var
+s1097	Yan yana en fazla {v0} panel
+s1098	Panel {v0}: geçersiz sayfa
+s1099	Çapraz referans akışı (stream) içeren PDF desteklenmiyor
+s1100	Birden fazla revizyonu olan veya şifreli PDF desteklenmiyor
+s1101	PDF trailer eksik
+s1102	PDF nesnesi {v0} belirtilen adreste değil
+s1103	PDF nesnesi {v0} eksik
+s1104	PDF nesnesi {v0} bir stream değil
+s1105	PDF'te zaten ekler veya meta veriler var
+s1106	Giriş yapılmadı
+s1107	Çok fazla tur
+s1108	Yalnızca PDF, fotoğraf (JPG, PNG, WebP, HEIC) ve XML faturalar (XRechnung, ZUGFeRD) kabul edilir
+s1109	Lütfen önce danışman numarasını ve mükellef numarasını girin (Muhasebe → Ayarlar → DATEV)
+s1110	Yalnızca akıllı listeden oluşturulan müşteri listeleri güncellenebilir
+s1111	“Başlangıç” tarihi “Bitiş” tarihinden sonra
+s1112	Zaten yüklendi
+s1113	Formda en az e-posta, telefon veya ad alanı olmalı
+s1114	Bitiş, başlangıçtan önce
+s1115	Eşleştirilmiş Bridge yok: AI ajanları → Aboneliğinizle bölümünden eşleştirin.
+s1116	Zaten karar verilmiş.
+s1117	Ajan bu konuşmada hâlâ çalışıyor.
+s1118	Zaten karar verilmiş veya süresi dolmuş.
+s1119	Yalnızca relay modunda (PGHL_PUSH_MODE=relay)
+s1120	Paylaşılacak bir şey yok (url, text veya file)
+s1121	Şablonun adı yok.
+s1122	Alt hesap yok
+s1123	Zaten gönderildi
+s1124	Yalnızca PNG, JPG, GIF veya WebP
+s1125	Yalnızca kendi yorumlarınızı düzenleyebilirsiniz
+s1126	Bu panoya yalnızca okuma erişimi var
+s1127	Lütfen bir soru sorun (q).
+s1128	Erişim yok
+s1129	Lütfen bir video linki (YouTube, Vimeo, Loom veya MP4) ya da yüklenmiş bir dosya belirtin
+s1130	Lütfen yeniden giriş yapın
+s1131	Grubun kanalı yok
+s1132	Eksik: {v0}
+s1133	Çok fazla kayıt denemesi
+s1134	from/text eksik
+s1135	Zaten kuruldu
+s1136	Yalnızca PNG, JPG, GIF, WebP veya PDF
+s1137	Öğrenme yoluna erişim yok
+s1138	Bitiş, başlangıçtan önce
+s1139	Bu kohortta değil
+s1140	Kapak görseli yok
+s1141	Lütfen JPEG, PNG veya WebP biçiminde bir görsel gönderin
+s1142	Çok fazla bildirim
+s1143	Aktif erişim yok
+s1144	Anket şu anda gönderiliyor
+s1145	Gönderilmedi: {v0}
+s1146	Yalnızca gönderilmiş ihtarlar yeniden gönderilebilir
+s1147	Faturada kişi yok
+s1148	Lütfen biraz bekleyin
+s1149	Çok fazla istek
+s1150	Lütfen Secret Key değerini de girin
+s1151	Lütfen bir sayı girin
+s1152	Hazır bir sonuç yok
+s1153	Yalnızca görsel (PNG, JPG, WebP, GIF), ses (MP3, WAV, M4A, OGG, FLAC) veya video (MP4, MOV, WebM)
+s1154	Lütfen önce bir GitHub token'ı kaydedin.
+s1155	Lütfen bir repository belirtin.
+s1156	İşten ayrılma tarihi işe giriş tarihinden önce
+s1157	Yalnızca PDF, görsel (PNG, JPG, WebP), metin dosyası ve Office belgeleri
+s1158	Dönem, işe girişten önce başlıyor ({v0})
+s1159	Dönem, işten ayrılmadan sonra bitiyor ({v0})
+s1160	Yeterli izin yok {v0}: {v1} gün kaldı, {v2} gün talep edildi
+s1161	Lütfen önce çalışanın durumunu “Ayrıldı” yapın ve saklama sürelerini göz önünde bulundurun (bordro belgeleri: 6 ile 10 yıl)
+s1162	Yalnızca iptal edilen veya duraklatılan içe aktarmalara devam edilebilir
+s1163	Çok fazla mesaj, lütfen biraz bekleyin
+s1164	Yeterli puan yok (mevcut: {v0})
+s1165	Yeterli puan yok, {v0} için gereken: {v1}
+s1166	Gönderim için bağlı posta kutusu yok (Ayarlar → E-posta ve SMS → Posta kutusu bağla)
+s1167	Yetkiniz yok
+s1168	Adres belirtilmedi
+s1169	Segment “{v0}” iş akışını başlatıyor
+s1170	JSON değil
+s1171	Belirsiz: “{v0}” {v1}× geçiyor
+s1172	mode: both, text veya structure
+s1173	Yalnızca Word (.docx), Excel (.xlsx), PowerPoint (.pptx) veya PDF dosyaları
+s1174	Lütfen Client ID ve Secret girin
+s1175	PayPal olayı değil
+s1176	Mollie ödeme ID'si yok
+s1177	Son pipeline silinemez
+s1178	Teslim: text, file veya both
+s1179	Lütfen “{v0}” yanıtını doğru veya yanlış olarak değerlendirin
+s1180	Zaten değerlendirildi
+s1181	Pipeline yok
+s1182	Body'de değerlendirme yok (alanlar: author, rating, text, date, link, id)
+s1183	“{v0}” için yalnızca okuma erişimi var
+s1184	Kayıtlı paket yok
+s1185	Stripe olayı değil
+s1186	Kişi yok
+s1187	Kişi belirtilmedi (contact_ids, tag veya smart_list_id)
+s1188	Kayıtlı taslak yok.
+s1189	Yalnızca WOFF2, WOFF, TTF veya OTF
+s1190	Şifre en az 4 karakter olmalı
+s1191	Şifre koruması yok
+s1192	Yalnızca onaylanan gönderiler planlanabilir
+s1193	Paketlenecek sipariş yok
+s1194	Yalnızca ödenmiş siparişler iade edilebilir
+s1195	Lütfen önce Secret Key değerini girin
+s1196	Lütfen bir soru sorun, örn. “/agent Kaç açık görevimiz var?”
+s1197	Bu sizsiniz
+s1198	Kayıt yok
+s1199	Çağrıda kişi yok
+s1200	Lütfen önce API token'ını girin
+s1201	İşte klip yok
+s1202	Yalnızca link işleri geri soru sorar
+s1203	Yalnızca video dosyaları ({v0})
+s1204	Yalnızca videolardan hazırlanmış klipler sonradan işlenebilir
+s1205	Lütfen adınızı belirtin
+s1206	Lütfen bir video gönderin (MP4, MOV veya WebM)
+s1207	AI çağrısı değil
+s1208	Lütfen upload_id veya url belirtin
+s1209	Lütfen telefon numaranızı belirtin
+s1210	Taslak yok, önce “Taslak olarak kaydet” seçeneğini kullanın

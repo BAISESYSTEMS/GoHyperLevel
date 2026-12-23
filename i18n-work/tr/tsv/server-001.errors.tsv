@@ -1,0 +1,298 @@
+s1	Yapay zeka alt hesap bazında etkinleştirilir: Ayarlar → AI asistanı bölümünü açın ve “AI sağlayıcıları” altında bir bağlantı ekleyin (Anthropic, OpenAI veya OpenRouter gibi OpenAI uyumlu herhangi bir hizmet) ya da ajans herkes için bir bağlantı ekler.
+s2	AI asistanı kapalı.
+s3	Yapay zeka kurulmadı.
+s4	{v0} API anahtarı kayıtlı değil.
+s5	Lütfen önce Ayarlar → AI sağlayıcıları (BYOK) altından bir sağlayıcı bağlayın
+s6	Dosya geçersiz
+s7	İptal talebi sonrası geri arama
+s8	Alacaklı kimliği (Gläubiger-ID) eksik (SEPA → Ayarlar)
+s9	Alacaklı kimliği (Gläubiger-ID) geçersiz
+s10	Alacaklı IBAN'ı eksik (SEPA → Ayarlar veya fatura ayarları)
+s11	Ödeme alıcısının adı eksik
+s12	Doğrudan borçlandırma yalnızca euro ile yapılabilir (fatura para birimi: {v0})
+s13	Talimatın süresi doldu (36 aydır tahsilat yok)
+s14	Talimatta imza tarihi yok
+s15	Talimattaki IBAN geçersiz
+s16	Tek seferlik talimat: yalnızca bir doğrudan borçlandırma yapılabilir
+s17	Tedarikçinin IBAN'ı geçersiz
+s18	Tedarikçinin IBAN'ı eksik (belgeye girin)
+s19	Belge para birimi: {v0}
+s20	IBAN eksik
+s21	IBAN geçersiz (kontrol basamakları veya uzunluk hatalı)
+s22	{v0} ülkesindeki hesaplar SEPA doğrudan borçlandırma sistemine dahil değil
+s23	Alacaklı kimliği (Gläubiger-ID) eksik
+s24	Biçim: ülke kodu, 2 kontrol basamağı, 3 karakterlik iş alanı kodu, kimlik (örn. DE98ZZZ09999999999)
+s25	{v0} SEPA sistemine dahil değil
+s26	Alman alacaklı kimlikleri 18 karakterdir: DE, 2 kontrol basamağı, 3 karakter, 11 rakam
+s27	Alacaklı kimliğinin kontrol basamakları hatalı (beklenen: {v0})
+s28	Talimat referansı eksik
+s29	Talimat referansı en fazla 35 karakter olabilir
+s30	Talimat referansı “/” ile başlayamaz ve “//” içeremez
+s31	Talimat referansı: yalnızca aksansız harfler, rakamlar ve + ? / - : ( ) . , ' (boşluk olmaz)
+s32	Bakiye yetersiz
+s33	Ödeyenin talebiyle iade (itiraz)
+s34	Ödeyen itiraz etti (neden belirtilmedi)
+s35	Neden belirtilmedi (banka)
+s36	IBAN hatalı
+s37	Hesap kapatılmış
+s38	Hesap bloke
+s39	Ödeyen tüketici (ticari doğrudan borçlandırma yapılamaz)
+s40	Bu hesapta doğrudan borçlandırmaya izin yok
+s41	Geçersiz ödeme işlemi
+s42	Mükerrer gönderim
+s43	Alacaklı bilinmiyor (alacaklı kimliğini kontrol edin)
+s44	Geçerli talimat yok
+s45	Talimat bilgileri eksik veya hatalı
+s46	Ödeyen vefat etmiş
+s47	BIC hatalı
+s48	Yasal düzenleme gerekçeleri (ödeyenin hesabı)
+s49	Yasal düzenleme gerekçeleri (ödeyenin adı/adresi)
+s50	Yasal düzenleme gerekçeleri (alacaklının adı/adresi)
+s51	Yasal düzenleme gerekçeleri
+s52	Bankanın özel hizmeti (örn. doğrudan borçlandırma engeli)
+s53	Alacaklının bankasına ulaşılamıyor
+s54	Ödeyenin bankasına ulaşılamıyor
+s55	data: URL (Base64) bekleniyor
+s56	Fatura, gelen bir ödemeyle kapatılır
+s57	Belge, giden bir ödemeyle kapatılır
+s58	Bilinmeyen öneri türü
+s59	Ödeme: open, bank, cash veya private
+s60	KDV: regular veya small (küçük işletme)
+s61	Mali yıl: başlangıç ayı 1–12
+s62	Gönderenler liste olarak verilmeli
+s63	Hesap türü: asset, liability, equity, income veya expense
+s64	Ülke: iki harfli kod, örn. DE
+s65	Günlük limit: 1 € ile 1.000.000 € arası
+s66	Yönetici hesabı ID'si: 10 rakam (123-456-7890)
+s67	Önce bir dönüşüm işlemi girin
+s68	Müşteri ID'si: 10 rakam (123-456-7890)
+s69	Kod: en az 3 karakter (a–z, 0–9, - ve _)
+s70	Komisyon: %0 ile %100 arası
+s71	Yapılmış ödemeler korunur
+s72	Renk #rrggbb biçiminde olmalı
+s73	Şifre en az 8 karakter olmalı
+s74	Saat HH:MM biçiminde olmalı
+s75	Araçlar liste olarak verilmeli (veya null = tümü)
+s76	Mod: read, ask, book veya auto
+s77	Başlangıç soruları liste olarak verilmeli
+s78	Görünürlük: private, team veya location
+s79	HTTP şablonu JSON nesnesi olarak {"url": "…", "body": "…"}
+s80	Kimlik doğrulama: bearer, x-api-key, key, header, query veya none
+s81	{v0}: {v1} veya boş (= varsayılan).
+s82	Düşünme seviyelerini her bölüm için nesne olarak belirtin.
+s83	Kullanım {"agent": true, …} biçiminde olmalı
+s84	email, domain veya code belirtin
+s85	Kod: 3–32 karakter, harf, rakam ve -
+s86	instance_url: yolsuz https://…
+s87	domain ve instance_url (https://…) belirtin
+s88	scope: single, following veya all
+s89	status: inbox, review, booked veya discarded
+s90	Etiketler: liste bekleniyor
+s91	hosts değerini liste olarak belirtin
+s92	Bilinmeyen program: lexware veya sevdesk olmalı
+s93	İndirim: %1 ile %100 arası
+s94	customers: 0 ile 100.000.000 arasında bir sayı bekleniyor
+s95	input: nesne bekleniyor
+s96	ids: karşılaştırmak için en az iki, en fazla {v0} senaryo belirtin
+s97	Twilio erişim bilgileri eksik (Ayarlar → Telefon sistemi)
+s98	Biçim: png, svg veya pdf
+s99	team_access: edit, view veya none
+s100	data: URL bekleniyor
+s101	role: edit, view veya none
+s102	Şifre yanlış
+s103	Süre: 0 (kapalı), 1, 24, 168 veya 720 saat
+s104	Stripe portal linki göndermedi
+s105	Ay: 0 (süresiz) ile 60 arası
+s106	{v0}: nesne bekleniyor
+s107	Veri türlerini belirtin (types: liste veya “all”)
+s108	İşlem: dismiss, remove veya ban
+s109	Bilinmeyen kural
+s110	İşlem: dismiss, hide veya delete
+s111	İşlem: approve, reject, end, reactivate veya tier
+s112	İstek reddedildi
+s113	Grupta en az bir kanal olmalı
+s114	Dönem: week, month veya all
+s115	CSV'de bir başlık satırı ve en az bir veri satırı olmalı
+s116	Aynı firma iki kez
+s117	status: accepted, declined veya ignored
+s118	Bilinmeyen işlem ({v0})
+s119	workflow_id: iş akışını belirtin
+s120	Gönderim kuralı: “legacy” veya “confirmed”
+s121	İşlem: granted, revoked veya reset
+s122	data: içeriği Base64 olarak belirtin
+s123	Aynı kişi iki kez
+s124	En az iki kişi belirtin
+s125	Push bildirimi başarısız: {v0}
+s126	İmzalayanlar eksik
+s127	Gönderim başarısız: {v0}
+s128	E-posta veya şifre yanlış
+s129	Kod yanlış
+s130	Mevcut şifre yanlış
+s131	Kurslar: liste bekleniyor
+s132	İndirmeler: liste bekleniyor
+s133	Bilinmeyen işlem (stage, owner, delete)
+s134	x-target: windows, darwin veya linux
+s135	x-arch: x86_64, aarch64, i686 veya armv7
+s136	Durum: aktif, duraklatıldı veya arşivlendi
+s137	Bilinmeyen sonuç
+s138	Discord token'ı reddediyor: {v0}
+s139	Public Key: 64 Hex karakteri (Developer Portal → General Information)
+s140	docs: liste bekleniyor
+s141	Bu ihtar şu anda gönderiliyor
+s142	İptal edildi: {v0}, {v1}
+s143	Seviye: off, private, location, percent veya all.
+s144	{v0} değerini liste olarak belirtin.
+s145	Dağıtım: %0 ile %100 arası
+s146	Önce çalışan testi duraklatın veya bitirin
+s147	Çalışan bir testte en az iki varyant olmalı
+s148	En az iki varyantın ziyaretçi alması gerekir (dağıtım > %0)
+s149	Ham veri veya data: URL bekleniyor
+s150	Ücret dönemi: month, year veya hour
+s151	Sosyal güvenlik numarası: 12 karakter (örn. 12 010190 M 123)
+s152	Doğum tarihi YYYY-AA-GG biçiminde olmalı
+s153	Devreden iznin geçerlilik sonu AA-GG biçiminde (örn. 03-31) veya boş
+s154	Kişiler liste olarak verilmeli
+s155	Önce HubSpot token'ını girin
+s156	JSON gövdesi bekleniyor
+s157	Neden: spam, harassment veya other
+s158	Otomatik stok çıkışı: paid, sent veya off
+s159	Tür: receipt (mal girişi), issue (mal çıkışı) veya correction (düzeltme)
+s160	Referans tarihini YYYY-AA-GG biçiminde belirtin
+s161	En az bir kalem
+s162	provider: norman, lexware, sevdesk veya other
+s163	Varsayılan KDV: %0 ile %100 arası
+s164	Bilinmeyen belge “{v0}”
+s165	Biçim: pdf, html, md veya txt
+s166	Apple Team ID: 10 karakter (A–Z, 0–9)
+s167	Apple Key ID: 10 karakter (A–Z, 0–9)
+s168	IMAP sunucusu bir iç ağda
+s169	Kurallar liste olarak verilmeli
+s170	Aktarım: auto, http veya sse
+s171	Kimlik doğrulama: none, bearer veya oauth
+s172	Bu sunucu alt hesap veya kullanıcı bazında bağlanır: alt hesapta Uygulamalar → MCP sunucuları.
+s173	“{v0}” şablonu: {v1}
+s174	Kanal: whatsapp, messenger veya instagram
+s175	v21.0 gibi bir API sürümü (en az v21.0)
+s176	Sertifika parmak izi: Hex olarak 32 bayt SHA-256, örn. AB:CD:EF:…
+s177	Durum: won, lost veya open
+s178	Durum: confirmed, cancelled, showed veya noshow
+s179	Bilinmeyen tür (docx, xlsx, pptx, pdf)
+s180	Linkin süresi doldu
+s181	Aralık: week, month, quarter veya year
+s182	Faturada kişi yok
+s183	En az bir aşama
+s184	Kapsam: private, location veya agency.
+s185	Bir kişi belirtin (user_id)
+s186	Kullanıcı belirtin
+s187	files[{v0}]: {path, content} veya {path, data} nesnesi bekleniyor
+s188	Önce test edin, sonra iyileştirin
+s189	Relay erişimi engellendi{v0}
+s190	Gönderim başarısız{v0}
+s191	Hata düzeltme: L, M, Q veya H
+s192	Renkleri #rrggbb biçiminde belirtin
+s193	Sonuç: passed, failed veya revision
+s194	Sertifika verme: completion, quiz veya manual
+s195	Deneme sayısı: 0 (sınırsız) ile 50 arası
+s196	Sıralama: all, own veya off
+s197	Üyeler: liste bekleniyor
+s198	Bilinmeyen sağlayıcı “{v0}”, bilinenler: {v1}
+s199	Faturalandırma: day (gün başına) veya night (gece başına)
+s200	{v0}: saat HH:MM biçiminde olmalı
+s201	Raporda sorgu yok
+s202	Widget'lar eksik
+s203	Şu anda teslim ediliyor
+s204	id, email, phone veya q belirtin
+s205	id, contact_id, email, status veya q belirtin
+s206	{v0} başına maliyet: 0 ile 10.000 sent arası
+s207	Ek ücret oranı: %0 ile %1000 arası
+s208	Bilinmeyen durum
+s209	Durum: draft, active veya paused
+s210	Günlük limit: kişi başına 0 ile {v0} e-posta arası
+s211	Kategoriler eksik
+s212	Bileşende en az bir blok olmalı
+s213	Zorunlu alanlar eksik
+s214	C0123ABCD gibi bir kanal ID'si (kanal → ayrıntılar → en altta)
+s215	xoxb-… biçiminde bir Bot token'ı (OAuth & Permissions → Bot User OAuth Token)
+s216	Slack token'ı reddediyor: {v0}
+s217	Onay linki başına 1 ile 30 arası gönderi
+s218	LinkedIn kuruluşu: sayı veya urn:li:organization:123
+s219	Önce haftalık planda saatleri belirleyin
+s220	Postiz giriş linki göndermedi
+s221	Etki: minor, major veya maintenance
+s222	Durum: investigating, identified, monitoring veya resolved
+s223	ids veya open=1 belirtin
+s224	Kısa ad: 3–60 karakter, küçük harf, rakam ve kısa çizgi
+s225	En az bir teslimat ülkesi
+s226	into: hedef etiketi belirtin
+s227	Sırayla dağıtım (round robin) ve toplu randevu için en az bir kişi gerekir
+s228	notify: all, mentions veya none
+s229	Önce kanala katılın
+s230	Saklama süresi: 0 (sınırsız) veya 7 ile 3650 gün arası
+s231	status, snooze_until veya priority belirtin
+s232	user_id (veya “me”, null) ya da team_id belirtin
+s233	Bilinmeyen işlem (assign, status, priority, snooze, close)
+s234	“{v0}” kuralı: bilinmeyen ekip
+s235	Telegram token'ı reddediyor: {v0}
+s236	Tür: anons, bekleme müziği veya hazır sesli mesaj (voicemail drop)
+s237	Kaynaklar liste olarak verilmeli
+s238	Bilinmeyen eyalet
+s239	Bilinmeyen hedef
+s240	Bilinmeyen erişilebilirlik durumu
+s241	Bir kuralda bilinmeyen ekip var
+s242	Bir kuralda bilinmeyen çalışan var
+s243	Token testi başarısız: {v0}
+s244	Eşleştirme: auto, existing veya off
+s245	Önce kurulumu yapın
+s246	Deneme hiçbir şey oluşturmadı
+s247	{v0} yeniden kullanımı için AI asistanı gerekir (Ayarlar → AI asistanı).
+s248	Saatler HH:MM biçiminde olmalı, örn. 09:30
+s249	1 ile 6 arası saat belirtin
+s250	Şu anda oluşturuluyor
+s251	data: URL olarak bir JPEG bekleniyor
+s252	En az bir kaynak girin (YouTube kanalı veya podcast)
+s253	Ürün linki veya açıklaması belirtin
+s254	OpenShorts yükleme yeri ayırmadı
+s255	Bu klip şu anda düzenleniyor
+s256	Görüntü kırpma: full, track veya auto
+s257	İşlem: subtitles, dub veya framing
+s258	Durum: pending, approved veya rejected
+s259	İndirme başarısız (HTTP {v0})
+s260	İndirme başarısız: {v0}
+s261	“{v0}” içindeki ifade: {v1}
+s262	Bilinmeyen biçim “{v0}”
+s263	contact_id, email veya phone belirtin
+s264	{v0} (Ayarlar → AI asistanı)
+s265	Bu adımlar daha yeni bir HyperLevel sürümünden geliyor
+s266	Ayı YYYY-AA biçiminde belirtin
+s267	En az bir muhasebe kaydı
+s268	Dönemi YYYY-AA, YYYY-Q1 … YYYY-Q4 veya YYYY biçiminde belirtin
+s269	Adım sınırına ulaşıldı ({v0} adım). Devam etmek için “devam” deyin.
+s270	Kişi başına günlük randevu sayısı: 1 ile 10 arası
+s271	Sorular ve yanıtlar liste olarak verilmeli
+s272	Aylık limit: 0,01 ile 10.000 ABD doları arası
+s273	Asgari güven değeri 0 ile 1 arası
+s274	JSON nesnesi bekleniyor
+s275	Projenin depolama alanı dolu ({v0} MB).
+s276	Bu yineleme hiçbir randevu oluşturmuyor
+s277	Saati HH:MM biçiminde belirtin
+s278	{v0}: 0 veya daha büyük bir sayı belirtin (0 = sınırsız)
+s279	Hatırlatmalar: liste bekleniyor
+s280	{v0} sa. önceki hatırlatma için e-posta veya SMS gerekir
+s281	Tür: çağrı grubu veya bekleme kuyruğu
+s282	Bilinmeyen dağıtım yöntemi
+s283	Üyeler liste olarak verilmeli
+s284	Gönderim hızı: tam sayı (saat başına mesaj)
+s285	Gönderim hızı: saatte {v0} ile {v1} arası (boş = varsayılan)
+s286	ops: liste bekleniyor
+s287	op: add, update veya delete
+s288	Durum: draft, active veya archived
+s289	Kod: 3–40 karakter, a–z, 0–9, - ve _
+s290	Kod: 2–40 karakter, A–Z, 0–9, - ve _
+s291	Veriler eksik
+s292	Sorular: liste bekleniyor
+s293	“de” veya “en” gibi bir dil kodu belirtin
+s294	Taksit: en az 0,50 €
+s295	İlk taksit: en az 0,50 €
+s296	Ödeme alınamazsa: pause, revoke veya keep
+s297	En az bir soru
+s298	Soru {v0}: en az bir doğru yanıt işaretleyin
