@@ -14,7 +14,7 @@ a18482	Assistenza
 a18483	Posta in arrivo del team
 a18484	Campi e tag
 a18485	Valori personalizzati
-a18486	Consenso e note legali
+a18486	Consenso e aspetti legali
 a18487	API e webhook
 a18488	Provider IA (BYOK)
 a18489	Voce
@@ -60,7 +60,7 @@ a18528	Email del mittente
 a18529	= utente
 a18530	Rispondi a (facoltativo)
 a18531	Invio SMS
-a18532	Gateway HTTP (ad es. il tuo telefono Android, gratis)
+a18532	Gateway HTTP (ad es. il tuo cellulare Android, gratis)
 a18533	Twilio (a pagamento per SMS)
 a18534	Opzione gratuita: app “SMS Gateway for Android” (sms-gate.app) su un vecchio cellulare, URL ad es. https://api.sms-gate.app/3rdparty/v1/message con utente/password presi dall'app.
 a18535	URL
@@ -92,7 +92,7 @@ a18560	Messaggio di benvenuto
 a18561	Colore
 a18562	Chiedi nome ed email prima del primo messaggio
 a18563	Codice da incorporare in qualsiasi sito web (prima di </body>)
-a18564	Per i tuoi funnel basta la casella “Mostra live chat” nelle impostazioni del funnel. I messaggi arrivano nelle Conversazioni.
+a18564	Per i tuoi funnel basta la casella “Mostra la live chat” nelle impostazioni del funnel. I messaggi arrivano nelle Conversazioni.
 a18565	Campi personalizzati
 a18566	Tutte le proprietà (aziende, opportunità, oggetti, gruppi) →
 a18567	ad es. budget
@@ -328,6 +328,6 @@ a18793	– non inserire –
 a18794	Per questi calendari di prenotazione
 a18795	Gli orari occupati bloccano le loro pagine di prenotazione, i loro appuntamenti finiscono nel tuo calendario.
 a18796	Ancora nessun calendario di prenotazione: vai in
-a18797	Calendari
+a18797	Calendario
 a18798	per crearne uno.
 a18799	Salva e sincronizza

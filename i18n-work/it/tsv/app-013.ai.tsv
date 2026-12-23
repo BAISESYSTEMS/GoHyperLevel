@@ -202,7 +202,7 @@ a3335	Rimosso
 a3336	Cambia nell'assistente IA
 a3337	Aggiungi provider
 a3338	Amazon Bedrock, Vertex AI e simili: connettili tramite un proxy LiteLLM (compatibile con OpenAI). Ogni altro indirizzo compatibile con OpenAI funziona con “Personalizzato”.
-a3339	Voce, riconoscimento vocale e telefono: provider, voce e “Prova voce” si trovano in
+a3339	Voce, riconoscimento vocale e telefono: provider, voce e “Testa voce” si trovano in
 a3340	Impostazioni → Voce
 a3341	. I provider con “Live” possono fare streaming durante la chiamata.
 a3342	Memoria delle conoscenze (Cognee)

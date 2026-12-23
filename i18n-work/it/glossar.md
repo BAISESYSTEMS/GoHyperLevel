@@ -142,3 +142,5 @@ Maßgeblich für alle Texte unter `i18n-work/it/`. Ein Begriff, eine Übersetzun
 **Feste Werte aus dem Programm bleiben deutsch**: die Tags `kauf:<produkt>`, `kurs:<kurzname>`, `pfad:<adresse>`, `inaktiv`, der Verlustgrund „Per Automation“, die Seite „Barrierefreiheit“, erkannte Spaltennamen beim Import (deutsch oder englisch).
 
 **Prüfregel `marks`**: `kit.mjs check` vergleicht alles in `{…}`, `{{…}}`, `<…>`, Backticks und nach `https://` Zeichen für Zeichen, auch wenn darin deutsche Wörter stehen. Diese Stellen bleiben deshalb wörtlich stehen, die Erklärung folgt auf Italienisch: „Bitte eine https://-Adresse angeben“ → „Inserisci un indirizzo web (https://-Adresse)“ · „Objekt {Datum: Zeitfenster} erwartet“ → „serve un oggetto {Datum: Zeitfenster} (data: fascia oraria)“ · `{{contact.first_name|du}}` bleibt.
+
+**Feste Bezeichnungen**: Einwilligung & Recht → Consenso e aspetti legali · Rückgängig → Annulla modifica · teilweise bezahlt → pagata in parte · Gestapelt → In pila · Eigenes Bild → Immagine personalizzata · Postfach verbinden → Connetti casella. Zitierte Knöpfe und Menüpunkte heißen immer genau wie der Knopf selbst.

@@ -290,7 +290,7 @@ a359	Pagamento registrato
 a360	Registra pagamento
 a361	✓ Salva pagamento
 a362	In sospeso:
-a363	. Un importo inferiore è un pagamento parziale: la fattura resta “parzialmente pagata”.
+a363	. Un importo inferiore è un pagamento parziale: la fattura resta “pagata in parte”.
 a364	Importo (€)
 a365	Data di pagamento
 a366	Il cliente ha detratto lo sconto cassa ({v0}% per pagamento entro {skonto_days} giorni): il resto vale come sconto cassa

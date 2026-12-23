@@ -115,7 +115,7 @@ a7527	Disattiva push
 a7528	Tutte le email di questo sub-account (automazioni, campagne, messaggi in posta in arrivo) partono dalla casella scelta e compaiono nei suoi “Inviati”.
 a7529	Casella email
 a7530	Scegli una casella…
-a7531	Nessuna casella del sub-account con permesso di invio è connessa: usa “Connetti casella email” qui sotto.
+a7531	Nessuna casella del sub-account con permesso di invio è connessa: usa “Connetti casella” qui sotto.
 a7532	Sincronizzazione caselle: push (Gmail e Outlook)
 a7533	La sincronizzazione delle caselle funziona anche senza queste impostazioni: HyperLevel controlla le nuove email ogni 3 minuti. Con il push arrivano in pochi secondi. Ogni team connette le caselle in
 a7534	Impostazioni → Email e SMS
