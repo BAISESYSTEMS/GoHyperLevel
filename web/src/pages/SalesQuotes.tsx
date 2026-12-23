@@ -67,7 +67,7 @@ function SendDialog({ quote, onClose, onSent }: { quote: any; onClose: () => voi
     if (r) onSent();
   };
   return (
-    <Modal title={tx('Angebot {number} senden', { number: String(quote.number || '') }).replace(/s+/g, ' ').trim()} className="sales-modal" onClose={onClose} footer={<button className="btn" onClick={go} data-tour="quote-send-go">{deliver ? tx('Senden') : tx('Freigeben')}</button>}>
+    <Modal title={tx('Angebot {number} senden', { number: String(quote.number || '') }).replace(/\s+/g, ' ').trim()} className="sales-modal" onClose={onClose} footer={<button className="btn" onClick={go} data-tour="quote-send-go">{deliver ? tx('Senden') : tx('Freigeben')}</button>}>
       <p className="muted">
         {tx('An')} <b>{quote.contact ? quote.contact.name : '–'}</b>
         {quote.contact?.email ? ` (${quote.contact.email})` : ''}{tx('. Der Kunde bekommt einen Link zur Angebotsseite, wählt dort und unterschreibt. Mit dem Senden bekommt das Angebot seine Nummer – danach lässt es sich nicht mehr ändern (nur eine neue Version anlegen).')}
