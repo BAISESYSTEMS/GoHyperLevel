@@ -1,0 +1,107 @@
+d250	Bu widget (“{v0}”) bu sunucuda kullanılamıyor.
+d251	Bu widget veri göstermiyor.
+d252	Veriler şu anda yüklenemedi.
+d253	“{v0}” “{v1}” paketinizde yer almıyor. Bu bölüm için lütfen daha büyük bir pakete geçin (Ayarlar → Abonelik ve fatura).
+d254	Aboneliğiniz sona erdi, hesap artık salt okunur. Yeni abonelik için lütfen ajansınıza başvurun.
+d255	Bekleyen bir ödeme olduğu için hesabınız duraklatıldı: her şey okunabilir, değişiklik yapılamaz. Lütfen Ayarlar → Abonelik ve fatura bölümünden ödemeyi yapın.
+d256	Bilinmiyor
+d257	Kaydedilen rapor artık kullanılamıyor.
+d258	Ayarlardan bir metrik seçin.
+d259	Ayarlardan bir grafik seçin.
+d260	Kaydedilen liste artık yok.
+d261	Bu filtreye uyan kişi yok.
+d262	Açık
+d263	Kazanıldı
+d264	Kaybedildi
+d265	Vazgeçildi
+d266	Bu filtreye uyan fırsat yok.
+d267	düşük
+d268	normal
+d269	yüksek
+d270	acil
+d271	Bu filtreye uyan destek talebi yok.
+d272	“Görevlerim” yalnızca kişisel girişle kullanılabilir.
+d273	Gecikmiş
+d274	Açık görev yok.
+d275	Yapılacak bir şey yok, ne güzel.
+d276	Bilinmeyen liste.
+d277	Bunun için “{v0}” yetkiniz yok.
+d278	Henüz pipeline yok.
+d279	Bu pipeline'da fırsat yok.
+d280	Yarın
+d281	Önümüzdeki {v0} gün içinde randevu yok.
+d282	{v0} yeni
+d283	Hepsi okundu.
+d284	Henüz görüşme yok.
+d285	Ayarlardan bir Wiki sayfası seçin.
+d286	Bu sayfa kullanılamıyor (silinmiş veya erişim yok).
+d287	Bu otomasyon artık yok.
+d288	Otomasyon aktif değil.
+d289	Bu form artık yok.
+d290	Bilinmeyen sayfa.
+d291	Ayarlardan kâr hesaplayıcının bir senaryosunu seçin.
+d292	Bu senaryo artık yok.
+d293	Net kâr / ay
+d294	Net ciro / ay
+d295	Marj
+d296	Başabaş noktası
+d297	{v0} müşteri
+d298	Tahmindir, vergi danışmanlığı değildir
+d299	Ayarlardan bir eklenti widget'ı seçin.
+d300	Eklenti widget'ları yalnızca kişisel girişle kullanılabilir.
+d301	Bu eklenti burada yüklü değil veya aktif değil.
+d302	Pazaryerine git
+d303	Ayarlardan bir adres girin.
+d304	Adres eksik
+d305	Bu geçerli bir adres değil
+d306	Yalnızca https adreslerine izin verilir
+d307	Erişim bilgisi içeren adreslere izin verilmez
+d308	Özel port içeren adreslere izin verilmez
+d309	IP adreslerine ve dahili adlara izin verilmez
+d310	{v0} onaylı değil; bir yönetici bu adrese Panolar → Yerleştirmeler altında izin verebilir
+d311	Adres çok uzun
+d312	aktif
+d313	taslak
+d314	Kotalar bu alt hesapta kapalı.
+d315	Sıralama bu alt hesapta kapalı.
+d316	Bu dönem için henüz kota girilmedi.
+d317	Kota belirle
+d318	{v0} kazandınız; sizin için henüz bir kota yok.
+d319	Bu dönemde sizin için henüz kota girilmedi.
+d320	Kotalara git
+d321	Kota {v0}
+d322	Kotam {v0}
+d323	Sıralama {v0}
+d324	Ocak {v0}
+d325	Şubat {v0}
+d326	Mart {v0}
+d327	Nisan {v0}
+d328	Mayıs {v0}
+d329	Haziran {v0}
+d330	Temmuz {v0}
+d331	Ağustos {v0}
+d332	Eylül {v0}
+d333	Ekim {v0}
+d334	Kasım {v0}
+d335	Aralık {v0}
+d336	Ulaşıldı
+d337	Hedef
+d338	Gerçekleşme
+d339	Ağırlıklı pipeline
+d340	{v0} gün kaldı, sürenin %{v1} kadarı geçti
+d341	{v0}: {v1} gün kaldı, sürenin %{v2} kadarı geçti
+d342	Kotaya ulaşıldı
+d343	Önde
+d344	Planda
+d345	Geride
+d346	Ulaşılamadı
+d347	Kota yok
+d348	Ekip
+d349	Kota
+d350	Bu dönemde henüz hiçbir şey kazanılmadı.
+d351	Huni
+d352	Ziyaretçiler
+d353	Sona kadar
+d354	Dönüşüm
+d355	Ciro
+d356	Henüz ziyaretçi sayılmadı; sayfalarınız görüntülendikçe burada görünür.

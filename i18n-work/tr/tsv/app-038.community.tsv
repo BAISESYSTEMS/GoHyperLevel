@@ -1,0 +1,386 @@
+a8818	Kurslar: {list}
+a8819	Etiketler: {list}
+a8820	Yeni grup
+a8821	Genel, Tanışma ve Duyurular (yalnızca ekip) kanallarıyla başlar. Erişim: üye alanındaki herkes, değiştirilebilir.
+a8822	örn. Mastermind
+a8823	Açıklama (isteğe bağlı)
+a8824	Üye alanı
+a8825	Topluluk adresi
+a8826	Üyeler, kurslarda olduğu gibi e-posta adresleriyle giriş yapar (giriş linki). Yalnızca bir grup üzerinden (etiket veya kurs) erişimi olanlar da giriş yapabilir.
+a8827	Günlük özet
+a8828	Üyelere okunmamış bildirimlerini günde bir kez e-postayla gönder
+a8829	Gönderim saati
+a8830	Alt hesabın saat dilimine göre. Gönderim Ayarlar → E-posta ve SMS (SMTP) üzerinden yapılır; üyeler bu e-postaları profillerinden kapatabilir.
+a8831	{h}:00
+a8832	Üye alanında kanallar, gönderiler, etkinlikler ve sıralama içeren gruplar
+a8833	+ Yeni grup
+a8834	Gruplar
+a8835	Şikâyetler
+a8836	Ayarlar
+a8837	Aktif
+a8838	Arşivlendi
+a8839	üye ·
+a8840	gönderi
+a8841	· {upcoming_events} etkinlik
+a8842	açık şikâyet
+a8843	İlk grubu oluştur
+a8844	Henüz topluluk yok. Bir grup oluşturun: üyeler gönderi yazar, yorum yapar, puan toplar ve etkinliklerinizi üye alanında görür.
+a8845	Kalıcı olarak silinsin mi?
+a8846	Şikâyet reddedildi
+a8847	Gizlendi
+a8848	Açık
+a8849	Çözüldü
+a8850	Reddedildi
+a8851	Üyeler, üye alanında gönderileri ve yorumları şikâyet eder. Belirlenen şikâyet sayısına ulaşılınca, siz karar verene kadar içerik otomatik olarak gizlenir.
+a8852	{kind}, grup: “{group}”
+a8853	Gönderi
+a8854	Yorum
+a8855	açık
+a8856	çözüldü
+a8857	reddedildi
+a8858	gizlendi
+a8859	Şikâyet eden:
+a8860	silinmiş bir kişi
+a8861	· Neden: “{reason}”
+a8862	İçerik bu arada silinmiş.
+a8863	Görüntüle
+a8864	Sorun yok (şikâyeti reddet)
+a8865	Gizle
+a8866	Açık şikâyet yok. 🎉
+a8867	Gönderi yayınlandı
+a8868	Ekip olarak gönderi
+a8869	Yayınla
+a8870	Kanal
+a8871	@handle bir üyeden bahseder (kullanıcı adı Üyeler sekmesinde yazar).
+a8872	Üste sabitle
+a8873	Gruptaki tüm üyelere bildirim gönder (zil + günlük e-posta)
+a8874	Yorum (yanıtlarıyla birlikte) silinsin mi?
+a8875	Yanıt yayınlandı
+a8876	Yanıtla
+a8877	Göster
+a8878	(Ekip)
+a8879	· Kişiyi aç
+a8880	yorum
+a8881	– Üyeler bu gönderiyi görmüyor.
+a8882	Henüz yok.
+a8883	Yanıtlanan: {v0}
+a8884	Ekip olarak yanıtla
+a8885	Yorum yerine gönderiye yanıt
+a8886	“{title}” gönderisi tüm yorumlarıyla silinsin mi? Bu gönderiden kazanılan puanlar iptal olur.
+a8887	+ Ekip olarak gönderi
+a8888	Tüm kanallar
+a8889	Görünür
+a8890	Sabitlendi
+a8891	· {length} görsel
+a8892	Sabitleme kaldırıldı
+a8893	Sabitlemeyi kaldır
+a8894	Sabitle
+a8895	Yeniden görünür
+a8896	İlk gönderiyi yazın
+a8897	Henüz gönderi yok
+a8898	bu filtreyle
+a8899	Kanal kaydedildi
+a8900	“{name}” kanalı silinsin mi? Gönderileri “{name2}” kanalına taşınacak.
+a8901	Kanal silindi
+a8902	Kanal oluşturuldu
+a8903	Kanallar gönderileri düzenler (örn. Genel, Sorular, Başarılar). Kategoriler, kenar çubuğunda kanalları gruplar. “Yalnızca ekip” = üyeler okur ve yorum yapar ama gönderi yazamaz.
+a8904	Emoji
+a8905	Kategori
+a8906	Yalnızca ekip
+a8907	Emoji, kanal {v0}
+a8908	Ad, kanal {v0}
+a8909	Kategori, kanal {v0}
+a8910	isteğe bağlı
+a8911	Açıklama, kanal {v0}
+a8912	Kanala yalnızca ekip yazar: {v0}
+a8913	yukarı
+a8914	aşağı
+a8915	Yeni kanal
+a8916	örn. Sorular
+a8917	+ Kanal
+a8918	Engellendi
+a8919	Engel kaldırıldı
+a8920	Üye ara…
+a8921	İçe / dışa aktar
+a8922	Üyeler, grubu ilk kez açtıklarında burada görünür. Kimlerin erişebileceğini “Ayarlar” belirler.
+a8923	Üye
+a8924	Seviye
+a8925	Puan
+a8926	Gönderi / yorum
+a8927	Üyelik tarihi
+a8928	Son görülme
+a8929	engellendi
+a8930	Engeli kaldır
+a8931	Engelle
+a8932	Henüz kimse yok.
+a8933	Engelle: {v0}
+a8934	Engellenen üyeler grubu artık göremez (diğer gruplar ve kurslar kalır). Engeli istediğiniz zaman kaldırabilirsiniz.
+a8935	Neden (yalnızca ekip görür)
+a8936	Üyenin tüm gönderi ve yorumlarını gizle
+a8937	7 gün
+a8938	30 gün
+a8939	Dönemdeki puan
+a8940	Bu dönemde henüz puan yok.
+a8941	Etkinlik kaydedildi
+a8942	Etkinliği düzenle
+a8943	Yeni etkinlik
+a8944	örn. Canlı soru-cevap
+a8945	Başlangıç
+a8946	Bitiş
+a8947	boş = 1 saat
+a8948	Link (Zoom, Jitsi, Google Meet …)
+a8949	https:// ile başlamalıdır. Üyeler “Katıl” butonunu görür.
+a8950	Açıklama (isteğe bağlı, Markdown)
+a8951	Grup üyelerine bildirim gönder
+a8952	+ Etkinlik
+a8953	Yaklaşan
+a8954	Geçmiş
+a8955	Etkinlikler, “Katıl” linki ve takvim dosyasıyla (.ics) grubun takviminde görünür.
+a8956	“{title}” etkinliği silinsin mi?
+a8957	Geçmiş etkinlik yok.
+a8958	Planlanmış etkinlik yok.
+a8959	Grup
+a8960	Adres
+a8961	Markdown; üye alanında “Grup hakkında” bölümünde görünür.
+a8962	Kapak görseli
+a8963	Arşivlendi (üyeler göremez)
+a8964	Erişim
+a8965	Grubu kimler görebilir?
+a8966	Üyeler herkese açık sayfadan katılır. Kademeleri, fiyatları, soruları ve onayı “Katılım” sekmesinden ayarlarsınız.
+a8967	Bu kursların katılımcıları
+a8968	Henüz kurs yok.
+a8969	Bu etiketlerden birine sahip kişiler
+a8970	örn. topluluk; form, satın alma veya iş akışıyla atanır. Bu kişiler kursları olmasa da üye alanına giriş yapabilir.
+a8971	Üye alanına giriş yapabilen herkes (aktif kurs erişimi veya etiket/kurs üzerinden başka bir gruba erişim).
+a8972	Moderasyon
+a8973	Kelime filtresi
+a8974	Tam kelimeler aranır, büyük/küçük harf fark etmez; kelime* bu şekilde başlayan tüm kelimeleri yakalar.
+a8975	Kelime + Enter
+a8976	Eşleşme olursa
+a8977	*** ile değiştir
+a8978	Gönderiyi reddet
+a8979	Gönderi / saat
+a8980	üye başına, 0 = sınırsız
+a8981	Yorum / saat
+a8982	Otomatik gizleme eşiği
+a8983	şikâyet, 0 = hiçbir zaman
+a8984	Puan ve seviyeler
+a8985	Gönderi başına puan
+a8986	Yorum başına puan
+a8987	Alınan “Beğen” başına puan
+a8988	Seviye adı {v0}
+a8989	Seviye puanı {v0}
+a8990	Seviyeye ulaşınca kurs aç (isteğe bağlı)
+a8991	{name} seviyesinden itibaren
+a8992	Kurs seçin…
+a8993	+ Kurs açma kuralı
+a8994	Bu seviyeye ulaşan kişi kursa erişim kazanır (kaynak “Topluluk seviyesi”). Ayrıca “Seviyeye ulaşıldı” iş akışı tetikleyicisi çalışır.
+a8995	“{name}” grubu tüm gönderileri, puanları ve etkinlikleriyle silinsin mi?
+a8996	Grup silindi
+a8997	Grubu sil
+a8998	Topluluğa git
+a8999	gönderi ·
+a9000	üye alanında ↗
+a9001	← Topluluk
+a9002	Kanallar
+a9003	Üyeler ({n})
+a9004	Etkinlikler
+a9005	Sıralama
+a9006	Katılım
+a9007	Sayılar
+a9008	Büyüme
+a9009	Etkinleştirme
+a9010	Mesajlar
+a9011	tüm gruplar
+a9012	Seviye (boş = tümü)
+a9014	Üyeler şu anda şöyle katılıyor:
+a9015	Katılım sayfası, kademeler, ödeme ve onay ancak erişimi “Topluluk sayfasından katılım” olarak ayarladığınızda çalışır. Şu anda içeride olan herkes ücretsiz üye olarak kalır.
+a9016	Erişim “Topluluk sayfasından katılım” olarak değiştirilsin mi? Gruptakiler ücretsiz üye olarak kalır.
+a9017	Erişim değiştirildi
+a9018	Şimdi değiştir
+a9019	Herkese açık sayfa
+a9020	Kademeler ({n})
+a9021	İstekler
+a9022	Üyelikler
+a9023	Davet linkleri
+a9024	İndirim kodları
+a9025	Sayfa
+a9026	Potansiyel üyelerin gördüğü sayfa budur: giriş yapmadan açılır; kapak görseli veya video, açıklama, fiyatlar ve katılım formu içerir.
+a9027	Herkese açık sayfa erişime açık
+a9028	Yalnızca küçük harf, rakam ve kısa çizgi.
+a9029	Sayfa linki
+a9030	Kısa açıklama (tek satır)
+a9031	örn. Birlikte daha hızlı büyüyün
+a9032	Video (YouTube, Vimeo, Loom veya MP4 linki)
+a9033	Hakkımızda (Markdown)
+a9034	Sayfayı görüntüle ↗
+a9035	Kimler katılabilir, neler sorarsınız ve kendinizi nasıl güvenceye alırsınız?
+a9036	İstekleri önce onayla (“İstekler” altındaki bekleme sırası)
+a9037	Üye sayısını göster
+a9038	Yöneticileri ve moderatörleri göster
+a9039	İndirim kodlarına doğrudan Stripe ödeme sayfasında da izin ver
+a9040	Katılım soruları (en fazla 3)
+a9041	Yanıtlar kişi kaydında (özel alan olarak) ve istekte görünür.
+a9042	örn. Hedefiniz nedir?
+a9043	Soru {v0}
+a9044	Zorunlu
+a9045	Kaldır: soru {v0}
+a9046	+ Soru ekle
+a9047	Rıza metni (katılımda onay kutusu)
+a9048	örn. E-postayla yeniliklerden haberdar olmak istiyorum.
+a9049	Kullanım koşulları linki
+a9050	Gizlilik politikası linki
+a9051	Katılım sonrası metni
+a9052	örn. Hoş geldiniz! Gelen kutunuza bakın.
+a9053	Arama motorları ve dizin
+a9054	Sayfada Google ve sosyal ağlar için başlık, açıklama, önizleme görseli ve yapılandırılmış veriler bulunur.
+a9055	Arama motorları sayfayı dizine ekleyebilir
+a9056	Arama sonuçlarındaki başlık
+a9057	{name} – Topluluk
+a9058	Arama sonuçlarındaki açıklama
+a9059	Herkese açık dizinde göster
+a9060	Dizindeki kategori
+a9061	örn. İş, Fitness, Sanat
+a9062	Stripe henüz bağlı değil. Ücretli kademeler ancak Ayarlar → Ödeme altında Stripe anahtarınızı girdikten sonra satın alınabilir.
+a9063	Öne çıkan
+a9064	Kapalı
+a9065	Ücretsiz
+a9066	gün deneme
+a9067	Üyeler
+a9068	· {length} kurs
+a9069	· ödeme sorunlarında {grace_days} gün ek süre
+a9070	Yeni kademe
+a9071	Kademe, kendi fiyatı olan bir erişimdir: ücretsiz, aylık veya yıllık (deneme süreli) ya da tek seferlik (ömür boyu). Fiyatlar ürünlerinizden gelir.
+a9072	+ Kademe oluştur
+a9073	“{name}” kademesi silinsin mi?
+a9074	/ ay
+a9075	/ yıl
+a9076	“{name}” kademesi
+a9077	örn. Pro
+a9078	Açıklama (tek satır)
+a9079	Avantajlar (her satıra bir tane, en fazla 8)
+a9080	Fiyat
+a9081	Ürün seçilmezse kademe ücretsizdir. Ürünü Satış → Ürünler altında oluşturursunuz (aylık, yıllık veya tek seferlik ödeme).
+a9082	Ürün (aylık veya tek seferlik)
+a9083	Yıllık seçenek (isteğe bağlı)
+a9084	yok
+a9085	Ücretsiz deneme süresi (gün)
+a9086	Yalnızca aylık veya yıllık ödemede.
+a9087	Ödeme sorunlarında ek süre (gün)
+a9088	Başarısız bir ödemeden sonra erişim bu süre boyunca açık kalır.
+a9089	Şu kurslara erişim sağlar
+a9090	Bu kademedeki üyelerin etiketleri
+a9091	“Öne çıkan” olarak vurgula
+a9092	Sayfada sun
+a9093	Kademe
+a9094	· istek: {v0}
+a9095	· Kod {coupon_code}
+a9096	· Davet “{invite}”
+a9097	Onaylandı
+a9098	Onayla
+a9099	Reddet
+a9100	ödeme bekleniyor
+a9101	Açık istek yok. Biri katılım sayfasını doldurduğunda (ve “İstekleri önce onayla” etkinse) yeni istekler burada görünür.
+a9102	Reddet: {v0} adlı kişinin isteği
+a9103	Reddedildi
+a9104	Kişiye not (birlikte gönderilir, isteğe bağlı)
+a9105	Ad veya e-posta …
+a9106	Tüm durumlar
+a9107	+ Kişi ekle
+a9108	Kişi
+a9109	Başlangıç
+a9110	Kademe değiştirildi
+a9111	{v0} tarihine kadar
+a9112	{v0} topluluktan çıkarılsın mı?
+a9113	Erişim sona erdi
+a9114	Bitir
+a9115	Yeniden aktif
+a9116	Yeniden erişime aç
+a9117	Üyelik yok.
+a9118	Kişi ekle
+a9119	Eklendi
+a9120	Ekle
+a9121	Kişi hemen üye olur (ücretsiz, onaysız) ve topluluk linkini içeren bir e-posta alır.
+a9122	E-posta adresi
+a9123	Ad (isteğe bağlı)
+a9124	İlk aktif kademe
+a9125	Link oluşturuldu
+a9126	Yeni davet linki
+a9127	Her link, onun üzerinden kimin geldiğini ve ödeme yapıp yapmadığını gösterir. Ortaklar, bültenler veya sosyal medya gönderileri için idealdir.
+a9128	Ad (yalnızca siz görürsünüz)
+a9129	örn. Instagram profil linki
+a9130	Sayfada seçildiği gibi
+a9131	Özel deneme süresi (gün)
+a9132	En fazla kullanım sayısı
+a9133	Bitiş tarihi (isteğe bağlı)
+a9134	Onaysız kabul et
+a9135	Link oluştur
+a9136	Linkleriniz
+a9137	· {pending} bekliyor
+a9138	· {uses}/{max_uses} kullanıldı
+a9139	· {v0} tarihine kadar
+a9140	Kapatıldı
+a9141	Açık
+a9142	Kapat
+a9143	Aç
+a9144	Linki sil
+a9145	Link silinsin mi?
+a9146	Henüz link yok.
+a9147	Kod oluşturuldu
+a9148	Yeni indirim kodu
+a9149	Aylık veya yıllık ödemeli ücretli kademelerde geçerlidir. İndirim Stripe ödeme sayfasında düşülür.
+a9150	Stripe henüz bağlı değil. İndirim kodları ancak Stripe ile çalışır.
+a9151	Kod
+a9152	HOSGELDIN20
+a9153	Ad (isteğe bağlı)
+a9154	İndirim
+a9155	Yüzde
+a9156	Euro tutarı
+a9157	Euro
+a9158	Ne kadar süreyle
+a9159	Yalnızca ilk ödeme
+a9160	Birkaç ay
+a9161	Süresiz
+a9162	Ay
+a9163	Yalnızca bu kademe için
+a9164	Tüm ücretli kademeler
+a9165	Kod oluştur
+a9166	Kodlarınız
+a9167	{uses} kez kullanıldı
+a9168	Kodu sil
+a9169	{code} kodu silinsin mi?
+a9170	Henüz kod yok.
+a9171	Rozetler
+a9172	Avantajlar ve kilit açma
+a9173	Meydan okumalar
+a9174	Canlı görüşmeler
+a9175	Puan ve sıralama
+a9176	Elle
+a9177	{n} verildi
+a9178	Ver
+a9179	Yeni rozet
+a9180	Rozetler profilde görünür. Elle verebilir veya bir kurala göre kendiliğinden kazanılmasını sağlayabilirsiniz (örn. 10 gönderi, art arda 30 gün aktiflik).
+a9181	+ Rozet oluştur
+a9182	Kontrol edildi
+a9183	Kuralları şimdi herkes için kontrol et
+a9184	“{name}” rozeti
+a9185	“{name}” rozeti silinsin mi? Tüm üyelerden kaldırılacak.
+a9186	Simge (emoji)
+a9187	örn. Başından beri burada
+a9188	Renk (isteğe bağlı)
+a9189	Bonus puan
+a9190	Nasıl kazanılır?
+a9191	Eşik değeri
+a9192	Şimdiden kimler hak ediyor?
+a9193	{preview} üye
+a9194	“{name}” rozetini ver
+a9195	Neden (isteğe bağlı, yalnızca siz görürsünüz)
+a9196	Rozeti olanlar ({n})
+a9197	· otomatik
+a9198	Geri alındı
+a9199	Geri al
+a9200	Hangi seviyede ne açılır
+a9201	Kursları Ayarlar → Seviye altında belirlersiniz. Burada kupon kodları, indirilebilir dosyalar, linkler ve metinler ile kilitli kanallar (sağda) eklenir.
+a9202	{points} puandan itibaren
+a9203	🎓 Kurs: {c}
+a9204	💬 Kanal: {c}

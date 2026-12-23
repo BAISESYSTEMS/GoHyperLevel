@@ -1,0 +1,141 @@
+a23069	Konuş
+a23070	Uygula
+a23071	Reddet
+a23072	Yeniden diz
+a23073	Çık
+a23074	Yenile
+a23075	Otomatik
+a23076	Bir XR cihazı algılanır algılanmaz açılır (Apple Vision Pro, Meta Quest, Android XR).
+a23077	Açık
+a23078	Her zaman: büyük hedefler, daha fazla boşluk, büyük yazı, cam yüzeyler; ekranlı gözlükte de.
+a23079	Kapalı
+a23080	XR cihazında bile normal görünüm.
+a23081	HyperLevel'i Safari'de açıp giriş yapın.
+a23082	Paylaş simgesi → “Add to Home Screen” (Home View).
+a23083	Uygulama daha sonra kendi penceresinde açılır; her şey bakış ve parmak kıstırma ile yönetilir, uzamsal mod kendiliğinden açılır.
+a23084	HyperLevel'i tarayıcıda açıp giriş yapın.
+a23085	Tarayıcı menüsü (⋮) → “Uygulamayı yükle”.
+a23086	Uygulama daha sonra kitaplıktan kendi penceresinde başlar. Bir panoda “XR'de aç” sürükleyici görünümü başlatır.
+a23087	HyperLevel'i Chrome'da açıp giriş yapın.
+a23088	Menü (⋮) → “Uygulamayı yükle” veya “Ana ekrana ekle”.
+a23089	Uygulama odada bir pencere olarak açılır; “XR'de aç” WebXR kullanır.
+a23090	Gözlük büyük bir harici ekran gibi çalışır: HyperLevel her zamanki gibi telefonda, Mac'te veya PC'de çalışır.
+a23091	21:9 ve 32:9 için çalışma alanını açın: gelen kutusu, kişi, pano ve ajan yan yana.
+a23092	Telefonu dokunmatik yüzey gibi veya bir fare kullanarak uzaktan çalışıyorsanız uzamsal modu Ayarlar → Görünüm altından açın.
+a23093	Gelen kutusu
+a23094	Görevler
+a23095	Proje planlama
+a23096	Takvim
+a23097	AI ajanı
+a23098	Firmalar
+a23099	Faturalar
+a23100	Kampanyalar
+a23101	Otomasyonlar
+a23102	Raporlar
+a23103	Ekip sohbeti
+a23104	Veri yok.
+a23105	Kilitli: {reason}
+a23106	Gömülü sayfa: XR'de gösterilemiyor. Tarayıcıda açın.
+a23107	Eklenti görünümü: XR'de gösterilemiyor. Tarayıcıda açın.
+a23108	Hızlı işlemler tarayıcıda kullanılabilir. XR'de panoyla konuşursunuz.
+a23109	Bu widget burada gösterilemiyor.
+a23110	Önceki döneme göre %{n}
+a23111	Gösterilecek bir şey yok.
+a23112	+ {n} tane daha tarayıcıda
+a23113	Aşama yok.
+a23114	Randevu yok.
+a23115	Not henüz boş.
+a23116	{measure} · en yüksek değer {max}
+a23117	Öneri: {summary}
+a23118	Salt görüntüleme: Bu panoyu değiştirme yetkiniz yok.
+a23119	Sesli kontrol: önce Ayarlar → Ses altından kurun.
+a23120	“Konuş” butonunu basılı tutup örneğin “Açık teklifleri göster” deyin.
+a23121	Paneli tutup sürükleyin: taşınır.
+a23122	Dinliyorum …
+a23123	Yazıya döküyorum …
+a23124	🎤 Konuş
+a23125	Canvas yükleniyor …
+a23126	AI ajanı kapalı.
+a23127	AI ajanını aç
+a23128	Bu sayfa bir panelde gösterilemiyor.
+a23129	Bu panelin sayfası
+a23130	güncel
+a23131	Genişlik: {v0} ve {v1}
+a23132	Sürükleyin veya ok tuşlarıyla taşıyın (Shift: daha büyük adım, çift tıklama: eşit genişlik)
+a23133	Çalışma alanı
+a23134	Panel sayısı
+a23135	{n} panel
+a23136	Sayfa ekle
+a23137	Gelen kutusunda veya pipeline'da bir tıklama, kişiyi kişi panelinde gösterir
+a23138	Seçimi ilişkilendir
+a23139	Sıfırla
+a23140	Çalışma alanı birden fazla sayfayı yan yana gösterir ve en az {COMPACT_NOTE} genişlik gerektirir; burada sayfaları tek tek görürsünüz.
+a23141	{v0}: sayfa seçin
+a23142	Sola taşı: {v0}
+a23143	Sola taşı
+a23144	Sağa taşı: {v0}
+a23145	Sağa taşı
+a23146	Ana pencerede aç: {v0}
+a23147	Ana pencerede aç
+a23148	Kapat: {v0}
+a23149	Paneli kapat
+a23150	Uzamsal mod
+a23151	Gözlükler ve başlıklar için: bakış ve parmak kıstırmayla veya kumandalarla kullanılır. En az 60 px hedefler, daha fazla boşluk, büyük yazı, baktığınızda hafif bir parlama, yalnızca üzerine gelince erişilen hiçbir şey yok ve metni okunaklı kalan cam yüzeyler (AA kontrast).
+a23152	Bu cihaz:
+a23153	XR cihazı algılanmadı
+a23154	– bu yüzden uzamsal mod açık.
+a23155	WebXR oturumu:
+a23156	kontrol ediliyor …
+a23157	mümkün
+a23158	kullanılamıyor; panolar ve Canvas 3D önizlemeyi tarayıcıda gösterir
+a23159	(bu tarayıcı WebGL2'yi de desteklemiyor)
+a23160	Çalışma alanını aç
+a23161	Panolar: “XR'de aç”
+a23162	Uygulamayı başlığa yükle
+a23163	Bu açılamıyor.
+a23164	XR oturumu başlatılamadı.
+a23165	3D görünüm: {name}
+a23166	3D sahne. Fareyi sürüklemek döndürür, fare tekerleği yakınlaştırır, paneller sürüklenebilir.
+a23167	Yükleniyor …
+a23168	XR'de başlat
+a23169	Gerçek ortam görüntüsüyle (AR)
+a23170	Mikrofona izin verildi.
+a23171	Başlıkta sesli kontrol için: tarayıcıdan izni odaya girmeden önce, şimdi isteyin
+a23172	Mikrofona izin ver
+a23173	Görünüm
+a23174	Bu cihazda WebXR yok; 3D önizlemeyi görüyorsunuz.
+a23175	Fareyi sürükle: döndür · Tekerlek: yakınlaştır · Paneli sürükle: taşı (sürüklerken: tekerlek yaklaştırır/uzaklaştırır, Shift+tekerlek büyütür/küçültür) · Ok tuşları: döndür · Esc: kapat
+a23176	Canlı
+a23177	Canlı · yalnızca görüntüleme
+a23178	Değişiklik
+a23179	Yerleşim kaydedilmedi: {message}
+a23180	Bu pano silindi.
+a23181	“{prompt}”: düşünüyorum …
+a23182	Uygulandı
+a23183	Öneri hazır
+a23184	Bunun için henüz uygun bir widget yok.
+a23185	Uyguluyorum …
+a23186	Reddedildi.
+a23187	Tarayıcıdaki yerleşim.
+a23188	{name}: {n} widget
+a23189	Uzamsal mod öner
+a23190	Gözlük veya başlık mı kullanıyorsunuz?
+a23191	Tarayıcınız WebXR sunuyor. Uzamsal mod her şeyi bakış ve parmak kıstırma için yeterince büyük yapar; Ayarlar → Görünüm altından istediğiniz zaman değiştirebilirsiniz.
+a23192	Uzamsal modu aç
+a23193	Hayır, teşekkürler
+a23194	Canvas görsel olarak yüklenemiyor.
+a23195	Sürükleme Canvas'ı taşır. Başparmak çubuğu: yakın, uzak, büyük, küçük.
+a23196	Canvas güncel.
+a23197	Bu panoyu başlıkta havada duran paneller olarak aç
+a23198	Cihazınızda WebXR yok; 3D önizleme tarayıcıda çalışır
+a23199	XR'de aç
+a23200	3D önizleme
+a23201	Taşı: {what}
+a23202	Taşı
+a23203	Şuraya taşı …
+a23204	Shader: {v0}
+a23205	Program: {v0}
+a23206	WebGL2 bu tarayıcıda kullanılamıyor.
+a23207	Bu cihazda WebXR yok.
+a23208	Anlayamadım, lütfen tekrar söyleyin.
+a23209	Ekranlı gözlükler (Xreal, Viture …)

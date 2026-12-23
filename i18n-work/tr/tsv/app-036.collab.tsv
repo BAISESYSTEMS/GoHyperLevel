@@ -1,0 +1,416 @@
+a8356	Hiçbir bölümünüzde yazma yetkiniz yok.
+a8357	Ekip wiki'si
+a8358	Yeni sayfa
+a8359	Daralt
+a8360	Genişlet
+a8361	Yardım merkezinde yayınlandı
+a8362	Alt sayfa oluştur
+a8363	“{title}” için alt sayfa oluştur
+a8364	Wiki gezinmesi
+a8365	Diğer işlemler
+a8366	Şablondan …
+a8367	Markdown içe aktar …
+a8368	Yeni bölüm …
+a8369	Çöp kutusu
+a8370	Wiki'de ara …
+a8371	Wiki'de ara
+a8372	Favoriler
+a8373	Daralt: {name}
+a8374	Genişlet: {name}
+a8375	Özel
+a8376	{name} için işlemler
+a8377	Bölümü düzenle …
+a8378	Henüz sayfa yok.
+a8379	İlk sayfayı oluştur
+a8380	Henüz bölüm yok. “Yeni sayfa” ile ekip wiki'nizi oluşturun.
+a8381	Sayfalar
+a8382	Ekibinizin bilgisi tek bir yerde: süreçler, kontrol listeleri, proje notları ve işe alıştırma; CRM'den canlı kartlar, yorumlar ve sürüm geçmişiyle.
+a8383	Ekip wiki'si oluştur
+a8384	Şablondan
+a8385	Markdown içe aktar
+a8386	Yeni bölüm
+a8387	Bölümler
+a8388	Sayfa
+a8389	Salt okunur
+a8390	Ekip okur
+a8391	Ekip düzenler
+a8392	Son düzenlenen
+a8393	“{title}” güncellendi; güncelleyen: {name}
+a8394	biri
+a8395	Biri
+a8396	Sayfa bu arada değiştirildi, lütfen yeniden işaretleyin.
+a8397	Wiki genel bakışına git
+a8398	Kaydedilmedi …
+a8399	Kaydediliyor …
+a8400	Kaydedildi
+a8401	Kaydetme başarısız
+a8402	Çakışma
+a8403	“{title}” çöp kutusuna taşınsın mı?{children} 30 gün boyunca geri yükleyebilirsiniz.
+a8404.one	 {n} alt sayfa da birlikte taşınır.
+a8404.other	 {n} alt sayfa da birlikte taşınır.
+a8405	Çöp kutusuna taşındı
+a8406	Kopya oluşturuldu
+a8407	Eklendi, sayfa kaydediliyor.
+a8408	Değiştirildi, eski sürüm geçmişte kalır.
+a8409	Sayfa ağacını aç
+a8410	Yol
+a8411	Favorilerden kaldır
+a8412	Favorilere ekle
+a8413	Favori
+a8414	Yorumlar
+a8415	Paylaş
+a8416	Daha fazla
+a8417	Geçmiş
+a8418	AI yazma yardımı …
+a8419	Çoğalt
+a8420	Alt sayfalarla çoğalt
+a8421	Taşı …
+a8422	Markdown olarak indir
+a8423	PDF olarak indir
+a8424	Alt sayfalarla Markdown olarak
+a8425	Alt sayfalarla PDF olarak
+a8426	Çöp kutusuna taşı
+a8427	Sayfa bu arada değiştirildi.
+a8428	{name} bu sayfayı az önce değiştirdi. Yazmaya devam ederseniz çakışma olabilir.
+a8429	Yeniden yükle (değişikliklerim silinsin)
+a8430	Metin kopyalandı
+a8431	Metnimi kopyala
+a8432	Benim sürümümü koru
+a8433	Yeniden dene
+a8434	Yardım merkezinde bu sayfanın hâlâ eski bir sürümü duruyor.
+a8435	Güncelle
+a8436	Simgeyi değiştir
+a8437	Sayfa başlığı
+a8438	Sürüm
+a8439	sözcük
+a8440	Yardım merkezinde
+a8441	Link
+a8442	Bu sayfa henüz boş.
+a8443	Şimdi yaz
+a8444	İçerik
+a8445	Bu sayfada
+a8446	Alt sayfalar
+a8447	Buraya link verenler
+a8448	link metni
+a8449	“{name}”: görsellere (PNG, JPG, GIF, WebP), PDF, metin/CSV, Office belgeleri ve ZIP dosyalarına izin verilir.
+a8450	“{name}” 8 MB'tan büyük.
+a8451	Dosya
+a8452	Başlık 2
+a8453	Başlık 3
+a8454	Madde işaretli liste
+a8455	Numaralı liste
+a8456	Kontrol listesi
+a8457	Alıntı
+a8458	Bilgi kutusu: {kind}
+a8459	Kod bloğu
+a8460	Tablo
+a8461	Ayırıcı
+a8462	Kayıt veya sayfa göm …
+a8463	Kart
+a8464	Görsel veya dosya yükle …
+a8465	Yapay zeka
+a8466	Biçimlendirme
+a8467	Kalın (Ctrl+B)
+a8468	İtalik (Ctrl+I)
+a8469	Üstü çizili
+a8470	Kod
+a8471	Link (Ctrl+K)
+a8472	Bilgi kutusu ekle
+a8473	Görsel veya dosya yükle
+a8474	Kayıt, Canvas panosu veya sayfa göm
+a8475	Kayıt göm
+a8476	Birinden bahset
+a8477	AI yazma yardımı
+a8478	Görünüm
+a8479	Yazma
+a8480	Bölünmüş
+a8481	Önizleme
+a8482	Dosya ekle
+a8483	Yazmaya başlayın … “/” blok menüsünü açar, “@” bir kişiden bahseder, dosyaları buraya sürükleyebilirsiniz.
+a8484	Sayfa içeriği (Markdown)
+a8485	Önizleme burada görünür.
+a8486	Yükleniyor …
+a8487	Söz dizimi yardımı
+a8488	# Başlık
+a8489	**kalın**
+a8490	*italik*
+a8491	- Liste
+a8492	- [ ] Görev
+a8493	> Alıntı
+a8494	> [!TIP] Not
+a8495	[Metin](https://…)
+a8496	[Ad](card:contact:ID)
+a8497	[Sayfa](page:ID)
+a8498	```Kod```
+a8499	Eklendi, kart her zaman güncel durumu gösterir.
+a8500	Bilgi
+a8501	İpucu
+a8502	Uyarı
+a8503	Dikkat
+a8504	Başarılı
+a8505	| Sütun 1 | Sütun 2 | Sütun 3 |\n| --- | --- | --- |\n| | | |\n| | | |
+a8506	Bölüm oluşturuldu
+a8507	Bölümü düzenle
+a8508.one	“{name}” bölümü ve içindeki {n} sayfa kalıcı olarak silinsin mi? Bu işlem geri alınamaz.
+a8508.other	“{name}” bölümü ve içindeki {n} sayfa kalıcı olarak silinsin mi? Bu işlem geri alınamaz.
+a8509	Bölüm silindi
+a8510	Bölümü sil
+a8511	örn. Ekip wiki'si, işe alıştırma, süreçler
+a8512	Simge
+a8513	Emoji
+a8514	Simge {icon}
+a8515	Bu bölüm ne için?
+a8516	Kim ne yapabilir?
+a8517	Ajans ve sahibi olarak siz her zaman her şeyi yapabilirsiniz. Ayar, bu alt hesabın diğer ekip üyeleri için geçerlidir.
+a8518	Ekip okuyabilir ve düzenleyebilir
+a8519	Ekip yalnızca okuyabilir
+a8520	Özel: yalnızca sahibi ve ajans
+a8521	Henüz yazabileceğiniz bir bölümünüz yok. Önce bir bölüm oluşturun.
+a8522	✨ AI ile yaz
+a8523	Bölüm
+a8524	Konu ne olsun?
+a8525	Yapay zeka bir taslak yazar, siz de onu her sayfa gibi düzenlersiniz. Bilgi uydurmaz; yine de metni kontrol edin.
+a8526	örn. erişimler, başlangıç toplantısı ve ilk danışmanlık içeren yeni müşteri alıştırma kontrol listesi
+a8527	Yazıyor …
+a8528	Sayfa oluştur
+a8529	“{name}”: .md, .markdown, .txt ve .html dosyalarına izin verilir.
+a8530	“{name}” 1 MB'tan büyük.
+a8531	İçe aktarma
+a8532.one	{n} sayfa içe aktarıldı
+a8532.other	{n} sayfa içe aktarıldı
+a8533	İçe aktarılıyor …
+a8534	İçe aktar
+a8535	Her dosya bir sayfa olur. İlk başlık (“# Başlık”) sayfa başlığı olur, HTML dosyaları Markdown'a dönüştürülür. Yabancı kaynaklı görseller ve betikler aktarılmaz.
+a8536	Dosyalar
+a8537	Kaldır: {name}
+a8538	Dosyalar ·
+a8539	… veya Markdown yapıştırın
+a8540	# Başlık\n\nMetin …
+a8541	Başlık (metinde başlık yoksa)
+a8542	Link oluşturuldu
+a8543	Yayından kaldırıldı
+a8544	Paylaş ve yayınla
+a8545	Herkese açık link (salt okunur)
+a8546	Linke sahip olan herkes sayfayı okuyabilir: giriş gerekmez, düzenleme yapılamaz. Kartlar, @bahsetmeler ve dahili linkler orada gösterilmez. Bir link istediğiniz zaman iptal edilebilir.
+a8547	Henüz link yok.
+a8548	görüntülenme
+a8549	 · son: {time}
+a8550	iptal edildi
+a8551	Bu link iptal edilsin mi? Sonrasında çalışmaz.
+a8552	Link iptal edildi
+a8553	İptal et
+a8554	Ad (isteğe bağlı), örn. “Müşteri Müller”
+a8555	Link oluştur
+a8556	Yardım merkezinde yayınla
+a8557	Sayfa, bir bilgi bankası makalesine dönüşür (herkese açık, kendi adresiyle). Makale bir kopyadır; sayfada sonradan yapılan değişiklikler orada ancak yeniden yayınladığınızda görünür.
+a8558	Yayınlandı
+a8559	Sayfa o zamandan beri değiştirildi
+a8560	Makaleyi aç
+a8561	Yayından kaldır
+a8562	Yayınla
+a8563	Geçmiş: {title}
+a8564	Bu sürüm ({date}) geri yüklensin mi? Bugünkü durum geçmişte kalır.
+a8565	Sürüm geri yüklendi
+a8566	Bu sürümü geri yükle
+a8567	Sürümler
+a8568	güncel
+a8569	Güncel durumdan farkı
+a8570	Bu sürüm
+a8571	Bu, güncel durum.
+a8572	Metinde fark yok.
+a8573	AI uygulaması
+a8574	Geri yükleme
+a8575	Taşındı
+a8576	“{title}” sayfasını taşı
+a8577	Buraya taşı
+a8578	Hedef
+a8579	Bölümün en üst düzeyine
+a8580	Silinen sayfalar 30 gün çöp kutusunda kalır. Alt sayfalar ait oldukları sayfayla birlikte geri gelir.
+a8581	Çöp kutusu boş.
+a8582	· silinme:
+a8583.one	 · {n} alt sayfayla
+a8583.other	 · {n} alt sayfayla
+a8584	Geri yüklendi
+a8585	Geri yükle
+a8586	Kalıcı olarak sil
+a8587	Kalıcı olarak sil: {title}
+a8588	“{title}” kalıcı olarak silinsin mi?
+a8589	Kalıcı olarak silindi
+a8590	Sayfa simgesi
+a8591	Simge yok
+a8592	Uygula
+a8593	İngilizce
+a8594	Özetle
+a8595	en önemli noktalarla kısa sürüm
+a8596	Yeniden yaz
+a8597	daha net, daha kısa, daha samimi veya sizin tarif ettiğiniz gibi
+a8598	Devamını yaz
+a8599	sayfayı anlamlı biçimde yazmaya devam eder
+a8600	Çevir
+a8601	başka bir dile, biçimlendirme korunur
+a8602	Görevleri bul
+a8603	metni bir kontrol listesine dönüştürür
+a8604.one	Seçiminize uygulanır ({n} karakter).
+a8604.other	Seçiminize uygulanır ({n} karakter).
+a8605	Sayfanın tamamına uygulanır.
+a8606	Yapay zeka bir öneri sunar; ancak siz isterseniz uygulanır. Kullanmadan önce metni kontrol edin.
+a8607	Dil
+a8608	Nasıl bir üslup olsun?
+a8609	Ek talimatlar (isteğe bağlı)
+a8610	örn. daha resmi, yeni başlayanlar için
+a8611	Öneri oluştur
+a8612	Öneri
+a8613	Alta ekle
+a8614	Seçimi değiştir
+a8615	Sayfayı değiştir
+a8616	Sil
+a8617	çözüldü
+a8618	Yorumu düzenle
+a8619	Yanıtla
+a8620	Yeniden aç
+a8621	Çöz
+a8622	Yorum silinsin mi?
+a8623	Tüm yorumlar çözüldü.
+a8624	Henüz yorum yok. @ ile birinden bahsedin, o kişiye bildirim gider.
+a8625	Çözülenleri göster ({n})
+a8626	Yanıtlanan:
+a8627	Yanıtı iptal et
+a8628	Yorum yazın … @ bir kişiden bahseder
+a8629	Yeni yorum
+a8630	Ctrl+Enter gönderir
+a8631	Yorum yap
+a8632	Ajans
+a8633	Sessiz
+a8634.one	{n} bahsetme
+a8634.other	{n} bahsetme
+a8635	{n} okunmamış
+a8636	Kanallar ve doğrudan mesajlar
+a8637	Ekip sohbeti
+a8638	Bağlı, mesajlar anında gelir
+a8639	Bağlanıyor …
+a8640	Bağlantı yok, yeniden kuruluyor
+a8641	Yeni
+a8642	Yeni kanal …
+a8643	Yeni doğrudan mesaj …
+a8644	Sohbet ayarları …
+a8645	Mesajlarda ara …
+a8646	Mesajlarda ara
+a8647	Kanallar
+a8648	Yeni kanal
+a8649	Henüz kanal yok.
+a8650	Doğrudan mesajlar
+a8651	Yeni doğrudan mesaj
+a8652	“+” ile bir kişiye doğrudan yazın.
+a8653	Genel bakışa git
+a8654	Bu kanal (artık) yok veya erişiminiz bulunmuyor.
+a8655	Soldan bir kanal veya konuşma seçin.
+a8656	Bu mesaj artık yok veya çok eski.
+a8657	{name} yazıyor …
+a8658	{a} ve {b} yazıyor …
+a8659	Birkaç kişi yazıyor …
+a8660	Listeye dön
+a8661	arşivlendi
+a8662	çevrimiçi
+a8663	Doğrudan mesaj
+a8664.one	{n} kişi
+a8664.other	{n} kişi
+a8665	Sabitlenen mesajlar
+a8666	Bildirimler
+a8667	Tüm mesajlar
+a8668	Yalnızca bahsetmeler
+a8669	Katılımcılar
+a8670	Üyeler ve ayarlar
+a8671	Yükleniyor …
+a8672	Eski mesajları yükle
+a8673	Başlangıç: {name}.
+a8674	{name} için ilk mesajı yazın.
+a8675	Burada henüz bir şey yok. {name} kanalına ilk mesajı yazın.
+a8676	İpucu: “/aufgabe …” görev oluşturur, “/kontakt …” bir kişiyi paylaşır, “/agent …” AI ajanına sorar.
+a8677	yeni
+a8678	Mesaj
+a8679	Mesajlar
+a8680	Bu kanalın mesajları Slack'e de yansıtılır.
+a8681	Bu mesaj silinsin mi? Bu işlem geri alınamaz.
+a8682	Mesaj boş olamaz.
+a8683	Bir ileti dizisinde yanıtla
+a8684	İleti dizisinde yanıtla
+a8685	Sabitlemeyi kaldır
+a8686	Sabitle
+a8687	Linki kopyala
+a8688	Link kopyalandı
+a8689	Bir kişiye not olarak kaydet …
+a8690	Ajan
+a8691	Bot
+a8692	(düzenlendi)
+a8693	sabitlendi
+a8694	Bu mesaj silindi.
+a8695	Mesajı düzenle
+a8696	Enter kaydeder · Esc vazgeçer
+a8697	Ajan çalışıyor …
+a8698	Ajan bir şeyi değiştirmek istiyor:
+a8699	Çalıştır
+a8700	Reddet
+a8701	Onayı beklenen:
+a8702	soruyu soran kişi
+a8703	– bunu yalnızca o kişi onaylayabilir.
+a8704	📌 sabitlendi 
+a8705	Tepkinizi kaldırın
+a8706	Aynı tepkiyi ver
+a8707.one	{n} yanıt
+a8707.other	{n} yanıt
+a8708	Görev oluştur: “… yarın @Kişi”
+a8709	Kişiyi kart olarak paylaş
+a8710	HyperLevel ajanına sor
+a8711	Mesaj başına en fazla 10 dosya.
+a8712	Ajan birazdan kanalda yanıt verecek.
+a8713	Yalnızca okuyorsunuz. Yazmak ve bildirim almak için kanala katılın.
+a8714	Kanala katıl
+a8715	Bu kanal arşivlendi, artık bir şey yazılamaz.
+a8716	Buraya yazamazsınız.
+a8717	Kişi seç
+a8718	Hangi kişi?
+a8719	İleti dizisinde yanıtla …
+a8720	Mesaj yaz: {name}
+a8721	Dosya ekle
+a8722	Kayıt, pano veya wiki sayfası paylaş
+a8723	Kayıt paylaş
+a8724	Enter gönderir · Shift+Enter yeni satır · / komutlar
+a8725	Dosya ekle
+a8726	Kişiler
+a8727	Bu alt hesapta başka kişi yok.
+a8728	Kanal oluşturuldu
+a8729	Kanal oluştur
+a8730	Küçük harf, rakam ve tire, örn. satis veya proje-muller.
+a8731	örn. satis
+a8732	Konu (isteğe bağlı)
+a8733	Burada ne konuşulacak?
+a8734	Kimler okuyabilsin?
+a8735	Herkese açık: ekipteki herkes katılıp okuyabilir
+a8736	Özel: yalnızca davet edilenler (ajans da göremez)
+a8737	Kapsam
+a8738	Ajans kanalı tüm alt hesaplarda görünür; ajans ekibi ve projeler arası çalışan davetliler içindir.
+a8739	Bu alt hesap
+a8740	Tüm ajans
+a8741	Üye davet et
+a8742	Grubu aç
+a8743	Konuşmayı aç
+a8744	Bir kişi veya bir grup için birkaç kişi (en fazla 8) seçin. Doğrudan mesajları yalnızca katılanlar okur, ajans yöneticileri bile okuyamaz.
+a8745	Konuşma
+a8746	{name} kanalı
+a8747	Bu konuşmadan ayrılmak istiyor musunuz? Listenizden kaybolur.
+a8748	Ayrılmak istiyor musunuz: “{name}”?
+a8749	Ayrıl
+a8750	Sizin bildirimleriniz
+a8751	“Sessiz” seçilmedikçe doğrudan mesajlar ve bahsetmeler her zaman bildirilir.
+a8752	Konu
+a8753	Yeni mesajları Slack'e de yansıt (tek yönlü: sohbet → Slack)
+a8754	Kanalı arşivle (okunabilir kalır, kimse yazamaz)
+a8755	Üyeler (
+a8756	(siz)
+a8757	Sahibi
+a8758	{name} kanaldan çıkarılsın mı?
+a8759	Kaldırıldı
+a8760	Kişi ekle
+a8761	Eklendi
+a8762	Ekle
+a8763	Herkese açık kanallara ekipteki herkes girebilir, davet gerekmez.

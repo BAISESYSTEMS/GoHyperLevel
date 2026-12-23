@@ -1,0 +1,89 @@
+a9506	Üye uygulaması
+a9507	Üye alanı, müşterinizin adı, rengi ve logosuyla yüklenebilen bir uygulamadır (PWA). Üyeler tarayıcıda “Yükle” veya “Ana ekrana ekle” seçeneğine dokunur ve mesaj, bahsetme ve yanıtlar için anlık bildirim alır.
+a9508	Grup linki (paylaşmak için veya QR kod olarak)
+a9509	Ad ve logo, alt hesabın markalamasından gelir (Ajans → Markalama). Android'de uygulama kısayol olarak yüklüyse link doğrudan uygulamada açılır. Ayrıntılar docs/community.md dosyasında.
+a9510	Dönem:
+a9511	Son 7 gün
+a9512	Son 30 gün
+a9513	Son 90 gün
+a9514	Geçen yıl
+a9515	{new_in_range} yeni · {left_in_range} ayrılan
+a9516	Bugün aktif
+a9517	Günde ort. {n}
+a9518	Etkileşim
+a9519	{members} üyeden {mau} tanesi son 30 günde aktif
+a9520	MRR (net)
+a9521	Yıllık {v0}
+a9522	Ödeme yapan
+a9523	{trialing} deneme süresinde{v0}
+a9524	{n} ödeme bekliyor
+a9525	Üye kaybı
+a9526	Ödeme yapan · tüm üyeler {v0}
+a9527	Deneme → abonelik
+a9528	{started} başladı · {converted} dönüştü · {lost} kaybedildi
+a9529	Günlük gönderi
+a9530	Günde {n} yorum
+a9531	katılım isteği sizi bekliyor.
+a9532	İstekleri “Katılım → İstekler” altında bulabilirsiniz.
+a9533	Gün sonunda topluluktaki herkes.
+a9534	Yeni ve ayrılan
+a9535	Her gün kimin katıldığı ve kimin ayrıldığı (iptal, başarısız ödeme, çıkarma).
+a9536	Yeni
+a9537	Ayrılan
+a9538	Günlük aktif üye
+a9539	O gün topluluğu açanlar.
+a9540	Günlük gönderi ve yorum
+a9541	Kademeye göre ciro
+a9542	Aylık yinelenen, net (yıllık ücretler 12'ye bölünür; deneme süreleri ve tek seferlik ödemeler hariç).
+a9543	MRR
+a9544	Henüz kademeli üyelik yok.
+a9545	Devam eden denemeler ücretliye dönünce ayda {v0} daha gelecek. Dönemdeki tek seferlik ödemeler: {v1}.
+a9546	En aktif üyeler
+a9547	Dönemdeki puana göre.
+a9548	Bu dönemde henüz kimse puan toplamadı.
+a9549	Üye ara
+a9550	Ad veya e-posta (en az 2 karakter)
+a9551	Seç
+a9552	Üye alanındaki herkes
+a9553	Belirli kursların katılımcıları
+a9554	Belirli etiketlere sahip kişiler
+a9555	Topluluk sayfasından katılım
+a9556	üye alanındaki herkes
+a9557	ücretsiz
+a9558	aylık
+a9559	yıllık
+a9560	tek seferlik
+a9561	İndir
+a9562	Link
+a9563	Metin
+a9564	Ad
+a9565	Soyad
+a9566	Üyelik tarihi
+a9567	Kişi biliniyor
+a9568	Zaten üye
+a9569	Geçersiz
+a9570	Yinelenen
+a9571	Profili doldur (fotoğraf veya metin)
+a9572	Kendini tanıt (gönderi)
+a9573	Bir gönderi yaz
+a9574	Bir gönderiye yorum yap
+a9575	Bir “Beğen” ver
+a9576	Bir meydan okumaya katıl
+a9577	“Buradan başlayın” gönderisini oku
+a9578	Özel madde (üye işaretler)
+a9579	Telefona anlık bildirim
+a9580	Topluluktaki zil
+a9581	E-posta
+a9582	Ad
+a9583	Etiketler
+a9584	Telefon
+a9585	Deneme süresi
+a9586	Ödeme bekliyor
+a9587	Sona erdi
+a9588	Onay bekliyor
+a9589	Ödeme bekliyor
+a9590	Taslak
+a9591	Tümü
+a9592	Toplam
+a9593	Kaldır
+a9594	ve

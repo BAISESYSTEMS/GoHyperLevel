@@ -1,0 +1,47 @@
+a20831	Bilet türleri olan etkinlikler: alıcılar tür ve adet seçer, her biletin giriş için kendi QR kodu vardır.
+a20832	Standart
+a20833	Etkinlik
+a20834	Henüz biletli etkinlik yok.
+a20835	pasif
+a20836	{sold} satıldı · {checked} giriş yaptı
+a20837	Rapor
+a20838	“{name}” silinsin mi?
+a20839	Bilet türü
+a20840	Satılan
+a20841	Giriş yapan
+a20842	Ayrılan
+a20843	Kalan
+a20844	Ciro
+a20845	Tükendi
+a20846	Toplam
+a20847	Kaydedildi
+a20848	Etkinliği düzenle
+a20849	Yeni etkinlik
+a20850	Kaydet
+a20851	örn. Yaz şenliği 2027
+a20852	Başlangıç
+a20853	Yer
+a20854	Açıklama
+a20855	Bitiş
+a20856	Para birimi
+a20857	Vergi oranı (%)
+a20858	Boş = faturalardaki varsayılan
+a20859	Linkteki kısa ad
+a20860	Boş = addan oluşturulur
+a20861	Biletleri herkese açık sat
+a20862	Bilet türleri
+a20863	Bilet türü {n}
+a20864	Bilet türünün adı
+a20865	örn. ayakta, VIP
+a20866	Fiyat ({cur}, brüt)
+a20867	Boş veya 0 = ücretsiz
+a20868	Kontenjan
+a20869	Boş = sınırsız
+a20870	Satış başlangıcı
+a20871	Satış bitişi
+a20872	Boş = etkinlik başlayana kadar
+a20873	Sipariş başına en fazla
+a20874	Boş = 10
+a20875	Bilet türünün açıklaması
+a20876	Satışta
+a20877	Bilet türünü kaldır

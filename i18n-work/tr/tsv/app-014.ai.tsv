@@ -118,7 +118,7 @@ a3494	Kendi anahtarı yoksa {v0} kullanılır.
 a3495	Hızlı AI metinleri şu anda şunun üzerinden çalışıyor:
 a3496	(Ayarlar → AI sağlayıcıları → “Hangi iş için hangi model?”). Oradaki atama kaldırıldığında buradaki seçim yeniden geçerli olur.
 a3497	AI sağlayıcısı
-a3498	“Ajansla aynı”, ajansın varsayılanını izler (şu anda: {v0}). Öneriler, sohbet botu, iş akışları, telefon ajanı, video dönüştürme ve uygulamadaki sesle yazma hep bu sağlayıcıyı kullanır.
+a3498	“Ajanstaki gibi”, ajansın varsayılanını izler (şu anda: {v0}). Öneriler, sohbet botu, iş akışları, telefon ajanı, video dönüştürme ve uygulamadaki sesle yazma hep bu sağlayıcıyı kullanır.
 a3499	OpenAI modeli
 a3500	GPT-5 mini neredeyse her şeye yeter; kendi model ID'leriniz (ince ayarlı olanlar da) serbest metin olarak yazılabilir.
 a3501	Sağlayıcıyı kaydet

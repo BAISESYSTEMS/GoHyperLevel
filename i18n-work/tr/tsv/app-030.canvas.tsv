@@ -1,0 +1,451 @@
+a6791	Araçlar
+a6792	Seç
+a6793	Kaydır
+a6794	H / Boşluk
+a6795	Kement
+a6796	Q / Ctrl + sürükle
+a6797	Şekiller (R, O, D): diğerleri için sağ tıklayın veya basılı tutun
+a6798	Şekiller
+a6799	Diğer şekiller
+a6800	Dikdörtgen (R)
+a6801	Elips (O)
+a6802	Eşkenar dörtgen (D)
+a6803	Ok
+a6804	Çizgi
+a6805	Kalem
+a6806	Çerçeve / çalışma yüzeyi
+a6807	Çerçeve boyutları
+a6808	Görsel (I): yükle, yapıştır, medya kütüphanesi
+a6809	Görsel
+a6810	Simge
+a6811	Tablo
+a6812	Grafik
+a6813	Canlı CRM kartı: kişi, firma, fırsat, görev, destek talebi, randevu, proje, rapor, pipeline
+a6814	CRM kartı
+a6815	Şablonlar
+a6816	Yorum
+a6817	Silgi
+a6818	Daha fazla: Mermaid, iş akışı, huni
+a6819	Daha fazla
+a6820	Mermaid diyagramı ekle
+a6821	Diyagram olarak iş akışı
+a6822	Akış şeması → iş akışı taslağı
+a6823	Çerçeveler → huni sayfaları
+a6824	Pano ayarları
+a6825	Klavye kısayolları
+a6826	Yok
+a6827	Dolgu yok
+a6828	Özel renk
+a6829	{label}: özel renk
+a6830	Yeni öğelerin stili
+a6831	Stil
+a6832	Temiz
+a6833	El çizimi
+a6834	Çizgi rengi
+a6835	Dolgu
+a6836	İpucu: çift tıklayınca metin yazılır, Ctrl + tekerlek yakınlaştırır, Boşluk + sürükleme kaydırır.
+a6837	{kind} kartı
+a6838.one	{n} öğe
+a6838.other	{n} öğe
+a6839	Stili göster
+a6840	Stili daralt
+a6841	Salt okunur erişim, yorum yapabilirsiniz.
+a6842	Kilidi aç
+a6843	Boyut
+a6844	Özel ({v0}×{v1})
+a6845	Not rengi
+a6846	Dolgu türü
+a6847	Tarama
+a6848	Çapraz
+a6849	Dolu
+a6850	Kalınlık
+a6851	Çizgi kalınlığı
+a6852	Kontur
+a6853	Kontur türü
+a6854	Kesintisiz
+a6855	Kesikli
+a6856	Noktalı
+a6857	Yönlendirme
+a6858	Düz
+a6859	Dirsekli
+a6860	Eğri
+a6861	Ok uçları
+a6862	Başlangıç
+a6863	Bitiş
+a6864	Köşeler
+a6865	Köşeli
+a6866	Hafif yuvarlak
+a6867	Yuvarlak
+a6868	Yazı tipi
+a6869	Aa
+a6870	Sans
+a6871	Serif
+a6872	Mono
+a6873	El yazısı
+a6874	Yazı tipi
+a6875	Yazı boyutu
+a6876	Hizalama
+a6877	Sol
+a6878	Orta
+a6879	Sağ
+a6880	Metin rengi
+a6881	Doldur
+a6882	Sığdır
+a6883	Görseli sığdır
+a6884	Simgeyi değiştir
+a6885	Tabloyu düzenle
+a6886	Verileri düzenle
+a6887	Opaklık
+a6888	https://… veya /app/…
+a6889	Öne getir
+a6890	Arkaya gönder
+a6891	Çoğalt (Ctrl D)
+a6892	Grupla (Ctrl G)
+a6893	Grubu çöz
+a6894	Kilitle (Ctrl L)
+a6895	Yorum yap
+a6896	Sil (Delete)
+a6897	Sola hizala
+a6898	Yatay ortala
+a6899	Sağa hizala
+a6900	Üste hizala
+a6901	Dikey ortala
+a6902	Alta hizala
+a6903	Yatay dağıt
+a6904	Dikey dağıt
+a6905	CRM'e aktar
+a6906	Görev olarak
+a6907	Fırsat olarak
+a6908	Çerçeveyi dışa aktar
+a6909	Huni sayfaları olarak
+a6910	CRM'den canlı veriler
+a6911	Yükleniyor …
+a6912	Güncellendi
+a6913	Yenile
+a6914	Göster
+a6915	Gizle
+a6916	Kilitle
+a6917	Katmanlar
+a6918	Panoda henüz bir şey yok.
+a6919	Dikdörtgen
+a6920	Elips
+a6921	Eşkenar dörtgen
+a6922	Çizim
+a6923	Çerçeve
+a6924	Kişi
+a6925	Firma
+a6926	Fırsat
+a6927	Görev
+a6928	Destek talebi
+a6929	Randevu
+a6930	Proje
+a6931	Rapor
+a6932	Pipeline
+a6933	A4 (dikey)
+a6934	A4 (yatay)
+a6935	Slayt 16:9
+a6936	Baskı
+a6937	Sunum
+a6938	Ctrl C
+a6939	Kopyala
+a6940	Kes
+a6941	Ctrl X
+a6942	Çoğalt
+a6943	Ctrl D
+a6944	Sil
+a6945	Delete
+a6946	En öne getir
+a6947	Ctrl ]
+a6948	En arkaya gönder
+a6949	Ctrl [
+a6950	Grupla
+a6951	Ctrl G
+a6952	Ctrl ⇧ G
+a6953	Ctrl L
+a6954	Ortaya hizala
+a6955	Görev olarak oluştur
+a6956	Fırsat olarak oluştur
+a6957	Seçimi dışa aktar …
+a6958	Seçime yakınlaştır
+a6959	Yapıştır
+a6960	Ctrl V
+a6961	Şablon ekle …
+a6962	CRM kartı ekle …
+a6963	Görsel ekle …
+a6964	Tümünü seç
+a6965	Ctrl A
+a6966	Tümünü sığdır
+a6967	Buraya yorum yap
+a6968	Medya kütüphanesine kaydedildi
+a6969	Dışa aktar
+a6970	PDF için önce indirin
+a6971	Görseli kaydeder ve sosyal gönderi, e-posta ve huni seçeneklerini sunar
+a6972	Medya kütüphanesine ekle / kullan …
+a6973	İndir
+a6974	Biçim
+a6975	Ne?
+a6976	Tüm pano
+a6977	Seçim ({n})
+a6978	Bir çerçeve / çalışma yüzeyi
+a6979	Her çerçeve için bir sayfa
+a6980	Koyu tema
+a6981	Saydam arka plan
+a6982	{length} sayfa
+a6983	{w} × {h} px
+a6984	· vektör, metin metin olarak kalır
+a6985	· vektör, baskıya hazır
+a6986	CRM kartları verilerin güncel durumuyla görünür.
+a6987	Dışa aktarılacak bir şey yok.
+a6988	Görseli kullan
+a6989	Dışa aktarmaya dön
+a6990	Artık medya kütüphanesinde; oradan sosyal gönderilerde, e-postalarda ve hunilerde kullanılabilir.
+a6991	Link
+a6992	Sosyal gönderi
+a6993	E-posta
+a6994	Huni sayfası
+a6995	Henüz bağlı bir sosyal medya kanalı yok.
+a6996	Social Planner'a git
+a6997	– sonrasında görselleri doğrudan taslak olarak planlayabilirsiniz.
+a6998	Gönderi metni
+a6999	örn. Yeni: {board}
+a7000	Social Planner'a taslak olarak kaydedildi
+a7001	Taslak olarak kaydet
+a7002	Taslak olarak yeni bir e-posta kampanyası oluşturur, görsel metne eklenmiş olur. Alıcıları ve gönderimi kampanya düzenleyicisinde belirlersiniz.
+a7003	Konu
+a7004	E-posta taslağı oluştur
+a7005	Henüz huni oluşturulmadı. “Huniler ve siteler” bölümünden başlayın veya sayfaları çerçeve olarak tasarlayıp “Çerçeveler → huni sayfaları” seçeneğini kullanın.
+a7006	Huni
+a7007	Sayfa
+a7008	Yeni sayfa
+a7009	“{name}” sayfasının en altına
+a7010	Görsel huniye eklendi
+a7011	Paylaş
+a7012	Ekip
+a7013	Herkese açık link
+a7014	Bu projeye erişimi olan herkes
+a7015	Bunu yalnızca panonun sahibi değiştirebilir.
+a7016	düzenleyebilir
+a7017	görüntüleyebilir ve yorum yapabilir
+a7018	erişemez (özel)
+a7019	Rolünüz:
+a7020	Düzenle
+a7021	Görüntüle
+a7022	Kişiler
+a7023	Sahibi
+a7024	Ajans
+a7025	{name} adlı kişinin rolü
+a7026	ekiple aynı ({role})
+a7027	düzenleyebilir
+a7028	görüntüleyebilir
+a7029	erişim yok
+a7030	yalnızca görüntüleyebilir
+a7031	Sahibi
+a7032	Linke sahip olan herkes panoyu görebilir: yalnızca görüntüleme, giriş gerekmez, yakınlaştırma ve kaydırma yapılabilir. CRM kartları orada canlı veri göstermez, yalnızca biçimleri görünür. Bir linki istediğiniz zaman iptal edebilirsiniz.
+a7033	Ad, örn. “Müşteri Müller”
+a7034	Link oluşturuldu
+a7035	Link oluştur
+a7036	Linkleri panonun sahibi oluşturur.
+a7037	oluşturan: {name}
+a7038	görüntülenme
+a7039	· son: {v0}
+a7040	iptal edildi: {when}
+a7041	Bu link iptal edilsin mi? Artık çalışmayacak.
+a7042	Link iptal edildi
+a7043	İptal et
+a7044	Henüz link yok.
+a7045	Sürüm kaydedildi
+a7046	Sürümler
+a7047	Pano üzerinde çalışılırken 30 dakikada bir kendiliğinden bir sürüm kaydeder. İstediğiniz zaman kendi sürümlerinizi oluşturabilir ve hiçbir şey kaybetmeden eski bir sürümü geri getirebilirsiniz (önce güncel durum yedeklenir).
+a7048	Sürüm adı, örn. “Müşteri görüşmesinden önce”
+a7049	Sürümü kaydet
+a7050	Sürüm
+a7051	öğe
+a7052	otomatik
+a7053	Bu sürüm geri yüklensin mi? Güncel durum önce sürüm olarak yedeklenir.
+a7054	Sürüm geri yüklendi
+a7055	Geri yükle
+a7056	Sürümü sil
+a7057	Bu sürüm silinsin mi?
+a7058	Henüz sürüm yok.
+a7059	“{name}” panosu kalıcı olarak silinsin mi? Tüm öğeler, yorumlar ve sürümler kaybolur.
+a7060	Pano silindi
+a7061	Ad
+a7062	Izgara
+a7063	Noktalar
+a7064	Çizgiler
+a7065	Izgara yok
+a7066	Izgaraya yapıştır
+a7067	Yeni şekiller “El çizimi” olsun
+a7068	Pano çoğaltıldı
+a7069	Panoyu çoğalt
+a7070	Bilinmiyor
+a7071	tamamlandı
+a7072	son tarih {date}
+a7073.one	{n} açık fırsat
+a7073.other	{n} açık fırsat
+a7074	Bu proje
+a7075	Alt hesap metrikleri
+a7076	Canlı kart eklendi
+a7077	{length} canlı kart eklendi
+a7078	Canlı CRM kartı ekle
+a7079	{length} seçildi
+a7080	Kartlar her zaman kaydın güncel durumunu gösterir.
+a7081	{length} kart ekle
+a7082	Ara: {v0} …
+a7083	Kişiyi kaldır
+a7084	Kişi ara (isteğe bağlı)
+a7085	Görev oluşturuldu
+a7086	{n} görev oluşturuldu
+a7087	{n} görev oluştur
+a7088	Görev oluştur
+a7089	Her notun ilk satırı başlık, kalanı açıklama olur. Notun yerine görevin canlı kartı gelir.
+a7090	Son tarih (isteğe bağlı)
+a7091	Notu da tut (karta ek olarak)
+a7092	Fırsat oluşturuldu
+a7093	{n} fırsat oluşturuldu
+a7094	{n} fırsat oluştur
+a7095	Fırsat oluştur
+a7096	Başlık, notun ilk satırıdır. İçinde “5.000 €” gibi bir tutar varsa fırsat değeri olur. Notun yerine fırsatın canlı kartı gelir.
+a7097	Aşama
+a7098	Her fırsat bir kişiye bağlıdır.
+a7099	Not başlığından yeni bir kişi oluştur
+a7100	Çiz
+a7101	Bir otomasyonun tetikleyicisini, adımlarını ve dallanmalarını akış şeması olarak çizer. Çerçeve iş akışına link verir.
+a7102	Henüz otomasyon oluşturulmadı.
+a7103	taslak
+a7104	{name} (Canvas'tan)
+a7105	İş akışı taslağı oluşturuldu
+a7106	İş akışını aç
+a7107.one	({n} adım)
+a7107.other	({n} adım)
+a7108	bir
+a7109	olarak kaydedildi; düzenleyicide kontrol edip açmadan çalışmaya başlamaz.
+a7110	Taslak oluştur
+a7111	Başlangıç (gelen oku olmayan) tetikleyici, her şekil bir adım olur: “E-mail …”, “SMS …”, “Wait 2 days”, “Tag: …”, aksi halde görev. Eşkenar dörtgenler eğer/değilse dallanmasına dönüşür. Her şeyi iş akışı düzenleyicisinde kontrol edersiniz.
+a7112	İş akışının adı
+a7113	Panonun hangi kısmı?
+a7114	Bir çerçeve
+a7115	Huni sayfaları oluşturuldu
+a7116	Huniyi aç
+a7117.one	Çerçevelerden {n} sayfa oluşturuldu. Başlıklar, metinler, görseller ve butonlar aktarıldı; ince ayarı huni düzenleyicisinde yapın.
+a7117.other	Çerçevelerden {n} sayfa oluşturuldu. Başlıklar, metinler, görseller ve butonlar aktarıldı; ince ayarı huni düzenleyicisinde yapın.
+a7118	Huni sayfalarını oluştur
+a7119	Panoda henüz çerçeve yok. Her sayfa için bir çerçeve oluşturun (örn. “Mobile 390” veya “Desktop 1440”) ve tasarlayın.
+a7120	Seçilen her çerçeve, soldan sağa sırayla bir sayfa olur. Metinler başlık ve paragraflara, metinli renkli şekiller butonlara dönüşür, görseller görsel olarak kalır.
+a7121	Hedef
+a7122	Yeni huni
+a7123	“{name}” hunisine ekle
+a7124	Huninin adı
+a7125	Bu pano silindi
+a7126	Kayıt yükleniyor …
+a7127.one	{n} görev oluşturuldu, panoda canlı kart olarak duruyor
+a7127.other	{n} görev oluşturuldu, panoda canlı kart olarak duruyor
+a7128	Tüm panolara dön
+a7129	Tüm panolar
+a7130	Panonun adı
+a7131	Yalnızca görüntüleme
+a7132	Bağlantı yok. Değişiklikler bağlantı gelir gelmez gönderilecek
+a7133	Kaydediliyor …
+a7134	Kaydedildi, canlı bağlı
+a7135	Çevrimdışı
+a7136	Canlı
+a7137	Yorumlar
+a7138	Dışa aktarma
+a7139	Boş pano
+a7140	Çizmeye başlayın (araçlar yukarıda), bir şablon seçin veya yapay zekaya bir şey çizdirin.
+a7141	Şablon seç
+a7142	Yapay zekaya çizdir
+a7143	Geri al (Ctrl Z)
+a7144	Geri al
+a7145	Yinele (Ctrl Y)
+a7146	Yinele
+a7147	Uzaklaştır
+a7148	Tümünü sığdır (⇧ 1)
+a7149	Yakınlaştır
+a7150	Mini harita
+a7151	Önizleme yok
+a7152	Tümü
+a7153	Beyin fırtınası
+a7154	Süreçler
+a7155	Strateji
+a7156	Tasarım
+a7157	Şablon görünümünüzün ortasına eklenir ve sonra her şey gibi değiştirilebilir (Ctrl Z ile geri alınır).
+a7158	Yalnızca PNG, JPG, GIF veya WebP
+a7159	Görsel ekle
+a7160	Yükle
+a7161	Medya kütüphanesi
+a7162	AI görseli
+a7163	Görselleri buraya sürükleyin veya
+a7164	dosya seçin
+a7165	PNG, JPG, GIF veya WebP, en fazla 8 MB. Görselleri doğrudan panoya da sürükleyebilir veya Ctrl V ile yapıştırabilirsiniz. Medya kütüphanesine kaydedilirler.
+a7166	Görseli tarif edin: AI sağlayıcınızla (Yapay zeka stüdyosu) üretilir, medya kütüphanesine kaydedilir ve panoya yerleştirilir.
+a7167	AI görseli oluştur
+a7168	Medya kütüphanesinde henüz görsel yok.
+a7169	Simge ekle
+a7170	Ara: kişi, takvim, euro …
+a7171	Simge ara
+a7172	Simge bulunamadı.
+a7173	Uygula
+a7174	Satır {v0}, sütun {v1}
+a7175	Satırı sil
+a7176	Sütunu sil
+a7177	+ Satır
+a7178	+ Sütun
+a7179	İlk satır başlık satırı
+a7180	İpucu: Excel veya Google Sheets'ten hücreleri kopyalayıp bir hücreye yapıştırın.
+a7181	Çubuklar
+a7182	Alan
+a7183	Pasta
+a7184	Halka
+a7185	Değerler
+a7186	Değer {n}
+a7187	Grafiği düzenle
+a7188	Başlık
+a7189	örn. Aylık ciro
+a7190	Yazı
+a7191	Seri {v0}
+a7192	Seri ekle
+a7193	Yazı {v0}
+a7194	İpucu: Excel veya Sheets'ten bir tabloyu (ilk satır = seri adları) kopyalayıp buraya yapıştırın.
+a7195	Akış şeması
+a7196	flowchart TD\n  A([Talep]) --> B{Passt?}\n  B -->|Evet| C[Teklif gönder]\n  B -->|Hayır| D[Ret]\n  C --> E([Kapanış])
+a7197	Zihin haritası
+a7198	mindmap\n  root((Sonbahar kampanyası))\n    Kanallar\n      E-posta\n      Sosyal medya\n    İçerikler\n      Blog\n      Video
+a7199	Akış (sıralı)
+a7200	sequenceDiagram\n  Müşteri->>Form: Talep\n  Form->>CRM: Kişi oluştur\n  CRM-->>Müşteri: Onay
+a7201	Okunamadı
+a7202	Mermaid metni
+a7203	Desteklenenler: flowchart/graph, mindmap ve sequenceDiagram. Oklar şekillere bağlı kalır.
+a7204	Pano oluştur
+a7205	Yeni pano
+a7206	örn. Sonbahar kampanyası
+a7207	Projede kimler görebilsin?
+a7208	Herkes düzenleyebilir
+a7209	Herkes görüntüleyebilir
+a7210	Yalnızca ben (özel)
+a7211	Boş
+a7212	Üzerine çizim yapabileceğiniz sonsuz bir alan.
+a7213	Çizmek, planlamak ve tasarlamak için sonsuz panolar, CRM'den canlı verilerle.
+a7214	Panolarda ara
+a7215	AI ile yeni pano: “Online kursumuz için müşteri yolculuğu”, “Bir açılış sayfasının wireframe'i” …
+a7216	Panoyu yapay zekaya çizdir
+a7217	Yapay zeka çiziyor …
+a7218	Çizdir
+a7219.one	{n} açık yorumda sizden bahsedildi.
+a7219.other	{n} açık yorumda sizden bahsedildi.
+a7220	İlk panoyu oluştur
+a7221	Pano bulunamadı.
+a7222	Henüz pano yok. Boş başlayın, bir şablon kullanın veya yapay zekaya bir şey çizdirin.
+a7223	Aç: {name}
+a7224.one	{n} öğe · {when}
+a7224.other	{n} öğe · {when}
+a7225	Özel
+a7226	Çoğalt: {name}
+a7227	Sil: {name}
+a7228	Mac'te Ctrl yerine ⌘ kullanılır. Fareyle: sağ tık bağlam menüsünü açar, boş bir yere çift tıklamak metin ekler.
+a7229	Görünüm
+a7230	H veya Boşluk + sürükle
+a7231	Panoyu kaydır
+a7232	Q veya Ctrl + sürükle
+a7233	Kement seçimi
+a7234	Dikdörtgen · elips · eşkenar dörtgen

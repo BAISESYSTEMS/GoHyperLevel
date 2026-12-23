@@ -1,0 +1,199 @@
+a20378	Ödeme bekliyor
+a20379	Ödendi
+a20380	İptal edildi
+a20381	İade edildi
+a20382	Açık
+a20383	İşleniyor
+a20384	Kargoya verildi
+a20385	Teslim edildi
+a20386	İptal edildi
+a20387	Fiziksel ürün (kargolu)
+a20388	Dijital (kargosuz)
+a20389	Hediye kartı
+a20390	Siparişin tamamı iade edilsin mi? Para ödeme sağlayıcısı üzerinden geri gider, hediye kartıyla ödenen kısım yine hediye kartına yüklenir.
+a20391	Sipariş {number}
+a20392	Sipariş
+a20393	Kargo: {name}
+a20394	hediye kartıyla ödenen kısım
+a20395	Alıcı
+a20396	Ödeme
+a20397	iade edildi: {amount}
+a20398	Fatura {number}
+a20399	Fatura kesinleştirilmedi: {error}
+a20400	Tutar uyuşmuyor: {text}
+a20401	Satılan hediye kartları: {codes}
+a20402	Kargo
+a20403	Kargo firması
+a20404	Takip numarası
+a20405	Kargoyu takip et
+a20406	Alıcıya kargoya verildiğini e-postayla bildir
+a20407	Kargoya verildi olarak işaretlendi
+a20408	Kargoya verildi olarak işaretle
+a20409	Takip numarasını kaydet
+a20410	İade et
+a20411	Onay gönderildi
+a20412	Onayı yeniden gönder
+a20413	Sipariş iptal edildi
+a20414	Siparişi iptal et
+a20415	Alıcının sayfası
+a20416	Filtre
+a20417	Tüm siparişler
+a20418	Kargolanacak
+a20419	Ara: numara, e-posta, ad, takip numarası
+a20420	Sipariş ara
+a20421	Henüz sipariş yok. Mağazadan biri alışveriş yaptığında sipariş burada görünür.
+a20422	No
+a20423	Ürün kaydedildi
+a20424	Mağazada yayınla
+a20425	Tür
+a20426	Kısa ad (ürün sayfasının linki)
+a20427	Hediye kartları çok amaçlı hediye çeki olarak KDV'siz satılır (§ 3 Abs. 15 UStG); vergi ancak kullanıldığında doğar. Satılan her adet için fiyatı kadar bir hediye kartı oluşur.
+a20428	Görseller (her satıra bir adres, https:// veya /uploads/…)
+a20429	Gram cinsinden ağırlık (ağırlığa göre kargo için)
+a20430	Sıra
+a20431	Stokta yokken de sat
+a20432	Koleksiyonlar
+a20433	Varyantlar (Stok ve satın alma bölümünden) – net fiyat € olarak, boş = ürün fiyatı
+a20434	stok takibi yok
+a20435	stokta {n} adet
+a20436	Fiyat: {name}
+a20437	Varyantları (beden, renk vb.) ve stoku Stok ve satın alma bölümünde oluşturursunuz: bir stok kalemini bu ürünle ilişkilendirip ona varyant ekleyin.
+a20438	Yayınlandı
+a20439	Mağazadan kaldırıldı
+a20440	Ürünlere git
+a20441	Henüz ürün yok. Ciro → Ürünler altında ürün oluşturup burada yayınlayın.
+a20442	Ürün
+a20443	Net fiyat
+a20444	Varyantlar / stok
+a20445	Mağazada
+a20446	Abonelik – yalnızca satın alma linki
+a20447	Yayınla: {name}
+a20448	Koleksiyon oluşturuldu
+a20449	Yeni koleksiyon, örn. Sofra ürünleri
+a20450	Koleksiyonun adı
+a20451	Koleksiyonlar ürünleri gruplar; “Ürün listesi” bloğu bir koleksiyonu veya tüm ürünleri gösterir.
+a20452	“{name}” koleksiyonu silinsin mi? Ürünler kalır.
+a20453	Koleksiyonu düzenle
+a20454	Kısa ad (“Ürün listesi” bloğu için)
+a20455	Ayarlar kaydedildi
+a20456	Mağaza açık (ödeme sayfası ve ürün blokları herkese açık)
+a20457	Mağazanın adı
+a20458	Linklerdeki kısa ad
+a20459	/store/<kurzname>/checkout – boşsa: alt hesabın ID'si
+a20460	Teslimat ülkeleri
+a20461	Kargo seçenekleri
+a20462	Fiyatlar brüttür. Sabit ücret veya ağırlığa göre (… g'a kadar kademeler); ülke belirtilmezse seçenek tüm teslimat ülkeleri için geçerlidir. Kargo ücretine paketteki ürünlerin KDV'si uygulanır.
+a20463	Hesaplama
+a20464	Sabit
+a20465	Ağırlığa göre
+a20466	Fiyat (€)
+a20467	en fazla gram
+a20468	Kademeyi kaldır
+a20469	+ Kademe
+a20470	Ülkeler (örn. DE, AT – boş = tümü)
+a20471	Ücretsiz kargo alt sınırı (€, brüt)
+a20472	Teslimat süresi
+a20473	örn. 2–4 iş günü
+a20474	Kargo seçeneğini kaldır
+a20475	+ Kargo seçeneği
+a20476	Siparişler
+a20477	Sipariş numarası ön eki
+a20478	Sepet terk edilme süresi (dakika)
+a20479	E-postası olan ve siparişi olmayan sepetler için “Ödeme sayfası terk edildi” tetikleyicisini başlatır
+a20480	Hediye kartlarının geçerlilik süresi (ay, 0 = sınırsız)
+a20481	Bildirim gönderilecek adres (ekip e-postası, isteğe bağlı)
+a20482	Sipariş butonunun üstündeki not
+a20483	örn. 2 iş günü içinde kargoda
+a20484	Satış koşullarını onaylat (adres: Rıza ve hukuk → Satın alma sayfası)
+a20485	Ayarları kaydet
+a20486	Ürünler
+a20487	Ayarlar
+a20488	Online mağaza
+a20489	Varyantlı ürünler, sepet ve ödeme sayfası, kargo, faturalı siparişler; ödemeler Stripe, PayPal veya Mollie ile alınır.
+a20490	Ödeme sayfasının linki
+a20491	Ödenen siparişler
+a20492	Ciro
+a20493	Ödeme yöntemleri
+a20494	Ayarlar → Stripe ve ödemeler
+a20495	Mağaza henüz kapalı. Ayarlar altından açın, kargo seçeneklerini belirleyin ve ürünleri yayınlayın; web sitenizde ürünleri “Ürün listesi” ve “Ürün detayı” blokları gösterir.
+a20496	Aktif
+a20497	Tükendi
+a20498	Süresi doldu
+a20499	Engellendi
+a20500	Düzenlendi
+a20501	Kullanıldı
+a20502	Geri yüklendi
+a20503	Düzeltme
+a20504	elle
+a20505	Hediye kartı düzenlendi
+a20506	Hediye kartı düzenle
+a20507	Düzenle
+a20508	Tutar (€)
+a20509	Geçerlilik sonu (isteğe bağlı)
+a20510	Kimin için (ad)
+a20511	Hediye edilen kişinin e-postası
+a20512	Mesaj (e-postada yer alır)
+a20513	Dahili not
+a20514	Kodu e-postayla gönder
+a20515	Hediye kartları çok amaçlı hediye çeki sayılır: KDV ancak kullanıldığında doğar (§ 3 Abs. 15 UStG).
+a20516	Bakiye düzeltildi
+a20517	toplam: {amount}
+a20518	devam eden ödemeler için ayrılan: {amount}
+a20519	geçerlilik sonu: {date}
+a20520	süresiz
+a20521	kimin için: {who}
+a20522	Kayıt
+a20523	Referans
+a20524	Bakiyeyi düzelt
+a20525	Yön
+a20526	düş
+a20527	yükle
+a20528	Neden
+a20529	örn. mağazada kullanıldı
+a20530	Muhasebeleştir
+a20531	E-posta gönderildi
+a20532	Kodu yeniden gönder
+a20533	Hediye kartı engellensin mi? Artık kullanılamaz.
+a20534	Engelle
+a20535	Engel kaldırıldı
+a20536	Engeli kaldır
+a20537	Hediye kartları
+a20538	Kodlu ve bakiyeli hediye kartları; online mağazada, faturalarda ve randevu alırken kullanılabilir.
+a20539	Açık bakiye
+a20540	henüz kullanılmadı, bilançoda borç olarak görünür
+a20541	Ara: kod, ad, e-posta
+a20542	Hediye kartı ara
+a20543	Henüz hediye kartı yok. Elle düzenleyin veya online mağazada satın (ürün türü “Hediye kartı”).
+a20544	Kod
+a20545	Bakiye
+a20546	Değer
+a20547	Kimin için
+a20548	Geçerlilik sonu
+a20549	Kaynak
+a20550	PayPal kaydedildi ve kontrol edildi
+a20551	bağlı
+a20552	kurulmadı
+a20553	Orders API v2: PayPal hesabı, kart ve uygun alıcılar için “Sonra öde” ile taksitli ödeme. Erişim bilgileri: developer.paypal.com → Apps & Credentials.
+a20554	Client ID
+a20555	Secret
+a20556	Ortam
+a20557	Sandbox (test)
+a20558	Canlı
+a20559	Webhook ID
+a20560	Bu adresle bir webhook oluşturun, olaylar: {events}
+a20561	Webhook adresi
+a20562	PayPal'da “Sonra öde” seçeneğini sun
+a20563	Kaydet ve kontrol et
+a20564	PayPal bağlantısı kesilsin mi? Erişim bilgileri silinir.
+a20565	Bağlantı kesildi
+a20566	Bağlantıyı kes
+a20567	Mollie kaydedildi ve kontrol edildi
+a20568	Payments API: iDEAL, SEPA havalesi, kartlar, Klarna, Bancontact vb.; DACH bölgesinde ve Hollanda'da yaygındır. API anahtarını (test_… veya live_…) Mollie panelinde Developers altında bulursunuz.
+a20569	API anahtarı
+a20570	Ödeme yöntemleri (hiçbiri seçilmezse Mollie panelinde etkin olanların tümü)
+a20571	Mollie ödemeleri {url} adresine bildirir; HyperLevel adresi her ödemeyle birlikte gönderir, sizin girmeniz gerekmez.
+a20572	Mollie bağlantısı kesilsin mi? API anahtarı silinir.
+a20573	Diğer ödeme sağlayıcıları
+a20574	Faturalar, satın alma linkleri, randevular ve online mağaza bağlı tüm sağlayıcıları sunar. Hediye kartları ödeme sayfasında kullanılabilir.
+a20575	Terk edilen sepetler
+a20576	Paketleme fişi

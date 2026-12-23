@@ -29,8 +29,8 @@ a2214	İptal et
 a2215	Bu görünümde komisyon yok.
 a2216	Komisyonlar, yönlendirilen bir müşteri fatura ödediğinde (Stripe üzerinden de) otomatik oluşur. İadeler ve iptal edilen faturalar komisyonu geri alır.
 a2217	Alacak veya düzeltme
-a2218	Muhasebeleştirildi
-a2219	Muhasebeleştir
+a2218	Hesaba işlendi
+a2219	Hesaba işle
 a2220	kesinti için eksi değer, örn. -25
 a2221	Neden
 a2222	{length} ortak ödemesi oluşturuldu

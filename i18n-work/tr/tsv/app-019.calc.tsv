@@ -1,0 +1,341 @@
+a4539	Paket {v0}
+a4540	+ {v0}/birim
+a4541	· müşterilerin %{v0} kadarı
+a4542	Paket adı
+a4543	Yukarı taşı
+a4544	Aşağı taşı
+a4545	Kaldır: paket {v0}
+a4546	Müşteri payı
+a4547	Temel fiyat
+a4548	Dahil birimler
+a4549	adet
+a4550	Her ek birim
+a4551	Tavan (0 = yok)
+a4552	Tek seferlik kurulum
+a4553	Müşteri başına kullanıcı
+a4554	kullanıcı
+a4555	Ort. birim (0 = varsayılan)
+a4556	Ek maliyetler
+a4557	Not
+a4558	+ Paket ekle
+a4559	Payların toplamı: %{v0}
+a4560	– %100'e ölçeklenir
+a4561	Ek paket
+a4562	Fiyat
+a4563	Satın alan oranı
+a4564	birim başına
+a4565	Kaldır: ek paket {name}
+a4566	+ Ek paket
+a4567	Fiyatlandırma modeli
+a4568	Paketler, kademeler, indirim
+a4569	Fiyat türü
+a4570	Net (USt hariç)
+a4571	Brüt (USt dahil)
+a4572	Paket başına: temel fiyat artı dahil olanları aşan her birim için kademe fiyatı, tavanla sınırlı. Birimler; konum, koltuk veya müşteri hesabıdır.
+a4573	Yıllık ödeme
+a4574	Yıllık ödeyenler
+a4575	İndirim
+a4576	Ek paketler
+a4577	Birimler
+a4578	Müşteri oranı
+a4579	Satırı kaldır
+a4580	+ Dağılım
+a4581	Toplam: %{v0}
+a4582	Müşteriler
+a4583	Sayı, iptaller, büyüme
+a4584	Ödeme yapan müşteriler
+a4585	Müşteri başına ort. birim
+a4586	İptaller
+a4587	En uzun müşteri ömrü
+a4588	Kurumsal müşteriler
+a4589	Diğer AB ülkelerindeki müşteriler
+a4590	Birimlerin dağılımı
+a4591	Ortalamadan daha isabetlidir: tavan ve dahil birimler doğrusal etki etmez. Boş bırakın = tüm müşteriler ortalamaya sahiptir.
+a4592	Büyüme (tahmin için)
+a4593	Başlangıçtaki müşteri
+a4594	Aylık yeni müşteri
+a4595	Yeni müşteri artışı
+a4596	Tahmin süresi
+a4597	KDV
+a4598	%19 / 7 / 0, küçük işletme
+a4599	Küçük işletme (§ 19 UStG): USt yok, indirilecek KDV yok
+a4600	Yurt içi vergi oranı
+a4601	AB bireysel müşterileri için USt
+a4602	Alımlarda indirilecek KDV
+a4603	AB'deki kurumsal müşteriler Alman USt'si olmadan öder (Reverse Charge), AB'deki bireysel müşteriler kendi ülkelerinin USt'sini öder. Ödeme ücretleri brüt tutar üzerinden alınır.
+a4604	Ödeme yöntemi {label}
+a4605	Ödeme yöntemi
+a4606	Kaldır: {label}
+a4607	Pay
+a4608	Ücret (%)
+a4609	Tahsilat başına sabit
+a4610	Azami ücret (0 = yok)
+a4611	+ Ödeme yöntemi
+a4612	{title} (aylık €)
+a4613	müşteri başına
+a4614	kullanıcı başına
+a4615	Değişken maliyetler
+a4616	Ücretler, barındırma, yapay zeka, destek
+a4617	Ödeme sağlayıcısı
+a4618	Her müşteriyle artan maliyetler
+a4619	Barındırma
+a4620	AI token'ları
+a4621	E-posta/SMS
+a4622	Destek
+a4623	Müşteri başına dakika
+a4624	Saatlik ücret
+a4625	Diğer
+a4626	net cirodan
+a4627	Ortak komisyonu
+a4628	Komisyon
+a4629	Ortaklar üzerinden gelen müşteriler
+a4630	Uygulama mağazası
+a4631	Mağaza ücreti
+a4632	Mağaza üzerinden gelen müşteriler
+a4633	Sabit maliyetler ve müşteri kazanımı
+a4634	aylık, CAC
+a4635	Sunucu ve araçlar
+a4636	Maaşlar
+a4637	Sigortalar
+a4638	Pazarlama
+a4639	Tek seferlik yatırım
+a4640	Yeni müşteri başına maliyet (CAC)
+a4641	Vergiler
+a4642	ESt, GewSt, KSt: tahmin
+a4643	Tahminidir, vergi danışmanlığı değildir. Basitleştirilmiş hesap: zarar devri, çocuk muafiyetleri ve özel durumlar dahil değildir.
+a4644	Şirket türü
+a4645	Şahıs işletmesi / serbest meslek (gelir vergisi)
+a4646	GmbH / UG (kurumlar vergisi)
+a4647	Vergi yok (vergi öncesi sonuç)
+a4648	2024–2026 hazır gelir; alttaki tarife değerleri düzenlenebilir
+a4649	Tarife değerlerinin vergi yılı
+a4650	Vergi yılı
+a4651	(güncel, Steuerfortentwicklungsgesetz)
+a4652	Özelleştirilmiş
+a4653	Ortak beyan (Splitting)
+a4654	Kilise vergisi
+a4655	Kilise vergisi oranı
+a4656	Diğer gelirler
+a4657	Diğer indirimler
+a4658	Sağlık/emeklilik sigortası
+a4659	Dayanışma vergisi
+a4660	Dayanışma vergisi muafiyet sınırı
+a4661	§ 32a EStG tarife değerlerini düzenle
+a4662	2026 değerlerine sıfırla
+a4663	Kurumlar vergisi
+a4664	KSt üzerinden dayanışma vergisi
+a4665	İşletme sahibine kâr dağıtımı
+a4666	Kâr dağıtımı vergisi
+a4667	Ticaret vergisi
+a4668	Ticaret vergisini hesapla (serbest meslek: kapalı)
+a4669	Belediye çarpanı
+a4670	Matrah katsayısı
+a4671	Muafiyet tutarı
+a4672	Matraha eklemeler
+a4673	§ 35 mahsubu (katsayı)
+a4674	Tablo (matris)
+a4675	Satırlar ve sütunlar
+a4676	Satırlar: müşteri sayıları (; ile ayırın)
+a4677	Sütunlar
+a4678	Temel fiyatlar
+a4679	Fiyat katsayıları
+a4680	Her sütunda bir paket
+a4681	Aylık temel fiyatlar
+a4682	Katsayılar (1 = güncel fiyatlar)
+a4683	Fiyatı değişen paket
+a4684	Etki analizi için sapma
+a4685	Temel muafiyet
+a4686	2. bölgenin sonu
+a4687	3. bölgenin sonu
+a4688	En yüksek vergi diliminin başlangıcı
+a4689	2. bölge: y² katsayısı
+a4690	2. bölge: y katsayısı
+a4691	3. bölge: z² katsayısı
+a4692	3. bölge: z katsayısı
+a4693	3. bölge: tutar
+a4694	Üst vergi oranı (katsayı)
+a4695	Üst vergi oranı: düşülecek tutar
+a4696	En üst vergi oranı (katsayı)
+a4697	En üst vergi oranı: düşülecek tutar
+a4698	Aylık net ciro
+a4699	brüt {v0}
+a4700	Değişken maliyetler sonrası
+a4701	cironun {v0} kadarı
+a4702	Aylık EBIT
+a4703	sabit maliyetler sonrası: {v0}
+a4704	Aylık net kâr
+a4705	yılda {v0} · marj {v1}
+a4706	Başabaş noktası
+a4707	vergi sonrası {v0} müşteriden itibaren
+a4708	bu fiyatlarla
+a4709	vergi öncesi
+a4710	hiçbir zaman
+a4711	hemen
+a4712	{v0} müşteriden itibaren
+a4713	MRR / ARR
+a4714	ARR {v0}
+a4715	Müşteri değeri / maliyet
+a4716	LTV {v0} · CAC {v1}
+a4717	Müşteri başına geri kazanım
+a4718	{v0} ay
+a4719	Ort. müşteri ömrü {v0} ay
+a4720	Geriye ne kalıyor?
+a4721	Müşteri × fiyat
+a4722	Hesabını altta görmek için bir hücreye tıklayın.
+a4723	Metrik
+a4724	Tablodaki metrik
+a4725	Dönem
+a4726	Ay
+a4727	Yıl
+a4728	yıllık
+a4729	aylık
+a4730	{label}{unit}: müşteri sayısına (satırlar) ve fiyat seçeneğine (sütunlar) göre
+a4731	{v0} müşteri, {label}: {label2}{unit} {v1}
+a4732	{v0} ve üzeri
+a4733	LTV / CAC
+a4734	{label}{unit} · {v0} müşteri sayısı × {v1} fiyat seçeneği
+a4735	Kendi hesabıma dön
+a4736	Ödemeden net kâra ({per})
+a4737	{v0} müşteri · {label}
+a4738	Yıllık net kârı en çok ne etkiliyor (± %{v0})
+a4739	Her çubuk: bu değer yüzde kadar düşük ve yüksek, diğer her şey aynı kalır.
+a4740	İlk 12, 24 ve 36 ayın toplamları (MRR ve müşteriler: dönem sonundaki durum). Aylık {v0} yeni müşteriyle büyüme
+a4741	(ayda %{v0}{v1})
+a4742	eksi %{v0} iptal.
+a4743	{breakeven_month}. aydan itibaren toplamda kârda.
+a4744	Tahmin süresi içinde işletme toplamda kâra geçmeyecek.
+a4745	Müşteri başına aylık ciro
+a4746	Müşteri başına aylık kalan
+a4747	ücretler ve değişken maliyetler sonrası
+a4748	Ort. müşteri ömrü
+a4749	Aylık iptal %{v0}
+a4750	Müşteri değeri (LTV)
+a4751	Yeni müşteri başına maliyet {v0}
+a4752	müşteri kazanım maliyeti hariç
+a4753	sağlıklı (3× ve üzeri)
+a4754	3× altı, sınırda
+a4755	Geri kazanım süresi
+a4756	yeni bir müşterinin maliyetini çıkarmasına kadar
+a4757	Ort. birim / kullanıcı
+a4758	müşteri başına, tüm paketlerde
+a4759	Asgari fiyat
+a4760	{v0} müşteride EBIT'i 0 yapan temel fiyat
+a4761	Tahminidir, vergi danışmanlığı değildir.
+a4762	Ortalama vergi yükü: kârın {v0} kadarı.
+a4763	{year} tarifesi, ticaret vergisi çarpanı %{v0}.
+a4764	Tarife değerleri “Vergiler” giriş alanındadır ve değiştirilebilir; her zaman vergi tahakkuk belgesi esas alınır.
+a4765	Şahıs işletmesi: kâr artı diğer gelirlerden sigorta primleri ve indirimler düşüldükten sonra § 32a EStG'ye göre gelir vergisi (temel tarife veya Splitting); ayrıca dayanışma vergisi ve isteğe bağlı kilise vergisi. Ticaret vergisi § 35 EStG'ye göre kısmen gelir vergisinden mahsup edilir.
+a4766	GmbH/UG: kâr üzerinden kurumlar vergisi artı dayanışma vergisi ve muafiyetsiz ticaret vergisi. Kâr dağıtımında işletme sahibinin ödediği stopaj (Abgeltungsteuer) da eklenir.
+a4767	Vergisiz hesaplandı: buradaki net kâr, vergi öncesi sonuçtur.
+a4768	Şelale
+a4769	Etkiler
+a4770	Tahmin
+a4771	Müşteri başına
+a4772	Süre sonu
+a4773	{v0} ay
+a4774	Net ciro
+a4775	EBIT
+a4776	MRR
+a4777	ARR
+a4778	Net kâr
+a4779	Fiyat seçeneği
+a4780	Ciro/müşteri
+a4781	Kalan/müşteri
+a4782	LTV/CAC
+a4783	{v0} ay
+a4784	Yıl (bir aydan hesaplandı)
+a4785	Tutar
+a4786	EBIT (vergi öncesi kâr)
+a4787	Vergiye tabi gelir (diğer gelirlerle)
+a4788	Kârın gelir vergisi
+a4789	bunun içinde: ticaret vergisi mahsubu (§ 35 EStG)
+a4790	Dayanışma vergisi
+a4791	Toplam vergi
+a4792	Sigorta primleri (sağlık/emeklilik)
+a4793	“{v0}” şablonu yüklendi
+a4794	Tüm girdiler varsayılan değerlere sıfırlansın mı?
+a4795	Girdi JSON olarak kopyalandı; API veya ajan için
+a4796	Kâr hesaplayıcı
+a4797	Hangi fiyatta ve kaç müşteriyle vergi, ücret ve maliyetlerden sonra ne kalıyor? Değerleri değiştirin, tablo anında hesaplar.
+a4798	Senaryolar
+a4799	Kaydet *
+a4800	Senaryo olarak kaydet
+a4801	Girdinin JSON hali; API'ye yapıştırmak veya ajan için
+a4802	Rakamlar basitleştirilmiş varsayımlara dayanan bir hesap yardımıdır; vergiler danışmanlığın yerini tutmaz.
+a4803	Şablonlar
+a4804	Şablon:
+a4805	Senaryo:
+a4806	– kaydedilmemiş değişiklikler
+a4807	Görünüm
+a4808	Girdiler
+a4809	Sonuç
+a4810	Sıfırla
+a4811	Girdiyi kontrol edin: {error}
+a4812	HyperLevel ajanıyla hesapla
+a4813	Ajan ve harici AI istemcileri (MCP üzerinden Claude, ChatGPT, Codex) tam olarak bu hesaplayıcıyı kullanır: soru sorun, senaryo kaydedin, karşılaştırın. Tek tık soruyu ajana aktarır.
+a4814	Senaryo güncellendi
+a4815	Senaryo kaydedildi
+a4816	Senaryoyu kaydet
+a4817	Güncelle
+a4818	Farklı kaydet
+a4819	“{name}” üzerine yaz
+a4820	Yeni senaryo olarak
+a4821	{v0} (kopya)
+a4822	örn. Konum modeli, 300 müşteri
+a4823	Not (isteğe bağlı)
+a4824	Senaryo ne için? Kim kontrol etti?
+a4825	Girdinin tamamı bu alt hesap için kaydedilir. Ajan ve API senaryoyu bu adla bulur.
+a4826	“{name}” senaryosu silinsin mi?
+a4827	Senaryo silindi
+a4828	Karşılaştırılan senaryolar
+a4829	Kayıtlı senaryolar
+a4830	Listeye dön
+a4831	Henüz kayıtlı senaryo yok. Solda fiyat ve maliyetleri ayarlayın, hesabı “Senaryo olarak kaydet” ile kaydedin.
+a4832	Karşılaştırmak için seç
+a4833	Ad
+a4834	Net kâr/ay
+a4835	Değiştirildi
+a4836	İşlemler
+a4837	Karşılaştırmak için seç: {name}
+a4838	Sil: {name}
+a4839	Karşılaştırmak için en az iki senaryo seçin
+a4840	{length} senaryoyu karşılaştır
+a4841	En fazla altı tanesi yan yana.
+a4842	Farklar her zaman ilk senaryoya göredir; her satırdaki en iyi sonuç vurgulanır. {disclaimer}.
+a4843	HyperLevel kademeleri
+a4844	HyperLevel konum modeli
+a4845	Kullanıcı başına SaaS
+a4846	Ajans retainer'ı
+a4847	Kurs/topluluk
+a4848	Zanaat işleri
+a4849	{v0} müşteri ({v1}) ile
+a4850	Sizin hesabınız: {v0} müşteri
+a4851	girilen fiyatlarla
+a4852	HyperLevel konum modelinde 300 müşteriyle tüm maliyet ve vergilerden sonra ne kalıyor?
+a4853	HyperLevel kademeleriyle kaç müşteriden itibaren kâra geçerim?
+a4854	200 müşteriyle ayda 5.000 € net kâr hangi temel fiyatla elde edilir?
+a4855	Kâr hesaplayıcıdaki kayıtlı senaryolarımı karşılaştır.
+a4856	Etkisi olan bir değer yok; karşılaştırılacak bir şey yok.
+a4857	{title}. Yıllık baz: {v0}. {alt}
+a4858	Baz {v0}
+a4859	{label} %{v0}{v1}: yıllık net kâr {v2}
+a4860	{v0}: {v1} ile {v2} arası
+a4861	bazdan kötü
+a4862	bazdan iyi
+a4863	{v0}: 1. ay {v1}, {n}. ay {v2}
+a4864	Aylık ciro ve kâr
+a4865	Aylara göre tahmin
+a4866	Aylık yinelenen ciro (MRR)
+a4867	Aylık net kâr
+a4868	{v0}. ay: {v1} müşteri · MRR {v2} · net kâr {v3}
+a4869	Kümülatif kâr
+a4870	tek seferlik yatırım dahil
+a4871	{v0}. aydan itibaren kârda
+a4872	Başlangıçtan beri kâr
+a4873	{v0}. ay: başlangıçtan beri {v1} · o ayki EBIT {v2}
+a4874	aylık %
+a4875	dk.
+a4876	ay
+a4877	€/yıl
+a4878	€/sa.
+a4879	CalcContext eksik

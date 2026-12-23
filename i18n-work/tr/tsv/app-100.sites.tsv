@@ -1,0 +1,78 @@
+a20151	Henüz yazı yok. Yazılar şu adreste görünür:
+a20152	, RSS akışında ve site haritasında da yer alır.
+a20153	Yeni yazı
+a20154	Taslak olarak başlar; ancak “Yayınla” ile görünür olur.
+a20155	örn. … için 5 ipucu
+a20156	Hedef
+a20157	herhangi bir form
+a20158	herhangi bir takvim
+a20159	herhangi bir ürün
+a20160	Hedef sayfa
+a20161	veya bir adres (örn. /p/funnel/tesekkurler)
+a20162	Adres girin…
+a20163	https://… veya /p/…
+a20164	Dağılım
+a20165	Anlamlılık
+a20166	Bayes: Bu varyantın A'dan (orijinal) daha iyi dönüşüm sağlama olasılığı
+a20167	Daha iyi olma olasılığı
+a20168	Kazanan
+a20169	Dağılım: {key}
+a20170.one	{n} sayfa görüntülenmesi
+a20170.other	{n} sayfa görüntülenmesi
+a20171	Varyantı düzenle
+a20172	Varyantı düzenle: {key}
+a20173	{key} varyantı kazanan olarak uygulansın mı? {effect} Test sona erer.
+a20174	Sayfa olduğu gibi kalır.
+a20175	Varyantın içeriği canlı sayfa olur.
+a20176	Varyantı sil
+a20177	{key} varyantı silinsin mi?
+a20178	Varyant silindi
+a20179	Kazanan uygulandı, sayfa güncellendi
+a20180	Testin adı
+a20181	▶ Testi başlat
+a20182	▶ Devam et
+a20183	Duraklat
+a20184	Test kazanan seçilmeden bitirilsin mi? Sayfa olduğu gibi kalır, varyantlar arşivlenir.
+a20185	Bitir
+a20186	Test tüm verileriyle birlikte silinsin mi?
+a20187	Taslak: Varyantları düzenleyin, hedefi ve dağılımı belirleyin, sonra başlatın. O zamana kadar herkes orijinali görür.
+a20188	{date} tarihinden beri sürüyor. Her ziyaretçi hep aynı varyantı görür (kişisel veri içermeyen çerez); botlar sayılmaz.
+a20189	Duraklatıldı: herkes orijinali (A) görür, hiçbir şey sayılmaz.
+a20190	{date} tarihinde sona erdi. Kazanan: {key} varyantı.
+a20191	{date} tarihinde kazanan olmadan sona erdi.
+a20192	Hedef kaydedildi
+a20193	Hedefi kaydet
+a20194	Hedef:
+a20195	tekil, botlar hariç
+a20196	Genel dönüşüm oranı
+a20197	Sonuç
+a20198	Varyant {key}
+a20199	anlamlı biçimde önde (%95)
+a20200	henüz net bir kazanan yok
+a20201	Henüz veri az: Sonuçlar ancak varyant başına yaklaşık 100 ziyaretçi ve 10 dönüşümden itibaren güvenilirdir. O zamana kadar rastlantı, sayıları çok oynatabilir.
+a20202	{key} varyantı anlamlı biçimde daha iyi (z testi, %95). Onu kazanan olarak uygulayabilirsiniz.
+a20203	+ Varyant {key} (sayfanın kopyası)
+a20204	Toplam: {n}
+a20205	Dağılım kaydedildi
+a20206	Dağılımı kaydet
+a20207	Sil
+a20208	Artış (uplift) = A'ya göre oran · anlamlılık: çift yönlü z testi, %95
+a20209	{name} – varyant {key}
+a20210	“{name}” için A/B testi
+a20211	Bu sayfanın ikinci bir sürümünü orijinale karşı test edin: B varyantını kopya olarak oluştururuz, siz de örneğin başlığı veya butonu değiştirirsiniz. Ziyaretçiler belirlediğiniz dağılıma göre ayrılır ve hep aynı varyantı görür. Hedefe ulaşanlar sayılır.
+a20212	Test oluşturuldu, şimdi B varyantını düzenleyin
+a20213	A/B testi oluştur
+a20214	Önceki testler
+a20215	{date} tarihinde bitti
+a20216	Form gönderildi
+a20217	Randevu alındı
+a20218	Satın alma (Stripe ödeme linki)
+a20219	Hedef sayfa ziyaret edildi
+a20220	Taslak
+a20221	çalışıyor
+a20222	duraklatıldı
+a20223	Orijinal
+a20224	henüz erken
+a20225	daha iyi ✓
+a20226	daha kötü
+a20227	net bir fark yok

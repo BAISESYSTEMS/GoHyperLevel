@@ -1,0 +1,62 @@
+a17007	0 = ücretsiz
+a17008	0 = sınırsız
+a17009	Teslim alma (en erken)
+a17010	Faturalandırma
+a17011	Çıkış (en geç)
+a17012	Çıkış
+a17013	Giriş (en erken)
+a17014	Giriş
+a17015	Adet
+a17016	Düzenle
+a17017	Açıklama
+a17018	En fazla kaç gün önceden alınabilir
+a17019	Rezerve et
+a17020	Rezervasyonlar
+a17021	Rezervasyonlar: {name}
+a17022	Müşterilerin belirli bir süre için rezerve ettiği, adetle sayılan şeyler; örn. günlük e-bisiklet veya gecelik tatil dairesi.
+a17023	E-posta
+a17024	İlk gün
+a17025	Müşteri için rezervasyon yap
+a17026	Rezervasyon yapıldı
+a17027	Silindi
+a17028	Kaydedildi
+a17029	En fazla gece
+a17030	En fazla gün
+a17031	Adet başı depozito (€)
+a17032	Depozito {amount}
+a17033	Yaklaşan rezervasyon yok.
+a17034	Son gün
+a17035	Sil
+a17036	Kiralama ilanını düzenle
+a17037	Kiralama ilanı
+a17038	En az gece
+a17039	En az gün
+a17040	Soyad
+a17041	Ad
+a17042	Yeni kiralama ilanı
+a17043	Henüz kiralama ilanı yok.
+a17044	Online ödeme almadan rezerve et (nakit veya faturayla)
+a17045	Online rezerve edilebilir
+a17046	Gecelik fiyat (€)
+a17047	Günlük fiyat (€)
+a17048	İade (en geç)
+a17049	Kaydet
+a17050	Ad
+a17051	Aynı anda kaç adet kiralanabilir
+a17052	Ödemeyle birlikte alınır ve faturada vergisiz gösterilir
+a17053	Müşteri için ödeme linki:
+a17054	süresi doldu
+a17055	iptal edildi
+a17056	onaylandı
+a17057	iade edildi
+a17058	pasif
+a17059	ücretsiz
+a17060	gecelik (giriş/çıkış)
+a17061	/ gece
+a17062	/ gün
+a17063	ödeme bekleniyor
+a17064	örn. e-bisiklet veya tatil dairesi
+a17065	{n} adet
+a17066	{n} yaklaşan
+a17067	Aç
+a17068	“{name}”, takvimi ve rezervasyonlarıyla birlikte silinsin mi?
