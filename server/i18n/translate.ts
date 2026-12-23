@@ -19,7 +19,7 @@ export function makeTranslator(map: Record<string, string>): Translator {
     (patterns ??= Object.entries(map)
       .filter(([de]) => /\{v\d\}/.test(de))
       // a frame like "{v0} über {v1}" would match whole sentences, so open-ended patterns need enough fixed text
-      .filter(([de]) => !(/^\{v\d\}/.test(de) && /\{v\d\}$/.test(de) && de.replace(/\{v\d\}/g, '').length < 12))
+      .filter(([de]) => !(/^\{v\d\}/.test(de) && /\{v\d\}$/.test(de) && de.replace(/\{v\d\}/g, '').length < 11))
       .map(([de, en]) => ({
         re: new RegExp(`^${de.split(/(\{v\d\})/).map((p) => (/^\{v\d\}$/.test(p) ? '([\\s\\S]*?)' : escape(p))).join('')}$`),
         en,
@@ -34,6 +34,10 @@ export function makeTranslator(map: Record<string, string>): Translator {
     if (exact !== undefined) return exact;
     // the patterns' lazy gaps backtrack: a very long text (a pasted value inside a message) stays as it is
     if (depth > 3 || de.length > MAX_LENGTH) return de;
+    // a list goes first, part by part: a gap would take the separator with it ("A fehlt · B fehlt" is not "{v0} fehlt")
+    const parts = de.includes(' · ') ? de.split(' · ').map((x) => ({ de: x, en: t(x, depth + 1) })) : undefined;
+    const list = parts?.map((x) => x.en).join(' · ');
+    if (parts && list !== undefined && !parts.some((x) => x.en === x.de && GERMAN.test(x.de))) return list;
     for (const p of compiled()) {
       const m = p.re.exec(de);
       if (!m) continue;
@@ -45,8 +49,7 @@ export function makeTranslator(map: Record<string, string>): Translator {
       if (vals.some((v) => v.german)) continue;
       return p.en.replace(/\{v(\d)\}/g, (_, i: string) => vals[Number(i)]?.en ?? '');
     }
-    if (de.includes(' · ')) return de.split(' · ').map((x) => t(x, depth + 1)).join(' · ');
-    return de;
+    return list ?? de;
   };
   return (de: string) => t(de, 0);
 }
