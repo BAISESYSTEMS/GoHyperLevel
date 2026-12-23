@@ -44,7 +44,7 @@ h3090	Yönünüzü daha hızlı bulmak için bölüm renklerini (hafiften canlı
 h3091	Kenar çubuğunu simgelere daraltma (Ctrl B) ve simge paketi seçme
 h3092	Kullanılmayan bölümleri gizleme: yalnızca görünüm, yetki değil
 h3093	Görünüm ve temalar
-h3094	Uygulama olarak yükleyin
+h3094	Uygulama olarak yükleme
 h3095	Tarayıcıda: menü → “Uygulamayı yükle”, iPhone'da ise “Paylaş → Ana Ekrana Ekle”. Sonrasında {brand} normal bir uygulama gibi açılır.
 h3096	Push bildirimi cihaza özeldir: bildirim almak istediğiniz her telefonda ve bilgisayarda açın.
 h3097	Ne hakkında?
@@ -93,7 +93,7 @@ h3139	Her rıza, onay ve geri çekme, zamanı ve kaynağıyla. Kanıtın tamamı
 h3140	Çerez bandı
 h3141	Huniler, web siteleri, randevu sayfaları ve portallar için kendi bandınız, üçüncü taraf olmadan. Betikler ancak onaydan sonra çalışır, Google Consent Mode v2 dahildir.
 h3142	**Çerez bandı** seçeneğine tıklayın.
-h3143	Bandı tasarlayın
+h3143	Bandı tasarlama
 h3144	Solda metinler, kategoriler, renkler ve konum, sağda önizleme. Metin değişirse tüm ziyaretçilere yeniden sorulur.
 h3145	Yasal metinler
 h3146	Firma bilgilerinizden künye, gizlilik politikası (kullanılan modüllere uygun), cayma bilgilendirmesi, veri işleme sözleşmesi (AVV) ve işleme faaliyetleri kaydı (VVT) taslak olarak oluşturulur.
@@ -113,7 +113,7 @@ h3159	WhatsApp Business
 h3160	Telefon numarası ID'si, WhatsApp Business hesap ID'si (şablonlar için) ve kalıcı bir erişim token'ı. Token'lar şifrelenmiş olarak saklanır ve bir daha gösterilmez.
 h3161	Messenger ve Instagram
 h3162	Sayfa ID'si, sayfa erişim token'ı ve isteğe bağlı olarak Instagram hesap ID'si; böylece Instagram direkt mesajları da gelir.
-h3163	Test edin ve abone olun
+h3163	Test etme ve abone olma
 h3164	Kaydedin, “Bağlantıyı test et” ve “Webhook'lara abone ol” butonlarına basın. Yeşil işaretler her şeyin yolunda olduğunu gösterir.
 h3165	24 saatlik süre
 h3166	WhatsApp'ta müşteri son 24 saat içinde yazdıysa serbestçe yanıt verebilirsiniz. Sonrasında yalnızca onaylı şablonlarla; gelen kutusu bunu gösterir.

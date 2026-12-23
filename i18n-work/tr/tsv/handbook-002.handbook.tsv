@@ -44,7 +44,7 @@ h218	Fatura bilgileri
 h219	Numara aralığı, USt, ödeme vadesi ve çok önemlisi banka bilgileri ile vergi numarası. Hesap değişirse burada güncelleyin.
 h220	Stripe
 h221	Stripe ile müşteriler kartla, SEPA ile veya Apple/Google Pay ile öder. “Canlı” gerçek para demektir, “Test modu” değil.
-h222	Webhook'u kontrol edin
+h222	Webhook'u kontrol etme
 h223	Burada “eksik” yazıyorsa ödemeler otomatik işlenmez. Talimatlar hemen altındadır.
 h224	Ürünler ve satın alma linkleri
 h225	Fiyatlı hizmetler. Stripe ile her ürünün bir satın alma linki (/buy/…) olur; isteğe bağlı order bump, upsell ve indirim kodlarıyla.
@@ -68,7 +68,7 @@ h242	Google
 h243	Yeni Google yorumları burada görünür. Kötüler dahil her birini nazik ve nesnel biçimde yanıtlayın.
 h244	Widget
 h245	Değerlendirme widget'ı iyi değerlendirmeleri web sitesinde gösterir. Eklenmiş mi? Değilse kodu kopyalayıp web sitesine yapıştırın.
-h246	Google profilini bağlayın
+h246	Google profilini bağlama
 h247	İşletme profili bağlıyken doğrudan {brand} üzerinden yanıt verir ve Google gönderileri yayınlarsınız.
 h248	Değerlendirme isteği gönderme
 h249	Google yorumlarını okuma ve yanıtlama
@@ -106,7 +106,7 @@ h280	AI asistanı
 h281	Claude gelen kutusunda yanıt önerir, özetler ve site sohbetinde yanıt verebilir. Üstte: açık/kapalı, model, kullanım.
 h282	Anahtar ve maliyet
 h283	Anthropic anahtarı firmanın bir Anthropic hesabı üzerinden çalışır; hesabın kime ait olduğunu ve faturanın nereye gittiğini kontrol edin.
-h284	Bilgiyi güncel tutun
+h284	Bilgiyi güncel tutma
 h285	Fiyatlar, hizmetler veya açılış saatleri değişirse burada da güncelleyin; yoksa asistan eski bilgileri anlatır.
 h286	Gelen kutusunda
 h287	Öneriler konuşmanın yanında görünür. Hiçbir şey otomatik gönderilmez.

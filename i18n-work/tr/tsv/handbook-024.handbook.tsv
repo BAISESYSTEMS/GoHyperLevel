@@ -14,7 +14,7 @@ h3660	Ad, iletişim bilgileri, isterseniz başlangıç paketi olarak bir snapsho
 h3661	Snapshot, bir alt hesaptan alınan başlangıç paketidir: web siteleri, huniler, formlar, takvimler, iş akışları, pipeline'lar, şablonlar, ürünler, kurslar; kişiler veya gönderiler **olmadan**.
 h3662	Müşteri markalaması
 h3663	“Markalama” ile bir müşteri kendi logosunu, rengini ve isterseniz kendi giriş alan adını (örn. crm.kunde.de) alır.
-h3664	Uygulayın ve paylaşın
+h3664	Uygulayıp paylaşma
 h3665	Snapshot'ları mevcut alt hesaplara uygular veya örneğin şablonlarınızın yedeği olarak dosyaya aktarırsınız.
 h3666	Girişi olan yeni bir müşteri oluşturma
 h3667	Bir snapshot'ın neleri içerdiği (ve neleri içermediği)
@@ -33,33 +33,33 @@ h3679	Ajans Stripe'ını ve kayıt sayfasını ayarlama
 h3680	Barındırılan sürümü burada işletirsiniz: müşteriler /start adresinden kaydolur, Stripe ile öder ve hemen çalışmaya başlar; her biri kendine ait ayrı bir hesapta.
 h3681	Cloud modu kapalı. {brand} uygulamasını PGHL_CLOUD_MODE=1 ile başlatın (kılavuz: belgelerde bulut sürümü); o zaman burada “Cloud” sekmesi görünür.
 h3682	MRR ve ARR, ödeyen müşteriler, süren deneme süreleri, kaç denemenin aboneliğe dönüştüğü ve 30 günde kaç müşterinin ayrıldığı.
-h3683	Kurulumu kontrol edin
+h3683	Kurulumu kontrol etme
 h3684	Kontrol listesi neyin eksik olduğunu gösterir: Stripe, webhook, sistem e-postaları için gönderen, doldurulmuş yasal metinler ve Cloud alan adı.
 h3685	Paket, durum ve ciroyla tüm hesaplar. Bir satıra tıklamak müşteriyi açar.
 h3686	**Müşteriler** seçeneğine tıklayın.
-h3687	Müşterileri yönetin
+h3687	Müşterileri yönetme
 h3688	Arayın, duruma göre filtreleyin, CSV olarak indirin. Müşteri kaydında deneme süresini uzatır, paket hediye eder veya paketi değiştirirsiniz. Hesaba yalnızca müşteri destek erişimi vermişse girebilirsiniz.
 h3689	Hizmetle ilgili karar verdiğiniz her şey, tek bir kaydet butonlu tek bir formda.
 h3690	Fiyatlar ve deneme süresi
 h3691	Paket başına fiyatlar, yıllık indirim ve deneme süresi. Tüm özellikler her pakete dahildir, kullanıcı başına ücret yoktur. Kartın daha başlangıçta gerekip gerekmediğini burada belirlersiniz.
 h3692	Adil kullanım
 h3693	Kötüye kullanıma karşı sınırlar; özellik kilidi değil. Boş, sınırsız demektir. Müşteriler kullanımlarını hesaplarında açıkça görür.
-h3694	Ödeme başarısızlığı
+h3694	Başarısız ödeme
 h3695	Ödeme başarısız olur; ardından uyarı ve e-postalar, ek süre, salt okunur, silme duyurusu ve silme gelir. Dışa aktarma sona kadar mümkündür; bu, sizin belirlediğiniz GDPR süresidir.
 h3696	Stripe için webhook adresi ve {brand} için gereken olaylar. Anahtarı Ajans → SaaS → Ayarlar altına girersiniz. {brand} fiyatları Stripe'ta kendisi oluşturur.
 h3697	Hukuki metinler
 h3698	Genel şartlar, AVV, gizlilik ve künye; yer tutuculu, düzenlenebilir şablonlar olarak.
 h3699	**Hukuki metinler** seçeneğine tıklayın.
-h3700	Metinleri yayınlayın
+h3700	Metinleri yayınlama
 h3701	Şablonlar **hukuki danışmanlık değildir**, kontrol ettirin. Her değişiklik müşterilerin onaylaması gereken yeni bir sürüm olur. Onay, sürüm bazında kaydedilir.
 h3702	Metrikleri ve kurulum kontrol listesini okuma
 h3703	Müşteri arama, deneme süresini uzatma, paket hediye etme
-h3704	Fiyatları, adil kullanımı ve ödeme başarısızlığı sürelerini ayarlama
+h3704	Fiyatları, adil kullanımı ve başarısız ödeme sürelerini ayarlama
 h3705	Yasal metinleri yeni sürüm olarak yayınlama
 h3706	Uygulamanın sizin ve müşterileriniz için adı böyle görünür: ad, renk, logo, favicon ve giriş sayfasının metinleri.
 h3707	Logolar ve favicon
 h3708	Bir logo yükleyin (PNG, SVG, WebP): açık renkli bir tane ve koyu kenar çubukları için bir tane, ayrıca dar çubuk için kare bir işaret. Betik içeren SVG'ler reddedilir.
-h3709	Kendi uygulama alan adınız
+h3709	Özel uygulama alan adı
 h3710	Örneğin crm.deine-firma.de: alan adı sağlayıcısında sunucu IP'sine giden bir A kaydı; sertifika sonrasında kendiliğinden gelir.
 h3711	Böyle görünür. Her müşteri ayrıca kendi markalamasını alabilir (Ajans → Müşteriler).
 h3712	Varsayılan görünüm
@@ -91,7 +91,7 @@ h3737	İlk girişte kimin hesap alacağını ve müşteri alan adlarının ne g�
 h3738	Giriş ve SSO
 h3739	Postiz
 h3740	Sosyal medya gönderilerini Postiz sunucusu yayınlar. Onu burada adres ve API anahtarıyla bir kez bağlarsınız.
-h3741	Kanalları atayın
+h3741	Kanalları atama
 h3742	Bağlı sosyal medya kanallarını alt hesaplara atarsınız; her müşteri Social Planner'da yalnızca kendininkileri görür.
 h3743	Ajansın kendi OAuth uygulaması, takvimler ve Google profili için “Google ile bağlan” seçeneğini mümkün kılar. Client ID ve secret Google Cloud veya Microsoft Entra'dan gelir.
 h3744	IMAP ile Gmail ve benzerleri: gelen kutusu, gönderilenler ve taslaklar 5 dakikada bir; hangi projenin hangi e-postayı alacağına dair kurallarla. Şifreler (uygulama şifreleri) şifrelenmiş olarak saklanır.
@@ -114,7 +114,7 @@ h3760	Yönü ve projeleri seçme
 h3761	Ne zaman ve nasıl senkronize edildiği
 h3762	En önemli verileri Supabase'inizdeki ghl_* tablolarına kopyalar; diğer projeler veya Supabase MCP ile analizler için.
 h3763	Adresi ve service key'i girin, gösterilen tabloları Supabase'de bir kez oluşturun, açın. Key şifrelenmiş olarak saklanır.
-h3764	Tabloları oluşturun
+h3764	Tabloları oluşturma
 h3765	Tabloların SQL'i doğrudan karttadır; Supabase'in SQL düzenleyicisinde bir kez çalıştırın, test o zaman başarılı olur.
 h3766	Sıklık
 h3767	Değişiklikler 10 dakikada bir, gece bir kez de silmeler dahil tamamı.
@@ -140,7 +140,7 @@ h3786	El kitabı: İşletim
 h3787	Her anahtar alanının yanında “Hesap oluştur ↗” yazar. Bir ortaklık linki kayıtlıysa “Ortaklık linki” etiketini taşır; kullanıcılarınız için hiçbir şey değişmez.
 h3788	Açık veya kapalı
 h3789	Bir onay kutusu tüm ortaklık linklerini kapatır; o zaman her link normal kayıt sayfasına gider. Sunucu genelinde PGHL_REFERRALS_DISABLED=1 ile de olur.
-h3790	Sağlayıcı bulun
+h3790	Sağlayıcı bulma
 h3791	Kategoriye göre filtreleyin veya arayın: AI modelleri, AI medya, e-posta, SMS ve telefon, ödemeler ve daha fazlası.
 h3792	Kendi linkiniz veya hiçbiri
 h3793	Sağlayıcı başına kendi linkinizi girin (yalnızca https) veya ortaklık linkini kapatın. Boş bırakılırsa varsayılan geçerlidir. Yanında kaç kez tıklandığı yazar; yalnızca sayılar, kişiler değil.

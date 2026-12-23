@@ -32,12 +32,12 @@ h3239	Her şey tamamlandığı için kontrol listesi kalktı.
 h3240	Paket ve faturalar
 h3241	Burada paket değiştirir, aylık veya yıllık ödeme yapar ve faturaları indirirsiniz.
 h3242	**Paket ve faturalar** seçeneğine tıklayın.
-h3243	Paketleri karşılaştırın
+h3243	Paketleri karşılaştırma
 h3244	Paket değiştirince Stripe ücreti orantılı hesaplar. Dönem sonu için istediğiniz zaman iptal edebilirsiniz; neden belirtmeniz bize yardımcı olur ama zorunlu değildir.
 h3245	Ekip
 h3246	Hesabınızda kimlerin çalıştığı.
 h3247	**Ekip** seçeneğine tıklayın.
-h3248	Kullanıcı davet edin
+h3248	Kullanıcı davet etme
 h3249	Team paketinden itibaren kullanıcı başına ücret yoktur. Davet e-postayla gelir; isterseniz bir üye Personel bölümünü de görebilir.
 h3250	Veriler ve hesap
 h3251	Dışa aktarma, destek erişimi, sözleşmeler ve silme.
@@ -60,10 +60,10 @@ h3267	Her veri taşıma tam olarak bir alt hesaba gider. Birden çok müşterini
 h3268	Hedefi yalnızca birden çok alt hesap varsa görürsünüz; yoksa her şey tek hesabınıza gider.
 h3269	Dört adım
 h3270	Kaynağı seçin, bağlayın veya dosya yükleyin, önizlemeyi kontrol edin, taşımayı başlatın. Üstteki adımlardan istediğiniz zaman geri dönebilirsiniz.
-h3271	Kaynağı seçin
+h3271	Kaynağı seçme
 h3272	24 araç API üzerinden bağlıdır: Mailchimp, Klaviyo, Brevo ve KlickTipp'ten Zendesk, Salesforce ve Zoho'ya, monday.com, ClickUp, Notion, Airtable, Typeform, Calendly, Lexware Office ve sevDesk'e kadar. Birçoğunda erişim olmadan da olur: dışa aktarma dosyasını yükleyerek (CSV, JSON, HTML veya ZIP).
 h3273	“Yeni veri taşıma” ile kaynak listesini yeniden açın.
-h3274	Bağlayın veya yükleyin
+h3274	Bağlama veya yükleme
 h3275	API anahtarıyla (şifrelenmiş saklanır ve yalnızca taşıma için okunur) veya dışa aktarma dosyasıyla. Sağda anahtarı nerede bulacağınız, altta ise nelerin taşınmayacağı yazar.
 h3276	Önce bir kaynak seçin.
 h3277	Dışa aktarma dosyaları
@@ -84,7 +84,7 @@ h3291	Ayarlar önizlemede görünür.
 h3292	Deneme
 h3293	Deneme kaynağı okur ve ne olacağını gösterir; hiçbir şey yazılmaz. İlk gerçek içe aktarmadan önce iyi bir fikirdir.
 h3294	Deneme önizlemededir.
-h3295	İçe aktarın ve izleyin
+h3295	İçe aktarma ve izleme
 h3296	İçe aktarma arka planda ilerleme göstergesiyle çalışır. Duraklatıp daha sonra tam kaldığı yerden devam edebilirsiniz; sunucunun yeniden başlaması onu yalnızca keser. Sonrasında notlarla birlikte rapor hazır olur.
 h3297	İçe aktarma önizlemeden başlatılır.
 h3298	Geri al
@@ -99,7 +99,7 @@ h3306	E-posta teslimatı
 h3307	Gmail, Yahoo ve benzerleri, düzgün kurulmamış alan adlarından gelen e-postaları ayıklar. Burada bunu uzmanlık bilgisi olmadan, Almanca talimatlarla kontrol edersiniz.
 h3308	Göndereniniz
 h3309	Gönderen adresi ve gönderim sağlayıcısı Ayarlar → E-posta ve SMS'ten gelir. Kontrol edilen, @ işaretinden sonraki alan adıdır.
-h3310	Alan adını kontrol edin
+h3310	Alan adını kontrol etme
 h3311	Tek tıkla SPF, DKIM, DMARC ve MX, DNS sorgusuyla kontrol edilir. Hiçbir şey değiştirilmez; şifre veya anahtar da gerekmez.
 h3312	Gönderen alan adı zaten listede, devam edelim.
 h3313	Sonuç
@@ -107,7 +107,7 @@ h3314	Her alan adı için genel durumu ve her kontrol için bir trafik ışığ�
 h3315	Önce bir alan adını kontrol edin.
 h3316	Trafik ışıkları
 h3317	SPF gönderim sağlayıcınızın göndermesine izin verir, DKIM e-postaları imzalar, DMARC posta kutularına sahte iletilerde ne yapılacağını söyler, MX alan adının e-posta alabildiğini gösterir.
-h3318	Kayıtları kopyalayın
+h3318	Kayıtları kopyalama
 h3319	Eksik olan, hazır bir DNS kaydı olarak gösterilir: “Kopyala” ile tür, ad ve değer. Bunu alan adınızın bulunduğu sağlayıcıda oluşturun; geçerli olması çoğu zaman yalnızca birkaç dakika sürer.
 h3320	Her şey yolunda, kopyalanacak bir şey yok.
 h3321	Yeniden kontrol et

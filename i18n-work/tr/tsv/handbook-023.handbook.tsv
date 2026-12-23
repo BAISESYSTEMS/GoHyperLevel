@@ -13,7 +13,7 @@ h3519	Klasik webhook'lar
 h3520	Giden webhook'lar olayları sabit bir adrese gönderir; kendi programlarınız için kullanışlıdır.
 h3521	REST hook'ları
 h3522	Zapier, Make veya n8n bağladığınızda aboneliklerini buraya kaydeder: hangi tetikleyicinin (örn. kişi oluşturuldu, fırsat kazanıldı, fatura ödendi) hangi adrese gittiği; kaynak, durum ve son yanıtla.
-h3523	Abonelikleri yönetin
+h3523	Abonelikleri yönetme
 h3524	Abonelikler duraklatılabilir, test edilebilir ve silinebilir. “+ Abonelik”, örneğin kendi betiğiniz için elle bir abonelik oluşturur. Her teslimat imzalıdır.
 h3525	API referansı
 h3526	Tüm uç noktalar, tetikleyiciler ve işlemler (kişi oluşturma, etiket ekleme, fırsat taşıma, mesaj gönderme …) buradan okunabilir; geliştiriciler ve n8n'de kurulum için.
@@ -29,9 +29,9 @@ h3535	Dışarıdan veri
 h3536	Mağazalar, Typeform, Calendly veya kendi web siteniz çoğu zaman yalnızca “URL'ye webhook gönder” yapabilir. “Webhook alındı” tetikleyicisiyle bu bir kişiye dönüşür ve bir iş akışı başlar.
 h3537	Alıştırma için boş bir iş akışı oluşturuyoruz.
 h3538	İş akışı oluşturulur ve açılır; henüz pasif olduğu için hiçbir şey olmaz.
-h3539	Tetikleyiciyi açın
+h3539	Tetikleyiciyi açma
 h3540	Tetikleyici, iş akışının ne zaman başlayacağını belirler.
-h3541	“Webhook alındı” seçin
+h3541	“Webhook alındı” tetikleyicisini seçme
 h3542	“Webhook alındı (alan eşleştirmeli)” seçeneğini seçin. Klasik “Gelen webhook” eski entegrasyonlar için durmaya devam eder.
 h3543	**Webhook alındı (alan eşleştirmeli)** seçeneğini seçin.
 h3544	Benim için seç
@@ -53,7 +53,7 @@ h3559	Gelen webhook'lar
 h3560	HubSpot'tan kişileri, firmaları, pipeline'larıyla fırsatları, notları, görevleri, çağrı/e-posta/toplantıları, destek taleplerini ve listeleri getirir. Birden çok kez çalıştırılabilir; ikinci çalıştırma çoğaltmaz, günceller.
 h3561	HubSpot'ta private app
 h3562	HubSpot'ta Settings → Integrations → Private Apps altında okuma yetkili bir uygulama oluşturun (scope'lar kılavuzdadır). Uygulama “pat-” ile başlayan bir token verir.
-h3563	Token'ı girin
+h3563	Token'ı girme
 h3564	Token doğrulanır, şifrelenmiş olarak saklanır ve bir daha gösterilmez; “Bağlantıyı kes” onu siler. Yalnızca şifre yöneticisinde saklayın.
 h3565	HubSpot zaten bağlı; token artık gösterilmez.
 h3566	Neler taşınsın?
@@ -93,7 +93,7 @@ h3599	iPhone ve iPad
 h3600	{brand} için App Store'dan uygulama gerekmez: ana ekrana eklendiğinde tarayıcı çubukları olmadan kendi penceresinde açılır, girişiniz açık kalır ve bildirim gönderebilir.
 h3601	Ana ekrana ekleme
 h3602	Safari'de Paylaş'a dokunun (iPhone: altta, iPad: sağ üstte), “Ana Ekrana Ekle” seçeneğini seçin, “Web Uygulaması Olarak Aç” açık kalsın, “Ekle” deyin. Sonrasında yalnızca bu simgeyle açın. iPhone ekranında talimatlar kendiliğinden de görünür.
-h3603	Bildirimleri açın
+h3603	Bildirimleri açma
 h3604	Apple bildirimlere yalnızca yüklenmiş uygulamada (iOS/iPadOS 16.4 veya üzeri) ve yalnızca sizin dokunuşunuzdan sonra izin verir. “Bildirimleri aç” butonuna dokunun ve iOS penceresinde izin verin.
 h3605	{brand} uygulamasını ana ekrandan açtığınızda burada “Bildirimleri aç” görünür.
 h3606	Buton
@@ -115,7 +115,7 @@ h3621	iPhone ve iPad'de bildirimleri açma ve bunun neden yalnızca yüklenmiş 
 h3622	Uygulama simgesindeki sayı ve telefonda alttaki çubuk
 h3623	iPad'de: kenar çubuğu, iki sütunlu görünümler, klavye kısayolları ve kalem
 h3624	iPhone ve iPad: yüklenebilir web uygulaması
-h3625	Muhasebeyi bağlayın
+h3625	Muhasebeyi bağlama
 h3626	Faturayı {brand} üzerinde yazarsınız, muhasebeniz otomatik alır: kesinleştirilen her fatura ve alacak dekontu hemen aktarılır, gelen ödemeler iki saatte bir geri gelir.
 h3627	Lexware Office
 h3628	Lexware Office'ten alınan API anahtarıyla (Settings → Extensions → Public API) bağlayın. Her fatura orada numaranız, müşteri, vergi oranı başına bir kalem ve PDF'inizle belge olarak kaydedilir.

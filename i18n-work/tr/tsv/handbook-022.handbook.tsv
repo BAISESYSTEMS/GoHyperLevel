@@ -2,14 +2,14 @@ h3363	Abonelikten çıkma linki ve rıza kontrolü olan bir **seri** olarak veya
 h3364	Düzenleyici açık değil: “Yeni dizi” butonuna tıklayın.
 h3365	Adımlar
 h3366	E-posta, görev, çağrı veya elle yapılan LinkedIn adımı; her birinin öncesinde bir bekleme süresiyle. Konu ve metin, ad gibi yer tutucular içerebilir.
-h3367	Varyantları test edin
+h3367	Varyantları test etme
 h3368	Bir e-posta için varyantlar (A/B) oluşturulabilir. Kişiler eşit dağıtılır, analiz hangi varyantın daha çok yanıt getirdiğini gösterir.
 h3369	Gönderim saatleri
 h3370	Yalnızca çalışma saatlerinde ve iş günlerinde gönderin, ayrıca kişi başına günlük sınır belirleyin; posta kutusunu ve teslim edilebilirliği korur.
 h3371	Ne zaman biter?
 h3372	Biri yanıt verir, randevu alır, fırsatın aşaması değişir veya kişi abonelikten çıkarsa dizi o kişi için otomatik olarak biter. Yanıttan sonra kimse takip e-postası almaz.
 h3373	Yeni bir dizi taslak olarak başlar. Kişiler ancak etkinleştirdikten sonra işlenir.
-h3374	Kişileri ekleyin
+h3374	Kişileri ekleme
 h3375	Bir listeden, etiketten veya doğrudan kişi kaydından. Rızası olmayan veya abonelikten çıkmış olanlar gerekçesiyle atlanır.
 h3376	Listeden aktif bir dizi açın.
 h3377	Adım başına: gönderildi, açıldı, yanıtlandı. Açılma olarak yalnızca **insanlar** sayılır; e-posta programlarının otomatik ön yüklemeleri hesaptan çıkarılır.
@@ -56,13 +56,13 @@ h3417	Hedefe ulaşma
 h3418	Çubuk ulaşma oranını, etiket ise geçen süreye göre durumu gösterir: önde, planda veya geride. Ayrıca ağırlıklı pipeline.
 h3419	Sıralama
 h3420	Kimin ne kadar kazandığı. Herkesin herkesi mi yoksa yalnızca kendisini ve ekibini mi göreceğini ayarlardan belirlersiniz.
-h3421	Mükerrer kayıtları bulun
+h3421	Mükerrer kayıtları bulma
 h3422	Asistan e-postayı, telefon numarasını (her yazım biçiminde) ve aynı firmadaki adları kontrol eder. “Aynı kişi değil” seçeneği kararınızı hatırlar.
 h3423	İki kişiyi yan yana görür ve alan alan neyin kalacağını seçersiniz. Aktiviteler, fırsatlar, görevler ve mesajlar da taşınır. **Geri al** ile her şeyi geri getirirsiniz.
 h3424	Şu anda mükerrer kayıt yok.
 h3425	Erişim
 h3426	Burada kimin hangi kayıtları göreceğini belirlersiniz: tümünü, kendi ekibininkileri veya yalnızca kendisininkileri; kişiler, firmalar, fırsatlar, görevler ve konuşmalar için ayrı ayrı.
-h3427	Kuralları açın
+h3427	Kuralları açma
 h3428	Bu kapalıyken herkes eskisi gibi her şeyi görür. Yöneticiler ve API anahtarları bu kurallardan hiç etkilenmez.
 h3429	Ekipler
 h3430	Ekip, birbirlerinin kayıtlarını görebilen kişileri bir araya getirir. Kotalar ve sıralama da ekipleri kullanır.
@@ -104,7 +104,7 @@ h3465	Yeni bir Shopify siparişi, Calendly randevusu veya Typeform yanıtı kiş
 h3466	Önce Composio'yu kurun ve bir uygulama bağlayın.
 h3467	AI ve MCP için onaylar
 h3468	Yapay zekanın (“Uygulamalı AI ajanı” adımı) ve Claude veya Codex gibi bir MCP istemcisinin ghl_app_action ile yalnızca onaylı işlemleri çalıştırmasına izin verilir: tüm uygulamalar veya tek tek işlemler.
-h3469	Yapay zekayı deneyin
+h3469	Yapay zekayı deneme
 h3470	Yapay zekaya bir görev verin, örneğin bir özeti Slack'e göndersin. Her adımı görürsünüz: arama, çalıştırılan işlem, yanıt. Her adım AI sınırından düşer.
 h3471	Doğrudan bağlantılar
 h3472	Composio olmadan: bildirimler için Slack ve Discord webhook'ları, sayfalara ekleme için Notion token'ı ve ajansın Google uygulaması üzerinden kişi dışa ve içe aktarma için Google Sheets.
@@ -115,7 +115,7 @@ h3476	Uygulama olaylarına iş akışı tetikleyicisi olarak abone olma
 h3477	Yapay zeka ve MCP'nin hangi uygulama işlemlerini kullanabileceğini belirleme
 h3478	Slack, Discord, Notion ve Google Sheets'i doğrudan bağlama
 h3479	Connectors ve Composio
-h3480	Nango'yu kurun
+h3480	Nango'yu kurma
 h3481	Ajans, Nango adresini (bulut veya kendi barındırdığı) ve secret key'i buraya girer. Nango panelinde her sağlayıcı için bir kez kendi OAuth uygulamasını oluşturur; Nango hazır uygulama sunmaz.
 h3482	Nango ile uygulamalar
 h3483	Her alt hesap Nango'da ayrı bir kullanıcıdır, bağlantılar ayrı kalır. “Bağla”, açılır pencere olmadan yönlendirmeyle uygulamanın girişine götürür; sonrasında bağlantı burada görünür.
@@ -139,7 +139,7 @@ h3500	Burada bu alt hesabın MCP sunucuları ve ajansın onayladıkları yer al�
 h3501	Kılavuzu olan bilinen sunucular: GitHub, Notion, Linear, Atlassian, Zapier, Make, Stripe, Supabase, Sentry, Cloudflare ve kendi barındırılan AnythingMCP. “OAuth”, sağlayıcıda giriş yaparak bağlanmak demektir.
 h3502	Kendi sunucunuz
 h3503	Adresi olan her MCP sunucusu olur: girişsiz, token ile veya OAuth 2.1 ile. Token'lar ve adresler şifrelenmiş olarak saklanır.
-h3504	Test edin ve onaylayın
+h3504	Test etme ve onaylama
 h3505	Açılan sunucuda **Test et** araçları okur. Tek tek işaretlersiniz; yalnızca onlar çalışır. Sunucu sonradan bir aracın açıklamasını değiştirirse HyperLevel güvenlik için onu kapatır.
 h3506	OAuth ile bağlanma
 h3507	OAuth sunucularında HyperLevel çoğunlukla kendini otomatik kaydeder ve açılır pencere olmadan sizi girişe yönlendirir. Erişim ayara göre herkes, alt hesap veya kullanıcı için geçerlidir ve otomatik yenilenir.

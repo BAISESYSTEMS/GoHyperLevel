@@ -63,7 +63,7 @@ h2955	Yeni kural
 h2956	Anahtar kelimeleri, isterseniz belirli bir gönderiyi, sırayla kullanılan birkaç herkese açık yanıtı ve link ile en fazla üç butonlu direkt mesajı belirleyin.
 h2957	Kurallarınız
 h2958	Uyan ilk kural geçerlidir; belirli bir gönderiye ait kural, tüm gönderiler için olanın önüne geçer. Her kural kaç kez eşleştiğini gösterir.
-h2959	Kuralı test edin
+h2959	Kuralı test etme
 h2960	Örnek bir yorum yazın, hangi kuralın uyduğunu ve ne gönderileceğini görün. Hiçbir şey gönderilmez.
 h2961	Meta bağlantısı
 h2962	Burada neyin bağlı olduğunu görür; webhook'u, yetkileri ve Meta'nın kurallarını bulursunuz: **yorum başına tek özel yanıt**, yalnızca kendi gönderilerinizde ve saatlik sınırla.
@@ -118,7 +118,7 @@ h3010	İmzalı bir talimat varsa buraya girersiniz. Talimat referansı kağıtta
 h3011	Tahsilat
 h3012	Burada bir doğrudan borçlandırma çalıştırması oluşturulur.
 h3013	**Tahsilat** seçeneğine tıklayın.
-h3014	Faturaları seçin
+h3014	Faturaları seçme
 h3015	Talimatı olan kişilerin kesinleştirilmiş, açık faturaları. **FRST** bir talimatın ilk borçlandırmasıdır, sonrakiler **RCUR** olur.
 h3016	Henüz tahsil edilebilecek fatura yok: bir fatura kesinleştirilmiş ve açıksa, kişinin de aktif bir talimatı varsa burada görünür.
 h3017	Önizleme ve tarih
@@ -135,20 +135,20 @@ h3027	Uzamsal mod
 h3028	Başlıklar ve gözlükler için: her şey en az 60 px boyutundadır, yazı daha büyüktür, butonlara baktığınızda hafifçe parlar ve hiçbir şey yalnızca üzerine gelince erişilir değildir. Cam yüzeyler okunaklı kalır (AA kontrastı).
 h3029	Otomatik veya elle
 h3030	“Otomatik”, bir XR cihazı (Apple Vision Pro, Meta Quest, Android XR) algılandığında uzamsal modu açar. “Açık” seçeneğiyle onu ekranlı gözlükte veya telefonu dokunmatik yüzey yaparak uzaktan da kullanırsınız.
-h3031	Çalışma alanını açın
+h3031	Çalışma alanını açma
 h3032	21:9 ve 32:9 ekranlar için, örneğin Xreal veya Viture'da: yan yana iki ila dört sayfa. Buton sizi doğrudan oraya götürür; menüde “Çalışma alanı” altındadır.
 h3033	Yan yana sayfalar
 h3034	Varsayılan dizilim: Gelen kutusu | Kişi | Pano | AI ajanı. Her panel uygulamanın gerçek bir sayfasıdır; başlığından başka bir sayfa seçersiniz. 1000 px'ten dar ekranlarda sayfaları her zamanki gibi tek tek görürsünüz.
 h3035	Sayı ve genişlik
 h3036	İki, üç veya dört panel. Aradaki ayırıcıları imleçle sürükler veya ok tuşlarıyla taşırsınız (Shift: daha büyük adımlar, çift tıklama: eşit genişlik). Dizilim sizin için kaydedilir.
-h3037	Seçimi ilişkilendirin
+h3037	Seçimi ilişkilendirme
 h3038	Gelen kutusunda veya pipeline'da bir tıklama, kişiyi hemen kişi panelinde gösterir. Bir paneldeki link, o tür sayfanın zaten açık olduğu yerde açılır.
 h3039	XR'de aç
 h3040	Bir panonun widget'ları çevrenizde yay şeklinde panel olarak durur, bir Canvas odada büyük bir yüzey olarak asılı kalır. Kumandayla veya elinizle bir paneli tutup taşırsınız; dizilim kaydedilir.
 h3041	Bir pano veya Canvas açın: üstte “XR'de aç” (WebXR yoksa “3D önizleme”) yazar.
 h3042	Başlıkta konuşma
 h3043	Başlıkta “Konuş” butonunu basılı tutup örneğin “Bana açık teklifleri göster” dersiniz. İstek panoya yazılmış gibi gider; değişiklikleri “Uygula” ile onaylarsınız, hiçbir şey sesle onaylanmaz. Önceden sayfada mikrofona izin verin.
-h3044	Uygulamayı yükleyin
+h3044	Uygulamayı yükleme
 h3045	Quest, Vision Pro ve Android XR'de {brand} yüklendiğinde kendi penceresinde, tarayıcı çubukları olmadan açılır. Her cihaz için adımlar “Uzamsal mod” kartındaki “Uygulamayı başlığa yükle” altındadır.
 h3046	Bakış ve çimdikleme için uzamsal modu açma (veya otomatik algılatma)
 h3047	Çalışma alanında gelen kutusu, kişi, pano ve ajanı yan yana görme

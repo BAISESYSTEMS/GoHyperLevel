@@ -43,9 +43,9 @@ h2518	Araç çubuğu
 h2519	Kalın yazı, listeler, kontrol listeleri, tablolar, not kutuları ve kod; söz dizimi yerine tıklayarak da eklenir. Metin otomatik kaydedilir, durumu üstte görürsünüz.
 h2520	Canlı kartlar
 h2521	Kişileri, firmaları, fırsatları, görevleri, destek taleplerini veya Canvas panolarını kart olarak yerleştirin. Kart her zaman güncel durumu ve yalnızca okuyanın CRM'de görebileceklerini gösterir.
-h2522	AI yazma yardımcısı
+h2522	AI yazma yardımı
 h2523	Özetleme, yeniden yazma, devamını yazma, çevirme veya görevleri bulma. Yapay zeka yalnızca öneri sunar; sayfaya eklenip eklenmeyeceğine siz karar verirsiniz.
-h2524	AI yazma yardımcısı için bir AI bağlantısı gerekir (Ayarlar → AI asistanı).
+h2524	AI yazma yardımı için bir AI bağlantısı gerekir (Ayarlar → AI asistanı).
 h2525	Bitti
 h2526	“Bitti” ile okuma görünümüne dönersiniz. Kontrol listelerini orada doğrudan işaretleyebilirsiniz; hemen kaydedilir.
 h2527	**Bitti** butonuna tıklayın.
@@ -108,13 +108,13 @@ h2583	Referans görsel
 h2584	Referans görselle bir fotoğrafı düzenler (görselden görsele) veya canlandırırsınız (görselden videoya).
 h2585	Gelişmiş parametreler
 h2586	Modelin tanıdığı her seçenek JSON olarak girilir; sağlayıcıya birebir iletilir ve yukarıdaki alanlardan önceliklidir.
-h2587	Üretme
+h2587	Oluşturma
 h2588	İş arka planda çalışır. Videolar genellikle birkaç dakika sürer; sayfadan ayrılabilirsiniz.
 h2589	Sonuçlarınız
-h2590	Tüm sonuçlar, sağlayıcının maliyet notuyla burada durur: indirme, kütüphaneye ekleme, sosyal gönderide kullanma, e-postaya veya huniye ekleme, yeniden üretme ve varyasyon.
+h2590	Tüm sonuçlar, sağlayıcının maliyet notuyla burada durur: indirme, medya kütüphanesine ekleme, sosyal gönderide kullanma, e-postaya veya huniye ekleme, yeniden üretme ve varyasyon.
 h2591	Konuşma
 h2592	Ses seçimiyle metinden konuşmaya (örn. ElevenLabs, OpenAI, Gemini) veya kayıtları yazıya dökme.
-h2593	Kendi sağlayıcılarınız
+h2593	Özel sağlayıcılar
 h2594	Bir hizmet mi eksik? Bir HTTP şablonuyla (adres, yer tutuculu JSON body, sonuç yolu, isteğe bağlı durum sorgusu) onu kod yazmadan bağlarsınız.
 h2595	Her yerde kullanımda
 h2596	E-posta düzenleyicide, huni düzenleyicide, Social Planner'da ve blogda **AI görseli oluştur** butonu vardır. Otomasyonlarda “AI görseli oluştur”, “AI videosu oluştur” ve “Metinden konuşmaya” kişiler için medya üretir.

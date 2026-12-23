@@ -6,10 +6,10 @@ h5	Giriş bilgileri için temel kural
 h6	Şifreler, API anahtarları ve token'lar bir **şifre yöneticisinde** (örn. 1Password veya Bitwarden) durur; asla notlarda, e-postalarda, sohbetlerde veya proje künyesinde değil. {brand} kaydedilen gizli bilgileri bir daha göstermez, yalnızca “kayıtlı” yazar.
 h7	Şifreniz
 h8	Şifrenizi başka birinden mi aldınız? O zaman şimdi değiştirin: uzun, benzersiz ve şifre yöneticisinden.
-h9	İki faktörlü girişi açın
+h9	İki faktörlü girişi açma
 h10	2FA açıkken çalınan bir şifre tek başına yetmez. {brand} giriş sırasında kimlik doğrulama uygulamanızdaki 6 haneli kodu da sorar.
 h11	**2FA kur** seçeneğine tıklayın, QR kodu uygulamayla tarayın ve kodu girin.
-h12	Yedek kodları saklayın
+h12	Yedek kodları saklama
 h13	2FA açıldıktan sonra yedek kodlar görünür. Bunları şifre yöneticisine kaydedin veya yazdırın; telefonunuz kaybolursa işe yarar.
 h14	Giriş yapılmış cihazlar
 h15	Devir sırasında diğer tüm cihazlardan çıkış yapın. Sonrasında yalnızca siz giriş yapmış olursunuz.
@@ -65,7 +65,7 @@ h64	Bir bakış yeter: yeni kişiler, mesajlar, randevular, ciro. Sıra dışı 
 h65	2. Gelen kutusu: yalnızca yeniler
 h66	E-posta, SMS, WhatsApp, Messenger, Instagram, sohbet ve çağrıların hepsi buraya düşer.
 h67	**Yeni** seçeneğine tıklayın.
-h68	Sırayla halledin
+h68	Sırayla halletme
 h69	Yukarıdan aşağıya: açın, yanıtlayın veya görev olarak not edin. “Taslaklar” altında AI asistanının yanıtları ve içe aktarılan e-posta taslakları onayınızı bekler.
 h70	Yanıtlama
 h71	Konuşmanın altında kanalı seçin ve yazın. WhatsApp'ta 24 saatlik pencere geçerlidir, sonrasında yalnızca şablonla yazabilirsiniz.
@@ -118,7 +118,7 @@ h117	Proje künyesi
 h118	Proje nedir, hedefleri, linkleri, sunucuları hangileri? Güncel tutun; firmanın belleğidir.
 h119	Web sitesi izleme
 h120	Yeşil = web sitesi yanıt veriyor. Her 10 dakikada bir kontrol edilir; site çökerse uyarı alırsınız.
-h121	Web sitesini girin
+h121	Web sitesini girme
 h122	Adres eksikse izleme de kapalıdır.
 h123	Konseptler, raporlar ve Claude artifact'leri. Claude raporları MCP araçlarıyla doğrudan buraya bırakır.
 h124	Tüm belgeler
@@ -141,7 +141,7 @@ h140	Şablonlar ve tasarımcı
 h141	Gelen kutusu ve her iş akışı şablonları kullanır. Şablonlar e-posta tasarımcısıyla hazırlanır (kendi turu vardır).
 h142	Otomasyonlar
 h143	İş akışları arka planda çalışır: örn. karşılama e-postaları, hatırlatmalar, “Cevapsız çağrı → SMS”. Durumu “aktif” olan gerçekten çalışıyordur.
-h144	Listeyi kontrol edin
+h144	Listeyi kontrol etme
 h145	Her aktif iş akışını bir kez açın: tetikleyici, adımlar, geçmiş. Artık kimsenin ihtiyaç duymadığını silmek yerine duraklatın.
 h146	Social Planner
 h147	Instagram, Facebook, LinkedIn ve benzerleri için planlanmış gönderiler aylık takvimde.
@@ -155,7 +155,7 @@ h154	Aday puanlama
 h155	Uygun özellikler ve aktivite için verilen puanlar kimin satın almaya hazır olduğunu gösterir. MQL veya SQL gibi bir eşikten itibaren bir iş akışı satış ekibini bilgilendirebilir; kuralların ve eşiklerin hâlâ doğru olduğunu kontrol edin.
 h156	Pazarlama gösterge paneli
 h157	“Pazarlama” şablonu yeni müşteri adaylarını, aday → fırsat oranını, kaynağa göre adayları ve kampanya performansını gösterir; tek tıkla kendi gösterge paneliniz olur.
-h158	Daha derine inin
+h158	Daha derine inme
 h159	Her bölüm için alıştırmalı bir modül turu vardır: Kampanyalar, E-posta tasarımcısı, İş akışları, “Webhook alındı”, Social Planner, İlişkilendirme, Satış ortakları, Aday puanlama ve Raporlar.
 h160	Kampanya ve iş akışlarında şu anda çalışanlar
 h161	Bülten ve şablonların hazırlandığı yer
