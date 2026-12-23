@@ -6,6 +6,7 @@ import { PERMISSIONS, cleanPermissions, grants, requiredPermission, visibleLocat
 import { isValidTz } from '../core/time.js';
 import { hashPasswordAsync, id, now, slugify } from '../core/util.js';
 import { dataLang, localizeData } from '../i18n/data.js';
+import { labelMap } from '../i18n/data/labels.js';
 import { STATUS_TEXTS } from '../i18n/data/status.js';
 import { applySnapshot, exportSnapshot, snapshotSummary, validateSnapshot } from '../services/snapshots.js';
 import { knowledgeSummary, translateKnowledge, withoutKnowledge } from './knowledge-snapshot.js';
@@ -124,7 +125,7 @@ export const agencyModule: Module = {
       };
       return strip(result, 0);
     });
-    router.get('/api/permissions', 'user', () => PERMISSIONS);
+    router.get('/api/permissions', 'user', (ctx) => labelMap(PERMISSIONS, dataLang(ctx.req)));
 
     // --- white-label branding --------------------------------------------------
     const domainStatus = (d: string) => (d ? (db.get('SELECT status, message, checked_at FROM domains WHERE domain = ?', d) ?? { status: 'pending', message: '' }) : undefined);

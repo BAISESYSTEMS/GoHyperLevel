@@ -1,5 +1,7 @@
 import type { Module } from '../core/app.js';
 import { HttpError, clampLimit, notFound, type Ctx } from '../core/http.js';
+import { dataLang } from '../i18n/data.js';
+import { localizeLabels } from '../i18n/data/labels.js';
 import { canConfigure, denyUnless, permits, resolve, scopeClause } from '../services/record-access.js';
 import { getQuote, type QuoteRow } from '../services/quote-engine.js';
 import { APPROVER_LABEL, APPROVER_ROLES, approvalOut, approvalState, approvalWithQuote, approversOf, assertSendable, decide, holdsRole, requestApproval, ruleOf, saveRule, withdraw, type Actor, type ApprovalRow } from '../services/quote-approval.js';
@@ -75,6 +77,9 @@ export const quoteApprovalsModule: Module = {
       return { rule, approvers: approversOf(app, ctx.locationId, rule).length };
     });
 
+    /** Why a quote needs an approval, in the web app's language. */
+    const view = <T>(ctx: Ctx, out: T): T => localizeLabels(out, dataLang(ctx.req), ['reasons']);
+
     // --- requests -------------------------------------------------------------------------------------------------------------------
     router.get('/api/quote-approvals', 'location', (ctx) => {
       const where = ['a.location_id = ?'];
@@ -94,28 +99,28 @@ export const quoteApprovalsModule: Module = {
       return rows.map((r) => {
         const q = getQuote(app, ctx.locationId, r.quote_id)!;
         const out = approvalOut(app, r, q);
-        return { ...out, quote: { id: q.id, title: q.title, status: q.status, deal_name: r.deal_name }, may_decide: approver && out.status === 'pending' && !out.stale && q.status === 'draft' && (rule.self_approve || me!.id !== out.requested_by) };
+        return { ...view(ctx, out), quote: { id: q.id, title: q.title, status: q.status, deal_name: r.deal_name }, may_decide: approver && out.status === 'pending' && !out.stale && q.status === 'draft' && (rule.self_approve || me!.id !== out.requested_by) };
       });
     });
-    router.get('/api/quote-approvals/quotes/:quoteId', 'location', (ctx) => approvalState(app, ctx.locationId, mustQuote(ctx, ctx.params.quoteId), person(ctx)));
+    router.get('/api/quote-approvals/quotes/:quoteId', 'location', (ctx) => view(ctx, approvalState(app, ctx.locationId, mustQuote(ctx, ctx.params.quoteId), person(ctx))));
     router.post('/api/quote-approvals/quotes/:quoteId/request', 'location', (ctx) => {
       const q = mustQuote(ctx, ctx.params.quoteId);
       requestApproval(app, ctx.locationId, q, String(ctx.body?.comment ?? ''), person(ctx));
-      return approvalState(app, ctx.locationId, getQuote(app, ctx.locationId, q.id)!, person(ctx));
+      return view(ctx, approvalState(app, ctx.locationId, getQuote(app, ctx.locationId, q.id)!, person(ctx)));
     });
     router.post('/api/quote-approvals/:id/approve', 'location', (ctx) => {
       const actor = decider(ctx);
       mustApproval(ctx);
-      return decide(app, ctx.locationId, ctx.params.id, 'approved', String(ctx.body?.comment ?? ''), actor);
+      return view(ctx, decide(app, ctx.locationId, ctx.params.id, 'approved', String(ctx.body?.comment ?? ''), actor));
     });
     router.post('/api/quote-approvals/:id/reject', 'location', (ctx) => {
       const actor = decider(ctx);
       mustApproval(ctx);
-      return decide(app, ctx.locationId, ctx.params.id, 'rejected', String(ctx.body?.comment ?? ''), actor);
+      return view(ctx, decide(app, ctx.locationId, ctx.params.id, 'rejected', String(ctx.body?.comment ?? ''), actor));
     });
     router.post('/api/quote-approvals/:id/withdraw', 'location', (ctx) => {
       mustApproval(ctx);
-      return withdraw(app, ctx.locationId, ctx.params.id, person(ctx), isManager(ctx));
+      return view(ctx, withdraw(app, ctx.locationId, ctx.params.id, person(ctx), isManager(ctx)));
     });
 
     registerTriggers(

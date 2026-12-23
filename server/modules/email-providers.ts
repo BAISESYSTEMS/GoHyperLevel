@@ -1,6 +1,7 @@
 import type { App, LocationRow, Module } from '../core/app.js';
 import { HttpError, bad, notFound, str, type Ctx } from '../core/http.js';
-import { dataLang, dataText } from '../i18n/data.js';
+import { dataLang, dataText, localizeData, type DataLang } from '../i18n/data.js';
+import { CHANNELS_TEXTS } from '../i18n/data/channels.js';
 import { INTEGRATIONS_TEXTS } from '../i18n/data/integrations.js';
 import { applyDelivery, channelFetch, deleteAccount, firstSeen, forgetSeen, getAccount, header, noteError, noteWebhook, safeEqual, saveAccount, secretsSet, type ChannelAccount } from '../services/channel-kit.js';
 import { MAIL_PROVIDERS, isMailProvider, parseBrevo, parseMailgun, parseMultipart, parsePostmark, parseResend, parseSesMessage, sendMail, testMail, verifyMailgun, verifySns, verifySvix, isSnsHost, type MailProvider, type MailWebhook } from '../services/email-providers.js';
@@ -41,7 +42,7 @@ export const emailProvidersModule: Module = {
     };
     const hookUrl = (p: MailProvider, a: ChannelAccount | undefined, loc: string) => (a ? `${app.baseUrl()}/hooks/mail/${p}/${loc}/${a.hook_key}` : '');
 
-    const out = (p: MailProvider, loc: string, a: ChannelAccount | undefined) => {
+    const out = (p: MailProvider, loc: string, a: ChannelAccount | undefined, lang: DataLang | null) => {
       const spec = MAIL_PROVIDERS[p];
       return {
         provider: p,
@@ -49,9 +50,9 @@ export const emailProvidersModule: Module = {
         configured: mailConfigured(p, a),
         config: Object.fromEntries(spec.config.map((f) => [f.key, a?.config[f.key] ?? (f.options ? f.options[0][0] : '')])),
         secrets_set: secretsSet(a, spec.secrets.map((f) => f.key)),
-        fields: { secrets: spec.secrets.map(({ pattern: _p, ...f }) => f), config: spec.config.map(({ pattern: _p, ...f }) => f) },
+        fields: localizeData({ secrets: spec.secrets.map(({ pattern: _p, ...f }) => f), config: spec.config.map(({ pattern: _p, ...f }) => f) }, lang, CHANNELS_TEXTS, ['label', 'hint']),
         webhook_url: hookUrl(p, a, loc),
-        signed: spec.signed,
+        signed: dataText(spec.signed, lang, CHANNELS_TEXTS),
         inbound: spec.inbound,
         last_webhook_at: a?.last_webhook_at ?? null,
         last_error: a?.last_error ?? null,
@@ -69,7 +70,7 @@ export const emailProvidersModule: Module = {
       return {
         active: String(e.provider ?? 'log'),
         from: { fromName: e.fromName ?? '', fromEmail: e.fromEmail ?? '', replyTo: e.replyTo ?? '' },
-        providers: Object.fromEntries((Object.keys(MAIL_PROVIDERS) as MailProvider[]).map((p) => [p, out(p, ctx.locationId, getAccount(app, ctx.locationId, chan(p)))])),
+        providers: Object.fromEntries((Object.keys(MAIL_PROVIDERS) as MailProvider[]).map((p) => [p, out(p, ctx.locationId, getAccount(app, ctx.locationId, chan(p)), dataLang(ctx.req))])),
       };
     });
 
@@ -108,7 +109,7 @@ export const emailProvidersModule: Module = {
         if (!fromEmail) throw bad('Absender-E-Mail fehlt – sie muss beim Anbieter bestätigt sein');
         writeEmailSettings(ctx.locationId, { ...from, provider: p });
       } else if (Object.keys(from).length) writeEmailSettings(ctx.locationId, from);
-      return out(p, ctx.locationId, a);
+      return out(p, ctx.locationId, a, dataLang(ctx.req));
     });
 
     router.delete('/api/settings/channels/mail/:provider', 'location', (ctx) => {

@@ -2,8 +2,8 @@ import type { App, LocationRow, Module } from '../core/app.js';
 import { HttpError, bad, notFound, str, text, type Ctx } from '../core/http.js';
 import { applyDelivery, channelFetch, deleteAccount, firstSeen, getAccount, header, noteError, noteWebhook, publicUrl, safeEqual, saveAccount, secretsSet, type ChannelAccount } from '../services/channel-kit.js';
 import { receiveMessage } from '../services/messaging.js';
-import { dataLang } from '../i18n/data.js';
-import { localizeTest } from '../i18n/data/channels.js';
+import { dataLang, dataText, localizeData, type DataLang } from '../i18n/data.js';
+import { CHANNELS_TEXTS, localizeTest } from '../i18n/data/channels.js';
 import { SMS_PROVIDERS, isSmsProvider, parseBird, parsePlivo, parseSeven, parseVonage, sendSms, testSms, verifyBird, verifyPlivo, verifySeven, verifyVonageJwt, type SmsProvider, type SmsWebhook } from '../services/sms-providers.js';
 
 /**
@@ -32,7 +32,7 @@ export const smsProvidersModule: Module = {
     };
     const path = (p: SmsProvider, loc: string, a: ChannelAccount) => `/hooks/sms/${p}/${loc}/${a.hook_key}`;
 
-    const out = (p: SmsProvider, loc: string, a: ChannelAccount | undefined) => {
+    const out = (p: SmsProvider, loc: string, a: ChannelAccount | undefined, lang: DataLang | null) => {
       const spec = SMS_PROVIDERS[p];
       return {
         provider: p,
@@ -40,9 +40,9 @@ export const smsProvidersModule: Module = {
         configured: smsConfigured(p, a),
         config: Object.fromEntries(spec.config.map((f) => [f.key, a?.config[f.key] ?? ''])),
         secrets_set: secretsSet(a, spec.secrets.map((f) => f.key)),
-        fields: { secrets: spec.secrets.map(({ pattern: _p, ...f }) => f), config: spec.config.map(({ pattern: _p, ...f }) => f) },
+        fields: localizeData({ secrets: spec.secrets.map(({ pattern: _p, ...f }) => f), config: spec.config.map(({ pattern: _p, ...f }) => f) }, lang, CHANNELS_TEXTS, ['label', 'hint']),
         webhook_url: a ? `${app.baseUrl()}${path(p, loc, a)}` : '',
-        signed: spec.signed,
+        signed: dataText(spec.signed, lang, CHANNELS_TEXTS),
         last_webhook_at: a?.last_webhook_at ?? null,
         last_error: a?.last_error ?? null,
       };
@@ -56,7 +56,7 @@ export const smsProvidersModule: Module = {
     // --- settings ----------------------------------------------------------------------------
     router.get('/api/settings/channels/sms', 'location', (ctx) => ({
       active: String(settingsOf(ctx.locationId).sms?.provider ?? 'log'),
-      providers: Object.fromEntries((Object.keys(SMS_PROVIDERS) as SmsProvider[]).map((p) => [p, out(p, ctx.locationId, getAccount(app, ctx.locationId, chan(p)))])),
+      providers: Object.fromEntries((Object.keys(SMS_PROVIDERS) as SmsProvider[]).map((p) => [p, out(p, ctx.locationId, getAccount(app, ctx.locationId, chan(p)), dataLang(ctx.req))])),
     }));
 
     router.put('/api/settings/channels/sms/:provider', 'location', (ctx) => {
@@ -84,7 +84,7 @@ export const smsProvidersModule: Module = {
         if (!smsConfigured(p, a)) throw bad(`${spec.label}: bitte alle Pflichtfelder ausfüllen`);
         writeSmsSettings(ctx.locationId, { provider: p });
       }
-      return out(p, ctx.locationId, a);
+      return out(p, ctx.locationId, a, dataLang(ctx.req));
     });
 
     router.delete('/api/settings/channels/sms/:provider', 'location', (ctx) => {

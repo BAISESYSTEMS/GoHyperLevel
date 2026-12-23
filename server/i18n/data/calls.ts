@@ -89,6 +89,21 @@ export const CALLS_TEXTS: DataDict = {
     'Live-Stream beendet': 'Live stream ended',
     'Twilio-Stimme statt eigener Stimme: {v0}': 'Twilio voice instead of your own voice: {v0}',
     'Für die Telefon-Stimme fehlt ein Anbieter mit Sprachausgabe (Einstellungen → KI-Anbieter). Für die Spracherkennung am Telefon fehlt ein Anbieter mit Transkription (Einstellungen → KI-Anbieter).': 'The phone voice has no provider with speech output (Settings → AI providers). Speech recognition on the phone has no provider with transcription (Settings → AI providers).',
+    // ring groups: how they ring and what happens when nobody answers
+    'Alle gleichzeitig': 'All at once',
+    'Der Reihe nach (feste Reihenfolge)': 'One after another (fixed order)',
+    'Reihum (wer zuletzt dran war, kommt ans Ende)': 'Round robin (whoever took the last call goes to the end)',
+    'Wie sonst (KI-Telefonagent oder Voicemail)': 'As usual (AI phone agent or voicemail)',
+    'Voicemail mit eigener Ansage': 'Voicemail with its own greeting',
+    'An eine Nummer weiterleiten': 'Forward to a number',
+    'An eine andere Ruf-Gruppe': 'To another ring group',
+    // steps of a phone menu
+    'Menü (Tastenauswahl)': 'Menu (key press)',
+    'Zeitplan (Öffnungszeiten, Feiertage)': 'Schedule (opening hours, public holidays)',
+    Ansage: 'Announcement',
+    'Weiterleiten (Nummern, Personen)': 'Forward (numbers, people)',
+    'Ruf-Gruppe oder Warteschlange': 'Ring group or queue',
+    Voicemail: 'Voicemail',
   },
   es: {
     // calling hours of the dialer
@@ -171,5 +186,20 @@ export const CALLS_TEXTS: DataDict = {
     'Live-Stream beendet': 'Transmisión en directo terminada',
     'Twilio-Stimme statt eigener Stimme: {v0}': 'Voz de Twilio en lugar de la voz propia: {v0}',
     'Für die Telefon-Stimme fehlt ein Anbieter mit Sprachausgabe (Einstellungen → KI-Anbieter). Für die Spracherkennung am Telefon fehlt ein Anbieter mit Transkription (Einstellungen → KI-Anbieter).': 'Falta un proveedor con síntesis de voz para la voz del teléfono (Configuración → Proveedores de IA). Falta un proveedor con transcripción para el reconocimiento de voz en el teléfono (Configuración → Proveedores de IA).',
+    // ring groups: how they ring and what happens when nobody answers
+    'Alle gleichzeitig': 'Todos a la vez',
+    'Der Reihe nach (feste Reihenfolge)': 'Uno tras otro (orden fijo)',
+    'Reihum (wer zuletzt dran war, kommt ans Ende)': 'Por turnos (quien atendió la última pasa al final)',
+    'Wie sonst (KI-Telefonagent oder Voicemail)': 'Como siempre (agente telefónico de IA o buzón de voz)',
+    'Voicemail mit eigener Ansage': 'Buzón de voz con aviso propio',
+    'An eine Nummer weiterleiten': 'Desviar a un número',
+    'An eine andere Ruf-Gruppe': 'A otro grupo de llamadas',
+    // steps of a phone menu
+    'Menü (Tastenauswahl)': 'Menú (selección por tecla)',
+    'Zeitplan (Öffnungszeiten, Feiertage)': 'Horario (horas de apertura, festivos)',
+    Ansage: 'Aviso',
+    'Weiterleiten (Nummern, Personen)': 'Desviar (números, personas)',
+    'Ruf-Gruppe oder Warteschlange': 'Grupo de llamadas o cola de espera',
+    Voicemail: 'Buzón de voz',
   },
 };

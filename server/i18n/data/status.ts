@@ -71,6 +71,9 @@ export const STATUS_TEXTS: DataDict = {
     'nginx-Konfiguration abgelehnt: {v0}': 'nginx configuration rejected: {v0}',
     'Zertifikat fehlgeschlagen: {v0}': 'Certificate failed: {v0}',
     'Domain bestätigen: TXT-Eintrag „{v0}“ mit dem Wert „{v1}“ anlegen. Die Seite startet nach der Prüfung (alle 10 Minuten oder sofort per „aktualisieren“).': 'Verify the domain: create the TXT record “{v0}” with the value “{v1}”. The site starts after the check (every 10 minutes, or right away with “refresh”).',
+    // the planning project as an association type
+    'Projekt (Planung)': 'Project (planning)',
+    'Projekte (Planung)': 'Projects (planning)',
   },
   es: {
     // telephony: what is still missing (Account SID, Auth Token, API Key SID … stay as Twilio names them)
@@ -134,6 +137,9 @@ export const STATUS_TEXTS: DataDict = {
     'nginx-Konfiguration abgelehnt: {v0}': 'Configuración de nginx rechazada: {v0}',
     'Zertifikat fehlgeschlagen: {v0}': 'El certificado ha fallado: {v0}',
     'Domain bestätigen: TXT-Eintrag „{v0}“ mit dem Wert „{v1}“ anlegen. Die Seite startet nach der Prüfung (alle 10 Minuten oder sofort per „aktualisieren“).': 'Verifica el dominio: crea el registro TXT “{v0}” con el valor “{v1}”. El sitio se pone en marcha tras la comprobación (cada 10 minutos o al momento con “actualizar”).',
+    // the planning project as an association type
+    'Projekt (Planung)': 'Proyecto (planificación)',
+    'Projekte (Planung)': 'Proyectos (planificación)',
   },
 };
 

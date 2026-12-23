@@ -1,5 +1,7 @@
 import type { App, Module } from '../core/app.js';
 import { HttpError, bad, notFound, num, str, text, type Ctx, type RawResult } from '../core/http.js';
+import { dataLang } from '../i18n/data.js';
+import { localizeLabels } from '../i18n/data/labels.js';
 import { getContact } from '../services/contacts.js';
 import {
   ACTIONS,
@@ -262,7 +264,7 @@ export const consentModule: Module = {
       return {
         contact: { id: c.id, dnd: !!c.dnd, email: c.email, phone: c.phone, source: c.source },
         policy: settingsOf(app, ctx.locationId).policy,
-        channels: Object.fromEntries(CHANNELS.map((ch) => [ch, { ...state[ch], label: STATUS_LABEL[state[ch].status], channel_label: CHANNEL_LABEL[ch] }])),
+        channels: localizeLabels(Object.fromEntries(CHANNELS.map((ch) => [ch, { ...state[ch], label: STATUS_LABEL[state[ch].status], channel_label: CHANNEL_LABEL[ch] }])), dataLang(ctx.req), ['label', 'channel_label', 'reason']),
         events: events
           .slice()
           .reverse()

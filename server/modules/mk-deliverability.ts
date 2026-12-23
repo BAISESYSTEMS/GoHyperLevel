@@ -3,6 +3,8 @@ import { parseRows } from '../core/db.js';
 import { bad, clampLimit, notFound, str } from '../core/http.js';
 import { ymdInTz, zonedToUtc } from '../core/time.js';
 import { now } from '../core/util.js';
+import { dataLang } from '../i18n/data.js';
+import { labelMap, localizeLabels } from '../i18n/data/labels.js';
 import { addTags } from '../services/contacts.js';
 import { SUNSET_NAME, addressBlocks, checkSummary, ensureSunsetSegment, softBounceSuspects, suppressSoftBounces, validatePending } from '../services/mk-hygiene.js';
 import { LEVEL_LABEL, THRESHOLDS, buildReport, summary } from '../services/mk-reputation.js';
@@ -132,9 +134,9 @@ export const mkDeliverabilityModule: Module = {
 
     // --- reputation ----------------------------------------------------------------------------------------------
     router.get('/api/deliverability/reputation', 'location', (ctx) => ({
-      ...buildReport(app, ctx.locationId, { days: clampLimit(ctx.query.get('days'), 90, 365) }),
-      thresholds: THRESHOLDS,
-      level_labels: LEVEL_LABEL,
+      ...localizeLabels(buildReport(app, ctx.locationId, { days: clampLimit(ctx.query.get('days'), 90, 365) }), dataLang(ctx.req), ['text', 'tip']),
+      thresholds: localizeLabels(THRESHOLDS, dataLang(ctx.req)),
+      level_labels: labelMap(LEVEL_LABEL, dataLang(ctx.req)),
     }));
 
     // --- settings -----------------------------------------------------------------------------------------------

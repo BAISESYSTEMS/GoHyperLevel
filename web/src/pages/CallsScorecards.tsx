@@ -199,7 +199,7 @@ function CardDialog({ initial, onClose, onSaved }: { initial: any | null; onClos
         <div className="cr-chips">
           {tpl.data!.map((t) => (
             <button key={t.key} type="button" className="cr-chip" onClick={() => setC({ name: t.name, description: t.description, criteria: JSON.parse(JSON.stringify(t.criteria)) })}>
-              {tx('Vorlage:')} {t.name}
+              {tx('Vorlage:')} {tx(t.name)}
             </button>
           ))}
         </div>

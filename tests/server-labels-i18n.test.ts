@@ -1,8 +1,37 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startTestApp } from './helpers';
 import { readCatalog } from '../scripts/i18n-check.mjs';
-import { NAMES } from '../server/services/werkstatt/names';
+import { PERMISSIONS } from '../server/core/permissions';
+import { errorText } from '../server/i18n/errors-en';
+import { errorTextEs } from '../server/i18n/errors-es';
+import { CALLS_TEXTS } from '../server/i18n/data/calls';
+import { CHANNELS_TEXTS } from '../server/i18n/data/channels';
+import { LABEL_TEXTS, localizeLabels } from '../server/i18n/data/labels';
+import type { DataDict } from '../server/i18n/data';
+import { EXAMPLES as AGENT_EXAMPLES } from '../server/modules/agent-ai';
+import { EXAMPLES as WORKFLOW_EXAMPLES } from '../server/modules/wfai';
 import { diffSummary } from '../server/modules/wfx-tools';
+import { CHART_PRESETS, KPI_PRESETS } from '../server/services/boards-presets';
+import { OVERFLOW_LABEL, STRATEGY_LABEL } from '../server/services/call-groups';
+import { BROADCAST_CHANNELS } from '../server/services/community-growth';
+import { RULE_LABELS } from '../server/services/community-gamify';
+import { CHANNEL_LABEL, STATUS_LABEL } from '../server/services/consent-model';
+import { REASON_LABEL as DUPLICATE_LABEL } from '../server/services/contact-dedupe';
+import { TABLE_LABEL } from '../server/services/contact-merge';
+import { MAIL_PROVIDERS } from '../server/services/email-providers';
+import { CAPABILITY_LABEL } from '../server/services/genmedia/types';
+import { checkCompliance } from '../server/services/invoice-model';
+import { NODE_LABEL } from '../server/services/ivr';
+import { SERVICES } from '../server/services/legal-texts';
+import { METRIC_LABEL as AB_LABEL } from '../server/services/mk-ab';
+import { LEVEL_LABEL as REPUTATION_LABEL } from '../server/services/mk-reputation';
+import * as os from '../server/services/openshorts';
+import { METRIC_LABEL, PACE_LABEL } from '../server/services/quotas';
+import { ENTITY_LABEL, LEVEL_LABEL } from '../server/services/record-access';
+import { SMS_PROVIDERS } from '../server/services/sms-providers';
+import { CARRIERS, countryNames } from '../server/services/store-model';
+import { LANGUAGES, RECYCLE_KINDS } from '../server/services/video-recycle';
+import { NAMES } from '../server/services/werkstatt/names';
 
 /**
  * Labels the server sends in German and the web app translates where it shows them: `t(kind.label)`. The check over the source
@@ -62,6 +91,102 @@ describe('labels from the server have an entry in the web catalogs', () => {
       expect(en.reason, path).toMatch(/AI|API key/);
       expect(en.reason, path).not.toMatch(/KI|Schlüssel/);
     }
+  });
+
+  it('lists come in German, and in English or Spanish when the web app asks for it', async () => {
+    const en = { 'x-pghl-lang': 'en' };
+    const word = /[äöüß]|\b(und|oder|für|mit|der|die|das|nicht|kein|keine|eigene|eigener|von|bei|nach|wie)\b/i;
+    /** All strings under these fields, at any depth. */
+    const strings = (v: any, names: string[], on = false): string[] =>
+      typeof v === 'string' ? (on ? [v] : []) : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => strings(x, names, on || (!Array.isArray(v) && names.includes(k)))) : [];
+    for (const [path, names] of [
+      ['/api/permissions', []],
+      ['/api/role-templates', ['permissions']],
+      ['/api/sales/access', ['label']],
+      ['/api/contact-duplicates', ['reasons']],
+      ['/api/quotas', ['metric_labels', 'label']],
+      ['/api/workflows/meta', ['recipes']],
+      ['/api/workflow-ai/status', ['examples']],
+      ['/api/agent-ai/status', ['examples']],
+      ['/api/telephony/groups/meta', ['strategies', 'overflows']],
+      ['/api/telephony/ivr/meta', ['node_types']],
+      ['/api/store/settings', ['carriers', 'countries']],
+      ['/api/video-studio', ['languages', 'layouts', 'subtitle_styles', 'hook_styles', 'formats']],
+      ['/api/genmedia/meta', ['providers', 'capabilities']],
+      ['/api/legal/services', ['label']],
+      ['/api/deliverability/reputation', ['thresholds', 'level_labels', 'label']],
+      ['/api/settings/channels/mail', ['fields', 'signed']],
+      ['/api/settings/channels/sms', ['fields', 'signed']],
+    ] as [string, string[]][]) {
+      const of = (x: any) => strings(x, names, !names.length).filter((s) => /\p{L}{3}/u.test(s));
+      const a = of(await get(path));
+      const b = of(await get(path, en));
+      expect(b.length, path).toBe(a.length);
+      expect(a.length, path).toBeGreaterThan(0);
+      expect(b, path).not.toEqual(a);
+      expect(b.filter((s) => word.test(s)), path).toEqual([]);
+    }
+  });
+});
+
+describe('lists of labels the server translates itself', () => {
+  /** Names and examples that read the same in every language. */
+  const SAME = new Set(['SMS', 'WhatsApp', 'WhatsApp / Facebook Messenger / Instagram (Meta)', 'Support / Tickets', 'Google Analytics / Google Tag Manager', 'LinkedIn Insight Tag', 'Hotjar / Microsoft Clarity', 'Google Maps', 'DHL', 'DPD', 'Hermes', 'GLS', 'UPS', 'Newsletter']);
+  const fields = (p: Record<string, { secrets: { label: string; hint?: string }[]; config: { label: string; hint?: string }[] }>) =>
+    Object.values(p).flatMap((s) => [...s.secrets, ...s.config].flatMap((f) => [f.label, f.hint ?? '']));
+  const german = /[äöüß]|\b(und|oder|für|mit|eigene[rnms]?|Schlüssel|Geheimnis|Absender|Nummer|Kanal|Versand|Meldungen)\b/;
+  const lists: [string, DataDict, string[]][] = [
+    ['permission areas', LABEL_TEXTS, Object.values(PERMISSIONS)],
+    ['what a role sees', LABEL_TEXTS, [...Object.values(ENTITY_LABEL), ...Object.values(LEVEL_LABEL)]],
+    ['duplicates', LABEL_TEXTS, [...Object.values(DUPLICATE_LABEL), ...Object.values(TABLE_LABEL)]],
+    ['community', LABEL_TEXTS, [...Object.values(RULE_LABELS), ...Object.values(BROADCAST_CHANNELS)]],
+    ['consent', LABEL_TEXTS, [...Object.values(CHANNEL_LABEL), ...Object.values(STATUS_LABEL)]],
+    ['services of the privacy policy', LABEL_TEXTS, SERVICES.map((s) => s.label)],
+    ['quotas', LABEL_TEXTS, [...Object.values(METRIC_LABEL), ...Object.values(PACE_LABEL)]],
+    ['campaigns', LABEL_TEXTS, [...Object.values(AB_LABEL), ...Object.values(REPUTATION_LABEL)]],
+    ['dashboard tiles', LABEL_TEXTS, [...Object.values(KPI_PRESETS), ...Object.values(CHART_PRESETS)].map((p) => p.hint)],
+    ['video studio', LABEL_TEXTS, [os.DEFAULT_LANGUAGES, os.LAYOUTS, os.SUBTITLE_STYLES, os.HOOK_STYLES, os.FORMATS, LANGUAGES].flatMap((m) => Object.values(m))],
+    ['recycled videos', LABEL_TEXTS, Object.values(RECYCLE_KINDS).map((k) => k.label)],
+    ['media kinds', LABEL_TEXTS, Object.values(CAPABILITY_LABEL)],
+    ['carriers', LABEL_TEXTS, CARRIERS.map(([, name]) => name)],
+    ['examples of the AI builders', LABEL_TEXTS, [...AGENT_EXAMPLES, ...WORKFLOW_EXAMPLES]],
+    ['ring groups and phone menus', CALLS_TEXTS, [STRATEGY_LABEL, OVERFLOW_LABEL, NODE_LABEL].flatMap((m) => Object.values(m))],
+    ['fields of the mail and SMS providers', CHANNELS_TEXTS, [...fields(MAIL_PROVIDERS), ...fields(SMS_PROVIDERS)].filter((x) => german.test(x))],
+  ];
+  it.each(lists)('%s', (_name, dict, texts) => {
+    const open = [...new Set(texts)].filter((x) => x && !SAME.has(x));
+    expect(open.length).toBeGreaterThan(0);
+    for (const l of LANGS) expect(open.filter((x) => !(x in dict[l])), l).toEqual([]);
+  });
+
+  it('translates fields and maps, not the names people typed', () => {
+    const row = { label: 'Termine', name: 'Termine', reasons: ['Rabatt 20 % über 10 %'] };
+    expect(localizeLabels(row, 'en')).toEqual({ label: 'Appointments', name: 'Termine', reasons: row.reasons });
+    expect(localizeLabels(row, 'es', ['reasons']).reasons).toEqual(['Descuento 20 % por encima de 10 %']);
+    expect(localizeLabels(row, null)).toBe(row);
+    expect(countryNames('en').DE).toBe('Germany');
+    expect(countryNames(null).DE).toBe('Deutschland');
+  });
+
+  it('says in the language of the web app why a quote cannot go out', () => {
+    const de = 'Dieses Angebot braucht vor dem Senden eine interne Genehmigung (Netto-Summe 5.000 € über 3.000 €, Rabatt 20 % über 10 %)';
+    expect(errorText(de)).toBe('This quote needs an internal approval before it can be sent (Net total 5.000 € above 3.000 €, discount 20 % above 10 %)');
+    expect(errorTextEs(de)).toMatch(/^Este presupuesto necesita una aprobación interna .*descuento 20 % por encima de 10 %\)$/);
+  });
+
+  it('says in the language of the web app what an invoice still needs', () => {
+    const none = { name: '', address: '', city: '', postal_code: '', country: '', vat_id: '', tax_number: '' } as any;
+    const item = { name: '', qty: 1, price_cents: 100000, tax_rate: 19 } as any;
+    const base = { kind: 'invoice', total_cents: 119000, seller: none, items: [item], inv_type: 'final', deductions: [], supply_from: '2026-02-01', supply_to: '2026-01-01' };
+    const texts = [
+      { ...base, tax_mode: 'reverse_charge' as const, tax_note: '', buyer: { ...none, vat_id: 'XX1', leitweg_id: 'abc' } },
+      { ...base, tax_mode: 'tax_free' as const, tax_note: 'Steuerfrei gemäß § 4 Nr. … UStG', items: [], buyer: { ...none, name: 'Muster GmbH', vat_id: 'DE123456789', leitweg_id: '04011000-1234512345-99' } },
+      { ...base, tax_mode: 'ig_supply' as const, tax_note: '', buyer: none },
+    ].flatMap((i) => Object.values(checkCompliance(i)).flat());
+    expect(new Set(texts).size).toBeGreaterThan(14);
+    const german = /[äöüß]|\b(fehlt|der|die|das|und|oder|bitte|Pflicht|Kunde|Absender|Empfänger)\b/;
+    const plain = (s: string) => s.replace(/“[^”]*”|«[^»]*»/g, '');
+    for (const t of new Set(texts)) for (const x of [errorText(t), errorTextEs(t)]) expect(german.test(plain(x)) && !/[áéíóúñ]/.test(x), `${t} → ${x}`).toBe(false);
   });
 });
 

@@ -2,6 +2,8 @@ import type { Module } from '../core/app.js';
 import { bad, notFound } from '../core/http.js';
 import { escapeHtml } from '../core/template.js';
 import { id, now } from '../core/util.js';
+import { dataLang } from '../i18n/data.js';
+import { labelMap } from '../i18n/data/labels.js';
 import { getGroup, groupSettings, levelFor, memberPoints } from '../services/community.js';
 import { award } from '../services/community-actions.js';
 import { CAN, extOf } from '../services/community-ext.js';
@@ -150,7 +152,7 @@ export const communityGamifyModule: Module = {
     // --- admin API: badges --------------------------------------------------------------------------------------------------------
     router.get('/api/community/groups/:id/badges', 'location', (ctx) => {
       const g = mustGroup(ctx.locationId, ctx.params.id);
-      return { rules: RULE_LABELS, badges: badgesOf(app, g.id).map(badgeOut) };
+      return { rules: labelMap(RULE_LABELS, dataLang(ctx.req)), badges: badgesOf(app, g.id).map(badgeOut) };
     });
     router.post('/api/community/groups/:id/badges', 'location', (ctx) => {
       const g = mustGroup(ctx.locationId, ctx.params.id);

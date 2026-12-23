@@ -6,6 +6,18 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
 
 ## [Unreleased]
 
+### Changed
+- **`npm run i18n:check` finds texts shown without `t()`:** the new rule `raw` reports words the catalog does translate but a page
+  prints as they are – between other values, as a label, in a toast or a tab.
+
+### Fixed
+- **English and Spanish without German leftovers:** single words between values ("3 von 5", "aus", "seit"), notification types, agent
+  tools, webhook triggers, ad reviews and approvals, phone and channel tests, the account chart and many error messages now follow
+  the chosen language. So do the lists the server sends: permission areas, ring strategies and phone menus, video layouts, quota
+  levels, reasons for duplicates and approvals, sending hints for campaigns, and what an invoice or e-invoice still needs.
+  Messages with a name in quotes are translated even when the name is German. German looks as before.
+- **Dialog "Send quote":** the title lost every "s" ("Angebot enden").
+
 ## [1.0.82] – 2026-12-20
 
 ### Added

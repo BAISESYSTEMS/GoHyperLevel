@@ -374,7 +374,7 @@ function Movements({ articles, places, onChange }: { articles: any[]; places: an
               {rows.map((m) => (
                 <tr key={m.id}>
                   <td className="muted small" style={{ whiteSpace: 'nowrap' }}>{dt(m.created_at)}</td>
-                  <td>{m.type_label}</td>
+                  <td>{tx(m.type_label)}</td>
                   <td>
                     <span className="mono">{m.sku}</span> {m.name}
                   </td>

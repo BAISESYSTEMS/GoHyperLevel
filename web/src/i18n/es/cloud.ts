@@ -449,4 +449,5 @@ export default {
   'Test an mich senden': 'Enviarme una prueba',
   'An {n} Einträge senden': 'Enviar a {n} entradas',
   'crm.kunde.de': 'crm.cliente.com',
+  'schreibgeschützt': 'solo lectura',
 } satisfies Catalog;

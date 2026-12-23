@@ -1032,4 +1032,6 @@ export default {
   '(direkt)': '(direct)',
   '(keins)': '(none)',
   '(unbekannt)': '(unknown)',
+  'Vertriebsgespräch': 'Sales call',
+  'Kundenservice': 'Customer service',
 } satisfies Catalog;

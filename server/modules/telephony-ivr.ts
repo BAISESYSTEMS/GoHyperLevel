@@ -108,7 +108,7 @@ export const telephonyIvrModule: Module = {
 
     // --- API: flows ------------------------------------------------------------------------------------------------------
     router.get('/api/telephony/ivr/meta', 'location', (ctx) => ({
-      node_types: NODE_TYPES.map((t) => ({ key: t, label: NODE_LABEL[t] })),
+      node_types: localizeData(NODE_TYPES.map((t) => ({ key: t, label: NODE_LABEL[t] })), dataLang(ctx.req), CALLS_TEXTS, ['label']),
       users: peopleOf(app, ctx.locationId, '').map((u) => ({ id: u.id, name: u.name })),
       groups: db.all('SELECT id, name, kind FROM call_groups WHERE location_id = ? ORDER BY name', ctx.locationId),
       schedules: db.all('SELECT id, name FROM call_schedules WHERE location_id = ? ORDER BY name', ctx.locationId),

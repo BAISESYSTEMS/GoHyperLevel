@@ -206,7 +206,7 @@ function TenantModal({ id, onClose, onChange }: { id: string; onClose: () => voi
           <div className="row">
             <div className="grow">
               <p>
-                <Badge tone={PHASE_TONE[x.phase] ?? 'gray'}>{x.phase_label}</Badge> {x.plan.name} · {x.plan.interval === 'year' ? tx('jährlich') : tx('monatlich')} · {x.billing === 'stripe' ? 'Stripe' : tx('ohne Stripe')}
+                <Badge tone={PHASE_TONE[x.phase] ?? 'gray'}>{tx(x.phase_label)}</Badge> {x.plan.name} · {x.plan.interval === 'year' ? tx('jährlich') : tx('monatlich')} · {x.billing === 'stripe' ? 'Stripe' : tx('ohne Stripe')}
               </p>
               <p className="muted small">
                 {x.email} {tx('· angelegt {v0}', { v0: d(x.created_at) })}
@@ -375,7 +375,7 @@ function Customers() {
                   <div className="muted small">{r.interval === 'year' ? tx('jährlich') : tx('monatlich')}</div>
                 </td>
                 <td>
-                  <Badge tone={PHASE_TONE[r.phase] ?? 'gray'}>{r.phase_label}</Badge> {r.cancel_at_period_end && <Badge tone="yellow">{tx('gekündigt')}</Badge>} {r.support && <Badge tone="purple">{tx('Support frei')}</Badge>}
+                  <Badge tone={PHASE_TONE[r.phase] ?? 'gray'}>{tx(r.phase_label)}</Badge> {r.cancel_at_period_end && <Badge tone="yellow">{tx('gekündigt')}</Badge>} {r.support && <Badge tone="purple">{tx('Support frei')}</Badge>}
                 </td>
                 <td className="nowrap">{r.mrr_cents ? money(r.mrr_cents) : '–'}</td>
                 <td className="nowrap">{d(r.status === 'trialing' ? r.trial_end : r.current_period_end)}</td>

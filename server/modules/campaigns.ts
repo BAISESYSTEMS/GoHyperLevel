@@ -4,6 +4,8 @@ import { parseJson, parseRows } from '../core/db.js';
 import { bad, notFound, str, type Ctx } from '../core/http.js';
 import { render } from '../core/template.js';
 import { id, now } from '../core/util.js';
+import { dataLang } from '../i18n/data.js';
+import { localizeLabels } from '../i18n/data/labels.js';
 import { contactVars, getContact } from '../services/contacts.js';
 import { sendToContact } from '../services/messaging.js';
 import { assertCampaignDesign, designPatch } from '../services/email-design.js';
@@ -128,29 +130,31 @@ export const campaignsModule: Module = {
     router.get('/api/campaigns', 'location', (ctx) =>
       parseRows(db.all('SELECT * FROM campaigns WHERE location_id = ? ORDER BY created_at DESC', ctx.locationId), CAMPAIGN_JSON).map((c) => ({ ...slim(c), stats: stats(c.id) })),
     );
+    /** The server's own sentences (results of a test, reputation, hints) in the web app's language. */
+    const view = <T>(ctx: Ctx, out: T): T => localizeLabels(out, dataLang(ctx.req), ['metric_label', 'note', 'skipped', 'decided_reason', 'text', 'tip', 'advice']);
     /** Speed, remaining messages with the time they need, and the hint for new senders. */
-    const throttleOf = (c: any, who: ListReader) => {
+    const throttleOf = (c: any, who: ListReader & Ctx) => {
       const loc = app.location(c.location_id)!;
       const st = stats(c.id);
       const remaining = c.status === 'sending' ? (st.pending ?? 0) : ['draft', 'scheduled'].includes(c.status) ? audience(app, c.location_id, c.filter, who).filter((x) => reachable(x, c.channel)).length : 0;
       const throttle = throttleInfo({ speed: c.speed_per_hour ?? null, defaultBatch: defaultBatchOf(loc), tickMs: tickLength(app.config.tickMs), remaining });
       // Counting stops at the "new sender" limit, so this stays cheap on big accounts.
       const sentTotal = db.get<{ n: number }>(`SELECT COUNT(*) n FROM (SELECT 1 FROM messages WHERE location_id = ? AND channel = 'email' AND direction = 'out' AND status IN ('sent', 'delivered', 'read') LIMIT 1000)`, c.location_id)!.n;
-      return { throttle, warmup: warmupAdvice({ channel: c.channel, sentTotal, remaining, perHour: throttle.per_hour }) };
+      return { throttle, warmup: view(who, warmupAdvice({ channel: c.channel, sentTotal, remaining, perHour: throttle.per_hour })) };
     };
     /** What the page needs besides the row: results of an A/B test, the follow-up, the warm-up plan and the reputation verdict. */
-    const extrasOf = (c: any) => ({
-      ab_results: c.ab?.enabled ? abResults(app, c) : null,
+    const extrasOf = (c: any, ctx: Ctx) => ({
+      ab_results: c.ab?.enabled ? view(ctx, abResults(app, c)) : null,
       resend_info: c.resend?.enabled
-        ? { ...c.resend, due_at: c.sent_at ? dueAt(c.resend, c.sent_at) : null, preview: c.status === 'sent' && c.resend.status === 'waiting' ? nonOpenerIds(app, c.id, c.location_id).length : null }
+        ? { ...view(ctx, c.resend), due_at: c.sent_at ? dueAt(c.resend, c.sent_at) : null, preview: c.status === 'sent' && c.resend.status === 'waiting' ? nonOpenerIds(app, c.id, c.location_id).length : null }
         : null,
       plan: app.services.mkWarmup?.state?.(c.location_id) ?? null,
-      reputation: c.channel === 'email' ? (app.services.mkReputation?.(c.location_id) ?? null) : null,
+      reputation: c.channel === 'email' ? view(ctx, app.services.mkReputation?.(c.location_id) ?? null) : null,
     });
     router.get('/api/campaigns/:id', 'location', (ctx) => {
       const c = get(ctx.locationId, ctx.params.id);
       if (!c) throw notFound();
-      return { ...c, stats: stats(c.id), audience: c.status === 'draft' ? audience(app, ctx.locationId, c.filter, ctx).length : undefined, ...throttleOf(c, ctx), ...extrasOf(c) };
+      return { ...c, stats: stats(c.id), audience: c.status === 'draft' ? audience(app, ctx.locationId, c.filter, ctx).length : undefined, ...throttleOf(c, ctx), ...extrasOf(c, ctx) };
     });
     /** Changes the speed of a campaign – also while it is sending (the new speed counts from now on). */
     router.put('/api/campaigns/:id/speed', 'location', (ctx) => {
@@ -323,7 +327,7 @@ export const campaignsModule: Module = {
     router.get('/api/campaigns/:id/ab', 'location', (ctx) => {
       const c = get(ctx.locationId, ctx.params.id);
       if (!c) throw notFound();
-      return abResults(app, c) ?? { enabled: false };
+      return view(ctx, abResults(app, c)) ?? { enabled: false };
     });
     /** While the test waits, the winner can be chosen at once (key) or the automatic decision can be taken now (no key). */
     router.post('/api/campaigns/:id/ab/winner', 'location', (ctx) => {
@@ -333,7 +337,7 @@ export const campaignsModule: Module = {
       const key = ctx.body?.key === undefined || ctx.body?.key === '' ? undefined : String(ctx.body.key);
       if (key && !c.ab.variants.some((v: { key: string }) => v.key === key)) throw bad('Unbekannte Variante');
       const r = releaseWinner(app, c, key ? 'manual' : 'auto', key);
-      return { ...r, ...abResults(app, get(ctx.locationId, c.id)) };
+      return { ...r, ...view(ctx, abResults(app, get(ctx.locationId, c.id))) };
     });
 
     // --- follow-up to non-openers ---------------------------------------------------------------------------------------
@@ -352,9 +356,9 @@ export const campaignsModule: Module = {
       if (ctx.body?.now === true) {
         if (c.status !== 'sent') throw bad('Die Erinnerung geht erst, wenn die Kampagne fertig versendet ist');
         const child = createResend(app, { ...c, resend: cfg });
-        return { ...extrasOf(get(ctx.locationId, c.id)), child_id: child };
+        return { ...extrasOf(get(ctx.locationId, c.id), ctx), child_id: child };
       }
-      return extrasOf(get(ctx.locationId, c.id));
+      return extrasOf(get(ctx.locationId, c.id), ctx);
     });
     router.delete('/api/campaigns/:id/resend', 'location', (ctx) => {
       const c = get(ctx.locationId, ctx.params.id);

@@ -21,6 +21,7 @@ import {
   type WorkflowDraft,
 } from '../services/wfai.js';
 import { dataLang, dataText } from '../i18n/data.js';
+import { LABEL_TEXTS } from '../i18n/data/labels.js';
 import { AI_PROBLEM_TEXTS } from '../i18n/data/status.js';
 import type { Tool } from './mcp.js';
 
@@ -237,7 +238,7 @@ export const wfaiModule: Module = {
         ready: !reason,
         reason: reason && dataText(reason, dataLang(ctx.req), AI_PROBLEM_TEXTS),
         provider: p ? { label: p.label, model: p.model, byok: !!p.connectionId } : { label: 'Claude', model: '', byok: false },
-        examples: EXAMPLES,
+        examples: EXAMPLES.map((x) => dataText(x, dataLang(ctx.req), LABEL_TEXTS)),
         limits: { per_hour: 20, attempts: ATTEMPTS, max_steps: LIMITS.steps },
       };
     });

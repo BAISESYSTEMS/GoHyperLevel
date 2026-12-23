@@ -3,6 +3,7 @@ import type { Module } from '../core/app.js';
 import { HttpError, bad, clampLimit, notFound, num, str, type Ctx } from '../core/http.js';
 import { isValidTz } from '../core/time.js';
 import { id, now } from '../core/util.js';
+import { dataLang, localizeErrors } from '../i18n/data.js';
 import { findContacts, getContact } from '../services/contacts.js';
 import { contactScopeClause, maskContactFields, mustConfigure, canConfigure, resolve } from '../services/record-access.js';
 import { DEFAULT_DAILY_LIMIT, MAX_DAILY_LIMIT, enroll, getSequence, meetingBooked, previewStep, replyReceived, senderMailbox, sequenceStats, stopContact, stopEnrollment, taskDone, runDue, type EnrollRow, type SeqRow } from '../services/sequence-engine.js';
@@ -262,7 +263,7 @@ export const sequencesModule: Module = {
       }
       if (!ids.size) throw bad('Keine Kontakte angegeben (contact_ids, tag oder smart_list_id)');
       const r = enroll(app, s, [...ids], { userId: senderOf(ctx), source: ctx.viaApiKey ? 'API' : String(b.source ?? 'manuell').slice(0, 40), dealId: typeof b.deal_id === 'string' ? b.deal_id : null });
-      return { enrolled: r.enrolled.length, skipped: r.skipped, contact_ids: r.enrolled };
+      return { enrolled: r.enrolled.length, skipped: localizeErrors(r.skipped, dataLang(ctx.req), ['reason']), contact_ids: r.enrolled };
     });
 
     router.get('/api/sequences/:id/enrollments', 'location', (ctx) => {

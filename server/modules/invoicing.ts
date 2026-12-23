@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import type { Module, App } from '../core/app.js';
 import { HttpError, bad, notFound, str, type RawResult } from '../core/http.js';
 import { sealSettings } from '../core/secrets.js';
-import { dataLang, dataText, type DataLang } from '../i18n/data.js';
+import { dataLang, dataText, localizeErrors, type DataLang } from '../i18n/data.js';
 import { STATUS_TEXTS } from '../i18n/data/status.js';
 import {
   RANGE_KEYS,
@@ -273,10 +273,10 @@ export const invoicingModule: Module = {
       const inv = mustInvoice(app, ctx.locationId, ctx.params.id);
       if (inv.finalised_at) throw new HttpError(409, `Die Rechnung ${inv.number} ist schon festgeschrieben`);
       const fin = await finaliseChecked(app, ctx.locationId, inv.id, { actor: actorOf(ctx), issued_at: ctx.body?.issued_at, adopt: false });
-      return invoiceOut(app, fin.invoice, { warnings: fin.warnings });
+      return localizeErrors(invoiceOut(app, fin.invoice, { warnings: fin.warnings }), dataLang(ctx.req), ['warnings']);
     });
 
-    router.get('/api/invoices/:id/precheck', 'location', (ctx) => precheck(app, ctx.locationId, ctx.params.id));
+    router.get('/api/invoices/:id/precheck', 'location', (ctx) => localizeErrors(precheck(app, ctx.locationId, ctx.params.id), dataLang(ctx.req), ['errors', 'warnings']));
 
     router.post('/api/invoices/:id/storno', 'location', async (ctx) => {
       const r = stornoInvoice(app, ctx.locationId, ctx.params.id, { reason: str(ctx.body?.reason, 'Grund', { max: 300 }), actor: actorOf(ctx) });
@@ -294,7 +294,7 @@ export const invoicingModule: Module = {
 
     router.post('/api/invoices/:id/credit-note', 'location', (ctx) => {
       const cn = createCreditNote(app, ctx.locationId, ctx.params.id, ctx.body ?? {}, actorOf(ctx));
-      return invoiceOut(app, cn);
+      return localizeErrors(invoiceOut(app, cn), dataLang(ctx.req), ['warnings']);
     });
 
     router.post('/api/invoices/:id/convert', 'location', (ctx) => {
@@ -318,7 +318,7 @@ export const invoicingModule: Module = {
       const out = invoicePdfOf(app, inv);
       return attachment(out.filename, 'application/pdf', out.pdf, ctx.query.get('download') !== '1');
     });
-    router.get('/api/invoices/:id/einvoice/check', 'location', (ctx) => einvoiceReport(app, mustInvoice(app, ctx.locationId, ctx.params.id), ctx.query.get('syntax') === 'ubl' ? 'ubl' : 'cii'));
+    router.get('/api/invoices/:id/einvoice/check', 'location', (ctx) => localizeErrors(einvoiceReport(app, mustInvoice(app, ctx.locationId, ctx.params.id), ctx.query.get('syntax') === 'ubl' ? 'ubl' : 'cii'), dataLang(ctx.req), ['problems']));
     router.get('/api/invoices/:id/xrechnung', 'location', (ctx) => {
       const inv = mustInvoice(app, ctx.locationId, ctx.params.id);
       const out = einvoiceOf(app, inv, ctx.query.get('syntax') === 'ubl' ? 'ubl' : 'cii');
@@ -358,7 +358,7 @@ export const invoicingModule: Module = {
       const cfg = billingSettings(app, ctx.locationId);
       const out: Record<string, any> = { format_ok: c.valid, vat_id: c.normalized, country: c.country, ...(c.valid ? {} : { reason: c.reason }), vies: null, vies_enabled: !!cfg.vies_check };
       if (c.valid && cfg.vies_check) out.vies = await viesCheck(app, c.normalized);
-      return out;
+      return localizeErrors(out, dataLang(ctx.req), ['reason']);
     });
 
     // --- settings: seller data, tax defaults and the number ranges ------------------------------------------------------------------------
