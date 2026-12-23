@@ -47,9 +47,9 @@ h3693	Kötüye kullanıma karşı sınırlar; özellik kilidi değil. Boş, sın
 h3694	Başarısız ödeme
 h3695	Ödeme başarısız olur; ardından uyarı ve e-postalar, ek süre, salt okunur, silme duyurusu ve silme gelir. Dışa aktarma sona kadar mümkündür; bu, sizin belirlediğiniz GDPR süresidir.
 h3696	Stripe için webhook adresi ve {brand} için gereken olaylar. Anahtarı Ajans → SaaS → Ayarlar altına girersiniz. {brand} fiyatları Stripe'ta kendisi oluşturur.
-h3697	Hukuki metinler
+h3697	Yasal metinler
 h3698	Genel şartlar, AVV, gizlilik ve künye; yer tutuculu, düzenlenebilir şablonlar olarak.
-h3699	**Hukuki metinler** seçeneğine tıklayın.
+h3699	**Yasal metinler** seçeneğine tıklayın.
 h3700	Metinleri yayınlama
 h3701	Şablonlar **hukuki danışmanlık değildir**, kontrol ettirin. Her değişiklik müşterilerin onaylaması gereken yeni bir sürüm olur. Onay, sürüm bazında kaydedilir.
 h3702	Metrikleri ve kurulum kontrol listesini okuma

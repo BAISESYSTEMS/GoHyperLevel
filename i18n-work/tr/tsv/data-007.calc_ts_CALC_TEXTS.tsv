@@ -13,7 +13,7 @@ d396	Tavan: en yüksek aylık fiyat (0 = tavan yok)
 d397	Yeni müşteri başına tek seferlik kurulum ücreti
 d398	Bu pakette müşteri başına ortalama kullanıcı (kullanıcı başına maliyetler için)
 d399	Bu pakette müşteri başına ortalama birim; 0 = müşteri ayarları (dağılım veya ortalama) geçerlidir
-d400	Bu paketin müşteri başına ek değişken maliyetleri (örn. White-Label uygulaması)
+d400	Bu paketin müşteri başına ek değişken maliyetleri (örn. white label uygulaması)
 d401	Paketle ilgili not (örn. “2–99 kullanıcı”, “5 müşteriye kadar”)
 d402	Yıllık ödeme
 d403	Yıllık peşin ödeyen müşterilerin oranı

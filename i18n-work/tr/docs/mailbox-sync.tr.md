@@ -37,7 +37,7 @@ zaten çalışıyorsa **redirect URI'ler kayıtlıdır**; posta da aynılarını
 | Google Cloud Console → Credentials → OAuth client'ınız (tür *Web application*) → *Authorized redirect URIs* | `https://<PGHL_BASE_URL>/oauth/google/callback` |
 | Microsoft Entra → App registration → Authentication → platform *Web* → *Redirect URIs* | `https://<PGHL_BASE_URL>/oauth/microsoft/callback` |
 
-Yayında bir ajans alan adı (white-label) varsa adresi aynı kartta ikinci URI olarak gösterilir; ikisini de kaydedin. Akış,
+Yayında bir ajans alan adı (white label) varsa adresi aynı kartta ikinci URI olarak gösterilir; ikisini de kaydedin. Akış,
 giriş yaptığınız adrese geri döner. Tarayıcı başka hiçbir adresi çağırmaz.
 
 Yalnızca **push** için (isteğe bağlı, aşağıya bakın) sunucudan sunucuya adresler vardır. Bunlar redirect URI **değildir**:

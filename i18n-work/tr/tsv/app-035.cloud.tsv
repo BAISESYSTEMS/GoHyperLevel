@@ -1,0 +1,98 @@
+a8258	silinir. İhtiyacınız olanları önceden dışa aktarın (Veriler ve hesap → Dışa aktarma, tüm hesaplar için geçerlidir).
+a8259	White label
+a8260	Hesabınız ve tüm müşteri hesapları için geçerlidir: sağlayıcının markası yerine ad, logo ve renk görünür.
+a8261	{name} için giriş alan adı
+a8262	Alan adı
+a8263	örn. crm.kunde.de – DNS sağlayıcınızda, sağlayıcınızın adresine giden bir CNAME kaydı oluşturun. Alan adı yönlenir yönlenmez sertifika otomatik gelir. Boş = kendi alan adı yok.
+a8264	Müşteri hesapları
+a8265	{max} müşteri hesabına kadar dahil (adil kullanım).
+a8266	Sınırsız müşteri hesabı – ek ücret olmadan.
+a8267	Her hesap tamamen ayrıdır; adil kullanım sınırları hesap başına geçerlidir.
+a8268	Yeni müşteri
+a8269	Hesap
+a8270	E-postalar
+a8271	Ana hesap
+a8272	HTTPS aktif
+a8273	DNS bekleniyor
+a8274	Henüz müşteri hesabı yok – ilkini oluşturun.
+a8275	Hesabı silme
+a8276	Silme talep edildi
+a8277	Hesabın silinmesini iste
+a8278	Aboneliğiniz hemen sona erer ve hesap salt okunur olur. Bir süre sonra
+a8279	tüm veriler kalıcı olarak silinir
+a8280	– kişiler, mesajlar, dosyalar, kullanıcılar
+a8281	ve tüm müşteri hesapları
+a8282	. O zamana kadar silmeyi geri alabilir ve her şeyi dışa aktarabilirsiniz.
+a8283	Yalnızca Google ile giriş yapıyorsanız bu alan boş kalır.
+a8284	Tüm verileriniz ZIP olarak: her tablo için bir JSON ve bir CSV dosyası (kişiler, görevler, mesajlar, faturalar …) ve yüklediğiniz dosyalar – şifreler ve anahtarlar olmadan. Bu, hesap salt okunur olsa bile her zaman mümkündür.
+a8285	Dışa aktarımı indir
+a8286	Destek erişimi
+a8287	{v0} tarihine kadar açık
+a8288	Varsayılan olarak sağlayıcıdan hiç kimse hesabınızı açamaz. Yardım isterseniz erişimi belirli bir süre için açın. Her erişim işlem günlüğünüzde yer alır (Ayarlar → İşlem günlüğü).
+a8289	Erişim izni
+a8290	Erişim verildi
+a8291	Erişim iptal edildi
+a8292	Erişimi şimdi iptal et
+a8293	Sözleşmeler
+a8294	Firmanızla yapılan veri işleme sözleşmesi (AVV), onayladığınız sürümüyle.
+a8295	AVV (PDF)
+a8296	AVV (HTML)
+a8297	Genel şartları (AGB) oku
+a8298	Gizlilik politikasını oku
+a8299	Onaylandı:
+a8300	Silme {v0} için planlandı. O zamana kadar geri alabilirsiniz.
+a8301	Aboneliğinizi sona erdirir ve bir süre sonra tüm verileri kalıcı olarak siler. Saklamak istediklerinizi önceden dışa aktarın.
+a8302	{email} bekleme listesinden silinsin mi? Bu işlem geri alınamaz.
+a8303	Yeni kayıtlar, ödemeler ve deneme süreleri kapalı; fiyat sayfası ve ana sayfa, planlanan paketleri ve bekleme listesi formunu gösterir. Mevcut müşteriler normal şekilde çalışmaya devam eder.
+a8304	Cloud açık: müşteriler /start adresinden kaydolur. Form kayıt kabul etmez; aşağıdaki liste korunur.
+a8305	Kayıtlar “{v0}” alt hesabının {form_id} formuna (PGHL_LANDING_LOCATION){v1} gider – orada rıza kanıtıyla birlikte kişi olarak durur. Burada yalnızca daha önce yerleşik listeye düşenler yer alır.
+a8306	çift onay (double opt-in) ile
+a8307	Kayıtlar aşağıdaki yerleşik listeye düşer: e-posta, isteğe bağlı ad ve paket, dil, zaman bilgisiyle rıza metni, IP yalnızca hash olarak. Liste kendisi asla e-posta göndermez.
+a8308	Formdaki gizlilik politikası linki: {privacy_url}
+a8309	Gizlilik politikası linki ayarlanmadı (PGHL_LANDING_PRIVACY_URL).
+a8310	Kayıtlar
+a8311	Henüz kararsız
+a8312	Ara (e-posta veya ad)
+a8313	Bekleme listesinde ara
+a8314	CSV dışa aktar
+a8315	Kayıt tarihi
+a8316	Rıza
+a8317	İngilizce
+a8318	İspanyolca
+a8319	Almanca
+a8320	Bekleme listesinde henüz kimse yok.
+a8321	Bilgi edinme ve silme (GDPR): Kayıtları tek tek silin; dışa aktarma ve her silme işlem günlüğünde yer alır. Yerleşik liste çift onay (double opt-in) olmadan toplar ve kendisi asla bir şey göndermez – açılış mesajını bir kez kendiniz gönderirsiniz, başka reklam olmadan.
+a8322	maliyet fiyatına
+a8323	Adil kullanım sınırına ulaşıldı –
+a8324	bunun üzeri maliyet fiyatından hesaplanır.
+a8325	daha fazlasına ihtiyacınız varsa lütfen bizimle iletişime geçin.
+a8326	Durum
+a8327	aktif
+a8328	kapalı
+a8329	Telefon
+a8330	Firma / ad
+a8331	Müşteriler ve white label
+a8332	Veriler ve hesap
+a8333	Cloud Team & Company
+a8334	1 saat
+a8335	24 saat
+a8336	7 gün
+a8337	30 gün
+a8338	alt hesap başına
+a8339	Logo adresi (https://…)
+a8340	Vurgu rengi (#rrggbb)
+a8341	örn. Pixel CRM
+a8342	Test {to} adresine gönderildi
+a8343	Açılış mesajı şimdi {n} kayda gönderilsin mi? Her kayıt mesajı tam olarak bir kez alır.
+a8344	{sent} gönderildi, {failed} başarısız
+a8345	{sent} gönderildi
+a8346	Açılış mesajı
+a8347	Cloud açıldığında her kayıt kendi dilinde bir kez e-posta alır: Cloud'un açıldığı bilgisi, seçilen paketle kayıt için bir buton ve kaydı silen bir link.
+a8348	{pending} bekliyor, {notified} zaten bilgilendirildi.
+a8349	Henüz mümkün değil: Cloud bekleme listesi modunda. Önce Stripe'ı kurun, sonra gönderin.
+a8350	Henüz mümkün değil: yeni kayıtlar duraklatıldı (Ayarlar).
+a8351	Henüz mümkün değil: e-posta gönderimi kurulmadı – sistem e-postalarının göndereni e-postaları yalnızca kaydediyor (“log”).
+a8352	Önizleme
+a8353	Önce e-posta gönderimini kurun
+a8354	Bana test gönder
+a8355	{n} kayda gönder
