@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { errorText } from '../server/i18n/errors-en.js';
 import { errorTextEs } from '../server/i18n/errors-es.js';
 import { localizeRunLog } from '../server/i18n/workflow-log.js';
+import { PAUSED_RESULT } from '../server/modules/workflow-pause.js';
 import { checkSyntax, evaluate } from '../server/services/expr.js';
 import { dateOp, numberOp } from '../server/services/formatters.js';
 import { whenText } from '../server/services/webinar-store.js';
@@ -58,6 +59,8 @@ describe('messages of formulas and conversions', () => {
   });
 });
 
+const told = (log: any[]) => log.map((l) => String(l.error ?? l.result ?? ''));
+
 describe('what a step says it did', () => {
   const say = (type: string, result: string) => (['en', 'es'] as const).map((lang) => localizeRunLog([{ type, result }], lang)[0].result);
 
@@ -95,6 +98,14 @@ describe('what a step says it did', () => {
     }
   });
 
+  it('a message to the team names its ways, in every mix', () => {
+    const ways = ['App (2)', 'Push (1)', 'E-Mail (2)', 'SMS (3)'];
+    for (let mix = 1; mix < 2 ** ways.length; mix++) {
+      const used = ways.filter((_, i) => mix & (2 ** i)).join(', ');
+      expect(say('notify_user', `Gemeldet über ${used}`), used).toEqual([`Reported by ${used.replace('E-Mail', 'email')}`, `Avisado por ${used.replace('E-Mail', 'correo')}`]);
+    }
+  });
+
   it('data stays as it is: names of tags, new values, the answer of an AI', () => {
     for (const [type, result] of [['add_tag', 'erreicht'], ['update_field', 'custom.antwort = ja'], ['update_field', 'custom.status = Rechnung erstellt'], ['agent_run', 'Lena: Notiz angelegt']]) expect(say(type, result), result).toEqual([result, result]);
     // … and inside a sentence of the server
@@ -102,6 +113,14 @@ describe('what a step says it did', () => {
     const line = { type: 'x', result: 'Aufgabe angelegt', input: { text: 'Aufgabe angelegt' }, output: 'Aufgabe angelegt', step: 's1' };
     expect(localizeRunLog([line], 'en')).toEqual([{ ...line, result: 'Task created' }]);
     expect(localizeRunLog([line], null)).toEqual([line]);
+  });
+
+  it('… but not what the engine says about such a step: it is paused, or a test run left it out', () => {
+    for (const type of ['add_tag', 'remove_tag', 'update_field', 'agent_run', 'mcp_tool']) {
+      const lines = [{ type, result: PAUSED_RESULT, skipped: true }, { type, result: 'Trockenlauf: nicht ausgeführt', dry: true, not_run: true }];
+      expect(told(localizeRunLog(lines, 'en')), type).toEqual(['Skipped: the step is paused', 'Dry run: not run']);
+      expect(told(localizeRunLog(lines, 'es')), type).toEqual(['Omitido: el paso está en pausa', 'Simulación: no ejecutado']);
+    }
   });
 });
 
@@ -124,7 +143,6 @@ describe('in the app', () => {
     { type: 'math', operation: 'add', a: 'fünf', b: '1', save_to: 'var.bad' },
     { type: 'code', code: 'process.exit(1)', save_to: 'var.bad' },
   ];
-  const told = (log: any[]) => log.map((l) => String(l.error ?? l.result ?? ''));
 
   it('the history of a workflow: the same run in German, English and Spanish', async () => {
     const { wf, run, log } = await runWorkflow(t, STEPS);
@@ -144,12 +162,14 @@ describe('in the app', () => {
   });
 
   it('the test run: what a step would do, and how many were not run', async () => {
-    const wf = (await t.api.post('/api/workflows', { name: 'Trockenlauf', trigger: { type: 'manual', config: {} }, steps: [...STEPS, { type: 'send_email', subject: 'Hallo', body: 'Text' }, { type: 'wait', amount: 2, unit: 'days' }] })).data;
+    const wf = (await t.api.post('/api/workflows', { name: 'Trockenlauf', trigger: { type: 'manual', config: {} }, steps: [...STEPS, { type: 'send_email', subject: 'Hallo', body: 'Text' }, { type: 'add_tag', tags: ['vip'] }, { type: 'update_field', field: 'city', value: 'Bonn', disabled: true }, { type: 'wait', amount: 2, unit: 'days' }] })).data;
     const run = async (h?: Record<string, string>) => (await t.api.post(`/api/workflows/${wf.id}/test-run`, {}, h)).data;
     const [de, en, es] = [await run(), await run(EN), await run(ES)];
     expect(told(de.log)).toContain('Trockenlauf: nicht ausgeführt');
     expect(told(en.log)).toContain('Dry run: not run');
     expect(told(es.log)).toContain('Simulación: no ejecutado');
+    expect(told(de.log)).toContain(PAUSED_RESULT);
+    expect(told(en.log)).toContain('Skipped: the step is paused');
     expect(de.summary.skipped).toBeGreaterThan(0);
     for (const x of [en, es]) {
       expect(x.summary).toEqual(de.summary);

@@ -26,7 +26,9 @@ function messageText(text: string, lang: DataLang): string {
   return known === text ? dataText(text, lang, CALLS_TEXTS) : known;
 }
 
-function resultText(type: unknown, text: string, lang: DataLang): string {
+function resultText({ type, result: text, skipped, not_run }: Record<string, any>, lang: DataLang): string {
+  // the engine's own words, whatever the step: it is paused, or a test run left it out
+  if (skipped || not_run) return dataText(text, lang, WORKFLOW_LOG_TEXTS);
   if (DATA_STEPS.has(String(type))) return text;
   if (ANSWER_STEPS.has(String(type))) return dataText(text, lang, WORKFLOW_ANSWER_TEXTS);
   const why = REASON.exec(text);
@@ -42,7 +44,7 @@ export function localizeRunLog<T extends Record<string, any>>(log: T[], lang: Da
   if (!lang) return log;
   return log.map((l) => ({
     ...l,
-    ...(typeof l.result === 'string' ? { result: resultText(l.type, l.result, lang) } : {}),
+    ...(typeof l.result === 'string' ? { result: resultText(l, lang) } : {}),
     ...(typeof l.error === 'string' ? { error: messageText(l.error, lang) } : {}),
   }));
 }
