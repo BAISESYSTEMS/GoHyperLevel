@@ -1,0 +1,333 @@
+a18470	Azienda
+a18471	Email e SMS
+a18472	Consegna email
+a18473	Canali
+a18474	Altri canali
+a18475	Telefonia
+a18476	Fatture
+a18477	Stripe e pagamenti
+a18478	Recensioni
+a18479	Live chat
+a18480	Assistente IA
+a18481	Strumenti IA
+a18482	Assistenza
+a18483	Posta in arrivo del team
+a18484	Campi e tag
+a18485	Custom Values
+a18486	Consenso e note legali
+a18487	API e webhook
+a18488	Provider IA (BYOK)
+a18489	Voce
+a18490	Memoria
+a18491	Importazione
+a18492	Migrazione
+a18493	Team
+a18494	Sub-account
+a18495	Account cloud
+a18496	Abbonamento e fatturazione
+a18497	Aspetto
+a18498	Il mio account
+a18499	Impostazioni
+a18500	Area sconosciuta.
+a18501	Nome dell'azienda
+a18502	Fuso orario
+a18503	Email (riceve le notifiche del team)
+a18504	Sito web
+a18505	URL del logo
+a18506	Indirizzo (note legali, fatture, piè di pagina delle email)
+a18507	Invio email
+a18508	Provider
+a18509	Solo salvataggio (test, nessun invio)
+a18510	SMTP (casella email propria)
+a18511	Casella connessa (Gmail / Outlook)
+a18512	Misura aperture e clic (pixel di tracciamento + link di reindirizzamento)
+a18513	Misura le aperture (inserisci il pixel di tracciamento)
+a18514	Misura le aperture delle email di servizio
+a18515	Senza pixel i clic restano misurabili. Email di servizio: fatture, preventivi, solleciti, email di appuntamenti e SEPA; le richieste di bot e proxy non contano mai.
+a18516	Misura aperture e clic
+a18517	vuoto = 587
+a18518	Mostra indirizzi
+a18519	Testo della richiesta
+a18520	Limita le aree
+a18521	App per cellulare e notifiche push
+a18522	Gratis con la casella che hai già: Hostinger Mail (smtp.hostinger.com:465), Gmail (smtp.gmail.com:587 + password per le app), Brevo gratuito (300/giorno)…
+a18523	Server SMTP
+a18524	Porta
+a18525	Utente
+a18526	Password
+a18527	Nome del mittente
+a18528	Email del mittente
+a18529	= utente
+a18530	Rispondi a (facoltativo)
+a18531	Invio SMS
+a18532	Gateway HTTP (ad es. il tuo telefono Android, gratis)
+a18533	Twilio (a pagamento per SMS)
+a18534	Opzione gratuita: app “SMS Gateway for Android” (sms-gate.app) su un vecchio cellulare, URL ad es. https://api.sms-gate.app/3rdparty/v1/message con utente/password presi dall'app.
+a18535	URL
+a18536	Utente (Basic Auth)
+a18537	Body JSON ({{to}}, {{body}})
+a18538	Account SID
+a18539	Auth Token
+a18540	Numero mittente
+a18541	Test a un'email o a +39…
+a18542	Solo salvato: è attivo il provider “Solo salvataggio”
+a18543	Test inviato ✓
+a18544	Invia test
+a18545	Messaggi in arrivo
+a18546	Per le risposte tramite gateway SMS o inoltro email (ad es. Cloudflare, ImprovMX): arrivano nelle Conversazioni.
+a18547	Webhook SMS
+a18548	Webhook email (JSON: from, subject, text)
+a18549	Profilo pubblico per le recensioni
+a18550	Google: Profilo dell'attività → “Chiedi recensioni” → copia il link
+a18551	Link per le recensioni
+a18552	Codice QR per il link delle recensioni
+a18553	Da quante stelle reindirizzare?
+a18554	Oggetto
+a18555	Com'è andata da {{location.name}}?
+a18556	Messaggio ({{review.url}} = link per le recensioni)
+a18557	Ciao {{contact.first_name|du}}, …{{review.url}}
+a18558	Offri la live chat sui siti web
+a18559	Titolo
+a18560	Messaggio di benvenuto
+a18561	Colore
+a18562	Chiedi nome ed email prima del primo messaggio
+a18563	Codice da incorporare in qualsiasi sito web (prima di </body>)
+a18564	Per i tuoi funnel basta la casella “Mostra live chat” nelle impostazioni del funnel. I messaggi arrivano nelle Conversazioni.
+a18565	Campi personalizzati
+a18566	Tutte le proprietà (aziende, opportunità, oggetti, gruppi) →
+a18567	ad es. budget
+a18568	Nome del campo
+a18569	Testo
+a18570	Più righe
+a18571	Numero
+a18572	Data
+a18573	Scelta
+a18574	Casella di controllo
+a18575	Crea campo
+a18576	Opzioni, separate da virgole
+a18577	Eliminare il campo? I valori restano salvati sul contatto.
+a18578	Tag
+a18579	Crea tag
+a18580	Admin
+a18581	Collaboratore
+a18582	tutti i sub-account
+a18583	Se perdi il cellulare
+a18584	Reimpostare la 2FA per {name}?
+a18585	2FA reimpostata
+a18586	Reimposta 2FA
+a18587	Eliminare l'utente?
+a18588	Modifica utente
+a18589	Nuovo utente
+a18590	Nuova password (vuoto = invariata)
+a18591	Ruolo
+a18592	Admin (tutto)
+a18593	Accesso a
+a18594	Aree
+a18595	I sub-account sono aziende/clienti separati con contatti, calendari e impostazioni propri, come in GHL. Illimitati e gratis.
+a18596	Cambia
+a18597	Eliminare “{name}” con TUTTI i dati?
+a18598	Nuovo sub-account
+a18599	Esporta
+a18600	Tutti i dati di questo sub-account in uno ZIP (tabelle in JSON e CSV, utenti, file)
+a18601	Backup
+a18602	Ogni giorno in automatico, si conservano gli ultimi 14.
+a18603	I backup automatici sono disattivati (PGHL_BACKUPS=0).
+a18604	I file caricati (immagini) si trovano inoltre nella cartella dei dati.
+a18605	Scarica ora
+a18606	Backup creato
+a18607	Crea backup sul server
+a18608	scarica
+a18609	Chiavi API
+a18610	Per Zapier/Make/n8n o per i tuoi script:
+a18611	verso
+a18612	ecc.
+a18613	Nome della chiave
+a18614	Integrazione
+a18615	Chiave
+a18616	Visibile solo ora, copiala:
+a18617	ultimo utilizzo: {date}
+a18618	Revocare la chiave?
+a18619	Per gli agenti IA: associa la chiave a un utente del team. L'agente può accedere solo alle aree di quell'utente e il registro mostra il suo nome.
+a18620	Permessi della chiave
+a18621	Intero sub-account
+a18622	come {name}
+a18623	permessi di {name}
+a18624	intero sub-account
+a18625	sola lettura
+a18626	Revoca
+a18627	Webhook in uscita
+a18628	Ogni evento (contact.created, form.submitted, appointment.booked…) come POST JSON al tuo indirizzo.
+a18629	Firma: header x-pghl-signature = sha256(secret + body).
+a18630	URL del webhook
+a18631	Crea webhook
+a18632	Secret:
+a18633	mai chiamato
+a18634	Migra da GoHighLevel
+a18635	Importa da GHL nel sub-account attuale contatti (con tag e campi personalizzati), pipeline, opportunità, calendari e appuntamenti. Puoi eseguirlo più volte: aggiorna invece di duplicare. Il token non viene salvato.
+a18636	In GHL, nel sub-account (non nell'agenzia): Settings → Private Integrations → “New integration”.
+a18637	Seleziona gli scope:
+a18638	Incolla qui il token (pit-…).
+a18639	Token Private Integration di GHL
+a18640	Verifica connessione
+a18641	Sub-account GHL
+a18642	scegli…
+a18643	Location ID di GHL (dall'URL di GHL: /location/<ID>/…)
+a18644	Mancano degli scope → aggiungili al token in GHL o usa un token del sub-account. Le parti mancanti vengono saltate.
+a18645	Avvia importazione
+a18646	In corso…
+a18647	Fatto ✅
+a18648	Errore: {error}
+a18649	Vai ai contatti
+a18650	Dispositivo sconosciuto
+a18651	Dispositivo
+a18652	Browser
+a18653	{browser} su {os}
+a18654	Dispositivi connessi
+a18655	questo dispositivo
+a18656	dal {date}
+a18657	Disconnesso
+a18658	Altri dispositivi disconnessi
+a18659	Disconnetti tutti gli altri
+a18660	Accesso a due fattori
+a18661	Codici di backup: conservali subito in un posto sicuro!
+a18662	Ogni codice funziona una sola volta, nel caso perdessi il cellulare.
+a18663	Protegge il tuo account con un codice generato da un'app (Google Authenticator, Authy, 1Password…).
+a18664	Configura 2FA
+a18665	1. Scansiona il codice QR con l'app di autenticazione:
+a18666	Codice QR
+a18667	Oppure inseriscilo manualmente:
+a18668	2. Inserisci il codice di 6 cifre visualizzato
+a18669	La 2FA è attiva
+a18670	Attiva
+a18671.one	{n} codice di backup rimasto.
+a18671.other	{n} codici di backup rimasti.
+a18672	Codice attuale (per cambiare)
+a18673	Password (solo per disattivare)
+a18674	Nuovi codici di backup
+a18675	Disattivare davvero l'accesso a due fattori?
+a18676	2FA disattivata
+a18677	Disattiva
+a18678	Cambia password
+a18679	Password attuale
+a18680	Nuova password
+a18681	Password cambiata
+a18682	Cambia
+a18683	Passkey salvata
+a18684	Passkey
+a18685	Accedi con impronta, volto o PIN del dispositivo, senza password. Una passkey vale per l'indirizzo su cui la crei ({host}).
+a18686	Rinominata
+a18687	sincronizzata
+a18688	creata {date}
+a18689	ultimo utilizzo {date}
+a18690	Rinomina
+a18691	Rimuovere la passkey “{name}”?
+a18692	Rimossa
+a18693	Nome (facoltativo)
+a18694	ad es. MacBook, iPhone
+a18695	Aggiungi passkey
+a18696	Questo browser non può creare passkey. Funziona con una versione recente di Chrome, Safari, Edge o Firefox.
+a18697	{provider} è collegato
+a18698	Accedi con
+a18699	La tua azienda ti fa accedere tramite “{provider}”.
+a18700	collegato {date}
+a18701	Disconnettere {provider} ({email})?
+a18702	Disconnesso
+a18703	Disconnetti
+a18704	Ancora nessun account collegato.
+a18705	Collega {provider}
+a18706	Finora accedi senza password. Se vuoi, puoi impostarne una.
+a18707	Imposta password
+a18708	Password salvata
+a18709	Le notifiche sono attive
+a18710	Le notifiche sono disattivate
+a18711	Notifiche
+a18712	attive
+a18713	disattivate
+a18714	Mostra istruzioni
+a18715	Notifiche su questo dispositivo
+a18716	Avvisami per (vale per tutti i tuoi dispositivi):
+a18717	Test inviato, arriva tra poco
+a18718	Invia notifica di prova
+a18719	Altri dispositivi con notifiche
+a18720	ultima consegna {date}
+a18721	Installa app
+a18722	Nuovi messaggi
+a18723	Sito web non raggiungibile / di nuovo online
+a18724	Attività (assegnate, in scadenza oggi)
+a18725	Pagamenti e acquisti
+a18726	Le mie segnalazioni e richieste (risposte, stato)
+a18727	Canvas: menzioni nei commenti
+a18728	Prima aggiungi alla schermata Home
+a18729	iPhone e iPad inviano notifiche solo alle app sulla schermata Home: Condividi → “Aggiungi alla schermata Home”, apri l'app da lì e tocca qui “Attiva notifiche”.
+a18730	Serve iOS 16.4 o successivo
+a18731	Le notifiche delle app web sono disponibili su iPhone e iPad da iOS/iPadOS 16.4. L'app funziona anche senza: vedrai i messaggi quando la apri.
+a18732	Questo browser non lo supporta
+a18733	Questo browser non supporta le notifiche push. Chrome, Edge, Firefox e Safari (app installata) sì.
+a18734	Le notifiche sono bloccate
+a18735	Apri Impostazioni di iOS → Notifiche → questa app e consenti le notifiche. Poi riapri questa pagina.
+a18736	Consenti le notifiche nelle impostazioni del sito nel browser (icona del lucchetto accanto all'indirizzo).
+a18737	Attiva notifiche
+a18738	Nuovi messaggi, attività e pagamenti vengono segnalati su questo dispositivo, anche con l'app chiusa. Un numero sull'icona dell'app indica cosa non hai ancora letto.
+a18739	Riconnetti dispositivo
+a18740	Le notifiche sono consentite, ma questo dispositivo non è (più) registrato in HyperLevel: succede dopo un aggiornamento di iOS o se hai effettuato l'accesso con un altro account.
+a18741	Connetti dispositivo
+a18742	Le notifiche sono attive
+a18743	Questo dispositivo riceve le notifiche. Con “Invia test” vedi come appaiono.
+a18744	Disconnettere “{name}”? Dopo, l'app su quel dispositivo dovrà accedere di nuovo.
+a18745	Dispositivo disconnesso
+a18746	App per cellulare
+a18747	App Android
+a18748	L'app Android non è ancora stata caricata.
+a18749	Vai all'app
+a18750	Dispositivi (app)
+a18751	Ancora nessun cellulare abbinato all'app: installa l'app e accedi da lì.
+a18752	abbinato {date}
+a18753	aperta come app
+a18754	nel browser
+a18755	Qui HyperLevel funziona come app dalla schermata Home: finestra propria, accesso sempre attivo, notifiche disponibili.
+a18756	Numero sull'icona dell'app: compare non appena le notifiche sono consentite.
+a18757	Numero sull'icona dell'app: questa versione di iOS non lo supporta.
+a18758	iPad: barra laterale, viste a due colonne, scorciatoie da tastiera (⌘/) e matita (Scribble) sono attive.
+a18759	Trascina una pagina dall'alto verso il basso per ricaricarla.
+a18760	Con un tocco lo aggiungi alla schermata Home e HyperLevel diventa un'app, con notifiche, numero sull'icona e senza barre del browser.
+a18761	HyperLevel si può installare come app su iPhone e iPad, senza App Store, con notifiche e numero sull'icona.
+a18762	Indirizzo da aprire su iPhone o iPad (in Safari):
+a18763	Mostra istruzioni illustrate
+a18764	Apri questa pagina in Safari (copia il link o usa “Apri in Safari” nel menu di questa app).
+a18765	Poi: Condividi → “Aggiungi alla schermata Home”.
+a18766	Tocca Condividi in alto a destra (quadrato con freccia verso l'alto).
+a18767	Tocca Condividi in basso (quadrato con freccia verso l'alto). Se non c'è, lo trovi sotto ⋯.
+a18768	Nel browser tocca Condividi (quadrato con freccia verso l'alto) o ⋯.
+a18769	Scorri verso il basso e scegli “Aggiungi alla schermata Home”.
+a18770	Lascia attivo “Apri come app web” e tocca “Aggiungi”.
+a18771	D'ora in poi apri l'app dalla schermata Home: solo lì ci sono notifiche e badge.
+a18772	Salvato, ma la sincronizzazione ha dato un errore: {error}
+a18773	Salvato e sincronizzato
+a18774	Errore di sincronizzazione: {error}
+a18775	Sincronizzazione: {created} nuovi, {updated} modificati, {deleted} eliminati, {pulled} acquisiti
+a18776	Disconnettere {calendar}? Gli appuntamenti già inseriti restano lì, ma non vengono più sincronizzati.
+a18777	Google Calendar
+a18778	Calendario Outlook
+a18779	connesso
+a18780	riconnetti
+a18781	Errore
+a18782	Ultima sincronizzazione {date}
+a18783	Non ancora sincronizzato
+a18784.one	{n} appuntamento inserito
+a18784.other	{n} appuntamenti inseriti
+a18785.one	{n} fascia occupata
+a18785.other	{n} fasce occupate
+a18786	{n} in attesa di un nuovo tentativo
+a18787	Riconnetti
+a18788	Sincronizza ora
+a18789	Blocca gli orari occupati di questi calendari
+a18790	principale
+a18791	Inserisci gli appuntamenti prenotati in
+a18792	Se li sposti o elimini lì, la modifica viene applicata anche qui.
+a18793	– non inserire –
+a18794	Per questi calendari di prenotazione
+a18795	Gli orari occupati bloccano le loro pagine di prenotazione, i loro appuntamenti finiscono nel tuo calendario.
+a18796	Ancora nessun calendario di prenotazione: vai in
+a18797	Calendari
+a18798	per crearne uno.
+a18799	Salva e sincronizza

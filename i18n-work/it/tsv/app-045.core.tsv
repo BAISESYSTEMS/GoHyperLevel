@@ -1,0 +1,189 @@
+a10347	Chiudi
+a10348	Altre azioni
+a10349	Vuoi continuare?
+a10350	Conferma
+a10351	Sì, continua
+a10352	OK
+a10353	Per confermare, digita “{word}”
+a10354	Rimuovi {tag}
+a10355	Tag + Invio
+a10356	Copia
+a10357	Copiato ✓
+a10358	Caricamento
+a10359	Segnaposto:
+a10360	campo
+a10361	fallback con
+a10362	a te
+a10363	Sconosciuto
+a10364	ora
+a10365	{n} min fa
+a10366	{n} h fa
+a10367	{n} g fa
+a10368	in attesa
+a10369	inviato
+a10370	consegnato
+a10371	letto
+a10372	salvato (non inviato)
+a10373	non riuscito
+a10374	non recapitabile
+a10375	segnalato come spam
+a10376	ricevuto
+a10377	spam (bloccato)
+a10378	Bozza
+a10379	connessione in corso
+a10380	squilla
+a10381	in corso
+a10382	con risposta
+a10383	persa
+a10384	Segreteria
+a10385	occupato
+a10386	nessuna risposta
+a10387	interrotta
+a10388	Ci sta mettendo più del solito: forse la connessione è debole.
+a10389	Ricarica
+a10390	Cancella i dati offline
+a10391	Impossibile avviare l'app
+a10392	Impossibile caricare quest'area: forse è appena uscita una nuova versione.
+a10393	Lingua: {name}
+a10394	Lingua
+a10395	Vale per te su tutti i dispositivi. Le aree non ancora tradotte restano per ora in tedesco.
+a10396	Sul canvas
+a10397	Disegna questo flusso come diagramma su una board Canvas
+a10398	Aggiungi a una board Canvas come card live
+a10399	Nuova board
+a10400	Workflow come diagramma sul canvas
+a10401	Metti sul canvas: {kind}
+a10402	Metti sul canvas
+a10403	Disegna trigger, passaggi e diramazioni come diagramma di flusso: il riquadro rimanda al workflow.
+a10404	La card mostra sempre lo stato attuale del record e lo apre con un doppio clic.
+a10405	Su quale board?
+a10406	+ Nuova board
+a10407	Nome della nuova board
+a10408	Attività
+a10409	Appuntamento
+a10410	Progetto
+a10411	Report
+a10412	aperto
+a10413	cliccato
+a10414	+{n} automatici
+a10415	Richieste automatiche, non una persona: Apple Mail precarica le immagini, il proxy immagini di Gmail le carica alla consegna, gli scanner di sicurezza controllano i link pochi secondi dopo l'invio. Non contano come apertura o clic e non avviano automazioni.
+a10416	Codice QR
+a10417	Codice QR: {title}
+a10418	Codice QR per {title}
+a10419	Scansiona con la fotocamera del cellulare
+a10420	Dimensione del file
+a10421	Piccola (256 px)
+a10422	Media (512 px)
+a10423	Grande (1024 px)
+a10424	Poster (2048 px)
+a10425	Colore
+a10426	I colori scuri si scansionano meglio.
+a10427	Troppo chiaro: il codice si scansiona male. Scegli un colore più scuro.
+a10428	Colore del codice QR
+a10429	Resistente (per adesivi, volantini e piccole stampe)
+a10430	Scarica PNG
+a10431	Scarica SVG
+a10432	Foglio di stampa
+a10433	Una pagina con intestazione, codice grande e link sotto: da appendere o esporre.
+a10434	Intestazione
+a10435	Testo sotto il codice
+a10436	Stampa il foglio
+a10437	Usando questo link sostieni lo sviluppo di HyperLevel: per te non cambia nulla.
+a10438	Link partner del gestore di questa installazione: per te non cambia nulla.
+a10439	Link partner: {hint}
+a10440	Link partner
+a10441	Crea un account su {name}
+a10442	Crea account
+a10443.one	{n} giorno
+a10443.other	{n} giorni
+a10444	{n} min
+a10445	{n} mln
+a10446	{n} mila
+a10448	Altro
+a10449	Nessun dato nel periodo.
+a10450	Totale
+a10451	Periodo precedente
+a10452	+ altre {n} (tabella)
+a10453	{label} (periodo precedente)
+a10454	Totale
+a10455	Solo le prime {n} righe: usa i filtri o “Top N”.
+a10456	Per le linee scegli un raggruppamento, meglio se una data (ad es. “Creato il · settimana”).
+a10457	Scegli un raggruppamento per questo grafico.
+a10458	Per le colonne in pila scegli due raggruppamenti (ad es. utente e stato).
+a10459	Le barre mostrano un solo raggruppamento: per due scegli “In pila” o “Colonne”.
+a10460	Per una heatmap scegli due raggruppamenti (ad es. giorno della settimana e ora).
+a10461	Funnel {label}
+a10462	 ({pct} della fase precedente)
+a10463	Heatmap {label}
+a10464	{n} pt.
+a10465	Periodo precedente: {value}
+a10466	Salva
+a10467	Salvato
+a10468	Annulla
+a10469	Elimina
+a10470	Eliminato
+a10471	Modifica
+a10472	Rimuovi
+a10473	Crea
+a10474	Creato
+a10475	Indietro
+a10476	Avanti
+a10477	Fatto
+a10478	Cerca
+a10479	Cerca…
+a10480	Tutti
+a10481	Nome
+a10482	Email
+a10483	Telefono
+a10484	Azienda
+a10485	Nota
+a10486	Stato
+a10487	Data
+a10488	Importo
+a10489	Descrizione
+a10490	Titolo
+a10491	Fonte
+a10492	Tag
+a10493	Contatto
+a10494	Contatti
+a10495	Password
+a10496	Invia
+a10497	Apri
+a10498	attivo
+a10499	disattivato
+a10500	scegli…
+a10501	Nessun risultato.
+a10502	Esci
+a10503	File più grande di 8 MB
+a10504	Scegli un'immagine dai caricamenti
+a10505	Scegli un file dai caricamenti
+a10506	Ancora nessun caricamento.
+a10507	https://… o carica
+a10508	Caricamento…
+a10509	Carica
+a10510	Dai caricamenti
+a10511	Immagine IA
+a10512	Testo
+a10513	Grassetto
+a10514	Corsivo
+a10515	Sottotitolo
+a10516	Intestazione piccola
+a10517	Lista
+a10518	Lista numerata
+a10519	Citazione
+a10520	Link
+a10521	Indirizzo del link (https://…)
+a10522	testo del link
+a10523	Video (YouTube, Vimeo, Loom, MP4)
+a10524	Link del video (YouTube, Vimeo, Loom o https://….mp4)
+a10525	Divisore
+a10526	Carica immagine
+a10527	Immagine dai caricamenti
+a10528	Testo (Markdown)
+a10529	Markdown: **grassetto**, *corsivo*, ## Intestazione, - Lista, [Link](https://…), ![Immagine](https://…) – una riga con solo un link YouTube/Vimeo diventa un video.
+a10530	Nome visualizzato
+a10531	+ Carica file
+a10532	PDF o immagine, max 8 MB: scaricabile solo dai membri con accesso.
+a10533	Spostato in posizione {n} di {total}
+a10534	I tasti freccia cambiano riquadro, Alt+Maiusc+frecce lo spostano.
+a10535	Reimposta ordine

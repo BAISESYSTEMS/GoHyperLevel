@@ -1,0 +1,201 @@
+a18809	Dashboard
+a18810	Board
+a18811	Area di lavoro
+a18812	Report
+a18813	Progetto
+a18814	Conversazioni
+a18815	Chiamate
+a18816	Calendario
+a18817	Contatti
+a18818	Aziende
+a18819	Oggetti
+a18820	Opportunità
+a18821	Vendite
+a18822	Attività
+a18823	Pianificazione progetti
+a18824	Registro ore
+a18825	Canvas
+a18826	Wiki
+a18827	Office
+a18828	Chat del team
+a18829	Ticket
+a18830	Knowledge base
+a18831	Sondaggi
+a18832	Campagne
+a18833	Automazioni
+a18834	Social Planner
+a18835	Video Studio
+a18836	Studio IA
+a18837	Attribuzione
+a18838	Annunci
+a18839	Lead scoring
+a18840	Webinar
+a18841	Da commento a DM
+a18842	Funnel e siti web
+a18843	AI Studio
+a18844	Moduli e sondaggi
+a18845	Corsi
+a18846	Quiz e certificati
+a18847	Community
+a18848	Fatture e preventivi
+a18849	Contratti
+a18850	Prodotti
+a18851	Pagamento a rate
+a18852	Solleciti
+a18853	SEPA
+a18854	Addebito diretto SEPA
+a18855	Negozio online
+a18856	Buoni regalo
+a18857	Affiliati
+a18858	Calcolatore utili
+a18859	Redditività
+a18860	Recensioni
+a18861	Contabilità
+a18862	Magazzino e acquisti
+a18863	Personale
+a18864	Agenti IA
+a18865	Officina
+a18866	Marketplace
+a18867	App
+a18868	Migrazione
+a18869	Academy
+a18870	Cestino
+a18871	Impostazioni
+a18872	Assistenza
+a18873	Marketing
+a18874	Pagine
+a18875	Fatturato
+a18876	Back office
+a18877	Cerca: contatti, opportunità…
+a18878	Cerca: contatti…
+a18879	Cerca: opportunità…
+a18880	Nessun accesso a quest'area.
+a18881	Solo per l'agenzia.
+a18882	Scegli un contatto a sinistra.
+a18883	Scegli una voce a sinistra.
+a18884	Pagina non trovata.
+a18885	Menu
+a18886	Progetto, pagina o sessione Claude (Ctrl+K)
+a18887	Vai
+a18888	Accedi per collegare un'app IA al tuo account.
+a18889	Espandi la barra laterale (Ctrl B)
+a18890	Riduci la barra laterale (Ctrl B)
+a18891	Agenzia
+a18892	Sub-account
+a18893	Nascondi di nuovo le aree nascoste
+a18894	Mostra tutte le aree
+a18895	Nascondi di nuovo
+a18896	Mostra tutte le aree (nascoste: {n})
+a18897	Mostra tutte le aree ({n})
+a18898	Aspetto
+a18899	Personalizza l'aspetto
+a18900	Idea
+a18901	In sviluppo
+a18902	Beta
+a18903	Live
+a18904	In pausa
+a18905	Archiviato
+a18906	Apri sessione Claude
+a18907	Sessioni Claude
+a18908	Apri attività Codex
+a18909	Attività Codex
+a18910	Cambia progetto
+a18911	Cerca progetto…
+a18912	{deals} opportunità · {tasks} attività
+a18913	Nuovi: {n}
+a18914	Nessun progetto trovato.
+a18915	Archiviati
+a18916	Tutti i progetti →
+a18917	Apri progetto
+a18918	In arrivo
+a18919	Pagina
+a18920	Preferito
+a18921	Preferiti
+a18922	Aperti di recente
+a18923	Email e SMS
+a18924	Consegna email
+a18925	Canali
+a18926	Telefonia
+a18927	Fatture
+a18928	Stripe e pagamenti
+a18929	Live chat
+a18930	Assistente IA
+a18931	Provider IA (BYOK)
+a18932	Voce
+a18933	Campi e tag
+a18934	API e webhook
+a18935	Importazione
+a18936	Team
+a18937	Il mio account
+a18938	Opportunità
+a18939	Modalità focus con {name}
+a18940	Rimuovi questa pagina dai preferiti
+a18941	Fissa questa pagina tra i preferiti
+a18942	Chiedi a {name}: “{q}”
+a18943	Rimuovi {name} dai preferiti
+a18944	Fissa {name} tra i preferiti
+a18945	Rimuovi dai preferiti
+a18946	Fissa tra i preferiti
+a18947	Cronologia: le mie ultime modifiche
+a18948	Annulla modifica
+a18949	Ripristina elementi eliminati
+a18950	Tutti i progetti
+a18951	Tutti i contatti
+a18952	Tutte le opportunità
+a18953	Tutte le attività
+a18954	Tutti i documenti e artefatti
+a18955	Vai a
+a18956	Pagina, impostazione, contatto, opportunità, progetto – oppure chiedi a {name}…
+a18957	↑↓ seleziona · Invio apri · ☆ preferito · Esc chiudi
+a18958	Home
+a18959	Messaggi
+a18960	Opportunità
+a18961	Menu principale
+a18962	Non letti: {n}
+a18963	Altro: menu completo
+a18964	Altro
+a18965	Altro: tutte le aree ({n})
+a18966	Ore
+a18967	Timer in corso: {title}
+a18968	Ferma timer
+a18969.one	{n} notifica non letta
+a18969.other	{n} notifiche non lette
+a18970	Notifiche
+a18971	Segna tutte come lette
+a18972	Nessuna novità. Qui compaiono menzioni, assegnazioni e scadenze.
+a18973	Modifica annullata
+a18974	Modifica
+a18975	Ripeti
+a18976	Annulla modifica
+a18977	Chiudi avviso
+a18978	Cronologia: le mie ultime modifiche ({key}+Z annulla l'ultima)
+a18979	Apri cronologia
+a18980	Cronologia
+a18981	Ctrl
+a18982	Apri {name} ({key}+J)
+a18983	Apri {name}
+a18984	Fissa {name} nel menu
+a18985	Fissa nel menu
+a18986	Feedback: segnala errori, richieste, novità
+a18987	Segnala un errore, lista dei desideri, novità (Ctrl+Maiusc+F)
+a18988	Feedback
+a18989	Segnala un errore
+a18990	Qualcosa non funziona?
+a18991	Invia una richiesta
+a18992	Un'idea per una nuova funzione
+a18993	Fai una domanda
+a18994	Ti risponde il team
+a18995	Le mie segnalazioni
+a18996	Aperte: {n}
+a18997	Stato e risposte
+a18998	Lista dei desideri
+a18999	Vota cosa arriverà dopo
+a19000	Novità
+a19001	Nuove funzioni e correzioni di errori
+a19002	nuovo
+a19003	Demo: i dati vengono reimpostati ogni giorno.
+a19004	È tutto inventato: email, SMS, WhatsApp, post social e pagamenti vengono solo registrati, mai inviati.
+a19005	Demo: i dati vengono reimpostati ogni giorno
+a19006	Apri la demo
+a19007	Compila i campi
+a19008	Versione di questa installazione

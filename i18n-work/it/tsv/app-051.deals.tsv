@@ -1,0 +1,110 @@
+a11128	vinta
+a11129	persa
+a11130	abbandonata
+a11131	Nuova
+a11132	In lavorazione
+a11133	Vinta
+a11134	Pipeline salvata
+a11135	Modifica pipeline
+a11136	Nuova pipeline
+a11137	Eliminare la pipeline con tutte le opportunità?
+a11138	Fasi
+a11139	Numero a destra: probabilità di vincita in % per la previsione (vuoto = automatico).
+a11140	Probabilità di chiusura per la previsione di fatturato ponderata (report)
+a11141	Probabilità in %
+a11142	Su
+a11143	Giù
+a11144	Nuova fase
+a11145	Fase
+a11146	Motivi della perdita
+a11147	Un motivo per riga, da scegliere quando si imposta “Persa” (vuoto = lista predefinita).
+a11148	Prezzo troppo alto\nNessun budget\nScelto un concorrente
+a11149	Scegli un motivo della perdita
+a11150	Nuova opportunità
+a11151	Eliminare?
+a11152	scegli un altro
+a11153	Cercane uno esistente o creane uno nuovo qui sotto
+a11154	Cerca contatto…
+a11155	Nome (nuovo)
+a11156	Email (nuova)
+a11157	Contatto:
+a11158	Nome (facoltativo)
+a11159	Valore
+a11160	Risulta dalle voci (totale netto)
+a11161	Valuta
+a11162	Chiusura prevista
+a11163	Per la previsione di fatturato per mese
+a11164	Aperta
+a11165	Persa
+a11166	Abbandonata
+a11167	Motivo della perdita (obbligatorio)
+a11168	Scegli un motivo…
+a11169	Altro motivo…
+a11170	Descrivi in breve perché l'opportunità è andata persa
+a11171	Motivo della perdita personalizzato
+a11172	Aziende e collegamenti
+a11173	Nessuna pipeline.
+a11174	Opportunità
+a11175	Pipeline
+a11176	Opportunità
+a11177	Cerca opportunità
+a11178	Chiusura {date}
+a11179	scaduta
+a11180	Motivo: {reason}
+a11181	Opportunità “{name}”
+a11182	Espandi fase {name}
+a11183	Comprimi fase {name}
+a11184	Espandi
+a11185	Comprimi
+a11186.one	{n} opportunità
+a11186.other	{n} opportunità
+a11187	Larghezza della fase {name}
+a11188	Trascina per cambiare la larghezza, fai doppio clic per reimpostarla
+a11189	Ordine salvato
+a11190	Ordina pipeline
+a11191	Trascina o sposta con le frecce: l'ordine vale per tutti nel sub-account.
+a11192.one	{n} aperta
+a11192.other	{n} aperte
+a11193	Sposta {name} più in alto
+a11194	Sposta {name} più in basso
+a11195	Colore della fase nella board
+a11196	Vista
+a11197	Board
+a11198	Lista
+a11199	Responsabile
+a11200	Motivo della perdita
+a11201	Modificata
+a11202	Creata
+a11203	Nella fase dal
+a11204	sì
+a11205	no
+a11206	Nessuno
+a11207	Fase modificata
+a11208	Responsabile modificato
+a11209	Tag aggiunto
+a11210	Tag rimosso
+a11211.one	Eliminare {n} opportunità?
+a11211.other	Eliminare {n} opportunità?
+a11212	Eliminazione eseguita: puoi annullare dalla cronologia
+a11213	Tutte le opportunità
+a11214	Filtri ({n})
+a11215	Filtri
+a11216	Colonne
+a11217	Esporta CSV
+a11218	le prime 2.000: restringi i filtri
+a11219	Cambia fase…
+a11220	Cambia la fase delle opportunità selezionate
+a11221	Responsabile…
+a11222	Responsabile delle opportunità selezionate
+a11223	Tag
+a11224	Tag
+a11225	Tag per i contatti delle opportunità selezionate
+a11226	Nessuna opportunità per questi filtri.
+a11227	Ancora nessuna opportunità.
+a11228	Opportunità
+a11229	Contatto
+a11230	Email
+a11231	Telefono
+a11232	Azienda
+a11233	Fonte
+a11234	Voci, preventivi e note

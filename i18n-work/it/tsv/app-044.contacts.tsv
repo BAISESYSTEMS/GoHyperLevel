@@ -1,0 +1,202 @@
+a10148	Nome
+a10149	Cognome
+a10150	Sito web
+a10151	Indirizzo
+a10152	CAP
+a10153	Città
+a10154	Paese
+a10155	Compleanno
+a10156	aperta
+a10157	vinta
+a10158	persa
+a10159	abbandonata
+a10160	confermato
+a10161	annullato
+a10162	presente
+a10163	assente
+a10164	bloccato
+a10165	Contatto salvato
+a10166	Nuovo contatto
+a10167	Importa contatti (CSV)
+a10168	Importa
+a10169	{created} nuovi, {updated} aggiornati, {skipped} saltati.
+a10170	Consenso:
+a10171	le email di conferma vengono inviate
+a10172	registrato come comprovato
+a10173	registrato come dati preesistenti senza prova
+a10174.one	{n} contatto
+a10174.other	{n} contatti
+a10175	Colonne riconosciute: {list}
+a10176	Riga di intestazione con ad es. First name, Last name, Email, Phone, Company, Tags (nomi delle colonne in inglese o tedesco). Le esportazioni da GHL vengono riconosciute. Email e numeri di telefono doppi vengono uniti.
+a10177	File
+a10178	…o incolla
+a10179	First name,Last name,Email
+a10180	Assegna a tutti questi tag (separati da virgole)
+a10181	Avvia i workflow (ad es. email di benvenuto)
+a10182.one	{n} contatto aggiornato
+a10182.other	{n} contatti aggiornati
+a10183	{n} selezionati
+a10184	Tag
+a10185	Aggiungi a un workflow…
+a10186	{n} aggiunti
+a10187	Avvia
+a10188	Non disturbare
+a10189.one	Eliminare {n} contatto?
+a10189.other	Eliminare {n} contatti?
+a10190	Importa
+a10191	Esporta
+a10192	Nome, email, telefono, azienda…
+a10193	Cerca contatti
+a10194	Tutti i tag
+a10195	Seleziona tutto
+a10196	Lead score
+a10197	Health
+a10198	Scegli
+a10199	Creato
+a10200	Crea il primo contatto
+a10201	Nessun contatto trovato.
+a10202	Pagina {page} di {pages}
+a10203	Il contatto ha “Non disturbare”. Inviare comunque?
+a10204	Non inviato: {error}
+a10205	Salvato (nessun provider di invio configurato)
+a10206	Inviato
+a10207	Chat
+a10208	SMS
+a10209	Inserisci modello…
+a10210	Oggetto
+a10211	Risposta nella chat del sito web
+a10212	Messaggio a {to}
+a10213	(nessuna email)
+a10214	SMS a {to}
+a10215	(nessun numero)
+a10216	Messaggio
+a10217	{chars} caratteri · {sms} SMS
+a10218	I segnaposto come {{contact.first_name}} qui non funzionano: solo in workflow/campagne.
+a10219	Contatto cancellato ai sensi del GDPR
+a10220	Cancella contatto (GDPR)
+a10221	Elimina definitivamente
+a10222	Cancella {name} in tutte le aree: messaggi, appuntamenti, moduli e file caricati, ticket, community, corsi, dati di affiliazione, tracciamento. L'operazione non si può annullare.
+a10223	Fatture, contratti firmati e solleciti inviati vengono conservati (obbligo di legge), così come progetti, retainer e piani rateali, solo senza collegamento al contatto.
+a10224	Per confermare, inserisci l'indirizzo email
+a10225	Per confermare, inserisci l'ID del contatto
+a10226	Creato {date} · Fonte: {source}
+a10227	Tutti i dati salvati su questa persona in un file (art. 15 GDPR)
+a10228	Accesso ai dati (GDPR)
+a10229	Cancella in tutte le aree (art. 17 GDPR)
+a10230	Cancellazione GDPR
+a10231	Eliminare definitivamente il contatto?
+a10232	Dati di contatto
+a10233	Non disturbare (nessuna campagna/workflow)
+a10234	Aggiungi a un workflow
+a10235	Scegli un workflow…
+a10236	Aggiunto
+a10237	Avvia
+a10238	Richiesta di recensione inviata
+a10239	Richiedi recensione
+a10240	Servizio
+a10241	Fattura
+a10242	Attività recenti
+a10243	Messaggi ({n})
+a10244	Note ({n})
+a10245	Attività ({n})
+a10246	Consenso
+a10247	Ancora nessun messaggio.
+a10248	Nota…
+a10249	Automazione
+a10250	Nuova attività
+a10251	Scadenza
+a10252	entro {date}
+a10253	Opportunità
+a10254	Crea opportunità
+a10255	Nessuna.
+a10256	Appuntamenti
+a10257	Aziende e collegamenti
+a10258	Azienda: –
+a10259	Azienda (nome/dominio)
+a10260	Azienda: settore
+a10261	Azienda: fase
+a10262	Azienda: dimensione
+a10263	Azienda: città
+a10264	Azienda: paese
+a10265	tutti
+a10266	Valore
+a10267	Iscritto
+a10268	Lead
+a10269	MQL
+a10270	SQL
+a10271	Opportunità
+a10272	Cliente
+a10273	Promotore
+a10274	Altro
+a10275	Score: da {label} ({min})
+a10276	Score: con punti
+a10277	Score: tutti
+a10278	Buono
+a10279	Medio
+a10280	Critico
+a10281	Health score {score}/100 · {label}
+a10282	Health: tutti
+a10283	Health: buono
+a10284	Health: medio
+a10285	Health: critico
+a10286	Tutte le fonti
+a10287	(diretto)
+a10288	(nessuno)
+a10289	(sconosciuto)
+a10290	(senza origine)
+a10291	Tutte le campagne
+a10292	Primo o ultimo
+a10293	Primo contatto
+a10294	Ultimo contatto
+a10295	Filtra per tag
+a10296	Filtra per azienda
+a10297	Crea attività
+a10298	Altri filtri
+a10299	Altro
+a10300	Workflow e sequenze
+a10301	Altro sul contatto
+a10302	Nascondi segnali
+a10303	Come si calcola il valore?
+a10304	nessun dato
+a10305	Ticket aperti
+a10306	Ticket scaduti (SLA)
+a10307	Ultima soddisfazione (CSAT)
+a10308	Ultimo NPS
+a10309	Giorni dall'ultima attività
+a10310	Fatture scadute
+a10311	Stato opportunità
+a10312	Engagement email (aperture/clic)
+a10313	({n} aperti)
+a10314	Nessun ticket.
+a10315	Sondaggi
+a10316	Assistenza
+a10317	NPS
+a10318	Affiliato {ref}
+a10319	Origine
+a10320	Cronologia ({n})
+a10321	Visita
+a10322	Modulo
+a10323	Appuntamento
+a10324	Acquisto
+a10325	da {referrer}
+a10326	Nessun dato, ad es. perché importato, creato a mano o senza consenso.
+a10327	Follow-up
+a10328	Nascondi contatti rimandati
+a10329	Mostra anche i rimandati
+a10330	Solo rimandati
+a10331	Follow-up in scadenza
+a10332	Follow-up impostato
+a10333	in scadenza
+a10334	rimandato
+a10335	di {name}, {date}
+a10336	API
+a10337	Follow-up completato
+a10338	Completato
+a10339	Rimanda il contatto fino a una data: sparisce dalla lista e ricompare da solo (o appena risponde).
+a10340	Follow-up il
+a10341	Rimanda
+a10342	3 giorni
+a10343	1 settimana
+a10344	1 mese
+a10345	Perché? (facoltativo)
+a10346	Nota per il follow-up
