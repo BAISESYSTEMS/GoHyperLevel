@@ -11,8 +11,7 @@
 
 <h3>Your entire business stack in one open-source app.<br>Free for everyone. Self-hosted. Yours forever.</h3>
 
-<p>CRM, funnels & websites, unified inbox, automations, an AI business developer, courses & communities, helpdesk, invoices –<br>
-the tools solopreneurs, agencies and small businesses rent for hundreds a month, <b>in one app on your own server, with unlimited users and 0 € per seat.</b></p>
+<p>CRM, funnels & websites, unified inbox, automations, an AI business developer, courses & communities, helpdesk, invoices – the tools solopreneurs, agencies and small businesses rent for hundreds a month, <b>in one app on your own server, with unlimited users and 0 € per seat.</b></p>
 
 <p>
   <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-2563eb?style=for-the-badge"></a>
@@ -168,7 +167,7 @@ PGHL_DATA_DIR=./demo-data npm start     # http://localhost:4700 · demo@example.
 ```
 
 <p>
-  <a href="https://render.com/deploy?repo=https://github.com/BAISESYSTEMS/GoHyperLevel"><img src="https://render.com/images/deploy-to-render-button.svg" alt="Deploy to Render" height="32"></a>
+  <a href="https://render.com/deploy?repo=https://github.com/BAISESYSTEMS/GoHyperLevel"><img src="https://img.shields.io/badge/Deploy_to-Render-475569?style=for-the-badge&logo=render&logoColor=white" alt="Deploy to Render"></a>
 </p>
 
 More ways to deploy – Coolify, Railway, Render, Hostinger, plain Node: **[docs/deploy](docs/deploy/README.md)**.
