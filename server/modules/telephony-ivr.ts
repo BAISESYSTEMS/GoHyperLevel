@@ -32,6 +32,8 @@ import { recordNotice, telephonyConfig, type CallRouteInput, type Config } from 
 import { audioOf, audioUrl, type AudioRow } from './telephony-audio.js';
 import { peopleOf } from '../services/team-people.js';
 import type { RouteHandler } from './telephony-numbers.js';
+import { dataLang, dataText, localizeData, type DataLang } from '../i18n/data.js';
+import { CALLS_TEXTS } from '../i18n/data/calls.js';
 
 /**
  * Telephone menu (IVR): a visual flow of steps – greeting with keys, business-hours and holiday schedules, announcements,
@@ -155,30 +157,31 @@ export const telephonyIvrModule: Module = {
       if (Number.isNaN(at.getTime())) throw bad('Zeitpunkt ungültig');
       const keys = (Array.isArray(b.keys) ? b.keys : []).slice(0, 30).map((k: unknown) => String(k ?? '').slice(0, 1));
       const cfg = telephonyConfig(app, ctx.locationId);
-      return simulate(r.flow, { keys, at, tz: loc.timezone, schedules: schedules(ctx.locationId), defaultOpen: isOpen(cfg.s.hours_mode, cfg.s.hours, loc.timezone, at) });
+      const run = simulate(r.flow, { keys, at, tz: loc.timezone, schedules: schedules(ctx.locationId), defaultOpen: isOpen(cfg.s.hours_mode, cfg.s.hours, loc.timezone, at) });
+      return localizeData(run, dataLang(ctx.req), CALLS_TEXTS, ['note']);
     });
 
     // --- API: schedules ----------------------------------------------------------------------------------------------------
-    const schedOut = (r: { id: string; name: string; data: string; created_at: string; updated_at: string }, tz: string) => {
+    const schedOut = (r: { id: string; name: string; data: string; created_at: string; updated_at: string }, tz: string, lang: DataLang | null) => {
       const s = { ...defaultSchedule(), ...JSON.parse(r.data) } as Schedule;
-      return { id: r.id, name: r.name, ...s, state_now: scheduleState(s, tz), created_at: r.created_at, updated_at: r.updated_at };
+      return { id: r.id, name: r.name, ...s, state_now: localizeData(scheduleState(s, tz), lang, CALLS_TEXTS, ['reason']), created_at: r.created_at, updated_at: r.updated_at };
     };
     router.get('/api/telephony/schedules', 'location', (ctx) => {
       const tz = app.location(ctx.locationId)!.timezone;
-      return db.all<any>('SELECT * FROM call_schedules WHERE location_id = ? ORDER BY name', ctx.locationId).map((r) => schedOut(r, tz));
+      return db.all<any>('SELECT * FROM call_schedules WHERE location_id = ? ORDER BY name', ctx.locationId).map((r) => schedOut(r, tz, dataLang(ctx.req)));
     });
     router.get('/api/telephony/schedules/holidays', 'location', (ctx) => {
       const year = Math.min(2100, Math.max(2000, Math.round(Number(ctx.query.get('year') ?? new Date().getFullYear()))));
       const state = String(ctx.query.get('state') ?? '').toUpperCase();
       if (state && !STATES.some(([c]) => c === state)) throw bad('Bundesland unbekannt');
-      return { year, state, holidays: [...germanHolidays(year, state)].sort().map(([date, name]) => ({ date, name })) };
+      return { year, state, holidays: [...germanHolidays(year, state)].sort().map(([date, name]) => ({ date, name: dataText(name, dataLang(ctx.req), CALLS_TEXTS) })) };
     });
     router.post('/api/telephony/schedules', 'location', (ctx) => {
       const name = str(ctx.body?.name, 'Name', { required: true, max: 80 });
       const data = cleanSchedule(ctx.body ?? {});
       const row = { id: id(), location_id: ctx.locationId, name, data, created_at: now(), updated_at: now() };
       db.insert('call_schedules', row);
-      return schedOut(db.get<any>('SELECT * FROM call_schedules WHERE id = ?', row.id), app.location(ctx.locationId)!.timezone);
+      return schedOut(db.get<any>('SELECT * FROM call_schedules WHERE id = ?', row.id), app.location(ctx.locationId)!.timezone, dataLang(ctx.req));
     });
     router.put('/api/telephony/schedules/:id', 'location', (ctx) => {
       const r = db.get<any>('SELECT * FROM call_schedules WHERE id = ? AND location_id = ?', ctx.params.id, ctx.locationId);
@@ -186,7 +189,7 @@ export const telephonyIvrModule: Module = {
       const patch: Record<string, unknown> = { data: cleanSchedule(ctx.body ?? {}, { ...defaultSchedule(), ...JSON.parse(r.data) }), updated_at: now() };
       if (ctx.body?.name !== undefined) patch.name = str(ctx.body.name, 'Name', { required: true, max: 80 });
       db.update('call_schedules', r.id, patch, ctx.locationId);
-      return schedOut(db.get<any>('SELECT * FROM call_schedules WHERE id = ?', r.id), app.location(ctx.locationId)!.timezone);
+      return schedOut(db.get<any>('SELECT * FROM call_schedules WHERE id = ?', r.id), app.location(ctx.locationId)!.timezone, dataLang(ctx.req));
     });
     router.delete('/api/telephony/schedules/:id', 'location', (ctx) => {
       const r = db.get<any>('SELECT * FROM call_schedules WHERE id = ? AND location_id = ?', ctx.params.id, ctx.locationId);

@@ -233,8 +233,8 @@ function Dialog({ mode, workflowId, dirty, onClose, onApplied }: { mode: 'create
           </p>
           <div className="cr-chips" data-tour="wfai-examples">
             {st.examples.map((x: string) => (
-              <button key={x} type="button" className="cr-chip" onClick={() => setPrompt(x)}>
-                {x}
+              <button key={x} type="button" className="cr-chip" onClick={() => setPrompt(t(x))}>
+                {t(x)}
               </button>
             ))}
           </div>

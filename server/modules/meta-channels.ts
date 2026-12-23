@@ -5,6 +5,8 @@ import { render } from '../core/template.js';
 import { id, normalizePhone, now, token } from '../core/util.js';
 import { getContact, logActivity, upsertContact, type Contact } from '../services/contacts.js';
 import { getOrCreateConversation } from '../services/messaging.js';
+import { dataLang } from '../i18n/data.js';
+import { localizeTest } from '../i18n/data/channels.js';
 import {
   CHANNEL_LABEL,
   DEFAULT_GRAPH_VERSION,
@@ -846,7 +848,7 @@ export const metaChannelsModule: Module = {
       }
       if (!Object.keys(res).length) throw bad('Noch kein Kanal vollständig eingetragen (ID + Token)');
       if (!a.app_secret) res.webhook = { ok: false, error: 'App-Secret fehlt – ohne es werden eingehende Nachrichten abgelehnt' };
-      return { results: res, settings: out(account(ctx.locationId)!) };
+      return { results: localizeTest(res, dataLang(ctx.req)), settings: out(account(ctx.locationId)!) };
     });
 
     /** Subscribes the app to the WhatsApp account (with this sub-account's webhook address) and every Facebook page. */
@@ -877,7 +879,7 @@ export const metaChannelsModule: Module = {
         }
       }
       if (!Object.keys(res).length) throw bad('Noch kein Kanal vollständig eingetragen (ID + Token)');
-      return { results: res };
+      return { results: localizeTest(res, dataLang(ctx.req)) };
     });
 
     // --- workflows + MCP ----------------------------------------------------------------

@@ -4,6 +4,8 @@ import { addDaysYmd, ymdInTz } from '../core/time.js';
 import { id, now } from '../core/util.js';
 import { cleanSpec, type AdSpec } from '../services/ads-manager.js';
 import { applyStatus, campaignOut, decide, localOf, mustCampaign, publish, refreshRemote, review, spend, type CampaignRow } from '../services/ads-ops.js';
+import { dataLang } from '../i18n/data.js';
+import { localizeReview } from '../i18n/data/ads.js';
 import { PLATFORMS, activity, audit, canManage, connected, googleCreds, loadConnection, maxDailyBudget, metaCreds, type Platform } from '../services/ads-store.js';
 
 /**
@@ -114,11 +116,11 @@ export const adsCampaignsModule: Module = {
 
     // --- review & drafts --------------------------------------------------------------------------------------------
     /** The review screen for a spec that is not saved yet (the wizard calls it on its last step). */
-    router.post('/api/ads/review', 'location', (ctx) => review(app, ctx.locationId, specFrom(ctx.body)));
+    router.post('/api/ads/review', 'location', (ctx) => localizeReview(review(app, ctx.locationId, specFrom(ctx.body)), dataLang(ctx.req)));
 
     router.get('/api/ads/campaigns/:id/review', 'location', (ctx) => {
       const c = mustCampaign(app, ctx.locationId, ctx.params.id);
-      return review(app, ctx.locationId, c.spec);
+      return localizeReview(review(app, ctx.locationId, c.spec), dataLang(ctx.req));
     });
 
     router.post('/api/ads/campaigns', 'location', (ctx) => campaignOut(create(ctx, specFrom(ctx.body))));

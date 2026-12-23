@@ -21,6 +21,8 @@ import {
   type ChannelAccount,
 } from '../services/channel-kit.js';
 import { contactVars, getContact, logActivity } from '../services/contacts.js';
+import { dataLang } from '../i18n/data.js';
+import { localizeTest } from '../i18n/data/channels.js';
 import { BOT_TOKEN, CAPTION_LIMIT, TEXT_LIMIT, TG_API, TelegramError, deepLink, parseUpdate, sendMethodFor, tgCall, type TgMessage } from '../services/telegram.js';
 
 /**
@@ -143,11 +145,12 @@ export const telegramModule: Module = {
         const me = await call(a, 'getMe', undefined, 10_000);
         const wh = await call(a, 'getWebhookInfo', undefined, 10_000);
         const ours = wh?.url === `${app.baseUrl()}/hooks/telegram/${ctx.locationId}`;
-        return {
+        const answer = {
           ok: true,
           info: `@${me.username}${ours ? ' · Webhook aktiv' : wh?.url ? ' · Webhook zeigt woandershin' : ' · Webhook noch nicht gesetzt'}${wh?.pending_update_count ? ` · ${wh.pending_update_count} wartende Updates` : ''}`,
           webhook: { url: wh?.url ?? '', ours, pending: Number(wh?.pending_update_count) || 0, last_error: wh?.last_error_message ?? null },
         };
+        return localizeTest(answer, dataLang(ctx.req));
       } catch (e) {
         throw new HttpError(502, (e as Error).message);
       }

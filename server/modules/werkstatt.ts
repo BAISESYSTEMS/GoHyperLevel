@@ -25,7 +25,7 @@ import { diffVersions } from '../services/werkstatt/diff.js';
 import { dataLang, dataText, type DataLang } from '../i18n/data.js';
 import { AI_SETTINGS_TEXTS } from '../i18n/data/ai-settings.js';
 import { AI_PROBLEM_TEXTS } from '../i18n/data/status.js';
-import { sandboxReason, werkstattEffort, werkstattScopes, werkstattText } from '../i18n/data/werkstatt.js';
+import { sandboxProbe, sandboxReason, werkstattEffort, werkstattScopes, werkstattText } from '../i18n/data/werkstatt.js';
 
 /**
  * Werkstatt: a wish becomes a build. The AI analyses it and proposes a plan in one of two stages –
@@ -128,7 +128,8 @@ export const werkstattModule: Module = {
     const { db, router } = app;
     Object.assign(PURPOSES, { werkstatt_plan: `${NAMES.werkstatt}: Plan`, werkstatt_build: `${NAMES.werkstatt}: Bau`, werkstatt_review: `${NAMES.werkstatt}: Sicherheitsprüfung`, werkstatt_review2: `${NAMES.werkstatt}: Zweitmeinung`, werkstatt_spec: `${NAMES.werkstatt}: Kernfeature-Spezifikation`, plugin: 'Plugin' });
     // Members can switch these push notifications off in Einstellungen → Mein Konto like the other kinds.
-    Object.assign(PUSH_KINDS, { werkstatt: { label: `${NAMES.werkstatt}: Pläne, Freigaben und fertige Aufträge`, perm: '' } });
+    // Spelled out (not NAMES.werkstatt): the web app translates the whole label; tests/server-labels-i18n.test.ts keeps the name in step.
+    Object.assign(PUSH_KINDS, { werkstatt: { label: 'Werkstatt: Pläne, Freigaben und fertige Aufträge', perm: '' } });
     const running = new Set<Promise<unknown>>();
     const detach = (p: Promise<unknown>) => {
       const q = p.catch((e) => console.error('[werkstatt]', (e as Error).message)).finally(() => running.delete(q));
@@ -310,7 +311,14 @@ export const werkstattModule: Module = {
           if (parsed.ok) plan = parsed.value;
           else repair = parsed.error;
         }
-        if (!plan) throw new HttpError(502, `Die KI hat auch nach ${rounds} Versuch${rounds === 1 ? '' : 'en'} keinen brauchbaren Plan geliefert (${repair}). Bitte beschreibe den Wunsch genauer – oder prüfe unter Einstellungen → KI-Anbieter, ob das gewählte Modell strukturierte Antworten (JSON) liefern kann.`);
+        if (!plan) {
+          throw new HttpError(
+            502,
+            rounds === 1
+              ? `Die KI hat auch nach 1 Versuch keinen brauchbaren Plan geliefert (${repair}). Bitte beschreibe den Wunsch genauer – oder prüfe unter Einstellungen → KI-Anbieter, ob das gewählte Modell strukturierte Antworten (JSON) liefern kann.`
+              : `Die KI hat auch nach ${rounds} Versuchen keinen brauchbaren Plan geliefert (${repair}). Bitte beschreibe den Wunsch genauer – oder prüfe unter Einstellungen → KI-Anbieter, ob das gewählte Modell strukturierte Antworten (JSON) liefern kann.`,
+          );
+        }
         const policy = loadPolicy(app);
         const notes = [...plan.notes];
         const areas = [...new Set(plan.steps.map((s) => s.area).filter((a): a is string => !!a))];
@@ -372,9 +380,14 @@ export const werkstattModule: Module = {
         }
         repair = verificationText(v);
         log(id, `Die Prüfung hat Probleme gefunden:\n${repair}`, 'error');
-        if (attempt === rounds - 1) return { error: `Das Plugin hat die automatische Prüfung auch nach ${rounds} Versuch${rounds === 1 ? '' : 'en'} nicht bestanden:\n${repair}`, draft: last, issues: v.issues.filter((i) => i.level === 'error').map((i) => i.message) };
+        const failed = rounds === 1 ? `Das Plugin hat die automatische Prüfung auch nach 1 Versuch nicht bestanden:\n${repair}` : `Das Plugin hat die automatische Prüfung auch nach ${rounds} Versuchen nicht bestanden:\n${repair}`;
+        if (attempt === rounds - 1) return { error: failed, draft: last, issues: v.issues.filter((i) => i.level === 'error').map((i) => i.message) };
       }
-      return { error: `Die KI hat auch nach ${rounds} Versuch${rounds === 1 ? '' : 'en'} kein brauchbares Plugin geliefert (${repair}). Prüfe unter Einstellungen → KI-Anbieter, ob das Modell lange, strukturierte Antworten (JSON) liefern kann – oder wähle ein stärkeres.`, draft: last };
+      const failed =
+        rounds === 1
+          ? `Die KI hat auch nach 1 Versuch kein brauchbares Plugin geliefert (${repair}). Prüfe unter Einstellungen → KI-Anbieter, ob das Modell lange, strukturierte Antworten (JSON) liefern kann – oder wähle ein stärkeres.`
+          : `Die KI hat auch nach ${rounds} Versuchen kein brauchbares Plugin geliefert (${repair}). Prüfe unter Einstellungen → KI-Anbieter, ob das Modell lange, strukturierte Antworten (JSON) liefern kann – oder wähle ein stärkeres.`;
+      return { error: failed, draft: last };
     };
 
     const buildStage1 = async (id: string, runner: User) => {
@@ -741,7 +754,7 @@ export const werkstattModule: Module = {
       license: localizeLicense(licenseInfo(app), dataLang(ctx.req)),
       locations: db.all<{ id: string; name: string }>('SELECT id, name FROM locations ORDER BY name').map((l) => ({ ...l, spent_usd: Math.round(spentMicros(app, l.id)) / 1e6 })),
       users: db.all<{ id: string; name: string; email: string; role: string; locations: string }>('SELECT id, name, email, role, locations FROM users ORDER BY name LIMIT 500').map((u) => ({ id: u.id, name: u.name, email: u.email, role: u.role, locations: (JSON.parse(u.locations || '[]') as string[]).map((l) => app.location(l)?.name ?? '').filter(Boolean) })),
-      sandbox: await probeSandbox().then((s) => (s.reason ? { ...s, reason: sandboxReason(s.reason, dataLang(ctx.req)) } : s)),
+      sandbox: await probeSandbox().then((s) => ({ ...s, ...(s.reason ? { reason: sandboxReason(s.reason, dataLang(ctx.req)) } : {}), ...(s.probe ? { probe: sandboxProbe(s.probe, dataLang(ctx.req)) } : {}) })),
     }));
     router.put('/api/werkstatt/policy', 'admin', (ctx) => {
       const next = cleanPolicy(app, loadPolicy(app), ctx.body ?? {});

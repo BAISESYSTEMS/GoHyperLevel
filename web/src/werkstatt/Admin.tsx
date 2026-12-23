@@ -410,7 +410,7 @@ export function FlagsTab() {
                     <div className="muted small">{f.description}</div>
                   </td>
                   <td>
-                    {d.stages.find(([k]) => k === f.stage)?.[1] ?? f.stage}
+                    {t(d.stages.find(([k]) => k === f.stage)?.[1] ?? f.stage)}
                     {f.stage === 'percent' && ` · ${f.percent} %`}
                     {d.pro_stages?.includes(f.stage) && <ProMark />}
                     <div className="muted small">
@@ -492,7 +492,7 @@ function FlagModal({ flag, data, onClose, onDone }: { flag?: Flag; data: FlagDat
         <Input value={desc} onChange={setDesc} />
       </Field>
       <Field label={t('Stufe')} hint={t('Jede Stufe schließt die davor ein.')}>
-        <Select value={stage} onChange={setStage} options={data.stages.map(([k, l]) => [k, data.pro_stages?.includes(k) ? `${l} (Pro)` : l] as [string, string])} />
+        <Select value={stage} onChange={setStage} options={data.stages.map(([k, l]) => [k, data.pro_stages?.includes(k) ? `${t(l)} (Pro)` : t(l)] as [string, string])} />
         {data.pro_stages?.includes(stage) && data.license && !data.license.pro && <p className="muted small">{t('Der Rollout nach Prozent ist eine Pro-Funktion – dafür fehlt hier die Lizenz.')}</p>}
       </Field>
       {stage === 'percent' && (

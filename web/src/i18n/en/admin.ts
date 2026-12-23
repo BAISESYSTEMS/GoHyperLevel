@@ -624,4 +624,7 @@ export default {
   '{d} T {h} h': '{d} d {h} h',
   'Immer erreichbar': 'Always available',
   'Arbeitszeiten gespeichert': 'Working hours saved',
+  'Letzte 7 Tage': 'Last 7 days',
+  'Letzte 30 Tage': 'Last 30 days',
+  'Letzte 90 Tage': 'Last 90 days',
 } satisfies Catalog;

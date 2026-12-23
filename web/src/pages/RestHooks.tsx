@@ -40,15 +40,15 @@ function NewHook({ triggers, onClose, onDone }: { triggers: any[]; onClose: () =
         {tx('Zapier, Make und n8n legen ihre Abos selbst an. Hier kannst du eine eigene URL von Hand eintragen.')}
       </p>
       <Field label={tx('Auslöser')}>
-        <Select value={f.event} onChange={(v) => setF({ ...f, event: v, filters: {} })} options={triggers.map((x) => [x.key, x.label])} />
+        <Select value={f.event} onChange={(v) => setF({ ...f, event: v, filters: {} })} options={triggers.map((x) => [x.key, tx(x.label)])} />
       </Field>
-      {t && <p className="muted small">{t.description}</p>}
+      {t && <p className="muted small">{tx(t.description)}</p>}
       <Field label={tx('Ziel-URL')}>
         <Input value={f.target_url} onChange={(v) => setF({ ...f, target_url: v })} placeholder="https://…" autoFocus />
       </Field>
       <MoreFields id="resthook-new" label={tx('Filter und Bezeichnung')}>
         {(t?.filters ?? []).map((flt: any) => (
-          <Field key={flt.key} label={flt.label}>
+          <Field key={flt.key} label={tx(flt.label)}>
             <Input value={f.filters[flt.key] ?? ''} onChange={(v) => setF({ ...f, filters: { ...f.filters, [flt.key]: v } })} />
           </Field>
         ))}
@@ -181,7 +181,7 @@ export function RestHooksPanel() {
                 {hooks.data.map((h) => (
                   <tr key={h.id}>
                     <td>
-                      <strong>{h.trigger_label}</strong>
+                      <strong>{tx(h.trigger_label)}</strong>
                       {h.label && <div className="small">{h.label}</div>}
                       {Object.keys(h.filters ?? {}).length > 0 && (
                         <div className="muted small">

@@ -94,7 +94,7 @@ export function BooksSync() {
                 )}
               </div>
               <p className="muted small">
-                {p.key_help}{' '}
+                {t(p.key_help)}{' '}
                 <a href={p.docs} target="_blank" rel="noreferrer noopener">
                   {t('API-Doku ↗')}
                 </a>
@@ -218,7 +218,7 @@ function ConnectModal({ provider, state, onClose, onSaved }: { provider: Provide
       }
     >
       <div className="books-form" data-tour="books-connect">
-        <Field label={def.key_label} hint={def.key_help}>
+        <Field label={t(def.key_label)} hint={t(def.key_help)}>
           <Input type="password" autoComplete="off" value={key} onChange={setKey} placeholder={same ? t('•••••••• gespeichert ({hint})', { hint: String(state.hint) }) : t('Schlüssel einfügen')} />
         </Field>
         <Check checked={enabled} onChange={setEnabled} label={t('Automatisch übertragen (aus = pausiert, nichts geht rüber)')} />

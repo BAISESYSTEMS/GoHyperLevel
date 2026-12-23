@@ -4,6 +4,7 @@ import { parseJson, parseRows } from '../core/db.js';
 import { HttpError, bad, notFound, num, str, text, type Ctx, clampLimit } from '../core/http.js';
 import { sliceTimer } from '../core/perf.js';
 import { id, normalizePhone, now } from '../core/util.js';
+import { dataLang, localizeErrors } from '../i18n/data.js';
 import { contactName, getContact } from '../services/contacts.js';
 import { maskRow, permits, resolve, scopeClause, type Who } from '../services/record-access.js';
 import {
@@ -625,7 +626,7 @@ export const companiesModule: Module = {
           skipped++;
         }
       }));
-      return { created, updated, skipped, errors, mapped: Object.values(mapping) };
+      return { created, updated, skipped, errors: localizeErrors(errors, dataLang(ctx.req)), mapped: Object.values(mapping) };
     });
 
     router.get('/api/companies/duplicates', 'location', (ctx) => {

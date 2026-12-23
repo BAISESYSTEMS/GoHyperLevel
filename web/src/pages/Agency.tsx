@@ -514,7 +514,7 @@ function BrandingSettings({ locationId, onSaved }: { locationId?: string; onSave
               </>
             ) : (
               <>
-                {tx('z. B.')} <code>app.deine-agentur.de</code> {tx('– A-Record auf')} <code>{info.data?.server_ip || tx('die Server-IP')}</code>{tx('. Kunden loggen sich dann dort ein, und Links in Mails (Buchung, Rechnung) nutzen diese Domain, sobald HTTPS aktiv ist.')}
+                {tx('z. B.')} <code>{tx('app.deine-agentur.de')}</code> {tx('– A-Record auf')} <code>{info.data?.server_ip || tx('die Server-IP')}</code>{tx('. Kunden loggen sich dann dort ein, und Links in Mails (Buchung, Rechnung) nutzen diese Domain, sobald HTTPS aktiv ist.')}
               </>
             )
           }

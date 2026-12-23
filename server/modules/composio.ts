@@ -2,6 +2,7 @@ import { SESSION_COOKIE, type App, type Module } from '../core/app.js';
 import { HttpError, bad, html, notFound, redirect, str, type Ctx } from '../core/http.js';
 import { messagePage } from '../core/page.js';
 import { id, now, sha256, token } from '../core/util.js';
+import { dataLang, localizeErrors } from '../i18n/data.js';
 import { ComposioError, cleanAllow, composioClient, isAllowed, signLinkState, userIdFor, verifyLinkState, WEBHOOK_EVENTS, type ComposioClient, type ExecuteResult, type ToolInfo } from '../services/composio.js';
 import { coerceArgs, renderArgs } from '../services/composio-schema.js';
 import { contactVars, getContact } from '../services/contacts.js';
@@ -392,9 +393,10 @@ export const composioModule: Module = {
       saveSettings(ctx.locationId, { allow });
       return { allow };
     });
-    router.get('/api/composio/calls', 'location', (ctx) =>
-      db.all('SELECT id, tool, toolkit, source, ok, error, log_id, ms, created_at FROM composio_calls WHERE location_id = ? ORDER BY created_at DESC LIMIT 100', ctx.locationId).map((r) => ({ ...r, ok: !!r.ok })),
-    );
+    router.get('/api/composio/calls', 'location', (ctx) => {
+      const calls = db.all('SELECT id, tool, toolkit, source, ok, error, log_id, ms, created_at FROM composio_calls WHERE location_id = ? ORDER BY created_at DESC LIMIT 100', ctx.locationId);
+      return localizeErrors(calls, dataLang(ctx.req)).map((r) => ({ ...r, ok: !!r.ok }));
+    });
 
     // --- agency settings ----------------------------------------------------------------------
     const agencyView = () => {
@@ -549,7 +551,7 @@ export const composioModule: Module = {
           else if (r.status === 'active' || Date.parse(r.created_at) < Date.now() - 3600_000) db.run(`UPDATE composio_connections SET status = 'removed', updated_at = ? WHERE id = ?`, now(), r.id);
         }
       }
-      return connections(loc).map(connOut);
+      return localizeErrors(connections(loc).map(connOut), dataLang(ctx.req), ['status_reason']);
     });
     router.delete('/api/composio/connections/:id', 'location', async (ctx) => {
       const row = db.get('SELECT * FROM composio_connections WHERE id = ? AND location_id = ?', ctx.params.id, ctx.locationId);

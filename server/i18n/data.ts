@@ -1,4 +1,6 @@
 import type { IncomingMessage } from 'node:http';
+import { errorText } from './errors-en.js';
+import { errorTextEs } from './errors-es.js';
 import { makeTranslator, type Translator } from './translate.js';
 
 /**
@@ -44,13 +46,29 @@ export function dataText(text: string, lang: DataLang | null, dict: DataDict): s
  * Other fields are walked into but left alone, so ids, stored values and user data keep their text.
  */
 export function localizeData<T>(value: T, lang: DataLang | null, dict: DataDict, fields: readonly string[]): T {
-  if (!lang) return value;
-  const t = translator(dict[lang]);
+  return lang ? mapFields(value, translator(dict[lang]), fields) : value;
+}
+
+/**
+ * The same for error texts an answer carries inside (the `error` of a log row or of an import line): they come from the
+ * error dictionaries. core/app.ts translates the answer's own `error` and every `last_error`.
+ */
+export function localizeErrors<T>(value: T, lang: DataLang | null, fields: readonly string[] = ['error']): T {
+  return lang ? mapFields(value, lang === 'en' ? errorText : errorTextEs, fields) : value;
+}
+
+/** Plain objects, and database rows (they have no prototype). */
+const isRecord = (v: object): boolean => {
+  const p = Object.getPrototypeOf(v);
+  return p === null || p === Object.prototype;
+};
+
+function mapFields<T>(value: T, t: Translator, fields: readonly string[]): T {
   const names = new Set(fields);
   const walk = (v: unknown, translate: boolean): unknown => {
     if (typeof v === 'string') return translate ? t(v) : v;
     if (Array.isArray(v)) return v.map((x) => walk(x, translate));
-    if (v && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype) {
+    if (v && typeof v === 'object' && isRecord(v)) {
       const out: Record<string, unknown> = {};
       for (const [k, x] of Object.entries(v)) out[k] = walk(x, names.has(k));
       return out;

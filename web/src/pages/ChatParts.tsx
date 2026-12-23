@@ -5,6 +5,7 @@ import { ApiError, api, dt } from '../api';
 import { confirmAsk, toast, toastError } from '../ui';
 import { can, useSession } from '../session';
 import { AutoTextarea, Avatar, EmbedCardView, EmojiMenu, Menu, Prose, RecordPicker, readAsDataUrl, refMarkdown, sizeLabel, timeOf, withLocation, type CardStore, type Person, type SlashItem } from './CollabKit';
+import { toolSummary } from '../agent/context';
 import { useT } from '../i18n';
 
 /** Team-Chat building blocks: one message, the composer and the shared types. */
@@ -80,6 +81,7 @@ const touchOnly = () => typeof matchMedia === 'function' && matchMedia('(hover: 
 
 export function MessageView({ m, cont, ch, me, store, selected, onSelect, onChange, onThread, onNote, mode = 'feed' }: { m: Msg; cont: boolean; ch: Chan; me: Me; store: CardStore; selected?: boolean; onSelect?: () => void; onChange: (m: Msg) => void; onThread?: (m: Msg) => void; onNote?: (m: Msg) => void; mode?: 'feed' | 'thread' | 'pins' }) {
   const t = useT('collab');
+  const tool = useT('agenttools');
   const session = useSession();
   const [editing, setEditing] = useState<string | null>(null);
   const mine = !!m.author.id && m.author.id === me.id && m.kind === 'user';
@@ -226,8 +228,8 @@ export function MessageView({ m, cont, ch, me, store, selected, onSelect, onChan
                     <b>{t('Der Agent möchte etwas ändern:')}</b>
                     {agent.pending.map((p) => (
                       <div key={p.id}>
-                        {p.title}
-                        <div className="muted small">{p.summary}</div>
+                        {tool(p.title)}
+                        <div className="muted small">{toolSummary(tool, p.summary)}</div>
                       </div>
                     ))}
                     {agent.asker_id === me.id ? (

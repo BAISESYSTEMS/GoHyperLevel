@@ -4,7 +4,8 @@ import { HttpError, bad, notFound, num, text, type Ctx } from '../core/http.js';
 import { render } from '../core/template.js';
 import { addDaysYmd, formatInTz, ymdInTz, zonedToUtc } from '../core/time.js';
 import { id, normalizeEmail, normalizePhone, now } from '../core/util.js';
-import { dataLang, localizeData, type DataLang } from '../i18n/data.js';
+import { dataLang, dataText, localizeData, localizeErrors, type DataLang } from '../i18n/data.js';
+import { CALLS_TEXTS } from '../i18n/data/calls.js';
 import { STATUS_TEXTS } from '../i18n/data/status.js';
 import { SUMMARY_SCHEMA, contactBlock, nowLine, parseSummary, redactSecrets } from '../services/ai-context.js';
 import { contactName, contactVars, getContact, logActivity, upsertContact, type Contact } from '../services/contacts.js';
@@ -817,6 +818,15 @@ export const voiceAiModule: Module = {
       return settingsOut(ctx.locationId, dataLang(ctx.req));
     });
 
+    /**
+     * One step of the AI in the app's language. Behind the colon (or in brackets) stand the caller's own words, such as the
+     * title of a task or a calendar's name: a text that is not known as a whole gets only the words in front translated.
+     */
+    const actionText = (detail: string, lang: DataLang | null): string => {
+      const whole = localizeErrors({ detail: dataText(detail, lang, CALLS_TEXTS) }, lang, ['detail']).detail;
+      const label = whole === detail ? /^[^:(]+?(?=: | \()/.exec(detail)?.[0] : undefined;
+      return label ? dataText(label, lang, CALLS_TEXTS) + detail.slice(label.length) : whole;
+    };
     const sessionOut = (r: any, full = false) => {
       const ses = readSession(r)!;
       const base = {
@@ -847,7 +857,8 @@ export const voiceAiModule: Module = {
     router.get('/api/voice-ai/calls/:id', 'location', (ctx) => {
       const r = db.get(`${SELECT} WHERE v.location_id = ? AND (v.call_id = ? OR v.id = ?)`, ctx.locationId, ctx.params.id, ctx.params.id);
       if (!r) throw notFound('Kein KI-Anruf');
-      return sessionOut(r, true);
+      const lang = dataLang(ctx.req);
+      return { ...sessionOut(r, true), actions: readSession(r)!.actions.map((a) => ({ ...a, detail: actionText(a.detail, lang) })) };
     });
   },
 };

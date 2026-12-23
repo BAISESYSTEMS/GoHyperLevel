@@ -163,8 +163,8 @@ function Warmup({ rep }: { rep: any }) {
               <label key={p.key} className={plan === p.key ? 'on' : ''}>
                 <input type="radio" name="mk-plan" checked={plan === p.key} onChange={() => setPlan(p.key)} />
                 <span>
-                  <strong>{p.label}</strong>
-                  <div className="muted small">{p.text}</div>
+                  <strong>{t(p.label)}</strong>
+                  <div className="muted small">{t(p.text)}</div>
                   <div className="mk-caps" aria-label={t('Tageslimits der ersten Tage')}>
                     {p.schedule.slice(0, 10).map((x: any) => (
                       <span key={x.day}>{t('Tag {day}: {cap}', { day: x.day, cap: de(x.cap) })}</span>
@@ -214,7 +214,7 @@ function Warmup({ rep }: { rep: any }) {
                 {s.paused ? t('Fortsetzen') : t('Pausieren')}
               </button>
             )}
-            <Select value={d.plan} onChange={(p) => put({ plan: p }, t('Plan gewechselt'))} options={plans.map((p) => [p.key, p.label] as [string, string])} />
+            <Select value={d.plan} onChange={(p) => put({ plan: p }, t('Plan gewechselt'))} options={plans.map((p) => [p.key, t(p.label)] as [string, string])} />
             <button className="btn secondary" onClick={() => confirmAsk(t('Den Plan mit Tag 1 neu beginnen?')) && start(d.plan)}>
               {t('Neu beginnen')}
             </button>

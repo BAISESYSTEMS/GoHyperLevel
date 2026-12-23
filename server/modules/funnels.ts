@@ -5,6 +5,8 @@ import { messagePage } from '../core/page.js';
 import { escapeHtml } from '../core/template.js';
 import { domainAlias, normalizeDomain } from '../core/domains.js';
 import { id, now, slugify } from '../core/util.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { STATUS_TEXTS } from '../i18n/data/status.js';
 import { cleanBlocks } from '../services/site-layout.js';
 import { pageUrl, renderPage, renderBlock } from '../services/site-render.js';
 import { miniMarkdown, type Block } from '../services/site-blocks.js';
@@ -96,7 +98,7 @@ export const funnelsModule: Module = {
       return slug;
     };
     const urlOf = (f: any, p?: any) => `${f.domain ? `https://${f.domain}` : `${app.baseUrl()}/p/${f.slug}`}${p ? `/${p.slug}` : ''}`;
-    const withDomain = (f: any) => ({ ...f, domain_status: f.domain ? app.services.domainStatus?.(f.domain) : undefined });
+    const withDomain = (ctx: Ctx, f: any) => ({ ...f, domain_status: f.domain ? localizeData(app.services.domainStatus?.(f.domain), dataLang(ctx.req), STATUS_TEXTS, ['message']) : undefined });
 
     router.get('/api/funnels', 'location', (ctx) =>
       parseRows(
@@ -106,7 +108,7 @@ export const funnelsModule: Module = {
           ctx.locationId,
         ),
         ['settings'],
-      ).map((f) => withDomain({ ...f, url: urlOf(f) })),
+      ).map((f) => withDomain(ctx, { ...f, url: urlOf(f) })),
     );
     router.post('/api/funnels', 'location', (ctx) => {
       const name = str(ctx.body.name, 'Name', { required: true, max: 120 });
@@ -126,7 +128,7 @@ export const funnelsModule: Module = {
     router.get('/api/funnels/:id', 'location', (ctx) => {
       const f = getFunnel(ctx.locationId, ctx.params.id);
       if (!f) throw notFound();
-      return withDomain({ ...f, url: urlOf(f), pages: pagesOf(f.id).map((p) => ({ ...p, url: urlOf(f, p) })) });
+      return withDomain(ctx, { ...f, url: urlOf(f), pages: pagesOf(f.id).map((p) => ({ ...p, url: urlOf(f, p) })) });
     });
     router.patch('/api/funnels/:id', 'location', (ctx) => {
       const f = getFunnel(ctx.locationId, ctx.params.id);
@@ -146,7 +148,7 @@ export const funnelsModule: Module = {
       if (ctx.body.settings) patch.settings = { ...f.settings, ...cleanSiteSettings(ctx.body.settings, f.settings) };
       db.update('funnels', f.id, patch);
       const out = getFunnel(ctx.locationId, f.id)!;
-      return withDomain({ ...out, url: urlOf(out) });
+      return withDomain(ctx, { ...out, url: urlOf(out) });
     });
     router.delete('/api/funnels/:id', 'location', (ctx) => {
       db.run('DELETE FROM funnels WHERE id = ? AND location_id = ?', ctx.params.id, ctx.locationId);

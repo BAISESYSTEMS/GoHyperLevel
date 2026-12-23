@@ -2,6 +2,8 @@ import type { App, LocationRow, Module } from '../core/app.js';
 import { HttpError, bad, notFound, str, text, type Ctx } from '../core/http.js';
 import { applyDelivery, channelFetch, deleteAccount, firstSeen, getAccount, header, noteError, noteWebhook, publicUrl, safeEqual, saveAccount, secretsSet, type ChannelAccount } from '../services/channel-kit.js';
 import { receiveMessage } from '../services/messaging.js';
+import { dataLang } from '../i18n/data.js';
+import { localizeTest } from '../i18n/data/channels.js';
 import { SMS_PROVIDERS, isSmsProvider, parseBird, parsePlivo, parseSeven, parseVonage, sendSms, testSms, verifyBird, verifyPlivo, verifySeven, verifyVonageJwt, type SmsProvider, type SmsWebhook } from '../services/sms-providers.js';
 
 /**
@@ -99,7 +101,7 @@ export const smsProvidersModule: Module = {
       try {
         const info = await testSms(p, { secrets: a.secrets, config: a.config }, fetcher());
         noteError(app, ctx.locationId, chan(p), null);
-        return { ok: true, info };
+        return localizeTest({ ok: true, info }, dataLang(ctx.req));
       } catch (e) {
         throw new HttpError(502, (e as Error).message);
       }

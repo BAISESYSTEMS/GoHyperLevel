@@ -124,7 +124,7 @@ export function DependenciesPanel({ task, deps, meta, tz, onChange, openTask }: 
   );
   const taken = new Set([task.id, ...deps.blocked_by.map((d) => d.task_id)]);
   const today = todayIn(tz);
-  const label = (tk: string) => meta.dependency_types.find((x) => x.type === tk)?.label ?? tk;
+  const label = (tk: string) => t(meta.dependency_types.find((x) => x.type === tk)?.label ?? tk);
   const row = (d: DepRow, mine: boolean) => (
     <div key={d.id} className="pm-dep-row">
       <button type="button" className="pm-link" onClick={() => openTask(d.task_id)}>
@@ -141,7 +141,7 @@ export function DependenciesPanel({ task, deps, meta, tz, onChange, openTask }: 
       >
         {meta.dependency_types.map((tk) => (
           <option key={tk.type} value={tk.type}>
-            {tk.label}
+            {t(tk.label)}
           </option>
         ))}
       </select>
@@ -182,7 +182,7 @@ export function DependenciesPanel({ task, deps, meta, tz, onChange, openTask }: 
         <select value={type} onChange={(e) => setType(e.target.value)} aria-label={t('Art')}>
           {meta.dependency_types.map((tk) => (
             <option key={tk.type} value={tk.type}>
-              {tk.label}
+              {t(tk.label)}
             </option>
           ))}
         </select>

@@ -610,4 +610,10 @@ export default {
   'Für „zur besten Zeit je Kontakt“ in Kampagnen': 'For “at the best time per contact” in campaigns',
   'Warenkorbabbruch: auch unbekannte E-Mail-Adressen als Kontakt anlegen': 'Abandoned cart: also create unknown email addresses as contacts',
   'Aus: nur bekannte Kontakte werden erinnert.': 'Off: only known contacts get a reminder.',
+  'Behutsam (ca. 6 Wochen)': 'Gentle (about 6 weeks)',
+  'Standard (ca. 4 Wochen)': 'Standard (about 4 weeks)',
+  'Zügig (ca. 2,5 Wochen)': 'Fast (about 2.5 weeks)',
+  'Für neue Domains ohne Versandhistorie oder wenn die Liste alt ist. Beginnt mit 20 Mails am Tag.': 'For new domains with no sending history, or when the list is old. Starts with 20 emails a day.',
+  'Der übliche Weg: beginnt mit 50 Mails am Tag und steigert täglich um etwa ein Drittel.': 'The usual way: starts with 50 emails a day and grows by about a third every day.',
+  'Nur für eine saubere, aktive Liste: beginnt mit 100 Mails am Tag und steigt schnell.': 'Only for a clean, active list: starts with 100 emails a day and grows quickly.',
 } satisfies Catalog;

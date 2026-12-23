@@ -404,7 +404,7 @@ export function CommentDm() {
           <Fold title={tx('Regeln von Meta')}>
             <ul className="small" style={{ margin: 0, paddingLeft: 20 }}>
               {(s?.policy ?? []).map((p: string) => (
-                <li key={p}>{p}</li>
+                <li key={p}>{tx(p)}</li>
               ))}
             </ul>
           </Fold>

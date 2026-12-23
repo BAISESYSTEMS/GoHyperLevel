@@ -35,7 +35,7 @@ import { CONTACT_FIELDS, contactName, getContact, logActivity, upsertContact, ty
 import { getOrCreateConversation, notifyTeam, sendToContact } from '../services/messaging.js';
 import { createOpportunity, getPipeline } from '../services/opportunities.js';
 import { openSecret, sealSecret } from './mail-sync.js';
-import { dataLang, dataText, localizeData } from '../i18n/data.js';
+import { dataLang, dataText, localizeData, localizeErrors } from '../i18n/data.js';
 import { AI_SETTINGS_TEXTS } from '../i18n/data/ai-settings.js';
 import type { Tool } from './mcp.js';
 import { getProfile } from './projects.js';
@@ -497,7 +497,7 @@ export const aiAssistantModule: Module = {
         month,
         purposes: Object.fromEntries(Object.entries(PURPOSES).map(([k, v]) => [k, dataText(v, dataLang(ctx.req), AI_SETTINGS_TEXTS)])),
         by_purpose: byPurpose.map((p) => ({ purpose: p.purpose, calls: p.calls, cost_usd: p.cost / 1e6, tokens: p.tokens, cached_tokens: p.cached })),
-        recent: recent.map((r) => ({ ...r, cost_usd: r.cost_micros / 1e6 })),
+        recent: localizeErrors(recent, dataLang(ctx.req)).map((r) => ({ ...r, cost_usd: r.cost_micros / 1e6 })),
       };
     });
 

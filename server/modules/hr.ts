@@ -8,6 +8,8 @@ import { openSecret, sealSecret } from '../core/secrets.js';
 import { id, now } from '../core/util.js';
 import { addDays, isYmd, q3, today, usersWithArea } from '../services/bo-common.js';
 import { DEFAULT_WORK_DAYS, STATES, absenceDays, balance as leaveBalance, entitlement, holidayMap, holidays, isState, isoWeekday, sumDays, type Balance } from '../services/hr-leave.js';
+import { dataLang, dataText, type DataLang } from '../i18n/data.js';
+import { CALLS_TEXTS } from '../i18n/data/calls.js'; // names of the public holidays
 import type { Tool } from './mcp.js';
 import { hiddenUser } from '../core/permissions.js';
 
@@ -61,6 +63,9 @@ export function getHrSettings(app: App, locationId: string): HrSettings {
 // --- who may do what --------------------------------------------------------------------------------------------
 
 /** HR rights: agency admins, logins that have "Personal" listed explicitly, and sub-account API keys (no person behind them). */
+/** Public holidays with their names in the app's language. */
+const holidaysOut = <T extends { name: string }>(list: T[], lang: DataLang | null): T[] => list.map((h) => ({ ...h, name: dataText(h.name, lang, CALLS_TEXTS) }));
+
 export function isHr(ctx: Ctx): boolean {
   const u = ctx.user;
   if (!u) return ctx.viaApiKey;
@@ -633,7 +638,7 @@ export const hrModule: Module = {
     router.get('/api/me/hr/holidays', 'location', (ctx) => {
       const e = selfEmployee(app, ctx);
       const state = e?.state || getHrSettings(app, ctx.locationId).default_state;
-      return { state, holidays: app.services.hrHolidays?.(Number(ctx.query.get('year')) || thisYear(ctx.locationId), state) ?? [] };
+      return { state, holidays: holidaysOut(app.services.hrHolidays?.(Number(ctx.query.get('year')) || thisYear(ctx.locationId), state) ?? [], dataLang(ctx.req)) };
     });
     // --- vacation balance ------------------------------------------------------------------------------------------------------------
     const profileOf = (e: EmployeeRow, s: HrSettings) => ({ work_days: workDaysOf(e), state: e.state || s.default_state });
@@ -895,7 +900,7 @@ export const hrModule: Module = {
     router.get('/api/hr/holidays', 'location', (ctx) => {
       const state = ctx.query.get('state') || getHrSettings(app, ctx.locationId).default_state;
       if (!isState(state)) throw bad('Bundesland ungültig');
-      return { state, year: yearOf(ctx), holidays: holidays(yearOf(ctx), state) };
+      return { state, year: yearOf(ctx), holidays: holidaysOut(holidays(yearOf(ctx), state), dataLang(ctx.req)) };
     });
 
     const rangeOf = (ctx: Ctx) => {
@@ -907,7 +912,7 @@ export const hrModule: Module = {
     };
 
     /** Team calendar. HR sees every type and status; everybody else sees approved absences as "Urlaub" or just "abwesend" – never sick leave as such. */
-    const calendarFor = (loc: string, from: string, to: string, hr: boolean, selfId?: string) => {
+    const calendarFor = (loc: string, from: string, to: string, hr: boolean, lang: DataLang | null, selfId?: string) => {
       const settings = getHrSettings(app, loc);
       const emps = new Map(db.all<EmployeeRow>(`SELECT * FROM hr_employees WHERE location_id = ? AND status = 'active'`, loc).map((e) => [e.id, e]));
       const items = db
@@ -919,11 +924,11 @@ export const hrModule: Module = {
           return { id: a.id, employee_id: a.employee_id, name: fullName(e), type: seeType ? a.type : a.type === 'vacation' ? 'vacation' : 'away', label: seeType ? a.label : '', status: a.status, start_date: a.start_date, end_date: a.end_date, half_start: !!a.half_start, half_end: !!a.half_end, days: seeType ? a.days : undefined };
         });
       const states = [...new Set([settings.default_state, ...[...emps.values()].map((e) => e.state).filter(Boolean)])];
-      return { from, to, state: settings.default_state, holidays: [...holidayMap(from, to, settings.default_state)].map(([date, name]) => ({ date, name })), other_states: states.filter((s) => s !== settings.default_state), items };
+      return { from, to, state: settings.default_state, holidays: holidaysOut([...holidayMap(from, to, settings.default_state)].map(([date, name]) => ({ date, name })), lang), other_states: states.filter((s) => s !== settings.default_state), items };
     };
     router.get('/api/hr/calendar', 'location', (ctx) => {
       const { from, to } = rangeOf(ctx);
-      return calendarFor(ctx.locationId, from, to, true);
+      return calendarFor(ctx.locationId, from, to, true, dataLang(ctx.req));
     });
 
     router.get('/api/hr/status', 'location', (ctx) => {
@@ -1239,7 +1244,7 @@ export const hrModule: Module = {
       const { from, to } = rangeOf(ctx);
       // The team calendar shows colleagues' names – only for people who are employees (or manage some) themselves.
       if (!e && !manager && !isHr(ctx)) return { from, to, state: '', holidays: [], other_states: [], items: [] };
-      return calendarFor(ctx.locationId, from, to, isHr(ctx), e?.id);
+      return calendarFor(ctx.locationId, from, to, isHr(ctx), dataLang(ctx.req), e?.id);
     });
     router.get('/api/me/hr/checklists', 'location', (ctx) => {
       const e = selfEmployee(app, ctx);

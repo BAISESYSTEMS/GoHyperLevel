@@ -256,7 +256,7 @@ function RuleDialog({ s, onClose, onSaved }: { s: Settings; onClose: () => void;
         </Field>
       </div>
       <Field label={tx('Wer genehmigt')}>
-        <Select value={f.role} onChange={(v) => setF({ ...f, role: v })} options={s.roles.map((r) => [r.value, r.label] as [string, string])} />
+        <Select value={f.role} onChange={(v) => setF({ ...f, role: v })} options={s.roles.map((r) => [r.value, tx(r.label)] as [string, string])} />
       </Field>
       {f.role === 'team_lead' && (
         <Field label={tx('Vertriebsteam')} hint={tx('Personen mit der Rolle „Leitung“ in diesem Team genehmigen.')}>

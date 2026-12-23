@@ -3,7 +3,7 @@ import { api } from '../api';
 import { useSession } from '../session';
 import { Check, Field, Input, Modal, Select, Tabs, Textarea, act, confirmAsk, useLoad } from '../ui';
 import { MODE_LABEL } from './Panel';
-import { useT } from '../i18n';
+import { useLocale, useT } from '../i18n';
 
 /**
  * Editor for a custom agent: basics (name, emoji, role, instructions, starter prompts), model and
@@ -48,6 +48,8 @@ const MODE_TEXT: Record<string, string> = {
 
 export function AgentEditor({ agent, onClose, onSaved }: { agent: any; onClose: () => void; onSaved: (a: any) => void }) {
   const tx = useT('agents');
+  const tool = useT('agenttools');
+  const locale = useLocale();
   const session = useSession();
   const admin = session.user.role === 'admin';
   const [tab, setTab] = useState('basics');
@@ -188,7 +190,7 @@ export function AgentEditor({ agent, onClose, onSaved }: { agent: any; onClose: 
               {groups.map(([g, list]) => (
                 <div key={g} className="agent-tool-group">
                   <div className="agent-tool-group-head">
-                    <span>{g}</span>
+                    <span>{tool(g)}</span>
                     <button className="btn small ghost" onClick={() => list.forEach((t) => toggleTool(t.name, !list.every((x) => has(x.name))))}>
                       {list.every((x) => has(x.name)) ? tx('keine') : tx('alle')}
                     </button>
@@ -199,8 +201,9 @@ export function AgentEditor({ agent, onClose, onSaved }: { agent: any; onClose: 
                       checked={has(t.name)}
                       onChange={(v) => toggleTool(t.name, v)}
                       label={
-                        <span title={t.description}>
-                          {t.title}
+                        // the description is the German instruction for the model: a tooltip only for German readers
+                        <span title={locale === 'de' ? t.description : undefined}>
+                          {tool(t.title)}
                           {t.klass === 'write' && <span className="agent-klass k-write">{tx('ändert')}</span>}
                           {t.klass === 'sensitive' && <span className="agent-klass k-sensitive">{tx('versendet')}</span>}
                         </span>

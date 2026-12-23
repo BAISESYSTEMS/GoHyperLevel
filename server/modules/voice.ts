@@ -3,6 +3,8 @@ import { join } from 'node:path';
 import type { Module } from '../core/app.js';
 import { HttpError, bad, clampLimit, notFound, str, type Ctx } from '../core/http.js';
 import { id, now } from '../core/util.js';
+import { dataLang, localizeData, type DataLang } from '../i18n/data.js';
+import { CALLS_TEXTS } from '../i18n/data/calls.js';
 import { aiConnections } from './ai-connections.js';
 import { telephonyConfig } from './telephony.js';
 import { callRoute, bodyLocation } from '../services/mobile.js';
@@ -120,7 +122,7 @@ export const voiceModule: Module = {
       };
     };
 
-    const settingsOut = (locId: string) => {
+    const settingsOut = (locId: string, lang: DataLang | null) => {
       const cfg = telephonyConfig(app, locId);
       const problem: string | null = app.services.aiReady ? app.services.aiReady(locId) : 'Das Modul KI-Assistent fehlt.';
       const tts = peekConnection(app, locId, 'audio_tts');
@@ -133,7 +135,7 @@ export const voiceModule: Module = {
           stt: stt ? { id: stt.connectionId, provider: stt.provider, label: stt.label || stt.provider } : null,
         },
         phone: {
-          plan: phonePlan(app, locId),
+          plan: localizeData(phonePlan(app, locId), lang, CALLS_TEXTS, ['problems']),
           twilio_ready: !!(cfg.accountSid && cfg.token && cfg.numbers.length),
           agent_ready: !problem,
           public_https: publicHttps(app.baseUrl()),
@@ -159,12 +161,12 @@ export const voiceModule: Module = {
       }
     };
 
-    router.get('/api/voice/settings', 'location', (ctx) => settingsOut(ctx.locationId));
+    router.get('/api/voice/settings', 'location', (ctx) => settingsOut(ctx.locationId, dataLang(ctx.req)));
     router.put('/api/voice/settings', 'location', (ctx) => {
       const next = cleanVoiceSettings(ctx.body ?? {}, loadVoiceSettings(app, ctx.locationId));
       checkConnections(ctx.locationId, next);
       db.run('INSERT INTO voice_settings (location_id, data, updated_at) VALUES (?, ?, ?) ON CONFLICT(location_id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at', ctx.locationId, JSON.stringify(next), now());
-      return settingsOut(ctx.locationId);
+      return settingsOut(ctx.locationId, dataLang(ctx.req));
     });
 
     router.get('/api/voice/voices', 'location', async (ctx) => {

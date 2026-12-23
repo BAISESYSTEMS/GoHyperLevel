@@ -422,7 +422,7 @@ function SequenceDetail({ id, tokens, onClose, onChanged }: { id: string; tokens
       {st.sent > 0 && st.open_tracking.on < st.open_tracking.senders && <p className="note-box warn">{tx('Öffnungen werden nur gezählt, wenn im Postfach der Absender „Öffnungen und Klicks verfolgen“ eingeschaltet ist (Einstellungen → E-Mail & SMS).')}</p>}
       {Object.keys(st.stopped_by).length > 0 && (
         <p className="muted small">
-          {tx('Beendet wegen:')} {Object.entries(st.stopped_by).map(([k, n]) => `${s.stop_labels[k] ?? k} (${n})`).join(' · ')}
+          {tx('Beendet wegen:')} {Object.entries(st.stopped_by).map(([k, n]) => `${tx(s.stop_labels[k] ?? k)} (${n})`).join(' · ')}
         </p>
       )}
       <Section title={tx('Schritte')}>
@@ -461,7 +461,7 @@ function SequenceDetail({ id, tokens, onClose, onChanged }: { id: string; tokens
                     </td>
                     <td data-label={tx('Status')}>
                       <Badge tone={ENROLL_TONE[e.status]}>{tx(ENROLL_LABEL[e.status])}</Badge>
-                      {e.stop_label && <div className="muted small">{e.stop_label}</div>}
+                      {e.stop_label && <div className="muted small">{tx(e.stop_label)}</div>}
                     </td>
                     <td data-label={tx('Nächster Schritt')}>{e.status === 'active' ? tx('Schritt {v0} von {step_total} · {v1}', { v0: String(e.step_index + 1), step_total: String(e.step_total), v1: dt(e.next_at) }) : e.status === 'waiting' ? e.note : '–'}</td>
                     <td data-label={tx('Absender')}>{e.user_name ?? '–'}</td>

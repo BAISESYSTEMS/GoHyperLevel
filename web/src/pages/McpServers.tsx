@@ -103,12 +103,12 @@ export function McpServers({ agency = false }: { agency?: boolean }) {
           {presets.data.presets.map((p) => (
             <div key={p.id} className="card cx-tk mcp-preset">
               <div className="cx-tk-title">
-                <strong>{p.name}</strong>
+                <strong>{tx(p.name)}</strong>
                 <span className="small">
                   <Badge tone={AUTH[p.auth][1]}>{tx(AUTH[p.auth][0])}</Badge> {p.alt_auth && <span className="muted">{tx('oder')} {tx(AUTH[p.alt_auth][0])}</span>} {p.license && <Badge>{p.license}</Badge>}
                 </span>
               </div>
-              <p className="cx-tk-desc small">{clip(p.note, 170)}</p>
+              <p className="cx-tk-desc small">{clip(tx(p.note), 170)}</p>
               <div className="cx-tk-foot">
                 <span className="small">
                   <a href={p.docs} target="_blank" rel="noopener noreferrer">
@@ -225,7 +225,7 @@ function ServerForm({ agency, base, initial, canInternal, locations, callbackUrl
               </Field>
             </div>
             <div className="grow">
-              <Field label={tx('Token')} hint={f.token_hint || tx('Bei „Authorization“ setzt HyperLevel „Bearer “ davor. Verschlüsselt gespeichert, nie wieder angezeigt.')}>
+              <Field label={tx('Token')} hint={f.token_hint ? tx(f.token_hint) : tx('Bei „Authorization“ setzt HyperLevel „Bearer “ davor. Verschlüsselt gespeichert, nie wieder angezeigt.')}>
                 <Input type="password" value={f.secret} onChange={(v) => set({ secret: v })} autoComplete="off" placeholder={f.secret_set ? tx('gespeichert {secret_hint}', { secret_hint: String(f.secret_hint) }) : ''} />
               </Field>
             </div>

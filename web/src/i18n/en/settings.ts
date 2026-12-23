@@ -372,4 +372,15 @@ export default {
   'Mit Microsoft (Outlook) verbinden': 'Connect with Microsoft (Outlook)',
   // accessibility: names of controls without a visible label
   Feldtyp: 'Field type',
+  'Neue und geänderte Termine, bei denen ich Gastgeber bin': 'New and changed appointments that I host',
+  'Betrieb: Störungen, Backups und Missbrauch (nur Admins)': 'Operations: outages, backups and abuse (admins only)',
+  'Kurse: neue Kommentare und Bewertungen': 'Courses: new comments and ratings',
+  'Werkstatt: Pläne, Freigaben und fertige Aufträge': 'Workshop: plans, approvals and finished jobs',
+  'Team-Chat: Direktnachrichten und Erwähnungen': 'Team chat: direct messages and mentions',
+  'Wiki: Erwähnungen und Kommentare': 'Wiki: mentions and comments',
+  'Workflow-Fehler: ein Schritt ist fehlgeschlagen': 'Workflow errors: a step has failed',
+  'Check-ins des Companions (Fokus-Modus)': 'Check-ins from the Companion (focus mode)',
+  'Team-Posteingang: Zuweisungen, Erwähnungen und überfällige Antworten': 'Team inbox: assignments, mentions and overdue replies',
+  'Sofort-Meldungen des Companions (neuer Lead, wartende Nachricht …)': 'Instant alerts from the Companion (new lead, waiting message …)',
+  'Kommentare und Erwähnungen in Office-Dateien': 'Comments and mentions in Office files',
 } satisfies Catalog;

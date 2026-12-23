@@ -20,6 +20,8 @@ import {
 } from '../services/twilio-numbers.js';
 import { E164, NUMBER_SID, dialTwiml } from '../services/twilio.js';
 import { recordNotice, telephonyConfig, twilioRequest, updateConfiguredNumbers, type CallRouteInput } from './telephony.js';
+import { dataLang, dataText, localizeData, localizeErrors, type DataLang } from '../i18n/data.js';
+import { CALLS_TEXTS } from '../i18n/data/calls.js';
 
 /**
  * Phone numbers of a sub-account: the registry (every number with its label, kind and where its calls go), buying and
@@ -41,6 +43,12 @@ export const ROUTE_LABEL: Record<RouteKind, string> = {
   user: 'An eine Person (Browser-Telefon)',
 };
 export const KINDS = ['main', 'tracking', 'pool'] as const;
+/** Nothing in stock at Twilio: one whole sentence per number type, so every language can phrase it. */
+const NOT_IN_STOCK: Record<NumberType, (country: string) => string> = {
+  local: (country) => `Twilio hat in ${country} keine Ortsnummern zum Kauf.`,
+  mobile: (country) => `Twilio hat in ${country} keine Mobilnummern zum Kauf.`,
+  toll_free: (country) => `Twilio hat in ${country} keine gebührenfreien Nummern zum Kauf.`,
+};
 
 export interface NumberRow {
   id: string;
@@ -110,14 +118,15 @@ export const telephonyNumbersModule: Module = {
     };
     const rowOf = (locationId: string, key: string) => db.get<NumberRow>('SELECT * FROM phone_numbers WHERE location_id = ? AND id = ?', locationId, key);
 
-    const routeLabel = (locationId: string, kind: string, rid: string): string => {
+    const routeLabel = (locationId: string, kind: string, rid: string, lang: DataLang | null): string => {
+      const gone = dataText('(gelöscht)', lang, CALLS_TEXTS);
       switch (kind) {
         case 'ivr':
-          return db.get<{ name: string }>('SELECT name FROM ivr_flows WHERE id = ? AND location_id = ?', rid, locationId)?.name ?? '(gelöscht)';
+          return db.get<{ name: string }>('SELECT name FROM ivr_flows WHERE id = ? AND location_id = ?', rid, locationId)?.name ?? gone;
         case 'group':
-          return db.get<{ name: string }>('SELECT name FROM call_groups WHERE id = ? AND location_id = ?', rid, locationId)?.name ?? '(gelöscht)';
+          return db.get<{ name: string }>('SELECT name FROM call_groups WHERE id = ? AND location_id = ?', rid, locationId)?.name ?? gone;
         case 'user':
-          return db.get<{ name: string }>('SELECT name FROM users WHERE id = ?', rid)?.name ?? '(gelöscht)';
+          return db.get<{ name: string }>('SELECT name FROM users WHERE id = ?', rid)?.name ?? gone;
         case 'forward':
         case 'voicemail':
           return rid;
@@ -126,7 +135,7 @@ export const telephonyNumbersModule: Module = {
       }
     };
 
-    const out = (locationId: string, r: NumberRow, calls: Map<string, number>) => ({
+    const out = (locationId: string, r: NumberRow, calls: Map<string, number>, lang: DataLang | null) => ({
       id: r.id,
       number: r.number,
       label: r.label,
@@ -135,7 +144,7 @@ export const telephonyNumbersModule: Module = {
       number_type: r.number_type,
       route_kind: r.route_kind,
       route_id: r.route_id,
-      route_label: routeLabel(locationId, r.route_kind, r.route_id),
+      route_label: routeLabel(locationId, r.route_kind, r.route_id, lang),
       pool_id: r.pool_id,
       source: r.source,
       medium: r.medium,
@@ -155,8 +164,8 @@ export const telephonyNumbersModule: Module = {
       const rows = db.all<NumberRow>(`SELECT * FROM phone_numbers WHERE location_id = ? AND status = 'active' ORDER BY kind, created_at`, ctx.locationId);
       const released = db.all<NumberRow>(`SELECT * FROM phone_numbers WHERE location_id = ? AND status = 'released' ORDER BY released_at DESC LIMIT 20`, ctx.locationId);
       return {
-        numbers: rows.map((r) => out(ctx.locationId, r, calls)),
-        released: released.map((r) => out(ctx.locationId, r, calls)),
+        numbers: rows.map((r) => out(ctx.locationId, r, calls, dataLang(ctx.req))),
+        released: released.map((r) => out(ctx.locationId, r, calls, dataLang(ctx.req))),
         route_kinds: ROUTE_KINDS.map((k) => ({ key: k, label: ROUTE_LABEL[k] })),
         flows: db.all('SELECT id, name FROM ivr_flows WHERE location_id = ? ORDER BY name', ctx.locationId),
         groups: db.all('SELECT id, name, kind FROM call_groups WHERE location_id = ? ORDER BY name', ctx.locationId),
@@ -206,7 +215,7 @@ export const telephonyNumbersModule: Module = {
         patch.updated_at = now();
         db.update('phone_numbers', r.id, patch, ctx.locationId);
       }
-      return out(ctx.locationId, rowOf(ctx.locationId, r.id)!, new Map());
+      return out(ctx.locationId, rowOf(ctx.locationId, r.id)!, new Map(), dataLang(ctx.req));
     });
 
     // --- buy, search, release (Twilio) -----------------------------------------------------------------------------
@@ -239,9 +248,9 @@ export const telephonyNumbersModule: Module = {
         numbers = mapAvailable(j, type);
       } catch (e) {
         if (!twilioNotFound(e)) throw e;
-        throw bad(`Twilio hat in ${country} keine ${NUMBER_TYPE_LABEL[type]}n zum Kauf.`);
+        throw bad(NOT_IN_STOCK[type](country));
       }
-      return { country, type, numbers, rule: regulatoryRule(country), types: Object.entries(NUMBER_TYPE_LABEL).map(([key, label]) => ({ key, label })) };
+      return { country, type, numbers, rule: localizeData(regulatoryRule(country), dataLang(ctx.req), CALLS_TEXTS, ['text']), types: Object.entries(NUMBER_TYPE_LABEL).map(([key, label]) => ({ key, label })) };
     });
 
     /** Monthly prices of a country (best effort: the pricing API may be closed to the account). */
@@ -276,7 +285,8 @@ export const telephonyNumbersModule: Module = {
         problems.push(`Regulatory Bundles ließen sich nicht laden: ${(e as Error).message}`);
       }
       const ready = (!rule?.address || addresses.length > 0) && (!rule?.bundle || bundles.some((b) => b.approved));
-      return { country, type, rule, addresses, bundles, console: CONSOLE, ready, problems };
+      const lang = dataLang(ctx.req);
+      return { country, type, rule: localizeData(rule, lang, CALLS_TEXTS, ['text']), addresses, bundles, console: CONSOLE, ready, ...localizeErrors({ problems }, lang, ['problems']) };
     });
 
     /** Buys a number and points its webhooks here. Costs money at Twilio, hence the explicit `confirm`. */
@@ -350,7 +360,7 @@ export const telephonyNumbersModule: Module = {
       else db.insert('phone_numbers', { ...row, created_at: now() });
       if (kind === 'main') updateConfiguredNumbers(app, ctx.locationId, (list) => [...list, bought]);
       app.events.emit(ctx.locationId, 'phone_number.bought', { number: bought, kind });
-      return out(ctx.locationId, rowOf(ctx.locationId, row.id)!, new Map());
+      return out(ctx.locationId, rowOf(ctx.locationId, row.id)!, new Map(), dataLang(ctx.req));
     });
     const rowOf2 = (locationId: string, number: string) => db.get<NumberRow>('SELECT * FROM phone_numbers WHERE location_id = ? AND number = ?', locationId, number);
 

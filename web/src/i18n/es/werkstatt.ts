@@ -610,4 +610,8 @@ export default {
   'Eingeschaltet': 'Activado',
   'Wieder eingeschaltet': 'Activado de nuevo',
   'Agentur-weit freigegeben': 'Compartido con toda la agencia',
+  'Privat (ausgewählte Nutzer)': 'Privado (usuarios seleccionados)',
+  'Sub-Accounts (ausgewählte)': 'Subcuentas (seleccionadas)',
+  'Prozent der Sub-Accounts': 'Porcentaje de las subcuentas',
+  'Alle': 'Todas',
 } satisfies Catalog;

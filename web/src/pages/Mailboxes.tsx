@@ -438,7 +438,7 @@ export function MailboxAgencyCard() {
               </Field>
             </>
           ) : (
-            <p className="muted small">{d.graph.reason}</p>
+            <p className="muted small">{tx(d.graph.reason)}</p>
           )}
         </div>
       </div>

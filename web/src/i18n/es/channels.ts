@@ -509,4 +509,11 @@ export default {
   'push@mein-projekt.iam.gserviceaccount.com': 'push@mi-proyecto.iam.gserviceaccount.com',
   'Verbinden fehlgeschlagen': 'Error al conectar',
   'in „{name}“ ablegen': 'guardar en “{name}”',
+  'Eine private Antwort (Private Reply) pro Kommentar – ein zweiter Versuch zum selben Kommentar wird abgelehnt.': 'Una respuesta privada por comentario: un segundo intento sobre el mismo comentario se rechaza.',
+  'Sie muss innerhalb von 7 Tagen nach dem Kommentar gesendet werden; HyperLevel antwortet sofort.': 'Debe enviarse en los 7 días siguientes al comentario; HyperLevel responde al momento.',
+  'Danach öffnet erst die Antwort der Person das 24-Stunden-Fenster für weitere Nachrichten.': 'Después, solo la respuesta de la persona abre la ventana de 24 horas para más mensajes.',
+  'Nur auf Kommentare zu Beiträgen und Reels deines eigenen Kontos.': 'Solo a comentarios en publicaciones y reels de tu propia cuenta.',
+  'Öffentliche Antworten nur mit echtem Mehrwert – wiederholte, gleiche Texte können als Spam gelten. Rotierende Texte helfen.': 'Respuestas públicas solo si aportan algo: repetir el mismo texto puede considerarse spam. Ayuda alternar textos.',
+  'Instagram: höchstens ca. 750 private Antworten pro Stunde und Konto; HyperLevel bremst früher (Grenze je Regel einstellbar).': 'Instagram: como máximo unas 750 respuestas privadas por hora y cuenta; HyperLevel frena antes (el límite se ajusta en cada regla).',
+  'HyperLevel braucht eine öffentliche https-Adresse (PGHL_BASE_URL), damit Microsoft Benachrichtigungen schicken kann.': 'HyperLevel necesita una dirección https pública (PGHL_BASE_URL) para que Microsoft pueda enviar notificaciones.',
 } satisfies Catalog;

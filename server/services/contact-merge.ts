@@ -265,7 +265,11 @@ export function mergeContacts(app: App, loc: string, o: MergeInput): MergeResult
   if (!keep || !from) throw notFound('Kontakt nicht gefunden');
   const frozen = frozenInvoices(app, from.id);
   if (frozen && !o.confirmDetach) {
-    throw new HttpError(409, `Der zweite Kontakt hat ${frozen} festgeschriebene ${frozen === 1 ? 'Rechnung' : 'Rechnungen'}. Festgeschriebene Rechnungen lassen sich nicht auf einen anderen Kontakt umstellen – sie würden beim Zusammenführen die Verknüpfung zum Kontakt verlieren. Behalte lieber den Kontakt mit den Rechnungen (Rollen tauschen) oder bestätige das Lösen der Verknüpfung.`, { code: 'frozen_invoices', count: frozen });
+    const why =
+      frozen === 1
+        ? 'Der zweite Kontakt hat 1 festgeschriebene Rechnung. Festgeschriebene Rechnungen lassen sich nicht auf einen anderen Kontakt umstellen – sie würden beim Zusammenführen die Verknüpfung zum Kontakt verlieren. Behalte lieber den Kontakt mit den Rechnungen (Rollen tauschen) oder bestätige das Lösen der Verknüpfung.'
+        : `Der zweite Kontakt hat ${frozen} festgeschriebene Rechnungen. Festgeschriebene Rechnungen lassen sich nicht auf einen anderen Kontakt umstellen – sie würden beim Zusammenführen die Verknüpfung zum Kontakt verlieren. Behalte lieber den Kontakt mit den Rechnungen (Rollen tauschen) oder bestätige das Lösen der Verknüpfung.`;
+    throw new HttpError(409, why, { code: 'frozen_invoices', count: frozen });
   }
   const picks = o.picks ?? {};
   const cmp = compareFields(keep, from);

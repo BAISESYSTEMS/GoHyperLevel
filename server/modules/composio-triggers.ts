@@ -1,6 +1,8 @@
 import type { App, Module } from '../core/app.js';
 import { HttpError, bad, notFound, str, type Ctx } from '../core/http.js';
 import { id, now } from '../core/util.js';
+import { dataLang, dataText } from '../i18n/data.js';
+import { INTEGRATIONS_TEXTS } from '../i18n/data/integrations.js';
 import { upsertContact } from '../services/contacts.js';
 import { ComposioError, guessContact, normalizeEvent, userIdFor, verifyWebhook, type IncomingEvent } from '../services/composio.js';
 import { coerceArgs, schemaPaths } from '../services/composio-schema.js';
@@ -194,7 +196,7 @@ export const composioTriggersModule: Module = {
     });
     router.get('/api/composio/triggers/:id/events', 'location', (ctx) => {
       const r = getRow(ctx.locationId, ctx.params.id);
-      return db.all('SELECT id, type, contact_id, status, detail, payload, created_at FROM composio_events WHERE trigger_id = ? ORDER BY created_at DESC LIMIT 50', r.id).map((e) => ({ ...e, payload: JSON.parse(e.payload || '{}') }));
+      return db.all('SELECT id, type, contact_id, status, detail, payload, created_at FROM composio_events WHERE trigger_id = ? ORDER BY created_at DESC LIMIT 50', r.id).map((e) => ({ ...e, detail: dataText(e.detail, dataLang(ctx.req), INTEGRATIONS_TEXTS), payload: JSON.parse(e.payload || '{}') }));
     });
     /** Shows which contact an event would create – with a pasted payload or the last one received. */
     router.post('/api/composio/triggers/:id/preview', 'location', (ctx) => {

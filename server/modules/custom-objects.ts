@@ -3,6 +3,7 @@ import { parseCsv, toCsv } from '../core/csv.js';
 import { parseJson, parseRows } from '../core/db.js';
 import { bad, notFound, num, str, text, type Ctx, clampLimit } from '../core/http.js';
 import { id, now } from '../core/util.js';
+import { dataLang, localizeErrors } from '../i18n/data.js';
 import {
   CUSTOM_OBJECT_RE,
   ValueError,
@@ -296,7 +297,7 @@ export const customObjectsModule: Module = {
           errors.push((e as Error).message);
         }
       }
-      return { ...typeOut(objectType(app, ctx.locationId, t.id)), errors };
+      return { ...typeOut(objectType(app, ctx.locationId, t.id)), ...localizeErrors({ errors }, dataLang(ctx.req), ['errors']) };
     });
     router.patch('/api/object-types/:id', 'location', (ctx) => {
       const t = objectType(app, ctx.locationId, ctx.params.id);
@@ -396,7 +397,7 @@ export const customObjectsModule: Module = {
           }
         }),
       );
-      return { created, updated, skipped, errors, mapped: Object.values(mapping) };
+      return { created, updated, skipped, errors: localizeErrors(errors, dataLang(ctx.req)), mapped: Object.values(mapping) };
     });
     router.get('/api/objects/:key/records/:id', 'location', (ctx) => {
       const t = needType(ctx);

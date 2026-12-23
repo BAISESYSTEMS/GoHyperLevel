@@ -19,6 +19,8 @@ import {
   type ChannelAccount,
 } from '../services/channel-kit.js';
 import { getContact } from '../services/contacts.js';
+import { dataLang, localizeErrors } from '../i18n/data.js';
+import { localizeTest } from '../i18n/data/channels.js';
 import {
   DiscordGateway,
   SNOWFLAKE,
@@ -144,7 +146,7 @@ export const discordModule: Module = {
     };
 
     // --- settings ----------------------------------------------------------------------------
-    router.get('/api/settings/channels/discord', 'location', (ctx) => out(ctx.locationId, getAccount(app, ctx.locationId, CH)));
+    router.get('/api/settings/channels/discord', 'location', (ctx) => localizeErrors(out(ctx.locationId, getAccount(app, ctx.locationId, CH)), dataLang(ctx.req)));
 
     router.put('/api/settings/channels/discord', 'location', async (ctx) => {
       const b = ctx.body ?? {};
@@ -185,7 +187,7 @@ export const discordModule: Module = {
       const g = gateways.get(ctx.locationId);
       if (g && (g.status === 'error' || g.token !== a.secrets.bot_token)) (g.stop(), gateways.delete(ctx.locationId));
       ensure(ctx.locationId);
-      return out(ctx.locationId, a);
+      return localizeErrors(out(ctx.locationId, a), dataLang(ctx.req));
     });
 
     router.delete('/api/settings/channels/discord', 'location', (ctx) => {
@@ -214,7 +216,8 @@ export const discordModule: Module = {
         const me = await rest(a, 'GET', '/users/@me');
         const guilds = await rest<any[]>(a, 'GET', '/users/@me/guilds');
         const g = gateways.get(ctx.locationId);
-        return { ok: true, info: `${me?.username ?? 'Bot'} · ${guilds?.length ?? 0} Server${g?.status === 'ready' ? ' · verbunden' : g?.error ? ` · ${g.error}` : ' · verbindet …'}` };
+        const answer = { ok: true, info: `${me?.username ?? 'Bot'} · ${guilds?.length ?? 0} Server${g?.status === 'ready' ? ' · verbunden' : g?.error ? ` · ${g.error}` : ' · verbindet …'}` };
+        return localizeErrors(localizeTest(answer, dataLang(ctx.req)), dataLang(ctx.req), ['info']); // the line may end with the gateway's error
       } catch (e) {
         throw new HttpError(502, (e as Error).message);
       }

@@ -222,4 +222,5 @@ export default {
   'Wochenbilanz von {name}': 'Balance semanal de {name}',
   'Wachstums-Briefing von {name}': 'Informe de crecimiento de {name}',
   'Chancen und Risiken': 'Oportunidades y riesgos',
+  'Der KI-Assistent ist aus.': 'El asistente de IA está desactivado.',
 } satisfies Catalog;

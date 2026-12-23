@@ -1,10 +1,12 @@
 import { timingSafeEqual } from 'node:crypto';
 import type { App, Module } from '../core/app.js';
 import { domainAlias, normalizeDomain } from '../core/domains.js';
-import { HttpError, bad, notFound, str, text } from '../core/http.js';
+import { HttpError, bad, notFound, str, text, type Ctx } from '../core/http.js';
 import { PERMISSIONS, cleanPermissions, grants, requiredPermission, visibleLocations } from '../core/permissions.js';
 import { isValidTz } from '../core/time.js';
 import { hashPasswordAsync, id, now, slugify } from '../core/util.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { STATUS_TEXTS } from '../i18n/data/status.js';
 import { applySnapshot, exportSnapshot, snapshotSummary, validateSnapshot } from '../services/snapshots.js';
 import { knowledgeSummary, translateKnowledge, withoutKnowledge } from './knowledge-snapshot.js';
 import { createLocation } from './core.js';
@@ -127,6 +129,8 @@ export const agencyModule: Module = {
     // --- white-label branding --------------------------------------------------
     const domainStatus = (d: string) => (d ? (db.get('SELECT status, message, checked_at FROM domains WHERE domain = ?', d) ?? { status: 'pending', message: '' }) : undefined);
     app.services.domainStatus = domainStatus;
+    /** The same for a page of the web app: the message in its language. */
+    const statusOut = (ctx: Ctx, d: string) => localizeData(domainStatus(d), dataLang(ctx.req), STATUS_TEXTS, ['message']);
     // Links in emails use the agency domain once its certificate is live.
     app.services.publicBaseUrl = () => {
       const d = getBranding(app).app_domain;
@@ -154,7 +158,7 @@ export const agencyModule: Module = {
     router.get('/api/agency/locations/:id/branding', 'admin', (ctx) => {
       if (!app.location(ctx.params.id)) throw notFound();
       const b = { name: '', logo_url: '', logo_dark_url: '', mark_url: '', mark_dark_url: '', favicon_url: '', show_name: '', color: '', login_title: '', login_text: '', support_email: '', app_domain: '', ...locationBranding(app, ctx.params.id) };
-      return { ...b, app_domain_status: domainStatus(b.app_domain) };
+      return { ...b, app_domain_status: statusOut(ctx, b.app_domain) };
     });
     router.patch('/api/agency/locations/:id/branding', 'admin', (ctx) => {
       const loc = app.location(ctx.params.id);
@@ -177,9 +181,9 @@ export const agencyModule: Module = {
         next.app_domain = d;
       }
       db.run('UPDATE locations SET settings = ? WHERE id = ?', JSON.stringify(sealSettings(app, { ...loc.settings, branding: next }).value), loc.id);
-      return { ...next, app_domain_status: domainStatus(next.app_domain ?? '') };
+      return { ...next, app_domain_status: statusOut(ctx, next.app_domain ?? '') };
     });
-    router.get('/api/agency/branding', 'admin', () => ({ ...getBranding(app), app_domain_status: domainStatus(getBranding(app).app_domain) }));
+    router.get('/api/agency/branding', 'admin', (ctx) => ({ ...getBranding(app), app_domain_status: statusOut(ctx, getBranding(app).app_domain) }));
     router.patch('/api/agency/branding', 'admin', (ctx) => {
       const cur = getBranding(app);
       const b = ctx.body ?? {};
@@ -192,13 +196,13 @@ export const agencyModule: Module = {
       if (b.app_domain !== undefined) next.app_domain = normalizeDomain(b.app_domain);
       if (!next.name) next.name = DEFAULT_BRANDING.name;
       db.run('INSERT INTO agency_settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value', 'branding', JSON.stringify(next));
-      return { ...next, app_domain_status: domainStatus(next.app_domain) };
+      return { ...next, app_domain_status: statusOut(ctx, next.app_domain) };
     });
 
     // --- agency overview ---------------------------------------------------------
     router.get('/api/agency/overview', 'admin', (ctx) =>
-      // Grouped queries instead of ten per sub-account; cached until the next write (db.memo).
-      visibleLocations(app, ctx.user, db.memo('agency:overview', 20_000, () => {
+      // Grouped queries instead of ten per sub-account; cached until the next write (db.memo). The domain messages are translated behind the cache.
+      localizeData(visibleLocations(app, ctx.user, db.memo('agency:overview', 20_000, () => {
         const since = new Date(Date.now() - 30 * 864e5).toISOString();
         const stats = locationStats(app, undefined, since, ['contacts', 'deals', 'inbox', 'activity']);
         const extra = overviewExtras(app, since);
@@ -225,7 +229,7 @@ export const agencyModule: Module = {
             funnels: funnels.get(l.id) ?? [],
           };
         });
-      })),
+      })), dataLang(ctx.req), STATUS_TEXTS, ['message']),
     );
 
     /** New client: sub-account, optionally from a snapshot, optionally with its own login. */
@@ -359,10 +363,10 @@ export const agencyModule: Module = {
       }
       return !!(app.services.domainReserved as ((d: string, ctx?: unknown) => boolean) | undefined)?.(domain, ctx);
     };
-    router.get('/api/agency/domains', 'admin', () => ({
+    router.get('/api/agency/domains', 'admin', (ctx) => ({
       server_ip: process.env.PGHL_SERVER_IP ?? '',
       agent: !!process.env.PGHL_AGENT_TOKEN,
-      domains: wantedDomains().map((d) => ({ ...d, location: d.location_id ? app.location(d.location_id)?.name : undefined, ...domainStatus(d.domain) })),
+      domains: wantedDomains().map((d) => ({ ...d, location: d.location_id ? app.location(d.location_id)?.name : undefined, ...statusOut(ctx, d.domain) })),
     }));
     router.get('/api/domain-info', 'location', () => ({ server_ip: process.env.PGHL_SERVER_IP ?? '', agent: !!process.env.PGHL_AGENT_TOKEN }));
 
