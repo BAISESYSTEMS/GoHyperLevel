@@ -2,6 +2,8 @@
 
 <a href="#quick-start">
   <picture>
+    <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-phone-dark.svg">
+    <source media="(max-width: 640px)" srcset="docs/assets/readme/hero-phone-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-dark.svg">
     <img src="docs/assets/readme/hero-light.svg" alt="HyperLevel – the free, open-source growth OS for agentic solopreneurs, agencies, small businesses and startups" width="100%">
   </picture>
