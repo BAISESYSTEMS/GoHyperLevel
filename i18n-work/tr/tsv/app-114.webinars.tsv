@@ -116,7 +116,7 @@ a21527	Yalnızca bir numara girildiğinde ve en az bir SMS hatırlatması ayarla
 a21528	Kayıttan sonraki teşekkür metni
 a21529	Her kayıtta ekibe e-postayla haber ver
 a21530	Başlık (isteğe bağlı)
-a21531	Büyük başlık olarak webinar başlığının yerine geçer. Webinar otomatik olduğu için burada “Canlı” ifadesine izin verilmez.
+a21531	Büyük başlık olarak webinar başlığının yerine geçer. Webinar otomatik olduğu için burada “Canlı” (“Live”) ifadesine izin verilmez.
 a21532	Buton metni
 a21533	Kayıttan sonra yönlendirme (isteğe bağlı)
 a21534	Bir https linki, örn. kendi teşekkür sayfanız.
@@ -130,7 +130,7 @@ a21541	Siteye ekleme
 a21542	Kayıt sayfasına doğrudan link verilebilir veya “HTML” bloğu olarak bir huni sayfasına gömülebilir; yüksekliğini kendisi ayarlar.
 a21543	Huni sayfası için gömme kodu
 a21544	Oda
-a21545	Bu ifade değiştirilebilir, ancak asla “canlı” yapılamaz (§ 5 UWG uyarınca yanıltıcıdır).
+a21545	Bu ifade değiştirilebilir, ancak asla “canlı” (“live”) yapılamaz (§ 5 UWG uyarınca yanıltıcıdır).
 a21546	Odadaki ifade
 a21547	Otomatik webinar
 a21548	Webinar kaydının ifadesi

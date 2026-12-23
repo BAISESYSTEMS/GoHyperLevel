@@ -258,13 +258,13 @@ a18725	Ödemeler ve satın almalar
 a18726	Geri bildirimlerim ve istekler (yanıtlar, durum)
 a18727	Canvas: yorumlarda bahsetmeler
 a18728	Önce ana ekrana ekleyin
-a18729	iPhone ve iPad yalnızca ana ekrandaki uygulamalara bildirim gönderir: Share → “Add to Home Screen” seçin, uygulamayı oradan açın ve burada “Bildirimleri aç” seçeneğine dokunun.
+a18729	iPhone ve iPad yalnızca ana ekrandaki uygulamalara bildirim gönderir: Paylaş → “Ana Ekrana Ekle” seçin, uygulamayı oradan açın ve burada “Bildirimleri aç” seçeneğine dokunun.
 a18730	Bunun için iOS 16.4 veya daha yenisi gerekir
 a18731	Web uygulaması bildirimleri iPhone ve iPad'de iOS/iPadOS 16.4'ten itibaren vardır. Uygulama bildirimsiz de çalışır; mesajları açtığınızda görürsünüz.
 a18732	Bu tarayıcı bunu desteklemiyor
 a18733	Bu tarayıcı anlık bildirimleri desteklemiyor. Chrome, Edge, Firefox ve Safari (yüklü uygulama olarak) destekler.
 a18734	Bildirimler engellenmiş
-a18735	iOS'ta Settings → Notifications → bu uygulama yolunu izleyip bildirimlere izin verin. Ardından burayı yeniden açın.
+a18735	iOS'ta Ayarlar → Bildirimler → bu uygulama yolunu izleyip bildirimlere izin verin. Ardından burayı yeniden açın.
 a18736	Tarayıcının site ayarlarında (adresin yanındaki kilit simgesi) bildirimlere izin verin.
 a18737	Bildirimleri aç
 a18738	Yeni mesajlar, görevler ve ödemeler, uygulama kapalıyken bile bu cihaza bildirilir. Uygulama simgesindeki sayı okunmamışları gösterir.
@@ -293,13 +293,13 @@ a18760	Ana ekrana tek dokunuşla HyperLevel uygulamaya dönüşür: bildirimler,
 a18761	HyperLevel, iPhone ve iPad'e App Store olmadan uygulama olarak yüklenebilir; bildirimler ve simgede sayı ile.
 a18762	iPhone veya iPad'de (Safari'de) açılacak adres:
 a18763	Görselli talimatları göster
-a18764	Bu sayfayı Safari'de açın (linki kopyalayın veya bu uygulamanın menüsünden “Open in Safari” seçin).
-a18765	Ardından: Share → “Add to Home Screen”.
-a18766	Sağ üstteki “Share” düğmesine dokunun (yukarı oklu kare).
-a18767	Alttaki “Share” düğmesine dokunun (yukarı oklu kare). Yoksa ⋯ altındadır.
-a18768	Tarayıcıda “Share” (yukarı oklu kare) veya ⋯ simgesine dokunun.
-a18769	Aşağı kaydırın ve “Add to Home Screen” seçin.
-a18770	“Open as Web App” seçeneğini açık bırakın ve “Add” seçeneğine dokunun.
+a18764	Bu sayfayı Safari'de açın (linki kopyalayın veya bu uygulamanın menüsünden “Safari'de aç” seçin).
+a18765	Ardından: Paylaş → “Ana Ekrana Ekle”.
+a18766	Sağ üstteki Paylaş düğmesine dokunun (yukarı oklu kare).
+a18767	Alttaki Paylaş düğmesine dokunun (yukarı oklu kare). Yoksa ⋯ altındadır.
+a18768	Tarayıcıda Paylaş (yukarı oklu kare) veya ⋯ simgesine dokunun.
+a18769	Aşağı kaydırın ve “Ana Ekrana Ekle” seçin.
+a18770	“Web Uygulaması Olarak Aç” seçeneğini açık bırakın ve “Ekle” seçeneğine dokunun.
 a18771	Bundan sonra uygulamayı ana ekrandan açın; bildirimler ve simge sayacı yalnızca orada çalışır.
 a18772	Kaydedildi, senkronizasyon hatası: {error}
 a18773	Kaydedildi ve senkronize edildi

@@ -1,0 +1,269 @@
+a21674	notlarla
+a21675	Tanım hazır
+a21676	Issue açık
+a21677	Pull request hazırlanıyor
+a21678	Birleştirildi, teslim edilmeyi bekliyor
+a21679	Değişiklik
+a21680	Örnek
+a21681	İçe aktarma
+a21682	elle
+a21683	Geçti
+a21684	Notlarla
+a21685	Kaldı
+a21686	Nesne
+a21687	Otomasyon
+a21688	Kişi alanı
+a21689	Alan
+a21690	AI ajanı
+a21691	Şablon
+a21692	Form
+a21693	Ajansta henüz eklenti yok.
+a21694	Eklenti
+a21695	Kullanılabildiği yer
+a21696	Yüklemeler
+a21697	30 günlük kullanım
+a21698	7 günlük hata
+a21699	Oylar
+a21700	İnceleme
+a21701	Betikler için sandbox
+a21702	Node {node} · Ağ:
+a21703	ayrı ağ ad alanı (en güçlü yalıtım)
+a21704	yalnızca süreç içindeki engelle (Node, yetki modelinde ağı kendisi engellemez)
+a21705	kullanılamıyor
+a21706	Betikler kendi süreçlerinde; dosya erişimi ve alt süreç olmadan, bellek ve süre sınırıyla çalışır. Tüm veriler yetkileri denetleyen köprüden geçer.
+a21707	Sandbox olmadan yalnızca bildirimsel eklentiler (kodsuz adımlar) çalışır. Betik içeren eklentiler bu durumda etkinleştirilemez.
+a21708	Denetim günlüğü
+a21709	Politika kaydedildi
+a21710	Kimler yaptırabilir?
+a21711	İzinli
+a21712	Yalnızca yöneticiler (varsayılan)
+a21713	Ekip (ayarlara erişimi olan kişiler)
+a21714	Bir alt hesabın tüm kişileri
+a21715	Ayrıca izin verilen kişiler
+a21716	Ayrıca izin verilen alt hesaplar (oradaki herkes)
+a21717	Burada işaretlenen kişiler, yukarıda “Yalnızca yöneticiler” seçili olsa bile yaptırabilir. Diğerleri için bir şey değişmez. Yöneticiler her zaman yaptırabilir.
+a21718	Yönetici olmayanların talepleri bir yöneticinin onayını gerektirir (uygulama, push ve e-posta bildirimiyle)
+a21719	Alt hesap başına aylık AI bütçesi (ABD doları)
+a21720	Atölyenin tüm AI maliyetleri (plan, yapım, değişiklik, inceleme) buna dahildir. Bütçe tükendiğinde yeni bir şey başlamaz.
+a21721	Alt hesaba özel bütçe
+a21722	bu ay {v0}
+a21723	Bütçe {name}
+a21724	{werkstatt} için en düşük model
+a21725	Kodu güvenilir şekilde yalnızca üst düzey modeller yazıp inceleyebilir. Bu yüzden {werkstatt} yalnızca aşağıdakilerden biriyle çalışır (OpenRouter ön ekleriyle de, örneğin
+a21726	). Hangi modelin kullanılacağını Ayarlar → AI sağlayıcıları → “Atölye” altından belirlersiniz.
+a21727	Yalnızca üst düzey modellere izin ver (önerilen)
+a21728	İzin verilen model aileleri
+a21729	Bu ailelerin yeni sürümleri de (örn. GPT-7 Sol, Claude Opus 5.6, Fable 6)
+a21730	Kurulumlar (seviye 1, kodsuz) normal modelle planlanıp oluşturulabilir
+a21731	Kendi kalıplarınız
+a21732	Joker karakter olarak * içeren model ID'leri, büyük/küçük harf ayrımı yoktur, örn. *my-model*. En az üç sabit karakter.
+a21733	Kalıp + Enter
+a21734	Daha fazla işlem süresi, daha iyi sonuç: {werkstatt} hiçbir zaman “yüksek” düşünme seviyesinin altında istek göndermez (Ayarlar → AI sağlayıcıları → Düşünme seviyesi). Model bir seviyeyi tanımıyorsa, yerine ne gönderildiği işlem günlüğünde yazar.
+a21735	Eklentiler ve güvenlik
+a21736	Sunucu mantığı (işler ve otomasyon adımları)
+a21737	Betikler sandbox içinde çalışır. “Yalnızca bildirimsel”, sadece kodsuz adımlara izin verir.
+a21738	Betikler ve bildirimsel adımlar
+a21739	Yalnızca bildirimsel adımlar
+a21740	Kapalı
+a21741	Eklentilerin kullanabileceği dış host'lar
+a21742	Yalnızca cdn.example.com gibi adlar. Bir eklenti, sadece manifestinde belirttiği ve burada yer alan host'ları kullanabilir.
+a21743	Host + Enter
+a21744	AI düzeltme turları
+a21745	Model kullanılamaz bir yanıt verirse veya bir kontrol başarısız olursa hata kendisine iletilir ve bu kadar kez daha deneyebilir (0–4). Sonrasında yapım, okunabilir bir mesajla durur; işlem günlüğü saklanır.
+a21746	Acil kapatma
+a21747	Hatalar
+a21748	dakika içinde
+a21749	Tüm çağrılara oranı (0,1–1)
+a21750	Ortalama yanıt süresi (ms, 0 = kapalı)
+a21751	en erken … çağrı sonra
+a21752	{window_min} dakika içinde {errors} hata oluştuğunda (tüm çağrıların en az %{v0} kadarı)
+a21753	veya yanıtlar ortalama {latency_ms} ms süresini aştığında ({min_calls} çağrıdan itibaren)
+a21754	eklenti otomatik olarak kapatılır. Yöneticilere ve yazara bildirim gider (uygulama, push, e-posta); tek tıkla önceki sürüme dönebilirler.
+a21755	Yayınlamadan önce başka bir üst düzey modelden ikinci görüş iste
+a21756	(yalnızca bunun için ikinci bir model ayarlandıysa: AI sağlayıcıları → “Atölye: ikinci görüş”)
+a21757	İmzalı eklentiler
+a21758	Eklenti paketleri Ed25519 ile imzalanabilir. HyperLevel anahtarları yerleşiktir; buraya, paketleri “imzalı” sayılacak diğer yayıncıların açık anahtarlarını girersiniz. Geçerli imzası olmayan her şey “doğrulanmamış” sayılır ve yalnızca açık onayla yüklenir. İmzalı eklenti yüklemek bir Pro özelliğidir
+a21759	Çekirdek özellikler (seviye 3)
+a21760	GitHub deposu
+a21761	Kodlama ajanı
+a21762	GitHub erişimi olan alt hesap
+a21763	Ayarlar → AI araçları → GitHub
+a21764	Anahtar ekle
+a21765	ID
+a21767	Acme GmbH
+a21768	Açık anahtar
+a21769	base64 (SPKI) veya PEM – “node scripts/werkstatt-sign.mjs keygen” komutundan
+a21770	Ekle (sonra kaydedin)
+a21771	Çekirdek özellikler burada aşama aşama devreye alınır: önce seçili kişiler (özel), sonra seçili alt hesaplar, sonra tüm alt hesapların bir yüzdesi, en son herkes. Yeni özellikler kapalı başlar.
+a21772	Yeni bayrak
+a21773	Henüz bayraklı özellik yok. Çekirdek özellikler kendi bayraklarını oluşturur (
+a21774	Özellik
+a21775	Aşama
+a21776	Benim için
+a21777	{length} kişi · {length2} alt hesap
+a21778	Filtrele …
+a21779	Bayrak {name}
+a21780	Bayrak silinsin mi? Ardından özellik kapalı sayılır.
+a21781	a–z, 0–9, nokta, alt çizgi, tire
+a21782	Her aşama öncekileri de kapsar.
+a21783	Yüzdeyle kademeli açma bir Pro özelliğidir; burada lisans yok.
+a21784	Alt hesapların oranı: %{percent}
+a21785	Kararlı: oran büyüdüğünde, içeride olan içeride kalır.
+a21786	Seçili kişiler
+a21787	Seçili alt hesaplar
+a21788	Popüler eklentiler {stage3} olarak önerilebilir: Yapay zeka istekten, eklenti kodundan ve kullanım verilerinden bir tanım yazar; bundan bir GitHub issue'su oluşturulur ve şuna atanır:
+a21789	. Özellik çekirdeğe girdiğinde eklenti “{inCore}” sayılır.
+a21790	GitHub henüz kurulmadı (Ayarlar → AI araçları → Codex için GitHub). Öneriler yine de oluşur; issue'yu sonra açarsınız.
+a21791	Henüz öneri yok. Bir eklenti açın ve “Çekirdek özellik olarak öner” seçeneğini seçin.
+a21792	· {v0} · Bayrak
+a21793	PR #{number}
+a21794	· kontrol: {v0}
+a21795	Tanım
+a21796	Geleceği sürüm
+a21798	Teslim edildiğinde
+a21799	Eklentiyi kapat, verileri sakla
+a21800	Eklentiyi ve yüklemeleri kaldır
+a21801	Issue oluşturuldu
+a21802	GitHub issue'su oluştur
+a21803	Durumu kontrol et
+a21804	Teslim edildi olarak işaretle
+a21805	Öneri kaldırılsın mı?
+a21806	“{plugin}” çekirdekte
+a21807	“Çekirdeğe dahil” olarak işaretlendi
+a21808	Onayla
+a21809	Bu sürümden itibaren özellik ürünün kalıcı bir parçasıdır.
+a21810	Eklenti ve tüm yüklemeler kaldırılır.
+a21811	Eklenti her yerde kapatılır, veriler saklanır.
+a21812	Onu yüklemiş olan herkese bildirim gider.
+a21813	Teslim edildiği sürüm
+a21814	Tanım kaydedildi, issue oluşturulamadı: {issue_error}
+a21815	Tanım ve issue oluşturuldu
+a21816	Tanım oluşturuldu
+a21817	“{name}” eklentisini {stage3} olarak öner
+a21818	Tanım oluşturuluyor …
+a21819	Öner
+a21820	Yapay zeka istekten, eklenti kodundan ve kullanım verilerinden bir tanım yazar. Bununla kodlama ajanı için bir GitHub issue'su açılır; pull request orada oluşturulur. Bu, AI bütçesinden biraz harcar.
+a21821	Varsayılan ({v0})
+a21822	Depo
+a21823	politikadan
+a21824	Planlanan sürüm (isteğe bağlı)
+a21825	Hemen bir GitHub issue'su oluştur
+a21826	“{title}” sayfası
+a21827	“{title}” paneli (kişi)
+a21828	“{title}” paneli (fırsat)
+a21829	“{title}” widget'ı
+a21830	“{label}” otomasyon adımı
+a21831	“{label}” işi
+a21832	{errors} hata (7 gün)
+a21833	“{name}” kuruldu
+a21834	Eklentiyi içe aktar
+a21835	Henüz eklentiniz yok. Aşağıdan bir örnek deneyin veya bir isteğinizi yaptırın.
+a21836	Başkalarından, bu alt hesap için
+a21837	Denenecek örnekler
+a21838	Hazır eklentiler: sonucun nasıl göründüğünü gösterir. Önce yalnızca sizin için çalışır ve istediğiniz zaman kaldırılabilir.
+a21839	Kuruldu, görüntüle
+a21840	Kur
+a21841	Kur: “{name}”
+a21842	Bu geçerli bir JSON değil.
+a21843	Eklenti içe aktarıldı
+a21844	İçe aktar
+a21845	Kontrol et
+a21846	Başka bir kurulumdan gelen eklenti paketi (.gohigh-plugin.json). Kurulmadan önce, kendi oluşturduğunuz bir eklentiyle aynı şekilde kontrol edilir.
+a21847	veya buraya yapıştırın
+a21848	Bu paketin doğrulanmamış olduğunu biliyorum ve sorumluluğu üstlenerek yüklüyorum.
+a21849	Paketin sağlama toplamı tutmuyor: içerik dışa aktarımdan sonra değiştirilmiş. Nereden geldiğini kontrol edin.
+a21850	Eklentinin yapabilecekleri
+a21851	Yetkileri okudum ve kabul ediyorum.
+a21852	Eklentilere git
+a21853	Eklenti bulunamadı.
+a21854	Sürüm {version} aktif
+a21855	← Tüm eklentiler
+a21856	Kapat
+a21857	Aç
+a21858	Sürüm {version} ·
+a21859	yapay zeka oluşturdu
+a21860	Çekirdek özellik:
+a21861	önerildi
+a21862	Otomatik olarak kapatıldı.
+a21863	Önceki sürüme dön
+a21864	Yeniden aç
+a21865	Bu özellik artık {inCore} ({core_version} sürümünden itibaren). Eklentinin yerini aldı.
+a21866	Yetkiler
+a21867	Göründüğü yerler
+a21868	Sunucu mantığı:
+a21869	sandbox içinde betik
+a21870	bildirimsel adımlar
+a21871	Özel → Alt hesap → Ajans geneli → {marktplatz}. Her seviye eklentiyi daha fazla kişiye açar; eklenti her zaman kullanan kişinin yetkileriyle çalışır.
+a21872	“{name}” bu alt hesaptaki herkesle paylaşılsın mı?
+a21873	Alt hesapla paylaşıldı
+a21874	Alt hesapla paylaş
+a21875	“{name}” ajansın tüm alt hesaplarında kullanıma açılsın mı?
+a21876	Ajans genelinde paylaş
+a21877	Yeniden özel yap
+a21878	{marktplatz} içinde yayınla
+a21879	{marktplatz} içinde görüntüle
+a21880	Çekirdek özellik olarak öner
+a21881	Önizleme
+a21882	Sağlık
+a21883	Kullanım (30 gün)
+a21884	7 günde {usage_7d}
+a21885	Hatalar (7 gün)
+a21886	24 saatte {errors_24h}
+a21887	Puan {rating}/5 ({reviews})
+a21888	henüz puan yok
+a21889	Yanıt süresi (24 sa.)
+a21890	%{v0} hata
+a21891	hata yok
+a21892	Son hata {v0}: {last_error}
+a21893	Son çalıştırmalar
+a21894	İş
+a21895	İşlem
+a21896	Acil kapatma: hemen kapat
+a21897	Sürümler
+a21898	Sürüm
+a21899	Değişiklik ve mühür
+a21900	Başlangıç
+a21901	Tarih
+a21902	Kontrol başarısız: {v0}
+a21903	Bu sürüme geç
+a21904	geçemedi
+a21905	yalnızca yazar için
+a21906	tüm alt hesap
+a21907	Dışa aktar (JSON)
+a21908	Kaldır
+a21909	“{name}” tüm sürümleriyle kalıcı olarak silinsin mi?
+a21910	İstek: {title}
+a21911	{version} sürümüne geç
+a21912	Bu sürüm ek yetkiler istiyor.
+a21913	Sürümü etkinleştir
+a21914	Yeni sürüm oluştur
+a21915	Neyin farklı olması gerektiğini anlatın. Yeni bir sürüm oluşur; mevcut sürüm, sürüm listesinde kalır ve istediğiniz zaman yeniden etkinleştirilebilir.
+a21916	Ne değişsin?
+a21917	örn. 14 yerine önümüzdeki 30 günün doğum günlerini göster.
+a21918	Tahmini AI maliyeti: yakl. {v0}, en fazla {v1}. Yeni sürüm ek yetki isterse etkinleştirmeden önce size sorulur.
+a21919	Kaldırıldı, {removed} kayıt silindi{v0}
+a21920	, {failed} tanesi silinemedi
+a21921	Kaldırıldı
+a21922	Kaldır: “{name}”
+a21923	Eklenti bu alt hesaptan kaybolur. Yeniden ihtiyacınız olursa diye kodu {werkstatt} bölümünde kalır.
+a21924	Temizlik de yap: eklentinin oluşturduğu kayıtları ({v0}) ve saklanan eklenti verilerini kaldır
+a21925	Eklentiyi kapat
+a21926	Kapatıldı
+a21927	Hemen kapat
+a21928	“{name}” tüm alt hesaplarda durdurulur (sayfalar, paneller, widget'lar, işler, otomasyon adımları). Daha sonra yeniden açabilirsiniz.
+a21929	Neden (etkilenenler görür)
+a21930	Geri dönüldü: {to} sürümü yeniden çalışıyor{v0}{v1}
+a21931	(yeniden açıldı)
+a21932	; {marktplatz} listesinden çıkarıldı (eski sürüm orada hiç kontrol edilmemişti)
+a21933	Sürümü geri al: “{name}”
+a21934	Sürümü geri al
+a21935	yerine şu önceki sürüm geçecek:
+a21936	– sizin için, eklentiyi yükleyen herkes için ve {marktplatz} içinde. Kapatılmış bir eklenti sonrasında yeniden çalışır.
+a21937	Mevcut sürüm, sürüm listesinde kalır ve istediğiniz zaman yeniden etkinleştirilebilir. Daha önce onayladığınız yetkiler tekrar sorulmaz.
+a21938	Geri dönülebilecek, kontrolden geçmiş eski bir sürüm yok.
+a21939	5 yıldızdan {value}
+a21940	Ajans ve topluluk eklentileri: örnek verilerle canlı deneyin ve alt hesabınıza yükleyin.
+a21941	Eklenti ara …
+a21942	Eklenti ara
+a21943	En popüler
+a21944	En yüksek puan

@@ -1,0 +1,320 @@
+a21945	En yeni
+a21946	{marktplatz} üzerinde henüz hiçbir şey yayınlanmadı. Yöneticiler, eklentiler kontrol edildikten sonra onları {werkstatt} bölümünden yayınlar.
+a21947.one	{n} yükleme
+a21947.other	{n} yükleme
+a21948	Güncelleme
+a21949	Risk
+a21950	{marktplatz} bölümüne git
+a21951	{category_label} · Sürüm {version}
+a21952	· yayın: {v0}
+a21953	İstek listesinden {votes} oy
+a21954	{inCore} ({core_version} sürümünden itibaren)
+a21955	yalnızca sizin için yüklü
+a21956	alt hesapta yüklü
+a21957	Güncelleme:
+a21958	Yönet
+a21959	Yükle
+a21960	Bu eklenti çok fazla hata nedeniyle kapatıldı ve yüklenemiyor.
+a21961	Ekran görüntüsü: {name}
+a21962	Görseli kaldır
+a21963	Görsel kaldırılsın mı?
+a21964	Görsel ekle
+a21965	Görsel alındı
+a21966	Otomatik görsel al
+a21967	Örnek verilerle canlı önizleme
+a21968	Eklenti burada kendi sandbox'ında çalışır ama verilerinize erişemez; aşağıdaki her şey uydurma örnek veridir.
+a21969	İçindekiler
+a21970	Menüdeki sayfa: {title}
+a21971	Kişi sayfasındaki panel: {title}
+a21972	Fırsat sayfasındaki panel: {title}
+a21973	Gösterge paneli widget'ı: {title}
+a21974	Otomasyon adımı: {label}
+a21975	Zamanlanmış iş: {label}
+a21976	Değişiklikler
+a21977	“{name}” yüklendi
+a21978	Yükle: “{name}”
+a21979	Yükleme kapsamı
+a21980	tüm alt hesap
+a21981	yalnızca ben
+a21982	Tüm alt hesap için “Ayarlar” yetkisi gerekir.
+a21983	{to} sürümüne güncellendi
+a21984	{to} sürümündeki yenilikler (önceki: {from})
+a21985	{to} sürümüne güncelle
+a21986	Yeni sürüm ek yetkiler istiyor:
+a21987	Güncelle
+a21988	Yeni yetki yok, daha önce onayladıklarınız geçerli.
+a21989	Görsel kaydedildi
+a21990	Eklentinin çalışırken alınmış bir ekran görüntüsü. En fazla dört kendi görseliniz. Gerçek müşteri verisi göstermeyin.
+a21991	Deneyin ve puanlayın
+a21992	Eklentiyi deneyin ve ne kadar yararlı olduğunu belirtin. Puan, daha fazla kişiyle paylaşılıp paylaşılmayacağına karar vermenize yardımcı olur.
+a21993	Ne işe yarıyor, ne eksik? (isteğe bağlı)
+a21994	Puan kaydedildi
+a21995	Puanı değiştir
+a21996	Puanla
+a21997.one	{n} değerlendirme
+a21997.other	{n} değerlendirme
+a21998	, ortalama
+a21999	Değerlendirme
+a22000.one	{n} yıldız
+a22000.other	{n} yıldız
+a22001	Değerlendirmeler
+a22002	Eklenti sizin için ne kadar yararlı? (isteğe bağlı)
+a22003	Değerlendirme silindi
+a22004	Yalnızca eklentiyi yüklemiş olanlar değerlendirebilir.
+a22005	Henüz değerlendirme yok.
+a22006	Biri
+a22007	Değerlendirme silinsin mi?
+a22008	(otomatik kontrol edildi)
+a22009	· Düşünme seviyesi {label}
+a22010	Kontrol listesinin tüm maddeleri ({length})
+a22011	Sürüm {version} · {v0}
+a22012	Yöneticiler için
+a22013	Oluşturan: {user} ({location}).
+a22014	Kayıtlı güvenlik incelemesi yok.
+a22015	“{name}” {marktplatz} listesinden çıkarılsın mı? Mevcut yüklemeler çalışmaya devam eder.
+a22016	Pazaryerinden kaldırıldı
+a22017	{marktplatz} listesinden çıkar
+a22018	“{name}” artık {marktplatz} üzerinde
+a22019	“{name}” eklentisini {marktplatz} içinde yayınla
+a22020	İncelemeyi tekrarla
+a22021	Yayınla
+a22022	Yapay zeka inceliyor …
+a22023	Güvenlik incelemesini başlat
+a22024	Bir eklenti herkese görünür olmadan önce yapay zeka onu bir kontrol listesine göre inceler (veri sızıntısı, yasak erişim, fazla yetki, dayanıklılık). Buna programın otomatik kontrolleri eklenir; bunlar kararı yalnızca kötüleştirebilir. Sonrasında siz karar verirsiniz.
+a22025	İncelenen sürüm: {version}. İnceleme AI bütçesinden biraz harcar ve yalnızca üst düzey bir modelle çalışır.
+a22026	Başka bir üst düzey modelin ikinci görüşü
+a22027	bunun için Pro lisansı yok.
+a22028	hazır ({model}): ilk incelemeden sonra alırsınız.
+a22029	ilk incelemeden sonra sunulur.
+a22030	Güvenlik incelemesi
+a22031	İkinci görüş
+a22032	İki inceleme de aynı sonuca vardı.
+a22033	İncelemeler biraz farklı görüyor: {v0}
+a22034	farklı olan: {v0}.
+a22035	farklı karar.
+a22036	– yayınlamadan önce gerekli
+a22037	Aynı kontrol listesini {model} bağımsız olarak yanıtlar; bu, eklentiyi yazan ve ilk inceleyen modelden farklı bir modeldir.
+a22038	İkinci model inceliyor …
+a22039	İkinci görüş al
+a22040	Geçemedi, bu haliyle hiçbir şey yayınlanmaz. Eklentiyi değiştirtip yeniden inceletin.
+a22041	Notları okudum ve kabul ediyorum.
+a22042	Eklentiyi {marktplatz} için onaylıyorum. Ardından tüm alt hesaplar onu görüp yükleyebilir.
+a22043	Menüdeki sayfa: “{title}”
+a22044	Kişi sayfasındaki panel: “{title}”
+a22045	Fırsat sayfasındaki panel: “{title}”
+a22046	Gösterge paneli widget'ı: “{title}”
+a22047	Otomasyon adımı: “{label}”
+a22048	Zamanlanmış iş: “{label}” ({every}, saat {at})
+a22049	Zamanlanmış iş: “{label}” ({every})
+a22050	bildirimsel adımlar (kodsuz)
+a22051	Seviye 2 · {stage2}
+a22052	Seviye 1 · {stage1}
+a22053	Ne oluşturulacak
+a22054	· Bölüm {v0}
+a22055	Alt hesabınızın şu bölümlerinde öğe oluşturur:
+a22056	Özel bir bölüm yok.
+a22057	Sizin yetkilerinizle ve yalnızca bu alt hesapta çalışır.
+a22058	Şunun için yetkiniz yok:
+a22059	. Planı bir yönetici onaylayabilir.
+a22060	Kullanılacak model:
+a22061	· Düşünme seviyesi
+a22062	gönderilmedi
+a22063	Maliyet
+a22064	Tahminen yaklaşık
+a22065	AI maliyeti (düzeltme turlarıyla en fazla {v0})
+a22066	· Alt hesabın aylık bütçesi: {v0} / {v1} kullanıldı
+a22067	Bütçe bunun için yetmiyor.
+a22068	Yapımın kendisinde AI maliyeti yok; analiz için şu ana kadar {v0}.
+a22069	Ne oluşturulacağını ve hangi yetkilerin gerektiğini okudum.
+a22070	Yapımı ayrıca bir yöneticinin onaylaması gerekiyor.
+a22071	Sil
+a22072	İsteği yeniden planlar, örneğin üst düzey bir model ayarlandıktan sonra
+a22073	Planı yeniden oluştur
+a22074	Onaya gönder
+a22075	Şimdi oluştur
+a22076	Şu ana kadarki AI maliyeti {v0}
+a22077	Bir yöneticinin onayı bekleniyor. Başlar başlamaz haber verilecek.
+a22078	· geri alındı
+a22079	Geri alındı
+a22080	Her şeyi geri al
+a22081	Eklentiyi görüntüle
+a22082	İşlem günlüğü
+a22083	Yapay zeka isteğinizi analiz ediyor …
+a22084	Bu genellikle yarım dakika sürer. Pencereyi kapatabilirsiniz; talep sonrasında {werkstatt} bölümünde durur.
+a22085	{werkstatt} bölümünde aç
+a22086	Plan oluştur
+a22087	İstek listesindeki istek oluşturulacak; aşağıdaki metne ekleme yapabilirsiniz.
+a22088	Ne oluşturulsun?
+a22089	Bir iki cümle yeterli: “… istiyorum”. Yapay zeka önce bir plan önerir; siz onaylamadan hiçbir şey oluşturulmaz.
+a22090	örn. Kişilerimin doğum günlerinden önce hatırlatma almak istiyorum.
+a22091	Yapay zeka: {label} · {model}
+a22092	· Onayınızdan sonra yapımı bir yönetici onaylar.
+a22093	Her şey yalnızca bu alt hesap için geçerlidir. Bir istek önce yalnızca sizin gördüğünüz özel bir eklentiye dönüşür; sonra alt hesapla, tüm ajansla veya {marktplatz} üzerinden paylaşılabilir.
+a22094	Yapay zeka bir plan önerir ve onayınızdan sonra oluşturur; önce yalnızca sizin için.
+a22095	Talepler
+a22096	Eklentilerim
+a22097	Onaylar ({n})
+a22098	Onaylar
+a22099	Tüm eklentiler
+a22100	Politikalar
+a22101	Özellikler
+a22102	Çekirdek özellikler
+a22103	İstekler burada hayata geçer: önce yalnızca sizin için, sonra herkes için.
+a22104	Bu ayın AI bütçesi
+a22105	İlerleme
+a22106	{v0} / {v1} kullanıldı · Yaptırabilenler: {v2}
+a22107	· yönetici onayıyla
+a22108	yalnızca bildirimsel adımlar (betiksiz)
+a22109	Sizin için yeni
+a22110	Tümünü okundu say
+a22111	Seviye {stage} · {stage_label}
+a22112	analiz ediliyor
+a22113	Henüz talep yok. Ne istediğinizi anlatın; yapay zeka bir plan önerir ve onayınızdan sonra oluşturur.
+a22114	Talep bulunamadı.
+a22115	← Tüm talepler
+a22116	İsteği görüntüle
+a22117	İsteğin aslı
+a22118	Onay
+a22119	Yapım, talep sahibinin yetkileriyle ve yalnızca şurada gerçekleşir:
+a22120	talep sahibinin alt hesabı
+a22121	. Planı, yetkileri ve maliyeti yukarıda görebilirsiniz.
+a22122	Reddet
+a22123	Onayla ve oluştur
+a22124	Karar verilmiş
+a22125	Bu talep artık onay beklemiyor: {status_label}.
+a22126	Onaylandı, yapım başlıyor
+a22127	Reddedildi
+a22128	“{title}” onaylansın mı?
+a22129	“{title}” reddedilsin mi?
+a22130	“{title}” yaptırmak istiyor
+a22131	– tahmini AI maliyeti {v0}
+a22132	Yapım, talep sahibinin yetkileriyle ve yalnızca kendi alt hesabında gerçekleşir. Yetkileri planda talep sahibi onayladı.
+a22133	Kişiye bildirim gider; isterseniz nedenini kısaca yazın.
+a22134	Not (isteğe bağlı)
+a22135	Gerekçe
+a22136	Onay bekleyenler
+a22137	Bekleyen yok.
+a22138	Ajansın son talepleri
+a22139	Henüz talep yok.
+a22140	Alt hesap başına AI bütçesi
+a22141	Alt hesap
+a22142	Kullanılan
+a22143	Bütçe
+a22144	{werkstatt}: plan oluşturuluyor
+a22145	Yapay zeka isteği analiz ediyor …
+a22146	Yapımı ayrıca bir yöneticinin onaylaması gerekiyor. Haber verilecek; bu kart kendiliğinden güncellenir.
+a22147	İşlem günlüğünü görüntüle
+a22148	Adımlar
+a22149	Sürüm {to}
+a22150	Neler değişti (sürüm {from} → {to})
+a22151	Yeni sürüm ek yetkiler istiyor; lütfen eklenti sayfasında onaylayıp etkinleştirin.
+a22152	Silindi: eklenti kaldırıldı.
+a22153	Eklenti artık yok.
+a22154	Silindi
+a22155	{to} sürümüne geri dönüldü
+a22156	{name} · Sürüm {version}
+a22157	Eklenti şu anda aktif değil.
+a22158	Bu eklentinin arayüzü yok, {v0} olarak çalışır.
+a22159	arka plan mantığı
+a22160	Önceki sürüm
+a22161	Ne farklı olsun? örn. Kartları daha koyu göster ve firmayı ekle.
+a22162	Tahmini AI maliyeti: yakl. {v0}, en fazla {v1}. Mevcut sürüm korunur.
+a22163	Pro özelliği (lisans gerekli)
+a22164	Pro
+a22165	Statik kontrol: yasak erişim, dış adresler, yetkiler
+a22166	statik
+a22167	Sandbox içinde otomatik öz test
+a22168	Testler
+a22169	{model} güvenlik incelemesi
+a22170	Henüz incelenmedi (yalnızca yayınlamadan önce gerekli)
+a22171	{model} ikinci görüşü
+a22172	İkinci görüş {v0}
+a22173	✓ HyperLevel imzalı
+a22174	✓ imzalı ({v0})
+a22175	bilinen anahtar
+a22176	doğrulanmamış
+a22177	· Düşünme seviyesi {effort}
+a22178	{from} → {to} değişiklikleri
+a22179	Model: {model}
+a22180	AI sağlayıcılarına git
+a22181	Kurulumlar (seviye 1, kodsuz) yine de planlanıp oluşturulabilir.
+a22182	Yapay zeka: {model}
+a22183	✓ HyperLevel tarafından imzalandı
+a22184	✓ İmzalayan: {v0}
+a22185	İmza içerikle eşleşiyor.
+a22186	İmzalı eklenti yüklemek bir Pro özelliğidir.
+a22187	– Bunun için Pro lisansı gerekir, burada yok.
+a22188	İmza geçersiz
+a22189	Doğrulanmamış
+a22190	Eklenti hiç yetki istemiyor; veri okuyamaz veya değiştiremez.
+a22191	değiştirir ·
+a22192	okur ·
+a22193	Her şey kendi yetkilerinizle ve yalnızca bu alt hesapta çalışır. Bir eklenti hiçbir şey gönderemez, silemez veya ödeyemez; giriş bilgilerinizi de asla göremez.
+a22194	Eklenti sonlandırıldı.
+a22195	Pazaryerine git
+a22196	Bu eklenti burada aktif değil.
+a22197	Eklenti “{name}” · Sürüm {version}
+a22198	Otomasyon adımı içeren hiçbir eklenti henüz tüm alt hesap için aktif değil. Uygun eklentileri
+a22199	veya
+a22200	içinde bulabilirsiniz.
+a22201	Eklenti işlemi
+a22202	Yalnızca tüm alt hesap için kurulmuş eklentiler çalışır, özel olanlar asla çalışmaz.
+a22203	İşlem seçin
+a22204	{pending} onay bekliyor
+a22205	geçti
+a22206	geçemedi
+a22207	otomatik kapatıldı
+a22208	çekirdeğe dahil
+a22209	kapalı
+a22210	düşük
+a22211	orta
+a22212	yüksek
+a22213	yalnızca yöneticiler
+a22214	ekip
+a22215	herkes
+a22216	saatlik
+a22217	günlük
+a22218	haftalık
+a22219	Atölye
+a22220	Pazaryeri
+a22221	Yaptır
+a22222	Değiştirt
+a22223	Kurulum
+a22224	Mini uygulama
+a22225	çekirdek özellik
+a22226	Kişileri okuma
+a22227	Kişilerinizin adları, e-postaları, telefonları, etiketleri, notları ve görevleri
+a22228	Kişileri değiştirme
+a22229	Kişi oluşturma ve değiştirme, etiket atama
+a22230	Not yazma
+a22231	Kişilere not ekleme
+a22232	Görevleri okuma
+a22233	Son tarihi ve kişisiyle görevleriniz
+a22234	Görev oluşturma ve değiştirme
+a22235	Görev oluşturma, değiştirme ve tamamlama
+a22236	Konuşmaları okuma
+a22237	Kişilerinizle mesajlar (e-posta, SMS, sohbet …)
+a22238	Fırsatları okuma
+a22239	Değeri ve aşamasıyla fırsatlar ve pipeline'lar
+a22240	Fırsatları değiştirme
+a22241	Fırsatları taşıma, durum ve değer değiştirme
+a22242	Randevuları okuma
+a22243	Alınan randevular ve takvimler
+a22244	Firmaları okuma
+a22245	Özellikleriyle firmalar
+a22246	Firmaları değiştirme
+a22247	Firma oluşturma ve değiştirme
+a22248	Destek taleplerini okuma
+a22249	Destek bölümünün talepleri
+a22250	Faturaları okuma
+a22251	Tutarlarıyla faturalar ve teklifler
+a22252	Özel nesneleri okuma
+a22253	Özel nesnelerinizin kayıtları
+a22254	Özel nesneleri değiştirme
+a22255	Özel nesnelerinizde kayıt oluşturma
+a22256	Raporları analiz etme
+a22257	Tüm rapor veri kaynakları üzerinde analizler
+a22258	Yapay zekayı kullanma
+a22259	Alt hesabın AI sağlayıcısıyla metin üretme (token harcar)
+a22260	Özel (yalnızca siz)
+a22261	Ajans geneli

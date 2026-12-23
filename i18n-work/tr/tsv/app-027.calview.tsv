@@ -1,0 +1,173 @@
+a6070	Gün
+a6071	Hafta
+a6072	Ay
+a6073	Ekip
+a6074	Ajanda
+a6075	Bugün
+a6076	Geri
+a6077	İleri
+a6078	Görünüm
+a6079	Filtreler ve katmanlar
+a6080	Randevu
+a6081	Klavye kısayolları
+a6082	Klavye: ← → sayfa değiştir · T bugün · D gün · W hafta · M ay · P ekip · A ajanda · N yeni randevu · Tab ile randevuya git, Enter açar, Alt+↑/↓ 15 dakika kaydırır, Alt+Shift+↑/↓ süreyi değiştirir, Alt+←/→ bir gün kaydırır
+a6083	Takvimler
+a6084	Kişiler
+a6085	Durum
+a6086	Katmanlar
+a6087	Son tarihli görevler
+a6088	Dolu (Google/Outlook/iCal)
+a6089	Devamsızlıklar
+a6090	Ara süre
+a6091	Saatler alt hesabın saat dilimine göredir: {tz}
+a6092	Henüz takvim yok. “Takvimler” altında bir tane oluşturun.
+a6093	Önce bir takvim oluşturun
+a6094	Randevu ekle
+a6095	Randevu ekle: {day}
+a6096	tüm gün
+a6097	dolu
+a6098	Bağlı takvimde dolu
+a6099	dışarıda
+a6100	Kişi atanmamış
+a6101	Günü aç: {date}
+a6102.one	+{n} tane daha
+a6102.other	+{n} tane daha
+a6103	Bu iki haftada randevu yok.
+a6104	Bu güne randevu ekle
+a6105	Seri
+a6106	Görev
+a6107	onaylandı
+a6108	geldi
+a6109	gelmedi
+a6110	iptal edildi
+a6111	engellendi
+a6112	Taşındı, kişi bilgilendirildi
+a6113	Taşındı
+a6114	İptal edilen randevular taşınamaz
+a6115	Seri değiştirildi
+a6116	Yine de taşınsın mı?
+a6117	Yine de taşı
+a6118	Randevuyu taşı
+a6119	Bu zaman boş değil:
+a6120	Başka bir randevuyla çakışıyor
+a6121	Kapatılmış bir zamana denk geliyor
+a6122	Başka bir randevuya çok yakın (ara süre)
+a6123	Kişinin o saatte başka bir randevusu var
+a6124	Bağlı takvimde dolu (Google/Outlook/iCal)
+a6125	Randevu saatlerinin dışında
+a6126	Günlük veya haftalık sınıra ulaşıldı
+a6127	Kişi dışarıda
+a6128	Vazgeç
+a6129	Bu randevu bir serinin parçası.
+a6130	Yalnızca bu randevu
+a6131	Bu ve sonrakilerin tümü
+a6132	Serideki tüm randevular
+a6133	Bir serinin tamamının gününü “Seriyi düzenle” altında değiştirirsiniz.
+a6134	Tekrarla
+a6135	Tekrarlanmaz
+a6136	Günlük
+a6137	Haftalık
+a6138	Aylık
+a6139	Her
+a6140	gün
+a6141	hafta
+a6142	ay
+a6143	Haftanın günleri
+a6144	Pzt
+a6145	Sal
+a6146	Çar
+a6147	Per
+a6148	Cum
+a6149	Cmt
+a6150	Paz
+a6151	Bitiş
+a6152	Hiçbir zaman (90 gün önceden oluşturulur)
+a6153	Belirli sayıda randevudan sonra
+a6154	Belirli tarihte
+a6155	Randevu sayısı
+a6156	Son gün
+a6157.one	{n} randevu oluşturulacak
+a6157.other	{n} randevu oluşturulacak
+a6158.one	{n} tanesi çakışıyor
+a6158.other	{n} tanesi çakışıyor
+a6159	Zamanı kapat
+a6160	Zamanı kapat (kişi olmadan)
+a6161	Tarih
+a6162	Başlangıç
+a6163	Bitiş
+a6164	Başlık
+a6165	örn. İzin
+a6166	Değiştir
+a6167	Kişi ara
+a6168	Ad, e-posta veya telefon
+a6169	Sonuçlar
+a6170	Veya yeni kişi:
+a6171	Ad
+a6172	Soyad
+a6173	E-posta
+a6174	Telefon
+a6175	Not
+a6176	Kaydet
+a6177	Lütfen başlangıç ve bitişi girin
+a6178	Lütfen bir kişi seçin veya oluşturun
+a6179	Engellendi
+a6180	Seri oluşturuldu
+a6181	Zaman kapatıldı
+a6182	Randevu eklendi
+a6183	Yine de eklensin mi?
+a6184	Yine de ekle
+a6185	Seriyi düzenle
+a6186	Serinin bir tekrarı olmalıdır; bitirmek için seriyi iptal edin
+a6187	Seri kaydedildi
+a6188	Saat
+a6189	Süre (dk.)
+a6190	Değişiklik kapsamı
+a6191	Yalnızca bu randevu
+a6192	Bu ve sonrakilerin tümü
+a6193	Durum kaydedildi
+a6194	İptal edildi
+a6195	Fatura taslağı oluşturuldu
+a6196	Link kopyalandı
+a6197	Randevuyu iptal et
+a6198	Seriyi iptal et
+a6199	Bunu ve sonrakileri iptal et
+a6200	Kişiye e-posta gider, zaman yeniden boşalır.
+a6201	Neden (isteğe bağlı)
+a6202	Saat dilimi
+a6203	Katılanlar
+a6204	ayrıca değiştirildi
+a6205	Kişi
+a6206	Rahatsız etmeyin
+a6207	Konuşmayı aç
+a6208	Notlar
+a6209	Not kaydedildi
+a6210	Notu kaydet
+a6211	Ödeme
+a6212	Ödendi
+a6213	Ödemesiz alındı
+a6214	İade edildi
+a6215	İade bekliyor
+a6216	Ödeme bekleniyor
+a6217	Fatura {number}
+a6218	taslak
+a6219	gönderildi
+a6220	ödendi
+a6221	iptal edildi
+a6222	gecikmiş
+a6223	Fatura oluştur
+a6224	Kişi için linkler
+a6225	Yeniden planlama linkini kopyala
+a6226	İptal linkini kopyala
+a6227	Zaman serbest bırakıldı
+a6228	Zamanı serbest bırak
+a6229	Randevu alma
+a6230	Bot boş zamanları randevu sayfası ve AI telefon ajanıyla aynı kurallara göre görür; ziyaretçi bir zamanı onaylayıp adını ve e-postasını verdikten sonra randevuyu alır. Sohbetteki onayda yeniden planlama ve iptal linkleri yer alır.
+a6231	Site sohbeti botu randevu alabilir (“Randevu al”)
+a6232	Yapay zekanın randevu alabileceği takvimler
+a6233	“Randevu al” güvenlik seviyesindeki AI ajanları ve MCP için de geçerlidir. Yapay zeka, ücretli veya zorunlu sorulu takvimlerden asla randevu almaz.
+a6234	Uygun tüm takvimler
+a6235	yalnızca randevu sayfasından
+a6236	pasif
+a6237	Kişi başına günlük en fazla randevu
+a6238	Kaydedildi
+a6239	Yeni kişi oluştur

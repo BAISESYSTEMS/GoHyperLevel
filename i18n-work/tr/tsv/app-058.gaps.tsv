@@ -186,8 +186,8 @@ a12370	Teşekkür metni
 a12371	Toplama sayfası video kabul ediyor
 a12372	AI ajanı
 a12373	AI telefon ajanı
-a12374	Özel istem
-a12375	İstem testleri
+a12374	Özel prompt
+a12375	Prompt testleri
 a12376	+ Test
 a12377	Beklenen yanıtla birlikte tipik müşteri soruları: yapay zeka bunları ajanınızın talimatlarıyla yanıtlar, sıkı değerlendirir ve daha iyi talimatlar önerir.
 a12378	Henüz test yok.
@@ -195,7 +195,7 @@ a12379.one	{n} test durumu
 a12379.other	{n} test durumu
 a12380	{n} testten {p} tanesi geçti
 a12381	henüz test edilmedi
-a12382	Yeni istem testi
+a12382	Yeni prompt testi
 a12383	örn. Fiyat soruları
 a12384	Ne test ediliyor?
 a12385	Talimatlar

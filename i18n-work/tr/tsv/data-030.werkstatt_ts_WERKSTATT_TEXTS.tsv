@@ -1,0 +1,152 @@
+d3095	Manifest eksik.
+d3096	Adımlar: {v0}
+d3097	Karar eksik.
+d3098	eval() kullanılamaz.
+d3099	Function(...) / new Function kullanılamaz.
+d3100	__proto__ ve constructor.constructor kullanılamaz.
+d3101	WebAssembly kullanılamaz.
+d3102	importScripts kullanılamaz.
+d3103	XMLHttpRequest kullanılamaz; verilere yalnızca gohigh fonksiyonlarıyla erişilir.
+d3104	fetch() kullanılamaz; verilere yalnızca gohigh fonksiyonlarıyla erişilir.
+d3105	WebSocket/EventSource kullanılamaz.
+d3106	import() kullanılamaz.
+d3107	document.cookie kullanılamaz.
+d3108	localStorage/sessionStorage/indexedDB kullanılamaz; gohigh.storage kullanın.
+d3109	navigator.sendBeacon/serviceWorker/geolocation/mediaDevices/clipboard kullanılamaz.
+d3110	WebRTC kullanılamaz.
+d3111	Worker ve Cache API kullanılamaz.
+d3112	window.open kullanılamaz; gohigh.navigate("contacts/…") kullanın.
+d3113	location.* kullanılamaz; gohigh.navigate("contacts/…") kullanın.
+d3114	top/parent/opener erişimine izin verilmez.
+d3115	postMessage kullanılamaz; HyperLevel bağlantısını gohigh fonksiyonları kurar.
+d3116	document.write/domain kullanılamaz.
+d3117	Atomics/SharedArrayBuffer kullanılamaz.
+d3118	javascript: adresleri kullanılamaz.
+d3119	iframe/object/embed/script/link/meta/base oluşturulamaz.
+d3120	Sandbox içinde require() yoktur.
+d3121	import/export yok: betik düz bir betik olarak çalışır.
+d3122	Sandbox içinde process ve Buffer yoktur.
+d3123	Sandbox içinde zamanlayıcı yoktur; gohigh çağrılarını await ile bekleyin.
+d3124	Sandbox içinde ikili veri (ArrayBuffer, typed arrays) yoktur.
+d3125	Manifest çok büyük ({v0} / {v1} karakter).
+d3126	Arayüz çok büyük ({v0} / {v1} KB).
+d3127	Sunucu kodu çok büyük ({v0} / {v1} KB).
+d3128	Adımlar çok büyük ({v0} / {v1} KB).
+d3129	Eklenti toplamda çok büyük (en fazla {v0} KB).
+d3130	Manifestte bir arayüz (page, panels veya widgets) var, ama ui_html boş.
+d3131	ui_html ayarlanmış, ama manifestte page, panels veya widgets yok.
+d3132	Sunucu mantığı politika gereği kapalı; işlemler ve işler kullanılamaz.
+d3133	Politika yalnızca bildirimsel adımlara izin veriyor (server.mode "declarative"), betiklere izin yok.
+d3134	Betik sandbox'ı bu sunucuda kullanılamıyor (Node yetki modeli); lütfen server.mode "declarative" kullanın.
+d3135	server.mode "script", ama server_js boş.
+d3136	“{v0}” işlemi manifestte var, ama server_js gohigh.action('{v1}', …) çağırmıyor.
+d3137	“{v0}” işi manifestte var, ama server_js gohigh.job('{v1}', …) çağırmıyor.
+d3138	Sunucu kodu veya adımlar ayarlanmış, ama manifestte işlem veya iş yok.
+d3139	server.mode "declarative" iken server_js çalıştırılmaz.
+d3140	Arayüz: {v0}
+d3141	Sunucu kodu: {v0}
+d3142	Arayüz: <{v0}> kullanılamaz (yalnızca iframe/object/embed/base/meta/link içermeyen bir body parçası).
+d3143	Arayüz: <script type="module"> kullanılamaz.
+d3144	Arayüz: javascript: adresleri kullanılamaz.
+d3145	Arayüz: srcdoc, formaction, http-equiv ve ping kullanılamaz.
+d3146	Arayüz: <form action> kullanılamaz; girdileri JavaScript ile gohigh'a aktarın.
+d3147	Arayüz: CSS içinde @import ve expression() kullanılamaz.
+d3148	Dış adres {v0}: host'lar manifestte externalHosts altında yer almalı (ve bir yönetici onaylamalı).
+d3149	{v0} host'u onaylı değil; bir yönetici {v1} → Politikalar altından izin verebilir.
+d3150	Sunucu kodunun ağ erişimi yoktur; kodda adres kullanılamaz.
+d3151	İç sayfalara linkler için lütfen href yerine gohigh.navigate("contacts/…") kullanın.
+d3152	Bilinmeyen fonksiyon {v0}: yalnızca referanstaki fonksiyonlar kullanılabilir.
+d3153	{v0}() için manifestte (scopes) “{v1}” yetkisi gerekir.
+d3154	“{v0}” yetkisi kodda kullanılmıyor; lütfen yalnızca gerekli olanı isteyin.
+d3155	Manifest bir nesne olmalı.
+d3156	Manifestte bilinmeyen alan: {v0}
+d3157	Ad eksik (2–60 karakter).
+d3158	Kısa ad (slug) yalnızca a-z, 0-9 ve -, 2–40 karakter.
+d3159	Simge (icon) yalnızca a-z, 0-9 ve -.
+d3160	Lütfen sürümü 1.0.0 biçiminde belirtin.
+d3161	Açıklama eksik (en az bir cümle).
+d3162	“{v0}” kategorisi yok ({v1}).
+d3163	scopes bir liste olmalı.
+d3164	En fazla {v0} yetki.
+d3165	Bilinmeyen yetki: {v0}
+d3166	entries bir nesne olmalı.
+d3167	Bilinmeyen giriş noktası: {v0}
+d3168	entries.page bir nesne olmalı.
+d3169	entries.{v0} bir liste olmalı.
+d3170	entries.{v1} içinde en fazla {v0} kayıt.
+d3171	entries.{v0}[{v1}] bir nesne değil.
+d3172	entries.{v0}[{v1}].id: a-z, 0-9 ve _, harfle başlamalı.
+d3173	entries.{v0}: “{v1}” id değeri iki kez geçiyor.
+d3174	entries.panels[].on, contact veya deal olmalı.
+d3175	{v0} işlemi: “{v1}” alan anahtarı geçersiz.
+d3176	{v0} işi: every, hourly, daily veya weekly olmalı.
+d3177	{v0} işi: lütfen at değerini HH:MM biçiminde belirtin.
+d3178	{v0} işi: weekday 0 (Pazar) ile 6 arasında.
+d3179	En az bir giriş noktası (page, panels, widgets, actions veya jobs) gerekir.
+d3180	server.mode, script veya declarative olmalı.
+d3181	İşlemler ve işler için server.mode gerekir (script veya declarative).
+d3182	externalHosts bir liste olmalı.
+d3183	En fazla {v0} dış host.
+d3184	Geçersiz host: {v0}
+d3185	steps: { actions: {…}, jobs: {…} } bekleniyor.
+d3186	steps.{v0}.{v1}: adımlar eksik (liste bekleniyor).
+d3187	steps.{v0}.{v1}: manifestte yok.
+d3188	{v0}: adım listesi bekleniyor.
+d3189	{v0}: iç içe geçme çok derin (en fazla {v1} düzey).
+d3190	{v0}: adım nesnesi değil.
+d3191	{v0}: bilinmeyen fonksiyon “{v1}”.
+d3192	{v0}: {v1} için manifestte “{v2}” yetkisi gerekir.
+d3193	{v0}: “as” geçerli bir ad değil.
+d3194	{v0}: foreach, "res.contacts" gibi bir yol bekler.
+d3195	{v0}: “as” (döngü değişkeninin adı) eksik.
+d3196	{v0}: if için { path, op ({v1}), value } gerekir.
+d3197	{v0}: set için bir ad gerekir.
+d3198	{v0}: bilinmeyen adım (op, foreach, if, set veya result).
+d3199	Çok fazla adım (en fazla {v0}).
+d3200	“{v0}” için adım yok.
+d3201	Çok fazla çağrı (en fazla {v0}).
+d3202	Eklentiler için sunucu mantığı kapalı (politika).
+d3203	Betikler politika gereği kapalı; yalnızca bildirimsel eklentiler çalışır.
+d3204	Betik sandbox'ı bu sunucuda kullanılamıyor: {v0}
+d3205	Bu eklentinin sunucu mantığı yok.
+d3206	Arayüz öz testi: {v0}
+d3207	Öz test {v0}: {v1}
+d3208	Öz test {v0} (örnek veriler): {v1}: {v2}
+d3209	Öz test {v0}: çağrıya izin verilmiyor – {v1}
+d3210	Öz test {v0} “{v1}”: çağrıya izin verilmiyor – {v2}
+d3211	Öz test {v0} “{v1}”: {v2}{v3}
+d3212	 (örnek verilerle; lütfen veri olmayan durumları da kontrol edin)
+d3213	iptal edildi
+d3214	Süre sınırı aşıldı ({v0} saniye).
+d3215	Sandbox başlatılamadı: {v0}
+d3216	Bellek sınırı aşıldı.
+d3217	Sandbox beklenmedik şekilde sonlandı ({v0}).{v1}
+d3218	Node {v0}: yetki modeli (--permission) için Node 22 veya üstü gerekir.
+d3219	Başlatılamadı: {v0}
+d3220	Sandbox yanıt vermiyor (süre sınırı).
+d3221	Sandbox yanıt vermeden sonlandı (--permission olmayan Node?).
+d3222	Yanıt yok
+d3223	Dosya okuma mümkün
+d3224	Dosya yazma mümkün
+d3225	İşlem (process) başlatmak mümkün
+d3226	Worker başlatmak mümkün
+d3227	Ağ (net) açık
+d3228	Ağ (http) açık
+d3229	Ağ (UDP) açık
+d3230	DNS açık
+d3231	Eklenti process/require/fetch görebiliyor
+d3232	Eklentide eval/Function kullanılabiliyor
+d3233	xhigh → high (model bilinmiyor, güvenli en yüksek seviye)
+d3234	{v0} → high (Atölyenin en düşük seviyesi).
+d3235	{v0} → {v1}, model tarafından desteklenmiyor
+d3236	{v0} → high (Atölyenin en düşük seviyesi). {v1} → {v2}, model tarafından desteklenmiyor
+d3237	Yapay zeka: {v0} · düşünme seviyesi düşük
+d3238	Yapay zeka: {v0} · düşünme seviyesi düşük ({v1})
+d3239	Yapay zeka: {v0} · düşünme seviyesi orta
+d3240	Yapay zeka: {v0} · düşünme seviyesi orta ({v1})
+d3241	Yapay zeka: {v0} · düşünme seviyesi yüksek
+d3242	Yapay zeka: {v0} · düşünme seviyesi yüksek ({v1})
+d3243	Yapay zeka: {v0} · düşünme seviyesi en yüksek (xhigh)
+d3244	Yapay zeka: {v0} · düşünme seviyesi en yüksek (xhigh) ({v1})
+d3245	Yapay zeka: {v0} · düşünme seviyesi gönderilmedi
+d3246	Yapay zeka: {v0} · düşünme seviyesi gönderilmedi ({v1})

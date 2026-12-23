@@ -1,0 +1,208 @@
+a9595	{name}: {n} acil konu
+a9596	{name}: her şey sakin
+a9597	{name} dinliyor …
+a9598	{name} düşünüyor …
+a9599	{name} konuşuyor, sözünü kesmek için tıklayın
+a9600	{name} “{phrase}” ifadesini bekliyor, konuşmak için tıklayın
+a9601	Konuş: {name} (Alt+J)
+a9602	Uyandırma sözcüğünü kapat
+a9603	“{phrase}” için dinliyor, kapatmak için tıklayın
+a9604	Görüntüle
+a9605	Sonra
+a9606	{name} – Companion
+a9607	Companion
+a9608	Konuşma
+a9609	Check-in'ler
+a9610	Kim yanıtlıyor
+a9611	Companion, HyperLevel Agent veya AI ajanlarınızdan biridir; o ajanın araçlarını, yetkilerini, onaylarını ve işlem günlüğünü kullanır. Odak modunda verdiğiniz görevleri kimin yapacağını da o belirler.
+a9612	Yerleşik asistan – HyperLevel Agent (varsayılan)
+a9613	Seçilen ajan artık kullanılamıyor; başka birini seçene kadar HyperLevel Agent yanıtlar.
+a9614	Ad
+a9615	Asistanınızın adı: uygulamanın her yerinde, ajan panelinde ve uyandırma sözcüğünde kullanılır. Boş = {name}.
+a9616	Avatar
+a9617	Asistanınız için bir emoji. Boş = varsayılan.
+a9618	Varsayılan
+a9619	Üslup
+a9620	{name} sohbette ve odak modunda sizinle nasıl konuşsun?
+a9621	Nötr
+a9622	Samimi
+a9623	Resmi
+a9624	Herkes için varsayılan
+a9625	Kendisi ad seçmemiş herkes için geçerlidir. Kendi adını giren onu korur.
+a9626	Bu alt hesaptaki ad
+a9627	Boş = ajansın varsayılanı, yoksa {name}.
+a9628	Bu alt hesaptaki avatar
+a9629	Tüm alt hesaplar için ad (ajans)
+a9630	Boş = {name}.
+a9631	Uyandırma sözcüğü
+a9632	Bu cihazda “{phrase}” ifadesini dinle
+a9633	Boş = “Hey” ve ad.
+a9634	Uyandırma sözcüğü tarayıcınızın konuşma tanıma özelliğini kullanır; yalnızca bu cihazda ve sekme görünür olduğu sürece çalışır. Chrome ve Edge'de ses bunun için tarayıcının üreticisine (Google veya Microsoft), Safari'de Apple'a gider. HyperLevel yalnızca uyandırma sözcüğünden sonraki metni alır; hiçbir şey kaydedilmez veya saklanmaz. Dinlerken kenardaki düğmede yeşil bir kulak görünür; bir tıklamayla kapanır.
+a9635	Bu tarayıcının kendi konuşma tanıma özelliği yok (örn. Firefox), bu yüzden uyandırma sözcüğü burada kullanılamaz. Kenardaki düğme ve Alt+J yine de çalışır.
+a9636	Klavye kısayolları
+a9637	Alt+J: konuşmak için basılı tutun, eller serbest mod için kısaca basın
+a9638	Yanıtlar
+a9639	Sözlü soruları sesli yanıtla
+a9640	Yazılı soruların yanıtlarını da sesli oku
+a9641	Otomatik
+a9642	{name} sesi
+a9643	Kim konuşuyor
+a9644	Bu alt hesabın konuşabilen bağlantıları (Ayarlar → AI sağlayıcıları). Varsayılan: uygulama dilinde, aksansız ve net bir erkek sesiyle Google Cloud Speech.
+a9645	Google Cloud Speech: henüz bağlantı yok
+a9646	{provider}: henüz bağlantı yok
+a9647	Alt hesabın sesi (Ayarlar → Ses)
+a9648	Tarayıcı sesi
+a9649	Sağlayıcının sesi
+a9650	Boş = otomatik: {voice} (uygulama diline uygun, ana dili konuşan bir ses).
+a9651	Boş = otomatik: {voice}, uygulama dilinde konuşur.
+a9652	Varsayılan ses için AI sağlayıcıları altında API anahtarlı bir “Google Cloud Speech” bağlantısı oluşturun (Google projesinde Text-to-Speech API'yi etkinleştirin)
+a9653	Ayarlar → AI sağlayıcıları
+a9654	O zamana kadar tarayıcı sesi konuşur.
+a9655	İngilizce bir ses, Almanca yanıtları İngiliz aksanıyla okur.
+a9656	Sunucu sesi yoksa bu ses konuşur. Otomatik = dilinizde doğal bir ses.
+a9657	Dinle
+a9658	Durdur
+a9659	{name} kendiliğinden haber verir: şu an neyin acil olduğunu ve nereden devam edileceğini, verilerinize dayanarak ve yetkilerinizle söyler. Proaktif olmak, kendi başına hareket etmek demek değildir: her adım önce ajana gider, ajan da uygulamadan önce sorar.
+a9660	Ne zaman
+a9661	Kapalı
+a9662	Belirli aralıklarla
+a9663	Sabit saatlerde
+a9664	{n} dakika
+a9665	1 saat
+a9666	{n} saat
+a9667	Özel …
+a9668	Dakika (5–1440)
+a9669	Saat {n}
+a9670	Saati kaldır
+a9671	Saat
+a9672	Sessiz saatler
+a9673	–
+a9674	Sessiz saatlerde aralıklı check-in gelmez; sabit saatler her zaman geçerlidir.
+a9675	Yalnızca hafta içi (Pzt–Cum)
+a9676	Yalnızca bir şey değiştiyse
+a9677	Uygulama açıkken check-in'leri sesli oku
+a9678	Saat dilimi: {tz}
+a9679	Uygula: {tz}
+a9680	Sonraki check-in en erken: {when}
+a9681	Telefonunuzda almak için: Ayarlar → Hesabım altında anlık bildirimleri açın (tür: “Check-ins des Companions”).
+a9682	Oluşturuluyor …
+a9683	Check-in'i şimdi dene
+a9684	Geçmiş (30 gün)
+a9685	Yükleniyor …
+a9686	Henüz check-in yok.
+a9687	yeni
+a9688	Bu tarayıcının kendi konuşma tanıma özelliği yok.
+a9689	Tarayıcının mikrofonu kullanma izni yok; lütfen site ayarlarından izin verin.
+a9690	Mikrofon bulunamadı.
+a9691	Tarayıcının konuşma tanıma özelliği artık başlamıyor; lütfen uyandırma sözcüğünü kapatıp yeniden açın.
+a9693	Sesle hiçbir şeyi onaylamam; lütfen “Çalıştır” butonuna kendiniz dokunun.
+a9694	Durdur
+a9695	Ajan panelinde devam et
+a9696	{name} check-in'i · {time}
+a9697	{name} check-in'i
+a9698	{name} durum raporu
+a9699	Okumayı durdur
+a9700	Sesli oku
+a9701	Acil konular
+a9702	Nereden devam edilir
+a9703	devret: {name}
+a9704	Sayfayı aç
+a9705	Adım, {name} için bir görev olur; dışarı bir şey gitmeden veya bir şey değişmeden önce ajan sorar.
+a9706	Aç
+a9707	{n} görev çalışıyor
+a9708	Görüşmeyi bitir (Esc)
+a9709	Mikrofon açık, bitirmek için tıklayın
+a9710	Evet, lütfen
+a9711	Hayır, teşekkürler
+a9712	Proaktif
+a9713	Görüşme modu
+a9714	Yanıttan sonra dinlemeye devam et
+a9715	{name} konuştuktan sonra mikrofon bu kadar süre açık kalır; konuşmaya devam etmeniz yeterli. Sessizlik mikrofonu kapatır; “teşekkürler {name}”, “dur” veya “bu kadar” demek görüşmeyi bitirir.
+a9716	Kapalı: bir soru, bir yanıt
+a9717	{n} saniye
+a9718	Söz kesilebilir: ben konuşunca {name} susar (tıklama veya Boşluk tuşu da olur)
+a9719	Mikrofon yalnızca görüşme sırasında açıktır; sesli sorunuzla başlar, sessizlik, Esc veya ✕ ile biter. Açık olduğu sürece odak modunda “Mikrofon açık” yazar. Konuşma duraklamaları yalnızca tarayıcıda algılanır.
+a9720	Ses motoru
+a9721	Klasik: konuşma tanıma → ajan → sesli yanıt, cümle cümle. Gerçek zamanlı: Gemini Live aynı anda hem konuşur hem dinler (sunucu üzerinden; anahtarınız orada kalır). Görevler yine ajan üzerinden yürür ve tıklayarak onaylanır.
+a9722	Klasik (varsayılan)
+a9723	Gerçek zamanlı – Gemini Live
+a9724	Gerçek zamanlı ses için AI sağlayıcıları altında API anahtarlı bir “Google Gemini” bağlantısı oluşturun. O zamana kadar {name} klasik yöntemle konuşur.
+a9725	Gemini bağlantısı
+a9726	Otomatik (ilk bağlantı)
+a9727	{name} bir şey olduğunda haber verir ve kendi fikirlerini sunar: hazırlar, ama asla kendi başına hareket etmez. Gönderme, değiştirme ve silme işlemlerini her zaman siz tıklayarak onaylarsınız.
+a9728	Kendi girişimi
+a9729	Proaktiflik düzeyi
+a9730	Çekingen: her check-in'de en fazla bir öneri, yalnızca günlük işler. Dengeli: en fazla iki öneri, günde bir kez de stratejik bir fikir. Çok proaktif: daha sık, işinizin yönüne dair fikirlerle.
+a9731	Çekingen
+a9732	Dengeli (varsayılan)
+a9733	Çok proaktif
+a9734	Yapay zeka pipeline'ınıza, gelen kutunuza, görevlerinize, faturalarınıza, randevularınıza ve kaydedilen notlarınıza bakıp taslaklar hazırlar. Reddettiğiniz türleri daha seyrek önerir, hiçbir şeyi iki kez sunmaz.
+a9735	AI sağlayıcısı yoksa {name} sabit kurallara göre öneri sunar (“Acil ne var?” verilerinden).
+a9736	Şimdi ne önerirsin?
+a9737	Şu an yeni bir şey yok; bir şey olursa haber veririm.
+a9738	Olay tetikleyicileri
+a9739	Olaylarda kendiliğinden haber ver
+a9740	Hemen: uygulama açıksa {name} konuşur (en sık üç dakikada bir), değilse anlık bildirim gelir. Toplu: sonraki check-in'de. Sessiz saatlerde her şey toplanır.
+a9741	Bu bölüme erişiminiz yok.
+a9742	Hemen
+a9743	Toplu
+a9744	“Mesaj yanıtsız” süresi (dakika)
+a9745	dinliyor
+a9746	düşünüyor
+a9747	konuşuyor
+a9748	hazır
+a9749	Gerçek zamanlı görüşme: {name}
+a9750	Görüşme: {name}
+a9751	Mikrofon açık
+a9752	{name} önerisi
+a9753	Taslağı gizle
+a9754	Hazırlanan taslağı göster
+a9755	“Evet” veya “hayır” da diyebilirsiniz; göndermek için yine tıklamanız gerekir.
+a9756	Öneriler
+a9757	taslak hazır
+a9758	tamamlandı
+a9759	sizi bekliyor
+a9760	durduruldu
+a9761	Görevler
+a9762	çalışıyor
+a9763	başarısız
+a9764	Yeni müşteri adayı veya kişi
+a9765	Form, içe aktarma, sohbet, API …
+a9766	Mesaj yanıtsız
+a9767	Gelen bir mesaj ayarlanan süreden uzun bekliyor
+a9768	Fatura gecikti
+a9769	Ödeme vadesi geçti, hâlâ açık
+a9770	Randevu 10 dakika içinde başlıyor
+a9771	Takvimdeki onaylanmış randevular
+a9772	Olumsuz değerlendirme (en fazla 2 yıldız)
+a9773	Google ve diğer değerlendirme kaynakları
+a9774	Fırsat kazanıldı
+a9775	Bir fırsatın durumu kazanıldı yapıldı
+a9776	Fırsat kaybedildi
+a9777	Bir fırsatın durumu kaybedildi yapıldı
+a9778	Ödeme başarısız
+a9779	Stripe aboneliği veya ödeme sayfası
+a9780	Otomasyon başarısız
+a9781	Bir iş akışı çalıştırması hatayla sona erdi
+a9782	AI sağlayıcısı kurulmadı.
+a9783	Rol
+a9784	İşin tamamını düşünür (ciro, müşteri adayları, müşteriler, pazarlama, darboğazlar), rakamlarla yanıt verir ve hazırlayacağı 1–3 adım önerir.
+a9785	Soruları yanıtlar ve görevleri yapar; kendiliğinden işin geneline bakmaz.
+a9786	İş geliştirici (varsayılan)
+a9787	Asistan
+a9788	Büyüme brifingi
+a9789	Her gün saat
+a9790	Büyüme brifingini aç
+a9791	Büyüme brifinginin saati
+a9792	Pazartesileri haftalık değerlendirme (önceki haftaya göre metrikler)
+a9793	Euro tutarıyla en önemli 3 fırsat ve risk, ayrıca rakamlarınızdan bir büyüme fikri. Yalnızca yeni bir şey varsa gelir, sessiz saatlerde asla. {name} taslakları hazırlar; siz tıklamadan hiçbir şey gönderilmez.
+a9794	Büyüme brifingini şimdi görüntüle
+a9795	Ciro (7 gün)
+a9796	Yeni müşteri adayları
+a9797	Kazanıldı
+a9798	Kazanma oranı
+a9799	Açık pipeline
+a9800	Haftalık değerlendirme
+a9801	{name} haftalık değerlendirmesi
+a9802	{name} büyüme brifingi
+a9803	Fırsatlar ve riskler

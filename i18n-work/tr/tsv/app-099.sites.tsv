@@ -256,7 +256,7 @@ a20049	Günlük ziyaretçi
 a20050	{day}: {visitors} ziyaretçi, {conversions} dönüşüm
 a20051	Kaynaklar ve cihazlar
 a20052	İlişkilendirmeye göre ciro
-a20053	Kişileri CRM'e bu huni üzerinden gelen ödenmiş faturalar (Stripe dahil); modele göre ilk veya son temasa yazılır (Pazarlama → İlişkilendirme).
+a20053	Kişileri CRM'e bu huni üzerinden gelen ödenmiş faturalar (Stripe dahil); modele göre ilk veya son temasa yazılır (Reklam → İlişkilendirme).
 a20054	Model
 a20055	Müşteri adayları
 a20056	Kazanılan fırsatlar
