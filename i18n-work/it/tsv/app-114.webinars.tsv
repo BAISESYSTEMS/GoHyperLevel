@@ -1,9 +1,9 @@
-a21413	Carica un file
+a21413	Carica file
 a21414	Link (MP4, WebM o HLS)
 a21415	YouTube
 a21416	Vimeo
 a21417	Video Studio
-a21418	appuntamento fisso
+a21418	sessione fissa
 a21419	Appuntamento singolo
 a21420	Just in time
 a21421	subito
@@ -16,7 +16,7 @@ a21427	Minuti
 a21428	Ore
 a21429	Giorni
 a21430	Dati di base
-a21431	Appuntamenti
+a21431	Sessioni
 a21432	Iscrizione
 a21433	Sala e offerta
 a21434	Promemoria
@@ -37,7 +37,7 @@ a21448	Ancora nessun video
 a21449	Errore {status}
 a21450	Video caricato
 a21451	Origine del video
-a21452	Il video parte all'orario dell'appuntamento, nello stesso momento per tutti gli iscritti, e nessuno può andare avanti.
+a21452	Il video parte all'orario della sessione, nello stesso momento per tutti gli iscritti, e nessuno può andare avanti.
 a21453	File video
 a21454	MP4, MOV, WebM, MKV o Ogg. I file grandi vengono caricati a parti.
 a21455	Avanzamento
@@ -73,10 +73,10 @@ a21484	Con quanto anticipo (giorni)
 a21485	Appuntamenti singoli
 a21486	Giorni specifici, in aggiunta o al posto degli orari fissi.
 a21487	Data e ora
-a21488	Altri tipi di appuntamento, fuso orario e posti
+a21488	Altri tipi di sessione, fuso orario e posti
 a21489	Fuso orario
-a21490	Gli orari qui sotto valgono in questo fuso orario. I visitatori vedono automaticamente gli appuntamenti nel proprio fuso orario.
-a21491	Fuso orario degli appuntamenti
+a21490	Gli orari qui sotto valgono in questo fuso orario. I visitatori vedono automaticamente le sessioni nel proprio fuso orario.
+a21491	Fuso orario delle sessioni
 a21492	come il sub-account ({v0})
 a21493	La prossima partenza è sempre tra pochi minuti, per esempio ogni 15 minuti tra le 9 e le 21.
 a21494	Offri partenze regolari
@@ -88,10 +88,10 @@ a21499	Partenza immediata
 a21500	Chi si iscrive entra subito in sala e per quella persona il video parte da zero.
 a21501	Offri “Inizia ora”
 a21502	Giorni esclusi
-a21503	In questi giorni non ci sono appuntamenti (festività, ferie). Un periodo va dal … al….
+a21503	In questi giorni non ci sono sessioni (festività, ferie). Un periodo va dal … al ….
 a21504	Al (facoltativo)
 a21505	Posti e ingresso
-a21506	Posti per appuntamento
+a21506	Posti per sessione
 a21507	0 = illimitati. Se un appuntamento è pieno, nella pagina di iscrizione risulta al completo.
 a21508	Ingresso dopo l'inizio
 a21509	Chi arriva più tardi si inserisce nel punto in cui si trova il video.
@@ -101,12 +101,12 @@ a21512	fino a 15 minuti dopo l'inizio
 a21513	fino a 30 minuti dopo l'inizio
 a21514	fino a 60 minuti dopo l'inizio
 a21515	fino alla fine
-a21516	Prossimi appuntamenti
-a21517	I visitatori vedono gli appuntamenti così, qui nel fuso orario {tz}.
+a21516	Prossime sessioni
+a21517	I visitatori vedono le sessioni così, qui nel fuso orario {tz}.
 a21518	Inizia ora
-a21519	Ancora nessun appuntamento configurato.
+a21519	Ancora nessuna sessione configurata.
 a21520	Pagina di iscrizione
-a21521	I visitatori scelgono un appuntamento e inseriscono nome ed email. La pagina definisce sempre il webinar “automatizzato”.
+a21521	I visitatori scelgono una sessione e inseriscono nome ed email. La pagina definisce sempre il webinar “automatizzato”.
 a21522	Consenso
 a21523	Campo obbligatorio. Descrivi a cosa servono i dati.
 a21524	Chiedi il numero di telefono (per i promemoria via SMS)
@@ -124,7 +124,7 @@ a21535	I tag vengono aggiunti al contatto e attivano le automazioni (“Tag aggi
 a21536	All'iscrizione
 a21537	Tag per partecipazione, offerta e registrazione
 a21538	Moduli che iscrivono
-a21539	Chi compila uno di questi moduli viene iscritto automaticamente al prossimo appuntamento libero: comodo per le pagine dei funnel con un modulo proprio.
+a21539	Chi compila uno di questi moduli viene iscritto automaticamente alla prossima sessione libera: comodo per le pagine dei funnel con un modulo proprio.
 a21540	Ancora nessun modulo.
 a21541	Incorpora
 a21542	Puoi linkare direttamente la pagina di iscrizione o incorporarla come blocco “HTML” in una pagina di un funnel: l'altezza si adatta da sola.
@@ -220,7 +220,7 @@ a21631	cliccato
 a21632	Ancora nessuna iscrizione.
 a21633	Risposte
 a21634	Iscritti
-a21635	Tutti gli appuntamenti
+a21635	Tutte le sessioni
 a21636	Solo partecipanti
 a21637	Solo assenti
 a21638	{total} voci
@@ -234,17 +234,17 @@ a21645	Rispondi in Conversazioni →
 a21646	Ancora nessuna domanda. Arrivano anche in Conversazioni.
 a21647	Webinar creato
 a21648	Nuovo webinar
-a21649	Video, appuntamenti e testi li configuri dopo nell'editor. Un nuovo webinar è solo una bozza: nessuno lo vede.
+a21649	Video, sessioni e testi li configuri dopo nell'editor. Un nuovo webinar è solo una bozza: nessuno lo vede.
 a21650	Più clienti con i webinar automatizzati
 a21651	Relatore (facoltativo)
 a21652	Copia creata (come bozza)
 a21653	Eliminare “{title}” con tutte le iscrizioni e le analisi?
 a21654	Webinar
-a21655	Il video parte all'orario dell'appuntamento, nello stesso momento per tutti gli iscritti. Con pagina di iscrizione, promemoria, domande, sondaggi e offerta.
+a21655	Il video parte all'orario della sessione, nello stesso momento per tutti gli iscritti. Con pagina di iscrizione, promemoria, domande, sondaggi e offerta.
 a21656	Crea il primo webinar
-a21657	Ancora nessun webinar. Carica un video, scegli gli appuntamenti e lascia che la pagina raccolga le iscrizioni.
+a21657	Ancora nessun webinar. Carica un video, scegli le sessioni e lascia che la pagina raccolga le iscrizioni.
 a21658	Webinar
-a21659	Prossimo appuntamento
+a21659	Prossima sessione
 a21660	Modificato
 a21661	Pubblicato
 a21662	Subito / Just in time
@@ -256,6 +256,6 @@ a21667	Di nuovo in bozza: la pagina non è più raggiungibile
 a21668	Riporta in bozza
 a21669	Pubblica
 a21670	Per pubblicare manca ancora:
-a21671	Video e appuntamenti si salvano nelle schede “Dati di base” e “Appuntamenti”.
+a21671	Video e sessioni si salvano nelle schede “Dati di base” e “Sessioni”.
 a21672	Questa scheda non esiste.
 a21673	Modifiche non salvate

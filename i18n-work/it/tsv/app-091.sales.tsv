@@ -1,4 +1,4 @@
-a18026	Prima fai clic in un campo di testo, poi scegli il segnaposto
+a18026	Prima clicca in un campo di testo, poi scegli il segnaposto
 a18027	Inserisci segnaposto
 a18028	Inserisci alla posizione del cursore
 a18029	Inizia dopo
@@ -74,7 +74,7 @@ a18098	{tasks} attività
 a18099	Sequenza
 a18100	La sequenza è attiva
 a18101	Sequenza in pausa
-a18102	Vuoi eliminare la sequenza con tutti i contatti aggiunti e i dati?
+a18102	Eliminare la sequenza con tutti i contatti aggiunti e i dati?
 a18103	Aggiungi contatti
 a18104	Metti in pausa
 a18105	Attiva
@@ -135,12 +135,12 @@ a18159	Vuoto = testo predefinito con il link
 a18160	Preventivo
 a18161	Preventivo salvato
 a18162	Preventivo {number}
-a18163	Vuoi eliminare la bozza?
+a18163	Eliminare la bozza?
 a18164	Salva e invia…
 a18165	Nuova versione creata
 a18166	Nuova versione
 a18167	Invia di nuovo
-a18168	Vuoi ritirare il preventivo? Il link mostrerà “ritirato”.
+a18168	Ritirare il preventivo? Il link mostrerà “ritirato”.
 a18169	Ritirato
 a18170	Ritira
 a18171	Fattura a saldo (bozza) creata
@@ -211,9 +211,9 @@ a18235	Contratto di esempio
 a18236	cambia
 a18237	Cerca contatto…
 a18238	Visualizza
-a18239	Vuoi annullare il contratto? Il link non funzionerà più.
+a18239	Annullare il contratto? Il link non funzionerà più.
 a18240	Annulla contratto
-a18241	Vuoi eliminare?
+a18241	Eliminare?
 a18242	Firmatario (contatto)
 a18243	Testo del contratto
 a18244	# Intestazione · - Elenco · **grassetto** · I segnaposto come {{contact.full_name}}, {{contact.company}}, {{location.name}} vengono compilati all'invio.
@@ -309,7 +309,7 @@ a18334	Singoli campi personalizzati…
 a18335	Team salvato
 a18336	Team “{name}”
 a18337	Nuovo team
-a18338	Vuoi eliminare il team “{name}”? Le persone restano, viene meno solo l'assegnazione.
+a18338	Eliminare il team “{name}”? Le persone restano, viene meno solo l'assegnazione.
 a18339	Team eliminato
 a18340	Vendite Nord
 a18341	Membri

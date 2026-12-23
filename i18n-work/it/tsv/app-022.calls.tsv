@@ -83,7 +83,7 @@ a5101	Il sito web mostra a ogni visitatore un proprio numero in base alla proven
 a5102	Nuovo pool
 a5103	Numero
 a5104	Elimina {name}
-a5105	Vuoi eliminare il pool “{name}”? I numeri restano come numeri di tracciamento.
+a5105	Eliminare il pool “{name}”? I numeri restano come numeri di tracciamento.
 a5106	Sostituisce “
 a5107	Visite attive ·
 a5108	Chiamate (30 giorni)
@@ -104,7 +104,7 @@ a5122	Durata media
 a5123	Chiamanti
 a5124	Ancora nessuna chiamata di provenienza nota. Compaiono non appena qualcuno chiama un numero di tracciamento o del pool.
 a5125	I numeri sono gestiti dall'agenzia o dai membri con accesso alle impostazioni.
-a5126	Vuoi restituire {v0} a Twilio? Dopo non sarà possibile recuperare il numero.
+a5126	Restituire {v0} a Twilio? Dopo non sarà possibile recuperare il numero.
 a5127	Numero rilasciato
 a5128	La telefonia non è ancora configurata. Inserisci prima Account SID e Auth Token (Impostazioni → Telefonia), poi potrai acquistare e assegnare i numeri.
 a5129	Numeri di telefono
@@ -245,7 +245,7 @@ a5263	Orari
 a5264	Quando sei aperto, con pause, festività nazionali e orari speciali. Un menu telefonico controlla l'orario e si dirama di conseguenza.
 a5265	ora aperto
 a5266	ora chiuso
-a5267	Vuoi eliminare l'orario “{name}”?
+a5267	Eliminare l'orario “{name}”?
 a5268	mai aperto
 a5269	Ancora nessun orario. Senza orario, un menu usa gli orari di apertura delle impostazioni di telefonia.
 a5270	Gruppo
@@ -291,7 +291,7 @@ a5309	Gruppi di squillo e code
 a5310	Più persone o numeri per una chiamata: tutti insieme, uno dopo l'altro o a rotazione. In coda chi chiama sente la musica e la propria posizione finché qualcuno è libero.
 a5311	Nuovo gruppo
 a5312	Statistiche
-a5313	Vuoi eliminare “{name}”?
+a5313	Eliminare “{name}”?
 a5314	Coda
 a5315	Gruppo di squillo
 a5316	Membro

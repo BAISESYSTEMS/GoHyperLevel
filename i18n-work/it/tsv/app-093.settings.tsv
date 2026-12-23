@@ -13,7 +13,7 @@ a18481	Strumenti IA
 a18482	Assistenza
 a18483	Posta in arrivo del team
 a18484	Campi e tag
-a18485	Custom Values
+a18485	Valori personalizzati
 a18486	Consenso e note legali
 a18487	API e webhook
 a18488	Provider IA (BYOK)
@@ -24,7 +24,7 @@ a18492	Migrazione
 a18493	Team
 a18494	Sub-account
 a18495	Account cloud
-a18496	Abbonamento e fatturazione
+a18496	Abbonamento e fatture
 a18497	Aspetto
 a18498	Il mio account
 a18499	Impostazioni
@@ -102,7 +102,7 @@ a18570	Più righe
 a18571	Numero
 a18572	Data
 a18573	Scelta
-a18574	Casella di controllo
+a18574	Checkbox
 a18575	Crea campo
 a18576	Opzioni, separate da virgole
 a18577	Eliminare il campo? I valori restano salvati sul contatto.

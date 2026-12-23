@@ -81,10 +81,10 @@ a1878	Ora:
 a1879	fine: {date}
 a1880	Fatturazione
 a1881	Gestito tramite Stripe: cambiando piano si modifica l'abbonamento su Stripe (con conguaglio proporzionale). Lo stato arriva da Stripe.
-a1882	Piano cambiato
+a1882	Piano modificato
 a1883	Cambia piano
 a1884	Disdetta ritirata
-a1885	Ritira la disdetta
+a1885	Ritira disdetta
 a1886	Disdire alla fine del periodo?
 a1887	Disdetto
 a1888	Disdici a fine periodo
@@ -125,7 +125,7 @@ a1922	salvata ({key_hint}): lascia vuoto per mantenerla
 a1923	sk_live_… o sk_test_…
 a1924	configurato
 a1925	mancante
-a1926	Configura il webhook
+a1926	Configura webhook
 a1927	Stripe → Sviluppatori → Webhook → “Aggiungi endpoint”
 a1928	URL:
 a1929	Eventi:
@@ -141,7 +141,7 @@ a1938	Pagina di iscrizione
 a1939	Pagina di iscrizione attiva: i clienti scelgono un piano in autonomia
 a1940	Indirizzo
 a1941	funziona anche sul dominio della tua app impostato nel white label
-a1942	Inizia subito con Name
+a1942	Inizia subito con Nome
 a1943	Testo sotto l'intestazione
 a1944	Link alle tue condizioni generali
 a1945	in tal caso il cliente deve accettarle con la spunta
@@ -273,7 +273,7 @@ a2070	Ancora nessun dominio personalizzato.
 a2071	Aggiorna
 a2072	Nome dell'app per questo cliente
 a2073	Nome della tua agenzia / app
-a2074	Colore del marchio
+a2074	Colore del brand
 a2075	Colore dell'agenzia
 a2076	Loghi e favicon
 a2077	Testi della pagina di accesso

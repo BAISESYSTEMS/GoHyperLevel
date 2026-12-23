@@ -251,7 +251,7 @@ a886	Come il sistema
 a887	Colore d'accento
 a888	Senza un'impostazione vale {v0}.
 a889	il colore dell'agenzia
-a890	il colore del marchio qui sopra (tema predefinito) o quello del tema scelto
+a890	il colore del brand qui sopra (tema predefinito) o quello del tema scelto
 a891	Colore d'accento predefinito
 a892	Nessuna impostazione
 a893	Intensità
@@ -300,7 +300,7 @@ a935	Le aree nascoste spariscono da menu, ricerca, Ctrl K e dashboard degli acce
 a936	Profilo iniziale
 a937	Scegli singolarmente ({size} nascoste)
 a938	Salva aspetto
-a939	Fissato dalla tua agenzia
+a939	Stabilito dalla tua agenzia
 a940	Predefinito del tema
 a941	Colore d'accento {c}
 a942	Colore personalizzato
@@ -378,7 +378,7 @@ a1013	). Guida:
 a1014	, sezione “Connetti Google e Microsoft”.
 a1015	Google Cloud Console → API e servizi → Credenziali → ID client OAuth (Applicazione web)
 a1016	Client secret
-a1017	Viene salvato cifrato e non più mostrato.
+a1017	Viene salvato cifrato e non viene più mostrato.
 a1018	•••••••• (salvato)
 a1019	GOCSPX-…
 a1020	URI di reindirizzamento autorizzato (da inserire in Google)

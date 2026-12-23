@@ -12,7 +12,7 @@ a8828	Invia ai membri per email, una volta al giorno, le notifiche non lette
 a8829	Dalle ore
 a8830	Nel fuso orario del sub-account. Invio tramite Impostazioni → Email e SMS (SMTP); i membri possono disattivarlo nel profilo.
 a8831	{h}:00
-a8832	Gruppi con canali, post, appuntamenti e classifica nell'area membri
+a8832	Gruppi con canali, post, eventi e classifica nell'area membri
 a8833	+ Nuovo gruppo
 a8834	Gruppi
 a8835	Segnalazioni
@@ -21,10 +21,10 @@ a8837	Attivo
 a8838	Archiviato
 a8839	membri ·
 a8840	post
-a8841	· {upcoming_events} appuntamenti
+a8841	· {upcoming_events} eventi
 a8842	segnalazioni aperte
 a8843	Crea il primo gruppo
-a8844	Ancora nessuna community. Crea un gruppo: i membri scrivono post, commentano, raccolgono punti e vedono i vostri appuntamenti nell'area membri.
+a8844	Ancora nessuna community. Crea un gruppo: i membri scrivono post, commentano, raccolgono punti e vedono i vostri eventi nell'area membri.
 a8845	Eliminare definitivamente?
 a8846	Segnalazione scartata
 a8847	Nascosto
@@ -121,9 +121,9 @@ a8937	7 giorni
 a8938	30 giorni
 a8939	Punti nel periodo
 a8940	Ancora nessun punto in questo periodo.
-a8941	Appuntamento salvato
-a8942	Modifica appuntamento
-a8943	Nuovo appuntamento
+a8941	Evento salvato
+a8942	Modifica evento
+a8943	Nuovo evento
 a8944	ad es. Q&A live
 a8945	Inizio
 a8946	Fine
@@ -132,13 +132,13 @@ a8948	Link (Zoom, Jitsi, Google Meet…)
 a8949	L'indirizzo deve iniziare con https:// e i membri vedono “Partecipa”.
 a8950	Descrizione (facoltativa, Markdown)
 a8951	Notifica i membri del gruppo
-a8952	+ Appuntamento
+a8952	+ Evento
 a8953	In arrivo
 a8954	Passati
-a8955	Gli appuntamenti compaiono nel calendario del gruppo, con link “Partecipa” e file di calendario (.ics).
-a8956	Eliminare l'appuntamento “{title}”?
-a8957	Nessun appuntamento passato.
-a8958	Nessun appuntamento in programma.
+a8955	Gli eventi compaiono nel calendario del gruppo, con link “Partecipa” e file di calendario (.ics).
+a8956	Eliminare l'evento “{title}”?
+a8957	Nessun evento passato.
+a8958	Nessun evento in programma.
 a8959	Gruppo
 a8960	Indirizzo
 a8961	Markdown; compare nell'area membri in “Informazioni sul gruppo”.
@@ -175,7 +175,7 @@ a8991	da {name}
 a8992	Scegli corso…
 a8993	+ Sblocco
 a8994	Chi raggiunge il livello ottiene l'accesso al corso (fonte “Livello community”). Si avvia anche il trigger del workflow “Livello raggiunto”.
-a8995	Eliminare il gruppo “{name}” con tutti i post, i punti e gli appuntamenti?
+a8995	Eliminare il gruppo “{name}” con tutti i post, i punti e gli eventi?
 a8996	Gruppo eliminato
 a8997	Elimina gruppo
 a8998	Vai alla community
@@ -184,7 +184,7 @@ a9000	nell'area membri ↗
 a9001	← Community
 a9002	Canali
 a9003	Membri ({n})
-a9004	Appuntamenti
+a9004	Eventi
 a9005	Classifica
 a9006	Iscrizione
 a9007	Numeri
@@ -289,7 +289,7 @@ a9106	Tutti gli stati
 a9107	+ Aggiungi persona
 a9108	Persona
 a9109	Dal
-a9110	Piano cambiato
+a9110	Piano modificato
 a9111	fino al {v0}
 a9112	Rimuovere {v0} dalla community?
 a9113	Accesso terminato

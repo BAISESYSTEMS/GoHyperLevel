@@ -1,6 +1,6 @@
 a5641	Elimina registrazione (anche su Twilio)
 a5642	Elimina registrazione
-a5643	Vuoi eliminare definitivamente la registrazione, anche su Twilio?
+a5643	Eliminare definitivamente la registrazione, anche su Twilio?
 a5644	Registrazione eliminata
 a5645	Ancora nessuna chiamata. Qui arrivano le chiamate al tuo numero Twilio e i clic su “Chiama” dal contatto.
 a5646	Nessuna chiamata in questa vista.
@@ -10,7 +10,7 @@ a5649	Account SID e Auth Token si trovano nella pagina iniziale della console Tw
 a5650	Se lasci vuoto, la telefonia usa i dati Twilio di “Email e SMS”.
 a5651	dalle impostazioni SMS
 a5652	AC…
-a5653	Viene salvato cifrato e non viene mai più mostrato.
+a5653	Viene salvato cifrato e non viene più mostrato.
 a5654	Numeri Twilio
 a5655	Dalle impostazioni SMS: {v0}
 a5656	Separa più numeri con la virgola; il primo è il mittente nelle chiamate con un clic.
@@ -190,7 +190,7 @@ a5829	Salva valutazione
 a5830	Commento:
 a5831	Modifica valutazione
 a5832	Verifica e correggi
-a5833	Possono verificare gli amministratori e le persone con accesso alle impostazioni.
+a5833	Possono verificare gli admin e le persone con accesso alle impostazioni.
 a5834	Pre-valutata dall'IA
 a5835	Valuta con una scorecard…
 a5836	L'IA pre-valuta
@@ -200,7 +200,7 @@ a5839	Scorecard: {name}
 a5840	Nuova scorecard
 a5841	Modello:
 a5842	ad es. Colloquio di vendita
-a5843	Descrizione (facoltativo)
+a5843	Descrizione (facoltativa)
 a5844	Criteri
 a5845	Il peso stabilisce quanto un criterio incide sul voto complessivo (da 0 a 100). Anche l'IA legge la descrizione: più è precisa, migliore è la sua pre-valutazione.
 a5846	Criterio
@@ -225,7 +225,7 @@ a5864	Per persona
 a5865	In questo periodo non è stato ancora valutato nulla con questa scorecard.
 a5866	Una scorecard esamina le chiamate secondo criteri fissi. L'IA propone per ogni criterio un voto con motivazione e citazione; un responsabile verifica e corregge. Le valutazioni date da persone sono un aiuto per il coaching: chi le usa per decisioni sul personale dovrebbe chiarire le regole aziendali su cogestione e protezione dei dati.
 a5867	Analisi
-a5868	Vuoi eliminare la scorecard “{name}” con tutte le valutazioni?
+a5868	Eliminare la scorecard “{name}” con tutte le valutazioni?
 a5869	Ancora nessuna scorecard. Inizia con un modello per le vendite o l'assistenza clienti.
 a5870	Scorecard salvata
 a5871	Nota sulla chiamata

@@ -1,10 +1,10 @@
 a21945	Più recenti
-a21946	In {marktplatz} non è ancora stato pubblicato nulla. Gli admin pubblicano i plugin da {werkstatt} dopo averli verificati.
+a21946	Nel {marktplatz} non è ancora stato pubblicato nulla. Gli admin pubblicano i plugin dall'{werkstatt} dopo averli verificati.
 a21947.one	{n} installazione
 a21947.other	{n} installazioni
 a21948	Aggiornamento
 a21949	Rischio
-a21950	Vai a {marktplatz}
+a21950	Vai al {marktplatz}
 a21951	{category_label} · Versione {version}
 a21952	· pubblicato {v0}
 a21953	{votes} voti dalla lista dei desideri
@@ -71,11 +71,11 @@ a22011	Versione {version} · {v0}
 a22012	Per gli admin
 a22013	Creato da {user} ({location}).
 a22014	Nessuna verifica di sicurezza salvata.
-a22015	Ritirare “{name}” da {marktplatz}? Le installazioni esistenti continuano a funzionare.
+a22015	Ritirare “{name}” dal {marktplatz}? Le installazioni esistenti continuano a funzionare.
 a22016	Ritirato dal Marketplace
-a22017	Ritira da {marktplatz}
-a22018	“{name}” è in {marktplatz}
-a22019	Pubblica “{name}” in {marktplatz}
+a22017	Ritira dal {marktplatz}
+a22018	“{name}” è nel {marktplatz}
+a22019	Pubblica “{name}” nel {marktplatz}
 a22020	Ripeti verifica
 a22021	Pubblica
 a22022	L'IA sta verificando…
@@ -98,7 +98,7 @@ a22038	Il secondo modello sta verificando…
 a22039	Richiedi secondo parere
 a22040	Non superata: così non viene pubblicato nulla. Fai modificare il plugin e ripeti la verifica.
 a22041	Ho letto le note e le accetto.
-a22042	Approvo la pubblicazione del plugin in {marktplatz}. Sarà poi visibile e installabile da tutti i sub-account.
+a22042	Approvo la pubblicazione del plugin nel {marktplatz}. Sarà poi visibile e installabile da tutti i sub-account.
 a22043	Pagina nel menu: “{title}”
 a22044	Pannello nella pagina del contatto: “{title}”
 a22045	Pannello nella pagina dell'opportunità: “{title}”
@@ -140,8 +140,8 @@ a22080	Annulla tutte le modifiche
 a22081	Visualizza plugin
 a22082	Registro
 a22083	L'IA sta analizzando la tua richiesta…
-a22084	Di solito ci vuole mezzo minuto. Puoi chiudere la finestra: poi trovi la richiesta in {werkstatt}.
-a22085	Apri in {werkstatt}
+a22084	Di solito ci vuole mezzo minuto. Puoi chiudere la finestra: poi trovi la richiesta nell'{werkstatt}.
+a22085	Apri nell'{werkstatt}
 a22086	Crea piano
 a22087	Viene creata la richiesta dalla lista dei desideri: puoi integrare il testo qui sotto.
 a22088	Cosa bisogna creare?
@@ -149,7 +149,7 @@ a22089	Bastano una o due frasi: “Vorrei…”. L'IA propone prima un piano: la
 a22090	ad es. Vorrei ricevere un promemoria prima dei compleanni dei miei contatti.
 a22091	IA: {label} · {model}
 a22092	· Un admin approva la creazione dopo la tua conferma.
-a22093	Tutto vale solo per questo sub-account. Una richiesta diventa prima un plugin privato che vedi solo tu; poi può essere condiviso con il sub-account, con tutta l'agenzia o in {marktplatz}.
+a22093	Tutto vale solo per questo sub-account. Una richiesta diventa prima un plugin privato che vedi solo tu; poi può essere condiviso con il sub-account, con tutta l'agenzia o nel {marktplatz}.
 a22094	L'IA propone un piano e lo realizza dopo la tua conferma, all'inizio solo per te.
 a22095	Richieste
 a22096	I miei plugin
@@ -190,7 +190,7 @@ a22130	vuole far creare “{title}”
 a22131	– costo IA stimato {v0}
 a22132	La creazione avviene con i permessi di chi ha fatto la richiesta, solo nel suo sub-account. Ha già confermato i permessi nel piano.
 a22133	La persona riceverà una notifica: se vuoi, spiegale brevemente il motivo.
-a22134	Nota (facoltativo)
+a22134	Nota (facoltativa)
 a22135	Motivazione
 a22136	In attesa di approvazione
 a22137	Niente in sospeso.

@@ -315,7 +315,7 @@ a17383	Età
 a17384	Giorni nella fase attuale
 a17385	Win rate
 a17386	Vinte ÷ (vinte + perse)
-a17387	Fatturato vinto
+a17387	Fatturato acquisito
 a17388	Valore pipeline aperta
 a17389	Previsione fatturato (ponderata)
 a17390	Opportunità aperte × probabilità della loro fase
@@ -477,7 +477,7 @@ a17545	Partner
 a17546	Programma
 a17547	In attesa
 a17548	Approvata
-a17549	Liquidata
+a17549	Versata
 a17550	Non valida
 a17551	Vendita
 a17552	Ricorrente
@@ -548,7 +548,7 @@ a17616	Fastidioso
 a17617	Bloccante
 a17618	Critico
 a17619	Occorrenze
-a17620	Utenti coinvolti
+a17620	Utenti interessati
 a17621	Tasso di correzione
 a17622	Giorni medi per la correzione
 a17623	Occorrenze totali

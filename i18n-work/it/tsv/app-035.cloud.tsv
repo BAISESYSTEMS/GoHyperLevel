@@ -1,6 +1,6 @@
 a8258	eliminato. Prima esporta ciò che ti serve (Dati e account → Esportazione, vale per tutti gli account).
 a8259	White label
-a8260	Vale per il tuo account e per tutti gli account clienti: nome, logo e colore compaiono al posto del marchio del provider.
+a8260	Vale per il tuo account e per tutti gli account clienti: nome, logo e colore compaiono al posto del brand del provider.
 a8261	Dominio di accesso per {name}
 a8262	Dominio
 a8263	ad es. crm.kunde.de: crea presso il tuo provider DNS un record CNAME verso l'indirizzo del tuo provider. Il certificato arriva automaticamente appena il dominio punta lì. Vuoto = nessun dominio proprio.
@@ -42,7 +42,7 @@ a8298	Leggi l'informativa sulla privacy
 a8299	Accettato:
 a8300	L'eliminazione è programmata per il {v0}. Fino ad allora puoi ritirarla.
 a8301	Termina il tuo abbonamento e, dopo un certo periodo, elimina definitivamente tutti i dati. Prima esporta ciò che vuoi conservare.
-a8302	Vuoi eliminare {email} dalla lista d'attesa? Non potrai annullare l'operazione.
+a8302	Eliminare {email} dalla lista d'attesa? Non potrai annullare l'operazione.
 a8303	Nuove registrazioni, pagamenti e periodi di prova sono bloccati; la pagina dei prezzi e quella iniziale mostrano i piani previsti e il modulo per la lista d'attesa. I clienti esistenti continuano a lavorare normalmente.
 a8304	Il cloud è aperto: i clienti si registrano su /start. Il modulo non accetta iscrizioni; la lista qui sotto viene conservata.
 a8305	Le iscrizioni arrivano nel modulo {form_id} del sub-account “{v0}” (PGHL_LANDING_LOCATION){v1}: lì compaiono come contatti con prova del consenso. Qui vedi solo quelle arrivate in precedenza nella lista integrata.
@@ -83,7 +83,7 @@ a8339	Indirizzo del logo (https://…)
 a8340	Colore d'accento (#rrggbb)
 a8341	ad es. Pixel CRM
 a8342	Test inviato a {to}
-a8343	Vuoi inviare ora il messaggio di lancio a {n} iscritti? Ognuno lo riceve una sola volta.
+a8343	Inviare ora il messaggio di lancio a {n} iscritti? Ognuno lo riceve una sola volta.
 a8344	{sent} inviati, {failed} non riusciti
 a8345	{sent} inviati
 a8346	Messaggio di lancio

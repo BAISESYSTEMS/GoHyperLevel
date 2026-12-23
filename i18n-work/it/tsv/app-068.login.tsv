@@ -20,7 +20,7 @@ a14437	Accedi ora
 a14438	Non sono io
 a14439	Ti diamo il benvenuto
 a14440	Accedi a {name}
-a14441	Crea il tuo account amministratore e la tua azienda.
+a14441	Crea il tuo account admin e la tua azienda.
 a14442	Accedi nel modo che preferisci.
 a14443	Accedi con {provider}
 a14444	Accedi con passkey
@@ -36,7 +36,7 @@ a14453	Invia link di accesso
 a14454	Accedi con password
 a14455	Senza password: link via email
 a14456	Configura l'accesso a due fattori
-a14457	{name} richiede un secondo fattore agli amministratori. Configura una passkey o un'app di autenticazione: poi puoi subito continuare.
+a14457	{name} richiede agli admin un secondo fattore. Configura una passkey o un'app di autenticazione: poi puoi continuare subito.
 a14458	Operazione interrotta o nessuna passkey adatta trovata
 a14459	Questa passkey è già registrata sul dispositivo
 a14460	Le passkey funzionano solo tramite HTTPS sul dominio corretto

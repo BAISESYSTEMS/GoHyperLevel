@@ -53,7 +53,7 @@ a19398	Copiato in {name} (moduli: {forms}, calendari: {calendars})
 a19399	Eliminare il funnel con tutte le pagine?
 a19400	Funnel e siti web
 a19401	Landing page, funnel e siti web completi con moduli e calendari
-a19402	Sfoglia i modelli
+a19402	Sfoglia modelli
 a19403	Crea con l'IA
 a19404	Assistente IA
 a19405	+ Nuovo
@@ -87,10 +87,10 @@ a19431	Blocchi
 a19432	Sezioni
 a19433	Componenti ({n})
 a19434	Componenti
-a19435	Fai clic o trascina nella struttura
+a19435	Clicca o trascina nella struttura
 a19436	usato {n}×
 a19437	Inserisci
-a19438	Ancora nessun componente. Seleziona un blocco o una sezione e fai clic su “Salva come componente”: potrai usarlo in tutte le pagine e ogni modifica vale ovunque.
+a19438	Ancora nessun componente. Seleziona un blocco o una sezione e clicca su “Salva come componente”: potrai usarlo in tutte le pagine e ogni modifica vale ovunque.
 a19439	Struttura
 a19440.one	{n} elemento
 a19440.other	{n} elementi
@@ -227,7 +227,7 @@ a19569	Ancora (per link come #prezzi)
 a19570	prezzi
 a19571	Stile
 a19572	Dispositivi
-a19573	Vuoto: trascina qui un blocco o fai clic a sinistra
+a19573	Vuoto: trascina qui un blocco o clicca a sinistra
 a19574.one	{n} col.
 a19574.other	{n} col.
 a19575	Comprimi

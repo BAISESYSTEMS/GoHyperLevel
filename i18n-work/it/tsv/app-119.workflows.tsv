@@ -8,7 +8,7 @@ a22788	Invia Discord
 a22789	Push al contatto
 a22790	Notifica a Slack/Discord
 a22791	Avvisa il team
-a22792	Chiedi una recensione
+a22792	Richiedi recensione
 a22793	Se / Altrimenti
 a22794	Obiettivo raggiunto? → Fine
 a22795	Aggiungi a un altro workflow
@@ -37,7 +37,7 @@ a22817	Crea short da video
 a22818	Ricicla video
 a22819	Genera testo con l'IA
 a22820	Esegui agente IA
-a22821	Genera immagine con l'IA
+a22821	Genera immagine IA
 a22822	Genera video con l'IA
 a22823	Sintesi vocale
 a22824	Esegui azione app (Composio)
@@ -248,8 +248,8 @@ a23028	Un membro ha lasciato la community
 a23029	Periodo di prova nella community iniziato
 a23030	Periodo di prova diventato abbonamento
 a23031	Richiesta di adesione inviata
-a23032	Challenge avviata
-a23033	Challenge superata
+a23032	Sfida avviata
+a23033	Sfida completata
 a23034	Badge ottenuto
 a23035	Messaggio community ricevuto
 a23036	Live call seguita
@@ -276,7 +276,7 @@ a23056	Fattura del preventivo pagata
 a23057	Risposta a una sequenza
 a23058	Sequenza completata
 a23059	Sequenza terminata
-a23060	Verbale dell'incontro aggiunto
+a23060	Nota di conversazione aggiunta
 a23061	Il contatto entra in un segmento
 a23062	Il contatto esce da un segmento
 a23063	Checkout abbandonato (carrello abbandonato)

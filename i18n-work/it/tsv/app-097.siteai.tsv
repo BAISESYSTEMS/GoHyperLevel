@@ -7,7 +7,7 @@ a19170	rimossa
 a19171	invariata
 a19172	Anteprima
 a19173	Proposte
-a19174	Forma di cortesia
+a19174	Tu o Lei
 a19175	Informale (tu)
 a19176	Formale (Lei)
 a19177	Lingua
@@ -72,12 +72,12 @@ a19235	ad es. tinteggiatura di interni e facciate
 a19236	Pubblico (facoltativo)
 a19237	ad es. proprietari di casa e amministratori di condominio
 a19238	Prezzi, punti di forza, pagine o passaggi che vuoi…
-a19239	Tono e forma di cortesia
+a19239	Tono e forma (tu o Lei)
 a19240	Ecco come la strutturerei. Modifica i nomi o rimuovi delle pagine, poi scrivo i contenuti.
 a19241	Nome della pagina
 a19242	Rimuovi pagina
 a19243	Piano:
-a19244	Fatto! Ecco la tua bozza: controlla le pagine in anteprima. Resta in bozza: va online solo quando fai clic su “Pubblica” nell'editor.
+a19244	Fatto! Ecco la tua bozza: controlla le pagine in anteprima. Resta in bozza: va online solo quando clicca su “Pubblica” nell'editor.
 a19245.one	{n} sezione
 a19245.other	{n} sezioni
 a19246	{n} tentativi (verificati rispetto ai blocchi del builder)
@@ -111,7 +111,7 @@ a19272	senza nome
 a19273	selezionala nella struttura
 a19274	Tutta la pagina
 a19275	Questa pagina non ha ancora sezioni: convertila “in sezioni” nell'editor, poi funzionano i comandi per le singole sezioni.
-a19276	Tono, forma di cortesia e lingua
+a19276	Tono, forma (tu o Lei) e lingua
 a19277	Annulla modifica
 a19278	Controlla la proposta
 a19279	Anteprima della proposta

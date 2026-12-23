@@ -126,7 +126,7 @@ a11970	Valore minimo (facoltativo)
 a11971	Valore massimo (facoltativo)
 a11972	Più immagini selezionabili
 a11973	Immagine per opzione
-a11974	Le opzioni sono qui sopra (una per riga). Immagini: un indirizzo https:// o un file caricato.
+a11974	Le opzioni sono qui sopra (una per riga). Immagini: indirizzo web (https://-Adresse) o file caricato.
 a11975	Inserisci le opzioni qui sopra, poi potrai assegnare un'immagine a ciascuna.
 a11976	I visitatori trascinano le opzioni (qui sopra, una per riga) nell'ordine che preferiscono, oppure le spostano con i tasti freccia.
 a11977	Firma disegnata come immagine (PNG, fino a 200 KB). La vedi nell'invio.
@@ -285,7 +285,7 @@ a12127	Site key
 a12128	Si trova nella dashboard di Cloudflare, alla voce Turnstile.
 a12129	Secret key
 a12130	Salvata ({hint}). Lascia vuoto per mantenerla.
-a12131	Viene salvata in forma cifrata e non viene più mostrata.
+a12131	Viene salvata cifrata e non viene più mostrata.
 a12132	Salva chiavi
 a12133	Rimuovere le chiavi? Turnstile verrà disattivato in tutti i moduli.
 a12134	Chiavi rimosse

@@ -48,8 +48,8 @@ a21720	Vi rientrano tutti i costi IA dell'officina (piano, creazione, modifiche,
 a21721	Budget proprio per sub-account
 a21722	questo mese {v0}
 a21723	Budget {name}
-a21724	Modello minimo per {werkstatt}
-a21725	Solo i modelli di punta sanno scrivere e verificare codice in modo affidabile. Per questo {werkstatt} lavora solo con uno dei seguenti (anche dietro prefissi OpenRouter come
+a21724	Modello minimo per l'{werkstatt}
+a21725	Solo i modelli di punta sanno scrivere e verificare codice in modo affidabile. Per questo l'{werkstatt} lavora solo con uno dei seguenti (anche dietro prefissi OpenRouter come
 a21726	). Quale modello usare si imposta in Impostazioni → Provider IA → “Officina”.
 a21727	Consenti solo modelli di punta (consigliato)
 a21728	Famiglie di modelli consentite
@@ -58,7 +58,7 @@ a21730	Le configurazioni (livello 1, senza codice) possono essere pianificate e 
 a21731	Schemi personalizzati
 a21732	ID dei modelli con * come carattere jolly, senza distinzione tra maiuscole e minuscole, ad es. *mein-modell*. Almeno tre caratteri fissi.
 a21733	Schema + Invio
-a21734	Più tempo di calcolo, risultati migliori: {werkstatt} non richiede mai un livello di ragionamento inferiore ad “alto” (Impostazioni → Provider IA → Livello di ragionamento). Se un modello non riconosce il livello, il registro indica che cosa è stato inviato al suo posto.
+a21734	Più tempo di calcolo, risultati migliori: l'{werkstatt} non richiede mai un livello di ragionamento inferiore ad “alto” (Impostazioni → Provider IA → Livello di ragionamento). Se un modello non riconosce il livello, il registro indica che cosa è stato inviato al suo posto.
 a21735	Plugin e sicurezza
 a21736	Logica server (job e passaggi di automazione)
 a21737	Gli script vengono eseguiti nella sandbox. “Solo dichiarativi” consente esclusivamente passaggi senza codice.
@@ -164,7 +164,7 @@ a21838	Plugin pronti: ecco come si presenta un risultato. All'inizio funzionano 
 a21839	Configurato: visualizza
 a21840	Configura
 a21841	Configura “{name}”
-a21842	Non è un JSON valido.
+a21842	JSON non valido.
 a21843	Plugin importato
 a21844	Importa
 a21845	Verifica
@@ -200,8 +200,8 @@ a21874	Condividi con il sub-account
 a21875	Rendere “{name}” disponibile in tutti i sub-account dell'agenzia?
 a21876	Condividi con l'agenzia
 a21877	Di nuovo privato
-a21878	Pubblica in {marktplatz}
-a21879	Visualizza in {marktplatz}
+a21878	Pubblica nel {marktplatz}
+a21879	Visualizza nel {marktplatz}
 a21880	Proponi come funzione core
 a21881	Anteprima
 a21882	Stato di salute
@@ -245,7 +245,7 @@ a21919	Disinstallato, voci rimosse: {removed}{v0}
 a21920	, non rimosse: {failed}
 a21921	Disinstallato
 a21922	Disinstalla “{name}”
-a21923	Il plugin scompare da questo sub-account. Il codice resta in {werkstatt}, nel caso ti serva ancora.
+a21923	Il plugin scompare da questo sub-account. Il codice resta nell'{werkstatt}, nel caso ti serva ancora.
 a21924	Fai anche pulizia: rimuovi i record creati dal plugin ({v0}) e i dati del plugin salvati
 a21925	Disattiva plugin
 a21926	Disattivato
@@ -254,11 +254,11 @@ a21928	“{name}” viene fermato in tutti i sub-account (pagine, pannelli, widg
 a21929	Motivo (visibile agli interessati)
 a21930	Ripristino eseguito: la versione {to} è di nuovo attiva{v0}{v1}
 a21931	(riattivato)
-a21932	; rimosso da {marktplatz} (lì la versione precedente non era mai stata verificata)
+a21932	; ritirato dal {marktplatz} (lì la versione precedente non era mai stata verificata)
 a21933	Ripristina versione precedente di “{name}”
 a21934	Ripristina
 a21935	viene sostituita dalla versione precedente
-a21936	– per te, per tutti quelli che hanno installato il plugin e in {marktplatz}. Un plugin disattivato torna poi a funzionare.
+a21936	– per te, per tutti quelli che hanno installato il plugin e nel {marktplatz}. Un plugin disattivato torna poi a funzionare.
 a21937	La versione attuale resta nell'elenco delle versioni e si può riattivare in qualsiasi momento. I permessi che hai già confermato non vengono richiesti di nuovo.
 a21938	Non esiste una versione precedente verificata a cui tornare.
 a21939	{value} stelle su 5

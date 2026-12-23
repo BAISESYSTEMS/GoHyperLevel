@@ -11,7 +11,7 @@ a21327	Ripristina
 a21328	{count} voci
 a21329	annullata
 a21330	non più possibile
-a21331	solo {actor} o un amministratore
+a21331	solo {actor} o un admin
 a21332	Cronologia
 a21333	Le modifiche restano nella cronologia per {days} giorni.
 a21334	Ctrl
@@ -44,7 +44,7 @@ a21360	Pagine
 a21361	Tag
 a21362	Automazioni
 a21363	Unioni
-a21364	Custom Values
+a21364	Valori personalizzati
 a21365	Categorie di tag
 a21366	Mittenti bloccati
 a21367	Script di chiamata

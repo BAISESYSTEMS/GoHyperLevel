@@ -81,7 +81,7 @@ a2649	Esporta come JSON
 a2650	Eliminare “{name}”?
 a2651	Ancora nessun agente tuo. Creane uno o scegli un modello, ad es. “Assistente vendite” o “Agente di supporto”.
 a2652	Importa agente
-a2653	Questo non è un JSON valido.
+a2653	JSON non valido.
 a2654	Importato
 a2655	File esportato (.agent.json)
 a2656	… oppure incolla il JSON

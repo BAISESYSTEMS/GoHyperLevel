@@ -162,13 +162,13 @@ a4167	Crea file dei bonifici
 a4168	connesso
 a4169	non connesso
 a4170	Live
-a4171	Modalità di prova
+a4171	Modalità test
 a4172	I clienti pagano le fatture con carta, SEPA, Apple Pay o Google Pay tramite “Paga ora”; i prodotti hanno un link di acquisto.
 a4173	Account:
 a4174	· verificato {v0}
 a4175	Secret Key
 a4176	Dashboard di Stripe → Sviluppatori → Chiavi API. Per provare usa prima la chiave di test (sk_test_…).
-a4177	salvata ({key_hint}) – lascia vuoto per mantenerla
+a4177	salvata ({key_hint}): lascia vuoto per mantenerla
 a4178	sk_live_… o sk_test_…
 a4179	configurato
 a4180	manca
@@ -181,7 +181,7 @@ a4186	. Facoltativo
 a4187	: i rimborsi stornano le provvigioni degli affiliati.
 a4188	Inserisci qui sotto il “Signing Secret” (whsec_…) dell'endpoint.
 a4189	Webhook Signing Secret
-a4190	salvato – lascia vuoto per mantenerlo
+a4190	salvato: lascia vuoto per mantenerlo
 a4191	Dopo l'acquisto di un prodotto invia automaticamente la fattura (pagata) per email
 a4192	Testa connessione
 a4193	Disconnettere Stripe? “Paga ora” e i link di acquisto non saranno più attivi.

@@ -55,7 +55,7 @@ a13112	SHA-256
 a13113	Eliminare {name}?
 a13114	Ancora nessun documento.
 a13115	Contratti, attestati di lavoro e buste paga sono soggetti a obblighi di conservazione (di solito da 6 a 10 anni): elimina solo ciò che non devi più conservare.
-a13116	Questi dati li vedono solo gli amministratori e le persone autorizzate in Personale → Impostazioni.
+a13116	Questi dati li vedono solo gli admin e le persone autorizzate in Personale → Impostazioni.
 a13117	Salvati in forma cifrata. La visualizzazione e ogni modifica vengono registrate (senza i valori).
 a13118	Stipendio (€)
 a13119	Data di nascita
@@ -127,7 +127,7 @@ a13184	Scadenza in giorni rispetto alla data di assunzione o di uscita; negativo
 a13185	Personale
 a13186	Dipendenti, assenze, ferie e checklist.
 a13187	Le tue assenze, le tue ferie e i tuoi documenti.
-a13188	Stipendio, dati bancari, codice fiscale e altri campi sensibili sono bloccati per te: li vedono solo gli amministratori e le persone autorizzate nelle impostazioni.
+a13188	Stipendio, dati bancari, codice fiscale e altri campi sensibili sono bloccati per te: li vedono solo gli admin e le persone autorizzate nelle impostazioni.
 a13189	Dipendenti attivi
 a13190	Richieste aperte
 a13191	In ferie oggi
@@ -203,9 +203,9 @@ a13260	Massimo di giorni riportabili
 a13261	Vuoto = illimitato
 a13262	Le comunicazioni di malattia non richiedono approvazione
 a13263	Accesso ai dati sensibili
-a13264	Stipendio, IBAN, codice fiscale, numero di previdenza sociale, classe fiscale, cassa malattia, data di nascita e documenti “riservati” sono visibili solo agli amministratori e alle persone selezionate qui, e solo nell'interfaccia (mai tramite chiavi API, MCP o app). Ogni accesso viene registrato. Le persone devono avere anche l'area “Personale”.
+a13264	Stipendio, IBAN, codice fiscale, numero di previdenza sociale, classe fiscale, cassa malattia, data di nascita e documenti “riservati” sono visibili solo agli admin e alle persone selezionate qui, e solo nell'interfaccia (mai tramite chiavi API, MCP o app). Ogni accesso viene registrato. Le persone devono avere anche l'area “Personale”.
 a13265	In questo sub-account non ci sono altri login.
-a13266	Solo gli amministratori e le persone già autorizzate possono modificare questo elenco.
+a13266	Solo gli admin e le persone già autorizzate possono modificare questo elenco.
 a13267	Comunicazione di malattia
 a13268	Panoramica
 a13269	Assenze

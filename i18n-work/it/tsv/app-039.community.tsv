@@ -65,22 +65,22 @@ a9268	· presenti: {attendees}
 a9269	· Registrazione online
 a9270	Registrazione
 a9271	Con sala live
-a9272	Un appuntamento diventa una live call con una sala video propria (Jitsi) direttamente nella community. Chi entra risulta presente e riceve punti. Poi alleghi la registrazione come post.
+a9272	Un evento diventa una live call con una sala video propria (Jitsi) direttamente nella community. Chi entra risulta presente e riceve punti. Poi alleghi la registrazione come post.
 a9273	Server video:
 a9274	. Inserisci un tuo server Jitsi: impostazioni del gruppo → Live. La sala apre 15 minuti prima dell'inizio; poco prima tutti i membri ricevono un promemoria.
 a9275	+ Nuova live call
-a9276	Prossimi appuntamenti
-a9277	Nessun appuntamento in arrivo.
-a9278	Appuntamenti passati
+a9276	Prossimi eventi
+a9277	Nessun evento in arrivo.
+a9278	Eventi passati
 a9279	Nuova live call
 a9280	Live call creata
 a9281	ad es. Sessione di domande
 a9282	Fine (facoltativa, altrimenti 1 ora)
 a9283	Descrizione (facoltativa)
-a9284	Tutti i membri ricevono una notifica del nuovo appuntamento.
+a9284	Tutti i membri ricevono una notifica del nuovo evento.
 a9285	Registrazione: {title}
 a9286	Pubblica come post
-a9287	Carica la registrazione su YouTube (non in elenco), Vimeo o Loom e inserisci il link. Compare come post nella community e sulla pagina live dell'appuntamento.
+a9287	Carica la registrazione su YouTube (non in elenco), Vimeo o Loom e inserisci il link. Compare come post nella community e sulla pagina live dell'evento.
 a9288	Link del video
 a9289	Titolo del post
 a9290	Primo canale libero
@@ -90,7 +90,7 @@ a9293	Ancora nessuno.
 a9294	Cosa fa guadagnare punti
 a9295	I punti per post, commenti e like si impostano in Impostazioni. Qui quelli per corsi, live call e sfide (0 = nessuno).
 a9296	Corso completato
-a9297	Presenza a live call
+a9297	Live call seguita
 a9298	Check-in di una sfida
 a9299	Sfida completata
 a9300	Assegna punti a mano
@@ -120,7 +120,7 @@ a9323	Colonne come nome o nome/cognome, email, membro dal, piano: i nomi li rico
 a9324	Scegli file CSV
 a9325	… o incolla qui
 a9326	Name,Email,Joined\nAnna Muster,anna@example.de,2023-03-14
-a9327	Verifica…
+a9327	Verifica in corso…
 a9328	Verifica (non viene salvato nulla)
 a9329	Data: riconoscimento automatico
 a9330	Data: giorno/mese/anno
@@ -237,18 +237,18 @@ a9440	destinatari ·
 a9441	· {push_devices} dispositivi
 a9442	Ancora nessun invio.
 a9443	I membri invitano altri membri
-a9444	Collega la community a un programma partner: i membri hanno un link personale nell'area membri e tu paghi una provvigione appena qualcuno si iscrive tramite quel link e acquista (fatturazione e pagamento come per tutti i partner).
+a9444	Collega la community a un programma partner: i membri hanno un link personale nell'area membri e tu paghi una provvigione appena qualcuno si iscrive tramite quel link e acquista (fatturazione e versamento come per tutti i partner).
 a9445	Nessuno (pagina partner disattivata)
 a9446	I link del programma puntano alla pagina pubblica
 a9447	Gestisci programmi partner
 a9448	Crea programma
-a9449	Non c'è ancora nessun programma partner. Creane uno (provvigione, durata del cookie, pagamento) e poi torna qui.
+a9449	Non c'è ancora nessun programma partner. Creane uno (provvigione, durata del cookie, versamento) e poi torna qui.
 a9450	Come funziona per i membri
 a9451	Nell'area membri compare la scheda
 a9452	🤝 Partner
 a9453	. Un clic su “Diventa partner” crea il link personale; i membri vedono anche clic, iscrizioni, vendite e la loro provvigione.
 a9454	partner nel programma
-a9455	Provvigioni, approvazione e pagamento: Vendite → Partner
+a9455	Provvigioni, approvazione e versamento: Vendite → Partner
 a9456	Pagina di iscrizione al programma (senza community)
 a9457	Posta in arrivo
 a9458	Messaggi segnalati

@@ -217,12 +217,12 @@ a3593	Sito web
 a3594	senza accesso
 a3595	Nome
 a3596	Cognome
-a3597	Authorization: Bearer <Schlüssel>
-a3598	x-api-key: <Schlüssel>
-a3599	Authorization: Key <Schlüssel> (fal.ai)
-a3600	Authorization: Token <Schlüssel> (Deepgram)
+a3597	Authorization: Bearer <CHIAVE-API>
+a3598	x-api-key: <CHIAVE-API>
+a3599	Authorization: Key <CHIAVE-API> (fal.ai)
+a3600	Authorization: Token <CHIAVE-API> (Deepgram)
 a3601	Header personalizzato
-a3602	Come parametro URL (?name=<Schlüssel>)
+a3602	Come parametro URL (?name=<CHIAVE-API>)
 a3603	Senza chiave
 a3604	Inviato
 a3605	Interrogato

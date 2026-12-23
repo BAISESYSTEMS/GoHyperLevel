@@ -88,7 +88,7 @@ a6876	Allineamento
 a6877	Sinistra
 a6878	Centro
 a6879	Destra
-a6880	Colore testo
+a6880	Colore del testo
 a6881	Riempi
 a6882	Intera
 a6883	Adatta immagine
@@ -249,7 +249,7 @@ a7037	di {name}
 a7038	visualizzazioni
 a7039	· ultima {v0}
 a7040	revocato {when}
-a7041	Vuoi revocare questo link? Poi non funzionerà più.
+a7041	Revocare questo link? Poi non funzionerà più.
 a7042	Link revocato
 a7043	Revoca
 a7044	Ancora nessun link.
@@ -261,11 +261,11 @@ a7049	Salva versione
 a7050	Versione
 a7051	elementi
 a7052	automatica
-a7053	Vuoi ripristinare questa versione? Prima lo stato attuale viene salvato come versione.
+a7053	Ripristinare questa versione? Prima lo stato attuale viene salvato come versione.
 a7054	Versione ripristinata
 a7055	Ripristina
 a7056	Elimina versione
-a7057	Vuoi eliminare questa versione?
+a7057	Eliminare questa versione?
 a7058	Ancora nessuna versione.
 a7059	Eliminare definitivamente la board “{name}”? Tutti gli elementi, i commenti e le versioni andranno persi.
 a7060	Board eliminata
@@ -408,7 +408,7 @@ a7192	Aggiungi serie
 a7193	Etichetta {v0}
 a7194	Suggerimento: copia una tabella da Excel o Sheets (prima riga = nomi delle serie) e incollala qui.
 a7195	Diagramma di flusso
-a7196	flowchart TD\n  A([Richiesta]) --> B{Va bene?}\n  B -->|Sì| C[Invia preventivo]\n  B -->|No| D[Rifiuto]\n  C --> E([Chiusura])
+a7196	flowchart TD\n  A([Richiesta]) --> B{Passt?}\n  B -->|Sì| C[Invia preventivo]\n  B -->|No| D[Rifiuto]\n  C --> E([Chiusura])
 a7197	Mappa mentale
 a7198	mindmap\n  root((Campagna d'autunno))\n    Canali\n      Email\n      Social\n    Contenuti\n      Blog\n      Video
 a7199	Sequenza

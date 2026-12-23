@@ -60,9 +60,9 @@ a7968	Paese
 a7969	USt-IdNr.
 a7970	Registro delle imprese
 a7971	Provider di hosting e posizione dei server
-a7972	Email di questo mese
-a7973	SMS di questo mese
-a7974	Chiamate IA di questo mese
+a7972	Email questo mese
+a7973	SMS questo mese
+a7974	Chiamate IA questo mese
 a7975	Spazio media
 a7976	Panoramica
 a7977	Nome dell'applicazione
@@ -282,7 +282,7 @@ a8190	Perché vuoi disdire? (ci aiuta a migliorare)
 a8191	Vuoi aggiungere qualcosa? (facoltativo)
 a8192	più IVA (USt)
 a8193	incl. IVA (USt)
-a8194	Vuoi passare a “{name}” ({v0})? Il prezzo viene calcolato in proporzione.
+a8194	Passare a “{name}” ({v0})? Il prezzo viene calcolato in proporzione.
 a8195	Il tuo piano è un regalo: le modifiche spettano al provider.
 a8196	Fatturazione
 a8197	Mensile
@@ -337,7 +337,7 @@ a8245	· {length} sub-account
 a8246	Invito inviato di nuovo
 a8247	Link creato
 a8248	Invita di nuovo
-a8249	Vuoi rimuovere {v0}? L'accesso verrà eliminato.
+a8249	Rimuovere {v0}? L'accesso verrà eliminato.
 a8250	Rimosso
 a8251	Nuovo account cliente
 a8252	Nome del cliente

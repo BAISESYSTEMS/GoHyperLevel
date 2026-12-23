@@ -61,11 +61,11 @@ a4332	Solo io
 a4333	Il team
 a4334	Da dove iniziare?
 a4335	modello proprio
-a4336	I modelli del marketplace li trovi in “Modelli”.
+a4336	I modelli del Marketplace li trovi in “Modelli”.
 a4337	Eliminare il modello “{name}”?
 a4338	Modello eliminato
-a4339	Rimosso dal marketplace
-a4340	Rimuovi dal marketplace
+a4339	Ritirato dal Marketplace
+a4340	Ritira dal Marketplace
 a4341	Esporta
 a4342	Crea una board da qui
 a4343	{category_label} · Versione {version} · di {author}
@@ -78,10 +78,10 @@ a4349	Categoria
 a4350	Importa modello
 a4351	“{name}” importato: il checksum non corrisponde, il file è stato modificato.
 a4352	“{name}” importato
-a4353	Da {name}
+a4353	Dal {name}
 a4354	Per iniziare
 a4355	I miei modelli
-a4356	Visibile solo in questo sub-account, oppure pubblicato nel marketplace.
+a4356	Visibile solo in questo sub-account, oppure pubblicato nel Marketplace.
 a4357	Pubblicati da altri sub-account di questa installazione. Prima di installare vedi cosa legge e mostra un modello.
 a4358	Nessun modello corrisponde alla ricerca.
 a4359	Nome
@@ -113,7 +113,7 @@ a4384	Marketing
 a4385	Agenzia
 a4386	Altro
 a4387	“{name}” ora si trova in “Modelli”
-a4388	Pubblicato nel marketplace
+a4388	Pubblicato nel Marketplace
 a4389	Modello salvato
 a4390	Pubblica
 a4391	Un modello contiene solo la disposizione e le impostazioni dei widget: nessun contatto, dato numerico o credenziale. Chi lo usa vede i dati del proprio sub-account.
@@ -121,10 +121,10 @@ a4392	A cosa serve la board?
 a4393	Chi può usarlo?
 a4394	Solo questo sub-account
 a4395	Solo gli admin possono farlo
-a4396	Pubblica nel marketplace
+a4396	Pubblica nel Marketplace
 a4397	Non inclusi (appartengono a questo sub-account: chi usa il modello li sceglie di nuovo):
 a4398	Ho letto le note.
-a4399	Voglio pubblicare questo modello nel marketplace. Tutti i sub-account di questa installazione potranno installarlo.
+a4399	Voglio pubblicare questo modello nel Marketplace. Tutti i sub-account di questa installazione potranno installarlo.
 a4400	Ancora nessun pulsante. Apri le impostazioni e aggiungine qualcuno.
 a4401	Attività creata
 a4402	Cosa c'è da fare?
@@ -192,7 +192,7 @@ a4462	Di' alla board cosa vuoi…
 a4463	Di' alla board cosa vuoi vedere, ad es. “{v0}”
 a4464	Richiesta alla board
 a4465	Termina registrazione
-a4466	Parla (tieni premuto il tasto o tocca)
+a4466	Parla (tieni premuto il pulsante o tocca)
 a4467	Parla: tieni premuto il tasto o tocca
 a4468	Vai
 a4469	Vuoto

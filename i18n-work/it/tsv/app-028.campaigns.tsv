@@ -87,8 +87,8 @@ a6322	Invio
 a6323	Programmata per (vuoto = subito)
 a6324	Test A/B: il {pct}% riceve le varianti, il resto riceve la variante vincente dopo {hours} ore.
 a6325	Programmare la campagna per il {date}?
-a6326.one	Vuoi inviare ora a {n} contatto?
-a6326.other	Vuoi inviare ora a {n} contatti?
+a6326.one	Inviare ora a {n} contatto?
+a6326.other	Inviare ora a {n} contatti?
 a6327	Programmata
 a6328	Invio avviato
 a6329	Programma
@@ -286,7 +286,7 @@ a6512	Acquisto
 a6513	Pagina visitata
 a6514	Modulo
 a6515	Tag
-a6516	Campo contatto
+a6516	Campo del contatto
 a6517	Consenso
 a6518	Ultima attività
 a6519	Contatto creato

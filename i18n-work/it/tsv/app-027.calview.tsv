@@ -18,7 +18,7 @@ a6086	Livelli
 a6087	Attività con scadenza
 a6088	Occupato (Google/Outlook/iCal)
 a6089	Assenze
-a6090	Buffer
+a6090	Margine
 a6091	Orari nel fuso orario del sub-account: {tz}
 a6092	Ancora nessun calendario: creane uno in “Calendari”.
 a6093	Crea prima un calendario
@@ -51,7 +51,7 @@ a6118	Sposta appuntamento
 a6119	L'orario non è libero:
 a6120	Si sovrappone a un altro appuntamento
 a6121	Cade in un orario bloccato
-a6122	Troppo vicino a un altro appuntamento (buffer)
+a6122	Troppo vicino a un altro appuntamento (margine)
 a6123	La persona ha un altro appuntamento a quell'ora
 a6124	Occupato nel calendario collegato (Google/Outlook/iCal)
 a6125	Fuori dagli orari prenotabili

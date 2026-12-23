@@ -28,7 +28,7 @@ a5351	Continua da
 a5352	— niente (flusso normale) —
 a5353	Nuovo passaggio
 a5354	Fai leggere il testo
-a5355	Vuoi eliminare “{label}”? I riferimenti a questo passaggio verranno rimossi.
+a5355	Eliminare “{label}”? I riferimenti a questo passaggio verranno rimossi.
 a5356	Applica
 a5357	Imposta come inizio
 a5358	Elimina passaggio
@@ -71,13 +71,13 @@ a5395	Data e ora della chiamata
 a5396	Vuoto: adesso. Così verifichi festività e orari serali.
 a5397	Testa
 a5398	Risultato:
-a5399	Vuoi scartare le modifiche non salvate?
+a5399	Scartare le modifiche non salvate?
 a5400	← Tutti i menu
 a5401	Nome del menu
 a5402	Da notare:
 a5403	Questo menu non è ancora assegnato a un numero. In “Numeri” stabilisci quale numero porta a questo menu.
 a5404	Flusso
-a5405	Fai clic su un passaggio per modificarlo. Le linee mostrano dove porta ogni tasto o condizione.
+a5405	Clicca su un passaggio per modificarlo. Le linee mostrano dove porta ogni tasto o condizione.
 a5406	＋ Aggiungi passaggio
 a5407	Numeri che portano a questo menu
 a5408	Ancora nessuno.
@@ -85,7 +85,7 @@ a5409	Menu telefonici
 a5410	Un menu accoglie chi chiama, gli fa premere un tasto, controlla orari di apertura e festività e inoltra a persone, gruppi, IA o segreteria.
 a5411	Nuovo menu
 a5412	Nota
-a5413	Vuoi eliminare il menu telefonico “{name}”?
+a5413	Eliminare il menu telefonico “{name}”?
 a5414	{length} passaggi ·
 a5415	non ancora assegnato a un numero
 a5416	Ancora nessun menu telefonico. Creane uno e assegnalo a un numero di telefono in “Numeri”.
@@ -171,7 +171,7 @@ a5495	Valutazione (scorecard)
 a5496	L'IA propone un voto per ogni criterio, un responsabile lo verifica.
 a5497	Nessuna trascrizione.
 a5498	Vai al registro chiamate
-a5499	Vuoi eliminare l'analisi con la trascrizione?
+a5499	Eliminare l'analisi con la trascrizione?
 a5500	Per la trascrizione manca una connessione vocale. Inserisci un provider vocale nelle connessioni IA (tipo “Da voce a testo”), poi potrai analizzare chiamate e registrazioni.
 a5501	Analizzate (30 giorni)
 a5502	{open} in corso
@@ -284,7 +284,7 @@ a5608	Metti in pausa
 a5609	Ricarica contatti
 a5610	Carica i nuovi contatti dalla fonte e verifica quelli bloccati
 a5611	{added} nuovi, {released} di nuovo sbloccati
-a5612	Vuoi eliminare la lista “{name}”? Verranno eliminate anche le attività di richiamata aperte.
+a5612	Eliminare la lista “{name}”? Verranno eliminate anche le attività di richiamata aperte.
 a5613	Smart list “{smart_list_name}”
 a5614	Tag {v0}
 a5615	aperti ·
