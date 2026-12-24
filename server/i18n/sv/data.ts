@@ -1095,6 +1095,7 @@ export const DATA: Readonly<Record<string, Texts>> = {
     'Produktname': 'Produktnamn',
     'Marke': 'Varumärke',
     'Titel': 'Titel',
+    'Überschrift': 'Rubrik',
     'Autor': 'Författare',
   },
   SEPA_TEXTS: {
