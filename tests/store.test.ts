@@ -153,6 +153,9 @@ describe('admin: settings, products, collections', () => {
     });
     expect(r.status, JSON.stringify(r.data)).toBe(200);
     expect(r.data).toMatchObject({ enabled: true, key: 'laden', checkout_url: 'http://localhost/store/laden/checkout', providers: ['mollie'] });
+    // the chosen delivery countries must survive next to the country names (the settings tab reads both)
+    expect(r.data.countries).toEqual(['DE', 'AT', 'CH']);
+    expect(r.data.country_names.DE).toEqual(expect.any(String));
   });
 
   it('publishes products with the inventory variants and their stock', async () => {

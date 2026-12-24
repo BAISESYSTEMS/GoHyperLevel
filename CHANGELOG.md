@@ -6,6 +6,10 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
 
 ## [Unreleased]
 
+### Fixed
+- **Online store → Settings no longer crashes.** `GET/PUT /api/store/settings` returned the list of country names in
+  `countries`, overwriting the chosen delivery countries. The names are now in `country_names`.
+
 ## [1.0.83] – 2026-12-23
 
 ### Added
