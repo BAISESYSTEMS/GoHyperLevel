@@ -286,7 +286,7 @@ export const aiBookingModule: Module = {
       const source = (ctx.via as string) === 'agent' ? 'KI-Agent' : 'KI-Buchung';
       const out = bookSlot(app, ctx.locationId, { calendarId: b.calendar_id, date: b.date, time: b.time, contact: { id: contact.id }, notes: typeof b.notes === 'string' ? b.notes : '', source });
       if (!out.ok) throw new HttpError(409, out.text);
-      logActivity(app, ctx.locationId, contact.id, 'ai.booked', `${source === 'KI-Agent' ? 'KI-Agent' : 'KI'} hat einen Termin gebucht: ${calLabel(out.calendar)}`);
+      logActivity(app, ctx.locationId, contact.id, 'ai.booked', source === 'KI-Agent' ? `KI-Agent hat einen Termin gebucht: ${calLabel(out.calendar)}` : `KI hat einen Termin gebucht: ${calLabel(out.calendar)}`);
       let sent: string | null = null;
       const channel = b.confirm === false ? null : replyChannel(app, ctx.locationId, contact, b.channel);
       if (channel) {

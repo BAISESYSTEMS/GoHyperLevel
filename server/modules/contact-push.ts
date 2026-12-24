@@ -220,7 +220,7 @@ button:disabled{opacity:.6}#st{min-height:1.5em;margin-top:14px;font-size:14px;c
         }
       }
       if (!sent) return finishOutbound(app, rec, { ok: false, error: lastError ? `Push fehlgeschlagen: ${lastError}` : 'Kein Gerät erreichbar (Benachrichtigungen abbestellt)' });
-      return { ...finishOutbound(app, rec, { ok: true, activity: `Push gesendet (${sent} ${sent === 1 ? 'Gerät' : 'Geräte'})` }), devices: sent };
+      return { ...finishOutbound(app, rec, { ok: true, activity: sent === 1 ? 'Push gesendet (1 Gerät)' : `Push gesendet (${sent} Geräte)` }), devices: sent };
     };
     app.services.contactPush = pushToContact;
 

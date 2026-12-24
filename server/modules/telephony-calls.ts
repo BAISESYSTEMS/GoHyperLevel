@@ -227,7 +227,8 @@ export const telephonyCallsModule: Module = {
           throw e;
         }
       }
-      if (call.contact_id) logActivity(app, ctx.locationId, call.contact_id, 'call.transfer', `Anruf ${mode === 'cold' ? 'weitergeleitet' : 'mit Ansage übergeben'} an ${label}${note ? ` – ${note}` : ''}`);
+      const target = note ? `${label} – ${note}` : label;
+      if (call.contact_id) logActivity(app, ctx.locationId, call.contact_id, 'call.transfer', mode === 'cold' ? `Anruf weitergeleitet an ${target}` : `Anruf mit Ansage übergeben an ${target}`);
       app.events.emit(ctx.locationId, 'call.transferred', { contactId: call.contact_id ?? undefined, callId: call.id, mode, to: label, by: ctx.user?.id ?? null });
       return transferOut(transferRow(ctx.locationId, t.id)!);
     });

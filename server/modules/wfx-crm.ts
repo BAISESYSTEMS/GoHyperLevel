@@ -300,7 +300,7 @@ export function crmActions(app: App): ActionDef[] {
         } else if (on) db.run('INSERT OR REPLACE INTO wfx_dnd (contact_id, channel, at) VALUES (?, ?, ?)', run.contact_id, ch, now());
         else db.run('DELETE FROM wfx_dnd WHERE contact_id = ? AND channel = ?', run.contact_id, ch);
       }
-      logActivity(app, run.location_id, run.contact_id, 'dnd.changed', `Nicht stören ${on ? 'an' : 'aus'}: ${chosen.join(', ')}`);
+      logActivity(app, run.location_id, run.contact_id, 'dnd.changed', on ? `Nicht stören an: ${chosen.join(', ')}` : `Nicht stören aus: ${chosen.join(', ')}`);
       return { result: on ? `Nicht stören an (${chosen.join(', ')})` : `Nicht stören aus (${chosen.join(', ')})` };
     },
   });

@@ -499,7 +499,7 @@ export function markReturned(app: App, loc: string, itemId: string, body: Return
     feeInvoice = draft.id;
     app.db.run('UPDATE sepa_items SET fee_invoice_id = ? WHERE id = ?', feeInvoice, it.id);
   }
-  if (it.contact_id) logActivity(app, loc, it.contact_id, 'sepa.returned', `${reason} – Rechnung ${inv?.number ?? it.end_to_end} ist wieder offen`);
+  if (it.contact_id) logActivity(app, loc, it.contact_id, 'sepa.returned', `Rücklastschrift ${code}: ${def.label} – Rechnung ${inv?.number ?? it.end_to_end} ist wieder offen`);
   app.events.emit(loc, 'sepa.returned', { contactId: it.contact_id, invoice: inv ? { id: inv.id, number: inv.number, total_cents: inv.total_cents } : null, code, label: def.label, amount_cents: it.amount_cents, fee_cents: fee, mandate_ref: it.mandate_ref });
   maybeClose(app, it.run_id);
   return { item: mustItem(app, loc, it.id), fee_invoice_id: feeInvoice };

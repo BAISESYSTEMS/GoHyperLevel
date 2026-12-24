@@ -327,7 +327,8 @@ export class Writer {
     this.item('contact', contact.id, rec.ext, created, before);
     this.stat('contacts', created ? 'created' : 'updated');
     this.extra.ledger(contact.id, rec, created);
-    if (inp.dnd) logActivity(this.app, this.loc, contact.id, 'umzug.consent', `Einwilligung aus ${this.label} übernommen: ${CONSENT_LABEL[rec.consent!] ?? rec.consent}${rec.native_status ? ` (${rec.native_status})` : ''}`, { source: this.env.source, status: rec.native_status ?? rec.consent, at: rec.consent_at ?? null });
+    const consent = CONSENT_LABEL[rec.consent!] ?? rec.consent;
+    if (inp.dnd) logActivity(this.app, this.loc, contact.id, 'umzug.consent', rec.native_status ? `Einwilligung aus ${this.label} übernommen: ${consent} (${rec.native_status})` : `Einwilligung aus ${this.label} übernommen: ${consent}`, { source: this.env.source, status: rec.native_status ?? rec.consent, at: rec.consent_at ?? null });
     for (const body of inp.notes) {
       const nid = id();
       this.db.insert('notes', { id: nid, location_id: this.loc, contact_id: contact.id, body: clip(body, 20_000), user_id: null, created_at: now() });

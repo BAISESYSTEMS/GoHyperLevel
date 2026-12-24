@@ -30,6 +30,19 @@ interface Goal {
   url?: string;
 }
 const GOAL_LABEL: Record<GoalType, string> = { form: 'Formular abgeschickt', booking: 'Termin gebucht', purchase: 'Kauf', page: 'Zielseite besucht' };
+/** What the contact's history says: one whole sentence per goal. */
+function convertedText(goal: GoalType, test: string, key: string, name: string): string {
+  switch (goal) {
+    case 'form':
+      return `A/B-Test „${test}“: Variante ${key} (${name}) – Formular abgeschickt`;
+    case 'booking':
+      return `A/B-Test „${test}“: Variante ${key} (${name}) – Termin gebucht`;
+    case 'purchase':
+      return `A/B-Test „${test}“: Variante ${key} (${name}) – Kauf`;
+    case 'page':
+      return `A/B-Test „${test}“: Variante ${key} (${name}) – Zielseite besucht`;
+  }
+}
 const ACTIVE = `('draft', 'running', 'paused')`;
 
 const random = () => randomBytes(4).readUInt32BE() / 2 ** 32;
@@ -236,7 +249,7 @@ export const funnelAbModule: Module = {
         if (!changed) continue;
         n++;
         if (contactId && db.get('SELECT id FROM contacts WHERE id = ? AND location_id = ?', contactId, locationId)) {
-          logActivity(app, locationId, contactId, 'ab.converted', `A/B-Test „${r.name}“: Variante ${r.key} (${r.variant_name}) – ${GOAL_LABEL[type]}`, {
+          logActivity(app, locationId, contactId, 'ab.converted', convertedText(type, r.name, r.key, r.variant_name), {
             test_id: r.test_id,
             variant_id: r.variant_id,
             variant: r.key,

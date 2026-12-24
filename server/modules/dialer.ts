@@ -448,7 +448,7 @@ export const dialerModule: Module = {
         );
         if (callId) db.run('UPDATE calls SET disposition = ?, updated_at = ? WHERE id = ? AND location_id = ?', d.key, now(), callId, locationId);
         if (o.note) db.insert('notes', { id: id(), location_id: locationId, contact_id: contact.id, body: `Anruf (Power-Dialer) – ${d.label}\n${o.note}`.slice(0, 20_000), user_id: userId, created_at: now() });
-        logActivity(app, locationId, contact.id, 'dialer.disposition', `Power-Dialer: ${d.label}${o.note ? ` – ${o.note.slice(0, 120)}` : ''}`, { itemId: item.id, listId: item.list_id, disposition: d.key, callId });
+        logActivity(app, locationId, contact.id, 'dialer.disposition', o.note ? `Power-Dialer: ${d.label} – ${o.note.slice(0, 120)}` : `Power-Dialer: ${d.label}`, { itemId: item.id, listId: item.list_id, disposition: d.key, callId });
       });
       if (d.tag) addTags(app, locationId, contact.id, [d.tag]);
       if (d.dnd) {

@@ -93,6 +93,8 @@ export const CONTRACT_SIGNER_TOOLS: Tool[] = [
   },
 ];
 
+const withRole = (name: string, role: string) => (role ? `${name} (${role})` : name);
+
 export const contractSignersModule: Module = {
   name: 'contract-signers',
   migrations: [
@@ -168,7 +170,7 @@ export const contractSignersModule: Module = {
         result = { status: 'failed', error: (e as Error).message };
       }
       db.run(`UPDATE contract_signers SET status = CASE WHEN status = 'waiting' THEN 'invited' ELSE status END, invited_at = ? WHERE id = ?`, now(), s.id);
-      if (contact) logActivity(app, c.location_id, contact.id, 'contract.sent', `Vertrag „${c.title}“ zum Unterschreiben gesendet${s.role ? ` (${s.role})` : ''}`);
+      if (contact) logActivity(app, c.location_id, contact.id, 'contract.sent', s.role ? `Vertrag „${c.title}“ zum Unterschreiben gesendet (${s.role})` : `Vertrag „${c.title}“ zum Unterschreiben gesendet`);
       return result;
     }
 
@@ -282,7 +284,7 @@ export const contractSignersModule: Module = {
       if (s.status === 'invited' && ['sent', 'viewed'].includes(c.status)) {
         db.run(`UPDATE contract_signers SET status = 'viewed', viewed_at = ? WHERE id = ? AND status = 'invited'`, now(), s.id);
         if (c.status === 'sent') db.run(`UPDATE contracts SET status = 'viewed', viewed_at = ? WHERE id = ? AND status = 'sent'`, now(), c.id);
-        if (c.contact_id) logActivity(app, c.location_id, c.contact_id, 'contract.viewed', `Vertrag „${c.title}“ geöffnet von ${s.name}${s.role ? ` (${s.role})` : ''}`);
+        if (c.contact_id) logActivity(app, c.location_id, c.contact_id, 'contract.viewed', `Vertrag „${c.title}“ geöffnet von ${withRole(s.name, s.role)}`);
       }
       return html(page(db.get<any>('SELECT * FROM contracts WHERE id = ?', c.id), db.get<Signer>('SELECT * FROM contract_signers WHERE id = ?', s.id)));
     });
@@ -310,7 +312,7 @@ export const contractSignersModule: Module = {
       if (!done) throw new HttpError(409, 'Du hast schon geantwortet');
       const list = signersOf(c.id);
       const remaining = list.filter((x) => x.status !== 'signed').length;
-      if (c.contact_id) logActivity(app, c.location_id, c.contact_id, 'contract.signer_signed', `Vertrag „${c.title}“: ${name}${s.role ? ` (${s.role})` : ''} hat unterschrieben`);
+      if (c.contact_id) logActivity(app, c.location_id, c.contact_id, 'contract.signer_signed', `Vertrag „${c.title}“: ${withRole(name, s.role)} hat unterschrieben`);
       app.events.emit(c.location_id, 'contract.signer_signed', { contactId: c.contact_id, contract: { id: c.id, title: c.title }, signer: { role: s.role, name, email: s.email, position: s.position }, remaining });
       if (remaining === 0) await complete(c, list);
       else await inviteDue(c);
@@ -322,7 +324,7 @@ export const contractSignersModule: Module = {
       const reason = str(ctx.body.reason, 'Grund', { max: 2000 });
       db.run(`UPDATE contract_signers SET status = 'declined', decline_reason = ?, ip = ?, signed_at = ? WHERE id = ?`, reason, ctx.ip, now(), s.id);
       db.run(`UPDATE contracts SET status = 'declined', signed_at = ?, decline_reason = ?, signer_name = ?, signer_email = ?, signer_ip = ?, updated_at = ? WHERE id = ?`, now(), reason, s.name, s.email, ctx.ip, now(), c.id);
-      if (c.contact_id) logActivity(app, c.location_id, c.contact_id, 'contract.declined', `Vertrag „${c.title}“ abgelehnt von ${s.name}${s.role ? ` (${s.role})` : ''}`);
+      if (c.contact_id) logActivity(app, c.location_id, c.contact_id, 'contract.declined', `Vertrag „${c.title}“ abgelehnt von ${withRole(s.name, s.role)}`);
       void notifyTeam(app, c.location_id, `Vertrag abgelehnt: ${c.title}`, `${s.name}${s.role ? ` (${s.role})` : ''} hat abgelehnt.\nGrund: ${reason || '–'}\n\n${contractUrl(c)}`);
       app.events.emit(c.location_id, 'contract.declined', { contactId: c.contact_id, contract: { id: c.id, title: c.title }, signer: { role: s.role, name: s.name, email: s.email } });
       return { ok: true };

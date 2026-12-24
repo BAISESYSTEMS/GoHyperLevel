@@ -591,9 +591,9 @@ export async function runHubSpotImport(app: App, locationId: string, client: Hub
       case 'emails':
       case 'meetings': {
         const cfg = {
-          calls: { props: 'hs_call_title,hs_call_body,hs_call_direction,hs_call_duration,hs_call_status,hs_timestamp', label: 'Anruf', title: 'hs_call_title', body: 'hs_call_body' },
-          emails: { props: 'hs_email_subject,hs_email_text,hs_email_direction,hs_timestamp', label: 'E-Mail', title: 'hs_email_subject', body: 'hs_email_text' },
-          meetings: { props: 'hs_meeting_title,hs_meeting_body,hs_meeting_start_time,hs_meeting_end_time,hs_timestamp', label: 'Meeting', title: 'hs_meeting_title', body: 'hs_meeting_body' },
+          calls: { props: 'hs_call_title,hs_call_body,hs_call_direction,hs_call_duration,hs_call_status,hs_timestamp', label: 'Anruf', text: (t: string) => (t ? `Anruf (HubSpot): ${t}` : 'Anruf (HubSpot)'), title: 'hs_call_title', body: 'hs_call_body' },
+          emails: { props: 'hs_email_subject,hs_email_text,hs_email_direction,hs_timestamp', label: 'E-Mail', text: (t: string) => (t ? `E-Mail (HubSpot): ${t}` : 'E-Mail (HubSpot)'), title: 'hs_email_subject', body: 'hs_email_text' },
+          meetings: { props: 'hs_meeting_title,hs_meeting_body,hs_meeting_start_time,hs_meeting_end_time,hs_timestamp', label: 'Meeting', text: (t: string) => (t ? `Meeting (HubSpot): ${t}` : 'Meeting (HubSpot)'), title: 'hs_meeting_title', body: 'hs_meeting_body' },
         }[step]!;
         const type = `hubspot.${step.slice(0, -1)}`;
         await paged(client, `/crm/v3/objects/${step}`, { properties: cfg.props, associations: 'contacts' }, p, hooks, (o) => {
@@ -602,7 +602,7 @@ export async function runHubSpotImport(app: App, locationId: string, client: Hub
           if (!contactId) return void skip(`${step}_no_contact`);
           const title = String(pr[cfg.title] ?? '').trim();
           const dir = pr.hs_call_direction ?? pr.hs_email_direction;
-          const summary = `${cfg.label} (HubSpot)${title ? `: ${title}` : ''}`.slice(0, 300);
+          const summary = cfg.text(title).slice(0, 300);
           const data = { hubspot_id: String(o.id), body: stripHtml(pr[cfg.body]).slice(0, 4000), direction: dir ?? null, duration_ms: pr.hs_call_duration ? Number(pr.hs_call_duration) : null, status: pr.hs_call_status ?? null };
           const at = toIso(pr.hs_timestamp ?? pr.hs_meeting_start_time) ?? now();
           const existing = ids.get(step, o.id)?.local_id;

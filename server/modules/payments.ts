@@ -487,7 +487,7 @@ export function markInvoicePaid(app: App, locationId: string, invoiceId: string,
 
 function emitPaid(app: App, locationId: string, invoiceId: string, via = ''): boolean {
   const inv = loadInvoice(app, locationId, invoiceId)!;
-  if (inv.contact_id) logActivity(app, locationId, inv.contact_id, 'invoice.paid', `Rechnung ${inv.number} bezahlt (${centsToMoney(inv.total_cents, inv.currency)})${via ? ` – ${via}` : ''}`);
+  if (inv.contact_id) logActivity(app, locationId, inv.contact_id, 'invoice.paid', via ? `Rechnung ${inv.number} bezahlt (${centsToMoney(inv.total_cents, inv.currency)}) – ${via}` : `Rechnung ${inv.number} bezahlt (${centsToMoney(inv.total_cents, inv.currency)})`);
   app.events.emit(locationId, 'invoice.paid', { contactId: inv.contact_id, invoice: stripSnapshot(inv), ...(via ? { via } : {}) });
   return true;
 }

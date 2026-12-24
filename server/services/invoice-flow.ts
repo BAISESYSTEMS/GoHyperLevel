@@ -429,7 +429,9 @@ export function finaliseInvoice(app: App, loc: string, invoiceId: string, o: Fin
   });
   if (fin.closed?.contact_id) logActivity(app, loc, fin.closed.contact_id, 'invoice.credited', `Rechnung ${fin.closed.number} vollständig gutgeschrieben – geschlossen`);
   const inv = fin.invoice;
-  if (inv.contact_id) logActivity(app, loc, inv.contact_id, 'invoice.finalised', `${inv.kind === 'credit_note' ? (inv.credit_type === 'storno' ? 'Stornorechnung' : 'Gutschrift') : 'Rechnung'} ${inv.number} festgeschrieben (${centsToMoney(inv.total_cents, inv.currency)})`);
+  const total = centsToMoney(inv.total_cents, inv.currency);
+  const text = inv.kind !== 'credit_note' ? `Rechnung ${inv.number} festgeschrieben (${total})` : inv.credit_type === 'storno' ? `Stornorechnung ${inv.number} festgeschrieben (${total})` : `Gutschrift ${inv.number} festgeschrieben (${total})`;
+  if (inv.contact_id) logActivity(app, loc, inv.contact_id, 'invoice.finalised', text);
   app.events.emit(loc, 'invoice.finalised', { contactId: inv.contact_id, invoice: stripSnapshot(inv) });
   return { invoice: fin.invoice, warnings: fin.warnings };
 }
@@ -753,7 +755,7 @@ export function recordPayment(app: App, loc: string, invoiceId: string, input: P
   });
   const inv = res.invoice;
   if (res.paid) {
-    if (inv.contact_id) logActivity(app, loc, inv.contact_id, 'invoice.paid', `Rechnung ${inv.number} bezahlt (${centsToMoney(inv.total_cents, inv.currency)})${opts.via ? ` – ${opts.via}` : ''}`);
+    if (inv.contact_id) logActivity(app, loc, inv.contact_id, 'invoice.paid', opts.via ? `Rechnung ${inv.number} bezahlt (${centsToMoney(inv.total_cents, inv.currency)}) – ${opts.via}` : `Rechnung ${inv.number} bezahlt (${centsToMoney(inv.total_cents, inv.currency)})`);
     app.events.emit(loc, 'invoice.paid', { contactId: inv.contact_id, invoice: stripSnapshot(inv), ...(opts.via ? { via: opts.via } : {}) });
   } else {
     if (inv.contact_id) logActivity(app, loc, inv.contact_id, 'invoice.partially_paid', `Teilzahlung auf Rechnung ${inv.number}`);

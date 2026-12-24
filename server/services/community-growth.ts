@@ -256,7 +256,7 @@ export function welcomeMember(app: App, g: any, contactId: string): { dm: boolea
       }
     }
   }
-  if (out.dm || out.post) logActivity(app, g.location_id, contactId, 'community.welcomed', `Willkommen in „${g.name}“ (${[out.dm && 'Nachricht', out.post && 'Beitrag'].filter(Boolean).join(' und ')})`);
+  if (out.dm || out.post) logActivity(app, g.location_id, contactId, 'community.welcomed', !out.post ? `Willkommen in „${g.name}“ (Nachricht)` : out.dm ? `Willkommen in „${g.name}“ (Nachricht und Beitrag)` : `Willkommen in „${g.name}“ (Beitrag)`);
   return out;
 }
 

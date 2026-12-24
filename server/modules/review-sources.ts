@@ -281,7 +281,8 @@ export const reviewSourcesModule: Module = {
       }
       for (const r of fresh) {
         const low = r.rating !== null && r.rating <= LOW;
-        if (r.contact_id) logActivity(app, c.location_id, r.contact_id, 'review.received', `${label}-Bewertung: ${r.rating ? stars(r.rating) : ''}${r.text ? ` – ${String(r.text).slice(0, 80)}` : ''}`);
+        const given = r.rating ? stars(r.rating) : '';
+        if (r.contact_id) logActivity(app, c.location_id, r.contact_id, 'review.received', r.text ? `${label}-Bewertung: ${given} – ${String(r.text).slice(0, 80)}` : `${label}-Bewertung: ${given}`);
         if (low) void notifyTeam(app, c.location_id, `Neue ${label}-Bewertung: ${r.rating}★ von ${r.author}`, `${r.author} hat ${r.rating} von 5 Sternen gegeben:\n\n${r.text || '(ohne Text)'}\n\n${r.link ? `Ansehen: ${r.link}\n` : ''}Alle Bewertungen: ${app.baseUrl()}/app/reviews`);
         app.events.emit(c.location_id, 'review.received', { contactId: r.contact_id ?? undefined, reviewId: r.id, source: c.source, platform: label, rating: r.rating, comment: r.text, author: r.author, link: r.link, low });
       }

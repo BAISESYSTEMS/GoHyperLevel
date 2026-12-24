@@ -501,7 +501,7 @@ export async function cancelSeries(app: App, locationId: string, seriesId: strin
       else {
         app.db.run(`UPDATE appointments SET status = 'cancelled' WHERE id = ?`, a.id);
         const next = app.db.get<any>('SELECT * FROM appointments WHERE id = ?', a.id)!;
-        if (a.contact_id) logActivity(app, locationId, a.contact_id, 'appointment.status_changed', `Termin abgesagt${reason ? `: ${reason}` : ''}`);
+        if (a.contact_id) logActivity(app, locationId, a.contact_id, 'appointment.status_changed', reason ? `Termin abgesagt: ${reason}` : 'Termin abgesagt');
         app.events.emit(locationId, 'appointment.status_changed', { contactId: a.contact_id, appointment: next, status: 'cancelled', calendarId: a.calendar_id, series: { id: s.id, scope } });
       }
     }
@@ -522,7 +522,7 @@ export async function cancelSeries(app: App, locationId: string, seriesId: strin
   });
   if (rows.length) {
     const first = app.db.get<any>('SELECT * FROM appointments WHERE id = ?', rows[0].id)!;
-    if (s.contact_id) logActivity(app, locationId, s.contact_id, 'appointment.status_changed', `Terminserie abgesagt (${rows.length} Termine)${reason ? `: ${reason}` : ''}`);
+    if (s.contact_id) logActivity(app, locationId, s.contact_id, 'appointment.status_changed', reason ? `Terminserie abgesagt (${rows.length} Termine): ${reason}` : `Terminserie abgesagt (${rows.length} Termine)`);
     app.events.emit(locationId, 'appointment.status_changed', {
       contactId: s.contact_id,
       appointment: first,

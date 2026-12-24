@@ -373,7 +373,6 @@ export function applyDelivery(app: App, locationId: string, channel: 'email' | '
   if (!providerId) return 0;
   const m = app.db.get(`SELECT id, status, contact_id FROM messages WHERE location_id = ? AND provider_id IN (?, ?) AND direction = 'out' AND channel = ? LIMIT 1`, locationId, providerId, `<${providerId}>`, channel);
   if (!m) return 0;
-  const label = channel === 'email' ? 'E-Mail' : 'SMS';
   const reason = (e.reason ?? '').slice(0, 300);
   switch (e.status) {
     case 'sent':
@@ -390,7 +389,10 @@ export function applyDelivery(app: App, locationId: string, channel: 'email' | '
       const status = hard ? 'bounced' : 'failed';
       if (m.status === status) return 0;
       app.db.run('UPDATE messages SET status = ?, error = ? WHERE id = ?', status, reason || (hard ? 'Unzustellbar (Hard Bounce)' : 'Nicht zugestellt'), m.id);
-      logActivity(app, locationId, m.contact_id, `${channel}.${status}`, `${label} nicht zugestellt${reason ? `: ${reason}` : ''}`);
+      const what = channel === 'email'
+        ? reason ? `E-Mail nicht zugestellt: ${reason}` : 'E-Mail nicht zugestellt'
+        : reason ? `SMS nicht zugestellt: ${reason}` : 'SMS nicht zugestellt';
+      logActivity(app, locationId, m.contact_id, `${channel}.${status}`, what);
       if (hard && channel === 'email') {
         app.db.run('UPDATE contacts SET dnd = 1 WHERE id = ?', m.contact_id);
         logActivity(app, locationId, m.contact_id, 'contact.dnd', '„Nicht stören“ nach Hard Bounce');
@@ -401,13 +403,13 @@ export function applyDelivery(app: App, locationId: string, channel: 'email' | '
     case 'complained': {
       app.db.run(`UPDATE messages SET status = 'complained', error = ? WHERE id = ?`, reason || 'Als Spam gemeldet', m.id);
       app.db.run('UPDATE contacts SET dnd = 1 WHERE id = ?', m.contact_id);
-      logActivity(app, locationId, m.contact_id, `${channel}.complained`, `${label} als Spam gemeldet – „Nicht stören“ an`);
+      logActivity(app, locationId, m.contact_id, `${channel}.complained`, channel === 'email' ? 'E-Mail als Spam gemeldet – „Nicht stören“ an' : 'SMS als Spam gemeldet – „Nicht stören“ an');
       app.events.emit(locationId, 'email.complained', { contactId: m.contact_id, messageId: m.id });
       return 1;
     }
     case 'unsubscribed':
       app.db.run('UPDATE contacts SET dnd = 1 WHERE id = ?', m.contact_id);
-      logActivity(app, locationId, m.contact_id, 'contact.dnd', `Beim ${label}-Anbieter abgemeldet – „Nicht stören“ an`);
+      logActivity(app, locationId, m.contact_id, 'contact.dnd', channel === 'email' ? 'Beim E-Mail-Anbieter abgemeldet – „Nicht stören“ an' : 'Beim SMS-Anbieter abgemeldet – „Nicht stören“ an');
       return 1;
   }
   return 0;

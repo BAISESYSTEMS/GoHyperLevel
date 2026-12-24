@@ -362,7 +362,7 @@ export const metaChannelsModule: Module = {
         const next = nextStatus(m.status, e.status);
         if (next === 'failed') {
           db.run(`UPDATE messages SET status = 'failed', error = ? WHERE id = ?`, e.error || 'Zustellung fehlgeschlagen', m.id);
-          logActivity(app, loc, m.contact_id, `${e.channel}.failed`, `${CHANNEL_LABEL[e.channel]}-Nachricht nicht zugestellt${e.error ? `: ${e.error}` : ''}`);
+          logActivity(app, loc, m.contact_id, `${e.channel}.failed`, e.error ? `${CHANNEL_LABEL[e.channel]}-Nachricht nicht zugestellt: ${e.error}` : `${CHANNEL_LABEL[e.channel]}-Nachricht nicht zugestellt`);
           n++;
         } else if (next) n += db.run('UPDATE messages SET status = ? WHERE id = ?', next, m.id).changes;
         // Instagram reports the last read message: everything before it is read as well.
@@ -554,7 +554,7 @@ export const metaChannelsModule: Module = {
         const providerId = String((ch === 'whatsapp' ? r?.messages?.[0]?.id : r?.message_id) ?? '') || null;
         // A status webhook may already have moved it on; only a queued message becomes "sent".
         db.run(`UPDATE messages SET status = CASE WHEN status = 'queued' THEN 'sent' ELSE status END, provider_id = ?, external_id = ? WHERE id = ?`, providerId, providerId ? externalId(ch, providerId) : null, msg.id);
-        logActivity(app, loc, c.id, `${ch}.sent`, `${label}-Nachricht gesendet${subject ? ` (${subject})` : ''}`);
+        logActivity(app, loc, c.id, `${ch}.sent`, subject ? `${label}-Nachricht gesendet (${subject})` : `${label}-Nachricht gesendet`);
         return { ...msg, status: 'sent', provider_id: providerId };
       } catch (e) {
         return fail((e as Error).message);

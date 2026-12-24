@@ -210,6 +210,24 @@ function describe(c: CallRow, who: string): { subject: string; body: string } {
   }
 }
 
+/** What the contact's history says about an outgoing call nobody answered. */
+function notReached(c: CallRow, to: string): string {
+  switch (c.status) {
+    case 'missed':
+      return `Verpasster Anruf an ${to}`;
+    case 'voicemail':
+      return c.transcription || `Voicemail an ${to}`;
+    case 'busy':
+      return `Anruf an ${to}: besetzt`;
+    case 'no-answer':
+      return c.reason === 'agent' ? `Anruf an ${to}: du hast nicht abgenommen` : `Anruf an ${to}: keine Antwort`;
+    case 'canceled':
+      return `Anruf an ${to} abgebrochen`;
+    default:
+      return c.error || `Anruf an ${to} fehlgeschlagen`;
+  }
+}
+
 const getCall = (app: App, callId: string) => app.db.get<CallRow>('SELECT * FROM calls WHERE id = ?', callId)!;
 
 /** Keeps the call's entry (channel "call") in Konversationen in step with the call. */
@@ -280,15 +298,15 @@ export function finalizeCall(app: App, call: CallRow, status: string, patch: { d
   const contact = c.contact_id ? getContact(app, c.location_id, c.contact_id) : undefined;
   const who = contact ? contactName(contact) : c.from_number || 'Unbekannt';
   if (missed) {
-    if (c.contact_id) logActivity(app, c.location_id, c.contact_id, 'call.missed', `Verpasster Anruf${c.reason === 'closed' ? ' (außerhalb der Geschäftszeiten)' : ''}`);
+    if (c.contact_id) logActivity(app, c.location_id, c.contact_id, 'call.missed', c.reason === 'closed' ? 'Verpasster Anruf (außerhalb der Geschäftszeiten)' : 'Verpasster Anruf');
     app.events.emit(c.location_id, 'call.missed', eventData(c));
     const cfg = telephonyConfig(app, c.location_id);
     if (cfg.s.notify_missed && c.status === 'missed') void notifyTeam(app, c.location_id, `Verpasster Anruf: ${who}`, `${who} (${c.from_number || 'Nummer unterdrückt'}) hat angerufen.\n\n${app.baseUrl()}/app/calls`);
   } else if (c.answered) {
-    if (c.contact_id) logActivity(app, c.location_id, c.contact_id, 'call.completed', `${c.direction === 'in' ? 'Eingehender' : 'Ausgehender'} Anruf (${mmss(c.duration)})`);
+    if (c.contact_id) logActivity(app, c.location_id, c.contact_id, 'call.completed', c.direction === 'in' ? `Eingehender Anruf (${mmss(c.duration)})` : `Ausgehender Anruf (${mmss(c.duration)})`);
     app.events.emit(c.location_id, 'call.completed', eventData(c));
   } else if (c.contact_id) {
-    logActivity(app, c.location_id, c.contact_id, 'call.failed', describe(c, who).body);
+    logActivity(app, c.location_id, c.contact_id, 'call.failed', notReached(c, who || c.to_number));
   }
   return true;
 }
@@ -740,7 +758,10 @@ export const telephonyModule: Module = {
         finalizeCall(app, getCall(app, row.id), 'failed', { reason: 'api' });
         throw e;
       }
-      logActivity(app, ctx.locationId, contact.id, 'call.started', `Anruf gestartet${ctx.user ? ` von ${ctx.user.name}` : ''}${record ? ' (mit Aufzeichnung)' : ''}`);
+      const started = ctx.user
+        ? record ? `Anruf gestartet von ${ctx.user.name} (mit Aufzeichnung)` : `Anruf gestartet von ${ctx.user.name}`
+        : record ? 'Anruf gestartet (mit Aufzeichnung)' : 'Anruf gestartet';
+      logActivity(app, ctx.locationId, contact.id, 'call.started', started);
       return callOut(findCall(ctx.locationId, row.id)!);
     });
 

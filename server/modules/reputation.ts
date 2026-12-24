@@ -93,7 +93,7 @@ export const reputationModule: Module = {
       db.run('UPDATE review_requests SET rating = ?, comment = ?, public = ?, responded_at = ? WHERE id = ?', rating, comment, ctx.body.public ? 1 : 0, now(), r.id);
       const loc = app.location(r.location_id)!;
       const settings = loc.settings.reviews ?? {};
-      if (r.contact_id) logActivity(app, r.location_id, r.contact_id, 'review.received', `Bewertung: ${'★'.repeat(rating)}${comment ? ` – ${comment.slice(0, 80)}` : ''}`);
+      if (r.contact_id) logActivity(app, r.location_id, r.contact_id, 'review.received', comment ? `Bewertung: ${'★'.repeat(rating)} – ${comment.slice(0, 80)}` : `Bewertung: ${'★'.repeat(rating)}`);
       const c = r.contact_id ? getContact(app, r.location_id, r.contact_id) : undefined;
       if (rating < Number(settings.threshold ?? 4)) void notifyTeam(app, r.location_id, `Kritisches Feedback (${rating}★)`, `${contactName(c)}: ${comment || '(kein Kommentar)'}`);
       app.events.emit(r.location_id, 'review.received', { contactId: r.contact_id, rating, comment });

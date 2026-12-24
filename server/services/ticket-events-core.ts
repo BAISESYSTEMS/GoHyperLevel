@@ -273,7 +273,7 @@ function paidInvoice(app: App, ev: TicketEventRow, o: OrderRow, via: string): st
 export function afterConfirmed(app: App, ev: TicketEventRow, o: OrderRow) {
   const tickets = ticketsOfOrder(app, o.id);
   const tz = app.location(o.location_id)?.timezone || 'Europe/Berlin';
-  if (o.contact_id) logActivity(app, o.location_id, o.contact_id, 'tickets.ordered', `${tickets.length} Ticket(s) für „${ev.name}“${o.total_cents ? ` (${centsToMoney(o.total_cents, o.currency)})` : ''}`);
+  if (o.contact_id) logActivity(app, o.location_id, o.contact_id, 'tickets.ordered', o.total_cents ? `${tickets.length} Ticket(s) für „${ev.name}“ (${centsToMoney(o.total_cents, o.currency)})` : `${tickets.length} Ticket(s) für „${ev.name}“`);
   app.events.emit(o.location_id, 'tickets.ordered', { contactId: o.contact_id ?? undefined, eventId: ev.id, orderId: o.id, count: tickets.length, amount_cents: o.total_cents, currency: o.currency });
   if (!o.contact_id) return;
   const list = tickets.map((t) => `- ${t.type_name}: ${ticketUrl(app, t.token)} (Code ${t.code})`).join('\n');

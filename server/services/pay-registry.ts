@@ -387,13 +387,13 @@ export function bookInvoicePayment(app: App, locationId: string, invoiceId: stri
     if (inv.contact_id) logActivity(app, locationId, inv.contact_id, 'invoice.payment_mismatch', text);
   };
   const open = inv.status !== 'paid' && inv.status !== 'void' ? openCents(inv) : 0;
-  const got = `${o.via}-Zahlung über ${money(o.amount, o.currency)}`;
+  const got = money(o.amount, o.currency);
   if (o.currency.toUpperCase() !== String(inv.currency).toUpperCase() || !(o.amount > 0)) {
-    flag(`${got} passt nicht zu Rechnung ${inv.number} (${money(open)} offen) – nicht gebucht, bitte prüfen`);
+    flag(`${o.via}-Zahlung über ${got} passt nicht zu Rechnung ${inv.number} (${money(open)} offen) – nicht gebucht, bitte prüfen`);
     return 'amount_mismatch';
   }
   if (open <= 0) {
-    flag(`${got} für Rechnung ${inv.number}, auf der nichts mehr offen ist – nicht gebucht, bitte erstatten`);
+    flag(`${o.via}-Zahlung über ${got} für Rechnung ${inv.number}, auf der nichts mehr offen ist – nicht gebucht, bitte erstatten`);
     return 'nothing_open';
   }
   const amount = Math.min(o.amount, open);
@@ -403,7 +403,7 @@ export function bookInvoicePayment(app: App, locationId: string, invoiceId: stri
     if (e instanceof HttpError && e.status === 409) return 'already_paid';
     throw e;
   }
-  if (o.amount > open) flag(`${got} ist mehr als der offene Betrag ${money(open)} – ${money(o.amount - open)} zu viel gezahlt, bitte erstatten`);
-  else if (o.amount < open) flag(`${got} ist weniger als der offene Betrag ${money(open)} – als Teilzahlung gebucht, ${money(open - o.amount)} bleiben offen`);
+  if (o.amount > open) flag(`${o.via}-Zahlung über ${got} ist mehr als der offene Betrag ${money(open)} – ${money(o.amount - open)} zu viel gezahlt, bitte erstatten`);
+  else if (o.amount < open) flag(`${o.via}-Zahlung über ${got} ist weniger als der offene Betrag ${money(open)} – als Teilzahlung gebucht, ${money(open - o.amount)} bleiben offen`);
   return o.amount < open ? 'invoice_partially_paid' : 'invoice_paid';
 }

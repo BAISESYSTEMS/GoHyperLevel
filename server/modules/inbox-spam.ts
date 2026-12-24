@@ -66,7 +66,7 @@ export const inboxSpamModule: Module = {
         else db.insert('blocked_contacts', { id: id(), location_id: locationId, contact_id: contactId, reason, note, source: o.source, blocked_by: o.by ?? null, created_at: now() });
         for (const c of db.all<{ id: string }>('SELECT id FROM conversations WHERE location_id = ? AND contact_id = ?', locationId, contactId)) archiveConversation(c.id);
       });
-      if (!cur) logActivity(app, locationId, contactId, 'contact.blocked', `Als ${REASON_TEXT[reason]} markiert und blockiert`);
+      if (!cur) logActivity(app, locationId, contactId, 'contact.blocked', reason === 'spam' ? 'Als Spam markiert und blockiert' : reason === 'harassment' ? 'Als Belästigung markiert und blockiert' : 'Als Sonstiges markiert und blockiert');
       return { ...blockOf(locationId, contactId), blocked: true };
     };
     const unblock = (locationId: string, contactId: string) => {

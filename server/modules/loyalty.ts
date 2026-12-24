@@ -125,7 +125,8 @@ export const loyaltyModule: Module = {
       const after = sums(contactId);
       const tier = tierOf(s, after.lifetime);
       const prev = tierOf(s, before.lifetime);
-      logActivity(app, loc, contactId, 'loyalty.points', `${points > 0 ? '+' : ''}${points} Treuepunkte – ${o.reason}`);
+      const signed = points > 0 ? `+${points}` : String(points);
+      logActivity(app, loc, contactId, 'loyalty.points', `${signed} Treuepunkte – ${o.reason}`);
       if (points > 0) app.events.emit(loc, 'loyalty.points_earned', { contactId, points, balance: after.balance, lifetime: after.lifetime, tier: tier?.name ?? '', reason: o.reason });
       if (tier && tier.name !== prev?.name && (prev?.min_points ?? -1) < tier.min_points) app.events.emit(loc, 'loyalty.tier_reached', { contactId, tier: tier.name, previous: prev?.name ?? '', lifetime: after.lifetime });
       return after;

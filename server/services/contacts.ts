@@ -98,7 +98,6 @@ const sameNumber = (a: string, b: string) => {
   return a === b || (key(a).length >= 7 && key(a) === key(b));
 };
 const IDENTITY = ['email', 'phone'] as const;
-const IDENTITY_LABEL: Record<(typeof IDENTITY)[number], string> = { email: 'E-Mail-Adresse', phone: 'Telefonnummer' };
 
 /**
  * Creates a contact or merges into the one with the same email (then phone), like GHL's
@@ -173,7 +172,8 @@ export function upsertContact(
       if (k === 'phone' ? sameNumber(had, got) : had === got) continue;
       // Never overwritten from unproven input: the value stays visible to the team as an unverified alternative.
       const source = fields.source || opts.source || 'öffentliche Eingabe';
-      logActivity(app, locationId, existing.id, 'contact.unverified_alternative', `Abweichende ${IDENTITY_LABEL[k]} aus „${source}“ nicht übernommen (unbestätigt): ${got}`, { field: k, value: got, source });
+      const text = k === 'phone' ? `Abweichende Telefonnummer aus „${source}“ nicht übernommen (unbestätigt): ${got}` : `Abweichende E-Mail-Adresse aus „${source}“ nicht übernommen (unbestätigt): ${got}`;
+      logActivity(app, locationId, existing.id, 'contact.unverified_alternative', text, { field: k, value: got, source });
     }
   }
   const newTags = tags.filter((t) => !existing!.tags.includes(t));

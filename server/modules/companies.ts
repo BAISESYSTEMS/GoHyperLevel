@@ -4,7 +4,9 @@ import { parseJson, parseRows } from '../core/db.js';
 import { HttpError, bad, notFound, num, str, text, type Ctx, clampLimit } from '../core/http.js';
 import { sliceTimer } from '../core/perf.js';
 import { id, normalizePhone, now } from '../core/util.js';
-import { dataLang, localizeErrors } from '../i18n/data.js';
+import { localizeActivities } from '../i18n/activity-log.js';
+import { dataLang, dataText, localizeErrors } from '../i18n/data.js';
+import { STAND_INS } from '../i18n/data/activity-words.js';
 import { contactName, getContact } from '../services/contacts.js';
 import { maskRow, permits, resolve, scopeClause, type Who } from '../services/record-access.js';
 import {
@@ -25,7 +27,7 @@ import {
   sortSql,
   type FieldExpr,
 } from '../services/objects.js';
-import type { AssociationsService, Ref } from './associations.js';
+import { linkText, type AssociationsService, type Ref } from './associations.js';
 import type { ObjectSchema } from './object-schema.js';
 import { sealSettings } from '../core/secrets.js';
 
@@ -473,8 +475,9 @@ export const companiesModule: Module = {
       if (company) {
         const other = c.a === company ? c.b : c.a;
         if (c.kind !== 'updated' && other.type !== 'task') {
-          const info = A.type(c.locationId, other.type)?.get(c.locationId, other.id);
-          if (info) S.log(c.locationId, 'company', company.id, c.kind === 'linked' ? 'association.added' : 'association.removed', `${A.type(c.locationId, other.type)?.label ?? other.type} „${info.name}“ ${c.kind === 'linked' ? 'verknüpft' : 'entfernt'}`);
+          const type = A.type(c.locationId, other.type);
+          const info = type?.get(c.locationId, other.id);
+          if (type && info) S.log(c.locationId, 'company', company.id, c.kind === 'linked' ? 'association.added' : 'association.removed', linkText(type, info.name, c.kind));
         }
       }
       if (!contact || !company) return;
@@ -653,19 +656,21 @@ export const companiesModule: Module = {
       const c = getCompany(app, ctx.locationId, ctx.params.id);
       if (!c) throw notFound('Firma nicht gefunden');
       const loc = ctx.locationId;
+      const lang = dataLang(ctx.req);
       const ref: Ref = { type: 'company', id: c.id };
       const contacts = A.list(loc, ref, { type: 'contact' });
       const deals = A.list(loc, ref, { type: 'opportunity' }).map((d) => ({ ...d, ...(db.get('SELECT value, status, stage_id, pipeline_id FROM opportunities WHERE id = ?', d.record_id) ?? {}) }));
       const contactIds = contacts.map((x) => x.record_id);
       const inList = contactIds.map(() => '?').join(',');
       const contactActs = contactIds.length
-        ? parseRows(db.all(`SELECT a.*, c.first_name, c.last_name, c.email FROM activities a JOIN contacts c ON c.id = a.contact_id WHERE a.location_id = ? AND a.contact_id IN (${inList}) ORDER BY a.created_at DESC LIMIT 150`, loc, ...contactIds), ['data'])
+        ? localizeActivities(parseRows(db.all(`SELECT a.*, c.first_name, c.last_name, c.email FROM activities a JOIN contacts c ON c.id = a.contact_id WHERE a.location_id = ? AND a.contact_id IN (${inList}) ORDER BY a.created_at DESC LIMIT 150`, loc, ...contactIds), ['data']), lang)
         : [];
-      const own = S.activities(loc, 'company', c.id, 150);
+      const own = S.activities(loc, 'company', c.id, lang, 150);
       const notes = S.notes(loc, 'company', c.id);
+      const nameless = dataText('Unbekannt', lang, STAND_INS);
       const timeline = [
         ...own.map((a) => ({ id: a.id, at: a.created_at, kind: 'company', type: a.type, summary: a.summary, by: a.user_name ?? null })),
-        ...contactActs.map((a) => ({ id: a.id, at: a.created_at, kind: 'contact', type: a.type, summary: a.summary, contact_id: a.contact_id, contact_name: contactName(a) })),
+        ...contactActs.map((a) => ({ id: a.id, at: a.created_at, kind: 'contact', type: a.type, summary: a.summary, contact_id: a.contact_id, contact_name: a.first_name || a.last_name || a.email ? contactName(a) : nameless })),
         ...notes.map((n) => ({ id: n.id, at: n.created_at, kind: 'note', type: 'note', summary: n.body.slice(0, 200), by: n.user_name ?? null })),
       ]
         .sort((x, y) => (x.at < y.at ? 1 : -1))
@@ -752,7 +757,7 @@ export const companiesModule: Module = {
     });
     router.get('/api/companies/:id/activities', 'location', (ctx) => {
       if (!getCompany(app, ctx.locationId, ctx.params.id)) throw notFound('Firma nicht gefunden');
-      return S.activities(ctx.locationId, 'company', ctx.params.id, clampLimit(ctx.query.get('limit'), 100, 500));
+      return S.activities(ctx.locationId, 'company', ctx.params.id, dataLang(ctx.req), clampLimit(ctx.query.get('limit'), 100, 500));
     });
 
     // --- contact lists & smart lists: filter by properties of associated companies ------------

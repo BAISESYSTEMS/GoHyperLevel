@@ -154,7 +154,7 @@ export function updateOpportunity(app: App, locationId: string, oppId: string, p
     app.events.emit(locationId, 'opportunity.stage_changed', { contactId: opp.contact_id, opportunity: opp, fromStageId: cur.stage_id, stageId: opp.stage_id, pipelineId: opp.pipeline_id });
   }
   if (next.status && next.status !== cur.status) {
-    logActivity(app, locationId, opp.contact_id, 'opportunity.status_changed', `„${opp.name}“ ist jetzt ${next.status}${next.status === 'lost' && opp.lost_reason ? ` (Grund: ${opp.lost_reason})` : ''}`);
+    logActivity(app, locationId, opp.contact_id, 'opportunity.status_changed', next.status === 'lost' && opp.lost_reason ? `„${opp.name}“ ist jetzt ${next.status} (Grund: ${opp.lost_reason})` : `„${opp.name}“ ist jetzt ${next.status}`);
     app.events.emit(locationId, 'opportunity.status_changed', { contactId: opp.contact_id, opportunity: opp, status: next.status, pipelineId: opp.pipeline_id });
   }
   return opp;

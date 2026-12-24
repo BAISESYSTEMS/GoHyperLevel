@@ -71,6 +71,20 @@ export function waiverText(kind: 'digital' | 'service', company: string): string
     : `Ich verlange ausdrücklich, dass ${who} vor Ablauf der Widerrufsfrist mit der Ausführung der Dienstleistung beginnt. Mir ist bekannt, dass mein Widerrufsrecht bei vollständiger Vertragserfüllung erlischt und ich bei einem Widerruf nach Beginn der Ausführung einen angemessenen Wertersatz zahlen muss.`;
 }
 
+/** What the buyer confirmed with the order, for the contact's history. */
+function acceptedText(a: { terms_version: number | null; waiver_kind: string; waiver_version: number | null }): string {
+  const { terms_version: terms, waiver_kind: kind, waiver_version: waiver } = a;
+  if (kind === 'digital')
+    return terms
+      ? `Bei der Bestellung bestätigt: AGB (Version ${terms}), Zustimmung zur sofortigen Bereitstellung / Verzicht auf das Widerrufsrecht (Version ${waiver})`
+      : `Bei der Bestellung bestätigt: Zustimmung zur sofortigen Bereitstellung / Verzicht auf das Widerrufsrecht (Version ${waiver})`;
+  if (kind)
+    return terms
+      ? `Bei der Bestellung bestätigt: AGB (Version ${terms}), Beginn der Dienstleistung vor Ablauf der Widerrufsfrist (Version ${waiver})`
+      : `Bei der Bestellung bestätigt: Beginn der Dienstleistung vor Ablauf der Widerrufsfrist (Version ${waiver})`;
+  return `Bei der Bestellung bestätigt: AGB (Version ${terms})`;
+}
+
 export const checkoutLawModule: Module = {
   name: 'checkout-law',
   migrations: [
@@ -184,8 +198,7 @@ export const checkoutLawModule: Module = {
       const buyer = d.contactId ? db.get<{ email: string }>('SELECT email FROM contacts WHERE id = ? AND location_id = ?', d.contactId, e.locationId) : undefined;
       db.run('UPDATE checkout_acceptances SET session_id = ?, invoice_id = ?, contact_id = ?, email = ? WHERE id = ?', d.sessionId ?? null, d.invoiceId ?? null, d.contactId ?? null, buyer?.email || row.email, row.id);
       if (!d.contactId) return;
-      const parts = [row.terms_version ? `AGB (Version ${row.terms_version})` : '', row.waiver_kind ? `${row.waiver_kind === 'digital' ? 'Zustimmung zur sofortigen Bereitstellung / Verzicht auf das Widerrufsrecht' : 'Beginn der Dienstleistung vor Ablauf der Widerrufsfrist'} (Version ${row.waiver_version})` : ''].filter(Boolean);
-      logActivity(app, e.locationId, d.contactId, 'checkout.accepted', `Bei der Bestellung bestätigt: ${parts.join(', ')}`, { acceptance_id: row.id, session_id: d.sessionId });
+      logActivity(app, e.locationId, d.contactId, 'checkout.accepted', acceptedText(row), { acceptance_id: row.id, session_id: d.sessionId });
       const s = lawOf(e.locationId);
       if (!s.confirmation_mail) return;
       const loc = app.location(e.locationId);

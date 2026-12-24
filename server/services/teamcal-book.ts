@@ -321,7 +321,7 @@ export async function cancelAppointment(app: App, appt: any, o: CancelOpts): Pro
   }
   app.db.run(`UPDATE appointments SET status = 'cancelled', cancel_reason = ? WHERE id = ?`, String(o.reason ?? '').slice(0, 300), appt.id);
   const next = app.db.get<any>('SELECT * FROM appointments WHERE id = ?', appt.id)!;
-  if (appt.contact_id) logActivity(app, appt.location_id, appt.contact_id, 'appointment.status_changed', o.by === 'customer' ? 'Termin vom Kontakt abgesagt' : `Termin abgesagt${o.reason ? `: ${o.reason}` : ''}`);
+  if (appt.contact_id) logActivity(app, appt.location_id, appt.contact_id, 'appointment.status_changed', o.by === 'customer' ? 'Termin vom Kontakt abgesagt' : o.reason ? `Termin abgesagt: ${o.reason}` : 'Termin abgesagt');
   app.events.emit(appt.location_id, 'appointment.status_changed', { contactId: appt.contact_id, appointment: { ...next, ...(app.services.teamcalPayload?.(next) ?? {}) }, status: 'cancelled', calendarId: appt.calendar_id, by: o.by });
   void removeVideo(app, next).catch((e) => console.error('[teamcal] video', (e as Error).message));
   // Money: a customer's cancellation in time is refunded when the calendar says so; staff decide by hand.
