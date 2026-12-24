@@ -140,7 +140,7 @@ export const storeModule: Module = {
         `SELECT SUM(status = 'paid' AND fulfilment IN ('unfulfilled', 'processing')) AS open, SUM(status = 'paid') AS paid, COALESCE(SUM(CASE WHEN status = 'paid' THEN total_cents - refunded_cents ELSE 0 END), 0) AS revenue FROM store_orders WHERE location_id = ?`,
         loc,
       );
-      return { ...s, key, checkout_url: `${app.baseUrl()}/store/${encodeURIComponent(key)}/checkout`, providers: app.services.payRegistry?.ready(loc) ?? [], stats: { to_ship: stats?.open ?? 0, paid: stats?.paid ?? 0, revenue_cents: stats?.revenue ?? 0 }, carriers: CARRIERS, countries: COUNTRY_NAMES };
+      return { ...s, key, checkout_url: `${app.baseUrl()}/store/${encodeURIComponent(key)}/checkout`, providers: app.services.payRegistry?.ready(loc) ?? [], stats: { to_ship: stats?.open ?? 0, paid: stats?.paid ?? 0, revenue_cents: stats?.revenue ?? 0 }, carriers: CARRIERS, country_names: COUNTRY_NAMES };
     };
     router.get('/api/store/settings', 'location', (ctx) => settingsOut(ctx.locationId));
     router.put('/api/store/settings', 'location', (ctx) => {
