@@ -553,4 +553,5 @@ export default {
   'Für „zur besten Zeit je Kontakt“ in Kampagnen': 'Pour « à l’heure optimale par contact » dans les campagnes',
   'Warenkorbabbruch: auch unbekannte E-Mail-Adressen als Kontakt anlegen': 'Panier abandonné : créer aussi comme contact les adresses e-mail inconnues',
   'Aus: nur bekannte Kontakte werden erinnert.': 'Désactivé : seuls les contacts connus sont relancés.',
+  '{{contact.first_name|du}}': '{{contact.first_name|à vous}}',
 } satisfies Catalog;

@@ -1,4 +1,4 @@
-[English](objects.md) · [Deutsch](objects.de.md) · [Español](objects.es.md) · [Français](objects.fr.md) · [Português](objects.pt.md) · [Italiano](objects.it.md) · [Türkçe](objects.tr.md) · [Bahasa Indonesia](objects.id.md) · [हिन्दी](objects.hi.md) · [日本語](objects.ja.md) · **한국어** · [العربية](objects.ar.md)
+[English](objects.md) · [Deutsch](objects.de.md) · [Español](objects.es.md) · [Français](objects.fr.md) · [Português](objects.pt.md) · [Italiano](objects.it.md) · [Türkçe](objects.tr.md) · [Bahasa Indonesia](objects.id.md) · [हिन्दी](objects.hi.md) · [日本語](objects.ja.md) · **한국어** · [العربية](objects.ar.md) · [Українська](objects.uk.md) · [简体中文](objects.zh.md)
 
 <a id="companies-custom-objects-associations--lead-scoring"></a>
 # 회사, 사용자 지정 개체, 연관 및 리드 스코어링

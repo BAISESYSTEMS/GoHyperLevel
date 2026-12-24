@@ -32,7 +32,7 @@ export default {
   'Platzhalter einfügen': 'Insertar marcador',
   'Platzhalter einfügen…': 'Insertar marcador…',
   'Eigene Felder': 'Campos personalizados',
-  'Vorname (sonst „du“)': 'Nombre (si no, “hola”)',
+  'Vorname (sonst „du“)': 'Nombre (puede quedar vacío)',
   Vorname: 'Nombre',
   Nachname: 'Apellido',
   Adresse: 'Dirección',
@@ -216,4 +216,5 @@ export default {
   'Begrüßung neuer Kontakte mit drei nächsten Schritten': 'Bienvenida a nuevos contactos con tres próximos pasos',
   'Schlichter Brief': 'Carta sencilla',
   'Nur Text, wie eine persönliche E-Mail': 'Solo texto, como un correo personal',
+  '{{contact.first_name|du}}': '{{contact.first_name|}}',
 } satisfies Catalog;

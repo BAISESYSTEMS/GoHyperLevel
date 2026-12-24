@@ -626,4 +626,5 @@ export default {
   'Farben': 'Cores',
   'Pinsel': 'Pincel',
   '{n} live': '{n} ao vivo',
+  'Hallo {{contact.first_name|du}},': 'Olá {{contact.first_name|você}},',
 } satisfies Catalog;

@@ -626,4 +626,5 @@ export default {
   'Farben': '色',
   'Pinsel': 'ブラシ',
   '{n} live': 'ライブ{n}人',
+  'Hallo {{contact.first_name|du}},': '{{contact.first_name|お客様}}、',
 } satisfies Catalog;

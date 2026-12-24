@@ -181,7 +181,7 @@ export function WhatsAppCard({ data, set, locked, onCategory }: { data: any; set
               </p>
               {chosen.slots?.map((s: any) => (
                 <Field key={s.key} label={s.label}>
-                  <Input value={values[s.key] ?? ''} disabled={locked} onChange={(v) => set({ wa_template: { ...cur, values: { ...values, [s.key]: v } } })} placeholder={s.kind !== 'text' ? 'https://…' : s.example ? t('z. B. {example}', { example: s.example }) : '{{contact.first_name|du}}'} />
+                  <Input value={values[s.key] ?? ''} disabled={locked} onChange={(v) => set({ wa_template: { ...cur, values: { ...values, [s.key]: v } } })} placeholder={s.kind !== 'text' ? 'https://…' : s.example ? t('z. B. {example}', { example: s.example }) : t('{{contact.first_name|du}}')} />
                 </Field>
               ))}
               {!chosen.slots?.length && <p className="muted small">{t('Diese Vorlage hat keine Platzhalter.')}</p>}
@@ -191,7 +191,7 @@ export function WhatsAppCard({ data, set, locked, onCategory }: { data: any; set
                 {chosen.footer && <div className="muted small">{chosen.footer}</div>}
                 {chosen.buttons?.length > 0 && <div className="small">{chosen.buttons.map((b: string) => `[ ${b} ]`).join('  ')}</div>}
               </div>
-              <p className="muted small" style={{ margin: 0 }}>{t('Platzhalter wie')} {'{{contact.first_name|du}}'} {t('werden für jeden Empfänger ersetzt.')}</p>
+              <p className="muted small" style={{ margin: 0 }}>{t('Platzhalter wie')} {t('{{contact.first_name|du}}')} {t('werden für jeden Empfänger ersetzt.')}</p>
             </>
           )}
         </>

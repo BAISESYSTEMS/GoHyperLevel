@@ -265,4 +265,5 @@ export default {
   'Ungespeicherte Änderungen': '저장하지 않은 변경 사항',
   'Produkt (Kaufseite)': '제품 (구매 페이지)',
   'Formular / Bestellformular': '양식 / 주문 양식',
+  '{{contact.first_name|du}}': '{{contact.first_name|고객}}',
 } satisfies Catalog;

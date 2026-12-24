@@ -1,4 +1,4 @@
-[English](app.md) · **Deutsch** · [Español](app.es.md) · [Français](app.fr.md) · [Português](app.pt.md) · [Italiano](app.it.md) · [Türkçe](app.tr.md) · [Bahasa Indonesia](app.id.md) · [हिन्दी](app.hi.md) · [日本語](app.ja.md) · [한국어](app.ko.md) · [العربية](app.ar.md)
+[English](app.md) · **Deutsch** · [Español](app.es.md) · [Français](app.fr.md) · [Português](app.pt.md) · [Italiano](app.it.md) · [Türkçe](app.tr.md) · [Bahasa Indonesia](app.id.md) · [हिन्दी](app.hi.md) · [日本語](app.ja.md) · [한국어](app.ko.md) · [العربية](app.ar.md) · [Українська](app.uk.md) · [简体中文](app.zh.md)
 
 # App installieren & Push-Benachrichtigungen
 

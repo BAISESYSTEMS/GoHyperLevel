@@ -1,4 +1,4 @@
-[English](wiki.md) · [Español](wiki.es.md) · [Français](wiki.fr.md) · [Português](wiki.pt.md) · [Italiano](wiki.it.md) · [Türkçe](wiki.tr.md) · [Bahasa Indonesia](wiki.id.md) · [हिन्दी](wiki.hi.md) · [日本語](wiki.ja.md) · **한국어** · [العربية](wiki.ar.md)
+[English](wiki.md) · [Español](wiki.es.md) · [Français](wiki.fr.md) · [Português](wiki.pt.md) · [Italiano](wiki.it.md) · [Türkçe](wiki.tr.md) · [Bahasa Indonesia](wiki.id.md) · [हिन्दी](wiki.hi.md) · [日本語](wiki.ja.md) · **한국어** · [العربية](wiki.ar.md) · [Українська](wiki.uk.md) · [简体中文](wiki.zh.md)
 
 <a id="wiki--team-knowledge-next-to-the-crm"></a>
 # 위키 – CRM 옆에 두는 팀 지식

@@ -626,4 +626,5 @@ export default {
   'Farben': 'Renkler',
   'Pinsel': 'Fırça',
   '{n} live': '{n} canlı',
+  'Hallo {{contact.first_name|du}},': 'Merhaba {{contact.first_name|değerli müşterimiz}},',
 } satisfies Catalog;

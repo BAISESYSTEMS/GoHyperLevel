@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** Thai – socialcomments. */
+export default {
+  'Abbrechen': 'ยกเลิก',
+  'Antwort veröffentlicht': 'เผยแพร่การตอบกลับแล้ว',
+  'Antworten': 'ตอบกลับ',
+  'Ausblenden': 'ซ่อน',
+  'Ausgeblendet': 'ซ่อนแล้ว',
+  'Beitrag öffnen': 'เปิดโพสต์',
+  'Einblenden': 'แสดง',
+  'Erst oben eine Seite verbinden.': 'เชื่อมต่อเพจด้านบนก่อน',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'Facebook และ Instagram (Meta webhook: เพจ “feed”, Instagram “comments”)',
+  'Gespeichert': 'บันทึกแล้ว',
+  'KI-Vorschlag': 'คำแนะนำจาก AI',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': 'ไม่มีการเชื่อมต่อ LinkedIn ที่ใช้งานอยู่ที่ แอป → Nango',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': 'ไม่มีการเชื่อมต่อ YouTube ที่ใช้งานอยู่ที่ แอป → Nango',
+  'Kommentare im Posteingang': 'ความคิดเห็นในกล่องขาเข้า',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': 'ความคิดเห็นใต้โพสต์จะเข้ามาเป็นช่องทาง “ความคิดเห็น” ในการสนทนา – ตอบแบบสาธารณะ ซ่อน และใช้คำแนะนำจาก AI ได้',
+  'LinkedIn-Organisation': 'องค์กร LinkedIn',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'เพจบริษัท LinkedIn (ผ่าน Nango ทุก 15 นาที)',
+  'Organisations-ID, z. B. 12345678': 'ID องค์กร เช่น 12345678',
+  'Schreibe…': 'กำลังเขียน…',
+  'Sende…': 'กำลังส่ง…',
+  'Wieder sichtbar': 'แสดงอีกครั้งแล้ว',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube (ผ่านการเชื่อมต่อ Nango ทุก 15 นาที)',
+  'Zuletzt abgerufen {when}': 'ดึงข้อมูลล่าสุด {when}',
+  'ausgeblendet': 'ซ่อนแล้ว',
+  'Öffentlich antworten': 'ตอบแบบสาธารณะ',
+  'Öffentlich beantwortet {when}': 'ตอบแบบสาธารณะแล้ว {when}',
+  'Öffentliche Antwort unter dem Kommentar …': 'คำตอบสาธารณะใต้ความคิดเห็น …',
+  'Öffentliche Antwort': 'คำตอบสาธารณะ',
+} satisfies Catalog;

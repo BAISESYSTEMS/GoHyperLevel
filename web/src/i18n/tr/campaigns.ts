@@ -553,4 +553,5 @@ export default {
   'Für „zur besten Zeit je Kontakt“ in Kampagnen': 'Kampanyalardaki “Kişiye göre en iyi saatte” seçeneği için',
   'Warenkorbabbruch: auch unbekannte E-Mail-Adressen als Kontakt anlegen': 'Terk edilen sepet: bilinmeyen e-posta adresleri için de kişi oluştur',
   'Aus: nur bekannte Kontakte werden erinnert.': 'Kapalı: yalnızca bilinen kişilere hatırlatma gider.',
+  '{{contact.first_name|du}}': '{{contact.first_name|değerli müşterimiz}}',
 } satisfies Catalog;

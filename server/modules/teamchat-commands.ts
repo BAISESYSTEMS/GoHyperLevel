@@ -19,12 +19,19 @@ import { markdownToText } from '../services/wiki-markdown.js';
  *                 (today, tomorrow and the weekdays also in English and in the person's own language)
  *   /kontakt <Suche>                                                            → shares a contact as a live card
  *   /agent <Frage>                                                              → asks the HyperLevel Agent in the channel
- * Commands run with the asker's own rights (the same routes and guards as everywhere). The agent's answer is posted
+ * /task and /contact are the same commands. Commands run with the asker's own rights (the same routes and guards as everywhere). The agent's answer is posted
  * into the channel where everybody sees it; anything it wants to *change* waits for a click of the person who
  * asked – nobody else can confirm it (single-use token, bound to that person and to exactly those arguments).
  */
 
-const COMMAND = /^\s*\/(aufgabe|kontakt|agent)(?=\s|$)/i;
+const COMMAND = /^\s*\/(aufgabe|task|kontakt|contact|agent)(?=\s|$)\s*([\s\S]*)$/i;
+/** The English names do the same. */
+const SAME: Record<string, string> = { task: 'aufgabe', contact: 'kontakt' };
+/** The command a message starts with and the text behind it, `null` when it starts with none. */
+export function commandOf(message: string): { name: string; text: string } | null {
+  const m = COMMAND.exec(message);
+  return m && { name: SAME[m[1].toLowerCase()] ?? m[1].toLowerCase(), text: m[2] };
+}
 const DAY_NUM = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 } as const;
 
 export interface TaskCommand {
@@ -261,12 +268,11 @@ export const teamchatCommandsModule: Module = {
     app.services.teamchatCommands = {
       match: (text: string) => COMMAND.test(text),
       run: async (ctx: Ctx, ch: ChannelRow, text: string, threadId: string | null) => {
-        const m = /^\s*\/(aufgabe|kontakt|agent)\b\s*([\s\S]*)$/i.exec(text)!;
-        const cmd = m[1].toLowerCase();
+        const { name: cmd, text: rest } = commandOf(text)!;
         if (ctx.scope === 'read') throw new HttpError(403, 'Diese Verbindung darf nur lesen');
-        if (cmd === 'aufgabe') return aufgabe(ctx, ch, m[2], threadId);
-        if (cmd === 'kontakt') return kontakt(ctx, ch, m[2], threadId);
-        return agent(ctx, ch, m[2], threadId);
+        if (cmd === 'aufgabe') return aufgabe(ctx, ch, rest, threadId);
+        if (cmd === 'kontakt') return kontakt(ctx, ch, rest, threadId);
+        return agent(ctx, ch, rest, threadId);
       },
     };
   },

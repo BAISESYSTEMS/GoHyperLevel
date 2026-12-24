@@ -4,7 +4,7 @@
  *
  * German is the source language: the texts in the code are German and double as the message ids (`t('Speichern')`).
  * A catalog maps them to another language (`en/core.ts`: `Speichern: 'Save'`). A text missing from a catalog shows in
- * German – never as a raw key. Each catalog is a chunk of its own, loaded when the language is in use, so German users
+ * English (the build puts it there: scripts/i18n-english.ts), one English does not have either in German – never as a raw key. Each catalog is a chunk of its own, loaded when the language is in use, so German users
  * download no catalog at all.
  */
 
@@ -16,6 +16,8 @@ export interface PluralForms {
   few?: string;
   many?: string;
   other: string;
+  /** English forms the build put in for a language without its own: they follow the English plural rule. */
+  en?: true;
 }
 export type Catalog = Record<string, string | PluralForms>;
 
@@ -24,6 +26,8 @@ export interface LocaleInfo {
   name: string;
   /** The formatting locale when the browser asks for no regional variant of the language. */
   intl: string;
+  /** Fixed calendar and digits in every region (the `-u-` part of the formatting locale): `ca-gregory-nu-latn`. */
+  u?: string;
   /** Written from right to left: the whole page is mirrored (`dir="rtl"`). */
   rtl?: true;
 }
@@ -41,14 +45,32 @@ export const LOCALES = {
   hi: { name: 'हिन्दी', intl: 'hi-IN' },
   ja: { name: '日本語', intl: 'ja-JP' },
   ko: { name: '한국어', intl: 'ko-KR' },
-  ar: { name: 'العربية', intl: 'ar-AE', rtl: true },
+  ar: { name: 'العربية', intl: 'ar-AE', u: 'ca-gregory-nu-latn', rtl: true },
+  nl: { name: 'Nederlands', intl: 'nl-NL' },
+  uk: { name: 'Українська', intl: 'uk-UA' },
+  pl: { name: 'Polski', intl: 'pl-PL' },
+  sv: { name: 'Svenska', intl: 'sv-SE' },
+  th: { name: 'ไทย', intl: 'th-TH', u: 'ca-gregory-nu-latn' },
+  zh: { name: '简体中文', intl: 'zh-CN' },
+  'zh-Hant': { name: '繁體中文', intl: 'zh-TW' },
+  ru: { name: 'Русский', intl: 'ru-RU' },
+  da: { name: 'Dansk', intl: 'da-DK' },
+  vi: { name: 'Tiếng Việt', intl: 'vi-VN' },
+  ro: { name: 'Română', intl: 'ro-RO' },
+  hu: { name: 'Magyar', intl: 'hu-HU' },
+  cs: { name: 'Čeština', intl: 'cs-CZ' },
+  el: { name: 'Ελληνικά', intl: 'el-GR' },
+  nb: { name: 'Norsk bokmål', intl: 'nb-NO' },
+  he: { name: 'עברית', intl: 'he-IL', u: 'ca-gregory-nu-latn', rtl: true },
+  fa: { name: 'فارسی', intl: 'fa-IR', u: 'ca-gregory-nu-latn', rtl: true },
+  bn: { name: 'বাংলা', intl: 'bn-BD', u: 'nu-latn' },
 } as const satisfies Record<string, LocaleInfo>;
 export type Locale = keyof typeof LOCALES;
 export const SOURCE_LOCALE = 'de' satisfies Locale;
 
 /**
  * Namespaces: the texts of a group of files (paths relative to web/src). `complete: true` means every text in those files
- * is translated into every language – `npm run i18n:check` fails on a missing one. `server: true` holds messages the
+ * is translated into English – `npm run i18n:check` fails on a missing one and lists what the other languages lack. `server: true` holds messages the
  * server sends (its error texts), which the check finds in server/ instead of web/src.
  * The metadata is read by the check only; the app itself loads <lang>/<namespace>.ts (catalogs/<lang>.ts).
  */

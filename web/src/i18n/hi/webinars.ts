@@ -265,4 +265,5 @@ export default {
   'Ungespeicherte Änderungen': 'बिना सहेजे बदलाव',
   'Produkt (Kaufseite)': 'प्रॉडक्ट (खरीद पेज)',
   'Formular / Bestellformular': 'फ़ॉर्म / ऑर्डर फ़ॉर्म',
+  '{{contact.first_name|du}}': '{{contact.first_name|जी}}',
 } satisfies Catalog;

@@ -111,7 +111,7 @@ export const cloudPagesModule: Module = {
     router.get('/cloud/legal/:doc', 'public', (ctx) => {
       if (!isLegalDoc(ctx.params.doc)) throw notFound();
       const row = legalCurrent(app, ctx.params.doc);
-      return servePage(legalPage(pageCtx(app), { doc: row.doc, html: renderMarkdown(legalText(app, row)), version: row.version, date: fmtDay(row.created_at) }));
+      return servePage(legalPage(pageCtx(app), { doc: row.doc, html: renderMarkdown(legalText(app, row)), version: row.version, date: fmtDay(row.created_at), lang: ctx.query.get('lang') ?? undefined }));
     });
 
     router.get('/api/public/cloud/pricing', 'public', () => {

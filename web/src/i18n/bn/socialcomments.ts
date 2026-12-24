@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** Bengali – socialcomments. */
+export default {
+  'Abbrechen': 'বাতিল করুন',
+  'Antwort veröffentlicht': 'উত্তর প্রকাশিত',
+  'Antworten': 'উত্তর দিন',
+  'Ausblenden': 'লুকান',
+  'Ausgeblendet': 'লুকানো',
+  'Beitrag öffnen': 'পোস্ট খুলুন',
+  'Einblenden': 'দেখান',
+  'Erst oben eine Seite verbinden.': 'আগে উপরে একটি পেজ সংযুক্ত করুন।',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'Facebook ও Instagram (Meta webhook: পেজ “feed”, Instagram “comments”)',
+  'Gespeichert': 'সেভ হয়েছে',
+  'KI-Vorschlag': 'AI পরামর্শ',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': 'অ্যাপ → Nango-তে কোনো সক্রিয় LinkedIn সংযোগ নেই।',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': 'অ্যাপ → Nango-তে কোনো সক্রিয় YouTube সংযোগ নেই।',
+  'Kommentare im Posteingang': 'ইনবক্সে কমেন্ট',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': 'আপনাদের পোস্টের নিচের কমেন্ট কথোপকথনে “কমেন্ট” চ্যানেল হিসেবে আসে – সর্বজনীন উত্তর, লুকানো ও AI পরামর্শসহ।',
+  'LinkedIn-Organisation': 'LinkedIn অর্গানাইজেশন',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'LinkedIn কোম্পানি পেজ (Nango-র মাধ্যমে, প্রতি 15 মিনিটে)',
+  'Organisations-ID, z. B. 12345678': 'অর্গানাইজেশন ID, যেমন 12345678',
+  'Schreibe…': 'লেখা হচ্ছে…',
+  'Sende…': 'পাঠানো হচ্ছে…',
+  'Wieder sichtbar': 'আবার দৃশ্যমান',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube (Nango সংযোগের মাধ্যমে, প্রতি 15 মিনিটে)',
+  'Zuletzt abgerufen {when}': 'শেষবার আনা হয়েছে {when}',
+  'ausgeblendet': 'লুকানো',
+  'Öffentlich antworten': 'প্রকাশ্যে উত্তর দিন',
+  'Öffentlich beantwortet {when}': 'সর্বজনীনভাবে উত্তর দেওয়া হয়েছে {when}',
+  'Öffentliche Antwort unter dem Kommentar …': 'কমেন্টের নিচে সর্বজনীন উত্তর …',
+  'Öffentliche Antwort': 'সর্বজনীন উত্তর',
+} satisfies Catalog;

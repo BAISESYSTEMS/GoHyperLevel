@@ -1,4 +1,5 @@
 import { ACADEMY as A } from './academy.js';
+import { LANG_COUNT } from './langs.js';
 import type { LandingPack } from './pack.js';
 
 const pack: LandingPack = {
@@ -55,7 +56,7 @@ const pack: LandingPack = {
       resultMix: (eur, n) => `Vos ${n} outils : environ ${eur} par mois`,
       mixFoot: (date, rate) => `Prix d’entrée d’après les sites des éditeurs, au ${date} ; prix en dollars convertis au taux de référence de la BCE (1 € = ${rate} $).`,
       plan: 'Votre offre HighLevel',
-      plans: { starter: 'Starter · 97 $ (3 sous-comptes)', unlimited: 'Unlimited · 297 $ (sous-comptes illimités)', pro: 'Agency Pro · 497 $ (mode SaaS)' },
+      plans: { starter: 'Starter · 97 $ (3 sous-comptes)', unlimited: 'Unlimited · 297 $ (sous-comptes illimités)', pro: 'Founder · 497 $ (mode SaaS)' },
       subs: 'Sous-comptes',
       wlApp: 'Application mobile en marque blanche',
       wlAppHint: '497 $ par mois en plus chez HighLevel',
@@ -108,7 +109,7 @@ const pack: LandingPack = {
         ['SEPA', 'Mandats de prélèvement et fichiers de virement, même sans Stripe.'],
         ['DATEV', 'Lots d’écritures et justificatifs pour votre conseiller fiscal.'],
         ['Serveurs dans l’UE', 'Auto-hébergé sur votre propre serveur, ou dans notre cloud à Francfort-sur-le-Main.'],
-        ['Douze langues', 'Chacun choisit la langue de son interface, de l’allemand et l’anglais au japonais et à l’arabe. Visites guidées, manuel et catalogue de workflows compris.'],
+        [`${LANG_COUNT} langues`, 'Chacun choisit la langue de son interface, de l’allemand et l’anglais au japonais et à l’arabe. Visites guidées, manuel et catalogue de workflows compris.'],
       ],
     },
     move: {
@@ -130,10 +131,10 @@ const pack: LandingPack = {
       rows: [
         ['Entrée de gamme', 'Starter : 97 $ (3 sous-comptes)', 'Auto-hébergé 0 $ · Cloud Solo 49,99 €'],
         ['Sous-comptes illimités', 'Unlimited : 297 $', 'Auto-hébergé 0 $ · Cloud Agency 199 €'],
-        ['Mode SaaS (revente sous votre propre marque)', 'Agency Pro : 497 $', 'Auto-hébergé 0 $ · pas inclus dans le cloud'],
-        ['Application web en marque blanche', 'décrite dans la FAQ, sans mention d’offre', 'Auto-hébergé 0 $ · Cloud Agency 199 €'],
+        ['Mode SaaS (revente sous votre propre marque)', 'Founder : 497 $', 'Auto-hébergé 0 $ · pas inclus dans le cloud'],
+        ['Application web en marque blanche', 'Unlimited : 297 $', 'Auto-hébergé 0 $ · Cloud Agency 199 €'],
         ['Application mobile en marque blanche', 'option à 497 $ par mois, ou dans Enterprise (prix sur demande)', 'en partie – installation PWA avec votre nom et votre icône (sur Android aussi en APK), pas dans les stores²'],
-        ['Refacturation du téléphone et des e-mails', 'Unlimited sans marge, Agency Pro avec marge', 'auto-hébergé : vos propres clés, facturées directement par le fournisseur · cloud : SMS à prix coûtant, ou vos propres clés'],
+        ['Refacturation du téléphone et des e-mails', 'Unlimited sans marge, Founder avec marge', 'auto-hébergé : vos propres clés, facturées directement par le fournisseur · cloud : SMS à prix coûtant, ou vos propres clés'],
         ['Code source', 'propriétaire', 'ouvert (AGPL-3.0)'],
       ],
       foot: (date) => `Source : gohighlevel.com/pricing, consulté le ${date}.`,
@@ -147,7 +148,7 @@ const pack: LandingPack = {
       message: 'Marque blanche dans le cloud dès 199 €, mode SaaS en auto-hébergement dès 0 $. Chez HighLevel, le mode SaaS commence à 497 $ par mois, et l’application mobile en marque blanche coûte encore 497 $ par mois.',
       messageNote: 'Notre application à votre marque est une application web installable (PWA), plus un APK Android que vous créez vous-même, pas une application de store. Le mode SaaS (revente avec vos propres offres et votre propre Stripe) fait partie de l’auto-hébergement, pas encore du cloud.',
       factsH2: 'Les prix de HighLevel d’après sa page tarifaire',
-      facts: ['Starter 97 $ par mois : 3 sous-comptes.', 'Unlimited 297 $ par mois : sous-comptes illimités, refacturation du téléphone et des e-mails sans marge.', 'Agency Pro 497 $ par mois : mode SaaS (revente sous votre propre marque), refacturation avec marge.', 'Application mobile en marque blanche : 497 $ par mois en plus, ou dans Enterprise (prix sur demande).', 'Marque blanche de l’application web de bureau : décrite dans la FAQ, sans mention d’offre.'],
+      facts: ['Starter 97 $ par mois : 3 sous-comptes.', 'Unlimited 297 $ par mois : sous-comptes illimités, refacturation du téléphone et des e-mails sans marge.', 'Founder 497 $ par mois : mode SaaS (revente sous votre propre marque), refacturation avec marge.', 'Application mobile en marque blanche : 497 $ par mois en plus, ou dans Enterprise (prix sur demande).'],
       importH2: 'L’import HighLevel',
       cta: 'Ouvrir la démo',
     },
@@ -384,7 +385,7 @@ const pack: LandingPack = {
         ['palette', 'Votre design, jusqu’aux icônes', `${n.themes} thèmes, chacun en clair et en sombre, n’importe quelle couleur d’accent, ${n.iconPacks} packs d’icônes, vos logos et votre domaine de connexion. Marque blanche complète pour les agences.`],
         ['cap', 'Une académie intégrée à l’application', `${A.chapters} chapitres et plus de ${A.tours} visites de modules qui vous guident dans la vraie interface, plus une entreprise d’entraînement et un manuel imprimable.`],
         ['code', '100 % ouvert, 100 % adaptable', 'Toutes les fonctionnalités sont dans le dépôt sous AGPL-3.0. Il n’y a pas d’édition Enterprise. Ajoutez vos propres modules et connectez ce que vous voulez via l’API REST, les webhooks et MCP.'],
-        ['flag', 'Douze langues, RGPD, factures électroniques', 'Preuves de consentement, double opt-in, accès et effacement selon le RGPD, XRechnung et ZUGFeRD, export SEPA et DATEV – conçu pour les entreprises en Allemagne, en Autriche et en Suisse.'],
+        ['flag', `${LANG_COUNT} langues, RGPD, factures électroniques`, 'Preuves de consentement, double opt-in, accès et effacement selon le RGPD, XRechnung et ZUGFeRD, export SEPA et DATEV – conçu pour les entreprises en Allemagne, en Autriche et en Suisse.'],
       ],
     },
     looks: { h2: 'À apprendre, à personnaliser, à utiliser partout', more: 'En savoir plus' },
@@ -592,7 +593,7 @@ const pack: LandingPack = {
     ],
   },
   whySwitch: {
-    highlevel: '{b} couvre le cœur de HighLevel : CRM, pipelines, funnels, e-mail, SMS, WhatsApp, calendriers, cours, communauté, snapshots et marque blanche – et le mode SaaS en auto-hébergement. Vous obtenez aussi ce que HighLevel ne mentionne pas : open source, auto-hébergement, hébergement à Francfort, XRechnung/ZUGFeRD, numérotation GoBD, DATEV, SEPA sans Stripe, un helpdesk avec SLA et des projets avec Gantt. La marque blanche coûte 199 € dans le cloud au lieu de 497 $ pour Agency Pro, et l’agent IA ne coûte rien de plus, car vos propres clés IA fonctionnent. S’il vous faut une téléphonie hébergée avec refacturation, des applications de store à votre marque ou une grande marketplace, HighLevel vous convient mieux aujourd’hui.',
+    highlevel: '{b} couvre le cœur de HighLevel : CRM, pipelines, funnels, e-mail, SMS, WhatsApp, calendriers, cours, communauté, snapshots et marque blanche – et le mode SaaS en auto-hébergement. Vous obtenez aussi ce que HighLevel ne mentionne pas : open source, auto-hébergement, hébergement à Francfort, XRechnung/ZUGFeRD, numérotation GoBD, DATEV, SEPA sans Stripe, un helpdesk avec SLA et des projets avec Gantt. La marque blanche coûte 199 € dans le cloud au lieu de 297 $ pour Unlimited, et l’agent IA ne coûte rien de plus, car vos propres clés IA fonctionnent. S’il vous faut une téléphonie hébergée avec refacturation, des applications de store à votre marque ou une grande marketplace, HighLevel vous convient mieux aujourd’hui.',
     hubspot: 'HubSpot est solide en CRM B2B, mais son prix augmente avec chaque utilisateur et chaque contact marketing ; Professional commence à 890 $ par mois, et les objets personnalisés n’arrivent qu’avec Enterprise. {b} propose objets personnalisés, workflows, lead scoring, tests A/B, WhatsApp et planification des réseaux sociaux dès l’offre Solo, des utilisateurs illimités dès 99,99 € et aucun palier de contacts – plus funnels, cours, communauté, facturation selon le droit allemand, SEPA et sous-comptes d’agence. HubSpot garde l’avantage pour l’écosystème, la maturité en grande entreprise et la téléphonie hébergée, et propose lui aussi un centre de données à Francfort.',
     activecampaign: 'ActiveCampaign est un outil d’automatisation d’e-mails éprouvé ; le prix monte à chaque palier de contacts, et les pipelines CRM, les SMS et WhatsApp sont en supplément. {b} comprend sans surcoût l’automatisation d’e-mails, le CRM, les SMS via votre fournisseur et WhatsApp, plus sites web, funnels, cours, réservation, factures et fonctions d’agence. Le vaste catalogue d’intégrations d’ActiveCampaign reste toutefois un avantage aujourd’hui.',
     clickfunnels: 'ClickFunnels est un outil de funnels et de boutique en anglais, qui ne mentionne ni hébergement dans l’UE ni DPA ; les espaces de travail, les contacts et les membres d’équipe sont plafonnés selon l’offre, les automatisations et l’API commencent à 197 $. {b} propose funnels, tests A/B, cours et communauté en allemand, hébergés à Francfort, plus un CRM complet, SMS, WhatsApp, helpdesk, facturation selon le droit allemand, sous-comptes illimités et marque blanche. Les fonctions de boutique de ClickFunnels sont plus abouties aujourd’hui.',
@@ -607,7 +608,7 @@ const pack: LandingPack = {
   whyWaitlist: {
     highlevel: [
       ['open source, auto-hébergement, hébergement à Francfort, XRechnung', 'open source, auto-hébergement sur votre propre serveur, XRechnung'],
-      ['La marque blanche coûte 199 € dans le cloud au lieu de 497 $ pour Agency Pro', 'La marque blanche est incluse sans surcoût en auto-hébergement au lieu de 497 $ pour Agency Pro (prévue à 199 € dans le cloud)'],
+      ['La marque blanche coûte 199 € dans le cloud au lieu de 297 $ pour Unlimited', 'La marque blanche est incluse sans surcoût en auto-hébergement au lieu de 297 $ pour Unlimited (prévue à 199 € dans le cloud)'],
     ],
     hubspot: [['dès l’offre Solo, des utilisateurs illimités dès 99,99 € et aucun palier de contacts', 'sans surcoût, des utilisateurs illimités sans frais par utilisateur et aucun palier de contacts']],
     clickfunnels: [['en allemand, hébergés à Francfort, plus', 'en allemand, sur votre propre serveur dans l’UE, plus']],

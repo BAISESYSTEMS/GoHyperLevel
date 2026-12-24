@@ -265,4 +265,5 @@ export default {
   'Ungespeicherte Änderungen': 'تغييرات غير محفوظة',
   'Produkt (Kaufseite)': 'منتج (صفحة الشراء)',
   'Formular / Bestellformular': 'نموذج / نموذج الطلب',
+  '{{contact.first_name|du}}': '{{contact.first_name|بك}}',
 } satisfies Catalog;

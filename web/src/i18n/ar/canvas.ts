@@ -626,4 +626,5 @@ export default {
   'Farben': 'الألوان',
   'Pinsel': 'فرشاة',
   '{n} live': '{n} مباشر',
+  'Hallo {{contact.first_name|du}},': 'مرحبًا {{contact.first_name|بك}}،',
 } satisfies Catalog;

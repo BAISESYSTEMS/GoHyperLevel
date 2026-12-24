@@ -32,7 +32,7 @@ export const slug = (s) =>
 
 const read = (rel, root = repoRoot) => readFileSync(join(root, rel), 'utf8');
 /** The end of a page in another language than English: `growth.de.md`, `growth.es.md` … – the languages of server/i18n/lang.ts. */
-const PAGE_LANG = new RegExp(`\\.(${[...read('server/i18n/lang.ts').match(/UI_LANGS = \[([^\]]+)\]/)[1].matchAll(/'(\w+)'/g)].map((m) => m[1]).filter((l) => l !== 'en').join('|')})\\.md$`);
+const PAGE_LANG = new RegExp(`\\.(${[...read('server/i18n/lang.ts').match(/UI_LANGS = \[([^\]]+)\]/)[1].matchAll(/'([\w-]+)'/g)].map((m) => m[1]).filter((l) => l !== 'en').join('|')})\\.md$`);
 
 /** Tracked Markdown files (relative, forward slashes). */
 export function markdownFiles(root = repoRoot) {

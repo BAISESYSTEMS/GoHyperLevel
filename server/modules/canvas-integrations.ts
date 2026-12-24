@@ -100,12 +100,12 @@ export function workflowGraph(wf: any): { nodes: GraphNode[]; edges: GraphEdge[]
 }
 
 /** „Tag: VIP“, “Etiqueta: VIP” … → VIP. */
-const TAG_NAME = /^.*?(?:tag|étiquettes?|etiquetas?|etichetta|etiket|label|टैग|タグ|태그|علامة|وسم)\s*[:：]?\s*/iu;
+const TAG_NAME = /^.*?(?:tagg|tag|étiquettes?|etiquetas?|etichetta|etikett?|etykiet[aęy]|etichet[aăe]|trefwoord|label|štítek|štítk[uy]|címk[eé]k?|thẻ|nhãn|ετικέτ(?:α|ες)|тег|мітк[аиу]|метк[аиу]|टैग|タグ|태그|علامة|وسم|برچسب|תגיות|תגית|标签|標籤|ট্যাগ(?:টি|ে)?|แท็ก|ป้ายกำกับ)\s*[:：]?\s*/iu;
 
 /** One flowchart node's text → a workflow step (drafts: people check them in the editor). Any interface language (server/i18n/words.ts). */
 function stepFor(text: string): Record<string, any> {
   const t = text.replace(/\s+/g, ' ').trim();
-  const num = Number(plain(t).match(/(\d+)/)?.[1] ?? (/(?:ين|تان)(?!\p{L})/u.test(t) ? 2 : 1)) || 1; // Arabic has a form of its own for two
+  const num = Number(plain(t).match(/(\d+)/)?.[1] ?? (/(?:ين|تان|יומיים|שעתיים|דקותיים)(?!\p{L})/u.test(t) ? 2 : 1)) || 1; // Arabic and Hebrew have forms of their own for two
   if (says(t, 'wait')) return { type: 'wait', mode: 'delay', amount: num, unit: says(t, 'hours') ? 'hours' : says(t, 'minutes') ? 'minutes' : 'days' };
   if (/\bsms\b/i.test(t)) return { type: 'send_sms', body: t };
   if (says(t, 'email')) return { type: 'send_email', subject: t, body: `Hallo {{contact.first_name|du}},\n\n${t}` };

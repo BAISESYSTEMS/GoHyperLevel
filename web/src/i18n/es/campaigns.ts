@@ -610,4 +610,5 @@ export default {
   'Für „zur besten Zeit je Kontakt“ in Kampagnen': 'Para “a la mejor hora para cada contacto” en las campañas',
   'Warenkorbabbruch: auch unbekannte E-Mail-Adressen als Kontakt anlegen': 'Carrito abandonado: crear también como contacto las direcciones de correo desconocidas',
   'Aus: nur bekannte Kontakte werden erinnert.': 'Desactivado: solo se recuerda a los contactos conocidos.',
+  '{{contact.first_name|du}}': '{{contact.first_name|}}',
 } satisfies Catalog;

@@ -1,4 +1,5 @@
 import { ACADEMY as A } from './academy.js';
+import { LANG_COUNT } from './langs.js';
 import type { LandingPack } from './pack.js';
 
 const pack: LandingPack = {
@@ -55,7 +56,7 @@ const pack: LandingPack = {
       resultMix: (eur, n) => `${n} aracınız: ayda yaklaşık ${eur}`,
       mixFoot: (date, rate) => `Sağlayıcıların web sitelerindeki başlangıç fiyatları, ${date} itibarıyla; dolar fiyatları Avrupa Merkez Bankası referans kuruyla çevrilmiştir (€1 = $${rate}).`,
       plan: 'HighLevel paketiniz',
-      plans: { starter: 'Starter · $97 (3 alt hesap)', unlimited: 'Unlimited · $297 (sınırsız alt hesap)', pro: 'Agency Pro · $497 (SaaS modu)' },
+      plans: { starter: 'Starter · $97 (3 alt hesap)', unlimited: 'Unlimited · $297 (sınırsız alt hesap)', pro: 'Founder · $497 (SaaS modu)' },
       subs: 'Alt hesaplar',
       wlApp: 'White label mobil uygulama',
       wlAppHint: 'HighLevel’de ayda $497 ek ücret',
@@ -108,7 +109,7 @@ const pack: LandingPack = {
         ['SEPA', 'Doğrudan borçlandırma talimatları ve havale dosyaları, Stripe olmadan da.'],
         ['DATEV', 'Mali müşaviriniz için muhasebe kayıtları ve belgeler.'],
         ['Sunucular AB’de', 'Kendi sunucunuzda veya Frankfurt am Main’daki bulutumuzda.'],
-        ['On iki dil', 'Almanca ve İngilizceden Japonca ve Arapçaya kadar herkes kendi arayüz dilini seçer. Turlar, el kitabı ve iş akışı kataloğu da dahil.'],
+        [`${LANG_COUNT} dil`, 'Almanca ve İngilizceden Japonca ve Arapçaya kadar herkes kendi arayüz dilini seçer. Turlar, el kitabı ve iş akışı kataloğu da dahil.'],
       ],
     },
     move: {
@@ -130,10 +131,10 @@ const pack: LandingPack = {
       rows: [
         ['Başlangıç', 'Starter: $97 (3 alt hesap)', 'Kendi sunucunuzda $0 · Cloud Solo €49,99'],
         ['Sınırsız alt hesap', 'Unlimited: $297', 'Kendi sunucunuzda $0 · Cloud Agency €199'],
-        ['SaaS modu (kendi markanızla yeniden satış)', 'Agency Pro: $497', 'Kendi sunucunuzda $0 · bulutta yok'],
-        ['White label web uygulaması', 'SSS’de anlatılıyor, paket adı verilmiyor', 'Kendi sunucunuzda $0 · Cloud Agency €199'],
+        ['SaaS modu (kendi markanızla yeniden satış)', 'Founder: $497', 'Kendi sunucunuzda $0 · bulutta yok'],
+        ['White label web uygulaması', 'Unlimited: $297', 'Kendi sunucunuzda $0 · Cloud Agency €199'],
         ['White label mobil uygulama', 'ayda $497 ek ücret veya Enterprise paketinde (fiyat istek üzerine)', 'kısmen: adınız ve simgenizle PWA olarak kurulur (Android’de APK olarak da), uygulama mağazalarında yok²'],
-        ['Telefon ve e-posta kullanımını müşteriye yansıtma', 'Unlimited’da kâr payı eklemeden, Agency Pro’da kâr payıyla', 'kendi sunucunuzda: kendi sağlayıcı anahtarlarınız, ödeme doğrudan sağlayıcıya · bulut: maliyetine SMS veya kendi anahtarlarınız'],
+        ['Telefon ve e-posta kullanımını müşteriye yansıtma', 'Unlimited’da kâr payı eklemeden, Founder’da kâr payıyla', 'kendi sunucunuzda: kendi sağlayıcı anahtarlarınız, ödeme doğrudan sağlayıcıya · bulut: maliyetine SMS veya kendi anahtarlarınız'],
         ['Kaynak kodu', 'kapalı', 'açık (AGPL-3.0)'],
       ],
       foot: (date) => `Kaynak: gohighlevel.com/pricing, erişim tarihi: ${date}.`,
@@ -147,7 +148,7 @@ const pack: LandingPack = {
       message: 'White label bulutta €199’dan, SaaS modu kendi sunucunuzda $0’dan başlar. HighLevel’de SaaS modu için ayda en az $497 gerekir, white label mobil uygulama ayda $497 daha tutar.',
       messageNote: 'Markalı uygulamamız bir mağaza uygulaması değil, kurulabilir bir web uygulaması (PWA) ve kendi derlediğiniz bir Android APK’sıdır. SaaS modu (kendi paketleriniz ve kendi Stripe hesabınızla yeniden satış) kendi sunucunuzdaki kurulumda bulunur, bulutta henüz yoktur.',
       factsH2: 'Fiyat sayfasına göre HighLevel fiyatları',
-      facts: ['Starter ayda $97: 3 alt hesap.', 'Unlimited ayda $297: sınırsız alt hesap, telefon ve e-posta kullanımı müşteriye kâr payı eklenmeden yansıtılır.', 'Agency Pro ayda $497: SaaS modu (kendi markanızla yeniden satış), kullanım müşteriye kâr payıyla yansıtılır.', 'White label mobil uygulama: ayda ek $497 veya Enterprise paketinde (fiyat istek üzerine).', 'Masaüstü web uygulamasında white label: SSS’de paket adı verilmeden anlatılıyor.'],
+      facts: ['Starter ayda $97: 3 alt hesap.', 'Unlimited ayda $297: sınırsız alt hesap, telefon ve e-posta kullanımı müşteriye kâr payı eklenmeden yansıtılır.', 'Founder ayda $497: SaaS modu (kendi markanızla yeniden satış), kullanım müşteriye kâr payıyla yansıtılır.', 'White label mobil uygulama: ayda ek $497 veya Enterprise paketinde (fiyat istek üzerine).'],
       importH2: 'HighLevel içe aktarımı',
       cta: 'Canlı demoyu aç',
     },
@@ -384,7 +385,7 @@ const pack: LandingPack = {
         ['palette', 'Simgelere kadar sizin tasarımınız', `Her biri açık ve koyu ${n.themes} tema, istediğiniz vurgu rengi, ${n.iconPacks} simge paketi, kendi logolarınız ve kendi giriş alan adınız. Ajanslar için eksiksiz white label.`],
         ['cap', 'Uygulamanın içinde bir akademi', `Sizi gerçek arayüzde gezdiren ${A.chapters} bölüm ve ${A.tours}+ modül turu, ayrıca bir alıştırma firması ve yazdırılabilir el kitabı.`],
         ['code', '%100 açık, %100 özelleştirilebilir', 'Tüm özellikler AGPL-3.0 lisansıyla depoda. Ayrı bir kurumsal sürüm yok. Kendi modüllerinizi ekleyin; REST API, webhook’lar ve MCP ile her şeyi bağlayın.'],
-        ['flag', 'On iki dil, GDPR, e-fatura', 'Rıza kayıtları, çift onay (double opt-in), GDPR kapsamında erişim ve silme, XRechnung ve ZUGFeRD, SEPA ve DATEV dışa aktarımı; Almanya, Avusturya ve İsviçre’deki işletmeler için geliştirildi.'],
+        ['flag', `${LANG_COUNT} dil, GDPR, e-fatura`, 'Rıza kayıtları, çift onay (double opt-in), GDPR kapsamında erişim ve silme, XRechnung ve ZUGFeRD, SEPA ve DATEV dışa aktarımı; Almanya, Avusturya ve İsviçre’deki işletmeler için geliştirildi.'],
       ],
     },
     looks: { h2: 'Öğrenin, tarzınızı verin, her yerde kullanın', more: 'Daha fazla bilgi' },
@@ -592,7 +593,7 @@ const pack: LandingPack = {
     ],
   },
   whySwitch: {
-    highlevel: '{b}, HighLevel’in çekirdeğini kapsar: CRM, pipeline’lar, huniler, e-posta, SMS, WhatsApp, takvimler, kurslar, topluluk, snapshot’lar ve white label; kendi sunucunuza kurarsanız SaaS modu da. Üstüne HighLevel’in listelemediklerini alırsınız: açık kaynak, kendi sunucunuza kurulum, Frankfurt’ta barındırma, XRechnung/ZUGFeRD, GoBD tarzı numaralandırma, DATEV, Stripe olmadan SEPA, SLA’lı destek masası ve Gantt’lı projeler. White label için Agency Pro’daki $497 yerine bulutta €199 ödersiniz, yapay zekâ ajanı da ek ücret gerektirmez çünkü kendi yapay zekâ anahtarlarınızla çalışır. Kullanımı müşteriye yansıtabileceğiniz hazır bir telefon sistemi, kendi markanızla mağaza uygulamaları veya büyük bir pazaryeri gerekiyorsa bugün HighLevel sizin için daha uygun.',
+    highlevel: '{b}, HighLevel’in çekirdeğini kapsar: CRM, pipeline’lar, huniler, e-posta, SMS, WhatsApp, takvimler, kurslar, topluluk, snapshot’lar ve white label; kendi sunucunuza kurarsanız SaaS modu da. Üstüne HighLevel’in listelemediklerini alırsınız: açık kaynak, kendi sunucunuza kurulum, Frankfurt’ta barındırma, XRechnung/ZUGFeRD, GoBD tarzı numaralandırma, DATEV, Stripe olmadan SEPA, SLA’lı destek masası ve Gantt’lı projeler. White label için Unlimited’daki $297 yerine bulutta €199 ödersiniz, yapay zekâ ajanı da ek ücret gerektirmez çünkü kendi yapay zekâ anahtarlarınızla çalışır. Kullanımı müşteriye yansıtabileceğiniz hazır bir telefon sistemi, kendi markanızla mağaza uygulamaları veya büyük bir pazaryeri gerekiyorsa bugün HighLevel sizin için daha uygun.',
     hubspot: 'HubSpot, B2B CRM’de güçlüdür ama her kullanıcı ve her pazarlama kişisiyle pahalanır; Professional ayda $890’dan başlar, özel nesneler ise yalnızca Enterprise ile gelir. {b} özel nesneleri, iş akışlarını, aday puanlamayı, A/B testlerini, WhatsApp’ı ve sosyal medya planlamayı Solo paketinden itibaren sunar; sınırsız kullanıcı €99,99’dan başlar, kişi kademesi yoktur. Ayrıca huniler, kurslar, topluluk, Alman mevzuatına göre faturalama, SEPA ve ajans alt hesapları da vardır. HubSpot ekosistemde, kurumsal olgunlukta ve hazır telefon sisteminde önde; onun da Frankfurt’ta bir veri merkezi seçeneği var.',
     activecampaign: 'ActiveCampaign olgun bir e-posta otomasyon aracıdır; fiyat her kişi kademesiyle artar, CRM pipeline’ları, SMS ve WhatsApp ek ücretlidir. {b} e-posta otomasyonunu, CRM’i, sağlayıcınız üzerinden SMS’i ve WhatsApp’ı ek ücret almadan sunar; web siteleri, huniler, kurslar, randevular, faturalar ve ajans özellikleri de yanında gelir. Yine de ActiveCampaign’in geniş entegrasyon kataloğu bugün hâlâ bir avantaj.',
     clickfunnels: 'ClickFunnels, AB’de barındırmadan veya veri işleme sözleşmesinden söz etmeyen, İngilizce bir huni ve mağaza aracıdır; çalışma alanları, kişiler ve ekip üyeleri pakete göre sınırlıdır, otomasyonlar ve API için ayda en az $197 gerekir. {b} hunileri, A/B testlerini, kursları ve topluluğu Almanca olarak, Frankfurt’ta barındırılan bir sistemde sunar; ayrıca eksiksiz bir CRM, SMS, WhatsApp, destek masası, Alman mevzuatına göre faturalama, sınırsız alt hesap ve white label da vardır. Mağaza özellikleri bugün ClickFunnels’ta daha olgun.',
@@ -607,7 +608,7 @@ const pack: LandingPack = {
   whyWaitlist: {
     highlevel: [
       ['açık kaynak, kendi sunucunuza kurulum, Frankfurt’ta barındırma, XRechnung', 'açık kaynak, kendi sunucunuza kurulum, XRechnung'],
-      ['White label için Agency Pro’daki $497 yerine bulutta €199 ödersiniz', 'White label için Agency Pro’daki $497 yerine kendi sunucunuzda ek ücret ödemezsiniz (bulutta €199 olarak planlanıyor)'],
+      ['White label için Unlimited’daki $297 yerine bulutta €199 ödersiniz', 'White label için Unlimited’daki $297 yerine kendi sunucunuzda ek ücret ödemezsiniz (bulutta €199 olarak planlanıyor)'],
     ],
     hubspot: [['Solo paketinden itibaren sunar; sınırsız kullanıcı €99,99’dan başlar, kişi kademesi yoktur', 'ek ücret almadan sunar; kullanıcı sayısı sınırsızdır, kullanıcı başına ücret ve kişi kademesi yoktur']],
     clickfunnels: [['Almanca olarak, Frankfurt’ta barındırılan bir sistemde sunar', 'Almanca olarak, AB’deki kendi sunucunuzda sunar']],

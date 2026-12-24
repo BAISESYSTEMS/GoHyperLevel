@@ -1,4 +1,4 @@
-[English](email-marketing.md) · [Deutsch](email-marketing.de.md) · [Español](email-marketing.es.md) · [Français](email-marketing.fr.md) · [Português](email-marketing.pt.md) · [Italiano](email-marketing.it.md) · [Türkçe](email-marketing.tr.md) · [Bahasa Indonesia](email-marketing.id.md) · [हिन्दी](email-marketing.hi.md) · **日本語** · [한국어](email-marketing.ko.md) · [العربية](email-marketing.ar.md)
+[English](email-marketing.md) · [Deutsch](email-marketing.de.md) · [Español](email-marketing.es.md) · [Français](email-marketing.fr.md) · [Português](email-marketing.pt.md) · [Italiano](email-marketing.it.md) · [Türkçe](email-marketing.tr.md) · [Bahasa Indonesia](email-marketing.id.md) · [हिन्दी](email-marketing.hi.md) · **日本語** · [한국어](email-marketing.ko.md) · [العربية](email-marketing.ar.md) · [Українська](email-marketing.uk.md) · [简体中文](email-marketing.zh.md)
 
 <a id="e-mail-marketing-tests-segments-templates-and-deliverability"></a>
 # メールマーケティング：テスト、セグメント、テンプレート、到達率

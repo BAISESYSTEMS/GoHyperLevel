@@ -553,4 +553,5 @@ export default {
   'Für „zur besten Zeit je Kontakt“ in Kampagnen': 'لخيار «في أفضل وقت لكل جهة اتصال» في الحملات',
   'Warenkorbabbruch: auch unbekannte E-Mail-Adressen als Kontakt anlegen': 'السلة المتروكة: إنشاء جهة اتصال أيضًا لعناوين البريد الإلكتروني غير المعروفة',
   'Aus: nur bekannte Kontakte werden erinnert.': 'معطّل: يتلقى التذكير جهات الاتصال المعروفة فقط.',
+  '{{contact.first_name|du}}': '{{contact.first_name|بك}}',
 } satisfies Catalog;

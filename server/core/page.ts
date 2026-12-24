@@ -5,7 +5,7 @@ import type { GuestT } from '../i18n/guest.js';
 export function publicPage(opts: { title: string; body: string; head?: string; color?: string; embed?: boolean; description?: string; lang?: string }): string {
   const color = /^#[0-9a-f]{3,8}$/i.test(opts.color ?? '') ? opts.color : '#2563eb';
   return `<!doctype html>
-<html lang="${/^[a-z]{2}$/.test(opts.lang ?? '') ? opts.lang : 'de'}">
+<html lang="${/^[a-z]{2,3}(-[A-Z][a-z]{3})?$/.test(opts.lang ?? '') ? opts.lang : 'de'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

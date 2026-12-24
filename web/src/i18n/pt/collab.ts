@@ -322,7 +322,7 @@ export default {
   'Anfang von {name}.': 'Início de {name}.',
   'Schreibe die erste Nachricht an {name}.': 'Escreva a primeira mensagem para {name}.',
   'Hier ist noch nichts los. Schreibe die erste Nachricht in {name}.': 'Ainda não há nada aqui. Escreva a primeira mensagem em {name}.',
-  'Tipp: „/aufgabe …“ legt eine Aufgabe an, „/kontakt …“ teilt einen Kontakt, „/agent …“ fragt den KI-Agenten.': 'Dica: “/tarefa …” cria uma tarefa, “/contato …” compartilha um contato, “/agente …” pergunta ao agente de IA.',
+  'Tipp: „/aufgabe …“ legt eine Aufgabe an, „/kontakt …“ teilt einen Kontakt, „/agent …“ fragt den KI-Agenten.': 'Dica: “/aufgabe …” cria uma tarefa, “/kontakt …” compartilha um contato, “/agent …” pergunta ao agente de IA.',
   'neue': 'novas',
   'Nachricht': 'Mensagem',
   'Nachrichten': 'Mensagens',

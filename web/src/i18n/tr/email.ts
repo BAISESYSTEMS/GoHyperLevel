@@ -25,7 +25,7 @@ export default {
   'Platzhalter einfügen': 'Yer tutucu ekle',
   'Platzhalter einfügen…': 'Yer tutucu ekle…',
   'Eigene Felder': 'Özel alanlar',
-  'Vorname (sonst „du“)': 'Ad (yoksa “du”)',
+  'Vorname (sonst „du“)': 'Ad (yoksa “değerli müşterimiz”)',
   'Vorname': 'Ad',
   'Nachname': 'Soyad',
   'Adresse': 'Adres',
@@ -195,4 +195,5 @@ export default {
   'Begrüßung neuer Kontakte mit drei nächsten Schritten': 'Yeni kişilere üç sonraki adımla karşılama',
   'Schlichter Brief': 'Sade mektup',
   'Nur Text, wie eine persönliche E-Mail': 'Yalnızca metin, kişisel bir e-posta gibi',
+  '{{contact.first_name|du}}': '{{contact.first_name|değerli müşterimiz}}',
 } satisfies Catalog;

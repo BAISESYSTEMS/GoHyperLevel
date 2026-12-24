@@ -553,4 +553,5 @@ export default {
   'Für „zur besten Zeit je Kontakt“ in Kampagnen': '캠페인의 “연락처별 최적 시간에”용',
   'Warenkorbabbruch: auch unbekannte E-Mail-Adressen als Kontakt anlegen': '장바구니 이탈: 모르는 이메일 주소도 연락처로 만들기',
   'Aus: nur bekannte Kontakte werden erinnert.': '꺼짐: 알고 있는 연락처에게만 리마인더를 보내요.',
+  '{{contact.first_name|du}}': '{{contact.first_name|고객}}',
 } satisfies Catalog;

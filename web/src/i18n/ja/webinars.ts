@@ -265,4 +265,5 @@ export default {
   'Ungespeicherte Änderungen': '未保存の変更',
   'Produkt (Kaufseite)': '商品（購入ページ）',
   'Formular / Bestellformular': 'フォーム／注文フォーム',
+  '{{contact.first_name|du}}': '{{contact.first_name|お客様}}',
 } satisfies Catalog;

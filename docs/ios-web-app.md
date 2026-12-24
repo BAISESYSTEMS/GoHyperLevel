@@ -1,4 +1,4 @@
-**English** · [Español](ios-web-app.es.md) · [Français](ios-web-app.fr.md) · [Português](ios-web-app.pt.md) · [Italiano](ios-web-app.it.md) · [Türkçe](ios-web-app.tr.md) · [Bahasa Indonesia](ios-web-app.id.md) · [हिन्दी](ios-web-app.hi.md) · [日本語](ios-web-app.ja.md) · [한국어](ios-web-app.ko.md) · [العربية](ios-web-app.ar.md)
+**English** · [Español](ios-web-app.es.md) · [Français](ios-web-app.fr.md) · [Português](ios-web-app.pt.md) · [Italiano](ios-web-app.it.md) · [Türkçe](ios-web-app.tr.md) · [Bahasa Indonesia](ios-web-app.id.md) · [हिन्दी](ios-web-app.hi.md) · [日本語](ios-web-app.ja.md) · [한국어](ios-web-app.ko.md) · [العربية](ios-web-app.ar.md) · [Українська](ios-web-app.uk.md) · [简体中文](ios-web-app.zh.md)
 
 # iPhone, iPad and foldables: the installable web app
 

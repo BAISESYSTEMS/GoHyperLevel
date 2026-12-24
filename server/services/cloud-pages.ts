@@ -4,6 +4,9 @@ import { FAIR_USE_LABEL, METRICS, PLAN_KEYS, type FairUse, type PlanKey } from '
 import { LEGAL_TITLE, type LegalDoc } from './cloud-legal.js';
 import { WAITLIST_ANCHOR, WL_LANGS, waitlistFormHtml, wlText, type WaitlistView, type WlClasses, type WlLang } from './cloud-waitlist.js';
 import { AREA_EN, FAIR_EN, PAGES_TEXT, PLAN_EN, eurIn, numIn, pageLang, type PageLang } from './cloud-pages-text.js';
+import { isProductName, wordmarkSvg } from './wordmark.js';
+import { isRtl } from './landing/langs.js';
+import { LEGAL_LANG_NOTE } from './legal-notice.js';
 
 /**
  * The public pages of the hosted service, server-rendered without any script, cookie, font or tracker:
@@ -48,6 +51,7 @@ a{color:var(--brand)}
 .top{display:flex;align-items:center;gap:18px;padding:18px 0;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--text);text-decoration:none}
 .brand img{max-height:38px;max-width:170px}
+.brand .wm{position:relative;top:2px}
 .brand .dot{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:17px}
 .nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 .nav a{padding:12px 14px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
@@ -182,7 +186,7 @@ function shell(c: PageCtx, o: { title: string; body: string; description?: strin
   const lang = o.lang ?? 'de';
   const s = SHELL_TEXT[lang];
   const color = /^#[0-9a-f]{6}$/i.test(c.brand.color) ? c.brand.color : '#2563eb';
-  const mark = c.brand.logo_url ? `<img src="${h(c.brand.logo_url)}" alt="${h(c.brand.name)}">` : `<span class="dot" aria-hidden="true">${h(c.brand.name.slice(0, 1).toUpperCase())}</span><span>${h(c.brand.name)}</span>`;
+  const mark = c.brand.logo_url ? `<img src="${h(c.brand.logo_url)}" alt="${h(c.brand.name)}">` : isProductName(c.brand.name) ? `<img src="/icon.svg" alt="" width="34" height="34">${wordmarkSvg(24)}` : `<span class="dot" aria-hidden="true">${h(c.brand.name.slice(0, 1).toUpperCase())}</span><span>${h(c.brand.name)}</span>`;
   const legal = c.legal.map((l) => `<a href="/cloud/legal/${l.doc}">${h(LEGAL_TITLE[l.doc].replace(/ \(.*$/, ''))}</a>`);
   return `<!doctype html>
 <html lang="${lang}">
@@ -198,7 +202,7 @@ ${o.description ? `<meta name="description" content="${h(o.description)}">` : ''
 <body>
 <a class="skip" href="#inhalt">${s.skip}</a>
 <div class="wrap">
-<header class="top"><a class="brand" href="/cloud">${mark}</a>${
+<header class="top"><a class="brand" href="/cloud" aria-label="${h(c.brand.name)}">${mark}</a>${
     o.nav === false
       ? ''
       : `<nav class="nav" aria-label="${s.menu}"><a href="/cloud">${s.pricing}</a>${c.docs_url ? `<a href="${h(c.docs_url)}" rel="noopener">${s.selfHost}</a>` : ''}<a href="/app">${s.signIn}</a></nav>`
@@ -445,8 +449,9 @@ export function messagePage(c: PageCtx, o: { title: string; text: string; lang?:
   return o.head ? page.replace('</head>', `${o.head}</head>`) : page;
 }
 
-export function legalPage(c: PageCtx, o: { doc: LegalDoc; html: string; version: number; date: string }): string {
-  return shell(c, { title: LEGAL_TITLE[o.doc], body: `<main class="legal"><h1>${h(LEGAL_TITLE[o.doc])}</h1><p class="meta">Version ${o.version} · Stand ${h(o.date)}</p>${o.html}</main>` });
+export function legalPage(c: PageCtx, o: { doc: LegalDoc; html: string; version: number; date: string; lang?: string }): string {
+  const note = o.lang && Object.hasOwn(LEGAL_LANG_NOTE, o.lang) ? `<p class="meta" lang="${o.lang}" dir="${isRtl(o.lang) ? 'rtl' : 'ltr'}"><b>${h(LEGAL_LANG_NOTE[o.lang])}</b></p>` : '';
+  return shell(c, { title: LEGAL_TITLE[o.doc], body: `<main class="legal"><h1>${h(LEGAL_TITLE[o.doc])}</h1><p class="meta">Version ${o.version} · Stand ${h(o.date)}</p>${note}${o.html}</main>` });
 }
 
 export { PLAN_KEYS };

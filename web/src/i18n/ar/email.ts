@@ -25,7 +25,7 @@ export default {
   'Platzhalter einfügen': 'إدراج عنصر نائب',
   'Platzhalter einfügen…': 'إدراج عنصر نائب…',
   'Eigene Felder': 'الحقول المخصصة',
-  'Vorname (sonst „du“)': 'الاسم الأول (وإلا «du»)',
+  'Vorname (sonst „du“)': 'الاسم الأول (وإلا «بك»)',
   'Vorname': 'الاسم الأول',
   'Nachname': 'اسم العائلة',
   'Adresse': 'العنوان',
@@ -195,4 +195,5 @@ export default {
   'Begrüßung neuer Kontakte mit drei nächsten Schritten': 'ترحيب بجهات الاتصال الجديدة مع ثلاث خطوات تالية',
   'Schlichter Brief': 'رسالة بسيطة',
   'Nur Text, wie eine persönliche E-Mail': 'نص فقط، مثل بريد شخصي',
+  '{{contact.first_name|du}}': '{{contact.first_name|بك}}',
 } satisfies Catalog;

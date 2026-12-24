@@ -109,7 +109,7 @@ is the full product, not a demo.
 <summary><b>Status & languages</b></summary>
 
 > **Status:** HyperLevel is in daily production use, ships often (`0.0.N`, one step per deploy) and is now open source.
-> The UI is available in **German, English, Spanish, French, Portuguese (Brazil), Italian, Turkish, Indonesian, Hindi, Japanese, Korean, Arabic, Chinese (simplified and traditional), Dutch, Ukrainian, Polish, Swedish, Danish, Norwegian, Russian, Thai, Vietnamese, Romanian, Hungarian, Czech, Greek, Hebrew, Persian and Bengali** (German is the original; the translations were mostly made by AI and are not yet reviewed by native speakers): every page of the app, the guided tours and the handbook, the workflow
+> The UI is available in **German, English, Spanish, French, Portuguese (Brazil), Italian, Turkish, Indonesian, Hindi, Japanese, Korean, Arabic, Dutch, Ukrainian, Polish, Swedish, Thai, Chinese (simplified), Chinese (traditional), Russian, Danish, Vietnamese, Romanian, Hungarian, Czech, Greek, Norwegian, Hebrew, Persian and Bangla** (German is the original; the translations were mostly made by AI and are not yet reviewed by native speakers): every page of the app, the guided tours and the handbook, the workflow
 > catalogue and the server's error messages – what stays German (texts the app sends to your customers, data from the
 > server that is not translated yet) is listed in [translating](docs/translating.md), with how to add a language. Each person picks the language in
 > *Einstellungen → Mein Konto* or the sidebar; the login page follows the browser. The docs for self-hosters are in

@@ -1,4 +1,5 @@
 import { ACADEMY as A } from './academy.js';
+import { LANG_COUNT } from './langs.js';
 import type { LandingPack } from './pack.js';
 
 const pack: LandingPack = {
@@ -55,7 +56,7 @@ const pack: LandingPack = {
       resultMix: (eur, n) => `사용 중인 도구 ${n}개: 월 약 ${eur}`,
       mixFoot: (date, rate) => `각 업체 웹사이트의 최저 요금(${date} 기준)이에요. 달러 요금은 ECB 기준 환율(€1 = $${rate})로 환산했어요.`,
       plan: '현재 HighLevel 요금제',
-      plans: { starter: 'Starter · $97(하위 계정 3개)', unlimited: 'Unlimited · $297(하위 계정 무제한)', pro: 'Agency Pro · $497(SaaS 모드)' },
+      plans: { starter: 'Starter · $97(하위 계정 3개)', unlimited: 'Unlimited · $297(하위 계정 무제한)', pro: 'Founder · $497(SaaS 모드)' },
       subs: '하위 계정',
       wlApp: '화이트 라벨 모바일 앱',
       wlAppHint: 'HighLevel에서는 월 $497 추가',
@@ -108,7 +109,7 @@ const pack: LandingPack = {
         ['SEPA', 'Stripe 없이도 자동이체 동의서와 이체 파일을 만들 수 있어요.'],
         ['DATEV', '세무사에게 넘길 분개 데이터와 증빙.'],
         ['EU 내 서버', '내 서버에 직접 호스팅하거나, 독일 프랑크푸르트에 있는 클라우드를 이용하세요.'],
-        ['열두 개 언어', '독일어와 영어부터 일본어와 아랍어까지, 화면 언어는 각자 고르면 돼요. 투어, 핸드북, 워크플로 카탈로그까지 번역돼 있어요.'],
+        [`${LANG_COUNT}개 언어`, '독일어와 영어부터 일본어와 아랍어까지, 화면 언어는 각자 고르면 돼요. 투어, 핸드북, 워크플로 카탈로그까지 번역돼 있어요.'],
       ],
     },
     move: {
@@ -130,10 +131,10 @@ const pack: LandingPack = {
       rows: [
         ['최저 요금', 'Starter: $97(하위 계정 3개)', '셀프 호스팅 $0 · Cloud Solo €49.99'],
         ['하위 계정 무제한', 'Unlimited: $297', '셀프 호스팅 $0 · Cloud 에이전시 €199'],
-        ['SaaS 모드(내 브랜드로 재판매)', 'Agency Pro: $497', '셀프 호스팅 $0 · 클라우드에는 미포함'],
-        ['화이트 라벨 웹 앱', 'FAQ에 설명 있음, 해당 요금제는 명시되지 않음', '셀프 호스팅 $0 · Cloud 에이전시 €199'],
+        ['SaaS 모드(내 브랜드로 재판매)', 'Founder: $497', '셀프 호스팅 $0 · 클라우드에는 미포함'],
+        ['화이트 라벨 웹 앱', 'Unlimited: $297', '셀프 호스팅 $0 · Cloud 에이전시 €199'],
         ['화이트 라벨 모바일 앱', '월 $497 추가 옵션 또는 Enterprise(가격 문의)', '일부 지원. 내 이름과 아이콘을 단 PWA로 설치(Android는 APK도 가능), 앱 스토어에는 없음²'],
-        ['전화·이메일 요금 재청구', 'Unlimited는 마진 없이, Agency Pro는 마진 추가 가능', '셀프 호스팅: 내 제공업체 키를 쓰고 요금은 제공업체에 직접 결제 · 클라우드: SMS는 원가 또는 내 키 사용'],
+        ['전화·이메일 요금 재청구', 'Unlimited는 마진 없이, Founder는 마진 추가 가능', '셀프 호스팅: 내 제공업체 키를 쓰고 요금은 제공업체에 직접 결제 · 클라우드: SMS는 원가 또는 내 키 사용'],
         ['소스 코드', '비공개', '공개(AGPL-3.0)'],
       ],
       foot: (date) => `출처: gohighlevel.com/pricing, ${date} 확인.`,
@@ -147,7 +148,7 @@ const pack: LandingPack = {
       message: '화이트 라벨은 클라우드에서 €199부터, SaaS 모드는 셀프 호스팅으로 $0부터예요. HighLevel의 SaaS 모드는 월 $497부터이고, 화이트 라벨 모바일 앱에는 월 $497가 더 들어요.',
       messageNote: '{b}의 브랜드 앱은 앱 스토어 앱이 아니라, 설치형 웹 앱(PWA)과 직접 빌드하는 Android APK예요. SaaS 모드(내 요금제와 내 Stripe로 재판매)는 셀프 호스팅에 포함돼 있고, 클라우드에서는 아직 쓸 수 없어요.',
       factsH2: '공식 요금 페이지 기준 HighLevel 요금',
-      facts: ['Starter 월 $97: 하위 계정 3개.', 'Unlimited 월 $297: 하위 계정 무제한, 전화·이메일 요금을 마진 없이 재청구.', 'Agency Pro 월 $497: SaaS 모드(내 브랜드로 재판매), 마진을 붙인 재청구.', '화이트 라벨 모바일 앱: 월 $497 추가 또는 Enterprise(가격 문의).', '데스크톱 웹 앱의 화이트 라벨: FAQ에 설명은 있지만 해당 요금제는 명시되지 않음.'],
+      facts: ['Starter 월 $97: 하위 계정 3개.', 'Unlimited 월 $297: 하위 계정 무제한, 전화·이메일 요금을 마진 없이 재청구.', 'Founder 월 $497: SaaS 모드(내 브랜드로 재판매), 마진을 붙인 재청구.', '화이트 라벨 모바일 앱: 월 $497 추가 또는 Enterprise(가격 문의).'],
       importH2: 'HighLevel 가져오기',
       cta: '라이브 데모 열기',
     },
@@ -384,7 +385,7 @@ const pack: LandingPack = {
         ['palette', '아이콘 하나까지 내 디자인으로', `라이트와 다크를 모두 갖춘 테마 ${n.themes}개, 자유로운 강조 색상, 아이콘 팩 ${n.iconPacks}개, 내 로고와 로그인 도메인. 에이전시는 완전한 화이트 라벨로 쓸 수 있어요.`],
         ['cap', '앱에 내장된 아카데미', `챕터 ${A.chapters}개와 ${A.tours}개가 넘는 모듈 투어가 실제 화면을 따라 안내해요. 연습용 회사와 인쇄할 수 있는 핸드북도 있어요.`],
         ['code', '100% 공개, 100% 맞춤 설정', '모든 기능이 AGPL-3.0으로 저장소에 공개돼 있어요. 엔터프라이즈 버전은 따로 없어요. 내 모듈을 추가하고 REST API, 웹훅, MCP로 무엇이든 연결하세요.'],
-        ['flag', '열두 개 언어, GDPR, 전자 청구서', '동의 기록, 더블 옵트인, GDPR에 따른 데이터 열람과 삭제, XRechnung과 ZUGFeRD, SEPA와 DATEV 내보내기. 독일, 오스트리아, 스위스 기업을 위해 만들었어요.'],
+        ['flag', `${LANG_COUNT}개 언어, GDPR, 전자 청구서`, '동의 기록, 더블 옵트인, GDPR에 따른 데이터 열람과 삭제, XRechnung과 ZUGFeRD, SEPA와 DATEV 내보내기. 독일, 오스트리아, 스위스 기업을 위해 만들었어요.'],
       ],
     },
     looks: { h2: '배우고, 꾸미고, 어디서나 쓰세요', more: '자세히 보기' },
@@ -592,7 +593,7 @@ const pack: LandingPack = {
     ],
   },
   whySwitch: {
-    highlevel: '{b}은 CRM, 파이프라인, 퍼널, 이메일, SMS, WhatsApp, 캘린더, 강의, 커뮤니티, 스냅샷, 화이트 라벨 등 HighLevel의 핵심 기능을 갖췄고, 직접 호스팅하면 SaaS 모드도 쓸 수 있어요. 여기에 HighLevel이 언급하지 않는 것들도 있어요. 오픈소스, 셀프 호스팅, 프랑크푸르트 호스팅, XRechnung/ZUGFeRD, GoBD 방식 번호 부여, DATEV, Stripe 없는 SEPA, SLA를 갖춘 헬프데스크, 간트가 있는 프로젝트까지요. 화이트 라벨은 Agency Pro의 $497 대신 클라우드에서 €199에 쓸 수 있고, AI 에이전트는 내 AI 키로 작동하므로 추가 비용이 없어요. 재청구까지 되는 호스팅 전화, 내 브랜드의 스토어 앱, 대규모 마켓플레이스가 필요하다면 지금은 HighLevel이 더 잘 맞아요.',
+    highlevel: '{b}은 CRM, 파이프라인, 퍼널, 이메일, SMS, WhatsApp, 캘린더, 강의, 커뮤니티, 스냅샷, 화이트 라벨 등 HighLevel의 핵심 기능을 갖췄고, 직접 호스팅하면 SaaS 모드도 쓸 수 있어요. 여기에 HighLevel이 언급하지 않는 것들도 있어요. 오픈소스, 셀프 호스팅, 프랑크푸르트 호스팅, XRechnung/ZUGFeRD, GoBD 방식 번호 부여, DATEV, Stripe 없는 SEPA, SLA를 갖춘 헬프데스크, 간트가 있는 프로젝트까지요. 화이트 라벨은 Unlimited의 $297 대신 클라우드에서 €199에 쓸 수 있고, AI 에이전트는 내 AI 키로 작동하므로 추가 비용이 없어요. 재청구까지 되는 호스팅 전화, 내 브랜드의 스토어 앱, 대규모 마켓플레이스가 필요하다면 지금은 HighLevel이 더 잘 맞아요.',
     hubspot: 'HubSpot은 B2B CRM에 강하지만 사용자와 마케팅 연락처가 늘 때마다 비싸져요. Professional은 월 $890부터이고, 사용자 지정 개체는 Enterprise에서만 쓸 수 있어요. {b}은 사용자 지정 개체, 워크플로, 리드 스코어링, A/B 테스트, WhatsApp, 소셜 플래너를 Solo 요금제부터 제공하고, €99.99부터 사용자를 무제한으로 쓸 수 있으며, 연락처 구간별 요금도 없어요. 퍼널, 강의, 커뮤니티, 독일 법규에 맞는 청구서 발행, SEPA, 에이전시용 하위 계정도 있어요. 생태계, 대기업 환경에서의 성숙도, 호스팅 전화는 HubSpot이 앞서고, HubSpot도 프랑크푸르트 데이터 센터를 제공해요.',
     activecampaign: 'ActiveCampaign은 완성도 높은 이메일 자동화 도구예요. 다만 연락처 구간이 올라갈 때마다 요금이 오르고, CRM 파이프라인, SMS, WhatsApp은 추가 비용이 들어요. {b}에는 이메일 자동화, CRM, 내 제공업체를 통한 SMS, WhatsApp이 추가 비용 없이 포함되고, 웹사이트, 퍼널, 강의, 예약, 청구서, 에이전시 기능도 있어요. 다만 방대한 연동 목록은 지금도 ActiveCampaign의 장점이에요.',
     clickfunnels: 'ClickFunnels는 영어로 된 퍼널·쇼핑몰 도구로, EU 호스팅이나 DPA에 대한 언급이 없어요. 워크스페이스, 연락처, 팀원 수가 요금제마다 제한되고, 자동화와 API는 $197부터 쓸 수 있어요. {b}은 퍼널, A/B 테스트, 강의, 커뮤니티를 독일어로, 프랑크푸르트 호스팅으로 제공해요. 완전한 CRM, SMS, WhatsApp, 헬프데스크, 독일 법규에 맞는 청구서 발행, 무제한 하위 계정, 화이트 라벨도 갖췄어요. 쇼핑몰 기능은 지금은 ClickFunnels가 더 성숙해요.',
@@ -607,7 +608,7 @@ const pack: LandingPack = {
   whyWaitlist: {
     highlevel: [
       ['오픈소스, 셀프 호스팅, 프랑크푸르트 호스팅, XRechnung', '오픈소스, 내 서버에서의 셀프 호스팅, XRechnung'],
-      ['화이트 라벨은 Agency Pro의 $497 대신 클라우드에서 €199에 쓸 수 있고', '화이트 라벨은 Agency Pro의 $497 대신 직접 호스팅하면 추가 비용 없이 쓸 수 있고(클라우드에서는 €199 예정)'],
+      ['화이트 라벨은 Unlimited의 $297 대신 클라우드에서 €199에 쓸 수 있고', '화이트 라벨은 Unlimited의 $297 대신 직접 호스팅하면 추가 비용 없이 쓸 수 있고(클라우드에서는 €199 예정)'],
     ],
     hubspot: [['Solo 요금제부터 제공하고, €99.99부터 사용자를 무제한으로 쓸 수 있으며', '추가 비용 없이 제공하고, 사용자당 요금 없이 사용자를 무제한으로 쓸 수 있으며']],
     clickfunnels: [['독일어로, 프랑크푸르트 호스팅으로 제공해요', '독일어로, EU에 있는 내 서버에서 쓸 수 있게 제공해요']],

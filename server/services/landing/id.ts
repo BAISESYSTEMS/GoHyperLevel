@@ -1,4 +1,5 @@
 import { ACADEMY as A } from './academy.js';
+import { LANG_COUNT } from './langs.js';
 import type { LandingPack } from './pack.js';
 
 const pack: LandingPack = {
@@ -55,7 +56,7 @@ const pack: LandingPack = {
       resultMix: (eur, n) => `${n} aplikasi Anda: sekitar ${eur} per bulan`,
       mixFoot: (date, rate) => `Harga awal menurut situs web penyedia, per ${date}; harga dolar dikonversi dengan kurs referensi ECB (€1 = $${rate}).`,
       plan: 'Paket HighLevel Anda',
-      plans: { starter: 'Starter · $97 (3 subakun)', unlimited: 'Unlimited · $297 (subakun tanpa batas)', pro: 'Agency Pro · $497 (mode SaaS)' },
+      plans: { starter: 'Starter · $97 (3 subakun)', unlimited: 'Unlimited · $297 (subakun tanpa batas)', pro: 'Founder · $497 (mode SaaS)' },
       subs: 'Subakun',
       wlApp: 'Aplikasi seluler white label',
       wlAppHint: 'Tambahan $497 per bulan di HighLevel',
@@ -108,7 +109,7 @@ const pack: LandingPack = {
         ['SEPA', 'Mandat debit langsung dan file transfer, bahkan tanpa Stripe.'],
         ['DATEV', 'Batch jurnal dan bukti transaksi untuk konsultan pajak Anda.'],
         ['Server di Uni Eropa', 'Di server Anda sendiri, atau di cloud kami di Frankfurt am Main.'],
-        ['Dua belas bahasa', 'Setiap orang memilih bahasa tampilannya sendiri, dari Jerman dan Inggris sampai Jepang dan Arab. Termasuk tur, buku panduan, dan katalog alur kerja.'],
+        [`${LANG_COUNT} bahasa`, 'Setiap orang memilih bahasa tampilannya sendiri, dari Jerman dan Inggris sampai Jepang dan Arab. Termasuk tur, buku panduan, dan katalog alur kerja.'],
       ],
     },
     move: {
@@ -130,10 +131,10 @@ const pack: LandingPack = {
       rows: [
         ['Paket awal', 'Starter: $97 (3 subakun)', 'Self-hosted $0 · Cloud Solo €49,99'],
         ['Subakun tanpa batas', 'Unlimited: $297', 'Self-hosted $0 · Cloud Agency €199'],
-        ['Mode SaaS (menjual kembali dengan merek sendiri)', 'Agency Pro: $497', 'Self-hosted $0 · tidak termasuk di cloud'],
-        ['Aplikasi web white label', 'dijelaskan di FAQ, tanpa menyebut paket', 'Self-hosted $0 · Cloud Agency €199'],
+        ['Mode SaaS (menjual kembali dengan merek sendiri)', 'Founder: $497', 'Self-hosted $0 · tidak termasuk di cloud'],
+        ['Aplikasi web white label', 'Unlimited: $297', 'Self-hosted $0 · Cloud Agency €199'],
         ['Aplikasi seluler white label', 'add-on $497 per bulan, atau di Enterprise (harga sesuai permintaan)', 'sebagian – lewat instalasi PWA dengan nama dan ikon Anda (di Android juga sebagai APK), tidak ada di toko aplikasi²'],
-        ['Penagihan ulang telepon dan email', 'Unlimited tanpa markup, Agency Pro dengan markup', 'self-hosted: kunci penyedia Anda sendiri, dibayar langsung ke penyedia · cloud: SMS sesuai harga pokok, atau kunci Anda sendiri'],
+        ['Penagihan ulang telepon dan email', 'Unlimited tanpa markup, Founder dengan markup', 'self-hosted: kunci penyedia Anda sendiri, dibayar langsung ke penyedia · cloud: SMS sesuai harga pokok, atau kunci Anda sendiri'],
         ['Kode sumber', 'proprietary', 'terbuka (AGPL-3.0)'],
       ],
       foot: (date) => `Sumber: gohighlevel.com/pricing, diakses ${date}.`,
@@ -147,7 +148,7 @@ const pack: LandingPack = {
       message: 'White label di cloud mulai €199, mode SaaS self-hosted mulai $0. Di HighLevel, mode SaaS mulai $497 per bulan, dan aplikasi seluler white label menambah $497 lagi per bulan.',
       messageNote: 'Aplikasi bermerek kami adalah aplikasi web yang bisa dipasang (PWA) ditambah APK Android yang Anda buat sendiri, bukan aplikasi dari toko aplikasi. Mode SaaS (menjual kembali dengan paket dan Stripe Anda sendiri) tersedia di versi self-hosted, belum di cloud.',
       factsH2: 'Harga HighLevel menurut halaman harganya',
-      facts: ['Starter $97 per bulan: 3 subakun.', 'Unlimited $297 per bulan: subakun tanpa batas, penagihan ulang telepon dan email tanpa markup.', 'Agency Pro $497 per bulan: mode SaaS (menjual kembali dengan merek sendiri), penagihan ulang dengan markup.', 'Aplikasi seluler white label: tambahan $497 per bulan, atau di Enterprise (harga sesuai permintaan).', 'White label untuk aplikasi web desktop: dijelaskan di FAQ tanpa menyebut paket.'],
+      facts: ['Starter $97 per bulan: 3 subakun.', 'Unlimited $297 per bulan: subakun tanpa batas, penagihan ulang telepon dan email tanpa markup.', 'Founder $497 per bulan: mode SaaS (menjual kembali dengan merek sendiri), penagihan ulang dengan markup.', 'Aplikasi seluler white label: tambahan $497 per bulan, atau di Enterprise (harga sesuai permintaan).'],
       importH2: 'Impor dari HighLevel',
       cta: 'Buka demo langsung',
     },
@@ -384,7 +385,7 @@ const pack: LandingPack = {
         ['palette', 'Desain Anda, sampai ke ikonnya', `${n.themes} tema, masing-masing terang dan gelap, warna aksen apa pun, ${n.iconPacks} paket ikon, logo Anda, dan domain login Anda. White label penuh untuk agensi.`],
         ['cap', 'Akademi langsung di dalam aplikasi', `${A.chapters} bab dan lebih dari ${A.tours} tur modul yang memandu Anda di tampilan aslinya, plus perusahaan latihan dan buku panduan yang bisa dicetak.`],
         ['code', '100% terbuka, 100% bisa disesuaikan', 'Semua fitur ada di repositori dengan lisensi AGPL-3.0. Tidak ada edisi enterprise. Tambahkan modul Anda sendiri dan hubungkan apa pun lewat REST API, webhook, dan MCP.'],
-        ['flag', 'Dua belas bahasa, GDPR, faktur elektronik', 'Catatan persetujuan, double opt-in, akses dan penghapusan data sesuai GDPR, XRechnung dan ZUGFeRD, SEPA, dan ekspor DATEV – dibuat untuk bisnis di Jerman, Austria, dan Swiss.'],
+        ['flag', `${LANG_COUNT} bahasa, GDPR, faktur elektronik`, 'Catatan persetujuan, double opt-in, akses dan penghapusan data sesuai GDPR, XRechnung dan ZUGFeRD, SEPA, dan ekspor DATEV – dibuat untuk bisnis di Jerman, Austria, dan Swiss.'],
       ],
     },
     looks: { h2: 'Pelajari, sesuaikan, pakai di mana saja', more: 'Selengkapnya' },
@@ -592,7 +593,7 @@ const pack: LandingPack = {
     ],
   },
   whySwitch: {
-    highlevel: '{b} mencakup inti HighLevel: CRM, pipeline, funnel, email, SMS, WhatsApp, kalender, kursus, komunitas, snapshot, dan white label – serta mode SaaS jika Anda memakai server sendiri. Anda juga mendapat hal-hal yang tidak dicantumkan HighLevel: open source, self-hosting, hosting di Frankfurt, XRechnung/ZUGFeRD, penomoran sesuai GoBD, DATEV, SEPA tanpa Stripe, helpdesk dengan SLA, dan proyek dengan Gantt. White label di cloud seharga €199, bukan $497 seperti Agency Pro, dan agen AI tidak dikenai biaya tambahan karena kunci AI Anda sendiri bisa dipakai. Jika Anda membutuhkan telepon hosted dengan penagihan ulang, aplikasi di toko aplikasi dengan merek Anda, atau marketplace yang besar, saat ini HighLevel lebih cocok untuk Anda.',
+    highlevel: '{b} mencakup inti HighLevel: CRM, pipeline, funnel, email, SMS, WhatsApp, kalender, kursus, komunitas, snapshot, dan white label – serta mode SaaS jika Anda memakai server sendiri. Anda juga mendapat hal-hal yang tidak dicantumkan HighLevel: open source, self-hosting, hosting di Frankfurt, XRechnung/ZUGFeRD, penomoran sesuai GoBD, DATEV, SEPA tanpa Stripe, helpdesk dengan SLA, dan proyek dengan Gantt. White label di cloud seharga €199, bukan $297 seperti Unlimited, dan agen AI tidak dikenai biaya tambahan karena kunci AI Anda sendiri bisa dipakai. Jika Anda membutuhkan telepon hosted dengan penagihan ulang, aplikasi di toko aplikasi dengan merek Anda, atau marketplace yang besar, saat ini HighLevel lebih cocok untuk Anda.',
     hubspot: 'HubSpot kuat di CRM B2B, tetapi makin mahal dengan setiap pengguna dan setiap kontak marketing; Professional mulai $890 per bulan, dan objek kustom hanya ada di Enterprise. {b} menyediakan objek kustom, alur kerja, skor prospek, uji A/B, WhatsApp, dan perencanaan media sosial sejak paket Solo, pengguna tanpa batas mulai €99,99, dan tanpa jenjang kontak – plus funnel, kursus, komunitas, faktur sesuai hukum Jerman, SEPA, dan subakun agensi. HubSpot unggul dalam ekosistem, kematangan untuk perusahaan besar, dan telepon hosted; pusat data di Frankfurt juga ditawarkannya.',
     activecampaign: 'ActiveCampaign adalah aplikasi otomatisasi email yang matang; harganya naik di setiap jenjang kontak, sedangkan pipeline CRM, SMS, dan WhatsApp dikenai biaya tambahan. {b} mencakup otomatisasi email, CRM, SMS lewat penyedia Anda, dan WhatsApp tanpa biaya tambahan, plus situs web, funnel, kursus, reservasi, faktur, dan fitur agensi. Namun, katalog integrasi ActiveCampaign yang besar masih menjadi kelebihannya saat ini.',
     clickfunnels: 'ClickFunnels adalah aplikasi funnel dan toko online berbahasa Inggris yang tidak menyebutkan hosting di UE maupun perjanjian pemrosesan data; ruang kerja, kontak, dan anggota tim dibatasi per paket, sedangkan otomatisasi dan API baru tersedia mulai $197. {b} menawarkan funnel, uji A/B, kursus, dan komunitas dalam bahasa Jerman, di-hosting di Frankfurt, plus CRM lengkap, SMS, WhatsApp, helpdesk, faktur sesuai hukum Jerman, subakun tanpa batas, dan white label. Saat ini fitur toko ClickFunnels lebih matang.',
@@ -607,7 +608,7 @@ const pack: LandingPack = {
   whyWaitlist: {
     highlevel: [
       ['open source, self-hosting, hosting di Frankfurt, XRechnung', 'open source, self-hosting di server Anda sendiri, XRechnung'],
-      ['White label di cloud seharga €199, bukan $497 seperti Agency Pro', 'White label tidak dikenai biaya tambahan di server sendiri, bukan $497 seperti Agency Pro (di cloud direncanakan €199)'],
+      ['White label di cloud seharga €199, bukan $297 seperti Unlimited', 'White label tidak dikenai biaya tambahan di server sendiri, bukan $297 seperti Unlimited (di cloud direncanakan €199)'],
     ],
     hubspot: [['sejak paket Solo, pengguna tanpa batas mulai €99,99, dan tanpa jenjang kontak', 'tanpa biaya tambahan, pengguna tanpa batas tanpa biaya per pengguna, dan tanpa jenjang kontak']],
     clickfunnels: [['dalam bahasa Jerman, di-hosting di Frankfurt, plus', 'dalam bahasa Jerman, di server Anda sendiri di UE, plus']],

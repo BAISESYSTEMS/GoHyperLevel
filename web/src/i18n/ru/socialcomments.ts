@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** Russian – socialcomments. */
+export default {
+  'Abbrechen': 'Отмена',
+  'Antwort veröffentlicht': 'Ответ опубликован',
+  'Antworten': 'Ответить',
+  'Ausblenden': 'Скрыть',
+  'Ausgeblendet': 'Скрыто',
+  'Beitrag öffnen': 'Открыть пост',
+  'Einblenden': 'Показать',
+  'Erst oben eine Seite verbinden.': 'Сначала подключите страницу выше.',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'Facebook и Instagram (Meta-Webhook: Page «feed», Instagram «comments»)',
+  'Gespeichert': 'Сохранено',
+  'KI-Vorschlag': 'Предложение ИИ',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': 'Нет активного подключения LinkedIn в разделе Приложения → Nango.',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': 'Нет активного подключения YouTube в разделе Приложения → Nango.',
+  'Kommentare im Posteingang': 'Комментарии во входящих',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': 'Комментарии под вашими постами попадают в Диалоги как канал «Комментарии» – с публичным ответом, скрытием и предложением ИИ.',
+  'LinkedIn-Organisation': 'Организация LinkedIn',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'Страница компании в LinkedIn (через Nango, каждые 15 минут)',
+  'Organisations-ID, z. B. 12345678': 'ID организации, напр. 12345678',
+  'Schreibe…': 'Пишем…',
+  'Sende…': 'Отправка…',
+  'Wieder sichtbar': 'Снова видно',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube (через подключение Nango, каждые 15 минут)',
+  'Zuletzt abgerufen {when}': 'Последняя загрузка: {when}',
+  'ausgeblendet': 'скрыто',
+  'Öffentlich antworten': 'Ответить публично',
+  'Öffentlich beantwortet {when}': 'Публичный ответ дан {when}',
+  'Öffentliche Antwort unter dem Kommentar …': 'Публичный ответ под комментарием …',
+  'Öffentliche Antwort': 'Публичный ответ',
+} satisfies Catalog;

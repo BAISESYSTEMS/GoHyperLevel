@@ -626,4 +626,5 @@ export default {
   'Farben': 'रंग',
   'Pinsel': 'ब्रश',
   '{n} live': '{n} लाइव',
+  'Hallo {{contact.first_name|du}},': 'नमस्ते {{contact.first_name|जी}},',
 } satisfies Catalog;

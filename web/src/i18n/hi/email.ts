@@ -25,7 +25,7 @@ export default {
   'Platzhalter einfügen': 'प्लेसहोल्डर जोड़ें',
   'Platzhalter einfügen…': 'प्लेसहोल्डर जोड़ें…',
   'Eigene Felder': 'कस्टम फ़ील्ड',
-  'Vorname (sonst „du“)': 'पहला नाम (नहीं तो “du”)',
+  'Vorname (sonst „du“)': 'पहला नाम (नहीं तो “जी”)',
   'Vorname': 'पहला नाम',
   'Nachname': 'उपनाम',
   'Adresse': 'पता',
@@ -195,4 +195,5 @@ export default {
   'Begrüßung neuer Kontakte mit drei nächsten Schritten': 'नए संपर्कों का स्वागत, तीन अगले कदमों के साथ',
   'Schlichter Brief': 'सादा पत्र',
   'Nur Text, wie eine persönliche E-Mail': 'केवल टेक्स्ट, निजी ईमेल की तरह',
+  '{{contact.first_name|du}}': '{{contact.first_name|जी}}',
 } satisfies Catalog;

@@ -16,6 +16,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { AddressInfo } from 'node:net';
 import { createApp } from '../server/core/app.js';
+import { UI_LANGS } from '../server/i18n/lang.js';
 import { MODULES } from '../server/modules/index.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -107,6 +108,21 @@ export async function loadCatalog(): Promise<Catalog> {
   }
 }
 
+/**
+ * The number and the names of the interface languages in the README and the translating guide, from `UI_LANGS`: a new language is
+ * named there without anybody editing a text.
+ */
+export function syncLanguages(text: string, langs: readonly string[] = UI_LANGS): string {
+  const names = new Intl.DisplayNames('en', { type: 'language' });
+  const own: Record<string, string> = { pt: 'Portuguese (Brazil)', zh: 'Chinese (simplified)', 'zh-Hant': 'Chinese (traditional)', nb: 'Norwegian' };
+  const list = (l: readonly string[]) => new Intl.ListFormat('en', { type: 'conjunction' }).format(l.map((x) => own[x] ?? names.of(x)!)).replace(', and ', ' and ');
+  return text
+    .replace(/UI in \d+ languages<\/b>/, `UI in ${langs.length} languages</b>`)
+    .replace(/The UI comes in \d+ languages/, `The UI comes in ${langs.length} languages`)
+    .replace(/The UI is available in \*\*[^*]+\*\*/, `The UI is available in **${list(langs)}**`)
+    .replace(/complete translations into [^:]+:/, `complete translations into ${list(langs.filter((l) => l !== 'de'))}:`);
+}
+
 type HandbookLang = string;
 
 /** The handbook files in every language: [path, text]. */
@@ -126,6 +142,7 @@ async function main() {
   const page = join(root, 'docs/workflow-actions.md');
   const wanted: [string, string][] = [
     [page, syncWorkflowLists(readFileSync(page, 'utf8'), await loadCatalog())],
+    ...['README.md', 'docs/translating.md'].map((f): [string, string] => [join(root, f), syncLanguages(readFileSync(join(root, f), 'utf8'))]),
     ...(await handbooks()),
   ];
   let stale = 0;

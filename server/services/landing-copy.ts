@@ -5,7 +5,7 @@
  */
 
 import { fromPacks } from './landing/index.js';
-import type { Lang } from './landing/langs.js';
+import { LANG_COUNT, type Lang } from './landing/langs.js';
 
 export type { Lang };
 
@@ -141,7 +141,7 @@ const de: Copy = {
     resultMix: (eur, n) => `Deine ${n} Tools: rund ${eur} im Monat`,
     mixFoot: (date, rate) => `Einstiegspreise laut Anbieter-Webseiten, Stand ${date}; Dollar-Preise umgerechnet zum EZB-Referenzkurs (1 € = ${rate} $).`,
     plan: 'Dein HighLevel-Tarif',
-    plans: { starter: 'Starter · 97 $ (3 Sub-Accounts)', unlimited: 'Unlimited · 297 $ (unbegrenzt Sub-Accounts)', pro: 'Agency Pro · 497 $ (SaaS-Modus)' },
+    plans: { starter: 'Starter · 97 $ (3 Sub-Accounts)', unlimited: 'Unlimited · 297 $ (unbegrenzt Sub-Accounts)', pro: 'Founder · 497 $ (SaaS-Modus)' },
     subs: 'Sub-Accounts',
     wlApp: 'White-Label-Mobile-App',
     wlAppHint: 'bei HighLevel 497 $ im Monat extra',
@@ -194,7 +194,7 @@ const de: Copy = {
       ['SEPA', 'Lastschrift-Mandate und Überweisungsdateien – auch ohne Stripe.'],
       ['DATEV', 'Buchungsstapel und Belege für deine Steuerberatung.'],
       ['Server in der EU', 'Selbst gehostet auf deinem Server, die Cloud läuft in Frankfurt am Main.'],
-      ['Zwölf Sprachen', 'Jede Person wählt ihre Sprache für die Oberfläche, von Deutsch und Englisch bis Japanisch und Arabisch – samt Touren, Handbuch und Workflow-Katalog.'],
+      [`${LANG_COUNT} Sprachen`, 'Jede Person wählt ihre Sprache für die Oberfläche, von Deutsch und Englisch bis Japanisch und Arabisch – samt Touren, Handbuch und Workflow-Katalog.'],
     ],
   },
   move: {
@@ -216,10 +216,10 @@ const de: Copy = {
     rows: [
       ['Einstieg', 'Starter: 97 $ (3 Sub-Accounts)', 'Selbst gehostet 0 € · Cloud Solo 49,99 €'],
       ['Unbegrenzt Sub-Accounts', 'Unlimited: 297 $', 'Selbst gehostet 0 € · Cloud Agentur 199 €'],
-      ['SaaS-Modus (Weiterverkauf unter eigener Marke)', 'Agency Pro: 497 $', 'Selbst gehostet 0 € · in der Cloud nicht enthalten'],
-      ['White-Label der Web-App', 'in den FAQ beschrieben, ohne Tarif-Angabe', 'Selbst gehostet 0 € · Cloud Agentur 199 €'],
+      ['SaaS-Modus (Weiterverkauf unter eigener Marke)', 'Founder: 497 $', 'Selbst gehostet 0 € · in der Cloud nicht enthalten'],
+      ['White-Label der Web-App', 'Unlimited: 297 $', 'Selbst gehostet 0 € · Cloud Agentur 199 €'],
       ['White-Label-Mobile-App', '497 $ Zusatz im Monat, oder im Enterprise-Tarif (Preis auf Anfrage)', 'teilweise – via PWA-Install mit deinem Namen und Icon (Android zusätzlich als APK), nicht in den App-Stores²'],
-      ['Telefon- und E-Mail-Weiterverrechnung', 'Unlimited ohne Aufschlag, Agency Pro mit Aufschlag', 'selbst gehostet: eigene Anbieter-Schlüssel, direkt beim Anbieter bezahlt · Cloud: SMS zum Selbstkostenpreis oder eigene Schlüssel'],
+      ['Telefon- und E-Mail-Weiterverrechnung', 'Unlimited ohne Aufschlag, Founder mit Aufschlag', 'selbst gehostet: eigene Anbieter-Schlüssel, direkt beim Anbieter bezahlt · Cloud: SMS zum Selbstkostenpreis oder eigene Schlüssel'],
       ['Quellcode', 'proprietär', 'offen (AGPL-3.0)'],
     ],
     foot: (date) => `Quelle: gohighlevel.com/pricing, abgerufen am ${date}.`,
@@ -233,7 +233,7 @@ const de: Copy = {
     message: 'White-Label in der Cloud ab 199 €, SaaS-Modus selbst gehostet ab 0 €. Bei HighLevel beginnt der SaaS-Modus bei 497 $ im Monat, die White-Label-Mobile-App kostet weitere 497 $ im Monat.',
     messageNote: 'Unsere gebrandete App ist eine installierbare Web-App (PWA) plus eine selbst gebaute Android-APK, keine App im Store. Den SaaS-Modus (Weiterverkauf mit eigenen Tarifen und eigenem Stripe) gibt es selbst gehostet, in der Cloud noch nicht.',
     factsH2: 'HighLevel-Preise laut Preisseite',
-    facts: ['Starter 97 $ im Monat: 3 Sub-Accounts.', 'Unlimited 297 $ im Monat: unbegrenzt Sub-Accounts, Telefon- und E-Mail-Weiterverrechnung ohne Aufschlag.', 'Agency Pro 497 $ im Monat: SaaS-Modus (Weiterverkauf unter eigener Marke), Weiterverrechnung mit Aufschlag.', 'White-Label-Mobile-App: 497 $ im Monat zusätzlich, oder im Enterprise-Tarif (Preis auf Anfrage).', 'White-Label der Desktop-Web-App: in den FAQ beschrieben, ohne Tarif-Angabe.'],
+    facts: ['Starter 97 $ im Monat: 3 Sub-Accounts.', 'Unlimited 297 $ im Monat: unbegrenzt Sub-Accounts, Telefon- und E-Mail-Weiterverrechnung ohne Aufschlag.', 'Founder 497 $ im Monat: SaaS-Modus (Weiterverkauf unter eigener Marke), Weiterverrechnung mit Aufschlag.', 'White-Label-Mobile-App: 497 $ im Monat zusätzlich, oder im Enterprise-Tarif (Preis auf Anfrage).'],
     importH2: 'Der HighLevel-Import',
     cta: 'Live-Demo öffnen',
   },
@@ -466,7 +466,7 @@ const en: Copy = {
     resultMix: (eur, n) => `Your ${n} tools: about ${eur} a month`,
     mixFoot: (date, rate) => `Entry prices per the vendors' websites, as of ${date}; dollar prices converted at the ECB reference rate (€1 = $${rate}).`,
     plan: 'Your HighLevel plan',
-    plans: { starter: 'Starter · $97 (3 sub-accounts)', unlimited: 'Unlimited · $297 (unlimited sub-accounts)', pro: 'Agency Pro · $497 (SaaS mode)' },
+    plans: { starter: 'Starter · $97 (3 sub-accounts)', unlimited: 'Unlimited · $297 (unlimited sub-accounts)', pro: 'Founder · $497 (SaaS mode)' },
     subs: 'Sub-accounts',
     wlApp: 'White-label mobile app',
     wlAppHint: '$497 a month extra at HighLevel',
@@ -519,7 +519,7 @@ const en: Copy = {
       ['SEPA', 'Direct debit mandates and transfer files, even without Stripe.'],
       ['DATEV', 'Booking batches and receipts for your tax advisor.'],
       ['Servers in the EU', 'Self-hosted on your own server, or in our cloud in Frankfurt am Main.'],
-      ['Twelve languages', 'Everyone picks their own interface language, from German and English to Japanese and Arabic. Tours, handbook and workflow catalogue included.'],
+      [`${LANG_COUNT} languages`, 'Everyone picks their own interface language, from German and English to Japanese and Arabic. Tours, handbook and workflow catalogue included.'],
     ],
   },
   move: {
@@ -541,10 +541,10 @@ const en: Copy = {
     rows: [
       ['Entry', 'Starter: $97 (3 sub-accounts)', 'Self-hosted $0 · Cloud Solo €49.99'],
       ['Unlimited sub-accounts', 'Unlimited: $297', 'Self-hosted $0 · Cloud Agency €199'],
-      ['SaaS mode (reselling under your own brand)', 'Agency Pro: $497', 'Self-hosted $0 · not part of the cloud'],
-      ['White-label web app', 'described in the FAQ, no plan named', 'Self-hosted $0 · Cloud Agency €199'],
+      ['SaaS mode (reselling under your own brand)', 'Founder: $497', 'Self-hosted $0 · not part of the cloud'],
+      ['White-label web app', 'Unlimited: $297', 'Self-hosted $0 · Cloud Agency €199'],
       ['White-label mobile app', '$497 a month add-on, or in Enterprise (price on request)', 'partly – via PWA install with your name and icon (Android also as an APK), not in the app stores²'],
-      ['Phone and email rebilling', 'Unlimited without markup, Agency Pro with markup', 'self-hosted: your own provider keys, paid to the provider directly · cloud: SMS at cost, or your own keys'],
+      ['Phone and email rebilling', 'Unlimited without markup, Founder with markup', 'self-hosted: your own provider keys, paid to the provider directly · cloud: SMS at cost, or your own keys'],
       ['Source code', 'proprietary', 'open (AGPL-3.0)'],
     ],
     foot: (date) => `Source: gohighlevel.com/pricing, retrieved ${date}.`,
@@ -558,7 +558,7 @@ const en: Copy = {
     message: 'White-label in the cloud from €199, SaaS mode self-hosted from $0. At HighLevel, SaaS mode starts at $497 a month, and the white-label mobile app costs another $497 a month.',
     messageNote: 'Our branded app is an installable web app (PWA) plus a self-built Android APK, not an app-store app. SaaS mode (reselling with your own plans and your own Stripe) is part of self-hosting, not of the cloud yet.',
     factsH2: "HighLevel's prices per its pricing page",
-    facts: ['Starter $97 a month: 3 sub-accounts.', 'Unlimited $297 a month: unlimited sub-accounts, phone and email rebilling without markup.', 'Agency Pro $497 a month: SaaS mode (reselling under your own brand), rebilling with markup.', 'White-label mobile app: $497 a month on top, or in Enterprise (price on request).', 'White-label of the desktop web app: described in the FAQ without naming a plan.'],
+    facts: ['Starter $97 a month: 3 sub-accounts.', 'Unlimited $297 a month: unlimited sub-accounts, phone and email rebilling without markup.', 'Founder $497 a month: SaaS mode (reselling under your own brand), rebilling with markup.', 'White-label mobile app: $497 a month on top, or in Enterprise (price on request).'],
     importH2: 'The HighLevel import',
     cta: 'Open the live demo',
   },

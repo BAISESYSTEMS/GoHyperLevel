@@ -265,4 +265,5 @@ export default {
   'Ungespeicherte Änderungen': 'Alterações não salvas',
   'Produkt (Kaufseite)': 'Produto (página de compra)',
   'Formular / Bestellformular': 'Formulário / formulário de pedido',
+  '{{contact.first_name|du}}': '{{contact.first_name|você}}',
 } satisfies Catalog;

@@ -195,4 +195,5 @@ export default {
   'Begrüßung neuer Kontakte mit drei nächsten Schritten': '新規コンタクトへの挨拶と、次の3ステップ',
   'Schlichter Brief': 'シンプルな手紙',
   'Nur Text, wie eine persönliche E-Mail': 'テキストのみ。個人宛てのメールのような形式',
+  '{{contact.first_name|du}}': '{{contact.first_name|お客様}}',
 } satisfies Catalog;

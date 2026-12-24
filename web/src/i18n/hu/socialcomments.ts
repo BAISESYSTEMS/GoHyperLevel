@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** Hungarian – socialcomments. */
+export default {
+  'Abbrechen': 'Mégse',
+  'Antwort veröffentlicht': 'Válasz közzétéve',
+  'Antworten': 'Válasz',
+  'Ausblenden': 'Elrejtés',
+  'Ausgeblendet': 'Elrejtve',
+  'Beitrag öffnen': 'Bejegyzés megnyitása',
+  'Einblenden': 'Megjelenítés',
+  'Erst oben eine Seite verbinden.': 'Először csatlakoztasson fent egy oldalt.',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'Facebook és Instagram (Meta-webhook: oldal „feed”, Instagram „comments”)',
+  'Gespeichert': 'Mentve',
+  'KI-Vorschlag': 'AI-javaslat',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': 'Nincs aktív LinkedIn-kapcsolat az Alkalmazások → Nango alatt.',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': 'Nincs aktív YouTube-kapcsolat az Alkalmazások → Nango alatt.',
+  'Kommentare im Posteingang': 'Hozzászólások a postaládában',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': 'A bejegyzéseik alatti hozzászólások „Hozzászólások” csatornaként a Beszélgetések közé kerülnek – nyilvános válasszal, elrejtéssel és AI-javaslattal.',
+  'LinkedIn-Organisation': 'LinkedIn-szervezet',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'LinkedIn céges oldal (Nangón keresztül, 15 percenként)',
+  'Organisations-ID, z. B. 12345678': 'Szervezetazonosító, pl. 12345678',
+  'Schreibe…': 'Írás…',
+  'Sende…': 'Küldés…',
+  'Wieder sichtbar': 'Újra látható',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube (Nango-kapcsolaton keresztül, 15 percenként)',
+  'Zuletzt abgerufen {when}': 'Utolsó lekérés: {when}',
+  'ausgeblendet': 'elrejtve',
+  'Öffentlich antworten': 'Nyilvános válasz',
+  'Öffentlich beantwortet {when}': 'Nyilvánosan megválaszolva: {when}',
+  'Öffentliche Antwort unter dem Kommentar …': 'Nyilvános válasz a hozzászólás alatt …',
+  'Öffentliche Antwort': 'Nyilvános válasz',
+} satisfies Catalog;

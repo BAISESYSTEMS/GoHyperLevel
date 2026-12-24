@@ -67,6 +67,7 @@ All variables are optional except `PGHL_BASE_URL`; much of it can also be set in
 | `PGHL_CLOUD_STRIPE_SECRET_KEY`, `PGHL_CLOUD_STRIPE_WEBHOOK_SECRET` | Cloud mode: the operator's Stripe access; taken over once as long as nothing is set under *Agency → SaaS → Settings* |
 | `PGHL_LANDING=1` | The project's public home page (gohyperlevel.com) at `/` (English), `/de`, `/vergleich`, `/vergleich/highlevel` and `/sitemap.xml` – only on its own address (`PGHL_BASE_URL`); every other domain (customer login, cloud subdomain) stays with the app. Default off: `/` is then the web app – [docs/landing.md](landing.md) |
 | `PGHL_LANDING_HOSTS` | Further hosts with the home page, comma-separated (e.g. `gohyperlevel.de`); its own address and its `www.` partner always belong to it |
+| `PGHL_LANDING_HL_EXTRA=1` | The longer comparison with HighLevel at `/vergleich/highlevel` (English, German, French, Portuguese, Spanish); off by default |
 | `PGHL_LANDING_IMPRESSUM_URL`, `PGHL_LANDING_PRIVACY_URL` | Legal notice and privacy policy of the home page when cloud mode is off (with cloud mode it links `/cloud/legal/impressum` and `/cloud/legal/datenschutz`) |
 
 ### AI
@@ -141,6 +142,8 @@ The script asks for the domain and the admin e-mail, generates a password and `P
 npm ci && npm run build
 PGHL_BASE_URL=https://crm.example.com PGHL_BEHIND_PROXY=1 npm start
 ```
+
+Since 1.1.0 the build needs about 3 GB of memory for Node alone, so plan for a server with at least 4 GB of RAM. Running HyperLevel needs far less: on a smaller server use the ready-made image (`docker compose pull && docker compose up -d`), nothing is built there.
 
 Put a reverse proxy with HTTPS in front (Caddy: `crm.example.com { reverse_proxy 127.0.0.1:4700 }`) and run it as a service (systemd, pm2).
 

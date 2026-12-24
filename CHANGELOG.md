@@ -1,10 +1,39 @@
 # Changelog
 
 All notable changes to HyperLevel (formerly GoHigh, then GoHyperLevel) are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions were `0.0.N` up to 0.0.43; from 1.0.44 on they are `1.0.N`, one step per
-production deploy. The Android app keeps its own version (`versionName` 1.0.x).
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions were `0.0.N` up to 0.0.43; from 1.0.44 to 1.0.83 they were `1.0.N`, one step per
+production deploy; 1.1.0 starts the next line. The Android app keeps its own version (`versionName` 1.0.x).
 
 ## [Unreleased]
+
+## [1.1.0] – 2026-12-24
+
+### Added
+- **Eighteen more languages, thirty in all:** Chinese (simplified and traditional), Ukrainian, Dutch, Polish, Swedish, Thai, Russian,
+  Danish, Vietnamese, Romanian, Hungarian, Czech, Greek, Norwegian, Hebrew, Persian and Bengali. The whole app, the guided tours and
+  the handbook, the workflow catalogue and the messages and data texts of the server are available in each of them (Einstellungen →
+  Mein Konto → Sprache). Hebrew and Persian run from right to left, like Arabic. The user guides in `docs/` are translated into Ukrainian and Chinese
+  (simplified); for the other sixteen they are in English for now. The translations were made with AI and checked by machine; native speakers have
+  not reviewed them yet, and corrections are welcome.
+- **The landing page (`PGHL_LANDING=1`) in the same thirty languages.** The number of languages on the page and in the README comes
+  from the list of languages. An optional longer comparison with HighLevel (`PGHL_LANDING_HL_EXTRA=1`) is available in English, German,
+  French, Portuguese and Spanish; it is off by default.
+- **The HyperLevel wordmark** in the sidebar, on the cloud pages and on the landing page. It only stands where the product shows its own name;
+  an agency's name and logo stay as they are.
+- **Team chat: `/task` and `/contact`** work next to `/aufgabe` and `/kontakt`.
+
+### Changed
+- **A missing first name in e-mails:** the suggested placeholder uses a word of your own language instead of the German "du".
+- **Not every language is updated with every release.** 21 languages get new texts each time, the other nine with the larger releases;
+  until then a new text appears there in English, never empty (`docs/translating.md`).
+- **Landing page:** everyone in the hero crowd smiles, and the HighLevel comparison shows the prices of 23 December 2026.
+- **README:** a calmer title picture and tour.
+- **Building from source needs more memory:** about 3 GB for Node, because of the thirty languages. `npm run build` now asks for it itself; with the
+  ready-made image nothing changes (`docs/self-hosting.md`).
+
+### Fixed
+- **The public demo shows the HyperLevel icon** when it is installed as an app, not a letter on a blue tile.
+- **Texts named chat commands that do not exist** in Spanish, Portuguese, Indonesian and Hindi.
 
 ## [1.0.83] – 2026-12-23
 

@@ -866,6 +866,9 @@ describe('team chat: slash commands /aufgabe and /kontakt', () => {
     expect(denied.status).toBe(403);
     expect(t.app.db.get(`SELECT COUNT(*) n FROM tasks WHERE title = 'Heimlich'`)!.n).toBe(0);
     // commands work in threads, and a text that only looks like one is just text
+    // the English names do the same
+    const en = await admin('POST', `/api/team-chat/channels/${ch.id}/messages`, { body: '/task Send the quote tomorrow' });
+    expect(en.data).toMatchObject({ command: 'aufgabe', task: { title: 'Send the quote' } });
     const th = await admin('POST', `/api/team-chat/channels/${ch.id}/messages`, { body: '/aufgabe Im Thread erledigen', thread_id: r.data.message.id });
     expect(th.data.message.thread_id).toBe(r.data.message.id);
     const path = await say(admin, ch.id, '/etc/hosts prüfen');

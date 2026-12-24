@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** Hebrew – socialcomments. */
+export default {
+  'Abbrechen': 'ביטול',
+  'Antwort veröffentlicht': 'התשובה פורסמה',
+  'Antworten': 'תשובה',
+  'Ausblenden': 'הסתרה',
+  'Ausgeblendet': 'הוסתר',
+  'Beitrag öffnen': 'פתיחת פוסט',
+  'Einblenden': 'הצגה',
+  'Erst oben eine Seite verbinden.': 'יש לחבר קודם דף למעלה.',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'Facebook ו-Instagram (Meta Webhook: דף „feed“,‏ Instagram „comments“)',
+  'Gespeichert': 'נשמר',
+  'KI-Vorschlag': 'הצעת AI',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': 'אין חיבור LinkedIn פעיל תחת Apps → Nango.',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': 'אין חיבור YouTube פעיל תחת Apps → Nango.',
+  'Kommentare im Posteingang': 'תגובות בתיבת ההודעות',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': 'תגובות לפוסטים שלכם מגיעות להתכתבויות כערוץ „תגובות“ – עם מענה ציבורי, הסתרה והצעת AI.',
+  'LinkedIn-Organisation': 'ארגון ב-LinkedIn',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'דף חברה ב-LinkedIn (דרך Nango, כל 15 דקות)',
+  'Organisations-ID, z. B. 12345678': 'מזהה ארגון, למשל 12345678',
+  'Schreibe…': 'בכתיבה…',
+  'Sende…': 'בשליחה…',
+  'Wieder sichtbar': 'שוב גלוי',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube (דרך חיבור Nango, כל 15 דקות)',
+  'Zuletzt abgerufen {when}': 'נמשך לאחרונה {when}',
+  'ausgeblendet': 'מוסתר',
+  'Öffentlich antworten': 'מענה פומבי',
+  'Öffentlich beantwortet {when}': 'נענה בפומבי {when}',
+  'Öffentliche Antwort unter dem Kommentar …': 'תשובה פומבית מתחת לתגובה …',
+  'Öffentliche Antwort': 'תשובה פומבית',
+} satisfies Catalog;

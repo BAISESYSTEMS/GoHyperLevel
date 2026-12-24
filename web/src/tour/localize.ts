@@ -51,7 +51,8 @@ const loads = new Map<string, Tracked>();
 /** The tour texts of a language that is loaded (`loadHandbook`); `undefined` for German. */
 export const handbookPack = (lang: string): HandbookPack | undefined => packs.get(lang);
 
-/** Loads a language's tour texts once. German has none to load. A file that does not load leaves the tours German until the page is reloaded. */
+/** Loads a language's tour texts once. German has none to load. A file that does not load leaves the tours German until the page is reloaded;
+ * a text it does not have is English (the build puts it there: scripts/i18n-english.ts). */
 export function loadHandbook(lang: string): Promise<void> {
   if (lang === 'de') return DONE;
   let p = loads.get(lang);
@@ -79,7 +80,7 @@ const german: Translate = (s) => s;
 const translateWith = (p: HandbookPack): Translate => {
   let f = fns.get(p);
   if (!f) {
-    f = (s: string) => p.texts[s] ?? s;
+    f = (s: string) => p.texts[s] ?? packs.get('en')?.texts[s] ?? s;
     fns.set(p, f);
   }
   return f;

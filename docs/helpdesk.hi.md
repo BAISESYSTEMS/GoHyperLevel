@@ -1,4 +1,4 @@
-[English](helpdesk.md) · [Deutsch](helpdesk.de.md) · [Español](helpdesk.es.md) · [Français](helpdesk.fr.md) · [Português](helpdesk.pt.md) · [Italiano](helpdesk.it.md) · [Türkçe](helpdesk.tr.md) · [Bahasa Indonesia](helpdesk.id.md) · **हिन्दी** · [日本語](helpdesk.ja.md) · [한국어](helpdesk.ko.md) · [العربية](helpdesk.ar.md)
+[English](helpdesk.md) · [Deutsch](helpdesk.de.md) · [Español](helpdesk.es.md) · [Français](helpdesk.fr.md) · [Português](helpdesk.pt.md) · [Italiano](helpdesk.it.md) · [Türkçe](helpdesk.tr.md) · [Bahasa Indonesia](helpdesk.id.md) · **हिन्दी** · [日本語](helpdesk.ja.md) · [한국어](helpdesk.ko.md) · [العربية](helpdesk.ar.md) · [Українська](helpdesk.uk.md) · [简体中文](helpdesk.zh.md)
 
 <a id="service-tickets-slas-knowledge-base-surveys--health-score"></a>
 # सर्विस: टिकट, SLA, नॉलेज बेस, सर्वे और हेल्थ स्कोर

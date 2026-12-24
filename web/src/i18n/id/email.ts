@@ -25,7 +25,7 @@ export default {
   'Platzhalter einfügen': 'Sisipkan placeholder',
   'Platzhalter einfügen…': 'Sisipkan placeholder…',
   'Eigene Felder': 'Bidang kustom',
-  'Vorname (sonst „du“)': 'Nama depan (jika kosong “du”)',
+  'Vorname (sonst „du“)': 'Nama depan (jika kosong “Kakak”)',
   'Vorname': 'Nama depan',
   'Nachname': 'Nama belakang',
   'Adresse': 'Alamat',
@@ -195,4 +195,5 @@ export default {
   'Begrüßung neuer Kontakte mit drei nächsten Schritten': 'Sambutan untuk kontak baru dengan tiga langkah berikutnya',
   'Schlichter Brief': 'Surat sederhana',
   'Nur Text, wie eine persönliche E-Mail': 'Hanya teks, seperti email pribadi',
+  '{{contact.first_name|du}}': '{{contact.first_name|Kakak}}',
 } satisfies Catalog;

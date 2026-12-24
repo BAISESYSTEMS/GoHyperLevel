@@ -195,4 +195,5 @@ export default {
   'Begrüßung neuer Kontakte mit drei nächsten Schritten': 'Boas-vindas a novos contatos com três próximos passos',
   'Schlichter Brief': 'Carta simples',
   'Nur Text, wie eine persönliche E-Mail': 'Só texto, como um e-mail pessoal',
+  '{{contact.first_name|du}}': '{{contact.first_name|você}}',
 } satisfies Catalog;
