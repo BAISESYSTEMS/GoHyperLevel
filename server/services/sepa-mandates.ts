@@ -285,7 +285,7 @@ export function createMandate(app: App, loc: string, body: Record<string, any>, 
     updated_at: t,
   };
   app.db.insert('sepa_mandates', row);
-  logActivity(app, loc, c.id, 'sepa.mandate', `SEPA-Mandat ${ref} erfasst (${SCHEME_LABELS[scheme]}, ${KIND_LABELS[kind].toLowerCase()})`);
+  logActivity(app, loc, c.id, 'sepa.mandate', kind === 'RCUR' ? `SEPA-Mandat ${ref} erfasst (${SCHEME_LABELS[scheme]}, wiederkehrend)` : `SEPA-Mandat ${ref} erfasst (${SCHEME_LABELS[scheme]}, einmalig)`);
   app.events.emit(loc, 'sepa.mandate_signed', { contactId: c.id, mandate: { id: row.id, reference: ref, scheme, kind, source: row.source } });
   return mustMandate(app, loc, row.id);
 }
@@ -383,7 +383,12 @@ export function endMandate(app: App, loc: string, mandateId: string, status: 're
   if (['revoked', 'used', 'final'].includes(m.status) && status === 'revoked') throw new HttpError(409, 'Dieses Mandat ist schon beendet');
   const t = now();
   app.db.run(`UPDATE sepa_mandates SET status = ?, ended_at = ?, end_reason = ?, capture_token = CASE WHEN ? = 'revoked' THEN NULL ELSE capture_token END, updated_at = ? WHERE id = ?`, status, t, clip(reason, 300), status, t, m.id);
-  if (m.contact_id) logActivity(app, loc, m.contact_id, 'sepa.mandate', `SEPA-Mandat ${m.reference} ${status === 'revoked' ? 'widerrufen' : 'gesperrt'}${reason ? `: ${clip(reason, 120)}` : ''}`);
+  const why = clip(reason, 120);
+  const text =
+    status === 'revoked'
+      ? why ? `SEPA-Mandat ${m.reference} widerrufen: ${why}` : `SEPA-Mandat ${m.reference} widerrufen`
+      : why ? `SEPA-Mandat ${m.reference} gesperrt: ${why}` : `SEPA-Mandat ${m.reference} gesperrt`;
+  if (m.contact_id) logActivity(app, loc, m.contact_id, 'sepa.mandate', text);
   return mustMandate(app, loc, m.id);
 }
 

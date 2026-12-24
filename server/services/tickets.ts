@@ -538,7 +538,7 @@ export function updateTicket(app: App, locationId: string, ticketId: string, pat
   for (const [type, data] of emits) app.events.emit(locationId, type, { contactId: next.contact_id, ticketId: next.id, ticket: brief, ...data });
   if (upd.owner_id && upd.owner_id !== t.owner_id && upd.owner_id !== actor.userId) notifyOwner(app, locationId, upd.owner_id, next, 'Ticket an dich zugewiesen');
   if (next.contact_id && upd.status_kind && upd.status_kind !== t.status_kind && (upd.status_kind === 'resolved' || upd.status_kind === 'closed')) {
-    logActivity(app, locationId, next.contact_id, 'ticket.resolved', `Ticket #${next.number} ${upd.status_kind === 'closed' ? 'geschlossen' : 'gelöst'}`, { ticketId: next.id });
+    logActivity(app, locationId, next.contact_id, 'ticket.resolved', upd.status_kind === 'closed' ? `Ticket #${next.number} geschlossen` : `Ticket #${next.number} gelöst`, { ticketId: next.id });
   }
   return next;
 }

@@ -279,7 +279,16 @@ export const voiceOutboundModule: Module = {
       if (!db.run(`UPDATE voice_ai_outbound SET status = CASE WHEN status = 'failed' THEN 'failed' ELSE 'done' END, result = ?, summary = COALESCE(NULLIF(?, ''), summary), session_id = COALESCE(?, session_id), ended_at = ? WHERE id = ? AND ended_at IS NULL`, result, extra.summary ?? '', extra.sessionId ?? null, now(), o.id).changes) return;
       const g = GOALS[o.goal] ?? GOALS.qualify;
       // Answered calls get the agent's note with transcript and summary (voice-ai); the other results a line of their own.
-      if (o.contact_id && (result === 'no_answer' || result === 'voicemail')) logActivity(app, o.location_id, o.contact_id, `voice_ai_call.${result}`, `KI-Anruf (${g.label}): ${RESULTS[result]}${o.error ? ` – ${o.error}` : ''}`);
+      if (o.contact_id && (result === 'no_answer' || result === 'voicemail'))
+        logActivity(
+          app,
+          o.location_id,
+          o.contact_id,
+          `voice_ai_call.${result}`,
+          result === 'voicemail'
+            ? o.error ? `KI-Anruf (${g.label}): Mailbox – ${o.error}` : `KI-Anruf (${g.label}): Mailbox`
+            : o.error ? `KI-Anruf (${g.label}): Nicht erreicht – ${o.error}` : `KI-Anruf (${g.label}): Nicht erreicht`,
+        );
       app.events.emit(o.location_id, `voice_ai_call.${result}`, { contactId: o.contact_id ?? undefined, outboundId: o.id, callId: o.call_id, goal: o.goal, result, summary: extra.summary ?? '', outcome: extra.outcome ?? '', appointmentId: extra.appointmentId ?? null, workflowId: o.workflow_id, runId: o.run_id });
     };
 

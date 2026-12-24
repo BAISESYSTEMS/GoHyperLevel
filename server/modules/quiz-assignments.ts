@@ -247,7 +247,7 @@ export const quizAssignmentsModule: Module = {
       db.run('UPDATE assignment_submissions SET status = ?, feedback = ?, reviewer = ?, reviewed_at = ? WHERE id = ?', status, feedback, by, now(), s.id);
       const course = getCourse(app, a.location_id, a.course_id);
       if (status === 'passed') completeLesson(app, s.enrollment_id, a.lesson_id);
-      logActivity(app, a.location_id, s.contact_id, 'assignment.reviewed', `Aufgabe „${a.title}“: ${status === 'passed' ? 'bestanden' : status === 'failed' ? 'nicht bestanden' : 'bitte überarbeiten'}`);
+      logActivity(app, a.location_id, s.contact_id, 'assignment.reviewed', status === 'passed' ? `Aufgabe „${a.title}“: bestanden` : status === 'failed' ? `Aufgabe „${a.title}“: nicht bestanden` : `Aufgabe „${a.title}“: bitte überarbeiten`);
       app.events.emit(a.location_id, 'assignment.reviewed', { contactId: s.contact_id, assignmentId: a.id, courseId: a.course_id, assignment: { id: a.id, title: a.title }, course: { id: a.course_id, title: course?.title ?? '' }, status, feedback, attempt: s.attempt_no, submissionId: s.id });
       auditLog(app, ctx, a.location_id, 'assignment.review', `Aufgabe „${a.title}“ bewertet: ${status}`, s.id, ctx ? undefined : by);
       void sendToContact(app, a.location_id, {

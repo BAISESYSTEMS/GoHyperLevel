@@ -188,7 +188,8 @@ export function grantAccess(app: App, locationId: string, courseId: string, cont
   }
   const enrollment = getEnrollment(app, courseId, contactId)!;
   if (changed) {
-    logActivity(app, locationId, contactId, 'course.enrolled', `Kurszugang „${course.title}“ ${changed === 'created' ? 'erhalten' : 'wieder freigeschaltet'} (${SOURCE_LABEL[source] ?? source})`);
+    const how = SOURCE_LABEL[source] ?? source;
+    logActivity(app, locationId, contactId, 'course.enrolled', changed === 'created' ? `Kurszugang „${course.title}“ erhalten (${how})` : `Kurszugang „${course.title}“ wieder freigeschaltet (${how})`);
     app.events.emit(locationId, 'course.enrolled', { contactId, courseId, course: { id: course.id, title: course.title, slug: course.slug }, source });
     if (course.access?.welcome_email) void sendWelcome(app, locationId, course, contactId);
   }
@@ -200,7 +201,7 @@ export function revokeAccess(app: App, locationId: string, courseId: string, con
   if (!cur || cur.status !== 'active' || cur.location_id !== locationId) return false;
   app.db.run(`UPDATE course_enrollments SET status = 'revoked', revoked_at = ? WHERE id = ?`, now(), cur.id);
   const course = getCourse(app, locationId, courseId);
-  logActivity(app, locationId, contactId, 'course.revoked', `Kurszugang „${course?.title ?? ''}“ entzogen${why ? ` (${why})` : ''}`);
+  logActivity(app, locationId, contactId, 'course.revoked', why ? `Kurszugang „${course?.title ?? ''}“ entzogen (${why})` : `Kurszugang „${course?.title ?? ''}“ entzogen`);
   app.events.emit(locationId, 'course.access_revoked', { contactId, courseId, course: course ? { id: course.id, title: course.title } : undefined });
   return true;
 }

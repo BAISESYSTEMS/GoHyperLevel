@@ -4,6 +4,7 @@ import { parseJson, parseRows } from '../core/db.js';
 import { HttpError, bad, notFound, num, str, text, type Ctx, clampLimit } from '../core/http.js';
 import { sliceTimer } from '../core/perf.js';
 import { id, normalizePhone, now } from '../core/util.js';
+import { localizeActivities } from '../i18n/activity-log.js';
 import { dataLang, localizeErrors } from '../i18n/data.js';
 import { contactName, getContact } from '../services/contacts.js';
 import { maskRow, permits, resolve, scopeClause, type Who } from '../services/record-access.js';
@@ -659,7 +660,7 @@ export const companiesModule: Module = {
       const contactIds = contacts.map((x) => x.record_id);
       const inList = contactIds.map(() => '?').join(',');
       const contactActs = contactIds.length
-        ? parseRows(db.all(`SELECT a.*, c.first_name, c.last_name, c.email FROM activities a JOIN contacts c ON c.id = a.contact_id WHERE a.location_id = ? AND a.contact_id IN (${inList}) ORDER BY a.created_at DESC LIMIT 150`, loc, ...contactIds), ['data'])
+        ? localizeActivities(parseRows(db.all(`SELECT a.*, c.first_name, c.last_name, c.email FROM activities a JOIN contacts c ON c.id = a.contact_id WHERE a.location_id = ? AND a.contact_id IN (${inList}) ORDER BY a.created_at DESC LIMIT 150`, loc, ...contactIds), ['data']), dataLang(ctx.req))
         : [];
       const own = S.activities(loc, 'company', c.id, 150);
       const notes = S.notes(loc, 'company', c.id);

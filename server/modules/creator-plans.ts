@@ -479,7 +479,9 @@ ${plans.map((x) => radio(x.id, x.name || planLabel(x, p.currency), `${x.name ? `
       if (!fresh) return { handled: 'duplicate' };
       if (surplus > 0) {
         const name = s.plan_name || planLabel(s, s.currency);
-        const text = `Ratenzahlung ${name}: Stripe hat ${money(amount, s.currency)} eingezogen, ${beyond ? `obwohl alle ${s.installments} Raten bezahlt sind` : `die Rate beträgt ${money(s.amount_cents, s.currency)}`} – ${money(surplus, s.currency)} nicht als Rate gebucht, bitte erstatten`;
+        const text = beyond
+          ? `Ratenzahlung ${name}: Stripe hat ${money(amount, s.currency)} eingezogen, obwohl alle ${s.installments} Raten bezahlt sind – ${money(surplus, s.currency)} nicht als Rate gebucht, bitte erstatten`
+          : `Ratenzahlung ${name}: Stripe hat ${money(amount, s.currency)} eingezogen, die Rate beträgt ${money(s.amount_cents, s.currency)} – ${money(surplus, s.currency)} nicht als Rate gebucht, bitte erstatten`;
         if (s.contact_id) logActivity(app, locationId, s.contact_id, 'payment_plan.overpaid', text);
         auditLog(app, undefined, locationId, 'payment_plan.overpaid', text, s.id);
         if (beyond) {
@@ -533,7 +535,13 @@ ${plans.map((x) => radio(x.id, x.name || planLabel(x, p.currency), `${x.name ? `
       const done = setPurchaseAccess(app, s.location_id, s.contact_id, s.product_id, tag, on, why);
       const state = on ? 'active' : s.on_default === 'revoke' ? 'revoked' : 'paused';
       db.run('UPDATE plan_subscriptions SET access = ?, updated_at = ? WHERE id = ?', state, now(), s.id);
-      logActivity(app, s.location_id, s.contact_id, on ? 'payment_plan.access_on' : 'payment_plan.access_off', `Zugang ${on ? 'fortgesetzt' : state === 'revoked' ? 'entzogen' : 'pausiert'} (${why})${done.length ? `: ${done.join(', ')}` : ''}`);
+      const what = done.join(', ');
+      const text = on
+        ? what ? `Zugang fortgesetzt (${why}): ${what}` : `Zugang fortgesetzt (${why})`
+        : state === 'revoked'
+          ? what ? `Zugang entzogen (${why}): ${what}` : `Zugang entzogen (${why})`
+          : what ? `Zugang pausiert (${why}): ${what}` : `Zugang pausiert (${why})`;
+      logActivity(app, s.location_id, s.contact_id, on ? 'payment_plan.access_on' : 'payment_plan.access_off', text);
     }
 
     /** A plan that Stripe gave up on (or the buyer ended): the setting decides what happens to the access. */
@@ -542,9 +550,10 @@ ${plans.map((x) => radio(x.id, x.name || planLabel(x, p.currency), `${x.name ? `
       const status = reason === 'canceled' ? 'canceled' : 'defaulted';
       db.run('UPDATE plan_subscriptions SET status = ?, defaulted_at = ?, default_reason = ?, updated_at = ? WHERE id = ?', status, now(), reason, now(), s.id);
       const cur = db.get<PlanSub>('SELECT * FROM plan_subscriptions WHERE id = ?', s.id)!;
-      if (cur.on_default !== 'keep' && cur.contact_id) setAccess(cur, false, `Ratenplan ${reason === 'canceled' ? 'beendet' : 'ausgefallen'}`);
+      if (cur.on_default !== 'keep' && cur.contact_id) setAccess(cur, false, reason === 'canceled' ? 'Ratenplan beendet' : 'Ratenplan ausgefallen');
       const after = db.get<PlanSub>('SELECT * FROM plan_subscriptions WHERE id = ?', s.id)!;
-      if (after.contact_id) logActivity(app, s.location_id, after.contact_id, 'payment_plan.defaulted', `Ratenzahlung ${reason === 'canceled' ? 'beendet' : 'ausgefallen'}: ${after.paid_count}/${after.installments} Raten bezahlt, ${money(Math.max(0, totalCents(after) - after.paid_cents), after.currency)} offen`);
+      const left = money(Math.max(0, totalCents(after) - after.paid_cents), after.currency);
+      if (after.contact_id) logActivity(app, s.location_id, after.contact_id, 'payment_plan.defaulted', reason === 'canceled' ? `Ratenzahlung beendet: ${after.paid_count}/${after.installments} Raten bezahlt, ${left} offen` : `Ratenzahlung ausgefallen: ${after.paid_count}/${after.installments} Raten bezahlt, ${left} offen`);
       auditLog(app, undefined, s.location_id, 'payment_plan.defaulted', `Ratenplan ${status} (${reason}, ${after.paid_count}/${after.installments}, Zugang ${after.access})`, s.id);
       app.events.emit(s.location_id, 'payment_plan.defaulted', eventData(after, { reason }));
       return true;

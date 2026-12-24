@@ -248,7 +248,8 @@ export const socialCommentsModule: Module = {
       // Blocked senders (inbox-spam): archived silently, no event.
       const claim = inboundGate(app, { locationId: loc, contactId, channel: CHANNEL });
       if (claim) return (claim.archive(conversationId, msg.id), true);
-      logActivity(app, loc, contactId, 'comment.received', `${label}: ${preview(c.text) || '(ohne Text)'}`);
+      const said = preview(c.text);
+      logActivity(app, loc, contactId, 'comment.received', said ? `${PLATFORM_LABEL[c.platform]}-Kommentar: ${said}` : `${PLATFORM_LABEL[c.platform]}-Kommentar: (ohne Text)`);
       app.events.emit(loc, 'message.inbound', { contactId, contact: getContact(app, loc, contactId), message: msg });
       app.events.emit(loc, TRIGGER, { contactId, commentId: row.id, platform: c.platform, text: c.text, postId: c.postId, permalink: c.permalink });
       return true;

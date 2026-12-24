@@ -13,10 +13,15 @@ import { makeTranslator, type Translator } from './translate.js';
  */
 export type DataLang = 'en' | 'es';
 
+/** What goes into a gap instead of its value. */
+export type Gap = (value: string, lang: DataLang) => string;
+
 /** One area's texts: the German text → its English and its Spanish version (same keys in both). */
 export interface DataDict {
   /** 'data': what fills the gaps of these texts is data (a contact's name, the value of a variable) and goes in as it is. */
   readonly values?: 'data';
+  /** With `values: 'data'`: the gaps that hold a word of the server after all, by German text and the number of the gap (`{v1}` is 1). */
+  readonly gaps?: Readonly<Record<string, Readonly<Record<number, Gap>>>>;
   readonly en: Readonly<Record<string, string>>;
   readonly es: Readonly<Record<string, string>>;
 }
@@ -27,16 +32,15 @@ export function dataLang(req: IncomingMessage | undefined): DataLang | null {
   return lang === 'en' || lang === 'es' ? lang : null;
 }
 
-const translators = new WeakMap<object, Translator>();
+const translators = new WeakMap<DataDict, Partial<Record<DataLang, Translator>>>();
 
 function translator(dict: DataDict, lang: DataLang): Translator {
-  const map = dict[lang];
-  let t = translators.get(map);
-  if (!t) {
-    t = makeTranslator(map as Record<string, string>, { keepValues: dict.values === 'data' });
-    translators.set(map, t);
-  }
-  return t;
+  const known = translators.get(dict) ?? {};
+  translators.set(dict, known);
+  return (known[lang] ??= makeTranslator(dict[lang] as Record<string, string>, {
+    keepValues: dict.values === 'data',
+    gap: dict.gaps && ((de, i, value) => dict.gaps?.[de]?.[i]?.(value, lang) ?? value),
+  }));
 }
 
 /** One text in the requested language (unchanged for German and for texts the dictionary does not know). */

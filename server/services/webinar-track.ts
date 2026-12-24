@@ -143,7 +143,7 @@ export function ctaClick(app: App, w: Webinar, reg: Registration, at = nowOf(app
   const first = !reg.cta_clicked_at;
   app.db.run('UPDATE webinar_registrations SET cta_clicked_at = COALESCE(cta_clicked_at, ?), cta_clicks = cta_clicks + 1 WHERE id = ?', at.toISOString(), reg.id);
   if (first) {
-    note(app, w, reg, 'webinar.cta_clicked', `Angebot im Webinar „${w.title}“ angeklickt${o.title ? `: ${o.title}` : ''}`, w.settings.tags.cta);
+    note(app, w, reg, 'webinar.cta_clicked', o.title ? `Angebot im Webinar „${w.title}“ angeklickt: ${o.title}` : `Angebot im Webinar „${w.title}“ angeklickt`, w.settings.tags.cta);
     emit(app, w, reg, 'webinar.cta_clicked', { offer: { title: o.title, url } });
   }
   return { url };

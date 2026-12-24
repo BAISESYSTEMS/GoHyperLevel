@@ -317,7 +317,7 @@ export const browserPhoneModule: Module = {
       db.insert('calls', { id: callId, location_id: loc.id, contact_id: contactId, sid: p.CallSid, direction: 'out', from_number: from, to_number: to, status: 'initiated', user_id: user.id, dialer_item_id: dialerItem, consent_announced: tel.s.record_outbound && tel.s.record_announce ? 1 : 0, started_at: t, updated_at: t });
       db.insert('phone_calls', { call_id: callId, location_id: loc.id, user_id: user.id, direction: 'out', agent_sid: p.CallSid, created_at: t, updated_at: t });
       syncMessage(app, getCall(callId)!);
-      if (contactId) logActivity(app, loc.id, contactId, 'call.started', `Anruf aus dem Browser von ${user.name}${tel.s.record_outbound ? ' (mit Aufzeichnung)' : ''}`);
+      if (contactId) logActivity(app, loc.id, contactId, 'call.started', tel.s.record_outbound ? `Anruf aus dem Browser von ${user.name} (mit Aufzeichnung)` : `Anruf aus dem Browser von ${user.name}`);
       return outgoingTwiml({
         callerId: from,
         number: to,

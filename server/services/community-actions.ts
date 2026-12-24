@@ -441,7 +441,7 @@ export function report(app: App, g: any, kind: 'post' | 'comment', target: any, 
     setHidden(app, kind, target, true, `${open} Meldungen`);
     hidden = true;
   }
-  if (r.changes) logActivity(app, g.location_id, contactId, 'community.report', `${kind === 'post' ? 'Beitrag' : 'Kommentar'} in „${g.name}“ gemeldet`);
+  if (r.changes) logActivity(app, g.location_id, contactId, 'community.report', kind === 'post' ? `Beitrag in „${g.name}“ gemeldet` : `Kommentar in „${g.name}“ gemeldet`);
   return { created: r.changes > 0, hidden };
 }
 
@@ -464,7 +464,7 @@ export function setBan(app: App, g: any, contactId: string, ban: boolean, opts: 
       app.db.run(`UPDATE community_comments SET status = 'hidden' WHERE group_id = ? AND contact_id = ?`, g.id, contactId);
       for (const p of posts) recount(app, p.post_id);
     }
-    logActivity(app, g.location_id, contactId, 'community.banned', `Aus Community-Gruppe „${g.name}“ ausgeschlossen${opts.reason ? ` (${opts.reason})` : ''}`);
+    logActivity(app, g.location_id, contactId, 'community.banned', opts.reason ? `Aus Community-Gruppe „${g.name}“ ausgeschlossen (${opts.reason})` : `Aus Community-Gruppe „${g.name}“ ausgeschlossen`);
   } else {
     app.db.run(`UPDATE community_members SET banned_at = NULL, ban_reason = '', banned_by = '' WHERE group_id = ? AND contact_id = ?`, g.id, contactId);
     logActivity(app, g.location_id, contactId, 'community.unbanned', `Sperre in Community-Gruppe „${g.name}“ aufgehoben`);

@@ -287,7 +287,7 @@ export const storeModule: Module = {
       const next = loadOrder(app, ctx.locationId, o.id);
       let mail: { status: string } | null = null;
       if (shipped) {
-        if (o.contact_id) logActivity(app, ctx.locationId, o.contact_id, 'store.order_shipped', `Bestellung ${o.number} versendet${tracking ? ` (${tracking})` : ''}`);
+        if (o.contact_id) logActivity(app, ctx.locationId, o.contact_id, 'store.order_shipped', tracking ? `Bestellung ${o.number} versendet (${tracking})` : `Bestellung ${o.number} versendet`);
         app.events.emit(ctx.locationId, 'store.order_shipped', { contactId: o.contact_id ?? undefined, orderId: o.id, order: event(next) });
         if (b.notify !== false && next.contact_id) mail = await shippedMail(next).catch((e) => ({ status: `failed: ${(e as Error).message}` }));
       }
@@ -440,7 +440,7 @@ export const storeModule: Module = {
       const amount = items.reduce((n, it) => n + (products.find((p) => p.id === it.product_id)?.net_cents ?? 0) * (Number(it.qty) || 1), 0);
       const recovery = `${app.baseUrl()}/store/${encodeURIComponent(storeKey(app, loc))}/checkout?cart=${encodeURIComponent(cart.id)}`;
       addTags(app, loc, contactId, [ABANDONED_TAG]);
-      logActivity(app, loc, contactId, 'checkout.abandoned', `Warenkorb im Online-Shop abgebrochen${first ? `: ${first.name}` : ''}`);
+      logActivity(app, loc, contactId, 'checkout.abandoned', first ? `Warenkorb im Online-Shop abgebrochen: ${first.name}` : 'Warenkorb im Online-Shop abgebrochen');
       app.events.emit(loc, 'checkout.abandoned', {
         contactId,
         productId: first?.id ?? '',

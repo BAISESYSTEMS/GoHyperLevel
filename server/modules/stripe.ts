@@ -287,13 +287,13 @@ export const stripeModule: Module = {
         if (inv.contact_id) logActivity(app, locationId, inv.contact_id, 'invoice.payment_mismatch', text);
       };
       if (isInvoice && amount !== undefined) {
-        const got = `Stripe-Zahlung über ${money(amount, currency)}`;
+        const got = money(amount, currency);
         if (currency !== String(inv.currency).toUpperCase() || !(amount > 0)) {
-          flag(`${got} passt nicht zu Rechnung ${inv.number} (${money(open, inv.currency)} offen) – nicht gebucht, bitte prüfen`);
+          flag(`Stripe-Zahlung über ${got} passt nicht zu Rechnung ${inv.number} (${money(open, inv.currency)} offen) – nicht gebucht, bitte prüfen`);
           return { handled: 'amount_mismatch', invoiceId: inv.id };
         }
         if (open <= 0) {
-          flag(`${got} für Rechnung ${inv.number}, auf der nichts mehr offen ist – nicht gebucht, bitte erstatten`);
+          flag(`Stripe-Zahlung über ${got} für Rechnung ${inv.number}, auf der nichts mehr offen ist – nicht gebucht, bitte erstatten`);
           return { handled: inv.status === 'paid' ? 'already_paid' : 'nothing_open', invoiceId: inv.id };
         }
         if (amount < open) {
@@ -303,7 +303,7 @@ export const stripeModule: Module = {
             if (e instanceof HttpError && e.status === 409) return { handled: 'already_paid', invoiceId: inv.id };
             throw e;
           }
-          flag(`${got} ist weniger als der offene Betrag ${money(open, inv.currency)} – als Teilzahlung gebucht, ${money(open - amount, inv.currency)} bleiben offen`);
+          flag(`Stripe-Zahlung über ${got} ist weniger als der offene Betrag ${money(open, inv.currency)} – als Teilzahlung gebucht, ${money(open - amount, inv.currency)} bleiben offen`);
           push(locationId, `Teilzahlung auf Rechnung ${inv.number}`, `${money(amount, currency)} über Stripe`, `/app/invoices/${inv.id}`);
           return { handled: 'invoice_partially_paid', invoiceId: inv.id };
         }

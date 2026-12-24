@@ -193,7 +193,7 @@ export const affiliatesModule: Module = {
         updated_at: now(),
       };
       db.insert('affiliates', row);
-      logActivity(app, p.location_id, contact.id, 'affiliate.created', `Affiliate im Programm „${p.name}“ (Code ${code}, ${status === 'active' ? 'aktiv' : 'wartet auf Freigabe'})`);
+      logActivity(app, p.location_id, contact.id, 'affiliate.created', status === 'active' ? `Affiliate im Programm „${p.name}“ (Code ${code}, aktiv)` : `Affiliate im Programm „${p.name}“ (Code ${code}, wartet auf Freigabe)`);
       app.events.emit(p.location_id, 'affiliate.created', { contactId: contact.id, affiliateId: row.id, programId: p.id, affiliate: { name: row.name, email, code, status, link: linkFor(p, row), portal: portalUrl(p) } });
       return row;
     }

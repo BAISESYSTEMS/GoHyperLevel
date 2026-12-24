@@ -89,6 +89,12 @@ function stateOf(app: App, t: Tenant) {
 
 const STATUS_TAG = { trial: TAG.trial, customer: TAG.customer, churn: TAG.churn } as const;
 
+/** The line in the contact's history; `change` says from which plan to which one. */
+function lifecycleText(what: string, plan: string, yearly: boolean, change: string): string {
+  if (yearly) return change ? `Cloud: ${what} – ${plan}, jährlich (${change})` : `Cloud: ${what} – ${plan}, jährlich`;
+  return change ? `Cloud: ${what} – ${plan}, monatlich (${change})` : `Cloud: ${what} – ${plan}, monatlich`;
+}
+
 export function syncTenant(app: App, tid: string, type: string, detail = '') {
   const loc = hqLocation(app);
   if (!loc) return;
@@ -119,7 +125,7 @@ export function syncTenant(app: App, tid: string, type: string, detail = '') {
     if (cur) updateOpportunity(app, loc, cur.id, { pipeline_id: p.id, stage_id: stage, value: s.monthly, name: `${t.name} · ${s.planName}` });
     else oppId = createOpportunity(app, loc, { pipeline_id: p.id, stage_id: stage, contact_id: contact.id, name: `${t.name} · ${s.planName}`, value: s.monthly, source: 'Cloud' }).id;
   }
-  logActivity(app, loc, contact.id, 'cloud.lifecycle', `Cloud: ${rule.label} – ${s.planName}, ${s.interval === 'year' ? 'jährlich' : 'monatlich'}${detail && type === 'plan_changed' ? ` (${detail})` : ''}`, { tenant: t.id, event: type });
+  logActivity(app, loc, contact.id, 'cloud.lifecycle', lifecycleText(rule.label, s.planName, s.interval === 'year', type === 'plan_changed' ? detail : ''), { tenant: t.id, event: type });
   app.db.run(
     `INSERT INTO cloud_hq_links (tenant_id, location_id, contact_id, opportunity_id, updated_at) VALUES (?, ?, ?, ?, ?)
      ON CONFLICT(tenant_id) DO UPDATE SET location_id = excluded.location_id, contact_id = excluded.contact_id, opportunity_id = excluded.opportunity_id, updated_at = excluded.updated_at`,

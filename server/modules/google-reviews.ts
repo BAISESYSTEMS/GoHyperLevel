@@ -157,7 +157,7 @@ export function storeGoogleReviews(app: App, locationId: string, list: ReviewInp
     );
   }
   for (const r of fresh) {
-    if (r.contact_id) logActivity(app, locationId, r.contact_id, 'google_review.received', `Google-Bewertung: ${stars(r.rating)}${r.text ? ` – ${r.text.slice(0, 80)}` : ''}`);
+    if (r.contact_id) logActivity(app, locationId, r.contact_id, 'google_review.received', r.text ? `Google-Bewertung: ${stars(r.rating)} – ${r.text.slice(0, 80)}` : `Google-Bewertung: ${stars(r.rating)}`);
     if (r.rating <= LOW_RATING) {
       db.run('UPDATE google_reviews SET notified = 1 WHERE id = ?', r.id);
       void notifyTeam(app, locationId, `Neue Google-Bewertung: ${r.rating}★ von ${r.author}`, `${r.author} hat ${r.rating} von 5 Sternen gegeben:\n\n${r.text || '(ohne Text)'}\n\nAuf Google antworten: ${r.link}\nAlle Bewertungen: ${app.baseUrl()}/app/reviews`);

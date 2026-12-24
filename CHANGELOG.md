@@ -10,9 +10,15 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
 - **`npm run i18n:check` finds texts shown without `t()`:** the new rule `raw` reports words the catalog does translate but a page
   prints as they are – between other values, as a label, in a toast or a tab.
 - **Texts of checks and workflow steps need their translations:** the tests read the messages of the e-invoice, SEO and accessibility
-  checks, of formulas, formatters and workflow steps from the source and fail when the English or Spanish one is missing.
+  checks, of formulas, formatters and workflow steps from the source and fail when the English or Spanish one is missing. The same
+  goes for the history of a contact.
 
 ### Fixed
+- **The history of a contact in your language:** in English and Spanish every entry in the "Activity" tab of a contact was still
+  German: tags, changed fields, calls, appointments, invoices, consents, courses and all the others. Entries from before are
+  translated too, also in the timeline of a company, which shows those of its contacts (its own entries are still German). Names,
+  tags and values people typed stay as they are, and so do the stored entries and the answers to API keys and MCP. German looks as
+  before.
 - **Checks, workflow runs and failed payments in your language:** in English and Spanish these texts of the server were still German:
   the options of workflow steps, errors of formulas and formatters, what each step of a run or test run did, the rules an e-invoice
   breaks and the check of a finalised invoice, the findings of the SEO and accessibility checks, the summary of a segment, the status

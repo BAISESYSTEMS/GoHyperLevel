@@ -116,7 +116,7 @@ export const adsGoogleLeadsModule: Module = {
         leadId, loc, contact.id, String(ctx.body?.form_id ?? '').slice(0, 60), String(ctx.body?.campaign_id ?? '').slice(0, 60), String(ctx.body?.gcl_id ?? '').slice(0, 200), test ? 1 : 0, now(),
       );
       db.run('UPDATE google_lead_hooks SET last_lead_at = ? WHERE location_id = ?', now(), loc);
-      logActivity(app, loc, contact.id, 'ads.lead', `Lead aus Google-Lead-Formular${test ? ' (Test)' : ''}`, { lead_id: leadId, form_id: ctx.body?.form_id, campaign_id: ctx.body?.campaign_id });
+      logActivity(app, loc, contact.id, 'ads.lead', test ? 'Lead aus Google-Lead-Formular (Test)' : 'Lead aus Google-Lead-Formular', { lead_id: leadId, form_id: ctx.body?.form_id, campaign_id: ctx.body?.campaign_id });
       try {
         app.services.attribution?.capture(undefined, loc, contact.id, 'lead_ad', { params: { utm_source: 'google', utm_medium: 'cpc', utm_campaign: String(ctx.body?.campaign_id ?? ''), gclid: String(ctx.body?.gcl_id ?? '') } });
       } catch {

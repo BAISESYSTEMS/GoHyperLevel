@@ -150,7 +150,11 @@ export function importLead(app: App, locationId: string, lead: any, source: 'web
       user_id: null,
       created_at: now(),
     });
-    logActivity(app, locationId, contact.id, 'ads.lead', `Lead aus ${organic ? 'Instant-Formular' : 'Anzeige'}${lead.campaign_name ? ` „${lead.campaign_name}“` : ''}`, { leadgen_id: leadId, form_id: key.form_id, campaign_id: key.campaign_id, ad_id: key.ad_id });
+    const campaign = lead.campaign_name;
+    const from = organic
+      ? campaign ? `Lead aus Instant-Formular „${campaign}“` : 'Lead aus Instant-Formular'
+      : campaign ? `Lead aus Anzeige „${campaign}“` : 'Lead aus Anzeige';
+    logActivity(app, locationId, contact.id, 'ads.lead', from, { leadgen_id: leadId, form_id: key.form_id, campaign_id: key.campaign_id, ad_id: key.ad_id });
     // The campaign (utm_campaign = its name) is what the attribution report and the ad report join on.
     try {
       app.services.attribution?.capture(undefined, locationId, contact.id, 'lead_ad', {

@@ -422,7 +422,7 @@ export const callIntelModule: Module = {
     function effects(r: IntelRow, s: IntelSettings) {
       const fresh = row(r.location_id, r.id)!;
       const loc = app.location(r.location_id)!;
-      if (fresh.contact_id && s.timeline && fresh.summary) logActivity(app, r.location_id, fresh.contact_id, 'call.summary', `Gesprächsauswertung: ${fresh.title || 'Gespräch'} – ${fresh.summary.slice(0, 220)}`, { intelId: fresh.id, callId: fresh.call_id, sentiment: fresh.sentiment?.overall ?? '' });
+      if (fresh.contact_id && s.timeline && fresh.summary) logActivity(app, r.location_id, fresh.contact_id, 'call.summary', fresh.title ? `Gesprächsauswertung: ${fresh.title} – ${fresh.summary.slice(0, 220)}` : `Gesprächsauswertung: Gespräch – ${fresh.summary.slice(0, 220)}`, { intelId: fresh.id, callId: fresh.call_id, sentiment: fresh.sentiment?.overall ?? '' });
       if (s.auto_tasks) fresh.action_items.forEach((a, i) => a.owner === 'agent' && makeTask(fresh, i, loc.timezone));
       // The call log and the conversation show the summary where nothing else was transcribed.
       if (fresh.call_id && fresh.summary) {

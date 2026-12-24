@@ -342,7 +342,8 @@ async function sendQuoteNow(app: App, loc: string, q0: QuoteRow, o: SendOpts): P
   }
   const out = getQuote(app, loc, q.id)!;
   if (first) {
-    logActivity(app, loc, q.contact_id, 'quote.sent', `Angebot ${out.number} „${out.title}“ ${deliver ? 'gesendet' : 'freigegeben'} (${centsToMoney(totals.total_cents, out.currency)})`, { quote_id: out.id });
+    const total = centsToMoney(totals.total_cents, out.currency);
+    logActivity(app, loc, q.contact_id, 'quote.sent', deliver ? `Angebot ${out.number} „${out.title}“ gesendet (${total})` : `Angebot ${out.number} „${out.title}“ freigegeben (${total})`, { quote_id: out.id });
     app.events.emit(loc, 'quote.sent', { contactId: q.contact_id, quote: eventQuote(out) });
   }
   return { quote: out, message };
@@ -373,7 +374,7 @@ export function declineQuote(app: App, q: QuoteRow, reason: string): void {
   if (!OPEN_STATUSES.includes(q.status)) throw new HttpError(409, 'Dieses Angebot kann nicht mehr beantwortet werden');
   const r = app.db.run(`UPDATE deal_quotes SET status = 'declined', declined_at = ?, decline_reason = ?, updated_at = ? WHERE id = ? AND status IN ('sent', 'viewed')`, now(), reason.slice(0, 1000), now(), q.id);
   if (!r.changes) throw new HttpError(409, 'Dieses Angebot kann nicht mehr beantwortet werden');
-  logActivity(app, q.location_id, q.contact_id, 'quote.declined', `Angebot ${q.number} abgelehnt${reason ? `: ${reason.slice(0, 120)}` : ''}`, { quote_id: q.id });
+  logActivity(app, q.location_id, q.contact_id, 'quote.declined', reason ? `Angebot ${q.number} abgelehnt: ${reason.slice(0, 120)}` : `Angebot ${q.number} abgelehnt`, { quote_id: q.id });
   void notifyTeam(app, q.location_id, `Angebot abgelehnt: ${q.number}`, `${q.title}\nGrund: ${reason || '–'}`);
   app.events.emit(q.location_id, 'quote.declined', { contactId: q.contact_id, quote: eventQuote({ ...q, status: 'declined' }), reason });
 }
@@ -534,7 +535,7 @@ export function invoicePaid(app: App, loc: string, invoiceId: string): void {
   const q = parse(app.db.get('SELECT * FROM deal_quotes WHERE location_id = ? AND invoice_id = ? AND paid_at IS NULL', loc, invoiceId));
   if (!q) return;
   app.db.run('UPDATE deal_quotes SET paid_at = ?, updated_at = ? WHERE id = ?', now(), now(), q.id);
-  logActivity(app, loc, q.contact_id, 'quote.paid', `${q.invoice_kind === 'partial' ? 'Anzahlung' : 'Rechnung'} zu Angebot ${q.number} bezahlt`, { quote_id: q.id });
+  logActivity(app, loc, q.contact_id, 'quote.paid', q.invoice_kind === 'partial' ? `Anzahlung zu Angebot ${q.number} bezahlt` : `Rechnung zu Angebot ${q.number} bezahlt`, { quote_id: q.id });
   app.events.emit(loc, 'quote.paid', { contactId: q.contact_id, quote: eventQuote(q) });
 }
 

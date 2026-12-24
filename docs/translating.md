@@ -15,6 +15,7 @@ page explains what is translated, how the language layer works, how to translate
 | The workflow catalogue: names, summaries, docs, fields and hints of every trigger and action, the categories | `server/i18n/workflow-catalog-en.ts`, `workflow-catalog-es.ts` | applied by `GET /api/workflow-catalog` for the web app (`server/i18n/workflow-catalog.ts`) |
 | The options of the select fields in that catalogue (`options: [['value', 'Text']]`: only the text, never the value), the buttons that add a line, the apps an action needs | `server/i18n/data/workflow-options.ts` | same route; a text it does not have comes from the catalogue's own dictionary |
 | What a workflow run did, step by step, and the test run | `server/i18n/data/workflow-log.ts` | stored in German, translated when the web app reads a run (`server/i18n/workflow-log.ts`) |
+| The history of a contact | `server/i18n/data/activities.ts`, words that fill a gap in `activity-words.ts` | stored in German, translated when the web app reads it (`server/i18n/activity-log.ts`); `tests/activity-i18n.test.ts` finds a sentence without a translation |
 | Every error message of the server (`{ error: … }`), also those of formulas and formatters and the rules of the e-invoice check | `server/i18n/errors-en.ts`, `errors-es.ts` | applied in `server/core/app.ts` for the web app; per route with `localizeErrors()` where such messages are part of an answer |
 | Texts the server sends as data: names and descriptions of the template galleries (boards, sites, emails, canvas, forms, agents, wiki, projects), the integration and connector catalogue, AI providers, models and effort levels, status and AI notices, calculators, the move assistant (*Umzug*), the workshop (*Werkstatt*), the built-in agent, lists of labels such as permission areas, ring strategies or quota levels (`labels.ts`), the findings of the SEO and accessibility checks (`site-checks.ts`), the summary of a segment (`segments.ts`), the check of a finalised invoice and the hint on a quote (`invoices.ts`), the history of a failed payment (`dunning.ts`), the dry run of a community import (`community-import.ts`), the reasons of a lead score (`lead-scoring.ts`) | `server/i18n/data/*.ts` | applied per route with `localizeData()` / `dataText()` (`server/i18n/data.ts`) for the web app |
 | The page and the error shown without a network | `web/public/sw.js` (`OFFLINE`) | the service worker has no catalog: it holds its few texts in every language |
@@ -122,8 +123,10 @@ export default {
   like texts, and a German one keeps the whole text German.
 - Write one whole sentence per case in the code (`ok ? 'Bedingung erfüllt' : 'Bedingung nicht erfüllt'`), not a sentence put
   together from German parts (`Bedingung ${ok ? '' : 'nicht '}erfüllt`). Only whole sentences can be translated.
-- Texts that are stored (a run's log, a note on a quote, the history of a case) are stored in German and translated when they
-  are read, so everybody sees them in their own language. What people typed is never translated.
+- Texts that are stored (a run's log, a note on a quote, the history of a case or a contact) are stored in German and translated
+  when they are read, so everybody sees them in their own language. What people typed is never translated.
+- `gaps` names the exceptions in a dictionary with `values: 'data'`: gaps that hold a word of the server after all. In
+  `Kontakt angelegt ({v0})` that is `manuell` or `CSV-Import`, while the source somebody typed stays as it is.
 - A page that calls `fetch` itself instead of `api` (uploads, streams) must send `'x-pghl-lang': getLocale()` too,
   or the server answers in German.
 

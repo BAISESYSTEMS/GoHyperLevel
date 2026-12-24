@@ -364,7 +364,7 @@ ${location.email ? `<p class="muted small">Fragen? <a href="mailto:${escapeHtml(
       if (!pr) return 'denied';
       if (pr.settings.cancel_mode === 'now') await stripeCall(app, f.p.l, 'DELETE', `/v1/subscriptions/${encodeURIComponent(subId)}`);
       else await stripeCall(app, f.p.l, 'POST', `/v1/subscriptions/${encodeURIComponent(subId)}`, { cancel_at_period_end: true });
-      note(f, 'canceled', `Abo über die Abo-Verwaltung gekündigt (${pr.settings.cancel_mode === 'now' ? 'sofort' : 'zum Laufzeitende'})`, subId);
+      note(f, 'canceled', pr.settings.cancel_mode === 'now' ? 'Abo über die Abo-Verwaltung gekündigt (sofort)' : 'Abo über die Abo-Verwaltung gekündigt (zum Laufzeitende)', subId);
       app.events.emit(f.p.l, 'billing.cancel_requested', { contactId: f.contact.id, subscription: subId, productId: pr.id, immediate: pr.settings.cancel_mode === 'now' });
       return 'canceled';
     });

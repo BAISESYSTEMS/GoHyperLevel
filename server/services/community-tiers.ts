@@ -508,7 +508,7 @@ export function endMembership(app: App, g: G, m: Membership, reason: string, opt
   }
   removeTags(app, g.location_id, contact.id, [memberTag(g, page), ...(tier ? [tierTag(tier)] : [])]);
   if (live) {
-    log(app, g, contact.id, 'community.left', `Community „${g.name}“ verlassen (${reason}${opts.by ? `, ${opts.by}` : ''})`);
+    log(app, g, contact.id, 'community.left', `Community „${g.name}“ verlassen (${opts.by ? `${reason}, ${opts.by}` : reason})`);
     app.events.emit(g.location_id, 'community.member_left', { contactId: contact.id, groupId: g.id, group: { id: g.id, name: g.name }, tier: tier ? { id: tier.id, name: tier.name } : null, reason });
   }
   return next;

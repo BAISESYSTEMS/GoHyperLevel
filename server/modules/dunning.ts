@@ -289,7 +289,7 @@ export const dunningModule: Module = {
         const done = setPurchaseAccess(app, c.location_id, c.contact_id, c.product_id, c.tag || purchaseTag(app, c.location_id, c.product_id), false, 'Zahlung fehlgeschlagen');
         db.run('UPDATE dunning_cases SET access_paused = 1 WHERE id = ?', c.id);
         access = 'paused';
-        logActivity(app, c.location_id, c.contact_id, 'dunning.access_paused', `Zugang pausiert (Zahlung für „${c.product_name}“ fehlgeschlagen)${done.length ? `: ${done.join(', ')}` : ''}`);
+        logActivity(app, c.location_id, c.contact_id, 'dunning.access_paused', done.length ? `Zugang pausiert (Zahlung für „${c.product_name}“ fehlgeschlagen): ${done.join(', ')}` : `Zugang pausiert (Zahlung für „${c.product_name}“ fehlgeschlagen)`);
       }
       const fresh = db.get<Case>('SELECT * FROM dunning_cases WHERE id = ?', c.id)!;
       caseEvent(fresh, 'final', `${why}; Zugang: ${access}`);
@@ -311,7 +311,7 @@ export const dunningModule: Module = {
       }
       const fresh = db.get<Case>('SELECT * FROM dunning_cases WHERE id = ?', c.id)!;
       caseEvent(fresh, 'recovered', `${via}${restored ? ', Zugang wieder aktiv' : ''}`);
-      if (c.contact_id) logActivity(app, c.location_id, c.contact_id, 'dunning.recovered', `Zahlung für „${c.product_name}“ ist eingegangen${restored ? ' – Zugang wieder aktiv' : ''}`);
+      if (c.contact_id) logActivity(app, c.location_id, c.contact_id, 'dunning.recovered', restored ? `Zahlung für „${c.product_name}“ ist eingegangen – Zugang wieder aktiv` : `Zahlung für „${c.product_name}“ ist eingegangen`);
       auditLog(app, undefined, c.location_id, 'dunning.recovered', `Fall gelöst (${via})`, c.id);
       app.events.emit(c.location_id, 'dunning.recovered', eventData(fresh, { access_restored: restored }));
     }
