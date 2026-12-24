@@ -97,7 +97,7 @@ export default {
   'Kanäle': 'Κανάλια',
   'Text': 'Κείμενο',
   'Veröffentlichen': 'Δημοσίευση',
-  'Als Entwurf – erst nach Freigabe in Postiz': 'Ως πρόχειρο – μόνο μετά από έγκριση στο Postiz',
+  'Als Entwurf – erst nach Freigabe im Social Planner': 'Ως πρόχειρο – μόνο μετά από έγκριση στο Social Planner',
   'Sofort veröffentlichen': 'Άμεση δημοσίευση',
   'Oder ein Ausdruck (optional)': 'Ή μια έκφραση (προαιρετικό)',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': 'Αν οριστεί, ισχύει μόνο η έκφραση – π.χ. contact.custom.budget > 1000 && \'vip\' in contact.tags',

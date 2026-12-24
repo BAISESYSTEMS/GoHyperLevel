@@ -90,6 +90,8 @@ Alle Variablen sind optional außer `PGHL_BASE_URL`; vieles lässt sich auch in 
 | `PGHL_GOOGLE_ADS_DEVELOPER_TOKEN`, `PGHL_GOOGLE_ADS_LOGIN_CUSTOMER_ID` | Optional: Developer-Token und Manager-Konto der Agentur für Google Ads; gespeicherte Werte gehen vor ([docs/ads-manager.md](ads-manager.md)) |
 | `PGHL_NANGO_URL`, `PGHL_NANGO_SECRET_KEY`, `PGHL_NANGO_WEBHOOK_KEY`, `PGHL_NANGO_CONNECT_URL`, `PGHL_NANGO_ALLOW_PRIVATE=1` | Optional: Nango-Zugang statt *Agentur → Integrationen → Nango* (ohne URL Nango Cloud; `ALLOW_PRIVATE` für `http://nango-server:3003` im Docker-Netz). Selbst gehostetes Nango: `docker compose --profile nango` – [deploy/nango/](../deploy/nango/README.md), [docs/nango.md](nango.md) |
 | `PGHL_POSTIZ_URL`, `PGHL_POSTIZ_KEY` | Optional: selbst gehostetes Postiz für den Social Planner, falls nicht unter *Agentur → Integrationen → Einrichtung* eingetragen ([Social Planner](#social-planner-postiz)) |
+| `PGHL_SOCIAL_PROVIDER` | Optional: `postiz` (Standard) oder `adaptlypost`, falls nicht unter *Agentur → Integrationen → Einrichtung* gewählt |
+| `PGHL_ADAPTLYPOST_KEY`, `PGHL_ADAPTLYPOST_WORKSPACE` | Optional: API-Schlüssel und Workspace-ID von [AdaptlyPost](https://adaptlypost.com) als Posting-Dienst, falls nicht unter *Agentur → Integrationen → Einrichtung* eingetragen ([Social Planner](#social-planner-postiz)) |
 | `PGHL_OPENSHORTS_URL`, `PGHL_OPENSHORTS_KEY` | Optional: OpenShorts für das Video-Studio, falls nicht unter *Agentur → Integrationen → Einrichtung* eingetragen ([Video-Studio](#video-studio-openshorts)) |
 | `PGHL_PUSH_CONTACT` | Kontaktadresse für Push-Dienste (Web Push/VAPID), z. B. `mailto:du@example.com` (Standard: E-Mail des ersten Admins) – siehe [App & Push](app.de.md) |
 | `PGHL_PUSH_MODE` | Native Mitteilungen der Apps: `relay` (Standard, über das Push-Relay des Betreibers), `own` (eigene FCM-/APNs-Schlüssel, für eigene Marken-Apps) oder `off` – siehe [Apps](apps.md#push) |
@@ -224,6 +226,8 @@ Der Social Planner veröffentlicht über ein selbst gehostetes [Postiz](https://
 3. Jeden Postiz-Kanal einem Sub-Account zuordnen. Verbindet ein Kunde im Social Planner selbst einen Kanal („+ Kanal verbinden“), wird der neue Kanal automatisch seinem Sub-Account zugeordnet.
 
 Kunden sehen nur ihre eigenen Kanäle und Posts, die Postiz-Adresse nur Agentur-Admins. Text-Posts für Video-Plattformen (YouTube, TikTok) und Newsletter (Listmonk) plant man weiter direkt in Postiz; Clips aus dem [Video-Studio](video-studio.de.md) gehen auch auf YouTube Shorts und TikTok. Postiz begrenzt das Anlegen von Posts (je nach Version 30–90 pro Stunde); Listen werden kurz zwischengespeichert.
+
+Statt Postiz kann [AdaptlyPost](https://adaptlypost.com) der Posting-Dienst sein (kein eigener Server nötig): unter **Agentur → Integrationen → Einrichtung** wählen oder `PGHL_SOCIAL_PROVIDER=adaptlypost`, `PGHL_ADAPTLYPOST_KEY` und optional `PGHL_ADAPTLYPOST_WORKSPACE` setzen. Details: [Social Planner](social-planner.de.md#adaptlypost-als-posting-dienst).
 
 ## Video-Studio (OpenShorts)
 

@@ -97,7 +97,7 @@ export default {
   'Kanäle': 'চ্যানেল',
   'Text': 'লেখা',
   'Veröffentlichen': 'প্রকাশ করুন',
-  'Als Entwurf – erst nach Freigabe in Postiz': 'খসড়া হিসেবে – Postiz-এ অনুমোদনের পরেই',
+  'Als Entwurf – erst nach Freigabe im Social Planner': 'খসড়া হিসেবে – Social Planner অনুমোদনের পরেই',
   'Sofort veröffentlichen': 'এখনই প্রকাশ করুন',
   'Oder ein Ausdruck (optional)': 'অথবা একটি এক্সপ্রেশন (ঐচ্ছিক)',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': 'সেট করলে শুধু এক্সপ্রেশনটিই গণ্য হবে – যেমন contact.custom.budget > 1000 && \'vip\' in contact.tags',

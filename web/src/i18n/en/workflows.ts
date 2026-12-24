@@ -113,7 +113,7 @@ export default {
   Kanäle: 'Channels',
   Text: 'Text',
   Veröffentlichen: 'Publish',
-  'Als Entwurf – erst nach Freigabe in Postiz': 'As a draft – only after approval in Postiz',
+  'Als Entwurf – erst nach Freigabe im Social Planner': 'As a draft – only after approval in the Social Planner',
   'Sofort veröffentlichen': 'Publish right away',
   'Oder ein Ausdruck (optional)': 'Or an expression (optional)',
   "Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && 'vip' in contact.tags": "When set, only the expression counts – e.g. contact.custom.budget > 1000 && 'vip' in contact.tags",

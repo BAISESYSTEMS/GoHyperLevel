@@ -97,7 +97,7 @@ export default {
   'Kanäle': 'القنوات',
   'Text': 'النص',
   'Veröffentlichen': 'نشر',
-  'Als Entwurf – erst nach Freigabe in Postiz': 'كمسودة – بعد الاعتماد في Postiz فقط',
+  'Als Entwurf – erst nach Freigabe im Social Planner': 'كمسودة – بعد الاعتماد في Social Planner فقط',
   'Sofort veröffentlichen': 'نشر فوري',
   'Oder ein Ausdruck (optional)': 'أو تعبير (اختياري)',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': 'عند تحديده، يُعتمد التعبير فقط – مثلًا contact.custom.budget > 1000 && \'vip\' in contact.tags',

@@ -97,7 +97,7 @@ export default {
   'Kanäle': 'Canaux',
   'Text': 'Texte',
   'Veröffentlichen': 'Publier',
-  'Als Entwurf – erst nach Freigabe in Postiz': 'En brouillon – seulement après validation dans Postiz',
+  'Als Entwurf – erst nach Freigabe im Social Planner': 'En brouillon – seulement après validation dans Social Planner',
   'Sofort veröffentlichen': 'Publier tout de suite',
   'Oder ein Ausdruck (optional)': 'Ou une expression (facultatif)',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': 'Si défini, seule l’expression compte – p. ex. contact.custom.budget > 1000 && \'vip\' in contact.tags',

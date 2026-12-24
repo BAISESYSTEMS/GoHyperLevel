@@ -2,7 +2,7 @@
 
 # Social Planner: Kunden-Freigabe und Evergreen-Kategorien
 
-Der Social Planner plant Posts für die Kanäle eines Sub-Accounts über eine selbst gehostete Postiz-Instanz (Einrichten unter *Agentur → Integrationen*, siehe [self-hosting.md](self-hosting.md) und [api.md](api.md)). Diese Seite beschreibt zwei Erweiterungen: die **Freigabe durch Kunden per Link** und **Evergreen-Kategorien**.
+Der Social Planner plant Posts für die Kanäle eines Sub-Accounts über eine selbst gehostete Postiz-Instanz oder [AdaptlyPost](#adaptlypost-als-posting-dienst) (Einrichten unter *Agentur → Integrationen*, siehe [self-hosting.md](self-hosting.md) und [api.md](api.md)). Diese Seite beschreibt zwei Erweiterungen: die **Freigabe durch Kunden per Link** und **Evergreen-Kategorien**.
 
 ## Freigabe durch Kunden (Magic-Link)
 
@@ -20,6 +20,26 @@ Der Social Planner plant Posts für die Kanäle eines Sub-Accounts über eine se
 - *Weitere Felder*: **Wiederverwenden** (Standard an) – sind alle Posts einmal erschienen, geht es von vorn los; aus: die Kategorie **pausiert**, wenn nichts Unbenutztes übrig ist. Dort stehen auch die nächsten Termine mit dem jeweiligen Post und *Kategorie löschen*.
 - Jeder Lauf wird protokolliert (letzte 50); ein Fehler (z. B. Planner nicht verbunden) steht an der Kategorie, der nächste Termin läuft trotzdem.
 - API: `GET|POST /api/social-queues`, `PATCH|DELETE /api/social-queues/:id` (`{name, integration_ids, slots: [{day: mon…sun, time: "HH:MM"}], recycle, active}`), `POST /api/social-queues/:id/items` (`{content}` oder `{items: [...]}`), `PATCH|DELETE /api/social-queues/:id/items/:item`, `GET /api/social-queues/:id/preview`, `POST /api/social-queues/:id/run`. MCP: `ghl_social_queues`, `ghl_social_queue_add`.
+
+## AdaptlyPost als Posting-Dienst
+
+Statt eines selbst gehosteten Postiz kannst du über [AdaptlyPost](https://adaptlypost.com) posten, einen gehosteten Dienst. Standard bleibt Postiz; ohne Umstellen ändert sich nichts.
+
+**Einrichten**
+
+1. In AdaptlyPost einen API-Schlüssel anlegen und die Social-Konten dort verbinden (HyperLevel listet sie nur).
+2. In HyperLevel **Agentur → Integrationen → Einrichtung**: *AdaptlyPost* wählen, Schlüssel und bei Bedarf die Workspace-ID eintragen, *Speichern & testen*. Der Schlüssel wird mit `GET /me` geprüft, verschlüsselt gespeichert und nie an den Browser zurückgegeben. Per Umgebung: `PGHL_SOCIAL_PROVIDER=adaptlypost`, `PGHL_ADAPTLYPOST_KEY`, `PGHL_ADAPTLYPOST_WORKSPACE` (siehe [self-hosting.md](self-hosting.md)).
+3. Jeden Kanal einem Sub-Account zuordnen, wie bei Postiz.
+
+**Nötige Berechtigungen des Schlüssels:** `accounts.read`, `posts.read`, `posts.draft`, `posts.schedule`, `posts.publish`, `media.upload`. Optional: `accounts.manage` (Kanal verbinden) und `analytics.read` (Statistiken). Die Karte zeigt fehlende Berechtigungen an.
+
+**Verhalten und Grenzen**
+
+- Entwürfe nutzen `saveAsDraft`, geplante Posts senden `scheduledAt` in der Zeitzone des Sub-Accounts; sofort gepostet wird nur dort, wo der Planner „Jetzt posten“ schon anbietet. Verlangt der AdaptlyPost-Workspace eine Freigabe, wird der Post dort zum Entwurf.
+- Unterstützt: X, LinkedIn, Facebook, Instagram, Threads, Bluesky, Mastodon, Telegram, Google Business, YouTube, TikTok, Pinterest. Andere Plattformen gelten als nicht unterstützt.
+- Medien kommen von diesem Server (Bilder bis 20 MB, Videos bis 512 MB) und werden über die Upload-Adressen von AdaptlyPost hochgeladen; Medien fremder Hosts werden abgelehnt.
+- Löschen entfernt den ganzen AdaptlyPost-Post; abgelehnt, wenn er auch zu Kanälen anderer Sub-Accounts gehört oder schon veröffentlicht ist.
+- Nicht gegen den Live-Dienst geprüft: Verbindungslinks, Statistiken und ob Entwürfe in Zeitraum-Listen erscheinen.
 
 ## Für Entwickler
 

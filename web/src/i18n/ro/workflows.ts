@@ -97,7 +97,7 @@ export default {
   'Kanäle': 'Canale',
   'Text': 'Text',
   'Veröffentlichen': 'Publică',
-  'Als Entwurf – erst nach Freigabe in Postiz': 'Ca ciornă – abia după aprobare în Postiz',
+  'Als Entwurf – erst nach Freigabe im Social Planner': 'Ca ciornă – abia după aprobare în Social Planner',
   'Sofort veröffentlichen': 'Publică imediat',
   'Oder ein Ausdruck (optional)': 'Sau o expresie (opțional)',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': 'Dacă e completată, contează doar expresia – de ex. contact.custom.budget > 1000 && \'vip\' in contact.tags',

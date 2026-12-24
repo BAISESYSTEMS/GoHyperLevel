@@ -97,7 +97,7 @@ export default {
   'Kanäle': 'Kanaler',
   'Text': 'Tekst',
   'Veröffentlichen': 'Udgiv',
-  'Als Entwurf – erst nach Freigabe in Postiz': 'Som kladde – først efter godkendelse i Postiz',
+  'Als Entwurf – erst nach Freigabe im Social Planner': 'Som kladde – først efter godkendelse i Social Planner',
   'Sofort veröffentlichen': 'Udgiv med det samme',
   'Oder ein Ausdruck (optional)': 'Eller et udtryk (valgfrit)',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': 'Når det er udfyldt, gælder kun udtrykket – f.eks. contact.custom.budget > 1000 && \'vip\' in contact.tags',

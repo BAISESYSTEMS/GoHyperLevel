@@ -97,7 +97,7 @@ export default {
   'Kanäle': '渠道',
   'Text': '文本',
   'Veröffentlichen': '发布',
-  'Als Entwurf – erst nach Freigabe in Postiz': '作为草稿，需在 Postiz 中审批后才发布',
+  'Als Entwurf – erst nach Freigabe im Social Planner': '作为草稿，需在 Social Planner 中审批后才发布',
   'Sofort veröffentlichen': '立即发布',
   'Oder ein Ausdruck (optional)': '或使用表达式（可选）',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': '设置后仅表达式生效，例如 contact.custom.budget > 1000 && \'vip\' in contact.tags',

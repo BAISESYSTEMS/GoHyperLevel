@@ -97,7 +97,7 @@ export default {
   'Kanäle': 'Kanallar',
   'Text': 'Metin',
   'Veröffentlichen': 'Yayınla',
-  'Als Entwurf – erst nach Freigabe in Postiz': 'Taslak olarak, ancak Postiz\'de onaylandıktan sonra',
+  'Als Entwurf – erst nach Freigabe im Social Planner': 'Taslak olarak, ancak Social Planner onaylandıktan sonra',
   'Sofort veröffentlichen': 'Hemen yayınla',
   'Oder ein Ausdruck (optional)': 'Veya bir ifade (isteğe bağlı)',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': 'Doldurulursa yalnızca ifade geçerlidir, örn. contact.custom.budget > 1000 && \'vip\' in contact.tags',

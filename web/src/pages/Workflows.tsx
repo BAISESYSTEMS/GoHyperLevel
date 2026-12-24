@@ -385,7 +385,7 @@ function SocialStep({ step, set }: { step: Step; set: (p: any) => void }) {
       </Field>
       <MergeHint />
       <Field label={t('Veröffentlichen')}>
-        <Select value={step.mode ?? 'draft'} onChange={(v) => set({ mode: v })} options={[['draft', t('Als Entwurf – erst nach Freigabe in Postiz')], ['now', t('Sofort veröffentlichen')]]} />
+        <Select value={step.mode ?? 'draft'} onChange={(v) => set({ mode: v })} options={[['draft', t('Als Entwurf – erst nach Freigabe im Social Planner')], ['now', t('Sofort veröffentlichen')]]} />
       </Field>
     </>
   );

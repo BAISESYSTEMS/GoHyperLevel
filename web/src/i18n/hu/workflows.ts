@@ -97,7 +97,7 @@ export default {
   'Kanäle': 'Csatornák',
   'Text': 'Szöveg',
   'Veröffentlichen': 'Közzététel',
-  'Als Entwurf – erst nach Freigabe in Postiz': 'Piszkozatként – csak jóváhagyás után a Postizban',
+  'Als Entwurf – erst nach Freigabe im Social Planner': 'Piszkozatként – csak jóváhagyás után a Social Planner',
   'Sofort veröffentlichen': 'Azonnali közzététel',
   'Oder ein Ausdruck (optional)': 'Vagy egy kifejezés (nem kötelező)',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': 'Ha meg van adva, csak a kifejezés számít – pl. contact.custom.budget > 1000 && \'vip\' in contact.tags',

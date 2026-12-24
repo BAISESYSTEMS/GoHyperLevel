@@ -97,7 +97,7 @@ export default {
   'Kanäle': 'ערוצים',
   'Text': 'טקסט',
   'Veröffentlichen': 'פרסום',
-  'Als Entwurf – erst nach Freigabe in Postiz': 'כטיוטה – רק אחרי אישור ב-Postiz',
+  'Als Entwurf – erst nach Freigabe im Social Planner': 'כטיוטה – רק אחרי אישור ב-Social Planner',
   'Sofort veröffentlichen': 'פרסום מיידי',
   'Oder ein Ausdruck (optional)': 'או ביטוי (לא חובה)',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': 'אם הוגדר, רק הביטוי קובע – למשל contact.custom.budget > 1000 && \'vip\' in contact.tags',
