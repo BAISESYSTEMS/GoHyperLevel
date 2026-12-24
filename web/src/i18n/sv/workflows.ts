@@ -97,7 +97,7 @@ export default {
   'Kanäle': 'Kanaler',
   'Text': 'Text',
   'Veröffentlichen': 'Publicera',
-  'Als Entwurf – erst nach Freigabe in Postiz': 'Som utkast – först efter godkännande i Postiz',
+  'Als Entwurf – erst nach Freigabe im Social Planner': 'Som utkast – först efter godkännande i Social Planner',
   'Sofort veröffentlichen': 'Publicera direkt',
   'Oder ein Ausdruck (optional)': 'Eller ett uttryck (valfritt)',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': 'Om det anges gäller bara uttrycket – t.ex. contact.custom.budget > 1000 && \'vip\' in contact.tags',

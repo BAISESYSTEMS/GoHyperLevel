@@ -5,6 +5,7 @@ import { callRoute } from '../services/route-call.js';
 import { dataLang, localizeData } from '../i18n/data.js';
 import { INTEGRATIONS_TEXTS } from '../i18n/data/integrations.js';
 import { postizConfig } from './social.js';
+import { adaptlyConfig } from './social-adaptly.js';
 
 /** The display fields of a catalogue answer; key, scope, setup, docs and status stay as they are. */
 const DISPLAY_FIELDS = ['categories', 'category', 'name', 'description', 'credentials', 'guide', 'detail'] as const;
@@ -138,6 +139,7 @@ function probes(app: App) {
       return r.enabled ? ok(r.account?.name ? `Konto ${r.account.name}` : 'Abgleich an') : partial('Token da – Abgleich aus');
     },
     postiz: () => (postizConfig(app) ? ok('Postiz verbunden') : missing('Keine Postiz-Adresse/-Schlüssel')),
+    adaptlypost: () => (adaptlyConfig(app) ? ok('AdaptlyPost verbunden') : missing('Kein AdaptlyPost-Schlüssel')),
     supabase: async (ctx) => {
       const r = await get(ctx, '/api/agency/supabase');
       if (!r.key_set || !r.url) return missing('Keine Supabase-Zugangsdaten');

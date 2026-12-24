@@ -6,6 +6,12 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
 
 ## [Unreleased]
 
+### Added
+- **AdaptlyPost as the posting engine of the Social Planner:** an alternative to Postiz, chosen under *Agency → Integrations → Setup*
+  (Postiz stays the default). Drafts, scheduled and immediate posts, media upload, calendar, delete, channel statistics and connect
+  links; the key is checked on save, stored sealed and never returned, and a working key selects AdaptlyPost when no service was chosen yet. New `PGHL_SOCIAL_PROVIDER`, `PGHL_ADAPTLYPOST_KEY` and
+  `PGHL_ADAPTLYPOST_WORKSPACE`. See [Social Planner](docs/social-planner.md#adaptlypost-as-the-posting-engine).
+
 ## [1.1.0] – 2026-12-24
 
 ### Added

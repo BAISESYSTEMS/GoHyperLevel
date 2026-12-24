@@ -97,7 +97,7 @@ export default {
   'Kanäle': 'चैनल',
   'Text': 'टेक्स्ट',
   'Veröffentlichen': 'प्रकाशित करें',
-  'Als Entwurf – erst nach Freigabe in Postiz': 'ड्राफ़्ट के रूप में – Postiz में मंज़ूरी के बाद ही',
+  'Als Entwurf – erst nach Freigabe im Social Planner': 'ड्राफ़्ट के रूप में – Social Planner में मंज़ूरी के बाद ही',
   'Sofort veröffentlichen': 'तुरंत प्रकाशित करें',
   'Oder ein Ausdruck (optional)': 'या कोई एक्सप्रेशन (वैकल्पिक)',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': 'सेट होने पर सिर्फ़ एक्सप्रेशन लागू होता है – जैसे contact.custom.budget > 1000 && \'vip\' in contact.tags',

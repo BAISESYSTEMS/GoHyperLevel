@@ -97,7 +97,7 @@ export default {
   'Kanäle': 'Saluran',
   'Text': 'Teks',
   'Veröffentlichen': 'Publikasikan',
-  'Als Entwurf – erst nach Freigabe in Postiz': 'Sebagai draf – baru setelah disetujui di Postiz',
+  'Als Entwurf – erst nach Freigabe im Social Planner': 'Sebagai draf – baru setelah disetujui di Social Planner',
   'Sofort veröffentlichen': 'Publikasikan segera',
   'Oder ein Ausdruck (optional)': 'Atau ekspresi (opsional)',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': 'Jika diisi, hanya ekspresi yang berlaku – mis. contact.custom.budget > 1000 && \'vip\' in contact.tags',

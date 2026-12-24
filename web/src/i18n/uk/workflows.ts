@@ -97,7 +97,7 @@ export default {
   'Kanäle': 'Канали',
   'Text': 'Текст',
   'Veröffentlichen': 'Опублікувати',
-  'Als Entwurf – erst nach Freigabe in Postiz': 'Як чернетку – лише після погодження в Postiz',
+  'Als Entwurf – erst nach Freigabe im Social Planner': 'Як чернетку – лише після погодження в Social Planner',
   'Sofort veröffentlichen': 'Опублікувати одразу',
   'Oder ein Ausdruck (optional)': 'Або вираз (необов’язково)',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': 'Якщо задано, діє лише вираз – напр. contact.custom.budget > 1000 && \'vip\' in contact.tags',

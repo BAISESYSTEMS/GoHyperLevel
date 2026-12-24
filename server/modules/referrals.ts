@@ -124,6 +124,7 @@ export const REFERRAL_PROVIDERS: ReferralProvider[] = [
   P('atlassian', 'Atlassian (Jira & Confluence)', 'Produktivität', 'https://www.atlassian.com/try'),
   // Marketing & analytics
   P('postiz', 'Postiz', 'Marketing & Analyse', 'https://postiz.com/'),
+  P('adaptlypost', 'AdaptlyPost', 'Marketing & Analyse', 'https://adaptlypost.com/'),
   P('posthog', 'PostHog', 'Marketing & Analyse', 'https://app.posthog.com/signup'),
   P('bitly', 'Bitly', 'Marketing & Analyse', 'https://bitly.com/a/sign_up'),
 ];
@@ -221,6 +222,7 @@ export const REFERRAL_DEFAULTS: Readonly<Record<string, string>> = Object.freeze
   atlassian: '',
   // marketing & analytics
   postiz: '',
+  adaptlypost: '',
   posthog: '',
   bitly: '',
 });

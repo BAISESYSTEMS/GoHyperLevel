@@ -97,7 +97,7 @@ export default {
   'Kanäle': '管道',
   'Text': '內文',
   'Veröffentlichen': '發布',
-  'Als Entwurf – erst nach Freigabe in Postiz': '存為草稿，在 Postiz 核准後才發布',
+  'Als Entwurf – erst nach Freigabe im Social Planner': '存為草稿，在 Social Planner 核准後才發布',
   'Sofort veröffentlichen': '立即發布',
   'Oder ein Ausdruck (optional)': '或使用運算式（選填）',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': '設定後僅以運算式為準，例如 contact.custom.budget > 1000 && \'vip\' in contact.tags',
