@@ -3,7 +3,7 @@ import { errorTextOf } from './errors.js';
 import { overEnglish } from './fallback.js';
 import { isTextLang, type TextLang } from './lang.js';
 import { packOf, type Texts } from './packs.js';
-import { makeTranslator, type Translator } from './translate.js';
+import { fill, makeTranslator, type Translator } from './translate.js';
 
 /**
  * Texts the server builds for the web app's screens – catalogue names and descriptions, status lines, hints, labels of
@@ -59,6 +59,11 @@ function translator(dict: DataDict, lang: DataLang): Translator {
 /** One text in the requested language (unchanged for German and for texts the dictionary does not know). */
 export function dataText(text: string, lang: DataLang | null, dict: DataDict): string {
   return lang && text ? translator(dict, lang)(text) : text;
+}
+
+/** A text by its key, with its values: for a caller that knows both, so nothing has to be found in the German text. */
+export function dataSentence(key: string, values: readonly string[], lang: DataLang, dict: DataDict): string {
+  return fill(textsOf(dict, lang)[key] ?? key, values);
 }
 
 /**

@@ -33,7 +33,8 @@ interface Pattern {
   names: boolean[];
 }
 
-const fill = (en: string, values: string[]) => en.replace(/\{v(\d)\}/g, (_, i: string) => values[Number(i)] ?? '');
+/** Puts the values into the gaps of a text. */
+export const fill = (en: string, values: readonly string[]) => en.replace(/\{v(\d)\}/g, (_, i: string) => values[Number(i)] ?? '');
 
 export function makeTranslator(map: Record<string, string>, { keepValues = false, gap = (_de, _index, value) => value }: TranslatorOptions = {}): Translator {
   let patterns: Pattern[] | undefined;

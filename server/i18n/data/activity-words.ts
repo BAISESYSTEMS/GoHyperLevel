@@ -155,6 +155,22 @@ export const SOURCE_WORDS: DataDict = {
   },
 };
 
+/** Where a company came from ("Firma angelegt (…)"), besides the sources of a contact. The last one is a move from another system. */
+export const COMPANY_SOURCE_WORDS: DataDict = {
+  name: 'COMPANY_SOURCE_WORDS',
+  values: 'data',
+  en: {
+    'Kontakt': 'Contact',
+    'E-Mail-Domain': 'Email domain',
+    'umzug-{v0}-Import': '{v0} import',
+  },
+  es: {
+    'Kontakt': 'Contacto',
+    'E-Mail-Domain': 'Dominio de correo',
+    'umzug-{v0}-Import': 'Importación de {v0}',
+  },
+};
+
 /** The channel of a consent (services/consent-model.ts). */
 export const CHANNEL_WORDS: DataDict = {
   name: 'CHANNEL_WORDS',
@@ -703,7 +719,7 @@ export const CLOUD_WORDS: DataDict = {
   },
 };
 
-/** The built-in fields of contacts and deals, and who changed them (modules/field-history.ts, ai-assistant.ts). The label of an own field was typed. */
+/** The built-in fields of contacts, deals and companies (modules/field-history.ts, services/objects.ts). The label of an own field was typed. */
 export const FIELD_WORDS: DataDict = {
   name: 'FIELD_WORDS',
   values: 'data',
@@ -732,10 +748,12 @@ export const FIELD_WORDS: DataDict = {
     'Pipeline': 'Pipeline',
     'Erwarteter Abschluss': 'Expected close',
     'Verlustgrund': 'Loss reason',
-    'API': 'API',
-    'API-Schlüssel': 'API key',
-    'System': 'System',
-    'Workflow „{v0}“': 'Workflow “{v0}”',
+    'Domain': 'Domain',
+    'Branche': 'Industry',
+    'Größe (Mitarbeitende)': 'Size (employees)',
+    'Webseite': 'Website',
+    'Lebenszyklusphase': 'Lifecycle stage',
+    'Beschreibung': 'Description',
   },
   es: {
     'Vorname': 'Nombre',
@@ -762,10 +780,44 @@ export const FIELD_WORDS: DataDict = {
     'Pipeline': 'Pipeline',
     'Erwarteter Abschluss': 'Cierre previsto',
     'Verlustgrund': 'Motivo de pérdida',
+    'Domain': 'Dominio',
+    'Branche': 'Sector',
+    'Größe (Mitarbeitende)': 'Tamaño (empleados)',
+    'Webseite': 'Sitio web',
+    'Lebenszyklusphase': 'Etapa del ciclo de vida',
+    'Beschreibung': 'Descripción',
+  },
+};
+
+/** Who changed a field, when it was not a person (modules/field-history.ts). */
+export const ACTOR_WORDS: DataDict = {
+  name: 'ACTOR_WORDS',
+  values: 'data',
+  en: {
+    'API': 'API',
+    'API-Schlüssel': 'API key',
+    'System': 'System',
+    'Workflow „{v0}“': 'Workflow “{v0}”',
+  },
+  es: {
     'API': 'API',
     'API-Schlüssel': 'Clave de API',
     'System': 'Sistema',
     'Workflow „{v0}“': 'Workflow «{v0}»',
+  },
+};
+
+/** The value of a checkbox. */
+export const CHECKBOX_WORDS: DataDict = {
+  name: 'CHECKBOX_WORDS',
+  values: 'data',
+  en: {
+    'ja': 'yes',
+    'nein': 'no',
+  },
+  es: {
+    'ja': 'sí',
+    'nein': 'no',
   },
 };
 
@@ -820,8 +872,8 @@ export const FIELD_TEXTS: DataDict = {
   es: {
     '{v0} geändert · {v1}': 'Se ha modificado: {v0} · {v1}',
     '{v0}: {v1} → {v2} · {v3}': '{v0}: {v1} → {v2} · {v3}',
-    'Deal „{v0}“ – {v1} geändert · {v2}': 'Deal «{v0}» – se ha modificado: {v1} · {v2}',
-    'Deal „{v0}“ – {v1}: {v2} → {v3} · {v4}': 'Deal «{v0}» – {v1}: {v2} → {v3} · {v4}',
+    'Deal „{v0}“ – {v1} geändert · {v2}': 'Oportunidad «{v0}» – se ha modificado: {v1} · {v2}',
+    'Deal „{v0}“ – {v1}: {v2} → {v3} · {v4}': 'Oportunidad «{v0}» – {v1}: {v2} → {v3} · {v4}',
   },
 };
 

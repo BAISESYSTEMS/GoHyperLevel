@@ -1,5 +1,3 @@
-import { readFileSync, readdirSync } from 'node:fs';
-import ts from 'typescript';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { formatInTz } from '../server/core/time.js';
 import { localizeActivities } from '../server/i18n/activity-log.js';
@@ -26,7 +24,7 @@ import { PLATFORM_LABEL } from '../server/services/social-comments.js';
 import { SOURCE_LABELS } from '../server/services/umzug-core.js';
 import { OUTCOMES } from '../server/services/voice-ai.js';
 import { whenText } from '../server/services/webinar-store.js';
-import { callsOf, filled, germanWords, parsed, sourceTexts, tableOf, textsOf } from './i18n-german.js';
+import { callsOf, filesWith, filled, germanWords, parsed, passed, sourceTexts, tableOf, textsOf } from './i18n-german.js';
 import { newApp, type T } from './wfx-helpers.js';
 
 /**
@@ -39,9 +37,6 @@ const LANGS = ['en', 'es'] as const;
 const errorTextEs = errorTextOf('es')!;
 type Data = Record<string, any>;
 const say = (type: string, summary: string, data: Data = {}) => LANGS.map((lang) => localizeActivities([{ type, summary, data }], lang)[0].summary);
-
-const FILES = ['server/modules', 'server/services'].flatMap((d) => readdirSync(d).filter((f) => f.endsWith('.ts')).map((f) => `${d}/${f}`));
-const filesWith = (call: string) => FILES.filter((f) => readFileSync(f, 'utf8').includes(`${call}(`));
 
 /** What fills the other gaps. */
 const V = '3,21';
@@ -64,19 +59,6 @@ function problems(type: string, sentence: (x: string) => string, word?: string):
     if (germanWords(x).length) return [`${de} → ${x}`];
     return word && !SAME[LANGS[i]].has(word) && x === asData[i].replace('§', word) ? [`${LANGS[i]}: „${word}“ in: ${de}`] : [];
   });
-}
-
-/** What the source hands to a function: its parameter, or an option in it. */
-function passed(name: string, arg: number, option?: string): string[] {
-  const found = filesWith(name).flatMap((f) => callsOf(parsed(f), name)).flatMap((call) => {
-    let from: ts.Expression | undefined = call.arguments[arg];
-    if (option) {
-      const p = from && ts.isObjectLiteralExpression(from) ? from.properties.find((x) => x.name?.getText() === option) : undefined;
-      from = p && ts.isPropertyAssignment(p) ? p.initializer : undefined;
-    }
-    return from ? textsOf(from).sentences.map((s) => s.key).filter(Boolean) : [];
-  });
-  return [...new Set(found)];
 }
 
 describe('what the server writes', () => {
@@ -183,8 +165,8 @@ describe('what the server writes', () => {
       ['field.changed', 'region geändert · Workflow „Größe“', 'region changed · Workflow “Größe”', 'Se ha modificado: region · Workflow «Größe»', { field: 'custom.region', label: 'region', actor: 'Workflow „Größe“' }],
       ['field.changed', 'Nicht stören: aus → an · API-Schlüssel', 'Do not disturb: off → on · API key', 'No molestar: desactivado → activado · Clave de API', { field: 'dnd', label: 'Nicht stören', actor: 'API-Schlüssel' }],
       ['field.changed', 'Quelle: Formular: Kontakt → Messe · Anna', 'Source: Form: Kontakt → Messe · Anna', 'Origen: Formulario: Kontakt → Messe · Anna', { field: 'source', label: 'Quelle', actor: 'Anna' }],
-      ['deal.field_changed', 'Deal „Dach“ – Verlustgrund: – → Kein Budget · Anna', 'Deal “Dach” – Loss reason: – → No budget · Anna', 'Deal «Dach» – Motivo de pérdida: – → Sin presupuesto · Anna', { field: 'lost_reason', label: 'Verlustgrund', actor: 'Anna', opportunityId: 'x' }],
-      ['deal.field_changed', 'Deal „Dach – Süd“ – Stufe: Neu → Angebot · Anna', 'Deal “Dach – Süd” – Stage: Neu → Angebot · Anna', 'Deal «Dach – Süd» – Etapa: Neu → Angebot · Anna', { field: 'stage_id', label: 'Stufe', actor: 'Anna', opportunityId: 'x' }],
+      ['deal.field_changed', 'Deal „Dach“ – Verlustgrund: – → Kein Budget · Anna', 'Deal “Dach” – Loss reason: – → No budget · Anna', 'Oportunidad «Dach» – Motivo de pérdida: – → Sin presupuesto · Anna', { field: 'lost_reason', label: 'Verlustgrund', actor: 'Anna', opportunityId: 'x' }],
+      ['deal.field_changed', 'Deal „Dach – Süd“ – Stufe: Neu → Angebot · Anna', 'Deal “Dach – Süd” – Stage: Neu → Angebot · Anna', 'Oportunidad «Dach – Süd» – Etapa: Neu → Angebot · Anna', { field: 'stage_id', label: 'Stufe', actor: 'Anna', opportunityId: 'x' }],
       ['appointment.booked', `Termin gebucht: ${formatInTz(at, berlin)}`, 'Appointment booked: Thu, 5 Nov 2026, 19:00', 'Cita reservada: jue, 5 nov 2026, 19:00'],
       ['appointment.rescheduled', `Termin in Google verschoben: ${formatInTz(at, berlin)}`, 'Appointment rescheduled in Google: Thu, 5 Nov 2026, 19:00', 'Cita reprogramada en Google: jue, 5 nov 2026, 19:00'],
       [
@@ -270,6 +252,7 @@ describe('what people, other apps or an AI wrote', () => {
       ['contact.merged', '„Unbekannt“ zusammengeführt', '“Unbekannt” merged', '«Unbekannt» fusionado', { from: { id: 'x', last_name: 'Unbekannt' } }],
       ['field.changed', 'Quelle: Anruf von Tom → Messe geändert · System Müller', 'Source: Anruf von Tom → Messe geändert · System Müller', 'Origen: Anruf von Tom → Messe geändert · System Müller', { field: 'source', label: 'Quelle', actor: 'System Müller' }],
       ['field.changed', 'Ort geändert · Anna', 'Ort changed · Anna', 'Se ha modificado: Ort · Anna', { field: 'custom.ort', label: 'Ort', actor: 'Anna' }],
+      ['field.changed', 'Land: – → Land · Land', 'Country: – → Land · Land', 'País: – → Land · Land', { field: 'country', label: 'Land', actor: 'Land' }],
       ['quote.declined', 'Angebot AN-1 abgelehnt: Zahlung fehlgeschlagen', 'Quote AN-1 declined: Zahlung fehlgeschlagen', 'Presupuesto AN-1 rechazado: Zahlung fehlgeschlagen'],
       ['sepa.mandate', 'SEPA-Mandat M-1 widerrufen: Kunde wünscht es', 'SEPA mandate M-1 revoked: Kunde wünscht es', 'Mandato SEPA M-1 revocado: Kunde wünscht es'],
       ['payment_plan.completed', 'Ratenzahlung abgeschlossen: Der monatliche Plan (297,00 €)', 'Payment plan completed: Der monatliche Plan (297,00 €)', 'Pago a plazos completado: Der monatliche Plan (297,00 €)'],

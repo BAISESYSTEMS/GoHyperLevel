@@ -18,7 +18,7 @@ import {
   type FieldExpr,
   type ObjectInfo,
 } from '../services/objects.js';
-import type { AssociationsService, Ref } from './associations.js';
+import { linkText, type AssociationsService, type Ref } from './associations.js';
 import type { ObjectSchema } from './object-schema.js';
 
 /**
@@ -212,9 +212,9 @@ export const customObjectsModule: Module = {
         [c.b, c.a],
       ] as [Ref, Ref][]) {
         if (!CUSTOM_OBJECT_RE.test(me.type)) continue;
-        const o = A.type(c.locationId, other.type);
-        const name = o?.get(c.locationId, other.id)?.name;
-        if (name) S.log(c.locationId, me.type, me.id, c.kind === 'linked' ? 'association.added' : 'association.removed', `${o!.label} „${name}“ ${c.kind === 'linked' ? 'verknüpft' : 'entfernt'}`);
+        const type = A.type(c.locationId, other.type);
+        const name = type?.get(c.locationId, other.id)?.name;
+        if (type && name) S.log(c.locationId, me.type, me.id, c.kind === 'linked' ? 'association.added' : 'association.removed', linkText(type, name, c.kind));
       }
     });
 
@@ -409,7 +409,7 @@ export const customObjectsModule: Module = {
         type: typeOut(t),
         owner_name: r.owner_id ? (db.get('SELECT name FROM users WHERE id = ?', r.owner_id)?.name ?? null) : null,
         notes: S.notes(ctx.locationId, t.key, r.id),
-        activities: S.activities(ctx.locationId, t.key, r.id, 200),
+        activities: S.activities(ctx.locationId, t.key, r.id, dataLang(ctx.req), 200),
       };
     });
     router.patch('/api/objects/:key/records/:id', 'location', (ctx) => {

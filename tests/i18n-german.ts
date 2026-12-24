@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 
@@ -87,8 +87,9 @@ function declared(name: ts.Identifier): ts.VariableDeclaration | ts.ParameterDec
 }
 
 /**
- * Follows an expression to the texts written for it in its file: both sides of a condition, a variable, the values of a table, what
- * a function returns, and for a parameter what the callers in the file pass. `open` is where the trail ends: data, or another file.
+ * Follows an expression to the texts written for it in its file: both sides of a condition, a variable, the values of a table, the
+ * parts of a list, what a function returns, and for a parameter what the callers in the file pass. `open` is where the trail ends:
+ * data, or another file.
  */
 export function textsOf(from: ts.Expression): { sentences: Sentence[]; open: ts.Expression[] } {
   const source = from.getSourceFile();
@@ -108,7 +109,8 @@ export function textsOf(from: ts.Expression): { sentences: Sentence[]; open: ts.
     if (ts.isElementAccessExpression(n)) return follow(n.expression);
     if (ts.isCallExpression(n)) {
       const f = n.expression;
-      if (ts.isPropertyAccessExpression(f) && ['slice', 'trim'].includes(f.name.text)) return follow(f.expression);
+      if (ts.isPropertyAccessExpression(f) && ['slice', 'trim', 'join'].includes(f.name.text)) return follow(f.expression);
+      if (ts.isPropertyAccessExpression(f) && f.name.text === 'map' && n.arguments[0] && ts.isArrowFunction(n.arguments[0])) return returned(n.arguments[0]).forEach(follow);
       const d = ts.isIdentifier(f) ? declared(f) : undefined;
       const body = d && (ts.isFunctionDeclaration(d) ? d : ts.isVariableDeclaration(d) && d.initializer && ts.isArrowFunction(d.initializer) ? d.initializer : undefined);
       return body ? returned(body).forEach(follow) : void open.push(n);
@@ -117,7 +119,7 @@ export function textsOf(from: ts.Expression): { sentences: Sentence[]; open: ts.
     if (d && ts.isVariableDeclaration(d) && d.initializer) {
       follow(d.initializer);
       if (!(d.parent.flags & ts.NodeFlags.Const)) assigned(source, d.name.getText()).forEach(follow);
-      return;
+      return callsOf(source, `${d.name.getText()}.push`).forEach((c) => c.arguments.forEach(follow));
     }
     if (d && ts.isParameter(d)) {
       const f = d.parent;
@@ -140,12 +142,32 @@ function nodesOf<T extends ts.Node>(source: ts.SourceFile, wanted: (n: ts.Node) 
   visit(source);
   return out;
 }
-/** The calls of a function in a source file. */
-export const callsOf = (source: ts.SourceFile, name: string): ts.CallExpression[] => nodesOf(source, (n): n is ts.CallExpression => ts.isCallExpression(n) && n.expression.getText(source) === name);
+/** The calls of a function in a source file, or of a method whatever it is called on (`.log`). */
+export const callsOf = (source: ts.SourceFile, name: string): ts.CallExpression[] =>
+  nodesOf(source, (n): n is ts.CallExpression => ts.isCallExpression(n) && (name.startsWith('.') ? ts.isPropertyAccessExpression(n.expression) && `.${n.expression.name.text}` === name : n.expression.getText(source) === name));
 const assigned = (source: ts.SourceFile, name: string): ts.Expression[] =>
   nodesOf(source, (n): n is ts.BinaryExpression => ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.EqualsToken && n.left.getText(source) === name).map((n) => n.right);
 
 export const parsed = (file: string): ts.SourceFile => ts.createSourceFile(file, readFileSync(fileURLToPath(new URL(`../${file}`, import.meta.url)), 'utf8'), ts.ScriptTarget.Latest, true);
+
+/** The modules and services with a call of a function, or of a method (`.log`). */
+export const filesWith = (call: string): string[] =>
+  ['server/modules', 'server/services']
+    .flatMap((d) => readdirSync(d).filter((f) => f.endsWith('.ts')).map((f) => `${d}/${f}`))
+    .filter((f) => readFileSync(f, 'utf8').includes(`${call}(`));
+
+/** The texts they hand to a function: its parameter, or an option in it. */
+export function passed(name: string, arg: number, option?: string): string[] {
+  const found = filesWith(name).flatMap((f) => callsOf(parsed(f), name)).flatMap((call) => {
+    let from: ts.Expression | undefined = call.arguments[arg];
+    if (option) {
+      const p = from && ts.isObjectLiteralExpression(from) ? from.properties.find((x) => x.name?.getText() === option) : undefined;
+      from = p && ts.isPropertyAssignment(p) ? p.initializer : p && ts.isShorthandPropertyAssignment(p) ? p.name : undefined;
+    }
+    return from ? textsOf(from).sentences.map((s) => s.key).filter(Boolean) : [];
+  });
+  return [...new Set(found)];
+}
 
 /** The texts of a table in a source file that does not export it: `const LABELS = { a: 'Anna', … }`. */
 export function tableOf(file: string, name: string): string[] {

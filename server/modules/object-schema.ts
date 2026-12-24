@@ -2,6 +2,8 @@ import type { App, Module } from '../core/app.js';
 import { parseJson, parseRows } from '../core/db.js';
 import { HttpError, bad, notFound, str, type Ctx } from '../core/http.js';
 import { id, now } from '../core/util.js';
+import { localizeRecordActivities } from '../i18n/activity-log.js';
+import type { DataLang } from '../i18n/data.js';
 import {
   BUILTIN_OBJECTS,
   CONTACT_FIELD_TYPES,
@@ -39,7 +41,8 @@ export interface ObjectSchema {
   /** Validated values ready to store (null = remove); throws HttpError 400 in German. */
   validate(locationId: string, object: string, input: unknown, opts?: { partial?: boolean; current?: Record<string, unknown>; recordId?: string }): Record<string, unknown>;
   log(locationId: string, object: string, recordId: string, type: string, summary: string, data?: Record<string, unknown>, userId?: string | null): void;
-  activities(locationId: string, object: string, recordId: string, limit?: number): any[];
+  /** The history of a record, stored in German; `lang` is the language of the web app that asks (null for every other client). */
+  activities(locationId: string, object: string, recordId: string, lang: DataLang | null, limit?: number): any[];
   notes(locationId: string, object: string, recordId: string): any[];
   addNote(locationId: string, object: string, recordId: string, body: string, userId?: string | null): any;
   /** Removes notes, activity and stored values of a deleted record. */
@@ -192,11 +195,14 @@ export const objectSchemaModule: Module = {
       defs,
       validate,
       log,
-      activities: (loc, obj, rid, limit = 100) =>
-        parseRows(
+      activities: (loc, obj, rid, lang, limit = 100) => {
+        const rows = parseRows(
           db.all('SELECT a.*, u.name AS user_name FROM record_activities a LEFT JOIN users u ON u.id = a.user_id WHERE a.location_id = ? AND a.object_key = ? AND a.record_id = ? ORDER BY a.created_at DESC LIMIT ?', loc, obj, rid, limit),
           ['data'],
-        ),
+        );
+        if (!lang) return rows;
+        return localizeRecordActivities(rows, lang, { builtin: STANDARD_PROPS[obj] ?? [], own: defs(loc, obj), objects: objects(loc).filter((o) => !o.builtin).map((o) => o.label) });
+      },
       notes: (loc, obj, rid) => db.all('SELECT n.*, u.name AS user_name FROM record_notes n LEFT JOIN users u ON u.id = n.user_id WHERE n.location_id = ? AND n.object_key = ? AND n.record_id = ? ORDER BY n.created_at DESC', loc, obj, rid),
       addNote: (loc, obj, rid, body, userId = null) => {
         const note = { id: id(), location_id: loc, object_key: obj, record_id: rid, body: body.slice(0, 20000), user_id: userId, created_at: now() };
