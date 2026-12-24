@@ -217,4 +217,9 @@ export default {
   'Erstattung offen': 'İade bekliyor',
   '{name}: Der Link entsteht im verbundenen {cal}-Kalender des Gastgebers.': '{name}: Link, görüşme sahibinin bağlı {cal} takviminde oluşturulur.',
   'inaktiv': 'pasif',
+  'von': 'başlangıç',
+  'bis': 'bitiş',
+  'weniger': 'azalt',
+  'mehr': 'artır',
+  'Tag': 'Gün',
 } satisfies Catalog;

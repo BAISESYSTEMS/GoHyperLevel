@@ -50,4 +50,5 @@ export default {
   'Ziel angelegt': 'Hedef eklendi',
   'Ziel löschen': 'Hedefi sil',
   '{form} → {field} setzt {key}': '{form} → {field}, {key} değerini ayarlar',
+  'telefon_hotline': 'telefon_hatti',
 } satisfies Catalog;

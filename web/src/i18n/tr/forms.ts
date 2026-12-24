@@ -347,4 +347,5 @@ export default {
   'Wie in den Einstellungen': 'Ayarlardaki gibi',
   'Immer verlangen': 'Her zaman iste',
   'Nicht verlangen': 'İsteme',
+  'Variable {name}': 'Değişken {name}',
 } satisfies Catalog;

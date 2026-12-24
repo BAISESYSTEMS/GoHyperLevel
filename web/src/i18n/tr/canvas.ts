@@ -627,4 +627,5 @@ export default {
   'Pinsel': 'Fırça',
   '{n} live': '{n} canlı',
   'Hallo {{contact.first_name|du}},': 'Merhaba {{contact.first_name|değerli müşterimiz}},',
+  'Canvas': 'Canvas',
 } satisfies Catalog;

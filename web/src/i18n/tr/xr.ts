@@ -142,4 +142,7 @@ export default {
   'Dieses Gerät bietet kein WebXR.': 'Bu cihazda WebXR yok.',
   'Ich habe nichts verstanden – bitte noch einmal sprechen.': 'Anlayamadım, lütfen tekrar söyleyin.',
   'Display-Brillen (Xreal, Viture …)': 'Ekranlı gözlükler (Xreal, Viture …)',
+  'VR und AR möglich': 'VR ve AR kullanılabilir',
+  'VR möglich': 'VR kullanılabilir',
+  'AR möglich': 'AR kullanılabilir',
 } satisfies Catalog;

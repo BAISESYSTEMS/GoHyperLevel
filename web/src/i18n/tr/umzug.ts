@@ -298,4 +298,6 @@ export default {
   'Anrufe, E-Mails, Meetings → Aktivitäten': 'Çağrılar, e-postalar, toplantılar → aktiviteler',
   'Tickets (wenn ein Helpdesk-Modul da ist)': 'Destek talepleri (yardım masası modülü varsa)',
   'Listen → Tags': 'Listeler → etiketler',
+  'meinefirma.de': 'firmam.com',
+  '{label} (eingerichtet)': '{label} (kuruldu)',
 } satisfies Catalog;

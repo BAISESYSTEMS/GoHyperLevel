@@ -139,4 +139,12 @@ export default {
   'Noch keine Meldungen.': 'Henüz ihbar yok.',
   'Eingang': 'Geliş tarihi',
   'Adresse': 'Adres',
+  'Phishing / Abgreifen von Zugangsdaten': 'Kimlik avı / giriş bilgilerini ele geçirme',
+  'Spam / unerwünschte Werbung': 'Spam / istenmeyen reklam',
+  'Schadsoftware': 'Zararlı yazılım',
+  'Betrug / Fake-Shop': 'Dolandırıcılık / sahte mağaza',
+  'Urheber- oder Markenrecht': 'Telif veya marka hakkı',
+  'Persönlichkeitsrecht / Datenschutz': 'Kişilik hakları / gizlilik',
+  'Hassrede / strafbare Inhalte': 'Nefret söylemi / suç teşkil eden içerik',
+  'Darstellung von Kindesmissbrauch': 'Çocuk istismarı içeren görüntüler',
 } satisfies Catalog;

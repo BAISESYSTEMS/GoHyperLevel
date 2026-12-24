@@ -554,4 +554,10 @@ export default {
   'Warenkorbabbruch: auch unbekannte E-Mail-Adressen als Kontakt anlegen': 'Terk edilen sepet: bilinmeyen e-posta adresleri için de kişi oluştur',
   'Aus: nur bekannte Kontakte werden erinnert.': 'Kapalı: yalnızca bilinen kişilere hatırlatma gider.',
   '{{contact.first_name|du}}': '{{contact.first_name|değerli müşterimiz}}',
+  'Behutsam (ca. 6 Wochen)': 'Temkinli (yakl. 6 hafta)',
+  'Standard (ca. 4 Wochen)': 'Standart (yakl. 4 hafta)',
+  'Zügig (ca. 2,5 Wochen)': 'Hızlı (yakl. 2,5 hafta)',
+  'Für neue Domains ohne Versandhistorie oder wenn die Liste alt ist. Beginnt mit 20 Mails am Tag.': 'Gönderim geçmişi olmayan yeni alan adları için veya liste eskiyse. Günde 20 e-postayla başlar.',
+  'Der übliche Weg: beginnt mit 50 Mails am Tag und steigert täglich um etwa ein Drittel.': 'Alışılmış yol: günde 50 e-postayla başlar ve her gün yaklaşık üçte bir oranında artırır.',
+  'Nur für eine saubere, aktive Liste: beginnt mit 100 Mails am Tag und steigt schnell.': 'Yalnızca temiz ve aktif bir liste için: günde 100 e-postayla başlar ve hızla artar.',
 } satisfies Catalog;

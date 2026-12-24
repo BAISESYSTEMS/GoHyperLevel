@@ -465,4 +465,5 @@ export default {
   'Dokumente': 'Belgeler',
   'Wiki-Seiten': 'Wiki sayfaları',
   'Links': 'bağlantı',
+  'Wiki': 'Wiki',
 } satisfies Catalog;
