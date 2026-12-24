@@ -201,7 +201,7 @@ export function CallScripts() {
                     {t('{n} Schritte', { n: s.steps.length })} · {s.dialer_list_ids.length || s.pipeline_ids.length ? t('{l} Listen, {p} Pipelines', { l: s.dialer_list_ids.length, p: s.pipeline_ids.length }) : t('gilt überall')}
                   </div>
                 </td>
-                <td style={{ textAlign: 'right' }}>
+                <td style={{ textAlign: 'end' }}>
                   <button className="btn small secondary" onClick={() => setEdit(s)}>
                     {t('Bearbeiten')}
                   </button>{' '}

@@ -163,7 +163,7 @@ export function MetaSettings() {
             {busy === 'subscribe' ? tx('Abonniere…') : tx('Webhooks bei Meta abonnieren')}
           </button>
           <ProOnly>
-            <label className="row" style={{ alignItems: 'center', gap: 6, marginLeft: 'auto' }}>
+            <label className="row" style={{ alignItems: 'center', gap: 6, marginInlineStart: 'auto' }}>
               <span className="muted small">{tx('Graph-API')}</span>
               <span style={{ width: 90 }}>
                 <Input value={f.api_version} onChange={(v) => set({ api_version: v })} />

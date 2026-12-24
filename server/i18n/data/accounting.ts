@@ -8,6 +8,7 @@ import type { DataDict } from '../data.js';
  * Keys: the German texts in those files; see server/i18n/data.ts.
  */
 export const ACCOUNTING_TEXTS: DataDict = {
+  name: 'ACCOUNTING_TEXTS',
   en: {
     // tax codes
     'ohne Steuer': 'no tax',

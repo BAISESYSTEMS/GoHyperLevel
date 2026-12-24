@@ -677,6 +677,8 @@ export default {
   'Auch Zeiten, die noch nicht freigegeben sind': 'Also time that is not approved yet',
   'Nichts abzurechnen – alle abrechenbaren Zeiten sind bereits berechnet': 'Nothing to bill – all billable time has already been invoiced',
   ' (oder noch nicht freigegeben)': ' (or is not approved yet)',
+  'Alle ': 'Every ',
+  '{time} in {n} Einträgen': { one: '{time} in {n} entry', other: '{time} in {n} entries' },
   '{n} Einträge ·': { one: '{n} entry ·', other: '{n} entries ·' },
   ' (berechnet {hours})': ' (billed {hours})',
   'Für einen Teil fehlt ein Stundensatz (Projekt, Person oder Standard festlegen).': 'Part of it has no hourly rate (set one for the project, the person or the default).',
@@ -874,5 +876,4 @@ export default {
   'Kunden-Onboarding': 'Client onboarding',
   'Website-Projekt': 'Website project',
   'in {name}': 'in {name}',
-  '{time} in {n} Einträgen': '{time} in {n} entries',
 } satisfies Catalog;

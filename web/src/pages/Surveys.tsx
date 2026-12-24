@@ -44,7 +44,7 @@ function Csat() {
               <div className="bar grow">
                 <div style={{ width: `${(s.distribution[n - 1] / max) * 100}%` }} />
               </div>
-              <span className="muted" style={{ width: 30, textAlign: 'right' }}>
+              <span className="muted" style={{ width: 30, textAlign: 'end' }}>
                 {s.distribution[n - 1]}
               </span>
             </div>
@@ -220,7 +220,7 @@ function Nps() {
                 )}
               </div>
               <div className="muted small">
-                {t('{promoters} Promotoren (9–10) · {passives} Passive · {detractors} Kritiker (0–6) · {n} von {total} geantwortet', { promoters: c.stats.promoters, passives: c.stats.passives, detractors: c.stats.detractors, n: c.stats.count, total: c.sends?.total ?? 0 })}
+                {c.stats.promoters} {t('Promotoren (9–10) ·')} {c.stats.passives} {t('Passive ·')} {c.stats.detractors} {t('Kritiker (0–6) ·')} {t('{n} von {total} geantwortet', { n: c.stats.count, total: c.sends?.total ?? 0 })}
               </div>
               <div className="actions" style={{ marginTop: 10 }}>
                 <button className="btn small" onClick={() => send(c)}>

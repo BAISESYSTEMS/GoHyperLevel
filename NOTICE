@@ -53,6 +53,15 @@ Robolectric (MIT), Roborazzi (Apache-2.0), OkHttp MockWebServer (Apache-2.0), An
 (Apache-2.0).
 
 ====================================================================================================
+README artwork (docs/assets/, docs-site/src/assets/)
+====================================================================================================
+
+- Country flags in docs/assets/readme/hero-*.svg – from flag-icons 7.9.0 (https://github.com/lipis/flag-icons),
+  Copyright (c) 2013 Panayiotis Lipiridis, MIT License, full text in docs/assets/readme/flag-icons-LICENSE.txt
+- The word "HyperLevel" in the artwork and logos – drawn as outlines from Instrument Sans, Copyright 2022 The Instrument Sans
+  Project Authors (https://github.com/Instrument/instrument-sans), SIL Open Font License 1.1; no font file is included
+
+====================================================================================================
 Landing page assets (web/public/landing/, shown with PGHL_LANDING=1)
 ====================================================================================================
 
@@ -125,7 +134,7 @@ a license incompatible with the AGPL-3.0 (checked in CI).
 - htmlparser2 10.1.0 — MIT
 - iconv-lite 0.7.3 — MIT
 - imapflow 1.7.8 — MIT
-- ip-address 10.7.3 — MIT
+- ip-address 10.7.8 — MIT
 - is-fullwidth-code-point 3.0.0 — MIT
 - leac 0.7.0 — MIT
 - libbase64 1.3.0 — MIT

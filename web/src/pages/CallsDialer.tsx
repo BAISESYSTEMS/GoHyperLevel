@@ -9,6 +9,7 @@ import { TagChips } from '../tag-chip';
 import { Slot } from '../slots';
 import { SortableGrid } from '../sortable/Sortable';
 import { useT } from '../i18n';
+import { ltr } from '../i18n/dir';
 
 /**
  * Power-Dialer: call lists from a smart list or tags, one contact after the other. The server decides whether somebody may be called
@@ -293,7 +294,7 @@ function Session({ list, onBack }: { list: any; onBack: () => void }) {
                 <h3>{item.contact.name}</h3>
                 <div className="muted">{[item.contact.company, item.contact.city].filter(Boolean).join(' · ')}</div>
                 <p style={{ margin: '8px 0 0' }}>
-                  <strong className="tl-num">{item.contact.phone}</strong> {item.contact.email && <span className="muted small">{item.contact.email}</span>}
+                  <strong className="tl-num">{ltr(item.contact.phone)}</strong> {item.contact.email && <span className="muted small">{item.contact.email}</span>}
                 </p>
                 {item.contact.tags?.length > 0 && (
                   <div className="tl-tags" style={{ marginTop: 8 }}>
@@ -301,7 +302,7 @@ function Session({ list, onBack }: { list: any; onBack: () => void }) {
                   </div>
                 )}
                 <div className="muted small">
-                  {t('Versuch {n} von {max}', { n: item.attempts + 1, max: item.max_attempts })}
+                  {t('Versuch')} {t('{n} von {total}', { n: item.attempts + 1, total: item.max_attempts })}
                   {item.next_at && (' ' + t('· Rückruf fällig {v0}', { v0: dt(item.next_at) }))}
                 </div>
               </div>
@@ -453,8 +454,8 @@ export function CallsDialer() {
                   side={
                     <>
                       {l.status === 'paused' && <Badge tone="yellow">{t('pausiert')}</Badge>}
-                      {l.counts.callback > 0 && <Badge tone="blue">{t.plural(l.counts.callback, { one: '{n} Rückruf', other: '{n} Rückrufe' })}</Badge>}
-                      {l.counts.blocked > 0 && <Badge>{t('{n} gesperrt', { n: l.counts.blocked })}</Badge>}
+                      {l.counts.callback > 0 && <Badge tone="blue">{l.counts.callback} {l.counts.callback > 1 ? t('Rückrufe') : t('Rückruf')}</Badge>}
+                      {l.counts.blocked > 0 && <Badge>{t.plural(l.counts.blocked, { other: '{n} gesperrt' })}</Badge>}
                       <button
                         className="icon-btn"
                         aria-label={l.status === 'paused' ? t('Liste fortsetzen') : t('Liste pausieren')}
@@ -496,7 +497,7 @@ export function CallsDialer() {
                 >
                   <strong>{l.name}</strong>
                   <div className="cr-sub">
-                    {l.source === 'smart_list' ? t('Smart List „{smart_list_name}“', { smart_list_name: String(l.smart_list_name) }) : t('Tag {v0}', { v0: String(l.tags.join(', ')) })} · {t('{open} offen · {done}/{total} erledigt', { open: l.counts.pending, done: l.counts.done, total: l.counts.total })}
+                    {l.source === 'smart_list' ? t('Smart List „{smart_list_name}“', { smart_list_name: String(l.smart_list_name) }) : t('Tag {v0}', { v0: String(l.tags.join(', ')) })} · {l.counts.pending} {t('offen ·')} {t('{done}/{total} erledigt', { done: l.counts.done, total: l.counts.total })}
                   </div>
                 </Item>
               ))}
@@ -520,7 +521,7 @@ export function CallsDialer() {
                 >
                   <strong>{c.name}</strong>
                   <div className="cr-sub">
-                    {c.phone} · {c.list_name}
+                    {ltr(c.phone)} · {c.list_name}
                     {c.note && ` · ${c.note}`}
                   </div>
                 </Item>

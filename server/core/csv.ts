@@ -1,3 +1,5 @@
+import { contactColumn } from '../i18n/words.js';
+
 /** RFC 4180-ish CSV parsing/writing (quotes, escaped quotes, newlines in quotes, ; or , delimiter). */
 export function parseCsv(input: string): string[][] {
   const text = input.replace(/^﻿/, '');
@@ -56,7 +58,7 @@ export function toCsv(rows: (string | number | null | undefined)[][]): string {
     .join('\r\n');
 }
 
-/** Maps a CSV header to a contact field (accepts GHL export, German and English names). */
+/** Maps a CSV header to a contact field (accepts GHL export, German and English names and those of the other interface languages). */
 export function guessContactField(header: string): string | undefined {
   const h = header.toLowerCase().replace(/[\s_-]+/g, '');
   const map: Record<string, string> = {
@@ -80,5 +82,5 @@ export function guessContactField(header: string): string | undefined {
     birthday: 'date_of_birth', birthdate: 'date_of_birth', geburtsdatum: 'date_of_birth',
     tag: 'tags', labels: 'tags', personlabel: 'tags',
   };
-  return map[h];
+  return map[h] ?? contactColumn(header);
 }

@@ -21,8 +21,8 @@ import {
   effectivePrefs,
 } from '../server/services/appearance-model';
 import { contrast, luminance } from '../web/src/theme/color';
-import { buildCss, buildVars, modeTokens, resolveAccent } from '../web/src/theme/css';
-import { BACKDROP_MAX_TINT, GLASS_ALPHA, STYLE_DEFAULTS, SURFACE_DEFAULTS, TYPEFACE_STACKS, backdropTint, imageVeil, over, resolveStyle, styleOf, styleVars } from '../web/src/theme/look';
+import { buildCss, buildVars, lookTokens, modeTokens, resolveAccent } from '../web/src/theme/css';
+import { AIRY_FIELD, BACKDROP_MAX_TINT, GLASS_ALPHA, STYLE_DEFAULTS, SURFACE_DEFAULTS, TYPEFACE_STACKS, backdropTint, imageVeil, over, resolveStyle, styleAttrs, styleOf, styleVars } from '../web/src/theme/look';
 import { LOOK_PRESETS, presetOf } from '../web/src/theme/look-presets';
 
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -101,6 +101,21 @@ describe('Stil & Fenster: presets and variables', () => {
     expect(styleVars({ ...STYLE_DEFAULTS, surface: 'glass' }, false)['--surface']).toBe(`color-mix(in srgb,var(--panel) ${GLASS_ALPHA * 100}%,transparent)`);
     for (const f of TYPEFACES) expect(styleVars({ ...STYLE_DEFAULTS, typeface: f }, false)['--font-ui']).toBe(TYPEFACE_STACKS[f]);
     for (const b of BACKDROPS.filter((x) => x !== 'image')) expect(styleVars({ ...STYLE_DEFAULTS, backdrop: b }, false)['--backdrop'] !== 'none').toBe(b !== 'plain');
+  });
+
+  it('Luftig: fields without a border stay readable, the page stands apart from the cards, the Raum-Modus keeps its own surfaces', () => {
+    const style = { ...STYLE_DEFAULTS, surface: 'airy' as const };
+    for (const theme of THEME_IDS)
+      for (const dark of [false, true]) {
+        const k = lookTokens({ theme, style }, dark);
+        for (const ground of [k.bg, k.panel]) expect(contrast(k.muted, over(ground, k.text, AIRY_FIELD)), `${theme} ${dark ? 'dark' : 'light'}`).toBeGreaterThanOrEqual(4.5);
+        expect(contrast(k.bg, k.panel), `${theme} ${dark ? 'dark' : 'light'}`).toBeGreaterThanOrEqual(1.03);
+      }
+    // only this style moves a theme's page colour or its line
+    expect(lookTokens({ theme: 'kontrast', style: STYLE_DEFAULTS }, false)).toEqual(modeTokens('kontrast', false));
+    expect(buildVars({ theme: 'gohigh', accent: '', palette: 'harmonic', style: STYLE_DEFAULTS }, false)['--line']).toBe(modeTokens('gohigh', false).line);
+    expect(styleAttrs(style).surface).toBe('airy');
+    expect(styleAttrs(style, true).surface).toBe('standard');
   });
 
   it('puts the style into the generated theme sheet; fonts are local stacks only', () => {

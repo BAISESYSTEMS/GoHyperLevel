@@ -10,6 +10,7 @@ import { dataText, localizeData, type DataDict, type DataLang } from '../data.js
  * tests/server-labels-i18n.test.ts notices a new label without an entry.
  */
 export const LABEL_TEXTS: DataDict = {
+  name: 'LABEL_TEXTS',
   en: {
     // areas of the app (permissions)
     Dashboard: 'Dashboard',
@@ -76,9 +77,9 @@ export const LABEL_TEXTS: DataDict = {
     'Glocke in der Community': 'Bell in the community',
     // video studio
     'Automatisch (KI wählt)': 'Automatic (AI chooses)',
-    'Gesicht verfolgen': 'Follow the face',
-    'Ganzes Bild (unscharfer Rand)': 'Whole picture (blurred border)',
-    'Zwei Sprecher übereinander': 'Two speakers, one above the other',
+    'Gesicht verfolgen': 'Track the face',
+    'Ganzes Bild (unscharfer Rand)': 'Full frame (blurred edges)',
+    'Zwei Sprecher übereinander': 'Two speakers stacked',
     'Bildschirm + Sprecher': 'Screen + speaker',
     Keine: 'None',
     Standard: 'Standard',
@@ -179,7 +180,7 @@ export const LABEL_TEXTS: DataDict = {
     Angebote: 'Quotes',
     Anrufe: 'Calls',
     'Formular-Antworten': 'Form responses',
-    'Einwilligungs-Nachweise': 'Proofs of consent',
+    'Einwilligungs-Nachweise': 'Consent proofs',
     Sequenzen: 'Sequences',
     // consent of a contact: channels and why
     'Tracking & Cookies': 'Tracking & cookies',
@@ -191,7 +192,7 @@ export const LABEL_TEXTS: DataDict = {
     'Double-Opt-in ausstehend': 'Double opt-in pending',
     'Bestätigung abgelaufen': 'Confirmation expired',
     'Zurückgesetzt (ohne Nachweis)': 'Reset (without proof)',
-    'Altbestand (ohne Nachweis)': 'Legacy contact (without proof)',
+    'Altbestand (ohne Nachweis)': 'Legacy (without proof)',
     'Nicht stören (DND) aktiv': 'Do not disturb (DND) is on',
     // sales quotas
     'Gewonnener Umsatz': 'Won revenue',
@@ -229,7 +230,7 @@ export const LABEL_TEXTS: DataDict = {
     'Sprache des Videos': 'Language of the video',
     'Blog-Modul fehlt': 'Blog module is missing',
     'Kampagnen fehlen': 'Campaigns are missing',
-    'Social Planner fehlt': 'Social Planner is missing',
+    'Social Planner fehlt': 'Social Planner missing',
     'Keine Community-Gruppe': 'No community group',
     'Keine Kurs-Lektionen': 'No course lessons',
     'Blog-Entwurf': 'Blog draft',
@@ -257,8 +258,8 @@ export const LABEL_TEXTS: DataDict = {
     '{v0} festgeschriebene Rechnung verliert die Verknüpfung (Rollen tauschen behält sie).': '{v0} locked invoice loses its link (swapping the roles keeps it).',
     '{v0} festgeschriebene Rechnungen verlieren die Verknüpfung (Rollen tauschen behält sie).': '{v0} locked invoices lose their link (swapping the roles keeps it).',
     // reputation levels
-    'in Ordnung': 'fine',
-    'zu wenig Daten': 'not enough data',
+    'in Ordnung': 'OK',
+    'zu wenig Daten': 'too little data',
     Warnung: 'Warning',
     kritisch: 'critical',
     // A/B test of a campaign
@@ -333,7 +334,7 @@ export const LABEL_TEXTS: DataDict = {
     'Aufgaben, die im Zeitraum erledigt wurden': 'Tasks completed in the period',
     'Konversationen mit ungelesenen Nachrichten': 'Conversations with unread messages',
     'Gebuchte Termine im Zeitraum': 'Appointments booked in the period',
-    'Nicht erschienen ÷ (erschienen + nicht erschienen)': 'No-shows ÷ (shows + no-shows)',
+    'Nicht erschienen ÷ (erschienen + nicht erschienen)': 'No-show ÷ (showed + no-show)',
     'Bezahlte Rechnungen im Zeitraum (brutto)': 'Invoices paid in the period (gross)',
     'Versendete, noch nicht bezahlte Rechnungen': 'Invoices sent but not yet paid',
     'Offene Rechnungen nach Fälligkeit': 'Open invoices past their due date',
@@ -426,10 +427,10 @@ export const LABEL_TEXTS: DataDict = {
     'Push aufs Gerät': 'Push al dispositivo',
     'Glocke in der Community': 'Campana en la comunidad',
     // video studio
-    'Automatisch (KI wählt)': 'Automático (elige la IA)',
-    'Gesicht verfolgen': 'Seguir la cara',
-    'Ganzes Bild (unscharfer Rand)': 'Imagen completa (borde difuminado)',
-    'Zwei Sprecher übereinander': 'Dos hablantes, uno sobre otro',
+    'Automatisch (KI wählt)': 'Automático (la IA elige)',
+    'Gesicht verfolgen': 'Seguir el rostro',
+    'Ganzes Bild (unscharfer Rand)': 'Imagen completa (bordes desenfocados)',
+    'Zwei Sprecher übereinander': 'Dos hablantes apilados',
     'Bildschirm + Sprecher': 'Pantalla + hablante',
     Keine: 'Ninguno',
     Standard: 'Estándar',
@@ -517,7 +518,7 @@ export const LABEL_TEXTS: DataDict = {
       'Cuando alguien rellene el formulario de contacto: poner la etiqueta “lead”, enviar un correo de bienvenida y hacer seguimiento a los dos días si aún no ha reservado cita.',
     'Nach einem Kauf: Danke-Mail, nach sieben Tagen um eine Bewertung bitten.': 'Después de una compra: correo de agradecimiento y, a los siete días, pedir una reseña.',
     'Bei einer Bewertung mit höchstens 3 Sternen: Aufgabe für das Team anlegen und das Team per E-Mail benachrichtigen.':
-      'Con una reseña de 3 estrellas o menos: crear una tarea para el equipo y avisarle por correo.',
+      'Con una reseña de 3 estrellas o menos: crear una tarea para el equipo y avisarlo por correo.',
     'Am Geburtstag um 9 Uhr eine herzliche Glückwunsch-Mail schicken.': 'El día del cumpleaños, a las 9 h, enviar un correo de felicitación cariñoso.',
     // what moves over when two contacts are merged
     Notizen: 'Notas',
@@ -571,12 +572,12 @@ export const LABEL_TEXTS: DataDict = {
     'Blog-Beitrag': 'Entrada de blog',
     'LinkedIn-Beitrag': 'Publicación de LinkedIn',
     'X-Thread': 'Hilo de X',
-    'Instagram-Caption': 'Texto para Instagram',
+    'Instagram-Caption': 'Pie de foto de Instagram',
     'Facebook-Beitrag': 'Publicación de Facebook',
     'YouTube-Beschreibung & 10 Titel': 'Descripción de YouTube y 10 títulos',
     'Podcast-Shownotes': 'Notas del pódcast',
-    'Community-Beitrag': 'Publicación en la comunidad',
-    'Lektion-Teaser': 'Avance de la lección',
+    'Community-Beitrag': 'Publicación de la comunidad',
+    'Lektion-Teaser': 'Adelanto de la lección',
     'Sprache des Videos': 'Idioma del vídeo',
     'Blog-Modul fehlt': 'Falta el módulo de blog',
     'Kampagnen fehlen': 'Faltan las campañas',
@@ -608,9 +609,9 @@ export const LABEL_TEXTS: DataDict = {
     '{v0} festgeschriebene Rechnung verliert die Verknüpfung (Rollen tauschen behält sie).': '{v0} factura cerrada pierde el vínculo (si intercambias los papeles, se conserva).',
     '{v0} festgeschriebene Rechnungen verlieren die Verknüpfung (Rollen tauschen behält sie).': '{v0} facturas cerradas pierden el vínculo (si intercambias los papeles, se conserva).',
     // reputation levels
-    'in Ordnung': 'correcto',
+    'in Ordnung': 'correcta',
     'zu wenig Daten': 'datos insuficientes',
-    Warnung: 'Aviso',
+    Warnung: 'Advertencia',
     kritisch: 'crítico',
     // A/B test of a campaign
     Öffnungen: 'Aperturas',
@@ -716,6 +717,7 @@ export const LABEL_TEXTS: DataDict = {
 
 /** Where a social post is in the approval by the client (server/modules/social-approval.ts); „Abgelehnt“ above is a consent. */
 export const APPROVAL_TEXTS: DataDict = {
+  name: 'APPROVAL_TEXTS',
   en: {
     'Wartet auf Freigabe': 'Awaiting approval',
     Freigegeben: 'Approved',

@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { errorText } from '../server/i18n/errors-en.js';
-import { errorTextEs } from '../server/i18n/errors-es.js';
+import { errorTextOf } from '../server/i18n/errors.js';
+import { needLang } from '../server/i18n/packs.js';
 import { dataText } from '../server/i18n/data.js';
 import { COMMUNITY_IMPORT_TEXTS } from '../server/i18n/data/community-import.js';
 import { localizeCase } from '../server/i18n/data/dunning.js';
@@ -16,6 +17,7 @@ import { filled, germanWords, sourceTexts } from './i18n-german.js';
  * Texts of the server that a page shows as they come, in the language of the web app (header x-pghl-lang): platforms of the social
  * planner, hints on quotes, failed payments, the dry run of a community import, the lead score. Without the header: German, as stored.
  */
+const errorTextEs = errorTextOf('es')!;
 const EN = { 'x-pghl-lang': 'en' };
 const ES = { 'x-pghl-lang': 'es' };
 const LANGS = ['en', 'es'] as const;
@@ -162,6 +164,13 @@ describe('failed subscription payments', () => {
       ['14 days after the first failure', 'Versuch gescheitert', 'Subscription cancelled'],
       ['14 días después del primer fallo', 'Versuch gescheitert', 'Suscripción cancelada'],
     ]);
+  });
+
+  it('in any other language the day of the next attempt has its own form, and nothing is German', async () => {
+    await needLang('fr');
+    const { events } = localizeCase({ status: 'failed', closed_reason: '', events: [{ kind: 'started', detail: 'Versuch 1, nächster 5.11.2026' }] }, 'fr');
+    expect(events[0].detail).toContain('5 nov. 2026');
+    expect(events[0].detail).not.toMatch(/Versuch|nächster/);
   });
 
   it('knows every text of the module (a new one needs its lines in DUNNING_TEXTS and in the list above)', () => {

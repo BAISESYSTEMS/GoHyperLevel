@@ -1,20 +1,25 @@
 import type { IncomingMessage } from 'node:http';
 import { dataText } from './data.js';
 import { WORKFLOW_OPTION_TEXTS } from './data/workflow-options.js';
+import { overEnglish } from './fallback.js';
+import { isTextLang, type TextLang } from './lang.js';
+import { packOf, type Texts } from './packs.js';
 import { WORKFLOW_CATALOG_EN } from './workflow-catalog-en.js';
 import { WORKFLOW_CATALOG_ES } from './workflow-catalog-es.js';
 
 /**
  * The workflow catalogue (GET /api/workflow-catalog: triggers, actions, their fields and docs) in the web app's
  * language. The catalogue is written in German; workflow-catalog-en.ts and workflow-catalog-es.ts translate its texts,
- * keyed by the German text; data/workflow-options.ts has the labels of the select options and the other small texts of
- * the forms. Only requests from the web app in English or Spanish (header x-pghl-lang) get a
- * translation – the AI workflow builder, MCP and API clients keep the German catalogue they were made for.
+ * keyed by the German text, and so does server/i18n/<lang>/workflow-catalog.ts for the other languages. The labels of the
+ * select options and the other small texts of the forms are in data/workflow-options.ts. Only requests from the web app
+ * in another language (header x-pghl-lang) get a translation – the AI workflow builder, MCP and API clients keep the
+ * German catalogue they were made for.
  */
 
-export type CatalogLang = 'en' | 'es';
+export type CatalogLang = TextLang;
 
-const DICTS: Record<CatalogLang, Record<string, string>> = { en: WORKFLOW_CATALOG_EN, es: WORKFLOW_CATALOG_ES };
+/** English stands in for a text the language does not have. */
+const textsOf = (lang: CatalogLang): Texts => (lang === 'en' ? WORKFLOW_CATALOG_EN : overEnglish(WORKFLOW_CATALOG_EN, lang === 'es' ? WORKFLOW_CATALOG_ES : packOf(lang)?.catalog));
 /** The properties that hold text for people; everything else (types, keys, sample payloads, option values) stays as it is. */
 const TEXT_KEYS = new Set(['label', 'summary', 'doc', 'hint', 'placeholder', 'help', 'description', 'title', 'note']);
 /** Small texts with a dictionary of their own (data/workflow-options.ts), like the labels of `options`. */
@@ -22,13 +27,13 @@ const OPTION_KEYS = new Set(['needs', 'addLabel', 'app', 'sig']);
 
 /** The language a catalogue request asks for, or null for German. */
 export function catalogLang(req: IncomingMessage | undefined): CatalogLang | null {
-  const lang = String(req?.headers['x-pghl-lang'] ?? '');
-  return lang === 'en' || lang === 'es' ? lang : null;
+  const lang = req?.headers['x-pghl-lang'];
+  return isTextLang(lang) ? lang : null;
 }
 
-/** One catalogue text in the language, or the German text when it has no translation. */
+/** One catalogue text in the language, or the German text when the catalogue does not know it. */
 export function catalogText(text: string, lang: CatalogLang | null): string {
-  return lang ? (DICTS[lang][text] ?? text) : text;
+  return lang ? (textsOf(lang)[text] ?? text) : text;
 }
 
 /** The label of a select option (and the like): its own dictionary first, then the catalogue's. */

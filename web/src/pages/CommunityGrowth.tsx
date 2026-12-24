@@ -59,7 +59,7 @@ function Welcome({ group }: { group: any }) {
       <Sec title={tx('Willkommens-Nachricht')} lead={tx('Jedes neue Mitglied bekommt sofort eine private Nachricht im Postfach der Community (mit Hinweis und – wenn erlaubt – Push). Antworten landen bei dir unter „Nachrichten“.')}>
         <Check checked={w.dm.enabled} onChange={(v) => setW('dm', { enabled: v })} label={tx('Neue Mitglieder per Nachricht begrüßen')} />
         <Field label={tx('Absender')} hint={tx('Zum Beispiel dein Vorname. Leer = „Team“.')}>
-          <Input value={w.dm.sender} maxLength={60} onChange={(v) => setW('dm', { sender: v })} placeholder="Team" />
+          <Input value={w.dm.sender} maxLength={60} onChange={(v) => setW('dm', { sender: v })} placeholder={tx('Team')} />
         </Field>
         <Field label={tx('Text')} hint={tx('Platzhalter: {{name}}, {{first_name}}, {{group}}')}>
           <Textarea rows={5} value={w.dm.text} onChange={(v) => setW('dm', { text: v })} />

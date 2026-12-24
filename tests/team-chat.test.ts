@@ -5,6 +5,7 @@ import { startTestApp } from './helpers.js';
 import { client, type Call } from './security-fixtures.js';
 import { requiredPermission } from '../server/core/permissions.js';
 import { parseTaskArgs } from '../server/modules/teamchat-commands.js';
+import type { UiLang } from '../server/i18n/lang.js';
 import { BYE, expireSession, loginAgain, openSse } from './sse-fixtures.js';
 
 const REAL_PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
@@ -819,6 +820,17 @@ describe('team chat: slash commands /aufgabe and /kontakt', () => {
     expect(parseTaskArgs('Kein Datum hier', o).due).toBeNull();
     expect(parseTaskArgs('Morgenroutine planen', o).due).toBeNull(); // "Morgen" inside a word is not a date
     expect(parseTaskArgs('  ', o).title).toBe('');
+    // English always, the person's own language on top – the hints in the app say so
+    expect(parseTaskArgs('Send the offer tomorrow', o)).toMatchObject({ title: 'Send the offer', due: '2026-10-08' });
+    expect(parseTaskArgs('Call on Friday', o)).toMatchObject({ title: 'Call', due: '2026-10-09' });
+    const own: [UiLang, string, string, string][] = [
+      ['es', 'Enviar oferta pasado mañana', 'Enviar oferta', '2026-10-09'], ['fr', 'Envoyer l’offre demain', 'Envoyer l’offre', '2026-10-08'], ['pt', 'Enviar proposta amanhã', 'Enviar proposta', '2026-10-08'],
+      ['it', "Inviare l'offerta venerdì", "Inviare l'offerta", '2026-10-09'], ['tr', 'Teklif gönder yarın', 'Teklif gönder', '2026-10-08'], ['id', 'Kirim penawaran besok', 'Kirim penawaran', '2026-10-08'],
+      ['hi', 'ऑफ़र भेजें कल', 'ऑफ़र भेजें', '2026-10-08'], ['ja', '見積もりを送る 明日', '見積もりを送る', '2026-10-08'], ['ko', '견적 보내기 내일', '견적 보내기', '2026-10-08'], ['ar', 'إرسال العرض غدًا', 'إرسال العرض', '2026-10-08'],
+    ];
+    for (const [lang, text, title, due] of own) expect(parseTaskArgs(text, { ...o, lang }), text).toMatchObject({ title: title.normalize('NFC'), due });
+    expect(parseTaskArgs('Llamar por la mañana', { ...o, lang: 'es' }).due).toBeNull(); // in the morning
+    expect(parseTaskArgs('Interview mit Lusa', o).due).toBeNull(); // Indonesian only for people who use it in Indonesian
   });
 
   it('creates a task with assignee and due date, as the person who typed it', async () => {
@@ -854,6 +866,9 @@ describe('team chat: slash commands /aufgabe and /kontakt', () => {
     expect(denied.status).toBe(403);
     expect(t.app.db.get(`SELECT COUNT(*) n FROM tasks WHERE title = 'Heimlich'`)!.n).toBe(0);
     // commands work in threads, and a text that only looks like one is just text
+    // the English names do the same
+    const en = await admin('POST', `/api/team-chat/channels/${ch.id}/messages`, { body: '/task Send the quote tomorrow' });
+    expect(en.data).toMatchObject({ command: 'aufgabe', task: { title: 'Send the quote' } });
     const th = await admin('POST', `/api/team-chat/channels/${ch.id}/messages`, { body: '/aufgabe Im Thread erledigen', thread_id: r.data.message.id });
     expect(th.data.message.thread_id).toBe(r.data.message.id);
     const path = await say(admin, ch.id, '/etc/hosts prüfen');

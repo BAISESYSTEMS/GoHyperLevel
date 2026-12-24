@@ -70,7 +70,7 @@ export function GoalBanner() {
     <>
       <div className="gs-banner" role="region" aria-label={t('Neu: Einfach-Modus')} data-tour="goal-banner">
         <p>
-          <b>{t('Neu: Einfach-Modus')}</b> – {t('Menü auf deine Ziele zuschneiden? Alles andere bleibt unter „Mehr“ erreichbar.')}
+          <b>{t('Neu: Einfach-Modus')}</b>{t(' – ')}{t('Menü auf deine Ziele zuschneiden? Alles andere bleibt unter „Mehr“ erreichbar.')}
         </p>
         <div className="actions">
           <button className="btn small" onClick={() => setStep('pick')}>

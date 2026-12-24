@@ -282,7 +282,7 @@ function GroupDialog({ initial, onClose, onSaved }: { initial: any | null; onClo
         </button>
       </div>
       {cur.members.length > 0 && (
-        <ol className="cr-lines" style={{ margin: '10px 0', paddingLeft: 22 }}>
+        <ol className="cr-lines" style={{ margin: '10px 0', paddingInlineStart: 22 }}>
           {cur.members.map((x: any, i: number) => (
             <li key={`${x.type}:${x.id}`}>
               <span className="cr-line">
@@ -429,7 +429,7 @@ function Groups({ reloadMeta }: { reloadMeta: () => void }) {
                 >
                   <strong>{g.name}</strong> <Badge tone={g.kind === 'queue' ? 'blue' : 'gray'}>{g.kind === 'queue' ? t('Warteschlange') : t('Ruf-Gruppe')}</Badge>
                   <div className="cr-sub">
-                    {t.plural(g.members.length, { one: '{n} Mitglied', other: '{n} Mitglieder' })} · {g.members.map((m: any) => m.name).join(', ')}
+                    {g.members.length} {g.members.length === 1 ? t('Mitglied') : t('Mitglieder')} · {g.members.map((m: any) => m.name).join(', ')}
                     {g.numbers.length > 0 && (' ' + t('· Nummer {v0}', { v0: String(g.numbers.map((n: any) => n.number).join(', ')) }))}
                   </div>
                 </Item>

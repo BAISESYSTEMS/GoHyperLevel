@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** Dutch – socialcomments. */
+export default {
+  'Abbrechen': 'Annuleren',
+  'Antwort veröffentlicht': 'Antwoord gepubliceerd',
+  'Antworten': 'Antwoorden',
+  'Ausblenden': 'Verbergen',
+  'Ausgeblendet': 'Verborgen',
+  'Beitrag öffnen': 'Bericht openen',
+  'Einblenden': 'Tonen',
+  'Erst oben eine Seite verbinden.': 'Verbind eerst hierboven een pagina.',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'Facebook en Instagram (Meta-webhook: pagina „feed”, Instagram „comments”)',
+  'Gespeichert': 'Opgeslagen',
+  'KI-Vorschlag': 'AI-voorstel',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': 'Geen actieve LinkedIn-verbinding onder Apps → Nango.',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': 'Geen actieve YouTube-verbinding onder Apps → Nango.',
+  'Kommentare im Posteingang': 'Reacties in de inbox',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': 'Reacties onder jullie berichten komen als kanaal „Reacties” in Gesprekken binnen – met openbaar antwoord, verbergen en AI-voorstel.',
+  'LinkedIn-Organisation': 'LinkedIn-organisatie',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'LinkedIn-bedrijfspagina (via Nango, elke 15 minuten)',
+  'Organisations-ID, z. B. 12345678': 'Organisatie-ID, bijv. 12345678',
+  'Schreibe…': 'Schrijven…',
+  'Sende…': 'Verzenden…',
+  'Wieder sichtbar': 'Weer zichtbaar',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube (via een Nango-verbinding, elke 15 minuten)',
+  'Zuletzt abgerufen {when}': 'Laatst opgehaald {when}',
+  'ausgeblendet': 'verborgen',
+  'Öffentlich antworten': 'Openbaar antwoorden',
+  'Öffentlich beantwortet {when}': 'Openbaar beantwoord {when}',
+  'Öffentliche Antwort unter dem Kommentar …': 'Openbaar antwoord onder de reactie …',
+  'Öffentliche Antwort': 'Openbaar antwoord',
+} satisfies Catalog;

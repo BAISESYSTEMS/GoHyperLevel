@@ -2,6 +2,8 @@ import { createHash } from 'node:crypto';
 import { escapeHtml as h } from '../core/template.js';
 import { yearlyCents } from './cloud.js';
 import { COPY, type Copy, type Lang } from './landing-copy.js';
+import { packOf } from './landing/index.js';
+import { LANDING_LANGS, LANG_NAMES, currencySign, formatPrice, isRtl, langPrefix, priceLocale, pricePrefix } from './landing/langs.js';
 import { PLAN_COMPARE_CSS, planCompare } from './landing-plan-compare.js';
 import { CALC_DEFAULT, EUR_USD, HL_AS_OF, HL_PRICES, HL_SOURCE, SUBS_MAX, calcQuery, calculate, shareLinks, type CalcInput, type OurPrices } from './landing-calc.js';
 import { OUR_ID, matrixCss, matrixHtml, mixTools, type Matrix, type MixTool } from './landing-compare.js';
@@ -10,10 +12,12 @@ import { stackFoot, stackHtml, type Stack } from './landing-stack.js';
 import { WAITLIST_ANCHOR, waitlistFormHtml, wlText, type WaitlistView, type WlClasses } from './cloud-waitlist.js';
 import { waitlistNote, whyWaitlist, withWaitlist } from './landing-waitlist-copy.js';
 import { AGENTIC, type AgenticCopy, type ShotKey } from './landing-agentic-copy.js';
-import { AGENTIC_CSS, academySection, designsSection, jarvisSection, ossSection, ssotSection, uspSection, xrSection, type AgenticCtx, type Shot } from './landing-agentic.js';
+import { AGENTIC_CSS, jarvisSection, looksSection, ossSection, ssotSection, uspSection, type AgenticCtx, type Shot } from './landing-agentic.js';
 import { LOGOS_CSS, logosHtml } from './landing-logos.js';
 import { CROWD_CSS, CROWD_SCRIPT, crowdHtml } from './landing-crowd.js';
-import { FONT_SANS, FONT_SERIF, THEME_CSS } from './landing-theme.js';
+import { FONT_SANS, FONT_SERIF, THEME_CSS, langCss, ownFonts } from './landing-theme.js';
+import { HL_EXTRA, type HlExtra } from './landing-hl-extra.js';
+import { isProductName, wordmarkSvg } from './wordmark.js';
 
 /**
  * Launch landing page (PGHL_LANDING=1), the HTML: `/` (English), `/de`, `/vergleich` and `/vergleich/highlevel` (each also
@@ -56,6 +60,10 @@ export interface LandingData {
   legal: { imprint?: string; privacy?: string };
   /** Screenshots that exist on disk, by key (the hero shows up to four, the spotlights their own). */
   shots: Shot[];
+  /** The app in this page's language, for /vergleich/highlevel (only the languages of landing-hl-extra.ts). */
+  langShot?: Omit<Shot, 'key'>;
+  /** The longer /vergleich/highlevel (landing-hl-extra.ts) is switched on. */
+  hlExtra?: boolean;
   /** Cloud waitlist mode: the form to render (services/cloud-waitlist.ts); absent = the cloud is open (or not offered here). */
   waitlist?: WaitlistView;
 }
@@ -63,9 +71,14 @@ export interface LandingData {
 /** The waitlist form in the look of this page. */
 const WL_CLASSES: WlClasses = { form: 'wlf', row: 'wlf-row', label: 'wlf-l', input: 'wlf-in', check: 'wlf-chk', button: 'btn primary wlf-btn', note: 'wlf-note', ok: 'wlf-ok', err: 'wlf-err', hp: 'wlf-hp' };
 
-/** English is the primary page (X, Reddit, HN link to `/`), German lives under /de. */
-const LANG_PREFIX: Record<Lang, string> = { en: '', de: '/de' };
-export const pagePath = (kind: PageKind, lang: Lang) => `${LANG_PREFIX[lang]}${kind === 'home' ? '' : kind === 'compare' ? '/vergleich' : '/vergleich/highlevel'}` || '/';
+/** English is the primary page (X, Reddit, HN link to `/`), every other language lives under its code (/de, /fr …). */
+export const pagePath = (kind: PageKind, lang: Lang) => `${langPrefix(lang)}${kind === 'home' ? '' : kind === 'compare' ? '/vergleich' : '/vergleich/highlevel'}` || '/';
+
+/** The words around the waitlist: from the language file, else (German, English) from cloud-waitlist.ts. */
+const waitText = (d: LandingData) => {
+  const p = packOf(d.lang);
+  return p ? branded(p.wait, d.brand) : wlText(d.lang as 'de' | 'en', d.brand);
+};
 
 /** The copy with the product name filled in (strings and the strings functions return). */
 function branded<T>(c: T, brand: string): T {
@@ -79,12 +92,13 @@ function branded<T>(c: T, brand: string): T {
   return fill(c) as T;
 }
 
-const money = (locale: string, currency: string, amount: number, frac?: number) =>
-  new Intl.NumberFormat(locale, { style: 'currency', currency, currencyDisplay: 'narrowSymbol', minimumFractionDigits: frac ?? (amount % 1 ? 2 : 0), maximumFractionDigits: frac ?? 2 }).format(amount);
+const money = formatPrice;
 const eurC = (c: Copy, cents: number) => money(c.locale, 'EUR', cents / 100);
 const eur0 = (c: Copy, euros: number) => money(c.locale, 'EUR', Math.round(euros), 0);
 const usd0 = (c: Copy, n: number) => money(c.locale, 'USD', n, 0);
 const num = (c: Copy, n: number) => n.toLocaleString(c.locale);
+/** A plain number with the language's decimal separator (1.1411 → 1,1411). */
+const dec = (c: Copy, n: number, min = 0, max = 4) => new Intl.NumberFormat(c.locale, { minimumFractionDigits: min, maximumFractionDigits: max }).format(n);
 const dateText = (c: Copy, iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(c.locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 // --- icons (inline SVG; Android robot CC BY 3.0 Google, others lucide ISC) ----------------------------------------------
@@ -92,6 +106,7 @@ const dateText = (c: Copy, iso: string) => new Date(`${iso}T12:00:00Z`).toLocale
 const svg = (body: string, cls = 'ic', vb = '0 0 24 24') => `<svg class="${cls}" viewBox="${vb}" aria-hidden="true" focusable="false">${body}</svg>`;
 const stroke = (d: string, cls?: string) => svg(`<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</g>`, cls);
 const ICON = {
+  globe: stroke('<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>', 'ic sm'),
   android: svg('<path fill="currentColor" d="M17.6 9.48 19.44 6.3a.38.38 0 1 0-.66-.38l-1.86 3.22a11.46 11.46 0 0 0-9.84 0L5.22 5.92a.38.38 0 1 0-.66.38L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52ZM7 15.25A1.25 1.25 0 1 1 8.25 14 1.25 1.25 0 0 1 7 15.25Zm10 0A1.25 1.25 0 1 1 18.25 14 1.25 1.25 0 0 1 17 15.25Z"/>', 'ic droid'),
   headset: stroke('<path d="M3 9a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-3l-2-2.5h-2L9 18H6a3 3 0 0 1-3-3z"/><circle cx="8" cy="12" r="1.6"/><circle cx="16" cy="12" r="1.6"/>'),
   devices: stroke('<rect width="10" height="14" x="3" y="8" rx="2"/><path d="M5 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-2.4"/><path d="M8 18h.01"/>'),
@@ -99,7 +114,7 @@ const ICON = {
   star: svg('<path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.53L12 17.5l-5.87 3.07 1.12-6.53L2.5 9.41l6.56-.95L12 2.5Z"/>', 'ic sm'),
   copy: stroke('<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>', 'ic sm'),
   check: stroke('<path d="M20 6 9 17l-5-5"/>', 'ic sm'),
-  arrow: stroke('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', 'ic sm'),
+  arrow: stroke('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', 'ic sm arr'),
   play: stroke('<polygon points="6 3 20 12 6 21 6 3"/>', 'ic sm'),
 };
 
@@ -110,7 +125,7 @@ const ICON = {
  * the copy button, and a spotlight picture that fails to load hides its figure. Data comes from the JSON block #calc-data; the CSP allows exactly this script by its hash.
  */
 export const SCRIPT = `(()=>{const $=s=>document.querySelector(s);const d=JSON.parse(($('#calc-data')||{}).textContent||'null');
-const f=$('#calc');if(d&&f){const fm=(v,c,fr)=>new Intl.NumberFormat(d.locale,{style:'currency',currency:c,currencyDisplay:'narrowSymbol',minimumFractionDigits:fr,maximumFractionDigits:fr}).format(v);
+const f=$('#calc');if(d&&f){const fm=(v,c,fr)=>d.pre+new Intl.NumberFormat(d.locale,{style:'currency',currency:c,currencyDisplay:d.sign,minimumFractionDigits:fr,maximumFractionDigits:fr}).format(v);
 const run=()=>{const v=new FormData(f);const mode=v.get('m')==='hl'?'hl':'mix';const host=v.get('h')==='cloud'?'cloud':'self';f.dataset.mode=mode;
 let them,themTxt,our='self',note='';if(mode==='mix'){const sel=d.mix.filter(t=>v.getAll('t').includes(t.key));const c=sel.reduce((a,t)=>a+t.cents,0);them=Math.round(c*12/100);themTxt=d.t.mix.replace('{eur}',fm(c/100,'EUR',2)).replace('{n}',sel.length);if(host==='cloud')our='solo'}
 else{const n=Math.min(d.subsMax,Math.max(1,Math.round(+v.get('n')||1)));$('#calc-n-out').textContent=n;let p=v.get('p');p=p==='starter'||p==='pro'?p:'unlimited';const bump=p==='starter'&&n>3;if(bump)p='unlimited';
@@ -140,7 +155,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--display);font-weight:400;letter-spacing:.012em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 a{color:inherit;text-underline-offset:3px}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent2);outline-offset:3px;border-radius:6px}
-.skip{position:absolute;left:12px;top:-60px;background:var(--accent);color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:600;z-index:10}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--accent);color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:600;z-index:10}
 .skip:focus{top:12px}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
@@ -165,8 +180,9 @@ ${rotFrames(COPY.de.hero.rotate.length)}
 .dark{background:radial-gradient(1200px 520px at 85% -10%,#1d3a8a 0%,rgba(29,58,138,0) 60%),var(--ink);color:var(--on-dark)}
 .top{display:flex;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-.01em;text-decoration:none}
+.brand .wm{position:relative;top:2px}
 .brand .mk{width:34px;height:34px;border-radius:9px;display:block}
-.nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap;align-items:center}
+.nav{display:flex;gap:2px;margin-inline-start:auto;flex-wrap:wrap;align-items:center}
 .nav a{color:var(--muted-dark);text-decoration:none;font-weight:500;font-size:15px;padding:10px 10px;border-radius:9px;min-height:44px;display:inline-flex;align-items:center}
 .nav a:hover{color:var(--on-dark);background:#ffffff14}
 .nav .lang{border:1px solid #ffffff2e;color:var(--on-dark)}
@@ -201,7 +217,7 @@ h1 .hl{color:var(--accent)}
 .mock{position:relative;border-radius:16px;background:#1b2130;border:1px solid #ffffff1f;box-shadow:0 30px 80px #0008;overflow:hidden}
 .mock .bar{display:flex;gap:6px;padding:10px 12px;background:#121722;border-bottom:1px solid #ffffff14;align-items:center}
 .mock .bar i{width:11px;height:11px;border-radius:50%;background:#ffffff2a;display:block}
-.mock .bar span{margin-left:10px;font-size:12px;color:var(--muted-dark)}
+.mock .bar span{margin-inline-start:10px;font-size:12px;color:var(--muted-dark)}
 .mock .stage{position:relative;aspect-ratio:16/10;background:#f3f4f7}
 .mock img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;animation:fade 20s infinite}
 .mock img:first-child{opacity:1}
@@ -249,7 +265,7 @@ h3.small{font-size:15px;margin:22px 0 6px}
 .calcbox select{width:100%;min-height:48px;border-radius:12px;border:1px solid #ffffff33;background:var(--ink2);color:var(--on-dark);font:inherit;padding:10px 12px}
 .range{display:flex;gap:14px;align-items:center}
 .range input{flex:1;accent-color:var(--accent);min-height:44px}
-.range output{font-family:var(--display);font-weight:600;font-size:26px;min-width:56px;text-align:right}
+.range output{font-family:var(--display);font-weight:600;font-size:26px;min-width:56px;text-align:end}
 .calc[data-mode=mix] .hlonly,.calc[data-mode=hl] .mixonly{display:none}
 .calc.live .nojs{display:none}
 .result{background:var(--ink2);border:1px solid #ffffff1f;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;align-self:start}
@@ -277,9 +293,9 @@ h3.small{font-size:15px;margin:22px 0 6px}
 .stackw{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 12px 40px #0a143012}
 .stackscroll{position:relative;overflow-x:auto}
 table.stack{width:100%;border-collapse:collapse;min-width:720px}
-.stack thead th{background:var(--ink);color:var(--muted-dark);text-align:left;font-size:13px;font-weight:500;letter-spacing:.02em;padding:14px 18px}
+.stack thead th{background:var(--ink);color:var(--muted-dark);text-align:start;font-size:13px;font-weight:500;letter-spacing:.02em;padding:14px 18px}
 .stack thead th.us{background:var(--ink2);color:#f3c983;font-weight:600}
-.stack th,.stack td{padding:11px 16px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
+.stack th,.stack td{padding:11px 16px;text-align:start;vertical-align:middle;border-bottom:1px solid var(--line)}
 .stack tbody th{width:22%}.stack td:nth-child(2){width:36%}.stack td.pr{width:13%}
 .stack tbody th{font-weight:550;font-size:15.5px}
 .stack tr.odd{background:#fbfaf6}
@@ -318,7 +334,7 @@ table.stack{width:100%;border-collapse:collapse;min-width:720px}
   .stacktotal p.arrow{display:none}
 }
 /* DACH */
-.dachgrid .card{border-left:6px solid var(--ink)}
+.dachgrid .card{border-inline-start:6px solid var(--ink)}
 /* steps */
 .steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));counter-reset:s}
 .steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative}
@@ -327,7 +343,7 @@ table.stack{width:100%;border-collapse:collapse;min-width:720px}
 /* tables */
 .tscroll{position:relative;overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--card)}
 table.vs{width:100%;border-collapse:collapse;min-width:640px}
-.vs th,.vs td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.vs th,.vs td{text-align:start;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
 .vs thead th{font-size:14px;color:var(--muted)}
 .vs tbody tr:last-child th,.vs tbody tr:last-child td{border-bottom:0}
 .vs td.us{background:#ffb54726;font-weight:600}
@@ -344,24 +360,24 @@ table.vs{width:100%;border-collapse:collapse;min-width:640px}
 table.cmp{border-collapse:separate;border-spacing:0;min-width:760px;width:100%;font-size:14px}
 .cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
 .cmp thead th{position:sticky;top:0;background:var(--card);z-index:2;font-size:13px}
-.cmp .fcol{position:sticky;left:0;background:var(--card);text-align:left;white-space:normal;min-width:180px;max-width:240px;z-index:1;font-weight:600}
+.cmp .fcol{position:sticky;inset-inline-start:0;background:var(--card);text-align:start;white-space:normal;min-width:180px;max-width:240px;z-index:1;font-weight:600}
 .cmp thead .fcol{z-index:3}
-.cmp tr.cat th{background:#efede4;font-family:var(--display);font-weight:600;font-size:15px;text-align:left}
+.cmp tr.cat th{background:#efede4;font-family:var(--display);font-weight:600;font-size:15px;text-align:start}
 .cmp tr.price td,.cmp tr.price th{font-weight:600;background:#faf9f4}
 .cmp .ours{background:#ffb54722}
 .cmp thead .ours{background:#e9f7b8}
 .v-yes{color:var(--ok)}.v-no{color:var(--no)}.v-partial,.v-addon{color:var(--part)}.v-unlisted{color:#6b7180}
 .cmp td.na{color:#6b7180}
-.cmpw.full .cmp td{white-space:normal;min-width:150px;vertical-align:top;text-align:left}
+.cmpw.full .cmp td{white-space:normal;min-width:150px;vertical-align:top;text-align:start}
 .cmp .cn{display:block;font-size:12px;line-height:1.35;color:var(--muted);margin-top:4px}
 .cmp .cn a{color:inherit;text-decoration-color:#c9c6ba}
 .why{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .why .card p{color:var(--ink)}
 .cmp td .sym{font-size:17px;font-weight:600}
 .asof{font-size:13px;color:var(--muted);margin:12px 0 0}
-.fns{font-size:13px;color:var(--muted);padding-left:22px;margin:0}
+.fns{font-size:13px;color:var(--muted);padding-inline-start:22px;margin:0}
 .srcs{margin-top:10px;font-size:13px;color:var(--muted)}.srcs summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:600}
-.srcs ul{columns:2 260px;padding-left:18px}.srcs a{overflow-wrap:anywhere}
+.srcs ul{columns:2 260px;padding-inline-start:18px}.srcs a{overflow-wrap:anywhere}
 /* choose */
 .two{display:grid;gap:16px}
 @media(min-width:860px){.two{grid-template-columns:1fr 1fr}}
@@ -369,8 +385,8 @@ table.cmp{border-collapse:separate;border-spacing:0;min-width:760px;width:100%;f
 .col.cloud{border:2px solid var(--ink)}
 .col .pr{font-weight:600;color:var(--muted);margin:0 0 14px}
 .ticks{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:9px;flex:1}
-.ticks li{padding-left:28px;position:relative}
-.ticks li::before{content:"✓";position:absolute;left:0;top:0;font-weight:650;color:var(--ok)}
+.ticks li{padding-inline-start:28px;position:relative}
+.ticks li::before{content:"✓";position:absolute;inset-inline-start:0;top:0;font-weight:650;color:var(--ok)}
 .verdict{margin:0;padding:14px 16px;border-radius:14px;background:#efede4;font-weight:600}
 .col.cloud .verdict{background:var(--accent)}
 .switchnote{margin:16px 0 0;color:var(--muted);font-size:15px}
@@ -379,14 +395,14 @@ table.cmp{border-collapse:separate;border-spacing:0;min-width:760px;width:100%;f
 .plan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;position:relative}
 .plan.wl{background:var(--ink);color:var(--on-dark);border-color:var(--ink)}
 .plan.wl .muted,.plan.wl .yr{color:var(--muted-dark)}
-.plan .badge{position:absolute;top:-12px;left:20px;background:var(--accent);color:var(--ink);font-weight:600;font-size:12px;padding:4px 11px;border-radius:999px}
+.plan .badge{position:absolute;top:-12px;inset-inline-start:20px;background:var(--accent);color:var(--ink);font-weight:600;font-size:12px;padding:4px 11px;border-radius:999px}
 .plan h3{font-size:18px}
 .plan .amt{font-family:var(--display);font-weight:600;font-size:40px;line-height:1;margin:14px 0 4px}
 .plan .amt small{font-weight:500;font-size:15px;font-weight:600}
 .plan .yr{font-size:13px;color:var(--muted);margin:0 0 14px;min-height:20px}
 .plan ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:7px;flex:1;font-size:15px}
-.plan li{padding-left:24px;position:relative}
-.plan li::before{content:"✓";position:absolute;left:0;font-weight:650;color:var(--ok)}
+.plan li{padding-inline-start:24px;position:relative}
+.plan li::before{content:"✓";position:absolute;inset-inline-start:0;font-weight:650;color:var(--ok)}
 .plan.wl li::before{color:var(--accent)}
 .plan .btn{width:100%}
 .plan.wl .btn.line{border-color:var(--accent);color:var(--on-dark)}
@@ -408,14 +424,14 @@ ${PLAN_COMPARE_CSS}
 .dl:hover{background:#0b0d1209}
 .dl .ic{width:34px;height:34px}
 .dl .appic{width:44px;height:44px;border-radius:11px;flex:none;display:block}
-.dl small .ic{width:15px;height:15px;vertical-align:-2px;margin-right:3px}
+.dl small .ic{width:15px;height:15px;vertical-align:-2px;margin-inline-end:3px}
 .dl b{display:block;font-size:17px;line-height:1.25}
 .dl small{display:block;color:var(--muted);font-size:13px;font-weight:600}
 .dl.off{border-style:dashed;color:var(--muted)}
 .qrrow{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
 .qr{width:132px;flex:none;text-align:center;font-size:12px;color:var(--muted)}
 .qr svg{width:132px;height:132px;display:block;border-radius:10px;border:1px solid var(--line);background:#fff}
-.app ol{margin:0;padding-left:22px;flex:1;min-width:220px}
+.app ol{margin:0;padding-inline-start:22px;flex:1;min-width:220px}
 .app li{margin:4px 0}
 .sha{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;color:var(--muted);margin:0}
 .works{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
@@ -441,7 +457,9 @@ ${PLAN_COMPARE_CSS}
 .hlmsg{background:var(--ink);color:var(--on-dark);border-radius:22px;padding:24px;margin:0 0 26px}
 .hlmsg p{margin:0}.hlmsg .big{font-family:var(--display);font-weight:600;font-size:clamp(22px,3vw,32px);line-height:1.15;margin:0 0 12px;color:var(--accent)}
 .hlmsg .muted{color:var(--muted-dark);font-size:15px}
-.facts{padding-left:20px}.facts li{margin:6px 0}
+.hlshot{margin:26px 0 0}.hlshot img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.hlcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px}
+.facts{padding-inline-start:20px}.facts li{margin:6px 0}
 /* cloud waitlist mode */
 .wait{display:grid;gap:22px;background:var(--ink);color:var(--on-dark);border-radius:24px;padding:24px}
 @media(min-width:900px){.wait{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);padding:36px;gap:36px;align-items:start}}
@@ -455,7 +473,7 @@ ${PLAN_COMPARE_CSS}
 .wlf-chk input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--ink)}
 .wlf-chk a{color:var(--ink);font-weight:600}
 .wlf-btn{width:100%}
-.wlf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.wlf-hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .wlf-note{font-size:13px;color:var(--muted);margin:12px 0 0}
 .wlf-ok{background:#e3f3ea;color:#0f4d2c;border-radius:18px;padding:22px;font-weight:600;font-size:18px}
 .wlf-err{background:#fdecea;color:#7a1f12;border-radius:12px;padding:12px 14px;margin:0 0 16px;font-weight:500}
@@ -479,18 +497,24 @@ interface Ctx {
 /** The hero's crossfade, in this order: the assistant (focus mode) first when its screenshot exists, then the classic screens (four at most). */
 const HERO_SHOTS: ShotKey[] = ['jarvis', 'pipeline', 'inbox', 'workflow', 'funnel'];
 
+/** The language menu: every finished language in its own words, a plain <details> that needs no script. */
+function langMenu(x: Ctx): string {
+  const { d, c } = x;
+  const items = LANDING_LANGS.map((l) => `<li><a href="${pagePath(d.kind, l)}" hreflang="${l}" lang="${l}"${isRtl(l) ? ' dir="rtl"' : ''}${l === d.lang ? ' aria-current="true"' : ''}>${LANG_NAMES[l]}</a></li>`).join('');
+  return `<details class="langs"><summary class="lang" aria-label="${h(`${c.nav.language}: ${LANG_NAMES[d.lang]}`)}">${ICON.globe}<span>${LANG_SHORT[d.lang] ?? d.lang.toUpperCase()}</span></summary><ul>${items}</ul></details>`;
+}
+
 function header(x: Ctx): string {
   const { d, c } = x;
   const home = pagePath('home', d.lang);
-  const other = d.lang === 'de' ? 'en' : 'de';
   const sec = (id: string) => (d.kind === 'home' ? `#${id}` : `${home === '/' ? '' : home}/#${id}`.replace(/^\/#/, '/#'));
-  return `<header class="top"><a class="brand" href="${home}"><img class="mk" src="/icon.svg" alt="" width="34" height="34"><span>${h(d.brand)}</span></a>
-<nav class="nav" aria-label="${d.lang === 'de' ? 'Hauptmenü' : 'Main menu'}"><a class="opt" href="${sec('agentisch')}">${h(c.nav.agents)}</a><a class="opt" href="${sec('warum')}">${h(c.nav.why)}</a><a class="opt" href="${sec('funktionen')}">${h(c.nav.features)}</a><a class="opt" href="${sec('akademie')}">${h(c.nav.academy)}</a><a class="opt" href="${sec('rechner')}">${h(c.nav.calc)}</a><a class="opt" href="${pagePath('compare', d.lang)}">${h(c.nav.compare)}</a><a href="${sec('preise')}">${h(c.nav.pricing)}</a><a class="opt" href="/app">${h(c.nav.login)}</a><a class="lang" href="${pagePath(d.kind, other)}" hreflang="${other}" lang="${other}" aria-label="${h(c.nav.switchLangLabel)}">${h(c.nav.switchLang)}</a><a class="navcta" href="${DEMO_URL}" rel="noopener">${h(c.hero.ctaDemo)}</a></nav></header>`;
+  return `<header class="top"><a class="brand" href="${home}" aria-label="${h(d.brand)}"><img class="mk" src="/icon.svg" alt="" width="34" height="34">${isProductName(d.brand) ? wordmarkSvg(24) : `<span>${h(d.brand)}</span>`}</a>
+<nav class="nav" aria-label="${h(c.nav.menu)}"><a class="opt" href="${sec('agentisch')}">${h(c.nav.agents)}</a><a class="opt" href="${sec('warum')}">${h(c.nav.why)}</a><a class="opt" href="${sec('funktionen')}">${h(c.nav.features)}</a><a class="opt" href="${sec('akademie')}">${h(c.nav.academy)}</a><a class="opt" href="${sec('rechner')}">${h(c.nav.calc)}</a><a class="opt" href="${pagePath('compare', d.lang)}">${h(c.nav.compare)}</a><a href="${sec('preise')}">${h(c.nav.pricing)}</a><a class="opt" href="/app">${h(c.nav.login)}</a>${langMenu(x)}<a class="navcta" href="${DEMO_URL}" rel="noopener">${h(c.hero.ctaDemo)}</a></nav></header>`;
 }
 
 function starLink(x: Ctx): string {
   const { d, c } = x;
-  return `<a class="gh" href="${GITHUB_URL}" rel="noopener">${ICON.star}<span>${h(c.hero.star)}</span>${d.stars !== undefined ? `<span class="cnt">· ${h(c.hero.starCount(num(c, d.stars)))}</span>` : ''}</a>`;
+  return `<a class="gh" href="${GITHUB_URL}" rel="noopener">${ICON.star}<span>${h(c.hero.star)}</span>${d.stars !== undefined ? `<span class="cnt"><span class="dot">· </span>${h(c.hero.starCount(num(c, d.stars)))}</span>` : ''}</a>`;
 }
 
 /** The rotation: each word holds for most of its slot, then slides up; the first word comes again at the end (n + 1 rows). */
@@ -525,19 +549,17 @@ function hero(x: Ctx): string {
     : '';
   const nums = { tools: num(c, d.stats.tools), triggers: num(c, d.stats.triggers), actions: num(c, d.stats.actions) };
   return `<div class="hero"><div class="hc">
-<p class="kicker">${h(c.hero.eyebrow)}</p>
 <h1 aria-label="${h(heroLabel(c))}">${tagline(c)}</h1>
-<p class="sub">${h(c.hero.sub)} <strong>${h(c.hero.subStrong)}</strong></p>
+<p class="sub">${h(c.hero.sub)}</p>
 <div class="ctas">${
     d.waitlist
       ? `<a class="btn primary" href="#installieren">${h(c.hero.ctaSelf)}</a><a class="btn ghost" href="${DEMO_URL}" rel="noopener">${ICON.play}${h(c.hero.ctaDemo)}</a>`
       : `<a class="btn primary" href="${DEMO_URL}" rel="noopener">${ICON.play}${h(c.hero.ctaDemo)}</a><a class="btn ghost" href="#installieren">${h(c.hero.ctaSelf)}</a>`
   }</div>
-<div class="ctas2"><a class="gh" href="${h(d.cloudUrl)}">${h(c.hero.ctaCloud)} →</a>${starLink(x)}</div>
+<div class="ctas2"><a class="gh" href="${h(d.cloudUrl)}">${h(c.hero.ctaCloud)} ${isRtl(d.lang) ? '←' : '→'}</a>${starLink(x)}</div>
 </div>
 ${crowdHtml(d.lang, d.brand, nums)}
 ${mock}
-<ul class="badges">${c.hero.badges.map((b) => `<li>${h(b)}</li>`).join('')}</ul>
 </div>`;
 }
 
@@ -558,7 +580,7 @@ function aiAgents(x: Ctx): string {
     .map(([k, t]) => (k ? `<span class="${k}">${h(t)}</span>` : ''))
     .join('\n');
   return `<section id="ki-agenten" class="alt" aria-labelledby="ai-h"><div class="wrap"><h2 id="ai-h">${h(c.ai.h2)}</h2><p class="lead">${h(c.ai.lead)}</p>
-<div class="aigrid"><div><p class="aitools"><span>${h(num(c, d.stats.tools))}</span></p><p class="muted" style="margin:0 0 10px;font-weight:600">${h(c.ai.tools(num(c, d.stats.tools)).replace(/^[\d.,\s]+/, ''))}</p><p class="muted" style="margin:0;font-size:15px">${h(c.ai.toolsNote)}</p></div>
+<div class="aigrid"><div><p class="aitools"><span>${h(num(c, d.stats.tools))}</span></p><p class="muted" style="margin:0 0 10px;font-weight:600">${h(c.ai.tools(num(c, d.stats.tools)).replace(num(c, d.stats.tools), '').trim())}</p><p class="muted" style="margin:0;font-size:15px">${h(c.ai.toolsNote)}</p></div>
 <div class="snip"><div class="hd"><span>${h(c.ai.snippetLabel)}</span><button class="copyb" type="button" data-copy="mcpcode" data-done="${h(c.install.copied)}">${ICON.copy}<span class="lbl">${h(c.install.copy)}</span></button></div><pre id="mcpcode">${code}</pre><p>${h(c.ai.snippetNote)} <a href="${GITHUB_URL}/blob/main/docs/ai-tools.md" rel="noopener" style="color:var(--on-dark)">${h(c.ai.docs)}</a></p></div></div>
 <div class="grid aicards">${c.ai.items.map(([t, p]) => `<div class="card"><h3>${h(t)}</h3><p>${h(p)}</p></div>`).join('')}</div></div></section>`;
 }
@@ -605,7 +627,9 @@ function calculator(x: Ctx): string {
   const q = mode === 'mix' ? `m=mix${[...chosen].map((t) => `&t=${encodeURIComponent(t)}`).join('')}&h=${i.hosting}` : `m=hl&${calcQuery(i)}`;
   const share = shareLinks(`${d.base}${path}?${q}#rechner`, c.calc.shareText(eur0(c, save)));
   const data = {
-    locale: c.locale,
+    locale: priceLocale(c.locale),
+    pre: pricePrefix(c.locale),
+    sign: currencySign(c.locale),
     base: d.base,
     path,
     subsMax: SUBS_MAX,
@@ -614,9 +638,9 @@ function calculator(x: Ctx): string {
     ours: d.prices,
     mix: mix.map((t) => ({ key: t.key, cents: t.cents })),
     t: {
-      mix: c.calc.resultMix('{eur}', 0).replace(/\b0\b/, '{n}'),
+      mix: c.calc.resultMix('{eur}', '{n}'),
       hl: c.calc.resultHl('{usd}', '{plan}'),
-      plans: { starter: 'Starter', unlimited: 'Unlimited', pro: 'Agency Pro' },
+      plans: { starter: 'Starter', unlimited: 'Unlimited', pro: 'Founder' },
       save: c.calc.save('{eur}'),
       us: c.calc.resultUs('{what}'),
       our: c.calc.ourPlan,
@@ -660,7 +684,7 @@ ${mixFields}
 </div>
 </form>
 <script type="application/json" id="calc-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
-<p class="calcfoot">${h(mode === 'mix' || mix.length ? `${c.calc.mixFoot(dateText(c, d.matrix?.as_of ?? HL_AS_OF), String(EUR_USD).replace('.', c.lang === 'de' ? ',' : '.'))} ` : '')}${h(c.calc.foot(dateText(c, HL_AS_OF), String(EUR_USD).replace('.', c.lang === 'de' ? ',' : '.')))}</p>
+<p class="calcfoot">${h(mode === 'mix' || mix.length ? `${c.calc.mixFoot(dateText(c, d.matrix?.as_of ?? HL_AS_OF), dec(c, EUR_USD))} ` : '')}${h(c.calc.foot(dateText(c, HL_AS_OF), dec(c, EUR_USD)))}</p>
 </div></section>`;
 }
 
@@ -720,11 +744,17 @@ function markOurNotes(m: Matrix | undefined, lang: Lang): Matrix | undefined {
   return { ...m, categories: m.categories.map((cat) => ({ ...cat, features: cat.features.map((f) => ({ ...f, cells: mark(f.cells) })) })) };
 }
 
-function matrixSection(x: Ctx, standalone = false): string {
+function matrixSection(x: Ctx): string {
   const { d, c } = x;
-  return `<section id="vergleich" aria-labelledby="cmp-h"><div class="wrap">${standalone ? '' : `<h2 id="cmp-h">${h(c.matrix.h2)}</h2><p class="lead">${h(c.matrix.lead)}</p>`}
-${matrixHtml(d.waitlist ? markOurNotes(d.matrix, d.lang) : d.matrix, c, d.lang, d.brand, { full: standalone })}
-${standalone ? '' : `<a class="morelink" href="${pagePath('compare', d.lang)}">${h(c.matrix.more)} ${ICON.arrow}</a>`}</div></section>`;
+  return `<section id="vergleich" aria-label="${h(c.matrix.h2)}"><div class="wrap">
+${matrixHtml(d.waitlist ? markOurNotes(d.matrix, d.lang) : d.matrix, c, d.lang, d.brand, { full: true })}</div></section>`;
+}
+
+/** The home page only points to the comparisons: both have a page of their own. */
+function compareBand(x: Ctx): string {
+  const { d, c } = x;
+  return `<section id="vergleich" aria-labelledby="cmp-h"><div class="wrap band"><div><h2 id="cmp-h">${h(c.matrix.h2)}</h2><p class="lead">${h(c.matrix.lead)}</p></div>
+<ul class="bandl"><li><a href="${pagePath('compare', d.lang)}">${h(c.matrix.more)} ${ICON.arrow}</a></li><li><a href="${pagePath('compare', d.lang)}#tool-stack">${h(c.stack.h2)} ${ICON.arrow}</a></li><li><a href="${pagePath('highlevel', d.lang)}">${h(c.matrix.hlMore)} ${ICON.arrow}</a></li><li><a href="${pagePath('highlevel', d.lang)}#umzug">${h(c.move.h2)} ${ICON.arrow}</a></li></ul></div></section>`;
 }
 
 function whySwitch(x: Ctx): string {
@@ -738,12 +768,12 @@ function whySwitch(x: Ctx): string {
 
 function choose(x: Ctx): string {
   const { d, c } = x;
-  const wl = d.waitlist ? wlText(d.lang, d.brand) : undefined;
+  const wl = d.waitlist ? waitText(d) : undefined;
   const col = (k: 'cloud' | 'self') => {
     const v = c.choose[k];
     // Waitlist mode: self-hosting is the column that works today; the cloud one is marked and leads to the waitlist.
     const cls = wl ? (k === 'self' ? ' prime' : ' planned') : '';
-    const verdict = wl && k === 'cloud' ? `${h(v.verdict)} <a href="#${WAITLIST_ANCHOR}">${h(wl.join)}</a>` : h(v.verdict);
+    const verdict = wl && k === 'cloud' ? `${h(v.verdict)} <a href="${pagePath('home', d.lang)}#${WAITLIST_ANCHOR}">${h(wl.join)}</a>` : h(v.verdict);
     return `<div class="col ${k}${cls}">${wl && k === 'cloud' ? `<span class="soon">${h(wl.soon)}</span>` : ''}<h3 style="font-size:24px">${h(v.title)}</h3><p class="pr">${h(v.price)}</p><ul class="ticks">${v.items.map((t) => `<li>${h(t)}</li>`).join('')}</ul><p class="verdict">${verdict}</p></div>`;
   };
   return `<section id="cloud-oder-selbst" class="alt" aria-labelledby="choose-h"><div class="wrap"><h2 id="choose-h">${h(c.choose.h2)}</h2><p class="lead">${h(c.choose.lead)}</p>
@@ -752,7 +782,7 @@ function choose(x: Ctx): string {
 
 function pricing(x: Ctx): string {
   const { d, c } = x;
-  const wl = d.waitlist ? wlText(d.lang, d.brand) : undefined;
+  const wl = d.waitlist ? waitText(d) : undefined;
   const home = pagePath('home', d.lang);
   const card = (k: 'solo' | 'team' | 'agency') => {
     const p = c.pricing[k];
@@ -762,7 +792,7 @@ function pricing(x: Ctx): string {
     const href = wl ? `${home}?plan=${k}#${WAITLIST_ANCHOR}` : d.cloudUrl;
     return `<div class="plan${k === 'agency' ? ' wl' : ''}">${k === 'agency' ? `<span class="badge">${h(c.pricing.agency.badge)}</span>` : ''}${wl ? `<span class="soon">${h(wl.soon)}</span>` : ''}<h3>${h(p.name)}</h3><p class="muted" style="margin:0">${h(p.tag)}</p>
 ${wl ? `<p class="planned">${h(wl.planned)}</p>` : ''}<p class="amt">${h(eurC(c, cents))}<small> ${h(c.pricing.perMonth)}</small></p><p class="yr">${h(yr)}</p>
-<ul>${p.items.map((t) => `<li>${h(t)}</li>`).join('')}</ul>${k === 'agency' ? `<p class="fine" style="margin:0 0 14px"><a href="#white-label">White-Label</a> · <a href="#apps">${h(c.wl.appsLink)}</a></p>` : ''}<a class="btn line" href="${h(href)}">${h(c.pricing.ctaCloud)}</a></div>`;
+<ul>${p.items.map((t) => `<li>${h(t)}</li>`).join('')}</ul>${k === 'agency' ? `<p class="fine" style="margin:0 0 14px"><a href="${pagePath('highlevel', d.lang)}#white-label">${h(c.pricing.agency.badge)}</a> · <a href="#apps">${h(c.wl.appsLink)}</a></p>` : ''}<a class="btn line" href="${h(href)}">${h(c.pricing.ctaCloud)}</a></div>`;
   };
   return `<section id="preise" aria-labelledby="price-h"><div class="wrap"><h2 id="price-h">${h(c.pricing.h2)}</h2><p class="lead">${h(c.pricing.lead)}</p>
 <div class="plans"><div class="plan"><h3>${h(c.pricing.self.name)}</h3><p class="muted" style="margin:0">${h(c.pricing.self.tag)}</p><p class="amt">${h(c.pricing.self.price)}</p><p class="yr"></p><ul>${c.pricing.self.items.map((t) => `<li>${h(t)}</li>`).join('')}</ul><a class="btn ${wl ? 'primary' : 'ink'}" href="#installieren">${h(c.pricing.self.cta)}</a></div>${card('solo')}${card('team')}${card('agency')}</div>
@@ -774,23 +804,25 @@ ${planCompare(d.lang, [c.pricing.self.name, c.pricing.solo.name, c.pricing.team.
 function waitlistSection(x: Ctx): string {
   const { d } = x;
   if (!d.waitlist) return '';
-  const t = wlText(d.lang, d.brand);
+  const t = waitText(d);
+  const form = waitlistFormHtml(d.waitlist, WL_CLASSES);
   return `<section id="${WAITLIST_ANCHOR}" aria-labelledby="wait-h" style="padding-top:0"><div class="wrap"><div class="wait"><div><h2 id="wait-h">${h(t.h2)}</h2><p class="lead">${h(t.lead)}</p><p class="lead">${h(t.selfLead)}</p><div class="ctas"><a class="btn ghost" href="#installieren">${h(t.selfCta)}</a></div></div>
-${waitlistFormHtml(d.waitlist, WL_CLASSES)}</div></div></section>`;
+${d.waitlist.lang === d.lang ? form : `<div lang="${d.waitlist.lang}"${isRtl(d.lang) ? ' dir="ltr"' : ''}>${form}</div>`}</div></div></section>`;
 }
 
 function whiteLabel(x: Ctx): string {
-  const { c } = x;
+  const { d, c } = x;
+  const home = pagePath('home', d.lang);
   return `<section id="white-label" aria-labelledby="wl-h" style="padding-top:0"><div class="wrap"><div class="wlbox"><h2 id="wl-h">${h(c.wl.h2)}</h2><p class="lead">${h(c.wl.lead)}</p>
 <div class="grid">${c.wl.items.map(([t, p]) => `<div class="card"><h3>${h(t)}</h3><p>${h(p)}</p></div>`).join('')}</div>
-<p class="fine">${h(c.wl.saas)} <a href="#apps">${h(c.wl.appsLink)}</a></p></div></div></section>`;
+<p class="fine">${h(c.wl.saas)} <a href="${home}#apps">${h(c.wl.appsLink)}</a></p></div></div></section>`;
 }
 
 function apps(x: Ctx): string {
   const { d, c } = x;
   const a = c.apps.android;
   const i = c.apps.ios;
-  const mb = d.apk ? (d.apk.size / 1024 / 1024).toFixed(1).replace('.', c.lang === 'de' ? ',' : '.') : '';
+  const mb = d.apk ? dec(c, d.apk.size / 1024 / 1024, 1, 1) : '';
   const android = d.apk
     ? `<a class="dl" href="/downloads/hyperlevel.apk" download><img class="appic" src="/icon.svg" alt="" width="44" height="44"><span><b>${h(a.button)}</b><small>${ICON.android}${h(a.sub(d.apk.version, mb))}</small></span></a><p class="sha"><span class="muted">${h(a.sha)}:</span> ${h(d.apk.sha256)}</p>`
     : `<span class="dl off" role="note"><img class="appic" src="/icon.svg" alt="" width="44" height="44"><span><b>${h(a.title)}</b><small>${ICON.android}${h(a.subNone)}</small></span></span><p class="muted" style="margin:0">${h(a.none)}</p>`;
@@ -819,6 +851,21 @@ function faq(x: Ctx): string {
   return `<section id="faq" class="faq alt" aria-labelledby="faq-h"><div class="wrap msg"><h2 id="faq-h">${h(c.faq.h2)}</h2>${c.faq.items.map(([q, a]) => `<details><summary>${h(q)}</summary><p>${h(a)}</p></details>`).join('')}</div></section>`;
 }
 
+/** The two Chinese scripts by their character: "ZH-HANT" is too long for the button. */
+const LANG_SHORT: Record<string, string> = { zh: '简', 'zh-Hant': '繁' };
+/** /vergleich/highlevel, for one language only (landing-hl-extra.ts): who it fits, language, country, limits and questions. */
+const hlExtra = (x: Ctx): HlExtra | undefined => (x.d.hlExtra ? HL_EXTRA[x.d.lang] : undefined) && branded(HL_EXTRA[x.d.lang]!, x.d.brand);
+function hlLocal(x: Ctx, e: HlExtra): string {
+  const s = x.d.langShot;
+  return `<section id="sprache" class="alt" aria-labelledby="hl-lang"><div class="wrap"><h2 id="hl-lang">${h(e.langH2)}</h2><p class="lead">${h(e.lang)}</p>
+<p><a class="morelink" href="${GITHUB_URL}/issues" rel="noopener">${h(e.langHelp)} ${ICON.arrow}</a></p>
+${s ? `<figure class="look-f hlshot" data-fig><img src="${h(s.src)}" width="${s.w}" height="${s.h}" alt="${h(e.shotAlt)}" loading="lazy" decoding="async" data-hide></figure>` : ''}</div></section>
+<section aria-labelledby="hl-land"><div class="wrap hlcols"><div><h2 id="hl-land">${h(e.landH2)}</h2><ul class="facts">${e.land.map((t) => `<li>${h(t)}</li>`).join('')}</ul></div>
+<div><h2>${h(e.betterH2)}</h2><ul class="facts">${e.better.map((t) => `<li>${h(t)}</li>`).join('')}</ul></div></div></section>`;
+}
+const hlFaq = (e: HlExtra): string =>
+  `<section id="fragen" class="faq alt" aria-labelledby="hl-faq"><div class="wrap msg"><h2 id="hl-faq">${h(e.faqH2)}</h2>${e.faq.map(([q, a]) => `<details><summary>${h(q)}</summary><p>${h(a)}</p></details>`).join('')}</div></section>`;
+
 function footer(x: Ctx): string {
   const { d, c } = x;
   const asOf = dateText(c, d.matrix?.as_of && d.matrix.as_of > HL_AS_OF ? d.matrix.as_of : HL_AS_OF);
@@ -839,25 +886,25 @@ function head(x: Ctx, o: { title: string; description: string; path: string; ogT
   const { d, c } = x;
   const alt = (l: Lang) => `${d.base}${pagePath(d.kind, l)}`;
   // Waitlist mode: the social card without a cloud price on offer (scripts/landing-assets.mjs renders both).
-  const og = `${d.base}/landing/og-${d.waitlist ? 'waitlist-' : ''}${d.lang}.png`;
+  const og = `${d.base}/landing/og-${d.waitlist ? 'waitlist-' : ''}${packOf(d.lang) ? 'en' : d.lang}.png`;
   return `<!doctype html>
-<html lang="${d.lang}">
+<html lang="${d.lang}"${isRtl(d.lang) ? ' dir="rtl"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${h(o.title)}</title>
 <meta name="description" content="${h(o.description)}">
 <link rel="canonical" href="${h(`${d.base}${o.path}`)}">
-<link rel="alternate" hreflang="de" href="${h(alt('de'))}"><link rel="alternate" hreflang="en" href="${h(alt('en'))}"><link rel="alternate" hreflang="x-default" href="${h(alt('en'))}">
+${LANDING_LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${h(alt(l))}">`).join('')}<link rel="alternate" hreflang="x-default" href="${h(alt('en'))}">
 <meta name="theme-color" content="#f7f5f1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta property="og:type" content="website"><meta property="og:site_name" content="${h(d.brand)}"><meta property="og:locale" content="${c.locale.replace('-', '_')}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="${h(d.brand)}"><meta property="og:locale" content="${c.locale.split('-').slice(0, 2).join('_')}">
 <meta property="og:title" content="${h(o.ogTitle ?? o.title)}"><meta property="og:description" content="${h(o.ogDescription ?? o.description)}">
 <meta property="og:url" content="${h(`${d.base}${o.path}`)}"><meta property="og:image" content="${h(og)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${h(heroLabel(c))}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${h(o.ogTitle ?? o.title)}"><meta name="twitter:description" content="${h(o.ogDescription ?? o.description)}"><meta name="twitter:image" content="${h(og)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="${FONT_SANS}" as="font" type="font/woff2" crossorigin><link rel="preload" href="${FONT_SERIF}" as="font" type="font/woff2" crossorigin>
-<style>${CSS}${o.extraCss ?? ''}${THEME_CSS}${CROWD_CSS}</style>
+${ownFonts(d.lang) ? `<link rel="preload" href="${FONT_SANS}" as="font" type="font/woff2" crossorigin><link rel="preload" href="${FONT_SERIF}" as="font" type="font/woff2" crossorigin>` : ''}
+<style>${CSS}${o.extraCss ?? ''}${THEME_CSS}${CROWD_CSS}${langCss(d.lang)}</style>
 </head>`;
 }
 
@@ -867,50 +914,47 @@ export function renderLanding(d: LandingData, mixAvailable: MixTool[] = mixTools
   const path = pagePath(d.kind, d.lang);
   const darkTop = (inner: string) => `<div class="topbar"><div class="wrap">${header(x)}</div></div><div class="dark"><div class="wrap">${inner}</div></div>`;
   const tail = `${footer(x)}\n<script>${SCRIPT}</script>\n</body>\n</html>`;
-  const skip = `<a class="skip" href="#inhalt">${d.lang === 'de' ? 'Zum Inhalt springen' : 'Skip to content'}</a>`;
+  const skip = `<a class="skip" href="#inhalt">${h(c.nav.skip)}</a>`;
   if (d.kind === 'compare') {
     return `${head(x, { title: c.matrix.pageTitle, description: c.matrix.pageLead, path, extraCss: matrixCss(d.matrix) })}
-<body>${skip}${darkTop(`<div style="padding:30px 0 44px"><p class="kicker">${h(c.hero.eyebrow)}</p><h1 style="font-size:clamp(34px,5.4vw,64px);max-width:22ch">${h(c.matrix.pageTitle)}</h1><p class="sub">${h(c.matrix.pageLead)}</p><p>${starLink(x)}</p></div>`)}
-<main id="inhalt">${matrixSection(x, true)}${whySwitch(x)}${vsSection(x)}</main>
+<body>${skip}${darkTop(`<div style="padding:clamp(40px,6vw,76px) 0 0"><p class="kicker">${h(c.hero.eyebrow)}</p><h1 style="font-size:clamp(34px,5.4vw,64px);max-width:22ch">${h(c.matrix.pageTitle)}</h1><p class="sub">${h(c.matrix.pageLead)}</p><p>${starLink(x)}</p></div>`)}
+<main id="inhalt">${matrixSection(x)}${stackSection(x)}${choose(x)}${whySwitch(x)}${vsSection(x)}</main>
 ${tail}`;
   }
   if (d.kind === 'highlevel') {
-    return `${head(x, { title: c.hlPage.title, description: c.hlPage.description, path })}
-<body>${skip}${darkTop(`<div style="padding:30px 0 44px"><p class="kicker">${h(c.hero.eyebrow)}</p><h1 style="font-size:clamp(34px,5.4vw,68px);max-width:20ch">${h(c.hlPage.h1)}</h1><p class="sub">${h(c.hlPage.lead)}</p><div class="ctas"><a class="btn primary" href="${DEMO_URL}" rel="noopener">${ICON.play}${h(c.hlPage.cta)}</a><a class="btn ghost" href="${pagePath('home', d.lang) === '/' ? '' : pagePath('home', d.lang)}/#installieren">${h(c.hero.ctaSelf)}</a></div></div>`)}
+    const e = hlExtra(x);
+    return `${head(x, { title: e?.title ?? c.hlPage.title, description: e?.description ?? c.hlPage.description, path })}
+<body>${skip}${darkTop(`<div style="padding:clamp(40px,6vw,76px) 0 0"><p class="kicker">${h(c.hero.eyebrow)}</p><h1 style="font-size:clamp(34px,5.4vw,68px);max-width:20ch">${h(c.hlPage.h1)}</h1><p class="sub">${h(e ? `${e.fits}${d.waitlist ? ` ${e.cloudSoon}` : ''}` : c.hlPage.lead)}</p><div class="ctas"><a class="btn primary" href="${DEMO_URL}" rel="noopener">${ICON.play}${h(c.hlPage.cta)}</a><a class="btn ghost" href="${pagePath('home', d.lang) === '/' ? '' : pagePath('home', d.lang)}/#installieren">${h(c.hero.ctaSelf)}</a></div></div>`)}
 <main id="inhalt"><section aria-labelledby="hl-facts"><div class="wrap">
 <div class="hlmsg"><p class="big">${h(c.hlPage.message)}</p><p class="muted">${h(c.hlPage.messageNote)}</p></div>
 <h2 id="hl-facts">${h(c.hlPage.factsH2)}</h2><ul class="facts">${c.hlPage.facts.map((f) => `<li>${h(f)}</li>`).join('')}</ul>
 <p class="fine">${h(c.vsHl.foot(dateText(c, HL_AS_OF)))} <a href="${HL_SOURCE}" rel="noopener nofollow">${h(HL_SOURCE.replace('https://', ''))}</a></p>
 <div style="height:30px"></div><h2>${h(c.vsHl.h2)}</h2>${vsTable(x)}</div></section>
-<section class="alt" aria-labelledby="umzug-h"><div class="wrap">${move(x)}</div></section>
-${calculator(x)}</main>
+${e ? hlLocal(x, e) : ''}
+<section id="umzug" class="alt" aria-labelledby="umzug-h"><div class="wrap">${move(x)}</div></section>
+${whiteLabel(x)}
+${calculator(x)}
+${e ? hlFaq(e) : ''}</main>
 ${tail}`;
   }
   // home
   const shared = d.calc.shared;
   const sc = shared ? summary(x) : undefined;
   const ax: AgenticCtx = { a: x.a, shots: d.shots, gh: GITHUB_URL, nums: { tools: num(c, d.stats.tools), themes: num(c, d.stats.themes), iconPacks: num(c, d.stats.iconPacks) } };
-  return `${head(x, { title: c.title, description: c.description, path, ogTitle: sc?.title, ogDescription: sc?.description, extraCss: `${LOGOS_CSS}${AGENTIC_CSS}${matrixCss(d.matrix)}` })}
+  return `${head(x, { title: c.title, description: c.description, path, ogTitle: sc?.title, ogDescription: sc?.description, extraCss: `${LOGOS_CSS}${AGENTIC_CSS}` })}
 <body>${skip}${darkTop(`${hero(x)}${logosHtml(x.a.logos, `${GITHUB_URL}/blob/main/docs/integrations.md`)}${proof(x)}`)}
 <main id="inhalt">
 ${ssotSection(ax)}
 ${jarvisSection(ax)}
 ${uspSection(ax)}
 ${aiAgents(x)}
-${academySection(ax)}
-${designsSection(ax)}
-${xrSection(ax)}
-${stackSection(x)}
+${looksSection(ax)}
 ${calculator(x)}
+${compareBand(x)}
 ${features(x)}
 ${dach(x)}
-<section id="umzug" class="alt" aria-labelledby="umzug-h"><div class="wrap">${move(x)}</div></section>
-${vsSection({ ...x })}
-${matrixSection(x)}
-${choose(x)}
 ${pricing(x)}
 ${waitlistSection(x)}
-${whiteLabel(x)}
 ${apps(x)}
 ${ossSection(ax)}
 ${install(x)}
@@ -940,8 +984,8 @@ export const defaultCalc = (mix: MixTool[]) => ({ input: CALC_DEFAULT, mode: (mi
 /** sitemap.xml of the landing pages (plus /cloud when the cloud mode is on). */
 export function sitemapXml(base: string, extra: string[] = []): string {
   const kinds: PageKind[] = ['home', 'compare', 'highlevel'];
-  const urls = kinds.flatMap((k) => (['de', 'en'] as Lang[]).map((l) => ({ k, l, loc: `${base}${pagePath(k, l)}` })));
-  const alt = (k: PageKind) => (['de', 'en'] as Lang[]).map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${h(`${base}${pagePath(k, l)}`)}"/>`).join('');
+  const urls = kinds.flatMap((k) => LANDING_LANGS.map((l) => ({ k, l, loc: `${base}${pagePath(k, l)}` })));
+  const alt = (k: PageKind) => LANDING_LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${h(`${base}${pagePath(k, l)}`)}"/>`).join('');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.map((u) => `<url><loc>${h(u.loc)}</loc>${alt(u.k)}</url>`).join('\n')}

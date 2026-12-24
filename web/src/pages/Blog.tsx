@@ -263,7 +263,7 @@ export function BlogTab({ funnel }: { funnel: any }) {
                 <th>{t('Beitrag')}</th>
                 <th>{t('Status')}</th>
                 <th>{t('Datum')}</th>
-                <th style={{ textAlign: 'right' }}>{t('Aufrufe')}</th>
+                <th style={{ textAlign: 'end' }}>{t('Aufrufe')}</th>
               </tr>
             </thead>
             <tbody>
@@ -285,7 +285,7 @@ export function BlogTab({ funnel }: { funnel: any }) {
                     <StatusBadge p={p} />
                   </td>
                   <td className="muted">{p.published_at ? d(p.published_at) : t('geändert {date}', { date: d(p.updated_at) })}</td>
-                  <td style={{ textAlign: 'right' }}>{p.views}</td>
+                  <td style={{ textAlign: 'end' }}>{p.views}</td>
                 </tr>
               ))}
             </tbody>

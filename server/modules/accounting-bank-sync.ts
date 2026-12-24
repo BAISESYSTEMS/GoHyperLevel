@@ -124,10 +124,12 @@ function origins(app: App): string[] {
 }
 
 const isHuman = (ctx: Ctx) => ctx.via === 'session' || ctx.via === 'app';
-/** The language of the bank's login page (Enable Banking takes a two-letter code): the browser's, if English or Spanish – else German. */
-const bankLanguage = (acceptLanguage: unknown): 'de' | 'en' | 'es' => {
+/** Languages the bank's login page is asked for: those of the countries whose banks Enable Banking connects. */
+const BANK_LANGS = ['en', 'es', 'fr', 'pt', 'it'] as const;
+/** The language of the bank's login page (Enable Banking takes a two-letter code): the browser's, if it is one of these – else German. */
+const bankLanguage = (acceptLanguage: unknown): 'de' | (typeof BANK_LANGS)[number] => {
   const a = String(acceptLanguage ?? '').toLowerCase();
-  return a.startsWith('en') ? 'en' : a.startsWith('es') ? 'es' : 'de';
+  return BANK_LANGS.find((l) => a.startsWith(l)) ?? 'de';
 };
 const fullUser = (row: any): User => ({ id: row.id, email: row.email, name: row.name, role: row.role, locations: JSON.parse(row.locations || '[]'), permissions: row.permissions ? JSON.parse(row.permissions) : null });
 

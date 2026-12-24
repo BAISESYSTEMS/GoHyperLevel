@@ -6,6 +6,7 @@ import { Later, lazyPages } from '../lazy';
 import { ChatBadge } from '../pages/collab-badge';
 import { ProjectSwitcher, toggleFav, useFavs } from '../nav';
 import { useT } from '../i18n';
+import { atStart, toEndOf } from '../i18n/dir';
 import { LanguageMenu } from '../i18n/LanguageMenu';
 import { peersByRoute, usePresence } from '../presence/store';
 import type { Session } from '../session';
@@ -14,6 +15,7 @@ import { useSizeClass } from '../ios/viewport';
 import { luminance } from './color';
 import { modeTokens } from './css';
 import { PRODUCT_ICON } from './brand-icon';
+import { isProductName, Wordmark } from './Wordmark';
 import { DEPT_OF_ROUTE } from './depts';
 import { resolveDark, setShowAll, toggleSidebar, useLook } from './store';
 import { setPinned, useNavSplit } from '../areas/adaptive';
@@ -82,7 +84,7 @@ interface Tip {
 }
 const anchor = (el: Element) => {
   const r = el.getBoundingClientRect();
-  return { x: r.right + 10, y: r.top + r.height / 2 };
+  return { x: toEndOf(r) + 10, y: r.top + r.height / 2 }; // x: from the edge the menu sits at
 };
 
 export function Sidebar({ session, cur, route, open, entries, childrenOf, preload }: { session: Session; cur: string; route: string[]; open: boolean; entries: NavEntry[]; childrenOf: Record<string, ComponentType<{ cur: string[] }>>; preload: (route: string) => void }) {
@@ -196,7 +198,7 @@ export function Sidebar({ session, cur, route, open, entries, childrenOf, preloa
         ) : (
           <>
             {wideLogo ? <img className="brand-wide" src={wideLogo} alt={showName ? '' : b.name} /> : mark ? <img className="brand-mark" src={mark} alt="" /> : fallback}
-            {showName && <span className="brand-name">{b.name}</span>}
+            {showName && <span className="brand-name">{isProductName(b.name) ? <Wordmark height={20} /> : b.name}</span>}
             <QuickMenuButton />
           </>
         )}
@@ -271,7 +273,7 @@ export function Sidebar({ session, cur, route, open, entries, childrenOf, preloa
               {dotsKey(r, label)}
               {Children && !rail && <Later>{<Children cur={route} />}</Later>}
               {Children && rail && fly?.route === r && (
-                <div className="rail-flyout" style={{ left: fly.x - 14, top: fly.y }}>
+                <div className="rail-flyout" style={{ ...atStart(fly.x - 14), top: fly.y }}>
                   <div className="rail-flyout-box">
                     <div className="rail-flyout-title">{label}</div>
                     <Later>
@@ -374,7 +376,7 @@ export function Sidebar({ session, cur, route, open, entries, childrenOf, preloa
         )}
       </div>
       {tip && !fly && (
-        <div className="rail-tip" role="tooltip" style={{ left: tip.x, top: tip.y }}>
+        <div className="rail-tip" role="tooltip" style={{ ...atStart(tip.x), top: tip.y }}>
           {tip.label}
         </div>
       )}

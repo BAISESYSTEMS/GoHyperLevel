@@ -69,6 +69,8 @@ const defaultFactory: ImapFactory = (cfg) => new ImapFlow({ ...cfg, logger: fals
 
 const FIRST_SYNC_DAYS = 30;
 const MAX_PER_FOLDER = 300;
+/** Folders below the inbox that are not incoming mail, for servers that report no special use. */
+const SKIP_SUBFOLDER = /[./](junk|spam|trash|papierkorb|deleted( items)?|sent( items)?|gesendet|drafts?|entw(ü|&APw-)rfe|archives?|archiv)([./]|$)/i;
 
 async function toItem(raw: Buffer, own: string) {
   const p = await simpleParser(raw);
@@ -106,6 +108,9 @@ export async function syncMailbox(app: App, accountId: string, factory: ImapFact
   try {
     const boxes = await client.list();
     const folders: [string, 'inbox' | 'sent' | 'drafts'][] = [['INBOX', 'inbox']];
+    // Filters often sort mail into folders below the inbox (INBOX.Support): that is incoming mail too. Junk, trash,
+    // sent and drafts carry a special use and stay out here.
+    for (const b of boxes) if (/^INBOX[./]/i.test(b.path) && !b.specialUse && !SKIP_SUBFOLDER.test(b.path)) folders.push([b.path, 'inbox']);
     const sent = boxes.find((b) => b.specialUse === '\\Sent')?.path;
     const drafts = boxes.find((b) => b.specialUse === '\\Drafts')?.path;
     if (sent) folders.push([sent, 'sent']);

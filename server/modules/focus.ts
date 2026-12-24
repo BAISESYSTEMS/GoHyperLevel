@@ -9,6 +9,7 @@ import { FOCUS_SYSTEM, factsOf, focusPrompt, focusSchema, focusTypes, noInvented
 import { planRules, type Lang } from '../services/focus-rules.js';
 import { callRoute } from '../services/route-call.js';
 import { dataLang, dataText } from '../i18n/data.js';
+import { spokenOf, LANG_NAME_DE } from '../i18n/lang.js';
 import { AI_PROBLEM_TEXTS } from '../i18n/data/status.js';
 import { PURPOSES } from './ai-assistant.js';
 import type { Tool } from './mcp.js';
@@ -121,7 +122,7 @@ export const focusModule: Module = {
         .map((h: string) => cleanLine(h, 200))
         .filter(Boolean)
         .slice(-4);
-      const lang: Lang = src.lang === 'en' || src.lang === 'es' ? src.lang : 'de';
+      const lang: Lang = spokenOf(src.lang) ?? 'de';
       const rulesOnly = query ? src.rules === '1' || src.rules === 'true' : src.rules_only === true;
       return { text, history, lang, rulesOnly };
     };
@@ -141,7 +142,7 @@ export const focusModule: Module = {
           const tz = app.location(ctx.locationId)?.timezone || 'Europe/Berlin';
           const types = focusTypes(reg);
           const prompt = focusPrompt({ today: ymdInTz(new Date(), tz), tz, person: ctx.user?.name ?? 'Unbekannt', lang: input.lang, catalogue: types.map((d) => reg.describe(d)), context: await viewerContext(ctx), history: input.history, request: input.text });
-          const system = FOCUS_SYSTEM.replace('{brand}', String(app.services.brandName?.() ?? 'HyperLevel')).replace('{lang}', input.lang === 'en' ? 'Englisch' : input.lang === 'es' ? 'Spanisch' : 'Deutsch');
+          const system = FOCUS_SYSTEM.replace('{brand}', String(app.services.brandName?.() ?? 'HyperLevel')).replace('{lang}', LANG_NAME_DE[input.lang as Lang]);
           const r = await app.services.aiRun({ locationId: ctx.locationId, purpose: 'focus', user: prompt, system: [{ text: system }], schema: focusSchema(types.map((d) => d.type)), maxTokens: 1500, timeoutMs: 45_000, userId: ctx.user?.id ?? null });
           const a = parseFocusAnswer(String(r?.text ?? ''));
           const checked = a ? validateTiles(a.tiles, reg, env, input.text, { fromModel: true }).tiles : [];

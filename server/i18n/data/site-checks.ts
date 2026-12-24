@@ -9,6 +9,7 @@ import type { DataDict } from '../data.js';
  * Keys: the German texts in those files; see server/i18n/data.ts.
  */
 export const SEO_TEXTS: DataDict = {
+  name: 'SEO_TEXTS',
   values: 'data',
   en: {
     // one page (checkSeo)
@@ -121,6 +122,7 @@ export const SEO_TEXTS: DataDict = {
 };
 
 export const A11Y_TEXTS: DataDict = {
+  name: 'A11Y_TEXTS',
   values: 'data',
   en: {
     // images, links, buttons
@@ -317,6 +319,7 @@ export const A11Y_TEXTS: DataDict = {
 
 /** The form for structured data (SCHEMA_TYPES in server/services/site-seo.ts): the types and their fields. */
 export const SCHEMA_TEXTS: DataDict = {
+  name: 'SCHEMA_TEXTS',
   en: {
     'Lokales Unternehmen': 'Local business',
     Name: 'Name',

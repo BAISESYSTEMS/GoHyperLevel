@@ -470,7 +470,7 @@ function FlagModal({ flag, data, onClose, onDone }: { flag?: Flag; data: FlagDat
       footer={
         <>
           {flag && (
-            <button className="btn danger" style={{ marginRight: 'auto' }} onClick={() => confirmAsk(t('Flag löschen? Die Funktion gilt danach als ausgeschaltet.')) && act(() => api.del(`/api/flags/${flag.name}`), t('Gelöscht')).then((x) => x && onDone())}>
+            <button className="btn danger" style={{ marginInlineEnd: 'auto' }} onClick={() => confirmAsk(t('Flag löschen? Die Funktion gilt danach als ausgeschaltet.')) && act(() => api.del(`/api/flags/${flag.name}`), t('Gelöscht')).then((x) => x && onDone())}>
               {t('Löschen')}
             </button>
           )}

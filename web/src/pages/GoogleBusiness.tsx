@@ -281,7 +281,7 @@ export function GooglePostsPanel() {
                     {p.image_url ? (' ' + tx('· mit Bild')) : ''}
                   </div>
                 </td>
-                <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                <td style={{ textAlign: 'end', whiteSpace: 'nowrap' }}>
                   <Badge tone={p.state === 'LIVE' ? 'green' : p.state === 'REJECTED' ? 'red' : 'gray'}>{p.state === 'LIVE' ? tx('online') : p.state === 'REJECTED' ? tx('abgelehnt') : p.state || tx('gesendet')}</Badge>{' '}
                   {p.search_url && (
                     <a className="btn small ghost" href={p.search_url} target="_blank" rel="noopener noreferrer" aria-label={tx('Auf Google ansehen')}>

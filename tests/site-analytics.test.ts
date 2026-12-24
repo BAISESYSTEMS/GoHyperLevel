@@ -132,6 +132,7 @@ describe('counting visits per step', () => {
   it('adds time on page and scroll depth from the signed beacon – and refuses forged ones', async () => {
     const f = (await t.api.post('/api/funnels', { name: 'Zeit-Funnel', template: 'blank' })).data;
     const v = await visit(`/p/${f.slug}`, 'J');
+    expect(v.html).not.toMatch(/sendBeacon\([^;]*Blob/); // plain text: the page is sandboxed (#62)
     const token = /sendBeacon.*?k=("[^"]+")|k=("[^"]+")/s.exec(v.html)?.[0] && /k=("([^"]+)")/.exec(v.html)![2];
     expect(token).toBeTruthy();
     expect((await t.api.post('/api/public/site/beat', { k: token, s: 42, m: 80 })).data).toEqual({ ok: true });

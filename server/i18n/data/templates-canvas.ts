@@ -7,6 +7,7 @@ import type { DataDict } from '../data.js';
  * draws stay German.
  */
 export const CANVAS_TEMPLATE_TEXTS: DataDict = {
+  name: 'CANVAS_TEMPLATE_TEXTS',
   en: {
     Brainstorming: 'Brainstorming',
     Prozesse: 'Processes',

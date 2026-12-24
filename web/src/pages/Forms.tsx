@@ -51,7 +51,7 @@ function Answer({ v }: { v: any }) {
   return (
     <>
       {text.split('\n').map((u, i) => (
-        <a key={i} href={u} target="_blank" rel="noreferrer" style={{ marginRight: 8 }}>
+        <a key={i} href={u} target="_blank" rel="noreferrer" style={{ marginInlineEnd: 8 }}>
           <Icon name="file" size={13} /> {t('Datei')} {i + 1}
         </a>
       ))}

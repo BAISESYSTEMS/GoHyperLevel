@@ -148,7 +148,7 @@ export default {
   Registrieren: 'Registrarse',
   Anrufen: 'Llamar',
   'online': 'en línea',
-  'abgelehnt': 'rechazada',
+  'abgelehnt': 'rechazado',
   'https://…/bild.jpg': 'https://…/imagen.jpg',
   'Freundlich': 'Amable',
   'Herzlich': 'Cordial',

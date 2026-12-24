@@ -3,7 +3,7 @@ import { startTestApp } from './helpers';
 import { readCatalog } from '../scripts/i18n-check.mjs';
 import { PERMISSIONS } from '../server/core/permissions';
 import { errorText } from '../server/i18n/errors-en';
-import { errorTextEs } from '../server/i18n/errors-es';
+import { errorTextOf } from '../server/i18n/errors';
 import { CALLS_TEXTS } from '../server/i18n/data/calls';
 import { CHANNELS_TEXTS } from '../server/i18n/data/channels';
 import { APPROVAL_TEXTS, LABEL_TEXTS, localizeLabels } from '../server/i18n/data/labels';
@@ -41,6 +41,7 @@ import { germanWords } from './i18n-german';
  * Labels the server sends in German and the web app translates where it shows them: `t(kind.label)`. The check over the source
  * files cannot see such a key, so a new notification kind, agent tool or webhook trigger without an entry is noticed here.
  */
+const errorTextEs = errorTextOf('es')!;
 const LANGS = ['en', 'es'] as const;
 const missing = (ns: string, texts: Iterable<string>) =>
   LANGS.flatMap((l) => {
@@ -122,7 +123,7 @@ describe('labels from the server have an entry in the web catalogs', () => {
       ['/api/settings/channels/mail', ['fields', 'signed']],
       ['/api/settings/channels/sms', ['fields', 'signed']],
     ] as [string, string[]][]) {
-      const of = (x: any) => strings(x, names, !names.length).filter((s) => /\p{L}{3}/u.test(s));
+      const of = (x: any) => strings(x, names, !names.length);
       const a = of(await get(path));
       const b = of(await get(path, en));
       expect(b.length, path).toBe(a.length);

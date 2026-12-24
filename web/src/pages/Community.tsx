@@ -474,7 +474,7 @@ function Channels({ group, reload }: { group: any; reload: () => void }) {
                 <td>
                   <input type="checkbox" checked={!!c.admin_only} onChange={(e) => set(i, { admin_only: e.target.checked ? 1 : 0 })} aria-label={tx('Nur Team schreibt in Kanal {v0}', { v0: i + 1 })} />
                 </td>
-                <td style={{ whiteSpace: 'nowrap', textAlign: 'right' }}>
+                <td style={{ whiteSpace: 'nowrap', textAlign: 'end' }}>
                   <button className="icon-btn" disabled={!i} onClick={() => move(i, -1)} aria-label={tx('hoch')}>
                     ↑
                   </button>
@@ -581,7 +581,7 @@ function Members({ group, onChange }: { group: any; onChange: () => void }) {
                   </td>
                   <td className="muted">{d(m.joined_at)}</td>
                   <td className="muted">{m.last_seen_at ? ago(m.last_seen_at) : '–'}</td>
-                  <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                  <td style={{ textAlign: 'end', whiteSpace: 'nowrap' }}>
                     {m.banned_at ? (
                       <>
                         <Badge tone="red">{tx('gesperrt')}{m.ban_reason ? `: ${m.ban_reason}` : ''}</Badge>{' '}

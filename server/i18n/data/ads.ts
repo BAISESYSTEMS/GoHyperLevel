@@ -7,6 +7,7 @@ import { dataText, localizeData, type DataDict, type DataLang } from '../data.js
  * German texts in those files; see server/i18n/data.ts.
  */
 export const ADS_TEXTS: DataDict = {
+  name: 'ADS_TEXTS',
   en: {
     // labels of the rows
     Plattform: 'Platform',
@@ -171,7 +172,7 @@ export const ADS_TEXTS: DataDict = {
     Registrieren: 'Registrarse',
     Kontakt: 'Contactar',
     'Angebot einholen': 'Solicitar presupuesto',
-    'Jetzt bewerben': 'Enviar solicitud',
+    'Jetzt bewerben': 'Aplicar ahora',
     Herunterladen: 'Descargar',
     Abonnieren: 'Suscribirse',
     'Jetzt buchen': 'Reservar ahora',

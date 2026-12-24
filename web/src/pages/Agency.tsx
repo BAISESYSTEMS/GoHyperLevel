@@ -179,7 +179,7 @@ function Clients() {
                   {l.unread > 0 && (
                     <>
                       {' '}
-                      <Badge tone="blue">{tx('{n} ungelesen', { n: l.unread })}</Badge>
+                      <Badge tone="blue">{tx.plural(l.unread, { other: '{n} ungelesen' })}</Badge>
                     </>
                   )}
                   <div className="muted small">{tx('seit {date}', { date: d(l.created_at) })}</div>

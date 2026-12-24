@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** Czech – socialcomments. */
+export default {
+  'Abbrechen': 'Zrušit',
+  'Antwort veröffentlicht': 'Odpověď publikována',
+  'Antworten': 'Odpovědět',
+  'Ausblenden': 'Skrýt',
+  'Ausgeblendet': 'Skryto',
+  'Beitrag öffnen': 'Otevřít příspěvek',
+  'Einblenden': 'Zobrazit',
+  'Erst oben eine Seite verbinden.': 'Nejprve nahoře připojte stránku.',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'Facebook a Instagram (Meta webhook: stránka „feed“, Instagram „comments“)',
+  'Gespeichert': 'Uloženo',
+  'KI-Vorschlag': 'Návrh od AI',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': 'Žádné aktivní připojení LinkedIn v části Apps → Nango.',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': 'Žádné aktivní připojení YouTube v části Apps → Nango.',
+  'Kommentare im Posteingang': 'Komentáře ve schránce',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': 'Komentáře pod vašimi příspěvky přicházejí do Konverzací jako kanál „Komentáře“ – s veřejnou odpovědí, skrytím a návrhem od AI.',
+  'LinkedIn-Organisation': 'Organizace na LinkedIn',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'Firemní stránka na LinkedIn (přes Nango, každých 15 minut)',
+  'Organisations-ID, z. B. 12345678': 'ID organizace, např. 12345678',
+  'Schreibe…': 'Píše se…',
+  'Sende…': 'Odesílání…',
+  'Wieder sichtbar': 'Znovu viditelné',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube (přes připojení Nango, každých 15 minut)',
+  'Zuletzt abgerufen {when}': 'Naposledy načteno {when}',
+  'ausgeblendet': 'skryto',
+  'Öffentlich antworten': 'Odpovědět veřejně',
+  'Öffentlich beantwortet {when}': 'Veřejně zodpovězeno {when}',
+  'Öffentliche Antwort unter dem Kommentar …': 'Veřejná odpověď pod komentářem …',
+  'Öffentliche Antwort': 'Veřejná odpověď',
+} satisfies Catalog;

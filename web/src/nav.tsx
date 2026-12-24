@@ -4,6 +4,7 @@ import { api } from './api';
 import { Icon, type IconName } from './icons';
 import { useSession, type Session } from './session';
 import { useT } from './i18n';
+import { atStart, fromStart } from './i18n/dir';
 import { navigate, useRoute } from './ui';
 import { Later, lazyPages, whenIdle } from './lazy';
 
@@ -172,7 +173,7 @@ export function ProjectSwitcher() {
   const [q, setQ] = useState('');
   const [archived, setArchived] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState<{ top: number; left: number; width: number }>();
+  const [pos, setPos] = useState<{ top: number; x: number; width: number }>();
   const cur = projects.find((p) => p.id === session.locationId) ?? { id: session.locationId, name: session.locations.find((l) => l.id === session.locationId)?.name ?? '–', status: '', claude_sessions: [] };
   const list = sortProjects(projects).filter((p) => (archived || p.status !== 'archiviert' || p.id === session.locationId) && matches(q, p.name, p.tagline));
   const btn = useRef<HTMLButtonElement>(null);
@@ -194,7 +195,8 @@ export function ProjectSwitcher() {
         onClick={(e) => {
           // Fixed position so the list can be wider than the sidebar.
           const r = e.currentTarget.getBoundingClientRect();
-          setPos({ top: r.bottom + 6, left: r.left, width: Math.min(Math.max(r.width, 330), window.innerWidth - r.left - 12) });
+          const x = fromStart(r);
+          setPos({ top: r.bottom + 6, x, width: Math.min(Math.max(r.width, 330), window.innerWidth - x - 12) });
           setShow(!show);
         }}
         aria-expanded={show}
@@ -207,7 +209,7 @@ export function ProjectSwitcher() {
         <ChevronsUpDown size={15} className="ico" />
       </button>
       {show && (
-        <div className="switcher-pop" style={pos}>
+        <div className="switcher-pop" style={pos && { ...atStart(pos.x), top: pos.top, width: pos.width }}>
           <div className="switcher-search">
             <SearchIcon size={15} className="ico" />
             <input

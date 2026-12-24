@@ -105,7 +105,7 @@ export function StatsTab({ group }: { group: any }) {
                 <ul className="cma-list">
                   {a.top_contributors.map((c: any, i: number) => (
                     <li key={c.contact_id}>
-                      <b style={{ width: 24, textAlign: 'right' }}>{i + 1}</b>
+                      <b style={{ width: 24, textAlign: 'end' }}>{i + 1}</b>
                       <div className="grow">
                         <div>
                           <strong>{c.name}</strong>

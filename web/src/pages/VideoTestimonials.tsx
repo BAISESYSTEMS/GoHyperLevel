@@ -51,7 +51,7 @@ export function VideoTestimonialsPanel() {
                     {dt(v.created_at)} · {(v.size / 1048576).toFixed(1)} MB
                   </div>
                 </td>
-                <td style={{ textAlign: 'right' }}>
+                <td style={{ textAlign: 'end' }}>
                   <div className="actions" style={{ justifyContent: 'flex-end' }}>
                     <button className="btn small secondary" onClick={() => setPlay(v)}>
                       ▶ {t('Ansehen')}

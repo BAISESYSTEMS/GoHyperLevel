@@ -52,7 +52,7 @@ export function HygieneBox() {
                     </td>
                     <td>{t.plural(s.count, { other: '{n} Fehler' })}</td>
                     <td className="muted">{dt(s.last_at)}</td>
-                    <td style={{ textAlign: 'right' }}>
+                    <td style={{ textAlign: 'end' }}>
                       <button className="btn small secondary" style={{ minHeight: 44 }} onClick={() => suppress([s.contact_id])}>
                         {t('Ausschließen')}
                       </button>

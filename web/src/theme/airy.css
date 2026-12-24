@@ -1,0 +1,162 @@
+/* ==========================================================================================================
+   Luftig (html[data-surface='airy']) – the light, airy style. The other styles change corners, shadows and borders;
+   this one draws the parts themselves differently:
+     no lines        tables, lists, dialogs and the inbox are separated by white space and hover, not by borders
+     no nested boxes one surface per group; a card inside a card is a soft tint, board columns and stat rows have no box
+     quiet chrome    a light sidebar without an edge, a top bar of plain icons, tabs as pills
+   Colours stay with the theme: everything is mixed from its tokens (--surface, --field, --brand-soft). Loaded by
+   store.ts when the style is on, so nobody else downloads it; ":root[data-surface]" outranks the plain component rules in styles.css and the
+   page styles. The Raum-Modus never carries this attribute (look.ts styleAttrs).
+   ========================================================================================================== */
+
+/* ---- page ---- */
+:root[data-surface='airy'] { --quiet: var(--field); }
+/* fields and quiet buttons are a tint wherever they stand; straight on the page they are light like the cards */
+:root[data-surface='airy'] :is(.page-head, .pm-bar, .pm-quick, .pm-filters, .pm-list-opts, .pm-viewbar, .pm-project-head, .cv-bar, .content > .row, .content > div > .row, .md-list > .row):not(.card) { --quiet: var(--surface); }
+:root[data-surface='airy'] :is(.card, .modal, .act-pop, [role='dialog']) { --quiet: var(--field); }
+:root[data-surface='airy'] :is(h1, h2, h3) { font-weight: 650; letter-spacing: -.012em; }
+:root[data-surface='airy'] .main .page-head { margin-bottom: 24px; align-items: center; }
+/* no colour bar beside the title: the icon in the sidebar already carries the area's colour */
+:root[data-surface='airy'][data-dept-mode='subtle'] .main[data-dept] .page-head { border-left: 0; padding-left: 0; }
+@media (min-width: 600px) {
+  :root[data-surface='airy'] .content { padding: 18px 34px 70px; }
+  :root[data-surface='airy'] .main .page-head h1 { font-size: calc(var(--fs) * 1.9); letter-spacing: -.022em; line-height: 1.15; }
+}
+
+/* ---- surfaces: one per group ---- */
+:root[data-surface='airy'] .card { padding: 22px; }
+:root[data-surface='airy'] .card .card, :root[data-surface='airy'] .modal .card { background: var(--field); box-shadow: none; padding: 16px; border-radius: 18px; }
+:root[data-surface='airy'] .card .card .card { background: transparent; padding: 0; border-radius: 0; }
+:root[data-surface='airy'] .card .table-wrap, :root[data-surface='airy'] .modal .table-wrap { background: transparent; box-shadow: none; padding: 0; }
+/* key figures share one surface */
+:root[data-surface='airy'] .stats { gap: 0; padding: 8px; margin-bottom: 18px; background: var(--surface); border-radius: var(--r-card); box-shadow: var(--sh-card); }
+:root[data-surface='airy'] .stats .card { background: transparent; box-shadow: none; margin: 0; padding: 16px 18px; border-radius: 20px; }
+:root[data-surface='airy'] .stats a.card:hover, :root[data-surface='airy'] .stats a:hover > .card { background: var(--field); }
+:root[data-surface='airy'] .stat .stat-value { font-weight: 600; font-size: calc(var(--fs) * 1.85); letter-spacing: -.025em; margin: 2px 0; }
+:root[data-surface='airy'] .card .stats, :root[data-surface='airy'] .modal .stats { background: transparent; box-shadow: none; padding: 0; }
+
+/* ---- sidebar: part of the page ---- */
+:root[data-surface='airy'][data-side-style='blend'] .side { border-right-color: transparent; }
+:root[data-surface='airy'] .side nav { gap: 2px; }
+:root[data-surface='airy'] .side nav a { border-radius: 14px; }
+:root[data-surface='airy'] .side nav .group { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; padding: 20px 12px 6px; }
+:root[data-surface='airy'] .side nav .group[data-dept]::before { display: none; }
+:root[data-surface='airy'] .side nav .nav-sub { border-left-color: transparent; }
+:root[data-surface='airy'] .side :is(.switcher-btn, .fx-enter) { border-color: transparent; border-radius: 14px; background: var(--field); }
+:root[data-surface='airy'] .side :is(.foot, .side-simple) { border-top-color: transparent; }
+:root[data-surface='airy'][data-side-style='blend'] .side nav a:hover { background: var(--field); }
+:root[data-surface='airy'][data-side-style='blend'] .side nav a.on { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: var(--sh-card); }
+:root[data-surface='airy'][data-side-style='blend'] .side nav a.on .ico { color: var(--brand-text); }
+:root[data-surface='airy'][data-side-style='blend'][data-dept-mode='subtle'] .side nav a[data-dept].on { background: var(--surface); color: var(--text); box-shadow: var(--sh-card); }
+
+/* ---- top bar: search and plain icons ---- */
+:root[data-surface='airy'] .topbar { gap: 4px; }
+:root[data-surface='airy'] .topbar .search { margin-right: auto; }
+:root[data-surface='airy'] .topbar .help-wrap { margin-left: 0; }
+:root[data-surface='airy'] .topbar .search input { background: var(--surface); border-radius: 999px; padding-left: 18px; box-shadow: var(--sh-card); }
+:root[data-surface='airy'] .topbar .search .results { border-radius: 18px; }
+:root[data-surface='airy'] .topbar :is(.btn.secondary, .pm-pop-btn) { background: transparent; border-color: transparent; color: var(--muted); }
+:root[data-surface='airy'] .topbar :is(.btn.secondary, .pm-pop-btn):is(:hover, [aria-expanded='true']) { background: var(--field); color: var(--text); }
+@media (min-width: 600px) {
+  :root[data-surface='airy'] .topbar kbd, :root[data-surface='airy'] .topbar :is(.undo-top-label, .agent-btn-label, .fb-btn-label), :root[data-surface='airy'] .topbar .pm-chip-idle > span { display: none; }
+  :root[data-surface='airy'] .topbar .btn.small { min-width: 38px; min-height: 38px; justify-content: center; }
+}
+
+/* ---- tabs and switches: pills, no underline ---- */
+:root[data-surface='airy'] .tabs { border-bottom: 0; gap: 4px; margin-bottom: 18px; }
+:root[data-surface='airy'] .row > .tabs { margin-bottom: 0; }
+:root[data-surface='airy'] .tabs button { border-bottom: 0; border-radius: 999px; padding: 7px 15px; }
+:root[data-surface='airy'] .tabs button:hover { background: var(--field); color: var(--text); }
+:root[data-surface='airy'] .tabs button.on { background: var(--brand-soft); color: var(--brand-text); }
+:root[data-surface='airy'] :is(.seg, .pm-seg, .tx-seg, .cv-seg, .eb-seg, .qm-segs, .ap-seg, .view-toggle, .cv-views) { border: 0; border-radius: 999px; padding: 3px; background: var(--quiet); }
+:root[data-surface='airy'] :is(.seg, .pm-seg, .tx-seg, .cv-seg, .eb-seg, .qm-segs, .ap-seg, .view-toggle, .cv-views) button { border: 0; border-radius: 999px; background: transparent; color: var(--muted); }
+:root[data-surface='airy'] :is(.seg, .pm-seg, .tx-seg, .cv-seg, .eb-seg, .qm-segs, .ap-seg, .cv-views) button.on, :root[data-surface='airy'] .view-toggle button[aria-pressed='true'] { background: var(--brand-soft); color: var(--brand-text); font-weight: 600; }
+:root[data-surface='airy'] .chip { border-color: transparent; background: var(--field); }
+:root[data-surface='airy'] .chip.on { background: var(--brand-soft); }
+
+/* small labels carry their colour in the fill */
+:root[data-surface='airy'] :is(.tag, .tx-chip, .tc-chip, .tx-count, .chan-chip:not(.on), .pm-status) { border-color: transparent; }
+:root[data-surface='airy'] .chan-chip:not(.on) { background: var(--field); }
+
+/* ---- fields and buttons: a tint instead of an outline ---- */
+/* as weak as the base rule in styles.css, so fields with their own look (inside a pill, in a table cell) keep it */
+:where(:root[data-surface='airy']) :is(input:where(:not([type='checkbox'], [type='radio'], [type='range'], [type='color'])), select, textarea) { background-color: var(--quiet); border-color: transparent; }
+:root[data-surface='airy'] .tag-input { background-color: var(--quiet); border-color: transparent; }
+:root[data-surface='airy'] .tag-input input { background-color: transparent; }
+:root[data-surface='airy'] .field > span { font-weight: 500; color: var(--muted); }
+:root[data-surface='airy'] .btn { font-weight: 550; }
+:root[data-surface='airy'] .btn:not(.small) { padding: 9px 18px; }
+:root[data-surface='airy'] .tx-btn { border-radius: var(--r-btn); font-weight: 550; }
+:root[data-surface='airy'] .tx-btn:not(.primary, .on, .danger) { background: var(--quiet); border-color: transparent; }
+:root[data-surface='airy'] .btn.secondary { background: var(--quiet); border-color: transparent; }
+:root[data-surface='airy'] .btn.secondary:hover { background: color-mix(in srgb, var(--text) 9%, transparent); filter: none; }
+
+/* ---- tables and lists: rows with room, no rules between them ---- */
+:root[data-surface='airy'] .table-wrap { padding: 8px 10px; }
+:root[data-surface='airy'] table.t :is(th, td) { border-bottom-color: transparent; }
+:root[data-surface='airy'] table.t th { font-weight: 500; }
+:root[data-surface='airy'] table.t tr > :first-child { border-radius: 14px 0 0 14px; }
+:root[data-surface='airy'] table.t tr > :last-child { border-radius: 0 14px 14px 0; }
+:root[data-surface='airy'] table.t tr.click:hover td { background: var(--field); }
+:root[data-surface='airy'] .modal :is(.modal-head, .modal-foot) { border-color: transparent; }
+:root[data-surface='airy'] .modal-head { padding: 20px 24px 8px; }
+:root[data-surface='airy'] .modal-body { padding: 14px 24px; }
+:root[data-surface='airy'] .modal-foot { padding: 12px 24px 20px; }
+
+/* ---- boards: the column is a heading, only the cards are things ---- */
+:root[data-surface='airy'] .kanban { gap: 18px; }
+:root[data-surface='airy'] :is(.kcol, .pm-col) { background: transparent; border-color: transparent; box-shadow: none; }
+:root[data-surface='airy'] :is(.kcol, .pm-col).over { background: var(--field); }
+:root[data-surface='airy'] .kcol-head { border-bottom: 0; padding: 10px 6px; }
+:root[data-surface='airy'] .kcol-body { padding: 4px 4px 18px; gap: 10px; }
+:root[data-surface='airy'] :is(.kcard, .pm-card) { background: var(--surface); border-color: transparent; border-radius: 18px; padding: 14px 16px; box-shadow: var(--sh-card); transition: transform .15s, box-shadow .15s; }
+:root[data-surface='airy'] :is(.kcard, .pm-card):hover { transform: translateY(-1px); box-shadow: 0 18px 34px -20px rgba(15, 23, 42, .3); }
+
+/* ---- inbox: one surface, three quiet areas ---- */
+:root[data-surface='airy'] .inbox { --line: transparent; }
+:root[data-surface='airy'] .tx-view.on { box-shadow: none; border-radius: 14px; }
+:root[data-surface='airy'] .inbox .item { margin: 2px 8px; border-radius: 16px; }
+:root[data-surface='airy'] .inbox .item:hover:not(.on) { background: var(--field); }
+:root[data-surface='airy'] .inbox .bubble { border-color: transparent; border-radius: 20px; padding: 11px 16px; }
+:root[data-surface='airy'] .tx-addnote { border-color: transparent; border-radius: 16px; }
+
+/* ---- tasks ---- */
+:root[data-surface='airy'] .task-row { border-bottom: 0; border-radius: 16px; padding: 2px 6px 2px 12px; margin: 0 -10px; }
+:root[data-surface='airy'] .task-row:hover:not(.on) { background: var(--field); }
+:root[data-surface='airy'] .task-row .check input { appearance: none; -webkit-appearance: none; display: inline-grid; place-items: center; border: 2px solid color-mix(in srgb, var(--text) 45%, transparent); border-radius: 50%; background: transparent; }
+:root[data-surface='airy'] .task-row .check input:checked { background: var(--green-fill); border-color: var(--green-fill); }
+:root[data-surface='airy'] .task-row .check input:checked::after { content: '✓'; color: #fff; font-size: 13px; line-height: 1; }
+@media (hover: hover) and (pointer: fine) {
+  :root[data-surface='airy'] .task-row:not(:hover, :focus-within) .task-del { opacity: 0; }
+}
+:root[data-surface='airy'] .pm-my { gap: 26px; }
+:root[data-surface='airy'] .pm-my-sec.card { background: transparent; box-shadow: none; padding: 0; margin: 0; }
+:root[data-surface='airy'] .pm-my-sec h2 { font-size: calc(var(--fs) * 1.07); padding: 0 14px 6px; }
+:root[data-surface='airy'] .pm-myrow { background: var(--surface); border-top: 0; border-radius: 18px; padding: 8px 14px; margin-bottom: 6px; box-shadow: var(--sh-card); }
+
+/* a project's list: one surface, the fields in a row appear under the pointer */
+:root[data-surface='airy'] .pm-table { background: var(--surface); border: 0; border-radius: var(--r-card); padding: 8px; box-shadow: var(--sh-card); }
+:root[data-surface='airy'] .pm-row { border-bottom-color: transparent; border-radius: 14px; }
+:root[data-surface='airy'] .pm-group-head { background: transparent; border-color: transparent; padding-top: 16px; }
+:root[data-surface='airy'] .pm-row:not(.pm-head):hover:not(.sel) { background: var(--field); }
+:root[data-surface='airy'] .pm-row :is(.pm-prio-sel, .pm-date) { background-color: transparent; }
+:root[data-surface='airy'] .pm-row :is(.pm-prio-sel, .pm-date):hover { background-color: var(--field); }
+:root[data-surface='airy'] .pm-quick.small input { background-color: transparent; }
+
+/* ---- project cards: the colour is a dot, the card is plain ---- */
+:root[data-surface='airy'] .pm-project-card { background: var(--surface); border: 0; border-radius: var(--r-card); padding: 20px 22px 22px; box-shadow: var(--sh-card); }
+:root[data-surface='airy'] .pm-project-card h2::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 9px; border-radius: 50%; background: var(--pc, var(--brand)); }
+:root[data-surface='airy'] .stage-dot { box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 18%, transparent); }
+
+/* ---- notes above the page ---- */
+:root[data-surface='airy'] .academy-welcome { background: var(--brand-soft); border-color: transparent; border-radius: var(--r-card); padding: 18px 22px; }
+:root[data-surface='airy'] :is(.demo-banner, .sandbox-banner, .ap-offer) { border-color: transparent; border-radius: 18px; padding: 10px 16px; }
+
+/* someone who asks the system for more contrast gets the outlines back */
+@media (prefers-contrast: more) {
+  :root[data-surface='airy'] :is(.card, .table-wrap, .kcard, .pm-card, .pm-myrow, .pm-table, .inbox, .btn.secondary, .tx-btn, .tag-input, input, select, textarea) { border: 1px solid var(--muted); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-surface='airy'] :is(.kcard, .pm-card) { transition: none; }
+  :root[data-surface='airy'] :is(.kcard, .pm-card):hover { transform: none; }
+}

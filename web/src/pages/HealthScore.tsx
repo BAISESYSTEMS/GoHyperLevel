@@ -84,8 +84,8 @@ export function ContactService({ contactId }: { contactId: string }) {
                   .map((s: any) => (
                     <tr key={s.key}>
                       <td>{t(s.label)}</td>
-                      <td style={{ textAlign: 'right' }}>{s.score === null ? <span className="muted">{t('keine Daten')}</span> : s.score}</td>
-                      <td className="muted small" style={{ textAlign: 'right' }}>
+                      <td style={{ textAlign: 'end' }}>{s.score === null ? <span className="muted">{t('keine Daten')}</span> : s.score}</td>
+                      <td className="muted small" style={{ textAlign: 'end' }}>
                         ×{s.weight}
                       </td>
                     </tr>

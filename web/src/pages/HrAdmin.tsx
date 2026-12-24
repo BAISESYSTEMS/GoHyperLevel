@@ -34,7 +34,7 @@ export function HrEmployees({ canSensitive, defaultState, states }: { canSensiti
             <Select value={status} onChange={setStatus} options={[['active', 'Aktiv'], ['inactive', 'Ausgeschieden'], ['all', 'Alle']].map(([k, l]): [string, string] => [k, tx(l)])} />
           </Field>
         </div>
-        <div style={{ marginLeft: 'auto', marginBottom: 12 }}>
+        <div style={{ marginInlineStart: 'auto', marginBottom: 12 }}>
           <button className="btn" data-tour="hr-new-employee" onClick={() => setOpen({})}>
             {tx('Mitarbeiter anlegen')}
           </button>
@@ -207,7 +207,7 @@ function EmployeeVacation({ employee }: { employee: any }) {
         <strong>{tx('Urlaubskonto {year}', { year })}</strong>
         <button className="btn small secondary" aria-label={tx('Vorjahr')} onClick={() => (setYear(year - 1), setCarry(undefined), setAdj(undefined))}>‹</button>
         <button className="btn small secondary" aria-label={tx('Folgejahr')} onClick={() => (setYear(year + 1), setCarry(undefined), setAdj(undefined))}>›</button>
-        <button className="btn small" style={{ marginLeft: 'auto' }} onClick={() => setModal(true)}>{tx('Abwesenheit eintragen')}</button>
+        <button className="btn small" style={{ marginInlineStart: 'auto' }} onClick={() => setModal(true)}>{tx('Abwesenheit eintragen')}</button>
       </div>
       <div className="row">
         <div className="card grow">
@@ -317,7 +317,7 @@ function EmployeeDocs({ employee, canSensitive }: { employee: any; canSensitive:
                   <Badge tone={x.visibility === 'sensitive' ? 'red' : x.visibility === 'employee' ? 'green' : 'gray'}>{VIS[x.visibility]}</Badge>
                 </td>
                 <td className="muted small">{d(x.created_at)}</td>
-                <td style={{ textAlign: 'right' }}>
+                <td style={{ textAlign: 'end' }}>
                   <button className="btn small ghost danger-text" onClick={async () => confirmAsk(tx('{name} löschen?', { name: String(x.name) })) && (await act(() => api.del(`/api/hr/documents/${x.id}`), tx('Gelöscht'))) && void list.reload()}>
                     {tx('Löschen')}
                   </button>
@@ -462,7 +462,7 @@ export function HrAbsences() {
             <Select value={type} onChange={setType} placeholder={tx('Alle')} options={ABS_TYPES.map(([k, l]): [string, string] => [k, tx(l)])} />
           </Field>
         </div>
-        <div style={{ marginLeft: 'auto', marginBottom: 12 }}>
+        <div style={{ marginInlineStart: 'auto', marginBottom: 12 }}>
           <button className="btn" data-tour="hr-new-absence" onClick={() => setModal(true)}>
             {tx('Abwesenheit eintragen')}
           </button>
@@ -499,7 +499,7 @@ export function HrAbsences() {
                     <Badge tone={ABS_STATUS[a.status]?.[1]}>{tx(ABS_STATUS[a.status]?.[0] ?? '')}</Badge>
                     {a.decision_note && <div className="muted small">{a.decision_note}</div>}
                   </td>
-                  <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                  <td style={{ textAlign: 'end', whiteSpace: 'nowrap' }}>
                     {a.status === 'requested' &&
                       (a.can_decide ? (
                         <>
@@ -689,7 +689,7 @@ export function HrChecklists() {
                   <Badge tone={t.kind === 'onboarding' ? 'green' : 'purple'}>{t.kind === 'onboarding' ? tx('Onboarding') : tx('Offboarding')}</Badge>
                 </td>
                 <td className="muted small">{t.items.length} {tx('Punkte')}</td>
-                <td style={{ textAlign: 'right' }}>
+                <td style={{ textAlign: 'end' }}>
                   <button className="btn small secondary" onClick={() => setEdit(t)}>{tx('Bearbeiten')}</button>
                 </td>
               </tr>

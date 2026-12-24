@@ -107,7 +107,7 @@ function SetupGuide({ mcpUrl, apiKey, agency, tour }: { mcpUrl: string; apiKey?:
       )}
       {tab === 'chatgpt' && (
         <ol className="steps small">
-          <li>{t('ChatGPT → Einstellungen →')} <strong>{t('Apps & Konnektoren')}</strong> {t('→ Erweitert →')} <strong>{t('Entwicklermodus')}</strong>{t(' einschalten.')}</li>
+          <li>{t('ChatGPT → Einstellungen →')} <strong>{t('Apps & Konnektoren')}</strong> {t('→ Erweitert →')} <strong>{t('Entwicklermodus')}</strong> {t('einschalten.')}</li>
           <li>
             {t('„Erstellen“ (Konnektor/App): Name')} <strong>{brand}</strong>{t(', MCP-Server-URL')} <code>{mcpUrl}</code>{t(', Authentifizierung')} <strong>OAuth</strong>.
           </li>
@@ -273,7 +273,7 @@ export function AiTools({ agency = false }: { agency?: boolean }) {
           </h2>
           <p className="muted small">
             {/* i18n-ignore (command / code, not translatable) */}
-            {t('ChatGPT (Konnektoren im Entwicklermodus), Claude.ai-Konnektoren und')} <code>codex mcp login</code> {t('melden sich per')} <strong>OAuth</strong> {t('an: einfach die MCP-Adresse eintragen, dann öffnet sich die {brand}-Anmeldung. Dort wählst du', { brand })}
+            {t('ChatGPT (Konnektoren im Entwicklermodus), Claude.ai-Konnektoren und')} <code>codex mcp login</code> {t('melden sich per')} <strong>OAuth</strong> {t('an: einfach die MCP-Adresse eintragen, dann öffnet sich die {brand}-Anmeldung. Dort wählst du', { brand })}{' '}
             {agency ? t('den Sub-Account oder die ganze Agentur') : t('den Sub-Account')} {t('und ob die App nur lesen darf.')}
           </p>
           <p className="muted small">{t('Zugänge laufen nach einer Stunde ab und werden von der App erneuert; trennen kannst du jederzeit unten unter „Verbundene Apps“.')}</p>
@@ -379,7 +379,7 @@ export function GithubCodex() {
       <Field label={t('GitHub-Token')} hint={t('Fein granularer Token mit „Issues: lesen & schreiben“ für die gewünschten Repositories. Wird verschlüsselt gespeichert und nie wieder angezeigt.')}>
         {s.data.token_set && !token ? (
           <div className="row" style={{ alignItems: 'center' }}>
-            <Badge tone="green">{t('hinterlegt {hint}', { hint: s.data.token_hint ?? '' })}</Badge>
+            <Badge tone="green">{t('hinterlegt')} {s.data.token_hint}</Badge>
             <button className="btn small secondary" onClick={() => setToken(' ')}>
               {t('Ersetzen')}
             </button>

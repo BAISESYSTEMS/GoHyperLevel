@@ -103,9 +103,10 @@ export function getProfile(app: App, locationId: string) {
     monitor: true,
     ...data,
     updated_at: row?.updated_at ?? null,
+    // With the check switched off, the last result is old news: a site that was down then is not down now.
     uptime: {
-      last: last ?? null,
-      week_pct: week.n ? Math.round((Number(week.up) / Number(week.n)) * 1000) / 10 : null,
+      last: data.monitor === false ? null : (last ?? null),
+      week_pct: week.n && data.monitor !== false ? Math.round((Number(week.up) / Number(week.n)) * 1000) / 10 : null,
     },
   };
 }

@@ -1,7 +1,8 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { errorText } from '../server/i18n/errors-en.js';
-import { errorTextEs } from '../server/i18n/errors-es.js';
+import { errorTextOf } from '../server/i18n/errors.js';
+import { needLang } from '../server/i18n/packs.js';
 import { localizeRunLog } from '../server/i18n/workflow-log.js';
 import { PAUSED_RESULT } from '../server/modules/workflow-pause.js';
 import { checkSyntax, evaluate } from '../server/services/expr.js';
@@ -15,6 +16,7 @@ import { newApp, runWorkflow, type T } from './wfx-helpers.js';
  * services/expr.ts, formatters.ts and wfx-data.ts, and what each step says it did. The log is stored in German, and what people,
  * other apps or an AI wrote stays as it is.
  */
+const errorTextEs = errorTextOf('es')!;
 const EN = { 'x-pghl-lang': 'en' };
 const ES = { 'x-pghl-lang': 'es' };
 const SAY = { en: errorText, es: errorTextEs };
@@ -96,6 +98,13 @@ describe('what a step says it did', () => {
     ] as [string, string, string, string][]) {
       expect(say(type, de), de).toEqual([en, es]);
     }
+  });
+
+  it('in any other language the date of a webinar has its own form, and nothing is German', async () => {
+    await needLang('fr');
+    const [line] = told(localizeRunLog([{ type: 'webinar_register', result: `War schon angemeldet: „Größer werden“, ${whenText('2026-11-05T18:00:00Z', 'Europe/Berlin')}` }], 'fr'));
+    expect(line).toContain('jeudi 5 novembre 2026, 19:00 CET');
+    expect(line).not.toMatch(/War schon|Donnerstag/);
   });
 
   it('a message to the team names its ways, in every mix', () => {

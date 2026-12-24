@@ -610,6 +610,7 @@ export default {
   'Für „zur besten Zeit je Kontakt“ in Kampagnen': 'For “at the best time per contact” in campaigns',
   'Warenkorbabbruch: auch unbekannte E-Mail-Adressen als Kontakt anlegen': 'Abandoned cart: also create unknown email addresses as contacts',
   'Aus: nur bekannte Kontakte werden erinnert.': 'Off: only known contacts get a reminder.',
+  '{{contact.first_name|du}}': '{{contact.first_name|there}}',
   'Behutsam (ca. 6 Wochen)': 'Gentle (about 6 weeks)',
   'Standard (ca. 4 Wochen)': 'Standard (about 4 weeks)',
   'Zügig (ca. 2,5 Wochen)': 'Fast (about 2.5 weeks)',

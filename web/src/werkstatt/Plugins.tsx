@@ -389,7 +389,7 @@ export function PluginDetail({ id }: { id: string }) {
         <Badge tone={p.status === 'active' ? 'green' : p.status === 'killed' ? 'red' : 'purple'}>{t(STATUS_LABEL[p.status] ?? p.status)}</Badge>
         <span className="muted small">{t('Version {version} ·', { version: p.version })} {p.origin === 'ai' ? t('von der KI gebaut') : p.origin === 'example' ? t('Beispiel') : p.origin === 'import' ? t('importiert') : t('von Hand')}</span>
         {p.core_status && <Badge tone="purple">{t('Kernfeature:')} {p.core_status === 'shipped' ? t(NAMES.inCore) : t('vorgeschlagen')}</Badge>}
-        {p.owner && <span className="muted small">{t('von {user} ({location})', { user: p.owner.user, location: p.owner.location })}</span>}
+        {p.owner && <span className="muted small">{t('von {name}', { name: p.owner.user })} ({p.owner.location})</span>}
       </div>
       {p.status === 'killed' && (
         <div className="card notice-card" data-tour="wk-killed">

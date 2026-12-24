@@ -8,6 +8,7 @@ import { Avatar, Menu, Prose, Snippet, useCardStore, useDebounced, withLocation,
 import { WikiEditor } from './WikiEditor';
 import { AiDialog, CommentsPanel, IconDialog, ImportDialog, MoveDialog, ShareDialog, SpaceDialog, TemplatesDialog, TrashDialog, VersionsDialog, type Space, type TreePage } from './WikiDialogs';
 import { useT } from '../i18n';
+import { isBack, isForward } from '../i18n/dir';
 
 /**
  * Wiki: spaces with a nested page tree (drag & drop), pages in Markdown with live cards, history, comments,
@@ -192,8 +193,8 @@ export function Wiki({ id }: { id?: string }) {
           onClick={() => navigate(`wiki/${p.id}`)}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') (e.preventDefault(), navigate(`wiki/${p.id}`));
-            else if (e.key === 'ArrowRight' && children.length) (e.preventDefault(), setOpen(p.id, true));
-            else if (e.key === 'ArrowLeft' && children.length) (e.preventDefault(), setOpen(p.id, false));
+            else if (isForward(e.key) && children.length) (e.preventDefault(), setOpen(p.id, true));
+            else if (isBack(e.key) && children.length) (e.preventDefault(), setOpen(p.id, false));
           }}
         >
           <button
@@ -883,7 +884,7 @@ function PageView({ id, spaces, pages, people, store, refresh, newChild, openDra
           </span>
         )}
         {page.published && <span className="badge green">{t('Im Help Center')}</span>}
-        {page.shares > 0 && <span className="badge blue">{page.shares} {t('Link')}{page.shares > 1 ? 's' : ''}</span>}
+        {page.shares > 0 && <span className="badge blue">{page.shares} {page.shares > 1 ? t('Links') : t('Link')}</span>}
         {!canEdit && <span className="badge gray">{t('Nur lesen')}</span>}
       </div>
 
@@ -909,7 +910,7 @@ function PageView({ id, spaces, pages, people, store, refresh, newChild, openDra
             <nav className="wkp-toc" aria-label={t('Inhalt')} data-tour="wiki-toc">
               <b>{t('Auf dieser Seite')}</b>
               {page.toc.map((entry: any) => (
-                <a key={entry.id} href={`#${entry.id}`} style={{ paddingLeft: Math.max(0, entry.level - 2) * 12 }} onClick={(e) => (e.preventDefault(), document.getElementById(entry.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))}>
+                <a key={entry.id} href={`#${entry.id}`} style={{ paddingInlineStart: Math.max(0, entry.level - 2) * 12 }} onClick={(e) => (e.preventDefault(), document.getElementById(entry.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))}>
                   {entry.text}
                 </a>
               ))}

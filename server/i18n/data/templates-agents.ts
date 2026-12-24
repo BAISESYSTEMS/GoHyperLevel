@@ -6,6 +6,7 @@ import type { DataDict } from '../data.js';
  * are prompts for the AI model and stay German, as does the agent a template creates.
  */
 export const AGENT_TEMPLATE_TEXTS: DataDict = {
+  name: 'AGENT_TEMPLATE_TEXTS',
   en: {
     'Vertriebs-Assistent': 'Sales assistant',
     'Behält Leads und Deals im Blick, schlägt nächste Schritte vor, legt Aufgaben an und schreibt Follow-ups.': 'Keeps an eye on leads and deals, suggests next steps, creates tasks and writes follow-ups.',

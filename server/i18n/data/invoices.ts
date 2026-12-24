@@ -6,6 +6,7 @@ import { dataText, localizeErrors, type DataDict, type DataLang } from '../data.
  * messages and live in errors-en.ts and errors-es.ts. Keys: the German texts in that file; see server/i18n/data.ts.
  */
 export const INVOICE_CHECK_TEXTS: DataDict = {
+  name: 'INVOICE_CHECK_TEXTS',
   values: 'data',
   en: {
     Entwurf: 'Draft',
@@ -44,6 +45,7 @@ export const INVOICE_CHECK_TEXTS: DataDict = {
  * that a newer version replaced it. What is printed on documents and what the customer sees stays German.
  */
 export const QUOTE_TEXTS: DataDict = {
+  name: 'QUOTE_TEXTS',
   en: {
     Gesamtbetrag: 'total amount',
     Anzahlung: 'deposit',

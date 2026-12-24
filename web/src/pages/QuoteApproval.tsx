@@ -102,12 +102,12 @@ export function QuoteApprovalPanel({ quoteId, version, onChanged }: { quoteId: s
       )}
       {cur && (
         <p className="small" style={{ margin: 0 }}>
-          {tx('Angefragt von {name} am {date}', { name: cur.requested_by_name || tx('API-Schlüssel'), date: dateText(cur.requested_at) })}
+          {tx('Angefragt von')} {cur.requested_by_name || tx('API-Schlüssel')} {tx('am {date}', { date: dateText(cur.requested_at) })}
           {cur.request_comment && <> – „{cur.request_comment}“</>}
           {cur.decided_by_name && (
             <>
               <br />
-              {cur.status === 'approved' ? tx('Genehmigt von {name}', { name: cur.decided_by_name }) : tx('Abgelehnt von {name}', { name: cur.decided_by_name })}
+              {cur.status === 'approved' ? tx('Genehmigt') : tx('Abgelehnt')} {tx('von {name}', { name: cur.decided_by_name })}
               {cur.decision_comment && <> – „{cur.decision_comment}“</>}
             </>
           )}
@@ -301,7 +301,7 @@ export function QuoteApprovalInbox({ onOpen }: { onOpen: (quoteId: string) => vo
         mine.map((a) => (
           <div key={a.id} className="jc-inbox-item">
             <div className="grow">
-              <b>{a.quote?.title}</b> <span className="muted small">{tx('Deal „')}{a.quote?.deal_name}“</span>
+              <b>{a.quote?.title}</b> <span className="muted small">{tx('Deal „{v0}“', { v0: String(a.quote?.deal_name ?? '') })}</span>
               <div className="muted small">
                 {a.requested_by_name || tx('API-Schlüssel')}, {dateText(a.requested_at)}: {a.reasons.join(', ')}
               </div>

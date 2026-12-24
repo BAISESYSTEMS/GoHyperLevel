@@ -8,10 +8,14 @@ import { startTestApp } from './helpers.js';
 import { CALC_DEFAULT, EUR_USD, HL_PRICES, calculate, parseCalc, shareLinks } from '../server/services/landing-calc.js';
 import { OUR_ID, entryPriceEurCents, matrixHtml, mixTools, parseMatrix } from '../server/services/landing-compare.js';
 import { COPY } from '../server/services/landing-copy.js';
+import { PACKS } from '../server/services/landing/index.js';
+import { LANDING_LANGS, isRtl, langHome, type Lang } from '../server/services/landing/langs.js';
+import type { LandingPack } from '../server/services/landing/pack.js';
+import { WHY_SWITCH } from '../server/services/landing-switch.js';
 import { parseStack, stackHtml, sumsText } from '../server/services/landing-stack.js';
 import { CSP, SCRIPT, SCRIPT_HASH, pagePath } from '../server/services/landing-page.js';
 import { ACADEMY, AGENTIC, type AgenticCopy } from '../server/services/landing-agentic-copy.js';
-import { academySection, type AgenticCtx } from '../server/services/landing-agentic.js';
+import { looksSection, type AgenticCtx } from '../server/services/landing-agentic.js';
 import { LOGOS, logosHtml } from '../server/services/landing-logos.js';
 import { CROWD_SCRIPT, PEEPS, crowdDialogues, crowdHtml } from '../server/services/landing-crowd.js';
 import { imageSize } from '../server/modules/landing.js';
@@ -201,15 +205,18 @@ describe('landing: the committed research file', () => {
   });
 });
 
+/** How each language says "AI agents" (the hero starts with it). */
+const AGENTS: Record<string, string> = { de: 'KI-Agenten', en: 'AI agents', es: 'agentes de IA', fr: 'agents IA', pt: 'agentes de IA', it: 'agenti IA', tr: 'yapay zekâ ajan', id: 'agen AI', hi: 'AI एजेंट', ja: 'AIエージェント', ko: 'AI 에이전트', ar: 'وكلاء', nl: 'AI-agents', uk: 'ШІ-агент', pl: 'agen', sv: 'AI-agenter', th: 'เอเจนต์ AI', da: 'AI-agenter', ru: 'ИИ-агент', vi: 'AI agent', zh: 'AI 智能体', ro: 'AI', 'zh-Hant': 'AI 代理人', fa: 'ایجنت‌های هوش مصنوعی', bn: 'AI এজেন্ট', he: 'סוכני AI', nb: 'KI-agenter', el: 'AI agent', cs: 'AI agent', hu: 'AI-ügynök' };
+
 describe('landing: copy', () => {
-  it('says the same prices, the white-label exception and no SaaS mode in the cloud, in both languages', () => {
+  it('says the same prices, the white-label exception and no SaaS mode in the cloud, in every language', () => {
     for (const c of Object.values(COPY)) {
       const all = JSON.stringify(c);
       expect(all).toMatch(/49[,.]99/);
       expect(all).toMatch(/99[,.]99/);
       expect(all).toMatch(/199/);
       expect(all).not.toMatch(/\b299\b|\b79 ?€|€79\b/);
-      expect(c.pricing.lead).toMatch(/White-Label|white-label/);
+      if (c.lang === 'de' || c.lang === 'en') expect(c.pricing.lead).toMatch(/White-Label|white-label/);
       expect(c.wl.saas).toMatch(/SaaS/);
     }
     expect(COPY.en.hero.h1Tail).toBe('for agentic solopreneurs, agencies, small businesses & startups');
@@ -217,11 +224,61 @@ describe('landing: copy', () => {
     for (const c of Object.values(COPY)) {
       // one keyframe set for every language: the same number of rotating words, AI agents first
       expect(c.hero.rotate.length, c.lang).toBe(COPY.de.hero.rotate.length);
-      expect(c.hero.rotate[0], c.lang).toMatch(/KI-Agenten|AI agents/);
+      expect(c.hero.rotate[0], c.lang).toContain(AGENTS[c.lang]);
       // the hero speaks of agents, not of the companion's name (Paul, 3 Nov 2026: "Jarvis" in the header sounds childish)
-      expect(c.hero.sub, c.lang).toMatch(/KI-Agenten|AI agents/);
+      expect(c.hero.sub, c.lang).toContain(AGENTS[c.lang]);
       expect(c.hero.sub, c.lang).not.toContain('Jarvis');
       expect(c.features.items({ triggers: '1', actions: '2' }).length, c.lang).toBe(COPY.de.features.items({ triggers: '1', actions: '2' }).length);
+    }
+  });
+});
+
+/** The shape of a text tree: lists with their length, objects with their keys; functions are called with marked arguments. */
+const ARGS = ['{1}', '{2}', '{3}'];
+const NUMS = { tools: '{t}', triggers: '{r}', actions: '{a}', themes: '{h}', iconPacks: '{i}' };
+const shapeOf = (v: unknown, key = ''): unknown => {
+  if (typeof v === 'function') return shapeOf(key === 'items' || key === 'd' ? v(NUMS) : v(...ARGS), key);
+  if (Array.isArray(v)) return v.map((x) => shapeOf(x));
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b)).map(([k, x]) => [k, shapeOf(x, k)]));
+  return typeof v;
+};
+/** The numbers, placeholders and prices of a text, in any order; a decimal comma counts as a point ({b}, the product name, may stand where the language wants it; the month in 2026年10月9日 is a word in English). */
+const facts = (v: unknown): string[] => {
+  const out: string[] = [];
+  const walk = (x: unknown, key = ''): void => {
+    if (typeof x === 'function') walk(key === 'items' || key === 'd' ? x(NUMS) : x(...ARGS));
+    else if (Array.isArray(x)) x.forEach((y) => walk(y));
+    else if (x && typeof x === 'object') Object.entries(x).forEach(([k, y]) => walk(y, k));
+    else for (const m of String(x).replace(/([年년]\s*)\d+(?=\s*[月월])/g, '$1').matchAll(/\{(?!b\})\w\}|\d+(?:[.,]\d+)*/g)) out.push(m[0].replace(/[.,](?=\d{3}\b)/g, '').replace(',', '.'));
+  };
+  walk(v);
+  return out.sort();
+};
+
+describe('landing: the language files', () => {
+  const langs = LANDING_LANGS.filter((l) => l !== 'de' && l !== 'en') as Lang[];
+  const packs = PACKS as Record<string, LandingPack>;
+  const m = JSON.parse(readFileSync('web/public/landing/competitors.json', 'utf8'));
+  const r = JSON.parse(readFileSync('web/public/landing/replaces.json', 'utf8'));
+  it('have every block of the English page, with the same entries', () => {
+    expect(Object.keys(PACKS).sort()).toEqual([...langs].sort());
+    for (const l of langs) {
+      expect(packs[l].copy.lang).toBe(l);
+      expect(shapeOf(COPY[l]), l).toEqual(shapeOf(COPY.en));
+      expect(shapeOf(AGENTIC[l]), l).toEqual(shapeOf(AGENTIC.en));
+      expect(Object.keys(packs[l].whySwitch).sort(), l).toEqual(Object.keys(WHY_SWITCH).sort());
+      expect(Object.keys(packs[l].labels.categories).sort(), l).toEqual(m.categories.map((c: { id: string }) => c.id).sort());
+      expect(Object.keys(packs[l].labels.features).sort(), l).toEqual(m.categories.flatMap((c: { features: { id: string }[] }) => c.features.map((f) => f.id)).sort());
+      expect(Object.keys(packs[l].labels.stack).sort(), l).toEqual(r.rows.map((x: { id: string }) => x.id).sort());
+    }
+  });
+  it('say the same numbers and prices as the English page, and leave no text in German', () => {
+    for (const l of langs) {
+      for (const k of Object.keys(COPY.en) as (keyof typeof COPY.en)[]) if (k !== 'lang' && k !== 'locale') expect(facts(COPY[l][k]), `${l}.${k}`).toEqual(facts(COPY.en[k]));
+      for (const k of Object.keys(AGENTIC.en) as (keyof AgenticCopy)[]) expect(facts(AGENTIC[l][k]), `${l}.agentic.${k}`).toEqual(facts(AGENTIC.en[k]));
+      for (const v of Object.keys(WHY_SWITCH)) expect(facts(WHY_SWITCH[v][l]), `${l}.why.${v}`).toEqual(facts(WHY_SWITCH[v].en));
+      const all = JSON.stringify(packs[l]) + JSON.stringify(crowdDialogues(l, 'X', { tools: '1', triggers: '2', actions: '3' }));
+      expect(all, l).not.toMatch(/\b(und|oder|nicht|deine|Kunden)\b/);
     }
   });
 });
@@ -276,21 +333,24 @@ describe('landing: the agentic sections', () => {
       expect(key).toMatch(/Claude.Code/);
       expect(key).toMatch(/API/);
       // XR: beta, not tested on hardware, only devices the docs name
-      expect(a.xr.note).toMatch(/Beta/);
+      expect(a.xr.note).toMatch(/^(B[eèêé]ta|Bản beta|Бета|बीटा|বেটা|ベータ|베타|测试版|เบต้า|تجريبي|بتا|בטא)/);
       expect(a.xr.devices).toMatch(/Vision Pro.*Quest.*Android.XR.*Pico.*Wolvic.*Xreal.*Viture/);
       // "Built with Claude" as plain words only
-      expect(a.builtWith).toMatch(/Claude$/);
+      expect(a.builtWith).toMatch(/Claude/);
+      expect(a.builtWith).not.toMatch(/Anthropic/);
     }
   });
 
-  it('renders a spotlight with its picture only when the screenshot exists, and reads WebP and PNG sizes', () => {
+  it('renders a tile with its picture only when the screenshot exists, and reads WebP and PNG sizes', () => {
     const x = (shots: AgenticCtx['shots']): AgenticCtx => ({ a: AGENTIC.en, shots, nums: { tools: '354', themes: '19', iconPacks: '6' }, gh: 'https://github.com/BAISESYSTEMS/GoHyperLevel' });
-    const without = academySection(x([]));
-    expect(without).toContain('class="spot nofig"');
+    const without = looksSection(x([]));
     expect(without).not.toContain('<img');
-    expect(without).toContain(`<b>${ACADEMY.chapters}</b>`);
-    const withShot = academySection(x([{ key: 'academy', src: '/landing/shot-academy.webp', w: 1600, h: 1000 }]));
-    expect(withShot).toContain('<figure class="spot-f" data-fig><img src="/landing/shot-academy.webp" width="1600" height="1000" alt="The Academy with its guided tours" loading="lazy" decoding="async" data-hide>');
+    for (const id of ['akademie', 'designs', 'xr']) expect(without).toContain(`<li class="look" id="${id}"><h3>`);
+    expect(without).toContain(`${ACADEMY.chapters} chapters`);
+    // the honest part of XR stays with the tile
+    expect(without).toContain('not yet on real hardware');
+    const withShot = looksSection(x([{ key: 'academy', src: '/landing/shot-academy.webp', w: 1600, h: 1000 }]));
+    expect(withShot).toContain('<figure class="look-f" data-fig><img src="/landing/shot-academy.webp" width="1600" height="1000" alt="The Academy with its guided tours" loading="lazy" decoding="async" data-hide>');
     expect(checkFragment({ html: withShot }).filter((i) => i.level !== 'info')).toEqual([]);
     expect(imageSize(webp(1600, 1000))).toEqual({ w: 1600, h: 1000 });
     const png = Buffer.alloc(24);
@@ -302,7 +362,7 @@ describe('landing: the agentic sections', () => {
     for (const f of readdirSync('web/public/landing').filter((n) => n.endsWith('.webp'))) expect(imageSize(readFileSync(`web/public/landing/${f}`)), f).not.toBeNull();
   });
 
-  it('the page script hides a spotlight whose picture fails to load (also one that failed before the script ran)', () => {
+  it('the page script hides a tile’s picture that fails to load (also one that failed before the script ran)', () => {
     const early = { hidden: false };
     const late = { hidden: false };
     let onError: (() => void) | undefined;
@@ -341,7 +401,7 @@ describe('landing: the agentic sections', () => {
     expect(LOGOS.some((l) => /anthropic|claude|openai/i.test(l.icon?.id ?? ''))).toBe(false);
     for (const lang of ['de', 'en'] as const) {
       const out = logosHtml(AGENTIC[lang].logos, 'https://github.com/BAISESYSTEMS/GoHyperLevel/blob/main/docs/integrations.md');
-      expect(out).toContain(lang === 'de' ? 'Verbindet sich mit deinen Lieblings-Tools' : 'Integrates with your favorite tools');
+      expect(out).toContain(lang === 'de' ? 'Verbindet sich mit deinen Lieblings-Tools' : 'Works with your favourite tools');
       expect(out).toContain(lang === 'de' ? 'Marken ihrer Inhaber' : 'trademarks of their owners');
       // the list once for screen readers, its copy for the endless slide hidden from them
       expect(out.match(/<ul class="mq-t">/g)).toHaveLength(1);
@@ -383,7 +443,10 @@ function runScript(dataJson: string, values: Record<string, string[]>) {
 describe('landing: the hero crowd', () => {
   const n = { tools: '412', triggers: '110', actions: '140' };
   it('draws its people from the committed drawings and names the numbers it is given', () => {
-    for (let i = 1; i <= PEEPS; i++) expect(existsSync(`web/public/landing/peeps/peep-${String(i).padStart(2, '0')}.svg`), `peep ${i}`).toBe(true);
+    const face = (i: number) => /translate\(159 186\)"><g>(.*?)<\/g><\/g>/s.exec(readFileSync(`web/public/landing/peeps/peep-${String(i).padStart(2, '0')}.svg`, 'utf8'))?.[1];
+    // nobody looks sad, angry or afraid: only the smiling faces of the drawings 2, 12 and 17
+    const smiles = [2, 12, 17].map(face);
+    for (let i = 1; i <= PEEPS; i++) expect(smiles.includes(face(i)) && !!face(i), `peep ${i} smiles`).toBe(true);
     for (const lang of ['de', 'en'] as const) {
       const out = crowdHtml(lang, 'HyperLevel', n);
       // the moving crowd is hidden from screen readers, the dialogues are there as a list
@@ -429,19 +492,19 @@ describe('landing page (PGHL_LANDING=1)', () => {
   const get = (p: string) => t.api.raw(p, { redirect: 'manual' });
 
   it('serves English at /, German at /de, the comparison pages – strict CSP, no cookie, nothing from third parties', async () => {
-    for (const [p, lang] of [['/', 'en'], ['/de', 'de'], ['/vergleich', 'en'], ['/de/vergleich', 'de'], ['/vergleich/highlevel', 'en'], ['/de/vergleich/highlevel', 'de']] as const) {
+    for (const [p, lang] of LANDING_LANGS.flatMap((l) => (['home', 'compare', 'highlevel'] as const).map((k) => [pagePath(k, l), l] as const))) {
       const r = await get(p);
       expect(r.status, p).toBe(200);
       const body = await r.text();
       expect(r.headers.get('content-security-policy'), p).toBe(CSP);
       expect(r.headers.get('set-cookie'), p).toBeNull();
-      expect(body, p).toContain(`<html lang="${lang}">`);
+      expect(body, p).toContain(`<html lang="${lang}"${isRtl(lang) ? ' dir="rtl"' : ''}>`);
       // No external script, style, font or image; the only script is the inline one the CSP allows by its hash.
       expect(body, p).not.toMatch(/<script[^>]+src=|<link[^>]+stylesheet|src="https?:|url\(https?:/i);
       const inline = [...body.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
       expect(inline).toEqual([SCRIPT]);
       expect(`sha256-${createHash('sha256').update(inline[0]).digest('base64')}`).toBe(SCRIPT_HASH);
-      expect(body, p).toContain(lang === 'de' ? 'nicht mit HighLevel Inc.' : 'not affiliated with HighLevel Inc.');
+      expect(body, p).toContain(lang === 'de' ? 'nicht mit HighLevel Inc.' : lang === 'en' ? 'not affiliated with HighLevel Inc.' : 'HighLevel Inc.');
     }
     const home = await (await get('/')).text();
     expect(home).toContain('<h1 aria-label="Your platform for AI agents, sales &amp; CRM, funnels &amp; websites, email marketing, online courses, bookings, invoicing – for agentic solopreneurs, agencies, small businesses &amp; startups"><span aria-hidden="true">Your platform for<br><span class="rot"><span class="rot-in" style="--n:7"><b>AI agents</b>');
@@ -455,27 +518,56 @@ describe('landing page (PGHL_LANDING=1)', () => {
     expect(home).toContain('<a class="dl" href="/app"><img class="appic" src="/icon.svg"');
     expect(home).toContain('<meta name="twitter:card" content="summary_large_image">');
     expect(home).toMatch(/<meta property="og:image" content="http:\/\/localhost\/landing\/og-en\.png">/);
-    expect(home).toContain('<link rel="alternate" hreflang="de" href="http://localhost/de">');
+    for (const l of LANDING_LANGS) {
+      expect(home).toContain(`<link rel="alternate" hreflang="${l}" href="http://localhost${langHome(l)}">`);
+      expect(home).toMatch(new RegExp(`<a href="${langHome(l)}" hreflang="${l}" lang="${l}"`));
+    }
     expect(home).toContain('codex mcp add gohyperlevel --url https://localhost/mcp');
     expect(home).toContain('curl -fsSL https://raw.githubusercontent.com/BAISESYSTEMS/GoHyperLevel/main/scripts/install.sh | bash');
     expect(home).toContain('https://demo.gohyperlevel.com');
     // Prices: list prices without cloud mode, VAT note, white-label headline of the Agentur plan.
-    for (const s of ['€49.99', '€99.99', '€199', 'or €479 a year', 'or €959 a year', 'or €1,910 a year', 'Stripe Tax', 'White-label on the Agency plan']) expect(home, s).toContain(s);
+    for (const s of ['€49.99', '€99.99', '€199', 'or €479 a year', 'or €959 a year', 'or €1,910 a year', 'Stripe Tax']) expect(home, s).toContain(s);
     const de = await (await get('/de')).text();
     expect(de).toContain('<span aria-hidden="true">Deine Plattform für<br><span class="rot"><span class="rot-in" style="--n:7"><b>KI-Agenten</b>');
     expect(de).toContain('<span class="tail">für agentische Solopreneure, Agenturen, kleine Unternehmen und Startups</span></span></h1>');
-    for (const s of ['49,99 €', '99,99 €', '199 €', 'zzgl. gesetzlicher USt.', 'Gehostet in Deutschland (Frankfurt am Main)']) expect(de.replace(/ /g, ' '), s).toContain(s);
+    for (const s of ['49,99 €', '99,99 €', '199 €', 'zzgl. gesetzlicher USt.']) expect(de.replace(/ /g, ' '), s).toContain(s);
     // The matrix from the research file, with the category chips' CSS in the head.
-    expect(home).toContain('.cmpw:has(#cmp-c-crm:checked)');
-    expect(home).toContain('<th scope="col" class="ours">HyperLevel</th>');
+    const cmp = await (await get('/vergleich')).text();
+    expect(cmp).toContain('.cmpw:has(#cmp-c-crm:checked)');
+    expect(cmp).toContain('<th scope="col" class="ours">HyperLevel</th>');
     // Replaces your stack, with the sources and the disclaimer under it.
-    expect(home).toContain('Replaces your stack');
-    expect(home).toContain('<a href="https://www.pipedrive.com/pricing" rel="noopener nofollow">Pipedrive</a>');
-    expect(home).toContain('USD prices are not converted.');
+    expect(cmp).toContain('id="tool-stack"');
+    expect(cmp).toContain('<a href="https://www.pipedrive.com/pricing" rel="noopener nofollow">Pipedrive</a>');
+    expect(cmp).toContain('USD prices are not converted.');
+    // The home page points to the long tables instead of repeating them; every target exists.
+    const hl = await (await get('/vergleich/highlevel')).text();
+    // the longer comparison: only when switched on, and only in the languages that have one
+    expect(hl).not.toContain('id="sprache"');
+    process.env.PGHL_LANDING_HL_EXTRA = '1';
+    try {
+      for (const p of ['/vergleich/highlevel', '/de/vergleich/highlevel', '/fr/vergleich/highlevel', '/pt/vergleich/highlevel', '/es/vergleich/highlevel']) {
+        const x = await (await get(p)).text();
+        expect(x, p).toContain('id="sprache"');
+        expect(x, p).toContain('id="fragen"');
+        expect(x, p).not.toContain('{b}');
+      }
+      expect(await (await get('/it/vergleich/highlevel')).text()).not.toContain('id="sprache"');
+    } finally {
+      delete process.env.PGHL_LANDING_HL_EXTRA;
+    }
+    expect(home).not.toContain('id="tool-stack"');
+    expect(await (await get('/de/vergleich')).text()).toContain('Gehostet in Deutschland (Frankfurt am Main)');
+    expect(hl).toContain('White-label on the Agency plan');
+    for (const [href, page, id] of [['/vergleich#tool-stack', cmp, 'tool-stack'], ['/vergleich/highlevel#umzug', hl, 'umzug'], ['/vergleich/highlevel#white-label', hl, 'white-label']] as const) {
+      expect(home, href).toContain(`href="${href}"`);
+      expect(page, href).toContain(`id="${id}"`);
+    }
+    // no jump link on any page leads nowhere
+    for (const page of [home, cmp, hl]) for (const m of page.matchAll(/href="#([^"]+)"/g)) expect(page, `#${m[1]}`).toContain(`id="${m[1]}"`);
   });
 
   it('passes the accessibility check (BFSG) and keeps the colour contrast', async () => {
-    for (const p of ['/', '/de', '/vergleich/highlevel']) {
+    for (const p of [...LANDING_LANGS.map(langHome), '/vergleich/highlevel']) {
       const body = await (await get(p)).text();
       const issues = [...checkDocument(body), ...checkFragment({ html: body })].filter((i) => i.level !== 'info');
       expect(issues, p).toEqual([]);
@@ -535,7 +627,7 @@ describe('landing page (PGHL_LANDING=1)', () => {
         return i;
       };
       // order of the page
-      const order = ['<h1 aria-label=', 'class="logos"', 'class="proof"', 'id="agentisch"', 'id="jarvis"', 'id="warum"', 'id="ki-agenten"', 'id="akademie"', 'id="designs"', 'id="xr"', 'id="tool-stack"', 'id="rechner"', 'id="funktionen"', 'id="preise"', 'id="apps"', 'id="open-source"', 'id="installieren"', 'id="faq"'].map(at);
+      const order = ['<h1 aria-label=', 'class="logos"', 'class="proof"', 'id="agentisch"', 'id="jarvis"', 'id="warum"', 'id="ki-agenten"', 'id="einblicke"', 'id="akademie"', 'id="designs"', 'id="xr"', 'id="rechner"', 'id="vergleich"', 'id="funktionen"', 'id="preise"', 'id="apps"', 'id="open-source"', 'id="installieren"', 'id="faq"'].map(at);
       expect([...order].sort((x, y) => x - y)).toEqual(order);
       expect(body).toContain(a.logos.h2);
       expect(body).toContain(h(a.ssot.h2));
@@ -544,7 +636,7 @@ describe('landing page (PGHL_LANDING=1)', () => {
       expect(body, p).not.toMatch(/Jarvis/);
       expect(body).toContain(`<b>${h(a.jarvis.demo.who)}</b>`);
       expect(body.match(/<li class="card"><span class="usp-i">/g)).toHaveLength(9);
-      expect(body).toContain(`<b>${ACADEMY.chapters}</b>`);
+      expect(body).toContain(lang === 'de' ? `${ACADEMY.chapters} Kapitel` : `${ACADEMY.chapters} chapters`);
       expect(body).toContain('https://github.com/BAISESYSTEMS/GoHyperLevel/blob/main/CONTRIBUTING.md');
       expect(body).toContain('label%3A%22good+first+issue%22');
       expect(body).toContain(`· ${a.builtWith}</span>`);
@@ -567,7 +659,7 @@ describe('landing page (PGHL_LANDING=1)', () => {
     for (const l of LOGOS) if (l.via.startsWith('catalog:')) expect(keys.has(l.via.slice(8)), l.via).toBe(true);
   });
 
-  it('puts the screenshots that exist into the hero and the spotlights, at their real size', async () => {
+  it('puts the screenshots that exist into the hero and the tiles, at their real size', async () => {
     const dir = join(t.app.config.webDir, 'landing');
     writeFileSync(join(dir, 'shot-jarvis.webp'), webp(1440, 900));
     writeFileSync(join(dir, 'shot-xr.webp'), webp(1600, 1000));
@@ -575,7 +667,7 @@ describe('landing page (PGHL_LANDING=1)', () => {
     // the assistant (focus mode) leads the hero's crossfade
     expect(body).toMatch(/<div class="stage"><img src="\/landing\/shot-jarvis\.webp" width="1440" height="900" alt="Focus mode with the AI assistant" fetchpriority="high"/);
     expect(body).toContain('<img src="/landing/shot-xr.webp" width="1600" height="1000" alt="HyperLevel in the spatial mode for XR headsets" loading="lazy" decoding="async" data-hide>');
-    expect(body).toContain('id="xr" aria-labelledby="xr-h"><div class="wrap"><div class="spot">');
+    expect(body).toContain('<li class="look" id="xr"><figure class="look-f" data-fig>');
   });
 
   it('offers the Android app under its HyperLevel name once an APK is uploaded', async () => {
@@ -603,7 +695,7 @@ describe('landing page (PGHL_LANDING=1)', () => {
     });
     expect(other).toEqual({ status: 302, location: '/app' });
     const sm = await (await get('/sitemap.xml')).text();
-    for (const k of ['home', 'compare', 'highlevel'] as const) for (const l of ['en', 'de'] as const) expect(sm).toContain(`<loc>http://localhost${pagePath(k, l)}</loc>`);
+    for (const k of ['home', 'compare', 'highlevel'] as const) for (const l of LANDING_LANGS) expect(sm).toContain(`<loc>http://localhost${pagePath(k, l)}</loc>`);
     expect(await (await get('/robots.txt')).text()).toContain('Sitemap: http://localhost/sitemap.xml');
     expect((await get('/en')).status).toBe(301);
   });
@@ -640,6 +732,7 @@ describe('pricing: the fold-out feature comparison', () => {
       // Solo is one user
       expect(r[0].slice(1)[1]).toBe('1');
     }
+    for (const l of LANDING_LANGS) expect(PLAN_COMPARE_COPY[l].groups.map((g) => g.rows.map((x) => x.slice(1).map((c) => (c === 'y' || c === 'n' ? c : 't')))), l).toEqual(PLAN_COMPARE_COPY.en.groups.map((g) => g.rows.map((x) => x.slice(1).map((c) => (c === 'y' || c === 'n' ? c : 't')))));
     const html = planCompare('en', ['Self-hosted', 'Cloud Solo', 'Cloud Team & Company', 'Cloud Agency']);
     expect(html).toMatch(/^<details class="pc"><summary>Compare every feature<\/summary>/);
     expect(html).toContain('<th scope="col" class="pc-wl">Cloud Agency</th>');

@@ -79,7 +79,7 @@ export function CourseAiButton() {
               {outline.modules.map((m: any, i: number) => (
                 <div key={i} style={{ marginBottom: 10 }}>
                   <strong>{m.title}</strong>
-                  <ul className="small" style={{ margin: '4px 0 0', paddingLeft: 18 }}>
+                  <ul className="small" style={{ margin: '4px 0 0', paddingInlineStart: 18 }}>
                     {m.lessons.map((l: any, j: number) => (
                       <li key={j}>
                         {l.title} <span className="muted">· {l.duration_min} {t('Min.')}</span>

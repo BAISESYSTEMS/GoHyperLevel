@@ -112,4 +112,5 @@ export default {
   Quelle: 'Source',
   // Einfach-Modus: fold-outs in the deal dialog
   'Positionen, Angebote & Notizen': 'Line items, quotes & notes',
+  Alle: 'All',
 } satisfies Catalog;

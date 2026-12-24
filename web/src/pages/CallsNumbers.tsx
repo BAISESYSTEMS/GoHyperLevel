@@ -361,7 +361,7 @@ function Pools({ reg, reload }: { reg: any; reload: () => void }) {
                 side={
                   <>
                     {!p.enabled && <Badge>{t('aus')}</Badge>}
-                    <Badge tone="blue">{t.plural(p.numbers.length, { one: '{n} Nummer', other: '{n} Nummern' })}</Badge>
+                    <Badge tone="blue">{p.numbers.length} {p.numbers.length === 1 ? t('Nummer') : t('Nummern')}</Badge>
                     <button
                       className="icon-btn"
                       aria-label={t('{name} löschen', { name: String(p.name) })}

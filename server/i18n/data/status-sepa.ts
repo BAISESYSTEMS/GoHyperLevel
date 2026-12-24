@@ -7,6 +7,7 @@ import type { DataDict } from '../data.js';
  * German texts in those files; see server/i18n/data.ts. The mandate text, the e-mails and the XML files stay German.
  */
 export const SEPA_TEXTS: DataDict = {
+  name: 'SEPA_TEXTS',
   en: {
     // schemes, mandate kinds, sequence types
     'Basislastschrift (CORE)': 'Core direct debit (CORE)',

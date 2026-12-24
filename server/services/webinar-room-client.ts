@@ -256,7 +256,7 @@ export const ROOM_SCRIPT = String.raw`(function () {
     [].forEach.call(links, function (a) { a.hidden = !r.available; if (r.available) a.href = r.url; });
     ['replay-note', 'replay-note-late'].forEach(function (id) { var note = $(id); if (note) note.textContent = r.available ? '' : r.reason === 'expired' ? 'Die Aufzeichnung ist leider nicht mehr verfügbar.' : r.reason === 'not_yet' ? 'Die Aufzeichnung steht nach dem Webinar bereit.' : ''; });
   }
-  window.addEventListener('pagehide', function () { if (preview) return; try { navigator.sendBeacon(C.urls.ping, new Blob([JSON.stringify(body())], { type: 'application/json' })); } catch (e) { /* none */ } });
+  window.addEventListener('pagehide', function () { if (preview) return; try { navigator.sendBeacon(C.urls.ping, JSON.stringify(body())); } catch (e) { /* none */ } });
 
   // --- replay controls -----------------------------------------------------------------------------------
   if (!live) {

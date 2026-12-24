@@ -7,6 +7,7 @@ import { Badge, Empty, PageHead, Spinner, act, confirmAsk, navigate } from '../u
 import { GROUPS, JOURNEY, MODULE_TOURS, badges, journeyStatus, searchTours, visibleTours } from '../tour/catalog';
 import { DocViewer, Handbook } from '../tour/docs';
 import { tourText } from '../tour/handbook';
+import { useHandbookTexts } from '../tour/localize';
 import { accessOf, startTour } from '../tour/engine';
 import { Handover } from '../tour/handover';
 import { createSandbox, deleteSandbox, resetTour, useAcademy } from '../tour/progress';
@@ -29,9 +30,10 @@ function Progress({ value, label }: { value: number; label?: string }) {
   );
 }
 
-/** A tour's title or summary in the UI language (handbook.en.ts / handbook.es.ts), with the brand filled in. */
+/** A tour's title or summary in the UI language (tour/handbook.<lang>.ts, loaded before the page shows), with the brand filled in. */
 function useTourText() {
   const locale = useLocale();
+  useHandbookTexts(locale);
   const brand = useSession().branding.name || 'HyperLevel';
   return (s: string) => tourText(s, locale).replace(/\{brand\}/g, brand);
 }
@@ -146,7 +148,7 @@ function Overview() {
     const all = visibleTours(access, MODULE_TOURS);
     const hits = searchTours(all, q);
     if (locale === 'de' || !q.trim()) return hits;
-    // in English and Spanish the translated titles and summaries match too (the keywords are German)
+    // in another language the translated titles and summaries match too (the keywords are German)
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     return all.filter((x) => hits.includes(x) || words.every((w) => `${tx(x.title)} ${tx(x.summary)}`.toLowerCase().includes(w)));
   }, [q, session.user, locale]);

@@ -952,7 +952,7 @@ input.ls-small { width: 70px; }
 .hd-viz-s1 { fill: var(--hdv-1); } .hd-viz-s2 { fill: var(--hdv-2); }
 .hd-viz-line { fill: none; stroke: var(--hdv-line); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .hd-viz-cross { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
-.hd-viz-tip { position: absolute; top: 4px; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 12px; box-shadow: 0 8px 20px rgba(15, 23, 42, .12); pointer-events: none; white-space: nowrap; }
+.hd-viz-tip { direction-lock: ltr; position: absolute; top: 4px; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 12px; box-shadow: 0 8px 20px rgba(15, 23, 42, .12); pointer-events: none; white-space: nowrap; }
 .dash-grid { gap: 14px; margin-top: 14px; }
 .health { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; font-size: 12px; padding: 1px 8px 1px 6px; border-radius: 99px; background: var(--bg); border: 1px solid var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .health i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }

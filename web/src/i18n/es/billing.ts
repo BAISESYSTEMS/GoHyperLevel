@@ -603,6 +603,6 @@ export default {
   bezahlt: 'pagado',
   entfernt: 'eliminado',
   eingereicht: 'presentado',
-  'angelegt {date}': 'creada {date}',
+  'angelegt {date}': 'creada el {date}',
   'noch keine': 'ninguna aún',
 } satisfies Catalog;

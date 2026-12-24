@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ApiError, api } from '../api';
 import { Check, Empty, Spinner, act, navigate, toast, toastError, useLoad } from '../ui';
 import { fmtDate, useT } from '../i18n';
+import { isBack, isForward } from '../i18n/dir';
 import { can, useSession } from '../session';
 import { AgendaList, MonthGrid, TimeGrid, type Column, type DayBucket, type Drop } from './CalendarGrid';
 import { ApptDrawer, BookDialog, ConflictDialog, ScopeDialog, STATUS, type Scope, type Slot } from './CalendarDrawer';
@@ -260,8 +261,8 @@ export function CalendarView({ calendars: initialCals }: { calendars?: Cal[] }) 
       if (!box.current?.isConnected) return;
       const k = e.key;
       const views: Record<string, View> = { d: 'day', w: 'week', m: 'month', p: 'team', a: 'agenda' };
-      if (k === 'ArrowLeft' && !el.closest('.cv-ev')) setAnchor((x) => shift(view, x, -1));
-      else if (k === 'ArrowRight' && !el.closest('.cv-ev')) setAnchor((x) => shift(view, x, 1));
+      if (isBack(k) && !el.closest('.cv-ev')) setAnchor((x) => shift(view, x, -1));
+      else if (isForward(k) && !el.closest('.cv-ev')) setAnchor((x) => shift(view, x, 1));
       else if (k === 't') setAnchor(todayIn(tz));
       else if (views[k]) setPrefs({ view: views[k] });
       else if (k === 'n') book(view === 'month' || view === 'agenda' ? anchor : anchor, Math.min(23 * 60, (Math.floor(nowW.min / 60) + 1) * 60));

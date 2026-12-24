@@ -7,6 +7,7 @@ import type { DataDict } from '../data.js';
  * The errors of the steps are in errors-en.ts and errors-es.ts.
  */
 export const WORKFLOW_LOG_TEXTS: DataDict = {
+  name: 'WORKFLOW_LOG_TEXTS',
   values: 'data',
   en: {
     // the engine (services/workflow-engine.ts, workflow-errors.ts, modules/workflow-pause.ts, wfx-tools.ts)
@@ -567,6 +568,7 @@ export const WORKFLOW_LOG_TEXTS: DataDict = {
  * mcp-client.ts, nango.ts): only the frame around the answer is ours.
  */
 export const WORKFLOW_ANSWER_TEXTS: DataDict = {
+  name: 'WORKFLOW_ANSWER_TEXTS',
   values: 'data',
   en: {
     '{v0}: (ohne Antwort)': '{v0}: (no answer)',

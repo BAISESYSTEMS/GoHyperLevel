@@ -144,7 +144,7 @@ function AudienceModal({ sync, onClose, onDone }: { sync?: any; onClose: () => v
       </Field>
       {preview && (
         <p className="small">
-          <strong>{preview.usable}</strong> {t('von {total} Kontakten werden übertragen', { total: preview.total })}
+          <strong>{t('{n} von {total}', { n: preview.usable, total: preview.total })}</strong> {t('Kontakten werden übertragen')}
           {preview.skipped.opted_out > 0 && (' ' + t('· {opted_out} abgemeldet', { opted_out: String(preview.skipped.opted_out) }))}
           {preview.skipped.no_identifier > 0 && (' ' + t('· {no_identifier} ohne E-Mail/Telefon', { no_identifier: String(preview.skipped.no_identifier) }))}.
         </p>
@@ -181,7 +181,7 @@ function LookalikeModal({ a, onClose, onDone }: { a: any; onClose: () => void; o
       }
     >
       <p>
-        {t('Meta sucht Menschen, die den Kontakten in')} <strong>„{a.name}“</strong> {t('ähneln.')}
+        {t('Meta sucht Menschen, die den Kontakten in')} <strong>{t('„{name}“', { name: a.name })}</strong> {t('ähneln.')}
       </p>
       <div className="grid2">
         <Field label={t('Land')} hint={t('Zweistelliger Code, z. B. DE')}>

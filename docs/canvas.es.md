@@ -1,4 +1,4 @@
-[English](canvas.md) · **Español**
+[English](canvas.md) · **Español** · [Français](canvas.fr.md) · [Português](canvas.pt.md) · [Italiano](canvas.it.md) · [Türkçe](canvas.tr.md) · [Bahasa Indonesia](canvas.id.md) · [हिन्दी](canvas.hi.md) · [日本語](canvas.ja.md) · [한국어](canvas.ko.md) · [العربية](canvas.ar.md) · [Українська](canvas.uk.md) · [简体中文](canvas.zh.md)
 
 <a id="canvas--infinite-boards-for-drawing-planning-and-design"></a>
 # Canvas – tableros infinitos para dibujar, planificar y diseñar

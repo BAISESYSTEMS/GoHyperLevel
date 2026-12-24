@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** Simplified Chinese – socialcomments. */
+export default {
+  'Abbrechen': '取消',
+  'Antwort veröffentlicht': '回复已发布',
+  'Antworten': '回复',
+  'Ausblenden': '隐藏',
+  'Ausgeblendet': '已隐藏',
+  'Beitrag öffnen': '打开帖子',
+  'Einblenden': '显示',
+  'Erst oben eine Seite verbinden.': '请先在上方连接一个主页。',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'Facebook 和 Instagram（Meta Webhook：主页选“feed”，Instagram 选“comments”）',
+  'Gespeichert': '已保存',
+  'KI-Vorschlag': 'AI 建议',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': '“应用 → Nango”下没有有效的 LinkedIn 连接。',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': '“应用 → Nango”下没有有效的 YouTube 连接。',
+  'Kommentare im Posteingang': '收件箱中的评论',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': '您帖子下的评论会作为“评论”渠道进入对话，支持公开回复、隐藏和 AI 建议。',
+  'LinkedIn-Organisation': 'LinkedIn 组织',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'LinkedIn 公司主页（通过 Nango，每 15 分钟）',
+  'Organisations-ID, z. B. 12345678': '组织 ID，例如 12345678',
+  'Schreibe…': '正在撰写…',
+  'Sende…': '正在发送…',
+  'Wieder sichtbar': '已重新显示',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube（通过 Nango 连接，每 15 分钟）',
+  'Zuletzt abgerufen {when}': '最近获取：{when}',
+  'ausgeblendet': '已隐藏',
+  'Öffentlich antworten': '公开回复',
+  'Öffentlich beantwortet {when}': '已于 {when} 公开回复',
+  'Öffentliche Antwort unter dem Kommentar …': '在评论下公开回复…',
+  'Öffentliche Antwort': '公开回复',
+} satisfies Catalog;

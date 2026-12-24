@@ -96,7 +96,7 @@ function CommentCard({ course, c, replies, reload }: { course: any; c: Comment; 
       </div>
       {reply && <Reply course={course} c={c} onDone={() => (setReply(false), reload())} />}
       {replies.map((r) => (
-        <div key={r.id} style={{ marginTop: 10, paddingLeft: 14, borderLeft: '3px solid var(--line)' }}>
+        <div key={r.id} style={{ marginTop: 10, paddingInlineStart: 14, borderInlineStart: '3px solid var(--line)' }}>
           <CommentCard course={course} c={r} replies={[]} reload={reload} />
         </div>
       ))}
@@ -230,7 +230,7 @@ export function CourseReviews({ course }: { course: any }) {
             <div key={n} className="row" style={{ alignItems: 'center', gap: 8, fontSize: 12 }}>
               <span style={{ width: 28 }}>{n} ★</span>
               <div className="cd-meter grow"><span style={{ width: `${(data.summary.distribution[n - 1] / max) * 100}%` }} /></div>
-              <span style={{ width: 24, textAlign: 'right' }}>{data.summary.distribution[n - 1]}</span>
+              <span style={{ width: 24, textAlign: 'end' }}>{data.summary.distribution[n - 1]}</span>
             </div>
           ))}
         </div>

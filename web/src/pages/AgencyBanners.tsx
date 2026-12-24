@@ -27,7 +27,7 @@ export function ShellBanners() {
       {items.map((b) => {
         const s = TONE_STYLE[b.tone] ?? TONE_STYLE.info;
         return (
-          <div key={b.id} role="status" className="row" style={{ alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '8px 12px', margin: '0 0 12px', borderRadius: 8, background: s.bg, borderLeft: `4px solid ${s.line}`, color: 'var(--text)' }}>
+          <div key={b.id} role="status" className="row" style={{ alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '8px 12px', margin: '0 0 12px', borderRadius: 8, background: s.bg, borderInlineStart: `4px solid ${s.line}`, color: 'var(--text)' }}>
             <div>
               <strong>{b.title}</strong>
               {b.message && <span> – {b.message}</span>}{' '}
@@ -89,7 +89,7 @@ export function AgencyBannersCard() {
                     {(b.starts_at || b.ends_at) && ` · ${b.starts_at ? dt(b.starts_at) : '…'} – ${b.ends_at ? dt(b.ends_at) : '…'}`}
                   </div>
                 </td>
-                <td style={{ textAlign: 'right' }}>
+                <td style={{ textAlign: 'end' }}>
                   <div className="actions" style={{ justifyContent: 'flex-end' }}>
                     <button className="btn small secondary" onClick={() => setEdit({ ...empty, ...b, location_ids: b.location_ids ?? [], starts_at: toLocal(b.starts_at), ends_at: toLocal(b.ends_at), message: b.message ?? '', link_url: b.link_url ?? '', link_label: b.link_label ?? '' })}>
                       {t('Bearbeiten')}

@@ -7,6 +7,7 @@ import { readCsvFile } from '../csv-file';
 import { MoreFields, useSimple } from '../areas/fields';
 import { anyFilled } from '../areas/fields-model';
 import { splitFields } from '../areas/easy-core';
+import { ltr } from '../i18n/dir';
 
 /**
  * Shared building blocks for companies, custom objects and the properties page: property inputs
@@ -94,7 +95,7 @@ export function PropValue({ def, value, users }: { def: FieldDef; value: any; us
     case 'email':
       return <a href={`mailto:${value}`}>{value}</a>;
     case 'phone':
-      return <a href={`tel:${value}`}>{value}</a>;
+      return <a href={`tel:${value}`}>{ltr(value)}</a>;
     case 'checkbox':
       return value ? <Badge tone="green">{tx('ja')}</Badge> : <Badge>{tx('nein')}</Badge>;
     case 'multiselect':
@@ -359,7 +360,7 @@ export function Pager({ total, page, size, onPage }: { total: number; page: numb
         {tx('← Zurück')}
       </button>
       <span className="muted">
-        {tx('Seite {page} von {pages}', { page: page + 1, pages: Math.ceil(total / size) })}
+        {tx('Seite')} {tx('{n} von {total}', { n: page + 1, total: Math.ceil(total / size) })}
       </span>
       <button className="btn small secondary" disabled={(page + 1) * size >= total} onClick={() => onPage(page + 1)}>
         {tx('Weiter →')}

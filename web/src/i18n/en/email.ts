@@ -64,7 +64,8 @@ export default {
   '**fett**, *kursiv*, [Text](https://…); Zeilen mit „- “ oder „1. “ werden zur Liste.': '**bold**, *italic*, [text](https://…); lines starting with “- ” or “1. ” become a list.',
   Darstellung: 'Appearance',
   Ausrichtung: 'Alignment',
-  Links: 'Links',
+  Links: 'Left',
+  'Farbe der Links': 'Link colour',
   Mitte: 'Centre',
   Rechts: 'Right',
   'Abstand oben/unten': 'Padding top/bottom',
@@ -215,4 +216,5 @@ export default {
   'Begrüßung neuer Kontakte mit drei nächsten Schritten': 'Welcome for new contacts with three next steps',
   'Schlichter Brief': 'Plain letter',
   'Nur Text, wie eine persönliche E-Mail': 'Text only, like a personal email',
+  '{{contact.first_name|du}}': '{{contact.first_name|there}}',
 } satisfies Catalog;

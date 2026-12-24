@@ -1,6 +1,7 @@
 import { dataText, localizeErrors, type DataLang } from './data.js';
 import { CALLS_TEXTS } from './data/calls.js';
 import { WORKFLOW_ANSWER_TEXTS, WORKFLOW_LOG_TEXTS } from './data/workflow-log.js';
+import { UI_INTL } from './lang.js';
 
 /** Steps whose result is data: the names of the tags, a field with its new value. */
 const DATA_STEPS = new Set(['add_tag', 'remove_tag', 'update_field']);
@@ -16,7 +17,7 @@ const ZONES: Record<string, string> = { MEZ: 'CET', MESZ: 'CEST', WEZ: 'WET', WE
 function dateText(text: string, lang: DataLang): string {
   return text.replace(DATE, (_, _weekday: string, day: string, month: string, year: string, time: string, zone: string) => {
     const at = new Date(Date.UTC(Number(year), MONTHS.indexOf(month), Number(day)));
-    const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'es-ES', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(at);
+    const date = new Intl.DateTimeFormat(UI_INTL[lang], { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(at);
     return `${date}, ${time} ${ZONES[zone] ?? zone}`;
   });
 }

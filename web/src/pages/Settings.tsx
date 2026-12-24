@@ -21,7 +21,7 @@ import { CalendarConnections } from './OAuthConnect';
 import { SignInMethods } from './SignInMethods';
 import { Badge, Check, CodeBox, Empty, Field, Input, Link, Modal, PageHead, Select, Spinner, Textarea, act, confirmAsk, navigate, toast, useLoad } from '../ui';
 import { LearnLink } from '../tour/learn';
-import { SubscriptionSettings } from './SaasBilling';
+import { SubscriptionSettings } from './SaasSubscription';
 import { InvoiceSettings } from './InvoiceSettings';
 import { useAppInfo } from '../demo';
 import { HelpdeskSettings } from './HelpdeskSettings';
@@ -83,6 +83,10 @@ function Company() {
         <Field label={t('Telefon')}>
           <Input value={l.phone} onChange={(v) => setL({ ...l, phone: v })} />
         </Field>
+        <Field label={t('Sprache der Kundenseiten')} hint={t('Buchungsseiten, Bewertungen und Verträge, die deine Kunden sehen')}>
+          {/* i18n-ignore (language names stay in their own language) */}
+          <Select value={l.settings?.guest_lang || 'de'} onChange={(v) => setL({ ...l, settings: { ...l.settings, guest_lang: v } })} options={[['de', 'Deutsch'], ['en', 'English'], ['hu', 'Magyar']]} />
+        </Field>
       </div>
       <Field label={t('Adresse (Impressum, Rechnungen, E-Mail-Fuß)')}>
         <Textarea value={l.address} onChange={(v) => setL({ ...l, address: v })} rows={3} />
@@ -97,7 +101,7 @@ function Company() {
           </Field>
         </div>
       </MoreFields>
-      <button className="btn" onClick={() => save({ name: l.name, timezone: l.timezone, email: l.email, phone: l.phone, website: l.website, logo_url: l.logo_url, address: l.address }).then(session.reload)}>
+      <button className="btn" onClick={() => save({ name: l.name, timezone: l.timezone, email: l.email, phone: l.phone, website: l.website, logo_url: l.logo_url, address: l.address, settings: { guest_lang: l.settings?.guest_lang || 'de' } }).then(session.reload)}>
         {t('Speichern')}
       </button>
     </div>
@@ -351,7 +355,7 @@ function CustomFields() {
               <tr key={x.id}>
                 <td>{x.label}</td>
                 <td className="mono">{`{{contact.custom.${x.key}}}`}</td>
-                <td>{x.type}</td>
+                <td>{t(x.type)}</td>
                 <td>
                   <button className="icon-btn" onClick={() => confirmAsk(t('Feld löschen? Werte bleiben am Kontakt gespeichert.')) && act(() => api.del(`/api/custom-fields/${x.id}`)).then(list.reload)} aria-label={t('Löschen')}>
                     ✕

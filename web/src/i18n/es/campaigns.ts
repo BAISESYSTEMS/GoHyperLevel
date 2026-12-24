@@ -610,6 +610,7 @@ export default {
   'Für „zur besten Zeit je Kontakt“ in Kampagnen': 'Para “a la mejor hora para cada contacto” en las campañas',
   'Warenkorbabbruch: auch unbekannte E-Mail-Adressen als Kontakt anlegen': 'Carrito abandonado: crear también como contacto las direcciones de correo desconocidas',
   'Aus: nur bekannte Kontakte werden erinnert.': 'Desactivado: solo se recuerda a los contactos conocidos.',
+  '{{contact.first_name|du}}': '{{contact.first_name|}}',
   'Behutsam (ca. 6 Wochen)': 'Suave (unas 6 semanas)',
   'Standard (ca. 4 Wochen)': 'Estándar (unas 4 semanas)',
   'Zügig (ca. 2,5 Wochen)': 'Rápido (unas 2,5 semanas)',

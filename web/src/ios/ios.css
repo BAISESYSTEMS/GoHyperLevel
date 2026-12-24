@@ -224,8 +224,8 @@ table.t tr.click.on td { background: var(--brand-soft); }
   .md-list > .row:not(.card) > .grow { flex: 1 0 200px; }
   .md-detail > .page-head { margin-top: 0; }
   .btn.md-back { display: none; }
-  .md-list .task-row { flex-wrap: wrap; row-gap: 0; }
-  .md-list .task-row > .grow { flex: 1 1 100%; }
+  /* next to an open task the list is narrow: deleting is in the task itself, so each row stays one line */
+  .md-wrap:not(.md-full-list) .md-list .task-del { display: none; }
 }
 
 /* ---- boards, canvas and the workspace use the full width of the window ----------------------------------------------------------- */

@@ -164,7 +164,7 @@ export function ContractEditor({ id }: { id: string }) {
   const template = v.kind === 'template';
   const locked = v.status !== 'draft';
   const set = (p: any) => c.setData({ ...v, ...p });
-  const save = () => act(() => api.patch(`/api/contracts/${v.id}`, { title: v.title, content: v.content, contact_id: v.contact_id }), tx('Gespeichert'));
+  const save = () => act(() => api.patch(`/api/contracts/${v.id}`, { title: v.title, content: v.content, contact_id: v.contact_id, lang: v.lang ?? '' }), tx('Gespeichert'));
   return (
     <>
       <PageHead title={v.title} sub={<Link to="contracts">← {template ? tx('Vorlagen') : tx('Verträge')}</Link>}>
@@ -203,6 +203,12 @@ export function ContractEditor({ id }: { id: string }) {
           {!template && (
             <Field label={tx('Unterzeichner (Kontakt)')}>
               <ContactPick value={v.contact_id} onChange={(x) => set({ contact_id: x })} disabled={locked} />
+            </Field>
+          )}
+          {!locked && (
+            <Field label={tx('Sprache der Vertragsseite')} hint={tx('Knöpfe, Hinweise und E-Mails rund um die Unterschrift. Den Vertragstext selbst schreibst du in der gewünschten Sprache.')}>
+              {/* i18n-ignore (language names stay in their own language) */}
+              <Select value={v.lang ?? ''} onChange={(x) => set({ lang: x })} options={[['', tx('Wie Sprache der Kundenseiten')], ['de', 'Deutsch'], ['en', 'English'], ['hu', 'Magyar']]} />
             </Field>
           )}
           <Field label={tx('Vertragstext')} hint={tx('# Überschrift · - Liste · **fett** · Platzhalter wie {{contact.full_name}}, {{contact.company}}, {{location.name}} werden beim Senden eingesetzt.')}>
@@ -250,12 +256,20 @@ export function ContractEditor({ id }: { id: string }) {
   );
 }
 
+// Default mails sent to the customer in the contract page's language (customer text, not UI text).
+const SEND_DEFAULTS = {
+  de: { subject: 'Bitte unterschreiben: {{contract.title}}', body: 'Hallo {{contact.first_name|}},\n\nhier ist der Vertrag „{{contract.title}}“ zum Lesen und Unterschreiben:\n{{contract.url}}\n\nViele Grüße\n{{location.name}}' }, // i18n-ignore
+  en: { subject: 'Please sign: {{contract.title}}', body: 'Hello {{contact.first_name|}},\n\nhere is the contract "{{contract.title}}" to read and sign:\n{{contract.url}}\n\nBest regards\n{{location.name}}' }, // i18n-ignore
+  hu: { subject: 'Kérjük, írja alá: {{contract.title}}', body: 'Kedves {{contact.first_name|}}!\n\nItt találja a(z) „{{contract.title}}” szerződést elolvasásra és aláírásra:\n{{contract.url}}\n\nÜdvözlettel:\n{{location.name}}' }, // i18n-ignore
+};
+
 function SendContract({ contract, onClose, onSent }: { contract: any; onClose: () => void; onSent: () => void }) {
   const tx = useT('sales');
   const [channel, setChannel] = useState('email');
-  const [subject, setSubject] = useState('Bitte unterschreiben: {{contract.title}}'); // i18n-ignore (default mail subject sent to the customer, German by design)
-  // i18n-ignore (default mail text sent to the customer, German by design)
-  const [body, setBody] = useState('Hallo {{contact.first_name|}},\n\nhier ist der Vertrag „{{contract.title}}“ zum Lesen und Unterschreiben:\n{{contract.url}}\n\nViele Grüße\n{{location.name}}');
+  // The default mail in the language of the contract page (customer text, not the UI language).
+  const mail = SEND_DEFAULTS[contract.guest_lang as keyof typeof SEND_DEFAULTS] ?? SEND_DEFAULTS.de;
+  const [subject, setSubject] = useState(mail.subject);
+  const [body, setBody] = useState(mail.body);
   return (
     <Modal
       title={tx('Vertrag senden')}

@@ -77,7 +77,7 @@ export function RoleTemplatesCard() {
                     ))}
                   </div>
                 </td>
-                <td style={{ textAlign: 'right' }}>
+                <td style={{ textAlign: 'end' }}>
                   <div className="actions" style={{ justifyContent: 'flex-end' }}>
                     <button className="btn small" disabled={!members.length} onClick={() => setAssign({ id: r.id, users: Object.entries(d.assignments).filter(([, v]) => v === r.id).map(([k]) => k) })}>
                       {t('Zuweisen')}

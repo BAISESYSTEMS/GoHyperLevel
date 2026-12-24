@@ -167,7 +167,7 @@ export function Dashboard() {
                   {data.sources.map((s: any) => (
                     <tr key={s.source}>
                       <td>{s.source}</td>
-                      <td style={{ textAlign: 'right' }}>{s.n}</td>
+                      <td style={{ textAlign: 'end' }}>{s.n}</td>
                     </tr>
                   ))}
                 </tbody>

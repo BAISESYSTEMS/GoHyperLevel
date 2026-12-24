@@ -409,6 +409,12 @@ export const saasModule: Module = {
 
     // --- plans ------------------------------------------------------------------------
     /**
+     * What the cloud mode adds to its own plans (modules/cloud.ts): whether the amount is net or gross, and the name on the card
+     * statement. Without a tax behavior Stripe falls back to the account's default, which reads euro amounts as gross.
+     */
+    const stripeExtras = (planId: string): { tax_behavior: '' | 'exclusive' | 'inclusive'; statement_descriptor: string } => app.services.cloudStripeExtras?.(planId) ?? { tax_behavior: '', statement_descriptor: '' };
+
+    /**
      * Creates/updates the plan's Stripe Product and one recurring Price per interval. Stripe
      * prices can't change, so a new amount means a new Price (the old one is archived;
      * running subscriptions keep their price until the plan is changed for them).
@@ -416,8 +422,9 @@ export const saasModule: Module = {
     async function syncPlan(planId: string): Promise<Plan> {
       const plan = planById(app, planId)!;
       if (!stripeKeyOf(app)) return plan;
+      const { tax_behavior: tax, statement_descriptor } = stripeExtras(planId);
       try {
-        const product = { name: plan.name, description: plan.description || undefined, active: !!plan.active, metadata: { saas_plan_id: plan.id } };
+        const product = { name: plan.name, description: plan.description || undefined, active: !!plan.active, metadata: { saas_plan_id: plan.id }, ...(statement_descriptor ? { statement_descriptor } : {}) };
         let productId = plan.stripe_product_id;
         if (productId) await saasStripe(app, 'POST', `/v1/products/${encodeURIComponent(productId)}`, product);
         else productId = (await saasStripe(app, 'POST', '/v1/products', product, { idempotencyKey: `saas-product-${plan.id}` })).id;
@@ -427,16 +434,16 @@ export const saasModule: Module = {
           const field = interval === 'month' ? 'stripe_price_month' : 'stripe_price_year';
           const want = priceOf(plan, interval);
           let priceId = plan[field];
-          const same = synced[interval]?.amount === want && synced[interval]?.currency === plan.currency;
+          const same = synced[interval]?.amount === want && synced[interval]?.currency === plan.currency && (synced[interval]?.tax ?? '') === tax;
           if (priceId && !same) {
             await saasStripe(app, 'POST', `/v1/prices/${encodeURIComponent(priceId)}`, { active: false });
             priceId = '';
           }
           if (!priceId && want > 0) {
-            priceId = (await saasStripe(app, 'POST', '/v1/prices', { product: productId, currency: plan.currency.toLowerCase(), unit_amount: want, recurring: { interval }, nickname: `${plan.name} (${interval === 'month' ? 'monatlich' : 'jährlich'})`, metadata: { saas_plan_id: plan.id, interval } })).id;
+            priceId = (await saasStripe(app, 'POST', '/v1/prices', { product: productId, currency: plan.currency.toLowerCase(), unit_amount: want, recurring: { interval }, ...(tax ? { tax_behavior: tax } : {}), nickname: `${plan.name} (${interval === 'month' ? 'monatlich' : 'jährlich'})`, metadata: { saas_plan_id: plan.id, interval } })).id;
           }
           next[field] = priceId;
-          synced[interval] = { amount: want, currency: plan.currency };
+          synced[interval] = { amount: want, currency: plan.currency, ...(tax ? { tax } : {}) };
         }
         db.run(
           'UPDATE saas_plans SET stripe_product_id = ?, stripe_price_month = ?, stripe_price_year = ?, stripe_synced = ?, sync_error = ? WHERE id = ?',
@@ -453,7 +460,8 @@ export const saasModule: Module = {
     async function priceIdFor(plan: Plan, interval: Interval): Promise<string> {
       let p = plan;
       const field = interval === 'month' ? 'stripe_price_month' : 'stripe_price_year';
-      if (!p[field]) p = await syncPlan(plan.id);
+      // Missing, or made before net/gross was set (or while it was set differently): a price can't change, so a new one is made.
+      if (!p[field] || ((p as any).stripe_synced?.[interval]?.tax ?? '') !== stripeExtras(plan.id).tax_behavior) p = await syncPlan(plan.id);
       if (!p[field]) throw bad(p.sync_error ? `Stripe: ${p.sync_error}` : interval === 'month' ? `Für „${plan.name}“ gibt es keinen Monatspreis` : `Für „${plan.name}“ gibt es keinen Jahrespreis`);
       return p[field];
     }

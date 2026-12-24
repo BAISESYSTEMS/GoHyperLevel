@@ -83,7 +83,7 @@ export function SystemHealth() {
       <div className="row" style={{ flexWrap: 'wrap', gap: 8, marginBottom: 18 }} data-tour="system-rows">
         {Object.entries(d.database.rows).map(([k, v]) => (
           <Badge key={k}>
-            {LABELS[k] ? tx(LABELS[k]) : k}: {n(v)}
+            {LABELS[k] ? tx(LABELS[k]) : k}{tx(':')} {n(v)}
           </Badge>
         ))}
       </div>

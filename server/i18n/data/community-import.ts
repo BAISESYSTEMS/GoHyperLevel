@@ -6,6 +6,7 @@ import type { DataDict } from '../data.js';
  * Keys: the German texts in that file; see server/i18n/data.ts.
  */
 export const COMMUNITY_IMPORT_TEXTS: DataDict = {
+  name: 'COMMUNITY_IMPORT_TEXTS',
   values: 'data',
   en: {
     // members, line by line

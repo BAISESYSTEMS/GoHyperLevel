@@ -50,7 +50,7 @@ export function PromptLabPanel() {
                   <div className="muted small">{t.plural(s.cases.length, { one: '{n} Testfall', other: '{n} Testfälle' })}</div>
                 </td>
                 <td>{s.last_run ? <Badge tone={s.last_run.passed === s.last_run.total ? 'green' : s.last_run.passed ? 'yellow' : 'red'}>{t('{p} von {n} bestanden', { p: s.last_run.passed, n: s.last_run.total })}</Badge> : <span className="muted small">{t('noch nicht getestet')}</span>}</td>
-                <td style={{ textAlign: 'right' }}>
+                <td style={{ textAlign: 'end' }}>
                   <button className="btn small secondary" onClick={() => setOpenId(s.id)}>
                     {t('Öffnen')}
                   </button>

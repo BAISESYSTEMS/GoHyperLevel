@@ -449,6 +449,7 @@ export function FeedbackButton() {
   // The top-bar button and its menu are translated (shell catalog); the report forms and pages are German in phase 1.
   const t = useT('shell');
   const me = useFeedbackMe();
+  const supportEmail = useSession().branding.support_email;
   const route = useRoute();
   const [open, setOpen] = useState(false);
   const [modal, setModal] = useState<null | 'bug' | 'wish' | 'question'>(null);
@@ -531,6 +532,9 @@ export function FeedbackButton() {
           />
           <MenuRow tour="fb-menu-wish" icon="idea" label={t('Wunsch einreichen')} sub={t('Idee für eine neue Funktion')} onClick={() => (setOpen(false), setModal('wish'))} />
           <MenuRow tour="fb-menu-question" icon="faq" label={t('Frage stellen')} sub={t('Das Team antwortet dir')} onClick={() => (setOpen(false), setModal('question'))} />
+          {supportEmail && (
+            <MenuRow tour="fb-menu-mail" icon="email" label={t('Per E-Mail schreiben')} sub={supportEmail} onClick={() => (setOpen(false), (location.href = `mailto:${supportEmail}?subject=${encodeURIComponent(t('Feedback'))}`))} />
+          )}
           <div className="fb-sep" />
           <MenuRow
             tour="fb-menu-mine"

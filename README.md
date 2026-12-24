@@ -2,6 +2,8 @@
 
 <a href="#quick-start">
   <picture>
+    <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-phone-dark.svg">
+    <source media="(max-width: 640px)" srcset="docs/assets/readme/hero-phone-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-dark.svg">
     <img src="docs/assets/readme/hero-light.svg" alt="HyperLevel – the free, open-source growth OS for agentic solopreneurs, agencies, small businesses and startups" width="100%">
   </picture>
@@ -9,13 +11,12 @@
 
 <h3>Your entire business stack in one open-source app.<br>Free for everyone. Self-hosted. Yours forever.</h3>
 
-<p>CRM, funnels & websites, unified inbox, automations, an AI business developer, courses & communities, helpdesk, invoices –<br>
-the tools solopreneurs, agencies and small businesses rent for hundreds a month, <b>in one app on your own server, with unlimited users and 0 € per seat.</b></p>
+<p>CRM, funnels & websites, unified inbox, automations, an AI business developer, courses & communities, helpdesk, invoices – the tools solopreneurs, agencies and small businesses rent for hundreds a month, <b>in one app on your own server, with unlimited users and 0 € per seat.</b></p>
 
 <p>
   <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-2563eb?style=for-the-badge"></a>
   <a href="https://github.com/BAISESYSTEMS/GoHyperLevel/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/BAISESYSTEMS/GoHyperLevel/ci.yml?branch=main&style=for-the-badge&label=CI"></a>
-  <a href="https://github.com/BAISESYSTEMS/GoHyperLevel/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/BAISESYSTEMS/GoHyperLevel?style=for-the-badge&color=8b5cf6"></a>
+  <a href="https://github.com/BAISESYSTEMS/GoHyperLevel/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/BAISESYSTEMS/GoHyperLevel?style=for-the-badge&color=0ea5e9"></a>
   <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-22c55e?style=for-the-badge"></a>
   <a href="https://github.com/BAISESYSTEMS/GoHyperLevel/pkgs/container/hyperlevel"><img alt="Docker image" src="https://img.shields.io/badge/docker-ghcr.io-0ea5e9?style=for-the-badge&logo=docker&logoColor=white"></a>
 </p>
@@ -40,11 +41,11 @@ the tools solopreneurs, agencies and small businesses rent for hundreds a month,
 
 <br><br>
 
-<img src="docs/assets/tour.gif" alt="A quick tour through HyperLevel: dashboard, pipeline, inbox, calendar, reports" width="100%">
+<img src="docs/assets/tour.gif" alt="A quick tour through HyperLevel: dashboard, pipeline, contacts, calendar, invoices" width="100%">
 
 </div>
 
-> [!IMPORTANT]
+> [!NOTE]
 > **Not another AI OS – the business layer under yours.** Keep the agent or AIOS harness you already use and plug it in:
 > HyperLevel is the universal adapter with **one single source of truth**. Nobody types data into this CRM any more –
 > Claude, ChatGPT, Codex, Cursor, Hermes or your own harness create and maintain contacts, deals, notes, tasks and invoices
@@ -66,7 +67,7 @@ the tools solopreneurs, agencies and small businesses rent for hundreds a month,
         <li><b>One app instead of ten subscriptions</b> – CRM, funnels, e-mail, booking, courses, invoices.</li>
         <li><b>An AI business developer</b> (your assistant – you give it a name) that reads your numbers every morning, spots the deal you forgot and drafts the follow-up.</li>
         <li><b>Runs on a 5 € server</b> – one Node.js process, one SQLite file, backups with <code>cp</code>.</li>
-        <li><b>German, English & Spanish UI</b>, GDPR-friendly, e-invoices (ZUGFeRD / XRechnung), SEPA.</li>
+        <li><b>UI in 30 languages</b>, from English and Spanish to Arabic, Hindi and Chinese, GDPR-friendly, e-invoices (ZUGFeRD / XRechnung), SEPA.</li>
       </ul>
     </td>
     <td width="33%" valign="top">
@@ -102,13 +103,13 @@ is the full product, not a demo.
 | <img src="docs/assets/readme/icons/plug.svg" width="20" height="20" alt="" align="top"> **Connect anything** | REST API with OpenAPI, webhooks, 340+ MCP tools, 250+ app connectors, Zapier / Make / n8n, external MCP servers ([API](docs/api.md)). |
 | <img src="docs/assets/readme/icons/cpu.svg" width="20" height="20" alt="" align="top"> **Bring your own AI** | Claude, OpenAI, Gemini, kie.ai or any OpenAI-compatible model – your keys, or your own Claude / ChatGPT subscription for your personal chats ([AI providers](docs/ai-providers.md)). |
 | <img src="docs/assets/readme/icons/database.svg" width="20" height="20" alt="" align="top"> **Own your data** | One SQLite file on your server, export everything, no telemetry, no vendor lock-in. |
-| <img src="docs/assets/readme/icons/languages.svg" width="20" height="20" alt="" align="top"> **Translate it** | The UI is German, English and Spanish – adding a language is a set of plain files ([translating](docs/translating.md)). |
+| <img src="docs/assets/readme/icons/languages.svg" width="20" height="20" alt="" align="top"> **Translate it** | The UI comes in 30 languages, most of them translated by AI. Native speakers who improve a phrase are very welcome – adding a language is a set of plain files ([translating](docs/translating.md)). |
 
 <details>
 <summary><b>Status & languages</b></summary>
 
 > **Status:** HyperLevel is in daily production use, ships often (`0.0.N`, one step per deploy) and is now open source.
-> The UI is **German, English and Spanish**: every page of the app, the guided tours and the handbook, the workflow
+> The UI is available in **German, English, Spanish, French, Portuguese (Brazil), Italian, Turkish, Indonesian, Hindi, Japanese, Korean, Arabic, Dutch, Ukrainian, Polish, Swedish, Thai, Chinese (simplified), Chinese (traditional), Russian, Danish, Vietnamese, Romanian, Hungarian, Czech, Greek, Norwegian, Hebrew, Persian and Bangla** (German is the original; the translations were mostly made by AI and are not yet reviewed by native speakers): every page of the app, the guided tours and the handbook, the workflow
 > catalogue and the server's error messages – what stays German (texts the app sends to your customers, data from the
 > server that is not translated yet) is listed in [translating](docs/translating.md), with how to add a language. Each person picks the language in
 > *Einstellungen → Mein Konto* or the sidebar; the login page follows the browser. The docs for self-hosters are in
@@ -166,12 +167,12 @@ PGHL_DATA_DIR=./demo-data npm start     # http://localhost:4700 · demo@example.
 ```
 
 <p>
-  <a href="https://render.com/deploy?repo=https://github.com/BAISESYSTEMS/GoHyperLevel"><img src="https://render.com/images/deploy-to-render-button.svg" alt="Deploy to Render" height="32"></a>
+  <a href="https://render.com/deploy?repo=https://github.com/BAISESYSTEMS/GoHyperLevel"><img src="https://img.shields.io/badge/Deploy_to-Render-475569?style=for-the-badge&logo=render&logoColor=white" alt="Deploy to Render"></a>
 </p>
 
 More ways to deploy – Coolify, Railway, Render, Hostinger, plain Node: **[docs/deploy](docs/deploy/README.md)**.
 A public try-it-out instance: **[demo mode](docs/demo-mode.md)** (`PGHL_DEMO_MODE=1` – seeded data, nightly
-reset, nothing ever leaves the server).
+reset, nothing ever leaves the server; `PGHL_DEMO_LANG=en` seeds it in English).
 
 ## Features
 

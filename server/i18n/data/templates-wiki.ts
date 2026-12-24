@@ -5,6 +5,7 @@ import type { DataDict } from '../data.js';
  * server/services/wiki-templates.ts; see server/i18n/data.ts. The pages a template creates (title, body) stay German.
  */
 export const WIKI_TEMPLATE_TEXTS: DataDict = {
+  name: 'WIKI_TEMPLATE_TEXTS',
   en: {
     'Meeting-Notizen': 'Meeting notes',
     'Agenda, Notizen, Entscheidungen und Aufgaben für ein Meeting.': 'Agenda, notes, decisions and tasks for a meeting.',

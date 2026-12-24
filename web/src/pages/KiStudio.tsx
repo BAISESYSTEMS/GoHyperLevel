@@ -533,7 +533,7 @@ function Templates({ meta, onChange }: { meta: GenMeta | undefined; onChange: ()
                   <td>{x.name}</td>
                   <td>{meta?.capabilities?.find((c) => c.id === x.capability)?.label ?? x.capability}</td>
                   <td className="mono small">{x.config.url}</td>
-                  <td style={{ textAlign: 'right' }}>
+                  <td style={{ textAlign: 'end' }}>
                     <button className="btn small secondary" onClick={() => setEdit(x)}>
                       {tx('Bearbeiten')}
                     </button>{' '}

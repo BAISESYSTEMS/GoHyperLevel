@@ -8,6 +8,7 @@ import type { DataDict } from '../data.js';
  * ai-subscriptions.ts, cognee.ts; see server/i18n/data.ts. Provider and model names stay as they are.
  */
 export const AI_SETTINGS_TEXTS: DataDict = {
+  name: 'AI_SETTINGS_TEXTS',
   en: {
     // --- presets (ai-presets.ts, ai-presets-extra.ts) -------------------------------------------------------------
     'Ein Schlüssel für über 400 Modelle; die Liste zeigt Preise je Modell. HyperLevel meldet sich bei OpenRouter mit HTTP-Referer und X-OpenRouter-Title als App an (App-Zuordnung, keine Nutzerdaten).': 'One key for over 400 models; the list shows prices per model. HyperLevel identifies itself to OpenRouter as an app with HTTP-Referer and X-OpenRouter-Title (app attribution, no user data).',

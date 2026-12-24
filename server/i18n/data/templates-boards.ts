@@ -9,6 +9,7 @@ import type { DataDict } from '../data.js';
  * What a template creates (widget titles, notes, button labels) becomes the board's own content and stays German.
  */
 export const BOARD_TEMPLATE_TEXTS: DataDict = {
+  name: 'BOARD_TEMPLATE_TEXTS',
   en: {
     'Solo-Cockpit': 'Solo cockpit',
     'Alles für den Tag auf einen Blick: Kennzahlen, deine Aufgaben, Termine, Posteingang und Schnellaktionen.': 'Everything for the day at a glance: metrics, your tasks, appointments, inbox and quick actions.',

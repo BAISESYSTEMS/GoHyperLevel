@@ -307,7 +307,7 @@ async function offlinePageIn(languages: string[] | undefined, chosen: string | n
 }
 
 describe('service worker – its own texts in the language of the app', () => {
-  it('offline: the error message in the language the app asks for, German without one', async () => {
+  it('offline: the error message in the language the app asks for – English for those without a text of their own, German without one', async () => {
     const w = worker({ '*': 'offline' });
     const says = async (headers: Record<string, string>) => {
       const res = (await w.get('/api/contacts', 'cors', headers)).response!;
@@ -316,7 +316,8 @@ describe('service worker – its own texts in the language of the app', () => {
     };
     expect(await says({ 'x-pghl-lang': 'en' })).toBe('Offline: no connection to the server');
     expect(await says({ 'x-pghl-lang': 'es' })).toBe('Sin conexión con el servidor');
-    for (const headers of [{ 'x-pghl-lang': 'de' }, {}, { 'x-pghl-lang': 'constructor' }]) expect(await says(headers as Record<string, string>)).toBe('Offline – keine Verbindung zum Server');
+    for (const lang of ['fr', 'zh-Hant', 'constructor']) expect(await says({ 'x-pghl-lang': lang }), lang).toBe('Offline: no connection to the server');
+    for (const headers of [{ 'x-pghl-lang': 'de' }, {}]) expect(await says(headers as Record<string, string>)).toBe('Offline – keine Verbindung zum Server');
   });
 
   it('the offline page: the browser language, or the one chosen in the app on this device', async () => {
@@ -326,9 +327,11 @@ describe('service worker – its own texts in the language of the app', () => {
     expect(await offlinePageIn(['en-GB'])).toMatchObject({ lang: 'en', text: expect.stringMatching(/^You are offline .* Try again$/) });
     expect(await offlinePageIn(['de-DE'], 'en')).toMatchObject({ lang: 'en', text: expect.stringMatching(/^You are offline/) });
     expect(await offlinePageIn(['en-US'], 'de')).toEqual({ lang: 'de', text: de });
+    // a language the page has no text in: English, like every text the app has not translated yet
+    expect((await offlinePageIn(['fr-FR'])).lang).toBe('en');
+    expect((await offlinePageIn(['de-DE'], 'ja')).lang).toBe('en');
     // nothing usable: German, as before
-    for (const tags of [undefined, [], ['fr-FR']]) expect((await offlinePageIn(tags)).lang).toBe('de');
-    expect((await offlinePageIn(['es'], 'xx')).lang).toBe('es');
+    for (const tags of [undefined, []]) expect((await offlinePageIn(tags)).lang).toBe('de');
     expect((await offlinePageIn(['es'], new Error('blocked'))).lang).toBe('es');
   });
 });

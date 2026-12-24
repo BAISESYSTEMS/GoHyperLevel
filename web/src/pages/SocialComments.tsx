@@ -114,13 +114,13 @@ export function SocialCommentsSettings() {
       </h2>
       <p className="muted small">{t('Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.')}</p>
       <Check checked={d.meta} onChange={(v) => save({ meta: v })} label={t('Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)')} />
-      <div className="muted small" style={{ marginLeft: 26 }}>
+      <div className="muted small" style={{ marginInlineStart: 26 }}>
         {src.facebook.available || src.instagram.available ? [...src.facebook.accounts, ...src.instagram.accounts].join(' · ') : t('Erst oben eine Seite verbinden.')}
       </div>
       <Check checked={d.youtube} onChange={(v) => save({ youtube: v })} label={t('YouTube (über eine Nango-Verbindung, alle 15 Minuten)')} />
-      {!src.youtube.available && <div className="muted small" style={{ marginLeft: 26 }}>{t('Keine aktive YouTube-Verbindung unter Apps → Nango.')}</div>}
+      {!src.youtube.available && <div className="muted small" style={{ marginInlineStart: 26 }}>{t('Keine aktive YouTube-Verbindung unter Apps → Nango.')}</div>}
       <Check checked={d.linkedin} onChange={(v) => save({ linkedin: v, linkedin_org: org ?? d.linkedin_org })} label={t('LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)')} />
-      <div style={{ marginLeft: 26, maxWidth: 360 }}>
+      <div style={{ marginInlineStart: 26, maxWidth: 360 }}>
         <Input value={org ?? d.linkedin_org} onChange={setOrg} onBlur={() => org !== null && org !== d.linkedin_org && save({ linkedin_org: org })} placeholder={t('Organisations-ID, z. B. 12345678')} aria-label={t('LinkedIn-Organisation')} />
         {!src.linkedin.available && <div className="muted small">{t('Keine aktive LinkedIn-Verbindung unter Apps → Nango.')}</div>}
       </div>

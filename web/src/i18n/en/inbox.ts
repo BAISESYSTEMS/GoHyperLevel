@@ -142,6 +142,7 @@ export default {
   'Ticket erstellen': 'Create ticket',
   // accessibility: the thread as a message log
   Nachrichtenverlauf: 'Message history',
+  'DND': 'DND',
   'Terminbestätigung': 'Appointment confirmation',
   'Terminerinnerung': 'Appointment reminder',
   'Terminnachfassen': 'Appointment follow-up',

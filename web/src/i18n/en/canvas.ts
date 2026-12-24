@@ -625,6 +625,7 @@ export default {
   'Mond': 'Moon',
   'Farben': 'Colours',
   'Pinsel': 'Brush',
-  'Canvas': 'Canvas',
   '{n} live': '{n} live',
+  'Hallo {{contact.first_name|du}},': 'Hi {{contact.first_name|there}},',
+  'Canvas': 'Canvas',
 } satisfies Catalog;

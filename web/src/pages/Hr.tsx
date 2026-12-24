@@ -98,7 +98,7 @@ function Overview() {
                   <td>{absLabel(a)}</td>
                   <td>{period(a)}</td>
                   <td className="num">{days(a.days)}</td>
-                  <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                  <td style={{ textAlign: 'end', whiteSpace: 'nowrap' }}>
                     {a.can_decide ? (
                       <>
                         <button className="btn small" onClick={() => setDecide({ a, decision: 'approved' })}>{tx('Genehmigen')}</button>{' '}
@@ -219,7 +219,7 @@ function MyArea({ me, onChange }: { me: any; onChange: () => void }) {
                       <Badge tone={ABS_STATUS[a.status]?.[1]}>{tx(ABS_STATUS[a.status]?.[0] ?? '')}</Badge>
                       {a.decision_note && <div className="muted small">{a.decision_note}</div>}
                     </td>
-                    <td style={{ textAlign: 'right' }}>
+                    <td style={{ textAlign: 'end' }}>
                       {(a.status === 'requested' || (a.status === 'approved' && a.start_date > ymdLocal())) && (
                         <button className="btn small ghost" onClick={async () => confirmAsk(tx('Antrag zurückziehen?')) && (await act(() => api.post(`/api/me/hr/absences/${a.id}/cancel`, {}), tx('Zurückgezogen'))) && refresh()}>
                           {tx('Zurückziehen')}
@@ -327,7 +327,7 @@ function MyApprovals({ onChange }: { onChange: () => void }) {
                 <td>{period(a)}</td>
                 <td className="num">{days(a.days)}</td>
                 <td className="muted small">{a.balance ? tx('{v0} Tage frei', { v0: qty(a.balance.available) }) : ''}</td>
-                <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                <td style={{ textAlign: 'end', whiteSpace: 'nowrap' }}>
                   <button className="btn small" onClick={() => setDecide({ a, decision: 'approved' })}>{tx('Genehmigen')}</button>{' '}
                   <button className="btn small secondary" onClick={() => setDecide({ a, decision: 'rejected' })}>{tx('Ablehnen')}</button>
                 </td>

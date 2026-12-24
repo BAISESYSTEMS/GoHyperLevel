@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** French – socialcomments. */
+export default {
+  'Abbrechen': 'Annuler',
+  'Antwort veröffentlicht': 'Réponse publiée',
+  'Antworten': 'Répondre',
+  'Ausblenden': 'Masquer',
+  'Ausgeblendet': 'Masqué',
+  'Beitrag öffnen': 'Ouvrir le post',
+  'Einblenden': 'Afficher',
+  'Erst oben eine Seite verbinden.': 'Connectez d’abord une page en haut.',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'Facebook et Instagram (webhook Meta : page « feed », Instagram « comments »)',
+  'Gespeichert': 'Enregistré',
+  'KI-Vorschlag': 'Suggestion IA',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': 'Aucune connexion LinkedIn active sous Applications → Nango.',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': 'Aucune connexion YouTube active sous Applications → Nango.',
+  'Kommentare im Posteingang': 'Commentaires dans la boîte de réception',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': 'Les commentaires sous vos posts arrivent comme canal « Commentaires » dans les conversations – avec réponse publique, masquage et suggestion IA.',
+  'LinkedIn-Organisation': 'Organisation LinkedIn',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'Page d’entreprise LinkedIn (via Nango, toutes les 15 minutes)',
+  'Organisations-ID, z. B. 12345678': 'ID de l’organisation, p. ex. 12345678',
+  'Schreibe…': 'Rédaction…',
+  'Sende…': 'Envoi…',
+  'Wieder sichtbar': 'De nouveau visible',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube (via une connexion Nango, toutes les 15 minutes)',
+  'Zuletzt abgerufen {when}': 'Dernière récupération {when}',
+  'ausgeblendet': 'masqué',
+  'Öffentlich antworten': 'Répondre publiquement',
+  'Öffentlich beantwortet {when}': 'Répondu publiquement {when}',
+  'Öffentliche Antwort unter dem Kommentar …': 'Réponse publique sous le commentaire …',
+  'Öffentliche Antwort': 'Réponse publique',
+} satisfies Catalog;

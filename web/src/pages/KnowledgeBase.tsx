@@ -128,6 +128,7 @@ function ArticleEditor({ id, cats, onClose, onSaved }: { id?: string; cats: any[
 
 export function KnowledgeBase() {
   const t = useT('ai');
+  const th = useT('helpdesk'); // views of an article – "Aufrufe" in the ai catalog are calls of the model
   const info = useLoad(() => api.get('/api/kb/info'), []);
   const cats = useLoad(() => api.get<any[]>('/api/kb/categories'), []);
   const [status, setStatus] = useState('');
@@ -193,7 +194,7 @@ export function KnowledgeBase() {
                   <tr>
                     <th>{t('Artikel')}</th>
                     <th>{t('Status')}</th>
-                    <th>{t('Aufrufe')}</th>
+                    <th>{th('Aufrufe')}</th>
                     <th>{t('Hilfreich')}</th>
                     <th>{t('Geändert')}</th>
                   </tr>

@@ -411,7 +411,8 @@ export default {
   'Jede Einsendung als Ticket anlegen (Service)': 'Crear un ticket por cada envío (servicio)',
   'Ein Feld „Betreff“ (oder „Anliegen“) wird zum Ticket-Betreff, alle Antworten zur Beschreibung. Das Formular braucht ein E-Mail- oder Telefon-Feld.':
     'Un campo “Asunto” (o “Motivo”) se convierte en el asunto del ticket y todas las respuestas, en la descripción. El formulario necesita un campo de correo o de teléfono.',
-  '{{csat_link}} ist Pflicht – per E-Mail erscheinen dort fünf Smiley-Knöpfe. Der Link ist signiert und gilt nur für dieses Ticket.': '{{csat_link}} es obligatorio: en el correo aparecen ahí cinco botones con caritas. El enlace está firmado y solo vale para este ticket.',
+  '{{csat_link}} ist Pflicht – per E-Mail erscheinen dort fünf Smiley-Knöpfe. Der Link ist signiert und gilt nur für dieses Ticket.': '{{csat_link}} es obligatorio: en el correo muestra cinco botones con caritas. El enlace está firmado y solo vale para este ticket.',
+  Aufrufe: 'Visitas',
   'jede/n': 'cualquiera',
   'Teams': 'Equipos',
   'kunde.de': 'cliente.com',

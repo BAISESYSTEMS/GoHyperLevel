@@ -57,6 +57,7 @@ All variables are optional except `PGHL_BASE_URL`; much of it can also be set in
 | `PGHL_STATUS_PAGE` | Public status page `/status` with 90 days of uptime and incidents: `1` = on, `0` = off (default: on in cloud mode) – [docs/backups.md](backups.md#status-page) |
 | `PGHL_SLOW_REQUEST_MS`, `PGHL_SLOW_QUERY_MS`, `PGHL_SQLITE_CACHE_MB`, `PGHL_SQLITE_MMAP_MB`, `PGHL_RESULT_CACHE` | Performance: threshold for the slow-request log (default 300 ms), query timing (off), SQLite cache (32 MB) and mmap (256 MB), read cache off (`0`) – shown under *Agency → System*, server sizing in [docs/performance.md](performance.md) |
 | `PGHL_DEMO_MODE=1` | Public demo: fictional data in an **empty** data folder, regular resets (`PGHL_DEMO_RESET_HOURS`, e.g. `3,11,19`, else `PGHL_DEMO_RESET_HOUR`, default 3 o'clock), public pages only visible inside the demo, nothing leaves the server, demo login (`PGHL_DEMO_EMAIL`/`PGHL_DEMO_PASSWORD`, default `demo@example.com`/`demo1234`), the demo's product name `PGHL_DEMO_BRAND` (default “HyperLevel” → “HyperLevel Demo”) – [docs/demo-mode.md](demo-mode.md) |
+| `PGHL_DEMO_LANG=en` | Seed English sample data on creation and at each demo reset. German is the default. The browser language controls the interface. |
 | `PGHL_CLOUD_MODE=1` | Hosted cloud version on this instance: pricing page `/cloud`, sign-up `/start`, Stripe billing, operator console under *Agency → Cloud* (default off) – [docs/cloud.md](cloud.md) |
 | `PGHL_CLOUD_SITES_DOMAIN` | Cloud mode: a separate domain for customers' websites (`<slug>.<domain>`, DNS `*.<domain>` to the server) – customer websites never run under the login address, customers' own domains only after the TXT record ([docs/cloud.md](cloud.md#customer-sites-their-own-origin-and-verified-domains)) |
 | `PGHL_CLOUD_DOMAIN`, `PGHL_CLOUD_TRIAL_DAYS`, `PGHL_CLOUD_CARD_REQUIRED` | Cloud mode: customers get `<name>.<domain>` (empty: all use `PGHL_BASE_URL`), trial in days (0–90, default 14) and whether Stripe asks for a card at sign-up (`1`/`0`); the last two can be changed in the console |
@@ -66,6 +67,7 @@ All variables are optional except `PGHL_BASE_URL`; much of it can also be set in
 | `PGHL_CLOUD_STRIPE_SECRET_KEY`, `PGHL_CLOUD_STRIPE_WEBHOOK_SECRET` | Cloud mode: the operator's Stripe access; taken over once as long as nothing is set under *Agency → SaaS → Settings* |
 | `PGHL_LANDING=1` | The project's public home page (gohyperlevel.com) at `/` (English), `/de`, `/vergleich`, `/vergleich/highlevel` and `/sitemap.xml` – only on its own address (`PGHL_BASE_URL`); every other domain (customer login, cloud subdomain) stays with the app. Default off: `/` is then the web app – [docs/landing.md](landing.md) |
 | `PGHL_LANDING_HOSTS` | Further hosts with the home page, comma-separated (e.g. `gohyperlevel.de`); its own address and its `www.` partner always belong to it |
+| `PGHL_LANDING_HL_EXTRA=1` | The longer comparison with HighLevel at `/vergleich/highlevel` (English, German, French, Portuguese, Spanish); off by default |
 | `PGHL_LANDING_IMPRESSUM_URL`, `PGHL_LANDING_PRIVACY_URL` | Legal notice and privacy policy of the home page when cloud mode is off (with cloud mode it links `/cloud/legal/impressum` and `/cloud/legal/datenschutz`) |
 
 ### AI
@@ -140,6 +142,8 @@ The script asks for the domain and the admin e-mail, generates a password and `P
 npm ci && npm run build
 PGHL_BASE_URL=https://crm.example.com PGHL_BEHIND_PROXY=1 npm start
 ```
+
+Since 1.1.0 the build needs about 3 GB of memory for Node alone, so plan for a server with at least 4 GB of RAM. Running HyperLevel needs far less: on a smaller server use the ready-made image (`docker compose pull && docker compose up -d`), nothing is built there.
 
 Put a reverse proxy with HTTPS in front (Caddy: `crm.example.com { reverse_proxy 127.0.0.1:4700 }`) and run it as a service (systemd, pm2).
 

@@ -164,7 +164,7 @@ function Overview() {
                     >
                       <td data-label={f.group === 'client' ? t('Kunde') : t('Projekt')}>
                         <b>{x.label}</b>
-                        {x.budget_state && x.budget_state !== 'none' && x.budget_state !== 'ok' && <span className={`jc-state ${x.budget_state}`} style={{ marginLeft: 8 }}>{t('Budget:')} {t(STATE_TEXT[x.budget_state] ?? '')}</span>}
+                        {x.budget_state && x.budget_state !== 'none' && x.budget_state !== 'ok' && <span className={`jc-state ${x.budget_state}`} style={{ marginInlineStart: 8 }}>{t('Budget:')} {t(STATE_TEXT[x.budget_state] ?? '')}</span>}
                         {x.revenue_retainer_open_hours > 0 && <div className="jc-hint">{hoursText(x.revenue_retainer_open_hours)} {t('im laufenden Retainer')}</div>}
                         {x.missing_cost_rate && <div className="jc-hint">{t('Kostensatz fehlt')}</div>}
                       </td>
@@ -222,7 +222,7 @@ function Budgets() {
                 height: 10,
                 display: 'inline-block',
                 borderRadius: 99,
-                marginRight: 6,
+                marginInlineEnd: 6,
               }}
               aria-hidden="true"
             />
@@ -309,12 +309,12 @@ function Retainers() {
               <span className="muted small">{[x.contact_name, x.project_name].filter(Boolean).join(' · ') || '–'}</span>
               <span>
                 {hoursText(x.hours_per_month)} {t('/ Monat ·')} {money(x.price_cents)}
-                {x.status === 'ended' && <b className="jc-state" style={{ marginLeft: 8 }}>{t('beendet')}</b>}
+                {x.status === 'ended' && <b className="jc-state" style={{ marginInlineStart: 8 }}>{t('beendet')}</b>}
               </span>
               {x.current && (
                 <span className="small">
                   {monthText(x.current.month)}: {hoursText(x.current.used_hours)} {t('von')} {hoursText(x.current.available_hours)}
-                  {x.current.overage_hours > 0 && <b className="jc-state over" style={{ marginLeft: 8 }}>{hoursText(x.current.overage_hours)} {t('drüber')}</b>}
+                  {x.current.overage_hours > 0 && <b className="jc-state over" style={{ marginInlineStart: 8 }}>{hoursText(x.current.overage_hours)} {t('drüber')}</b>}
                 </span>
               )}
               {x.next_due && <b className="jc-state warn">{monthText(x.next_month)} {t('abschließen')}</b>}
@@ -707,7 +707,7 @@ function CostRates() {
                     inputMode="decimal"
                     defaultValue={centsToEuros(p.cost_cents)}
                     placeholder={t('Standard ({amount})', { amount: centsToEuros(r.data!.default_cost_cents) || '0' })}
-                    style={{ maxWidth: 160, textAlign: 'right' }}
+                    style={{ maxWidth: 160, textAlign: 'end' }}
                     onBlur={(e) => {
                       const v = e.target.value.trim();
                       const cents = v ? eurosToCents(v) : null;
