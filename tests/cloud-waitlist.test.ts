@@ -3,6 +3,7 @@ import { startTestApp } from './helpers.js';
 import { KEY, WHSEC, browser, cloudKit, createStripe } from './cloud-fakes.js';
 import { checkDocument, checkFragment } from '../server/services/site-a11y.js';
 import { COPY } from '../server/services/landing-copy.js';
+import { LANDING_LANGS } from '../server/services/landing/langs.js';
 import { WHY_SWITCH } from '../server/services/landing-switch.js';
 import { WHY_WAITLIST, waitlistKeys, waitlistNote, whyWaitlist, withWaitlist } from '../server/services/landing-waitlist-copy.js';
 import { backUrl, isBot, parseWaitlist, safeBack, waitlistMode, waitlistReason } from '../server/services/cloud-waitlist.js';
@@ -46,13 +47,17 @@ describe('waitlist mode: when it is on', () => {
   });
 
   it('replaces only texts that still exist in the landing copy', () => {
-    for (const lang of ['de', 'en'] as const) {
+    for (const lang of LANDING_LANGS) {
       const c = COPY[lang];
       const k = waitlistKeys(lang);
       for (const t of k.dach) expect(c.dach.items.map(([x]) => x), t).toContain(t);
       for (const u of k.vsHl) expect(c.vsHl.rows.map((r) => r[2]), u).toContain(u);
       for (const q of k.faq) expect(c.faq.items.map(([x]) => x), q).toContain(q);
       for (const [vendor, langs] of Object.entries(WHY_WAITLIST)) for (const [from] of langs[lang]) expect(WHY_SWITCH[vendor][lang], `${vendor}/${lang}`).toContain(from);
+      // every language replaces the same number of texts as English
+      const en = waitlistKeys('en');
+      expect([k.dach.length, k.vsHl.length, k.faq.length], lang).toEqual([en.dach.length, en.vsHl.length, en.faq.length]);
+      for (const [vendor, langs] of Object.entries(WHY_WAITLIST)) expect(langs[lang].length, `${vendor}/${lang}`).toBe(langs.en.length);
       const w = withWaitlist(c, lang);
       expect(w.faq.items.length).toBe(c.faq.items.length + 1);
       expect(JSON.stringify(w)).not.toMatch(/Cloud starten|Start in the cloud|Gehostet in Frankfurt|Hosted in Frankfurt|Stripe Tax/);
@@ -125,7 +130,7 @@ describe('cloud mode without Stripe (waitlist on by itself)', () => {
     expect(de).not.toContain('Danke! Wir melden uns');
     expect(de).toContain('Kann ich die Cloud schon nutzen?');
     expect(de).toContain('<meta name="description" content="Das freie Open-Source-Wachstums-Betriebssystem für agentische Solopreneure, Agenturen, kleine Unternehmen und Startups: CRM, Postfach, Funnels, Automationen und ein KI-Business-Developer – kostenlos selbst gehostet');
-    expect(de).toContain('0 € · Cloud geplant');
+    expect((await page('/de/vergleich')).body).toContain('0 € · Cloud geplant');
     expect(de).toContain('<meta property="og:image" content="http://localhost/landing/og-waitlist-de.png">');
     // a plan button preselects the plan
     expect((await page('/de?plan=agency')).body).toContain('<option value="agency" selected>');

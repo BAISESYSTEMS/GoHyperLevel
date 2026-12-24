@@ -55,7 +55,7 @@ export type FontSize = (typeof FONT_SIZES)[number];
  * without knowing about them). `surface` is the character of cards and windows; `radius`, `shadow` and `border`
  * fine-tune it – 'auto' takes the value the surface style suggests. The defaults are the classic HyperLevel look.
  */
-export const SURFACES = ['standard', 'flat', 'classic', 'soft', 'glass', 'brutal'] as const;
+export const SURFACES = ['standard', 'airy', 'flat', 'classic', 'soft', 'glass', 'brutal'] as const;
 export type Surface = (typeof SURFACES)[number];
 export const RADII = ['auto', 'square', 'small', 'medium', 'large', 'round'] as const;
 export type Radius = (typeof RADII)[number];

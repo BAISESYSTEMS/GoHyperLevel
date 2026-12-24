@@ -1,4 +1,4 @@
-**English** · [Deutsch](app.de.md) · [Español](app.es.md)
+**English** · [Deutsch](app.de.md) · [Español](app.es.md) · [Français](app.fr.md) · [Português](app.pt.md) · [Italiano](app.it.md) · [Türkçe](app.tr.md) · [Bahasa Indonesia](app.id.md) · [हिन्दी](app.hi.md) · [日本語](app.ja.md) · [한국어](app.ko.md) · [العربية](app.ar.md) · [Українська](app.uk.md) · [简体中文](app.zh.md)
 
 # Installing the app & push notifications
 

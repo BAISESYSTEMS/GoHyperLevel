@@ -71,7 +71,7 @@ const BLOCK_META: Record<BlockType, [IconName, string]> = {
 };
 const PALETTE: BlockType[] = ['heading', 'text', 'image', 'button', 'divider', 'spacer', 'social', 'video', 'html', 'footer'];
 
-/** Placeholder menu – German labels, shown through t(). */
+/** Placeholder menu – German labels, shown through t(); so is the word that stands in for a missing first name. */
 const MERGE_FIELDS: [string, [string, string][]][] = [
   [
     'Kontakt',
@@ -240,7 +240,7 @@ function MergeSelect({ customFields, onPick }: { customFields: any[]; onPick: (t
       {MERGE_FIELDS.map(([group, list]) => (
         <optgroup key={group} label={t(group)}>
           {list.map(([v, l]) => (
-            <option key={v} value={v.replace('|du}}', `|${t('du')}}}`)}>
+            <option key={v} value={v.includes('|') ? t(v) : v}>
               {t(l)}
             </option>
           ))}
@@ -1184,7 +1184,7 @@ export function EmailBuilder({ initial, subject: initialSubject, mode, onSave, o
           <ColorInput label={t('Hintergrund')} value={s.background} onChange={(v) => updateSettings({ background: v || '#f3f4f6' }, 'bg')} />
           <ColorInput label={t('Inhalt')} value={s.contentBackground} onChange={(v) => updateSettings({ contentBackground: v || '#ffffff' }, 'cbg')} />
           <ColorInput label={t('Text')} value={s.textColor} onChange={(v) => updateSettings({ textColor: v || '#1f2937' }, 'tc')} />
-          <ColorInput label={t('Links')} value={s.linkColor} onChange={(v) => updateSettings({ linkColor: v || '#2563eb' }, 'lc')} />
+          <ColorInput label={t('Farbe der Links')} value={s.linkColor} onChange={(v) => updateSettings({ linkColor: v || '#2563eb' }, 'lc')} />
         </div>
         <Row label={t('Schrift')}>
           <select value={s.fontFamily} onChange={(e) => updateSettings({ fontFamily: e.target.value })}>

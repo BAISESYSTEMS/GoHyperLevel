@@ -8,6 +8,7 @@ import type { DataDict } from '../data.js';
  * server/i18n/data.ts.
  */
 export const CALLS_TEXTS: DataDict = {
+  name: 'CALLS_TEXTS',
   en: {
     // calling hours of the dialer
     'Heute ist nicht angerufen: an diesem Wochentag wird nicht angerufen': 'No calls today: this weekday is not a calling day',

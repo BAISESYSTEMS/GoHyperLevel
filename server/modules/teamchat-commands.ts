@@ -5,6 +5,9 @@ import { addDaysYmd, weekdayKey, ymdInTz } from '../core/time.js';
 import { now } from '../core/util.js';
 import { isBot } from '../services/collab-actor.js';
 import { areaAllowed } from '../services/canvas-cards.js';
+import { dataLang } from '../i18n/data.js';
+import { UI_LANGS, type UiLang } from '../i18n/lang.js';
+import { dayWords } from '../i18n/words.js';
 import { callRoute } from '../services/route-call.js';
 import { channelLabel, indexMessage, loadMessage, messageOut, postMessage, publish, resolveMentions, type ChannelRow, type MessageRow } from '../services/teamchat-store.js';
 import { track } from '../services/collab-actor.js';
@@ -13,15 +16,22 @@ import { markdownToText } from '../services/wiki-markdown.js';
 /**
  * Slash commands of the Team-Chat:
  *   /aufgabe <Titel> [@Person] [heute|morgen|übermorgen|Mo–So|TT.MM.|JJJJ-MM-TT]  → creates a task (the CRM's tasks)
+ *                 (today, tomorrow and the weekdays also in English and in the person's own language)
  *   /kontakt <Suche>                                                            → shares a contact as a live card
  *   /agent <Frage>                                                              → asks the HyperLevel Agent in the channel
- * Commands run with the asker's own rights (the same routes and guards as everywhere). The agent's answer is posted
+ * /task and /contact are the same commands. Commands run with the asker's own rights (the same routes and guards as everywhere). The agent's answer is posted
  * into the channel where everybody sees it; anything it wants to *change* waits for a click of the person who
  * asked – nobody else can confirm it (single-use token, bound to that person and to exactly those arguments).
  */
 
-const COMMAND = /^\s*\/(aufgabe|kontakt|agent)(?=\s|$)/i;
-const WEEKDAYS: Record<string, number> = { sonntag: 0, montag: 1, dienstag: 2, mittwoch: 3, donnerstag: 4, freitag: 5, samstag: 6, so: 0, mo: 1, di: 2, mi: 3, do: 4, fr: 5, sa: 6 };
+const COMMAND = /^\s*\/(aufgabe|task|kontakt|contact|agent)(?=\s|$)\s*([\s\S]*)$/i;
+/** The English names do the same. */
+const SAME: Record<string, string> = { task: 'aufgabe', contact: 'kontakt' };
+/** The command a message starts with and the text behind it, `null` when it starts with none. */
+export function commandOf(message: string): { name: string; text: string } | null {
+  const m = COMMAND.exec(message);
+  return m && { name: SAME[m[1].toLowerCase()] ?? m[1].toLowerCase(), text: m[2] };
+}
 const DAY_NUM = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 } as const;
 
 export interface TaskCommand {
@@ -31,9 +41,16 @@ export interface TaskCommand {
   assignee: string | null;
 }
 
-/** Reads "/aufgabe …": a due day in German words or numbers, a mention as assignee, the rest is the title. */
-export function parseTaskArgs(text: string, o: { today: string; mentions: string[] }): TaskCommand {
-  let rest = text.replace(/\[@[^\]]*\]\(user:[A-Za-z0-9_-]+\)/g, ' ');
+/** Weekday names ("Friday", "vendredi", "金曜日") → 0 (Sunday) … 6, in these languages. */
+const weekdaysOf = (langs: readonly UiLang[]) =>
+  new Map(langs.flatMap((l) => Array.from({ length: 7 }, (_, d): [string, number] => [new Intl.DateTimeFormat(l, { weekday: 'long', timeZone: 'UTC' }).format(Date.UTC(2026, 1, 1 + d)).normalize('NFC').toLowerCase(), d])));
+
+/** Reads "/aufgabe …": a due day in words (German, English and `lang`) or numbers, a mention as assignee, the rest is the title. */
+export function parseTaskArgs(text: string, o: { today: string; mentions: string[]; lang?: UiLang | null }): TaskCommand {
+  const langs = UI_LANGS.filter((l) => l === 'de' || l === 'en' || l === o.lang);
+  const days = dayWords(o.lang);
+  const weekdays = weekdaysOf(langs);
+  let rest = text.normalize('NFC').replace(/\[@[^\]]*\]\(user:[A-Za-z0-9_-]+\)/g, ' ');
   let due: string | null = null;
   const take = (re: RegExp, to: (m: RegExpExecArray) => string | null) => {
     if (due) return;
@@ -44,7 +61,7 @@ export function parseTaskArgs(text: string, o: { today: string; mentions: string
     due = v;
     rest = `${rest.slice(0, m.index)} ${rest.slice(m.index + m[0].length)}`;
   };
-  const lead = '(?:(?:bis|am|für|zum|spätestens)\\s+)?';
+  const lead = '(?:(?:bis|am|für|zum|spätestens|by|on|until|para|hasta|pour|avant|até|entro|per|untuk)\\s+)?';
   take(new RegExp(`(?<![\\p{L}\\p{N}])${lead}(\\d{4})-(\\d{2})-(\\d{2})(?![\\p{L}\\p{N}-])`, 'iu'), (m) => (Number(m[3]) >= 1 && Number(m[3]) <= 31 && Number(m[2]) >= 1 && Number(m[2]) <= 12 ? `${m[1]}-${m[2]}-${m[3]}` : null));
   take(new RegExp(`(?<![\\p{L}\\p{N}])${lead}(\\d{1,2})\\.(\\d{1,2})\\.(\\d{4}|\\d{2})?(?![\\p{L}\\p{N}])`, 'iu'), (m) => {
     const day = Number(m[1]);
@@ -57,12 +74,10 @@ export function parseTaskArgs(text: string, o: { today: string; mentions: string
     if (!m[3] && iso < o.today) iso = `${year + 1}-${String(mon).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
     return iso;
   });
-  take(new RegExp(`(?<![\\p{L}\\p{N}])${lead}(heute|morgen|übermorgen|uebermorgen)(?![\\p{L}\\p{N}])`, 'iu'), (m) => {
-    const w = m[1].toLowerCase();
-    return addDaysYmd(o.today, w === 'heute' ? 0 : w === 'morgen' ? 1 : 2);
-  });
-  take(new RegExp(`(?<![\\p{L}\\p{N}])${lead}(?:(?:nächsten|nächste|kommenden)\\s+)?(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)(?![\\p{L}\\p{N}])`, 'iu'), (m) => {
-    const want = WEEKDAYS[m[1].toLowerCase()];
+  const end = '(?![\\p{L}\\p{M}\\p{N}])';
+  take(new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${lead}(${days.source})${end}`, 'iu'), (m) => addDaysYmd(o.today, days.offset(m[1])));
+  take(new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${lead}(?:(?:nächsten|nächste|kommenden|next)\\s+)?(${[...weekdays.keys()].join('|')})${end}`, 'iu'), (m) => {
+    const want = weekdays.get(m[1].toLowerCase())!;
     const have = DAY_NUM[weekdayKey(o.today)];
     return addDaysYmd(o.today, ((want - have + 7) % 7) || 7);
   });
@@ -114,7 +129,7 @@ export const teamchatCommandsModule: Module = {
       person(ctx);
       const tz = app.location(ctx.locationId)?.timezone || 'Europe/Berlin';
       const m = resolveMentions(app, ch, args, ctx.user!.id);
-      const parsed = parseTaskArgs(m.body, { today: ymdInTz(new Date(), tz), mentions: m.ids });
+      const parsed = parseTaskArgs(m.body, { today: ymdInTz(new Date(), tz), mentions: m.ids, lang: dataLang(ctx.req) });
       if (!parsed.title) throw bad('Bitte einen Titel angeben, z. B. „/aufgabe Angebot schicken morgen @Anna“');
       if (parsed.title.length > 300) throw bad('Der Titel ist zu lang (höchstens 300 Zeichen)');
       // an assignee must be somebody with access to this sub-account (the task would be invisible to anyone else)
@@ -253,12 +268,11 @@ export const teamchatCommandsModule: Module = {
     app.services.teamchatCommands = {
       match: (text: string) => COMMAND.test(text),
       run: async (ctx: Ctx, ch: ChannelRow, text: string, threadId: string | null) => {
-        const m = /^\s*\/(aufgabe|kontakt|agent)\b\s*([\s\S]*)$/i.exec(text)!;
-        const cmd = m[1].toLowerCase();
+        const { name: cmd, text: rest } = commandOf(text)!;
         if (ctx.scope === 'read') throw new HttpError(403, 'Diese Verbindung darf nur lesen');
-        if (cmd === 'aufgabe') return aufgabe(ctx, ch, m[2], threadId);
-        if (cmd === 'kontakt') return kontakt(ctx, ch, m[2], threadId);
-        return agent(ctx, ch, m[2], threadId);
+        if (cmd === 'aufgabe') return aufgabe(ctx, ch, rest, threadId);
+        if (cmd === 'kontakt') return kontakt(ctx, ch, rest, threadId);
+        return agent(ctx, ch, rest, threadId);
       },
     };
   },

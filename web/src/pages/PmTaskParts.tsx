@@ -717,7 +717,7 @@ export function RecurrenceEditor({ value, onChange }: { value: Recurrence | null
           {value && (
             <>
               <label className="field">
-                <span>{t('Alle')}</span>
+                <span>{t('Alle ')}</span>
                 <input type="number" min={1} max={99} value={value.interval} onChange={(e) => set({ interval: Math.max(1, Number(e.target.value) || 1) })} />
               </label>
               {value.freq === 'weekly' && (

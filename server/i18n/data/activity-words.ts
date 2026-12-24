@@ -5,6 +5,7 @@ import type { DataDict } from '../data.js';
 
 /** Where a contact came from: "Kontakt angelegt (…)". What is not listed was typed by a person or sent by another app. */
 export const SOURCE_WORDS: DataDict = {
+  name: 'SOURCE_WORDS',
   values: 'data',
   en: {
     'API': 'API',
@@ -39,7 +40,7 @@ export const SOURCE_WORDS: DataDict = {
     'Meta Lead Ad': 'Meta Lead Ad',
     'Online-Shop': 'Online store',
     'Online-Shop: Warenkorb abgebrochen': 'Online store: cart abandoned',
-    'Opportunity': 'Deal',
+    'Opportunity': 'Opportunity',
     'Postfach {v0}': 'Mailbox {v0}',
     'SMS': 'SMS',
     'Stripe': 'Stripe',
@@ -112,7 +113,7 @@ export const SOURCE_WORDS: DataDict = {
     'Meta Lead Ad': 'Meta Lead Ad',
     'Online-Shop': 'Tienda online',
     'Online-Shop: Warenkorb abgebrochen': 'Tienda online: carrito abandonado',
-    'Opportunity': 'Deal',
+    'Opportunity': 'Oportunidad',
     'Postfach {v0}': 'Buzón {v0}',
     'SMS': 'SMS',
     'Stripe': 'Stripe',
@@ -156,6 +157,7 @@ export const SOURCE_WORDS: DataDict = {
 
 /** The channel of a consent (services/consent-model.ts). */
 export const CHANNEL_WORDS: DataDict = {
+  name: 'CHANNEL_WORDS',
   values: 'data',
   en: {
     'E-Mail': 'Email',
@@ -177,6 +179,7 @@ export const CHANNEL_WORDS: DataDict = {
 
 /** What a consent is for (services/consent-model.ts). */
 export const PURPOSE_WORDS: DataDict = {
+  name: 'PURPOSE_WORDS',
   values: 'data',
   en: {
     'Newsletter': 'Newsletter',
@@ -202,6 +205,7 @@ export const PURPOSE_WORDS: DataDict = {
 
 /** Where a consent came from, with the name of the form, the community or the person: "Formular „Kontakt“" (services/consent.ts). */
 export const PROOF_WORDS: DataDict = {
+  name: 'PROOF_WORDS',
   values: 'data',
   en: {
     'Formular': 'Form',
@@ -281,6 +285,7 @@ export const PROOF_WORDS: DataDict = {
 
 /** The state of a consent in the tool it was imported from (services/umzug-write.ts). */
 export const IMPORT_STATUS_WORDS: DataDict = {
+  name: 'IMPORT_STATUS_WORDS',
   values: 'data',
   en: {
     'abgemeldet': 'unsubscribed',
@@ -300,6 +305,7 @@ export const IMPORT_STATUS_WORDS: DataDict = {
 
 /** Why access to a course or a product began or ended, and what was done: "Tag VIP gesetzt, Kurs „Start“ freigeschaltet" (services/creator-kit.ts). */
 export const ACCESS_WORDS: DataDict = {
+  name: 'ACCESS_WORDS',
   values: 'data',
   en: {
     'manuell': 'manual',
@@ -342,8 +348,8 @@ export const ACCESS_WORDS: DataDict = {
     'manuell pausiert': 'pausado manualmente',
     'Rate bezahlt': 'plazo pagado',
     'Plan abgeschlossen': 'plan completado',
-    'Ratenplan beendet': 'plan de pagos finalizado',
-    'Ratenplan ausgefallen': 'plan de pagos impagado',
+    'Ratenplan beendet': 'plan de pago a plazos finalizado',
+    'Ratenplan ausgefallen': 'plan de pago a plazos impagado',
     'Abo wieder aktiv': 'suscripción activa de nuevo',
     'Zahlung eingegangen': 'pago recibido',
     'Zahlung fehlgeschlagen': 'pago fallido',
@@ -357,6 +363,7 @@ export const ACCESS_WORDS: DataDict = {
 
 /** A payment plan without a name of its own: "3 × 99,00 € monatlich" (services/creator-plans.ts). */
 export const PLAN_WORDS: DataDict = {
+  name: 'PLAN_WORDS',
   values: 'data',
   en: {
     '{v0} × {v1} wöchentlich': '{v0} × {v1} weekly',
@@ -386,6 +393,7 @@ export const PLAN_WORDS: DataDict = {
 
 /** How an invoice or an order was paid. */
 export const WAY_WORDS: DataDict = {
+  name: 'WAY_WORDS',
   values: 'data',
   en: {
     'Bank': 'Bank',
@@ -419,6 +427,7 @@ export const WAY_WORDS: DataDict = {
 
 /** Why a SEPA mandate ended when nobody typed a reason (modules/sepa.ts, services/sepa-runs.ts). */
 export const MANDATE_WORDS: DataDict = {
+  name: 'MANDATE_WORDS',
   values: 'data',
   en: {
     'Widerrufen': 'Revoked',
@@ -432,6 +441,7 @@ export const MANDATE_WORDS: DataDict = {
 
 /** The dunning levels a project starts with (services/dunning-model.ts); a level somebody renamed keeps its name. */
 export const DUNNING_WORDS: DataDict = {
+  name: 'DUNNING_WORDS',
   values: 'data',
   en: {
     'Zahlungserinnerung': 'Payment reminder',
@@ -447,6 +457,7 @@ export const DUNNING_WORDS: DataDict = {
 
 /** Why the chat bot handed over to the team (services/ai-context.ts, modules/ai-assistant.ts). */
 export const HANDOFF_WORDS: DataDict = {
+  name: 'HANDOFF_WORDS',
   values: 'data',
   en: {
     'Besucher möchte mit einem Menschen sprechen': 'the visitor wants to talk to a person',
@@ -486,6 +497,7 @@ export const HANDOFF_WORDS: DataDict = {
 
 /** The calendar the AI booked in (calLabel, services/ai-booking.ts). */
 export const CALENDAR_WORDS: DataDict = {
+  name: 'CALENDAR_WORDS',
   values: 'data',
   en: {
     'Kalender „{v0}“ (calendar_id: {v1}, {v2} Minuten, Zeitzone {v3})': 'calendar “{v0}” (calendar_id: {v1}, {v2} minutes, time zone {v3})',
@@ -497,6 +509,7 @@ export const CALENDAR_WORDS: DataDict = {
 
 /** What the AI phone agent calls for (modules/voice-outbound.ts). */
 export const GOAL_WORDS: DataDict = {
+  name: 'GOAL_WORDS',
   values: 'data',
   en: {
     'Qualifizieren': 'qualify',
@@ -512,14 +525,15 @@ export const GOAL_WORDS: DataDict = {
 
 /** How a call of the AI phone agent ended (services/voice-ai.ts). */
 export const OUTCOME_WORDS: DataDict = {
+  name: 'OUTCOME_WORDS',
   values: 'data',
   en: {
     'Termin gebucht': 'Appointment booked',
     'Weiterverbunden': 'Transferred',
     'Nachricht aufgenommen': 'Message recorded',
-    'Opportunity angelegt': 'Deal created',
+    'Opportunity angelegt': 'Opportunity created',
     'Aufgabe angelegt': 'Task created',
-    'Buchungslink per SMS': 'Booking link by SMS',
+    'Buchungslink per SMS': 'Booking link by text',
     'Fragen beantwortet': 'Questions answered',
     'Aufgelegt ohne Anliegen': 'Hung up without a request',
     'Voicemail': 'Voicemail',
@@ -530,7 +544,7 @@ export const OUTCOME_WORDS: DataDict = {
     'Termin gebucht': 'Cita reservada',
     'Weiterverbunden': 'Transferida',
     'Nachricht aufgenommen': 'Mensaje grabado',
-    'Opportunity angelegt': 'Deal creado',
+    'Opportunity angelegt': 'Oportunidad creada',
     'Aufgabe angelegt': 'Tarea creada',
     'Buchungslink per SMS': 'Enlace de reserva por SMS',
     'Fragen beantwortet': 'Preguntas respondidas',
@@ -543,6 +557,7 @@ export const OUTCOME_WORDS: DataDict = {
 
 /** What stands in for the summary of such a call when no AI wrote one (modules/voice-ai.ts); the outcome comes first. */
 export const SUMMARY_WORDS: DataDict = {
+  name: 'SUMMARY_WORDS',
   values: 'data',
   en: {
     'Der Anrufer hat nichts gesagt.': 'The caller said nothing.',
@@ -560,6 +575,7 @@ export const SUMMARY_WORDS: DataDict = {
 
 /** The results of a call a project starts with (services/dialer.ts); a result somebody renamed keeps its name. */
 export const DISPOSITION_WORDS: DataDict = {
+  name: 'DISPOSITION_WORDS',
   values: 'data',
   en: {
     'Interessiert': 'Interested',
@@ -589,6 +605,7 @@ export const DISPOSITION_WORDS: DataDict = {
 
 /** How often a recurring appointment takes place, part by part: "Alle 2 Wochen (Mo, Do), 10×" (describeRecurrence, services/pm-recur.ts). */
 export const RHYTHM_WORDS: DataDict = {
+  name: 'RHYTHM_WORDS',
   values: 'data',
   en: {
     'Täglich': 'Daily',
@@ -636,6 +653,7 @@ export const RHYTHM_WORDS: DataDict = {
 
 /** What happened to an account of HyperLevel Cloud (modules/cloud-hq-bridge.ts, cloud-billing.ts). */
 export const CLOUD_WORDS: DataDict = {
+  name: 'CLOUD_WORDS',
   values: 'data',
   en: {
     'Cloud-Konto angelegt': 'Cloud account created',
@@ -644,7 +662,7 @@ export const CLOUD_WORDS: DataDict = {
     'Testphase endet in wenigen Tagen': 'Trial ends in a few days',
     'Testphase ohne Abo abgelaufen': 'Trial ended without a subscription',
     'Testphase → Abo': 'Trial → subscription',
-    'Abo abgeschlossen': 'Subscription taken out',
+    'Abo abgeschlossen': 'Subscribed',
     'Tarif gewechselt': 'Plan changed',
     'Zahlung fehlgeschlagen (Mahnlauf)': 'Payment failed (dunning run)',
     'Konto schreibgeschützt (unbezahlt)': 'Account read-only (unpaid)',
@@ -687,6 +705,7 @@ export const CLOUD_WORDS: DataDict = {
 
 /** The built-in fields of contacts and deals, and who changed them (modules/field-history.ts, ai-assistant.ts). The label of an own field was typed. */
 export const FIELD_WORDS: DataDict = {
+  name: 'FIELD_WORDS',
   values: 'data',
   en: {
     'Vorname': 'First name',
@@ -752,6 +771,7 @@ export const FIELD_WORDS: DataDict = {
 
 /** Why a deal was lost: the reasons offered until a pipeline has its own, and the one of a workflow (services/opportunities.ts). */
 export const LOST_WORDS: DataDict = {
+  name: 'LOST_WORDS',
   values: 'data',
   en: {
     'Preis zu hoch': 'Price too high',
@@ -777,6 +797,7 @@ export const LOST_WORDS: DataDict = {
 
 /** An invoice without a number yet goes by the id of its draft (draftNumber, services/invoice-flow.ts). */
 export const INVOICE_WORDS: DataDict = {
+  name: 'INVOICE_WORDS',
   values: 'data',
   en: {
     'Entwurf-{v0}': 'Draft-{v0}',
@@ -788,6 +809,7 @@ export const INVOICE_WORDS: DataDict = {
 
 /** A changed field: "Ort: Berlin → Hamburg · Anna", for a deal with its name in front (modules/field-history.ts). */
 export const FIELD_TEXTS: DataDict = {
+  name: 'FIELD_TEXTS',
   values: 'data',
   en: {
     '{v0} geändert · {v1}': '{v0} changed · {v1}',
@@ -805,6 +827,7 @@ export const FIELD_TEXTS: DataDict = {
 
 /** A task a sequence created (services/sequence-engine.ts); the second text is a long one, cut before its end. */
 export const TASK_TEXTS: DataDict = {
+  name: 'TASK_TEXTS',
   values: 'data',
   en: {
     'Sequenz „{v0}“: Aufgabe „{v1}“': 'Sequence “{v0}”: task “{v1}”',
@@ -818,12 +841,13 @@ export const TASK_TEXTS: DataDict = {
 
 /** A document of the old accounting tool, part by part: "Rechnung RE-1 · 119,00 € · bezahlt · aus sevDesk" (services/umzug-crm.ts). */
 export const DOCUMENT_WORDS: DataDict = {
+  name: 'DOCUMENT_WORDS',
   values: 'data',
   en: {
     'Rechnung': 'Invoice',
     'Wiederkehrende Rechnung': 'Recurring invoice',
     'Teilrechnung': 'Partial invoice',
-    'Abschlagsrechnung': 'Interim invoice',
+    'Abschlagsrechnung': 'Partial invoice',
     'Schlussrechnung': 'Final invoice',
     'Stornorechnung': 'Cancellation invoice',
     'Gutschrift': 'Credit note',
@@ -834,7 +858,7 @@ export const DOCUMENT_WORDS: DataDict = {
     'Lieferschein': 'Delivery note',
     'Beleg': 'Document',
     'offen': 'open',
-    'teilweise bezahlt': 'partially paid',
+    'teilweise bezahlt': 'partly paid',
     'bezahlt': 'paid',
     'ausgeglichen': 'settled',
     'überfällig': 'overdue',
@@ -852,7 +876,7 @@ export const DOCUMENT_WORDS: DataDict = {
     'Rechnung': 'Factura',
     'Wiederkehrende Rechnung': 'Factura recurrente',
     'Teilrechnung': 'Factura parcial',
-    'Abschlagsrechnung': 'Factura de anticipo',
+    'Abschlagsrechnung': 'Factura parcial',
     'Schlussrechnung': 'Factura final',
     'Stornorechnung': 'Factura de anulación',
     'Gutschrift': 'Nota de crédito',
@@ -881,6 +905,7 @@ export const DOCUMENT_WORDS: DataDict = {
 
 /** What stands in for a contact without a name, email address or phone number (contactName, services/contacts.ts) and for a deleted person (modules/privacy.ts). */
 export const STAND_INS: DataDict = {
+  name: 'STAND_INS',
   values: 'data',
   en: {
     'Unbekannt': 'Unknown',

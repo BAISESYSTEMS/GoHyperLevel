@@ -181,7 +181,7 @@ function TimerTab({ meta }: { meta: Meta }) {
               </div>
               <div>
                 <strong>{run.task_title || run.project_name || t('Zeiterfassung')}</strong> {run.project_name && run.task_title && <span className="muted">· {run.project_name}</span>}
-                {run.other_location && <span className="badge yellow"> {t('in {name}', { name: run.location_name })}</span>}
+                {run.other_location && <span className="badge yellow">{t('in {name}', { name: run.location_name })}</span>}
               </div>
               <input className="pm-timer-note" value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('Notiz zur Zeit (optional)')} aria-label={t('Notiz')} />
             </div>

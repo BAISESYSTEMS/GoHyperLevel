@@ -277,7 +277,7 @@ export function PmList({ project, tasks, filters, meta, opts, onOpts, reload, op
                       <span className="pm-cell-done">
                         <input type="checkbox" className="pm-round" checked={tk.done} aria-label={tk.done ? t('{title} wieder öffnen', { title: tk.title }) : t('{title} erledigen', { title: tk.title })} onChange={async (e) => afterWrite(await taskApi.patch(tk.id, { done: e.target.checked }))} />
                       </span>
-                      <div className="pm-cell-title" style={{ paddingLeft: depth * 22 }}>
+                      <div className="pm-cell-title" style={{ paddingInlineStart: depth * 22 }}>
                         {(model.kids.get(tk.id)?.length ?? 0) > 0 ? (
                           <button type="button" className="pm-caret" aria-expanded={!collapsed.has(tk.id)} aria-label={collapsed.has(tk.id) ? t('Unteraufgaben aufklappen') : t('Unteraufgaben zuklappen')} onClick={() => toggleCollapsed(tk.id)}>
                             {collapsed.has(tk.id) ? '▸' : '▾'}

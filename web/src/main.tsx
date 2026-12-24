@@ -81,6 +81,7 @@ import { CommandPalette } from './nav';
 import { InstallHint, registerPwa } from './pwa';
 // iPhone, iPad and foldables (docs/ios-web-app.md): bottom bar, number on the app icon, viewport/keyboard handling; the rest is a lazy chunk.
 import './ios/ios.css';
+import './rtl.css';
 import { useAppBadge } from './ios/badge';
 import { MasterDetail } from './ios/MasterDetail';
 import { modKey } from './ios/shortcuts';

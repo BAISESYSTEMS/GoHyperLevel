@@ -158,7 +158,7 @@ export function InvoiceSettings() {
           {t('Eine Nummer wird erst beim Festschreiben vergeben – fortlaufend, ohne Lücken. Die nächste Nummer lässt sich nur erhöhen.')}
         </p>
         <SimpleOnly>
-          <ul className="muted small" style={{ margin: '0 0 4px', paddingLeft: 18 }}>
+          <ul className="muted small" style={{ margin: '0 0 4px', paddingInlineStart: 18 }}>
             {RANGE_ORDER.map((k) => ranges[k] && <li key={k}>{ranges[k].label}: {exampleOf(ranges[k], Number(ranges[k].next) || 0)}</li>)}
           </ul>
         </SimpleOnly>

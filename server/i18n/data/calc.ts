@@ -5,16 +5,19 @@
  * `{v0}` … are the values of a template literal (see server/i18n/data.ts and translate.ts).
  *
  * Used by the routes of server/modules/calc.ts (for the web app's language only) and by the web app itself, which runs
- * the same engine in the browser (web/src/pages/CalcKit.tsx). The type is spelled out here instead of importing
+ * the same engine in the browser (web/src/pages/CalcKit.tsx; it reads the other languages from server/i18n/<lang>/calc.ts).
+ * The type is spelled out here instead of importing
  * DataDict, so the browser build does not pull in server/i18n/data.ts (node:http). Numbers inside sentences keep the
  * format of whoever built them: German for the API, the locale of the web app for its own calculation.
  */
 interface CalcDict {
+  readonly name: string;
   readonly en: Readonly<Record<string, string>>;
   readonly es: Readonly<Record<string, string>>;
 }
 
 export const CALC_TEXTS: CalcDict = {
+  name: 'CALC_TEXTS',
   en: {
     // The input spec (calc-spec.ts): descriptions of objects and fields – the JSON schema and the tooltips of the web app
     'HyperLevel Gewinnrechner': 'HyperLevel profit calculator',
@@ -513,6 +516,7 @@ export const CALC_TEXTS: CalcDict = {
  * preset or the defaults are loaded (web/src/pages/CalcKit.tsx), and only texts that are exactly these examples.
  */
 export const CALC_PRESET_TEXTS: CalcDict = {
+  name: 'CALC_PRESET_TEXTS',
   en: {
     'Standard': 'Standard',
     'Firma': 'Company',

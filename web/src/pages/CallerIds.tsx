@@ -3,6 +3,7 @@ import { Icon } from '../icons';
 import { api, dt } from '../api';
 import { useT } from '../i18n';
 import { Badge, Field, Input, Modal, Select, act, confirmAsk, useLoad } from '../ui';
+import { ltr } from '../i18n/dir';
 
 /**
  * Einstellungen → Telefonie: your own existing number as caller ID (modules/caller-ids.ts – Twilio Verified Caller IDs). Adding a
@@ -60,7 +61,7 @@ export function CallerIdsCard() {
             {d.caller_ids.map((c: any) => (
               <tr key={c.id}>
                 <td>
-                  {c.number} {c.name && c.name !== c.number && <span className="muted small">{c.name}</span>}
+                  {ltr(c.number)} {c.name && c.name !== c.number && <span className="muted small">{c.name}</span>}
                 </td>
                 <td>
                   {c.status === 'verified' ? <Badge tone="green">{t('bestätigt')}</Badge> : c.status === 'pending' ? <Badge tone="yellow">{t('wartet auf Code {code}', { code: c.validation_code })}</Badge> : <Badge tone="red">{t('fehlgeschlagen')}</Badge>}

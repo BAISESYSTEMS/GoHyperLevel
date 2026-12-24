@@ -402,7 +402,7 @@ export function CommentDm() {
             <p className="small muted">{tx('Für fremde Konten braucht die App „Advanced Access“ (App Review). Für dein eigenes Konto reicht der Entwicklermodus.')}</p>
           </Fold>
           <Fold title={tx('Regeln von Meta')}>
-            <ul className="small" style={{ margin: 0, paddingLeft: 20 }}>
+            <ul className="small" style={{ margin: 0, paddingInlineStart: 20 }}>
               {(s?.policy ?? []).map((p: string) => (
                 <li key={p}>{tx(p)}</li>
               ))}

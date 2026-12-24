@@ -1,0 +1,35 @@
+/**
+ * The operator's legal texts exist in German only. Someone who comes from a page in another language reads this one line above the
+ * text. The legal texts themselves are never translated by the app.
+ */
+export const LEGAL_LANG_NOTE: Record<string, string> = {
+  en: 'This text is available in German only. The German version applies.',
+  es: 'Este texto solo está disponible en alemán. Se aplica la versión alemana.',
+  fr: 'Ce texte n’existe qu’en allemand. La version allemande fait foi.',
+  pt: 'Este texto está disponível apenas em alemão. Vale a versão em alemão.',
+  it: 'Questo testo è disponibile solo in tedesco. Fa fede la versione tedesca.',
+  tr: 'Bu metin yalnızca Almanca olarak mevcuttur. Almanca metin geçerlidir.',
+  id: 'Teks ini hanya tersedia dalam bahasa Jerman. Versi bahasa Jerman yang berlaku.',
+  hi: 'यह पाठ केवल जर्मन में उपलब्ध है। जर्मन संस्करण ही मान्य है।',
+  ja: 'この文書はドイツ語版のみです。ドイツ語版が正式な内容となります。',
+  ko: '이 문서는 독일어로만 제공됩니다. 독일어 원문이 적용됩니다.',
+  ar: 'هذا النص متاح بالألمانية فقط، والنسخة الألمانية هي المعتمدة.',
+  nl: 'Deze tekst is alleen in het Duits beschikbaar. De Duitse versie is geldig.',
+  uk: 'Цей текст доступний лише німецькою мовою. Чинною є німецька версія.',
+  pl: 'Ten tekst jest dostępny tylko po niemiecku. Obowiązuje wersja niemiecka.',
+  sv: 'Den här texten finns bara på tyska. Den tyska versionen gäller.',
+  th: 'ข้อความนี้มีเฉพาะภาษาเยอรมัน และให้ยึดฉบับภาษาเยอรมันเป็นหลัก',
+  da: 'Denne tekst findes kun på tysk. Den tyske version er gældende.',
+  ru: 'Этот текст доступен только на немецком языке. Действует немецкая версия.',
+  vi: 'Văn bản này chỉ có bằng tiếng Đức. Bản tiếng Đức có hiệu lực.',
+  zh: '本文仅提供德语版本，以德语版本为准。',
+  'zh-Hant': '本文僅提供德語版本，以德語版本為準。',
+  ro: 'Acest text este disponibil doar în limba germană. Versiunea germană este cea valabilă.',
+  hu: 'Ez a szöveg csak németül érhető el. A német változat az irányadó.',
+  cs: 'Tento text je k dispozici pouze v němčině. Platí německé znění.',
+  el: 'Αυτό το κείμενο διατίθεται μόνο στα γερμανικά. Ισχύει η γερμανική έκδοση.',
+  nb: 'Denne teksten finnes bare på tysk. Den tyske versjonen gjelder.',
+  he: 'הטקסט הזה זמין בגרמנית בלבד. הגרסה הגרמנית היא הקובעת.',
+  fa: 'این متن فقط به زبان آلمانی در دسترس است و نسخهٔ آلمانی معتبر است.',
+  bn: 'এই লেখাটি শুধু জার্মান ভাষায় পাওয়া যায়। জার্মান সংস্করণটিই প্রযোজ্য।',
+};

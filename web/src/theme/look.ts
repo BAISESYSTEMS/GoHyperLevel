@@ -23,13 +23,14 @@ import { contrast, hexToRgb, luminance, rgbToHex } from './color';
  *   --sh-card --sh-pop --sh-side       shadows of cards, dialogs and the floating sidebar / top bar
  *   --bd-w --bd-c                      border width and colour of cards
  *   --surface                          card background (translucent for glass)
+ *   --field                            fields, quiet buttons and nested cards of the airy style (airy.css)
  *   --font-ui                          the typeface
  *   --backdrop --backdrop-size         the app background behind the pages
  *   --tint-a                           how much colour the gradients mix into the page (backdropTint, set by css.ts)
  *   --img-veil --backdrop-blend        an own picture: blended under a veil so text stays readable (imageVeil, css.ts)
  *
  * The structural parts (floating sidebar, glass top bar, brutal buttons) key on html[data-surface|data-side-style|
- * data-header|data-backdrop] in look.css.
+ * data-header|data-backdrop] in look.css; the airy style, which draws most parts differently, has its own airy.css.
  */
 
 /** The style keys, plus the own background picture (kept apart: presets neither set nor compare it). */
@@ -42,6 +43,7 @@ type Fixed<T> = Exclude<T, 'auto'>;
 /** What each surface style suggests for the fine-tuning set to "auto". */
 export const SURFACE_DEFAULTS: Record<Surface, { radius: Fixed<Radius>; shadow: Fixed<Shadow>; border: Fixed<Border> }> = {
   standard: { radius: 'medium', shadow: 'none', border: 'on' },
+  airy: { radius: 'round', shadow: 'subtle', border: 'off' },
   flat: { radius: 'small', shadow: 'none', border: 'off' },
   classic: { radius: 'small', shadow: 'subtle', border: 'on' },
   soft: { radius: 'large', shadow: 'medium', border: 'off' },
@@ -72,6 +74,11 @@ const SHADOW_CSS: Record<Fixed<Shadow>, { light: string; dark: string }> = {
 };
 /** Brutal: hard offset shadows in the text colour instead of soft ones. */
 const BRUTAL_SHADOW: Record<Fixed<Shadow>, string> = { none: 'none', subtle: '2px 2px 0 var(--text)', medium: '4px 4px 0 var(--text)', strong: '7px 7px 0 var(--text)' };
+
+/** Luftig: the soft end of the scale is wide and barely there – cards rest on the page instead of standing on it. */
+const AIRY_SUBTLE = { light: '0 1px 2px rgba(15,23,42,.03),0 14px 34px -22px rgba(15,23,42,.18)', dark: '0 1px 2px rgba(0,0,0,.2),0 16px 36px -22px rgba(0,0,0,.6)' };
+/** Luftig: how much of the text colour tints fields, quiet buttons and nested cards (muted text on it stays ≥ 4.5:1 in every theme, tests/look.test.ts). */
+export const AIRY_FIELD = 0.05;
 
 /** Font stacks of fonts the systems bring along (Windows, macOS, Linux, Android) – no download, no consent. */
 export const TYPEFACE_STACKS: Record<Typeface, string> = {
@@ -149,7 +156,8 @@ export function styleVars(s: StyleInput, dark: boolean): Record<string, string> 
   const [card, ctl, btn, pop] = RADIUS_PX[r.radius];
   const brutal = s.surface === 'brutal';
   const glass = s.surface === 'glass';
-  const shadow = brutal ? BRUTAL_SHADOW[r.shadow] : glass && r.shadow !== 'none' ? `${SHADOW_CSS[r.shadow][dark ? 'dark' : 'light']},inset 0 1px 0 ${dark ? 'rgba(255,255,255,.06)' : 'rgba(255,255,255,.7)'}` : SHADOW_CSS[r.shadow][dark ? 'dark' : 'light'];
+  const airy = s.surface === 'airy';
+  const shadow = airy && r.shadow === 'subtle' ? AIRY_SUBTLE[dark ? 'dark' : 'light'] : brutal ? BRUTAL_SHADOW[r.shadow] : glass && r.shadow !== 'none' ? `${SHADOW_CSS[r.shadow][dark ? 'dark' : 'light']},inset 0 1px 0 ${dark ? 'rgba(255,255,255,.06)' : 'rgba(255,255,255,.7)'}` : SHADOW_CSS[r.shadow][dark ? 'dark' : 'light'];
   const picture = s.backdrop === 'image' && !!s.backdrop_image && BACKDROP_IMAGE_RE.test(s.backdrop_image);
   const bd = picture ? { image: `linear-gradient(var(--img-veil),var(--img-veil)),url("${s.backdrop_image}")`, size: 'cover' } : (BACKDROP_CSS[s.backdrop] ?? BACKDROP_CSS.plain);
   return {
@@ -164,6 +172,7 @@ export function styleVars(s: StyleInput, dark: boolean): Record<string, string> 
     '--bd-w': r.border === 'off' ? '0px' : brutal ? '2px' : '1px',
     '--bd-c': brutal ? 'var(--text)' : glass ? `color-mix(in srgb,var(--line) ${dark ? 70 : 55}%,transparent)` : 'var(--line)',
     '--surface': glass ? `color-mix(in srgb,var(--panel) ${Math.round(GLASS_ALPHA * 100)}%,transparent)` : 'var(--panel)',
+    '--field': `color-mix(in srgb,var(--text) ${Math.round(AIRY_FIELD * 100)}%,transparent)`,
     '--font-ui': TYPEFACE_STACKS[s.typeface] ?? TYPEFACE_STACKS.system,
     '--backdrop': bd.image,
     '--backdrop-size': bd.size,
@@ -171,7 +180,7 @@ export function styleVars(s: StyleInput, dark: boolean): Record<string, string> 
   };
 }
 
-/** The <html> attributes look.css keys on. */
-export const styleAttrs = (s: StyleInput): Record<string, string> => ({ surface: s.surface, sideStyle: s.side_style, header: s.header, backdrop: s.backdrop });
+/** The <html> attributes look.css and airy.css key on. The Raum-Modus draws its own surfaces (xr/spatial.css), so "airy" steps back there. */
+export const styleAttrs = (s: StyleInput, spatial = false): Record<string, string> => ({ surface: spatial && s.surface === 'airy' ? 'standard' : s.surface, sideStyle: s.side_style, header: s.header, backdrop: s.backdrop });
 
 // The labels and presets of the editor (Darstellung → Stil & Fenster) live in look-presets.ts – only the lazy settings need them.

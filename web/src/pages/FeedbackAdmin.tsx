@@ -201,7 +201,7 @@ export function BugTriagePanel({ ticketId, onChanged }: { ticketId: string; onCh
             <p className="small">
               {t('Duplikate:')}{' '}
               {f.duplicates.map((d: any) => (
-                <span key={d.id} style={{ marginRight: 8 }}>
+                <span key={d.id} style={{ marginInlineEnd: 8 }}>
                   <Link to={`tickets/${d.ticket_id}`}>#{d.number}</Link>
                 </span>
               ))}

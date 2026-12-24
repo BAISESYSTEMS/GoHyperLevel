@@ -178,7 +178,7 @@ export function ChannelSettingsDialog({ ch, me, people, slack, onChanged, onLeft
           {ch.joined && (
             <button
               className="btn secondary small"
-              style={{ marginRight: 'auto' }}
+              style={{ marginInlineEnd: 'auto' }}
               onClick={async () => {
                 if (!confirmAsk(direct ? t('Diese Unterhaltung verlassen? Sie verschwindet aus deiner Liste.') : t('„{name}“ verlassen?', { name: ch.label }))) return;
                 if (await act(() => api.post(`/api/team-chat/channels/${ch.id}/leave`, {}), t('Verlassen'))) onLeft();
@@ -378,7 +378,7 @@ export function NoteDialog({ msg, onClose }: { msg: Msg; onClose: () => void }) 
       <p className="muted small" style={{ marginTop: 0 }}>
         {t('Die Nachricht wird als interne Notiz am Kontakt abgelegt – für alle sichtbar, die den Kontakt sehen.')}
       </p>
-      <blockquote className="muted" style={{ margin: '0 0 12px', borderLeft: '3px solid var(--line)', paddingLeft: 10 }}>
+      <blockquote className="muted" style={{ margin: '0 0 12px', borderInlineStart: '3px solid var(--line)', paddingInlineStart: 10 }}>
         {msg.text.slice(0, 240)}
       </blockquote>
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('Kontakt suchen (Name, E-Mail, Telefon)')} aria-label={t('Kontakt suchen')} />

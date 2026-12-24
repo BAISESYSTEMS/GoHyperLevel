@@ -1,6 +1,6 @@
 import { use, useSyncExternalStore } from 'react';
-import type { CATALOGS } from './catalogs';
-import { LOCALES, SOURCE_LOCALE, type Catalog, type Locale, type Namespace, type PluralForms } from './registry';
+import { langOfTag } from '../../../server/i18n/tags';
+import { LOCALES, SOURCE_LOCALE, type Catalog, type Locale, type LocaleInfo, type Namespace, type PluralForms } from './registry';
 
 /**
  * The language layer of the app – no library, about 1.5 KB gzip in the first download (docs/translating.md):
@@ -13,7 +13,8 @@ import { LOCALES, SOURCE_LOCALE, type Catalog, type Locale, type Namespace, type
  *
  * A namespace's catalog is loaded before the first component that uses it renders (useT suspends inside the page's
  * Suspense boundary); a switch loads every namespace in use first and then re-renders, so nothing flashes in two languages.
- * A catalog that fails to load leaves the texts German.
+ * A text a language does not have shows in English: the build puts it into the catalog (scripts/i18n-english.ts). A catalog
+ * that fails to load is replaced by the English one, and only without that the texts stay German.
  */
 
 export type { Locale, Namespace } from './registry';
@@ -28,7 +29,9 @@ export interface TFn {
 const STORAGE_KEY = 'pghl.lang';
 const has = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);
 export const isLocale = (v: unknown): v is Locale => typeof v === 'string' && has(LOCALES, v);
-export const localeNames = () => (Object.keys(LOCALES) as Locale[]).map((id) => ({ id, name: LOCALES[id].name }));
+const infoOf = (l: Locale): LocaleInfo => LOCALES[l];
+const LANGS = Object.keys(LOCALES) as Locale[];
+export const localeNames = () => LANGS.map((id) => ({ id, name: LOCALES[id].name }));
 
 let current: Locale = SOURCE_LOCALE;
 const catalogs = new Map<string, Catalog>();
@@ -38,21 +41,30 @@ type Tracked = Promise<void> & { status?: 'fulfilled'; value?: undefined };
 const DONE: Tracked = Object.assign(Promise.resolve(), { status: 'fulfilled' as const, value: undefined });
 /** The last load of each catalog: useT hands use() the same promise on every render, so a render React replays after waiting matches the first. */
 const loads = new Map<string, Tracked>();
-/** A catalog that failed to load: the texts stay German, the next switch tries again. */
-const FAILED: Catalog = Object.freeze({});
+/** Catalogs that failed to load: English stands in, the next switch tries again. */
+const failed = new Set<string>();
+const EMPTY: Catalog = Object.freeze({});
 const used = new Set<Namespace>(['core', 'errors']);
 const listeners = new Set<() => void>();
 
-/** The map of catalog chunks, fetched with the first catalog of another language – German never downloads it. */
-let catalogMap: Promise<typeof CATALOGS> | undefined;
-const catalogsOf = (): Promise<typeof CATALOGS> =>
-  (catalogMap ??= import('./catalogs').then(
-    (m) => m.CATALOGS,
-    (e: unknown) => {
-      catalogMap = undefined; // the next switch tries again
-      throw e;
-    },
-  ));
+/** Loads one catalog of a language: `loader('contacts')`. */
+type Loader = (ns: string) => Promise<{ default: Catalog }>;
+/** The language's map of catalog chunks (catalogs/<lang>.ts), fetched with its first catalog – German never downloads one. */
+const loaders = new Map<Locale, Promise<Loader>>();
+export function catalogsOf(l: Locale): Promise<Loader> {
+  let p = loaders.get(l);
+  if (!p) {
+    p = (import(`./catalogs/${l}.ts`) as Promise<{ default: Loader }>).then(
+      (m) => m.default,
+      (e: unknown) => {
+        loaders.delete(l); // the next switch tries again
+        throw e;
+      },
+    );
+    loaders.set(l, p);
+  }
+  return p;
+}
 
 const slot = (l: Locale, ns: Namespace) => `${l}:${ns}`;
 const ready = (l: Locale, ns: Namespace) => l === SOURCE_LOCALE || catalogs.has(slot(l, ns));
@@ -66,12 +78,13 @@ function load(l: Locale, ns: Namespace): Promise<void> {
       catalogs.set(k, c);
       Object.assign(tracked, { status: 'fulfilled', value: undefined });
     };
-    const tracked: Tracked = catalogsOf()
-      .then((all) => {
-        const loader = (all as Partial<Record<Locale, Partial<Record<Namespace, () => Promise<{ default: Catalog }>>>>>)[l]?.[ns];
-        return loader ? loader().then((m) => m.default) : ({} as Catalog);
-      })
-      .then(done, () => done(FAILED));
+    const tracked: Tracked = catalogsOf(l)
+      .then((loader) => loader(ns))
+      .then((m) => done(m.default))
+      .catch(async () => {
+        failed.add(k);
+        done(l === 'en' ? EMPTY : await catalogsOf('en').then((loader) => loader(ns)).then((m) => m.default, () => EMPTY));
+      });
     p = tracked;
     p.finally(() => pending.delete(k));
     pending.set(k, p);
@@ -83,11 +96,13 @@ function load(l: Locale, ns: Namespace): Promise<void> {
 /** Loads the catalogs of a language (default: every namespace in use) – before the first screen, or ahead of a switch. */
 export function preloadLocale(l: Locale, namespaces: Iterable<Namespace> = used): Promise<void> {
   const list = [...namespaces];
-  for (const ns of list) if (catalogs.get(slot(l, ns)) === FAILED) catalogs.delete(slot(l, ns));
+  for (const ns of list) if (failed.delete(slot(l, ns))) catalogs.delete(slot(l, ns));
   return Promise.all(list.map((ns) => load(l, ns))).then(() => undefined);
 }
 
 export const getLocale = () => current;
+/** Whether the language is written from right to left (the page carries `dir="rtl"` then). */
+export const isRtl = (l: Locale = current) => !!infoOf(l).rtl;
 const subscribe = (fn: () => void) => (listeners.add(fn), () => void listeners.delete(fn));
 /** The active language; the component re-renders when it changes. */
 export const useLocale = () => useSyncExternalStore(subscribe, getLocale, getLocale);
@@ -108,7 +123,10 @@ export async function setLocale(l: Locale, { remember = true, also = [] }: { rem
   }
   if (l === current) return;
   current = l;
-  if (typeof document !== 'undefined') document.documentElement.lang = l;
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = l;
+    document.documentElement.dir = isRtl(l) ? 'rtl' : 'ltr';
+  }
   listeners.forEach((fn) => fn());
 }
 
@@ -125,8 +143,8 @@ export function storedLocale(): Locale | null {
 /** First supported language in a list like navigator.languages / Accept-Language order; German when none matches. */
 export function pickLocale(tags: readonly string[] | undefined): Locale {
   for (const tag of tags ?? []) {
-    const base = String(tag).trim().toLowerCase().split(/[-_]/)[0];
-    if (isLocale(base)) return base;
+    const l = langOfTag(String(tag), LANGS);
+    if (l) return l;
   }
   return SOURCE_LOCALE;
 }
@@ -135,11 +153,14 @@ const browserTags = (): readonly string[] => (typeof navigator === 'undefined' ?
 export const browserLocale = () => pickLocale(browserTags());
 
 // --- lookup -----------------------------------------------------------------------------------------------------
-function lookup(l: Locale, ns: Namespace, text: string): string | PluralForms | undefined {
+/** A text's entry and the language whose plural rule its forms follow. */
+function lookup(l: Locale, ns: Namespace, text: string): { hit: string | PluralForms; by: Locale } | undefined {
   if (l === SOURCE_LOCALE) return undefined;
   for (const n of [ns, 'core'] as Namespace[]) {
     const c = catalogs.get(slot(l, n));
-    if (c && has(c, text)) return c[text];
+    if (!c || !has(c, text)) continue;
+    const hit = c[text];
+    return { hit, by: failed.has(slot(l, n)) || (typeof hit === 'object' && hit.en) ? 'en' : l };
   }
   return undefined;
 }
@@ -154,15 +175,14 @@ const rules = new Map<string, Intl.PluralRules>();
 const pluralRule = (l: Locale) => rules.get(l) ?? rules.set(l, new Intl.PluralRules(l)).get(l)!;
 
 function translate(l: Locale, ns: Namespace, text: string, vars?: Vars): string {
-  const hit = lookup(l, ns, text);
+  const hit = lookup(l, ns, text)?.hit;
   return interpolate(hit === undefined ? text : typeof hit === 'string' ? hit : hit.other, vars);
 }
 
 function plural(l: Locale, ns: Namespace, n: number, forms: PluralForms, vars?: Vars): string {
-  const hit = lookup(l, ns, forms.other);
-  const own: PluralForms = hit === undefined ? forms : typeof hit === 'string' ? { other: hit } : hit;
-  const by: Locale = hit === undefined ? SOURCE_LOCALE : l;
-  const s = (n === 0 && own.zero) || own[pluralRule(by).select(n) as keyof PluralForms] || own.other;
+  const { hit, by } = lookup(l, ns, forms.other) ?? { hit: forms, by: SOURCE_LOCALE };
+  const own: PluralForms = typeof hit === 'string' ? { other: hit } : hit;
+  const s = (n === 0 && own.zero) || own[pluralRule(by).select(n) as Intl.LDMLPluralRule] || own.other;
   return interpolate(s, { n, ...vars });
 }
 
@@ -217,12 +237,15 @@ export function serverText(message: string): string {
 // --- formatting ---------------------------------------------------------------------------------------------------
 /**
  * The Intl locale for numbers, dates and money: German stays de-DE (as before); another language takes the regional
- * variant the browser asks for (en-US, en-AU …) or its default (en-GB).
+ * variant the browser asks for (en-US, en-AU …) or its default (en-GB). Languages with `u` in the registry keep western
+ * digits and the Gregorian calendar in every region (ar-SA would show Hijri dates, ar-EG its own digits, th-TH the year
+ * 2569): appointments, invoices and the number fields of the app work with these.
  */
 export function intlLocale(l: Locale = current): string {
   if (l === SOURCE_LOCALE) return LOCALES[l].intl;
-  const own = browserTags().find((tag) => tag.toLowerCase().startsWith(`${l}-`));
-  return own ?? LOCALES[l].intl;
+  const { intl, u } = infoOf(l);
+  const own = browserTags().find((tag) => /-/.test(tag) && langOfTag(tag, LANGS) === l && tag.toLowerCase().startsWith(l.slice(0, 2))) ?? intl;
+  return u ? `${own.split(/-u-/i)[0]}-u-${u}` : own;
 }
 export const fmtNumber = (n: number, opts?: Intl.NumberFormatOptions) => new Intl.NumberFormat(intlLocale(), opts).format(n || 0);
 /** Cents → "1.234,50 €" / "€1,234.50". */

@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** Brazilian Portuguese – socialcomments. */
+export default {
+  'Abbrechen': 'Cancelar',
+  'Antwort veröffentlicht': 'Resposta publicada',
+  'Antworten': 'Responder',
+  'Ausblenden': 'Ocultar',
+  'Ausgeblendet': 'Oculto',
+  'Beitrag öffnen': 'Abrir post',
+  'Einblenden': 'Mostrar',
+  'Erst oben eine Seite verbinden.': 'Primeiro conecte uma página acima.',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'Facebook e Instagram (webhook da Meta: página “feed”, Instagram “comments”)',
+  'Gespeichert': 'Salvo',
+  'KI-Vorschlag': 'Sugestão da IA',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': 'Nenhuma conexão ativa do LinkedIn em Apps → Nango.',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': 'Nenhuma conexão ativa do YouTube em Apps → Nango.',
+  'Kommentare im Posteingang': 'Comentários na caixa de entrada',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': 'Comentários sob os seus posts caem como canal “Comentários” em Conversas – com resposta pública, ocultar e sugestão da IA.',
+  'LinkedIn-Organisation': 'Organização do LinkedIn',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'Página da empresa no LinkedIn (via Nango, a cada 15 minutos)',
+  'Organisations-ID, z. B. 12345678': 'ID da organização, p. ex. 12345678',
+  'Schreibe…': 'Escreva…',
+  'Sende…': 'Enviando…',
+  'Wieder sichtbar': 'Visível de novo',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube (via uma conexão Nango, a cada 15 minutos)',
+  'Zuletzt abgerufen {when}': 'Última consulta {when}',
+  'ausgeblendet': 'oculto',
+  'Öffentlich antworten': 'Responder publicamente',
+  'Öffentlich beantwortet {when}': 'Respondido publicamente {when}',
+  'Öffentliche Antwort unter dem Kommentar …': 'Resposta pública sob o comentário …',
+  'Öffentliche Antwort': 'Resposta pública',
+} satisfies Catalog;

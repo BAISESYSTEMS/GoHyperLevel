@@ -77,20 +77,23 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-/** What the worker itself says without a network, in the languages of the app (German is the source; docs/translating.md). */
+/** What the worker itself says without a network (German is the source; the app's other languages show English, docs/translating.md). */
 const OFFLINE = {
   de: { error: 'Offline – keine Verbindung zum Server', title: 'Du bist offline', text: 'Die App braucht eine Verbindung, um Daten zu laden. Sobald du wieder Empfang hast, geht es hier weiter.', retry: 'Erneut versuchen' },
   en: { error: 'Offline: no connection to the server', title: 'You are offline', text: 'The app needs a connection to load data. As soon as you are back online, you can carry on here.', retry: 'Try again' },
   es: { error: 'Sin conexión con el servidor', title: 'Estás sin conexión', text: 'La app necesita conexión para cargar los datos. En cuanto vuelvas a tener cobertura, podrás continuar aquí.', retry: 'Reintentar' },
 };
-/** The first language of a list ("es-MX", "en") that OFFLINE has, else German – the rule of pickLocale() in web/src/i18n. */
-const offlineLang = (tags) => (tags || []).map((t) => String(t).toLowerCase().split(/[-_]/)[0]).find((l) => Object.keys(OFFLINE).includes(l)) || 'de';
+/** The first language of a list ("es-MX", "en") that OFFLINE has, English for any other, German when none is named. */
+const offlineLang = (tags) => {
+  const langs = (tags || []).filter(Boolean).map((t) => String(t).toLowerCase().split(/[-_]/)[0]);
+  return langs.find((l) => Object.keys(OFFLINE).includes(l)) || (langs.length ? 'en' : 'de');
+};
 /** The app names its language in every request. */
 const offlineJson = (request) =>
   new Response(JSON.stringify({ error: OFFLINE[offlineLang([request.headers.get('x-pghl-lang')])].error }), { status: 503, headers: { 'content-type': 'application/json; charset=utf-8' } });
 /**
  * Offline and no cached app yet: a page of its own (light/dark, safe areas, a big retry button), nothing from the app is needed.
- * It holds the text in every language and shows the one of <html lang>: the browser's, or the one chosen in the app on this device
+ * It holds the texts of OFFLINE and shows the one of <html lang>: the browser's, or the one chosen in the app on this device
  * (localStorage, which only the page can read, not the worker).
  */
 const offlineHtml = (lang) =>
@@ -104,7 +107,7 @@ const offlineHtml = (lang) =>
   'h1{font-size:22px;margin:8px 0}p{color:#475569;margin:0 0 20px}.i{font-size:48px}' +
   'button{font:inherit;font-weight:700;min-height:48px;padding:0 28px;border:0;border-radius:12px;background:#2563eb;color:#fff;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}' +
   '@media(prefers-color-scheme:dark){body{background:#0b1020;color:#e5e7eb}p{color:#94a3b8}}</style></head>' +
-  `<body onload="try{var l=localStorage.getItem('pghl.lang');if(/^(${Object.keys(OFFLINE).join('|')})$/.test(l))document.documentElement.lang=l}catch(e){}"><div class="c"><div class="i" aria-hidden="true">&#128225;</div>` +
+  `<body onload="try{var l=localStorage.getItem('pghl.lang');if(l)document.documentElement.lang=/^(${Object.keys(OFFLINE).join('|')})$/.test(l)?l:'en'}catch(e){}"><div class="c"><div class="i" aria-hidden="true">&#128225;</div>` +
   Object.entries(OFFLINE)
     .map(([l, t]) => `<div lang="${l}"><h1>${t.title}</h1><p>${t.text}</p><button type="button" onclick="location.reload()">${t.retry}</button></div>`)
     .join('') +

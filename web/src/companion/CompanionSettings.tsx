@@ -7,6 +7,7 @@ import { browserVoices, readAloud, stopReading } from '../focus/speech';
 import { canWake, loadCompanion, openCheckin, saveCompanion, setWake, useBus, useCompanion, wakeOn, type CheckinPrefs } from './store';
 import { GrowthBriefingFields, RoleField } from './Growth';
 import { ACCOUNT_TTS, BROWSER_TTS, DEFAULT_TTS_PROVIDER, DEFAULT_TTS_VOICE, JARVIS_PROVIDER_VOICES, JARVIS_VOICE_LABELS, companionConnection, loadVoiceInfo, speechPlan, type VoiceInfo } from './voice';
+import { spokenOf } from '../i18n/spoken';
 
 /**
  * The companion's settings (from the chip next to focus mode's prompt): who answers and its name, the wake word (per device, with the
@@ -52,7 +53,7 @@ function AccountDefaults() {
       .catch(() => setD(null));
   }, []);
   if (!d || (!d.may_edit && !d.may_edit_agency)) return null;
-  const builtin = locale === 'en' ? d.builtin.en : locale === 'es' ? (d.builtin.es ?? d.builtin.de) : d.builtin.de;
+  const builtin = d.builtin[spokenOf(locale)] ?? d.builtin.de;
   const saveLoc = async (patch: { name?: string; avatar?: string }) => {
     const r = await act(() => api.put<Defaults>('/api/companion/defaults', patch));
     if (r) (setD(r), void loadCompanion(true));
@@ -95,7 +96,7 @@ const browserTz = () => {
 export function CompanionSettings({ onClose, initialTab = 'companion' }: { onClose: () => void; initialTab?: 'companion' | 'voice' | 'checkins' | 'proactive' }) {
   const t = useT('companion');
   const locale = useLocale();
-  const lang: 'de' | 'en' | 'es' = locale === 'en' || locale === 'es' ? locale : 'de';
+  const lang: 'de' | 'en' | 'es' = spokenOf(locale);
   const c = useCompanion();
   const bus = useBus();
   const p = c.prefs;

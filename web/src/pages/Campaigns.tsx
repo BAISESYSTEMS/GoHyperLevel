@@ -145,7 +145,7 @@ function Engagement({ id }: { id: string }) {
             {e.data.links.map((l: any) => (
               <tr key={l.url}>
                 <td className="small" style={{ wordBreak: 'break-all' }}>{l.url}</td>
-                <td style={{ textAlign: 'right' }}>
+                <td style={{ textAlign: 'end' }}>
                   {l.clicks}×
                   {l.machine_clicks > 0 && (
                     <span className="muted small mail-machine" title={t(MACHINE_HINT)}>

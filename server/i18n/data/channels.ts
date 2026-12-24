@@ -7,6 +7,7 @@ import { localizeData, localizeErrors, type DataDict, type DataLang } from '../d
  * German texts in those files; see server/i18n/data.ts.
  */
 export const CHANNELS_TEXTS: DataDict = {
+  name: 'CHANNELS_TEXTS',
   en: {
     // WhatsApp, Messenger, Instagram
     verbunden: 'connected',

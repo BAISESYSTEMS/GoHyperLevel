@@ -270,7 +270,7 @@ function Programs({ list, reload }: { list: any[]; reload: () => void }) {
                   {p.name} {!p.active && <Badge>{tx('pausiert')}</Badge>}
                 </h2>
                 <div className="muted small">
-                  {terms(p)} · {tx.plural(p.affiliates, { one: '{n} Affiliate', other: '{n} Affiliates' })}
+                  {terms(p)} · {p.affiliates} {tx('Affiliates')}
                 </div>
               </div>
               <button className="btn small secondary" onClick={() => setEdit(p)}>
@@ -435,7 +435,7 @@ function Commissions() {
         </div>
         {sel.length > 0 && (
           <button className="btn" onClick={async () => (await act(() => api.post('/api/affiliates/commissions/approve', { ids: sel }), tx('{length} freigegeben', { length: sel.length }))) && reload()}>
-            {tx('{length} freigeben', { length: sel.length })}
+            {tx.plural(sel.length, { other: '{n} freigeben' })}
           </button>
         )}
         <button className="btn secondary" onClick={() => setAdding(true)}>

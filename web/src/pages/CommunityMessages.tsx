@@ -125,7 +125,7 @@ function Thread({ contact, onClose }: { contact: any; onClose: () => void }) {
             <Textarea rows={3} value={body} onChange={setBody} autoFocus />
           </Field>
           <Field label={tx('Absendername')} hint={tx('Leer = „Team“')}>
-            <Input value={from} maxLength={60} onChange={setFrom} placeholder="Team" />
+            <Input value={from} maxLength={60} onChange={setFrom} placeholder={tx('Team')} />
           </Field>
         </div>
       )}

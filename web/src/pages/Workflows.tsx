@@ -247,7 +247,7 @@ function summary(s: Step, cat?: Catalog): string {
       return (s.tags ?? []).join(', ');
     case 'if':
     case 'goal':
-      return (s.conditions ?? []).map((c: any) => `${c.field} ${c.op} ${c.value ?? ''}`).join(` ${s.match === 'any' ? t('oder') : t('und')} `);
+      return (s.conditions ?? []).map((c: any) => `${c.field} ${t(c.op ?? '')} ${c.value ?? ''}`).join(` ${s.match === 'any' ? t('oder') : t('und')} `);
     case 'create_task':
     case 'pm_create_task':
       return s.title || '';
@@ -1068,7 +1068,7 @@ export function WorkflowEditor({ id }: { id: string }) {
             <ErrorSettings w={w} update={update} />
           </MoreFields>
           <hr />
-          <button className="btn secondary" data-tour="wf-export" onClick={() => exportWorkflow(id, w.name)} style={{ marginRight: 8 }}>
+          <button className="btn secondary" data-tour="wf-export" onClick={() => exportWorkflow(id, w.name)} style={{ marginInlineEnd: 8 }}>
             {t('Als JSON exportieren')}
           </button>
           <button className="btn danger" onClick={async () => confirmAsk(t('Workflow löschen?')) && (await act(() => api.del(`/api/workflows/${id}`))) && navigate('workflows')}>

@@ -6,6 +6,7 @@ import type { DataDict } from '../data.js';
  * chips are translated by the web (catalog `forms`); the fields a template creates stay German.
  */
 export const FORM_TEMPLATE_TEXTS: DataDict = {
+  name: 'FORM_TEMPLATE_TEXTS',
   en: {
     Kontaktformular: 'Contact form',
     'Name, E-Mail, Telefon und Nachricht – der Klassiker für jede Website.': 'Name, email, phone and message – the classic for any website.',

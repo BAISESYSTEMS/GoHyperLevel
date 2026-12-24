@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** Romanian – socialcomments. */
+export default {
+  'Abbrechen': 'Renunță',
+  'Antwort veröffentlicht': 'Răspuns publicat',
+  'Antworten': 'Răspunde',
+  'Ausblenden': 'Ascunde',
+  'Ausgeblendet': 'Ascuns',
+  'Beitrag öffnen': 'Deschide postarea',
+  'Einblenden': 'Afișează',
+  'Erst oben eine Seite verbinden.': 'Conectează mai întâi o pagină, mai sus.',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'Facebook și Instagram (webhook Meta: pagina „feed”, Instagram „comments”)',
+  'Gespeichert': 'Salvat',
+  'KI-Vorschlag': 'Sugestie AI',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': 'Nicio conexiune LinkedIn activă în Apps → Nango.',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': 'Nicio conexiune YouTube activă în Apps → Nango.',
+  'Kommentare im Posteingang': 'Comentarii în Inbox',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': 'Comentariile de la postările voastre ajung în Conversații ca un canal „Comentarii” – cu răspuns public, ascundere și sugestie AI.',
+  'LinkedIn-Organisation': 'Organizație LinkedIn',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'Pagină de companie LinkedIn (prin Nango, la fiecare 15 minute)',
+  'Organisations-ID, z. B. 12345678': 'ID organizație, de ex. 12345678',
+  'Schreibe…': 'Se scrie…',
+  'Sende…': 'Se trimite…',
+  'Wieder sichtbar': 'Din nou vizibil',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube (printr-o conexiune Nango, la fiecare 15 minute)',
+  'Zuletzt abgerufen {when}': 'Preluat ultima dată {when}',
+  'ausgeblendet': 'ascuns',
+  'Öffentlich antworten': 'Răspunde public',
+  'Öffentlich beantwortet {when}': 'Răspuns public trimis {when}',
+  'Öffentliche Antwort unter dem Kommentar …': 'Răspuns public sub comentariu …',
+  'Öffentliche Antwort': 'Răspuns public',
+} satisfies Catalog;

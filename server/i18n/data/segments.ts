@@ -6,6 +6,7 @@ import type { DataDict } from '../data.js';
  * stay as they are. Keys: the German texts there; see server/i18n/data.ts.
  */
 export const SEGMENT_TEXTS: DataDict = {
+  name: 'SEGMENT_TEXTS',
   values: 'data',
   en: {
     // what a condition says; “in den letzten” may follow, one entry per sentence
@@ -196,6 +197,7 @@ export const SEGMENT_TEXTS: DataDict = {
  * description. A dictionary of its own, because it is applied to the names and descriptions of all segments.
  */
 export const SUNSET_TEXTS: DataDict = {
+  name: 'SUNSET_TEXTS',
   en: {
     'Sunset: lange nicht geöffnet': 'Sunset: not opened for a long time',
     'Automatisch angelegt: bekommen seit {v0} Monaten Mails, öffnen oder klicken aber nie. Vor dem Entfernen eine Re-Engagement-Mail senden.': 'Created automatically: have received emails for {v0} months but never open or click. Send a re-engagement email before removing them.',

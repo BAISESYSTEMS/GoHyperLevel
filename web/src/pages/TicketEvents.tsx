@@ -212,7 +212,7 @@ function EventEditor({ ev, onClose, onSaved }: { ev: Ev; onClose: () => void; on
             <Input type="datetime-local" value={e.ends_at} onChange={(x) => setE({ ...e, ends_at: x })} />
           </Field>
           <Field label={t('Währung')}>
-            <Select value={e.currency} onChange={(x) => setE({ ...e, currency: x })} options={['EUR', 'CHF', 'USD', 'GBP']} />
+            <Select value={e.currency} onChange={(x) => setE({ ...e, currency: x })} options={['EUR', 'CHF', 'USD', 'GBP', 'HUF']} />
           </Field>
           <Field label={t('Steuersatz in %')} hint={t('Leer = Standard der Rechnungen')}>
             <Input value={e.tax_rate} inputMode="decimal" onChange={(x) => setE({ ...e, tax_rate: x })} />

@@ -10,7 +10,9 @@
  */
 
 export type TriggerPriority = 'interrupt' | 'digest';
-export type Lang = 'de' | 'en' | 'es';
+import type { Lang } from '../i18n/lang.js';
+import { langPick, INTL } from '../i18n/lang.js';
+export type { Lang };
 
 export interface TriggerDef {
   id: string;
@@ -111,7 +113,7 @@ const clip = (s: unknown, n: number) => {
 const personOf = (c: any) => clip([c?.first_name, c?.last_name].filter(Boolean).join(' ') || c?.name || c?.company || c?.email || c?.phone || '', 60);
 const euro = (cents: number, lang: Lang, cur = 'EUR') => {
   try {
-    return new Intl.NumberFormat(lang === 'en' ? 'en-GB' : lang === 'es' ? 'es-ES' : 'de-DE', { style: 'currency', currency: cur || 'EUR', maximumFractionDigits: 0 }).format((Number(cents) || 0) / 100);
+    return new Intl.NumberFormat(INTL[lang], { style: 'currency', currency: cur || 'EUR', maximumFractionDigits: 0 }).format((Number(cents) || 0) / 100);
   } catch {
     return `${Math.round((Number(cents) || 0) / 100)} ${cur}`;
   }
@@ -122,7 +124,7 @@ const euro = (cents: number, lang: Lang, cur = 'EUR') => {
  * not qualify (e.g. a review with three stars). Pure.
  */
 export function triggerMessage(trigger: string, data: Record<string, any>, lang: Lang): TriggerMessage | null {
-  const L = (de: string, en: string, es: string) => (lang === 'en' ? en : lang === 'es' ? es : de);
+  const L = langPick(lang);
   switch (trigger) {
     case 'lead_new': {
       const c = data.contact ?? {};

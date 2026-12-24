@@ -4,7 +4,7 @@
  *
  * German is the source language: the texts in the code are German and double as the message ids (`t('Speichern')`).
  * A catalog maps them to another language (`en/core.ts`: `Speichern: 'Save'`). A text missing from a catalog shows in
- * German – never as a raw key. Each catalog is a chunk of its own, loaded when the language is in use, so German users
+ * English (the build puts it there: scripts/i18n-english.ts), one English does not have either in German – never as a raw key. Each catalog is a chunk of its own, loaded when the language is in use, so German users
  * download no catalog at all.
  */
 
@@ -16,23 +16,63 @@ export interface PluralForms {
   few?: string;
   many?: string;
   other: string;
+  /** English forms the build put in for a language without its own: they follow the English plural rule. */
+  en?: true;
 }
 export type Catalog = Record<string, string | PluralForms>;
 
-/** `intl`: the formatting locale when the browser asks for no regional variant of the language. */
+export interface LocaleInfo {
+  /** The language's name in itself, as the menus show it. */
+  name: string;
+  /** The formatting locale when the browser asks for no regional variant of the language. */
+  intl: string;
+  /** Fixed calendar and digits in every region (the `-u-` part of the formatting locale): `ca-gregory-nu-latn`. */
+  u?: string;
+  /** Written from right to left: the whole page is mirrored (`dir="rtl"`). */
+  rtl?: true;
+}
+
+/** The languages of the app, in the order of the menus. The server has the same list: server/i18n/lang.ts. */
 export const LOCALES = {
   de: { name: 'Deutsch', intl: 'de-DE' },
   en: { name: 'English', intl: 'en-GB' },
   es: { name: 'Español', intl: 'es-ES' },
-} as const;
+  fr: { name: 'Français', intl: 'fr-FR' },
+  pt: { name: 'Português', intl: 'pt-BR' },
+  it: { name: 'Italiano', intl: 'it-IT' },
+  tr: { name: 'Türkçe', intl: 'tr-TR' },
+  id: { name: 'Bahasa Indonesia', intl: 'id-ID' },
+  hi: { name: 'हिन्दी', intl: 'hi-IN' },
+  ja: { name: '日本語', intl: 'ja-JP' },
+  ko: { name: '한국어', intl: 'ko-KR' },
+  ar: { name: 'العربية', intl: 'ar-AE', u: 'ca-gregory-nu-latn', rtl: true },
+  nl: { name: 'Nederlands', intl: 'nl-NL' },
+  uk: { name: 'Українська', intl: 'uk-UA' },
+  pl: { name: 'Polski', intl: 'pl-PL' },
+  sv: { name: 'Svenska', intl: 'sv-SE' },
+  th: { name: 'ไทย', intl: 'th-TH', u: 'ca-gregory-nu-latn' },
+  zh: { name: '简体中文', intl: 'zh-CN' },
+  'zh-Hant': { name: '繁體中文', intl: 'zh-TW' },
+  ru: { name: 'Русский', intl: 'ru-RU' },
+  da: { name: 'Dansk', intl: 'da-DK' },
+  vi: { name: 'Tiếng Việt', intl: 'vi-VN' },
+  ro: { name: 'Română', intl: 'ro-RO' },
+  hu: { name: 'Magyar', intl: 'hu-HU' },
+  cs: { name: 'Čeština', intl: 'cs-CZ' },
+  el: { name: 'Ελληνικά', intl: 'el-GR' },
+  nb: { name: 'Norsk bokmål', intl: 'nb-NO' },
+  he: { name: 'עברית', intl: 'he-IL', u: 'ca-gregory-nu-latn', rtl: true },
+  fa: { name: 'فارسی', intl: 'fa-IR', u: 'ca-gregory-nu-latn', rtl: true },
+  bn: { name: 'বাংলা', intl: 'bn-BD', u: 'nu-latn' },
+} as const satisfies Record<string, LocaleInfo>;
 export type Locale = keyof typeof LOCALES;
 export const SOURCE_LOCALE = 'de' satisfies Locale;
 
 /**
  * Namespaces: the texts of a group of files (paths relative to web/src). `complete: true` means every text in those files
- * is translated into every language – `npm run i18n:check` fails on a missing one. `server: true` holds messages the
+ * is translated into English – `npm run i18n:check` fails on a missing one and lists what the other languages lack. `server: true` holds messages the
  * server sends (its error texts), which the check finds in server/ instead of web/src.
- * The metadata is read by the check only; the app itself uses CATALOGS (catalogs.ts).
+ * The metadata is read by the check only; the app itself loads <lang>/<namespace>.ts (catalogs/<lang>.ts).
  */
 export const NAMESPACES = {
   // + the "Aufs Canvas" button of record pages and editors (contact, company, deal pipeline, ticket, workflow), the
@@ -180,7 +220,7 @@ export const NAMESPACES = {
   accounting: { complete: true, files: ['pages/AccountingMore.tsx', 'pages/Accounting.tsx', 'pages/InvoiceLegal.tsx#toCents,fromCents,loc,ymd,STATE_LABEL,TYPE_LABEL,useInvoiceSettings,LockBar,FinaliseModal,StornoModal,CreditNoteModal,PaymentModal,PaymentsBox,LegalFields,DocsBox,AuditBox,ACTIONS,numberLabel', 'pages/AccountingBankSync.tsx', 'pages/InvoiceSettings.tsx', 'pages/boCommon.tsx'] },
   admin: { complete: true, files: ['pages/LoginSettings.tsx', 'pages/TeamInboxSettings.tsx', 'theme/BrandingLook.tsx', 'theme/Appearance.tsx', 'pages/SystemHealth.tsx', 'theme/themes.ts', 'pages/OAuthConnect.tsx#LABEL,CAL_LABEL,useOAuthReturn,startOAuth,OAuthApps', 'pages/Trash.tsx', 'areas/settings-nav.ts', 'pages/OAuthConsent.tsx', 'pages/MobileApp.tsx#mb,ApkUpload', 'theme/Profiles.tsx', 'theme/depts.ts'] },
   ads: { complete: true, files: ['pages/AdsWizard.tsx', 'pages/AdsAudiences.tsx', 'pages/AdsConnect.tsx', 'pages/AdsManager.tsx', 'pages/Ads.tsx', 'pages/AdsRules.tsx', 'pages/AdsConversions.tsx', 'pages/AdsKit.tsx'] },
-  agency: { complete: true, files: ['pages/Saas.tsx', 'pages/Agency.tsx', 'pages/Affiliates.tsx', 'pages/AgencyPlatform.tsx', 'pages/PartnerLinks.tsx', 'pages/SaasBilling.tsx', 'pages/AgencyLists.tsx'] },
+  agency: { complete: true, files: ['pages/Saas.tsx', 'pages/Agency.tsx', 'pages/Affiliates.tsx', 'pages/AgencyPlatform.tsx', 'pages/PartnerLinks.tsx', 'pages/SaasBilling.tsx', 'pages/SaasSubscription.tsx', 'pages/AgencyLists.tsx'] },
   // names and groups of the tools an AI agent can use, sent by the server (server/services/agent-tools.ts)
   agenttools: { complete: true, server: true, files: [] },
   agents: { complete: true, files: ['agent/AgentsPage.tsx', 'agent/AgentEditor.tsx', 'agent/Panel.tsx#isMac,store,applyEvent,argSummary,prettyResult,argLabel', 'agent/context.ts', 'agent/WorkflowStep.tsx', 'agent/voice.ts', 'agent/stream.ts'] },

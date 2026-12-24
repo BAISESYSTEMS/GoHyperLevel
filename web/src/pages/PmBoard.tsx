@@ -3,6 +3,7 @@ import { Icon } from '../icons';
 import { MoveMenu } from '../xr/MoveMenu';
 import { AvatarStack, DueChip, PriorityFlag, QuickAdd, applyFilters, fmtMinutes, isFiltered, neighbours, taskApi, todayIn, type Filters, type Meta, type ProjectDetail, type Task } from './PmKit';
 import { useT } from '../i18n';
+import { isBack, isForward } from '../i18n/dir';
 
 /** Board (Kanban): one column per status; drag a card to another column or to another place in its column. */
 
@@ -134,8 +135,8 @@ export function PmBoard({ project, tasks, filters, meta, reload, openTask }: { p
                         className="pm-card-title"
                         onClick={(e) => (e.stopPropagation(), openTask(tk.id))}
                         onKeyDown={(e) => {
-                          if (e.altKey && e.key === 'ArrowRight') (e.preventDefault(), void move(tk, 1));
-                          if (e.altKey && e.key === 'ArrowLeft') (e.preventDefault(), void move(tk, -1));
+                          if (e.altKey && isForward(e.key)) (e.preventDefault(), void move(tk, 1));
+                          if (e.altKey && isBack(e.key)) (e.preventDefault(), void move(tk, -1));
                         }}
                       >
                         {tk.milestone && <Icon name="flag" size={12} />} {tk.title}

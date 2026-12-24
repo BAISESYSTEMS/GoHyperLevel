@@ -7,6 +7,7 @@ import type { DataDict } from '../data.js';
  * the new project) and are translated where the web shows them (catalog `pm`).
  */
 export const PM_TEMPLATE_TEXTS: DataDict = {
+  name: 'PM_TEMPLATE_TEXTS',
   en: {
     'Vom unterschriebenen Vertrag bis zur Übergabe: Briefing, Zugänge, Kick-off, Einrichtung, Schulung, Abnahme.': 'From the signed contract to the handover: briefing, access, kick-off, setup, training, sign-off.',
     'Konzept, Design, Entwicklung, Inhalte und Go-live – mit Kundenfreigaben und Abhängigkeiten.': 'Concept, design, development, content and go-live – with client approvals and dependencies.',

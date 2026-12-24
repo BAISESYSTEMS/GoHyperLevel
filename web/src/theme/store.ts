@@ -125,7 +125,9 @@ export function applyLook(p: Prefs, brandColor = state.brandColor, remember = tr
   root.dataset.density = spatial ? 'comfortable' : p.density;
   root.dataset.font = p.font;
   root.dataset.icons = p.icons;
-  Object.assign(root.dataset, styleAttrs(look.style!));
+  Object.assign(root.dataset, styleAttrs(look.style!, spatial));
+  // Luftig draws most parts differently (its own sheet): only people who use it download it.
+  if (root.dataset.surface === 'airy') void import('./airy');
   const el = styleEl();
   if (el) el.textContent = isDark ? css.dark : css.light;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', sideTokens(look, isDark).side);

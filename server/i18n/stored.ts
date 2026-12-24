@@ -1,5 +1,6 @@
 import { dataText, localizeErrors, type DataLang } from './data.js';
 import { CALLS_TEXTS } from './data/calls.js';
+import { UI_INTL } from './lang.js';
 
 /**
  * What the texts stored in German have in common – a workflow's run log (workflow-log.ts) and a contact's history (activity-log.ts):
@@ -15,9 +16,7 @@ const SHORT = /(?:(?:Mo|Di|Mi|Do|Fr|Sa|So)\.?, )?\b(\d{2})\.(\d{2})\.(\d{4})(?:,
 const ZONES: Record<string, string> = { MEZ: 'CET', MESZ: 'CEST', WEZ: 'WET', WESZ: 'WEST', OEZ: 'EET', OESZ: 'EEST' };
 
 function dayText(lang: DataLang, [year, month, day]: number[], style: 'long' | 'short', weekday: boolean): string {
-  const part = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'es-ES', { timeZone: 'UTC', ...o }).format(Date.UTC(year, month - 1, day));
-  const date = part({ day: 'numeric', month: style, year: 'numeric' });
-  return weekday ? `${part({ weekday: style })}, ${date}` : date;
+  return new Intl.DateTimeFormat(UI_INTL[lang], { timeZone: 'UTC', ...(weekday ? { weekday: style } : {}), day: 'numeric', month: style, year: 'numeric' }).format(Date.UTC(year, month - 1, day));
 }
 
 /** The date at the end of a text, as the app's language writes it. */

@@ -1,4 +1,5 @@
 import type { DraftType } from './companion-initiative.js';
+import { langPick, INTL } from '../i18n/lang.js';
 
 /**
  * Jarvis als Business Developer (docs/living-boards.md#business-developer): the Wachstums-Briefing and the Wochenbilanz, computed
@@ -13,7 +14,8 @@ import type { DraftType } from './companion-initiative.js';
  * which names the record as the agent's selected record instead.
  */
 
-export type Lang = 'de' | 'en' | 'es';
+import type { Lang } from '../i18n/lang.js';
+export type { Lang };
 export type GrowthKind = 'daily' | 'weekly';
 export type ItemKind = 'opportunity' | 'risk' | 'growth';
 export type Area = 'pipeline' | 'leads' | 'customers' | 'marketing' | 'operations' | 'cash';
@@ -179,7 +181,7 @@ const clip = (s: unknown, n: number) => {
   return v.length > n ? `${v.slice(0, n - 1)}…` : v;
 };
 const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
-export const euro = (v: number, lang: Lang) => new Intl.NumberFormat(lang === 'en' ? 'en-GB' : lang === 'es' ? 'es-ES' : 'de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(Math.round(v || 0));
+export const euro = (v: number, lang: Lang) => new Intl.NumberFormat(INTL[lang], { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(Math.round(v || 0));
 /** Rounded for signatures: 1 240 € and 1 260 € are "the same numbers", 2 000 € is not. */
 const bucket = (v: number) => (v < 100 ? Math.round(v / 10) : Math.round(Math.log(v) * 8));
 
@@ -756,7 +758,7 @@ const IDEA_ORDER = ['growth:reactivation', 'growth:reviews', 'growth:best_source
  * `memory` it leaves out what was said lately with the same numbers (`fresh` = something is left). Pure.
  */
 export function computeReview(d: GrowthData, o: { lang: Lang; kind: GrowthKind; memory?: MemoryRow[]; seed?: string; lastSay?: string }): GrowthReview {
-  const L = (de: string, en: string, es: string) => (o.lang === 'en' ? en : o.lang === 'es' ? es : de);
+  const L = langPick(o.lang);
   const kpis = kpisFor(d, d.now);
   const prev = kpisFor(d, d.now - 7 * DAY);
   const wrKnown = kpis.win_rate !== null;

@@ -72,7 +72,7 @@ function Stock({ articles, places, loading, onChange }: { articles: any[]; place
           <Check checked={low} onChange={setLow} label={tx('Nur unter Mindestbestand')} />
           <Check checked={inactive} onChange={setInactive} label={tx('Inaktive zeigen')} />
         </div>
-        <div style={{ marginLeft: 'auto', marginBottom: 12, display: 'flex', gap: 8 }}>
+        <div style={{ marginInlineStart: 'auto', marginBottom: 12, display: 'flex', gap: 8 }}>
           <button className="btn secondary" onClick={() => setMove({})}>
             {tx('Bewegung buchen')}
           </button>
@@ -119,7 +119,7 @@ function Stock({ articles, places, loading, onChange }: { articles: any[]; place
                     ))}
                   </td>
                   <td className="num">{money(a.value_cents)}</td>
-                  <td onClick={(e) => e.stopPropagation()} style={{ textAlign: 'right' }}>
+                  <td onClick={(e) => e.stopPropagation()} style={{ textAlign: 'end' }}>
                     <button className="btn small secondary" onClick={() => setMove({ article_id: a.id })}>
                       {tx('Buchen')}
                     </button>
@@ -347,7 +347,7 @@ function Movements({ articles, places, onChange }: { articles: any[]; places: an
             <Input type="date" value={to} onChange={setTo} />
           </Field>
         </div>
-        <div style={{ marginLeft: 'auto', marginBottom: 12 }}>
+        <div style={{ marginInlineStart: 'auto', marginBottom: 12 }}>
           <button className="btn" data-tour="inv-book" onClick={() => setModal(true)}>
             {tx('Bewegung buchen')}
           </button>
@@ -981,7 +981,7 @@ function Places({ places, onChange }: { places: any[]; onChange: () => void }) {
                 </td>
                 <td className="mono">{p.code}</td>
                 <td className="num">{p.articles}</td>
-                <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                <td style={{ textAlign: 'end', whiteSpace: 'nowrap' }}>
                   <button className="btn small secondary" onClick={() => setEdit(p)}>{tx('Umbenennen')}</button>{' '}
                   {!p.is_default && (
                     <button className="btn small secondary" onClick={async () => (await act(() => api.patch(`/api/inventory/places/${p.id}`, { is_default: true }))) && onChange()}>

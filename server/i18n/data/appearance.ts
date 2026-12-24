@@ -7,6 +7,7 @@ import type { DataDict } from '../data.js';
  * the model directly and translates them with its own catalogs (web/src/i18n/*\/admin.ts and shell.ts).
  */
 export const APPEARANCE_TEXTS: DataDict = {
+  name: 'APPEARANCE_TEXTS',
   en: {
     'Von deiner Agentur festgelegt: {v0}': 'Set by your agency: {v0}',
     'Theme und Hell/Dunkel': 'Theme and light/dark',

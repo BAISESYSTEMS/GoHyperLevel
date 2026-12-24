@@ -65,8 +65,6 @@ const PURPOSE = 'site_builder';
 const HOUR = 3600_000;
 const LOC = { location_id: { type: 'string', description: 'Sub-Account/Projekt-ID (aus ghl_list_projects)' } };
 const obj = (props: Record<string, any>, required: string[] = []) => ({ type: 'object', properties: props, required, additionalProperties: false });
-/** Page languages other than German, for the note that the legal texts are German (the adjective of "eine … Seite"). */
-const FOREIGN_PAGE: Record<string, string> = { en: 'englische', es: 'spanische' };
 
 export const EXAMPLES = [
   'Landingpage für meinen Malerbetrieb in Köln: kostenloses Angebot für Innenanstrich anfordern.',
@@ -343,8 +341,7 @@ export const siteAiModule: Module = {
       if (used.has('form') && !refs.form.length) out.push('Ein Formular (Name, E-Mail, Einwilligung) wird beim Anlegen erstellt – Felder unter „Formulare“ anpassen.');
       if (used.has('calendar') && !refs.calendar.length) out.push('Es gibt noch keinen Kalender: unter „Kalender“ anlegen und im Block „Kalender“ wählen.');
       if (used.has('product')) out.push(refs.product.length ? 'Prüfe im Block „Produkt“, ob das richtige Produkt gewählt ist (Stripe muss verbunden sein).' : 'Lege unter „Rechnungen → Produkte“ das Produkt an und wähle es im Block „Produkt“.');
-      const foreign = FOREIGN_PAGE[brief.language];
-      if (foreign) out.push(`Rechtstexte erzeugt HyperLevel auf Deutsch – für eine ${foreign} Seite bitte prüfen.`);
+      if (brief.language !== 'de') out.push('Rechtstexte erzeugt HyperLevel auf Deutsch – bitte für die Sprache der Seite prüfen.');
       out.push('Texte in [eckigen Klammern] sind Platzhalter: durch echte Angaben ersetzen, keine erfundenen Kundenstimmen veröffentlichen.');
       return out;
     }

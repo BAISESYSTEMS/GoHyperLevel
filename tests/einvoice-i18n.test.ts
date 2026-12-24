@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { errorText } from '../server/i18n/errors-en.js';
-import { errorTextEs } from '../server/i18n/errors-es.js';
+import { errorTextOf } from '../server/i18n/errors.js';
 import { ciiXml } from '../server/services/einvoice-cii.js';
 import { buildEInvoice, type DocSnapshot } from '../server/services/einvoice-model.js';
 import { ublXml } from '../server/services/einvoice-ubl.js';
@@ -15,6 +15,7 @@ import { BUYER, ITEMS, doc } from './invoice-fixtures.js';
  * The rules of the e-invoice check ("Regelverstöße" on the invoice) and the integrity check of a finalised invoice, in the
  * web app's language (header x-pghl-lang). The rule ids and the numbers of the fields (BT-…, BG-…) stay as they are.
  */
+const errorTextEs = errorTextOf('es')!;
 vi.setConfig({ hookTimeout: 60_000, testTimeout: 60_000 });
 const EN = { 'x-pghl-lang': 'en' };
 const ES = { 'x-pghl-lang': 'es' };

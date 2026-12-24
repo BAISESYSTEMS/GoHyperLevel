@@ -6,6 +6,7 @@ import { Badge, Check, Empty, Field, Input, Modal, Select, Spinner, Tabs, Textar
 import { Callout, Item, Panel } from './CreatorKit';
 import { Tl, splitList, useCanSettings } from './CallsKit';
 import { tr, useT } from '../i18n';
+import { ltr } from '../i18n/dir';
 
 /**
  * Telefonmenü-Baukasten: the menu a caller walks through (greeting, keys, business hours and holidays, ring group or queue, voicemail,
@@ -549,7 +550,7 @@ function FlowEditor({ id, meta, onBack }: { id: string; meta: Meta; onBack: () =
           {data.data.numbers.length ? (
             data.data.numbers.map((n: any) => (
               <p key={n.id} style={{ margin: '0 0 6px' }}>
-                <span className="tl-num">{n.number}</span> <span className="muted">{n.label}</span>
+                <span className="tl-num">{ltr(n.number)}</span> <span className="muted">{n.label}</span>
               </p>
             ))
           ) : (
@@ -600,7 +601,7 @@ function FlowList({ onOpen }: { onOpen: (id: string) => void }) {
                 onClick={() => onOpen(f.id)}
                 side={
                   <>
-                    {f.issues.length > 0 && <Badge tone="yellow">{tx.plural(f.issues.length, { one: '{n} Hinweis', other: '{n} Hinweise' })}</Badge>}
+                    {f.issues.length > 0 && <Badge tone="yellow">{f.issues.length} {f.issues.length > 1 ? tx('Hinweise') : tx('Hinweis')}</Badge>}
                     <button
                       className="icon-btn"
                       aria-label={tx('{name} löschen', { name: String(f.name) })}

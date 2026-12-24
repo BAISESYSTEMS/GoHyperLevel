@@ -300,7 +300,7 @@ function EnrollDialog({ seq, onClose, onDone }: { seq: any; onClose: () => void;
       ) : (
         <>
           <p>
-            <b>{res.enrolled}</b> {tx('aufgenommen')}{res.skipped?.length ? tx(', {length} übersprungen', { length: String(res.skipped.length) }) : ''}.
+            <b>{res.enrolled}</b> {tx.plural(res.enrolled, { other: 'aufgenommen' })}{res.skipped?.length ? tx(', {length} übersprungen', { length: String(res.skipped.length) }) : ''}.
           </p>
           {res.skipped?.slice(0, 20).map((x: any) => (
             <div key={x.contact_id} className="small muted">
@@ -343,7 +343,7 @@ function StepStats({ seq }: { seq: any }) {
                 {st.variants.length > 1 &&
                   st.variants.map((v: any) => (
                     <tr key={`${st.id}-${v.id}`}>
-                      <td className="muted small" style={{ paddingLeft: 28 }}>
+                      <td className="muted small" style={{ paddingInlineStart: 28 }}>
                         {v.label}
                       </td>
                       <td className="r small">{v.sent}</td>
@@ -413,7 +413,7 @@ function SequenceDetail({ id, tokens, onClose, onChanged }: { id: string; tokens
         {s.mode === 'individual' && s.legal_ack_at && <span className="muted small">{tx('bestätigt am {v0}', { v0: d(s.legal_ack_at) })}</span>}
       </div>
       <SortableGrid id="seq-stats" className="sales-stats" data-tour="seq-stats">
-        <div><b>{st.enrolled}</b><span>{tx('Aufgenommen · {n} aktiv', { n: st.active + st.waiting })}</span></div>
+        <div><b>{st.enrolled}</b><span>{tx('Aufgenommen ·')} {tx.plural(st.active + st.waiting, { other: '{n} aktiv' })}</span></div>
         <div><b>{st.sent}</b><span>{tx('E-Mails gesendet')}</span></div>
         <div><b>{rate(st.open_rate)}</b><span>{tx('Öffnungen (nur echte Personen)')}</span></div>
         <div><b>{rate(st.reply_rate)}</b><span>{tx('Antworten ·')} {st.replied}</span></div>

@@ -29,7 +29,7 @@ export function WordPressPluginCard() {
                   <td>
                     <code style={{ overflowWrap: 'anywhere' }}>{c.shortcode}</code>
                   </td>
-                  <td style={{ textAlign: 'right' }}>
+                  <td style={{ textAlign: 'end' }}>
                     <button className="btn small secondary" onClick={() => copy(c.shortcode)}>
                       {t('Kopieren')}
                     </button>

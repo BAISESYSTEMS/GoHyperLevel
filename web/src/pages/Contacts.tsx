@@ -30,6 +30,7 @@ import '../areas/easy-core.css';
 import { ContactBulkOwner } from './ContactBulkOwner';
 import { DraftNote, DraftOffer, finishDraft, useDraftFill, type ComposerDraft } from './MsgDrafts';
 import { ColumnsButton, ExtraCells, ExtraHeads, SmartListBar, SortTh, useColumnFields, type ContactView, type SmartList } from './SmartLists';
+import { ltr } from '../i18n/dir';
 
 const { ContactConsent } = lazyPages(() => import('./ConsentContact'), 'ContactConsent');
 const { ContactDupeBanner, ContactSequences } = lazyPages(() => import('./ContactSales'), 'ContactDupeBanner', 'ContactSequences');
@@ -329,13 +330,13 @@ export function Contacts() {
                     <input type="checkbox" checked={sel.includes(c.id)} onChange={(e) => setSel(e.target.checked ? [...sel, c.id] : sel.filter((x) => x !== c.id))} aria-label={t('Wählen')} />
                   </td>
                   <td>
-                    <strong>{name(c)}</strong> {c.dnd ? <Badge tone="red">DND</Badge> : null}
+                    <strong>{name(c)}</strong> {c.dnd ? <Badge tone="red">{t('DND')}</Badge> : null}
                     {c.company && <div className="muted small">{c.company}</div>}
                     {/* only shown in the narrow list next to an open contact (web/src/ios/ios.css) */}
                     {c.email && <div className="muted small md-sub">{c.email}</div>}
                   </td>
                   {col('email') && <td>{c.email}</td>}
-                  {col('phone') && <td>{c.phone}</td>}
+                  {col('phone') && <td>{ltr(c.phone)}</td>}
                   {col('tags') && (
                     <td>
                       <TagChips tags={c.tags} max={4} />
@@ -586,7 +587,7 @@ export function ContactDetail({ id }: { id: string }) {
                 c[k] ? (
                   <div key={k} style={{ marginBottom: 8 }}>
                     <div className="muted small">{t(l)}</div>
-                    <div>{k === 'email' ? <a href={`mailto:${c[k]}`}>{c[k]}</a> : k === 'phone' ? <a href={`tel:${c[k]}`}>{c[k]}</a> : c[k]}</div>
+                    <div>{k === 'email' ? <a href={`mailto:${c[k]}`}>{c[k]}</a> : k === 'phone' ? <a href={`tel:${c[k]}`}>{ltr(c[k])}</a> : c[k]}</div>
                   </div>
                 ) : null,
               )}

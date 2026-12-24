@@ -257,7 +257,7 @@ export function DesignPanel({ f, s, setS, previewKey }: { f: any; s: any; setS: 
         {warn.length > 0 && (
           <div className="fd-note" role="status">
             <b>{t('Lesbarkeit')}</b>
-            <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>
+            <ul style={{ margin: '4px 0 0', paddingInlineStart: 18 }}>
               {warn.map((w) => (
                 <li key={w}>{w}</li>
               ))}

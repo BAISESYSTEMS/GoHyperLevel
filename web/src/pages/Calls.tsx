@@ -197,7 +197,7 @@ function CallLog() {
       )}
       <div className="row" style={{ alignItems: 'center', marginBottom: 10 }}>
         <Tabs tabs={TABS.map(([k, l]): [string, string] => [k, tx(l)])} value={tab} onChange={setTab} />
-        <div style={{ width: 260, marginLeft: 'auto' }} data-tour="calls-search">
+        <div style={{ width: 260, marginInlineStart: 'auto' }} data-tour="calls-search">
           <Input value={q} onChange={setQ} placeholder={tx('Nummer, Name, Transkription…')} />
         </div>
       </div>
@@ -360,7 +360,7 @@ export function TelephonySettings() {
                     <strong>{n.phone_number}</strong>
                     <div className="muted small">{n.friendly_name}</div>
                   </td>
-                  <td style={{ textAlign: 'right' }}>
+                  <td style={{ textAlign: 'end' }}>
                     {n.connected ? (
                       <Badge tone="green">{tx('verbunden')}</Badge>
                     ) : (

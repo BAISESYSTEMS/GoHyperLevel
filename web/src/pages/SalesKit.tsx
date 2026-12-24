@@ -74,9 +74,9 @@ export function rowNet(l: LineDraft): number {
 }
 
 /** Positions with product picker, quantity, price, discount, tax and (for quotes) the "optional" tick. */
-export function LinesEditor({ lines, onChange, products, currency = 'EUR', defaultTax = 19, optional = false, label: given, tour }: { lines: LineDraft[]; onChange: (l: LineDraft[]) => void; products: any[]; currency?: string; defaultTax?: number; optional?: boolean; label?: string; tour?: string }) {
+export function LinesEditor({ lines, onChange, products, currency = 'EUR', defaultTax = 19, optional = false, label: labelText = 'Position', tour }: { lines: LineDraft[]; onChange: (l: LineDraft[]) => void; products: any[]; currency?: string; defaultTax?: number; optional?: boolean; label?: string; tour?: string }) {
   const t = useT('sales');
-  const label = given ?? t('Position');
+  const label = t(labelText);
   const set = (i: number, patch: Partial<LineDraft>) => onChange(lines.map((l, j) => (j === i ? { ...l, ...patch } : l)));
   const pick = (i: number, pid: string) => {
     const p = products.find((x) => x.id === pid);

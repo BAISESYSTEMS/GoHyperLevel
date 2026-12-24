@@ -340,8 +340,8 @@ export function ScorecardsDialog({ onClose }: { onClose: () => void }) {
               onClick={() => (can ? setEdit(c) : setReport(c))}
               side={
                 <>
-                  {!c.active && <Badge>{tx('aus')}</Badge>}
-                  <Badge tone="blue">{tx('{n} bewertet', { n: c.scored })}</Badge>
+                  {!c.active && <Badge>{tx('aus{scorecard}', { scorecard: '' })}</Badge>}
+                  <Badge tone="blue">{tx.plural(c.scored, { other: '{n} bewertet' })}</Badge>
                   <button className="btn small secondary" onClick={(e) => (e.stopPropagation(), setReport(c))}>
                     <Icon name="gauge" size={14} /> {tx('Auswertung')}
                   </button>

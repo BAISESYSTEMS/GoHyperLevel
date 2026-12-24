@@ -7,6 +7,7 @@ import { STATUS_TEXTS } from './status.js';
  * of rules, fields and tags that people typed stay as they are. Keys: the German texts there; see server/i18n/data.ts.
  */
 export const SCORE_TEXTS: DataDict = {
+  name: 'SCORE_TEXTS',
   values: 'data',
   en: {
     // why the score was calculated again

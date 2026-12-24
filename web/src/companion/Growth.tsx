@@ -4,6 +4,7 @@ import { api } from '../api';
 import { useT } from '../i18n';
 import { Check, Field, Select, act } from '../ui';
 import { openCheckin, type CompanionPrefs } from './store';
+import { SPOKEN_INTL, spokenOf } from '../i18n/spoken';
 
 /**
  * Jarvis als Business Developer (docs/living-boards.md#business-developer) in the browser: the role (companion tab), the
@@ -70,7 +71,7 @@ export interface GrowthView {
   deltas: Record<string, number | null>;
 }
 
-const money = (v: number | null | undefined, locale: string) => new Intl.NumberFormat(locale === 'en' ? 'en-GB' : locale === 'es' ? 'es-ES' : 'de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(Math.round(Number(v) || 0));
+const money = (v: number | null | undefined, locale: string) => new Intl.NumberFormat(SPOKEN_INTL[spokenOf(locale)], { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(Math.round(Number(v) || 0));
 
 /** The week's numbers of a growth check-in: revenue, new leads, deals won, win rate, open pipeline – with the change to last week. */
 export function GrowthKpis({ g, locale }: { g: GrowthView; locale: string }) {

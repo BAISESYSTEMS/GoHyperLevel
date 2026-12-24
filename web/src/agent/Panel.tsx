@@ -738,7 +738,7 @@ export function AgentPanel() {
             {agent?.emoji ?? '✨'}
           </span>
           <select className="agent-select" value={agentId ?? ''} onChange={(e) => pickAgent(e.target.value)} aria-label={t('Agent wählen')} data-tour="agent-switch">
-            <option value="">{boot?.default_agent?.name ?? 'HyperLevel Agent'}</option>
+            <option value="">{boot?.default_agent?.name ?? t('HyperLevel Agent')}</option>
             {agents.map((a) => (
               <option key={a.id} value={a.id}>
                 {a.emoji} {a.name}

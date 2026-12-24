@@ -62,10 +62,10 @@ export function getHrSettings(app: App, locationId: string): HrSettings {
 
 // --- who may do what --------------------------------------------------------------------------------------------
 
-/** HR rights: agency admins, logins that have "Personal" listed explicitly, and sub-account API keys (no person behind them). */
 /** Public holidays with their names in the app's language. */
 const holidaysOut = <T extends { name: string }>(list: T[], lang: DataLang | null): T[] => list.map((h) => ({ ...h, name: dataText(h.name, lang, CALLS_TEXTS) }));
 
+/** HR rights: agency admins, logins that have "Personal" listed explicitly, and sub-account API keys (no person behind them). */
 export function isHr(ctx: Ctx): boolean {
   const u = ctx.user;
   if (!u) return ctx.viaApiKey;

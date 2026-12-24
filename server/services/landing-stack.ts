@@ -1,5 +1,7 @@
 import { escapeHtml as h } from '../core/template.js';
 import type { Copy, Lang } from './landing-copy.js';
+import { packOf } from './landing/index.js';
+import { formatPrice } from './landing/langs.js';
 
 /**
  * Launch landing page: "Replaces your stack" – which tools one HyperLevel replaces, what the cheapest of each costs, and
@@ -94,7 +96,7 @@ export function parseStack(raw: unknown): Stack | undefined {
   return { as_of, rows, sums, converted, fullOnly: fullEur !== undefined ? { eur: fullEur, rows: fullRows.length } : undefined, priced: rows.filter(counted).length };
 }
 
-const fmt = (locale: string, currency: string, n: number) => new Intl.NumberFormat(locale, { style: 'currency', currency, currencyDisplay: 'narrowSymbol', minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(n);
+const fmt = (locale: string, currency: string, n: number) => formatPrice(locale, currency, n);
 
 /** "1.234 $ + 56 €" – the sums per currency, dollars first. */
 export function sumsText(s: Stack, locale: string): string {
@@ -107,8 +109,10 @@ export function sumsText(s: Stack, locale: string): string {
 /** The section's table (cards on phones). `limit` keeps the first rows (the social card shows about eight). */
 export function stackHtml(s: Stack | undefined, c: Copy, lang: Lang, brand: string, limit?: number): string {
   if (!s) return '';
-  const label = (x: StackRow) => (lang === 'de' ? x.label_de : x.label_en);
+  const label = (x: StackRow) => packOf(lang)?.labels.stack[x.id] ?? (lang === 'de' ? x.label_de : x.label_en);
   const note = (x: StackRow) => (lang === 'de' ? x.note_de : x.note_en);
+  // The notes exist in German and English; the other languages show the English one and say so.
+  const small = (t: string) => (t ? `<small${lang === 'de' || lang === 'en' ? '' : ' lang="en" dir="ltr"'}>${h(t)}</small>` : '');
   const rows = (limit ? s.rows.slice(0, limit) : s.rows)
     .map((x, i) => {
       const chips = x.tools.map((t) => `<li title="${h(t.price === null ? c.stack.onRequest : `${t.plan ? `${t.plan} · ` : ''}${fmt(c.locale, t.currency, t.price)}`)}">${h(t.name)}${t.price === null ? '<span class="sr"> – ' + h(c.stack.onRequest) + '</span>' : ''}</li>`).join('');
@@ -117,8 +121,8 @@ export function stackHtml(s: Stack | undefined, c: Copy, lang: Lang, brand: stri
         x.coverage === 'full'
           ? `<span class="cov full">✓ ${h(c.stack.included)}</span>`
           : x.coverage === 'partial'
-            ? `<span class="cov part" title="${h(note(x))}">◐ ${h(c.stack.partial)}</span>${note(x) ? `<small>${h(note(x))}</small>` : ''}`
-            : `<span class="cov uniq">★ ${h(c.stack.unique.replace(/\{b\}/g, brand))}</span>${note(x) ? `<small>${h(note(x))}</small>` : ''}`;
+            ? `<span class="cov part" title="${h(note(x))}">◐ ${h(c.stack.partial)}</span>${small(note(x))}`
+            : `<span class="cov uniq">★ ${h(c.stack.unique.replace(/\{b\}/g, brand))}</span>${small(note(x))}`;
       return `<tr class="${i % 2 ? 'odd' : 'even'}"><th scope="row" data-l="${h(c.stack.colFeature)}">${h(label(x))}</th><td data-l="${h(c.stack.colReplaces)}"><ul class="tchips">${chips}</ul></td><td class="pr" data-l="${h(c.stack.colPrice)}">${price ? h(price) : `<span class="np" title="${h(c.stack.noPrice)}">–<span class="sr"> ${h(c.stack.noPrice)}</span></span>`}</td><td class="us" data-l="${h(brand)}">${ours}</td></tr>`;
     })
     .join('');

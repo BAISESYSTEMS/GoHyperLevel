@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** Arabic – socialcomments. */
+export default {
+  'Abbrechen': 'إلغاء',
+  'Antwort veröffentlicht': 'تم نشر الرد',
+  'Antworten': 'رد',
+  'Ausblenden': 'إخفاء',
+  'Ausgeblendet': 'مخفي',
+  'Beitrag öffnen': 'فتح المنشور',
+  'Einblenden': 'إظهار',
+  'Erst oben eine Seite verbinden.': 'اربط صفحة من الأعلى أولًا.',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'Facebook وInstagram (Webhook من Meta: الصفحة «feed»، وInstagram «comments»)',
+  'Gespeichert': 'تم الحفظ',
+  'KI-Vorschlag': 'اقتراح الذكاء الاصطناعي',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': 'لا يوجد اتصال LinkedIn نشط ضمن التطبيقات ← Nango.',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': 'لا يوجد اتصال YouTube نشط ضمن التطبيقات ← Nango.',
+  'Kommentare im Posteingang': 'التعليقات في صندوق الوارد',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': 'تصل التعليقات على منشوراتكم إلى المحادثات كقناة «التعليقات»، مع رد علني وإخفاء واقتراح من الذكاء الاصطناعي.',
+  'LinkedIn-Organisation': 'مؤسسة LinkedIn',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'صفحة شركة LinkedIn (عبر Nango، كل 15 دقيقة)',
+  'Organisations-ID, z. B. 12345678': 'معرّف المؤسسة، مثلًا 12345678',
+  'Schreibe…': 'جارٍ الكتابة…',
+  'Sende…': 'جارٍ الإرسال…',
+  'Wieder sichtbar': 'ظاهر مجددًا',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube (عبر اتصال Nango، كل 15 دقيقة)',
+  'Zuletzt abgerufen {when}': 'آخر جلب {when}',
+  'ausgeblendet': 'مخفي',
+  'Öffentlich antworten': 'الرد علنًا',
+  'Öffentlich beantwortet {when}': 'تم الرد علنًا {when}',
+  'Öffentliche Antwort unter dem Kommentar …': 'رد علني تحت التعليق…',
+  'Öffentliche Antwort': 'رد علني',
+} satisfies Catalog;

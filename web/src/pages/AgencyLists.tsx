@@ -4,6 +4,7 @@ import { StatusDot, useOpenProject, useProjects } from '../nav';
 import { useSession } from '../session';
 import { Empty, Input, navigate, pressable, Select, Spinner, Tabs, useLoad } from '../ui';
 import { useT } from '../i18n';
+import { ltr } from '../i18n/dir';
 
 /** Agency-wide views: every contact and every deal of every project, one click into the project. */
 
@@ -60,7 +61,7 @@ export function AllContacts() {
                     </td>
                     <td className="small">
                       {c.email}
-                      {c.phone && <div className="muted">{c.phone}</div>}
+                      {c.phone && <div className="muted">{ltr(c.phone)}</div>}
                     </td>
                     <td className="small">
                       <StatusDot status={status[c.location_id] ?? ''} />

@@ -9,6 +9,7 @@ import type { DataDict } from '../data.js';
  * Keys: the German texts in those files; see server/i18n/data.ts.
  */
 export const SEO_TEXTS: DataDict = {
+  name: 'SEO_TEXTS',
   values: 'data',
   en: {
     // one page (checkSeo)
@@ -121,6 +122,7 @@ export const SEO_TEXTS: DataDict = {
 };
 
 export const A11Y_TEXTS: DataDict = {
+  name: 'A11Y_TEXTS',
   values: 'data',
   en: {
     // images, links, buttons
@@ -317,6 +319,7 @@ export const A11Y_TEXTS: DataDict = {
 
 /** The form for structured data (SCHEMA_TYPES in server/services/site-seo.ts): the types and their fields. */
 export const SCHEMA_TEXTS: DataDict = {
+  name: 'SCHEMA_TEXTS',
   en: {
     'Lokales Unternehmen': 'Local business',
     Name: 'Name',
@@ -349,7 +352,7 @@ export const SCHEMA_TEXTS: DataDict = {
     'Ende (YYYY-MM-DDTHH:MM)': 'End (YYYY-MM-DDTHH:MM)',
     'Ort oder „online“': 'Place or “online”',
     Artikel: 'Article',
-    Überschrift: 'Headline',
+    Überschrift: 'Heading',
     Autor: 'Author',
     'Veröffentlicht am (YYYY-MM-DD)': 'Published on (YYYY-MM-DD)',
   },
@@ -385,7 +388,7 @@ export const SCHEMA_TEXTS: DataDict = {
     'Ende (YYYY-MM-DDTHH:MM)': 'Fin (YYYY-MM-DDTHH:MM)',
     'Ort oder „online“': 'Lugar u «online»',
     Artikel: 'Artículo',
-    Überschrift: 'Titular',
+    Überschrift: 'Título',
     Autor: 'Autor',
     'Veröffentlicht am (YYYY-MM-DD)': 'Publicado el (YYYY-MM-DD)',
   },

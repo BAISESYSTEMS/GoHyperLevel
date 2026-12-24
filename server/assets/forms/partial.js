@@ -10,7 +10,7 @@ function send(){
   if(body===last)return;
   last=body;
   p._page=(window.top===window?location.href:document.referrer)||'';
-  try{navigator.sendBeacon('/api/public/forms/'+CFG.id+'/partial',new Blob([JSON.stringify(p)],{type:'application/json'}))}catch(x){}}
+  try{navigator.sendBeacon('/api/public/forms/'+CFG.id+'/partial',JSON.stringify(p))}catch(x){}}
 form.addEventListener('change',function(){clearTimeout(timer);timer=setTimeout(send,1500)});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')send()});
 })();

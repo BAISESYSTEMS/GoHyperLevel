@@ -425,7 +425,7 @@ export function MailboxAgencyCard() {
         </div>
         <div>
           <h3>
-            {tx('Microsoft Graph')} {d.graph.ready ? <Badge tone="green">{tx('bereit')}</Badge> : <Badge>{tx('nicht möglich')}</Badge>} {d.active.graph ? <Badge tone="blue">{tx('{n} aktiv', { n: d.active.graph })}</Badge> : null}
+            {tx('Microsoft Graph')} {d.graph.ready ? <Badge tone="green">{tx('bereit')}</Badge> : <Badge>{tx('nicht möglich')}</Badge>} {d.active.graph ? <Badge tone="blue">{d.active.graph} {tx('aktiv')}</Badge> : null}
           </h3>
           {d.graph.ready ? (
             <>

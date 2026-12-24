@@ -10,6 +10,7 @@ import { taskBus, useTaskList } from './task-bus';
 import { taskLine } from './spoken';
 import { WakeListener } from './wake';
 import './companion.css';
+import { SPOKEN_INTL, spokenOf } from '../i18n/spoken';
 
 /**
  * Fokus-Modus mit Companion on every page (mounted once by the shell, a chunk of its own): the edge button on the right (summons the
@@ -56,7 +57,7 @@ export function CompanionLayer() {
   const t = useT('companion');
   const locale = useLocale();
   /** the language the companion speaks and listens in */
-  const spokenLang: 'de' | 'en' | 'es' = locale === 'en' || locale === 'es' ? locale : 'de';
+  const spokenLang: 'de' | 'en' | 'es' = spokenOf(locale);
   const route = useRoute();
   const inFocus = route[0] === 'focus';
   const c = useCompanion();
@@ -76,7 +77,7 @@ export function CompanionLayer() {
   useEffect(() => {
     if (!c.loaded || !wakeWanted) return;
     const l = new WakeListener({
-      lang: () => (live.current.lang === 'en' ? 'en-GB' : live.current.lang === 'es' ? 'es-ES' : 'de-DE'),
+      lang: () => (SPOKEN_INTL[spokenOf(live.current.lang)]),
       phrase: () => live.current.phrase,
       onWake: () => {
         interruptSpeaking();

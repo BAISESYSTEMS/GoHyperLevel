@@ -1,8 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Icon, type IconName } from '../../icons';
 import { api } from '../../api';
-import { useLoad } from '../../ui';
-import { fmtMoney, useT } from '../../i18n';
+import { Field, Select, useLoad } from '../../ui';
+import { fmtMoney, localeNames, useT } from '../../i18n';
 import './site-ai.css';
 
 /** Shared pieces of the Funnel & Website AI screens: status, chat bubbles, chips, radio cards, cost line, diff and preview. */
@@ -73,6 +73,16 @@ export function RadioCards({ name, value, onChange, options, small, label }: { n
         </label>
       ))}
     </div>
+  );
+}
+
+/** The language a page or text is written in: every language of the app, each by its own name (`only`: those the server offers). */
+export function LanguagePick({ value, onChange, only }: { value: string; onChange(v: string): void; only?: string[] }) {
+  const t = useT('siteai');
+  return (
+    <Field label={t('Sprache')}>
+      <Select value={value} onChange={onChange} options={localeNames().filter((l) => !only || only.includes(l.id)).map((l) => [l.id, l.name] as [string, string])} />
+    </Field>
   );
 }
 

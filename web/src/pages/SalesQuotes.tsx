@@ -276,7 +276,7 @@ export function QuoteEditor({ id, onClose, onChanged }: { id: string; onClose: (
       </fieldset>
 
       <Totals t={data.totals} currency={cur} />
-      {draft && <p className="muted small" style={{ textAlign: 'right' }}>{tx('Die Summen rechnet der Server beim Speichern (Rundung wie auf der Rechnung).')}</p>}
+      {draft && <p className="muted small" style={{ textAlign: 'end' }}>{tx('Die Summen rechnet der Server beim Speichern (Rundung wie auf der Rechnung).')}</p>}
       {send && <SendDialog quote={data} onClose={() => setSend(false)} onSent={() => (setSend(false), refresh())} />}
     </Modal>
   );
@@ -370,7 +370,7 @@ export function SalesQuotes() {
                 <tr key={x.id} className="click" tabIndex={0} onClick={() => setOpen(x.id)} onKeyDown={(e) => e.key === 'Enter' && setOpen(x.id)}>
                   <td data-label={tx('Angebot')}>
                     <b>{x.number || tx('Entwurf')}</b> {x.title}
-                    <div className="muted small">{tx('Deal „')}{x.deal?.name}“{x.revision > 1 ? (' ' + tx('· Version {revision}', { revision: String(x.revision) })) : ''}</div>
+                    <div className="muted small">{tx('Deal „{v0}“', { v0: String(x.deal?.name ?? '') })}{x.revision > 1 ? (' ' + tx('· Version {revision}', { revision: String(x.revision) })) : ''}</div>
                   </td>
                   <td data-label={tx('Status')}>
                     <StatusBadge status={x.status} label={x.expired && x.status !== 'expired' ? tx('Abgelaufen') : tx(x.status_label)} />

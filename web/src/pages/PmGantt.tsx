@@ -427,7 +427,7 @@ export function PmGantt({ project, meta, version, reload, openTask }: { project:
                     <strong>{r.name}</strong> <span className="muted small">{r.count}</span>
                   </div>
                 ) : (
-                  <div key={r.key} className={`pm-g-row${r.t.done ? ' done' : ''}${drag?.target === r.t.id ? ' target' : ''}`} style={{ height: ROW_H, paddingLeft: 8 + r.t.depth * 14 }}>
+                  <div key={r.key} className={`pm-g-row${r.t.done ? ' done' : ''}${drag?.target === r.t.id ? ' target' : ''}`} style={{ height: ROW_H, paddingInlineStart: 8 + r.t.depth * 14 }}>
                     {r.t.has_children ? (
                       <button type="button" className="pm-caret" aria-expanded={!collapsed.has(r.t.id)} aria-label={collapsed.has(r.t.id) ? t('Unteraufgaben aufklappen') : t('Unteraufgaben zuklappen')} onClick={() => setCollapsed((c) => (c.has(r.t.id) ? new Set([...c].filter((x) => x !== r.t.id)) : new Set([...c, r.t.id])))}>
                         {collapsed.has(r.t.id) ? '▸' : '▾'}

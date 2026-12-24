@@ -215,4 +215,5 @@ export default {
   '1 Monat': '1 month',
   'Warum? (optional)': 'Why? (optional)',
   'Notiz zur Wiedervorlage': 'Follow-up note',
+  'DND': 'DND',
 } satisfies Catalog;

@@ -74,13 +74,15 @@ const money = (c: number, cur: string) => centsToMoney(c, cur);
 
 export const orderUrl = (app: App, o: { location_id: string; token: string }) => `${app.baseUrl()}/store/${encodeURIComponent(storeKey(app, o.location_id))}/order/${o.token}`;
 
+const carrierNames = (lang: DataLang | null) => CARRIERS.map(([k, name]): [string, string] => [k, dataText(name, lang, LABEL_TEXTS)]);
+
 /** An order for the API; `lang`: carrier and country in the web app's language (German for everyone else). */
 export function orderOut(app: App, o: any, lang: DataLang | null = null) {
   return {
     ...o,
     status_label: ORDER_STATUS_LABELS[o.status] ?? o.status,
     fulfilment_label: FULFILMENT_LABELS[o.fulfilment as Fulfilment] ?? o.fulfilment,
-    carrier_label: dataText(CARRIERS.find(([k]) => k === o.carrier)?.[1] ?? '', lang, LABEL_TEXTS) || o.carrier,
+    carrier_label: carrierNames(lang).find(([k]) => k === o.carrier)?.[1] ?? o.carrier,
     country_name: countryNames(lang)[o.address?.country] ?? o.address?.country ?? '',
     status_url: orderUrl(app, o),
   };
@@ -137,13 +139,15 @@ export const storeModule: Module = {
 
     // --- settings ---------------------------------------------------------------------------------------------------------------
     const settingsOut = (loc: string, lang: DataLang | null = null) => {
+      const CARRIERS = carrierNames(lang); // both lists in the language of the web app
+      const COUNTRY_NAMES = countryNames(lang);
       const s = settingsOf(app, loc);
       const key = storeKey(app, loc);
       const stats = db.get<{ open: number; paid: number; revenue: number }>(
         `SELECT SUM(status = 'paid' AND fulfilment IN ('unfulfilled', 'processing')) AS open, SUM(status = 'paid') AS paid, COALESCE(SUM(CASE WHEN status = 'paid' THEN total_cents - refunded_cents ELSE 0 END), 0) AS revenue FROM store_orders WHERE location_id = ?`,
         loc,
       );
-      return { ...s, key, checkout_url: `${app.baseUrl()}/store/${encodeURIComponent(key)}/checkout`, providers: app.services.payRegistry?.ready(loc) ?? [], stats: { to_ship: stats?.open ?? 0, paid: stats?.paid ?? 0, revenue_cents: stats?.revenue ?? 0 }, carriers: CARRIERS.map(([k, name]) => [k, dataText(name, lang, LABEL_TEXTS)]), countries: countryNames(lang) };
+      return { ...s, key, checkout_url: `${app.baseUrl()}/store/${encodeURIComponent(key)}/checkout`, providers: app.services.payRegistry?.ready(loc) ?? [], stats: { to_ship: stats?.open ?? 0, paid: stats?.paid ?? 0, revenue_cents: stats?.revenue ?? 0 }, carriers: CARRIERS, countries: COUNTRY_NAMES };
     };
     router.get('/api/store/settings', 'location', (ctx) => settingsOut(ctx.locationId, dataLang(ctx.req)));
     router.put('/api/store/settings', 'location', (ctx) => {

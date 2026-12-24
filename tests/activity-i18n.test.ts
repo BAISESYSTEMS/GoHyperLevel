@@ -7,7 +7,8 @@ import * as W from '../server/i18n/data/activity-words.js';
 import { ACTIVITY_TEXTS } from '../server/i18n/data/activities.js';
 import { SEPA_TEXTS } from '../server/i18n/data/status-sepa.js';
 import { errorText } from '../server/i18n/errors-en.js';
-import { errorTextEs } from '../server/i18n/errors-es.js';
+import { errorTextOf } from '../server/i18n/errors.js';
+import { needLang } from '../server/i18n/packs.js';
 import { GOALS } from '../server/modules/voice-outbound.js';
 import { calLabel } from '../server/services/ai-booking.js';
 import { handoffAfter, handoffBefore } from '../server/services/ai-context.js';
@@ -35,6 +36,7 @@ import { newApp, type T } from './wfx-helpers.js';
 const EN = { 'x-pghl-lang': 'en' };
 const ES = { 'x-pghl-lang': 'es' };
 const LANGS = ['en', 'es'] as const;
+const errorTextEs = errorTextOf('es')!;
 type Data = Record<string, any>;
 const say = (type: string, summary: string, data: Data = {}) => LANGS.map((lang) => localizeActivities([{ type, summary, data }], lang)[0].summary);
 
@@ -184,7 +186,7 @@ describe('what the server writes', () => {
       ['deal.field_changed', 'Deal „Dach“ – Verlustgrund: – → Kein Budget · Anna', 'Deal “Dach” – Loss reason: – → No budget · Anna', 'Deal «Dach» – Motivo de pérdida: – → Sin presupuesto · Anna', { field: 'lost_reason', label: 'Verlustgrund', actor: 'Anna', opportunityId: 'x' }],
       ['deal.field_changed', 'Deal „Dach – Süd“ – Stufe: Neu → Angebot · Anna', 'Deal “Dach – Süd” – Stage: Neu → Angebot · Anna', 'Deal «Dach – Süd» – Etapa: Neu → Angebot · Anna', { field: 'stage_id', label: 'Stufe', actor: 'Anna', opportunityId: 'x' }],
       ['appointment.booked', `Termin gebucht: ${formatInTz(at, berlin)}`, 'Appointment booked: Thu, 5 Nov 2026, 19:00', 'Cita reservada: jue, 5 nov 2026, 19:00'],
-      ['appointment.rescheduled', `Termin in Google verschoben: ${formatInTz(at, berlin)}`, 'Appointment moved in Google: Thu, 5 Nov 2026, 19:00', 'Cita movida en Google: jue, 5 nov 2026, 19:00'],
+      ['appointment.rescheduled', `Termin in Google verschoben: ${formatInTz(at, berlin)}`, 'Appointment rescheduled in Google: Thu, 5 Nov 2026, 19:00', 'Cita reprogramada en Google: jue, 5 nov 2026, 19:00'],
       [
         'appointment.series',
         `Terminserie gebucht: ${describeRecurrence({ freq: 'weekly', interval: 2, weekdays: [1, 4], end: { type: 'date', date: '2026-12-31' } } as Recurrence)}, ab ${formatInTz(at, berlin)}`,
@@ -200,7 +202,7 @@ describe('what the server writes', () => {
         'payment_plan.access_off',
         'Zugang pausiert (Ratenplan ausgefallen): Tag kauf:kurs entfernt, Kurs „Malen, Zeichnen und Töpfern“ pausiert',
         'Access paused (payment plan defaulted): tag kauf:kurs removed, course “Malen, Zeichnen und Töpfern” paused',
-        'Acceso en pausa (plan de pagos impagado): etiqueta kauf:kurs eliminada, curso «Malen, Zeichnen und Töpfern» en pausa',
+        'Acceso en pausa (plan de pago a plazos impagado): etiqueta kauf:kurs eliminada, curso «Malen, Zeichnen und Töpfern» en pausa',
       ],
       ['sepa.mandate', 'SEPA-Mandat M-1 widerrufen: Rücklastschrift AC04: Konto erloschen', 'SEPA mandate M-1 revoked: Returned debit AC04: Account closed', 'Mandato SEPA M-1 revocado: Adeudo devuelto AC04: Cuenta cancelada'],
       ['cloud.plan', 'Cloud: Tarif gewechselt – Team & Company, jährlich (Solo → Team & Company (jährlich))', 'Cloud: Plan changed – Team & Company, yearly (Solo → Team & Company (yearly))', 'Cloud: Plan cambiado – Team & Company, anual (Solo → Team & Company (anual))'],
@@ -211,7 +213,7 @@ describe('what the server writes', () => {
       ['voice_ai_call.hangup', 'KI-Anruf: Aufgelegt ohne Anliegen – Der Anrufer hat nichts gesagt.', 'AI call: Hung up without a request – The caller said nothing.', 'Llamada de IA: Colgó sin plantear nada – La persona que llamó no dijo nada.'],
       ['call.failed', 'Der Kontakt hat keine gültige Telefonnummer', 'The contact has no valid phone number', 'El contacto no tiene un número de teléfono válido'],
       ['call.summary', 'Gesprächsnotiz: Will ein Angebot', 'Call note: Will ein Angebot', 'Nota de conversación: Will ein Angebot', { meeting_note_id: 'n' }],
-      ['document.imported', 'Rechnung RE-1 · 119,00 € · teilweise bezahlt · aus sevDesk', 'Invoice RE-1 · 119,00 € · partially paid · from sevDesk', 'Factura RE-1 · 119,00 € · pagado parcialmente · de sevDesk', { document: 'Rechnung' }],
+      ['document.imported', 'Rechnung RE-1 · 119,00 € · teilweise bezahlt · aus sevDesk', 'Invoice RE-1 · 119,00 € · partly paid · from sevDesk', 'Factura RE-1 · 119,00 € · pagado parcialmente · de sevDesk', { document: 'Rechnung' }],
       ['contact.merged', '„Unbekannt“ zusammengeführt', '“Unknown” merged', '«Desconocido» fusionado', { from: { id: 'x' } }],
       ['contact.merged', '„[gelöscht]“ zusammengeführt', '“[deleted]” merged', '«[eliminado]» fusionado', { from: { id: 'x', first_name: 'Anna' } }],
       ['call.failed', '[gelöscht]', '[deleted]', '[eliminado]'],
@@ -233,6 +235,19 @@ describe('what the server writes', () => {
   });
 });
 
+describe('any other language', () => {
+  it('has its own dates, and nothing is German: what it has no text for yet shows in English', async () => {
+    const booked = `Termin gebucht: ${formatInTz('2026-11-05T18:00:00Z', 'Europe/Berlin')}`;
+    for (const [lang, date] of [['fr', 'jeu. 5 nov. 2026, 19:00'], ['it', 'gio 5 nov 2026, 19:00']] as const) {
+      await needLang(lang);
+      const inLang = (summary: string) => localizeActivities([{ type: 'x', summary, data: {} }], lang)[0].summary;
+      expect(inLang(booked)).toContain(date);
+      const german = Object.keys(ACTIVITY_TEXTS.en).map((key) => filled(key, V)).filter((de) => inLang(de) === de && say('x', de)[0] !== de);
+      expect(german, lang).toEqual([]);
+    }
+  });
+});
+
 describe('what people, other apps or an AI wrote', () => {
   it('stays as it is in every gap of every sentence, also when it is a sentence of the server', () => {
     const typed = 'Notiz hinzugefügt';
@@ -250,7 +265,7 @@ describe('what people, other apps or an AI wrote', () => {
     const EXAMPLES: [type: string, de: string, en: string, es: string, data?: Data][] = [
       ['tag.added', 'Tag „CSV-Import“ hinzugefügt', 'Tag “CSV-Import” added', 'Etiqueta «CSV-Import» añadida'],
       ['workflow.started', 'Workflow „Kein Budget“ gestartet', 'Workflow “Kein Budget” started', 'Workflow «Kein Budget» iniciado'],
-      ['opportunity.created', 'Opportunity „Anruf“ in Kurse / Sonstiges', 'Deal “Anruf” in Kurse / Sonstiges', 'Deal «Anruf» en Kurse / Sonstiges'],
+      ['opportunity.created', 'Opportunity „Anruf“ in Kurse / Sonstiges', 'Opportunity “Anruf” in Kurse / Sonstiges', 'Oportunidad «Anruf» en Kurse / Sonstiges'],
       ['contact.created', 'Kontakt angelegt (Messe Köln)', 'Contact created (Messe Köln)', 'Contacto creado (Messe Köln)'],
       ['contact.merged', '„Unbekannt“ zusammengeführt', '“Unbekannt” merged', '«Unbekannt» fusionado', { from: { id: 'x', last_name: 'Unbekannt' } }],
       ['field.changed', 'Quelle: Anruf von Tom → Messe geändert · System Müller', 'Source: Anruf von Tom → Messe geändert · System Müller', 'Origen: Anruf von Tom → Messe geändert · System Müller', { field: 'source', label: 'Quelle', actor: 'System Müller' }],
@@ -319,7 +334,7 @@ describe('in the app', () => {
   ];
   const texts = (rows: Data[]) => rows.map(({ id, summary }) => ({ id, summary })).sort((a, b) => (a.id < b.id ? -1 : 1));
 
-  it('the same history in German, English and Spanish', async () => {
+  it('the same history in German, English and Spanish, and not in German for anybody else', async () => {
     const before = stored();
     for (const [name, read] of READERS) {
       const [de, en, es] = [await read(), await read(EN), await read(ES)];
@@ -328,6 +343,8 @@ describe('in the app', () => {
       expect(en.map((r) => r.summary), name).toEqual(expect.arrayContaining(EXPECTED.map((x) => x[1])));
       expect(es.map((r) => r.summary), name).toEqual(expect.arrayContaining(EXPECTED.map((x) => x[2])));
       for (const r of [...en, ...es]) expect(germanWords(r.summary.replace('Jörg Groß', '')), r.summary).toEqual([]);
+      const fr = texts(await read({ 'x-pghl-lang': 'fr' }));
+      expect(fr.filter((r, i) => r.summary === before[i].summary), name).toEqual([]);
     }
     expect(stored()).toEqual(before);
   });

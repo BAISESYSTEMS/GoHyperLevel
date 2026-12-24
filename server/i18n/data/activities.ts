@@ -7,6 +7,7 @@ import type { DataDict } from '../data.js';
  * activity-words.ts. tests/activity-i18n.test.ts finds a sentence that is missing here.
  */
 export const ACTIVITY_TEXTS: DataDict = {
+  name: 'ACTIVITY_TEXTS',
   values: 'data',
   en: {
     // contacts, tags, notes (services/contacts.ts, contact-merge.ts, mk-hygiene.ts, modules/contacts.ts, consent-pages.ts, inbox-spam.ts, wfx-crm.ts)
@@ -129,10 +130,10 @@ export const ACTIVITY_TEXTS: DataDict = {
     // appointments (modules/calendars.ts, calendar-connect.ts, rentals.ts, services/appt-series.ts, teamcal-book.ts, modules/wfx-crm.ts)
     'Termin gebucht: {v0}': 'Appointment booked: {v0}',
     'Termin: {v0}': 'Appointment: {v0}',
-    'Termin verschoben': 'Appointment moved',
-    'Termin verschoben: {v0}': 'Appointment moved: {v0}',
-    'Termin verschoben auf {v0}': 'Appointment moved to {v0}',
-    'Termin in {v0} verschoben: {v1}': 'Appointment moved in {v0}: {v1}',
+    'Termin verschoben': 'Appointment rescheduled',
+    'Termin verschoben: {v0}': 'Appointment rescheduled: {v0}',
+    'Termin verschoben auf {v0}': 'Appointment rescheduled to {v0}',
+    'Termin in {v0} verschoben: {v1}': 'Appointment rescheduled in {v0}: {v1}',
     'Termin in {v0} gelöscht – abgesagt': 'Appointment deleted in {v0}; cancelled',
     'Termin abgesagt': 'Appointment cancelled',
     'Termin abgesagt: {v0}': 'Appointment cancelled: {v0}',
@@ -146,7 +147,7 @@ export const ACTIVITY_TEXTS: DataDict = {
     'Terminserie abgesagt (1 Termine)': 'Recurring appointment cancelled (1 appointment)',
     'Terminserie abgesagt (1 Termine): {v0}': 'Recurring appointment cancelled (1 appointment): {v0}',
     // deals and quotes (services/opportunities.ts, deal-lines.ts, quote-engine.ts, modules/payments.ts)
-    'Opportunity „{v0}“ in {v1} / {v2}': 'Deal “{v0}” in {v1} / {v2}',
+    'Opportunity „{v0}“ in {v1} / {v2}': 'Opportunity “{v0}” in {v1} / {v2}',
     '„{v0}“ → {v1}': '“{v0}” → {v1}',
     '„{v0}“ ist jetzt {v1}': '“{v0}” is now {v1}',
     '„{v0}“ ist jetzt {v1} (Grund: {v2})': '“{v0}” is now {v1} (reason: {v2})',
@@ -523,10 +524,10 @@ export const ACTIVITY_TEXTS: DataDict = {
     // appointments (modules/calendars.ts, calendar-connect.ts, rentals.ts, services/appt-series.ts, teamcal-book.ts, modules/wfx-crm.ts)
     'Termin gebucht: {v0}': 'Cita reservada: {v0}',
     'Termin: {v0}': 'Cita: {v0}',
-    'Termin verschoben': 'Cita movida',
-    'Termin verschoben: {v0}': 'Cita movida: {v0}',
-    'Termin verschoben auf {v0}': 'Cita movida al {v0}',
-    'Termin in {v0} verschoben: {v1}': 'Cita movida en {v0}: {v1}',
+    'Termin verschoben': 'Cita reprogramada',
+    'Termin verschoben: {v0}': 'Cita reprogramada: {v0}',
+    'Termin verschoben auf {v0}': 'Cita reprogramada para el {v0}',
+    'Termin in {v0} verschoben: {v1}': 'Cita reprogramada en {v0}: {v1}',
     'Termin in {v0} gelöscht – abgesagt': 'Cita eliminada en {v0}; cancelada',
     'Termin abgesagt': 'Cita cancelada',
     'Termin abgesagt: {v0}': 'Cita cancelada: {v0}',
@@ -540,7 +541,7 @@ export const ACTIVITY_TEXTS: DataDict = {
     'Terminserie abgesagt (1 Termine)': 'Serie de citas cancelada (1 cita)',
     'Terminserie abgesagt (1 Termine): {v0}': 'Serie de citas cancelada (1 cita): {v0}',
     // deals and quotes (services/opportunities.ts, deal-lines.ts, quote-engine.ts, modules/payments.ts)
-    'Opportunity „{v0}“ in {v1} / {v2}': 'Deal «{v0}» en {v1} / {v2}',
+    'Opportunity „{v0}“ in {v1} / {v2}': 'Oportunidad «{v0}» en {v1} / {v2}',
     '„{v0}“ → {v1}': '«{v0}» → {v1}',
     '„{v0}“ ist jetzt {v1}': '«{v0}» está ahora {v1}',
     '„{v0}“ ist jetzt {v1} (Grund: {v2})': '«{v0}» está ahora {v1} (motivo: {v2})',

@@ -64,17 +64,20 @@ export function LanguageMenu({ className = 'side-iconbtn', tip }: { className?: 
   );
 }
 
-/** Login, setup and consent screens: the languages side by side – a bilingual name, so it is found whatever is on screen. */
+/** Login, setup and consent screens: a list of the languages in their own names – labelled in two languages, so it is found whatever is on screen. */
 export function LanguageLinks() {
   const locale = useLocale();
   return (
-    <nav className="lang-links" aria-label="Sprache · Language" /* i18n-ignore (bilingual on purpose) */>
-      {localeNames().map(({ id, name }) => (
-        <button key={id} type="button" lang={id} aria-pressed={id === locale} onClick={() => void chooseLocale(id, false)}>
-          {name}
-        </button>
-      ))}
-    </nav>
+    <label className="lang-links">
+      <Icon name="languages" size={16} />
+      <select value={locale} aria-label="Sprache · Language" /* i18n-ignore (bilingual on purpose) */ onChange={(e) => isLocale(e.target.value) && void chooseLocale(e.target.value, false)}>
+        {localeNames().map(({ id, name }) => (
+          <option key={id} value={id} lang={id}>
+            {name}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
 

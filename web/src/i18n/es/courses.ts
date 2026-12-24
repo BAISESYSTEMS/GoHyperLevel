@@ -456,5 +456,4 @@ export default {
   '{n} Teilnehmer, {done} fertig': { one: '{n} alumno, {done} terminado', other: '{n} alumnos, {done} terminados' },
   'Lernpfad „{title}“ löschen? Die Kurse und die Zugänge bleiben bestehen.': '¿Eliminar la ruta de aprendizaje “{title}”? Los cursos y los accesos se conservan.',
   'Lernpfad gelöscht': 'Ruta de aprendizaje eliminada',
-  '{n} Kurse': { one: '{n} curso', other: '{n} cursos' },
 } satisfies Catalog;

@@ -111,7 +111,7 @@ export function CloudTeam({ me, owner, reload }: { me: CloudMe; owner: boolean; 
                 {m.role === 'owner' ? <Badge tone="blue">{t('Inhaber:in')}</Badge> : <Badge>{t('Mitglied')}</Badge>} {m.invited && <Badge tone="yellow">{t('eingeladen')}</Badge>} {m.hr && m.role !== 'owner' && <Badge tone="purple">{t('Personal')}</Badge>}
                 {!m.all_locations && <span className="muted small"> {t('· {length} Sub-Account(s)', { length: m.locations.length })}</span>}
               </td>
-              <td className="nowrap" style={{ textAlign: 'right' }}>
+              <td className="nowrap" style={{ textAlign: 'end' }}>
                 {owner && m.role !== 'owner' && m.invited && (
                   <button
                     className="btn small secondary"
@@ -363,7 +363,7 @@ export function CloudClients({ me, owner, reload }: { me: CloudMe; owner: boolea
                   <MeterBar label="" m={c.meters.emails} />
                 </td>
                 <td>{c.domain ? <span className="mono">{c.domain}</span> : <span className="muted">–</span>} {c.domain_status && <Badge tone={c.domain_status.status === 'active' ? 'green' : 'yellow'}>{c.domain_status.status === 'active' ? t('HTTPS aktiv') : t('wartet auf DNS')}</Badge>}</td>
-                <td className="nowrap" style={{ textAlign: 'right' }}>
+                <td className="nowrap" style={{ textAlign: 'end' }}>
                   {c.id !== session.locationId && (
                     <button className="btn small secondary" onClick={() => session.switchLocation(c.id)}>
                       {t('Öffnen')}

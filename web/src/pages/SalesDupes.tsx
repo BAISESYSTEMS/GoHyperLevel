@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ApiError, api, d } from '../api';
 import { Badge, Check, Empty, Modal, Spinner, act, navigate, toast, toastError, useLoad } from '../ui';
 import { fmtNumber, useT } from '../i18n';
+import { ltr } from '../i18n/dir';
 
 /**
  * Dubletten-Assistent: doppelte Kontakte finden, beide nebeneinander ansehen, Feld für Feld wählen und zusammenführen – Aktivitäten,
@@ -19,7 +20,7 @@ function Person({ c, keep, onKeep, others }: { c: any; keep: boolean; onKeep?: (
         <a href={`/app/contacts/${c.id}`}>{c.name}</a> {keep && <Badge tone="blue">{t('behalten')}</Badge>}
       </h4>
       <div className="small">{show(c.email)}</div>
-      <div className="small">{show(c.phone)}</div>
+      <div className="small">{show(ltr(c.phone))}</div>
       <div className="small muted">{[c.company, c.city].filter(Boolean).join(' · ') || '–'}</div>
       <div className="small muted">
         {t('angelegt {date}', { date: d(c.created_at) })}
@@ -177,7 +178,7 @@ export function SalesDupes() {
                     onKeep={() => setKeeps({ ...keeps, [g.key]: c.id })}
                     others={
                       c.id !== keepId && (
-                        <button className="btn small" style={{ marginTop: 8, marginLeft: 6 }} onClick={() => setMerge({ keep: keepId, from: c.id })}>
+                        <button className="btn small" style={{ marginTop: 8, marginInlineStart: 6 }} onClick={() => setMerge({ keep: keepId, from: c.id })}>
                           {t('In den behaltenen überführen…')}
                         </button>
                       )

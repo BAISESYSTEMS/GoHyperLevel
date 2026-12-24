@@ -436,7 +436,7 @@ export function BridgeConnect({ cli, onClose }: { cli: 'claude' | 'codex'; onClo
                       {code.code}
                     </div>
                     <div className="aisub-note">
-                      {tx('noch {time} gültig · nur einmal benutzbar', { time: `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` })}
+                      {tx('noch {time}', { time: `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` })} {tx('gültig · nur einmal benutzbar')}
                     </div>
                   </div>
                   <img alt={tx('QR-Code des Koppel-Befehls')} src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(code.qr_svg)}`} />

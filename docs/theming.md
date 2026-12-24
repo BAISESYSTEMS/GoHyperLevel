@@ -231,13 +231,13 @@ and custom report dashboards keep their own arranging.
 
 ## Stil & Fenster
 
-How windows, cards, bars and the background look – independent of the colours (the theme). **Seven presets** set every
-style key at once (*Standard, Minimal, Klassisch, Weich, Glas, Redaktion, Kantig*); colours, density and font size stay.
+How windows, cards, bars and the background look – independent of the colours (the theme). **Eight presets** set every
+style key at once (*Standard, Luftig, Minimal, Klassisch, Weich, Glas, Redaktion, Kantig*); colours, density and font size stay.
 Below them the fine-tuning:
 
 | Key | Values | |
 | --- | --- | --- |
-| `surface` | `standard` · `flat` · `classic` · `soft` · `glass` · `brutal` | the character of cards and windows; `standard` is the look before this feature |
+| `surface` | `standard` · `airy` · `flat` · `classic` · `soft` · `glass` · `brutal` | the character of cards and windows; `standard` is the look before this feature |
 | `radius` · `shadow` · `border` | `auto` + fixed steps | `auto` takes what the surface suggests (`SURFACE_DEFAULTS`) |
 | `typeface` | `system` · `modern` · `humanist` · `geometric` · `rounded` · `serif` · `mono` | font stacks of fonts the systems bring – nothing is downloaded (the CSP allows no font hosts) |
 | `side_style` | `solid` · `floating` · `blend` | floating: a rounded panel with a shadow (from 600 px); blend: the page colours, only a line apart |
@@ -251,6 +251,14 @@ background, translucent for glass), `--font-ui`, `--backdrop --backdrop-size --b
 `html[data-surface|data-side-style|data-header|data-backdrop]` in `look.css` (imported at the top of `theme.css`, so it
 overrides `styles.css` but loses to component rules). A component that draws its own card gets every style for free by
 using these variables. The boot script sets the attributes too, so the first paint has the right shapes.
+
+**Luftig** (`surface: airy`) is the one style that draws parts differently instead of only changing corners and shadows: no
+lines between rows, no boxes inside boxes, tabs and switches as pills, key figures on one shared surface, a top bar of
+plain icons, board columns without a box. Its rules live in `airy.css` (loaded by `store.ts` only while the style is on), keyed on
+`:root[data-surface='airy']`. Fields and quiet buttons are a tint of the text colour (`--field`, 5 %) instead of an
+outline; straight on the page they take the card colour (`--quiet`). `--line` is drawn fainter, and a theme whose page and
+cards share one colour (*Kontrast*) gets a slightly darker page (`lookTokens` in `css.ts`). With "more contrast" in the
+system settings the outlines come back. The Raum-Modus has its own surfaces, so the attribute falls back to `standard` there.
 
 Rules that keep it safe:
 

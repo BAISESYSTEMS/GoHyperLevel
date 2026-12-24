@@ -1,4 +1,5 @@
 import { dataText, localizeErrors, type DataDict, type DataLang } from '../data.js';
+import { UI_INTL } from '../lang.js';
 
 /**
  * Failed subscription payments (billing → payment failures; server/modules/dunning.ts, dunning-billing.ts): what happened in a
@@ -6,6 +7,7 @@ import { dataText, localizeErrors, type DataDict, type DataLang } from '../data.
  * Keys: the German texts in those files; see server/i18n/data.ts.
  */
 export const DUNNING_TEXTS: DataDict = {
+  name: 'DUNNING_TEXTS',
   en: {
     // a payment failed
     'Zahlung braucht eine Bestätigung (z. B. 3-D Secure)': 'The payment needs to be confirmed (e.g. 3-D Secure)',
@@ -94,7 +96,7 @@ const NEXT = /(, nächster )(\d{1,2})\.(\d{1,2})\.(\d{4})$/;
 function eventText(kind: string, detail: string, lang: DataLang): string {
   if (kind === 'access_on' || kind === 'access_off') return detail; // who did it
   if (kind === 'closed') return CLOSED.has(detail) ? dataText(detail, lang, DUNNING_TEXTS) : detail;
-  const de = detail.replace(NEXT, (_, next: string, d: string, m: string, y: string) => next + new Date(Date.UTC(Number(y), Number(m) - 1, Number(d))).toLocaleDateString(lang === 'en' ? 'en-GB' : 'es-ES', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }));
+  const de = detail.replace(NEXT, (_, next: string, d: string, m: string, y: string) => next + new Date(Date.UTC(Number(y), Number(m) - 1, Number(d))).toLocaleDateString(UI_INTL[lang], { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }));
   const own = dataText(de, lang, DUNNING_TEXTS);
   return own === detail && MESSAGES.has(kind) ? localizeErrors({ error: detail }, lang).error : own;
 }

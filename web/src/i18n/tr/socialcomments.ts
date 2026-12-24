@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** Turkish – socialcomments. */
+export default {
+  'Abbrechen': 'Vazgeç',
+  'Antwort veröffentlicht': 'Yanıt yayınlandı',
+  'Antworten': 'Yanıtla',
+  'Ausblenden': 'Gizle',
+  'Ausgeblendet': 'Gizlendi',
+  'Beitrag öffnen': 'Gönderiyi aç',
+  'Einblenden': 'Göster',
+  'Erst oben eine Seite verbinden.': 'Önce yukarıda bir sayfa bağlayın.',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'Facebook ve Instagram (Meta webhook: sayfa “feed”, Instagram “comments”)',
+  'Gespeichert': 'Kaydedildi',
+  'KI-Vorschlag': 'AI önerisi',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': 'Uygulamalar → Nango altında etkin LinkedIn bağlantısı yok.',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': 'Uygulamalar → Nango altında etkin YouTube bağlantısı yok.',
+  'Kommentare im Posteingang': 'Gelen kutusunda yorumlar',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': 'Gönderilerinizin altındaki yorumlar Konuşmalar\'da “Yorumlar” kanalı olarak görünür; herkese açık yanıt, gizleme ve AI önerisiyle.',
+  'LinkedIn-Organisation': 'LinkedIn organizasyonu',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'LinkedIn şirket sayfası (Nango üzerinden, 15 dakikada bir)',
+  'Organisations-ID, z. B. 12345678': 'Organizasyon ID\'si, örn. 12345678',
+  'Schreibe…': 'Yazıyor…',
+  'Sende…': 'Gönderiliyor…',
+  'Wieder sichtbar': 'Yeniden görünür',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube (bir Nango bağlantısı üzerinden, 15 dakikada bir)',
+  'Zuletzt abgerufen {when}': 'Son alım: {when}',
+  'ausgeblendet': 'gizlendi',
+  'Öffentlich antworten': 'Herkese açık yanıtla',
+  'Öffentlich beantwortet {when}': 'Herkese açık yanıtlandı: {when}',
+  'Öffentliche Antwort unter dem Kommentar …': 'Yorumun altında herkese açık yanıt …',
+  'Öffentliche Antwort': 'Herkese açık yanıt',
+} satisfies Catalog;

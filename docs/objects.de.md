@@ -1,4 +1,4 @@
-[English](objects.md) · **Deutsch** · [Español](objects.es.md)
+[English](objects.md) · **Deutsch** · [Español](objects.es.md) · [Français](objects.fr.md) · [Português](objects.pt.md) · [Italiano](objects.it.md) · [Türkçe](objects.tr.md) · [Bahasa Indonesia](objects.id.md) · [हिन्दी](objects.hi.md) · [日本語](objects.ja.md) · [한국어](objects.ko.md) · [العربية](objects.ar.md) · [Українська](objects.uk.md) · [简体中文](objects.zh.md)
 
 # Firmen, eigene Objekte, Verknüpfungen & Lead-Scoring
 

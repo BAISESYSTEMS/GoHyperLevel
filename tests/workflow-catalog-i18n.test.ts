@@ -87,6 +87,13 @@ describe('workflow catalogue in English and Spanish', () => {
     for (const cat of [en, es]) expect([...optionTexts(cat)].filter((s) => GERMAN.test(s))).toEqual([]);
   });
 
+  it('shows the options in the other languages too: translated, else in English, never in German', async () => {
+    const ja = (await t.api.get('/api/workflow-catalog', { 'x-pghl-lang': 'ja' })).data;
+    expect(optionTexts(german)).toContain('Dringend');
+    expect(optionTexts(ja)).toContain('緊急');
+    expect([...optionTexts(ja)].filter((s) => GERMAN.test(s))).toEqual([]);
+  });
+
   it('sends the texts in the language of the web app and German to everyone else', async () => {
     const en = (await t.api.get('/api/workflow-catalog', { 'x-pghl-lang': 'en' })).data;
     const es = (await t.api.get('/api/workflow-catalog', { 'x-pghl-lang': 'es' })).data;

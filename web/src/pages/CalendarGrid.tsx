@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { fmtDate, fmtTime, useT } from '../i18n';
+import { isBack, pageDir } from '../i18n/dir';
 import { clamp, hm, layout, snap, zoned, type Appt } from './calview-model';
 
 /**
@@ -108,7 +109,7 @@ export function TimeGrid({
   const move = (e: React.PointerEvent) => {
     if (!drag) return;
     const dMin = snap((e.clientY - drag.y) / PX_PER_MIN, SNAP);
-    const dCol = drag.mode === 'move' && !lockColumns ? clamp(Math.round((e.clientX - drag.x) / colWidth()), -drag.col, columns.length - 1 - drag.col) : 0;
+    const dCol = drag.mode === 'move' && !lockColumns ? clamp(Math.round((pageDir() * (e.clientX - drag.x)) / colWidth()), -drag.col, columns.length - 1 - drag.col) : 0;
     const moved = drag.moved || Math.abs(e.clientY - drag.y) > 4 || Math.abs(e.clientX - drag.x) > 6;
     if (dMin !== drag.dMin || dCol !== drag.dCol || moved !== drag.moved) setDrag({ ...drag, dMin, dCol, moved });
   };
@@ -130,7 +131,7 @@ export function TimeGrid({
     e.preventDefault();
     e.stopPropagation();
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      if (!lockColumns) onKeyMove(it.appt, col, 'day', e.key === 'ArrowLeft' ? -1 : 1);
+      if (!lockColumns) onKeyMove(it.appt, col, 'day', isBack(e.key) ? -1 : 1);
       return;
     }
     onKeyMove(it.appt, col, e.shiftKey ? 'resize' : 'move', e.key === 'ArrowUp' ? -SNAP : SNAP);
@@ -161,7 +162,7 @@ export function TimeGrid({
                   <div key={c.key} className="cv-allday-col">
                     {c.allDay.map((x) =>
                       x.onClick ? (
-                        <button key={x.key} type="button" className={`cv-chip ${x.kind}${x.done ? ' done' : ''}`} onClick={x.onClick} title={x.label} style={x.color ? { borderLeft: `3px solid ${x.color}` } : undefined}>
+                        <button key={x.key} type="button" className={`cv-chip ${x.kind}${x.done ? ' done' : ''}`} onClick={x.onClick} title={x.label} style={x.color ? { borderInlineStart: `3px solid ${x.color}` } : undefined}>
                           {x.label}
                         </button>
                       ) : (

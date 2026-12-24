@@ -93,7 +93,7 @@ export function FinaliseModal({ inv, onClose, onDone, send, email }: { inv: any;
   };
   return (
     <Modal
-      title={inv.kind === 'credit_note' ? (send ? tx('Gutschrift festschreiben und senden') : tx('Gutschrift festschreiben')) : send ? tx('Rechnung festschreiben und senden') : tx('Rechnung festschreiben')}
+      title={send ? `${inv.kind === 'credit_note' ? tx('Gutschrift') : tx('Rechnung')} ${tx('festschreiben und senden')}` : inv.kind === 'credit_note' ? tx('Gutschrift festschreiben') : tx('Rechnung festschreiben')}
       onClose={onClose}
       footer={
         <>
@@ -120,7 +120,7 @@ export function FinaliseModal({ inv, onClose, onDone, send, email }: { inv: any;
             ) : null}{' '}
             {tx('– fortlaufend und ohne Lücken.')} {send && email ? <>{tx('Danach geht sie per E-Mail an')} <strong>{email}</strong>. </>: null}{tx('Danach gilt:')}
           </p>
-          <ul className="small" style={{ paddingLeft: 18 }}>
+          <ul className="small" style={{ paddingInlineStart: 18 }}>
             <li>{tx('Positionen, Beträge, Kundendaten und Steuerbehandlung sind gesperrt (nur Hinweistext und Fälligkeit bleiben änderbar).')}</li>
             <li>{tx('Eine Prüfsumme (SHA-256) und eine Momentaufnahme halten den Stand fest.')}</li>
             <li>{tx('Löschen geht nicht mehr – korrigieren kannst du nur mit einer Stornorechnung oder Gutschrift.')}</li>
@@ -128,7 +128,7 @@ export function FinaliseModal({ inv, onClose, onDone, send, email }: { inv: any;
           {p.errors.length > 0 && (
             <div className="notice-warn">
               <strong>{tx('Das fehlt noch:')}</strong>
-              <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>
+              <ul style={{ margin: '6px 0 0', paddingInlineStart: 18 }}>
                 {p.errors.map((e: string) => (
                   <li key={e}>{e}</li>
                 ))}
@@ -138,7 +138,7 @@ export function FinaliseModal({ inv, onClose, onDone, send, email }: { inv: any;
           {p.warnings.length > 0 && (
             <div className="notice-warn">
               <strong>{p.strict ? tx('Pflichtangaben fehlen (strenge Prüfung ist an):') : tx('Bitte prüfen:')}</strong>
-              <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>
+              <ul style={{ margin: '6px 0 0', paddingInlineStart: 18 }}>
                 {p.warnings.map((e: string) => (
                   <li key={e}>{e}</li>
                 ))}
@@ -255,7 +255,7 @@ export function CreditNoteModal({ inv, onClose }: { inv: any; onClose: () => voi
             <th>{tx('Position')}</th>
             <th style={{ width: 90 }}>{tx('Menge')}</th>
             <th style={{ width: 120 }}>{tx('Preis netto (€)')}</th>
-            <th style={{ width: 100, textAlign: 'right' }}>{tx('Netto')}</th>
+            <th style={{ width: 100, textAlign: 'end' }}>{tx('Netto')}</th>
           </tr>
         </thead>
         <tbody>
@@ -271,12 +271,12 @@ export function CreditNoteModal({ inv, onClose }: { inv: any; onClose: () => voi
               <td>
                 <Input value={r.price} onChange={(v) => set(i, { price: v, take: true })} inputMode="decimal" />
               </td>
-              <td style={{ textAlign: 'right' }}>{money(Math.round(Number(r.qty) * toCents(r.price)), inv.currency)}</td>
+              <td style={{ textAlign: 'end' }}>{money(Math.round(Number(r.qty) * toCents(r.price)), inv.currency)}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      <p style={{ textAlign: 'right' }}>
+      <p style={{ textAlign: 'end' }}>
         {tx('Gutschrift netto {v0} · brutto', { v0: money(net, inv.currency) })} <strong>{money(gross, inv.currency)}</strong>
         {gross > left && <span className="error"> {tx('– mehr als noch gutschreibbar')}</span>}
       </p>
@@ -363,7 +363,7 @@ export function PaymentsBox({ inv, onChanged }: { inv: any; onChanged: (r: any) 
                 {r.kind === 'skonto' ? tx('Skonto') : r.kind === 'reversal' ? tx('zurückgenommen') : r.method || tx('Zahlung')}
                 {r.note && r.kind !== 'reversal' ? <span className="muted"> · {r.note}</span> : null}
               </td>
-              <td style={{ textAlign: 'right' }}>{money(r.amount_cents, inv.currency)}</td>
+              <td style={{ textAlign: 'end' }}>{money(r.amount_cents, inv.currency)}</td>
               <td style={{ width: 30 }}>
                 {r.kind === 'payment' && !reverted.has(r.id) && inv.status !== 'void' && (
                   <button
@@ -559,7 +559,7 @@ export function DocsBox({ inv }: { inv: any }) {
         <p className="small muted" style={{ marginBottom: 0 }}>
           {tx('Archiviert (unveränderlich, Aufbewahrung bis {v0}):', { v0: d(inv.archive[0].retention_until) })}
           {(inv.archive as any[]).map((a) => (
-            <a key={a.id} href={`${base}/documents/${a.id}/download?locationId=${loc()}`} title={tx('SHA-256 {sha256}', { sha256: String(a.sha256) })} style={{ marginRight: 8 }}>
+            <a key={a.id} href={`${base}/documents/${a.id}/download?locationId=${loc()}`} title={tx('SHA-256 {sha256}', { sha256: String(a.sha256) })} style={{ marginInlineEnd: 8 }}>
               {a.kind === 'pdf' ? 'PDF' : a.kind === 'zugferd' ? 'ZUGFeRD' : a.kind === 'xrechnung-ubl' ? tx('UBL') : tx('CII')} {d(a.created_at)}
             </a>
           ))}

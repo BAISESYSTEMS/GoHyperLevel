@@ -1,5 +1,3 @@
-import { makeTranslator } from './translate.js';
-
 /**
  * Spanish for the messages the server sends when it refuses something (`{ error: … }`), and for the field names its
  * checks put into them ("Betreff fehlt" → "Falta el asunto"). core/app.ts translates every error answer for requests
@@ -2175,7 +2173,7 @@ export const ERRORS_ES: Record<string, string> = {
   "Die Abuse-Adresse ist ungültig": "La dirección de abuso no es válida",
   "Support-E-Mail ist ungültig": "El correo electrónico de soporte no es válido",
   "Das Konto ist schreibgeschützt – bitte zuerst die Zahlung erledigen oder ein Abo abschließen.": "La cuenta es de solo lectura – primero realiza el pago o contrata una suscripción.",
-  "{v0} ist für {v1} Nutzer. Für mehr Nutzer wechsle auf Cloud Team & Company – ohne Gebühr pro Nutzer.": "{v0} es para {v1} usuarios. Para más usuarios, cambia a Growth – sin cuota por usuario.",
+  "{v0} ist für {v1} Nutzer. Für mehr Nutzer wechsle auf Cloud Team & Company – ohne Gebühr pro Nutzer.": "{v0} es para {v1} usuarios. Para más usuarios, cambia a Cloud Team & Company – sin cuota por usuario.",
   "Diese E-Mail-Adresse hat schon ein Konto": "Esta dirección de correo electrónico ya tiene una cuenta",
   "Bitte mindestens einen Sub-Account auswählen": "Selecciona al menos una subcuenta",
   "Nutzer nicht gefunden": "Usuario no encontrado",
@@ -3408,10 +3406,10 @@ export const ERRORS_ES: Record<string, string> = {
   "Jede Antwortmöglichkeit braucht einen Text": "Cada opción de respuesta necesita un texto",
   "„{v0}“: Kalender nicht gefunden": "«{v0}»: calendario no encontrado",
   "Befehle gibt es nur mit Anmeldung": "Los comandos solo existen con inicio de sesión",
-  "Bitte einen Titel angeben, z. B. „/aufgabe Angebot schicken morgen @Anna“": "Indica un título, p. ej. «/tarea Enviar presupuesto mañana @Anna»",
+  "Bitte einen Titel angeben, z. B. „/aufgabe Angebot schicken morgen @Anna“": "Indica un título, p. ej. «/aufgabe Enviar presupuesto mañana @Anna»",
   "Der Titel ist zu lang (höchstens 300 Zeichen)": "El título es demasiado largo (máximo 300 caracteres)",
   "Dafür fehlt das Recht „Kontakte & Aufgaben“": "Para esto falta el permiso «Contactos y tareas»",
-  "Bitte einen Namen, eine E-Mail-Adresse oder Telefonnummer angeben, z. B. „/kontakt Müller“": "Indica un nombre, una dirección de correo electrónico o un número de teléfono, p. ej. «/contacto Pérez»",
+  "Bitte einen Namen, eine E-Mail-Adresse oder Telefonnummer angeben, z. B. „/kontakt Müller“": "Indica un nombre, una dirección de correo electrónico o un número de teléfono, p. ej. «/kontakt Pérez»",
   "Kein Kontakt zu „{v0}“ gefunden": "No se ha encontrado ningún contacto para «{v0}»",
   "Der HyperLevel Agent ist auf diesem Server nicht verfügbar": "El agente de HyperLevel no está disponible en este servidor",
   "Die Frage ist zu lang (höchstens 4000 Zeichen)": "La pregunta es demasiado larga (máximo 4000 caracteres)",
@@ -5412,6 +5410,3 @@ export const ERRORS_ES: Record<string, string> = {
   "Office (Dokumente, Tabellen, Präsentationen, PDF)": "Office (documentos, hojas de cálculo, presentaciones, PDF)",
   "Einstellungen des Sub-Accounts": "Configuración de la subcuenta",
 };
-
-/** The Spanish text of a German error message; unknown messages stay as they are. */
-export const errorTextEs = makeTranslator(ERRORS_ES);

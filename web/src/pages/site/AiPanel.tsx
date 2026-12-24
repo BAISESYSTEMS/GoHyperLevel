@@ -2,9 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from '../../icons';
 import { api } from '../../api';
 import { Spinner, Textarea, act, toast, useLoad } from '../../ui';
-import { fmtDateTime, useT } from '../../i18n';
+import { fmtDateTime, isLocale, useT } from '../../i18n';
 import type { Block } from './model';
-import { Bubble, Chips, CostLine, DiffList, Preview, RadioCards, Working, useAiStatus, usd, type Estimate, type SectionDiff } from './ai-kit';
+import { Bubble, Chips, CostLine, DiffList, LanguagePick, Preview, RadioCards, Working, useAiStatus, usd, type Estimate, type SectionDiff } from './ai-kit';
 
 /**
  * The page builder's AI side panel (chat-first, like HighLevel): a greeting, suggestion chips, radio cards for scope, du/Sie,
@@ -40,7 +40,7 @@ export function SiteAiPanel({ page, blocks, selId, onApply, onClose }: { page: a
   const section = useMemo(() => sectionOf(blocks, selId), [blocks, selId]);
   const [scope, setScope] = useState<'section' | 'page'>(section ? 'section' : 'page');
   const [address, setAddress] = useState('du');
-  const [language, setLanguage] = useState<string>(page.layout?.lang === 'en' || page.layout?.lang === 'es' ? page.layout.lang : 'de');
+  const [language, setLanguage] = useState<string>(isLocale(page.layout?.lang) ? page.layout.lang : 'de');
   const [tone, setTone] = useState('freundlich');
   const [text, setText] = useState('');
   const [busy, setBusy] = useState('');
@@ -78,9 +78,8 @@ export function SiteAiPanel({ page, blocks, selId, onApply, onClose }: { page: a
     else if (el && (msgs.length || busy)) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
   }, [msgs.length, busy, proposal]);
 
-  // the page languages the AI writes in (the server says which); one it does not know (yet) falls back to German
-  const languageTitles: Record<string, string> = { de: t('Deutsch'), en: t('Englisch'), es: t('Spanisch') };
-  const languages = (status.data?.options.languages ?? ['de', 'en']).filter((l) => languageTitles[l]);
+  // the page languages the AI writes in (the server says which); one it does not know falls back to German
+  const languages = status.data?.options.languages ?? ['de', 'en'];
   const lang = languages.includes(language) ? language : 'de';
   const brief = { address, language: lang, tone };
   const say = (m: Msg) => setMsgs((list) => [...list, m]);
@@ -171,7 +170,7 @@ export function SiteAiPanel({ page, blocks, selId, onApply, onClose }: { page: a
             <details>
               <summary className="small">{t('Ton, Anrede und Sprache')}</summary>
               <RadioCards name="ai-addr" label={t('Anrede')} small value={address} onChange={setAddress} options={[{ value: 'du', title: t('Du') }, { value: 'sie', title: t('Sie') }]} />
-              <RadioCards name="ai-language" label={t('Sprache')} small value={lang} onChange={setLanguage} options={languages.map((l) => ({ value: l, title: languageTitles[l] }))} />
+              <LanguagePick value={lang} onChange={setLanguage} only={languages} />
               <RadioCards name="ai-tone2" label={t('Ton')} small value={tone} onChange={setTone} options={[{ value: 'freundlich', title: t('Freundlich') }, { value: 'professionell', title: t('Professionell') }, { value: 'locker', title: t('Locker') }, { value: 'premium', title: t('Premium') }]} />
             </details>
             {msgs.map((m, i) => (

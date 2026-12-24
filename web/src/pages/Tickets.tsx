@@ -9,6 +9,7 @@ import { MoveMenu } from '../xr/MoveMenu';
 import { getLocale, intlLocale, useT, tr } from '../i18n';
 import { SOURCE_LOCALE } from '../i18n/registry';
 import { SortableGrid } from '../sortable/Sortable';
+import { ltr } from '../i18n/dir';
 
 // --- shared bits --------------------------------------------------------------------------------
 
@@ -107,7 +108,7 @@ function ContactPicker({ value, label, onChange }: { value: string; label?: stri
       <Input value={q} onChange={setQ} placeholder={t('Name, E-Mail oder Telefon…')} />
       {found.map((c) => (
         <button type="button" key={c.id} className="picker-row" onClick={() => (onChange(c.id, name(c)), setQ(''))}>
-          {name(c)} <span className="muted small">{c.email || c.phone}</span>
+          {name(c)} <span className="muted small">{c.email || ltr(c.phone)}</span>
         </button>
       ))}
     </div>
@@ -436,7 +437,7 @@ function TicketList() {
                       {tk.category ? ` · ${tk.category}` : ''}
                       {tk.source ? ` · ${t(tk.source)}` : ''}
                       {tk.tags.slice(0, 3).map((x: string) => (
-                        <span key={x} className="tag" style={{ marginLeft: 6 }}>
+                        <span key={x} className="tag" style={{ marginInlineStart: 6 }}>
                           {x}
                         </span>
                       ))}

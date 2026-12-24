@@ -50,7 +50,7 @@ export function BankTab({ accounts, onChange }: { accounts: any[]; onChange: () 
             </button>
           ))}
         </div>
-        <div style={{ width: 200, marginLeft: 'auto' }}>
+        <div style={{ width: 200, marginInlineStart: 'auto' }}>
           <Input value={q} onChange={setQ} placeholder={tx('Suchen …')} />
         </div>
       </div>
@@ -91,7 +91,7 @@ export function BankTab({ accounts, onChange }: { accounts: any[]; onChange: () 
                       </div>
                     )}
                   </td>
-                  <td style={{ whiteSpace: 'nowrap', textAlign: 'right' }}>
+                  <td style={{ whiteSpace: 'nowrap', textAlign: 'end' }}>
                     {['open', 'matched'].includes(t.status) && (
                       <>
                         {t.match && (
@@ -154,7 +154,7 @@ function PickModal({ txn, onClose, onDone }: { txn: any; onClose: () => void; on
                     <div className="muted small">{c.party}</div>
                   </td>
                   <td className="num">{money(c.amount_cents)}</td>
-                  <td style={{ textAlign: 'right' }}>
+                  <td style={{ textAlign: 'end' }}>
                     <button className="btn small" onClick={async () => (await act(() => api.post(`/api/accounting/bank/txns/${txn.id}/confirm`, { kind: c.kind, id: c.id }), tx('Gebucht'))) && onDone()}>
                       {tx('Zuordnen')}
                     </button>
@@ -323,7 +323,7 @@ function GroupRows({ label, cents, accounts }: { label: string; cents: number; a
       {open &&
         accounts.map((a) => (
           <tr key={a.account}>
-            <td className="mono" style={{ paddingLeft: 28 }}>{a.account}</td>
+            <td className="mono" style={{ paddingInlineStart: 28 }}>{a.account}</td>
             <td>{a.name}</td>
             <td className="num">{money(a.cents)}</td>
           </tr>
@@ -652,7 +652,7 @@ export function ExportTab({ st, onChange }: { st: any; onChange: () => void }) {
           >
             <Icon name="lock" /> {through ? tx('Bis {v0}/{v1} festschreiben', { v0: through.slice(5), v1: through.slice(0, 4) }) : tx('Monat wählen')}
           </button>
-          <span className="muted small" style={{ marginLeft: 10 }}>{lockedCount} {tx('von 12 Monaten {year} sind festgeschrieben.', { year })}</span>
+          <span className="muted small" style={{ marginInlineStart: 10 }}>{lockedCount} {tx('von 12 Monaten {year} sind festgeschrieben.', { year })}</span>
         </div>
       </div>
     </>
@@ -683,7 +683,7 @@ export function AccountsTab({ onChange }: { onChange: () => void }) {
             <Select value={type} onChange={setType} placeholder={tx('Alle')} options={Object.entries(A_TYPE).map(([k, v]) => [k, tx(v)] as [string, string])} />
           </Field>
         </div>
-        <div style={{ marginLeft: 'auto', marginBottom: 12 }}>
+        <div style={{ marginInlineStart: 'auto', marginBottom: 12 }}>
           <button className="btn" onClick={() => setAdd(true)}>
             {tx('Konto anlegen')}
           </button>

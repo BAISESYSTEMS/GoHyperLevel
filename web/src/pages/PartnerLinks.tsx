@@ -208,7 +208,7 @@ export function PartnerLinks() {
                     <td data-label={t('Klicks')} className="num">
                       <b>{r.clicks}</b>
                       {r.partner_clicks > 0 && <div className="muted small">{t('{partner_clicks} als Partner-Link', { partner_clicks: r.partner_clicks })}</div>}
-                      {r.last_click_on && <div className="muted small">{t('zuletzt {v0}', { v0: d(r.last_click_on) })}</div>}
+                      {r.last_click_on && <div className="muted small">{t('zuletzt {date}', { date: d(r.last_click_on) })}</div>}
                     </td>
                   </tr>
                 );

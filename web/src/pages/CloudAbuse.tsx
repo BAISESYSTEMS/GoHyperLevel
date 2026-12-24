@@ -110,7 +110,7 @@ function ReportModal({ report, onClose, onSaved, onAction }: { report: Report; o
         <Badge tone="red">{t(report.category_label)}</Badge> <span className="muted small">{dt(report.created_at)}</span>
       </p>
       <Field label={t('Adressen')}>
-        <ul style={{ margin: 0, paddingLeft: 18 }}>
+        <ul style={{ margin: 0, paddingInlineStart: 18 }}>
           {report.urls.map((u) => (
             <li key={u}>
               <code>{u}</code>

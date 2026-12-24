@@ -86,7 +86,7 @@ function Diff({ diff, workflow, label }: { diff: any; workflow: any; label: Retu
           const depth = Math.floor(s.path.split('/').length / 2);
           const [tag, tone] = TAG[s.status];
           return (
-            <div key={s.id} style={{ marginLeft: depth * 22 }}>
+            <div key={s.id} style={{ marginInlineStart: depth * 22 }}>
               <Item tone={s.status === 'added' ? 'ok' : s.status === 'changed' ? 'warn' : undefined} side={tag ? <Badge tone={tone}>{t(tag)}</Badge> : undefined}>
                 <strong>{t(s.label)}</strong>
                 {detail(s.after, names) && <div className="cr-sub">{detail(s.after, names)}</div>}

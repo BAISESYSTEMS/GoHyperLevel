@@ -282,5 +282,5 @@ export default {
   'Tag': 'Day',
   'keine': 'none',
   'alle': 'all',
-  'zuletzt {v0}': 'last seen {v0}',
+  'zuletzt {date}': 'last {date}',
 } satisfies Catalog;

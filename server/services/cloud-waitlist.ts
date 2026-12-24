@@ -1,3 +1,4 @@
+import { LANDING_LANGS, langHome } from './landing/langs.js';
 import { escapeHtml as h } from '../core/template.js';
 import type { PlanKey } from './cloud.js';
 
@@ -248,8 +249,8 @@ export function parseWaitlist(body: Record<string, unknown>, o: { needName?: boo
 export const isBot = (body: Record<string, unknown>) => !!String(body.website ?? '').trim() || !!String(body._hp ?? '').trim();
 
 /** Pages the form may send the visitor back to (no open redirect): the landing pages and the cloud pages. */
-export const WL_BACK = ['/', '/de', '/cloud', '/start'] as const;
-export const safeBack = (v: unknown): string => (WL_BACK as readonly string[]).includes(String(v ?? '')) ? String(v) : '/';
+export const WL_BACK: readonly string[] = [...LANDING_LANGS.map(langHome), '/cloud', '/start'];
+export const safeBack = (v: unknown): string => WL_BACK.includes(String(v ?? '')) ? String(v) : '/';
 /** Where a form post lands afterwards: the page it came from, with the result, scrolled to the form. */
 export function backUrl(back: string, state: WlState, lang: WlLang): string {
   const page = safeBack(back);

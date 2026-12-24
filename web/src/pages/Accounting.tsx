@@ -453,7 +453,7 @@ function Entries({ accounts, lockedThrough }: { accounts: any[]; lockedThrough: 
             <Select value={source} onChange={setSource} placeholder={tx('Alle')} options={Object.entries(SOURCES).filter(([k]) => k !== 'storno').map(([k, v]) => [k, tx(v)] as [string, string])} />
           </Field>
         </div>
-        <div style={{ marginLeft: 'auto', marginBottom: 12, display: 'flex', gap: 8 }}>
+        <div style={{ marginInlineStart: 'auto', marginBottom: 12, display: 'flex', gap: 8 }}>
           <a className="btn secondary" data-tour="acc-journal-csv" href={dlHref('/api/accounting/reports/journal.csv', { from, to })}>
             <Icon name="download" /> {tx('Journal (CSV)')}
           </a>
@@ -512,7 +512,7 @@ function Entries({ accounts, lockedThrough }: { accounts: any[]; lockedThrough: 
       ) : (
         <Empty>{tx('Keine Buchungen im Zeitraum.')}</Empty>
       )}
-      {list.data && list.data.total > rows.length && <p className="muted small">{tx('{n} von {total} Buchungen – Zeitraum oder Suche eingrenzen.', { n: rows.length, total: list.data.total })}</p>}
+      {list.data && list.data.total > rows.length && <p className="muted small">{tx('{n} von {total}', { n: rows.length, total: list.data.total })} {tx('Buchungen – Zeitraum oder Suche eingrenzen.')}</p>}
       {modal?.kind === 'new' && <NewEntry accounts={accounts} lockedThrough={lockedThrough} onClose={() => setModal(undefined)} onDone={done} />}
       {modal?.kind === 'view' && <EntryView entry={modal.entry} accounts={accounts} onClose={() => setModal(undefined)} />}
       {modal?.kind === 'storno' && <StornoModal entry={modal.entry} onClose={() => setModal(undefined)} onDone={done} />}

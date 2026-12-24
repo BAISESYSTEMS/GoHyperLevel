@@ -214,10 +214,10 @@ export function LearningPaths() {
               <h3>{p.title}</h3>
               <div className="cd-badges">
                 <Badge tone={p.status === 'published' ? 'green' : 'gray'}>{p.status === 'published' ? t('Veröffentlicht') : t('Entwurf')}</Badge>
-                <Badge>{t.plural(p.items.length, { one: '{n} Kurs', other: '{n} Kurse' })}</Badge>
+                <Badge>{p.items.length} {p.items.length === 1 ? t('Kurs') : t('Kurse')}</Badge>
                 {p.sequential && <Badge tone="blue">{t('der Reihe nach')}</Badge>}
               </div>
-              <ol className="muted small" style={{ margin: 0, paddingLeft: 18 }}>
+              <ol className="muted small" style={{ margin: 0, paddingInlineStart: 18 }}>
                 {p.items.map((i) => (
                   <li key={i.course_id}>{i.title}</li>
                 ))}

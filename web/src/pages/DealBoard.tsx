@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { amount, api } from '../api';
 import { useT } from '../i18n';
+import { isBack, isForward, pageDir } from '../i18n/dir';
 import { useSession } from '../session';
 import { TagChips } from '../tag-chip';
 import { act, Badge, Modal, pressable } from '../ui';
@@ -9,6 +10,7 @@ import { publishSelection } from '../xr/selection';
 import { closeInfo, LOST_TEXT, sums } from './deal-kit';
 import './deals.css';
 import { DealSmartChips } from './DealSmartTags';
+import { ltr } from '../i18n/dir';
 
 /**
  * The pipeline board (Kanban) with the comfort of HighLevel: coloured stage headers (dot + top border) with the number of deals
@@ -113,16 +115,16 @@ function Resizer({ name, width, onChange }: { name: string; width: number; onCha
     e.currentTarget.setPointerCapture(e.pointerId);
     start.current = { x: e.clientX, w: width };
   };
-  const move = (e: PointerEvent<HTMLDivElement>) => start.current && onChange(start.current.w + e.clientX - start.current.x, false);
+  const move = (e: PointerEvent<HTMLDivElement>) => start.current && onChange(start.current.w + pageDir() * (e.clientX - start.current.x), false);
   const up = (e: PointerEvent<HTMLDivElement>) => {
     if (!start.current) return;
-    onChange(start.current.w + e.clientX - start.current.x, true);
+    onChange(start.current.w + pageDir() * (e.clientX - start.current.x), true);
     start.current = null;
   };
   const key = (e: KeyboardEvent<HTMLDivElement>) => {
     const step = e.shiftKey ? 60 : 20;
-    if (e.key === 'ArrowLeft') (e.preventDefault(), onChange(width - step, true));
-    else if (e.key === 'ArrowRight') (e.preventDefault(), onChange(width + step, true));
+    if (isBack(e.key)) (e.preventDefault(), onChange(width - step, true));
+    else if (isForward(e.key)) (e.preventDefault(), onChange(width + step, true));
     else if (e.key === 'Home' || e.key === 'Escape') (e.preventDefault(), onChange(null, true));
   };
   return (
@@ -156,7 +158,7 @@ export function DealCard({ o, pipeline, onOpen, onMove }: { o: any; pipeline: an
         <span className="v">{amount(o.value, o.currency)}</span>
         {o.status !== 'open' && <Badge tone={o.status === 'won' ? 'green' : 'red'}>{LOST_TEXT[o.status] ? t(LOST_TEXT[o.status]) : o.status}</Badge>}
       </div>
-      <div className="muted small">{o.email || o.phone}</div>
+      <div className="muted small">{o.email || ltr(o.phone)}</div>
       {o.status === 'open' && <DealSmartChips dealId={o.id} pipelineId={pipeline.id} />}
       {o.contact_tags?.length > 0 && (
         <div className="deal-tags">

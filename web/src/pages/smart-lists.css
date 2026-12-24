@@ -1,5 +1,5 @@
-/* Contacts page (pages/SmartLists.tsx): with no contact open the list uses the whole width and shows every chosen column –
-   the side-by-side split of web/src/ios/ios.css only applies while a contact is open (class md-full-list from main.tsx). */
+/* Contacts (pages/SmartLists.tsx) and Aufgaben (pages/Tasks.tsx): with nothing open the list uses the whole width and shows every chosen column –
+   the side-by-side split of web/src/ios/ios.css only applies while a record is open (class md-full-list from main.tsx and Tasks.tsx). */
 @container (min-width: 760px) {
   .md-wrap.md-full-list > .md { display: block; }
   .md-wrap.md-full-list > .md > .md-detail { display: none !important; }

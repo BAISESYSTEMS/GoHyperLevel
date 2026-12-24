@@ -81,8 +81,8 @@ function websites(app: App, locs: Loc[]) {
   let down = 0;
   if (!has(app, 'project_checks')) return { up, down };
   for (const l of locs) {
-    const last = app.db.get('SELECT ok FROM project_checks WHERE location_id = ? ORDER BY at DESC LIMIT 1', l.id);
-    if (!last) continue;
+    const last = app.db.get("SELECT ok FROM project_checks WHERE location_id = ? AND NOT EXISTS (SELECT 1 FROM project_profiles p WHERE p.location_id = project_checks.location_id AND json_extract(p.data, '$.monitor') = 0) ORDER BY at DESC LIMIT 1", l.id);
+    if (!last) continue; // never checked, or the check is switched off
     if (last.ok) up++;
     else down++;
   }
@@ -480,7 +480,7 @@ export function projects(app: App, ctx: Ctx) {
     } catch {
       /* ignore */
     }
-    const last = checks ? app.db.get('SELECT at, ok, ms FROM project_checks WHERE location_id = ? ORDER BY at DESC LIMIT 1', l.id) : undefined;
+    const last = checks && data.monitor !== false ? app.db.get('SELECT at, ok, ms FROM project_checks WHERE location_id = ? ORDER BY at DESC LIMIT 1', l.id) : undefined;
     const claude = Array.isArray(data.claude_sessions) ? data.claude_sessions.find((c: any) => c?.url)?.url : undefined;
     const s = stats.get(l.id);
     return {

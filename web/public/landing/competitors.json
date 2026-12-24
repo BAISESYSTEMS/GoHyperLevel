@@ -51,7 +51,7 @@
      "notes": "Unlimited sub-accounts, rebilling of phone/email without markup, basic API"
     },
     {
-     "plan": "Agency Pro",
+     "plan": "Founder",
      "price_month": 497,
      "currency": "USD",
      "notes": "SaaS mode, rebilling with markup, advanced API"
@@ -671,7 +671,7 @@
       },
       "highlevel": {
        "v": "yes",
-       "note": "Unlimited 297 $/Monat (unbegrenzt Sub-Accounts); SaaS-Modus erst in Agency Pro 497 $/Monat",
+       "note": "Unlimited 297 $/Monat (unbegrenzt Sub-Accounts); SaaS-Modus erst in Founder 497 $/Monat",
        "source": "https://www.gohighlevel.com/pricing"
       },
       "hubspot": {
@@ -738,7 +738,7 @@
       },
       "highlevel": {
        "v": "yes",
-       "note": "White-Label der Desktop-Web-App laut FAQ (Plan nicht genannt, ab 97 $); White-Label-Mobile-App im Store +497 $/Monat, gebrandete Kundenportal-App +49 $/Monat je Sub-Account",
+       "note": "White-Label der Desktop-Web-App ab Unlimited 297 $/Monat; White-Label-Mobile-App im Store +497 $/Monat, gebrandete Kundenportal-App +49 $/Monat je Sub-Account",
        "source": "https://www.gohighlevel.com/pricing"
       },
       "hubspot": {
@@ -4204,7 +4204,7 @@
       },
       "highlevel": {
        "v": "yes",
-       "note": "Nur in Agency Pro (497 $/Monat): SaaS-Modus, Rebilling mit Aufschlag",
+       "note": "Nur in Founder (497 $/Monat): SaaS-Modus, Rebilling mit Aufschlag",
        "source": "https://www.gohighlevel.com/pricing"
       },
       "hubspot": {
@@ -4345,7 +4345,7 @@
       },
       "highlevel": {
        "v": "yes",
-       "note": "Basic API ab Unlimited, Advanced API in Agency Pro (Starter-Liste ohne API)",
+       "note": "Basic API ab Unlimited, Advanced API in Founder (Starter-Liste ohne API)",
        "source": "https://www.gohighlevel.com/pricing"
       },
       "hubspot": {

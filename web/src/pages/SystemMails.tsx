@@ -28,7 +28,7 @@ export function SystemMailsCard() {
                 {t(m.label)} {m.custom ? <Badge tone="blue">{t('eigener Text')}</Badge> : <Badge>{t('Standard')}</Badge>}
                 {m.updated_at && <div className="muted small">{dt(m.updated_at)}</div>}
               </td>
-              <td style={{ textAlign: 'right' }}>
+              <td style={{ textAlign: 'end' }}>
                 <div className="actions" style={{ justifyContent: 'flex-end' }}>
                   <button className="btn small secondary" onClick={() => setEdit({ ...m, subject: m.subject || m.default_subject, body: m.body || m.default_body })}>
                     {t('Anpassen')}

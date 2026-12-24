@@ -1,4 +1,4 @@
-[English](team-chat.md) · **Español**
+[English](team-chat.md) · **Español** · [Français](team-chat.fr.md) · [Português](team-chat.pt.md) · [Italiano](team-chat.it.md) · [Türkçe](team-chat.tr.md) · [Bahasa Indonesia](team-chat.id.md) · [हिन्दी](team-chat.hi.md) · [日本語](team-chat.ja.md) · [한국어](team-chat.ko.md) · [العربية](team-chat.ar.md) · [Українська](team-chat.uk.md) · [简体中文](team-chat.zh.md)
 
 <a id="team-chat--talk-to-your-team-inside-hyperlevel"></a>
 # Chat del equipo: habla con tu equipo dentro de HyperLevel

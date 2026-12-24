@@ -528,13 +528,16 @@ export function registerIconPack(id: string, defs: PackDef) {
 }
 const snapshot = () => `${activePack}:${packVersion}`;
 
+/** Icons of the solid pack that point sideways: mirrored on right-to-left pages (rtl.css; the outline icons carry their name as a class). */
+const SIDEWAYS = new Set<string>(['telegram', 'send', 'move', 'undo', 'redo', 'backspace', 'external', 'logout', 'list', 'panelClose', 'panelOpen', 'boards'] satisfies IconName[]);
+
 export function Icon({ name, size = 16, ...rest }: { name: IconName } & Omit<LucideProps, 'ref'>) {
   useSyncExternalStore(subscribe, snapshot);
   const markup = packs[activePack]?.[name];
   if (markup) {
     const { className, style, color } = rest;
     // Static markup from our own pack file (theme/packs/*.ts), never user input.
-    return <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true" className={`ico ico-solid${className ? ` ${className}` : ''}`} style={color ? { ...style, color } : style} dangerouslySetInnerHTML={{ __html: markup }} />;
+    return <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true" className={`ico ico-solid${SIDEWAYS.has(name) ? ' sideways' : ''}${className ? ` ${className}` : ''}`} style={color ? { ...style, color } : style} dangerouslySetInnerHTML={{ __html: markup }} />;
   }
   const C = ICONS[name];
   return <C size={size} strokeWidth={1.8} aria-hidden="true" className="ico" {...rest} />;

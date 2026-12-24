@@ -4,7 +4,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { startTestApp } from './helpers';
 import { GROUPS, JOURNEY, MODULE_TOURS, TOURS, badges, composeSteps, journeyStatus, resumeIndex, searchTours, stepVisible, tourById, toursForPath, tourTargets, visibleTours, type Access } from '../web/src/tour/catalog';
-import { HANDBOOK_FILES, handbookDoc, localTour, missingTranslations, tourText, unusedTranslations } from '../web/src/tour/handbook';
+import { HANDBOOK_FILES, TOUR_LANGS, handbookDoc, localTour, missingTranslations, tourText, unusedTranslations, type HandbookLang } from '../web/src/tour/handbook';
+import { handbookPack, loadHandbook } from '../web/src/tour/localize';
 import { slug } from '../web/src/tour/slug';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -122,31 +123,32 @@ describe('tour definitions', () => {
     }
   });
 
-  it('docs/handbook.de.md, docs/handbook.md and docs/handbook.es.md are the generated handbook (run npm run docs:gen after changing the journey)', () => {
-    const de = readFileSync(join(ROOT, HANDBOOK_FILES.de), 'utf8');
-    const en = readFileSync(join(ROOT, HANDBOOK_FILES.en), 'utf8');
-    const es = readFileSync(join(ROOT, HANDBOOK_FILES.es), 'utf8');
-    expect(de).toBe(handbookDoc('de'));
-    expect(en).toBe(handbookDoc('en'));
-    expect(es).toBe(handbookDoc('es'));
-    for (const c of JOURNEY) expect(de).toContain(`## Kapitel ${c.chapter}: ${c.title}`);
+  it.each(Object.keys(HANDBOOK_FILES) as HandbookLang[])('the handbook in docs/ is the generated one, chapter by chapter: %s (run npm run docs:gen after changing the journey)', async (lang) => {
+    await loadHandbook(lang);
+    const md = readFileSync(join(ROOT, HANDBOOK_FILES[lang]), 'utf8');
+    expect(md).toBe(handbookDoc(lang));
     // the same chapters in every language
-    const chapters = (md: string) => [...md.matchAll(/^## (?:Kapitel|Chapter|Capítulo) (\d+):/gm)].map((m) => Number(m[1]));
-    expect(chapters(en)).toEqual(chapters(de));
-    expect(chapters(es)).toEqual(chapters(de));
-    expect(chapters(en)).toEqual(JOURNEY.map((c) => c.chapter));
+    const words = lang === 'de' ? 'Kapitel {n}: {title}' : handbookPack(lang)!.words.chapter;
+    for (const c of JOURNEY) expect(md).toContain(`## ${words.replace('{n}', String(c.chapter)).replace('{title}', tourText(c.title, lang))}\n`);
   });
 
-  it('every text of the tours has its English and Spanish line in web/src/tour/handbook.en.ts / handbook.es.ts', () => {
-    expect(missingTranslations('en'), 'add these to web/src/tour/handbook.en.ts').toEqual([]);
-    expect(unusedTranslations('en'), 'remove these from web/src/tour/handbook.en.ts').toEqual([]);
-    expect(missingTranslations('es'), 'add these to web/src/tour/handbook.es.ts').toEqual([]);
-    expect(unusedTranslations('es'), 'remove these from web/src/tour/handbook.es.ts').toEqual([]);
+  it.each([...TOUR_LANGS])('every text of the tours has its line in web/src/tour/handbook.%s.ts, and none is left over', async (lang) => {
+    await loadHandbook(lang);
+    expect(missingTranslations(lang), `add these to web/src/tour/handbook.${lang}.ts`).toEqual([]);
+    expect(unusedTranslations(lang), `remove these from web/src/tour/handbook.${lang}.ts`).toEqual([]);
+    // the menu's names and the wording around the tours have the same entries and placeholders as in English
+    await loadHandbook('en');
+    const own = handbookPack(lang)!, en = handbookPack('en')!;
+    expect(Object.keys(own.sections)).toEqual(Object.keys(en.sections));
+    expect(Object.keys(own.tabs)).toEqual(Object.keys(en.tabs));
+    const marks = (x: string) => [...x.matchAll(/\{\w+\}/g)].map((m) => m[0]).sort();
+    for (const [k, v] of Object.entries(en.words)) expect(marks(own.words[k as keyof typeof own.words]), k).toEqual(marks(v));
   });
 
-  it('a tour plays in the UI language: every text translated, a wait for a German message becomes any success message', () => {
+  it('a tour plays in the UI language: every text translated, a wait for a German message becomes any success message', async () => {
     const tour = TOURS.find((x) => x.steps.some((s) => typeof s.wait?.toast === 'string'))!;
-    for (const lang of ['en', 'es'] as const) {
+    for (const lang of TOUR_LANGS) {
+      await loadHandbook(lang);
       const local = localTour(tour, lang);
       expect(local.title).not.toBe(tour.title);
       expect(local.steps.map((s) => s.text)).toEqual(tour.steps.map((s) => tourText(s.text, lang)));

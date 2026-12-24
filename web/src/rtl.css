@@ -1,0 +1,29 @@
+/*
+ * Right-to-left languages (Arabic, web/src/i18n/registry.ts → rtl). The build already turns left/right into start/end
+ * (scripts/css-logical.ts), so pages mirror by themselves. Here is only what needs more than that. docs/translating.md.
+ */
+/* --sal and --sar (ios/ios.css: the room a phone's notch needs) mean start and end here: the page is mirrored, the phone is not. */
+:root { --dir: 1; }
+[dir='rtl'] { --dir: -1; --sal: env(safe-area-inset-right, 0px); --sar: env(safe-area-inset-left, 0px); }
+[dir='rtl'] .shell { background-image: linear-gradient(270deg, var(--side) 0 var(--sal), transparent var(--sal)); }
+
+/* Icons that point sideways point the other way. The icon library puts the name into the class; the solid pack gets .sideways (icons.tsx). */
+[dir='rtl'] :is(.lucide-arrow-left, .lucide-arrow-right, .lucide-arrow-up-right, .lucide-chevron-left, .lucide-chevron-right, .lucide-corner-down-right, .lucide-delete, .lucide-external-link, .lucide-list, .lucide-list-checks, .lucide-list-todo, .lucide-log-out, .lucide-message-square-text, .lucide-move-right, .lucide-panel-left, .lucide-panel-left-close, .lucide-panel-left-open, .lucide-panels-top-left, .lucide-redo-2, .lucide-send, .lucide-undo-2, .ico.sideways, .bd-diff-arrow) { transform: scaleX(-1); }
+[dir='rtl'] .bd-diff-arrow { display: inline-block; }
+
+/* Surfaces with coordinates of their own stay left-to-right (canvas, workflow, Gantt, dashboards, charts); their content follows the language. */
+[dir='rtl'] :is(.wfc, .cv-stage, .pm-gantt, .rpt-grid, .bd-grid, .bd-mini, svg) { direction: ltr; --dir: 1; }
+[dir='rtl'] :is(.wfc-node, .wfc-note, .rpt-cell, .bd-cell > *, .cv-inspector > *, .cv-comments > *, .cv-layers > *, .cv-menu > *) { direction: rtl; --dir: -1; }
+[dir='rtl'] .pm-gantt * { unicode-bidi: plaintext; }
+
+/* Code, addresses and phone numbers keep their order. */
+[dir='rtl'] pre { direction: ltr; text-align: left; }
+[dir='rtl'] :is(code, kbd, samp) { direction: ltr; unicode-bidi: isolate; }
+[dir='rtl'] :is(input, textarea)[dir='auto'] { text-align: right; }
+[dir='rtl'] input:is([type='url'], [type='email'], [type='tel']):not(:placeholder-shown) { direction: ltr; text-align: right; }
+
+/* Cut-off texts written in the page itself (the build does it for the style sheets): the beginning stays, the end is cut. */
+[dir='rtl'] [style*='text-overflow'] { unicode-bidi: plaintext; text-align: -webkit-match-parent; }
+
+/* Arabic letters are joined: spacing between them would tear words apart. */
+[dir='rtl'] * { letter-spacing: 0 !important; }

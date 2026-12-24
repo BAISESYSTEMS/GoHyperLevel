@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { localeNames, useLocale, setLocale, useT } from '../i18n';
-import { navigate, useFocusLayer } from '../ui';
+import { isLocale, localeNames, useLocale, setLocale, useT } from '../i18n';
+import { navigate, Select, useFocusLayer } from '../ui';
 import { update, useLook } from '../theme/store';
 import { DEFAULT_GOAL, isSimple } from '../../../server/services/areas-model';
 import './QuickMenuPanel.css';
@@ -72,9 +72,7 @@ export function QuickMenu({ onClose, anchor }: { onClose: () => void; anchor?: D
       </div>
       <div className="qm-row">
         <span className="qm-label">{t('Sprache')}</span>
-        <div className="qm-segs" role="group">
-          {localeNames().map(({ id, name }) => seg(name, locale === id, () => void setLocale(id)))}
-        </div>
+        <Select aria={t('Sprache')} value={locale} onChange={(v) => isLocale(v) && void setLocale(v)} options={localeNames().map((l) => [l.id, l.name] as [string, string])} />
       </div>
       <div className="qm-links">
         <button type="button" className="btn secondary" onClick={() => go('settings/appearance')}>{t('Design anpassen …')}</button>

@@ -524,7 +524,9 @@ function twilioLists(): [string, string, string][] {
 
 const ROWS = [...TEXTS, ...twilioLists()];
 
+
 export const INTEGRATIONS_TEXTS: DataDict = {
+  name: 'INTEGRATIONS_TEXTS',
   en: Object.fromEntries(ROWS.map(([de, en]) => [de, en])),
   es: Object.fromEntries(ROWS.map(([de, , es]) => [de, es])),
 };

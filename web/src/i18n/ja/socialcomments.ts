@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** Japanese – socialcomments. */
+export default {
+  'Abbrechen': 'キャンセル',
+  'Antwort veröffentlicht': '返信を公開しました',
+  'Antworten': '返信',
+  'Ausblenden': '非表示',
+  'Ausgeblendet': '非表示',
+  'Beitrag öffnen': '投稿を開く',
+  'Einblenden': '表示',
+  'Erst oben eine Seite verbinden.': '先に、上でページを接続してください。',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'FacebookとInstagram（MetaWebhook：ページは「feed」、Instagramは「comments」）',
+  'Gespeichert': '保存しました',
+  'KI-Vorschlag': 'AIの提案',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': '有効なLinkedIn接続がありません（アプリ → Nango）。',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': '有効なYouTube接続がありません（アプリ → Nango）。',
+  'Kommentare im Posteingang': '受信トレイのコメント',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': '投稿へのコメントは、チャネル「コメント」として会話に入ります。公開返信、非表示、AIの提案が使えます。',
+  'LinkedIn-Organisation': 'LinkedInの組織',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'LinkedInの会社ページ（Nango経由、15分ごと）',
+  'Organisations-ID, z. B. 12345678': '組織ID（例：12345678）',
+  'Schreibe…': '作成中…',
+  'Sende…': '送信中…',
+  'Wieder sichtbar': '再表示しました',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube（Nango接続経由、15分ごと）',
+  'Zuletzt abgerufen {when}': '最終取得：{when}',
+  'ausgeblendet': '非表示',
+  'Öffentlich antworten': '公開で返信',
+  'Öffentlich beantwortet {when}': '{when}に公開返信済み',
+  'Öffentliche Antwort unter dem Kommentar …': 'コメントへの公開返信…',
+  'Öffentliche Antwort': '公開返信',
+} satisfies Catalog;

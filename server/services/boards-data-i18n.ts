@@ -7,26 +7,40 @@
  * browser (web/src/pages/ReportKit.tsx → localResult). Without a language the data is returned unchanged.
  */
 
-import { dataText, type DataDict, type DataLang } from '../i18n/data.js';
+import { textsOf, type DataLang } from '../i18n/data.js';
 import { BOARD_DATA_TEXTS } from '../i18n/data/boards-data.js';
 import { BOARD_TEMPLATE_TEXTS } from '../i18n/data/templates-boards.js';
-import { ERRORS_EN } from '../i18n/errors-en.js';
-import { ERRORS_ES } from '../i18n/errors-es.js';
+import { errorsOf } from '../i18n/errors.js';
+import { packOf } from '../i18n/packs.js';
+import { TEXT_LANGS, UI_INTL } from '../i18n/lang.js';
+import { makeTranslator, type Translator } from '../i18n/translate.js';
 import type { WidgetData } from './boards-data.js';
 import type { BoardSpec, WidgetInst } from './boards-model.js';
 import type { ListRow, View } from './boards-widgets.js';
 
-/** The widget catalogue's words (presets, areas, list names) plus the data's own; the data's win (a deal is "Abierta"). */
-const DICT: DataDict = {
-  en: { ...BOARD_TEMPLATE_TEXTS.en, ...BOARD_DATA_TEXTS.en },
-  es: { ...BOARD_TEMPLATE_TEXTS.es, ...BOARD_DATA_TEXTS.es },
-};
-/** For messages and reasons also the app's error texts: a guard's refusal, a route's problem, the names of the areas. */
-const FULL: DataDict = {
-  en: { ...ERRORS_EN, ...DICT.en },
-  es: { ...ERRORS_ES, ...DICT.es },
-};
-const INTL: Record<DataLang, string> = { en: 'en-GB', es: 'es-ES' };
+/**
+ * words: the widget catalogue's words (presets, areas, list names) plus the data's own; the data's win (a deal is "Abierta").
+ * full:  for messages and reasons also the app's error texts: a guard's refusal, a route's problem, the names of the areas.
+ */
+interface BoardTexts {
+  words: Translator;
+  full: Translator;
+}
+const boardTexts = new Map<DataLang, BoardTexts>();
+function textsFor(lang: DataLang): BoardTexts {
+  let t = boardTexts.get(lang);
+  if (!t) {
+    const words = { ...textsOf(BOARD_TEMPLATE_TEXTS, lang), ...textsOf(BOARD_DATA_TEXTS, lang) };
+    t = { words: makeTranslator(words), full: makeTranslator({ ...errorsOf(lang), ...words }) };
+    // a language that is not loaded (yet) speaks English: ask again next time
+    if (lang === 'en' || lang === 'es' || packOf(lang)) boardTexts.set(lang, t);
+  }
+  return t;
+}
+/** Languages that write "12.5%" without a space and with a decimal point; the others keep the German "12,5 %". */
+const POINT_PERCENT: ReadonlySet<DataLang> = new Set(TEXT_LANGS.filter((l) => new Intl.NumberFormat(UI_INTL[l]).formatToParts(1.5).some((p) => p.type === 'decimal' && p.value === '.')));
+/** Languages that write the month before the day. */
+const MONTH_FIRST: ReadonlySet<DataLang> = new Set(TEXT_LANGS.filter((l) => new Intl.DateTimeFormat(UI_INTL[l], { day: 'numeric', month: 'long' }).formatToParts(0).find((p) => p.type === 'day' || p.type === 'month')?.type === 'month'));
 /** The currency signs de-DE writes instead of the ISO code. */
 const SIGN: Record<string, string> = { '€': 'EUR', $: 'USD', '£': 'GBP', '¥': 'JPY', '₹': 'INR', 'R$': 'BRL', 'AU$': 'AUD', 'CA$': 'CAD', 'NZ$': 'NZD', 'HK$': 'HKD', 'MX$': 'MXN', 'CN¥': 'CNY' };
 /** An amount as Intl de-DE writes it ("12.500 €", "-3.000 CHF"): the no-break space before the currency marks it. */
@@ -44,7 +58,7 @@ function money(s: string, lang: DataLang): string {
     const n = Number(`${minus}${int.replace(/\./g, '')}${dec ? `.${dec}` : ''}`);
     const digits = dec?.length ?? 0;
     try {
-      return new Intl.NumberFormat(INTL[lang], { style: 'currency', currency, minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
+      return new Intl.NumberFormat(UI_INTL[lang], { style: 'currency', currency, minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
     } catch {
       return all;
     }
@@ -54,20 +68,20 @@ function money(s: string, lang: DataLang): string {
 /** A figure the widgets format themselves: money, "12,5 %", a day "09.12.". Other values stay. */
 function figure(s: string, lang: DataLang): string {
   const pct = /^(-?\d+)(?:,(\d+))? %$/.exec(s);
-  if (pct) return lang === 'en' ? `${pct[1]}${pct[2] ? `.${pct[2]}` : ''}%` : s;
+  if (pct) return POINT_PERCENT.has(lang) ? `${pct[1]}${pct[2] ? `.${pct[2]}` : ''}%` : s;
   const day = /^(\d{2})\.(\d{2})\.$/.exec(s);
-  if (day) return `${day[1]}/${day[2]}`;
+  if (day) return MONTH_FIRST.has(lang) ? `${day[2]}/${day[1]}` : `${day[1]}/${day[2]}`;
   return money(s, lang);
 }
 
 /** A widget's message, hint or label: its own words, or a guard's or route's refusal (server/i18n/errors-*.ts). */
 function text(s: string, lang: DataLang): string {
-  const out = dataText(s, lang, FULL);
+  const out = textsFor(lang).full(s);
   return out === s ? s : money(out, lang);
 }
 
 /** A fixed word of the widgets (badge, title, day): only the board dictionaries, never the error catalogue. */
-const word = (s: string, lang: DataLang) => dataText(s, lang, DICT);
+const word = (s: string, lang: DataLang) => textsFor(lang).words(s);
 
 /** "Unbekannt" (a contact without a name) in a title or one of the " · " parts of a subtitle; real names stay. */
 function unknown(s: string | undefined, lang: DataLang): string | undefined {
@@ -82,7 +96,7 @@ function unknown(s: string | undefined, lang: DataLang): string | undefined {
 function dayLabel(label: string, date: string, lang: DataLang): string {
   const own = word(label, lang);
   if (own !== label || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return own;
-  return new Date(`${date}T12:00:00Z`).toLocaleDateString(INTL[lang], { weekday: 'short', day: '2-digit', month: '2-digit', timeZone: 'UTC' });
+  return new Date(`${date}T12:00:00Z`).toLocaleDateString(UI_INTL[lang], { weekday: 'short', day: '2-digit', month: '2-digit', timeZone: 'UTC' });
 }
 
 function listRow(r: ListRow, w: WidgetInst | undefined, lang: DataLang): ListRow {
