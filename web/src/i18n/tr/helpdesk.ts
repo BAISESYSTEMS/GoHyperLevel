@@ -377,4 +377,8 @@ export default {
   'Ein Feld „Betreff“ (oder „Anliegen“) wird zum Ticket-Betreff, alle Antworten zur Beschreibung. Das Formular braucht ein E-Mail- oder Telefon-Feld.': '“Konu” (veya “Talep”) alanı talebin konusu, tüm yanıtlar açıklaması olur. Formda e-posta veya telefon alanı gerekir.',
   '{{csat_link}} ist Pflicht – per E-Mail erscheinen dort fünf Smiley-Knöpfe. Der Link ist signiert und gilt nur für dieses Ticket.': '{{csat_link}} zorunludur: e-postada beş gülen yüz düğmesi olarak görünür. Bağlantı imzalıdır ve yalnızca bu destek talebi için geçerlidir.',
   'Aufrufe': 'Çağrılar',
+  'jede/n': 'herkes',
+  'Teams': 'Ekipler',
+  'kunde.de': 'musteri.com',
+  'hilfe.firma.de': 'yardim.firma.com',
 } satisfies Catalog;

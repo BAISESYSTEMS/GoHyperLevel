@@ -90,7 +90,6 @@ export default {
   '– der Raum-Modus ist deshalb an.': '– โหมดเชิงพื้นที่จึงเปิดอยู่',
   'WebXR-Sitzung:': 'เซสชัน WebXR:',
   'wird geprüft …': 'กำลังตรวจสอบ …',
-  'möglich': 'ใช้ได้',
   'nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser': 'ใช้ไม่ได้ – บอร์ดและแคนวาสจะแสดงตัวอย่าง 3D ในเบราว์เซอร์',
   '(dieser Browser kann auch kein WebGL2)': '(เบราว์เซอร์นี้ไม่รองรับ WebGL2 ด้วย)',
   'Arbeitsfläche öffnen': 'เปิดพื้นที่ทำงาน',

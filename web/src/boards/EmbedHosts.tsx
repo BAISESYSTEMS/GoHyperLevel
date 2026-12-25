@@ -48,7 +48,7 @@ export function EmbedHosts({ onClose }: { onClose: () => void }) {
             ))}
           </div>
           <Field label={t('Eigene Adressen (eine pro Zeile)')} hint={t('Zum Beispiel berichte.firma.de – Unterseiten und Subdomains sind mit eingeschlossen.')}>
-            <Textarea value={text} onChange={setText} rows={5} disabled={!data.can_edit} placeholder="berichte.example.org" />
+            <Textarea value={text} onChange={setText} rows={5} disabled={!data.can_edit} placeholder={t('berichte.example.org')} />
           </Field>
         </>
       )}

@@ -12,6 +12,8 @@ import { KPI_PRESETS, CHART_PRESETS } from './boards-presets.js';
 import { cleanConfig, type Described, type View, type WidgetDef, type WidgetRegistry } from './boards-widgets.js';
 import { rangeWords, type Lang } from './focus-rules.js';
 import type { App } from '../core/app.js';
+import { dataText } from '../i18n/data.js';
+import { LABEL_TEXTS } from '../i18n/data/labels.js';
 import { INTL, LANG_NAME_DE } from '../i18n/lang.js';
 
 export const MAX_TILES = 8;
@@ -235,7 +237,7 @@ export interface TileSource {
   label: string;
   /** the page of that area */
   url: string;
-  /** what exactly is counted (German, from the preset) */
+  /** what exactly is counted (from the preset, in the asker's language) */
   hint: string;
 }
 
@@ -249,7 +251,7 @@ export function sourceOf(def: WidgetDef, config: Record<string, unknown>, view: 
     const range = String(config.range || (preset?.fixedRange ? 'all' : preset?.query.range) || '');
     const when = ALWAYS.includes(range) ? (lang === 'en' ? 'all time' : lang === 'es' ? 'total' : 'gesamt') : rangeWords(range, lang) || range;
     if (config.report_id) return { label: lang === 'en' ? 'Saved report' : lang === 'es' ? 'Informe guardado' : 'Gespeicherter Bericht', url: '/app/reports', hint: '' };
-    return { label: `${pick(area)} · ${when}`, url: area[2], hint: preset?.hint ?? '' };
+    return { label: `${pick(area)} · ${when}`, url: area[2], hint: dataText(preset?.hint ?? '', lang === 'de' ? null : lang, LABEL_TEXTS) };
   }
   if (def.type === 'list') {
     const area = AREAS[LIST_AREAS[String(config.entity)] ?? ''] ?? AREAS.opportunities;

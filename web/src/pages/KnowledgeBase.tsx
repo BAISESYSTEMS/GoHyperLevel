@@ -102,7 +102,7 @@ function ArticleEditor({ id, cats, onClose, onSaved }: { id?: string; cats: any[
           <Textarea value={a.body} onChange={(v) => setA({ ...a, body: v })} rows={16} className="mono" />
         </Field>
       )}
-      {tab === 'preview' && <div className="card kb-preview prose" dangerouslySetInnerHTML={{ __html: preview || '<p class="muted">Kein Text.</p>' }} />}
+      {tab === 'preview' && <div className="card kb-preview prose" dangerouslySetInnerHTML={{ __html: preview || `<p class="muted">${t('Kein Text.')}</p>` }} />}
       {tab === 'seo' && (
         <>
           <Field label={t('Kurzbeschreibung')} hint={t('Erscheint in Listen und Suchergebnissen – leer = Anfang des Textes')}>

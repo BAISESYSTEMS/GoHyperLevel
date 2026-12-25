@@ -1,6 +1,7 @@
 import type { Module } from '../core/app.js';
 import { HttpError, bad, notFound, type Ctx, type User } from '../core/http.js';
 import { id as newId, now } from '../core/util.js';
+import { dataLang, localizeErrors } from '../i18n/data.js';
 import { loadFeedbackSettings } from '../services/feedback-store.js';
 import { callCost } from '../services/werkstatt/aicost.js';
 import { SPEC_SCHEMA, SPEC_SYSTEM, parseSpec, specUser } from '../services/werkstatt/generate.js';
@@ -128,12 +129,14 @@ export const werkstattCoreModule: Module = {
     // 'location' + adminOnly (not 'admin'): the GitHub token lives in a sub-account, so the admin's current one counts.
     router.get('/api/werkstatt/core', 'location', (ctx) => {
       adminOnly(ctx);
-      return { proposals: db.all('SELECT * FROM plugin_core ORDER BY created_at DESC LIMIT 100').map(out), core: loadPolicy(app).core, github: !!issues(), github_status: githubStatus(ctx.locationId) };
+      const lang = dataLang(ctx.req);
+      const proposals = db.all('SELECT * FROM plugin_core ORDER BY created_at DESC LIMIT 100').map(out);
+      return { proposals: localizeErrors(proposals, lang), core: loadPolicy(app).core, github: !!issues(), github_status: localizeErrors(githubStatus(ctx.locationId), lang, ['hint']) };
     });
     /** For the proposal dialog: can an issue be opened with the repository typed in? */
     router.get('/api/werkstatt/core/github', 'location', (ctx) => {
       adminOnly(ctx);
-      return githubStatus(ctx.locationId, String(ctx.query.get('repo') ?? '').trim());
+      return localizeErrors(githubStatus(ctx.locationId, String(ctx.query.get('repo') ?? '').trim()), dataLang(ctx.req), ['hint']);
     });
 
     router.post('/api/werkstatt/plugins/:id/core-proposal', 'location', async (ctx) => {
@@ -169,14 +172,14 @@ export const werkstattCoreModule: Module = {
       const row = { id: newId(), plugin_id: p.id, status: 'spec', repo, agent, github_location_id: '', issue_number: null, issue_url: '', title: parsed.value.title, spec: parsed.value.spec, flag, prs: '[]', target_version: targetVersion, shipped_version: '', core_action: coreAction, error: '', last_checked_at: null, created_by: (ctx.user as User).id, created_at: now(), updated_at: now() };
       db.insert('plugin_core', row);
       const res = ctx.body?.create_issue === false ? { ok: true } : await createIssue(row, ctx.locationId);
-      return { ...out(get(row.id)), issue_error: res.ok ? '' : res.error };
+      return localizeErrors({ ...out(get(row.id)), issue_error: res.ok ? '' : res.error }, dataLang(ctx.req), ['error', 'issue_error']);
     });
     router.post('/api/werkstatt/core/:id/issue', 'location', async (ctx) => {
       adminOnly(ctx);
       const r = get(ctx.params.id);
       if (r.issue_number) throw bad('Das Issue gibt es schon.');
       const res = await createIssue(r, ctx.locationId);
-      return { ...out(get(r.id)), issue_error: res.ok ? '' : res.error };
+      return localizeErrors({ ...out(get(r.id)), issue_error: res.ok ? '' : res.error }, dataLang(ctx.req), ['error', 'issue_error']);
     });
     router.put('/api/werkstatt/core/:id', 'admin', (ctx) => {
       const r = get(ctx.params.id);

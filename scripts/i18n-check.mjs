@@ -14,6 +14,8 @@
  *  - untranslated: a German UI text in a file of a complete namespace that is neither wrapped in t() nor in a catalog –
  *                  JSX text, titles, labels, placeholders, toasts, texts with German words or umlauts. Brand names and
  *                  examples are allowed below; a line may opt out with the comment `i18n-ignore`
+ *  - raw:          a text the catalog does translate, shown without t() all the same: JSX text, a title or label, a toast,
+ *                  a tab or an option written out in the JSX
  *  - placeholders: a translation uses other {placeholders} than the German text
  *  - empty:        a translation without any text
  *  - unused:       a catalog entry whose German text appears nowhere in its namespace's files any more, nor as a text the
@@ -113,6 +115,10 @@ export function readCatalog(rel, root = repoRoot) {
 
 const UI_ATTRS = new Set(['title', 'placeholder', 'aria-label', 'alt', 'label', 'hint', 'sub', 'empty', 'text', 'message', 'tooltip', 'heading', 'description', 'caption', 'aria-description', 'aria-valuetext', 'confirm', 'aria']);
 const CODE_ATTRS = /^(className|class|key|tour|href|to|src|type|id|name|role|rel|target|autoComplete|inputMode|htmlFor|method|icon|tone|kind|size|variant|mode|align|value|defaultValue|lang|dept|accept|pattern|d|viewBox|fill|stroke|xmlns|loading|style|width|height|min|max|step|form|data-.*|aria-(hidden|current|live|expanded|haspopup|controls|selected|pressed|busy|modal|checked|orientation))$/;
+/** Components of ui.tsx that show the labels of their list as they are (others, like the canvas' button rows, translate them). */
+const LIST_TAGS = new Set(['Tabs', 'Select']);
+/** Calls that show their text as it is (`act` its second argument). */
+const MESSAGE_CALLS = new Set(['toast', 'act', 'confirmAsk', 'confirm', 'alert', 'prompt']);
 const UI_CALLS = new Set(['toast', 'confirmAsk', 'confirm', 'alert', 'prompt', 'setErr', 'setError', 'setMsg', 'setWaiting', 'Error']);
 const CODE_CALLS = /^(console\.\w+|api\.\w+|navigate|fetch|addEventListener|removeEventListener|dispatchEvent|Event|CustomEvent|querySelector(All)?|getElementById|matchMedia|setItem|getItem|removeItem|setAttribute|getAttribute|Intl\.\w+|RegExp|require|import|preload|whenIdle|lazyPages|useT|tr|setLocation|history\.\w+|split|join|replace|includes|startsWith|endsWith|indexOf|test|match|toLocaleString|toLocaleDateString|toLocaleTimeString|announce|report|add)$/;
 const GERMAN = /[äöüÄÖÜß]|\b(und|oder|nicht|kein|keine|keinen|keiner|mit|für|von|vom|zum|zur|der|die|das|den|dem|des|ein|eine|einen|einem|einer|ist|sind|wird|werden|wurde|auf|aus|bei|nach|noch|schon|alle|alles|jetzt|bitte|hier|dein|deine|deinen|deiner|dich|dir|du|ich|wir|ihr|im|bis|ohne|gibt|kann|soll|muss|neu|neue|neuer|neues|neuen|wählen|speichern|anlegen|bearbeiten|zurück|weiter|abbrechen|senden|suchen|wenn|dann|aber|auch|nur|wie|mehr|als|seit|heute|gestern|morgen|Woche|Monat|Jahr)\b/i;
@@ -129,15 +135,17 @@ function calleeName(e) {
 
 /**
  * What a source file holds: t() texts (static first argument of a translator: `t`, or a name bound to useT()/tr()), every string
- * literal (for dynamic keys such as menu labels), and – if `scan` – the German UI texts it shows without translation.
+ * literal (for dynamic keys such as menu labels), and – if `scan` – the German UI texts it shows without translation:
+ * `untranslated` those no catalog knows, `raw` those a catalog translates (`translatedKeys`) but that never pass t().
  */
-export function scanSource(rel, src, { catalogKeys = new Set(), scan = true, only } = {}) {
+export function scanSource(rel, src, { catalogKeys = new Set(), translatedKeys = new Set(), scan = true, only } = {}) {
   const sf = parse(rel, src);
   const lines = src.split('\n');
   const translators = new Set(['t']);
   const calls = [];
   const literals = new Set();
   const untranslated = [];
+  const raw = [];
   // Names bound to a translator (const t = useT('x'); const tc = tr('core')).
   const findTranslators = (n) => {
     if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.initializer && ts.isCallExpression(n.initializer) && ['useT', 'tr'].includes(calleeName(n.initializer.expression))) translators.add(n.name.text);
@@ -156,15 +164,44 @@ export function scanSource(rel, src, { catalogKeys = new Set(), scan = true, onl
     if (ts.isVariableStatement(n)) return n.declarationList.declarations.map((d) => (ts.isIdentifier(d.name) ? d.name.text : '')).join(',');
     return '';
   };
-  const report = (node, text, why) => {
+  const report = (node, text, why, shown = false) => {
     if (!inScope(node)) return;
     const s = text.replace(/\s+/g, ' ').trim();
     // merge tags ({{contact.first_name}}) and placeholders are code, not words
     const words = s.replace(/\{\{[^}]*\}\}|\{\w+\}/g, ' ');
-    if (!/\p{L}.*\p{L}/u.test(words) || ALLOW.has(s) || catalogKeys.has(s) || ignored(node)) return;
+    if (!/\p{L}.*\p{L}/u.test(words) || ALLOW.has(s) || ignored(node)) return;
+    if (shown && translatedKeys.has(s)) raw.push({ line: lineOf(sf, node), text: s, why });
+    if (catalogKeys.has(s) || translatedKeys.has(s)) return;
     // examples and code-like values: import-2026, smtp.example.com, +49…, https://…
     if (/^[a-z0-9._@:/+#=?&%~…-]+$/.test(s) || /^<[a-z][\s\S]*>$/i.test(s) || /^[{[]["{[]/.test(s)) return;
     untranslated.push({ line: lineOf(sf, node), text: s, why });
+  };
+
+  /** Local helpers that pass a parameter on as a message: `const save = (body, ok) => act(() => …, ok)` → { save: 1 }. */
+  const messageParams = new Map();
+  const findMessageParams = (n) => {
+    const fn = ts.isVariableDeclaration(n) && n.initializer && (ts.isArrowFunction(n.initializer) || ts.isFunctionExpression(n.initializer)) ? n.initializer : ts.isFunctionDeclaration(n) ? n : undefined;
+    if (fn && n.name && ts.isIdentifier(n.name)) {
+      const params = fn.parameters.map((p) => (ts.isIdentifier(p.name) ? p.name.text : ''));
+      const look = (x) => {
+        if (ts.isCallExpression(x)) {
+          const arg = x.arguments[calleeName(x.expression) === 'act' ? 1 : 0];
+          if (MESSAGE_CALLS.has(calleeName(x.expression)) && arg && ts.isIdentifier(arg) && params.includes(arg.text)) messageParams.set(n.name.text, params.indexOf(arg.text));
+        }
+        x.forEachChild(look);
+      };
+      if (fn.body) look(fn.body);
+    }
+    n.forEachChild(findMessageParams);
+  };
+  if (scan) findMessageParams(sf);
+  /** A label in a list written out for one of LIST_TAGS: `<Tabs tabs={[['a', 'Überblick']]} />` (a list that is mapped first is data). */
+  const isListLabel = (n) => {
+    const row = n.parent;
+    if (!row || !ts.isArrayLiteralExpression(row) || row.elements.indexOf(n) < 1 || !ts.isArrayLiteralExpression(row.parent)) return false;
+    let list = row.parent;
+    while (ts.isAsExpression(list.parent) || ts.isParenthesizedExpression(list.parent)) list = list.parent;
+    return ts.isJsxExpression(list.parent) && ts.isJsxAttribute(list.parent.parent) && LIST_TAGS.has(list.parent.parent.parent.parent.tagName.getText(sf));
   };
 
   /** Where a literal sits: in an attribute, a call argument, rendered directly, or as a plain value. */
@@ -184,8 +221,9 @@ export function scanSource(rel, src, { catalogKeys = new Set(), scan = true, onl
     if (ts.isJsxAttribute(p)) return { kind: 'attr', name: p.name.getText(sf) };
     if (ts.isCallExpression(p) || ts.isNewExpression(p)) {
       const name = calleeName(p.expression);
-      if (name === 'act' && p.arguments?.[1] === n) return { kind: 'ui' };
-      return { kind: CODE_CALLS.test(name) ? 'code' : UI_CALLS.has(name) ? 'ui' : 'arg' };
+      if (name === 'act' && p.arguments?.[1] === n) return { kind: 'ui', shown: true };
+      if (messageParams.has(name) && p.arguments?.[messageParams.get(name)] === n) return { kind: 'ui', shown: true };
+      return { kind: CODE_CALLS.test(name) ? 'code' : UI_CALLS.has(name) ? 'ui' : 'arg', shown: MESSAGE_CALLS.has(name) };
     }
     if (ts.isBinaryExpression(p) && [ts.SyntaxKind.EqualsEqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsEqualsToken, ts.SyntaxKind.EqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsToken].includes(p.operatorToken.kind)) return { kind: 'code' };
     if (ts.isCaseClause(p) || ts.isElementAccessExpression(p) || ts.isLiteralTypeNode(p) || ts.isImportDeclaration(p) || ts.isExportDeclaration(p) || ts.isExternalModuleReference(p) || ts.isImportTypeNode(p)) return { kind: 'code' };
@@ -212,17 +250,17 @@ export function scanSource(rel, src, { catalogKeys = new Set(), scan = true, onl
       // the message id itself (and plural forms) are what the catalogs translate
       n.forEachChild((c) => void keyNodes.add(c));
     } else if (scan) {
-      if (ts.isJsxText(n)) report(n, n.text, 'JSX text');
+      if (ts.isJsxText(n)) report(n, n.text, 'JSX text', true);
       const s = textOf(n);
       if (s !== undefined || ts.isTemplateExpression(n)) {
         const text = s ?? [n.head.text, ...n.templateSpans.map((x) => x.literal.text)].join('…');
         if (!(ts.isTemplateExpression(n.parent) || ts.isTemplateSpan(n.parent))) {
           const c = context(n);
           if (c.kind === 'attr') {
-            if (UI_ATTRS.has(c.name)) report(n, text, `attribute ${c.name}`);
+            if (UI_ATTRS.has(c.name)) report(n, text, `attribute ${c.name}`, true);
             else if (!CODE_ATTRS.test(c.name) && GERMAN.test(text)) report(n, text, `attribute ${c.name}`);
-          } else if (c.kind === 'jsx' || c.kind === 'ui') report(n, text, c.kind === 'jsx' ? 'rendered text' : 'message');
-          else if (c.kind !== 'code' && (GERMAN.test(text) || (c.kind === 'data' && NOUN.test(text.trim())))) report(n, text, 'German text');
+          } else if (c.kind === 'jsx' || c.kind === 'ui') report(n, text, c.kind === 'jsx' ? 'rendered text' : 'message', c.kind === 'jsx' || c.shown);
+          else if (c.kind !== 'code' && (GERMAN.test(text) || (c.kind === 'data' && NOUN.test(text.trim())))) report(n, text, 'German text', isListLabel(n));
         }
       }
     }
@@ -231,7 +269,7 @@ export function scanSource(rel, src, { catalogKeys = new Set(), scan = true, onl
     n.forEachChild(visit);
   };
   visit(sf);
-  return { calls, literals, untranslated };
+  return { calls, literals, untranslated, raw };
 }
 
 const walk = (dir, root) =>
@@ -263,6 +301,7 @@ export function checkTranslations(root = repoRoot, { todo = false } = {}) {
   for (const [ns, meta] of Object.entries(reg.namespaces)) {
     perNs[ns] = { calls: [], literals: new Set(), files: [] };
     const keys = new Set(targets.flatMap((l) => [...(catalogs[l][ns]?.keys() ?? []), ...(catalogs[l].core?.keys() ?? [])]));
+    const translatedKeys = new Set(targets.flatMap((l) => [catalogs[l][ns], catalogs[l].core].flatMap((c) => [...(c ?? [])].filter(([k, { value }]) => value !== k).map(([k]) => k))));
     for (const entry of meta.files ?? []) {
       // `pages/Feedback.tsx#FeedbackButton`: only these top-level components of the file are translated (and checked)
       const [f, part] = entry.split('#');
@@ -272,11 +311,12 @@ export function checkTranslations(root = repoRoot, { todo = false } = {}) {
         add('registry', `${I18N}/registry.ts`, 0, `namespace ${ns}: file ${rel} does not exist`);
         continue;
       }
-      const r = scanSource(rel, read(rel, root), { catalogKeys: keys, scan: !!meta.complete, only });
+      const r = scanSource(rel, read(rel, root), { catalogKeys: keys, translatedKeys, scan: !!meta.complete, only });
       perNs[ns].files.push(rel);
       for (const c of r.calls) perNs[ns].calls.push({ ...c, file: rel });
       for (const s of r.literals) perNs[ns].literals.add(s);
       for (const u of r.untranslated) add('untranslated', rel, u.line, u.text, { why: u.why });
+      for (const u of r.raw) add('raw', rel, u.line, u.text, { why: u.why });
     }
   }
 

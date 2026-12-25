@@ -568,13 +568,16 @@ export function seedBooksSyncRows(app: App, loc: string, ids: Record<string, str
   if (ids.contact) db.insert('ads_gconv_queue', { id: `${low}gconv`, location_id: loc, event: 'deal_won', order_id: `deal_${low}`, contact_id: ids.contact, conversion_action: 'customers/1234567890/conversionActions/4711', value: 99, currency: 'EUR', occurred_at: at, status: 'failed', attempts: 1, next_at: at, error: `${tag} Google lehnt ab`, created_at: at });
 }
 
+const tableNames = (app: App) =>
+  app.db.all<{ name: string }>(`SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '%_fts%'`).map((t) => t.name);
+
 /** Columns of every table, read once. */
 export function tableColumns(app: App): Map<string, string[]> {
   const out = new Map<string, string[]>();
-  for (const t of app.db.all<{ name: string }>(`SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '%_fts%'`)) {
+  for (const t of tableNames(app)) {
     out.set(
-      t.name,
-      app.db.all<{ name: string }>(`PRAGMA table_info("${t.name}")`).map((c) => c.name),
+      t,
+      app.db.all<{ name: string }>(`PRAGMA table_info("${t}")`).map((c) => c.name),
     );
   }
   return out;
@@ -620,7 +623,9 @@ const VOLATILE = new Set(['audit_log', 'sessions', 'api_keys', 'agency_api_keys'
 export function foreignSnapshot(app: App, needles: string[]): Map<string, Set<string>> {
   const snap = new Map<string, Set<string>>();
   const re = new RegExp(needles.filter((n) => n.length >= 6).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'));
-  for (const [t] of tableColumns(app)) {
+  // One query per table and no more: this runs after every write, and more queries than the app's statement cache holds (1000) are
+  // prepared anew each time. SQLite's memory for them is only freed by a full garbage collection: these tests grew to 10 GB.
+  for (const t of tableNames(app)) {
     if (VOLATILE.has(t)) continue;
     const rows = new Set<string>();
     for (const r of app.db.all(`SELECT * FROM "${t}"`)) {

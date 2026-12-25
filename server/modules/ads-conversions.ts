@@ -1,6 +1,7 @@
 import type { Module } from '../core/app.js';
 import { HttpError, bad, clampLimit, notFound, type Ctx } from '../core/http.js';
 import { id, now } from '../core/util.js';
+import { dataLang, localizeErrors } from '../i18n/data.js';
 import { googleApi } from '../services/ads-google.js';
 import {
   BATCH,
@@ -276,15 +277,16 @@ export const adsConversionsModule: Module = {
       return view(ctx.locationId);
     });
 
-    router.get('/api/ads/conversions/log', 'location', (ctx) =>
-      db.all(
+    router.get('/api/ads/conversions/log', 'location', (ctx) => {
+      const log = db.all(
         `SELECT q.id, q.event, q.order_id, q.contact_id, q.status, q.error, q.attempts, q.value, q.currency, q.click_kind, q.occurred_at, q.created_at, q.sent_at, q.next_at,
                 TRIM(COALESCE(c.first_name, '') || ' ' || COALESCE(c.last_name, '')) AS contact_name
          FROM ads_gconv_queue q LEFT JOIN contacts c ON c.id = q.contact_id AND c.location_id = q.location_id
          WHERE q.location_id = ? ORDER BY q.created_at DESC, q.rowid DESC LIMIT ?`,
         ctx.locationId, clampLimit(ctx.query.get('limit'), 100, 500),
-      ),
-    );
+      );
+      return localizeErrors(log, dataLang(ctx.req));
+    });
 
     router.post('/api/ads/conversions/run', 'location', async (ctx) => {
       if (!settingsOf(ctx.locationId)?.enabled) throw new HttpError(409, 'Offline-Conversions sind aus');

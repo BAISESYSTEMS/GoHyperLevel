@@ -33,7 +33,7 @@ function useMcpReturn(open: (id: string) => void) {
     const st = q.get('mcp');
     if (!st) return;
     if (st === 'ok') toast(tx('MCP-Server verbunden'));
-    else toastError(q.get('msg') || 'Verbinden fehlgeschlagen');
+    else toastError(q.get('msg') || tx('Verbinden fehlgeschlagen'));
     history.replaceState(null, '', location.pathname);
     const sid = q.get('server');
     if (sid) open(sid);
@@ -103,12 +103,12 @@ export function McpServers({ agency = false }: { agency?: boolean }) {
           {presets.data.presets.map((p) => (
             <div key={p.id} className="card cx-tk mcp-preset">
               <div className="cx-tk-title">
-                <strong>{p.name}</strong>
+                <strong>{tx(p.name)}</strong>
                 <span className="small">
                   <Badge tone={AUTH[p.auth][1]}>{tx(AUTH[p.auth][0])}</Badge> {p.alt_auth && <span className="muted">{tx('oder')} {tx(AUTH[p.alt_auth][0])}</span>} {p.license && <Badge>{p.license}</Badge>}
                 </span>
               </div>
-              <p className="cx-tk-desc small">{clip(p.note, 170)}</p>
+              <p className="cx-tk-desc small">{clip(tx(p.note), 170)}</p>
               <div className="cx-tk-foot">
                 <span className="small">
                   <a href={p.docs} target="_blank" rel="noopener noreferrer">
@@ -225,7 +225,7 @@ function ServerForm({ agency, base, initial, canInternal, locations, callbackUrl
               </Field>
             </div>
             <div className="grow">
-              <Field label={tx('Token')} hint={f.token_hint || tx('Bei „Authorization“ setzt HyperLevel „Bearer “ davor. Verschlüsselt gespeichert, nie wieder angezeigt.')}>
+              <Field label={tx('Token')} hint={f.token_hint ? tx(f.token_hint) : tx('Bei „Authorization“ setzt HyperLevel „Bearer “ davor. Verschlüsselt gespeichert, nie wieder angezeigt.')}>
                 <Input type="password" value={f.secret} onChange={(v) => set({ secret: v })} autoComplete="off" placeholder={f.secret_set ? tx('gespeichert {secret_hint}', { secret_hint: String(f.secret_hint) }) : ''} />
               </Field>
             </div>
@@ -331,7 +331,7 @@ function ServerDetail({ agency, base, id, onClose, onEdit }: { agency: boolean; 
             </button>
           )}
           {ownOAuth && conn.connected && (
-            <button className="btn small ghost" onClick={async () => (await run('disc', () => api.del(`${base}/${id}/oauth`), 'Getrennt')) && s.reload()}>
+            <button className="btn small ghost" onClick={async () => (await run('disc', () => api.del(`${base}/${id}/oauth`), tx('Getrennt'))) && s.reload()}>
               {tx('Trennen')}
             </button>
           )}
@@ -505,7 +505,7 @@ export function McpToolStep({ step, set, customFields }: { step: Json; set: (p: 
       <div className="row">
         <div className="grow">
           <Field label={tx('MCP-Server')}>
-            <Select value={step.server_id} onChange={(v) => set({ server_id: v, tool: '', arguments: {} })} placeholder={tx('wählen…')} options={servers.map((s) => [s.id, `${s.name}${s.scope === 'agency' ? ' (Agentur)' : ''}`] as [string, string])} />
+            <Select value={step.server_id} onChange={(v) => set({ server_id: v, tool: '', arguments: {} })} placeholder={tx('wählen…')} options={servers.map((s) => [s.id, `${s.name}${s.scope === 'agency' ? ` (${tx('Agentur')})` : ''}`] as [string, string])} />
           </Field>
         </div>
         <div className="grow">
@@ -521,7 +521,7 @@ export function McpToolStep({ step, set, customFields }: { step: Json; set: (p: 
           <SchemaForm schema={tool.input_schema} values={step.arguments ?? {}} onChange={(v) => set({ arguments: v })} />
           <h4 className="integ-h">{tx('Ergebnis übernehmen (optional)')}</h4>
           <p className="muted small">
-            {tx('Pfad im Ergebnis → Kontaktfeld (strukturierte Antwort oder JSON-Text). Spätere Schritte lesen es als')} <code>{'{{event.mcp_result.data.<pfad>}}'}</code>.
+            {tx('Pfad im Ergebnis → Kontaktfeld (strukturierte Antwort oder JSON-Text). Spätere Schritte lesen es als')} <code>{`{{event.mcp_result.data.<${tx('pfad')}>}}`}</code>.
           </p>
           {map.map((m, i) => (
             <div key={i} className="row" style={{ marginBottom: 6 }}>

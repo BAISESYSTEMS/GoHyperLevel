@@ -10,7 +10,10 @@ import { BUILTIN_ACTION_META, BUILTIN_TRIGGER_META } from '../services/wfx-catal
 import { CATEGORIES, TRIGGER_CATEGORIES, type ActionMeta, type TriggerMeta } from '../services/wfx-kit.js';
 import { stripHttpSecrets } from '../services/wfx-http.js';
 import { APP_VERSION } from '../version.js';
+import { dataLang, dataText, type DataLang } from '../i18n/data.js';
+import { VERSION_TEXTS } from '../i18n/data/status.js';
 import { catalogLang, catalogText, localizeCatalog } from '../i18n/workflow-catalog.js';
+import { localizeRunLog } from '../i18n/workflow-log.js';
 import type { Tool } from './mcp.js';
 import { cleanSteps } from './workflows.js';
 
@@ -30,8 +33,10 @@ const flat = (steps: Step[]) => new Map(walk(steps).map((f) => [f.step.id, f.ste
 const hashOf = (w: { name?: string; trigger: unknown; steps: unknown; settings: unknown }) => sha256(JSON.stringify([w.trigger, w.steps, w.settings])).slice(0, 24);
 
 /** "3 Schritte neu, 1 geändert" between two versions of a workflow. */
-export function diffSummary(prev: { trigger: any; steps: Step[]; settings?: any } | undefined, next: { trigger: any; steps: Step[]; settings?: any }): string {
-  if (!prev) return `Erste Version · ${walk(next.steps).length} Schritte`;
+export function diffSummary(prev: { trigger: any; steps: Step[]; settings?: any } | undefined, next: { trigger: any; steps: Step[]; settings?: any }, lang: DataLang | null = null): string {
+  // part by part: a pattern such as "{v0} geändert" would swallow the parts before it
+  const text = (parts: string[]) => parts.map((x) => dataText(x, lang, VERSION_TEXTS)).join(' · ');
+  if (!prev) return text(['Erste Version', `${walk(next.steps).length} Schritte`]);
   const a = flat(prev.steps);
   const b = flat(next.steps);
   let added = 0;
@@ -50,7 +55,7 @@ export function diffSummary(prev: { trigger: any; steps: Step[]; settings?: any 
     changed ? `${changed} geändert` : '',
     JSON.stringify(prev.settings ?? {}) !== JSON.stringify(next.settings ?? {}) ? 'Einstellungen geändert' : '',
   ].filter(Boolean);
-  return parts.join(' · ') || 'Keine inhaltliche Änderung';
+  return text(parts.length ? parts : ['Keine inhaltliche Änderung']);
 }
 
 const TOOLS: Tool[] = [
@@ -238,8 +243,8 @@ export const wfxToolsModule: Module = {
         ['cursor', 'log', 'event', 'vars'],
       );
       if (!r) throw notFound();
-      const { event, vars, ...rest } = r as any;
-      return { ...rest, vars: Object.fromEntries(Object.entries(vars ?? {}).filter(([k]) => !k.startsWith('_'))), event_keys: Object.keys(event ?? {}).slice(0, 40) };
+      const { event, vars, log, ...rest } = r as any;
+      return { ...rest, log: localizeRunLog(Array.isArray(log) ? log : [], dataLang(ctx.req)), vars: Object.fromEntries(Object.entries(vars ?? {}).filter(([k]) => !k.startsWith('_'))), event_keys: Object.keys(event ?? {}).slice(0, 40) };
     });
 
     // --- split-test results -------------------------------------------------------------------------
@@ -305,15 +310,15 @@ export const wfxToolsModule: Module = {
         ms: Date.now() - started,
         contact: { id: contact.id, name: (contactVars(contact as any) as any).name, sample: contact.id === 'sample' },
         event: run.event,
-        log,
+        log: localizeRunLog(log, dataLang(ctx.req)),
         vars: Object.fromEntries(Object.entries(run.vars).filter(([k]) => !k.startsWith('_'))),
-        summary: { steps: log.length, skipped: log.filter((l) => l.dry && String(l.result).startsWith('Trockenlauf: nicht')).length, errors: log.filter((l) => l.error).length },
+        summary: { steps: log.length, skipped: log.filter((l) => l.not_run).length, errors: log.filter((l) => l.error).length },
       };
     });
 
     // --- versions, draft, publish ---------------------------------------------------------------------
     const pendingNote = new Map<string, string>();
-    const versionOut = (v: any, prev?: any) => ({ id: v.id, version: v.version, name: v.name, note: v.note, user_name: v.user_name, created_at: v.created_at, hash: v.hash, steps: walk(v.steps ?? []).length, trigger: v.trigger?.type, summary: diffSummary(prev && { trigger: prev.trigger, steps: prev.steps, settings: prev.settings }, v) });
+    const versionOut = (v: any, prev?: any, lang: DataLang | null = null) => ({ id: v.id, version: v.version, name: v.name, note: v.note, user_name: v.user_name, created_at: v.created_at, hash: v.hash, steps: walk(v.steps ?? []).length, trigger: v.trigger?.type, summary: diffSummary(prev && { trigger: prev.trigger, steps: prev.steps, settings: prev.settings }, v, lang) });
     const snapshot = (locationId: string, w: any, ctx: Ctx | undefined, note = '') => {
       if (!w?.id || !Array.isArray(w.steps)) return;
       const hash = hashOf(w);
@@ -339,7 +344,7 @@ export const wfxToolsModule: Module = {
       const w = must(ctx.locationId, ctx.params.id);
       const rows = parseRows(db.all<any>('SELECT * FROM workflow_versions WHERE workflow_id = ? ORDER BY version DESC LIMIT ?', w.id, KEEP_VERSIONS), ['trigger', 'steps', 'settings']);
       const draft = db.get('SELECT updated_at, user_name, base_version FROM workflow_drafts WHERE workflow_id = ?', w.id);
-      return { current_hash: hashOf(w as any), versions: rows.map((v, i) => versionOut(v, rows[i + 1])), draft: draft ?? null };
+      return { current_hash: hashOf(w as any), versions: rows.map((v, i) => versionOut(v, rows[i + 1], dataLang(ctx.req))), draft: draft ?? null };
     });
     router.get('/api/workflows/:id/versions/:version', 'location', (ctx) => {
       const w = must(ctx.locationId, ctx.params.id);
@@ -398,7 +403,7 @@ export const wfxToolsModule: Module = {
       if (!v) throw notFound('Version nicht gefunden');
       db.run('DELETE FROM workflow_drafts WHERE workflow_id = ?', w.id);
       db.insert('workflow_drafts', { workflow_id: w.id, location_id: ctx.locationId, name: v.name, trigger: v.trigger, steps: v.steps, settings: v.settings, base_version: v.version, user_id: ctx.user?.id ?? null, user_name: ctx.user?.name ?? '', updated_at: now() });
-      return { ok: true, message: `Version ${v.version} liegt jetzt als Entwurf bereit – prüfen und veröffentlichen.` };
+      return { ok: true, message: dataText(`Version ${v.version} liegt jetzt als Entwurf bereit – prüfen und veröffentlichen.`, dataLang(ctx.req), VERSION_TEXTS) };
     });
 
     // --- export / import ----------------------------------------------------------------------------

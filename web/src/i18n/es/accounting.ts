@@ -573,4 +573,5 @@ export default {
   'Rechnung festschreiben': 'Cerrar factura',
   'Gutschrift festschreiben': 'Cerrar nota de crédito',
   'unbekannt': 'desconocido',
+  '{n}. Quartal': '{n}.º trimestre',
 } satisfies Catalog;

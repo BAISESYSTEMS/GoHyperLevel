@@ -317,7 +317,7 @@ function StepAudience({ spec, setAud }: { spec: Spec; setAud: (p: Partial<Spec['
           <Field label={tx('Alter von')}>
             <Select value={String(a.age_min ?? 18)} onChange={(v) => setAud({ age_min: Number(v) })} options={Array.from({ length: 48 }, (_, i) => String(18 + i))} />
           </Field>
-          <Field label="bis">
+          <Field label={tx('bis')}>
             <Select value={String(a.age_max ?? 65)} onChange={(v) => setAud({ age_max: Number(v) })} options={Array.from({ length: 48 }, (_, i) => String(18 + i))} />
           </Field>
           <Field label={tx('Geschlecht')}>

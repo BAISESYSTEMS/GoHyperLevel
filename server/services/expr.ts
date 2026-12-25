@@ -250,16 +250,21 @@ class Parser {
     if (this.isOp(v)) return this.toks[this.i++];
     return null;
   }
+  // Whole sentences per case: they are the keys of the translations (server/i18n/errors-en.ts, errors-es.ts).
   private expect(v: string) {
-    if (!this.eat(v)) throw new ExprError(`„${v}“ erwartet, gefunden: ${this.describe()}`, this.cur.pos);
+    if (!this.eat(v)) throw new ExprError(this.atEof() ? `„${v}“ erwartet, gefunden: Ende` : `„${v}“ erwartet, gefunden: „${this.found()}“`, this.cur.pos);
   }
-  private describe() {
-    return this.cur.t === 'eof' ? 'Ende' : `„${this.cur.t === 'tpl' ? '`…`' : String(this.cur.v)}“`;
+  private unexpected(pos = this.cur.pos) {
+    return new ExprError(this.atEof() ? 'Unerwartet: Ende' : `Unerwartet: „${this.found()}“`, pos);
+  }
+  /** What stands at the current place, for a message. */
+  private found() {
+    return this.cur.t === 'tpl' ? '`…`' : String(this.cur.v);
   }
 
   /** The whole input must have been read. */
   finish() {
-    if (this.cur.t !== 'eof') throw new ExprError(`Unerwartet: ${this.describe()}`, this.cur.pos);
+    if (!this.atEof()) throw this.unexpected();
   }
 
   program(): Node[] {
@@ -553,7 +558,7 @@ class Parser {
       this.expect('}');
       return this.node({ k: 'obj', props });
     }
-    throw new ExprError(`Unerwartet: ${this.describe()}`, t.pos);
+    throw this.unexpected(t.pos);
   }
 }
 

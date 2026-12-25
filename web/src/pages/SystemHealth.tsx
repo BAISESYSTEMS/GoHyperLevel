@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { api, dt } from '../api';
 import { Badge, Empty, Spinner, useLoad } from '../ui';
 import { SortableGrid } from '../sortable/Sortable';
-import { intlLocale, useT } from '../i18n';
+import { intlLocale, tr, useT } from '../i18n';
 
 /**
  * Agentur → System: how the server is doing (event-loop lag, slow requests and queries, background jobs,
@@ -37,7 +37,7 @@ const LABELS: Record<string, string> = {
   workflow_runs: 'Automations-Läufe',
 };
 
-const uptime = (s: number) => (s >= 86400 ? `${Math.floor(s / 86400)} T ${Math.floor((s % 86400) / 3600)} h` : s >= 3600 ? `${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min` : `${Math.max(1, Math.floor(s / 60))} min`);
+const uptime = (s: number) => (s >= 86400 ? tr('admin')('{d} T {h} h', { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600) }) : s >= 3600 ? `${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min` : `${Math.max(1, Math.floor(s / 60))} min`);
 const n = (v: number) => v.toLocaleString(intlLocale());
 const tone = (ms: number, warn: number, bad: number) => (ms >= bad ? 'red' : ms >= warn ? 'yellow' : 'green');
 

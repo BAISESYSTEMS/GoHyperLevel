@@ -427,6 +427,15 @@ export const WERKSTATT_TEXTS: DataDict = {
     'KI: {v0} · Denkstufe maximal (xhigh) ({v1})': 'AI: {v0} · thinking level maximum (xhigh) ({v1})',
     'KI: {v0} · Denkstufe nicht gesendet': 'AI: {v0} · thinking level not sent',
     'KI: {v0} · Denkstufe nicht gesendet ({v1})': 'AI: {v0} · thinking level not sent ({v1})',
+    // what the probe of the sandbox could still reach (server/services/werkstatt/runner-source.ts)
+    offen: 'open',
+    'offen ({v0})': 'open ({v0})',
+    'offen (verbunden)': 'open (connected)',
+    'offen (Fehler)': 'open (error)',
+    'gesperrt (Rechtemodell)': 'blocked (permission model)',
+    'gesperrt (Netzwerk-Namespace)': 'blocked (network namespace)',
+    'gesperrt ({v0})': 'blocked ({v0})',
+    'In der Sandbox gesperrt: {v0}': 'Blocked in the sandbox: {v0}',
   },
   es: {
     'Wird analysiert': 'En análisis',
@@ -845,6 +854,15 @@ export const WERKSTATT_TEXTS: DataDict = {
     'KI: {v0} · Denkstufe maximal (xhigh) ({v1})': 'IA: {v0} · nivel de razonamiento máximo (xhigh) ({v1})',
     'KI: {v0} · Denkstufe nicht gesendet': 'IA: {v0} · nivel de razonamiento no enviado',
     'KI: {v0} · Denkstufe nicht gesendet ({v1})': 'IA: {v0} · nivel de razonamiento no enviado ({v1})',
+    // what the probe of the sandbox could still reach (server/services/werkstatt/runner-source.ts)
+    offen: 'abierto',
+    'offen ({v0})': 'abierto ({v0})',
+    'offen (verbunden)': 'abierto (conectado)',
+    'offen (Fehler)': 'abierto (error)',
+    'gesperrt (Rechtemodell)': 'bloqueado (modelo de permisos)',
+    'gesperrt (Netzwerk-Namespace)': 'bloqueado (espacio de nombres de red)',
+    'gesperrt ({v0})': 'bloqueado ({v0})',
+    'In der Sandbox gesperrt: {v0}': 'Bloqueado en la sandbox: {v0}',
   },
 };
 
@@ -864,6 +882,11 @@ export function werkstattText(text: string, lang: DataLang | null): string {
 /** The sandbox probe's reason: its problems joined by "; ", each one translated. */
 export function sandboxReason(reason: string, lang: DataLang | null): string {
   return lang && reason ? reason.split('; ').map((p) => dataText(p, lang, WERKSTATT_TEXTS)).join('; ') : reason;
+}
+
+/** The probe of the sandbox (what an escaped script could still reach): "offen" or "gesperrt (why)" per attempt. */
+export function sandboxProbe(probe: Record<string, unknown>, lang: DataLang | null): Record<string, unknown> {
+  return lang ? Object.fromEntries(Object.entries(probe).map(([k, v]) => [k, typeof v === 'string' ? dataText(v, lang, WERKSTATT_TEXTS) : v])) : probe;
 }
 
 /** Permission (scope) rows with label and hint in the app's language; the key stays. */

@@ -90,7 +90,6 @@ export default {
   '– der Raum-Modus ist deshalb an.': '– поэтому пространственный режим включен.',
   'WebXR-Sitzung:': 'Сеанс WebXR:',
   'wird geprüft …': 'проверяется …',
-  'möglich': 'возможен',
   'nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser': 'недоступен – доски и холст показывают 3D-предпросмотр в браузере',
   '(dieser Browser kann auch kein WebGL2)': '(этот браузер не поддерживает и WebGL2)',
   'Arbeitsfläche öffnen': 'Открыть рабочий стол',

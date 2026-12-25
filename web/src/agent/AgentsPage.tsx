@@ -6,6 +6,7 @@ import { useSession, can } from '../session';
 import { Slot } from '../slots';
 import { Badge, Check, CodeBox, Copy, Empty, Field, Input, Modal, PageHead, Select, Spinner, Stat, Tabs, Textarea, act, confirmAsk, navigate, toast, useLoad } from '../ui';
 import { AgentEditor } from './AgentEditor';
+import { toolSummary } from './context';
 import { MODE_LABEL } from './Panel';
 import { AiConnections } from '../pages/AiConnections';
 import { lazyPages } from '../lazy';
@@ -238,6 +239,7 @@ function Templates() {
 
 function Approvals() {
   const tx = useT('agents');
+  const tool = useT('agenttools');
   const list = useLoad(() => api.get<any[]>('/api/agent/approvals'), []);
   if (!list.data) return <Spinner />;
   return (
@@ -249,7 +251,7 @@ function Approvals() {
           <div className="agent-confirm-head">
             {p.agent} · {ago(p.created_at)}
           </div>
-          <div className="agent-confirm-title">{p.summary}</div>
+          <div className="agent-confirm-title">{toolSummary(tool, p.summary)}</div>
           <dl className="agent-args">
             {Object.entries(p.args ?? {}).map(([k, v]) => (
               <div key={k}>
@@ -277,6 +279,7 @@ const LEGAL =
 
 function ConnectInfo() {
   const tx = useT('agents');
+  const tool = useT('agenttools');
   const session = useSession();
   const info = useLoad(() => api.get('/api/agent/connect'), []);
   const keys = useLoad(() => api.get<any[]>('/api/agent/gpt-actions/keys'), []);
@@ -390,9 +393,9 @@ function ConnectInfo() {
                 (tools.data ?? []).reduce((m: Record<string, any[]>, t) => ((m[t.group] ??= []).push(t), m), {}),
               ).map(([g, list]) => (
                 <div key={g} className="agent-tool-group">
-                  <div className="agent-tool-group-head">{g}</div>
+                  <div className="agent-tool-group-head">{tool(g)}</div>
                   {(list as any[]).map((t) => (
-                    <Check key={t.name} checked={chosen.includes(t.name)} onChange={(v) => setSel(v ? [...chosen, t.name].slice(0, i.gpt_actions.max_operations) : chosen.filter((x) => x !== t.name))} label={<span>{t.title}{t.klass !== 'read' && <span className={`agent-klass k-${t.klass}`}>{t.klass === 'sensitive' ? tx('versendet') : tx('ändert')}</span>}</span>} />
+                    <Check key={t.name} checked={chosen.includes(t.name)} onChange={(v) => setSel(v ? [...chosen, t.name].slice(0, i.gpt_actions.max_operations) : chosen.filter((x) => x !== t.name))} label={<span>{tool(t.title)}{t.klass !== 'read' && <span className={`agent-klass k-${t.klass}`}>{t.klass === 'sensitive' ? tx('versendet') : tx('ändert')}</span>}</span>} />
                   ))}
                 </div>
               ))}

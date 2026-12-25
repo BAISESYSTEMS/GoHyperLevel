@@ -52,4 +52,5 @@ export default {
   'Ziel angelegt': 'Destino añadido',
   'Ziel löschen': 'Eliminar destino',
   '{form} → {field} setzt {key}': '{form} → {field} establece {key}',
+  'telefon_hotline': 'telefono_atencion',
 } satisfies Catalog;

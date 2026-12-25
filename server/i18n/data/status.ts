@@ -63,6 +63,18 @@ export const STATUS_TEXTS: DataDict = {
     'E-Mail-Antwort erhalten': 'Email reply received',
     'Telefonat geführt': 'Phone call completed',
     'Deal angelegt': 'Deal created',
+    // own domains: what the server's domain agent reports (deploy/examples/nginx-domain-agent) and the check of a customer's domain (server/modules/cloud-sites.ts)
+    'DNS zeigt noch nicht auf {v0} (gefunden: {v1})': 'DNS does not point to {v0} yet (found: {v1})',
+    'diesen Server': 'this server',
+    nichts: 'nothing',
+    'Die Domain ist auf dem Server schon von einer anderen Seite belegt.': 'Another site on the server already uses this domain.',
+    'HTTPS aktiv: {v0}': 'HTTPS active: {v0}',
+    'nginx-Konfiguration abgelehnt: {v0}': 'nginx configuration rejected: {v0}',
+    'Zertifikat fehlgeschlagen: {v0}': 'Certificate failed: {v0}',
+    'Domain bestätigen: TXT-Eintrag „{v0}“ mit dem Wert „{v1}“ anlegen. Die Seite startet nach der Prüfung (alle 10 Minuten oder sofort per „aktualisieren“).': 'Verify the domain: create the TXT record “{v0}” with the value “{v1}”. The site starts after the check (every 10 minutes, or right away with “refresh”).',
+    // the planning project as an association type
+    'Projekt (Planung)': 'Project (planning)',
+    'Projekte (Planung)': 'Projects (planning)',
   },
   es: {
     // telephony: what is still missing (Account SID, Auth Token, API Key SID … stay as Twilio names them)
@@ -117,6 +129,47 @@ export const STATUS_TEXTS: DataDict = {
     'E-Mail-Antwort erhalten': 'Respuesta por correo recibida',
     'Telefonat geführt': 'Llamada completada',
     'Deal angelegt': 'Oportunidad creada',
+    // own domains: what the server's domain agent reports (deploy/examples/nginx-domain-agent) and the check of a customer's domain (server/modules/cloud-sites.ts)
+    'DNS zeigt noch nicht auf {v0} (gefunden: {v1})': 'El DNS todavía no apunta a {v0} (encontrado: {v1})',
+    'diesen Server': 'este servidor',
+    nichts: 'nada',
+    'Die Domain ist auf dem Server schon von einer anderen Seite belegt.': 'Otro sitio del servidor ya usa este dominio.',
+    'HTTPS aktiv: {v0}': 'HTTPS activo: {v0}',
+    'nginx-Konfiguration abgelehnt: {v0}': 'Configuración de nginx rechazada: {v0}',
+    'Zertifikat fehlgeschlagen: {v0}': 'El certificado ha fallado: {v0}',
+    'Domain bestätigen: TXT-Eintrag „{v0}“ mit dem Wert „{v1}“ anlegen. Die Seite startet nach der Prüfung (alle 10 Minuten oder sofort per „aktualisieren“).': 'Verifica el dominio: crea el registro TXT “{v0}” con el valor “{v1}”. El sitio se pone en marcha tras la comprobación (cada 10 minutos o al momento con “actualizar”).',
+    // the planning project as an association type
+    'Projekt (Planung)': 'Proyecto (planificación)',
+    'Projekte (Planung)': 'Proyectos (planificación)',
+  },
+};
+
+/** What changed between two versions of a workflow (diffSummary in server/modules/wfx-tools.ts), joined with " · ". */
+export const VERSION_TEXTS: DataDict = {
+  name: 'VERSION_TEXTS',
+  en: {
+    'Erste Version': 'First version',
+    '{v0} Schritte': '{v0} steps',
+    'Auslöser geändert': 'Trigger changed',
+    '{v0} Schritt neu': '{v0} new step',
+    '{v0} Schritte neu': '{v0} new steps',
+    '{v0} entfernt': '{v0} removed',
+    '{v0} geändert': '{v0} changed',
+    'Einstellungen geändert': 'Settings changed',
+    'Keine inhaltliche Änderung': 'No change to the content',
+    'Version {v0} liegt jetzt als Entwurf bereit – prüfen und veröffentlichen.': 'Version {v0} is now ready as a draft – check it and publish it.',
+  },
+  es: {
+    'Erste Version': 'Primera versión',
+    '{v0} Schritte': '{v0} pasos',
+    'Auslöser geändert': 'Disparador modificado',
+    '{v0} Schritt neu': '{v0} paso nuevo',
+    '{v0} Schritte neu': '{v0} pasos nuevos',
+    '{v0} entfernt': 'eliminados: {v0}',
+    '{v0} geändert': 'modificados: {v0}',
+    'Einstellungen geändert': 'Configuración modificada',
+    'Keine inhaltliche Änderung': 'Sin cambios de contenido',
+    'Version {v0} liegt jetzt als Entwurf bereit – prüfen und veröffentlichen.': 'La versión {v0} ya está lista como borrador: revísala y publícala.',
   },
 };
 
@@ -140,6 +193,7 @@ export const AI_PROBLEM_TEXTS: DataDict = {
     'Die KI ist nicht eingerichtet.': 'AI is not set up.',
     'Du hast in der letzten Stunde schon {v0} Fragen an die KI gestellt – bis dahin antworten feste Regeln.':
       'You have already asked the AI {v0} questions in the last hour – until then, fixed rules answer.',
+    'Der KI-Agent ist nicht verfügbar.': 'The AI agent is not available.',
   },
   es: {
     'Der KI-Assistent ist aus.': 'El asistente de IA está desactivado.',
@@ -153,5 +207,6 @@ export const AI_PROBLEM_TEXTS: DataDict = {
     'Die KI ist nicht eingerichtet.': 'La IA no está configurada.',
     'Du hast in der letzten Stunde schon {v0} Fragen an die KI gestellt – bis dahin antworten feste Regeln.':
       'Ya hiciste {v0} preguntas a la IA en la última hora; mientras tanto responden reglas fijas.',
+    'Der KI-Agent ist nicht verfügbar.': 'El agente de IA no está disponible.',
   },
 };

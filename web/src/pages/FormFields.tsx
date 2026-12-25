@@ -128,7 +128,7 @@ export function FieldOptions({ field, setField, capabilities, fields = [], varia
             {[
               ...fields.filter((x) => x.id !== field.id && ['number', 'rating', 'nps', 'scale', 'select', 'radio', 'checkbox', 'picture_choice', 'date_range', 'calculator'].includes(x.type)).map((x) => ({ key: varName(x.name), label: x.label || x.name })),
               { key: 'score', label: t('Punktestand') },
-              ...variables.filter((v) => v.name).map((v) => ({ key: v.name, label: `Variable ${v.name}` })),
+              ...variables.filter((v) => v.name).map((v) => ({ key: v.name, label: t('Variable {name}', { name: v.name }) })),
             ].map((c) => (
               <button type="button" key={c.key} className="fd-chip" title={c.label} onClick={() => setField({ formula: `${field.formula ?? ''}${field.formula && !/[\s(]$/.test(field.formula) ? ' ' : ''}${c.key}` })}>
                 {c.key}

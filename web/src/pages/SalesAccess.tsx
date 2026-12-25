@@ -157,7 +157,7 @@ export function SalesAccess() {
   };
   const subjects: { key: string; label: string; kind: 'user' | 'team'; id: string }[] = [
     ...info.people.map((p: any) => ({ key: `user:${p.id}`, label: p.name, kind: 'user' as const, id: p.id })),
-    ...info.teams.map((t: any) => ({ key: `team:${t.id}`, label: `Team ${t.name}`, kind: 'team' as const, id: t.id })),
+    ...info.teams.map((t: any) => ({ key: `team:${t.id}`, label: tx('Team {name}', { name: t.name }), kind: 'team' as const, id: t.id })),
   ];
   const withRules = subjects.filter((s) => (s.kind === 'user' ? users[s.id] : teams[s.id]));
   const setFor = (s: { kind: 'user' | 'team'; id: string }, r: RuleSet) => (s.kind === 'user' ? setUsers({ ...users, [s.id]: r }) : setTeams({ ...teams, [s.id]: r }));

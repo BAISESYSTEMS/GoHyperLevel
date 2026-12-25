@@ -106,7 +106,7 @@ function NewClient({ snapshots, onClose, onDone }: { snapshots: any[]; onClose: 
         </div>
       </MoreFields>
       <Field label={tx('Startpaket (Snapshot)')} hint={tx('Kopiert Websites (mit Blog), Funnels, Formulare, Kalender, Workflows, Pipelines, Vorlagen, Kurse und Community-Gruppen – keine Kontakte, Teilnehmer oder Beiträge.')}>
-        <Select value={f.snapshot_id} onChange={(v) => setF({ ...f, snapshot_id: v })} placeholder={tx('– leer starten –')} options={snapshots.map((s) => [s.id, `${s.name} (${s.summary.funnels} Seiten-Projekte, ${s.summary.workflows} Workflows)`])} />
+        <Select value={f.snapshot_id} onChange={(v) => setF({ ...f, snapshot_id: v })} placeholder={tx('– leer starten –')} options={snapshots.map((s) => [s.id, tx('{name} ({funnels} Seiten-Projekte, {workflows} Workflows)', { name: s.name, funnels: s.summary.funnels, workflows: s.summary.workflows })])} />
       </Field>
       {f.snapshot_id && <Check checked={f.activate_workflows} onChange={(v) => setF({ ...f, activate_workflows: v })} label={tx('Workflows gleich aktivieren (sonst als Entwurf)')} />}
       <hr />
@@ -163,7 +163,7 @@ function Clients() {
               <th>{tx('Kunde')}</th>
               <th>{tx('Kontakte')}</th>
               <th>{tx('Leads (30 T.)')}</th>
-              <th>Pipeline</th>
+              <th>{tx('Pipeline')}</th>
               <th>{tx('Termine')}</th>
               <th>{tx('Websites & Funnels')}</th>
               <th>{tx('Logins')}</th>
@@ -510,11 +510,11 @@ function BrandingSettings({ locationId, onSaved }: { locationId?: string; onSave
           hint={
             locationId ? (
               <>
-                {tx('z. B.')} <code>crm.kunde.de</code> {tx('– A-Record auf')} <code>{info.data?.server_ip || tx('die Server-IP')}</code>{tx('. Die Login-Seite dort zeigt das Branding des Kunden.')}
+                {tx('z. B.')} <code>{tx('crm.kunde.de')}</code> {tx('– A-Record auf')} <code>{info.data?.server_ip || tx('die Server-IP')}</code>{tx('. Die Login-Seite dort zeigt das Branding des Kunden.')}
               </>
             ) : (
               <>
-                {tx('z. B.')} <code>app.deine-agentur.de</code> {tx('– A-Record auf')} <code>{info.data?.server_ip || tx('die Server-IP')}</code>{tx('. Kunden loggen sich dann dort ein, und Links in Mails (Buchung, Rechnung) nutzen diese Domain, sobald HTTPS aktiv ist.')}
+                {tx('z. B.')} <code>{tx('app.deine-agentur.de')}</code> {tx('– A-Record auf')} <code>{info.data?.server_ip || tx('die Server-IP')}</code>{tx('. Kunden loggen sich dann dort ein, und Links in Mails (Buchung, Rechnung) nutzen diese Domain, sobald HTTPS aktiv ist.')}
               </>
             )
           }
@@ -563,7 +563,7 @@ function Integrations() {
         <h2>{tx('Postiz (Social Planner)')} <SignupLink id="postiz" /></h2>
         <p className="muted small">{tx('Postiz veröffentlicht die Posts. Deine Kunden planen im Social Planner, ohne Postiz zu sehen.')}</p>
         <Field label={tx('Adresse')}>
-          <Input value={url ?? v.url} onChange={setUrl} placeholder="https://postiz.deine-domain.de" />
+          <Input value={url ?? v.url} onChange={setUrl} placeholder={tx('https://postiz.deine-domain.de')} />
         </Field>
         <Field label={tx('API-Schlüssel')} hint={tx('Postiz → Einstellungen → Public API')}>
           <Input type="password" value={key} onChange={setKey} placeholder={v.key_set ? tx('•••••••• (gespeichert)') : ''} autoComplete="off" />

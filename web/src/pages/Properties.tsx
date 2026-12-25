@@ -31,7 +31,7 @@ function PropertyModal({ object, prop, groups, contact, onClose, onSaved }: { ob
           <Input value={p.label} onChange={(v) => setP({ ...p, label: v })} autoFocus placeholder={tx('z. B. Vertragsende')} />
         </Field>
         <Field label={tx('Interner Name')} hint={prop ? tx('Lässt sich nicht mehr ändern') : tx('Leer = aus der Bezeichnung')}>
-          <Input value={p.key} onChange={(v) => setP({ ...p, key: v })} disabled={!!prop} placeholder="vertragsende" className="mono" />
+          <Input value={p.key} onChange={(v) => setP({ ...p, key: v })} disabled={!!prop} placeholder={tx('vertragsende')} className="mono" />
         </Field>
         <Field label={tx('Typ')} tour="prop-type">
           <Select value={p.type} onChange={(v) => setP({ ...p, type: v })} options={types.map((t) => [t, tx(TYPE_LABELS[t])] as [string, string])} />
@@ -54,7 +54,7 @@ function PropertyModal({ object, prop, groups, contact, onClose, onSaved }: { ob
           {!['checkbox', 'multiselect', 'textarea', 'file'].includes(p.type) && <Check checked={p.unique} onChange={(v) => setP({ ...p, unique: v })} label={tx('Eindeutig (keine zwei Datensätze mit gleichem Wert)')} />}
         </div>
       )}
-      {contact && <p className="muted small">{tx('Kontakt-Eigenschaften sind die eigenen Felder der Kontakte – Platzhalter')} {'{{contact.custom.<interner name>}}'}.</p>}
+      {contact && <p className="muted small">{tx('Kontakt-Eigenschaften sind die eigenen Felder der Kontakte – Platzhalter')} {`{{contact.custom.<${tx('interner name')}>}}`}.</p>}
     </Modal>
   );
 }

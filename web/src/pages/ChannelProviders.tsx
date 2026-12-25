@@ -94,7 +94,7 @@ export function ProviderPanel({ kind, provider, onSaved }: { kind: 'mail' | 'sms
               <Input value={f.fromName ?? ''} onChange={(v) => set('fromName', v)} />
             </Field>
             <Field label={t('Absender-E-Mail (beim Anbieter bestätigt)')}>
-              <Input value={f.fromEmail ?? ''} onChange={(v) => set('fromEmail', v)} placeholder="info@deine-domain.de" />
+              <Input value={f.fromEmail ?? ''} onChange={(v) => set('fromEmail', v)} placeholder={t('info@deine-domain.de')} />
             </Field>
             <Field label={t('Antwort an (optional)')} hint={f.replyTo?.trim() ? undefined : t('Leer: Antworten gehen an die Absender-E-Mail. Wenn dort keine Mails ankommen, hier eine Adresse eintragen, die du liest.')}>
               <Input value={f.replyTo ?? ''} onChange={(v) => set('replyTo', v)} />

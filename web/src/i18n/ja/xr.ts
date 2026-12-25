@@ -90,7 +90,6 @@ export default {
   '– der Raum-Modus ist deshalb an.': '。そのため空間モードはオンです。',
   'WebXR-Sitzung:': 'WebXRセッション：',
   'wird geprüft …': '確認中…',
-  'möglich': '利用可能',
   'nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser': '利用不可。ボードとキャンバスはブラウザーで3Dプレビューを表示します',
   '(dieser Browser kann auch kein WebGL2)': '（このブラウザーはWebGL2にも対応していません）',
   'Arbeitsfläche öffnen': 'ワークスペースを開く',

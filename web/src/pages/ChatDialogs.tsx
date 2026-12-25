@@ -372,7 +372,7 @@ export function NoteDialog({ msg, onClose }: { msg: Msg; onClose: () => void }) 
       live = false;
     };
   }, [dq]);
-  const nm = (c: any) => [c.first_name, c.last_name].filter(Boolean).join(' ') || c.email || c.phone || 'Kontakt';
+  const nm = (c: any) => [c.first_name, c.last_name].filter(Boolean).join(' ') || c.email || c.phone || t('Kontakt');
   return (
     <Dialog title={t('Als Notiz an einem Kontakt speichern')} onClose={onClose}>
       <p className="muted small" style={{ marginTop: 0 }}>

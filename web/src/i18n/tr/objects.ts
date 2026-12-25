@@ -289,4 +289,9 @@ export default {
   'Deal': 'Fırsat',
   ' anlegen.': '.',
   'hochgeladen': 'yüklendi',
+  'schlüssel': 'anahtar',
+  'interner name': 'dahili ad',
+  'muster.de': 'ornek.com',
+  'vertragsende': 'sozlesmesonu',
+  '{n} Kontakte': { one: '{n} kişi', other: '{n} kişi' },
 } satisfies Catalog;

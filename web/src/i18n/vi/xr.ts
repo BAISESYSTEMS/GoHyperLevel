@@ -90,7 +90,6 @@ export default {
   '– der Raum-Modus ist deshalb an.': '– vì vậy chế độ Không gian đang bật.',
   'WebXR-Sitzung:': 'Phiên WebXR:',
   'wird geprüft …': 'đang kiểm tra …',
-  'möglich': 'khả dụng',
   'nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser': 'không khả dụng – bảng và canvas hiện bản xem trước 3D trong trình duyệt',
   '(dieser Browser kann auch kein WebGL2)': '(trình duyệt này cũng không hỗ trợ WebGL2)',
   'Arbeitsfläche öffnen': 'Mở không gian làm việc',

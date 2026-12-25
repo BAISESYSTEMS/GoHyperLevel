@@ -9,6 +9,8 @@ import { id, now, safeEqual, token } from '../core/util.js';
 import { chartMap, bookingDate, cleanDate, getEntry, getSettings, postEntry, requireEnabled, trail, type PostingIn } from '../services/acc-ledger.js';
 import { completeFields, extractWithAi, findEmbeddedInvoice, parseEInvoice, suggestAccount, supplierKey, type Extraction, type ReceiptLine } from '../services/acc-receipts.js';
 import { codeForRate, type TaxCode } from '../services/acc-vat.js';
+import { ACCOUNTING_TEXTS } from '../i18n/data/accounting.js';
+import { dataLang, localizeData, type DataLang } from '../i18n/data.js';
 import { actor, setReceiptKey } from './accounting.js';
 import type { Tool } from './mcp.js';
 
@@ -117,7 +119,7 @@ const json = <T>(s: string, d: T): T => {
   }
 };
 
-export const receiptOut = (r: ReceiptRow) => ({ ...r, reverse_charge: !!r.reverse_charge, credit_note: !!r.credit_note, lines: json<ReceiptLine[]>(r.lines, []), extraction: json<any>(r.extraction, {}) });
+export const receiptOut = (r: ReceiptRow, lang: DataLang | null = null) => ({ ...r, reverse_charge: !!r.reverse_charge, credit_note: !!r.credit_note, lines: json<ReceiptLine[]>(r.lines, []), extraction: localizeData(json<any>(r.extraction, {}), lang, ACCOUNTING_TEXTS, ['warnings', 'note']) });
 
 const FIELD_COLS = ['supplier', 'supplier_vat_id', 'invoice_no', 'invoice_date', 'due_date', 'currency', 'net_cents', 'vat_cents', 'gross_cents', 'vat_rate', 'reverse_charge', 'credit_note', 'iban', 'account'] as const;
 
@@ -270,7 +272,7 @@ export const receiptsModule: Module = {
       if (!r) throw notFound('Beleg nicht gefunden');
       const d = docRow(ctx.locationId, r.document_id);
       const entry = r.entry_id ? getEntry(app, ctx.locationId, r.entry_id) : undefined;
-      return { ...receiptOut(r), document: d && { id: d.id, name: d.name, mime: d.mime, size: d.size, sha256: d.sha256, created_at: d.created_at, url: `/api/accounting/documents/${d.id}` }, entry: entry && { id: entry.id, number: entry.number, date: entry.date } };
+      return { ...receiptOut(r, dataLang(ctx.req)), document: d && { id: d.id, name: d.name, mime: d.mime, size: d.size, sha256: d.sha256, created_at: d.created_at, url: `/api/accounting/documents/${d.id}` }, entry: entry && { id: entry.id, number: entry.number, date: entry.date } };
     });
 
     // --- upload ---------------------------------------------------------------------------------------------------------
@@ -335,7 +337,9 @@ export const receiptsModule: Module = {
       if (!r) throw notFound('Beleg nicht gefunden');
       if (r.status === 'booked' || r.status === 'discarded') throw bad('Dieser Beleg ist abgeschlossen');
       const out = await extract(ctx.locationId, r.id, { force: ctx.body?.overwrite === true });
-      return { ...('unavailable' in out ? { ok: false, message: out.unavailable } : { ok: true, method: out.method, warnings: out.warnings }), receipt: receiptOut(db.get<ReceiptRow>('SELECT * FROM acc_receipts WHERE id = ?', r.id)!) };
+      const lang = dataLang(ctx.req);
+      const result = 'unavailable' in out ? { ok: false, message: out.unavailable } : { ok: true, method: out.method, warnings: out.warnings };
+      return { ...localizeData(result, lang, ACCOUNTING_TEXTS, ['message', 'warnings']), receipt: receiptOut(db.get<ReceiptRow>('SELECT * FROM acc_receipts WHERE id = ?', r.id)!, lang) };
     });
 
     router.post('/api/accounting/receipts/:id/discard', 'location', (ctx) => {

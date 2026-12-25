@@ -604,4 +604,5 @@ export default {
   'entfernt': 'kaldırıldı',
   'eingereicht': 'bankaya iletildi',
   'angelegt {date}': 'oluşturulma: {date}',
+  'noch keine': 'henüz yok',
 } satisfies Catalog;

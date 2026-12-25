@@ -105,7 +105,7 @@ export const NAMESPACES = {
   // Live-Zusammenarbeit überall (top bar, sidebar avatars, banners, the Canvas header's people)
   presence: { complete: true, files: ['presence/Presence.tsx', 'presence/canvas.tsx'] },
   // phase 2 – automations: list, editor (builder, trigger and step settings, action picker, conditions), runs, test run, versions, import, AI builder
-  workflows: { complete: true, files: ['pages/Workflows.tsx', 'pages/WorkflowTools.tsx', 'pages/WorkflowRuns.tsx', 'pages/WorkflowAi.tsx', 'pages/WorkflowErrors.tsx'] },
+  workflows: { complete: true, files: ['pages/Workflows.tsx', 'pages/WorkflowTools.tsx', 'pages/WebinarKit.tsx#WebinarPicker', 'pages/WorkflowRuns.tsx', 'pages/WorkflowAi.tsx', 'pages/WorkflowErrors.tsx'] },
   // the visual workflow canvas (a lazy chunk) and the builder tools both editors share: copy/paste, move, pause, validation
   wfcanvas: { complete: true, files: ['workflow-canvas/WorkflowCanvas.tsx', 'workflow-canvas/WorkflowCanvasParts.tsx', 'workflow-canvas/tools.tsx', 'workflow-canvas/clipboard.ts', 'workflow-canvas/issues.ts', 'workflow-canvas/layout.ts'] },
   // the drag-and-drop email designer (campaigns, templates, the workflow step "E-Mail senden") – a chunk of its own
@@ -221,6 +221,8 @@ export const NAMESPACES = {
   admin: { complete: true, files: ['pages/LoginSettings.tsx', 'pages/TeamInboxSettings.tsx', 'theme/BrandingLook.tsx', 'theme/Appearance.tsx', 'pages/SystemHealth.tsx', 'theme/themes.ts', 'pages/OAuthConnect.tsx#LABEL,CAL_LABEL,useOAuthReturn,startOAuth,OAuthApps', 'pages/Trash.tsx', 'areas/settings-nav.ts', 'pages/OAuthConsent.tsx', 'pages/MobileApp.tsx#mb,ApkUpload', 'theme/Profiles.tsx', 'theme/depts.ts'] },
   ads: { complete: true, files: ['pages/AdsWizard.tsx', 'pages/AdsAudiences.tsx', 'pages/AdsConnect.tsx', 'pages/AdsManager.tsx', 'pages/Ads.tsx', 'pages/AdsRules.tsx', 'pages/AdsConversions.tsx', 'pages/AdsKit.tsx'] },
   agency: { complete: true, files: ['pages/Saas.tsx', 'pages/Agency.tsx', 'pages/Affiliates.tsx', 'pages/AgencyPlatform.tsx', 'pages/PartnerLinks.tsx', 'pages/SaasBilling.tsx', 'pages/SaasSubscription.tsx', 'pages/AgencyLists.tsx'] },
+  // names and groups of the tools an AI agent can use, sent by the server (server/services/agent-tools.ts)
+  agenttools: { complete: true, server: true, files: [] },
   agents: { complete: true, files: ['agent/AgentsPage.tsx', 'agent/AgentEditor.tsx', 'agent/Panel.tsx#isMac,store,applyEvent,argSummary,prettyResult,argLabel', 'agent/context.ts', 'agent/WorkflowStep.tsx', 'agent/voice.ts', 'agent/stream.ts'] },
   ai: { complete: true, files: ['pages/AiTools.tsx', 'pages/AiAssistant.tsx', 'pages/AiSubscriptions.tsx', 'pages/McpServers.tsx', 'pages/AiConnections.tsx', 'pages/CogneeAgency.tsx', 'pages/CogneeSettings.tsx', 'pages/KnowledgeBase.tsx', 'pages/AiProvider.tsx', 'pages/AiEffort.tsx', 'pages/CogneeKit.tsx'] },
   billing: { complete: true, files: ['pages/Dunning.tsx', 'pages/Sepa.tsx', 'pages/PaymentPlans.tsx', 'pages/SepaRuns.tsx', 'pages/Stripe.tsx#statusCache,stripeStatus,useStripe,EVENTS,SUB_EVENTS,CodeList,StripeSettings,useStripePayments,StripeInvoiceBox,useProductLinks,ProductBuyLink,ProductTriggerField', 'pages/BuyOffers.tsx'] },

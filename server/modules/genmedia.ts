@@ -29,6 +29,7 @@ import {
 import { adapterFor, catalogue } from '../services/genmedia/index.js';
 import { dataLang, dataText } from '../i18n/data.js';
 import { AI_SETTINGS_TEXTS } from '../i18n/data/ai-settings.js';
+import { localizeLabels } from '../i18n/data/labels.js';
 import { ASPECTS, EXT, MAX_INPUT_BYTES, parseRange, sniff } from '../services/genmedia/media.js';
 import { GENMEDIA_TOOLS, workflowActions } from '../services/genmedia/tools.js';
 import { BYOK_MISSING, CAPABILITIES, CAPABILITY_LABEL, ProviderError, type Capability } from '../services/genmedia/types.js';
@@ -112,6 +113,8 @@ export const genmediaModule: Module = {
       }
     });
 
+    /** A job as the web app gets it: the name of its kind in the app's language. */
+    const view = (ctx: Ctx, job: any) => localizeLabels(jobOut(app, job), dataLang(ctx.req), ['capability_label']);
     const mine = (ctx: Ctx) => {
       const job = getJob(app, ctx.params.id);
       if (!job || job.location_id !== ctx.locationId) throw notFound('Auftrag nicht gefunden');
@@ -134,8 +137,8 @@ export const genmediaModule: Module = {
         available: !!reg,
         message: !reg || !connections.length ? dataText(BYOK_MISSING, dataLang(ctx.req), AI_SETTINGS_TEXTS) : null,
         connections,
-        providers: catalogue(),
-        capabilities: CAPABILITIES.map((c) => ({ id: c, label: CAPABILITY_LABEL[c] })),
+        providers: localizeLabels(catalogue(), dataLang(ctx.req)),
+        capabilities: localizeLabels(CAPABILITIES.map((c) => ({ id: c, label: CAPABILITY_LABEL[c] })), dataLang(ctx.req)),
         aspects: ASPECTS,
         callbacks: publicBase(app.baseUrl()),
         templates: db.all('SELECT id, name, capability, updated_at FROM genmedia_templates WHERE location_id = ? ORDER BY name', ctx.locationId),
@@ -186,15 +189,15 @@ export const genmediaModule: Module = {
         args.push(before);
       }
       const rows = db.all(`SELECT * FROM genmedia_jobs WHERE ${where.join(' AND ')} ORDER BY created_at DESC LIMIT ?`, ...args, limit);
-      return rows.map((r) => jobOut(app, getJob(app, r.id)));
+      return rows.map((r) => view(ctx, getJob(app, r.id)));
     });
     router.post('/api/genmedia/jobs', 'location', async (ctx) => {
       const job = await asBad(() => createJob(app, { locationId: ctx.locationId, userId: ctx.user?.id ?? null, body: ctx.body ?? {}, source: ctx.body?.source ?? (ctx.viaApiKey ? 'api' : 'studio') }));
       kick(app, job.id);
-      return jobOut(app, job);
+      return view(ctx, job);
     });
     router.get('/api/genmedia/jobs/:id', 'location', (ctx) => {
-      const j = jobOut(app, mine(ctx));
+      const j = view(ctx, mine(ctx));
       return { ...j, cost_text: costText(j.cost) };
     });
     router.post('/api/genmedia/jobs/:id/rerun', 'location', async (ctx) => {

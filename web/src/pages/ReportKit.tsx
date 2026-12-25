@@ -84,6 +84,23 @@ const translated = (o: Record<string, string>) => {
   return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, t(v)]));
 };
 
+/** What the server builds around the name of a custom object (server/modules/objects-reports.ts): the name itself stays as typed. */
+const OBJECT_PATTERNS: [RegExp, string][] = [
+  [/^(.*) \(Objekt\)$/, '{label} (Objekt)'],
+  [/^Anzahl (.*)$/, 'Anzahl {label}'],
+  [/^Datensätze des eigenen Objekts „(.*)“$/, 'Datensätze des eigenen Objekts „{label}“'],
+];
+function sourceText(l: string): string {
+  const t = tr('reports');
+  const own = t(l);
+  if (own !== l) return own;
+  for (const [re, id] of OBJECT_PATTERNS) {
+    const m = re.exec(l);
+    if (m) return t(id, { label: m[1] });
+  }
+  return l;
+}
+
 /** The metadata with every label in the UI language. */
 export function localMeta(m: Meta): Meta {
   if (getLocale() === SOURCE_LOCALE) return m;
@@ -93,9 +110,9 @@ export function localMeta(m: Meta): Meta {
     ranges: translated(m.ranges),
     sources: m.sources.map((s) => ({
       ...s,
-      label: t(s.label),
-      description: s.description && t(s.description),
-      countLabel: s.countLabel && t(s.countLabel),
+      label: sourceText(s.label),
+      description: s.description && sourceText(s.description),
+      countLabel: s.countLabel && sourceText(s.countLabel),
       fields: s.fields.map((f) => ({ ...f, label: t(f.label), group: f.group && t(f.group), options: f.options && translated(f.options) })),
       calcs: s.calcs.map((c) => ({ ...c, label: t(c.label), description: c.description && t(c.description) })),
     })),
@@ -118,7 +135,7 @@ function labelText(l: string): string {
     const m = re.exec(l);
     if (m) return t(id, { label: t(m[1]) });
   }
-  return l;
+  return sourceText(l);
 }
 
 const dayText = (d: string, m: string, y: string) => new Intl.DateTimeFormat(intlLocale(), { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }).format(Date.UTC(+y, +m - 1, +d));
@@ -146,7 +163,7 @@ export function localResult(r: ReportResult): ReportResult {
   const t = tr('reports');
   return {
     ...r,
-    source: { ...r.source, label: t(r.source.label) },
+    source: { ...r.source, label: sourceText(r.source.label) },
     dims: r.dims.map((d) => ({ ...d, label: labelText(d.label), values: d.values.map((v) => ({ ...v, l: valueText(v.l) })) })),
     measures: r.measures.map((m) => ({ ...m, label: labelText(m.label) })),
     rows: r.rows.map((row) => ({ ...row, l: row.l.map(valueText) })),

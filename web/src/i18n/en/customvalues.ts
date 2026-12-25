@@ -52,4 +52,5 @@ export default {
   'Ziel angelegt': 'Target added',
   'Ziel löschen': 'Delete target',
   '{form} → {field} setzt {key}': '{form} → {field} sets {key}',
+  'telefon_hotline': 'phone_hotline',
 } satisfies Catalog;

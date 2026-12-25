@@ -90,7 +90,6 @@ export default {
   '– der Raum-Modus ist deshalb an.': '– karena itu mode Spasial aktif.',
   'WebXR-Sitzung:': 'Sesi WebXR:',
   'wird geprüft …': 'sedang diperiksa…',
-  'möglich': 'dimungkinkan',
   'nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser': 'tidak tersedia – papan dan kanvas menampilkan pratinjau 3D di browser',
   '(dieser Browser kann auch kein WebGL2)': '(browser ini juga tidak mendukung WebGL2)',
   'Arbeitsfläche öffnen': 'Buka ruang kerja',

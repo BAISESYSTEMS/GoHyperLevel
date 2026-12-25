@@ -64,7 +64,7 @@ export function ContactService({ contactId }: { contactId: string }) {
     <div className="card contact-service" data-tour="contact-service">
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
         <h2 style={{ margin: 0 }}>
-          <Icon name="service" size={16} /> Service
+          <Icon name="service" size={16} /> {t('Service')}
         </h2>
         {h && <HealthBadge score={h.score} band={h.band} />}
       </div>
@@ -96,7 +96,7 @@ export function ContactService({ contactId }: { contactId: string }) {
         </>
       )}
       <h3 className="cs-sub">
-        Tickets {data.open ? <span className="muted">{t('({n} offen)', { n: data.open })}</span> : null}
+        {t('Tickets')} {data.open ? <span className="muted">{t('({n} offen)', { n: data.open })}</span> : null}
       </h3>
       {data.tickets.length ? (
         data.tickets.slice(0, 5).map((tk: any) => (

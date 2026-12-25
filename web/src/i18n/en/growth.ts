@@ -236,4 +236,9 @@ export default {
   'Werbung: CPL & ROAS': 'Ads: CPL & ROAS',
   'Tracking & Werbekonten': 'Tracking & ad accounts',
   'darunter': 'below that',
+  'Attribution': 'Attribution',
+  'Lead-Scoring': 'Lead scoring',
+  '{n} Leads': { one: '{n} lead', other: '{n} leads' },
+  '(gelöscht)': '(deleted)',
+  '(kein Funnel)': '(no funnel)',
 } satisfies Catalog;

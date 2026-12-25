@@ -2,6 +2,7 @@ import type { Module } from '../core/app.js';
 import { parseJson } from '../core/db.js';
 import { HttpError, bad, notFound, str, text, type Ctx } from '../core/http.js';
 import { id, now } from '../core/util.js';
+import { dataLang, localizeErrors } from '../i18n/data.js';
 import { DEFAULT_LEAD_TAGS, handleLeadgen, leadSettings, pollLeads, signedBy } from '../services/ads-leads.js';
 import { STANDARD_QUESTIONS, createLeadForm, metaApi, subscribeLeadgen, type LeadFormSpec, type LeadQuestion } from '../services/ads-meta.js';
 import { activity, agencyAds, audit, fetcherOf, loadConnection, metaCreds, relay, saveConnection } from '../services/ads-store.js';
@@ -112,12 +113,13 @@ export const adsLeadsModule: Module = {
       };
     };
     router.get('/api/ads/leads/status', 'location', (ctx) => status(ctx.locationId));
-    router.get('/api/ads/leads', 'location', (ctx) =>
-      db.all(
+    router.get('/api/ads/leads', 'location', (ctx) => {
+      const leads = db.all(
         `SELECT l.*, c.first_name, c.last_name, c.email FROM ads_leads l LEFT JOIN contacts c ON c.id = l.contact_id AND c.location_id = l.location_id WHERE l.location_id = ? ORDER BY l.created_at DESC LIMIT 100`,
         ctx.locationId,
-      ),
-    );
+      );
+      return localizeErrors(leads, dataLang(ctx.req));
+    });
 
     router.post('/api/ads/leads/enable', 'location', async (ctx) => {
       const conn = loadConnection(app, ctx.locationId, 'meta');

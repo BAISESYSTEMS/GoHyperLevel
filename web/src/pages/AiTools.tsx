@@ -392,7 +392,7 @@ export function GithubCodex() {
         )}
       </Field>
       <Field label={t('Standard-Repository')}>
-        <Input value={repo ?? s.data.default_repo} onChange={setRepo} placeholder="besitzer/repository" />
+        <Input value={repo ?? s.data.default_repo} onChange={setRepo} placeholder={t('besitzer/repository')} />
       </Field>
       <div className="row">
         <button className="btn" onClick={() => save({ ...(token.trim() ? { token: token.trim() } : {}), ...(repo !== null ? { default_repo: repo } : {}) })}>

@@ -382,22 +382,22 @@ function EditItem({ item, onClose, onSaved }: { item: Item; onClose: () => void;
   const [c, setC] = useState<any>(() => ({ ...item.content }));
   const set = (patch: any) => setC((x: any) => ({ ...x, ...patch }));
   const text = (key: string, label: string, rows = 0, hint?: string) => (
-    <Field label={label} hint={hint ?? (rows ? tx('{length} Zeichen', { length: String(c[key] ?? '').length }) : undefined)}>
+    <Field label={tx(label)} hint={hint ?? (rows ? tx('{length} Zeichen', { length: String(c[key] ?? '').length }) : undefined)}>
       {rows ? <Textarea value={c[key]} onChange={(v) => set({ [key]: v })} rows={rows} /> : <Input value={c[key]} onChange={(v) => set({ [key]: v })} />}
     </Field>
   );
   const listField = (key: string, label: string, rows = 4, hint = tx('eine Zeile je Eintrag')) => (
-    <Field label={label} hint={hint}>
+    <Field label={tx(label)} hint={hint}>
       <Textarea value={c[`_${key}`] ?? lines(c[key])} onChange={(v) => set({ [`_${key}`]: v, [key]: toLines(v) })} rows={rows} />
     </Field>
   );
-  const chapters = (label = 'Kapitel') => (
-    <Field label={label} hint={tx('je Zeile „00:00 Titel“ – das erste Kapitel beginnt bei 00:00')}>
+  const chapters = () => (
+    <Field label={tx('Kapitel')} hint={tx('je Zeile „00:00 Titel“ – das erste Kapitel beginnt bei 00:00')}>
       <Textarea value={c._chapters ?? chapterLines(c.chapters)} onChange={(v) => set({ _chapters: v, chapters: toChapters(v) })} rows={6} />
     </Field>
   );
   const tags = (key = 'hashtags', label = 'Hashtags') => (
-    <Field label={label} hint={tx('mit Leerzeichen trennen')}>
+    <Field label={tx(label)} hint={tx('mit Leerzeichen trennen')}>
       <Input value={c[`_${key}`] ?? (c[key] ?? []).join(' ')} onChange={(v) => set({ [`_${key}`]: v, [key]: v.split(/[\s,]+/).filter(Boolean) })} />
     </Field>
   );
@@ -408,7 +408,7 @@ function EditItem({ item, onClose, onSaved }: { item: Item; onClose: () => void;
         <>
           {text('title', 'Titel')}
           {text('excerpt', 'Kurzbeschreibung', 2)}
-          {text('markdown', tx('Text (Markdown, Zwischenüberschriften mit ##)'), 16)}
+          {text('markdown', 'Text (Markdown, Zwischenüberschriften mit ##)', 16)}
           <div className="grid2">
             {text('seo_title', 'SEO-Titel', 0, `${String(c.seo_title ?? '').length}/60`)}
             {tags('tags', 'Tags')}
@@ -425,7 +425,7 @@ function EditItem({ item, onClose, onSaved }: { item: Item; onClose: () => void;
             {text('preheader', 'Vorschautext')}
           </div>
           {text('headline', 'Überschrift')}
-          {text('intro', tx('Einleitung (nach „Hallo Vorname,“)'), 4)}
+          {text('intro', 'Einleitung (nach „Hallo Vorname,“)', 4)}
           <h3>{tx('Die wichtigsten Punkte')}</h3>
           {(c.takeaways ?? []).map((t: any, i: number) => (
             <div className="vr-takeaway" key={i}>
@@ -442,7 +442,7 @@ function EditItem({ item, onClose, onSaved }: { item: Item; onClose: () => void;
       break;
     case 'linkedin':
     case 'facebook':
-      form = text('text', 'Text', 14, `${String(c.text ?? '').length} / ${item.kind === 'linkedin' ? 3000 : 5000} Zeichen`);
+      form = text('text', 'Text', 14, tx('{length} / {max} Zeichen', { length: String(c.text ?? '').length, max: item.kind === 'linkedin' ? 3000 : 5000 }));
       break;
     case 'x_thread':
       form = (
@@ -466,7 +466,7 @@ function EditItem({ item, onClose, onSaved }: { item: Item; onClose: () => void;
     case 'instagram':
       form = (
         <>
-          {text('caption', 'Caption', 10, `${String(c.caption ?? '').length} / 2200 Zeichen inkl. Hashtags`)}
+          {text('caption', 'Caption', 10, tx('{length} / {max} Zeichen inkl. Hashtags', { length: String(c.caption ?? '').length, max: 2200 }))}
           {tags()}
         </>
       );
@@ -475,7 +475,7 @@ function EditItem({ item, onClose, onSaved }: { item: Item; onClose: () => void;
       form = (
         <>
           {listField('titles', 'Titel-Ideen', 10)}
-          {text('intro', tx('Einleitung der Beschreibung'), 4)}
+          {text('intro', 'Einleitung der Beschreibung', 4)}
           {chapters()}
           {tags()}
         </>
@@ -681,7 +681,7 @@ export function Autopilot({ publicBase, layouts, subtitles }: { publicBase: bool
         <h3>{tx('Clips')}</h3>
         <div className="grid2">
           <Field label={tx('Beste Clips je Video')}>
-            <Select value={String(s.top_n)} onChange={(v) => set({ top_n: Number(v) })} options={Array.from({ length: 11 }, (_, i) => [String(i), i === 0 ? 'keine' : String(i)] as [string, string])} />
+            <Select value={String(s.top_n)} onChange={(v) => set({ top_n: Number(v) })} options={Array.from({ length: 11 }, (_, i) => [String(i), i === 0 ? tx('keine') : String(i)] as [string, string])} />
           </Field>
           <Field label={tx('Höchstens Videos pro Tag')}>
             <Select value={String(s.max_per_day)} onChange={(v) => set({ max_per_day: Number(v) })} options={['1', '2', '3', '5', '10']} />

@@ -573,4 +573,5 @@ export default {
   'Rechnung festschreiben': 'Lock invoice',
   'Gutschrift festschreiben': 'Lock credit note',
   'unbekannt': 'unknown',
+  '{n}. Quartal': 'Q{n}',
 } satisfies Catalog;

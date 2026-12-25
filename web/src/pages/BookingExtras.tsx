@@ -50,8 +50,8 @@ export function OverridesEditor({ s, setS }: { s: any; setS: SetS }) {
               <span className="override-windows">
                 {w.map((win, i) => (
                   <span className="row" key={i} style={{ alignItems: 'center', gap: 4 }}>
-                    <input type="time" value={win[0]} aria-label="von" onChange={(e) => set({ ...ov, [d]: w.map((x, j) => (j === i ? [e.target.value, x[1]] : x)) })} />–
-                    <input type="time" value={win[1]} aria-label="bis" onChange={(e) => set({ ...ov, [d]: w.map((x, j) => (j === i ? [x[0], e.target.value] : x)) })} />
+                    <input type="time" value={win[0]} aria-label={t('von')} onChange={(e) => set({ ...ov, [d]: w.map((x, j) => (j === i ? [e.target.value, x[1]] : x)) })} />–
+                    <input type="time" value={win[1]} aria-label={t('bis')} onChange={(e) => set({ ...ov, [d]: w.map((x, j) => (j === i ? [x[0], e.target.value] : x)) })} />
                     <button type="button" className="icon-btn" disabled={w.length < 2} aria-label={t('Zeitfenster entfernen')} onClick={() => set({ ...ov, [d]: w.filter((_, j) => j !== i) })}>
                       ✕
                     </button>

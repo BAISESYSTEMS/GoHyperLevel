@@ -1,6 +1,8 @@
 import type { Module } from '../core/app.js';
 import { HttpError, bad, num, type Ctx } from '../core/http.js';
 import { id, now } from '../core/util.js';
+import { dataLang, dataText } from '../i18n/data.js';
+import { LABEL_TEXTS, labelMap, localizeLabels } from '../i18n/data/labels.js';
 import { boardWidgets, type View, type WidgetCtx } from '../services/boards-widgets.js';
 import { cleanCurrency } from '../services/opportunities.js';
 import { METRICS, METRIC_LABEL, PERIODS, currentPeriod, pct, periodRange, periodStart, rank, shiftPeriod, standings, type Metric, type PeriodKind, type Standing } from '../services/quotas.js';
@@ -126,12 +128,13 @@ export const quotasModule: Module = {
       const mode = visibility(ctx);
       const b = build(ctx.locationId, when);
       const s = settingsOf(ctx.locationId);
+      const lang = dataLang(ctx.req);
       return {
-        period: { kind: when.kind, start: b.range.start, end: b.range.end, label: b.range.label, prev: shiftPeriod(when.kind, when.start, -1), next: shiftPeriod(when.kind, when.start, 1), elapsed_pct: b.elapsed_pct, days_left: b.days_left },
+        period: { kind: when.kind, start: b.range.start, end: b.range.end, label: dataText(b.range.label, lang, LABEL_TEXTS), prev: shiftPeriod(when.kind, when.start, -1), next: shiftPeriod(when.kind, when.start, 1), elapsed_pct: b.elapsed_pct, days_left: b.days_left },
         metric: when.metric,
-        metric_labels: METRIC_LABEL,
+        metric_labels: labelMap(METRIC_LABEL, lang),
         currency: s.currency,
-        rows: visible(ctx, b.rows),
+        rows: localizeLabels(visible(ctx, b.rows), lang, ['pace_label']),
         can_edit: canConfigure(app, ctx),
         leaderboard: s.leaderboard,
         visibility: mode,
@@ -234,7 +237,8 @@ export const quotasModule: Module = {
       const when = parseWhen(ctx.locationId, ctx.query);
       const scope = ctx.query.get('scope') === 'team' ? 'team' : 'user';
       const r = board(ctx, when, scope);
-      return { period: { kind: when.kind, start: r.range.start, end: r.range.end, label: r.range.label, prev: shiftPeriod(when.kind, when.start, -1), next: shiftPeriod(when.kind, when.start, 1), elapsed_pct: r.elapsed_pct, days_left: r.days_left }, metric: when.metric, metric_labels: METRIC_LABEL, currency: settingsOf(ctx.locationId).currency, scope, visibility: r.mode, total: r.total, rows: r.rows };
+      const lang = dataLang(ctx.req);
+      return { period: { kind: when.kind, start: r.range.start, end: r.range.end, label: dataText(r.range.label, lang, LABEL_TEXTS), prev: shiftPeriod(when.kind, when.start, -1), next: shiftPeriod(when.kind, when.start, 1), elapsed_pct: r.elapsed_pct, days_left: r.days_left }, metric: when.metric, metric_labels: labelMap(METRIC_LABEL, lang), currency: settingsOf(ctx.locationId).currency, scope, visibility: r.mode, total: r.total, rows: localizeLabels(r.rows, lang, ['pace_label']) };
     });
 
     // --- settings ------------------------------------------------------------------------------------------------------------------------------

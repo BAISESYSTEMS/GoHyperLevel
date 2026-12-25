@@ -93,7 +93,7 @@ export default {
   'Zeitzone: {tz}': 'Time zone: {tz}',
   '{tz} übernehmen': 'Use {tz}',
   'Nächster Check-in frühestens: {when}': 'Next check-in at the earliest: {when}',
-  'Aufs Handy: Push unter Einstellungen → Mein Konto einschalten (Art „Check-ins des Companions“).': 'On your phone: turn on push under Settings → My account (kind “Check-ins des Companions”).',
+  'Aufs Handy: Push unter Einstellungen → Mein Konto einschalten (Art „Check-ins des Companions“).': 'On your phone: turn on push under Settings → My account (kind “Check-ins from the Companion”).',
   'Wird erstellt …': 'Creating …',
   'Check-in jetzt ausprobieren': 'Try a check-in now',
   'Verlauf (30 Tage)': 'History (30 days)',
@@ -222,4 +222,5 @@ export default {
   'Wochenbilanz von {name}': 'Weekly review by {name}',
   'Wachstums-Briefing von {name}': 'Growth briefing by {name}',
   'Chancen und Risiken': 'Opportunities and risks',
+  'Der KI-Assistent ist aus.': 'The AI assistant is off.',
 } satisfies Catalog;

@@ -779,4 +779,7 @@ export default {
   'Gesamt': 'Toplam',
   'Entfernen': 'Kaldır',
   'und': 've',
+  'Community': 'Topluluk',
+  'Admin': 'Yönetici',
+  'mein-club': 'benim-kulubum',
 } satisfies Catalog;

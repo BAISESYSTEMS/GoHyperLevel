@@ -298,4 +298,6 @@ export default {
   'Anrufe, E-Mails, Meetings → Aktivitäten': 'Llamadas, correos, reuniones → actividades',
   'Tickets (wenn ein Helpdesk-Modul da ist)': 'Tickets (si hay un módulo de mesa de ayuda)',
   'Listen → Tags': 'Listas → etiquetas',
+  'meinefirma.de': 'miempresa.com',
+  '{label} (eingerichtet)': '{label} (configurado)',
 } satisfies Catalog;

@@ -90,7 +90,6 @@ export default {
   '– der Raum-Modus ist deshalb an.': '– por eso el modo espacial está activado.',
   'WebXR-Sitzung:': 'Sesión WebXR:',
   'wird geprüft …': 'comprobando …',
-  'möglich': 'posible',
   'nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser': 'no disponible: los boards y el canvas muestran la vista previa 3D en el navegador',
   '(dieser Browser kann auch kein WebGL2)': '(este navegador tampoco admite WebGL2)',
   'Arbeitsfläche öffnen': 'Abrir área de trabajo',
@@ -143,4 +142,7 @@ export default {
   'Dieses Gerät bietet kein WebXR.': 'Este dispositivo no ofrece WebXR.',
   'Ich habe nichts verstanden – bitte noch einmal sprechen.': 'No he entendido nada; habla de nuevo, por favor.',
   'Display-Brillen (Xreal, Viture …)': 'Gafas con pantalla (Xreal, Viture …)',
+  'VR und AR möglich': 'VR y AR posibles',
+  'VR möglich': 'VR posible',
+  'AR möglich': 'AR posible',
 } satisfies Catalog;

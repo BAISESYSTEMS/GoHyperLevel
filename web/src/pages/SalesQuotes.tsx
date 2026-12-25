@@ -67,7 +67,7 @@ function SendDialog({ quote, onClose, onSent }: { quote: any; onClose: () => voi
     if (r) onSent();
   };
   return (
-    <Modal title={tx('Angebot {number} senden', { number: String(quote.number || '') }).replace(/s+/g, ' ').trim()} className="sales-modal" onClose={onClose} footer={<button className="btn" onClick={go} data-tour="quote-send-go">{deliver ? tx('Senden') : tx('Freigeben')}</button>}>
+    <Modal title={tx('Angebot {number} senden', { number: String(quote.number || '') }).replace(/\s+/g, ' ').trim()} className="sales-modal" onClose={onClose} footer={<button className="btn" onClick={go} data-tour="quote-send-go">{deliver ? tx('Senden') : tx('Freigeben')}</button>}>
       <p className="muted">
         {tx('An')} <b>{quote.contact ? quote.contact.name : '–'}</b>
         {quote.contact?.email ? ` (${quote.contact.email})` : ''}{tx('. Der Kunde bekommt einen Link zur Angebotsseite, wählt dort und unterschreibt. Mit dem Senden bekommt das Angebot seine Nummer – danach lässt es sich nicht mehr ändern (nur eine neue Version anlegen).')}
@@ -174,7 +174,7 @@ export function QuoteEditor({ id, onClose, onChanged }: { id: string; onClose: (
       }
     >
       <div className="sales-bar">
-        <StatusBadge status={data.status} label={data.expired && data.status !== 'expired' ? tx('Abgelaufen') : data.status_label} />
+        <StatusBadge status={data.status} label={data.expired && data.status !== 'expired' ? tx('Abgelaufen') : tx(data.status_label)} />
         <span className="muted">
           {data.contact?.name ?? ''} {tx('· Deal „')}{data.deal?.name}{tx('“ · Version')} {data.revision}
         </span>
@@ -368,17 +368,17 @@ export function SalesQuotes() {
             <tbody>
               {list.data.map((x) => (
                 <tr key={x.id} className="click" tabIndex={0} onClick={() => setOpen(x.id)} onKeyDown={(e) => e.key === 'Enter' && setOpen(x.id)}>
-                  <td data-label="Angebot">
+                  <td data-label={tx('Angebot')}>
                     <b>{x.number || tx('Entwurf')}</b> {x.title}
                     <div className="muted small">{tx('Deal „{v0}“', { v0: String(x.deal?.name ?? '') })}{x.revision > 1 ? (' ' + tx('· Version {revision}', { revision: String(x.revision) })) : ''}</div>
                   </td>
-                  <td data-label="Status">
-                    <StatusBadge status={x.status} label={x.expired && x.status !== 'expired' ? tx('Abgelaufen') : x.status_label} />
+                  <td data-label={tx('Status')}>
+                    <StatusBadge status={x.status} label={x.expired && x.status !== 'expired' ? tx('Abgelaufen') : tx(x.status_label)} />
                     {x.paid_at && <Badge tone="green">{tx('bezahlt')}</Badge>}
                   </td>
-                  <td data-label="Kontakt">{x.contact?.name ?? '–'}</td>
-                  <td className="r" data-label="Summe">{eur(x.total_cents, x.currency)}</td>
-                  <td data-label="Gültig bis">{x.valid_until ? d(`${x.valid_until}T12:00:00`) : '–'}</td>
+                  <td data-label={tx('Kontakt')}>{x.contact?.name ?? '–'}</td>
+                  <td className="r" data-label={tx('Summe')}>{eur(x.total_cents, x.currency)}</td>
+                  <td data-label={tx('Gültig bis')}>{x.valid_until ? d(`${x.valid_until}T12:00:00`) : '–'}</td>
                 </tr>
               ))}
             </tbody>

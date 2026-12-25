@@ -4,6 +4,8 @@ import { HttpError, bad, html, notFound, str, type Ctx } from '../core/http.js';
 import { publicPage } from '../core/page.js';
 import { escapeHtml } from '../core/template.js';
 import { id, now, sha256, token } from '../core/util.js';
+import { dataLang, dataText, localizeErrors, type DataLang } from '../i18n/data.js';
+import { APPROVAL_TEXTS } from '../i18n/data/labels.js';
 import type { Tool } from './mcp.js';
 
 /**
@@ -16,7 +18,8 @@ import type { Tool } from './mcp.js';
 
 const DAYS = 30;
 type Status = 'pending' | 'approved' | 'changes' | 'rejected' | 'scheduled';
-const LABEL: Record<Status, string> = { pending: 'Wartet auf Freigabe', approved: 'Freigegeben', changes: 'Änderung gewünscht', rejected: 'Abgelehnt', scheduled: 'Freigegeben & eingeplant' };
+/** German; the team reads them in the language of the web app (APPROVAL_TEXTS), the client's page is German. */
+export const LABEL: Record<Status, string> = { pending: 'Wartet auf Freigabe', approved: 'Freigegeben', changes: 'Änderung gewünscht', rejected: 'Abgelehnt', scheduled: 'Freigegeben & eingeplant' };
 
 export const socialApprovalModule: Module = {
   name: 'social-approval',
@@ -41,7 +44,8 @@ export const socialApprovalModule: Module = {
   register(app: App) {
     const { db, router } = app;
     const rows = (where: string, ...args: any[]): any[] => parseRows(db.all(`SELECT a.*, l.title AS link_title, l.expires_at FROM social_approvals a JOIN social_approval_links l ON l.id = a.link_id WHERE ${where} ORDER BY a.created_at`, ...args), ['integration_ids', 'upload_ids']);
-    const out = (a: any) => ({ ...a, status_label: LABEL[a.status as Status] ?? a.status });
+    /** What the team sees, in the language of the web app. */
+    const out = (a: any, lang: DataLang | null) => ({ ...localizeErrors(a, lang), status_label: dataText(LABEL[a.status as Status] ?? a.status, lang, APPROVAL_TEXTS) });
 
     /** Hands an approved post to the social planner; on failure the reason is kept and the post stays approved. */
     const schedule = async (a: any): Promise<void> => {
@@ -59,7 +63,7 @@ export const socialApprovalModule: Module = {
     };
 
     // --- team side -----------------------------------------------------------------------------------------------------------
-    router.get('/api/social-approvals', 'location', (ctx) => rows('a.location_id = ?', ctx.locationId).reverse().slice(0, 200).map(out));
+    router.get('/api/social-approvals', 'location', (ctx) => rows('a.location_id = ?', ctx.locationId).reverse().slice(0, 200).map((a) => out(a, dataLang(ctx.req))));
     /** `{ title?, posts: [{ content, integration_ids, date?, upload_ids? }] }` (or one post's fields directly) → one link for all. */
     router.post('/api/social-approvals', 'location', (ctx) => {
       if (ctx.scope === 'read') throw new HttpError(403, 'Dieser Schlüssel darf nur lesen');
@@ -78,14 +82,14 @@ export const socialApprovalModule: Module = {
         db.insert('social_approval_links', link);
         for (const p of posts) db.insert('social_approvals', { id: id(), location_id: ctx.locationId, link_id: link.id, ...p, status: 'pending', created_at: now(), updated_at: now() });
       });
-      return { url: `${app.baseUrl()}/social-review/${raw}`, expires_at: link.expires_at, approvals: rows('a.link_id = ?', link.id).map(out) };
+      return { url: `${app.baseUrl()}/social-review/${raw}`, expires_at: link.expires_at, approvals: rows('a.link_id = ?', link.id).map((a) => out(a, dataLang(ctx.req))) };
     });
     router.post('/api/social-approvals/:id/schedule', 'location', async (ctx) => {
       const a = rows('a.id = ? AND a.location_id = ?', ctx.params.id, ctx.locationId)[0];
       if (!a) throw notFound('Freigabe nicht gefunden');
       if (a.status !== 'approved') throw bad('Nur freigegebene Posts lassen sich einplanen');
       await schedule(a);
-      return out(rows('a.id = ?', a.id)[0]);
+      return out(rows('a.id = ?', a.id)[0], dataLang(ctx.req));
     });
     router.delete('/api/social-approvals/:id', 'location', (ctx) => {
       if (!db.run('DELETE FROM social_approvals WHERE id = ? AND location_id = ?', ctx.params.id, ctx.locationId).changes) throw notFound('Freigabe nicht gefunden');

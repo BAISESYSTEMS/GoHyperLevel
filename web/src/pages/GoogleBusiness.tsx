@@ -251,7 +251,7 @@ export function GooglePostsPanel() {
       </Field>
       <div className="grid3">
         <Field label={tx('Bild-URL (optional)')} hint={tx('öffentlich erreichbar, https://')}>
-          <Input value={f.image_url} onChange={(v) => setF({ ...f, image_url: v })} placeholder="https://…/bild.jpg" />
+          <Input value={f.image_url} onChange={(v) => setF({ ...f, image_url: v })} placeholder={tx('https://…/bild.jpg')} />
         </Field>
         <Field label={tx('Button')}>
           <Select value={f.cta_type} onChange={(v) => setF({ ...f, cta_type: v })} placeholder={tx('kein Button')} options={CTA.map(([k, l]) => [k, tx(l)] as [string, string])} />
@@ -312,7 +312,7 @@ export function GooglePostStep({ step, set }: { step: any; set: (patch: any) => 
         <Textarea value={step.body} onChange={(v) => set({ body: v })} rows={6} />
       </Field>
       <Field label={tx('Bild-URL (optional)')} hint={tx('öffentlich erreichbar, https://')}>
-        <Input value={step.image_url} onChange={(v) => set({ image_url: v })} placeholder="https://…/bild.jpg" />
+        <Input value={step.image_url} onChange={(v) => set({ image_url: v })} placeholder={tx('https://…/bild.jpg')} />
       </Field>
       <div className="grid2">
         <Field label={tx('Button')}>

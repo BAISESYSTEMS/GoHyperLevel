@@ -236,4 +236,9 @@ export default {
   'Werbung: CPL & ROAS': 'Reklam: CPL ve ROAS',
   'Tracking & Werbekonten': 'İzleme ve reklam hesapları',
   'darunter': 'altında',
+  'Attribution': 'İlişkilendirme',
+  'Lead-Scoring': 'Aday puanlama',
+  '{n} Leads': { one: '{n} müşteri adayı', other: '{n} müşteri adayı' },
+  '(gelöscht)': '(silindi)',
+  '(kein Funnel)': '(huni yok)',
 } satisfies Catalog;

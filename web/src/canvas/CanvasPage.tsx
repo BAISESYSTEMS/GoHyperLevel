@@ -115,7 +115,7 @@ function BoardList() {
 
   return (
     <>
-      <PageHead title="Canvas" sub={tx('Unendliche Boards zum Zeichnen, Planen und Gestalten – mit Live-Daten aus dem CRM.')}>
+      <PageHead title={tx('Canvas')} sub={tx('Unendliche Boards zum Zeichnen, Planen und Gestalten – mit Live-Daten aus dem CRM.')}>
         <input className="cv-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx('Boards suchen')} aria-label={tx('Boards suchen')} />
         <button className="btn" onClick={() => setCreating(true)} data-tour="canvas-new">
           <Icon name="canvas" /> {tx('Neues Board')}

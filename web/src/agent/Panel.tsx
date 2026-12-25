@@ -151,6 +151,7 @@ function argSummary(args?: Record<string, unknown>) {
 
 export function ToolCardView({ t: card, onNavigate }: { t: ToolCard; onNavigate: (to: string) => void }) {
   const t = useT('agent');
+  const tool = useT('agenttools');
   const [openDetail, setOpenDetail] = useState(false);
   return (
     <div className={`agent-tool s-${card.status}`} data-tour="agent-tool">
@@ -158,7 +159,7 @@ export function ToolCardView({ t: card, onNavigate }: { t: ToolCard; onNavigate:
         <span className="agent-tool-icon">
           <StatusIcon status={card.status} />
         </span>
-        <span className="agent-tool-title">{card.title}</span>
+        <span className="agent-tool-title">{tool(card.title)}</span>
         <span className="agent-tool-sum">{card.error && card.status !== 'ok' ? card.error : argSummary(card.args) || t(STATUS_TEXT[card.status] ?? card.status)}</span>
         {openDetail ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
       </button>
@@ -286,13 +287,14 @@ const friendlyError = (e: unknown): string => {
 
 export function ConfirmCard({ c, onDecide, busy }: { c: Confirm; onDecide: (approve: boolean) => void; busy: boolean }) {
   const t = useT('agent');
+  const tool = useT('agenttools');
   const sensitive = c.klass === 'sensitive';
   return (
     <div className={`agent-confirm${sensitive ? ' sensitive' : ''}`} data-tour="agent-confirm" role="group" aria-label={t('Bestätigung')}>
       <div className="agent-confirm-head">
         <ShieldAlert size={16} /> {sensitive ? t('Geht nach außen oder ist nicht rückgängig zu machen – bitte prüfen') : t('Änderung – bitte bestätigen')}
       </div>
-      <div className="agent-confirm-title">{c.title}</div>
+      <div className="agent-confirm-title">{tool(c.title)}</div>
       {c.target && (
         <div className="small">
           {t('Empfänger')}: <strong>{c.target}</strong>
@@ -736,7 +738,7 @@ export function AgentPanel() {
             {agent?.emoji ?? '✨'}
           </span>
           <select className="agent-select" value={agentId ?? ''} onChange={(e) => pickAgent(e.target.value)} aria-label={t('Agent wählen')} data-tour="agent-switch">
-            <option value="">{boot?.default_agent?.name ?? 'HyperLevel Agent'}</option>
+            <option value="">{boot?.default_agent?.name ?? t('HyperLevel Agent')}</option>
             {agents.map((a) => (
               <option key={a.id} value={a.id}>
                 {a.emoji} {a.name}

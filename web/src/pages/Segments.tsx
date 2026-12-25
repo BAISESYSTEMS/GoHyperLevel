@@ -109,7 +109,7 @@ function ConditionEditor({ c, onChange, meta, selfId }: { c: Cond; onChange: (c:
       return (
         <>
           <Select value={bool(c.has !== false)} onChange={(v) => set({ has: v === 'yes' })} options={[['yes', t('hat das Tag')], ['no', t('hat das Tag nicht')]]} />
-          <Input list="mk-tags" value={c.tag} onChange={(v) => set({ tag: v })} placeholder="Tag" className="wide" aria-label="Tag" />
+          <Input list="mk-tags" value={c.tag} onChange={(v) => set({ tag: v })} placeholder={t('Tag')} className="wide" aria-label={t('Tag')} />
           <datalist id="mk-tags">
             {meta.tags.map((tag) => (
               <option key={tag} value={tag} />

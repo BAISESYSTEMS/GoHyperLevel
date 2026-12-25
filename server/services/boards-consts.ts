@@ -16,8 +16,8 @@ export const LIMITS = {
   proposalMinutes: 30,
 };
 
-/** Accent colours by name (the agent says "blau", the picker shows swatches). */
-export const ACCENTS: Record<string, string> = { blau: '#2563eb', grün: '#16a34a', violett: '#7c3aed', orange: '#ea580c', rot: '#dc2626', türkis: '#0891b2', rosa: '#db2777', grau: '#64748b' };
+/** Accent colours by name (the agent says "blau", the picker shows swatches). The names are texts of the picker, hence the quotes (npm run i18n:check looks for them). */
+export const ACCENTS: Record<string, string> = { 'blau': '#2563eb', 'grün': '#16a34a', 'violett': '#7c3aed', 'orange': '#ea580c', 'rot': '#dc2626', 'türkis': '#0891b2', 'rosa': '#db2777', 'grau': '#64748b' };
 
 export const accentName = (hex: string) => Object.entries(ACCENTS).find(([, v]) => v === hex)?.[0] ?? hex;
 

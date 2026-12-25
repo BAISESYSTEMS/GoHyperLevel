@@ -148,7 +148,7 @@ export function PartnerLinks() {
           </button>
           {v.categories.map((c) => (
             <button key={c} className={`chip${cat === c ? ' on' : ''}`} onClick={() => setCat(cat === c ? '' : c)}>
-              {c}
+              {t(c)}
             </button>
           ))}
         </div>
@@ -177,7 +177,7 @@ export function PartnerLinks() {
                   <tr key={r.id}>
                     <td data-label={t('Anbieter')}>
                       <b>{r.name}</b>
-                      <div className="muted small">{r.category}</div>
+                      <div className="muted small">{t(r.category)}</div>
                     </td>
                     <td data-label={t('Standard')} className="pl-default">
                       <Fallback r={r} />

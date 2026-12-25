@@ -448,4 +448,6 @@ export default {
   'Erst den Mailversand einrichten': 'Önce e-posta gönderimini kurun',
   'Test an mich senden': 'Bana test gönder',
   'An {n} Einträge senden': '{n} kayda gönder',
+  'crm.kunde.de': 'crm.kunde.de',
+  'schreibgeschützt': 'salt okunur',
 } satisfies Catalog;

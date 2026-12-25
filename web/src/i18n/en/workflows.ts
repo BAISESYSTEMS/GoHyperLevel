@@ -768,4 +768,9 @@ export default {
   'regex': 'matches pattern',
   'date_before': 'date before',
   'date_after': 'date after',
+  '/angebot': '/offer',
+  'Wenn jemand das Kontaktformular ausfüllt: Tag „lead“ setzen, Willkommens-Mail senden und nach zwei Tagen nachfassen, falls noch kein Termin gebucht wurde.': 'When someone fills in the contact form: add the tag “lead”, send a welcome email and follow up after two days if no appointment has been booked yet.',
+  'Nach einem Kauf: Danke-Mail, nach sieben Tagen um eine Bewertung bitten.': 'After a purchase: thank-you email, then ask for a review after seven days.',
+  'Bei einer Bewertung mit höchstens 3 Sternen: Aufgabe für das Team anlegen und das Team per E-Mail benachrichtigen.': 'For a review with 3 stars or fewer: create a task for the team and notify the team by email.',
+  'Am Geburtstag um 9 Uhr eine herzliche Glückwunsch-Mail schicken.': 'Send a warm birthday email at 9 a.m. on the birthday.',
 } satisfies Catalog;

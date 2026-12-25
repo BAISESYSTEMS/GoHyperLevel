@@ -390,7 +390,9 @@ export async function applyBudget(app: App, ctx: Ctx | undefined, o: { locationI
       const c = metaCreds(conn);
       const api = meta.metaApi(fetcherOf(app), c.version, c.token);
       const t = await meta.budgetTarget(api, remoteId);
-      if (o.type && o.type !== t.type) throw bad(`Meta erlaubt keinen Wechsel zwischen Tages- und Gesamtbudget – diese Kampagne hat ein ${t.type === 'daily' ? 'Tages' : 'Gesamt'}budget`);
+      if (o.type && o.type !== t.type) {
+        throw bad(t.type === 'daily' ? 'Meta erlaubt keinen Wechsel zwischen Tages- und Gesamtbudget – diese Kampagne hat ein Tagesbudget' : 'Meta erlaubt keinen Wechsel zwischen Tages- und Gesamtbudget – diese Kampagne hat ein Gesamtbudget');
+      }
       if (t.type === 'lifetime' && cents > max * 30) throw bad(`Das Gesamtbudget liegt über dem Limit dieses Sub-Accounts (${eur(max * 30)})`);
       const div = currencyDivisor(currency);
       from = Math.round((t.amount / div) * 100);

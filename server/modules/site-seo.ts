@@ -2,6 +2,8 @@ import type { App, Module } from '../core/app.js';
 import { parseJson, parseRows } from '../core/db.js';
 import { HttpError, bad, notFound, type Ctx } from '../core/http.js';
 import { now } from '../core/util.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { SCHEMA_TEXTS, SEO_TEXTS } from '../i18n/data/site-checks.js';
 import { pageUrl, renderPage } from '../services/site-render.js';
 import { buildSchema, checkSeo, externalSeoIssues, faqOf, SCHEMA_TYPES, schemaScript, seoScore, siteSeoIssues } from '../services/site-seo.js';
 import { safeFetch } from '../services/net.js';
@@ -65,7 +67,7 @@ export const siteSeoModule: Module = {
       const score = pages.length ? Math.round(pages.reduce((n, p) => n + p.score, 0) / pages.length) - site.length * 3 : 0;
       return { checked_at: now(), score: Math.max(0, score), site, pages };
     }
-    router.get('/api/funnels/:id/seo', 'location', (ctx) => report(funnelOr404(ctx, ctx.params.id), ctx.query.get('page') || undefined));
+    router.get('/api/funnels/:id/seo', 'location', (ctx) => localizeData(report(funnelOr404(ctx, ctx.params.id), ctx.query.get('page') || undefined), dataLang(ctx.req), SEO_TEXTS, ['message', 'hint']));
 
     /** SEO audit of any page on the web (a prospect's site, an old website): fetched safely, checked like our own pages. */
     router.post('/api/seo-audit', 'location', async (ctx) => {
@@ -91,7 +93,7 @@ export const siteSeoModule: Module = {
       const all = [...externalSeoIssues(html, { url, status: res.status, ms, bytes: Buffer.byteLength(html) }), ...issues];
       const order = { error: 0, warning: 1, info: 2 } as const;
       all.sort((a, b) => order[a.level] - order[b.level]);
-      return { url, checked_at: now(), status: res.status, ms, facts, issues: all, score: seoScore(all) };
+      return localizeData({ url, checked_at: now(), status: res.status, ms, facts, issues: all, score: seoScore(all) }, dataLang(ctx.req), SEO_TEXTS, ['message', 'hint']);
     });
 
     // --- structured data -----------------------------------------------------------------------------------------------------------
@@ -106,7 +108,7 @@ export const siteSeoModule: Module = {
       const f = funnelOr404(ctx, p.funnel_id);
       const row = schemaRow(p.id);
       const first = isFirst(p);
-      return { saved: !!row, type: row?.type ?? '', data: row?.data ?? {}, suggestion: row ? undefined : suggestion(ctx, p), json: jsonFor(f, p, first, row), faq: faqOf(p.blocks).length, types: SCHEMA_TYPES };
+      return { saved: !!row, type: row?.type ?? '', data: row?.data ?? {}, suggestion: row ? undefined : suggestion(ctx, p), json: jsonFor(f, p, first, row), faq: faqOf(p.blocks).length, types: localizeData(SCHEMA_TYPES, dataLang(ctx.req), SCHEMA_TEXTS, ['label']) };
     });
     router.put('/api/funnel-pages/:id/schema', 'location', (ctx) => {
       if (ctx.scope === 'read') throw new HttpError(403, 'Dieser Schlüssel darf nur lesen');

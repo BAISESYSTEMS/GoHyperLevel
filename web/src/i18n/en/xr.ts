@@ -90,7 +90,6 @@ export default {
   '– der Raum-Modus ist deshalb an.': '– Spatial mode is therefore on.',
   'WebXR-Sitzung:': 'WebXR session:',
   'wird geprüft …': 'being checked …',
-  'möglich': 'possible',
   'nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser': 'not available – boards and canvas show the 3D preview in the browser',
   '(dieser Browser kann auch kein WebGL2)': '(this browser does not support WebGL2 either)',
   'Arbeitsfläche öffnen': 'Open workspace',
@@ -143,4 +142,7 @@ export default {
   'Dieses Gerät bietet kein WebXR.': 'This device offers no WebXR.',
   'Ich habe nichts verstanden – bitte noch einmal sprechen.': 'I did not understand anything – please speak again.',
   'Display-Brillen (Xreal, Viture …)': 'Display glasses (Xreal, Viture …)',
+  'VR und AR möglich': 'VR and AR possible',
+  'VR möglich': 'VR possible',
+  'AR möglich': 'AR possible',
 } satisfies Catalog;

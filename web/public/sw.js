@@ -77,16 +77,42 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-const offlineJson = () => new Response(JSON.stringify({ error: 'Offline – keine Verbindung zum Server' }), { status: 503, headers: { 'content-type': 'application/json; charset=utf-8' } });
-/** Offline and no cached app yet: a page of its own (light/dark, safe areas, a big retry button), nothing from the app is needed. */
-const OFFLINE_HTML =
-  '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>Offline</title>' +
+/** What the worker itself says without a network (German is the source; the app's other languages show English, docs/translating.md). */
+const OFFLINE = {
+  de: { error: 'Offline – keine Verbindung zum Server', title: 'Du bist offline', text: 'Die App braucht eine Verbindung, um Daten zu laden. Sobald du wieder Empfang hast, geht es hier weiter.', retry: 'Erneut versuchen' },
+  en: { error: 'Offline: no connection to the server', title: 'You are offline', text: 'The app needs a connection to load data. As soon as you are back online, you can carry on here.', retry: 'Try again' },
+  es: { error: 'Sin conexión con el servidor', title: 'Estás sin conexión', text: 'La app necesita conexión para cargar los datos. En cuanto vuelvas a tener cobertura, podrás continuar aquí.', retry: 'Reintentar' },
+};
+/** The first language of a list ("es-MX", "en") that OFFLINE has, English for any other, German when none is named. */
+const offlineLang = (tags) => {
+  const langs = (tags || []).filter(Boolean).map((t) => String(t).toLowerCase().split(/[-_]/)[0]);
+  return langs.find((l) => Object.keys(OFFLINE).includes(l)) || (langs.length ? 'en' : 'de');
+};
+/** The app names its language in every request. */
+const offlineJson = (request) =>
+  new Response(JSON.stringify({ error: OFFLINE[offlineLang([request.headers.get('x-pghl-lang')])].error }), { status: 503, headers: { 'content-type': 'application/json; charset=utf-8' } });
+/**
+ * Offline and no cached app yet: a page of its own (light/dark, safe areas, a big retry button), nothing from the app is needed.
+ * It holds the texts of OFFLINE and shows the one of <html lang>: the browser's, or the one chosen in the app on this device
+ * (localStorage, which only the page can read, not the worker).
+ */
+const offlineHtml = (lang) =>
+  `<!doctype html><html lang="${lang}"><head>` +
+  '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>Offline</title>' +
   '<style>html,body{margin:0;height:100%}body{display:grid;place-items:center;box-sizing:border-box;padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));font:16px/1.5 system-ui,-apple-system,sans-serif;background:#f4f6fa;color:#111827;text-align:center}' +
-  '.c{max-width:360px}h1{font-size:22px;margin:8px 0}p{color:#475569;margin:0 0 20px}.i{font-size:48px}' +
+  '.c{max-width:360px}' +
+  Object.keys(OFFLINE)
+    .map((l) => `html:not([lang=${l}]) [lang=${l}]{display:none}`)
+    .join('') +
+  'h1{font-size:22px;margin:8px 0}p{color:#475569;margin:0 0 20px}.i{font-size:48px}' +
   'button{font:inherit;font-weight:700;min-height:48px;padding:0 28px;border:0;border-radius:12px;background:#2563eb;color:#fff;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}' +
   '@media(prefers-color-scheme:dark){body{background:#0b1020;color:#e5e7eb}p{color:#94a3b8}}</style></head>' +
-  '<body><div class="c"><div class="i" aria-hidden="true">&#128225;</div><h1>Du bist offline</h1><p>Die App braucht eine Verbindung, um Daten zu laden. Sobald du wieder Empfang hast, geht es hier weiter.</p><button type="button" onclick="location.reload()">Erneut versuchen</button></div></body></html>';
-const offlinePage = () => new Response(OFFLINE_HTML, { status: 503, headers: { 'content-type': 'text/html; charset=utf-8' } });
+  `<body onload="try{var l=localStorage.getItem('pghl.lang');if(l)document.documentElement.lang=/^(${Object.keys(OFFLINE).join('|')})$/.test(l)?l:'en'}catch(e){}"><div class="c"><div class="i" aria-hidden="true">&#128225;</div>` +
+  Object.entries(OFFLINE)
+    .map(([l, t]) => `<div lang="${l}"><h1>${t.title}</h1><p>${t.text}</p><button type="button" onclick="location.reload()">${t.retry}</button></div>`)
+    .join('') +
+  '</div></body></html>';
+const offlinePage = () => new Response(offlineHtml(offlineLang(self.navigator && self.navigator.languages)), { status: 503, headers: { 'content-type': 'text/html; charset=utf-8' } });
 
 /** The cached shell – only when every file it names is cached too (otherwise null: better "Offline" than a blank page). */
 async function cachedShell(cache) {
@@ -172,7 +198,7 @@ async function api(request) {
     }
     return res;
   } catch {
-    return (await cache.match(key)) || offlineJson();
+    return (await cache.match(key)) || offlineJson(request);
   }
 }
 

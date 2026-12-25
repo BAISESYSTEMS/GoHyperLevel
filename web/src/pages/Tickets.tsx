@@ -165,7 +165,7 @@ export function NewTicket({ onClose, onSaved, initial = {} }: { onClose: () => v
               <Input type="date" value={f.due_at?.slice(0, 10)} onChange={(v) => setF({ ...f, due_at: v })} />
             </Field>
             {m.pipelines.length > 1 && (
-              <Field label="Pipeline">
+              <Field label={t('Pipeline')}>
                 <Select value={pipe?.id} onChange={(v) => setF({ ...f, pipeline_id: v })} options={m.pipelines.map((p: any) => [p.id, p.name])} />
               </Field>
             )}
@@ -254,7 +254,7 @@ function TicketKanban({ tickets, pipeline, onMoved }: { tickets: any[]; pipeline
             <div className="kcol-head">
               <strong>{s.name}</strong>
               <div className="muted">
-                {items.length} {items.length === 1 ? t('Ticket') : 'Tickets'}
+                {t.plural(items.length, { one: '{n} Ticket', other: '{n} Tickets' })}
                 {s.pause_sla ? t(' · SLA pausiert') : ''}
               </div>
             </div>
@@ -328,7 +328,7 @@ function TicketList() {
         </div>
         {layout === 'list' && (
           <div style={{ width: 150 }}>
-            <Select value={f.state} onChange={(v) => set({ state: v })} aria="Status" options={[['open', t('Offen')], ['resolved', t('Gelöst')], ['closed', t('Geschlossen')], ['all', t('Alle')]]} />
+            <Select value={f.state} onChange={(v) => set({ state: v })} aria={t('Status')} options={[['open', t('Offen')], ['resolved', t('Gelöst')], ['closed', t('Geschlossen')], ['all', t('Alle')]]} />
           </div>
         )}
         <div style={{ width: 150 }}>
@@ -353,7 +353,7 @@ function TicketList() {
         </div>
         {(layout === 'kanban' || m.pipelines.length > 1) && m.pipelines.length > 1 && (
           <div style={{ width: 150 }}>
-            <Select value={pipeline?.id} onChange={(v) => set({ pipeline_id: v })} aria="Pipeline" options={m.pipelines.map((p: any) => [p.id, p.name])} />
+            <Select value={pipeline?.id} onChange={(v) => set({ pipeline_id: v })} aria={t('Pipeline')} options={m.pipelines.map((p: any) => [p.id, p.name])} />
           </div>
         )}
         <div style={{ width: 175 }}>
@@ -633,7 +633,7 @@ function Workload() {
           <thead>
             <tr>
               <th>{t('Mitarbeiter')}</th>
-              <th>Teams</th>
+              <th>{t('Teams')}</th>
               <th style={{ width: '30%' }}>{t('Offen')}</th>
               <th>{t('Wartet')}</th>
               <th>{t('Hoch/dringend')}</th>
@@ -676,7 +676,7 @@ export function Tickets({ tab }: { tab?: string }) {
   const cur = tab === 'uebersicht' ? 'uebersicht' : tab === 'auslastung' ? 'auslastung' : 'liste';
   return (
     <>
-      <PageHead title="Tickets" sub={t('Kundenanfragen aus E-Mail, Chat, WhatsApp, Formularen, Telefon und dem Kundenportal')}>
+      <PageHead title={t('Tickets')} sub={t('Kundenanfragen aus E-Mail, Chat, WhatsApp, Formularen, Telefon und dem Kundenportal')}>
         <Link to="help-center" className="btn secondary">
           <Icon name="kb" size={15} /> {t('Wissensdatenbank')}
         </Link>
@@ -762,7 +762,7 @@ function Timeline({ data, meta }: { data: any; meta: any }) {
             <div key={e.id} className={`bubble out${d.status === 'failed' ? ' failed' : ''}`}>
               {e.body.replace(/<[^>]+>/g, '')}
               <div className="meta">
-                <Icon name={channelIcon(d.channel ?? 'email')} size={12} /> {e.type === 'auto_reply' ? t('Automatische Antwort') : e.user_name ?? 'Team'} · {dt(e.created_at)} · {d.status === 'failed' ? `${t('fehlgeschlagen')}${d.error ? `: ${d.error}` : ''}` : d.status === 'logged' ? t('gespeichert (kein Versand-Anbieter)') : t('gesendet')}
+                <Icon name={channelIcon(d.channel ?? 'email')} size={12} /> {e.type === 'auto_reply' ? t('Automatische Antwort') : e.user_name ?? t('Team')} · {dt(e.created_at)} · {d.status === 'failed' ? `${t('fehlgeschlagen')}${d.error ? `: ${d.error}` : ''}` : d.status === 'logged' ? t('gespeichert (kein Versand-Anbieter)') : t('gesendet')}
               </div>
             </div>
           );
@@ -985,14 +985,14 @@ export function TicketDetail({ id }: { id: string }) {
                 <Select value={tk.team_id} onChange={(v) => patch({ team_id: v })} placeholder={t('– kein Team –')} options={m.teams.map((x: any) => [x.id, x.name])} />
               </Field>
             )}
-            <Field label="Tags">
+            <Field label={t('Tags')}>
               <TagInput value={tk.tags} onChange={(v) => patch({ tags: v })} />
             </Field>
             <Field label={t('Fällig am')}>
               <Input type="date" value={tk.due_at?.slice(0, 10)} onChange={(v) => patch({ due_at: v || null })} />
             </Field>
             {m.pipelines.length > 1 && (
-              <Field label="Pipeline">
+              <Field label={t('Pipeline')}>
                 <Select value={tk.pipeline_id} onChange={(v) => patch({ pipeline_id: v })} options={m.pipelines.map((p: any) => [p.id, p.name])} />
               </Field>
             )}

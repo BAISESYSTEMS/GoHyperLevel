@@ -90,7 +90,6 @@ export default {
   '– der Raum-Modus ist deshalb an.': '– bu yüzden uzamsal mod açık.',
   'WebXR-Sitzung:': 'WebXR oturumu:',
   'wird geprüft …': 'kontrol ediliyor …',
-  'möglich': 'mümkün',
   'nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser': 'kullanılamıyor; panolar ve Canvas 3D önizlemeyi tarayıcıda gösterir',
   '(dieser Browser kann auch kein WebGL2)': '(bu tarayıcı WebGL2\'yi de desteklemiyor)',
   'Arbeitsfläche öffnen': 'Çalışma alanını aç',
@@ -143,4 +142,7 @@ export default {
   'Dieses Gerät bietet kein WebXR.': 'Bu cihazda WebXR yok.',
   'Ich habe nichts verstanden – bitte noch einmal sprechen.': 'Anlayamadım, lütfen tekrar söyleyin.',
   'Display-Brillen (Xreal, Viture …)': 'Ekranlı gözlükler (Xreal, Viture …)',
+  'VR und AR möglich': 'VR ve AR kullanılabilir',
+  'VR möglich': 'VR kullanılabilir',
+  'AR möglich': 'AR kullanılabilir',
 } satisfies Catalog;

@@ -604,4 +604,5 @@ export default {
   entfernt: 'eliminado',
   eingereicht: 'presentado',
   'angelegt {date}': 'creada el {date}',
+  'noch keine': 'ninguna aún',
 } satisfies Catalog;

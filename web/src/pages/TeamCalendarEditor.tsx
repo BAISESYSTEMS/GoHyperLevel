@@ -39,13 +39,14 @@ function Money({ cents, onChange, label, hint }: { cents: number; onChange: (c: 
 }
 
 function Stepper({ value, onChange, min = 1, max = 10, label }: { value: number; onChange: (v: number) => void; min?: number; max?: number; label: string }) {
+  const tx = useT('teamcal');
   return (
     <div className="tc-step" role="group" aria-label={label}>
-      <button type="button" className="tx-btn" aria-label="weniger" disabled={value <= min} onClick={() => onChange(value - 1)}>
+      <button type="button" className="tx-btn" aria-label={tx('weniger')} disabled={value <= min} onClick={() => onChange(value - 1)}>
         −
       </button>
       <strong aria-live="polite">{value}</strong>
-      <button type="button" className="tx-btn" aria-label="mehr" disabled={value >= max} onClick={() => onChange(value + 1)}>
+      <button type="button" className="tx-btn" aria-label={tx('mehr')} disabled={value >= max} onClick={() => onChange(value + 1)}>
         +
       </button>
     </div>
@@ -123,7 +124,7 @@ export function TeamEditor({ cal, tab, saveRef }: { cal: { id: string; name: str
               onChange={setMembers}
               people={meta.data.people}
               weighted={c.kind === 'round_robin' && c.distribution === 'weighted'}
-              label={c.kind === 'group' ? tx('Leitung') : c.kind === 'collective' ? tx('Alle dabei') : 'Team'}
+              label={c.kind === 'group' ? tx('Leitung') : c.kind === 'collective' ? tx('Alle dabei') : tx('Team')}
               calId={cal.id}
               onLinked={detail.reload}
             />

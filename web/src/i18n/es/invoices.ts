@@ -146,4 +146,5 @@ export default {
   'Preis netto (€)': 'Precio neto (€)',
   'USt % (leer = Standard)': 'IVA % (vacío = estándar)',
   'Zahlungslink (Stripe/PayPal, optional)': 'Enlace de pago (Stripe/PayPal, opcional)',
+  'Gutschrift / Rechnungskorrektur': 'Nota de crédito / corrección de factura',
 } satisfies Catalog;

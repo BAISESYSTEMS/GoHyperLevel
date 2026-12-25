@@ -1,6 +1,8 @@
 import type { App } from '../core/app.js';
 import { parseJson, parseRows } from '../core/db.js';
 import { bad } from '../core/http.js';
+import { dataText, type DataLang } from '../i18n/data.js';
+import { SEGMENT_TEXTS } from '../i18n/data/segments.js';
 import { CONTACT_FIELDS, type Contact } from './contacts.js';
 
 /**
@@ -351,14 +353,19 @@ export function segmentMemberIds(app: App, locationId: string, segmentId: string
 const FIELD_LABEL: Record<string, string> = { first_name: 'Vorname', last_name: 'Nachname', email: 'E-Mail', phone: 'Telefon', company: 'Firma', address: 'Adresse', city: 'Ort', postal_code: 'PLZ', country: 'Land', website: 'Website', source: 'Quelle', assigned_to: 'Zuständig', date_of_birth: 'Geburtstag' };
 const OP_LABEL: Record<string, string> = { eq: 'ist', neq: 'ist nicht', contains: 'enthält', not_contains: 'enthält nicht', starts: 'beginnt mit', empty: 'ist leer', not_empty: 'ist nicht leer', gt: '>', lt: '<', gte: '≥', lte: '≤', before: 'vor', after: 'nach' };
 
-/** A German one-liner for a definition ("hat Tag „lead“ UND hat Kampagne „Herbst“ nicht geöffnet"). Names come from `names`. */
-export function describe(n: Node, names: { campaign?: (id: string) => string; form?: (id: string) => string; product?: (id: string) => string; segment?: (id: string) => string } = {}): string {
-  const wrap = (s: string, neg?: boolean) => (neg ? `NICHT (${s})` : s);
+/**
+ * A one-liner for a definition ("hat Tag „lead“ UND hat Kampagne „Herbst“ nicht geöffnet"), German or in the language of the web app.
+ * Names come from `names`. Each condition is translated as a whole sentence: a new one needs its entry in SEGMENT_TEXTS
+ * (tests/mk-segments-i18n.test.ts notices a missing one).
+ */
+export function describe(n: Node, names: { campaign?: (id: string) => string; form?: (id: string) => string; product?: (id: string) => string; segment?: (id: string) => string } = {}, lang: DataLang | null = null): string {
+  const say = (de: string) => dataText(de, lang, SEGMENT_TEXTS);
+  const wrap = (s: string, neg?: boolean) => (neg ? `${say('NICHT')} (${s})` : s);
   if (n.type === 'group') {
     const g = n as Group;
-    if (!g.items.length) return 'alle Kontakte';
-    const parts = g.items.map((x) => describe(x, names));
-    return wrap(parts.length > 1 ? `(${parts.join(g.op === 'or' ? ' ODER ' : ' UND ')})` : parts[0], g.negate);
+    if (!g.items.length) return say('alle Kontakte');
+    const parts = g.items.map((x) => describe(x, names, lang));
+    return wrap(parts.length > 1 ? `(${parts.join(` ${say(g.op === 'or' ? 'ODER' : 'UND')} `)})` : parts[0], g.negate);
   }
   const c = n as Condition;
   const dz = c.days ? ` in den letzten ${c.days} Tagen` : '';
@@ -366,7 +373,7 @@ export function describe(n: Node, names: { campaign?: (id: string) => string; fo
   let s = '';
   switch (c.type) {
     case 'tag': s = c.has === false ? `hat Tag „${c.tag}“ nicht` : `hat Tag „${c.tag}“`; break;
-    case 'field': s = `${FIELD_LABEL[c.field] ?? String(c.field).replace(/^custom\./, '')} ${OP_LABEL[c.op] ?? c.op}${['empty', 'not_empty'].includes(c.op) ? '' : ` „${c.value}“`}`; break;
+    case 'field': s = `${FIELD_LABEL[c.field] ? say(FIELD_LABEL[c.field]) : String(c.field).replace(/^custom\./, '')} ${OP_LABEL[c.op] ?? c.op}${['empty', 'not_empty'].includes(c.op) ? '' : ` „${c.value}“`}`; break;
     case 'email': s = c.event === 'opened' ? `hat ${camp} geöffnet${dz}` : c.event === 'clicked' ? `hat ${camp} angeklickt${dz}` : c.event === 'not_opened' ? `hat ${camp} nicht geöffnet${dz}` : `hat ${camp} erhalten${dz}`; break;
     case 'page': s = `hat eine Seite mit „${c.url_contains}“ besucht${dz}`; break;
     case 'purchase': s = `${c.bought === false ? 'hat nicht gekauft' : 'hat gekauft'}${c.product_id ? `: ${names.product?.(c.product_id) ?? c.product_id}` : ''}${dz}`; break;
@@ -379,5 +386,5 @@ export function describe(n: Node, names: { campaign?: (id: string) => string; fo
     case 'dnd': s = c.value === false ? 'ohne „Nicht stören“' : 'mit „Nicht stören“'; break;
     case 'segment': s = `ist in Segment „${names.segment?.(c.segment_id) ?? c.segment_id}“`; break;
   }
-  return wrap(s, c.negate);
+  return wrap(say(s), c.negate);
 }

@@ -746,7 +746,7 @@ export function CourseStep({ step, set }: { step: any; set: (p: any) => void }) 
   return (
     <>
       <Field label={t('Kurs')}>
-        <Select value={step.course_id} onChange={(v) => set({ course_id: v })} placeholder={t('wählen…')} options={(list.data ?? []).map((c) => [c.id, `${c.title}${c.status === 'published' ? '' : ' (Entwurf)'}`])} />
+        <Select value={step.course_id} onChange={(v) => set({ course_id: v })} placeholder={t('wählen…')} options={(list.data ?? []).map((c) => [c.id, `${c.title}${c.status === 'published' ? '' : ` (${t('Entwurf')})`}`])} />
       </Field>
       <p className="muted small">{step.type === 'course_revoke' ? t('Nimmt dem Kontakt den Zugang; sein Fortschritt bleibt gespeichert.') : t('Schaltet den Kurs für den Kontakt frei. Er meldet sich im Mitgliederbereich mit seiner E-Mail an.')}</p>
     </>

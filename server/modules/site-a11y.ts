@@ -2,6 +2,8 @@ import type { App, Module } from '../core/app.js';
 import { parseJson, parseRows } from '../core/db.js';
 import { HttpError, notFound, type Ctx } from '../core/http.js';
 import { id, now } from '../core/util.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { A11Y_TEXTS } from '../i18n/data/site-checks.js';
 import { docToBlocks, docToHtml, docToMarkdown, LEGAL_NOTICE } from '../services/legal-texts.js';
 import { blockContrast, checkDocument, checkFragment, group, statementDoc, summarize, tokenContrast, type A11yIssue } from '../services/site-a11y.js';
 import { cleanBlocks, walkBlocks } from '../services/site-layout.js';
@@ -16,6 +18,9 @@ import type { Tool } from './mcp.js';
  * it sits in; drafts the "Erklärung zur Barrierefreiheit" from the result and the company data (never publishes without a click).
  * The automatic check is a start, not a certificate: the report lists what has to be tested by hand.
  */
+
+/** The fields of a report that hold texts (server/i18n/data/site-checks.ts). */
+const TEXT_FIELDS = ['message', 'hint', 'excerpt', 'manual'];
 
 const MANUAL = [
   'Die ganze Seite nur mit der Tastatur bedienen (Tab, Shift+Tab, Enter, Esc): Ist immer sichtbar, wo der Fokus ist? Kommt man überall hin?',
@@ -96,7 +101,7 @@ export const siteA11yModule: Module = {
       };
     }
 
-    router.get('/api/funnels/:id/a11y', 'location', (ctx) => report(ctx, funnelOr404(ctx), ctx.query.get('page') || undefined));
+    router.get('/api/funnels/:id/a11y', 'location', (ctx) => localizeData(report(ctx, funnelOr404(ctx), ctx.query.get('page') || undefined), dataLang(ctx.req), A11Y_TEXTS, TEXT_FIELDS));
 
     /** The editor's check of a draft: blocks, page layout and site settings that are not saved yet. */
     router.post('/api/funnel-pages/:id/a11y', 'location', (ctx) => {
@@ -108,7 +113,7 @@ export const siteA11yModule: Module = {
       const first = db.get<{ id: string }>('SELECT id FROM funnel_pages WHERE funnel_id = ? ORDER BY position, created_at LIMIT 1', f.id)?.id === p.id;
       const page = { ...p, layout, seo: { ...p.seo, ...(ctx.body?.seo ?? {}) }, blocks: ctx.body?.blocks ? cleanBlocks(ctx.body.blocks) : p.blocks };
       const issues = checkPage(draft, page, first);
-      return { checked_at: now(), summary: summarize(issues), issues: group(issues) };
+      return localizeData({ checked_at: now(), summary: summarize(issues), issues: group(issues) }, dataLang(ctx.req), A11Y_TEXTS, TEXT_FIELDS);
     });
 
     // --- the statement -----------------------------------------------------------------------------------------------------------
@@ -130,7 +135,9 @@ export const siteA11yModule: Module = {
         pages: r.pages.filter((p) => p.slug !== 'barrierefreiheit').map((p) => p.name),
         notice: LEGAL_NOTICE,
       });
-      const out: Record<string, any> = { doc, html: docToHtml(doc as any, { notice: true }), markdown: docToMarkdown(doc as any, { notice: true }), missing: doc.missing, notice: LEGAL_NOTICE };
+      // the statement itself is a German legal text for the visitors; what is said about it follows the app's language
+      const about = localizeData({ missing: doc.missing, notice: LEGAL_NOTICE }, dataLang(ctx.req), A11Y_TEXTS, ['missing', 'notice']);
+      const out: Record<string, any> = { doc, html: docToHtml(doc as any, { notice: true }), markdown: docToMarkdown(doc as any, { notice: true }), ...about };
       if (ctx.body?.apply === true) {
         const blocks = docToBlocks(doc as any).map((b) => ({ ...b, id: id(8) }));
         const page = parseJson(db.get('SELECT * FROM funnel_pages WHERE funnel_id = ? AND slug = ?', f.id, 'barrierefreiheit'), ['blocks', 'seo']);

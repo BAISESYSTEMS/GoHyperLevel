@@ -23,6 +23,7 @@ interface Result {
 
 export function AgentAiCreate({ onClose, onCreated }: { onClose(): void; onCreated(agent: any): void }) {
   const t = useT('siteai');
+  const tool = useT('agenttools');
   const status = useLoad(() => api.get<{ ready: boolean; reason: string | null; provider: { label: string; model: string }; examples: string[] }>('/api/agent-ai/status'), []);
   const [prompt, setPrompt] = useState('');
   const [busy, setBusy] = useState('');
@@ -112,7 +113,7 @@ export function AgentAiCreate({ onClose, onCreated }: { onClose(): void; onCreat
           <div className="ai-chips">
             {res.tools.map((x) => (
               <span key={x.name} className="ai-chip" title={x.name}>
-                {x.title} <Badge tone={x.klass === 'read' ? 'gray' : x.klass === 'sensitive' ? 'red' : 'purple'}>{x.klass === 'read' ? t('liest') : x.klass === 'sensitive' ? t('versendet/löscht') : t('ändert')}</Badge>
+                {tool(x.title)} <Badge tone={x.klass === 'read' ? 'gray' : x.klass === 'sensitive' ? 'red' : 'purple'}>{x.klass === 'read' ? t('liest') : x.klass === 'sensitive' ? t('versendet/löscht') : t('ändert')}</Badge>
               </span>
             ))}
           </div>

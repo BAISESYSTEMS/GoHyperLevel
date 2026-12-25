@@ -49,7 +49,7 @@ function ScoreView({ score, onChanged }: { score: any; onChanged: () => void }) 
         <strong>{score.scorecard_name}</strong>
         <span className="cr-line">
           <span className="tl-big">{score.final_total === null ? '–' : Math.round(score.final_total)}</span>
-          <span className="muted small">{tx('von 100')}{score.status === 'reviewed' ? (' ' + tx('· geprüft von {v0}', { v0: String(score.reviewer_name || 'Team') })) : (' ' + tx('· KI-Vorschlag, noch nicht geprüft'))}</span>
+          <span className="muted small">{tx('von 100')}{score.status === 'reviewed' ? (' ' + tx('· geprüft von {v0}', { v0: String(score.reviewer_name || tx('Team')) })) : (' ' + tx('· KI-Vorschlag, noch nicht geprüft'))}</span>
         </span>
       </div>
       {score.ai_error && <p className="cr-err">{score.ai_error}</p>}
@@ -199,7 +199,7 @@ function CardDialog({ initial, onClose, onSaved }: { initial: any | null; onClos
         <div className="cr-chips">
           {tpl.data!.map((t) => (
             <button key={t.key} type="button" className="cr-chip" onClick={() => setC({ name: t.name, description: t.description, criteria: JSON.parse(JSON.stringify(t.criteria)) })}>
-              {tx('Vorlage:')} {t.name}
+              {tx('Vorlage:')} {tx(t.name)}
             </button>
           ))}
         </div>

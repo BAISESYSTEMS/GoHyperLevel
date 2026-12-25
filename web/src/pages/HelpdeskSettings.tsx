@@ -457,7 +457,7 @@ export function HelpdeskSettings() {
                   <Input value={s.email_to_ticket.keywords.join(', ')} onChange={(v) => set('email_to_ticket', { keywords: v.split(',').map((x: string) => x.trim()).filter(Boolean) })} placeholder={t('hilfe, problem, reklamation')} />
                 </Field>
                 <Field label={t('…oder Absender-Domain')}>
-                  <Input value={s.email_to_ticket.domains.join(', ')} onChange={(v) => set('email_to_ticket', { domains: v.split(',').map((x: string) => x.trim()).filter(Boolean) })} placeholder="kunde.de" />
+                  <Input value={s.email_to_ticket.domains.join(', ')} onChange={(v) => set('email_to_ticket', { domains: v.split(',').map((x: string) => x.trim()).filter(Boolean) })} placeholder={t('kunde.de')} />
                 </Field>
               </>
             )}
@@ -563,7 +563,7 @@ export function HelpdeskSettings() {
               </Field>
               <Textarea value={s.help_center.seo_description} onChange={(v) => set('help_center', { seo_description: v })} rows={2} placeholder={t('Beschreibung für Google')} />
               <Field label={t('Eigene Domain (optional)')} hint={t('z. B. hilfe.firma.de – CNAME auf diesen Server. Auf verbundenen Website-Domains erscheint das Hilfe-Center automatisch unter /help.')}>
-                <Input value={s.help_center.domain} onChange={(v) => set('help_center', { domain: v })} placeholder="hilfe.firma.de" />
+                <Input value={s.help_center.domain} onChange={(v) => set('help_center', { domain: v })} placeholder={t('hilfe.firma.de')} />
               </Field>
               </MoreFields>
               {saveBtn}
@@ -717,7 +717,7 @@ export function TicketTriggerFilter({ type, config, set }: { type: string; confi
           <Select value={config.category} onChange={(v) => set({ category: v })} placeholder={t('jede')} options={m.categories} />
         </Field>
         {m.pipelines.length > 1 && (
-          <Field label="Pipeline">
+          <Field label={t('Pipeline')}>
             <Select value={config.pipeline_id} onChange={(v) => set({ pipeline_id: v, stage_id: '' })} placeholder={t('jede')} options={m.pipelines.map((p: any) => [p.id, p.name])} />
           </Field>
         )}
@@ -728,7 +728,7 @@ export function TicketTriggerFilter({ type, config, set }: { type: string; confi
         )}
         {type === 'ticket.assigned' && (
           <Field label={t('Zugewiesen an')}>
-            <Select value={config.owner_id} onChange={(v) => set({ owner_id: v })} placeholder="jede/n" options={m.agents.map((a: any) => [a.id, a.name])} />
+            <Select value={config.owner_id} onChange={(v) => set({ owner_id: v })} placeholder={t('jede/n')} options={m.agents.map((a: any) => [a.id, a.name])} />
           </Field>
         )}
         {type.startsWith('sla.') && (

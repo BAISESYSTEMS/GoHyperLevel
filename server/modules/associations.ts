@@ -317,7 +317,7 @@ export const associationsModule: Module = {
     const typeOut = (t: AssocType) => ({ type: t.type, label: t.label, plural: t.plural, icon: t.icon ?? 'link', searchable: !!t.search });
 
     /** The built-in types' names in the web app's language (server/i18n/data/status.ts); custom objects keep the names people gave them. */
-    const BUILTIN = new Set(['contact', 'opportunity', 'task', 'company']);
+    const BUILTIN = new Set(['contact', 'opportunity', 'task', 'company', 'pm_project']);
     router.get('/api/associations/types', 'location', (ctx) => {
       const lang = dataLang(ctx.req);
       return types(ctx.locationId).map((t) => (BUILTIN.has(t.type) ? localizeData(typeOut(t), lang, STATUS_TEXTS, ['label', 'plural']) : typeOut(t)));

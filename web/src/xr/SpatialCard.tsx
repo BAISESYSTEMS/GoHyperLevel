@@ -56,7 +56,7 @@ export function SpatialCard({ p }: { p: Prefs }) {
         </li>
         <li>
           <Icon name="sparkles" size={14} /> {t('WebXR-Sitzung:')}{' '}
-          {support === null ? t('wird geprüft …') : support.vr || support.ar ? <b>{[support.vr && 'VR', support.ar && 'AR'].filter(Boolean).join(' und ')} {t('möglich')}</b> : t('nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser') + (hasWebGL2() ? '' : (' ' + t('(dieser Browser kann auch kein WebGL2)')))}
+          {support === null ? t('wird geprüft …') : support.vr || support.ar ? <b>{support.vr && support.ar ? t('VR und AR möglich') : support.vr ? t('VR möglich') : t('AR möglich')}</b> : t('nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser') + (hasWebGL2() ? '' : (' ' + t('(dieser Browser kann auch kein WebGL2)')))}
         </li>
       </ul>
       <div className="actions" style={{ marginTop: 10 }}>

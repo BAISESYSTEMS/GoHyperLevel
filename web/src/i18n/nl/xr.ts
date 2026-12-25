@@ -90,7 +90,6 @@ export default {
   '– der Raum-Modus ist deshalb an.': '– de ruimtemodus staat daarom aan.',
   'WebXR-Sitzung:': 'WebXR-sessie:',
   'wird geprüft …': 'wordt gecontroleerd …',
-  'möglich': 'mogelijk',
   'nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser': 'niet beschikbaar – borden en canvas tonen de 3D-voorbeeldweergave in de browser',
   '(dieser Browser kann auch kein WebGL2)': '(deze browser ondersteunt ook geen WebGL2)',
   'Arbeitsfläche öffnen': 'Werkruimte openen',

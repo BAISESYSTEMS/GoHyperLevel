@@ -184,7 +184,7 @@ export function BoardView({ id }: { id: string }) {
   const remove = async (w: Widget) => {
     setSettings(null);
     const next = await patch([{ op: 'remove', id: w.id }], (b) => ({ ...b, spec: { ...b.spec, widgets: b.spec.widgets.filter((x) => x.id !== w.id) } }));
-    if (next) setSnack({ text: `„${titleOf(w)}“ entfernt`, n: Date.now() });
+    if (next) setSnack({ text: tx('„{name}“ entfernt', { name: titleOf(w) }), n: Date.now() });
   };
   const toggleHome = async (on: boolean) => {
     try {
@@ -228,7 +228,7 @@ export function BoardView({ id }: { id: string }) {
     <div className={`bd-page${edit ? ' editing' : ''}`} style={style} data-tour="board-page">
       <header className="bd-head">
         <Link to="boards" className="bd-back">
-          <Icon name="boards" size={14} /> Boards
+          <Icon name="boards" size={14} /> {tx('Boards')}
         </Link>
         <div className="bd-title">
           <span className="bd-title-icon">

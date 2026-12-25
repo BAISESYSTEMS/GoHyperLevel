@@ -1,6 +1,8 @@
 import type { Module } from '../core/app.js';
 import type { Row } from '../core/db.js';
 import { HttpError, bad, clampLimit, notFound, str, type Ctx } from '../core/http.js';
+import { dataLang } from '../i18n/data.js';
+import { labelMap, localizeLabels } from '../i18n/data/labels.js';
 import { contactName, getContact } from '../services/contacts.js';
 import { REASON_LABEL, findGroups, ignoreKey, pairReasons, type DupRow } from '../services/contact-dedupe.js';
 import { MERGE_FIELDS, TABLE_LABEL, compareFields, countsFor, frozenInvoices, linkTables, mergeContacts, mergeParts, skipKidsOf } from '../services/contact-merge.js';
@@ -109,7 +111,7 @@ export const contactDuplicatesModule: Module = {
         scanned: Math.min(rows.length, SCAN_MAX),
         capped,
         total: groups.length,
-        reasons: REASON_LABEL,
+        reasons: labelMap(REASON_LABEL, dataLang(ctx.req)),
         groups: groups.slice(0, limit).map((g) => ({ key: g.key, confidence: g.confidence, reasons: g.reasons, keep: g.keep, contacts: g.ids.map((id) => brief(ctx.locationId, id, access)).filter(Boolean) })),
       };
     });
@@ -132,10 +134,11 @@ export const contactDuplicatesModule: Module = {
       const pool = db.all<DupRow>(`SELECT ${COLS} FROM contacts c WHERE c.location_id = ? AND c.id != ? AND (${clauses.join(' OR ')})${scope ? ` AND ${scope.sql}` : ''} LIMIT 200`, ctx.locationId, c.id, ...params, ...(scope?.params ?? []));
       const me = db.get<DupRow>(`SELECT ${COLS} FROM contacts c WHERE c.id = ?`, c.id)!;
       const skip = ignored(ctx.locationId);
-      return pool
+      const found = pool
         .map((o) => ({ o, reasons: skip.has(ignoreKey(o.id, c.id)) ? [] : pairReasons(me, o) }))
         .filter((x) => x.reasons.length)
         .map((x) => ({ ...brief(ctx.locationId, x.o.id, access), reasons: x.reasons, reason_labels: x.reasons.map((r) => REASON_LABEL[r]) }));
+      return localizeLabels(found, dataLang(ctx.req), ['reason_labels']);
     });
 
     // --- merge preview ---------------------------------------------------------------------------------------------------------
@@ -158,25 +161,29 @@ export const contactDuplicatesModule: Module = {
       const frozen = frozenInvoices(app, from.id);
       const k = countsFor(app, keep.id);
       const f = countsFor(app, from.id);
+      const lang = dataLang(ctx.req);
       return {
         keep: brief(ctx.locationId, keep.id, access),
         from: brief(ctx.locationId, from.id, access),
         fields: mask(cmp.fields).map((r) => (r.key === 'assigned_to' ? { ...r, keep_label: owner(r.keep), from_label: owner(r.from) } : r)),
         custom: mask(cmp.custom),
         tags: cmp.tags,
-        reasons: pairReasons(
-          db.get<DupRow>(`SELECT ${COLS} FROM contacts c WHERE c.id = ?`, keep.id)!,
-          db.get<DupRow>(`SELECT ${COLS} FROM contacts c WHERE c.id = ?`, from.id)!,
-        ).map((r) => ({ key: r, label: REASON_LABEL[r] })),
-        moves: Object.entries(f.labelled).map(([label, n]) => ({ label, from: n, keep: k.labelled[label] ?? 0 })),
+        reasons: localizeLabels(
+          pairReasons(
+            db.get<DupRow>(`SELECT ${COLS} FROM contacts c WHERE c.id = ?`, keep.id)!,
+            db.get<DupRow>(`SELECT ${COLS} FROM contacts c WHERE c.id = ?`, from.id)!,
+          ).map((r) => ({ key: r, label: REASON_LABEL[r] })),
+          lang,
+        ),
+        moves: localizeLabels(Object.entries(f.labelled).map(([label, n]) => ({ label, from: n, keep: k.labelled[label] ?? 0 })), lang),
         other_links: f.other,
         dropped: f.dropped,
         frozen_invoices: frozen,
-        notes: [
+        ...localizeLabels({ notes: [
           ...(from.dnd && !keep.dnd ? ['„Nicht stören“ des zweiten Kontakts gilt für den zusammengeführten.'] : []),
           ...(f.dropped ? [`${f.dropped} Einträge, die nur zum zweiten Kontakt gehören (z. B. Mitgliedschaften, Kurszugänge, Scores), fallen weg – „Rückgängig“ holt sie zurück.`] : []),
           ...(frozen ? [`${frozen} festgeschriebene ${frozen === 1 ? 'Rechnung verliert' : 'Rechnungen verlieren'} die Verknüpfung (Rollen tauschen behält sie).`] : []),
-        ],
+        ] }, lang, ['notes']),
       };
     });
 

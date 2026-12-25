@@ -289,6 +289,53 @@ describe('service worker – navigation to /app', () => {
   });
 });
 
+/** What the offline page shows: the block of the language in <html lang>, which its own handler may change to the one chosen in the app. */
+async function offlinePageIn(languages: string[] | undefined, chosen: string | null | Error = null) {
+  const w = worker({ '*': 'offline' });
+  if (languages) (w.self as Record<string, unknown>).navigator = { languages };
+  const page = await (await w.get('/app/contacts', 'navigate')).response!.text();
+  const documentElement = { lang: /<html lang="(\w+)">/.exec(page)![1] };
+  const getItem = (key: string) => {
+    if (chosen instanceof Error) throw chosen; // blocked storage
+    return key === 'pghl.lang' ? chosen : null;
+  };
+  vm.runInNewContext(/<body onload="([^"]+)">/.exec(page)![1], { document: { documentElement }, localStorage: { getItem } });
+  const { lang } = documentElement;
+  for (const l of ['de', 'en', 'es']) expect(page).toContain(`html:not([lang=${l}]) [lang=${l}]{display:none}`);
+  const shown = new RegExp(`<div lang="${lang}">(.*?)</div>`).exec(page)![1];
+  return { lang, text: shown.replace(/<[^>]+>/g, ' ').replace(/ +/g, ' ').trim() };
+}
+
+describe('service worker – its own texts in the language of the app', () => {
+  it('offline: the error message in the language the app asks for – English for those without a text of their own, German without one', async () => {
+    const w = worker({ '*': 'offline' });
+    const says = async (headers: Record<string, string>) => {
+      const res = (await w.get('/api/contacts', 'cors', headers)).response!;
+      expect(res.status).toBe(503);
+      return (await res.json()).error;
+    };
+    expect(await says({ 'x-pghl-lang': 'en' })).toBe('Offline: no connection to the server');
+    expect(await says({ 'x-pghl-lang': 'es' })).toBe('Sin conexión con el servidor');
+    for (const lang of ['fr', 'zh-Hant', 'constructor']) expect(await says({ 'x-pghl-lang': lang }), lang).toBe('Offline: no connection to the server');
+    for (const headers of [{ 'x-pghl-lang': 'de' }, {}]) expect(await says(headers as Record<string, string>)).toBe('Offline – keine Verbindung zum Server');
+  });
+
+  it('the offline page: the browser language, or the one chosen in the app on this device', async () => {
+    const de = 'Du bist offline Die App braucht eine Verbindung, um Daten zu laden. Sobald du wieder Empfang hast, geht es hier weiter. Erneut versuchen';
+    expect(await offlinePageIn(['de-AT', 'en'])).toEqual({ lang: 'de', text: de });
+    expect(await offlinePageIn(['fr', 'es-MX', 'en'])).toMatchObject({ lang: 'es', text: expect.stringMatching(/^Estás sin conexión .* Reintentar$/) });
+    expect(await offlinePageIn(['en-GB'])).toMatchObject({ lang: 'en', text: expect.stringMatching(/^You are offline .* Try again$/) });
+    expect(await offlinePageIn(['de-DE'], 'en')).toMatchObject({ lang: 'en', text: expect.stringMatching(/^You are offline/) });
+    expect(await offlinePageIn(['en-US'], 'de')).toEqual({ lang: 'de', text: de });
+    // a language the page has no text in: English, like every text the app has not translated yet
+    expect((await offlinePageIn(['fr-FR'])).lang).toBe('en');
+    expect((await offlinePageIn(['de-DE'], 'ja')).lang).toBe('en');
+    // nothing usable: German, as before
+    for (const tags of [undefined, []]) expect((await offlinePageIn(tags)).lang).toBe('de');
+    expect((await offlinePageIn(['es'], new Error('blocked'))).lang).toBe('es');
+  });
+});
+
 describe('service worker – the small boot scripts', () => {
   it('network first: the current script, with the cached copy only when offline', async () => {
     const w = worker({ '/boot-guard.js': () => js('/*v1*/') });

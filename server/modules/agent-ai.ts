@@ -7,6 +7,9 @@ import { callRoute } from '../services/route-call.js';
 import { askChecked, estimate, modelInfo } from '../services/site-ai-kit.js';
 import { estimateTokens } from '../services/site-ai.js';
 import { PURPOSES } from './ai-assistant.js';
+import { dataLang, dataText } from '../i18n/data.js';
+import { LABEL_TEXTS } from '../i18n/data/labels.js';
+import { AI_PROBLEM_TEXTS } from '../i18n/data/status.js';
 import type { Tool } from './mcp.js';
 
 /**
@@ -65,9 +68,9 @@ export const agentAiModule: Module = {
     const catalogOf = (ctx: Ctx): CatalogTool[] => ((app.services.agent?.toolCatalog?.(userOf(ctx), true) ?? []) as any[]).map((t) => ({ name: t.name, title: t.title, group: t.group, klass: t.klass }));
 
     router.get('/api/agent-ai/status', 'location', (ctx) => {
-      const reason: string | null = app.services.aiReady?.(ctx.locationId) ?? (app.services.aiRun ? null : 'Der KI-Assistent ist nicht verfügbar.');
+      const reason: string | null = app.services.aiReady?.(ctx.locationId) ?? (app.services.aiRun ? (app.services.agent ? null : 'Der KI-Agent ist nicht verfügbar.') : 'Der KI-Assistent ist nicht verfügbar.');
       const m = modelInfo(app, ctx.locationId, PURPOSE, ctx.user?.id);
-      return { ready: !reason && !!app.services.agent, reason: reason ?? (app.services.agent ? null : 'Der KI-Agent ist nicht verfügbar.'), provider: { label: m.label, model: m.model, byok: m.byok }, examples: EXAMPLES };
+      return { ready: !reason, reason: reason && dataText(reason, dataLang(ctx.req), AI_PROBLEM_TEXTS), provider: { label: m.label, model: m.model, byok: m.byok }, examples: EXAMPLES.map((x) => dataText(x, dataLang(ctx.req), LABEL_TEXTS)) };
     });
 
     router.post('/api/agent-ai/generate', 'location', async (ctx) => {

@@ -270,18 +270,18 @@ function AccountCard({ a, onChange }: { a: any; onChange: () => void }) {
         </details>
       )}
       <div className="actions" style={{ marginTop: 12 }}>
-        <button className="btn" disabled={busy} onClick={() => run(() => api.put(`/api/ads/accounts/${a.platform}`, f), 'Gespeichert')}>
+        <button className="btn" disabled={busy} onClick={() => run(() => api.put(`/api/ads/accounts/${a.platform}`, f), t('Gespeichert'))}>
           {t('Speichern')}
         </button>
         {a.connected && (
           <>
-            <button className="btn secondary" disabled={busy} onClick={() => run(() => api.post(`/api/ads/accounts/${a.platform}/test`, {}).then((r) => (r ? { ...r, ok: true } : r)), 'Verbindung klappt')}>
+            <button className="btn secondary" disabled={busy} onClick={() => run(() => api.post(`/api/ads/accounts/${a.platform}/test`, {}).then((r) => (r ? { ...r, ok: true } : r)), t('Verbindung klappt'))}>
               {t('Verbindung testen')}
             </button>
-            <button className="btn secondary" disabled={busy} onClick={() => run(() => api.post('/api/ads/sync', { platform: a.platform, days: 30 }), 'Letzte 30 Tage abgerufen')}>
+            <button className="btn secondary" disabled={busy} onClick={() => run(() => api.post('/api/ads/sync', { platform: a.platform, days: 30 }), t('Letzte 30 Tage abgerufen'))}>
               <Icon name="refresh" /> {t('30 Tage abrufen')}
             </button>
-            <button className="btn ghost" disabled={busy} onClick={() => confirmAsk(t('Verbindung trennen und gespeicherte Werbezahlen löschen?')) && run(() => api.del(`/api/ads/accounts/${a.platform}`), 'Getrennt')}>
+            <button className="btn ghost" disabled={busy} onClick={() => confirmAsk(t('Verbindung trennen und gespeicherte Werbezahlen löschen?')) && run(() => api.del(`/api/ads/accounts/${a.platform}`), t('Getrennt'))}>
               {t('Trennen')}
             </button>
           </>

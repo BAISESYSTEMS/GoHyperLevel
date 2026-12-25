@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
-import { useT } from '../i18n';
+import { useT, type TFn } from '../i18n';
 
 /** What the user is looking at – sent with every message (the agent's `ui_context` tool reads it). */
 export interface UiContext {
@@ -10,6 +10,9 @@ export interface UiContext {
   /** Focus mode: the page the companion was opened from ("das hier" = its record). */
   from?: string;
 }
+
+/** "Kontakt ändern → Anna …": the tool's name in front is translated, what follows are the person's own data. */
+export const toolSummary = (tool: TFn, summary: string) => summary.replace(/^.+?(?= → | „|$)/, (name) => tool(name));
 
 const PAGE_LABELS: Record<string, string> = {
   dashboard: 'Dashboard',

@@ -3,6 +3,7 @@ import type { AppEvent } from '../core/events.js';
 import { parseJson, parseRows } from '../core/db.js';
 import { HttpError, bad, notFound, num, str, type Ctx } from '../core/http.js';
 import { id, normalizeEmail, normalizePhone, now, token } from '../core/util.js';
+import { dataLang, localizeErrors, type DataLang } from '../i18n/data.js';
 import { getContact } from '../services/contacts.js';
 import { safeFetch, type SafeResponse } from '../services/net.js';
 import { callRoute } from '../services/route-call.js';
@@ -117,8 +118,8 @@ export const restHooksModule: Module = {
     ];
 
     // The signing secret is stored sealed; the owner sees it in plain text to verify deliveries.
-    const hookOut = (h: any) => {
-      const r = parseJson({ ...h }, ['filters']);
+    const hookOut = (h: any, lang: DataLang | null) => {
+      const r = localizeErrors(parseJson({ ...h }, ['filters']), lang, ['disabled_reason', 'last_status']);
       return { ...r, secret: openIfSealed(app, r.secret), trigger_label: triggerByKey(r.event)?.label ?? r.event };
     };
     const getHook = (loc: string, hid: string) => db.get('SELECT * FROM rest_hooks WHERE id = ? AND location_id = ?', hid, loc);
@@ -302,7 +303,7 @@ export const restHooksModule: Module = {
         offset,
       );
       const counts = Object.fromEntries(db.all(`SELECT status, COUNT(*) n FROM rest_hook_deliveries WHERE location_id = ? AND created_at >= ? GROUP BY status`, ctx.locationId, new Date(Date.now() - 7 * 864e5).toISOString()).map((r) => [r.status, r.n]));
-      return { total, deliveries, counts_7d: counts };
+      return { total, deliveries: localizeErrors(deliveries, dataLang(ctx.req)), counts_7d: counts };
     });
     router.get('/api/hooks/deliveries/:id', 'location', (ctx) => {
       const d = db.get('SELECT * FROM rest_hook_deliveries WHERE id = ? AND location_id = ?', ctx.params.id, ctx.locationId);
@@ -463,7 +464,7 @@ export const restHooksModule: Module = {
       const params: any[] = [ctx.locationId];
       if (ctx.query.get('event')) (where.push('event = ?'), params.push(ctx.query.get('event')));
       if (ctx.query.get('source')) (where.push('source = ?'), params.push(ctx.query.get('source')));
-      return db.all(`SELECT * FROM rest_hooks WHERE ${where.join(' AND ')} ORDER BY created_at DESC`, ...params).map(hookOut);
+      return db.all(`SELECT * FROM rest_hooks WHERE ${where.join(' AND ')} ORDER BY created_at DESC`, ...params).map((h) => hookOut(h, dataLang(ctx.req)));
     });
     router.post('/api/hooks', 'location', (ctx) => {
       const b = ctx.body ?? {};
@@ -495,12 +496,12 @@ export const restHooksModule: Module = {
         updated_at: now(),
       };
       db.insert('rest_hooks', row);
-      return hookOut(db.get('SELECT * FROM rest_hooks WHERE id = ?', row.id));
+      return hookOut(db.get('SELECT * FROM rest_hooks WHERE id = ?', row.id), dataLang(ctx.req));
     });
     router.get('/api/hooks/:id', 'location', (ctx) => {
       const h = getHook(ctx.locationId, ctx.params.id);
       if (!h) throw notFound('Abo nicht gefunden');
-      return hookOut(h);
+      return hookOut(h, dataLang(ctx.req));
     });
     router.patch('/api/hooks/:id', 'location', (ctx) => {
       const h = getHook(ctx.locationId, ctx.params.id);
@@ -514,7 +515,7 @@ export const restHooksModule: Module = {
       if (ctx.body.label !== undefined) patch.label = str(ctx.body.label, 'label', { max: 200 });
       if (ctx.body.filters !== undefined) patch.filters = cleanFilters(triggerByKey(h.event)!, parseObj(ctx.body.filters) ?? {});
       db.update('rest_hooks', h.id, patch, ctx.locationId);
-      return hookOut(getHook(ctx.locationId, h.id));
+      return hookOut(getHook(ctx.locationId, h.id), dataLang(ctx.req));
     });
     router.delete('/api/hooks/:id', 'location', (ctx) => {
       if (!db.run('DELETE FROM rest_hooks WHERE id = ? AND location_id = ?', ctx.params.id, ctx.locationId).changes) throw notFound('Abo nicht gefunden');

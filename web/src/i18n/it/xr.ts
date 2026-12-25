@@ -90,7 +90,6 @@ export default {
   '– der Raum-Modus ist deshalb an.': '– la modalità spaziale è quindi attiva.',
   'WebXR-Sitzung:': 'Sessione WebXR:',
   'wird geprüft …': 'verifica in corso…',
-  'möglich': 'possibile',
   'nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser': 'non disponibile: board e Canvas mostrano l\'anteprima 3D nel browser',
   '(dieser Browser kann auch kein WebGL2)': '(questo browser non supporta nemmeno WebGL2)',
   'Arbeitsfläche öffnen': 'Apri area di lavoro',

@@ -125,7 +125,7 @@ export function InstallSheet({ userId }: { userId: string }) {
         <InstallIllustration ipad={ipad} />
         <ol className="ios-steps">
           {installSteps(method, ipad).map((s) => (
-            <li key={s}>{s}</li>
+            <li key={s}>{tx(s)}</li>
           ))}
         </ol>
         <p className="muted small">{tx('Du bleibst angemeldet. Mitteilungen schaltest du danach in der App unter Einstellungen → Mein Konto ein.')}</p>

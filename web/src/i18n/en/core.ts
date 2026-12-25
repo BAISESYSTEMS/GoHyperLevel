@@ -211,6 +211,8 @@ export default {
   'Reihenfolge zurücksetzen': 'Reset order',
   // words that are the same in German and English
   Team: 'Team',
+  Pipeline: 'Pipeline',
+  Tickets: 'Tickets',
   'Lead-Scoring': 'Lead scoring',
   Dashboard: 'Dashboard',
   KI: 'AI',
@@ -224,4 +226,12 @@ export default {
   'von {name}': 'by {name}',
   'oder': 'or',
   'und': 'and',
+  an: 'on',
+  bereit: 'ready',
+  verbunden: 'connected',
+  eingerichtet: 'set up',
+  pausiert: 'paused',
+  importiert: 'imported',
+  unbekannt: 'unknown',
+  '{time} Uhr': '{time}:00',
 } satisfies Catalog;

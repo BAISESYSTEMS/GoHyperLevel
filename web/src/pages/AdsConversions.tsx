@@ -71,7 +71,7 @@ export function GoogleConversions() {
           const ev = f.events[e.key];
           return (
             <div key={e.key} className="gconv-event">
-              <Check checked={!!ev.enabled} onChange={(v) => setEvent(e.key, { enabled: v })} label={e.label} />
+              <Check checked={!!ev.enabled} onChange={(v) => setEvent(e.key, { enabled: v })} label={t(e.label)} />
               <div className="grid2">
                 <Field label={t('Conversion-Aktion')} hint={t('customers/{v0}/conversionActions/… oder nur die ID', { v0: String(s.google.customer_id || '1234567890') })}>
                   <Input value={ev.action} onChange={(v) => setEvent(e.key, { action: v })} placeholder={t('z. B. 987654321')} />
@@ -99,7 +99,7 @@ export function GoogleConversions() {
         </Field>
       </div>
       <div className="actions gconv-actions">
-        <button className="btn" disabled={!!busy} onClick={async () => (await run('save', () => api.put('/api/ads/conversions', { enabled, config: f }), 'Gespeichert')) && (st.reload(), log.reload())}>
+        <button className="btn" disabled={!!busy} onClick={async () => (await run('save', () => api.put('/api/ads/conversions', { enabled, config: f }), t('Gespeichert'))) && (st.reload(), log.reload())}>
           {t('Speichern')}
         </button>
         <button className="btn secondary" disabled={!!busy || !s.google.connected} onClick={async () => {
@@ -109,7 +109,7 @@ export function GoogleConversions() {
           {t('Prüflauf (validate_only)')}
         </button>
         {s.enabled && (
-          <button className="btn secondary" disabled={!!busy} onClick={async () => (await run('run', () => api.post('/api/ads/conversions/run'), 'Warteschlange abgearbeitet')) && (st.reload(), log.reload())}>
+          <button className="btn secondary" disabled={!!busy} onClick={async () => (await run('run', () => api.post('/api/ads/conversions/run'), t('Warteschlange abgearbeitet'))) && (st.reload(), log.reload())}>
             {t('Jetzt hochladen')}
           </button>
         )}
@@ -136,7 +136,7 @@ export function GoogleConversions() {
                   <tr key={l.id}>
                     <td className="muted">{dt(l.created_at)}</td>
                     <td>
-                      {(s.events as Json[]).find((e) => e.key === l.event)?.label ?? l.event}
+                      {t((s.events as Json[]).find((e) => e.key === l.event)?.label ?? l.event)}
                       {l.value ? <span className="muted small"> · {Number(l.value).toLocaleString(intlLocale())} {l.currency}</span> : null}
                       {l.click_kind ? <span className="muted small"> · {l.click_kind}</span> : null}
                     </td>

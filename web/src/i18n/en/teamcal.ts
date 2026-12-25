@@ -217,4 +217,9 @@ export default {
   'Erstattung offen': 'Refund pending',
   '{name}: Der Link entsteht im verbundenen {cal}-Kalender des Gastgebers.': '{name}: The link is created in the host\'s connected {cal} calendar.',
   'inaktiv': 'inactive',
+  'von': 'from',
+  'bis': 'to',
+  'weniger': 'less',
+  'mehr': 'more',
+  'Tag': 'Day',
 } satisfies Catalog;

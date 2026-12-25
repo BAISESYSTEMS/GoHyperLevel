@@ -23,6 +23,8 @@ import {
 } from '../services/acc-ledger.js';
 import { summary, cleanRange } from '../services/acc-reports.js';
 import { TAX_CODE_LIST } from '../services/acc-vat.js';
+import { ACCOUNTING_TEXTS } from '../i18n/data/accounting.js';
+import { dataLang, dataText, localizeData } from '../i18n/data.js';
 import { sealSecret } from '../core/secrets.js';
 import type { Tool } from './mcp.js';
 
@@ -265,18 +267,19 @@ export const accountingModule: Module = {
       return { ok: true, standard, accounts: db.get<{ n: number }>('SELECT COUNT(*) AS n FROM acc_accounts WHERE location_id = ?', ctx.locationId)?.n };
     });
 
-    const settingsOut = (loc: string) => {
+    const settingsOut = (ctx: Ctx) => {
+      const loc = ctx.locationId, lang = dataLang(ctx.req);
       const s = getSettings(app, loc);
       const key = db.get<{ receipt_key: string | null }>('SELECT receipt_key FROM acc_settings WHERE location_id = ?', loc)?.receipt_key;
       return {
         ...s,
-        tax_codes: TAX_CODE_LIST,
-        mapping_labels: MAPPING_LABELS,
+        tax_codes: localizeData(TAX_CODE_LIST, lang, ACCOUNTING_TEXTS, ['label']),
+        mapping_labels: Object.fromEntries(Object.entries(MAPPING_LABELS).map(([k, l]) => [k, dataText(l, lang, ACCOUNTING_TEXTS)])),
         receipt_inbound_set: !!key,
         disclaimer: DISCLAIMER,
       };
     };
-    router.get('/api/accounting/settings', 'location', (ctx) => settingsOut(ctx.locationId));
+    router.get('/api/accounting/settings', 'location', (ctx) => settingsOut(ctx));
     router.put('/api/accounting/settings', 'location', (ctx) => {
       const cur = requireEnabled(app, ctx.locationId);
       const b = ctx.body ?? {};
@@ -327,7 +330,7 @@ export const accountingModule: Module = {
       }
       saveSettings(app, ctx.locationId, next);
       trail(app, ctx.locationId, actor(ctx), 'settings', null, Object.keys(b).join(', ').slice(0, 200));
-      return settingsOut(ctx.locationId);
+      return settingsOut(ctx);
     });
 
     // --- chart of accounts --------------------------------------------------------------------------------------
@@ -384,7 +387,7 @@ export const accountingModule: Module = {
       trail(app, ctx.locationId, actor(ctx), 'account.update', null, `${a.number}: ${Object.keys(patch).join(', ')}`);
       return db.get('SELECT * FROM acc_accounts WHERE id = ?', a.id);
     });
-    router.get('/api/accounting/tax-codes', 'location', () => TAX_CODE_LIST);
+    router.get('/api/accounting/tax-codes', 'location', (ctx) => localizeData(TAX_CODE_LIST, dataLang(ctx.req), ACCOUNTING_TEXTS, ['label']));
 
     // --- journal -----------------------------------------------------------------------------------------------------
     const withLines = (rows: any[], loc: string): any[] => {

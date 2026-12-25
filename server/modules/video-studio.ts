@@ -8,6 +8,8 @@ import { HttpError, bad, notFound, str, type Ctx, type RawResult } from '../core
 import { parseJson } from '../core/db.js';
 import { render } from '../core/template.js';
 import { id, now, sha256, token } from '../core/util.js';
+import { dataLang } from '../i18n/data.js';
+import { labelMap } from '../i18n/data/labels.js';
 import { isPrivateIp } from '../services/net.js';
 import type { ReportSource } from '../services/report-engine.js';
 import { contactJoin } from '../services/report-sources.js';
@@ -744,7 +746,8 @@ export const videoStudioModule: Module = {
     });
 
     // --- routes: the studio of one sub-account ---------------------------------------------------
-    router.get('/api/video-studio', 'location', () => {
+    router.get('/api/video-studio', 'location', (ctx) => {
+      const lang = dataLang(ctx.req);
       const c = config();
       const i = info();
       return {
@@ -755,11 +758,11 @@ export const videoStudioModule: Module = {
         retention_hours: i?.retention_hours ?? null,
         dubbing: !!c?.elevenlabsKey && features().translate,
         ai_shorts: !!c?.elevenlabsKey && !!c?.falKey && features().ai_shorts,
-        languages: i?.languages && Object.keys(i.languages).length ? i.languages : os.DEFAULT_LANGUAGES,
-        layouts: os.LAYOUTS,
-        subtitle_styles: os.SUBTITLE_STYLES,
-        hook_styles: os.HOOK_STYLES,
-        formats: os.FORMATS,
+        languages: labelMap(i?.languages && Object.keys(i.languages).length ? i.languages : os.DEFAULT_LANGUAGES, lang),
+        layouts: labelMap(os.LAYOUTS, lang),
+        subtitle_styles: labelMap(os.SUBTITLE_STYLES, lang),
+        hook_styles: labelMap(os.HOOK_STYLES, lang),
+        formats: labelMap(os.FORMATS, lang),
         max_upload_mb: maxUploadMb(),
         chunk_size: CHUNK,
         max_active: maxActive(),

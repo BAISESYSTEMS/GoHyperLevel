@@ -48,11 +48,9 @@ const localCard = <T extends Obj>(c: T, lang: DataLang | null): T =>
 /** A security review: the labels and notes of the checklist and the Denkstufe (the AI's summary stays). */
 const localReview = <T extends Obj | null>(r: T, lang: DataLang | null): T =>
   !lang || !r ? r : { ...r, checks: (r.checks ?? []).map((c: Obj) => ({ ...c, label: wt(c.label, lang), note: wt(c.note, lang) })), effort: r.effort ? werkstattEffort(r.effort, lang) : r.effort };
-/** The Pro features of the license info. */
-const localLicense = <T extends { features: { id: string; label: string }[] }>(l: T, lang: DataLang | null): T => (lang ? { ...l, features: werkstattScopes(l.features, lang) } : l);
 /** The publish dialog: both reviews, why a second opinion is not possible, the Pro features. */
 const localCheck = <T extends Obj>(s: T, lang: DataLang | null): T =>
-  !lang ? s : { ...s, review: localReview(s.review, lang), second_opinion: localReview(s.second_opinion, lang), second_state: s.second_state ? { ...s.second_state, reason: wt(s.second_state.reason, lang) } : s.second_state, license: localLicense(s.license, lang) };
+  !lang ? s : { ...s, review: localReview(s.review, lang), second_opinion: localReview(s.second_opinion, lang), second_state: s.second_state ? { ...s.second_state, reason: wt(s.second_state.reason, lang) } : s.second_state, license: { ...s.license, features: werkstattScopes(s.license.features, lang) } };
 
 export const marktplatzModule: Module = {
   name: 'marktplatz',
@@ -156,7 +154,7 @@ export const marktplatzModule: Module = {
       else if (sort === 'new') cards.sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)));
       else cards.sort((a, b) => b.installs - a.installs || (b.rating ?? 0) - (a.rating ?? 0));
       const counts = Object.fromEntries(CATEGORIES.map(([k]) => [k, listed().filter((p) => p.category === k && p.status !== 'killed').length]));
-      return { plugins: cards, categories: CATEGORIES.map(([key, label]) => ({ key, label: wt(label, lang), count: counts[key] })), names: NAMES, can_install: isTeam(u), license: localLicense(licenseInfo(app), lang) };
+      return { plugins: cards, categories: CATEGORIES.map(([key, label]) => ({ key, label: wt(label, lang), count: counts[key] })), names: NAMES, can_install: isTeam(u), license: licenseInfo(app, lang) };
     });
     router.get('/api/marktplatz/:id', 'location', (ctx) => {
       const u = actor(ctx);

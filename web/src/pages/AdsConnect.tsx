@@ -235,7 +235,7 @@ function GoogleSelect({ c, onDone }: { c: any; onDone: () => void }) {
   return (
     <div className="ads-select">
       <Field label={t('Google-Ads-Konto')} hint={list.length ? undefined : t('Dieses Login hat keinen Zugriff auf ein Werbekonto (oder der Developer-Token darf nur Testkonten lesen).')}>
-        <Select value={cid} onChange={setCid} placeholder={t('– wählen –')} options={list.map((x: any) => [x.id, `${x.name} (${x.id}, ${x.currency})${x.test ? ' – Testkonto' : ''}${x.via_mcc ? ' – Verwaltungskonto' : ''}`] as [string, string])} />
+        <Select value={cid} onChange={setCid} placeholder={t('– wählen –')} options={list.map((x: any) => [x.id, `${x.name} (${x.id}, ${x.currency})${x.test ? ` – ${t('Testkonto')}` : ''}${x.via_mcc ? ` – ${t('Verwaltungskonto')}` : ''}`] as [string, string])} />
       </Field>
       <button className="btn" disabled={busy || !cid} onClick={save}>
         {t('Auswahl speichern')}

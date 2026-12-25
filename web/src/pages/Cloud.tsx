@@ -62,7 +62,7 @@ function Overview({ me, owner, onTab }: { me: CloudMe; owner: boolean; onTab: (t
           <div>
             <div className="muted small">{tx('Dein Tarif')}</div>
             <h2>
-              {t.plan.name} <Badge tone={PHASE_TONE[t.phase] ?? 'gray'}>{t.phase_label}</Badge> {t.cancel_at_period_end && <Badge tone="yellow">{tx('gekündigt')}</Badge>}
+              {t.plan.name} <Badge tone={PHASE_TONE[t.phase] ?? 'gray'}>{tx(t.phase_label)}</Badge> {t.cancel_at_period_end && <Badge tone="yellow">{tx('gekündigt')}</Badge>}
             </h2>
             <p className="muted">{t.plan.key === 'solo' ? tx('Eine Person, alle Funktionen.') : t.plan.key === 'team' ? tx('Unbegrenzt Nutzer, alle Funktionen.') : tx('Unbegrenzt Nutzer und Kunden-Accounts, White-Label inklusive.')}</p>
           </div>

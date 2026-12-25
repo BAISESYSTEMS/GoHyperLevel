@@ -266,7 +266,7 @@ export function TaskModal({ id, onClose, onChanged, openTask }: { id: string; on
               ))}
             </select>
           </Prop>
-          <Prop label="Tags">
+          <Prop label={t('Tags')}>
             <TagInput value={tk.tags} onChange={(v) => save({ tags: v })} />
           </Prop>
           <Prop label={t('Wiederholung')}>

@@ -1,6 +1,7 @@
 import type { Module } from '../core/app.js';
 import { bad, notFound, str } from '../core/http.js';
 import { now } from '../core/util.js';
+import { dataLang } from '../i18n/data.js';
 import { licenseInfo, requirePro } from '../services/werkstatt/license.js';
 import { FLAG_NAME_RE, FLAG_STAGES, PRO_STAGES, decide, type FlagContext, type FlagRow, type FlagStage } from '../services/flags.js';
 
@@ -73,7 +74,7 @@ export const flagsModule: Module = {
     router.get('/api/flags', 'admin', (ctx) => ({
       stages: FLAG_STAGES,
       pro_stages: PRO_STAGES,
-      license: licenseInfo(app),
+      license: licenseInfo(app, dataLang(ctx.req)),
       flags: list().map((f) => ({ ...f, on_for_me: decide(f, { userId: ctx.user?.id, locationId: ctx.locationId || undefined }), locations_named: f.locations.map((id) => ({ id, name: app.location(id)?.name ?? id })) })),
       users: db.all(`SELECT id, name, email FROM users ORDER BY name LIMIT 500`),
       sub_accounts: db.all('SELECT id, name FROM locations ORDER BY name LIMIT 500'),

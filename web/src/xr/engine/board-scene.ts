@@ -143,7 +143,7 @@ export async function openBoardXr(o: BoardXrOptions): Promise<BoardXr> {
       build();
       const changed = spec.widgets.filter((w) => before.get(w.id) !== JSON.stringify([w.type, w.config])).map((w) => w.id);
       void refreshData(changed.length && changed.length < spec.widgets.length ? changed : undefined);
-      if (d.client_id !== cid) live = `${d.actor}${d.via === 'agent' ? ' (KI)' : ''}: ${d.summary}`.slice(0, 80);
+      if (d.client_id !== cid) live = `${d.actor}${d.via === 'agent' ? ` (${tl('KI')})` : ''}: ${d.summary}`.slice(0, 80);
       hud();
       later(() => ((live = ''), hud()), 8000);
     });

@@ -225,6 +225,33 @@ describe('the check (npm run i18n:check)', () => {
     expect(scanSource('a.tsx', src, { only: new Set(['B']) }).untranslated.map((u: any) => u.text)).toEqual([]);
   });
 
+  it('finds texts the catalog translates but that are shown without t()', () => {
+    const src = [
+      'const save = (body: unknown, done: string) => act(() => api.post("/x", body), done);',
+      'export function A() {',
+      "  const t = useT('page');",
+      '  return (',
+      '    <div>',
+      '      Seite 1 von 3 <b>{on ? "an" : t("aus")}</b> von',
+      '      <Badge label="Aktiv" data-kind="Aktiv" />',
+      "      <button onClick={() => (save({}, 'Gespeichert'), toast('Kopiert'), act(run, 'Erledigt'))}>{t('Speichern')}</button>",
+      "      <Tabs tabs={[['a', 'Übersicht'], ['b', t('Details')]]} />",
+      "      <Tabs tabs={[['a', 'Bericht']].map(([k, l]) => [k, t(l)])} />",
+      "      <Seg options={[['a', 'Links']]} />",
+      '      {/* i18n-ignore */}',
+      '      <i>Team</i>',
+      '    </div>',
+      '  );',
+      '}',
+      "const KIND = { open: 'Offen' };",
+    ].join('\n');
+    const known = ['von', 'an', 'aus', 'Aktiv', 'Gespeichert', 'Kopiert', 'Erledigt', 'Speichern', 'Übersicht', 'Details', 'Bericht', 'Links', 'Team', 'Offen'];
+    const r = scanSource('a.tsx', src, { translatedKeys: new Set(known) });
+    // lists a component or a .map() translates, and constants shown through t(KIND[x]), are data
+    expect(r.raw.map((u: any) => u.text).sort()).toEqual(['Aktiv', 'Erledigt', 'Gespeichert', 'Kopiert', 'an', 'von', 'Übersicht'].sort());
+    expect(r.untranslated.map((u: any) => u.text)).toEqual(['Seite 1 von 3']);
+  });
+
   it('reports missing, unused, broken placeholders and unregistered catalogs in a small tree', () => {
     const root = tree({
       'web/src/i18n/registry.ts': [
@@ -240,7 +267,7 @@ describe('the check (npm run i18n:check)', () => {
       'web/src/i18n/en/core.ts': "export default { Speichern: 'Save' };\n",
       'web/src/i18n/en/page.ts': "export default { Titel: 'Title', 'Hallo {name}': 'Hello {nam}', Alt: 'Old' };\n",
       'web/src/i18n/en/stray.ts': 'export default {};\n',
-      'web/src/Page.tsx': "export function P() { const t = useT('page'); return <h1 title={t('Titel')}>{t('Hallo {name}', { name: 'x' })} {t('Speichern')} {t('Neu hier')}</h1>; }\n",
+      'web/src/Page.tsx': "export function P() { const t = useT('page'); return <h1 title={t('Titel')}>{t('Hallo {name}', { name: 'x' })} {t('Speichern')} {t('Neu hier')}<br /> Titel</h1>; }\n",
       'web/src/Later.tsx': "export function L() { const t = useT('later'); return <p>{t('Bald')} Noch Deutsch</p>; }\n",
       'server/x.ts': "export const x = 'nichts';\n",
     });
@@ -250,6 +277,7 @@ describe('the check (npm run i18n:check)', () => {
         'missing: Neu hier',
         'placeholders: Hallo {name} → Hello {nam}: {nam} is not in the German text',
         'unused: Alt',
+        'raw: Titel',
         'empty: Titel: the translation has no text',
         'placeholders: Hallo {name} → Ciao {nome}: {nome} is not in the German text',
         'unused: Vecchio',

@@ -379,7 +379,7 @@ export function PluginDetail({ id }: { id: string }) {
           </button>
         )}
         {p.active_here && (
-          <button className="btn secondary" onClick={() => done(() => api.post(`/api/plugins/${p.id}/toggle`, { enabled: !p.enabled_here }), p.enabled_here ? 'Ausgeschaltet' : 'Eingeschaltet')}>
+          <button className="btn secondary" onClick={() => done(() => api.post(`/api/plugins/${p.id}/toggle`, { enabled: !p.enabled_here }), p.enabled_here ? t('Ausgeschaltet') : t('Eingeschaltet'))}>
             <Icon name="power" size={14} /> {p.enabled_here ? t('Ausschalten') : t('Einschalten')}
           </button>
         )}
@@ -402,7 +402,7 @@ export function PluginDetail({ id }: { id: string }) {
                 </button>
               )}
               {admin && (
-                <button className="btn secondary small" onClick={() => done(() => api.post(`/api/plugins/${p.id}/revive`), 'Wieder eingeschaltet')}>
+                <button className="btn secondary small" onClick={() => done(() => api.post(`/api/plugins/${p.id}/revive`), t('Wieder eingeschaltet'))}>
                   {t('Wieder einschalten')}
                 </button>
               )}
@@ -437,12 +437,12 @@ export function PluginDetail({ id }: { id: string }) {
               </button>
             )}
             {admin && p.scope === 'location' && p.status === 'active' && (
-              <button className="btn secondary small" onClick={() => confirmAsk(t('„{name}“ in allen Sub-Accounts der Agentur verfügbar machen?', { name: p.name })) && done(() => api.post(`/api/plugins/${p.id}/scope`, { scope: 'agency' }), 'Agentur-weit freigegeben')}>
+              <button className="btn secondary small" onClick={() => confirmAsk(t('„{name}“ in allen Sub-Accounts der Agentur verfügbar machen?', { name: p.name })) && done(() => api.post(`/api/plugins/${p.id}/scope`, { scope: 'agency' }), t('Agentur-weit freigegeben'))}>
                 {t('Agentur-weit freigeben')}
               </button>
             )}
             {manage && (p.scope === 'location' || (p.scope === 'agency' && admin)) && (
-              <button className="btn ghost small" onClick={() => done(() => api.post(`/api/plugins/${p.id}/scope`, { scope: 'private' }), 'Wieder privat')}>
+              <button className="btn ghost small" onClick={() => done(() => api.post(`/api/plugins/${p.id}/scope`, { scope: 'private' }), t('Wieder privat'))}>
                 {t('Wieder privat')}
               </button>
             )}

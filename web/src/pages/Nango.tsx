@@ -151,7 +151,7 @@ function usePendingSync(pending: Json[] | undefined, onDone: () => void) {
             return;
           }
           if (r.status === 'failed') {
-            toastError(`${p.integration}: Verbinden fehlgeschlagen`);
+            toastError(`${p.integration}: ${tx('Verbinden fehlgeschlagen')}`);
             onDone();
             return;
           }
@@ -480,7 +480,7 @@ export function NangoRequestStep({ step, set, customFields }: { step: Json; set:
       <MergeHint />
       <h4 className="integ-h">{tx('Ergebnis übernehmen (optional)')}</h4>
       <p className="muted small">
-        {tx('Pfad in der Antwort → Kontaktfeld, z. B.')} <code>id</code> {tx('oder')} <code>items.0.name</code>{tx('. Spätere Schritte lesen die Antwort als')} <code>{'{{event.nango_result.data.<pfad>}}'}</code>.
+        {tx('Pfad in der Antwort → Kontaktfeld, z. B.')} <code>id</code> {tx('oder')} <code>items.0.name</code>{tx('. Spätere Schritte lesen die Antwort als')} <code>{`{{event.nango_result.data.<${tx('pfad')}>}}`}</code>.
       </p>
       {map.map((m, i) => (
         <div key={i} className="row" style={{ marginBottom: 6 }}>

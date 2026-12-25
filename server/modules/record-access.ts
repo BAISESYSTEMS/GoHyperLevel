@@ -1,6 +1,8 @@
 import type { Module } from '../core/app.js';
 import { HttpError, bad, notFound, str, type Ctx, type Handler, type Route } from '../core/http.js';
 import { id, now } from '../core/util.js';
+import { dataLang } from '../i18n/data.js';
+import { localizeLabels } from '../i18n/data/labels.js';
 import { peopleOf } from '../services/team-people.js';
 import {
   ENTITIES,
@@ -436,8 +438,8 @@ export const recordAccessModule: Module = {
       return {
         enabled: s.enabled,
         unassigned: s.unassigned_visible ? 'show' : 'hide',
-        entities: ENTITIES.map((e) => ({ key: e, label: ENTITY_LABEL[e], hideable: HIDEABLE[e] })),
-        levels: LEVELS.map((l) => ({ key: l, label: LEVEL_LABEL[l] })),
+        entities: localizeLabels(ENTITIES.map((e) => ({ key: e, label: ENTITY_LABEL[e], hideable: HIDEABLE[e] })), dataLang(ctx.req)),
+        levels: localizeLabels(LEVELS.map((l) => ({ key: l, label: LEVEL_LABEL[l] })), dataLang(ctx.req)),
         custom_fields: customFields(ctx.locationId),
         rules: rulesOut(ctx.locationId),
         people: peopleOf(app, ctx.locationId, '').map((p) => ({ id: p.id, name: p.name, email: p.email, role: p.role })),

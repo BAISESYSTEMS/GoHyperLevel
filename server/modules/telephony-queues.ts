@@ -2,6 +2,8 @@ import type { LocationRow, Module } from '../core/app.js';
 import { parseJson } from '../core/db.js';
 import { bad, notFound } from '../core/http.js';
 import { id, now } from '../core/util.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { CALLS_TEXTS } from '../i18n/data/calls.js';
 import { parseIdentity } from '../services/browser-phone.js';
 import {
   HOLD_SECONDS,
@@ -312,8 +314,8 @@ export const telephonyQueuesModule: Module = {
       return { id: g.id, ...g.data, name: g.name, kind: g.kind, waiting: w.n, longest_wait: w.oldest ? secondsSince(w.oldest) : 0, numbers: db.all('SELECT id, number, label FROM phone_numbers WHERE location_id = ? AND route_kind = ? AND route_id = ? AND status = ?', g.location_id, 'group', g.id, 'active'), created_at: g.created_at, updated_at: g.updated_at };
     };
     router.get('/api/telephony/groups/meta', 'location', (ctx) => ({
-      strategies: Object.entries(STRATEGY_LABEL).map(([key, label]) => ({ key, label })),
-      overflows: Object.entries(OVERFLOW_LABEL).map(([key, label]) => ({ key, label })),
+      strategies: localizeData(Object.entries(STRATEGY_LABEL).map(([key, label]) => ({ key, label })), dataLang(ctx.req), CALLS_TEXTS, ['label']),
+      overflows: localizeData(Object.entries(OVERFLOW_LABEL).map(([key, label]) => ({ key, label })), dataLang(ctx.req), CALLS_TEXTS, ['label']),
       users: [...refs(ctx.locationId).users].map(([uid, name]) => ({ id: uid, name })),
       hold_audio: db.all(`SELECT id, name, duration_s FROM call_audio WHERE location_id = ? AND kind = 'hold' ORDER BY created_at DESC`, ctx.locationId),
       hold_seconds: HOLD_SECONDS,

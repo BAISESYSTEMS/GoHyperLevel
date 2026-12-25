@@ -1,6 +1,8 @@
 import type { Module } from '../core/app.js';
 import { HttpError, bad, notFound, redirect } from '../core/http.js';
 import { escapeHtml } from '../core/template.js';
+import { dataLang } from '../i18n/data.js';
+import { labelMap } from '../i18n/data/labels.js';
 import { getGroup } from '../services/community.js';
 import { extOf, saveExt } from '../services/community-ext.js';
 import {
@@ -113,7 +115,7 @@ export const communityGrowthModule: Module = {
     const broadcastOut = (b: any) => ({ ...b, channels: JSON.parse(b.channels || '[]'), segment: JSON.parse(b.segment || '{}') });
     router.get('/api/community/groups/:id/broadcasts', 'location', (ctx) => {
       const g = mustGroup(ctx.locationId, ctx.params.id);
-      return { channels: BROADCAST_CHANNELS, broadcasts: db.all<any>('SELECT * FROM community_broadcasts WHERE group_id = ? ORDER BY created_at DESC LIMIT 100', g.id).map(broadcastOut) };
+      return { channels: labelMap(BROADCAST_CHANNELS, dataLang(ctx.req)), broadcasts: db.all<any>('SELECT * FROM community_broadcasts WHERE group_id = ? ORDER BY created_at DESC LIMIT 100', g.id).map(broadcastOut) };
     });
     router.post('/api/community/groups/:id/broadcasts/preview', 'location', (ctx) => {
       const g = mustGroup(ctx.locationId, ctx.params.id);

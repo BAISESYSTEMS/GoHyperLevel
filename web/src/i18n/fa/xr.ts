@@ -90,7 +90,6 @@ export default {
   '– der Raum-Modus ist deshalb an.': '– از این رو حالت فضایی روشن است.',
   'WebXR-Sitzung:': 'نشست WebXR:',
   'wird geprüft …': 'در حال بررسی …',
-  'möglich': 'ممکن',
   'nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser': 'در دسترس نیست – بوردها و بوم پیش‌نمایش 3D را در مرورگر نشان می‌دهند',
   '(dieser Browser kann auch kein WebGL2)': '(این مرورگر از WebGL2 هم پشتیبانی نمی‌کند)',
   'Arbeitsfläche öffnen': 'باز کردن فضای کار',

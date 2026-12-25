@@ -274,4 +274,9 @@ export default {
   'Produkt (Kaufseite)': 'Product (checkout page)',
   'Formular / Bestellformular': 'Form / order form',
   '{{contact.first_name|du}}': '{{contact.first_name|there}}',
+  "+ Uhrzeit": "+ Time",
+  "+ Termin": "+ Date",
+  "+ Sperrtag": "+ Blocked day",
+  "https://…/foto.jpg": "https://…/photo.jpg",
+  "{n} Minuten": "{n} minutes",
 } satisfies Catalog;

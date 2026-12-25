@@ -462,7 +462,7 @@ export const saasModule: Module = {
       const field = interval === 'month' ? 'stripe_price_month' : 'stripe_price_year';
       // Missing, or made before net/gross was set (or while it was set differently): a price can't change, so a new one is made.
       if (!p[field] || ((p as any).stripe_synced?.[interval]?.tax ?? '') !== stripeExtras(plan.id).tax_behavior) p = await syncPlan(plan.id);
-      if (!p[field]) throw bad(p.sync_error ? `Stripe: ${p.sync_error}` : `Für „${plan.name}“ gibt es keinen ${interval === 'month' ? 'Monats' : 'Jahres'}preis`);
+      if (!p[field]) throw bad(p.sync_error ? `Stripe: ${p.sync_error}` : interval === 'month' ? `Für „${plan.name}“ gibt es keinen Monatspreis` : `Für „${plan.name}“ gibt es keinen Jahrespreis`);
       return p[field];
     }
     app.services.saasPriceId = priceIdFor;

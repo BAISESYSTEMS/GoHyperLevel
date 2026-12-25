@@ -302,7 +302,7 @@ function DomainModal({ c, onClose, onDone }: { c: Client; onClose: () => void; o
       }
     >
       <Field label={t('Domain')} hint={t('z. B. crm.kunde.de – lege bei deinem DNS-Anbieter einen CNAME-Eintrag auf die Adresse deines Anbieters an. Das Zertifikat kommt automatisch, sobald die Domain zeigt. Leer = keine eigene Domain.')}>
-        <Input value={domain} onChange={setDomain} placeholder="crm.kunde.de" autoFocus />
+        <Input value={domain} onChange={setDomain} placeholder={t('crm.kunde.de')} autoFocus />
       </Field>
     </Modal>
   );

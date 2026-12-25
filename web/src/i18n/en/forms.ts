@@ -400,4 +400,5 @@ export default {
   'Wie in den Einstellungen': 'As in the settings',
   'Immer verlangen': 'Always require',
   'Nicht verlangen': 'Do not require',
+  'Variable {name}': 'Variable {name}',
 } satisfies Catalog;

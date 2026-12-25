@@ -6,6 +6,9 @@ import { allAt, at, kids, parseXml, textAt, type XNode } from './xml-lite.js';
  * XRechnung 3.0 additions (BR-DE-…, PEPPOL endpoint rules) that matter for the invoices this app writes. It reads
  * the XML (CII or UBL) back into the semantic model and checks that – so it tests what is on the wire.
  *
+ * The messages are German; the web app gets them in its language from server/i18n/errors-en.ts and errors-es.ts, so a new or
+ * changed message needs its entries there (tests/einvoice-i18n.test.ts checks every one).
+ *
  * It is NOT the official validator: no XML Schema, no code-list completeness, no Schematron. Before the first
  * productive e-invoice send it (and a few real invoices) should go through the KoSIT validator once.
  */
@@ -267,6 +270,28 @@ const XRECHNUNG_ID = /^urn:cen\.eu:en16931:2017#(compliant#urn:xeinkauf\.de:kosi
 const NS_CII = 'urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100';
 const NS_UBL: Record<string, string> = { Invoice: 'urn:oasis:names:specification:ubl:schema:xsd:Invoice-2', CreditNote: 'urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2' };
 
+/** What is checked at both parties: the rule and its message, for the seller and for the buyer. */
+const PARTY_RULES = {
+  seller: {
+    name: ['BR-06', 'Verkäufer: Name fehlt'],
+    country: ['BR-09', 'Verkäufer: Ländercode der Anschrift fehlt'],
+    country_code: (code: string) => ['BR-09', `Verkäufer: Ländercode „${code}“ ist kein ISO-3166-Code`],
+    city: ['BR-DE-3', 'Verkäufer: Ort fehlt'],
+    postal_code: ['BR-DE-4', 'Verkäufer: Postleitzahl fehlt'],
+    endpoint: ['PEPPOL-EN16931-R020', 'Verkäufer: elektronische Adresse (BT-34) fehlt'],
+    vat_id: ['BR-CO-09', 'Verkäufer: die USt-IdNr. muss mit dem Ländercode beginnen'],
+  },
+  buyer: {
+    name: ['BR-07', 'Käufer: Name fehlt'],
+    country: ['BR-11', 'Käufer: Ländercode der Anschrift fehlt'],
+    country_code: (code: string) => ['BR-11', `Käufer: Ländercode „${code}“ ist kein ISO-3166-Code`],
+    city: ['BR-DE-8', 'Käufer: Ort fehlt'],
+    postal_code: ['BR-DE-9', 'Käufer: Postleitzahl fehlt'],
+    endpoint: ['PEPPOL-EN16931-R010', 'Käufer: elektronische Adresse (BT-49) fehlt'],
+    vat_id: ['BR-CO-09', 'Käufer: die USt-IdNr. muss mit dem Ländercode beginnen'],
+  },
+} as const;
+
 /** Tax on a taxable amount, rounded half away from zero – the same maths the generator uses. */
 const vat = (basis: number, rate: number): number => Math.sign(basis) * Math.floor((Math.abs(basis) * Math.round(rate * 100) + 5000) / 10000);
 
@@ -307,19 +332,20 @@ export function validateEInvoice(xml: string, opts: { profile?: 'xrechnung' | 'e
   if (profile === 'xrechnung' && !sem.buyer_reference) err('BR-DE-15', 'Käuferreferenz (BT-10: Leitweg-ID oder Kundenreferenz) fehlt');
 
   // --- parties ---------------------------------------------------------------------------------------------------------------------
-  const party = (p: SemParty, who: 'Verkäufer' | 'Käufer', nums: { name: string; addr: string; ctry: string }) => {
-    if (!p.name) err(nums.name, `${who}: Name fehlt`);
-    if (!p.country) err(nums.ctry, `${who}: Ländercode der Anschrift fehlt`);
-    else if (!/^[A-Z]{2}$/.test(p.country)) err(nums.ctry, `${who}: Ländercode „${p.country}“ ist kein ISO-3166-Code`);
+  const party = (p: SemParty, rules: (typeof PARTY_RULES)[keyof typeof PARTY_RULES]) => {
+    const no = ([rule, message]: readonly string[]) => err(rule, message);
+    if (!p.name) no(rules.name);
+    if (!p.country) no(rules.country);
+    else if (!/^[A-Z]{2}$/.test(p.country)) no(rules.country_code(p.country));
     if (profile === 'xrechnung') {
-      if (!p.city) err(who === 'Verkäufer' ? 'BR-DE-3' : 'BR-DE-8', `${who}: Ort fehlt`);
-      if (!p.postal_code) err(who === 'Verkäufer' ? 'BR-DE-4' : 'BR-DE-9', `${who}: Postleitzahl fehlt`);
+      if (!p.city) no(rules.city);
+      if (!p.postal_code) no(rules.postal_code);
     }
-    if (!p.endpoint) err(who === 'Verkäufer' ? 'PEPPOL-EN16931-R020' : 'PEPPOL-EN16931-R010', `${who}: elektronische Adresse (${who === 'Verkäufer' ? 'BT-34' : 'BT-49'}) fehlt`);
-    if (p.vat_id && !/^[A-Z]{2}/.test(p.vat_id)) err('BR-CO-09', `${who}: die USt-IdNr. muss mit dem Ländercode beginnen`);
+    if (!p.endpoint) no(rules.endpoint);
+    if (p.vat_id && !/^[A-Z]{2}/.test(p.vat_id)) no(rules.vat_id);
   };
-  party(sem.seller, 'Verkäufer', { name: 'BR-06', addr: 'BR-08', ctry: 'BR-09' });
-  party(sem.buyer, 'Käufer', { name: 'BR-07', addr: 'BR-10', ctry: 'BR-11' });
+  party(sem.seller, PARTY_RULES.seller);
+  party(sem.buyer, PARTY_RULES.buyer);
   if (profile === 'xrechnung') {
     if (!sem.seller.has_contact) err('BR-DE-2', 'Verkäufer: Kontaktangaben (BG-6) fehlen');
     else {

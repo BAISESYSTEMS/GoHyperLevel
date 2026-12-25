@@ -117,7 +117,7 @@ export function InboundWebhookTrigger({ workflowId }: { workflowId: string }) {
         {c.captures.length ? (
           <>
             {c.captures.length > 1 && (
-              <Select value={String(capture)} onChange={(v) => setCapture(Number(v))} options={c.captures.map((x: any, i: number) => [String(i), `${dt(x.created_at)}${x.signed ? ' · signiert' : ''}`])} />
+              <Select value={String(capture)} onChange={(v) => setCapture(Number(v))} options={c.captures.map((x: any, i: number) => [String(i), `${dt(x.created_at)}${x.signed ? ` · ${tx('signiert')}` : ''}`])} />
             )}
             <pre className="hook-pre inbound-pre">{JSON.stringify(cap.payload, null, 2)}</pre>
           </>

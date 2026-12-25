@@ -90,7 +90,6 @@ export default {
   '– der Raum-Modus ist deshalb an.': '– তাই স্পেশিয়াল মোড চালু।',
   'WebXR-Sitzung:': 'WebXR সেশন:',
   'wird geprüft …': 'যাচাই হচ্ছে …',
-  'möglich': 'সম্ভব',
   'nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser': 'পাওয়া যাচ্ছে না – বোর্ড ও ক্যানভাস ব্রাউজারে 3D প্রিভিউ দেখায়',
   '(dieser Browser kann auch kein WebGL2)': '(এই ব্রাউজারে WebGL2-ও নেই)',
   'Arbeitsfläche öffnen': 'ওয়ার্কস্পেস খুলুন',

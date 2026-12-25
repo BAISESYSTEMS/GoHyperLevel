@@ -2,6 +2,8 @@ import type { App, Module } from '../core/app.js';
 import { parseRows } from '../core/db.js';
 import { bad, notFound, redirect, str, type Ctx } from '../core/http.js';
 import { id, now, sha256, slugify } from '../core/util.js';
+import { dataLang } from '../i18n/data.js';
+import { localizeLabels } from '../i18n/data/labels.js';
 import { addTags, getContact, logActivity } from '../services/contacts.js';
 import { commitClicks, machineBreakdown, pruneEvents, recordHit } from '../services/email-events.js';
 
@@ -238,7 +240,7 @@ export const trackingModule: Module = {
         machine_clicked: n(r.machine_clicked),
         machine_open_events: n(r.machine_open_events),
         machine_click_events: n(r.machine_click_events),
-        machine,
+        machine: localizeLabels(machine, dataLang(ctx.req)),
         links,
       };
     });

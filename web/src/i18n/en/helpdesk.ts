@@ -413,4 +413,8 @@ export default {
     'A field “Subject” (or “Request”) becomes the ticket subject, all answers the description. The form needs an email or phone field.',
   '{{csat_link}} ist Pflicht – per E-Mail erscheinen dort fünf Smiley-Knöpfe. Der Link ist signiert und gilt nur für dieses Ticket.': '{{csat_link}} is required – in the email it shows five smiley buttons. The link is signed and only valid for this ticket.',
   Aufrufe: 'Views',
+  'jede/n': 'anyone',
+  'Teams': 'Teams',
+  'kunde.de': 'customer.com',
+  'hilfe.firma.de': 'help.company.com',
 } satisfies Catalog;

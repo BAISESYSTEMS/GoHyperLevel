@@ -236,4 +236,9 @@ export default {
   'Werbung: CPL & ROAS': 'Publicidad: CPL y ROAS',
   'Tracking & Werbekonten': 'Seguimiento y cuentas publicitarias',
   'darunter': 'por debajo',
+  'Attribution': 'Atribución',
+  'Lead-Scoring': 'Lead scoring',
+  '{n} Leads': { one: '{n} lead', other: '{n} leads' },
+  '(gelöscht)': '(eliminado)',
+  '(kein Funnel)': '(sin funnel)',
 } satisfies Catalog;

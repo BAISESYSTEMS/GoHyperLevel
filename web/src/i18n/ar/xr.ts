@@ -90,7 +90,6 @@ export default {
   '– der Raum-Modus ist deshalb an.': '– لذلك الوضع المكاني مفعّل.',
   'WebXR-Sitzung:': 'جلسة WebXR:',
   'wird geprüft …': 'جارٍ الفحص…',
-  'möglich': 'ممكنة',
   'nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser': 'غير متاحة – تعرض اللوحات ولوحة الرسم المعاينة ثلاثية الأبعاد في المتصفح',
   '(dieser Browser kann auch kein WebGL2)': '(هذا المتصفح لا يدعم WebGL2 أيضًا)',
   'Arbeitsfläche öffnen': 'فتح مساحة العمل',

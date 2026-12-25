@@ -5,7 +5,7 @@ import { Badge, Check, CodeBox, Empty, Field, Input, Modal, Select, Spinner, Sta
 import { Callout, Item, Panel, openAuthed } from './CreatorKit';
 import { Tl, dur, phoneText, useCanSettings } from './CallsKit';
 import { SortableGrid } from '../sortable/Sortable';
-import { useT } from '../i18n';
+import { useT, type TFn } from '../i18n';
 
 /**
  * "Nummern": every number of the project with its label and where it leads (menu, group, person, forwarding, voicemail, KI); buying a
@@ -14,6 +14,8 @@ import { useT } from '../i18n';
  * with the snippet and the report "Anrufe nach Quelle". Docs: docs/telephony.md.
  */
 
+/** Only stand-ins like (direkt) are translated, sources and campaigns are the user's own words. */
+const sourceText = (t: TFn, label: string) => label.split(' / ').map((x) => (/^\(.+\)$/.test(x) ? t(x) : x)).join(' / ');
 const KIND: Record<string, string> = { main: 'Hauptnummer', tracking: 'Tracking-Nummer', pool: 'Pool-Nummer' };
 const TYPES: [string, string][] = [
   ['local', 'Ortsnummer'],
@@ -73,7 +75,7 @@ function NumberDialog({ n, reg, onClose, onSaved }: { n: any; reg: any; onClose:
         </Field>
       )}
       <Field label={t('Wohin führt ein Anruf auf diese Nummer?')}>
-        <Select value={s.route_kind} onChange={(v) => set({ route_kind: v, route_id: '' })} options={reg.route_kinds.map((k: any) => [k.key, k.label])} />
+        <Select value={s.route_kind} onChange={(v) => set({ route_kind: v, route_id: '' })} options={reg.route_kinds.map((k: any) => [k.key, t(k.label)])} />
       </Field>
       {s.route_kind === 'ivr' && <Select value={s.route_id} onChange={(v) => set({ route_id: v })} placeholder={t('— Telefonmenü wählen —')} options={reg.flows.map((f: any) => [f.id, f.name])} />}
       {s.route_kind === 'group' && <Select value={s.route_id} onChange={(v) => set({ route_id: v })} placeholder={t('— Gruppe wählen —')} options={reg.groups.map((f: any) => [f.id, f.name])} />}
@@ -240,7 +242,7 @@ function BuyDialog({ reg, onClose, onBought }: { reg: any; onClose: () => void; 
                 <Input value={f.medium} onChange={(v) => set({ medium: v })} placeholder="cpc" />
               </Field>
               <Field label={t('Kampagne')}>
-                <Input value={f.campaign} onChange={(v) => set({ campaign: v })} placeholder="herbst-aktion" />
+                <Input value={f.campaign} onChange={(v) => set({ campaign: v })} placeholder={t('herbst-aktion')} />
               </Field>
             </div>
           )}
@@ -446,7 +448,7 @@ function Report() {
               <tbody>
                 {d.rows.map((r: any) => (
                   <tr key={r.key}>
-                    <td>{r.label}</td>
+                    <td>{sourceText(t, r.label)}</td>
                     <td className="n">{r.calls}</td>
                     <td className="n">{r.answered}</td>
                     <td className="n">{r.missed}</td>
@@ -507,7 +509,7 @@ export function CallsNumbers() {
                   onClick={() => setEdit(n)}
                   side={
                     <>
-                      <Badge tone={n.kind === 'main' ? 'blue' : 'purple'}>{KIND[n.kind] ?? n.kind}</Badge>
+                      <Badge tone={n.kind === 'main' ? 'blue' : 'purple'}>{KIND[n.kind] ? t(KIND[n.kind]) : n.kind}</Badge>
                       {n.calls_30d > 0 && <Badge>{n.calls_30d} {t('Anrufe / 30 Tage')}</Badge>}
                       {n.managed && (
                         <button className="icon-btn" aria-label={t('{number} freigeben', { number: String(n.number) })} title={t('An Twilio zurückgeben')} onClick={(e) => (e.stopPropagation(), void release(n))}>
@@ -519,7 +521,7 @@ export function CallsNumbers() {
                 >
                   <span className="tl-num">{phoneText(n.number)}</span> {n.label && <span className="muted">{n.label}</span>}
                   <div className="cr-sub">
-                    {n.route_kind === 'default' ? t('Normaler Ablauf') : `${r.route_kinds.find((k: any) => k.key === n.route_kind)?.label ?? n.route_kind}${n.route_label ? `: ${n.route_label}` : ''}`}
+                    {n.route_kind === 'default' ? t('Normaler Ablauf') : `${t(r.route_kinds.find((k: any) => k.key === n.route_kind)?.label ?? n.route_kind)}${n.route_label ? `: ${n.route_label}` : ''}`}
                     {n.kind === 'tracking' && (n.source || n.campaign) && (' ' + t('· Kampagne {v0}', { v0: [n.source, n.medium, n.campaign].filter(Boolean).join(' / ') }))}
                     {n.price && ` · ${n.price}`}
                   </div>

@@ -90,7 +90,6 @@ export default {
   '– der Raum-Modus ist deshalb an.': '– 그래서 공간 모드가 켜져 있어요.',
   'WebXR-Sitzung:': 'WebXR 세션:',
   'wird geprüft …': '확인 중…',
-  'möglich': '가능',
   'nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser': '사용할 수 없어요. 보드와 캔버스는 브라우저에서 3D 미리보기를 표시해요',
   '(dieser Browser kann auch kein WebGL2)': '(이 브라우저는 WebGL2도 지원하지 않아요)',
   'Arbeitsfläche öffnen': '워크스페이스 열기',

@@ -90,7 +90,6 @@ export default {
   '– der Raum-Modus ist deshalb an.': '– לכן מצב המרחב פועל.',
   'WebXR-Sitzung:': 'הפעלת WebXR:',
   'wird geprüft …': 'בבדיקה …',
-  'möglich': 'אפשרי',
   'nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser': 'לא זמין – לוחות וקנבס מציגים תצוגה מקדימה בתלת-ממד בדפדפן',
   '(dieser Browser kann auch kein WebGL2)': '(הדפדפן הזה לא תומך גם ב-WebGL2)',
   'Arbeitsfläche öffnen': 'פתיחת סביבת העבודה',

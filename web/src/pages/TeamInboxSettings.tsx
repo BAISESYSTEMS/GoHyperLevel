@@ -8,7 +8,7 @@ import { Badge, Check, Empty, Field, Input, Modal, Select, Spinner, TagInput, Ta
 import { when } from './TeamInboxKit';
 import { MoreFields } from '../areas/fields';
 import { SortableGrid } from '../sortable/Sortable';
-import { intlLocale, useT } from '../i18n';
+import { intlLocale, tr, useT } from '../i18n';
 
 /**
  * Settings of the Team-Posteingang (Einstellungen → Team-Posteingang, and from the conversation page as a dialog):
@@ -35,7 +35,11 @@ const CHANNELS: [string, string][] = [
   ['telegram', 'Telegram'],
   ['discord', 'Discord'],
 ];
-const fmtMin = (v: number | null | undefined) => (v == null ? '–' : v < 60 ? `${Math.round(v)} Min.` : v < 1440 ? `${(v / 60).toLocaleString(intlLocale(), { maximumFractionDigits: 1 })} Std.` : `${(v / 1440).toLocaleString(intlLocale(), { maximumFractionDigits: 1 })} T.`);
+const fmtMin = (v: number | null | undefined) => {
+  const t = tr('admin');
+  const num = (x: number) => x.toLocaleString(intlLocale(), { maximumFractionDigits: 1 });
+  return v == null ? '–' : v < 60 ? t('{n} Min.', { n: Math.round(v) }) : v < 1440 ? t('{n} Std.', { n: num(v / 60) }) : t('{n} T.', { n: num(v / 1440) });
+};
 const pct = (v: number | null | undefined) => (v == null ? '–' : `${Math.round(v)} %`);
 const localInput = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 
@@ -166,7 +170,7 @@ function Rules({ tab }: { tab: string }) {
                     <Select value={r.target.type} onChange={(v) => edit((d) => (d.assignment.rules[i].target = { type: v, id: '' }))} options={[['user', tx('Eine Person')], ['team', tx('Ein Team')], ['pool', tx('Den Topf (reihum)')]]} />
                   </Field>
                   {r.target.type !== 'pool' && (
-                    <Field label={r.target.type === 'user' ? tx('Person') : 'Team'}>
+                    <Field label={r.target.type === 'user' ? tx('Person') : tx('Team')}>
                       <Select value={r.target.id} onChange={(v) => edit((d) => (d.assignment.rules[i].target.id = v))} placeholder={tx('– wählen –')} options={(r.target.type === 'user' ? people : teams).map((x) => [x.id, x.name])} />
                     </Field>
                   )}
@@ -420,7 +424,7 @@ function Availability({ userId, onChanged }: { userId: string; onChanged: () => 
         checked={hoursOn}
         onChange={(v) => {
           setHours(v ? (data.hours ?? DEFAULT_HOURS) : null);
-          if (!v && data.hours) void put({ hours: null }, 'Immer erreichbar');
+          if (!v && data.hours) void put({ hours: null }, tx('Immer erreichbar'));
         }}
         label={tx('Feste Arbeitszeiten – außerhalb davon bekomme ich nichts zugewiesen')}
       />
@@ -439,7 +443,7 @@ function Availability({ userId, onChanged }: { userId: string; onChanged: () => 
               );
             })}
           </div>
-          <button type="button" className="tx-btn primary" onClick={() => put({ hours }, 'Arbeitszeiten gespeichert')}>
+          <button type="button" className="tx-btn primary" onClick={() => put({ hours }, tx('Arbeitszeiten gespeichert'))}>
             {tx('Arbeitszeiten speichern')}
           </button>
         </>
@@ -499,7 +503,7 @@ function Stats() {
             <div className="tx-stat">
               <span className="muted">{tx('Konversationen')}</span>
               <strong>{d.status.totals.v[0] ?? 0}</strong>
-              <span className="muted small">{d.status.rows.map((r: any) => `${r.l[0]}: ${r.v[0]}`).join(' · ')}</span>
+              <span className="muted small">{d.status.rows.map((r: any) => `${tx(r.l[0])}: ${r.v[0]}`).join(' · ')}</span>
             </div>
           </SortableGrid>
           <h3 className="tx-h">{tx('Antworten je Person')}</h3>
@@ -519,7 +523,7 @@ function Stats() {
                 <tbody>
                   {d.people.rows.map((r: any) => (
                     <tr key={r.l[0]}>
-                      <td>{r.l[0]}</td>
+                      <td>{r.k[0] ? r.l[0] : tx(r.l[0])}</td>
                       <td>{r.v[0]}</td>
                       <td>{fmtMin(r.v[1])}</td>
                       <td>{pct(r.v[2])}</td>
@@ -533,7 +537,7 @@ function Stats() {
           <div className="tx-bars">
             {d.volume.rows.map((r: any) => (
               <div key={r.l[0]} className="tx-bar-row">
-                <span>{r.l[0]}</span>
+                <span>{r.k[0] ? r.l[0] : tx(r.l[0])}</span>
                 <span className="tx-bar-track">
                   <span style={{ width: `${Math.max(3, (100 * r.v[0]) / Math.max(1, ...d.volume.rows.map((x: any) => x.v[0])))}%` }} />
                 </span>

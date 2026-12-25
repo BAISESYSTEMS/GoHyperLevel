@@ -5,12 +5,16 @@ import { buildExtf, encodeCp1252, parseExtf, EXTF_FIELDS } from '../services/acc
 import { datevBeleglinks, datevDocumentsArchive } from '../services/acc-datev-docs.js';
 import { chartMap, cleanDate, getEntry, getSettings, requireEnabled, todayYmd, trail, type EntryRow } from '../services/acc-ledger.js';
 import { bwa, cleanRange, euer, fiscalYearStart, openItems, susa, ustva } from '../services/acc-reports.js';
+import { ACCOUNTING_TEXTS } from '../i18n/data/accounting.js';
+import { dataLang, localizeData } from '../i18n/data.js';
 import { actor } from './accounting.js';
 
 /** Reports (EÜR, SuSa, BWA, USt-Voranmeldung overview, open items) and the exports for the tax advisor (DATEV, documents). */
 
 const money = moneyDe;
 const csv = semicolonCsv;
+/** Group names, tax lines and notes in the app's language (the account names under them stay as the chart has them). */
+const inLang = <T>(ctx: Ctx, out: T): T => localizeData(out, dataLang(ctx.req), ACCOUNTING_TEXTS, ['label', 'method', 'note', 'warnings', 'format']);
 const file = (name: string, type: string, body: string | Buffer) => ({ __raw: true as const, status: 200, headers: { 'content-type': type, 'content-disposition': `attachment; filename="${name}"`, 'cache-control': 'no-store' }, body });
 
 export const reportsModule: Module = {
@@ -45,16 +49,16 @@ export const reportsModule: Module = {
     router.get('/api/accounting/reports/bwa', 'location', (ctx) => {
       requireEnabled(app, ctx.locationId);
       const r = range(ctx.query, ctx.locationId);
-      return bwa(app, ctx.locationId, r.from, r.to, { months: ctx.query.get('months') === '1' });
+      return inLang(ctx, bwa(app, ctx.locationId, r.from, r.to, { months: ctx.query.get('months') === '1' }));
     });
     router.get('/api/accounting/reports/euer', 'location', (ctx) => {
       requireEnabled(app, ctx.locationId);
       const r = range(ctx.query, ctx.locationId);
-      return euer(app, ctx.locationId, r.from, r.to);
+      return inLang(ctx, euer(app, ctx.locationId, r.from, r.to));
     });
     router.get('/api/accounting/reports/ustva', 'location', (ctx) => {
       requireEnabled(app, ctx.locationId);
-      return ustva(app, ctx.locationId, String(ctx.query.get('period') ?? ''));
+      return inLang(ctx, ustva(app, ctx.locationId, String(ctx.query.get('period') ?? '')));
     });
     router.get('/api/accounting/reports/open-items', 'location', (ctx) => {
       requireEnabled(app, ctx.locationId);
@@ -105,7 +109,7 @@ export const reportsModule: Module = {
       const r = cleanRange(ctx.query.get('from'), ctx.query.get('to'), localYear(ctx.locationId));
       const { warnings } = datevCheck(ctx.locationId, r.from, r.to);
       const entries = entriesIn(ctx.locationId, r.from, r.to);
-      return { ...r, entries: entries.length, rows: entries.reduce((n, e) => n + e.postings.length, 0), warnings, format: 'EXTF 700, Buchungsstapel (Kategorie 21, Version 13), Windows-1252' };
+      return inLang(ctx, { ...r, entries: entries.length, rows: entries.reduce((n, e) => n + e.postings.length, 0), warnings, format: 'EXTF 700, Buchungsstapel (Kategorie 21, Version 13), Windows-1252' });
     });
 
     router.get('/api/accounting/datev/export', 'location', (ctx) => {

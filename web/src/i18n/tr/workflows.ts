@@ -717,4 +717,9 @@ export default {
   'regex': 'kalıba uyar',
   'date_before': 'tarih şundan önce',
   'date_after': 'tarih şundan sonra',
+  '/angebot': '/teklif',
+  'Wenn jemand das Kontaktformular ausfüllt: Tag „lead“ setzen, Willkommens-Mail senden und nach zwei Tagen nachfassen, falls noch kein Termin gebucht wurde.': 'Biri iletişim formunu doldurduğunda: “lead” etiketini ekle, hoş geldiniz e-postası gönder ve henüz randevu alınmadıysa iki gün sonra takip et.',
+  'Nach einem Kauf: Danke-Mail, nach sieben Tagen um eine Bewertung bitten.': 'Satın almadan sonra: teşekkür e-postası gönder, yedi gün sonra değerlendirme iste.',
+  'Bei einer Bewertung mit höchstens 3 Sternen: Aufgabe für das Team anlegen und das Team per E-Mail benachrichtigen.': '3 yıldız ve altındaki bir değerlendirmede: ekip için görev oluştur ve ekibi e-postayla bilgilendir.',
+  'Am Geburtstag um 9 Uhr eine herzliche Glückwunsch-Mail schicken.': 'Doğum gününde saat 9\'da içten bir kutlama e-postası gönder.',
 } satisfies Catalog;

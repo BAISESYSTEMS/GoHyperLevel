@@ -413,4 +413,8 @@ export default {
     'Un campo “Asunto” (o “Motivo”) se convierte en el asunto del ticket y todas las respuestas, en la descripción. El formulario necesita un campo de correo o de teléfono.',
   '{{csat_link}} ist Pflicht – per E-Mail erscheinen dort fünf Smiley-Knöpfe. Der Link ist signiert und gilt nur für dieses Ticket.': '{{csat_link}} es obligatorio: en el correo muestra cinco botones con caritas. El enlace está firmado y solo vale para este ticket.',
   Aufrufe: 'Visitas',
+  'jede/n': 'cualquiera',
+  'Teams': 'Equipos',
+  'kunde.de': 'cliente.com',
+  'hilfe.firma.de': 'ayuda.empresa.com',
 } satisfies Catalog;

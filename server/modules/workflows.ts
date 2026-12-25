@@ -2,6 +2,9 @@ import type { Module } from '../core/app.js';
 import { parseJson, parseRows } from '../core/db.js';
 import { HttpError, bad, notFound, str } from '../core/http.js';
 import { id, now, safeEqual, token } from '../core/util.js';
+import { dataLang, dataText } from '../i18n/data.js';
+import { LABEL_TEXTS } from '../i18n/data/labels.js';
+import { localizeRunLog } from '../i18n/workflow-log.js';
 import { upsertContact } from '../services/contacts.js';
 import { deliveryIdOf, firstSeen } from '../services/channel-kit.js';
 import { hasIdentity } from '../services/inbound-webhooks.js';
@@ -128,7 +131,7 @@ export const workflowsModule: Module = {
     // Other modules add triggers (e.g. call.missed) and recipes via app.services.
     const triggers = (): string[] => [...TRIGGERS, ...(app.services.workflowTriggers ?? [])];
     const recipes = (): Record<string, Recipe> => ({ ...RECIPES, ...(app.services.workflowRecipes ?? {}) });
-    router.get('/api/workflows/meta', 'location', () => ({ triggers: triggers(), steps: [...STEP_TYPES, ...extraSteps()], recipes: Object.entries(recipes()).map(([k, r]) => ({ key: k, name: r.name })) }));
+    router.get('/api/workflows/meta', 'location', (ctx) => ({ triggers: triggers(), steps: [...STEP_TYPES, ...extraSteps()], recipes: Object.entries(recipes()).map(([k, r]) => ({ key: k, name: dataText(r.name, dataLang(ctx.req), LABEL_TEXTS) })) }));
 
     router.get('/api/workflows', 'location', (ctx) =>
       parseRows(
@@ -210,7 +213,8 @@ export const workflowsModule: Module = {
         if (hit) at[hit.step.id] = (at[hit.step.id] ?? 0) + 1;
       }
       // The list stays light: inputs/outputs of every step come with GET /api/workflow-runs/:id.
-      const slim = (log: any[]) => (Array.isArray(log) ? log.map(({ input: _i, output: _o, ...l }) => l) : []);
+      const lang = dataLang(ctx.req);
+      const slim = (log: any[]) => localizeRunLog(Array.isArray(log) ? log.map(({ input: _i, output: _o, ...l }) => l) : [], lang);
       return { runs: runs.map(({ event: _e, vars, log, ...r }) => ({ ...r, log: slim(log), vars: Object.fromEntries(Object.entries(vars ?? {}).filter(([k]) => !k.startsWith('_'))) })), at };
     });
     router.post('/api/workflow-runs/:id/stop', 'location', (ctx) => {

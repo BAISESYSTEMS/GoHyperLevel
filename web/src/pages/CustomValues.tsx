@@ -154,7 +154,7 @@ function EditValue({ value, folders, onClose, onSaved }: { value: Partial<Value>
         <Input value={v.name} autoFocus onChange={(name) => setV({ ...v, name, ...(keyTouched ? {} : { key: keyOf(name) }) })} placeholder={t('z. B. Telefon Hotline')} />
       </Field>
       <Field label={t('Schlüssel')} hint={t('Im Text: {placeholder}', { placeholder: `{{custom_values.${v.key || '…'}}}` })}>
-        <Input className="mono" value={v.key} onChange={(key) => (setKeyTouched(true), setV({ ...v, key: key.toLowerCase().replace(/[^a-z0-9_]/g, '') }))} placeholder="telefon_hotline" />
+        <Input className="mono" value={v.key} onChange={(key) => (setKeyTouched(true), setV({ ...v, key: key.toLowerCase().replace(/[^a-z0-9_]/g, '') }))} placeholder={t('telefon_hotline')} />
       </Field>
       <Field label={t('Wert')}>
         <Textarea value={v.value} onChange={(value) => setV({ ...v, value })} rows={3} />
@@ -182,7 +182,7 @@ function PreviewCard() {
   return (
     <div className="card">
       <h3 style={{ marginTop: 0 }}>{t('Ausprobieren')}</h3>
-      <Textarea value={text} onChange={setText} rows={3} placeholder={`${t('Ruf uns an:')} {{custom_values.telefon_hotline}}`} aria-label={t('Text mit Platzhaltern')} />
+      <Textarea value={text} onChange={setText} rows={3} placeholder={`${t('Ruf uns an:')} {{custom_values.${t('telefon_hotline')}}}`} aria-label={t('Text mit Platzhaltern')} />
       <div className="actions">
         <button className="btn small secondary" disabled={!text.trim()} onClick={async () => setOut((await act(() => api.post<{ text: string }>('/api/custom-values/preview', { text })))?.text ?? '')}>
           {t('Vorschau')}

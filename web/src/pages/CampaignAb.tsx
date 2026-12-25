@@ -129,7 +129,7 @@ function howItRuns(t: TFn, vars: { pct: string; wait: string }, metric: string):
   if (metric === 'opens') return t('So läuft es: {pct} der Empfänger bekommen die Varianten zu gleichen Teilen. Nach {wait} geht die Variante mit den meisten Öffnungen automatisch an alle übrigen.', vars);
   if (metric === 'clicks') return t('So läuft es: {pct} der Empfänger bekommen die Varianten zu gleichen Teilen. Nach {wait} geht die Variante mit den meisten Klicks automatisch an alle übrigen.', vars);
   if (metric === 'revenue') return t('So läuft es: {pct} der Empfänger bekommen die Varianten zu gleichen Teilen. Nach {wait} geht die Variante mit den meisten Umsatz automatisch an alle übrigen.', vars);
-  return t('So läuft es: {pct} der Empfänger bekommen die Varianten zu gleichen Teilen. Nach {wait} geht die Variante mit den meisten {metric} automatisch an alle übrigen.', { ...vars, metric: SHORT[metric] ?? metric });
+  return t('So läuft es: {pct} der Empfänger bekommen die Varianten zu gleichen Teilen. Nach {wait} geht die Variante mit den meisten {metric} automatisch an alle übrigen.', { ...vars, metric: SHORT[metric] ? t(SHORT[metric]) : metric });
 }
 
 const VERDICT: Record<string, string> = { control: 'Original', too_early: 'noch zu früh', better: 'deutlich besser als A', worse: 'schlechter als A', no_difference: 'kein klarer Unterschied' };

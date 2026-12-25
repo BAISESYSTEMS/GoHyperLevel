@@ -364,7 +364,7 @@ function Ustva() {
         {kind === 'quarter' && (
           <div style={{ width: 120 }}>
             <Field label={tx('Quartal')}>
-              <Select value={quarter} onChange={setQuarter} options={['1', '2', '3', '4'].map((q) => [q, `${q}. Quartal`] as [string, string])} />
+              <Select value={quarter} onChange={setQuarter} options={['1', '2', '3', '4'].map((q) => [q, tx('{n}. Quartal', { n: q })] as [string, string])} />
             </Field>
           </div>
         )}

@@ -388,7 +388,7 @@ export function TelegramTriggerFilter({ value, onChange }: { value: string; onCh
   const t = useT('channels');
   return (
     <Field label={t('Nur Kampagne (leer = jede)')} hint={t('Der Teil nach ?start= im Link t.me/<bot>?start=…')}>
-      <Input value={value} onChange={onChange} placeholder="messe-2026" />
+      <Input value={value} onChange={onChange} placeholder={t('messe-2026')} />
     </Field>
   );
 }

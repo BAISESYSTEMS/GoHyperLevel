@@ -779,4 +779,7 @@ export default {
   Gesamt: 'Total',
   Entfernen: 'Quitar',
   und: 'y',
+  'Community': 'Comunidad',
+  'Admin': 'Admin',
+  'mein-club': 'mi-club',
 } satisfies Catalog;

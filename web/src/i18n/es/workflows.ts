@@ -768,4 +768,9 @@ export default {
   'regex': 'coincide con el patrón',
   'date_before': 'fecha anterior a',
   'date_after': 'fecha posterior a',
+  '/angebot': '/oferta',
+  'Wenn jemand das Kontaktformular ausfüllt: Tag „lead“ setzen, Willkommens-Mail senden und nach zwei Tagen nachfassen, falls noch kein Termin gebucht wurde.': 'Cuando alguien rellene el formulario de contacto: poner la etiqueta “lead”, enviar un correo de bienvenida y hacer seguimiento a los dos días si aún no hay cita reservada.',
+  'Nach einem Kauf: Danke-Mail, nach sieben Tagen um eine Bewertung bitten.': 'Después de una compra: correo de agradecimiento y, a los siete días, pedir una reseña.',
+  'Bei einer Bewertung mit höchstens 3 Sternen: Aufgabe für das Team anlegen und das Team per E-Mail benachrichtigen.': 'Con una reseña de 3 estrellas o menos: crear una tarea para el equipo y avisarlo por correo.',
+  'Am Geburtstag um 9 Uhr eine herzliche Glückwunsch-Mail schicken.': 'Enviar un correo de felicitación el día del cumpleaños a las 9:00.',
 } satisfies Catalog;

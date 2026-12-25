@@ -611,4 +611,10 @@ export default {
   'Warenkorbabbruch: auch unbekannte E-Mail-Adressen als Kontakt anlegen': 'Carrito abandonado: crear también como contacto las direcciones de correo desconocidas',
   'Aus: nur bekannte Kontakte werden erinnert.': 'Desactivado: solo se recuerda a los contactos conocidos.',
   '{{contact.first_name|du}}': '{{contact.first_name|}}',
+  'Behutsam (ca. 6 Wochen)': 'Suave (unas 6 semanas)',
+  'Standard (ca. 4 Wochen)': 'Estándar (unas 4 semanas)',
+  'Zügig (ca. 2,5 Wochen)': 'Rápido (unas 2,5 semanas)',
+  'Für neue Domains ohne Versandhistorie oder wenn die Liste alt ist. Beginnt mit 20 Mails am Tag.': 'Para dominios nuevos sin historial de envíos o si la lista es antigua. Empieza con 20 correos al día.',
+  'Der übliche Weg: beginnt mit 50 Mails am Tag und steigert täglich um etwa ein Drittel.': 'Lo habitual: empieza con 50 correos al día y crece cerca de un tercio cada día.',
+  'Nur für eine saubere, aktive Liste: beginnt mit 100 Mails am Tag und steigt schnell.': 'Solo para una lista limpia y activa: empieza con 100 correos al día y crece rápido.',
 } satisfies Catalog;

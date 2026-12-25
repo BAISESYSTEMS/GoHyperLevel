@@ -1,4 +1,5 @@
 import type { IncomingMessage } from 'node:http';
+import { errorTextOf } from './errors.js';
 import { overEnglish } from './fallback.js';
 import { isTextLang, type TextLang } from './lang.js';
 import { packOf, type Texts } from './packs.js';
@@ -17,6 +18,8 @@ export type DataLang = TextLang;
 
 /** One area's texts: the German text → its English and its Spanish version (same keys in both). */
 export interface DataDict {
+  /** 'data': what fills the gaps of these texts is data (a contact's name, the value of a variable) and goes in as it is. */
+  readonly values?: 'data';
   /** The constant's name – the key of this area in the language packs. */
   readonly name: string;
   readonly en: Texts;
@@ -34,10 +37,11 @@ export const textsOf = (dict: DataDict, lang: DataLang): Texts => (lang === 'en'
 
 const translators = new WeakMap<object, Translator>();
 
-function translator(map: Texts): Translator {
+function translator(dict: DataDict, lang: DataLang): Translator {
+  const map = textsOf(dict, lang);
   let t = translators.get(map);
   if (!t) {
-    t = makeTranslator(map as Record<string, string>);
+    t = makeTranslator(map as Record<string, string>, { keepValues: dict.values === 'data' });
     translators.set(map, t);
   }
   return t;
@@ -45,7 +49,7 @@ function translator(map: Texts): Translator {
 
 /** One text in the requested language (unchanged for German and for texts the dictionary does not know). */
 export function dataText(text: string, lang: DataLang | null, dict: DataDict): string {
-  return lang && text ? translator(textsOf(dict, lang))(text) : text;
+  return lang && text ? translator(dict, lang)(text) : text;
 }
 
 /**
@@ -53,13 +57,30 @@ export function dataText(text: string, lang: DataLang | null, dict: DataDict): s
  * Other fields are walked into but left alone, so ids, stored values and user data keep their text.
  */
 export function localizeData<T>(value: T, lang: DataLang | null, dict: DataDict, fields: readonly string[]): T {
-  if (!lang) return value;
-  const t = translator(textsOf(dict, lang));
+  return lang ? mapFields(value, translator(dict, lang), fields) : value;
+}
+
+/**
+ * The same for error texts an answer carries inside (the `error` of a log row or of an import line): they come from the
+ * error dictionaries. core/app.ts translates the answer's own `error` and every `last_error`.
+ */
+export function localizeErrors<T>(value: T, lang: DataLang | null, fields: readonly string[] = ['error']): T {
+  const t = lang && errorTextOf(lang);
+  return t ? mapFields(value, t, fields) : value;
+}
+
+/** Plain objects, and database rows (they have no prototype). */
+const isRecord = (v: object): boolean => {
+  const p = Object.getPrototypeOf(v);
+  return p === null || p === Object.prototype;
+};
+
+function mapFields<T>(value: T, t: Translator, fields: readonly string[]): T {
   const names = new Set(fields);
   const walk = (v: unknown, translate: boolean): unknown => {
     if (typeof v === 'string') return translate ? t(v) : v;
     if (Array.isArray(v)) return v.map((x) => walk(x, translate));
-    if (v && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype) {
+    if (v && typeof v === 'object' && isRecord(v)) {
       const out: Record<string, unknown> = {};
       for (const [k, x] of Object.entries(v)) out[k] = walk(x, names.has(k));
       return out;

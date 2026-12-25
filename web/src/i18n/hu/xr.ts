@@ -90,7 +90,6 @@ export default {
   '– der Raum-Modus ist deshalb an.': '– ezért a Térbeli mód be van kapcsolva.',
   'WebXR-Sitzung:': 'WebXR-munkamenet:',
   'wird geprüft …': 'ellenőrzés …',
-  'möglich': 'lehetséges',
   'nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser': 'nem elérhető – a táblák és a canvas a 3D előnézetet mutatják a böngészőben',
   '(dieser Browser kann auch kein WebGL2)': '(ez a böngésző a WebGL2-t sem támogatja)',
   'Arbeitsfläche öffnen': 'Munkaterület megnyitása',

@@ -203,7 +203,7 @@ export function AddressCheck() {
           {res.map((r, i) => (
             <div key={i} className={`mk-verdict ${r.verdict}`}>
               <div>
-                <strong>{r.email}</strong> <Badge tone={(VERDICT[r.verdict] ?? VERDICT.ok)[0]}>{r.verdict_label}</Badge>
+                <strong>{r.email}</strong> <Badge tone={(VERDICT[r.verdict] ?? VERDICT.ok)[0]}>{t((VERDICT[r.verdict] ?? VERDICT.ok)[1])}</Badge>
               </div>
               {r.issues.map((x: any, j: number) => (
                 <div key={j} className="small muted">

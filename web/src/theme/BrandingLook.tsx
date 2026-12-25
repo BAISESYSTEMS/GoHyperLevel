@@ -34,7 +34,7 @@ import { isHex } from './color';
 import { PRODUCT_ICON } from './brand-icon';
 import { BACKDROP_LABEL, BORDER_LABEL, HEADER_LABEL, LOOK_PRESETS, RADIUS_LABEL, SHADOW_LABEL, SIDE_STYLE_LABEL, SURFACE_LABEL, TYPEFACE_LABEL } from './look-presets';
 import { uploadBackdrop } from './LookStyle';
-import { tr, useT } from '../i18n';
+import { useT } from '../i18n';
 
 /**
  * Agentur → White-Label, the look part: logos (light/dark), the square mark for the narrow sidebar, favicon,
@@ -163,6 +163,7 @@ interface Draft {
 export function BrandingLook({ locationId }: { locationId?: string }) {
   const tx = useT('admin');
   const nav = useT('shell');
+  const lk = useT('look'); // names of the style presets and options
   const url = locationId ? `/api/agency/locations/${locationId}/branding/look` : '/api/agency/branding/look';
   const look = useLoad<{ defaults: Defaults; locks: Locks; agency?: Draft }>(() => api.get(url), [url]);
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -256,18 +257,18 @@ export function BrandingLook({ locationId }: { locationId?: string }) {
                 const pr = LOOK_PRESETS.find((y) => y.id === x);
                 setDraft((d) => d && { ...d, defaults: { ...d.defaults, ...Object.fromEntries(STYLE_KEYS.map((k) => [k, pr ? pr.style[k] : undefined])) } });
               }}
-              options={[['', `– ${unset} / eigene Mischung –`], ...LOOK_PRESETS.map((pr) => [pr.id, tr('look')(pr.name)] as [string, string])]}
+              options={[['', tx('– {unset} / eigene Mischung –', { unset })], ...LOOK_PRESETS.map((pr) => [pr.id, lk(pr.name)] as [string, string])]}
             />
           </Field>
           <div className="grid3">
-            <Field label={tx('Fensterstil')}>{sel('surface', SURFACES.map((v) => [v, SURFACE_LABEL[v][0]]))}</Field>
-            <Field label={tx('Ecken')}>{sel('radius', RADII.map((v) => [v, RADIUS_LABEL[v]]))}</Field>
-            <Field label={tx('Schatten')}>{sel('shadow', SHADOWS.map((v) => [v, SHADOW_LABEL[v]]))}</Field>
-            <Field label={tx('Rahmen')}>{sel('border', BORDERS.map((v) => [v, BORDER_LABEL[v]]))}</Field>
-            <Field label={tx('Schriftart')}>{sel('typeface', TYPEFACES.map((v) => [v, TYPEFACE_LABEL[v]]))}</Field>
-            <Field label={tx('Seitenleiste')}>{sel('side_style', SIDE_STYLES.map((v) => [v, SIDE_STYLE_LABEL[v][0]]))}</Field>
-            <Field label={tx('Kopfzeile')}>{sel('header', HEADER_STYLES.map((v) => [v, HEADER_LABEL[v][0]]))}</Field>
-            <Field label={tx('Hintergrund')}>{sel('backdrop', BACKDROPS.map((v) => [v, BACKDROP_LABEL[v]]))}</Field>
+            <Field label={tx('Fensterstil')}>{sel('surface', SURFACES.map((v) => [v, lk(SURFACE_LABEL[v][0])]))}</Field>
+            <Field label={tx('Ecken')}>{sel('radius', RADII.map((v) => [v, lk(RADIUS_LABEL[v])]))}</Field>
+            <Field label={tx('Schatten')}>{sel('shadow', SHADOWS.map((v) => [v, lk(SHADOW_LABEL[v])]))}</Field>
+            <Field label={tx('Rahmen')}>{sel('border', BORDERS.map((v) => [v, lk(BORDER_LABEL[v])]))}</Field>
+            <Field label={tx('Schriftart')}>{sel('typeface', TYPEFACES.map((v) => [v, lk(TYPEFACE_LABEL[v])]))}</Field>
+            <Field label={tx('Seitenleiste')}>{sel('side_style', SIDE_STYLES.map((v) => [v, lk(SIDE_STYLE_LABEL[v][0])]))}</Field>
+            <Field label={tx('Kopfzeile')}>{sel('header', HEADER_STYLES.map((v) => [v, lk(HEADER_LABEL[v][0])]))}</Field>
+            <Field label={tx('Hintergrund')}>{sel('backdrop', BACKDROPS.map((v) => [v, lk(BACKDROP_LABEL[v])]))}</Field>
           </div>
           <Field label={tx('Eigenes Hintergrundbild')} hint={tx('Gilt, wenn als Hintergrund „Eigenes Bild“ gewählt ist. Es wird so abgeschwächt, dass Schrift lesbar bleibt.')}>
             <div className="actions">
@@ -280,7 +281,7 @@ export function BrandingLook({ locationId }: { locationId?: string }) {
                 onChange={async (e) => {
                   const f = e.target.files?.[0];
                   e.target.value = '';
-                  const url = f && (await uploadBackdrop(f, tr('look')));
+                  const url = f && (await uploadBackdrop(f, lk));
                   if (url) setDraft((d) => d && { ...d, defaults: { ...d.defaults, backdrop_image: url, backdrop: 'image' } });
                 }}
               />

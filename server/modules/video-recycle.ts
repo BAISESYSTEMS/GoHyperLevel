@@ -8,6 +8,9 @@ import { HttpError, bad, notFound, str, type Ctx } from '../core/http.js';
 import { parseJson } from '../core/db.js';
 import { render } from '../core/template.js';
 import { id, now, safeEqual } from '../core/util.js';
+import { dataLang, dataText } from '../i18n/data.js';
+import { labelMap, localizeLabels } from '../i18n/data/labels.js';
+import { AI_PROBLEM_TEXTS } from '../i18n/data/status.js';
 import { safeFetch } from '../services/net.js';
 import { notifyTeam } from '../services/messaging.js';
 import { callRoute } from '../services/route-call.js';
@@ -704,14 +707,18 @@ export const videoRecycleModule: Module = {
       return { funnels, groups, courses, channels };
     };
 
+    /** Pieces and kinds as the web app gets them: names and reasons in its language. */
+    const view = <T>(ctx: Ctx, out: T): T => localizeLabels(out, dataLang(ctx.req), ['label', 'reason', 'applied_label']);
+    const problem = (ctx: Ctx): string | null => dataText(aiProblem(ctx.locationId) ?? '', dataLang(ctx.req), AI_PROBLEM_TEXTS) || null;
+
     router.get('/api/video-studio/jobs/:id/recycle', 'location', async (ctx) => {
       const j = jobOf(ctx);
-      return { kinds: availableKinds(ctx.locationId), ai: aiProblem(ctx.locationId), languages: rc.LANGUAGES, items: itemsOf(j.id), targets: ctx.query.get('targets') === '0' ? undefined : await targets(ctx), public_base: vs().isPublicBase(), youtube: !!(j.source_type === 'url' && rc.youtubeId(j.source_url)) };
+      return { kinds: view(ctx, availableKinds(ctx.locationId)), ai: problem(ctx), languages: labelMap(rc.LANGUAGES, dataLang(ctx.req)), items: view(ctx, itemsOf(j.id)), targets: ctx.query.get('targets') === '0' ? undefined : await targets(ctx), public_base: vs().isPublicBase(), youtube: !!(j.source_type === 'url' && rc.youtubeId(j.source_url)) };
     });
     router.post('/api/video-studio/jobs/:id/recycle', 'location', (ctx) => {
       const j = jobOf(ctx);
       const kinds = Array.isArray(ctx.body.kinds) && ctx.body.kinds.length ? ctx.body.kinds.filter(rc.isKind) : availableKinds(ctx.locationId).filter((k) => k.available).map((k) => k.key);
-      return { items: startRecycle(j.id, kinds, { language: ctx.body.language, userId: ctx.user?.id ?? null, origin: ctx.via === 'mcp' ? 'MCP' : ctx.viaApiKey ? 'API' : 'manuell' }) };
+      return { items: view(ctx, startRecycle(j.id, kinds, { language: ctx.body.language, userId: ctx.user?.id ?? null, origin: ctx.via === 'mcp' ? 'MCP' : ctx.viaApiKey ? 'API' : 'manuell' })) };
     });
     /** A link instead of a job: start shorts and recycle once they are done (workflows, MCP). */
     router.post('/api/video-studio/recycle', 'location', async (ctx) => {
@@ -726,7 +733,7 @@ export const videoRecycleModule: Module = {
       if (it.status === 'generating') throw new HttpError(409, 'Wird gerade erzeugt');
       const content = rc.cleanContent(it.kind, { ...JSON.parse(it.content || '{}'), ...(ctx.body.content ?? {}) });
       db.run(`UPDATE video_recycle SET content = ?, edited = 1, status = CASE WHEN status = 'failed' THEN 'ready' ELSE status END, error = NULL, updated_at = ? WHERE id = ?`, JSON.stringify(content), now(), it.id);
-      return itemOut(getItem(it.id, ctx.locationId));
+      return view(ctx, itemOut(getItem(it.id, ctx.locationId)));
     });
     router.post('/api/video-studio/recycle/:id/apply', 'location', async (ctx) => {
       const it = getItem(ctx.params.id, ctx.locationId);
@@ -745,7 +752,7 @@ export const videoRecycleModule: Module = {
       };
       const r = await apply(ctx, it, target);
       markApplied(it, r);
-      return itemOut(getItem(it.id, ctx.locationId));
+      return view(ctx, itemOut(getItem(it.id, ctx.locationId)));
     });
     router.delete('/api/video-studio/recycle/:id', 'location', (ctx) => {
       if (!db.run('DELETE FROM video_recycle WHERE id = ? AND location_id = ?', ctx.params.id, ctx.locationId).changes) throw notFound('Inhalt nicht gefunden');
@@ -797,7 +804,7 @@ export const videoRecycleModule: Module = {
 
     router.get('/api/video-studio/autopilot', 'location', (ctx) => {
       const ap = apOf(ctx.locationId);
-      return { settings: ap.settings, state: { feeds: ap.state.feeds ?? {}, last_run: ap.state.last_run ?? null, last_slot: ap.state.last_slot ?? null, log: ap.state.log ?? [] }, kinds: availableKinds(ctx.locationId), ai: aiProblem(ctx.locationId), public_base: vs().isPublicBase() };
+      return { settings: ap.settings, state: { feeds: ap.state.feeds ?? {}, last_run: ap.state.last_run ?? null, last_slot: ap.state.last_slot ?? null, log: ap.state.log ?? [] }, kinds: view(ctx, availableKinds(ctx.locationId)), ai: problem(ctx), public_base: vs().isPublicBase() };
     });
     router.put('/api/video-studio/autopilot', 'location', (ctx) => {
       const ap = apOf(ctx.locationId);

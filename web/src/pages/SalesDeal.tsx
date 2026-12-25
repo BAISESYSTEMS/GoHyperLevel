@@ -71,7 +71,7 @@ function Quotes({ deal }: { deal: any }) {
             <b>{x.number || tx('Entwurf')}</b> {x.title}
             {x.revision > 1 && <span className="muted small"> {tx('· Version')} {x.revision}</span>}
           </div>
-          <StatusBadge status={x.status} label={x.expired && x.status !== 'expired' ? tx('Abgelaufen') : x.status_label} />
+          <StatusBadge status={x.status} label={x.expired && x.status !== 'expired' ? tx('Abgelaufen') : tx(x.status_label)} />
           <span>{eur(x.total_cents, x.currency)}</span>
           <button className="btn small secondary" onClick={() => setOpen(x.id)}>
             {tx('Öffnen')}

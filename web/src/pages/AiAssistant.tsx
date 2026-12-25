@@ -269,7 +269,7 @@ function BotSettings({ s, set, d, saveBtn }: { s: any; set: (p: any) => void; d:
       <Check checked={s.create_opportunity} onChange={(v) => set({ create_opportunity: v })} label={t('Bei Kaufinteresse eine Opportunity anlegen')} />
       {s.create_opportunity && (
         <div className="grid2">
-          <Field label="Pipeline">
+          <Field label={t('Pipeline')}>
             <Select value={s.pipeline_id} onChange={(v) => set({ pipeline_id: v, stage_id: '' })} placeholder={t('wählen…')} options={(pipelines.data ?? []).map((p) => [p.id, p.name])} />
           </Field>
           {pipe && (

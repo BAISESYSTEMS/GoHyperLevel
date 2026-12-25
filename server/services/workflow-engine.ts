@@ -686,7 +686,7 @@ export async function execute(app: App, run: RunState, wf: any, opts: ExecOption
       }
       input = stepInput(step, vars);
       if (dry && !isPure(app, step.type)) {
-        log.push({ at: now(), step: step.id, type: step.type, result: 'Trockenlauf: nicht ausgeführt', input: clipLog(input), dry: true });
+        log.push({ at: now(), step: step.id, type: step.type, result: 'Trockenlauf: nicht ausgeführt', input: clipLog(input), dry: true, not_run: true });
         cursor = advance(steps, cursor);
         continue;
       }

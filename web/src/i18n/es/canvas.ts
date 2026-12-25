@@ -627,4 +627,5 @@ export default {
   'Pinsel': 'Pincel',
   '{n} live': '{n} en vivo',
   'Hallo {{contact.first_name|du}},': 'Hola {{contact.first_name|}},',
+  'Canvas': 'Canvas',
 } satisfies Catalog;

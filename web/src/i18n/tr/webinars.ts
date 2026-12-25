@@ -266,4 +266,9 @@ export default {
   'Produkt (Kaufseite)': 'Ürün (satın alma sayfası)',
   'Formular / Bestellformular': 'Form / sipariş formu',
   '{{contact.first_name|du}}': '{{contact.first_name|değerli müşterimiz}}',
+  '+ Uhrzeit': '+ Saat',
+  '+ Termin': '+ Tarih',
+  '+ Sperrtag': '+ Kapalı gün',
+  'https://…/foto.jpg': 'https://…/foto.jpg',
+  '{n} Minuten': '{n} dakika',
 } satisfies Catalog;

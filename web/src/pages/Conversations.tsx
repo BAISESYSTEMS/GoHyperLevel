@@ -108,7 +108,7 @@ export function Conversations({ initial }: { initial?: string }) {
       <div className="meta">
         <Icon name={channelIcon(m.channel)} size={12} /> {dt(m.created_at)} · {msgStatus(m.status)}
             <MailEngagement m={m} />
-        {m.error ? ` – ${m.error}` : ''} {m.source && m.source !== 'manuell' ? `· ${m.source}` : ''}
+        {m.error ? ` – ${m.error}` : ''} {m.source && m.source !== 'manuell' ? `· ${t(m.source)}` : ''}
       </div>
       {m.status === 'draft' && !m.mail && DRAFT_CHANNELS.includes(m.channel) && <DraftBubbleActions m={m} onChanged={() => (thread.reload(), list.reload())} />}
       {m.status === 'draft' && !m.mail && !DRAFT_CHANNELS.includes(m.channel) && (

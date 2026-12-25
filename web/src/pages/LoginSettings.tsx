@@ -79,7 +79,7 @@ function ProviderModal({ initial, locations, base, onClose, onSaved }: { initial
           />
         </Field>
         <Field label={t('Für')}>
-          <Select value={p.location_id} onChange={(v) => setP({ ...p, location_id: v, config: { ...c, default_role: v ? 'member' : c.default_role } })} options={[['', t('Agentur (alle Logins)')], ...locations.map((l) => [l.id, `Kunde: ${l.name}`] as [string, string])]} />
+          <Select value={p.location_id} onChange={(v) => setP({ ...p, location_id: v, config: { ...c, default_role: v ? 'member' : c.default_role } })} options={[['', t('Agentur (alle Logins)')], ...locations.map((l) => [l.id, t('Kunde: {name}', { name: l.name })] as [string, string])]} />
         </Field>
         <Field label={t('Name auf dem Button')}>
           <Input value={p.name} onChange={(v) => set({ name: v, slug: p.id ? p.slug : v.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) })} placeholder={t('Firmen-Login')} />
@@ -124,7 +124,7 @@ function ProviderModal({ initial, locations, base, onClose, onSaved }: { initial
       </div>
       <div className="grid2" style={{ marginTop: 8 }}>
         <Field label={t('SSO erzwingen für Domains')} hint={t('Diese Adressen können sich nur noch hierüber anmelden (kein Passwort, kein Link, kein Passkey).')}>
-          <Input value={domains.enforce} onChange={(v) => setDomains({ ...domains, enforce: v })} placeholder="firma.de" />
+          <Input value={domains.enforce} onChange={(v) => setDomains({ ...domains, enforce: v })} placeholder={t('firma.de')} />
         </Field>
         <Field label={t('Erlaubte Domains')} hint={t('leer = jede bestätigte Adresse des Anbieters')}>
           <Input value={domains.allowed} onChange={(v) => setDomains({ ...domains, allowed: v })} placeholder={t('firma.de, firma.at')} />
@@ -293,7 +293,7 @@ export function LoginSettings() {
                 <>
                   <div className="grid2">
                     <Field label={t('Services-ID')}>
-                      <Input value={p.social.apple.client_id} onChange={(v) => setSocial('apple', { client_id: v })} placeholder="com.firma.login" />
+                      <Input value={p.social.apple.client_id} onChange={(v) => setSocial('apple', { client_id: v })} placeholder={t('com.firma.login')} />
                     </Field>
                     <Field label={t('Team-ID')}>
                       <Input value={p.social.apple.team_id} onChange={(v) => setSocial('apple', { team_id: v })} />
@@ -380,7 +380,7 @@ export function LoginSettings() {
           </Field>
           {p.signup.mode === 'domains' && (
             <Field label={t('Domains')} hint={t('Bestätigte Adressen dieser Domains bekommen ein Kunden-Login.')}>
-              <Input value={domains} onChange={setDomains} placeholder="firma.de" />
+              <Input value={domains} onChange={setDomains} placeholder={t('firma.de')} />
             </Field>
           )}
           {p.signup.mode !== 'closed' && (

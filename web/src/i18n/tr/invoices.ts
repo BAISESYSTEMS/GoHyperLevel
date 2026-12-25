@@ -135,4 +135,5 @@ export default {
   'Preis netto (€)': 'Net fiyat (€)',
   'USt % (leer = Standard)': 'USt % (boş = varsayılan)',
   'Zahlungslink (Stripe/PayPal, optional)': 'Ödeme linki (Stripe/PayPal, isteğe bağlı)',
+  'Gutschrift / Rechnungskorrektur': 'Alacak dekontu / fatura düzeltmesi',
 } satisfies Catalog;

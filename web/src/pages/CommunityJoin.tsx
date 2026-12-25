@@ -101,7 +101,7 @@ function PageForm({ group, data, onSaved }: { group: any; data: any; onSaved: ()
       <Sec title={tx('Seite')} lead={tx('So sieht die Seite aus, die Interessenten sehen – ohne Anmeldung, mit Titelbild oder Video, Beschreibung, Preisen und Beitritts-Formular.')}>
         <Check checked={f.enabled} onChange={(v) => set({ enabled: v })} label={tx('Die öffentliche Seite ist erreichbar')} />
         <Field label={tx('Adresse')} hint={tx('Nur Kleinbuchstaben, Ziffern und Bindestriche.')}>
-          <Input value={f.slug} onChange={(v) => set({ slug: v })} placeholder="mein-club" />
+          <Input value={f.slug} onChange={(v) => set({ slug: v })} placeholder={tx('mein-club')} />
         </Field>
         {p && f.enabled && <CopyField value={url} label={tx('Link zur Seite')} />}
         <Field label={tx('Kurzbeschreibung (eine Zeile)')}>

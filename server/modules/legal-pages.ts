@@ -32,6 +32,8 @@ import {
   type LegalDoc,
   type LegalProfile,
 } from '../services/legal-texts.js';
+import { dataLang } from '../i18n/data.js';
+import { localizeLabels } from '../i18n/data/labels.js';
 import { docPdf } from '../services/legal-pdf.js';
 import { settingsOf as consentSettings } from '../services/consent.js';
 import { cleanCmp } from '../services/cmp.js';
@@ -267,7 +269,7 @@ export const legalPagesModule: Module = {
       const facts = factsOf(ctx.locationId);
       const { profile } = profileOf(ctx.locationId);
       const active = new Set(activeServices(facts, profile.overrides));
-      return { facts, services: SERVICES.map((s) => ({ id: s.id, label: s.label, detected: s.on(facts), override: s.id in profile.overrides ? profile.overrides[s.id] : null, active: active.has(s.id) })) };
+      return { facts, services: localizeLabels(SERVICES.map((s) => ({ id: s.id, label: s.label, detected: s.on(facts), override: s.id in profile.overrides ? profile.overrides[s.id] : null, active: active.has(s.id) })), dataLang(ctx.req)) };
     });
     router.post('/api/legal/generate', 'location', async (ctx) => {
       const kind = str(ctx.body?.kind, 'Dokument', { required: true });

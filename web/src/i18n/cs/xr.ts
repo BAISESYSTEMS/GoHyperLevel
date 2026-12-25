@@ -90,7 +90,6 @@ export default {
   '– der Raum-Modus ist deshalb an.': '– prostorový režim je proto zapnutý.',
   'WebXR-Sitzung:': 'Relace WebXR:',
   'wird geprüft …': 'ověřuje se …',
-  'möglich': 'možná',
   'nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser': 'nedostupná – nástěnky a plátno zobrazují 3D náhled v prohlížeči',
   '(dieser Browser kann auch kein WebGL2)': '(tento prohlížeč neumí ani WebGL2)',
   'Arbeitsfläche öffnen': 'Otevřít pracovní plochu',

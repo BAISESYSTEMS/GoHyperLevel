@@ -107,7 +107,7 @@ function ReportModal({ report, onClose, onSaved, onAction }: { report: Report; o
       }
     >
       <p>
-        <Badge tone="red">{report.category_label}</Badge> <span className="muted small">{dt(report.created_at)}</span>
+        <Badge tone="red">{t(report.category_label)}</Badge> <span className="muted small">{dt(report.created_at)}</span>
       </p>
       <Field label={t('Adressen')}>
         <ul style={{ margin: 0, paddingInlineStart: 18 }}>
@@ -251,14 +251,14 @@ export function CloudAbuse() {
               {d.reports.map((r: Report) => (
                 <tr key={r.id} className="click" {...pressable(() => setOpen(r))}>
                   <td>{dt(r.created_at)}</td>
-                  <td>{r.category_label}</td>
+                  <td>{t(r.category_label)}</td>
                   <td className="small">
                     <code>{r.urls[0]}</code>
                     {r.urls.length > 1 ? ` +${r.urls.length - 1}` : ''}
                   </td>
                   <td>{r.tenant_name ?? '–'}</td>
                   <td>
-                    <Badge tone={STATUS_TONE[r.status] ?? 'gray'}>{r.status_label}</Badge>
+                    <Badge tone={STATUS_TONE[r.status] ?? 'gray'}>{t(r.status_label)}</Badge>
                   </td>
                 </tr>
               ))}

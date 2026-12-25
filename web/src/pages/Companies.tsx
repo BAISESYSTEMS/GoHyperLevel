@@ -85,7 +85,7 @@ function NewCompany({ onClose, onSaved }: { onClose: () => void; onSaved: (c: an
           <Input value={c.name} onChange={(v) => setC({ ...c, name: v })} autoFocus placeholder={tx('Muster GmbH')} />
         </Field>
         <Field label={tx('Domain')} hint={tx('Kontakte mit dieser E-Mail-Domain werden verknüpft')} tour="company-domain">
-          <Input value={c.domain} onChange={(v) => setC({ ...c, domain: v })} placeholder="muster.de" />
+          <Input value={c.domain} onChange={(v) => setC({ ...c, domain: v })} placeholder={tx('muster.de')} />
         </Field>
         <Field label={tx('Branche')}>
           <Input value={c.industry} onChange={(v) => setC({ ...c, industry: v })} />
@@ -301,7 +301,7 @@ function MergeModal({ company, onClose, onDone }: { company: any; onClose: () =>
               if (await act(() => api.post(`/api/companies/${company.id}/merge`, { from_id: c.id }), tx('Zusammengeführt'))) onDone();
             }}
           >
-            <strong>{c.name}</strong> <span className="muted small">{[c.domain, c.city, `${c.contacts_count} Kontakte`].filter(Boolean).join(' · ')}</span>
+            <strong>{c.name}</strong> <span className="muted small">{[c.domain, c.city, tx.plural(c.contacts_count, { one: '{n} Kontakt', other: '{n} Kontakte' })].filter(Boolean).join(' · ')}</span>
           </button>
         ))}
         {!found.length && <span className="muted small">{tx('Keine andere Firma gefunden.')}</span>}

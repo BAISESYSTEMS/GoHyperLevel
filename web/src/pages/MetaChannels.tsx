@@ -32,7 +32,7 @@ export function MetaSettings() {
   const d = s.data;
   const set = (patch: Partial<typeof EMPTY_FORM>) => setF({ ...f, ...patch });
 
-  const save = async (extra: Record<string, any> = {}, ok = 'Gespeichert') => {
+  const save = async (extra: Record<string, any> = {}, ok = tx('Gespeichert')) => {
     // Empty secret fields keep what is stored.
     const body: Record<string, any> = { ...f, ...extra };
     for (const k of ['wa_token', 'page_token', 'app_secret']) if (body[k] === '') delete body[k];

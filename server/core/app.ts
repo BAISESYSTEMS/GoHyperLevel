@@ -292,7 +292,9 @@ function send(res: ServerResponse, status: number, body: unknown, headers: Recor
   if (translate && body && typeof body === 'object' && typeof (body as { ai_problem?: unknown }).ai_problem === 'string') {
     body = { ...(body as object), ai_problem: dataText((body as { ai_problem: string }).ai_problem, lang as DataLang, AI_PROBLEM_TEXTS) };
   }
-  const json = JSON.stringify(body ?? null);
+  let json = JSON.stringify(body ?? null);
+  // The last error a connection or a job kept (`last_error`, on some thirty screens): stored in German, translated on the way out.
+  if (translate && json.includes('"last_error":"')) json = JSON.stringify(body, (k, v) => (k === 'last_error' && typeof v === 'string' ? translate(v) : v));
   void sendBody(res, status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers }, json);
 }
 

@@ -2,6 +2,8 @@ import type { App, Module } from '../core/app.js';
 import { parseJson, parseRows } from '../core/db.js';
 import { HttpError, bad, clampLimit, notFound, num, str, type Ctx } from '../core/http.js';
 import { centsToMoney, id, now, slugify } from '../core/util.js';
+import { dataLang, dataText, type DataLang } from '../i18n/data.js';
+import { LABEL_TEXTS } from '../i18n/data/labels.js';
 import { addTags, getContact, logActivity, removeTags, upsertContact } from '../services/contacts.js';
 import { issueForInvoice } from '../services/inv-stock.js';
 import { notifyTeam, sendToContact } from '../services/messaging.js';
@@ -9,7 +11,7 @@ import { getSettings as mkSettings } from '../services/mk-settings.js';
 import { bookInvoicePayment, registerPayPurpose, type PaySession } from '../services/pay-registry.js';
 import type { SnapshotPart } from '../services/snapshots.js';
 import { catalog, settingsOf, storeKey } from '../services/store-catalog.js';
-import { CARRIERS, COUNTRY_NAMES, FULFILMENT, FULFILMENT_LABELS, ORDER_STATUS_LABELS, cleanSettings, trackingUrl, type Fulfilment } from '../services/store-model.js';
+import { CARRIERS, COUNTRY_NAMES, FULFILMENT, FULFILMENT_LABELS, ORDER_STATUS_LABELS, cleanSettings, countryNames, trackingUrl, type Fulfilment } from '../services/store-model.js';
 import { registerTriggers, type TriggerMeta } from '../services/wfx-kit.js';
 import { ABANDONED_TAG } from './mk-abandoned.js';
 import { createInvoice, sendInvoice } from './payments.js';
@@ -72,13 +74,16 @@ const money = (c: number, cur: string) => centsToMoney(c, cur);
 
 export const orderUrl = (app: App, o: { location_id: string; token: string }) => `${app.baseUrl()}/store/${encodeURIComponent(storeKey(app, o.location_id))}/order/${o.token}`;
 
-export function orderOut(app: App, o: any) {
+const carrierNames = (lang: DataLang | null) => CARRIERS.map(([k, name]): [string, string] => [k, dataText(name, lang, LABEL_TEXTS)]);
+
+/** An order for the API; `lang`: carrier and country in the web app's language (German for everyone else). */
+export function orderOut(app: App, o: any, lang: DataLang | null = null) {
   return {
     ...o,
     status_label: ORDER_STATUS_LABELS[o.status] ?? o.status,
     fulfilment_label: FULFILMENT_LABELS[o.fulfilment as Fulfilment] ?? o.fulfilment,
-    carrier_label: CARRIERS.find(([k]) => k === o.carrier)?.[1] ?? o.carrier,
-    country_name: COUNTRY_NAMES[o.address?.country] ?? o.address?.country ?? '',
+    carrier_label: carrierNames(lang).find(([k]) => k === o.carrier)?.[1] ?? o.carrier,
+    country_name: countryNames(lang)[o.address?.country] ?? o.address?.country ?? '',
     status_url: orderUrl(app, o),
   };
 }
@@ -133,7 +138,9 @@ export const storeModule: Module = {
     const event = (o: any) => ({ id: o.id, number: o.number, total_cents: o.total_cents, currency: o.currency, items: o.items, status: o.status, fulfilment: o.fulfilment, carrier_label: CARRIERS.find(([k]) => k === o.carrier)?.[1] ?? o.carrier, tracking_number: o.tracking_number, tracking_url: o.tracking_url, status_url: orderUrl(app, o) });
 
     // --- settings ---------------------------------------------------------------------------------------------------------------
-    const settingsOut = (loc: string) => {
+    const settingsOut = (loc: string, lang: DataLang | null = null) => {
+      const CARRIERS = carrierNames(lang); // both lists in the language of the web app
+      const COUNTRY_NAMES = countryNames(lang);
       const s = settingsOf(app, loc);
       const key = storeKey(app, loc);
       const stats = db.get<{ open: number; paid: number; revenue: number }>(
@@ -142,7 +149,7 @@ export const storeModule: Module = {
       );
       return { ...s, key, checkout_url: `${app.baseUrl()}/store/${encodeURIComponent(key)}/checkout`, providers: app.services.payRegistry?.ready(loc) ?? [], stats: { to_ship: stats?.open ?? 0, paid: stats?.paid ?? 0, revenue_cents: stats?.revenue ?? 0 }, carriers: CARRIERS, countries: COUNTRY_NAMES };
     };
-    router.get('/api/store/settings', 'location', (ctx) => settingsOut(ctx.locationId));
+    router.get('/api/store/settings', 'location', (ctx) => settingsOut(ctx.locationId, dataLang(ctx.req)));
     router.put('/api/store/settings', 'location', (ctx) => {
       const next = cleanSettings(ctx.body ?? {}, settingsOf(app, ctx.locationId));
       if (ctx.body?.slug !== undefined && ctx.body.slug !== '' && !next.slug) throw bad('Kurzname: 3–60 Zeichen, Kleinbuchstaben, Ziffern und Bindestriche');
@@ -152,7 +159,7 @@ export const storeModule: Module = {
         `INSERT INTO store_settings (location_id, data, slug, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(location_id) DO UPDATE SET data = excluded.data, slug = excluded.slug, updated_at = excluded.updated_at`,
         ctx.locationId, JSON.stringify(next), next.slug || null, now(),
       );
-      return settingsOut(ctx.locationId);
+      return settingsOut(ctx.locationId, dataLang(ctx.req));
     });
 
     // --- products (the store fields of the CRM products) --------------------------------------------------------------------------
@@ -237,7 +244,7 @@ export const storeModule: Module = {
       const q = String(ctx.query.get('q') ?? '').trim().slice(0, 80);
       if (q) (where.push('(number LIKE ? OR email LIKE ? OR name LIKE ? OR tracking_number LIKE ?)'), args.push(`%${q}%`, `%${q}%`, `%${q}%`, `%${q}%`));
       const rows = parseRows(db.all(`SELECT * FROM store_orders WHERE ${where.join(' AND ')} ORDER BY created_at DESC LIMIT ${clampLimit(ctx.query.get('limit'), 100, 500)}`, ...args), ORDER_JSON);
-      return rows.map((o) => orderOut(app, o));
+      return rows.map((o) => orderOut(app, o, dataLang(ctx.req)));
     });
     router.get('/api/store/orders/:id', 'location', (ctx) => {
       const o = mine(ctx);
@@ -245,7 +252,7 @@ export const storeModule: Module = {
       const pay = o.pay_session_id ? app.services.payRegistry?.get(o.pay_session_id) : undefined;
       const cards = db.all('SELECT id, code, initial_cents, balance_cents, currency, recipient_email FROM gift_cards WHERE order_id = ? AND location_id = ?', o.id, ctx.locationId);
       return {
-        ...orderOut(app, o),
+        ...orderOut(app, o, dataLang(ctx.req)),
         invoice: inv ? { id: inv.id, number: inv.number, status: inv.status, total_cents: inv.total_cents, url: `${app.baseUrl()}/i/${inv.public_token}` } : null,
         payment: pay ? { id: pay.id, provider: pay.provider, provider_label: app.services.payRegistry.label(pay.provider), status: pay.status, received_cents: pay.received_cents, gift_cents: pay.gift_cents, refunded_cents: pay.refunded_cents, provider_ref: pay.provider_ref } : null,
         gift_cards: cards,
@@ -288,7 +295,7 @@ export const storeModule: Module = {
         app.events.emit(ctx.locationId, 'store.order_shipped', { contactId: o.contact_id ?? undefined, orderId: o.id, order: event(next) });
         if (b.notify !== false && next.contact_id) mail = await shippedMail(next).catch((e) => ({ status: `failed: ${(e as Error).message}` }));
       }
-      return { ...orderOut(app, next), mail };
+      return { ...orderOut(app, next, dataLang(ctx.req)), mail };
     });
     router.post('/api/store/orders/:id/refund', 'location', async (ctx) => {
       const o = mine(ctx);
@@ -304,7 +311,7 @@ export const storeModule: Module = {
       if (full) db.run(`UPDATE gift_cards SET status = 'disabled', updated_at = ? WHERE order_id = ? AND location_id = ? AND balance_cents = initial_cents`, now(), o.id, ctx.locationId);
       if (o.contact_id) logActivity(app, ctx.locationId, o.contact_id, 'payment.refunded', `Bestellung ${o.number}: ${money(back, o.currency)} erstattet`);
       app.events.emit(ctx.locationId, 'payment.refunded', { contactId: o.contact_id ?? null, orderId: o.id, invoiceId: o.invoice_id ?? null, amount_cents: back, currency: o.currency, full });
-      return { ...orderOut(app, loadOrder(app, ctx.locationId, o.id)), refund: r, hint: 'Die Rechnung bleibt bestehen – für eine Korrektur der Umsatzsteuer eine Gutschrift oder Stornorechnung erstellen.' };
+      return { ...orderOut(app, loadOrder(app, ctx.locationId, o.id), dataLang(ctx.req)), refund: r, hint: 'Die Rechnung bleibt bestehen – für eine Korrektur der Umsatzsteuer eine Gutschrift oder Stornorechnung erstellen.' };
     });
     router.post('/api/store/orders/:id/resend', 'location', async (ctx) => {
       const o = mine(ctx);

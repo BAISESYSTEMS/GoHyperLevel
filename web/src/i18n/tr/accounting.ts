@@ -573,4 +573,5 @@ export default {
   'Rechnung festschreiben': 'Faturayı kilitle',
   'Gutschrift festschreiben': 'Alacak dekontunu kilitle',
   'unbekannt': 'bilinmiyor',
+  '{n}. Quartal': '{n}. çeyrek',
 } satisfies Catalog;

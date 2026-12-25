@@ -90,7 +90,6 @@ export default {
   '– der Raum-Modus ist deshalb an.': '，因此空間模式已開啟。',
   'WebXR-Sitzung:': 'WebXR 工作階段：',
   'wird geprüft …': '檢查中…',
-  'möglich': '可用',
   'nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser': '不可用，看板和畫布會在瀏覽器中顯示 3D 預覽',
   '(dieser Browser kann auch kein WebGL2)': '（此瀏覽器也不支援 WebGL2）',
   'Arbeitsfläche öffnen': '開啟工作區',

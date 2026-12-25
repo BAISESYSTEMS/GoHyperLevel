@@ -90,7 +90,6 @@ export default {
   '– der Raum-Modus ist deshalb an.': '– de aceea modul spațial este pornit.',
   'WebXR-Sitzung:': 'Sesiune WebXR:',
   'wird geprüft …': 'se verifică …',
-  'möglich': 'posibilă',
   'nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser': 'indisponibilă – boardurile și canvasul arată previzualizarea 3D în browser',
   '(dieser Browser kann auch kein WebGL2)': '(acest browser nu acceptă nici WebGL2)',
   'Arbeitsfläche öffnen': 'Deschide spațiul de lucru',

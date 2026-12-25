@@ -289,4 +289,9 @@ export default {
   'Deal': 'Deal',
   ' anlegen.': '.',
   'hochgeladen': 'uploaded',
+  'schlüssel': 'key',
+  'interner name': 'internal name',
+  'muster.de': 'example.com',
+  'vertragsende': 'contract_end',
+  '{n} Kontakte': { one: '{n} contact', other: '{n} contacts' },
 } satisfies Catalog;

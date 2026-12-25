@@ -21,7 +21,7 @@ function QuotaEditor({ data, onClose, onSaved }: { data: any; onClose: () => voi
   const [lb, setLb] = useState<string>(data.leaderboard ?? '');
   const subjects: { key: string; scope: 'user' | 'team'; id: string; name: string; sub?: string }[] = [
     ...data.people.map((p: any) => ({ key: `user:${p.id}`, scope: 'user' as const, id: p.id, name: p.name })),
-    ...data.teams.map((t: any) => ({ key: `team:${t.id}`, scope: 'team' as const, id: t.id, name: t.name, sub: `Team · ${t.members} Mitglieder` })),
+    ...data.teams.map((t: any) => ({ key: `team:${t.id}`, scope: 'team' as const, id: t.id, name: t.name, sub: tx.plural(t.members, { one: 'Team · {n} Mitglied', other: 'Team · {n} Mitglieder' }) })),
   ];
   const save = async () => {
     const quotas = subjects.filter((s) => (v[s.key] ?? '') !== (initial[s.key] ?? '')).map((s) => ({ scope: s.scope, subject_id: s.id, target: v[s.key] === '' || v[s.key] === undefined ? 0 : Number(String(v[s.key]).replace(',', '.')) }));
@@ -104,15 +104,15 @@ export function SalesQuotas() {
         <tbody>
           {list.map((r) => (
             <tr key={`${r.scope}${r.subject_id}`}>
-              <td data-label="Name"><b>{r.name}</b></td>
-              <td className="r" data-label="Ziel">{fmt(r.target)}</td>
-              <td className="r" data-label="Erreicht">{fmt(r.achieved)}</td>
-              <td data-label="Erreichung">
+              <td data-label={tx('Name')}><b>{r.name}</b></td>
+              <td className="r" data-label={tx('Ziel')}>{fmt(r.target)}</td>
+              <td className="r" data-label={tx('Erreicht')}>{fmt(r.achieved)}</td>
+              <td data-label={tx('Erreichung')}>
                 <Bar pct={r.attainment_pct} tone={BAR_TONE[r.pace]} /> <span className="small" style={{ whiteSpace: 'nowrap' }}>{r.attainment_pct === null ? '–' : `${r.attainment_pct} %`}</span>
               </td>
-              <td data-label="Stand"><Badge tone={PACE_TONE[r.pace]}>{r.pace_label}</Badge></td>
-              <td className="r" data-label="Pipeline">{money ? eur(r.weighted_pipeline * 100, data.currency) : '–'}</td>
-              <td className="r" data-label="Fehlt noch">{r.gap === null ? '–' : fmt(r.gap)}</td>
+              <td data-label={tx('Stand')}><Badge tone={PACE_TONE[r.pace]}>{r.pace_label}</Badge></td>
+              <td className="r" data-label={tx('Pipeline')}>{money ? eur(r.weighted_pipeline * 100, data.currency) : '–'}</td>
+              <td className="r" data-label={tx('Fehlt noch')}>{r.gap === null ? '–' : fmt(r.gap)}</td>
             </tr>
           ))}
         </tbody>
@@ -150,7 +150,7 @@ export function SalesQuotas() {
           ) : (
             <>
               <Section title={tx('Personen')} tour="quota-table">{rows('user').length ? table(rows('user')) : <Empty action={data.can_edit && <button className="btn" onClick={() => setEdit(true)}>{tx('Quoten festlegen')}</button>}>{tx('Für diese Periode gibt es noch keine Quoten und nichts Gewonnenes.')}</Empty>}</Section>
-              {rows('team').length > 0 && <Section title="Teams">{table(rows('team'))}</Section>}
+              {rows('team').length > 0 && <Section title={tx('Teams')}>{table(rows('team'))}</Section>}
               <Section title={tx('Rangliste')} tour="quota-board">
                 {!board.length ? (
                   <p className="muted">{tx('Noch nichts gewonnen in dieser Periode.')}</p>

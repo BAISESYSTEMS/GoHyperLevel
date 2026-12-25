@@ -13,6 +13,13 @@ export const COUNTRY_NAMES: Record<string, string> = {
   HR: 'Kroatien', RO: 'Rumänien', BG: 'Bulgarien', EE: 'Estland', LV: 'Lettland', LT: 'Litauen', CY: 'Zypern', MT: 'Malta', GB: 'Vereinigtes Königreich', US: 'USA', LI: 'Liechtenstein', NO: 'Norwegen',
 };
 
+/** The same countries for the web app in another language (null = German, the names above). */
+export function countryNames(lang: string | null): Record<string, string> {
+  if (!lang) return COUNTRY_NAMES;
+  const names = new Intl.DisplayNames([lang], { type: 'region' });
+  return Object.fromEntries(Object.entries(COUNTRY_NAMES).map(([code, name]) => [code, names.of(code) ?? name]));
+}
+
 export interface ShippingTier {
   up_to_g: number;
   price_cents: number;

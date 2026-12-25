@@ -186,7 +186,8 @@ Methods work on values too – strings: `toUpperCase`, `toLowerCase`, `trim`, `s
 (`while (true) {}` ends with an error), 150 ms, call depth 40, strings of 100 000 characters, lists of 10 000 items,
 200 000 characters of output. Keys named `__proto__`, `constructor` and `prototype` are refused. Regular expressions go
 through a guard that rejects catastrophic patterns (nested quantifiers) and cuts the input at 10 000 characters. Errors are
-German messages; in conditions an expression that fails counts as "no". Syntax is checked when the workflow is saved.
+German messages, which the web app shows in its language; in conditions an expression that fails counts as "no". Syntax is
+checked when the workflow is saved.
 
 ## Formatter
 

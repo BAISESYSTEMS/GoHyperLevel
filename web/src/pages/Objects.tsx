@@ -233,7 +233,7 @@ export function ObjectBuilder({ type, onClose, onSaved }: { type?: any; onClose:
       ) : (
         <>
           <p className="muted small" style={{ marginTop: 0 }}>
-            {tx('Die Anzeige-Eigenschaft (')}{f.primary_label || 'Name'}{tx(') gibt es immer. Weitere jetzt oder später unter Eigenschaften.')}
+            {tx('Die Anzeige-Eigenschaft (')}{f.primary_label || tx('Name')}{tx(') gibt es immer. Weitere jetzt oder später unter Eigenschaften.')}
           </p>
           {props.map((p, i) => (
             <PropRowEditor key={i} p={p} onChange={(x) => setProps(props.map((y, j) => (j === i ? x : y)))} onRemove={() => setProps(props.filter((_, j) => j !== i))} />
@@ -555,10 +555,11 @@ export function ObjectsPage({ route }: { route: string[] }) {
 // --- workflows ------------------------------------------------------------------------------------
 
 function useObjectChoices() {
+  const tx = useT('objects');
   const { types } = useObjectTypes();
   const company = useLoad(() => api.get<any>('/api/properties?object=company'), []);
   const companyFields: FieldDef[] = [...COMPANY_STANDARD, ...(company.data?.properties ?? [])];
-  const objects: [string, string][] = [['company', 'Firma'], ...types.map((t) => [t.key, t.singular] as [string, string])];
+  const objects: [string, string][] = [['company', tx('Firma')], ...types.map((t) => [t.key, t.singular] as [string, string])];
   const fieldsOf = (object: string): FieldDef[] => (object === 'company' ? companyFields : typeFields(types.find((t) => t.key === object)));
   return { types, objects, fieldsOf };
 }
@@ -600,7 +601,7 @@ export function ObjectTriggerFilter({ type, config, set }: { type: string; confi
       )}
       <LabelSelect object={object} value={config.label} onChange={(v) => set({ label: v })} label={tx('Nur Kontakte mit diesem Label')} />
       {!isRecord && <Check checked={config.enroll === 'primary'} onChange={(v) => set({ enroll: v ? 'primary' : '' })} label={tx('Nur Kontakte, deren primäre Firma es ist')} />}
-      <p className="muted small">{tx('Der Workflow startet für die mit dem Datensatz verknüpften Kontakte. Platzhalter:')} {isRecord ? '{{event.record.display}}, {{event.record.properties.<schlüssel>}}' : '{{event.company.name}}, {{event.company.domain}}, {{event.company.custom.<schlüssel>}}'}.</p>
+      <p className="muted small">{tx('Der Workflow startet für die mit dem Datensatz verknüpften Kontakte. Platzhalter:')} {isRecord ? `{{event.record.display}}, {{event.record.properties.<${tx('schlüssel')}>}}` : `{{event.company.name}}, {{event.company.domain}}, {{event.company.custom.<${tx('schlüssel')}>}}`}.</p>
     </>
   );
 }

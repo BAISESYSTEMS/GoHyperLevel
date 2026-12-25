@@ -2,7 +2,7 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { dataLang, dataText, localizeData, type DataDict } from '../server/i18n/data';
+import { dataLang, dataText, localizeData, localizeErrors, type DataDict } from '../server/i18n/data';
 
 const DICT: DataDict = {
   en: { 'Kein Stripe-Schlüssel': 'No Stripe key', 'Fehlt: {v0}': 'Missing: {v0}', 'Auth Token': 'Auth token', Zahlungen: 'Payments' },
@@ -34,6 +34,18 @@ describe('server texts in the web app language', () => {
     expect(localizeData(body, null, DICT, ['category'])).toBe(body);
     expect(dataText('Zahlungen', 'en', DICT)).toBe('Payments');
     expect(dataText('Zahlungen', null, DICT)).toBe('Zahlungen');
+  });
+
+  it('walks database rows too, which have no prototype', () => {
+    const row = Object.assign(Object.create(null), { id: 'Zahlungen', label: 'Zahlungen' });
+    expect(localizeData({ rows: [row] }, 'en', DICT, ['label']).rows[0]).toEqual({ id: 'Zahlungen', label: 'Payments' });
+  });
+
+  it('translates errors inside an answer with the error dictionaries', () => {
+    const log = { rows: [{ line: 3, error: 'Kontakt nicht gefunden' }], problems: ['Betreff fehlt'], name: 'Betreff fehlt' };
+    expect(localizeErrors(log, 'en')).toEqual({ ...log, rows: [{ line: 3, error: 'Contact not found' }] });
+    expect(localizeErrors(log, 'en', ['problems']).problems).toEqual(['Subject is missing']);
+    expect(localizeErrors(log, null)).toBe(log);
   });
 });
 

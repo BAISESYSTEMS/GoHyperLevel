@@ -201,7 +201,7 @@ function Nps() {
                 <div>
                   <h2 style={{ margin: 0 }}>{c.name}</h2>
                   <div className="muted small">
-                    {c.channel === 'sms' ? 'SMS' : 'E-Mail'} · {c.tags.length ? t('Tags: {v0}', { v0: String(c.tags.join(', ')) }) : c.smart_list_id ? t('Smart List') : t('keine Zielgruppe')}
+                    {c.channel === 'sms' ? 'SMS' : t('E-Mail')} · {c.tags.length ? t('Tags: {v0}', { v0: String(c.tags.join(', ')) }) : c.smart_list_id ? t('Smart List') : t('keine Zielgruppe')}
                   </div>
                 </div>
                 <Badge tone={c.status === 'sent' ? 'green' : c.status === 'sending' ? 'blue' : 'gray'}>{c.status === 'sent' ? t('gesendet') : c.status === 'sending' ? t('wird gesendet') : t('Entwurf')}</Badge>

@@ -138,7 +138,7 @@ function PostEditor({ funnel, postId, tags, onBack }: { funnel: any; postId: str
                 <Field label={t('Autor')}>
                   <Input value={p.author} onChange={(v) => set({ author: v })} />
                 </Field>
-                <Field label="Tags">
+                <Field label={t('Tags')}>
                   <TagInput value={p.tags ?? []} onChange={(v) => set({ tags: v })} suggestions={tags} />
                 </Field>
               </div>

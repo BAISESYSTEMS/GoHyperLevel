@@ -90,7 +90,6 @@ export default {
   '– der Raum-Modus ist deshalb an.': '– γι’ αυτό η χωρική λειτουργία είναι ενεργοποιημένη.',
   'WebXR-Sitzung:': 'Συνεδρία WebXR:',
   'wird geprüft …': 'γίνεται έλεγχος …',
-  'möglich': 'δυνατή',
   'nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser': 'μη διαθέσιμη – οι πίνακες και το canvas δείχνουν την προεπισκόπηση 3D στον browser',
   '(dieser Browser kann auch kein WebGL2)': '(αυτός ο browser δεν υποστηρίζει ούτε WebGL2)',
   'Arbeitsfläche öffnen': 'Άνοιγμα χώρου εργασίας',

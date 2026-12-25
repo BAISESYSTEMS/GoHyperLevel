@@ -2,12 +2,13 @@ import type { Module } from '../core/app.js';
 import { parseJson, parseRows } from '../core/db.js';
 import { bad, notFound, str, type Ctx } from '../core/http.js';
 import { id, now } from '../core/util.js';
-import { dataLang, dataText } from '../i18n/data.js';
+import { dataLang, dataText, type DataLang } from '../i18n/data.js';
+import { scoreText } from '../i18n/data/lead-scoring.js';
 import { STATUS_TEXTS } from '../i18n/data/status.js';
 import { evalCondition } from '../services/workflow-engine.js';
 import { contactScopeClause, maskContactFields, resolve } from '../services/record-access.js';
 import type { SnapshotPart } from '../services/snapshots.js';
-import { SCORE_EVENTS, SCORE_OPS, ScoreError, cleanModel, labelRank, scoreFrom, type ScoreModel, type ScoreRule } from '../services/lead-scoring.js';
+import { SCORE_EVENTS, SCORE_OPS, ScoreError, cleanModel, describeRule, describeStored, labelRank, scoreFrom, type BreakdownItem, type ScoreModel, type ScoreRule } from '../services/lead-scoring.js';
 import type { AssociationsService } from './associations.js';
 import type { Tool } from './mcp.js';
 
@@ -117,6 +118,13 @@ export const leadScoringModule: Module = {
       return evalCondition({ ...cond, field: `contact.${rule.field}` }, { contact });
     };
 
+    /** Names of the sub-account's own fields, as a rule names them. */
+    const fieldLabelsOf = (loc: string, lang: DataLang | null = null): Record<string, string> =>
+      Object.fromEntries([
+        ...db.all('SELECT key, label FROM custom_fields WHERE location_id = ?', loc).map((f) => [`custom.${f.key}`, f.label]),
+        ...(tableExists('object_properties') ? db.all(`SELECT key, label FROM object_properties WHERE location_id = ? AND object_key = 'company'`, loc).map((p) => [`company.custom.${p.key}`, scoreText('Firma: {v0}', lang, p.label)]) : []),
+      ]);
+
     /** Recalculates scores of one model for the given contacts (all when ids is null). */
     const recompute = (loc: string, model: any, ids: string[] | null, reason: string) => {
       if (!model?.active) return 0;
@@ -134,10 +142,7 @@ export const leadScoringModule: Module = {
       if (m.decay.percent) {
         for (const ev of Object.keys(SOURCES)) for (const [cid, v] of counts(loc, ev, cids)) if (v.last && (!last.has(cid) || v.last > last.get(cid)!)) last.set(cid, v.last);
       }
-      const fieldLabels: Record<string, string> = Object.fromEntries([
-        ...db.all('SELECT key, label FROM custom_fields WHERE location_id = ?', loc).map((f) => [`custom.${f.key}`, f.label]),
-        ...(tableExists('object_properties') ? db.all(`SELECT key, label FROM object_properties WHERE location_id = ? AND object_key = 'company'`, loc).map((p) => [`company.custom.${p.key}`, `Firma: ${p.label}`]) : []),
-      ]);
+      const fieldLabels = fieldLabelsOf(loc);
       const needsCompany = m.rules.some((r) => r.field?.startsWith('company.'));
       const needsAttr = m.rules.some((r) => r.field?.startsWith('attribution.'));
       const existing = new Map(db.all(`SELECT contact_id, score, label FROM lead_scores WHERE model_id = ?${cids ? ` AND contact_id IN (${cids.map(() => '?').join(',')})` : ''}`, model.id, ...(cids ?? [])).map((r) => [r.contact_id, r]));
@@ -369,20 +374,31 @@ export const leadScoringModule: Module = {
       return { changed, ...stats(m, ctx) };
     });
 
-    const contactScores = (loc: string, cid: string) => {
+    /**
+     * What gave the points, in the web app's language: a rule without a name of its own is described again, unless it changed since
+     * the points were given (a paused model).
+     */
+    const localBreakdown = (loc: string, items: BreakdownItem[], rules: ScoreRule[], lang: DataLang) => {
+      const [stored, local] = [fieldLabelsOf(loc), fieldLabelsOf(loc, lang)];
+      return items.map((b) => {
+        const rule = rules.find((r) => r.id === b.rule);
+        return { ...b, label: rule && describeRule(rule, stored) === b.label ? describeRule(rule, local, lang) : describeStored(b.label, lang) };
+      });
+    };
+    const contactScores = (loc: string, cid: string, lang: DataLang | null) => {
       if (!db.get('SELECT id FROM contacts WHERE id = ? AND location_id = ?', cid, loc)) throw notFound('Kontakt nicht gefunden');
       const scores = parseRows(
-        db.all(`SELECT s.*, m.name AS model_name, m.is_primary, m.thresholds FROM lead_scores s JOIN lead_score_models m ON m.id = s.model_id WHERE s.contact_id = ? AND m.location_id = ? ORDER BY m.is_primary DESC, m.created_at`, cid, loc),
-        ['breakdown', 'thresholds'],
-      ).map((s) => ({ ...s, is_primary: !!s.is_primary }));
-      const history = db.all(`SELECT h.*, m.name AS model_name FROM lead_score_history h JOIN lead_score_models m ON m.id = h.model_id WHERE h.contact_id = ? ORDER BY h.created_at DESC LIMIT 50`, cid);
+        db.all(`SELECT s.*, m.name AS model_name, m.is_primary, m.thresholds, m.rules FROM lead_scores s JOIN lead_score_models m ON m.id = s.model_id WHERE s.contact_id = ? AND m.location_id = ? ORDER BY m.is_primary DESC, m.created_at`, cid, loc),
+        ['breakdown', 'thresholds', 'rules'],
+      ).map(({ rules, ...s }) => ({ ...s, is_primary: !!s.is_primary, ...(lang ? { breakdown: localBreakdown(loc, s.breakdown, rules, lang) } : {}) }));
+      const history = db.all(`SELECT h.*, m.name AS model_name FROM lead_score_history h JOIN lead_score_models m ON m.id = h.model_id WHERE h.contact_id = ? ORDER BY h.created_at DESC LIMIT 50`, cid).map((h) => ({ ...h, reason: scoreText(h.reason, lang) }));
       return { scores, history };
     };
-    router.get('/api/lead-scoring/contacts/:id', 'location', (ctx) => contactScores(ctx.locationId, ctx.params.id));
+    router.get('/api/lead-scoring/contacts/:id', 'location', (ctx) => contactScores(ctx.locationId, ctx.params.id, dataLang(ctx.req)));
     router.post('/api/lead-scoring/contacts/:id/recalculate', 'location', (ctx) => {
       if (!db.get('SELECT id FROM contacts WHERE id = ? AND location_id = ?', ctx.params.id, ctx.locationId)) throw notFound('Kontakt nicht gefunden');
       recomputeContact(ctx.locationId, ctx.params.id, 'Manuell neu berechnet');
-      return contactScores(ctx.locationId, ctx.params.id);
+      return contactScores(ctx.locationId, ctx.params.id, dataLang(ctx.req));
     });
     /** Scores of the primary model for a list of contacts (list column). */
     router.get('/api/lead-scoring/scores', 'location', (ctx) => {

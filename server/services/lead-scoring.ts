@@ -1,3 +1,6 @@
+import type { DataLang } from '../i18n/data.js';
+import { scoreText } from '../i18n/data/lead-scoring.js';
+
 /**
  * Lead scoring like HubSpot's: points for properties (fit: contact fields, custom fields, tags,
  * source/attribution, properties of associated companies) and for engagement (opens, clicks,
@@ -143,15 +146,39 @@ const FIELD_LABELS: Record<string, string> = {
   'attribution.last_source': 'Letzte Quelle', 'attribution.first_medium': 'Erstes Medium', 'attribution.last_medium': 'Letztes Medium',
   'attribution.first_campaign': 'Erste Kampagne', 'attribution.last_campaign': 'Letzte Kampagne', 'attribution.touches': 'Besuche',
 };
-const OP_LABELS: Record<string, string> = { equals: 'ist', not_equals: 'ist nicht', contains: 'enthält', has: 'enthält', not_has: 'enthält nicht', empty: 'ist leer', not_empty: 'ist nicht leer', gt: 'größer als', lt: 'kleiner als' };
+/** What a rule says, a whole sentence per operator: {v0} is the field, {v1} the value. */
+const OP_SENTENCES: Record<string, string> = {
+  equals: '{v0} ist {v1}', not_equals: '{v0} ist nicht {v1}', contains: '{v0} enthält {v1}', has: '{v0} enthält {v1}', not_has: '{v0} enthält nicht {v1}',
+  empty: '{v0} ist leer', not_empty: '{v0} ist nicht leer', gt: '{v0} größer als {v1}', lt: '{v0} kleiner als {v1}',
+};
 
-/** Readable name of a rule when it has no own label ("Quelle ist Website", "Tag „vip“"). */
-export function describeRule(r: ScoreRule, fieldLabels: Record<string, string> = {}): string {
+/**
+ * Readable name of a rule when it has no own label ("Quelle ist Website", "Tag „vip“"), German or in the language of the web app
+ * (server/i18n/data/lead-scoring.ts).
+ */
+export function describeRule(r: ScoreRule, fieldLabels: Record<string, string> = {}, lang: DataLang | null = null): string {
   if (r.label) return r.label;
-  if (r.kind === 'event') return SCORE_EVENTS[r.event!] ?? String(r.event);
-  if (r.field === 'tag') return r.op === 'not_has' ? `ohne Tag „${r.value}“` : `Tag „${r.value}“`;
-  const f = fieldLabels[r.field!] ?? FIELD_LABELS[r.field!] ?? r.field!.replace(/^(company\.)?custom\./, (m) => (m.startsWith('company') ? 'Firma: ' : ''));
-  return `${f} ${OP_LABELS[r.op!] ?? r.op}${['empty', 'not_empty'].includes(r.op!) ? '' : ` ${r.value ?? ''}`}`.trim();
+  if (r.kind === 'event') return scoreText(SCORE_EVENTS[r.event!] ?? String(r.event), lang);
+  if (r.field === 'tag') return scoreText(r.op === 'not_has' ? 'ohne Tag „{v0}“' : 'Tag „{v0}“', lang, r.value);
+  const known = FIELD_LABELS[r.field!];
+  const own = /^(company\.)?custom\.(.*)$/.exec(r.field!);
+  const f = fieldLabels[r.field!] ?? (known ? scoreText(known, lang) : own ? (own[1] ? scoreText('Firma: {v0}', lang, own[2]) : own[2]) : r.field!);
+  return scoreText(OP_SENTENCES[r.op!] ?? `{v0} ${r.op} {v1}`, lang, f, r.value).trim();
+}
+
+/** The part of a sentence that is always the same. */
+const fixed = (sentence: string) => sentence.replace(/\{v\d\}/g, '');
+/** Longest first: "ist nicht leer" is not "ist nicht" with the value "leer". */
+const byLength = (texts: string[]) => [...new Set(texts)].sort((a, b) => fixed(b).length - fixed(a).length);
+const FIELDS_BY_LENGTH = byLength(Object.values(FIELD_LABELS));
+const SENTENCES_BY_LENGTH = byLength(Object.values(OP_SENTENCES));
+
+/** A stored description ("Telefon ist leer") in the language of the web app, for a rule that was changed or deleted since. */
+export function describeStored(label: string, lang: DataLang | null): string {
+  const field = FIELDS_BY_LENGTH.find((f) => label.startsWith(`${f} `));
+  const rest = label.slice(field?.length ?? 0);
+  const sentence = field && SENTENCES_BY_LENGTH.find((s) => (s.endsWith('{v1}') ? rest.startsWith(fixed(s)) : rest === fixed(s)));
+  return field && sentence ? scoreText(sentence, lang, scoreText(field, lang), rest.slice(fixed(sentence).length)) : scoreText(label, lang);
 }
 
 /**

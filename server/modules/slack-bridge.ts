@@ -4,6 +4,8 @@ import { now } from '../core/util.js';
 import { channelSend } from './channels.js';
 import { channelFetch, deleteAccount, firstSeen, getAccount, header, noteError, noteWebhook, saveAccount, type ChannelAccount } from '../services/channel-kit.js';
 import { contactName, getContact } from '../services/contacts.js';
+import { dataLang } from '../i18n/data.js';
+import { localizeTest } from '../i18n/data/channels.js';
 import { BOT_TOKEN, CHANNEL_ID, SIGNING_SECRET, fromSlack, isSlackWebhook, slackCall, slackEscape, slackQuote, verifySlack } from '../services/slack.js';
 
 /**
@@ -214,7 +216,7 @@ export const slackBridgeModule: Module = {
         throw new HttpError(502, (e as Error).message);
       }
       noteError(app, ctx.locationId, CH, null);
-      return { ok: true, info: mode(a) === 'webhook' ? 'Testnachricht gesendet' : `Testnachricht in ${a.config.channel}${a.info.team ? ` (${a.info.team})` : ''} gesendet` };
+      return localizeTest({ ok: true, info: mode(a) === 'webhook' ? 'Testnachricht gesendet' : `Testnachricht in ${a.config.channel}${a.info.team ? ` (${a.info.team})` : ''} gesendet` }, dataLang(ctx.req));
     });
 
     app.services.catalogExtra = [

@@ -493,4 +493,5 @@ export default {
   Dokumente: 'Documents',
   'Wiki-Seiten': 'Wiki pages',
   'Links': 'links',
+  'Wiki': 'Wiki',
 } satisfies Catalog;

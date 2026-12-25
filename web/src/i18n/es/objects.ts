@@ -289,4 +289,9 @@ export default {
   'Deal': 'Deal',
   ' anlegen.': '.',
   'hochgeladen': 'subido',
+  'schlüssel': 'clave',
+  'interner name': 'nombre interno',
+  'muster.de': 'ejemplo.com',
+  'vertragsende': 'vencimiento',
+  '{n} Kontakte': { one: '{n} contacto', other: '{n} contactos' },
 } satisfies Catalog;

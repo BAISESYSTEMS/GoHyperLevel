@@ -40,7 +40,7 @@ function useMailReturn(onOk: () => void) {
     if (state === 'ok') {
       toast(tx('Postfach verbunden – der Abgleich läuft'));
       onOk();
-    } else toastError(q.get('msg') || 'Verbinden fehlgeschlagen');
+    } else toastError(q.get('msg') || tx('Verbinden fehlgeschlagen'));
     history.replaceState(null, '', location.pathname);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -140,7 +140,7 @@ export function MailboxSettings() {
           </Field>
           {f.provider === 'microsoft' && (
             <Field label={tx('Gemeinsames Postfach (optional)')} hint={tx('Adresse eines Shared Mailbox; du meldest dich mit deinem Konto an, das Zugriff darauf hat.')}>
-              <Input value={f.shared} onChange={(v) => setF({ ...f, shared: v })} placeholder="team@firma.de" />
+              <Input value={f.shared} onChange={(v) => setF({ ...f, shared: v })} placeholder={tx('team@firma.de')} />
             </Field>
           )}
         </div>
@@ -274,7 +274,7 @@ function MailboxEditor({ mb, locations, push, onClose, onChanged }: { mb: any; l
         </Field>
         <Field label={tx('Abgleich-Zeitraum')} hint={tx('So weit zurück wird beim ersten Mal gelesen (und nach einer Änderung neu).')}>
           <div data-tour="mailbox-window">
-            <Select value={f.window_days} onChange={(v) => setF({ ...f, window_days: v })} options={[['30', '30 Tage'], ['90', '90 Tage'], ['180', '180 Tage'], ['365', tx('1 Jahr')]]} />
+            <Select value={f.window_days} onChange={(v) => setF({ ...f, window_days: v })} options={[...['30', '90', '180'].map((n) => [n, tx.plural(Number(n), { one: '{n} Tag', other: '{n} Tage' })] as [string, string]), ['365', tx('1 Jahr')]]} />
           </div>
         </Field>
       </div>
@@ -336,7 +336,7 @@ function MailboxEditor({ mb, locations, push, onClose, onChanged }: { mb: any; l
             {tx('+ Regel')}
           </button>
           <Field label={tx('Alles andere')}>
-            <Select value={f.default_location_id} onChange={(v) => setF({ ...f, default_location_id: v })} options={locations.map((l) => [l.id, `in „${l.name}“ ablegen`] as [string, string])} placeholder={tx('Nicht importieren')} />
+            <Select value={f.default_location_id} onChange={(v) => setF({ ...f, default_location_id: v })} options={locations.map((l) => [l.id, tx('in „{name}“ ablegen', { name: l.name })] as [string, string])} placeholder={tx('Nicht importieren')} />
           </Field>
         </>
       )}
@@ -410,10 +410,10 @@ export function MailboxAgencyCard() {
             {tx('Gmail → Pub/Sub')} {d.gmail.ready ? <Badge tone="green">{tx('Thema eingetragen')}</Badge> : <Badge>{tx('aus')}</Badge>} {d.active.gmail ? <Badge tone="blue">{d.active.gmail} {tx('aktiv')}</Badge> : null}
           </h3>
           <Field label={tx('Pub/Sub-Thema')} hint={tx('projects/<projekt>/topics/<name> – Google-Konto gmail-api-push@system.gserviceaccount.com braucht dort die Rolle „Pub/Sub-Publisher“.')}>
-            <Input value={f.gmail_topic} onChange={(v) => setF({ ...f, gmail_topic: v })} placeholder="projects/mein-projekt/topics/gmail-push" />
+            <Input value={f.gmail_topic} onChange={(v) => setF({ ...f, gmail_topic: v })} placeholder={tx('projects/mein-projekt/topics/gmail-push')} />
           </Field>
           <Field label={tx('Dienstkonto der Push-Subscription')} hint={tx('Pub/Sub signiert jeden Aufruf mit einem OpenID-Token dieses Dienstkontos; nur dann wird er per Token akzeptiert.')}>
-            <Input value={f.service_account} onChange={(v) => setF({ ...f, service_account: v })} placeholder="push@mein-projekt.iam.gserviceaccount.com" />
+            <Input value={f.service_account} onChange={(v) => setF({ ...f, service_account: v })} placeholder={tx('push@mein-projekt.iam.gserviceaccount.com')} />
           </Field>
           <Field label={tx('Zielgruppe (audience), optional')} hint={tx('Leer = {endpoint_url}', { endpoint_url: String(d.gmail.endpoint_url) })}>
             <Input value={f.audience} onChange={(v) => setF({ ...f, audience: v })} />
@@ -438,7 +438,7 @@ export function MailboxAgencyCard() {
               </Field>
             </>
           ) : (
-            <p className="muted small">{d.graph.reason}</p>
+            <p className="muted small">{tx(d.graph.reason)}</p>
           )}
         </div>
       </div>

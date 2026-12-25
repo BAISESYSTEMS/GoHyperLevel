@@ -90,7 +90,6 @@ export default {
   '– der Raum-Modus ist deshalb an.': '– dlatego tryb przestrzenny jest włączony.',
   'WebXR-Sitzung:': 'Sesja WebXR:',
   'wird geprüft …': 'trwa sprawdzanie …',
-  'möglich': 'możliwa',
   'nicht verfügbar – Boards und Canvas zeigen die 3D-Vorschau im Browser': 'niedostępna – tablice i kanwa pokazują podgląd 3D w przeglądarce',
   '(dieser Browser kann auch kein WebGL2)': '(ta przeglądarka nie obsługuje też WebGL2)',
   'Arbeitsfläche öffnen': 'Otwórz obszar roboczy',

@@ -197,7 +197,7 @@ function PlanEditor({ plan, settings, onClose, onSaved }: { plan?: any; settings
   const markup = f.markup_percent === '' ? settings.markup_percent : Number(f.markup_percent);
   const resale = (k: string) => {
     const c = (settings.unit_cost?.[k] ?? 0) * (1 + markup / 100);
-    return c >= 1 ? `${c.toFixed(2).replace('.', ',')} ct` : `${(c * 10).toFixed(2).replace('.', ',')} € je 1.000`;
+    return c >= 1 ? `${c.toFixed(2).replace('.', ',')} ct` : t('{amount} € je 1.000', { amount: (c * 10).toFixed(2).replace('.', ',') });
   };
   return (
     <Modal
@@ -445,7 +445,7 @@ function AccountEditor({ row, plans, onClose, onSaved }: { row: any; plans: any[
                   {t('Speichern')}
                 </button>
                 {sub && (
-                  <button className="btn ghost" disabled={busy} onClick={() => confirmAsk(t('Tarif entfernen? Dann gelten keine Limits mehr.')) && run(() => api.del(`/api/saas/locations/${row.location_id}`), 'Tarif entfernt')}>
+                  <button className="btn ghost" disabled={busy} onClick={() => confirmAsk(t('Tarif entfernen? Dann gelten keine Limits mehr.')) && run(() => api.del(`/api/saas/locations/${row.location_id}`), t('Tarif entfernt'))}>
                     {t('Tarif entfernen')}
                   </button>
                 )}
@@ -454,13 +454,13 @@ function AccountEditor({ row, plans, onClose, onSaved }: { row: any; plans: any[
           ) : (
             <>
               <Field label={t('E-Mail des Kunden')} hint={t('füllt Stripe Checkout vor')}>
-                <Input type="email" value={f.email} onChange={(v) => setF({ ...f, email: v })} placeholder="kunde@firma.de" />
+                <Input type="email" value={f.email} onChange={(v) => setF({ ...f, email: v })} placeholder={t('kunde@firma.de')} />
               </Field>
               <button
                 className="btn"
                 disabled={busy || !f.plan_id}
                 onClick={async () => {
-                  const r = await run(() => api.post(`/api/saas/locations/${row.location_id}/checkout`, { plan_id: f.plan_id, interval: iv, email: f.email }), 'Link erstellt', false);
+                  const r = await run(() => api.post(`/api/saas/locations/${row.location_id}/checkout`, { plan_id: f.plan_id, interval: iv, email: f.email }), t('Link erstellt'), false);
                   if (r?.url) setLink(r.url);
                 }}
               >

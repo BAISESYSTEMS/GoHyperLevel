@@ -63,7 +63,7 @@ export function Social({ tab = 'calendar' }: { tab?: string }) {
   if (!s.configured)
     return (
       <>
-        <PageHead title="Social Planner" />
+        <PageHead title={t('Social Planner')} />
         <Empty action={admin ? <button className="btn" onClick={() => navigate('agency/integrations')}>{t('Jetzt verbinden')}</button> : undefined}>
           {admin ? t('Verbinde zuerst deine Postiz-Instanz unter Agentur → Integrationen.') : t('Der Social Planner ist noch nicht eingerichtet – deine Agentur schaltet ihn frei.')} {admin && <SignupLink id="postiz" />}
         </Empty>
@@ -72,7 +72,7 @@ export function Social({ tab = 'calendar' }: { tab?: string }) {
   const reload = () => (setRefresh((n) => n + 1), info.reload());
   return (
     <>
-      <PageHead title="Social Planner" sub={t('Posts für alle Kanäle planen – an einem Ort')}>
+      <PageHead title={t('Social Planner')} sub={t('Posts für alle Kanäle planen – an einem Ort')}>
         <button className="btn secondary" data-tour="social-connect" onClick={() => setConnect(true)}>
           {t('+ Kanal verbinden')}
         </button>

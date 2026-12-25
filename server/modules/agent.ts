@@ -13,7 +13,7 @@ import { lastAnswer, resumeLoop, runLoop, systemPrompt, type AgentConfig, type A
 import { MODES, agentForbidden, argsHash, type Klass, type Mode } from '../services/agent-safety.js';
 import { ROUTE_RE, externalTools, makeCaller, toolCatalog, toolsFor, withExternal, type AgentTool, type MemoryNote, type UiContext } from '../services/agent-tools.js';
 import { resolveRecord, routeRecord } from '../services/agent-context.js';
-import { dataLang, dataText } from '../i18n/data.js';
+import { dataLang, dataText, localizeErrors } from '../i18n/data.js';
 import { AGENT_TEXTS } from '../i18n/data/agent.js';
 import { PURPOSES } from './ai-assistant.js';
 
@@ -903,7 +903,7 @@ export const agentModule: Module = {
         token_limit: s.monthly_token_limit,
         by_agent: byAgent.map((a) => ({ agent_id: a.agent_id, name: a.agent_id ? (app.services.agentDefs?.name?.(a.agent_id) ?? dataText('Gelöschter Agent', dataLang(ctx.req), AGENT_TEXTS)) : DEFAULT_AGENT.name, runs: a.runs, cost_usd: (a.cost ?? 0) / 1e6, tokens: a.tokens ?? 0 })),
         by_user: byUser.map((a) => ({ user_id: a.user_id, name: a.name ?? '–', runs: a.runs, cost_usd: (a.cost ?? 0) / 1e6 })),
-        recent: recent.map((r) => ({ ...r, cost_usd: r.cost_micros / 1e6, agent: r.agent_id ? (app.services.agentDefs?.name?.(r.agent_id) ?? '–') : DEFAULT_AGENT.name })),
+        recent: localizeErrors(recent, dataLang(ctx.req)).map((r) => ({ ...r, cost_usd: r.cost_micros / 1e6, agent: r.agent_id ? (app.services.agentDefs?.name?.(r.agent_id) ?? '–') : DEFAULT_AGENT.name })),
       };
     });
 

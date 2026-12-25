@@ -60,7 +60,7 @@ export function BoardList({ tab }: { tab: 'boards' | 'vorlagen' }) {
   return (
     <div className="bd-list-page" data-tour="boards-page">
       <PageHead
-        title="Boards"
+        title={t('Boards')}
         sub={t('Software, die sich an dich anpasst. Nicht andersrum. Setze dir aus Bausteinen deine Arbeitsfläche zusammen – per Ziehen oder per Wunsch.')}
       >
         <button type="button" className="btn" onClick={() => setCreating(true)} data-tour="board-new">

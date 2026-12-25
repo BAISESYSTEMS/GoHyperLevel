@@ -88,7 +88,7 @@ export default {
   'Zeitzone: {tz}': 'Saat dilimi: {tz}',
   '{tz} übernehmen': 'Uygula: {tz}',
   'Nächster Check-in frühestens: {when}': 'Sonraki check-in en erken: {when}',
-  'Aufs Handy: Push unter Einstellungen → Mein Konto einschalten (Art „Check-ins des Companions“).': 'Telefonunuzda almak için: Ayarlar → Hesabım altında anlık bildirimleri açın (tür: “Check-ins des Companions”).',
+  'Aufs Handy: Push unter Einstellungen → Mein Konto einschalten (Art „Check-ins des Companions“).': 'Telefonunuzda almak için: Ayarlar → Hesabım altında anlık bildirimleri açın (tür: “Companion check-in\'leri”).',
   'Wird erstellt …': 'Oluşturuluyor …',
   'Check-in jetzt ausprobieren': 'Check-in\'i şimdi dene',
   'Verlauf (30 Tage)': 'Geçmiş (30 gün)',
@@ -211,4 +211,5 @@ export default {
   'Wochenbilanz von {name}': '{name} haftalık değerlendirmesi',
   'Wachstums-Briefing von {name}': '{name} büyüme brifingi',
   'Chancen und Risiken': 'Fırsatlar ve riskler',
+  'Der KI-Assistent ist aus.': 'AI asistanı kapalı.',
 } satisfies Catalog;

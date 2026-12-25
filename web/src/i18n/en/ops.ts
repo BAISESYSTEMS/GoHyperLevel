@@ -139,4 +139,12 @@ export default {
   'Noch keine Meldungen.': 'No notices yet.',
   Eingang: 'Received',
   Adresse: 'Address',
+  'Phishing / Abgreifen von Zugangsdaten': 'Phishing / stealing credentials',
+  'Spam / unerwünschte Werbung': 'Spam / unwanted advertising',
+  'Schadsoftware': 'Malware',
+  'Betrug / Fake-Shop': 'Fraud / fake shop',
+  'Urheber- oder Markenrecht': 'Copyright or trademark',
+  'Persönlichkeitsrecht / Datenschutz': 'Personality rights / privacy',
+  'Hassrede / strafbare Inhalte': 'Hate speech / illegal content',
+  'Darstellung von Kindesmissbrauch': 'Child sexual abuse material',
 } satisfies Catalog;

@@ -77,4 +77,5 @@ export default {
   'Weiter zur Anmeldung': 'Girişe devam et',
   'Plattform': 'Platform',
   'Du meldest dich direkt bei der Plattform an. Der neue Kanal gehört danach automatisch zu diesem Sub-Account.': 'Doğrudan platformda giriş yaparsınız. Yeni kanal ardından otomatik olarak bu alt hesaba ait olur.',
+  'Social Planner': 'Social Planner',
 } satisfies Catalog;

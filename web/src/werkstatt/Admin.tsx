@@ -304,14 +304,14 @@ export function PolicyTab() {
       <div className="card">
         <h3>{t('Kernfeatures (Stufe 3)')}</h3>
         <div className="row">
-          <Field label={t('GitHub-Repository')} hint="besitzer/name">
+          <Field label={t('GitHub-Repository')} hint={t('besitzer/name')}>
             <Input value={p.core.repo} onChange={(v) => set({ core: { ...p.core, repo: v } })} placeholder="acme/gohigh" />
           </Field>
           <Field label={t('Coding-Agent')}>
             <Select value={p.core.agent} onChange={(v) => set({ core: { ...p.core, agent: v as 'codex' | 'claude' } })} options={[['codex', '@codex'], ['claude', '@claude']]} />
           </Field>
           <Field label={t('Sub-Account mit GitHub-Zugang')} hint={t('Einstellungen → KI-Werkzeuge → GitHub')}>
-            <Select value={p.core.location_id} onChange={(v) => set({ core: { ...p.core, location_id: v } })} options={l.data.locations.map((x) => [x.id, x.name] as [string, string])} placeholder="automatisch" />
+            <Select value={p.core.location_id} onChange={(v) => set({ core: { ...p.core, location_id: v } })} options={l.data.locations.map((x) => [x.id, x.name] as [string, string])} placeholder={t('automatisch')} />
           </Field>
         </div>
       </div>
@@ -410,7 +410,7 @@ export function FlagsTab() {
                     <div className="muted small">{f.description}</div>
                   </td>
                   <td>
-                    {d.stages.find(([k]) => k === f.stage)?.[1] ?? f.stage}
+                    {t(d.stages.find(([k]) => k === f.stage)?.[1] ?? f.stage)}
                     {f.stage === 'percent' && ` · ${f.percent} %`}
                     {d.pro_stages?.includes(f.stage) && <ProMark />}
                     <div className="muted small">
@@ -485,14 +485,14 @@ function FlagModal({ flag, data, onClose, onDone }: { flag?: Flag; data: FlagDat
     >
       {!flag && (
         <Field label={t('Name')} hint={t('a–z, 0–9, Punkt, Unterstrich, Bindestrich')}>
-          <Input value={name} onChange={setName} placeholder="core.mein-feature" />
+          <Input value={name} onChange={setName} placeholder={t('core.mein-feature')} />
         </Field>
       )}
       <Field label={t('Beschreibung')}>
         <Input value={desc} onChange={setDesc} />
       </Field>
       <Field label={t('Stufe')} hint={t('Jede Stufe schließt die davor ein.')}>
-        <Select value={stage} onChange={setStage} options={data.stages.map(([k, l]) => [k, data.pro_stages?.includes(k) ? `${l} (Pro)` : l] as [string, string])} />
+        <Select value={stage} onChange={setStage} options={data.stages.map(([k, l]) => [k, data.pro_stages?.includes(k) ? `${t(l)} (Pro)` : t(l)] as [string, string])} />
         {data.pro_stages?.includes(stage) && data.license && !data.license.pro && <p className="muted small">{t('Der Rollout nach Prozent ist eine Pro-Funktion – dafür fehlt hier die Lizenz.')}</p>}
       </Field>
       {stage === 'percent' && (
@@ -613,7 +613,7 @@ function CoreCard({ r, onChange }: { r: CoreRow; onChange: () => void }) {
           <Field label={t('Wenn ausgeliefert')}>
             <Select value={action} onChange={setAction} options={[['migrate', t('Plugin ausschalten, Daten behalten')], ['retire', t('Plugin und Installationen entfernen')]]} />
           </Field>
-          <button className="btn secondary small" onClick={() => run(() => api.put(`/api/werkstatt/core/${r.id}`, { target_version: target, core_action: action }), 'Gespeichert')}>
+          <button className="btn secondary small" onClick={() => run(() => api.put(`/api/werkstatt/core/${r.id}`, { target_version: target, core_action: action }), t('Gespeichert'))}>
             {t('Speichern')}
           </button>
         </div>
@@ -633,7 +633,7 @@ function CoreCard({ r, onChange }: { r: CoreRow; onChange: () => void }) {
           </button>
         )}
         {r.issue_number && r.status !== 'shipped' && (
-          <button className="btn secondary small" onClick={() => run(() => api.post(`/api/werkstatt/core/${r.id}/refresh`), 'Status aktualisiert')}>
+          <button className="btn secondary small" onClick={() => run(() => api.post(`/api/werkstatt/core/${r.id}/refresh`), t('Status aktualisiert'))}>
             {t('Status prüfen')}
           </button>
         )}
@@ -642,7 +642,7 @@ function CoreCard({ r, onChange }: { r: CoreRow; onChange: () => void }) {
             {t('Als ausgeliefert markieren')}
           </button>
         )}
-        <button className="btn ghost small" onClick={() => confirmAsk(t('Vorschlag entfernen?')) && run(() => api.del(`/api/werkstatt/core/${r.id}`), 'Entfernt')}>
+        <button className="btn ghost small" onClick={() => confirmAsk(t('Vorschlag entfernen?')) && run(() => api.del(`/api/werkstatt/core/${r.id}`), t('Entfernt'))}>
           {t('Entfernen')}
         </button>
       </div>
@@ -721,7 +721,7 @@ export function CoreProposalModal({ plugin, onClose, onDone }: { plugin: { id: s
         <Field label={t('Coding-Agent')}>
           <Select value={agent} onChange={setAgent} options={[['codex', '@codex'], ['claude', '@claude']]} placeholder={t('Standard ({v0})', { v0: d?.agent === 'claude' ? '@claude' : '@codex' })} />
         </Field>
-        <Field label={t('Repository')} hint="besitzer/name">
+        <Field label={t('Repository')} hint={t('besitzer/name')}>
           <Input value={repo} onChange={setRepo} placeholder={d?.repo || t('aus der Richtlinie')} />
         </Field>
       </div>

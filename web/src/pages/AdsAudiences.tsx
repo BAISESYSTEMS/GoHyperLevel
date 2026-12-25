@@ -335,13 +335,13 @@ export function AdsLeads() {
                 </button>
               ) : (
                 <>
-                  <button className="btn secondary" disabled={busy || !tags} onClick={() => run(() => api.put('/api/ads/leads/settings', { tags }), 'Gespeichert')}>
+                  <button className="btn secondary" disabled={busy || !tags} onClick={() => run(() => api.put('/api/ads/leads/settings', { tags }), t('Gespeichert'))}>
                     {t('Tags speichern')}
                   </button>
-                  <button className="btn secondary" disabled={busy} onClick={() => run(() => api.post('/api/ads/leads/poll', {}), 'Abgeholt')}>
+                  <button className="btn secondary" disabled={busy} onClick={() => run(() => api.post('/api/ads/leads/poll', {}), t('Abgeholt'))}>
                     <Icon name="refresh" /> {t('Jetzt abholen')}
                   </button>
-                  <button className="btn ghost" disabled={busy} onClick={() => confirmAsk(t('Lead-Import ausschalten?')) && run(() => api.post('/api/ads/leads/disable', {}), 'Ausgeschaltet')}>
+                  <button className="btn ghost" disabled={busy} onClick={() => confirmAsk(t('Lead-Import ausschalten?')) && run(() => api.post('/api/ads/leads/disable', {}), t('Ausgeschaltet'))}>
                     {t('Ausschalten')}
                   </button>
                 </>
