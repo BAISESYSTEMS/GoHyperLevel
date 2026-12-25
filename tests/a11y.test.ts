@@ -74,6 +74,21 @@ function exprKind(e: ts.Expression): Kind {
 }
 
 describe('accessibility in the code', () => {
+  it('the project switcher includes its visible name and the localized action in its accessible name', () => {
+    const { sf } = FILES.find(({ rel }) => rel === 'web/src/nav.tsx')!;
+    const labels: string[] = [];
+    eachElement(sf, (button) => {
+      if (button.tagName.getText() !== 'button') return;
+      const attr = (name: string) => button.attributes.properties.find(
+        (a): a is ts.JsxAttribute => ts.isJsxAttribute(a) && a.name.getText() === name,
+      )?.initializer?.getText();
+      if (attr('className') === '"switcher-btn"') labels.push(attr('aria-label') ?? '');
+    });
+    expect(labels).toHaveLength(1);
+    expect(labels[0]).toContain('cur.name');
+    expect(labels[0]).toContain("t('Projekt wechseln')");
+  });
+
   it('every icon-only button has a name (aria-label or title)', () => {
     const bad: string[] = [];
     for (const { rel, sf } of FILES)

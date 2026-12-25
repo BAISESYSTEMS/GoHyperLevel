@@ -116,6 +116,11 @@ try {
 
     // --- the bell's panel is empty (nothing to focus) and still closes with Esc ----------------------------------------------------
     await goto(page, loc, 'dashboard');
+    const switcher = page.locator('.switcher-btn');
+    const project = await switcher.locator('.switcher-name').innerText();
+    check('project switcher announces its visible project and action',
+      !!project && await page.getByRole('button', { name: project + ' — Projekt wechseln', exact: true }).isVisible());
+
     const bell = page.locator('button.pm-bell');
     await bell.waitFor({ timeout: 15000 });
     await bell.click();

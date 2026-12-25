@@ -6,6 +6,9 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
 
 ## [Unreleased]
 
+### Fixed
+- The project switcher now announces the current project name alongside the localized action.
+
 ## [1.1.1] – 2026-12-24
 
 ### Added
