@@ -148,6 +148,30 @@ try {
     await page.locator('.chan-chip').first().waitFor({ timeout: 15000 });
     const chips = await small('.chan-chip');
     check('inbox channel chips are at least 44 px on a phone', !chips.length, chips.join(', '));
+
+    // A partly visible button can be activated even when its outline and label are clipped.
+    const views = page.locator('.tx-rail .tx-view');
+    await views.first().waitFor({ state: 'visible' });
+    const count = await views.count();
+    await views.first().focus();
+    for (const key of ['Tab', 'Shift+Tab']) {
+      const clipped = [];
+      for (let i = 1; i < count; i++) {
+        await page.keyboard.press(key);
+        const index = key === 'Tab' ? i : count - 1 - i;
+        const visible = await views.nth(index).evaluate((button) => {
+          const box = button.getBoundingClientRect();
+          const rail = button.parentElement.getBoundingClientRect();
+          const tabs = document.querySelector('.tabbar')?.getBoundingClientRect();
+          const bottom = tabs?.height ? tabs.top : innerHeight;
+          return button === document.activeElement && box.left >= rail.left + 4 && box.right <= rail.right - 4
+            && box.top >= rail.top + 4 && box.bottom <= Math.min(rail.bottom, bottom) - 4;
+        });
+        if (!visible) clipped.push(index);
+      }
+      check('Inbox views keep their focus outline visible with ' + key, count > 1 && !clipped.length, clipped.join(', '));
+    }
+
     await goto(page, loc, 'companies');
     await page.locator('.th-sort').first().waitFor({ timeout: 15000 });
     const heads = await small('.th-sort');

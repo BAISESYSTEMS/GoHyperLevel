@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import './teamtools.css';
+import { viewOffset } from './inboxFocus';
 import { Icon, type IconName } from '../icons';
 import { api, currentLocation, dt } from '../api';
 import { Modal, act, confirmAsk, toast, useLoad } from '../ui';
@@ -261,13 +262,49 @@ export function useTeamInbox(sel: string, reloadList: () => void, reloadThread: 
 
 // --- the view rail ------------------------------------------------------------------------------------------------
 
+function revealView(button: HTMLElement) {
+  const rail = button.parentElement;
+  if (!rail) return;
+  const bounds = rail.getBoundingClientRect();
+  const item = button.getBoundingClientRect();
+  if (rail.scrollWidth > rail.clientWidth) rail.scrollLeft += viewOffset(item.left, item.right, bounds.left, bounds.right);
+  if (rail.scrollHeight > rail.clientHeight) rail.scrollTop += viewOffset(item.top, item.bottom, bounds.top, bounds.bottom);
+
+  // The header can grow after focus. Only move the page for the currently focused filter.
+  const main = rail.closest<HTMLElement>('.main');
+  if (main && button === document.activeElement) {
+    const top = main.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0;
+    const tabs = main.querySelector('.tabbar')?.getBoundingClientRect();
+    const bottom = tabs?.height ? tabs.top : main.getBoundingClientRect().bottom;
+    const visible = button.getBoundingClientRect();
+    main.scrollTop += viewOffset(visible.top, visible.bottom, top, bottom);
+  }
+}
+
 export function ViewRail({ value, onChange, counts, meta }: { value: string; onChange: (v: string) => void; counts: Record<string, number>; meta?: InboxMeta }) {
   const t = useT('inbox');
   const label = (k: string) => t(meta?.views.find(([v]) => v === k)?.[1] ?? FALLBACK_LABEL[k] ?? k);
+  const railRef = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const update = () => {
+      const target = rail.querySelector<HTMLElement>('.tx-view:focus') ?? rail.querySelector<HTMLElement>('.tx-view.on');
+      if (target) revealView(target);
+    };
+    update();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(update);
+    observer.observe(rail);
+    const main = rail.closest('.main');
+    main?.querySelectorAll(':scope > .topbar, :scope > .content, :scope > .tabbar').forEach(el => observer.observe(el));
+    for (const button of rail.children) observer.observe(button);
+    return () => observer.disconnect();
+  }, [value]);
   return (
-    <nav className="tx-rail" aria-label={t('Ansichten')} data-tour="inbox-views">
+    <nav ref={railRef} className="tx-rail" aria-label={t('Ansichten')} data-tour="inbox-views">
       {VIEW_ORDER.map(([k, icon]) => (
-        <button key={k} className={`tx-view${value === k ? ' on' : ''}`} onClick={() => onChange(k)} aria-current={value === k ? 'true' : undefined} data-view={k}>
+        <button key={k} className={`tx-view${value === k ? ' on' : ''}`} onFocus={e => revealView(e.currentTarget)} onClick={() => onChange(k)} aria-current={value === k ? 'true' : undefined} data-view={k}>
           <Icon name={icon} size={18} />
           <span className="tx-view-label">{label(k)}</span>
           {k !== 'all' && counts[k] > 0 && <span className={`tx-count${k === 'sla' ? ' hot' : ''}`}>{counts[k]}</span>}
