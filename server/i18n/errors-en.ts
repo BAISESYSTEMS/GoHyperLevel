@@ -4780,6 +4780,26 @@ export const ERRORS_EN: Record<string, string> = {
   "Unbekannte Sprache: {v0}": "Unknown language: {v0}",
   "Der Text ist zu lang ({v0})": "The text is too long ({v0})",
   "Übersetzung {v0}: Hinweis, Titel, Zeile mit Version {v1} oder Text fehlt": "Translation {v0}: the note, the title, the line with version {v1} or the text is missing",
+  // LeadOcean (server/services/leadocean.ts, server/modules/leadocean.ts)
+  "Das LeadOcean-Kontingent ist aufgebraucht.": "Your LeadOcean records are used up.",
+  "LeadOcean: zu viele Anfragen. Bitte in ein paar Minuten noch einmal versuchen.": "LeadOcean: too many requests. Please try again in a few minutes.",
+  "LeadOcean lehnt den API-Schlüssel ab. Bitte unter Agentur → Integrationen → Einrichtung prüfen.": "LeadOcean rejected the API key. Please check it under Agency → Integrations → Setup.",
+  "LeadOcean meldet einen Fehler ({v0}): {v1}": "LeadOcean reported an error ({v0}): {v1}",
+  "LeadOcean meldet einen Fehler ({v0}).": "LeadOcean reported an error ({v0}).",
+  "LeadOcean antwortet nicht (Zeitüberschreitung).": "LeadOcean is not answering (timeout).",
+  "LeadOcean ist gerade nicht erreichbar. Bitte später noch einmal versuchen.": "LeadOcean cannot be reached right now. Please try again later.",
+  "LeadOcean hat keine lesbare Antwort geschickt.": "LeadOcean did not send a readable answer.",
+  "Der LeadOcean-Schlüssel braucht die Rechte „enrich“ und „search“.": "The LeadOcean key needs the “enrich” and “search” permissions.",
+  "Der API-Schlüssel enthält ungültige Zeichen": "The API key contains invalid characters",
+  "LeadOcean ist noch nicht verbunden. Ein Agentur-Admin hinterlegt den API-Schlüssel unter Agentur → Integrationen → Einrichtung.": "LeadOcean is not connected yet. An agency admin adds the API key under Agency → Integrations → Setup.",
+  "Für diesen Eintrag läuft schon eine Abfrage": "A lookup is already running for this record",
+  "Zum Suchen braucht LeadOcean die E-Mail-Adresse oder das LinkedIn-Profil der Person, oder Vor- und Nachnamen mit Firma oder Webseite.": "To search, LeadOcean needs the person's email address or LinkedIn profile, or a first and last name plus a company or website.",
+  "Hier ist nichts mehr zu ergänzen: Alle Felder, die LeadOcean füllen kann, sind schon ausgefüllt.": "Nothing to add: every field LeadOcean can fill already has a value.",
+  "LeadOcean kennt mehrere passende Personen. Es wurde nichts geändert. Mit E-Mail-Adresse oder LinkedIn-Profil am Kontakt ist die Suche eindeutig.": "LeadOcean found more than one matching person, so nothing was changed. Add an email address or a LinkedIn profile to the contact to narrow it down.",
+  "LeadOcean hat zu diesem Kontakt nichts gefunden. Es wurde nichts geändert.": "LeadOcean found nothing for this contact. Nothing was changed.",
+  "LeadOcean kennt mehrere passende Firmen. Es wurde nichts geändert. Mit der Domain an der Firma ist die Suche eindeutig.": "LeadOcean found more than one matching company, so nothing was changed. Add the domain to the company to narrow it down.",
+  "LeadOcean hat zu dieser Firma nichts gefunden. Es wurde nichts geändert.": "LeadOcean found nothing for this company. Nothing was changed.",
+  "LeadOcean: {v0} Felder ergänzt{v1}": "LeadOcean: {v0} fields filled{v1}",
 };
 
 /** The English text of a German error message; unknown messages stay as they are. */

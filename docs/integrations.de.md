@@ -4,10 +4,23 @@
 
 Alles, was HubSpot-Nutzer von „Apps & Integrationen“ kennen – selbst gehostet, ohne Marketplace. Überblick mit Live-Status:
 
-- **Agentur → Integrationen → Katalog**: alle eingebauten Integrationen (Stripe, Twilio, Meta/WhatsApp, Google/Microsoft, Google-Profil, Todoist, Postiz, OpenShorts (Video-Studio), Norman, Supabase, Anthropic, Werbekonten, SMTP/IMAP, MCP) plus Zapier, Make, n8n, REST-Hooks, eingehende Webhooks und die Umzüge aus HubSpot/GHL – mit Suche, Kategorien, Status (eingerichtet / unvollständig / offen / sofort nutzbar) und Anleitung. Per-Sub-Account-Integrationen zeigen „x von y Sub-Accounts eingerichtet“. Die bisherigen Einstellungskarten liegen unter **Einrichtung**. Module ergänzen eigene Einträge samt Status-Probe über `app.services.catalogExtra` (z. B. das Video-Studio).
+- **Agentur → Integrationen → Katalog**: alle eingebauten Integrationen (Stripe, Twilio, Meta/WhatsApp, Google/Microsoft, Google-Profil, Todoist, Postiz, LeadOcean, OpenShorts (Video-Studio), Norman, Supabase, Anthropic, Werbekonten, SMTP/IMAP, MCP) plus Zapier, Make, n8n, REST-Hooks, eingehende Webhooks und die Umzüge aus HubSpot/GHL – mit Suche, Kategorien, Status (eingerichtet / unvollständig / offen / sofort nutzbar) und Anleitung. Per-Sub-Account-Integrationen zeigen „x von y Sub-Accounts eingerichtet“. Die bisherigen Einstellungskarten liegen unter **Einrichtung**. Module ergänzen eigene Einträge samt Status-Probe über `app.services.catalogExtra` (z. B. das Video-Studio).
 - **Sub-Account → Apps**: derselbe Katalog für den aktuellen Sub-Account. Kunden-Logins sehen Agentur-Einstellungen nur als „Wird von der Agentur eingerichtet“. Unter den eingebauten Integrationen erscheinen passende Apps aus **Composio** (250+ Apps mit verwalteter Anmeldung); dazu die Reiter *Composio-Apps*, *App-Ereignisse*, *KI & MCP* und *Direkt-Verbindungen* (Slack/Discord, Notion, Google Sheets) – siehe [docs/connectors.md](connectors.md).
 
 Der Status kommt aus den vorhandenen Status-Endpunkten (`GET /api/stripe`, `/api/telephony/settings`, `/api/settings/meta`, `/api/ai/settings`, `/api/ads/accounts`, `/api/agency/todoist`, …) – es wird keine externe API aufgerufen. API: `GET /api/integrations/catalog` (Sub-Account), `GET /api/agency/integrations/catalog` (nur Admins).
+
+## LeadOcean
+
+**Daten anreichern** an einem Kontakt oder einer Firma sucht genau diesen Eintrag in [LeadOcean](https://leadocean.io) und ergänzt Felder, die noch leer sind.
+
+- **Einrichtung**: Ein Agentur-Admin speichert den API-Schlüssel unter **Agentur → Integrationen → Einrichtung → LeadOcean**. Der Schlüssel braucht die Rechte `enrich` und `search`. Er wird zuerst geprüft (kostenlos), verschlüsselt gespeichert und nie wieder angezeigt.
+- **Kontakte** werden über das LinkedIn-Profil gesucht (eigenes Feld „LinkedIn“ oder das Feld Webseite), dann über die E-Mail-Adresse, dann über Vor- und Nachnamen mit Firma oder Webseite. Ergänzt werden Name, Firmen-E-Mail, Firma, Webseite, Ort, Land und, falls vorhanden, die eigenen Felder „Position“ und „LinkedIn“. Die Telefonnummer kommt nur dazu, wenn ihr Haken gesetzt ist. Nummern mit dem Vermerk „nicht anrufen“ werden übersprungen, Werbesperrlisten prüft LeadOcean aber nicht.
+- **Firmen** werden über die Domain gesucht, dann über die LinkedIn-Seite, und ohne beides über den genauen Namen (eingegrenzt durch den Ort). Ergänzt werden Domain, Branche, Größe, Webseite, PLZ, Ort, Land und Beschreibung. Straßen und Telefonnummern von Firmen hat LeadOcean nicht.
+- **Kosten**: Jede gelieferte Person oder Firma zählt im LeadOcean-Konto als ein Datensatz, E-Mail und Telefon inklusive. Meist ist das 1 Datensatz; eine Suche über den Namen kann bis zu 5 je Schritt liefern. Wird nichts gefunden, kostet es nichts.
+- Vorhandene Werte werden nie geändert. Passen mehrere Personen oder Firmen, wird nichts ergänzt. Ausgeblendete Felder werden weder ergänzt noch angezeigt, und die Änderung lässt sich rückgängig machen.
+- Jeder, der Kontakte öffnen darf, kann eine Abfrage starten; eine Grenze je Sub-Account gibt es nicht. Name, E-Mail-Adresse, Firma, Domain, Ort oder LinkedIn-Profil des Eintrags gehen an LeadOcean.
+
+API: `POST /api/contacts/:id/enrich` (`{"phone": true}` für die Nummer) und `POST /api/companies/:id/enrich`; `GET /api/leadocean/status` sagt, ob ein Schlüssel hinterlegt ist.
 
 ## REST-Hooks
 
