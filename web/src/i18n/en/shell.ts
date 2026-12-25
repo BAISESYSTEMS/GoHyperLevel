@@ -13,6 +13,7 @@ export default {
   Kalender: 'Calendar',
   Kontakte: 'Contacts',
   Firmen: 'Companies',
+  Visitenkarten: 'Business cards',
   Objekte: 'Objects',
   Opportunities: 'Opportunities',
   Vertrieb: 'Sales',

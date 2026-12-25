@@ -6,6 +6,12 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
 
 ## [Unreleased]
 
+### Added
+- **Digital business cards:** every team member makes a card in one click and shares it by link, QR code, text, email, email signature,
+  call background or NFC tag. Visitors save it to their phone contacts without an app and can send their details back; paper cards are
+  read from a photo with the sub-account's own AI. Both become one contact owned by the cardholder. Owners and admins manage the cards
+  and the look of the whole team. See [Business cards](docs/business-cards.md).
+
 ## [1.1.1] – 2026-12-24
 
 ### Added

@@ -39,6 +39,7 @@ export const DEPT_OF_ROUTE: Record<string, DeptId> = {
   calendars: 'calendar',
   contacts: 'crm',
   companies: 'crm',
+  cards: 'crm',
   objects: 'crm',
   properties: 'crm',
   opportunities: 'crm',

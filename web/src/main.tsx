@@ -133,6 +133,7 @@ const { WerkstattPage } = lazyPages(() => import('./werkstatt/Werkstatt'), 'Werk
 
 // The Canvas (editor + renderer, its own CSS) is a chunk of its own, loaded only when someone opens it.
 const { CanvasPage } = lazyPages(() => import('./canvas/CanvasPage').then((m) => ({ CanvasPage: m.default })), 'CanvasPage');
+const { BizCards } = lazyPages(() => import('./pages/BizCards'), 'BizCards');
 
 /** [route, icon, label, permission] or a group heading. The German labels are the message ids of the menu (shell catalog). */
 type NavItem = [string, IconName, string, string];
@@ -147,6 +148,7 @@ const NAV: (['group', string] | NavItem)[] = [
   ['calendars', 'calendars', 'Kalender', 'calendars'],
   ['contacts', 'contacts', 'Kontakte', 'contacts'],
   ['companies', 'company', 'Firmen', 'contacts'],
+  ['cards', 'contact', 'Visitenkarten', '*'],
   ['objects', 'objects', 'Objekte', 'contacts'],
   ['opportunities', 'opportunities', 'Opportunities', 'opportunities'],
   ['sales', 'trophy', 'Vertrieb', 'opportunities'],
@@ -217,7 +219,7 @@ const NAV_CHILDREN: Record<string, ComponentType<{ cur: string[] }>> = { objects
 /** Route → its page, to load the chunk ahead of the click (hover, idle). Page() below renders them. */
 const ROUTE_PAGES: Record<string, unknown[]> = {
   agency: [Agency], dashboard: [Dashboard], boards: [Boards], workspace: [Workspace], reports: [Reports], project: [Project], conversations: [Conversations], calls: [Calls], calendars: [Calendars],
-  contacts: [Contacts, ContactDetail], companies: [Companies], objects: [ObjectsPage], opportunities: [Opportunities], sales: [Sales], tasks: [Tasks], pm: [Pm], time: [PmTime], profit: [PmProfit], tickets: [Tickets],
+  contacts: [Contacts, ContactDetail], companies: [Companies], cards: [BizCards], objects: [ObjectsPage], opportunities: [Opportunities], sales: [Sales], tasks: [Tasks], pm: [Pm], time: [PmTime], profit: [PmProfit], tickets: [Tickets],
   'help-center': [KnowledgeBase], surveys: [Surveys], campaigns: [Campaigns], workflows: [Workflows], social: [Social], 'video-studio': [VideoStudio],
   'ki-studio': [KiStudio], 'ai-studio': [AiStudio], attribution: [Attribution], ads: [AdsManager], 'lead-scoring': [LeadScoring], funnels: [Funnels], forms: [Forms], courses: [Courses],
   community: [Community], invoices: [Invoices], contracts: [Contracts], products: [Products], affiliates: [Affiliates], calc: [Calc], webinars: [Webinars], reviews: [Reviews], 'payment-plans': [PaymentPlans], dunning: [Dunning], sepa: [Sepa], shop: [Shop], 'gift-cards': [GiftCards], quizzes: [Quizzes], 'comment-dm': [CommentDm],
@@ -300,6 +302,8 @@ function Page({ route, session }: { route: string[]; session: Session }) {
       return <MasterDetail open={!!id} className={id ? undefined : 'md-full-list'} list={<Contacts />} detail={id ? <ContactDetail id={id} /> : null} empty={t('Wähle links einen Kontakt.')} />;
     case 'companies':
       return id ? <CompanyDetail id={id} /> : <Companies />;
+    case 'cards':
+      return <BizCards />;
     case 'objects':
       return <ObjectsPage route={route.slice(1)} />;
     case 'properties':
