@@ -7,6 +7,7 @@ name: CLA
 # Since 2026-12-02 GitHub blocks pull_request_target in public repositories by default: the run ends as
 # `startup_failure`, without a job. The repository needs an active Actions policy for this file (Settings → Actions →
 # Policies) whose "Restrict events" list names every event below; an event that is missing there no longer runs.
+# GitHub refuses to re-run a blocked run, so after a change to the policy it takes a new push or pull request.
 
 on:
   issue_comment:
