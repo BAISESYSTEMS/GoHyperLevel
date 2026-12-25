@@ -40,6 +40,7 @@ const field = words(W.FIELD_WORDS);
 const actorWord = words(W.ACTOR_WORDS);
 const lostReason = words(W.LOST_WORDS);
 const invoice = words(W.INVOICE_WORDS);
+const standIn = words(W.STAND_INS);
 const sepa = words(SEPA_TEXTS);
 const mandateEnd = words({ ...W.MANDATE_WORDS, gaps: { 'Rücklastschrift {v0}: {v1}': { 1: sepa } } });
 const handoff = words({ ...W.HANDOFF_WORDS, gaps: { 'KI nicht verfügbar: {v0}': { 0: messageText }, 'KI-Antwort unbrauchbar ({v0})': { 0: messageText } } });
@@ -126,7 +127,7 @@ const INVOICES = Object.keys(ACTIVITY_TEXTS.en).flatMap((de) => {
 });
 const TEXTS: DataDict = { ...ACTIVITY_TEXTS, gaps: { ...GAPS, ...Object.fromEntries(INVOICES) } };
 /** … and with a stand-in where a name should be. */
-const NAMELESS: DataDict = { ...ACTIVITY_TEXTS, gaps: { '„{v0}“ zusammengeführt': { 0: words(W.STAND_INS) } } };
+const NAMELESS: DataDict = { ...ACTIVITY_TEXTS, gaps: { '„{v0}“ zusammengeführt': { 0: standIn } } };
 
 /** The values of a changed field are data, except in the fields the server fills with words of its own. */
 const VALUE_WORDS: Record<string, Gap> = { source, lost_reason: lostReason, dnd: field };
@@ -217,7 +218,16 @@ const companySource: Gap = (value, lang) => {
   return known === value ? source(value, lang) : known;
 };
 const checkbox = words(W.CHECKBOX_WORDS);
-const RECORDS: DataDict = { ...RECORD_TEXTS, gaps: { 'Firma angelegt ({v0})': { 0: companySource }, 'Aus {v0} ergänzt: {v1}': { 0: companySource } } };
+const RECORDS: DataDict = {
+  ...RECORD_TEXTS,
+  gaps: {
+    'Firma angelegt ({v0})': { 0: companySource },
+    'Aus {v0} ergänzt: {v1}': { 0: companySource },
+    // "Unbekannt" stands for a contact without a name, email address and phone number; the row does not tell whether somebody typed it
+    'Kontakt „{v0}“ verknüpft': { 0: standIn },
+    'Kontakt „{v0}“ entfernt': { 0: standIn },
+  },
+};
 
 const OWNER_CHANGED = 'Zuständig geändert';
 /** updateCompany and updateRecord store that many characters at most. */
