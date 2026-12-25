@@ -6,6 +6,10 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
 
 ## [Unreleased]
 
+### Fixed
+- **Contact page: no empty gap next to long notes.** With room for two columns, opportunities, follow-up and the other side boxes now sit
+  directly under the contact card instead of starting below the end of the timeline or notes.
+
 ## [1.1.1] – 2026-12-24
 
 ### Added
