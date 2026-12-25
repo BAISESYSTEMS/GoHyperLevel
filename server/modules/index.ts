@@ -336,6 +336,7 @@ import { undoToolsModule } from './undo-tools.js';
 import { cogneeModule } from './cognee.js';
 import { cogneeSyncModule } from './cognee-sync.js';
 import { cogneeToolsModule } from './cognee-tools.js';
+import { leadoceanModule } from './leadocean.js';
 import { salesModules } from './sales.js';
 import { calendarViewModules } from './calview.js';
 import { parityBookingModules } from './parity-booking.js';
@@ -712,6 +713,7 @@ export const MODULES: Module[] = [
   cogneeModule,
   cogneeSyncModule,
   cogneeToolsModule,
+  leadoceanModule,
   // Vertrieb: record-level access and teams, sequences, line items and quotes, duplicates, quotas – docs/sales.md.
   ...salesModules,
   // QR codes (PNG/SVG) for share links: booking pages, review, buy, funnel and trigger links.

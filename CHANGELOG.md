@@ -6,6 +6,12 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
 
 ## [Unreleased]
 
+### Added
+- **Enrich Data with LeadOcean:** a button on contacts and companies looks the record up in [LeadOcean](https://leadocean.io) and fills in
+  fields that are still empty (never overwrites, never guesses between two matches, can be undone). It lists what was added; the phone
+  number is only added when ticked. The API key is set under *Agency → Integrations → Setup*, checked on save, stored sealed and never
+  returned. See [Integrations](docs/integrations.md#leadocean).
+
 ## [1.1.1] – 2026-12-24
 
 ### Added

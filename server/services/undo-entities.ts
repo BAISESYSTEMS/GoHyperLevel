@@ -182,6 +182,7 @@ export function registerUndoEntities(app: App) {
   );
   const tagNotice = (b: Snapshot | null, a: Snapshot | null, ctx: Ctx) => (b && a && JSON.stringify(b.row.tags) !== JSON.stringify(a.row.tags) ? automationNotice(app, ctx.locationId, ['contact.tag_added', 'contact.tag_removed']) : undefined);
   undo.track({ method: 'PATCH', pattern: '/api/contacts/:id', entity: 'contact', notice: tagNotice });
+  undo.track({ method: 'POST', pattern: '/api/contacts/:id/enrich', entity: 'contact', action: 'update' });
   undo.track({ method: 'DELETE', pattern: '/api/contacts/:id', entity: 'contact' });
   undo.track({ method: 'POST', pattern: '/api/contacts/:id/tags', entity: 'contact', action: 'tag', notice: tagNotice });
   undo.track({
@@ -234,6 +235,7 @@ export function registerUndoEntities(app: App) {
     }),
   );
   undo.track({ method: 'PATCH', pattern: '/api/companies/:id', entity: 'company' });
+  undo.track({ method: 'POST', pattern: '/api/companies/:id/enrich', entity: 'company', action: 'update' });
   undo.track({ method: 'DELETE', pattern: '/api/companies/:id', entity: 'company' });
   undo.track({
     method: 'POST',

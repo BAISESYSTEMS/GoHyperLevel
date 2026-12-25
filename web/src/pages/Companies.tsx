@@ -27,6 +27,7 @@ import { COMPANY_COLUMNS, defaultColumns } from '../areas/easy-core';
 import '../areas/easy-core.css';
 import { SortableGrid } from '../sortable/Sortable';
 import { useT } from '../i18n';
+import { EnrichButton } from './LeadOcean';
 
 /** Firmen: list with filters, columns and saved views; company page with everything linked to it. */
 
@@ -355,6 +356,7 @@ export function CompanyDetail({ id }: { id: string }) {
           {tx('← Firmen')}
         </Link>
         <CanvasPin kind="company" id={id} name={co.name} />
+        <EnrichButton kind="company" id={id} onDone={c.reload} />
         <button className="btn secondary" data-tour="company-merge" onClick={() => setMerge(true)}>
           {tx('Zusammenführen')}
         </button>

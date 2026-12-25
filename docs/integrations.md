@@ -4,10 +4,23 @@
 
 Everything HubSpot users know from “Apps & integrations” – self-hosted, without a marketplace. Overview with live status:
 
-- **Agency → Integrations → Catalog**: all built-in integrations (Stripe, Twilio, Meta/WhatsApp, Google/Microsoft, Google profile, Todoist, Postiz, OpenShorts (video studio), Norman, Supabase, Anthropic, ad accounts, SMTP/IMAP, MCP) plus Zapier, Make, n8n, REST hooks, inbound webhooks and the Umzug migrations from HubSpot/GHL – with search, categories, status (set up / incomplete / open / ready to use) and instructions. Per-sub-account integrations show “x of y sub-accounts set up”. The former settings cards are under **Setup**. Modules add their own entries, including a status probe, through `app.services.catalogExtra` (e.g. the video studio).
+- **Agency → Integrations → Catalog**: all built-in integrations (Stripe, Twilio, Meta/WhatsApp, Google/Microsoft, Google profile, Todoist, Postiz, LeadOcean, OpenShorts (video studio), Norman, Supabase, Anthropic, ad accounts, SMTP/IMAP, MCP) plus Zapier, Make, n8n, REST hooks, inbound webhooks and the Umzug migrations from HubSpot/GHL – with search, categories, status (set up / incomplete / open / ready to use) and instructions. Per-sub-account integrations show “x of y sub-accounts set up”. The former settings cards are under **Setup**. Modules add their own entries, including a status probe, through `app.services.catalogExtra` (e.g. the video studio).
 - **Sub-account → Apps**: the same catalog for the current sub-account. Client logins see agency settings only as “Set up by the agency”. Below the built-in integrations, matching apps from **Composio** (250+ apps with managed sign-in) appear; plus the tabs *Composio apps*, *App events*, *AI & MCP* and *Direct connections* (Slack/Discord, Notion, Google Sheets) – see [docs/connectors.md](connectors.md).
 
 The status comes from the existing status endpoints (`GET /api/stripe`, `/api/telephony/settings`, `/api/settings/meta`, `/api/ai/settings`, `/api/ads/accounts`, `/api/agency/todoist`, …) – no external API is called. API: `GET /api/integrations/catalog` (sub-account), `GET /api/agency/integrations/catalog` (admins only).
+
+## LeadOcean
+
+**Enrich Data** on a contact or company page looks that one record up in [LeadOcean](https://leadocean.io) and fills in fields that are still empty.
+
+- **Setup**: an agency admin saves the API key under **Agency → Integrations → Setup → LeadOcean**. The key needs the permissions `enrich` and `search`. It is checked first (free), stored encrypted and never shown again.
+- **Contacts** are looked up by LinkedIn profile (a custom field called “LinkedIn”, or the website field), then by email address, then by first and last name plus company or website. Filled: name, work email, company, website, city, country, and the custom fields “Job title” and “LinkedIn” if they exist. The phone number is only added when its box is ticked. Numbers marked “do not call” are skipped, but LeadOcean does not check do-not-call lists.
+- **Companies** are looked up by domain, then by LinkedIn page, and without either by exact name (narrowed down by city). Filled: domain, industry, size, website, postal code, city, country and description. LeadOcean has no street addresses or phone numbers of companies.
+- **Cost**: every person or company returned counts as one record in the LeadOcean account, email and phone included. Usually that is 1 record; a search by name can return up to 5 per step. Nothing found costs nothing.
+- Existing values are never changed. If several people or companies match, nothing is filled. Hidden fields are neither filled nor shown, and the change can be undone.
+- Everyone who may open contacts can start a lookup; there is no limit per sub-account. The record's name, email address, company, domain, city or LinkedIn profile is sent to LeadOcean.
+
+API: `POST /api/contacts/:id/enrich` (`{"phone": true}` for the number) and `POST /api/companies/:id/enrich`; `GET /api/leadocean/status` says whether a key is saved.
 
 ## REST hooks
 

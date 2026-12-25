@@ -284,6 +284,7 @@ const ROUTES: [prefix: string, perm: Permission, readableByAll?: boolean][] = [
   ['/api/calc', 'payments'],
   // Relational CRM: records are contact data, schemas (types, properties, labels) are settings.
   ['/api/companies', 'contacts'],
+  ['/api/leadocean', 'contacts'],
   ['/api/objects', 'contacts'],
   ['/api/object-views', 'contacts'],
   ['/api/record-notes', 'contacts'],
