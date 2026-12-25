@@ -3,6 +3,7 @@ import { localizeRecordActivities, type RecordNames } from '../server/i18n/activ
 import * as W from '../server/i18n/data/activity-words.js';
 import { OWN_OBJECT_TEXTS, RECORD_TEXTS } from '../server/i18n/data/record-activities.js';
 import { linkText, type AssociationsService } from '../server/modules/associations.js';
+import { contactName } from '../server/services/contacts.js';
 import { CUSTOM_OBJECT_RE, STANDARD_PROPS, displayValue } from '../server/services/objects.js';
 import { callsOf, filesWith, filled, germanWords, parsed, passed, textsOf } from './i18n-german.js';
 import { newApp, type T } from './wfx-helpers.js';
@@ -91,6 +92,8 @@ describe('what the server writes', () => {
       ['opportunity.updated', 'Aus Formular: Größe ergänzt: value, custom.laufzeit', 'Added from Form: Größe: value, custom.laufzeit', 'Añadido desde Formulario: Größe: value, custom.laufzeit'],
       ['record.created', 'Prüfgerät angelegt', 'Prüfgerät created', 'Se ha creado: Prüfgerät'],
       ['association.added', 'Prüfgerät „Prüfgerät ohne Namen“ verknüpft', 'Prüfgerät “Prüfgerät without a name” associated', 'Se ha asociado: Prüfgerät «Prüfgerät sin nombre»'],
+      ['association.added', `Kontakt „${contactName({})}“ verknüpft`, 'Contact “Unknown” associated', 'Contacto «Desconocido» asociado'],
+      ['association.removed', `Kontakt „${contactName({})}“ entfernt`, 'Contact “Unknown” removed', 'Contacto «Desconocido» quitado'],
       ['association.removed', 'Kontakt „[gelöscht]“ entfernt', 'Contact “[deleted]” removed', 'Contacto «[eliminado]» quitado'],
       ['record.updated', 'Zuständig geändert', 'Owner changed', 'Responsable modificado', { changed: [] }],
       ['record.updated', 'Newsletter: – → nein · Antwort: a → b · Zuständig geändert', 'Newsletter: – → no · Antwort: a → b · Owner changed', 'Newsletter: – → no · Antwort: a → b · Responsable modificado', { changed: ['newsletter', 'antwort'] }],
@@ -149,8 +152,11 @@ describe('what people typed', () => {
       ['company.created', 'Firma angelegt (Messe Köln)', 'Company created (Messe Köln)', 'Empresa creada (Messe Köln)'],
       ['association.added', 'Kontakt „Firma“ verknüpft', 'Contact “Firma” associated', 'Contacto «Firma» asociado'],
       ['association.added', 'Firma „Firma ohne Namen“ verknüpft', 'Company “Firma ohne Namen” associated', 'Empresa «Firma ohne Namen» asociada'],
+      // only a contact goes by that word when it has no name
+      ['association.added', 'Deal „Unbekannt“ verknüpft', 'Deal “Unbekannt” associated', 'Oportunidad «Unbekannt» asociada'],
       // people called an object of their own "Kontakt", "Firma" and "Aufgabe"
       ['association.added', 'Kontakt „Anna“ verknüpft', 'Kontakt “Anna” associated', 'Se ha asociado: Kontakt «Anna»', {}, ['Kontakt']],
+      ['association.added', 'Kontakt „Unbekannt“ verknüpft', 'Kontakt “Unbekannt” associated', 'Se ha asociado: Kontakt «Unbekannt»', {}, ['Kontakt']],
       ['record.created', 'Firma angelegt', 'Firma created', 'Se ha creado: Firma', {}, ['Firma']],
       ['task.created', 'Aufgabe „Anrufen“ angelegt', 'Task “Anrufen” created', 'Tarea «Anrufen» creada', {}, ['Aufgabe']],
       // a value: typed into a text field, with separators and labels in it, of a field that is gone
@@ -194,7 +200,10 @@ describe('in the app', () => {
     device = (await post('/api/object-types', { singular: 'Prüfgerät', plural: 'Prüfgeräte', properties: [{ label: 'Geprüft', type: 'checkbox' }] })).key;
     const contact = (await post('/api/contacts', { first_name: 'Jörg', last_name: 'Groß', email: 'joerg@example.com' })).id;
     caller = (await post('/api/contacts', { phone: '+49301234567' })).id;
-    company = (await post('/api/companies', { name: 'Größe & Söhne', contact_ids: [contact, caller] })).id;
+    // some imports bring contacts without a name, an email address or a phone number
+    const nobody = (await post('/api/contacts', { first_name: 'X' })).id;
+    await t.api.patch(`/api/contacts/${nobody}`, { first_name: '' });
+    company = (await post('/api/companies', { name: 'Größe & Söhne', contact_ids: [contact, caller, nobody] })).id;
     record = (await post(`/api/objects/${device}/records`, { properties: { name: 'Müller 3' } })).id;
     await t.api.patch(`/api/companies/${company}`, { industry: 'Dach · Holz', size: '11-50', custom: { geprueft: true } });
     await post(`/api/companies/${company}/notes`, { body: 'Ruft wieder an' });
@@ -204,6 +213,7 @@ describe('in the app', () => {
     await post(`/api/objects/${device}/records/${record}/notes`, { body: 'Ruft wieder an' });
     const others: [string, string][] = [
       ['contact', contact],
+      ['contact', nobody],
       ['task', (await post('/api/tasks', { title: 'Prüfen' })).id],
       ['pm_project', (await post('/api/pm/projects', { name: 'Köln Süd' })).id],
       ['opportunity', (await post('/api/opportunities', { name: 'Dach', contact_id: contact, pipeline_id: (await t.api.get('/api/pipelines')).data[0].id })).id],
@@ -219,6 +229,7 @@ describe('in the app', () => {
     ['Firma angelegt (manuell)', 'Company created (manual)', 'Empresa creada (manual)'],
     ['Kontakt „Jörg Groß“ verknüpft', 'Contact “Jörg Groß” associated', 'Contacto «Jörg Groß» asociado'],
     ['Kontakt „+49301234567“ verknüpft', 'Contact “+49301234567” associated', 'Contacto «+49301234567» asociado'],
+    ['Kontakt „Unbekannt“ verknüpft', 'Contact “Unknown” associated', 'Contacto «Desconocido» asociado'],
     [
       'Branche: – → Dach · Holz · Größe (Mitarbeitende): – → 11-50 · Geprüft: – → ja',
       'Industry: – → Dach · Holz · Size (employees): – → 11-50 · Geprüft: – → yes',
@@ -236,6 +247,7 @@ describe('in the app', () => {
     ['Geprüft: – → ja · Zuständig geändert', 'Geprüft: – → yes · Owner changed', 'Geprüft: – → sí · Responsable modificado'],
     ['Notiz hinzugefügt', 'Note added', 'Nota añadida'],
     ['Kontakt „Jörg Groß“ verknüpft', 'Contact “Jörg Groß” associated', 'Contacto «Jörg Groß» asociado'],
+    ['Kontakt „Unbekannt“ verknüpft', 'Contact “Unknown” associated', 'Contacto «Desconocido» asociado'],
     ['Aufgabe „Prüfen“ verknüpft', 'Task “Prüfen” associated', 'Tarea «Prüfen» asociada'],
     ['Projekt (Planung) „Köln Süd“ verknüpft', 'Project (planning) “Köln Süd” associated', 'Proyecto (planificación) «Köln Süd» asociado'],
     ['Deal „Dach“ verknüpft', 'Deal “Dach” associated', 'Oportunidad «Dach» asociada'],
