@@ -201,7 +201,7 @@ export function ProjectSwitcher() {
         }}
         aria-expanded={show}
         aria-haspopup="listbox"
-        aria-label={t('Projekt wechseln')}
+        aria-label={`${cur.name} — ${t('Projekt wechseln')}`}
         title={cur.name}
       >
         <StatusDot status={cur.status} />
