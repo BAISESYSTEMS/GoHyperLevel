@@ -6,6 +6,9 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
 
 ## [Unreleased]
 
+### Fixed
+- Keyboard focus stays visible when moving through Inbox views on narrow screens and short windows.
+
 ## [1.1.1] – 2026-12-24
 
 ### Added

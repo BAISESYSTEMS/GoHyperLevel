@@ -61,7 +61,13 @@
   .inbox.tx, .inbox.tx:has(> .ai-panel) { grid-template-columns: 330px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   .inbox.tx:has(> .ai-panel) { grid-template-rows: auto minmax(0, 1fr) auto; }
   .tx-rail { grid-column: 1 / -1; flex-direction: row !important; overflow-x: auto; overflow-y: hidden; border-right: 0 !important; border-bottom: 1px solid var(--line); padding: 6px 8px !important; }
-  .tx-view { flex: none; }
+  .tx-view { flex: none; max-width: 100%; }
+  .tx-view .tx-view-label { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (max-width: 599.98px) {
+  .page-head:has(+ .inbox) { flex-wrap: wrap; }
+  .page-head:has(+ .inbox) > [data-tour="page-title"] { flex: 1 1 max-content; }
+  .page-head:has(+ .inbox) h1 { white-space: normal; overflow-wrap: anywhere; }
 }
 @media (max-width: 860px) {
   .inbox.tx, .inbox.tx:has(> .ai-panel) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
