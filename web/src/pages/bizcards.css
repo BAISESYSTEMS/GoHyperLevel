@@ -1,0 +1,111 @@
+/* Digital business cards (pages/BizCards.tsx) */
+.bc { max-width: 1180px; }
+.bc-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.bc-pills button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 99px; background: none; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.bc-pills .on { background: var(--brand); border-color: var(--brand); color: var(--on-brand, #fff); }
+.bc-pills .new { border-style: dashed; color: var(--muted); }
+.bc-cols { display: grid; grid-template-columns: minmax(300px, 420px) minmax(0, 1fr); gap: 18px; align-items: start; }
+
+.bc-card { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
+.bc-face { --b: #0e1513; --t: #eef1ef; --s: #c3cac7; background: radial-gradient(360px 320px at 100% 180px, color-mix(in srgb, var(--ac) 20%, transparent), transparent 75%), var(--b); color: var(--t); padding-bottom: 14px; }
+.bc-card.light .bc-face { --b: #fff; --t: #111827; --s: #4b5563; }
+.bc-banner { position: relative; height: 140px; overflow: hidden; background: linear-gradient(120deg, color-mix(in srgb, var(--ac) 55%, #0b1020), #0b1020); }
+.bc-banner > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bc-logo { position: absolute; left: 12px; top: 12px; width: 40px; height: 40px; border-radius: 10px; background: #eceef1; display: grid; place-items: center; }
+.bc-logo img { width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+.bc-photo { position: relative; width: 88px; height: 88px; margin: -44px 0 0 18px; padding: 4px; border: 3px solid var(--ac); border-radius: 50%; background: var(--b); }
+.bc-photo img, .bc-photo b { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: grid; place-items: center; font-size: 26px; color: var(--ac); }
+.bc-in { padding: 10px 20px 0; }
+.bc-in h2 { margin: 0; font-size: 22px; color: inherit; overflow-wrap: anywhere; }
+.bc-who { margin: 4px 0 0; font-weight: 600; color: var(--s); }
+.bc-bio { margin: 12px 0 0; color: var(--s); white-space: pre-line; }
+.bc-qr { width: min(230px, 80%); aspect-ratio: 1; margin: 18px auto 10px; border-radius: 14px; background: #fff; overflow: hidden; }
+.bc-qr img { width: 100%; height: 100%; display: block; }
+.bc-scan { margin: 0; text-align: center; font-size: 13px; color: var(--s); }
+.bc-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; border-top: 1px solid var(--line); }
+.bc-foot .btn { justify-content: center; min-height: 40px; }
+
+.bc-meet { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 12px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--text); font: inherit; text-align: start; cursor: pointer; }
+.bc-meet > span:first-of-type { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.bc-meet small { display: block; color: var(--muted); }
+.bc-all.field > select + input { margin-top: 8px; }
+.bc-del { margin-top: 10px; }
+
+.bc-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.bc-tiles button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 88px; padding: 10px 6px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); color: var(--text); font: inherit; font-size: 13px; font-weight: 600; line-height: 1.25; text-align: center; cursor: pointer; }
+.bc-tiles button:hover, .bc-meet:hover { border-color: var(--brand); }
+.bc-tiles .ico { color: var(--brand-text); }
+
+.bc-box { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.bc-box h3, .bc-newhead h3 { margin: 0; font-size: 15px; }
+.bc-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+.bc-nums div { padding: 10px 12px; border-radius: 10px; background: var(--bg); }
+.bc-nums small { display: block; color: var(--muted); }
+.bc-nums b { font-size: 22px; }
+.bc-bars { display: flex; align-items: flex-end; gap: 3px; height: 74px; margin-bottom: 8px; }
+.bc-bars i { flex: 1; height: 4px; border-radius: 3px 3px 0 0; background: var(--line); }
+.bc-bars .on { background: var(--brand); }
+.bc-src { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.bc-src + small { display: block; margin-top: 9px; }
+.bc-newhead { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; min-height: 30px; }
+.bc-leads { margin-top: 8px; padding: 6px 14px; }
+.bc-leads > p { text-align: center; }
+.bc-lead { display: flex; align-items: center; gap: 12px; padding: 10px 0; color: var(--text); text-decoration: none; }
+.bc-lead + .bc-lead { border-top: 1px solid var(--line); }
+.bc-lead > span { flex: 1; min-width: 0; }
+.bc-lead small { display: block; color: var(--muted); overflow-wrap: anywhere; }
+
+.bc-team { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 0 14px; }
+.bc-team .btn { margin-top: 10px; }
+.bc-team h3 + small { display: block; }
+.bc-tcard { display: flex; align-items: center; gap: 8px; }
+.bc-tcard > span { flex: 1; min-width: 0; padding-top: 10px; overflow-wrap: anywhere; }
+.bc-lookrow { display: flex; align-items: center; gap: 12px; }
+.bc-lookrow > div { flex: 1; min-width: 0; }
+.bc-lookrow small { display: block; }
+.bc-dot { flex: none; width: 30px; height: 30px; border-radius: 50%; }
+
+.bc-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+.bc-all { grid-column: 1 / -1; }
+.bc-left { margin-inline-end: auto; }
+.bc-pic { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bc-thumb { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--bg); color: var(--muted); }
+.bc-thumb.photo { border-radius: 50%; }
+.bc-thumb.banner { width: 104px; }
+.bc-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.bc-thumb.logo { background: #eceef1; }
+.bc-thumb.logo img { object-fit: contain; }
+.bc-file { position: relative; overflow: hidden; cursor: pointer; }
+.bc-file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.bc-file:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
+.bc-color { width: 100%; height: 40px; padding: 3px; }
+.bc-link { display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; gap: 8px; margin-bottom: 8px; }
+
+.bc-start { display: grid; gap: 10px; }
+.bc-start small { text-align: center; }
+.bc-wide { justify-content: center; min-height: 48px; }
+.bc-reading { text-align: center; }
+.bc-reading img, .bc-shot { display: block; max-width: 100%; max-height: 190px; margin: 0 auto 12px; border-radius: 10px; }
+.bc-warn { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--yellow); }
+.bc-done { display: flex; align-items: center; gap: 10px; font-size: 16px; }
+.bc-done .ico { flex: none; color: var(--green); }
+.modal-foot:has(> .bc-send) { flex-wrap: wrap; }
+.bc-send { flex: 1 1 auto; justify-content: center; }
+.bc-sig { padding: 18px; border-radius: 12px; border: 1px solid var(--line); background: #fff; overflow-x: auto; }
+.bc-call { width: 100%; border-radius: 10px; display: block; }
+.bc-steps { padding-inline-start: 20px; line-height: 1.7; }
+.bc-big { max-width: min(420px, 62vh); max-width: min(420px, 62dvh); aspect-ratio: 1; margin: 0 auto; border-radius: 16px; overflow: hidden; background: #fff; display: grid; place-items: center; }
+.bc-big img { width: 100%; height: 100%; display: block; }
+.bc-bigtext { margin: 12px 0 0; text-align: center; }
+
+@media (max-width: 900px) {
+  .bc-cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .bc-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bc-form { grid-template-columns: minmax(0, 1fr); }
+  .bc-sig { padding: 12px; }
+  .bc-sig > table { zoom: .72; }
+  .bc-link { grid-template-columns: 108px minmax(0, 1fr) auto; }
+  .bc-tcard { flex-wrap: wrap; }
+}

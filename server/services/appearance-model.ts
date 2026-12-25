@@ -106,6 +106,7 @@ export const MODULE_SECTIONS: { id: string; label: string; modules: [route: stri
       ['calendars', 'Kalender'],
       ['contacts', 'Kontakte'],
       ['companies', 'Firmen'],
+      ['cards', 'Visitenkarten'],
       ['objects', 'Objekte'],
       ['opportunities', 'Opportunities'],
       ['sales', 'Vertrieb'],
@@ -214,7 +215,7 @@ export const PROFILES: Profile[] = [
     id: 'agency',
     label: 'Agentur',
     text: 'Kunden betreuen: Posteingang, Pipeline, Kampagnen, Seiten, Berichte und Rechnungen.',
-    visible: ['boards', 'workspace', 'reports', 'project', 'conversations', 'calls', 'calendars', 'contacts', 'companies', 'opportunities', 'sales', 'tasks', 'pm', 'time', 'canvas', 'wiki', 'team-chat', 'campaigns', 'ads', 'workflows', 'social', 'video-studio', 'ki-studio', 'ai-studio', 'attribution', 'webinars', 'comment-dm', 'funnels', 'forms', 'invoices', 'contracts', 'products', 'dunning', 'calc', 'profit', 'reviews', 'accounting', 'agents', 'werkstatt', 'marktplatz', 'apps', 'academy'],
+    visible: ['boards', 'workspace', 'reports', 'project', 'conversations', 'calls', 'calendars', 'contacts', 'companies', 'cards', 'opportunities', 'sales', 'tasks', 'pm', 'time', 'canvas', 'wiki', 'team-chat', 'campaigns', 'ads', 'workflows', 'social', 'video-studio', 'ki-studio', 'ai-studio', 'attribution', 'webinars', 'comment-dm', 'funnels', 'forms', 'invoices', 'contracts', 'products', 'dunning', 'calc', 'profit', 'reviews', 'accounting', 'agents', 'werkstatt', 'marktplatz', 'apps', 'academy'],
   },
   {
     id: 'coach',
@@ -226,7 +227,7 @@ export const PROFILES: Profile[] = [
     id: 'local',
     label: 'Lokales Business / Handwerk',
     text: 'Anfragen, Termine, Angebote und Rechnungen, dazu Bewertungen und eine einfache Website.',
-    visible: ['boards', 'workspace', 'conversations', 'calls', 'calendars', 'contacts', 'companies', 'opportunities', 'sales', 'tasks', 'pm', 'time', 'campaigns', 'ads', 'workflows', 'social', 'funnels', 'forms', 'invoices', 'contracts', 'products', 'dunning', 'calc', 'profit', 'reviews', 'accounting', 'inventory', 'personal', 'apps', 'academy'],
+    visible: ['boards', 'workspace', 'conversations', 'calls', 'calendars', 'contacts', 'companies', 'cards', 'opportunities', 'sales', 'tasks', 'pm', 'time', 'campaigns', 'ads', 'workflows', 'social', 'funnels', 'forms', 'invoices', 'contracts', 'products', 'dunning', 'calc', 'profit', 'reviews', 'accounting', 'inventory', 'personal', 'apps', 'academy'],
   },
   {
     id: 'ecommerce',
@@ -238,7 +239,7 @@ export const PROFILES: Profile[] = [
     id: 'sales',
     label: 'Vertriebsteam',
     text: 'Pipeline, Anrufe, Firmen und Objekte, Lead-Scoring, Verträge und Auswertungen.',
-    visible: ['boards', 'workspace', 'reports', 'conversations', 'calls', 'calendars', 'contacts', 'companies', 'objects', 'opportunities', 'sales', 'tasks', 'team-chat', 'campaigns', 'workflows', 'attribution', 'lead-scoring', 'invoices', 'contracts', 'products', 'dunning', 'agents', 'apps', 'academy'],
+    visible: ['boards', 'workspace', 'reports', 'conversations', 'calls', 'calendars', 'contacts', 'companies', 'cards', 'objects', 'opportunities', 'sales', 'tasks', 'team-chat', 'campaigns', 'workflows', 'attribution', 'lead-scoring', 'invoices', 'contracts', 'products', 'dunning', 'agents', 'apps', 'academy'],
   },
   { id: 'all', label: 'Alles', text: 'Nichts ausblenden – alle Bereiche bleiben im Menü.', visible: [...MODULE_IDS] },
 ];

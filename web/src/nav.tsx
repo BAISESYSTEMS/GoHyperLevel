@@ -70,7 +70,7 @@ function remember(id: string) {
 }
 
 /** Pages that exist in every project; staying on one of them when switching keeps your context. */
-const PROJECT_PAGES = ['dashboard', 'project', 'conversations', 'calendars', 'contacts', 'companies', 'objects', 'opportunities', 'tasks', 'campaigns', 'workflows', 'social', 'funnels', 'forms', 'invoices', 'contracts', 'products', 'reviews', 'apps', 'settings'];
+const PROJECT_PAGES = ['dashboard', 'project', 'conversations', 'calendars', 'contacts', 'companies', 'cards', 'objects', 'opportunities', 'tasks', 'campaigns', 'workflows', 'social', 'funnels', 'forms', 'invoices', 'contracts', 'products', 'reviews', 'apps', 'settings'];
 
 export function useOpenProject() {
   const session = useSession();
