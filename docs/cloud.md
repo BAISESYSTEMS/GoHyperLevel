@@ -201,6 +201,14 @@ Every save creates a **new version**. New customers accept the current version a
 version, time and tenant); existing customers get a banner to confirm after a change. The AVV is available to the
 customer as a PDF with their company name filled in. The public pages are `/cloud/legal/agb|avv|datenschutz|impressum`.
 
+**Translations.** The German text is the binding one; each language can get a reading version of the current version.
+`/cloud/legal/:doc` shows it for `?lang=` or, without it, the browser's language, with a note that German applies, a menu of
+the available languages and right-to-left layout where needed. Without a translation the German text appears with a short
+note. A new German version hides the old translations until new ones are uploaded. There is no form for this in the console
+yet, only the API: `PUT /api/cloud/console/legal/:doc/translations` `{version, texts: {<lang>: <markdown>}}`. The version has
+to be the current one, all texts are saved or none, and an empty text removes a language. Each text starts with `> note`,
+then `# title`, then a line with the version, then the body.
+
 ### 7. Fair use, dunning, signup protection
 
 All in *Agentur → Cloud → Einstellungen*: prices, yearly discount, trial days, card at start or not, limits and
@@ -424,7 +432,8 @@ follows. Routes (admin): `GET /api/cloud/waitlist/announce` → `{pending, notif
 
 **Languages.** `/cloud` and `/start` speak German or English (`?lang=`, else the browser's language; Spanish gets English there). The
 sign-up keeps its language (`cloud_signups.lang`, then `cloud_tenants.lang`): pages of the flow, Stripe Checkout and every system mail
-follow it. The legal documents stay German; the English form says the German version is binding.
+follow it. The legal documents are binding in German
+and can be shown in other languages for reading (see *Legal texts*); the English form says the German version is binding.
 
 API: `GET /api/public/cloud-waitlist[?lang=en|es]` → `{enabled, via: forms|builtin, token, plans, consent, privacy_url, need_name, doi}`;
 `POST /api/public/cloud-waitlist` with JSON `{email, name?, plan?: solo|team|agency, consent: true, lang?: de|en|es, wt}` (`wt` = the
@@ -432,6 +441,21 @@ token) → `{ok, state: ok|doi, message}`, or `{error, state}` with 400 (`email`
 (`closed`, mode off). A plain form post (the same fields plus `back`: `/`, `/de`, `/cloud` or `/start`) gets a 303 back to that
 page with `?wl=<state>#warteliste`. Operator (admin): `GET /api/cloud/waitlist[?q=]`, `GET /api/cloud/waitlist.csv`,
 `DELETE /api/cloud/waitlist/:id`.
+
+**Deleting the list after the launch.** With `PGHL_CLOUD_WAITLIST_KEEP_DAYS=30` an entry of the built-in list is deleted 30 days after
+its own launch notice, checked every hour and noted in the audit log. Without it the entries stay until you delete them. Entries that
+have not had the notice are never deleted this way.
+
+## Contact form
+
+`PGHL_CLOUD_CONTACT=1` adds a contact form at `/cloud/contact` and a link to it in the footer of the cloud pages. It is off by
+default and needs cloud mode and a support address (*Agentur → Cloud*); without an address the page answers 404. The page is
+German for German readers and English for everyone else (`?lang=en`), and works without scripts or cookies.
+
+A message goes by mail to the support address, with the visitor as the reply address. **HyperLevel does not store it**, so how long
+it is kept depends on your mailbox; mention the form in your privacy policy before you switch it on. When the message cannot be
+sent, the visitor is told so and sees the support address instead, with the text still in the form. A hidden field, a time token
+and limits (5 messages an hour per IP address, 3 per e-mail address, 60 in total) keep bots out.
 
 ## Cloud → HQ CRM bridge
 

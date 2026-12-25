@@ -3,11 +3,11 @@ import type { Cmd } from './canvas-path.js';
 import { buildPdf, type PdfImage, type PdfPage } from './canvas-pdf.js';
 import { decodePng, jpegSize } from './canvas-png.js';
 import type { Prim } from './canvas-render.js';
-import { layoutText, textWidth } from './canvas-text.js';
+import { needsFont, pdfLayout, pdfTextWidth } from './pdf-fonts.js';
 
 /**
- * A tiny page builder on top of the canvas PDF writer (no library): rectangles, lines, text in the PDF base fonts
- * (Western European characters) and JPEG/PNG images. Used for the certificates and the dunning letters. A4 is 794 × 1123,
+ * A tiny page builder on top of the canvas PDF writer: rectangles, lines, text in the PDF base fonts (other scripts in an
+ * embedded Noto font, see pdf-fonts.ts) and JPEG/PNG images. Used for the certificates and the dunning letters. A4 is 794 × 1123,
  * landscape 1123 × 794 (pixels at 96 dpi; the writer turns them into points).
  */
 
@@ -32,16 +32,18 @@ export class Page {
   /** One line; `y` is the top of the line box. */
   text(x: number, y: number, s: string, size: number, o: { bold?: boolean; italic?: boolean; color?: string; anchor?: 'start' | 'middle' | 'end'; font?: 'sans' | 'serif' | 'mono' } = {}) {
     if (!s) return;
-    this.prims.push({ t: 'text', x, y, lines: [s], size, font: o.font ?? 'sans', bold: o.bold, italic: o.italic, anchor: o.anchor ?? 'start', color: o.color ?? '#0f172a', lh: size * 1.25 });
+    this.prims.push({ t: 'text', x, y, lines: [s], size, font: o.font ?? 'sans', bold: o.bold, italic: o.italic, anchor: o.anchor ?? 'start', color: o.color ?? '#0f172a', lh: size * 1.25, ...(needsFont(s) ? { embedded: true } : {}) });
   }
 
   /** A wrapped paragraph; returns its height. */
   para(x: number, y: number, s: string, width: number, size: number, o: { bold?: boolean; color?: string; font?: 'sans' | 'serif' | 'mono'; gap?: number; anchor?: 'start' | 'middle' | 'end'; maxLines?: number } = {}): number {
-    const lay = layoutText(s, size, { maxWidth: width, bold: o.bold, font: o.font ?? 'sans', lineHeight: 1.4, maxLines: o.maxLines });
+    const lay = pdfLayout(s, size, { maxWidth: width, bold: o.bold, font: o.font ?? 'sans', lineHeight: 1.4, maxLines: o.maxLines });
     lay.lines.forEach((line, i) => {
       if (!line) return;
-      const x0 = o.anchor === 'middle' ? x + width / 2 : o.anchor === 'end' ? x + width : x;
-      this.prims.push({ t: 'text', x: x0, y: y + i * lay.lineHeight, lines: [line], size, font: o.font ?? 'sans', bold: o.bold, anchor: o.anchor ?? 'start', color: o.color ?? '#0f172a', lh: lay.lineHeight });
+      // a paragraph that reads from right to left starts at the right edge
+      const anchor = lay.rtl[i] && (o.anchor ?? 'start') === 'start' ? 'end' : (o.anchor ?? 'start');
+      const x0 = anchor === 'middle' ? x + width / 2 : anchor === 'end' ? x + width : x;
+      this.prims.push({ t: 'text', x: x0, y: y + i * lay.lineHeight, lines: [line], size, font: o.font ?? 'sans', bold: o.bold, anchor, color: o.color ?? '#0f172a', lh: lay.lineHeight, ...(lay.embedded ? { embedded: true, rtl: !!lay.rtl[i] } : {}) });
     });
     return lay.height + (o.gap ?? 0);
   }
@@ -51,7 +53,10 @@ export class Page {
   }
 }
 
-export const textW = textWidth;
+export const textW = pdfTextWidth;
+
+/** Height of a paragraph as `Page.para` draws it, or null for a text in the base fonts (their callers estimate it themselves). */
+export const embeddedHeight = (s: string, width: number, size: number, bold = false): number | null => (needsFont(s) ? pdfLayout(s, size, { maxWidth: width, bold, lineHeight: 1.4 }).height : null);
 
 /** The image as the PDF writer takes it: JPEG as it is, PNG decoded to deflated RGB (+ alpha). Null for anything else. */
 export function pdfImageOf(buf: Buffer): PdfImage | null {
@@ -77,11 +82,14 @@ export function pdfOf(pages: Page[], o: { images?: Map<string, PdfImage>; title?
   return Buffer.from(buildPdf(list, { images: o.images, title: o.title ?? 'Dokument' }));
 }
 
+/** Characters of no width. The joiners stay behind an Arabic or Indic letter (Persian and Bengali spelling needs them). */
+export const INVISIBLE = /[\u200b\u200e\u200f\u2060\ufeff]|(?<![\p{Script=Arabic}\p{Script=Devanagari}\p{Script=Bengali}\u200c\u200d])[\u200c\u200d]+/gu;
+
 /** An emoji with its modifiers (variation selector, skin tone, joined sequences, flags) and one space on either side. */
 const EMOJI = / ?(?:\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}])(?:[\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}\u{1F1E6}-\u{1F1FF}]|\p{Extended_Pictographic})* ?/gu;
 
 /**
- * Text safe for the base fonts: the writer prints anything outside Western European characters as "?". Emoji and pictographs
+ * Text safe for the PDF fonts: the writer prints a character none of them has as "?". Emoji and pictographs
  * (a 🎉 in a company or product name) are dropped instead of becoming a stray "?" on an invoice; ©, ® and ™ stay.
  */
 export const latin = (s: string) =>
@@ -93,7 +101,7 @@ export const latin = (s: string) =>
       if ((core.codePointAt(0) ?? 0) < 0x2190) return m;
       return m.startsWith(' ') && m.endsWith(' ') && m.length > core.length + 1 ? ' ' : '';
     })
-    .replace(/[​-‏⁠﻿]/g, '');
+    .replace(INVISIBLE, '');
 
 /**
  * One line that has to stay inside `max` (a column, the address window): the size shrinks down to `min`, and only a text that is

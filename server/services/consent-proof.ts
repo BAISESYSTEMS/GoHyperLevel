@@ -16,7 +16,7 @@ import {
   type Status,
 } from './consent-model.js';
 import { eventsOf, doiOf, settingsOf, type EventRow } from './consent.js';
-import { A4, Page, latin, pdfOf } from './creator-pdf.js';
+import { A4, Page, embeddedHeight, latin, pdfOf } from './creator-pdf.js';
 
 /**
  * The proof of consent of one contact: every event with its text version, source, time, IP network and browser fingerprint,
@@ -206,6 +206,8 @@ export function proofPdf(p: Proof): Buffer {
 
 /** Height a wrapped paragraph needs (the Page helper returns it only after drawing, the page break must come first). */
 function estimate(s: string, width: number, size: number): number {
+  const real = embeddedHeight(latin(s), width, size);
+  if (real !== null) return real;
   const perLine = Math.max(10, Math.floor(width / (size * 0.52)));
   let lines = 0;
   for (const part of s.split('\n')) lines += Math.max(1, Math.ceil(part.length / perLine));

@@ -1,3 +1,5 @@
+import { Page, pdfOf } from './creator-pdf.js';
+import { needsFont } from './pdf-fonts.js';
 import { buildZip } from './acc-datev.js';
 import { readZip } from './umzug-zip.js';
 import type { OfficeKind } from './office-model.js';
@@ -159,9 +161,14 @@ function pptx(input: BlankInput): Buffer {
   ]);
 }
 
-/** A one-page A4 PDF, optionally with lines of text (Helvetica, Latin-1; other characters become "?"). */
+/** A one-page A4 PDF, optionally with lines of text (Helvetica; other scripts in an embedded font, see pdf-fonts.ts). */
 function pdf(input: BlankInput): Buffer {
   const lines = String(input.text ?? '').split(/\r?\n/).slice(0, 60);
+  if (lines.some(needsFont)) {
+    const page = new Page();
+    lines.forEach((l, i) => page.text(75, 60 + i * 18.7, l.slice(0, 110), 14.67, { color: '#000000' }));
+    return pdfOf([page]);
+  }
   const latin = (s: string) => s.replace(/[^\x20-\x7e\xa0-\xff]/g, '?').replace(/[\\()]/g, (c) => `\\${c}`);
   const content = lines.some((l) => l) ? `BT /F1 11 Tf 14 TL 56 786 Td ${lines.map((l) => `(${latin(l.slice(0, 110))}) '`).join(' ')} ET` : '';
   const objs = [

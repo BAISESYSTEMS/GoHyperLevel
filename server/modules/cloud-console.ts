@@ -3,7 +3,8 @@ import { HttpError, bad, clampLimit, notFound, str, text } from '../core/http.js
 import { csvSafe, toCsv } from '../core/csv.js';
 import { now } from '../core/util.js';
 import { PLAN_INFO, PLAN_KEYS, cleanSettings, deletionTimeline, isPlanKey, planIdOf, planKeyOf, priceFor, type PlanKey } from '../services/cloud.js';
-import { LEGAL_DOCS, LEGAL_TITLE, isLegalDoc, openPlaceholders } from '../services/cloud-legal.js';
+import { LEGAL_DOCS, LEGAL_TITLE, isLegalDoc, openPlaceholders, parseTranslation } from '../services/cloud-legal.js';
+import { LANDING_LANGS } from '../services/landing/langs.js';
 import { sitesDomain } from '../services/cloud-sites.js';
 import { PAYING, churnRate, monthlyValue, transition, type SubStatus, type Subscription } from '../services/saas.js';
 import { changePlan, reconcile } from './cloud-billing.js';
@@ -14,6 +15,7 @@ import {
   eraseTenant,
   fmtDay,
   legalCurrent,
+  legalLangs,
   legalText,
   logCloudEvent,
   mailSender,
@@ -327,6 +329,31 @@ export const cloudConsoleModule: Module = {
       setLegal(app, ctx.params.doc, body, ctx.user?.email ?? '');
       app.services.audit?.({ ctx, action: 'cloud.legal', summary: `${LEGAL_TITLE[ctx.params.doc]} geändert` });
       return legalOut(ctx.params.doc);
+    });
+    // Translations of the current version, all or nothing: { version, texts: { fr: "> note\n\n# title\nVersion 2 · …\n\ntext" } }; an empty text removes a language.
+    router.put('/api/cloud/console/legal/:doc/translations', 'admin', (ctx) => {
+      if (!isLegalDoc(ctx.params.doc)) throw notFound();
+      const doc = ctx.params.doc;
+      const cur = legalCurrent(app, doc);
+      if (Number(ctx.body?.version) !== cur.version) throw new HttpError(409, `Die Übersetzungen gehören zu einer anderen Version, aktuell ist Version ${cur.version}`);
+      const texts = ctx.body?.texts;
+      if (!texts || typeof texts !== 'object' || Array.isArray(texts) || !Object.keys(texts).length) throw bad('Keine Übersetzungen angegeben');
+      const rows = Object.entries(texts as Record<string, unknown>).map(([lang, raw]) => {
+        if (lang === 'de' || !(LANDING_LANGS as readonly string[]).includes(lang)) throw bad(`Unbekannte Sprache: ${lang.slice(0, 20)}`);
+        const text = String(raw ?? '');
+        if (text.length > 100_000) throw bad(`Der Text ist zu lang (${lang})`);
+        const parsed = text.trim() ? parseTranslation(text, cur.version) : null;
+        if (parsed === undefined) throw bad(`Übersetzung ${lang}: Hinweis, Titel, Zeile mit Version ${cur.version} oder Text fehlt`);
+        return { lang, parsed };
+      });
+      app.db.tx(() => {
+        for (const { lang, parsed } of rows) {
+          app.db.run('DELETE FROM cloud_legal_langs WHERE doc = ? AND version = ? AND lang = ?', doc, cur.version, lang);
+          if (parsed) app.db.insert('cloud_legal_langs', { doc, version: cur.version, lang, ...parsed, created_at: now(), created_by: (ctx.user?.email ?? '').slice(0, 200) });
+        }
+      });
+      app.services.audit?.({ ctx, action: 'cloud.legal.translations', summary: `${LEGAL_TITLE[doc]}: ${rows.length} Übersetzungen gespeichert` });
+      return { doc, version: cur.version, languages: legalLangs(app, cur) };
     });
   },
 };

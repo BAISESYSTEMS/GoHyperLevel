@@ -6,8 +6,9 @@ import { entitlements, priceFor, PLAN_KEYS, formTimeOk } from '../services/cloud
 import { LEGAL_DOCS, isLegalDoc } from '../services/cloud-legal.js';
 import { CSP, legalPage, pricingPage, signupPage, waitlistPage, type PageCtx, type PricingData, type SignupData } from '../services/cloud-pages.js';
 import { isWlLang, wlLang, type WaitlistView, type WlLang } from '../services/cloud-waitlist.js';
+import { LANDING_LANGS, langFromHeader } from '../services/landing/langs.js';
 import { getBranding } from './agency.js';
-import { cloudBrand, cloudEnabled, cloudSettings, cloudSupport, fmtDay, legalCurrent, legalText } from './cloud.js';
+import { cloudBrand, cloudContactOn, cloudEnabled, cloudSettings, cloudSupport, fmtDay, legalCurrent, legalLangs, legalText, legalTranslation } from './cloud.js';
 
 /**
  * The public pages of the hosted service: pricing (/cloud), signup form (/start), the legal documents
@@ -25,6 +26,7 @@ export function pageCtx(app: App): PageCtx {
     status_url: s.status_url,
     docs_url: s.docs_url || 'https://github.com/BAISESYSTEMS/GoHyperLevel#readme',
     support_email: cloudSupport(app),
+    contact: cloudContactOn(app),
     legal: LEGAL_DOCS.map((doc) => ({ doc, version: legalCurrent(app, doc).version })),
   };
 }
@@ -111,7 +113,25 @@ export const cloudPagesModule: Module = {
     router.get('/cloud/legal/:doc', 'public', (ctx) => {
       if (!isLegalDoc(ctx.params.doc)) throw notFound();
       const row = legalCurrent(app, ctx.params.doc);
-      return servePage(legalPage(pageCtx(app), { doc: row.doc, html: renderMarkdown(legalText(app, row)), version: row.version, date: fmtDay(row.created_at), lang: ctx.query.get('lang') ?? undefined }));
+      const asked = ctx.query.get('lang') ?? '';
+      const lang = LANDING_LANGS.find((l) => l === asked) ?? langFromHeader(ctx.req.headers['accept-language']) ?? 'de';
+      const tr = lang === 'de' ? undefined : legalTranslation(app, row, lang);
+      const page = pageCtx(app);
+      page.legal = page.legal.map((l) => ({ ...l, title: legalTranslation(app, l, lang)?.title }));
+      const r = servePage(
+        legalPage(page, {
+          doc: row.doc,
+          html: renderMarkdown(legalText(app, tr ? { ...row, body: tr.body } : row)),
+          version: row.version,
+          date: fmtDay(row.created_at),
+          lang,
+          translation: tr,
+          langs: legalLangs(app, row),
+        }),
+      );
+      r.headers['content-language'] = tr ? lang : 'de';
+      r.headers.vary = 'Accept-Language';
+      return r;
     });
 
     router.get('/api/public/cloud/pricing', 'public', () => {

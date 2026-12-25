@@ -1,6 +1,6 @@
 {
   "name": "gohigh",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "The open-source, self-hosted alternative to GoHighLevel and HubSpot: CRM, inbox, funnels, automations, AI, Android app and 340+ MCP tools.",
   "license": "AGPL-3.0-only",
@@ -32,7 +32,7 @@
     "dev": "concurrently -k -n api,web \"npm:dev:api\" \"npm:dev:web\"",
     "dev:api": "node --no-warnings --watch --import tsx server/index.ts",
     "dev:web": "vite",
-    "build": "node --max-old-space-size=3072 node_modules/vite/bin/vite.js build && node scripts/landing-stats.mjs dist-web && node scripts/precompress.mjs dist-web && tsc -p tsconfig.server.json && node scripts/build-form-runtime.mjs",
+    "build": "node --max-old-space-size=3072 node_modules/vite/bin/vite.js build && node scripts/landing-stats.mjs dist-web && node scripts/precompress.mjs dist-web && tsc -p tsconfig.server.json && node scripts/build-form-runtime.mjs && node scripts/copy-fonts.mjs",
     "start": "node --no-warnings dist-server/server/index.js",
     "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.web.json --noEmit && tsc -p tsconfig.scripts.json --noEmit",
     "test": "vitest run",
@@ -55,7 +55,9 @@
   },
   "dependencies": {
     "@twilio/voice-sdk": "^2.19.0",
+    "bidi-js": "^1.1.0",
     "esbuild-wasm": "^0.28.2",
+    "harfbuzzjs": "^1.6.4",
     "imapflow": "^1.7.8",
     "mailparser": "^3.15.0",
     "nodemailer": "^10.0.13",

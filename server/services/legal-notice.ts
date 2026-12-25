@@ -1,6 +1,6 @@
 /**
- * The operator's legal texts exist in German only. Someone who comes from a page in another language reads this one line above the
- * text. The legal texts themselves are never translated by the app.
+ * The operator's legal texts are German. Where the operator has stored no translation of the current version, someone who reads
+ * another language gets the German text with this one line above it. The app itself never translates a legal text.
  */
 export const LEGAL_LANG_NOTE: Record<string, string> = {
   en: 'This text is available in German only. The German version applies.',

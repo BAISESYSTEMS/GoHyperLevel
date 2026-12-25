@@ -6,6 +6,30 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
 
 ## [Unreleased]
 
+## [1.1.1] – 2026-12-24
+
+### Added
+- **Legal pages of the cloud in the visitor's language:** the operator can store translations of a legal text next to the German one
+  (`PUT /api/cloud/console/legal/:doc/translations`). `/cloud/legal/…` then follows `?lang=` or the browser's language, says in that
+  language that the German text is the binding one, reads from right to left in Arabic, Hebrew and Persian, and lists the languages by
+  their own names. A translation belongs to one version: a new German version starts without any, and the German text with a short
+  note appears until the new translations are stored. The app itself ships no translated legal text.
+- **Contact form for the cloud pages** (`PGHL_CLOUD_CONTACT=1`, off by default): `/cloud/contact` in German and English sends a message by mail
+  to the support address and stores nothing. If the mail cannot be sent, the visitor is told and sees the address.
+- **Waitlist that cleans up after itself:** `PGHL_CLOUD_WAITLIST_KEEP_DAYS` deletes an entry that many days after its launch notice; unset, nothing is
+  deleted.
+- **PDFs beyond Western European letters:** invoices, dunning letters, certificates, legal texts, form answers, wiki pages and boards
+  now print Cyrillic, Greek, Arabic, Persian, Hebrew, Hindi, Bengali, Thai, Chinese, Japanese, Korean and all Latin accents instead of
+  "?". Arabic, Persian and Hebrew run from right to left. Emoji and scripts without a font here (Tamil, Georgian …) still do not print.
+  The letters come from the Noto fonts (SIL Open Font License), which make the Docker image about 29 MB larger. PDFs in Western
+  European languages stay as they were.
+
+### Fixed
+- **PDF export of wiki pages:** the space in front of bold, italic, code, highlighted and linked words is no longer lost ("The**bold**word"). Brackets,
+  commas and full stops right next to such a word stay on its line.
+- **Cloud pages:** the large text fields (contact form, abuse report) look like the other fields, and links are easier to read in dark mode.
+- **Spanish:** six hints about the simple menu named its areas in German ("Mehr", "Alles"); they now say "Más" and "Todo".
+
 ## [1.1.0] – 2026-12-24
 
 ### Added

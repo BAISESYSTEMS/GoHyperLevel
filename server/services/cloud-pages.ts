@@ -2,10 +2,10 @@ import { escapeHtml as h } from '../core/template.js';
 import { PERMISSIONS } from '../core/permissions.js';
 import { FAIR_USE_LABEL, METRICS, PLAN_KEYS, type FairUse, type PlanKey } from './cloud.js';
 import { LEGAL_TITLE, type LegalDoc } from './cloud-legal.js';
-import { WAITLIST_ANCHOR, WL_LANGS, waitlistFormHtml, wlText, type WaitlistView, type WlClasses, type WlLang } from './cloud-waitlist.js';
+import { WAITLIST_ANCHOR, WL_LANGS, isWlLang, waitlistFormHtml, wlText, type WaitlistView, type WlClasses, type WlLang } from './cloud-waitlist.js';
 import { AREA_EN, FAIR_EN, PAGES_TEXT, PLAN_EN, eurIn, numIn, pageLang, type PageLang } from './cloud-pages-text.js';
 import { isProductName, wordmarkSvg } from './wordmark.js';
-import { isRtl } from './landing/langs.js';
+import { isRtl, LANG_NAMES } from './landing/langs.js';
 import { LEGAL_LANG_NOTE } from './legal-notice.js';
 
 /**
@@ -26,7 +26,9 @@ export interface PageCtx {
   status_url: string;
   docs_url: string;
   support_email: string;
-  legal: { doc: LegalDoc; version: number }[];
+  /** The contact form is on (PGHL_CLOUD_CONTACT). */
+  contact?: boolean;
+  legal: { doc: LegalDoc; version: number; title?: string }[];
 }
 export interface PlanCard {
   key: PlanKey;
@@ -41,12 +43,12 @@ export interface PlanCard {
 
 
 export const CSS = `
-:root{color-scheme:light dark;--brand:#2563eb;--bg:#f6f7fb;--card:#ffffff;--text:#0f172a;--muted:#566075;--line:#e2e6ee;--soft:#eef3ff;--ok:#047857;--okbg:#d1fae5;--err:#991b1b;--errbg:#fef2f2;--shadow:0 10px 30px rgba(15,23,42,.07)}
-@media(prefers-color-scheme:dark){:root{--bg:#0a0e16;--card:#121a27;--text:#e9edf5;--muted:#9aa5ba;--line:#243247;--soft:#16233a;--ok:#6ee7b7;--okbg:#0d3a2c;--err:#fecaca;--errbg:#3b1416;--shadow:0 10px 30px rgba(0,0,0,.35)}}
+:root{color-scheme:light dark;--brand:#2563eb;--link:var(--brand);--bg:#f6f7fb;--card:#ffffff;--text:#0f172a;--muted:#566075;--line:#e2e6ee;--soft:#eef3ff;--ok:#047857;--okbg:#d1fae5;--err:#991b1b;--errbg:#fef2f2;--shadow:0 10px 30px rgba(15,23,42,.07)}
+@media(prefers-color-scheme:dark){:root{--link:color-mix(in srgb,var(--brand) 55%,#fff);--bg:#0a0e16;--card:#121a27;--text:#e9edf5;--muted:#9aa5ba;--line:#243247;--soft:#16233a;--ok:#6ee7b7;--okbg:#0d3a2c;--err:#fecaca;--errbg:#3b1416;--shadow:0 10px 30px rgba(0,0,0,.35)}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--brand)}
+a{color:var(--link)}
 .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
 .top{display:flex;align-items:center;gap:18px;padding:18px 0;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--text);text-decoration:none}
@@ -136,8 +138,9 @@ table.fair{width:100%;border-collapse:collapse;min-width:560px}
 .pricing:has(#iv-year:checked) .mini .pb small.p-year{display:block}
 .pricing:has(#iv-year:checked) .mini .pb .pr .p-month,.pricing:not(:has(#iv-year:checked)) .mini .pb .pr .p-year{display:none}
 label.f{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
-input.in,select.in{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--bg);color:var(--text);min-height:48px}
-input.in:focus{outline:3px solid var(--brand);outline-offset:0;border-color:transparent}
+input.in,select.in,textarea.in{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--bg);color:var(--text);min-height:48px}
+input.in:focus,select.in:focus,textarea.in:focus{outline:3px solid var(--brand);outline-offset:0;border-color:transparent}
+textarea.in{display:block;resize:vertical;line-height:1.5}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .chk{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;margin:12px 0}
 .chk input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--brand)}
@@ -157,7 +160,12 @@ input.in:focus{outline:3px solid var(--brand);outline-offset:0;border-color:tran
 .legal h2{font-size:20px;margin:26px 0 8px}
 .legal blockquote{background:var(--soft);border-left:4px solid var(--brand);margin:0 0 18px;padding:2px 16px;border-radius:8px}
 .legal .meta{color:var(--muted);font-size:14px}
-details.coupon summary{cursor:pointer;color:var(--brand);font-weight:600;padding:10px 0;min-height:44px}
+.legal .langs{font-size:14px;margin:0 0 14px}
+.legal .langs summary{cursor:pointer;font-weight:600;width:fit-content}
+.legal .langs ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;padding:0}
+.legal .langs a{display:inline-block;padding:4px 0}
+.legal .langs a[aria-current]{font-weight:700}
+details.coupon summary{cursor:pointer;color:var(--link);font-weight:600;padding:10px 0;min-height:44px}
 .skip{position:absolute;left:12px;top:-60px;background:var(--card);color:var(--text);padding:10px 14px;border-radius:10px;font-weight:600;z-index:10}
 .skip:focus{top:12px}
 .soonbox{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:12px 16px;margin:0 0 22px;max-width:760px}
@@ -174,20 +182,20 @@ details.coupon summary{cursor:pointer;color:var(--brand);font-weight:600;padding
 `;
 
 /** The frame's own words (skip link, menu, footer) in the page's language; the pages bring their own texts. */
-const SHELL_TEXT: Record<WlLang, { skip: string; menu: string; pricing: string; selfHost: string; signIn: string; abuse: string }> = {
-  de: { skip: 'Zum Inhalt springen', menu: 'Hauptmenü', pricing: 'Preise', selfHost: 'Selbst hosten', signIn: 'Anmelden', abuse: 'Missbrauch melden' },
-  en: { skip: 'Skip to content', menu: 'Main menu', pricing: 'Pricing', selfHost: 'Self-host', signIn: 'Sign in', abuse: 'Report abuse' },
-  es: { skip: 'Saltar al contenido', menu: 'Menú principal', pricing: 'Precios', selfHost: 'Autoalojar', signIn: 'Iniciar sesión', abuse: 'Denunciar abuso' },
+const SHELL_TEXT: Record<WlLang, { skip: string; menu: string; pricing: string; selfHost: string; signIn: string; abuse: string; contact: string }> = {
+  de: { skip: 'Zum Inhalt springen', menu: 'Hauptmenü', pricing: 'Preise', selfHost: 'Selbst hosten', signIn: 'Anmelden', abuse: 'Missbrauch melden', contact: 'Kontakt' },
+  en: { skip: 'Skip to content', menu: 'Main menu', pricing: 'Pricing', selfHost: 'Self-host', signIn: 'Sign in', abuse: 'Report abuse', contact: 'Contact' },
+  es: { skip: 'Saltar al contenido', menu: 'Menú principal', pricing: 'Precios', selfHost: 'Autoalojar', signIn: 'Iniciar sesión', abuse: 'Denunciar abuso', contact: 'Contacto' },
 };
 /** Each language's name in itself (the language links of the waitlist page). */
 const LANG_NAME: Record<WlLang, string> = { de: 'Deutsch', en: 'English', es: 'Español' };
 
-function shell(c: PageCtx, o: { title: string; body: string; description?: string; nav?: boolean; lang?: WlLang }): string {
+function shell(c: PageCtx, o: { title: string; body: string; description?: string; nav?: boolean; lang?: WlLang; /** The reader's language on the legal pages, kept in their links. */ legalLang?: string }): string {
   const lang = o.lang ?? 'de';
   const s = SHELL_TEXT[lang];
   const color = /^#[0-9a-f]{6}$/i.test(c.brand.color) ? c.brand.color : '#2563eb';
   const mark = c.brand.logo_url ? `<img src="${h(c.brand.logo_url)}" alt="${h(c.brand.name)}">` : isProductName(c.brand.name) ? `<img src="/icon.svg" alt="" width="34" height="34">${wordmarkSvg(24)}` : `<span class="dot" aria-hidden="true">${h(c.brand.name.slice(0, 1).toUpperCase())}</span><span>${h(c.brand.name)}</span>`;
-  const legal = c.legal.map((l) => `<a href="/cloud/legal/${l.doc}">${h(LEGAL_TITLE[l.doc].replace(/ \(.*$/, ''))}</a>`);
+  const legal = c.legal.map((l) => `<a href="/cloud/legal/${l.doc}${o.legalLang && o.legalLang !== 'de' ? `?lang=${o.legalLang}` : ''}">${h(l.title ?? LEGAL_TITLE[l.doc].replace(/ \(.*$/, ''))}</a>`);
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -208,7 +216,7 @@ ${o.description ? `<meta name="description" content="${h(o.description)}">` : ''
       : `<nav class="nav" aria-label="${s.menu}"><a href="/cloud">${s.pricing}</a>${c.docs_url ? `<a href="${h(c.docs_url)}" rel="noopener">${s.selfHost}</a>` : ''}<a href="/app">${s.signIn}</a></nav>`
   }</header>
 ${o.body.replace('<main', '<main id="inhalt"')}
-<footer class="foot"><span>© ${new Date().getFullYear()} ${h(c.brand.name)}</span>${legal.join('')}<a href="/abuse">${s.abuse}</a>${c.status_url ? `<a href="${h(c.status_url)}" rel="noopener">Status</a>` : ''}${c.support_email ? `<a href="mailto:${h(c.support_email)}">${h(c.support_email)}</a>` : ''}</footer>
+<footer class="foot"><span>© ${new Date().getFullYear()} ${h(c.brand.name)}</span>${legal.join('')}${c.contact ? `<a href="/cloud/contact${lang === 'de' ? '' : '?lang=en'}">${s.contact}</a>` : ''}<a href="/abuse">${s.abuse}</a>${c.status_url ? `<a href="${h(c.status_url)}" rel="noopener">Status</a>` : ''}${c.support_email ? `<a href="mailto:${h(c.support_email)}">${h(c.support_email)}</a>` : ''}</footer>
 </div>
 </body>
 </html>`;
@@ -449,9 +457,34 @@ export function messagePage(c: PageCtx, o: { title: string; text: string; lang?:
   return o.head ? page.replace('</head>', `${o.head}</head>`) : page;
 }
 
-export function legalPage(c: PageCtx, o: { doc: LegalDoc; html: string; version: number; date: string; lang?: string }): string {
-  const note = o.lang && Object.hasOwn(LEGAL_LANG_NOTE, o.lang) ? `<p class="meta" lang="${o.lang}" dir="${isRtl(o.lang) ? 'rtl' : 'ltr'}"><b>${h(LEGAL_LANG_NOTE[o.lang])}</b></p>` : '';
-  return shell(c, { title: LEGAL_TITLE[o.doc], body: `<main class="legal"><h1>${h(LEGAL_TITLE[o.doc])}</h1><p class="meta">Version ${o.version} · Stand ${h(o.date)}</p>${note}${o.html}</main>` });
+/**
+ * One legal document. German is the binding text; `translation` is the operator's own translation of exactly this version, with its
+ * note above it. Without one, a reader of another language gets the German text and one line about it. The menu lists the stored
+ * languages by their own names, the reader's first.
+ */
+export function legalPage(
+  c: PageCtx,
+  o: { doc: LegalDoc; html: string; version: number; date: string; lang?: string; translation?: { title: string; note: string; meta: string }; langs?: string[] },
+): string {
+  const t = o.translation;
+  const lang = o.lang ?? 'de';
+  const shown = t ? lang : 'de';
+  const dir = (l: string) => (isRtl(l) ? 'rtl' : 'ltr');
+  const url = (l: string) => `/cloud/legal/${o.doc}?lang=${l}`;
+  const text = t?.note ?? (Object.hasOwn(LEGAL_LANG_NOTE, lang) ? LEGAL_LANG_NOTE[lang] : '');
+  const note = text ? `<p class="meta" lang="${lang}" dir="${dir(lang)}"><b>${h(text)}</b>${t ? ` <a href="${url('de')}" hreflang="de" lang="de">Deutsch</a>` : ''}</p>` : '';
+  const others = o.langs?.length ? [...new Set(['de', ...o.langs])].filter((l) => l !== shown).sort((a, b) => LANG_NAMES[a].localeCompare(LANG_NAMES[b], 'en')) : [];
+  const menu = others.length
+    ? `<details class="langs"><summary lang="${shown}" dir="${dir(shown)}">${h(LANG_NAMES[shown])}</summary><ul>${[shown, ...others].map((l) => `<li><a href="${url(l)}" hreflang="${l}" lang="${l}" dir="${dir(l)}"${l === shown ? ' aria-current="page"' : ''}>${h(LANG_NAMES[l])}</a></li>`).join('')}</ul></details>`
+    : '';
+  const title = t?.title ?? LEGAL_TITLE[o.doc];
+  const meta = t?.meta ?? `Version ${o.version} · Stand ${o.date}`;
+  return shell(c, {
+    title,
+    lang: isWlLang(lang) ? lang : 'en',
+    legalLang: lang,
+    body: `<main class="legal" lang="${shown}" dir="${dir(shown)}">${menu}<h1>${h(title)}</h1><p class="meta">${h(meta)}</p>${note}${o.html}</main>`,
+  });
 }
 
 export { PLAN_KEYS };

@@ -465,6 +465,23 @@ export const cloudWaitlistModule: Module = {
       return { sent, failed, ...announceState() };
     });
 
+    // Once the launch notice is out the list has done its job: with PGHL_CLOUD_WAITLIST_KEEP_DAYS an entry goes that many days after
+    // its own notice. Unset or not a whole number from 1: nothing is deleted. Entries still waiting for the notice always stay.
+    const cleanUp = () => {
+      const days = String(process.env.PGHL_CLOUD_WAITLIST_KEEP_DAYS ?? '').trim();
+      if (!/^[1-9]\d{0,3}$/.test(days)) return 0;
+      const gone = Number(db.run('DELETE FROM cloud_waitlist WHERE notified_at IS NOT NULL AND notified_at < ?', new Date(Date.now() - Number(days) * 864e5).toISOString()).changes);
+      if (gone) app.services.audit?.({ action: 'cloud.waitlist.cleanup', actor: 'Automatisch', summary: `${gone} ${gone === 1 ? 'Eintrag' : 'Einträge'} der Warteliste gelöscht, ${days} Tage nach der Startnachricht` });
+      return gone;
+    };
+    app.services.cloudWaitlist.cleanUp = cleanUp;
+    let lastCleanUp = 0;
+    app.onTick(() => {
+      if (Date.now() - lastCleanUp < 60 * 60_000) return;
+      lastCleanUp = Date.now();
+      cleanUp();
+    });
+
     // The delete link of the notice: GET only asks (mail scanners open links), the button deletes.
     const removePage = (ctx: Ctx, body: (t: (typeof REMOVE_TEXT)['de'], lang: WlLang) => { text: string; form?: boolean }, status = 200) => {
       const lang = wlLang(ctx.query.get('lang'));

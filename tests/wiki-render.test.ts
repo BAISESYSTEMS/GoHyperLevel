@@ -1,3 +1,4 @@
+import { inflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import {
   extractRefs,
@@ -417,5 +418,35 @@ describe('PDF export', () => {
     expect(et).not.toContain('/JavaScript');
     expect(et).not.toContain('/URI');
     expect(et).not.toContain('/Launch');
+  });
+
+  /** The texts of a PDF in the base fonts, with their place: one entry per line of the page. */
+  const linesOf = (body: string): string[] => {
+    const app: any = { config: { dataDir: '/nonexistent' }, location: () => ({ timezone: 'Europe/Berlin' }) };
+    const pdf = Buffer.from(buildWikiPdf(app, [{ id: 'p1', location_id: 'l', title: 'T', body, updated_at: new Date(0).toISOString(), updated_by_name: '' }] as any[], { space: 'W', baseUrl: '', author: '' }));
+    const raw = pdf.toString('latin1');
+    const rows = new Map<string, string>();
+    for (const m of raw.matchAll(/\/Length (\d+)([^>]*)>>\nstream\n/g)) {
+      const from = m.index + m[0].length;
+      const bytes = pdf.subarray(from, from + Number(m[1]));
+      const ops = (/FlateDecode/.test(m[2] + raw.slice(m.index - 80, m.index)) ? inflateSync(bytes) : bytes).toString('latin1');
+      for (const t of ops.matchAll(/([-\d.]+) ([-\d.]+) Tm[^(]*\(((?:\\.|[^\\)])*)\) Tj/g)) rows.set(t[2], (rows.get(t[2]) ?? '') + t[3].replace(/\\(\d{3}|.)/g, (_x, c: string) => (c.length === 3 ? String.fromCharCode(parseInt(c, 8)) : c)));
+    }
+    return [...rows.values()];
+  };
+
+  it('keeps the spaces around bold, italic, code, links and marks, and adds none', () => {
+    const lines = linesOf('Das **fette** und *kursive* Wort, `code x` und [ein Link](https://a.test) hier: **eins** *zwei* `drei` [vier](https://a.test), (**fünf**) ==sechs== Wort**teil**e.\n\n- Punkt **fett** Ende');
+    expect(lines.join(' ')).toContain('Das fette und kursive Wort, code x und ein Link hier: eins zwei drei vier, (fünf) sechs Wortteile.');
+    expect(lines.some((l) => l.endsWith('Punkt fett Ende'))).toBe(true);
+  });
+
+  it('breaks lines at spaces only: brackets and commas stay with the formatted word', () => {
+    for (let n = 1; n < 40; n++) {
+      const body = `${'x'.repeat(n)} ${'mit (**Klammer**), und [Link](https://a.test). '.repeat(12)}`;
+      const lines = linesOf(body).filter((l) => /Klammer|Link/.test(l));
+      expect(lines.length).toBeGreaterThan(1);
+      expect(lines.join(' ')).toBe(`${'x'.repeat(n)} ${'mit (Klammer), und Link. '.repeat(12)}`.trim());
+    }
   });
 });

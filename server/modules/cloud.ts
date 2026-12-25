@@ -18,7 +18,7 @@ import {
   type FairUse,
   type PlanKey,
 } from '../services/cloud.js';
-import { ACCEPTED_DOCS, DEFAULT_LEGAL, LEGAL_DOCS, fillLegal, legalHash, type LegalDoc } from '../services/cloud-legal.js';
+import { ACCEPTED_DOCS, DEFAULT_LEGAL, LEGAL_DOCS, fillLegal, legalHash, type LegalDoc, type LegalTranslation } from '../services/cloud-legal.js';
 import { waitlistReason, type WlReason } from '../services/cloud-waitlist.js';
 import { composeMail, type MailKind, type MailVars } from '../services/cloud-mail.js';
 import { deliverEmail } from '../services/messaging.js';
@@ -257,6 +257,8 @@ export function statementDescriptor(name: string): string {
   return d.length >= 5 && /[A-Z]/.test(d) ? d : '';
 }
 export const cloudSupport = (app: App) => cloudSettings(app).support_email || getBranding(app).support_email || cloudSettings(app).operator.email || '';
+/** The contact form (modules/cloud-contact.ts): the switch, and an address to deliver to – without one the page does not exist. */
+export const cloudContactOn = (app: App) => String(process.env.PGHL_CLOUD_CONTACT ?? '').trim() === '1' && cloudEnabled(app) && !!cloudSupport(app);
 export const appLink = (app: App, path = '') => `${app.baseUrl()}${path}`;
 export const billingLink = (app: App) => appLink(app, '/app/settings/cloud');
 export const fmtDay = (iso: string | null | undefined, lang: 'de' | 'en' = 'de') =>
@@ -349,8 +351,15 @@ export function setLegal(app: App, doc: LegalDoc, body: string, by: string): Leg
   return legalCurrent(app, doc);
 }
 
+export type LegalLangRow = LegalTranslation & { doc: LegalDoc; version: number; lang: string };
+/** The stored translations of exactly this version; a new German version starts without any. */
+export const legalLangs = (app: App, row: Pick<LegalRow, 'doc' | 'version'>): string[] =>
+  app.db.all<{ lang: string }>('SELECT lang FROM cloud_legal_langs WHERE doc = ? AND version = ?', row.doc, row.version).map((r) => r.lang);
+export const legalTranslation = (app: App, row: Pick<LegalRow, 'doc' | 'version'>, lang: string): LegalLangRow | undefined =>
+  app.db.get<LegalLangRow>('SELECT * FROM cloud_legal_langs WHERE doc = ? AND version = ? AND lang = ?', row.doc, row.version, lang);
+
 /** A document with its placeholders filled in (the customer's company when known). */
-export function legalText(app: App, row: LegalRow, o: { company?: string; email?: string } = {}): string {
+export function legalText(app: App, row: Pick<LegalRow, 'body' | 'version' | 'created_at'>, o: { company?: string; email?: string } = {}): string {
   const s = cloudSettings(app);
   return fillLegal(row.body, {
     operator: s.operator,
@@ -585,6 +594,14 @@ export const cloudModule: Module = {
     ],
     // The language of the sign-up and of the customer (pages, system mails, Stripe Checkout); German for everyone before.
     ['002-lang', `ALTER TABLE cloud_signups ADD COLUMN lang TEXT NOT NULL DEFAULT 'de'; ALTER TABLE cloud_tenants ADD COLUMN lang TEXT NOT NULL DEFAULT 'de';`],
+    // Translations of the operator's legal texts, tied to the German version they translate.
+    [
+      '003-legal-langs',
+      `CREATE TABLE cloud_legal_langs (
+        doc TEXT NOT NULL, version INTEGER NOT NULL, lang TEXT NOT NULL, title TEXT NOT NULL, note TEXT NOT NULL, meta TEXT NOT NULL,
+        body TEXT NOT NULL, created_at TEXT NOT NULL, created_by TEXT NOT NULL DEFAULT '', PRIMARY KEY (doc, version, lang)
+      );`,
+    ],
   ],
   register(app) {
     if (!cloudEnabled(app)) return;

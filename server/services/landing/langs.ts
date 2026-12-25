@@ -47,6 +47,28 @@ export const LANG_NAMES: Record<string, string> = {
   ro: 'Română',
 };
 export const isRtl = (l: string) => ['ar', 'he', 'fa', 'ur'].includes(l);
+/**
+ * The visitor's language out of the Accept-Language header: the first one we know, in the order of preference. Chinese is told
+ * apart by script and region, Norwegian and Nynorsk read Bokmål. Unknown or empty: undefined.
+ */
+export function langFromHeader(header: unknown): Lang | undefined {
+  const wanted = String(header ?? '')
+    .slice(0, 500)
+    .split(',')
+    .map((part, i) => {
+      const [tag, ...params] = part.trim().toLowerCase().split(';');
+      const q = Number(params.map((p) => /^\s*q=([\d.]+)\s*$/.exec(p)?.[1]).find(Boolean) ?? 1);
+      return { tag: tag.trim(), q: Number.isFinite(q) ? q : 0, i };
+    })
+    .filter((w) => w.tag && w.q > 0)
+    .sort((a, b) => b.q - a.q || a.i - b.i);
+  for (const { tag } of wanted) {
+    const base = tag.split('-')[0];
+    const code = base === 'zh' ? (/-(hant|tw|hk|mo)\b/.test(tag) ? 'zh-Hant' : 'zh') : base === 'no' || base === 'nn' ? 'nb' : base === 'iw' ? 'he' : base;
+    if ((LANDING_LANGS as readonly string[]).includes(code)) return code as Lang;
+  }
+  return undefined;
+}
 /** How a currency is written: "$" is the real's sign in Brazil, so Portuguese says US$. */
 export const currencySign = (locale: string): 'symbol' | 'narrowSymbol' => (locale.startsWith('pt') ? 'symbol' : 'narrowSymbol');
 /** Arabic and Hebrew write prices like the English page ($97, not 97 US$ or $ 97), as their running text does. */
