@@ -668,6 +668,7 @@ table.t.coupons { margin: 8px 0; } table.t.coupons td, table.t.coupons th { padd
 .phone-open .toasts { right: 336px; }
 .phone-fab { position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 54px; height: 54px; border-radius: 50%; border: 0; background: var(--brand); color: var(--on-brand, #fff); display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 24px rgba(15, 23, 42, .25); }
 .phone-fab:hover { filter: brightness(1.08); }
+.phone-fab { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .phone-fab.live { background: var(--green-fill); width: auto; min-width: 54px; padding: 0 16px; border-radius: 27px; display: flex; gap: 8px; align-items: center; animation: phone-pulse 2s infinite; }
 .phone-fab.held:not(.live) { background: var(--yellow-fill); }
 .phone-fab .dot { position: absolute; top: 4px; right: 4px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--panel); background: #9ca3af; }
