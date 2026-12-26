@@ -537,7 +537,10 @@ function ApiAndHooks() {
   const people = useLoad(() => api.get<{ id: string; name: string; email: string }[]>('/api/location-users'), []);
   const hooks = useLoad(() => api.get<any[]>('/api/webhooks'), []);
   const [newKey, setNewKey] = useState('');
-  const [keyUser, setKeyUser] = useState('');
+  const session = useSession();
+  const admin = session.user.role === 'admin';
+  // Members make keys with their own rights at most; only admins make one for the whole sub-account.
+  const [keyUser, setKeyUser] = useState(admin ? '' : session.user.id);
   const [keyRead, setKeyRead] = useState(false);
   const [url, setUrl] = useState('');
   return (
@@ -551,7 +554,7 @@ function ApiAndHooks() {
         <p className="muted small">{t('Für KI-Agenten: Schlüssel an einen Team-Nutzer binden – dann darf der Agent nur die Bereiche dieses Nutzers, und das Protokoll zeigt seinen Namen.')}</p>
         <div className="row">
           <select value={keyUser} onChange={(e) => setKeyUser(e.target.value)} aria-label={t('Rechte des Schlüssels')}>
-            <option value="">{t('Ganzer Sub-Account')}</option>
+            {admin && <option value="">{t('Ganzer Sub-Account')}</option>}
             {(people.data ?? []).map((u) => (
               <option key={u.id} value={u.id}>{t('wie {name}', { name: u.name })}</option>
             ))}

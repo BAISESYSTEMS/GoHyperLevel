@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { startTestApp } from './helpers.js';
 
 // One login per AI agent: a sub-account key bound to a team user gets that user's areas, not the whole sub-account.
@@ -63,6 +63,111 @@ describe('API keys bound to a team user', () => {
     t.api.setLocation(loc);
     expect((await t.api.post('/api/api-keys', { name: 'x', user_id: wide.data.id })).status).toBe(403);
     expect((await t.api.post('/api/api-keys', { name: 'x', user_id: agentId })).status).toBe(200);
+  });
+
+  it('a member’s key never reaches beyond the member, also without a user_id', async () => {
+    // still signed in as member@kunde.test (contacts, settings) from the test before
+    const me = t.app.db.get<{ id: string }>('SELECT id FROM users WHERE email = ?', 'member@kunde.test')!.id;
+    for (const [path, body] of [
+      ['/api/api-keys', { name: 'x' }],
+      ['/api/api-keys', { name: 'x', user_id: '  ' }],
+      ['/api/api-keys', { name: 'x', user_id: null }],
+      ['/api/ai-tools/keys', { tool: 'codex', label: 'x' }],
+    ] as const) {
+      const k = await t.api.post(path, body);
+      expect(k.status, path).toBe(200);
+      expect(k.data.user_id, path).toBe(me);
+      const h = bearer(k.data.key);
+      expect((await t.api.get('/api/contacts', h)).status).toBe(200);
+      expect((await t.api.get('/api/opportunities', h)).status, path).toBe(403);
+      expect((await t.api.get('/api/invoices', h)).status, path).toBe(403);
+    }
+  });
+
+  it('"all areas" does not hand out HR, which has to be granted explicitly', async () => {
+    const loc = t.api.location;
+    const signIn = async (email: string, password: string) => {
+      t.api.clearCookie();
+      expect((await t.api.post('/api/auth/login', { email, password })).status).toBe(200);
+      t.api.setLocation(loc);
+    };
+    await signIn('chef@example.com', 'geheim123');
+    const hr = await t.api.post('/api/users', { email: 'hr@kunde.test', password: 'member12345', name: 'HR', locations: [loc], permissions: ['personal'] });
+    await t.api.post('/api/users', { email: 'alle@kunde.test', password: 'member12345', name: 'Alle', locations: [loc], permissions: null });
+    await signIn('alle@kunde.test', 'member12345');
+    expect((await t.api.get('/api/hr/employees')).status).toBe(403);
+    expect((await t.api.post('/api/api-keys', { name: 'x', user_id: hr.data.id })).status).toBe(403);
+    const own = await t.api.post('/api/api-keys', { name: 'x' });
+    expect((await t.api.get('/api/hr/employees', bearer(own.data.key))).status).toBe(403);
+    expect((await t.api.get('/api/opportunities', bearer(own.data.key))).status).toBe(200);
+  });
+
+  it('webhooks and REST hooks only carry what the member may open', async () => {
+    const loc = t.api.location;
+    const signIn = async (email: string, password: string) => {
+      t.api.clearCookie();
+      expect((await t.api.post('/api/auth/login', { email, password })).status).toBe(200);
+      t.api.setLocation(loc);
+    };
+    const target_url = 'https://example.invalid/in';
+    await signIn('chef@example.com', 'geheim123');
+    const all = await t.api.post('/api/hooks', { target_url, event: 'any' });
+    const paid = await t.api.post('/api/hooks', { target_url, event: 'invoice.paid' });
+    expect([all.status, paid.status]).toEqual([200, 200]);
+    const log = (await t.api.post(`/api/hooks/${paid.data.id}/test`)).data;
+
+    await signIn('member@kunde.test', 'member12345'); // contacts, settings
+    for (const events of [undefined, ['contact.created'], ['invoice.paid']]) expect((await t.api.post('/api/webhooks', { url: target_url, events })).status).toBe(403);
+    for (const event of ['any', 'invoice.paid', 'opportunity.won', 'message.inbound', 'appointment.booked']) {
+      expect((await t.api.post('/api/hooks', { target_url, event })).status, event).toBe(403);
+      expect((await t.api.get(`/api/hooks/triggers/${event}/sample`)).status, event).toBe(403);
+    }
+    expect((await t.api.get(`/api/hooks/deliveries/${log.id}`)).status).toBe(403);
+    expect((await t.api.post(`/api/hooks/deliveries/${log.id}/retry`)).status).toBe(403);
+    expect((await t.api.post(`/api/hooks/${paid.data.id}/test`)).status).toBe(403);
+    expect((await t.api.patch(`/api/hooks/${all.data.id}`, { filters: { events: ['contact.created'] } })).status).toBe(403);
+    expect((await t.api.patch(`/api/hooks/${paid.data.id}`, { status: 'paused' })).status).toBe(200);
+    expect((await t.api.patch(`/api/hooks/${paid.data.id}`, { status: 'active' })).status).toBe(403);
+    expect((await t.api.get('/api/hooks/search/opportunities?q=x')).status).toBe(403);
+    expect((await t.api.get('/api/hooks/search/contacts?q=x')).status).toBe(200);
+    const own = await t.api.post('/api/hooks', { target_url, event: 'contact.created' });
+    expect(own.status).toBe(200);
+    expect((await t.api.get('/api/hooks/triggers/contact.created/sample')).status).toBe(200);
+    expect((await t.api.del(`/api/hooks/${own.data.id}`)).status).toBe(200);
+  });
+
+  it('absences (HR) are not part of "every event"', async () => {
+    const loc = t.api.location;
+    const signIn = async (email: string, password: string) => {
+      t.api.clearCookie();
+      expect((await t.api.post('/api/auth/login', { email, password })).status).toBe(200);
+      t.api.setLocation(loc);
+    };
+    const target_url = 'https://example.invalid/hr';
+    await signIn('alle@kunde.test', 'member12345'); // all areas, no HR
+    expect((await t.api.post('/api/webhooks', { url: target_url })).status).toBe(200);
+    expect((await t.api.post('/api/webhooks', { url: target_url, events: ['*', 'absence.requested'] })).status).toBe(403);
+    const plain = await t.api.post('/api/hooks', { target_url, event: 'any' });
+    expect(plain.status).toBe(200);
+    expect((await t.api.post('/api/hooks', { target_url, event: 'any', events: ['absence.requested'] })).status).toBe(403);
+    expect((await t.api.patch(`/api/hooks/${plain.data.id}`, { filters: { events: ['absence.requested'] } })).status).toBe(403);
+
+    await signIn('chef@example.com', 'geheim123');
+    expect((await t.api.post('/api/webhooks', { url: target_url, events: ['*', 'absence.requested'] })).status).toBe(200);
+    const named = await t.api.post('/api/hooks', { target_url, event: 'any', events: ['absence.requested'] });
+    expect(named.status).toBe(200);
+    await t.app.events.emit(loc, 'absence.requested', { absenceId: 'ab1', type: 'sick' });
+    await vi.waitFor(() => expect(t.app.db.get<{ n: number }>("SELECT COUNT(*) n FROM rest_hook_deliveries WHERE type = 'absence.requested'")!.n).toBe(1));
+    const d = t.app.db.get<{ id: string; hook_id: string }>("SELECT id, hook_id FROM rest_hook_deliveries WHERE type = 'absence.requested'")!;
+    expect(d.hook_id).toBe(named.data.id);
+    expect(t.app.db.get<{ n: number }>("SELECT COUNT(*) n FROM rest_hook_samples WHERE payload LIKE '%absence.requested%'")!.n).toBe(0);
+    // a sample stored by an older version is not handed out either
+    t.app.db.run("INSERT INTO rest_hook_samples (location_id, event, event_id, payload, created_at) VALUES (?, 'any', 'evt_alt', ?, ?)", loc, JSON.stringify({ id: 'evt_alt', event: 'any', type: 'absence.requested', data: { type: 'sick' } }), '2099-01-01T00:00:00.000Z');
+    await signIn('alle@kunde.test', 'member12345');
+    expect((await t.api.get(`/api/hooks/deliveries/${d.id}`)).status).toBe(403);
+    const samples = await t.api.get('/api/hooks/triggers/any/sample');
+    expect(samples.status).toBe(200);
+    expect(JSON.stringify(samples.data)).not.toContain('absence.');
   });
 
   it('tasks & projects are their own area: an agent plans along without seeing customers', async () => {
