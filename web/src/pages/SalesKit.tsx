@@ -66,6 +66,15 @@ export const fromDraft = (l: LineDraft, withFlags = false) => ({
   ...(withFlags ? { optional: !!l.optional, selected: l.selected !== false } : {}),
 });
 
+/** A row nobody typed into is not a line item. */
+const filled = (l: LineDraft) => !!(l.id || l.product_id || l.name.trim() || l.description.trim() || toCents(l.price));
+
+/** What the deal's own save button has to send: the rows as the API wants them, or null when nothing changed. */
+export function unsavedLines(rows: LineDraft[], saved: any[]) {
+  const next = rows.filter(filled).map((l) => fromDraft(l));
+  return JSON.stringify(next) === JSON.stringify(saved.map(toDraft).map((l) => fromDraft(l))) ? null : next;
+}
+
 /** An approximate net for the row while typing (the server's numbers are the real ones). */
 export function rowNet(l: LineDraft): number {
   const list = Math.round(num(l.qty, 1) * toCents(l.price));

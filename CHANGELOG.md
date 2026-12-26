@@ -6,6 +6,10 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
 
 ## [Unreleased]
 
+### Fixed
+- **Line items of a deal were lost** when you pressed the deal's "Save" instead of "Save line items". "Save" now stores them, too; if a
+  line item can't be saved, the deal stays open and says why.
+
 ## [1.1.1] – 2026-12-24
 
 ### Added
