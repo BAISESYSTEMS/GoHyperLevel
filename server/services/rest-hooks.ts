@@ -1,3 +1,4 @@
+import { isHrEvent, type Permission } from '../core/permissions.js';
 import { createHmac } from 'node:crypto';
 import type { AppEvent } from '../core/events.js';
 import { sha256 } from '../core/util.js';
@@ -56,6 +57,19 @@ export const HOOK_TRIGGERS: HookTrigger[] = [
   { key: 'any', label: 'Jedes Ereignis', description: 'Alle Ereignisse des Sub-Accounts – optional auf eine Liste von Ereignistypen begrenzt.', events: ['*'], filters: ['events'], sample: {} },
 ];
 
+/**
+ * The areas behind a trigger's data. Payloads carry the contact too, so a member needs both; 'any' and unknown triggers: everything.
+ */
+const TRIGGER_AREAS: Record<string, Permission> = {
+  contact: 'contacts', opportunity: 'opportunities', form: 'forms', appointment: 'calendars', invoice: 'payments', product: 'payments',
+  task: 'tasks', message: 'conversations', call: 'conversations', review: 'reviews',
+};
+export function triggerAreas(key: string, events: readonly string[] = []): readonly (readonly Permission[] | '*')[] {
+  const area = TRIGGER_AREAS[key.split('.')[0]];
+  if (area) return [[...new Set<Permission>(['contacts', area])]];
+  return events.some(isHrEvent) ? ['*', ['personal']] : ['*'];
+}
+
 export const triggerByKey = (key: string) => HOOK_TRIGGERS.find((t) => t.key === key);
 
 /** Trigger keys an app event feeds (before subscription filters). */
@@ -79,6 +93,8 @@ export function cleanFilters(trigger: HookTrigger, input: Record<string, any> = 
 
 export function filtersMatch(filters: Record<string, any>, e: Pick<AppEvent, 'type' | 'data'>): boolean {
   const d = e.data ?? {};
+  // HR events only go to subscriptions that name them.
+  if (isHrEvent(e.type) && !(Array.isArray(filters?.events) && filters.events.includes(e.type))) return false;
   for (const [k, v] of Object.entries(filters ?? {})) {
     if (v === undefined || v === null || v === '') continue;
     switch (k as FilterKey) {
