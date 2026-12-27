@@ -6,6 +6,10 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
 
 ## [Unreleased]
 
+### Fixed
+- **Online store → Settings no longer crashes.** `GET/PUT /api/store/settings` returned the list of country names in
+  `countries`, overwriting the chosen delivery countries. The names are now in `country_names`.
+
 ## [1.1.2] – 2026-12-27
 
 ### Security
