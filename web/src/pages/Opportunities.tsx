@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { ElsewhereHint } from './AgencyLists';
 import { api, name } from '../api';
 import { CanvasPin } from '../canvas/pin';
@@ -100,6 +100,7 @@ function OppModal({ opp, pipeline, onClose, onSaved }: { opp?: any; pipeline: an
   const t = useT('deals');
   // A deal with positions gets its amount from them: the field is locked and the old amount is never sent back.
   const [locked, setLocked] = useState(false);
+  const linesFlush = useRef<(() => Promise<{ locked: boolean } | null>) | null>(null);
   const [o, setO] = useState<any>(opp ?? { stage_id: pipeline.stages[0].id, value: 0, currency: 'EUR', expected_close_date: '', contact: { first_name: '', email: '' } });
   // Reason of a lost deal: one of the pipeline's list, or free text behind "Anderer Grund".
   const reasonList: string[] = pipeline.lost_reason_options ?? [];
@@ -117,9 +118,12 @@ function OppModal({ opp, pipeline, onClose, onSaved }: { opp?: any; pipeline: an
   const save = async () => {
     // Moving a deal to lost needs a reason (the server insists, too); an already lost deal keeps its reason.
     if (opp && o.status === 'lost' && !lostReason && (opp.status !== 'lost' || opp.lost_reason)) return toastError(new Error(t('Bitte einen Verlustgrund wählen')));
+    // line items typed but not yet saved go first; if they can't be saved the drawer stays open
+    const lines = opp && linesFlush.current ? await linesFlush.current() : undefined;
+    if (lines === null) return;
     const common = { expected_close_date: o.expected_close_date || null, currency: o.currency || 'EUR' };
     const body = opp
-      ? { name: o.name, ...(locked ? {} : { value: o.value }), stage_id: o.stage_id, status: o.status, ...common, ...(o.status === 'lost' && lostReason ? { lost_reason: lostReason } : {}) }
+      ? { name: o.name, ...((lines?.locked ?? locked) ? {} : { value: o.value }), stage_id: o.stage_id, status: o.status, ...common, ...(o.status === 'lost' && lostReason ? { lost_reason: lostReason } : {}) }
       : { pipeline_id: pipeline.id, stage_id: o.stage_id, value: Number(o.value) || 0, name: o.name, ...common, ...(o.contact_id ? { contact_id: o.contact_id } : { contact: o.contact }) };
     const r = await act(() => (opp ? api.patch(`/api/opportunities/${opp.id}`, body) : api.post('/api/opportunities', body)), t('Gespeichert'));
     if (r) onSaved();
@@ -230,7 +234,7 @@ function OppModal({ opp, pipeline, onClose, onSaved }: { opp?: any; pipeline: an
       {opp && (
         // Einfach-Modus: line items, quotes and call notes fold away – open by themselves when the deal has line items
         <MoreFields key={simple && locked ? 'lines' : 'none'} id="opp-sales" label={t('Positionen, Angebote & Notizen')} values={[locked]}>
-          <DealSales deal={opp} onLock={setLocked} />
+          <DealSales deal={opp} onLock={setLocked} flush={linesFlush} />
         </MoreFields>
       )}
       {opp && <PluginPanels on="deal" entityId={opp.id} />}

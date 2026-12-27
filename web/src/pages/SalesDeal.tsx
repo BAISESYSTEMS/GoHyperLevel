@@ -1,7 +1,7 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState, type MutableRefObject } from 'react';
 import { api, dt } from '../api';
 import { Check, Field, Input, Spinner, Textarea, act, confirmAsk, useLoad } from '../ui';
-import { LinesEditor, StatusBadge, eur, fromDraft, sumNet, toDraft, type LineDraft } from './SalesKit';
+import { LinesEditor, StatusBadge, eur, fromDraft, sumNet, toDraft, unsavedLines, type LineDraft } from './SalesKit';
 import { intlLocale, useT } from '../i18n';
 
 /**
@@ -9,9 +9,12 @@ import { intlLocale, useT } from '../i18n';
  * the deal, and the notes of calls and meetings (written by hand or delivered by the call evaluation).
  */
 
+/** Saves unsaved line items; says whether the deal now has any, or null when saving failed. */
+export type LinesFlush = MutableRefObject<(() => Promise<{ locked: boolean } | null>) | null>;
+
 const QuoteEditor = lazy(() => import('./SalesQuotes').then((m) => ({ default: m.QuoteEditor })));
 
-function Positions({ deal, onLock }: { deal: any; onLock: (locked: boolean) => void }) {
+function Positions({ deal, onLock, flush }: { deal: any; onLock: (locked: boolean) => void; flush: LinesFlush }) {
   const tx = useT('sales');
   const lines = useLoad(() => api.get<any>(`/api/opportunities/${deal.id}/lines`), [deal.id]);
   const products = useLoad(() => api.get<any[]>('/api/products'), []);
@@ -23,6 +26,18 @@ function Positions({ deal, onLock }: { deal: any; onLock: (locked: boolean) => v
     onLock(!!data.locked);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
+  useEffect(() => {
+    flush.current = async () => {
+      if (!data || !rows) return { locked: false };
+      const next = unsavedLines(rows, data.lines);
+      if (!next) return { locked: !!data.locked };
+      const r = await act(() => api.put<any>(`/api/opportunities/${deal.id}/lines`, { lines: next }));
+      if (!r) return null;
+      lines.setData(r);
+      return { locked: !!r.locked };
+    };
+    return () => { flush.current = null; };
+  });
   if (!data || !rows) return <Spinner />;
   const cur = deal.currency || 'EUR';
   const save = async () => {
@@ -145,10 +160,10 @@ function Notes({ deal }: { deal: any }) {
   );
 }
 
-export function DealSales({ deal, onLock }: { deal: any; onLock: (locked: boolean) => void }) {
+export function DealSales({ deal, onLock, flush }: { deal: any; onLock: (locked: boolean) => void; flush: LinesFlush }) {
   return (
     <div className="sales-modal">
-      <Positions deal={deal} onLock={onLock} />
+      <Positions deal={deal} onLock={onLock} flush={flush} />
       <Quotes deal={deal} />
       <Notes deal={deal} />
     </div>
