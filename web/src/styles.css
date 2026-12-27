@@ -2316,3 +2316,16 @@ table.bo-cal td.abs.req { background-image: repeating-linear-gradient(45deg, rgb
 .cols-picker { position: relative; display: inline-block; }
 .cols-picker > summary { cursor: pointer; font-size: 13px; color: var(--muted); list-style: none; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; }
 .cols-picker-menu { position: absolute; right: 0; z-index: 20; background: var(--panel, var(--bg)); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: grid; gap: 4px; min-width: 180px; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+
+/* contact page: card, timeline and side boxes. With room for two columns the side boxes go under the card, so a long timeline never pushes them down */
+.contact-cols-box { container-type: inline-size; }
+.contact-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+.contact-cols > * { min-width: 0; }
+@container (min-width: 560px) {
+  .contact-cols { grid-template-columns: clamp(230px, 36%, 380px) minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .contact-main { grid-column: 2; grid-row: 1 / span 2; }
+}
+@container (min-width: 1004px) {
+  .contact-cols { grid-template-columns: clamp(300px, 27%, 380px) minmax(0, 1fr) clamp(260px, 24%, 340px); grid-template-rows: auto; }
+  .contact-main { grid-row: 1; }
+}

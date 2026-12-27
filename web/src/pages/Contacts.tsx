@@ -541,8 +541,9 @@ export function ContactDetail({ id }: { id: string }) {
       <Later>
         <ContactDupeBanner contactId={id} />
       </Later>
-      <div className="row" style={{ alignItems: 'flex-start' }}>
-        <div className="card" style={{ flex: '1 1 300px', maxWidth: 380 }} data-tour="contact-card">
+      <div className="contact-cols-box">
+      <div className="contact-cols">
+        <div className="card" data-tour="contact-card">
           <div className="row" style={{ justifyContent: 'space-between' }}>
             <h2>{t('Kontaktdaten')}</h2>
             {edit ? (
@@ -637,7 +638,7 @@ export function ContactDetail({ id }: { id: string }) {
           </div>
         </div>
 
-        <div style={{ flex: '2 1 420px', minWidth: 0 }}>
+        <div className="contact-main">
           <div className="card" style={{ padding: 0 }} data-tour="contact-timeline">
             <div style={{ padding: '6px 14px 0' }}>
               <Tabs
@@ -719,7 +720,7 @@ export function ContactDetail({ id }: { id: string }) {
           </div>
         </div>
 
-        <div style={{ flex: '1 1 260px', maxWidth: 340 }}>
+        <div className="contact-side">
           <PluginPanels on="contact" entityId={id} />
           <div className="card">
             <div className="row" style={{ justifyContent: 'space-between' }}>
@@ -766,6 +767,7 @@ export function ContactDetail({ id }: { id: string }) {
             <ContactAttribution contactId={id} />
           </MoreFields>
         </div>
+      </div>
       </div>
     </>
   );
