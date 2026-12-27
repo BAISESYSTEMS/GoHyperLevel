@@ -169,9 +169,9 @@ A connection also ends by itself when the login that allowed it is deleted, lose
 
 | Credential | Reaches | Who can create it |
 | --- | --- | --- |
-| `pghl_…` sub-account key | one sub-account (tools for all sub-accounts are hidden) | logins with the settings area of that sub-account |
+| `pghl_…` sub-account key | one sub-account (tools for all sub-accounts are hidden) | logins with the settings area of that sub-account; a key made by a member (not an admin) has only that member's areas and ends with their access |
 | `pghla_…` agency key | all sub-accounts (`x-location-id`), read only or read & write | admins, only on the agency page |
-| OAuth connection to a sub-account | exactly like a `pghl_` key (optionally read only) | logins with the settings area of that sub-account, on the consent screen |
+| OAuth connection to a sub-account | exactly like a `pghl_` key of the login that allowed it (optionally read only): a member's connection has only the member's areas | logins with the settings area of that sub-account, on the consent screen |
 | OAuth connection to the agency | exactly like a `pghla_` key | admins, on the consent screen |
 
 - OAuth 2.1: authorization code with **PKCE (S256 only)**, redirect URIs must match the registered ones **exactly** (https, or http only on localhost/127.0.0.1 for local apps, or a private scheme like `cursor://`), `state` is passed back, the `iss` parameter is added.
