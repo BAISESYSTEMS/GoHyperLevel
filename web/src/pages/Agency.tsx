@@ -23,6 +23,7 @@ const { AiTools } = lazyPages(() => import('./AiTools'), 'AiTools');
 const { AiConnections } = lazyPages(() => import('./AiConnections'), 'AiConnections');
 const { ComposioAgencySetup } = lazyPages(() => import('./Composio'), 'ComposioAgencySetup');
 const { NangoAgencySetup } = lazyPages(() => import('./Nango'), 'NangoAgencySetup');
+const { LeadOceanAgencySetup } = lazyPages(() => import('./LeadOcean'), 'LeadOceanAgencySetup');
 const { CogneeAgencySetup } = lazyPages(() => import('./CogneeAgency'), 'CogneeAgencySetup');
 const { McpServers } = lazyPages(() => import('./McpServers'), 'McpServers');
 const { PartnerLinks } = lazyPages(() => import('./PartnerLinks'), 'PartnerLinks');
@@ -705,6 +706,7 @@ export function Agency({ tab = 'projects' }: { tab?: string }) {
           <ComposioAgencySetup />
           <NangoAgencySetup />
           <CogneeAgencySetup />
+          <LeadOceanAgencySetup />
         </AgencyIntegrationsHub>
       )}
       {tab === 'partner-links' && <PartnerLinks />}

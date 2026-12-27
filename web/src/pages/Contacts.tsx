@@ -31,6 +31,7 @@ import { ContactBulkOwner } from './ContactBulkOwner';
 import { DraftNote, DraftOffer, finishDraft, useDraftFill, type ComposerDraft } from './MsgDrafts';
 import { ColumnsButton, ExtraCells, ExtraHeads, SmartListBar, SortTh, useColumnFields, type ContactView, type SmartList } from './SmartLists';
 import { ltr } from '../i18n/dir';
+import { EnrichButton } from './LeadOcean';
 
 const { ContactConsent } = lazyPages(() => import('./ConsentContact'), 'ContactConsent');
 const { ContactDupeBanner, ContactSequences } = lazyPages(() => import('./ContactSales'), 'ContactDupeBanner', 'ContactSequences');
@@ -522,6 +523,7 @@ export function ContactDetail({ id }: { id: string }) {
           ← {t('Kontakte')}
         </Link>
         <CanvasPin kind="contact" id={id} name={c.name} />
+        <EnrichButton kind="contact" id={id} onDone={reload} />
         <a className="btn secondary" data-tour="contact-privacy-export" href={`/api/contacts/${encodeURIComponent(id)}/privacy-export?locationId=${encodeURIComponent(localStorage.getItem('pghl.location') ?? '')}`} title={t('Alle gespeicherten Daten dieser Person als Datei (Art. 15 DSGVO)')}>
           {t('DSGVO-Auskunft')}
         </a>

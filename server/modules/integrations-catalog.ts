@@ -4,6 +4,7 @@ import { CATALOG, CATEGORIES, aggregate, type CatalogEntry, type ProbeResult } f
 import { callRoute } from '../services/route-call.js';
 import { dataLang, localizeData } from '../i18n/data.js';
 import { INTEGRATIONS_TEXTS } from '../i18n/data/integrations.js';
+import { readLeadocean } from '../services/leadocean.js';
 import { postizConfig } from './social.js';
 
 /** The display fields of a catalogue answer; key, scope, setup, docs and status stay as they are. */
@@ -138,6 +139,7 @@ function probes(app: App) {
       return r.enabled ? ok(r.account?.name ? `Konto ${r.account.name}` : 'Abgleich an') : partial('Token da – Abgleich aus');
     },
     postiz: () => (postizConfig(app) ? ok('Postiz verbunden') : missing('Keine Postiz-Adresse/-Schlüssel')),
+    leadocean: () => (readLeadocean(app) ? ok('LeadOcean-Schlüssel hinterlegt') : missing('Kein LeadOcean-Schlüssel')),
     supabase: async (ctx) => {
       const r = await get(ctx, '/api/agency/supabase');
       if (!r.key_set || !r.url) return missing('Keine Supabase-Zugangsdaten');
