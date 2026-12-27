@@ -8,6 +8,7 @@ import { Slot } from '../slots';
 import { MoreFields } from '../areas/fields';
 import { tr, useT } from '../i18n';
 import { ltr } from '../i18n/dir';
+import { useDrag } from './phone-drag';
 
 /**
  * Browser phone (Twilio Voice JS SDK, loaded only when switched on): a floating dialer that stays
@@ -410,6 +411,7 @@ function useTick(on: boolean) {
 export function BrowserPhone() {
   const tx = useT('calls');
   const p = usePhone();
+  const drag = useDrag(() => setState({ open: !state.open }), p.open || !!p.incoming);
   useEffect(() => {
     void startPhone();
     return () => stopPhone();
@@ -425,7 +427,7 @@ export function BrowserPhone() {
     <>
       {p.incoming && <IncomingPopup inc={p.incoming} />}
       {p.open && <PhonePanel />}
-      <button data-tour="phone-fab" className={`phone-fab${p.call ? ' live' : ''}${p.held.length ? ' held' : ''}`} onClick={() => setState({ open: !state.open })} aria-label={tx('Telefon')} title={p.status === 'error' ? tx('Telefon: {error}', { error: p.error }) : tx('Telefon')}>
+      <button data-tour="phone-fab" className={`phone-fab${p.call ? ' live' : ''}${p.held.length ? ' held' : ''}`} {...drag} aria-label={tx('Telefon')} title={p.status === 'error' ? tx('Telefon: {error}', { error: p.error }) : tx('Telefon')}>
         <Icon name="phone" size={22} />
         {p.call?.startedAt ? <CallClock since={p.call.startedAt} /> : null}
         <span className={`dot ${p.status === 'error' ? 'err' : p.registered ? 'on' : 'off'}`} />

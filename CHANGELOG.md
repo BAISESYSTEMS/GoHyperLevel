@@ -6,6 +6,10 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
 
 ## [Unreleased]
 
+### Changed
+- **The phone button can be moved:** drag the floating phone button out of the way when it covers a button; the spot is remembered on this
+  device. While the dialer or an incoming call is open, it waits in its corner.
+
 ## [1.1.2] – 2026-12-27
 
 ### Security
