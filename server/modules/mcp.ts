@@ -400,7 +400,7 @@ export const TOOLS: Tool[] = [
   {
     name: 'ghl_list_social_posts',
     title: 'Social-Posts',
-    description: 'Geplante und veröffentlichte Social-Media-Posts (über Postiz) im Zeitraum (ISO from/to, Standard −7 bis +35 Tage).',
+    description: 'Geplante und veröffentlichte Social-Media-Posts (über Postiz oder AdaptlyPost) im Zeitraum (ISO from/to, Standard −7 bis +35 Tage).',
     inputSchema: obj({ ...LOC, from: { type: 'string' }, to: { type: 'string' } }, ['location_id']),
     annotations: RO,
     run: (call, a) => call.api('GET', `/api/social/posts${q({ from: a.from, to: a.to })}`, { location: a.location_id }),

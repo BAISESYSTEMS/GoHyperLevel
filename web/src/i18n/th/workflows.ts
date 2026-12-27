@@ -97,7 +97,7 @@ export default {
   'Kanäle': 'ช่องทาง',
   'Text': 'ข้อความ',
   'Veröffentlichen': 'เผยแพร่',
-  'Als Entwurf – erst nach Freigabe in Postiz': 'เป็นฉบับร่าง – เผยแพร่หลังอนุมัติใน Postiz เท่านั้น',
+  'Als Entwurf – erst nach Freigabe im Social Planner': 'เป็นฉบับร่าง – เผยแพร่หลังอนุมัติใน Social Planner เท่านั้น',
   'Sofort veröffentlichen': 'เผยแพร่ทันที',
   'Oder ein Ausdruck (optional)': 'หรือใช้นิพจน์ (ไม่บังคับ)',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': 'หากกำหนดไว้ จะใช้เฉพาะนิพจน์ – เช่น contact.custom.budget > 1000 && \'vip\' in contact.tags',

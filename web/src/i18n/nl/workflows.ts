@@ -97,7 +97,7 @@ export default {
   'Kanäle': 'Kanalen',
   'Text': 'Tekst',
   'Veröffentlichen': 'Publiceren',
-  'Als Entwurf – erst nach Freigabe in Postiz': 'Als concept – pas na goedkeuring in Postiz',
+  'Als Entwurf – erst nach Freigabe im Social Planner': 'Als concept – pas na goedkeuring in Social Planner',
   'Sofort veröffentlichen': 'Direct publiceren',
   'Oder ein Ausdruck (optional)': 'Of een expressie (optioneel)',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': 'Als dit is ingevuld, geldt alleen de expressie – bijv. contact.custom.budget > 1000 && \'vip\' in contact.tags',

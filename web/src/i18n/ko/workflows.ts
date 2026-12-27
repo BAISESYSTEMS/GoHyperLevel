@@ -97,7 +97,7 @@ export default {
   'Kanäle': '채널',
   'Text': '텍스트',
   'Veröffentlichen': '게시',
-  'Als Entwurf – erst nach Freigabe in Postiz': '초안으로, Postiz에서 승인한 후에만',
+  'Als Entwurf – erst nach Freigabe im Social Planner': '초안으로, Social Planner 승인한 후에만',
   'Sofort veröffentlichen': '즉시 게시',
   'Oder ein Ausdruck (optional)': '또는 표현식 (선택 사항)',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': '설정하면 표현식만 적용돼요. 예: contact.custom.budget > 1000 && \'vip\' in contact.tags',

@@ -97,7 +97,7 @@ export default {
   'Kanäle': 'チャネル',
   'Text': 'テキスト',
   'Veröffentlichen': '公開',
-  'Als Entwurf – erst nach Freigabe in Postiz': '下書きとして保存（Postizでの承認後に公開）',
+  'Als Entwurf – erst nach Freigabe im Social Planner': '下書きとして保存（Social Plannerでの承認後に公開）',
   'Sofort veröffentlichen': 'すぐに公開',
   'Oder ein Ausdruck (optional)': 'または式（任意）',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': '設定すると式のみが有効になります。例：contact.custom.budget > 1000 && \'vip\' in contact.tags',

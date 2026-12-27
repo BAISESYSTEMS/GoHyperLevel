@@ -113,7 +113,7 @@ export default {
   Kanäle: 'Canales',
   Text: 'Texto',
   Veröffentlichen: 'Publicar',
-  'Als Entwurf – erst nach Freigabe in Postiz': 'Como borrador: solo tras la aprobación en Postiz',
+  'Als Entwurf – erst nach Freigabe im Social Planner': 'Como borrador: solo tras la aprobación en Social Planner',
   'Sofort veröffentlichen': 'Publicar de inmediato',
   'Oder ein Ausdruck (optional)': 'O una expresión (opcional)',
   "Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && 'vip' in contact.tags": "Si se define, solo cuenta la expresión, p. ej. contact.custom.budget > 1000 && 'vip' in contact.tags",

@@ -97,7 +97,7 @@ export default {
   'Kanäle': 'Canali',
   'Text': 'Testo',
   'Veröffentlichen': 'Pubblica',
-  'Als Entwurf – erst nach Freigabe in Postiz': 'Come bozza: pubblicata solo dopo l\'approvazione in Postiz',
+  'Als Entwurf – erst nach Freigabe im Social Planner': 'Come bozza: pubblicata solo dopo l\'approvazione in Social Planner',
   'Sofort veröffentlichen': 'Pubblica subito',
   'Oder ein Ausdruck (optional)': 'O un\'espressione (facoltativo)',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': 'Se la compili, vale solo l\'espressione, ad es. contact.custom.budget > 1000 && \'vip\' in contact.tags',

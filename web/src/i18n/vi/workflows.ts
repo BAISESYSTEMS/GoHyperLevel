@@ -97,7 +97,7 @@ export default {
   'Kanäle': 'Kênh',
   'Text': 'Nội dung',
   'Veröffentlichen': 'Xuất bản',
-  'Als Entwurf – erst nach Freigabe in Postiz': 'Dạng bản nháp – chỉ đăng sau khi được duyệt trong Postiz',
+  'Als Entwurf – erst nach Freigabe im Social Planner': 'Dạng bản nháp – chỉ đăng sau khi được duyệt trong Social Planner',
   'Sofort veröffentlichen': 'Xuất bản ngay',
   'Oder ein Ausdruck (optional)': 'Hoặc một biểu thức (tùy chọn)',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': 'Nếu có nhập thì chỉ biểu thức được áp dụng – VD: contact.custom.budget > 1000 && \'vip\' in contact.tags',

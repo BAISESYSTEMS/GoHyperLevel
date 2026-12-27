@@ -97,7 +97,7 @@ export default {
   'Kanäle': 'کانال‌ها',
   'Text': 'متن',
   'Veröffentlichen': 'انتشار',
-  'Als Entwurf – erst nach Freigabe in Postiz': 'به‌صورت پیش‌نویس – فقط پس از تأیید در Postiz',
+  'Als Entwurf – erst nach Freigabe im Social Planner': 'به‌صورت پیش‌نویس – فقط پس از تأیید در Social Planner',
   'Sofort veröffentlichen': 'انتشار فوری',
   'Oder ein Ausdruck (optional)': 'یا یک عبارت (اختیاری)',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': 'اگر تنظیم شود، فقط همین عبارت ملاک است – مثلاً contact.custom.budget > 1000 && \'vip\' in contact.tags',

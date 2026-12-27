@@ -97,7 +97,7 @@ export default {
   'Kanäle': 'Kanály',
   'Text': 'Text',
   'Veröffentlichen': 'Publikovat',
-  'Als Entwurf – erst nach Freigabe in Postiz': 'Jako koncept – až po schválení v Postiz',
+  'Als Entwurf – erst nach Freigabe im Social Planner': 'Jako koncept – až po schválení v Social Planner',
   'Sofort veröffentlichen': 'Publikovat ihned',
   'Oder ein Ausdruck (optional)': 'Nebo výraz (nepovinné)',
   'Wenn gesetzt, gilt nur der Ausdruck – z. B. contact.custom.budget > 1000 && \'vip\' in contact.tags': 'Je-li nastaveno, platí jen výraz – např. contact.custom.budget > 1000 && \'vip\' in contact.tags',

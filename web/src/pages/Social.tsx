@@ -65,7 +65,7 @@ export function Social({ tab = 'calendar' }: { tab?: string }) {
       <>
         <PageHead title="Social Planner" />
         <Empty action={admin ? <button className="btn" onClick={() => navigate('agency/integrations')}>{t('Jetzt verbinden')}</button> : undefined}>
-          {admin ? t('Verbinde zuerst deine Postiz-Instanz unter Agentur → Integrationen.') : t('Der Social Planner ist noch nicht eingerichtet – deine Agentur schaltet ihn frei.')} {admin && <SignupLink id="postiz" />}
+          {admin ? t(s.provider === 'adaptlypost' ? 'Verbinde zuerst AdaptlyPost unter Agentur → Integrationen.' : 'Verbinde zuerst deine Postiz-Instanz unter Agentur → Integrationen.') : t('Der Social Planner ist noch nicht eingerichtet – deine Agentur schaltet ihn frei.')} {admin && <SignupLink id={s.provider === 'adaptlypost' ? 'adaptlypost' : 'postiz'} />}
         </Empty>
       </>
     );
@@ -115,6 +115,7 @@ export function Social({ tab = 'calendar' }: { tab?: string }) {
       {compose && (
         <Composer
           channels={s.channels}
+          engine={s.provider === 'adaptlypost' ? 'AdaptlyPost' : 'Postiz'}
           date={compose.date}
           onClose={() => setCompose(null)}
           onDone={() => {
@@ -277,7 +278,7 @@ function PostModal({ post, onClose, onDeleted }: { post: any; onClose: () => voi
   );
 }
 
-function Composer({ channels, date, onClose, onDone }: { channels: any[]; date?: Date; onClose: () => void; onDone: () => void }) {
+function Composer({ channels, engine = 'Postiz', date, onClose, onDone }: { channels: any[]; engine?: string; date?: Date; onClose: () => void; onDone: () => void }) {
   const t = useT('social');
   const usable = channels.filter((c) => c.supported && !c.disabled);
   const [sel, setSel] = useState<string[]>(usable.map((c) => c.id).slice(0, 1));
@@ -332,9 +333,9 @@ function Composer({ channels, date, onClose, onDone }: { channels: any[]; date?:
             const ok = c.supported && !c.disabled;
             const on = sel.includes(c.id);
             return (
-              <button key={c.id} type="button" disabled={!ok} className={`social-chip pick${on ? ' on' : ''}`} onClick={() => setSel(on ? sel.filter((x) => x !== c.id) : [...sel, c.id])} title={ok ? c.label : t('Diese Plattform bitte direkt in Postiz planen')}>
+              <button key={c.id} type="button" disabled={!ok} className={`social-chip pick${on ? ' on' : ''}`} onClick={() => setSel(on ? sel.filter((x) => x !== c.id) : [...sel, c.id])} title={ok ? c.label : t(engine === 'Postiz' ? 'Diese Plattform bitte direkt in Postiz planen' : 'Diese Plattform bitte direkt in AdaptlyPost planen')}>
                 <ChannelAvatar c={c} /> {c.name}
-                {!ok && <span className="muted small"> {t('(nur in Postiz)')}</span>}
+                {!ok && <span className="muted small"> {t(engine === 'Postiz' ? '(nur in Postiz)' : '(nur in AdaptlyPost)')}</span>}
               </button>
             );
           })}
@@ -359,7 +360,7 @@ function Composer({ channels, date, onClose, onDone }: { channels: any[]; date?:
       </Field>
       <div className="grid2">
         <Field label={t('Wann')}>
-          <Select value={mode} onChange={(v) => setMode(v as any)} options={[['schedule', t('Planen')], ['now', t('Sofort veröffentlichen')], ['draft', t('Als Entwurf (in Postiz freigeben)')]]} />
+          <Select value={mode} onChange={(v) => setMode(v as any)} options={[['schedule', t('Planen')], ['now', t('Sofort veröffentlichen')], ['draft', t(engine === 'Postiz' ? 'Als Entwurf (in Postiz freigeben)' : 'Als Entwurf (in AdaptlyPost freigeben)')]]} />
         </Field>
         {mode === 'schedule' && (
           <Field label={t('Zeitpunkt')}>

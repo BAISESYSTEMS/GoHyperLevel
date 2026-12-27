@@ -555,11 +555,29 @@ function Integrations() {
   const locs = useLoad(() => api.get<any[]>('/api/agency/overview'), []);
   const [url, setUrl] = useState<string | null>(null);
   const [key, setKey] = useState('');
+  const [akey, setAkey] = useState('');
+  const [workspace, setWorkspace] = useState<string | null>(null);
   if (!s.data || !locs.data) return <Spinner />;
   const v = s.data;
+  const a = v.adaptlypost ?? {};
+  const adaptly = v.provider === 'adaptlypost';
   return (
+    <>
+    <div className="card" data-tour="integrations-provider">
+      <h2>{tx('Posting-Dienst des Social Planners')}</h2>
+      <p className="muted small">{tx('Postiz (selbst gehostet) oder AdaptlyPost (gehostet): Du nutzt jeweils einen der beiden. Kunden merken keinen Unterschied.')}</p>
+      <Select
+        value={v.provider}
+        onChange={async (p) => {
+          if (p && p !== v.provider && (await act(() => api.patch('/api/agency/social', { provider: p }), tx('Gespeichert')))) s.reload();
+        }}
+        options={[['postiz', 'Postiz'], ['adaptlypost', 'AdaptlyPost']]}
+      />
+    </div>
     <div className="row" style={{ alignItems: 'flex-start' }}>
-      <div className="card" style={{ flex: '1 1 340px' }} data-tour="integrations-postiz">
+      {/* With AdaptlyPost chosen the page shows no Postiz card, link or wording; switching back is done in the card above. */}
+      {!adaptly && (
+      <div className="card" style={{ flex: '1 1 340px', opacity: 1 }} data-tour="integrations-postiz">
         <h2>{tx('Postiz (Social Planner)')} <SignupLink id="postiz" /></h2>
         <p className="muted small">{tx('Postiz veröffentlicht die Posts. Deine Kunden planen im Social Planner, ohne Postiz zu sehen.')}</p>
         <Field label={tx('Adresse')}>
@@ -578,8 +596,35 @@ function Integrations() {
           >
             {tx('Speichern & testen')}
           </button>{' '}
-          {v.key_set && (v.connected ? <Badge tone="green">{tx('verbunden')}</Badge> : <Badge tone="red">{v.error || tx('nicht erreichbar')}</Badge>)}
+          {v.key_set && !adaptly && (v.connected ? <Badge tone="green">{tx('verbunden')}</Badge> : <Badge tone="red">{v.error || tx('nicht erreichbar')}</Badge>)}
         </p>
+      </div>
+      )}
+      <div className="card" style={{ flex: '1 1 340px', opacity: adaptly ? 1 : 0.6 }} data-tour="integrations-adaptlypost">
+        <h2>{tx('AdaptlyPost (Social Planner)')} <SignupLink id="adaptlypost" /></h2>
+        <p className="muted small">
+          {tx('Konten verbindest du in AdaptlyPost.')}{' '}
+          <a href="https://adaptlypost.com" target="_blank" rel="noreferrer">adaptlypost.com</a>
+        </p>
+        <Field label={tx('API-Schlüssel')} hint={tx('AdaptlyPost → Einstellungen → API-Schlüssel')}>
+          <Input type="password" value={akey} onChange={setAkey} placeholder={a.key_set ? tx('•••••••• (gespeichert)') : ''} autoComplete="off" />
+        </Field>
+        <Field label={tx('Workspace-ID (optional)')}>
+          <Input value={workspace ?? a.workspace_id ?? ''} onChange={setWorkspace} />
+        </Field>
+        <p>
+          <button
+            className="btn"
+            onClick={async () => {
+              const r = await act(() => api.patch('/api/agency/social/adaptlypost', { workspace_id: workspace ?? a.workspace_id ?? '', ...(akey ? { api_key: akey } : {}) }), tx('Verbunden'));
+              if (r) (setAkey(''), setWorkspace(null), s.reload());
+            }}
+          >
+            {tx('Speichern & testen')}
+          </button>{' '}
+          {a.key_set && (a.error ? <Badge tone="red">{a.error}</Badge> : <Badge tone="green">{a.role ? `${tx('verbunden')} · ${a.role}` : tx('verbunden')}</Badge>)}
+        </p>
+        {a.missing?.length > 0 && <p className="muted small">{tx('Dem Schlüssel fehlen Berechtigungen:')} {a.missing.join(', ')}</p>}
       </div>
       {v.connected && (
         <div className="card" style={{ flex: '2 1 480px' }}>
@@ -592,7 +637,7 @@ function Integrations() {
                   <tr key={c.id}>
                     <td>
                       <strong>{c.name}</strong> <span className="muted small">{c.identifier}{c.profile ? ` · ${c.profile}` : ''}</span>
-                      {!c.supported && <div className="muted small">{tx('Planen nur in Postiz (Video/Newsletter)')}</div>}
+                      {!c.supported && <div className="muted small">{tx(adaptly ? 'Posten nur direkt in AdaptlyPost' : 'Planen nur in Postiz (Video/Newsletter)')}</div>}
                     </td>
                     <td style={{ width: 280 }}>
                       <div className="row" style={{ gap: 4, flexWrap: 'wrap' }}>
@@ -624,11 +669,12 @@ function Integrations() {
               </tbody>
             </table>
           ) : (
-            <Empty>{tx('In Postiz sind noch keine Kanäle verbunden.')}</Empty>
+            <Empty>{tx(adaptly ? 'In AdaptlyPost sind noch keine Konten verbunden.' : 'In Postiz sind noch keine Kanäle verbunden.')}</Empty>
           )}
         </div>
       )}
     </div>
+    </>
   );
 }
 
