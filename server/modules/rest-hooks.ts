@@ -2,6 +2,7 @@ import type { Module } from '../core/app.js';
 import type { AppEvent } from '../core/events.js';
 import { parseJson, parseRows } from '../core/db.js';
 import { HttpError, bad, notFound, num, str, type Ctx } from '../core/http.js';
+import { PERMISSIONS, isHrEvent, missingArea, type Permission } from '../core/permissions.js';
 import { id, normalizeEmail, normalizePhone, now, token } from '../core/util.js';
 import { getContact } from '../services/contacts.js';
 import { safeFetch, type SafeResponse } from '../services/net.js';
@@ -22,6 +23,7 @@ import {
   hmacSignature,
   staticSample,
   toList,
+  triggerAreas,
   triggerByKey,
   triggersForEvent,
 } from '../services/rest-hooks.js';
@@ -66,6 +68,9 @@ function contactInput(b: Record<string, any>) {
   if (custom) out.custom = custom;
   return out;
 }
+
+/** Samples of absences (HR data) stored before they were left out are never handed out; the daily clean-up removes them in time. */
+const NO_HR_SAMPLE = `instr(payload, '"type":"absence.') = 0`;
 
 export const restHooksModule: Module = {
   name: 'rest-hooks',
@@ -120,6 +125,17 @@ export const restHooksModule: Module = {
     const hookOut = (h: any) => {
       const r = parseJson({ ...h }, ['filters']);
       return { ...r, secret: openIfSealed(app, r.secret), trigger_label: triggerByKey(r.event)?.label ?? r.event };
+    };
+    /** Hook data comes from other areas than "Einstellungen": a member only gets what the member may open in the app. */
+    const mustHave = (ctx: Ctx, ...areas: (readonly Permission[] | '*')[]) => {
+      for (const a of areas) {
+        const no = missingArea(ctx.user, a);
+        if (no) throw new HttpError(403, `Kein Zugriff auf „${PERMISSIONS[no]}“`);
+      }
+    };
+    const hookEvents = (filters: unknown): string[] => {
+      const f = typeof filters === 'string' ? JSON.parse(filters || '{}') : filters;
+      return Array.isArray(f?.events) ? f.events : [];
     };
     const getHook = (loc: string, hid: string) => db.get('SELECT * FROM rest_hooks WHERE id = ? AND location_id = ?', hid, loc);
 
@@ -238,7 +254,8 @@ export const restHooksModule: Module = {
       const due: string[] = [];
       for (const t of triggers) {
         const payload = buildPayload(t.key, e, eventId, contact);
-        storeSample(e.locationId, t.key, eventId, payload);
+        // HR data never becomes a sample.
+        if (!isHrEvent(e.type)) storeSample(e.locationId, t.key, eventId, payload);
         const hooks = db.all(`SELECT * FROM rest_hooks WHERE location_id = ? AND event = ? AND status = 'active'`, e.locationId, t.key);
         for (const h of hooks) if (filtersMatch(JSON.parse(h.filters || '{}'), e)) due.push(queue(h, t.key, e.type, eventId, payload));
       }
@@ -279,7 +296,8 @@ export const restHooksModule: Module = {
     router.get('/api/hooks/triggers/:key/sample', 'location', (ctx) => {
       const t = triggerByKey(ctx.params.key);
       if (!t) throw notFound('Unbekannter Auslöser');
-      const rows = db.all('SELECT payload FROM rest_hook_samples WHERE location_id = ? AND event = ? ORDER BY created_at DESC, rowid DESC LIMIT ?', ctx.locationId, t.key, KEEP_SAMPLES);
+      mustHave(ctx, ...triggerAreas(t.key));
+      const rows = db.all(`SELECT payload FROM rest_hook_samples WHERE location_id = ? AND event = ? AND ${NO_HR_SAMPLE} ORDER BY created_at DESC, rowid DESC LIMIT ?`, ctx.locationId, t.key, KEEP_SAMPLES);
       return rows.length ? rows.map((r) => JSON.parse(r.payload)) : [staticSample(t, ctx.locationId)];
     });
 
@@ -307,17 +325,20 @@ export const restHooksModule: Module = {
     router.get('/api/hooks/deliveries/:id', 'location', (ctx) => {
       const d = db.get('SELECT * FROM rest_hook_deliveries WHERE id = ? AND location_id = ?', ctx.params.id, ctx.locationId);
       if (!d) throw notFound();
+      mustHave(ctx, ...triggerAreas(d.event, [d.type]));
       return parseJson(d, ['payload']);
     });
     router.post('/api/hooks/deliveries/:id/retry', 'location', async (ctx) => {
       const d = db.get('SELECT * FROM rest_hook_deliveries WHERE id = ? AND location_id = ?', ctx.params.id, ctx.locationId);
       if (!d) throw notFound();
+      mustHave(ctx, ...triggerAreas(d.event, [d.type]));
       if (d.status === 'pending') throw bad('Wird gerade zugestellt');
       return parseJson(await attempt(d.id), ['payload']);
     });
 
     // --- searches (Zapier "Find …", Make search modules) -------------------------------------
     router.get('/api/hooks/search/contacts', 'location', (ctx) => {
+      mustHave(ctx, ['contacts']);
       const q = ctx.query;
       const where = ['location_id = ?'];
       const params: any[] = [ctx.locationId];
@@ -329,6 +350,7 @@ export const restHooksModule: Module = {
       return parseRows(db.all(`SELECT * FROM contacts WHERE ${where.join(' AND ')} ORDER BY updated_at DESC LIMIT 10`, ...params), ['tags', 'custom']);
     });
     router.get('/api/hooks/search/opportunities', 'location', (ctx) => {
+      mustHave(ctx, ['opportunities', 'contacts']);
       const q = ctx.query;
       const where = ['o.location_id = ?'];
       const params: any[] = [ctx.locationId];
@@ -478,6 +500,8 @@ export const restHooksModule: Module = {
       const key = str(b.event ?? b.trigger, 'event', { required: true });
       const t = triggerByKey(key);
       if (!t) throw bad(`Unbekannter Auslöser „${key}“ – siehe GET /api/hooks/triggers`);
+      const filters = cleanFilters(t, { ...b, ...(parseObj(b.filters) ?? {}) });
+      mustHave(ctx, ...triggerAreas(t.key, hookEvents(filters)));
       const n = db.get<{ n: number }>(`SELECT COUNT(*) n FROM rest_hooks WHERE location_id = ? AND status != 'disabled'`, ctx.locationId)!.n;
       if (n >= MAX_HOOKS) throw bad(`Höchstens ${MAX_HOOKS} Abos je Sub-Account`);
       const row = {
@@ -485,7 +509,7 @@ export const restHooksModule: Module = {
         location_id: ctx.locationId,
         event: t.key,
         target_url: u.toString(),
-        filters: cleanFilters(t, { ...b, ...(parseObj(b.filters) ?? {}) }),
+        filters,
         secret: sealSecret(app, token(24)),
         source: detectSource(url, String(ctx.req.headers['user-agent'] ?? ''), b.source),
         label: str(b.label ?? b.name, 'label', { max: 200 }),
@@ -505,6 +529,8 @@ export const restHooksModule: Module = {
     router.patch('/api/hooks/:id', 'location', (ctx) => {
       const h = getHook(ctx.locationId, ctx.params.id);
       if (!h) throw notFound('Abo nicht gefunden');
+      // Pausing is always possible, switching on or changing what is sent only with the areas behind it.
+      if (ctx.body.status === 'active' || ctx.body.filters !== undefined) mustHave(ctx, ...triggerAreas(h.event, hookEvents(h.filters)));
       const patch: Record<string, any> = { updated_at: now() };
       if (ctx.body.status !== undefined) {
         if (!['active', 'paused'].includes(ctx.body.status)) throw bad('status: active oder paused');
@@ -512,7 +538,10 @@ export const restHooksModule: Module = {
         if (ctx.body.status === 'active') Object.assign(patch, { gone_count: 0, fail_streak: 0, disabled_reason: null });
       }
       if (ctx.body.label !== undefined) patch.label = str(ctx.body.label, 'label', { max: 200 });
-      if (ctx.body.filters !== undefined) patch.filters = cleanFilters(triggerByKey(h.event)!, parseObj(ctx.body.filters) ?? {});
+      if (ctx.body.filters !== undefined) {
+        patch.filters = cleanFilters(triggerByKey(h.event)!, parseObj(ctx.body.filters) ?? {});
+        mustHave(ctx, ...triggerAreas(h.event, hookEvents(patch.filters)));
+      }
       db.update('rest_hooks', h.id, patch, ctx.locationId);
       return hookOut(getHook(ctx.locationId, h.id));
     });
@@ -526,7 +555,8 @@ export const restHooksModule: Module = {
       if (!h) throw notFound('Abo nicht gefunden');
       const t = triggerByKey(h.event);
       if (!t) throw new HttpError(500, 'Auslöser fehlt');
-      const real = db.get('SELECT payload FROM rest_hook_samples WHERE location_id = ? AND event = ? ORDER BY created_at DESC, rowid DESC LIMIT 1', ctx.locationId, t.key);
+      mustHave(ctx, ...triggerAreas(t.key));
+      const real = db.get(`SELECT payload FROM rest_hook_samples WHERE location_id = ? AND event = ? AND ${NO_HR_SAMPLE} ORDER BY created_at DESC, rowid DESC LIMIT 1`, ctx.locationId, t.key);
       const payload = { ...(real ? JSON.parse(real.payload) : staticSample(t, ctx.locationId)), test: true };
       const dId = queue(h, t.key, payload.type, String(payload.id), payload);
       return parseJson(await attempt(dId), ['payload']);

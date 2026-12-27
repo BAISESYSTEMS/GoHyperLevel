@@ -12,6 +12,43 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
   links; the key is checked on save, stored sealed and never returned, and a working key selects AdaptlyPost when no service was chosen yet. New `PGHL_SOCIAL_PROVIDER`, `PGHL_ADAPTLYPOST_KEY` and
   `PGHL_ADAPTLYPOST_WORKSPACE`. See [Social Planner](docs/social-planner.md#adaptlypost-as-the-posting-engine).
 
+## [1.1.2] – 2026-12-27
+
+### Security
+- **API keys and AI-app connections of members stay within the member's own areas.** A sub-account key that a member creates without
+  naming a user is now bound to that member; keys for the whole sub-account can only be made by agency admins. A connection a member
+  allows for an AI app (OAuth) follows the member's areas and record-access rules as well. Keys that already exist are not changed:
+  check the list under Einstellungen → API-Schlüssel for keys marked "ganzer Sub-Account" and delete those a member should not have.
+- **Webhooks follow the areas too.** A member can only create a webhook, or a REST hook for Zapier, Make and n8n, for data the member may
+  open in the app; the same goes for samples, the delivery log, the search and test deliveries. A webhook for every event needs all areas.
+  Webhooks that already exist keep running: check the lists under Einstellungen for addresses you do not know.
+- **Absences are HR data.** `absence.*` events are no longer part of "every event" (`*`): a webhook has to name them, and creating it
+  needs the HR area. If you relied on them, create the webhook again with `events: ["*", "absence.approved", …]`.
+
+## [1.1.1] – 2026-12-24
+
+### Added
+- **Legal pages of the cloud in the visitor's language:** the operator can store translations of a legal text next to the German one
+  (`PUT /api/cloud/console/legal/:doc/translations`). `/cloud/legal/…` then follows `?lang=` or the browser's language, says in that
+  language that the German text is the binding one, reads from right to left in Arabic, Hebrew and Persian, and lists the languages by
+  their own names. A translation belongs to one version: a new German version starts without any, and the German text with a short
+  note appears until the new translations are stored. The app itself ships no translated legal text.
+- **Contact form for the cloud pages** (`PGHL_CLOUD_CONTACT=1`, off by default): `/cloud/contact` in German and English sends a message by mail
+  to the support address and stores nothing. If the mail cannot be sent, the visitor is told and sees the address.
+- **Waitlist that cleans up after itself:** `PGHL_CLOUD_WAITLIST_KEEP_DAYS` deletes an entry that many days after its launch notice; unset, nothing is
+  deleted.
+- **PDFs beyond Western European letters:** invoices, dunning letters, certificates, legal texts, form answers, wiki pages and boards
+  now print Cyrillic, Greek, Arabic, Persian, Hebrew, Hindi, Bengali, Thai, Chinese, Japanese, Korean and all Latin accents instead of
+  "?". Arabic, Persian and Hebrew run from right to left. Emoji and scripts without a font here (Tamil, Georgian …) still do not print.
+  The letters come from the Noto fonts (SIL Open Font License), which make the Docker image about 29 MB larger. PDFs in Western
+  European languages stay as they were.
+
+### Fixed
+- **PDF export of wiki pages:** the space in front of bold, italic, code, highlighted and linked words is no longer lost ("The**bold**word"). Brackets,
+  commas and full stops right next to such a word stay on its line.
+- **Cloud pages:** the large text fields (contact form, abuse report) look like the other fields, and links are easier to read in dark mode.
+- **Spanish:** six hints about the simple menu named its areas in German ("Mehr", "Alles"); they now say "Más" and "Todo".
+
 ## [1.1.0] – 2026-12-24
 
 ### Added

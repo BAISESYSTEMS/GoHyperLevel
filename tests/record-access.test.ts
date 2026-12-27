@@ -195,6 +195,13 @@ describe('record access – own only', () => {
 
   it('a restricted person cannot mint such a key or export around the rules', async () => {
     expect((await r.alice('POST', '/api/api-keys', { name: 'mine' })).status).toBe(403);
+    expect((await r.alice('POST', '/api/ai-tools/keys', { tool: 'codex', label: 'mine' })).status).toBe(403);
+    // also with the settings area, which opens both key pages
+    const perms = r.t.app.db.get<{ permissions: string }>('SELECT permissions FROM users WHERE id = ?', r.ids.alice)!.permissions;
+    r.t.app.db.run('UPDATE users SET permissions = ? WHERE id = ?', JSON.stringify([...JSON.parse(perms), 'settings']), r.ids.alice);
+    expect((await r.alice('POST', '/api/api-keys', { name: 'mine' })).status).toBe(403);
+    expect((await r.alice('POST', '/api/ai-tools/keys', { tool: 'codex', label: 'mine' })).status).toBe(403);
+    r.t.app.db.run('UPDATE users SET permissions = ? WHERE id = ?', perms, r.ids.alice);
     expect((await r.alice('POST', '/api/webhooks', { url: 'https://example.com/x', events: ['contact.created'] })).status).toBe(403);
     expect((await r.alice('POST', '/api/sheets/export', {})).status).toBe(403);
     expect((await r.alice('POST', '/api/contacts/import', { csv: 'email\nx@example.com' })).status).toBe(403);

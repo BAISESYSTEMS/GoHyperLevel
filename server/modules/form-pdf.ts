@@ -1,7 +1,7 @@
 import type { App, Module } from '../core/app.js';
 import { notFound } from '../core/http.js';
 import { formatInTz } from '../core/time.js';
-import { A4, Page, latin, pdfOf } from '../services/creator-pdf.js';
+import { A4, Page, embeddedHeight, latin, pdfOf } from '../services/creator-pdf.js';
 import type { Tool } from './mcp.js';
 import { mappingSummary } from './form-mapping.js';
 
@@ -45,7 +45,7 @@ export function submissionPdf(app: App, sub: Row): Buffer {
   const lines = (s: string, size: number) => Math.max(1, s.split('\n').reduce((n, part) => n + Math.ceil(Math.max(1, part.length) / Math.max(12, Math.floor(W / (size * 0.52)))), 0));
   const block = (label: string, value: string) => {
     const v = latin(value || '–');
-    const need = 16 + lines(v, 10.5) * 10.5 * 1.4 + 10;
+    const need = 16 + (embeddedHeight(v, W, 10.5) ?? lines(v, 10.5) * 10.5 * 1.4) + 10;
     if (y + need > A4.h - 70) fresh();
     y += page.para(L, y, latin(label), W, 9.5, { bold: true, color: '#475569' });
     y += page.para(L, y + 2, v, W, 10.5) + 10;

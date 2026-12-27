@@ -217,6 +217,27 @@ export function fillLegal(body: string, v: LegalVars): string {
   return body.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (m, k: string) => (map[k] ? map[k] : m));
 }
 
+/** A translation of one version, for information: the German text stays the binding one, and `note` says so in the reader's language. */
+export interface LegalTranslation {
+  title: string;
+  note: string;
+  /** The line below the title (version and date) in the reader's language. */
+  meta: string;
+  body: string;
+}
+
+/**
+ * Reads a translation file: `> note`, `# title`, the version line, then the text. Undefined when a part is missing or the version
+ * line does not name the version it is meant for, so a translation of an older text can never appear above a newer one.
+ */
+export function parseTranslation(md: string, version: number): LegalTranslation | undefined {
+  const m = /^\s*> ([^\n]+)\n+# ([^\n]+)\n+([^\n#>][^\n]*)\n+([\s\S]+)$/.exec(md.replace(/\r\n?/g, '\n'));
+  if (!m) return undefined;
+  const [, note, title, meta, body] = m.map((x) => x.trim());
+  if (body.length < 20 || !new RegExp(`(^|\\D)${version}(\\D|$)`).test(meta.split('·')[0])) return undefined;
+  return { note, title, meta, body };
+}
+
 /** Placeholders still unfilled in a rendered text (for the operator's warning). */
 export const openPlaceholders = (rendered: string): string[] => [...new Set([...rendered.matchAll(/\{\{\s*([\w.]+)\s*\}\}/g)].map((m) => m[1]))];
 
