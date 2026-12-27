@@ -7,7 +7,7 @@ import { parseRows } from '../core/db.js';
 import { contentMatches, extFor } from '../core/files.js';
 import { HttpError, bad, notFound, str, text, type Ctx } from '../core/http.js';
 import { trimHits } from '../core/limits.js';
-import { cleanPermissions, visibleLocations } from '../core/permissions.js';
+import { PERMISSIONS, cleanPermissions, isHrEvent, missingArea, visibleLocations } from '../core/permissions.js';
 import { isValidTz } from '../core/time.js';
 import { hashPasswordAsync, id, needsRehash, now, sha256, slugify, token, verifyPasswordAsync } from '../core/util.js';
 import { openIfSealed, sealSecret, sealSettings } from '../core/secrets.js';
@@ -85,15 +85,16 @@ function accountFailed(email: string) {
 }
 
 /**
- * The team user a new API key is bound to (`user_id` in the body; empty = unbound, the whole sub-account).
- * The user needs access to the sub-account, and nobody hands out more than they have: only agency admins bind
- * keys to admins, a member only to people whose areas are within their own.
+ * The team user a new API key is bound to (`user_id` in the body). Nobody hands out more than they have: only agency
+ * admins make unbound keys (empty = the whole sub-account) and bind keys to admins; a member's key is bound to the member
+ * when no user is named, and otherwise only to people whose areas are within their own. The user needs access to the sub-account.
  */
 export function keyUserFor(app: App, ctx: Ctx, raw: unknown): string | null {
-  const userId = typeof raw === 'string' ? raw.trim() : '';
-  if (!userId) return null;
   const me = ctx.user;
   if (!me || ctx.viaApiKey) throw new HttpError(403, 'Schlüssel nur mit Anmeldung an Nutzer binden');
+  // An unbound key has no person behind it, so no areas are checked and it outlives the login: never for a member.
+  const userId = (typeof raw === 'string' ? raw.trim() : '') || (me.role === 'admin' ? '' : me.id);
+  if (!userId) return null;
   const u = app.db.get('SELECT id, role, locations, permissions FROM users WHERE id = ?', userId);
   if (!u) throw bad('Nutzer nicht gefunden');
   const locs: string[] = JSON.parse(u.locations || '[]');
@@ -101,7 +102,9 @@ export function keyUserFor(app: App, ctx: Ctx, raw: unknown): string | null {
   if (me.role !== 'admin' && u.id !== me.id) {
     if (u.role === 'admin') throw new HttpError(403, 'Nur Agentur-Admins binden Schlüssel an Admins');
     const theirs: string[] | null = u.permissions ? JSON.parse(u.permissions) : null;
-    if (me.permissions && (!theirs || theirs.some((p) => !me.permissions!.includes(p)))) throw new HttpError(403, 'Dieser Nutzer hat Bereiche, die du selbst nicht hast');
+    // "All areas" (null) does not include HR: that one counts only when it is listed (modules/hr.ts).
+    const more = me.permissions ? !theirs || theirs.some((p) => !me.permissions!.includes(p)) : !!theirs?.includes('personal');
+    if (more) throw new HttpError(403, 'Dieser Nutzer hat Bereiche, die du selbst nicht hast');
   }
   return u.id;
 }
@@ -412,8 +415,12 @@ export const coreModule: Module = {
     router.post('/api/webhooks', 'location', (ctx) => {
       const url = str(ctx.body.url, 'URL', { required: true, max: 2000 });
       if (!/^https?:\/\//.test(url)) throw bad('URL muss mit http(s):// beginnen');
+      // Events come from every area of the sub-account, so a member needs them all; HR events have to be named and need HR.
+      const events = Array.isArray(ctx.body.events) && ctx.body.events.length ? ctx.body.events.map(String).slice(0, 100) : ['*'];
+      const no = missingArea(ctx.user, '*') ?? (events.some(isHrEvent) ? missingArea(ctx.user, ['personal']) : undefined);
+      if (no) throw new HttpError(403, `Kein Zugriff auf „${PERMISSIONS[no]}“`);
       const secret = token(18);
-      const row = { id: id(), location_id: ctx.locationId, url, events: Array.isArray(ctx.body.events) && ctx.body.events.length ? ctx.body.events.map(String).slice(0, 100) : ['*'], secret: sealSecret(app, secret), active: 1, created_at: now() };
+      const row = { id: id(), location_id: ctx.locationId, url, events, secret: sealSecret(app, secret), active: 1, created_at: now() };
       db.insert('webhooks', row);
       return { ...row, secret };
     });
@@ -425,7 +432,7 @@ export const coreModule: Module = {
     app.events.on('*', async (e) => {
       const hooks = parseRows(db.all('SELECT * FROM webhooks WHERE location_id = ? AND active = 1', e.locationId), ['events']);
       for (const h of hooks) {
-        if (!h.events.includes('*') && !h.events.includes(e.type)) continue;
+        if (!h.events.includes(e.type) && (!h.events.includes('*') || isHrEvent(e.type))) continue;
         const body = JSON.stringify({ type: e.type, locationId: e.locationId, at: e.at, data: e.data });
         const secret = openIfSealed(app, h.secret);
         try {

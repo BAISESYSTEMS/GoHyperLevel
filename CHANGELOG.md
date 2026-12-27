@@ -10,6 +10,19 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
 - **Contact page: no empty gap next to long notes.** With room for two columns, opportunities, follow-up and the other side boxes now sit
   directly under the contact card instead of starting below the end of the timeline or notes.
 
+## [1.1.2] – 2026-12-27
+
+### Security
+- **API keys and AI-app connections of members stay within the member's own areas.** A sub-account key that a member creates without
+  naming a user is now bound to that member; keys for the whole sub-account can only be made by agency admins. A connection a member
+  allows for an AI app (OAuth) follows the member's areas and record-access rules as well. Keys that already exist are not changed:
+  check the list under Einstellungen → API-Schlüssel for keys marked "ganzer Sub-Account" and delete those a member should not have.
+- **Webhooks follow the areas too.** A member can only create a webhook, or a REST hook for Zapier, Make and n8n, for data the member may
+  open in the app; the same goes for samples, the delivery log, the search and test deliveries. A webhook for every event needs all areas.
+  Webhooks that already exist keep running: check the lists under Einstellungen for addresses you do not know.
+- **Absences are HR data.** `absence.*` events are no longer part of "every event" (`*`): a webhook has to name them, and creating it
+  needs the HR area. If you relied on them, create the webhook again with `events: ["*", "absence.approved", …]`.
+
 ## [1.1.1] – 2026-12-24
 
 ### Added
