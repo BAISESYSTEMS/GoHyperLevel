@@ -1,4 +1,4 @@
-[English](reports.md) · [Deutsch](reports.de.md) · [Español](reports.es.md) · **Français** · [Português](reports.pt.md) · [Italiano](reports.it.md) · [Türkçe](reports.tr.md) · [Bahasa Indonesia](reports.id.md) · [हिन्दी](reports.hi.md) · [日本語](reports.ja.md) · [한국어](reports.ko.md) · [العربية](reports.ar.md)
+[English](reports.md) · [Deutsch](reports.de.md) · [Español](reports.es.md) · **Français** · [Português](reports.pt.md) · [Italiano](reports.it.md) · [Türkçe](reports.tr.md) · [Bahasa Indonesia](reports.id.md) · [हिन्दी](reports.hi.md) · [日本語](reports.ja.md) · [한국어](reports.ko.md) · [العربية](reports.ar.md) · [Українська](reports.uk.md) · [简体中文](reports.zh.md)
 
 <a id="reports--dashboards"></a>
 # Rapports et tableaux de bord

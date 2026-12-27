@@ -71,7 +71,7 @@ const BLOCK_META: Record<BlockType, [IconName, string]> = {
 };
 const PALETTE: BlockType[] = ['heading', 'text', 'image', 'button', 'divider', 'spacer', 'social', 'video', 'html', 'footer'];
 
-/** Placeholder menu – German labels, shown through t(). */
+/** Placeholder menu – German labels, shown through t(); so is the word that stands in for a missing first name. */
 const MERGE_FIELDS: [string, [string, string][]][] = [
   [
     'Kontakt',
@@ -240,7 +240,7 @@ function MergeSelect({ customFields, onPick }: { customFields: any[]; onPick: (t
       {MERGE_FIELDS.map(([group, list]) => (
         <optgroup key={group} label={t(group)}>
           {list.map(([v, l]) => (
-            <option key={v} value={v}>
+            <option key={v} value={v.includes('|') ? t(v) : v}>
               {t(l)}
             </option>
           ))}

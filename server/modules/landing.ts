@@ -127,6 +127,13 @@ export const landingModule: Module = {
         return f ? [{ key, src: `/landing/${n}`, ...sizeOf(f) }] : [];
       });
 
+    /** The app in one language (shot-lang-<code>.webp), for /vergleich/highlevel. */
+    const langShot = (l: Lang) => {
+      const n = `shot-lang-${l}.webp`;
+      const f = fileOf(n);
+      return f ? { src: `/landing/${n}`, ...sizeOf(f) } : undefined;
+    };
+
     // --- GitHub stars: fetched in the background, never on the request path ------------------------------------------------
     const stars: { n?: number; at: number; busy?: Promise<void> } = { at: 0 };
     const refreshStars = (force = false): Promise<void> => {
@@ -177,10 +184,13 @@ export const landingModule: Module = {
       const s = cloudEnabled(app) ? cloudSettings(app) : defaultSettings({});
       return { prices: { solo: s.prices.solo ?? PLAN_INFO.solo.price_month_cents, team: s.prices.team ?? PLAN_INFO.team.price_month_cents, agency: s.prices.agency ?? PLAN_INFO.agency.price_month_cents }, yearly: s.yearly_discount_percent };
     };
-    const legal = () =>
-      cloudEnabled(app)
-        ? { imprint: '/cloud/legal/impressum', privacy: '/cloud/legal/datenschutz' }
+    const legal = (lang: Lang) => {
+      // The legal texts are German: in every other language the page says so in one line.
+      const q = lang === 'de' ? '' : `?lang=${lang}`;
+      return cloudEnabled(app)
+        ? { imprint: `/cloud/legal/impressum${q}`, privacy: `/cloud/legal/datenschutz${q}` }
         : { imprint: process.env.PGHL_LANDING_IMPRESSUM_URL || undefined, privacy: process.env.PGHL_LANDING_PRIVACY_URL || undefined };
+    };
 
     const page = async (ctx: Ctx, kind: PageKind, lang: Lang): Promise<RawResult> => {
       if (!onLandingHost(ctx)) return redirect('/app');
@@ -213,8 +223,11 @@ export const landingModule: Module = {
         matrix: m,
         stack: kind === 'compare' ? parseStack(readJson('replaces.json')) : undefined,
         calc,
-        legal: legal(),
+        legal: legal(lang),
         shots: shots(),
+        langShot: langShot(lang),
+        // Off until the operator has decided about the longer comparison with a competitor.
+        hlExtra: process.env.PGHL_LANDING_HL_EXTRA === '1',
         waitlist,
       };
       const r = html(renderLanding(d, mix));

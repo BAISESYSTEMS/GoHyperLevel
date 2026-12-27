@@ -553,4 +553,5 @@ export default {
   'Für „zur besten Zeit je Kontakt“ in Kampagnen': 'キャンペーンの「コンタクトごとの最適な時間」用',
   'Warenkorbabbruch: auch unbekannte E-Mail-Adressen als Kontakt anlegen': 'カート放棄：未知のメールアドレスもコンタクトとして作成',
   'Aus: nur bekannte Kontakte werden erinnert.': 'オフ：既知のコンタクトにのみリマインダーを送信します。',
+  '{{contact.first_name|du}}': '{{contact.first_name|お客様}}',
 } satisfies Catalog;

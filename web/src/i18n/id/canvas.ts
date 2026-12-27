@@ -626,4 +626,5 @@ export default {
   'Farben': 'Warna',
   'Pinsel': 'Kuas',
   '{n} live': '{n} live',
+  'Hallo {{contact.first_name|du}},': 'Halo {{contact.first_name|Kakak}},',
 } satisfies Catalog;

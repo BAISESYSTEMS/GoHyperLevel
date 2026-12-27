@@ -7,7 +7,8 @@ import { GUEST_HU } from './guest-hu.js';
  * The language of the pages a sub-account's customers see (booking, reviews, contracts): German, English or Hungarian.
  * Set per sub-account (`settings.guest_lang`, Settings → Company); a contract can override it (`contracts.lang`, fixed
  * when the contract is sent). German stays the source: the German text in the code is the key of the dictionaries
- * (one per language: guest-en.ts, guest-hu.ts), an unknown text shows in German. A new language is a new dictionary
+ * (one per language: guest-en.ts, guest-hu.ts), a text a dictionary
+ * does not have shows in English. A new language is a new dictionary
  * plus a line in GUEST_LANGS, INTL and DICTS.
  */
 export const GUEST_LANGS = ['de', 'en', 'hu'] as const;
@@ -43,7 +44,7 @@ const fill = (s: string, vars?: Record<string, string | number>) =>
 
 export function guestT(lang: GuestLang = 'de'): GuestT {
   const dict = lang === 'de' ? undefined : DICTS[lang];
-  const t = ((de: string, vars?: Record<string, string | number>) => fill(dict?.[de] ?? de, vars)) as GuestT;
+  const t = ((de: string, vars?: Record<string, string | number>) => fill(dict?.[de] ?? (dict && GUEST_EN[de]) ?? de, vars)) as GuestT;
   t.lang = lang;
   t.intl = INTL[lang];
   t.js = (de, vars) => jsonForScript(t(de, vars));

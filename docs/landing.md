@@ -10,6 +10,7 @@ PGHL_BASE_URL=https://gohyperlevel.com
 PGHL_LANDING_HOSTS=gohyperlevel.de   # optional: more hosts that show it (the base host and its www twin always do)
 PGHL_LANDING_IMPRESSUM_URL=…         # only without cloud mode – with it, /cloud/legal/impressum and …/datenschutz are linked
 PGHL_LANDING_PRIVACY_URL=…           # also the privacy link next to the waitlist form's consent (cloud mode: …/datenschutz)
+PGHL_LANDING_HL_EXTRA=1               # the longer /vergleich/highlevel (en, de, fr, pt, es: services/landing-hl-extra.ts), off by default
 PGHL_CLOUD_WAITLIST=1                # optional: cloud waitlist mode – automatic in cloud mode without Stripe (below)
 ```
 
@@ -133,8 +134,8 @@ Everything on the page must be backed by the code or a dated source. When someth
 
 | What | Where | Source |
 | --- | --- | --- |
-| HighLevel prices (Starter 97 $, Unlimited 297 $, Agency Pro 497 $, white-label mobile app 497 $ add-on) | `server/services/landing-calc.ts` (`HL_PRICES`, `HL_AS_OF`) | gohighlevel.com/pricing, read 2026-10-09 |
-| USD → EUR | `EUR_USD` in the same file | ECB reference rate of 2026-10-09: 1 € = 1.1206 $ |
+| HighLevel prices (Starter 97 $, Unlimited 297 $, Founder 497 $, white-label mobile app 497 $ add-on) | `server/services/landing-calc.ts` (`HL_PRICES`, `HL_AS_OF`) | gohighlevel.com/pricing, read 2026-12-23 |
+| USD → EUR | `EUR_USD` in the same file | ECB reference rate of 2026-12-23: 1 € = 1.0678 $ |
 | Our prices | the cloud settings (with cloud mode) or the list prices in `server/services/cloud.ts` | [cloud.md](cloud.md) |
 | Other vendors (matrix, tool mix) | `web/public/landing/competitors.json` – every cell with a source URL, `as_of` date | the research file; our own cells re-checked against the code on 2026-10-22 (SaaS mode self-hosted only; store with cart, PayPal and Mollie, reviews from several platforms, outbound AI calls, several signers, list and calendar views, visual workflow editor and Funnel AI exist; Office is *partial* – the browser editors are an optional install; 350+ MCP tools) |
 | "Replaces your stack" | `web/public/landing/replaces.json` – every tool price with a source URL | the stack research; our own notes re-checked on 2026-10-22 (outbound AI calls, review platforms, several signers, 350+ MCP tools; store and Office exist but have no researched comparison prices yet, so they stay out of the table) |
@@ -206,7 +207,9 @@ refreshes `stats.json` (`--no-shots`: only the cards and the stats). Every scree
 the width and height read from the file's header; a picture that fails to load anyway hides its figure (the page's script),
 and the spotlight text then takes the full width. Everything lands in `web/public/landing/`, which the build
 copies to `dist-web/landing/`. Fonts (SIL OFL 1.1, served from the same folder – no font CDN): Newsreader for headings (weight 300, italic for
-the rotating words) and Geist for text; Inter Tight is still shipped for the social cards.
+the rotating words) and Geist for text; Inter Tight is still shipped for the social cards. The name in the header is the wordmark
+(`services/wordmark.ts`, outlines in the text colour, also in the cloud pages and the app's sidebar). It only stands where the brand is called
+“HyperLevel”; an agency's own name or logo is shown as before.
 
 ### Look and the hero crowd (Dec 2026)
 
@@ -215,7 +218,9 @@ big soft panel each. The look is a layer (`server/services/landing-theme.ts`) ov
 formerly dark boxes become light by re-scoping the colour variables inside them.
 
 Under the hero text stands a crowd (`server/services/landing-crowd.ts`): 41 people in three rows drawn from 20 Open Peeps
-(CC0) in `web/public/landing/peeps/`, light grey, with the HyperLevel mark above them. The page script picks a person near
+(CC0) in `web/public/landing/peeps/`, light grey, with the HyperLevel mark above them. Every face smiles
+(three friendly Open Peeps faces, checked by `tests/landing.test.ts`); change `?v=` in `landing-crowd.ts` with the drawings. The app window stands in front of the
+crowd and covers the cut lower edge of the front row; the rows behind fade out before theirs, all of it at the sides. The page script picks a person near
 the middle, runs a dashed line with a blue pulse from the mark to them, brings them into full contrast and types two lines in
 a bubble: what bothers them about their CRM and tools today, then what HyperLevel does about it (numbers of tools, triggers
 and actions from the running code); the person keeps a check mark. It pauses while the crowd is off screen or the tab is
@@ -252,7 +257,8 @@ from `app.services.cloudWaitlist.view()` (`server/modules/cloud-waitlist.ts`). H
    other texts (`waitlist`, `whyWaitlist`) must match this file's own wording.
 2. Add it to `PACKS` in `services/landing/index.ts` and the code to `LANDING_LANGS` in `langs.ts` (name in `LANG_NAMES`). From then on
    the language has its addresses and stands in the menu, in `hreflang` and in the sitemap.
-3. A script without Latin letters gets its fonts and line heights in `langCss` (`landing-theme.ts`); `ar` is mirrored with `dir="rtl"`,
+3. The two web fonts hold only the letters of western Europe. Every other language stands in `SYSTEM_FONTS` (`landing-theme.ts`) and uses
+   the fonts of the device; `langCss` gives its line heights. Right-to-left languages (`isRtl`) are mirrored with `dir="rtl"`,
    the CSS uses logical properties (`margin-inline-start`, not `margin-left`). Prices always go through `formatPrice` (`langs.ts`).
 4. `tests/landing.test.ts` compares every file with English: same entries, same numbers, no German left over.
 

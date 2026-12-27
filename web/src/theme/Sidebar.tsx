@@ -15,6 +15,7 @@ import { useSizeClass } from '../ios/viewport';
 import { luminance } from './color';
 import { modeTokens } from './css';
 import { PRODUCT_ICON } from './brand-icon';
+import { isProductName, Wordmark } from './Wordmark';
 import { DEPT_OF_ROUTE } from './depts';
 import { resolveDark, setShowAll, toggleSidebar, useLook } from './store';
 import { setPinned, useNavSplit } from '../areas/adaptive';
@@ -197,7 +198,7 @@ export function Sidebar({ session, cur, route, open, entries, childrenOf, preloa
         ) : (
           <>
             {wideLogo ? <img className="brand-wide" src={wideLogo} alt={showName ? '' : b.name} /> : mark ? <img className="brand-mark" src={mark} alt="" /> : fallback}
-            {showName && <span className="brand-name">{b.name}</span>}
+            {showName && <span className="brand-name">{isProductName(b.name) ? <Wordmark height={20} /> : b.name}</span>}
             <QuickMenuButton />
           </>
         )}

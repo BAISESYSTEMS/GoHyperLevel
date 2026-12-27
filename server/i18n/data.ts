@@ -1,4 +1,5 @@
 import type { IncomingMessage } from 'node:http';
+import { overEnglish } from './fallback.js';
 import { isTextLang, type TextLang } from './lang.js';
 import { packOf, type Texts } from './packs.js';
 import { makeTranslator, type Translator } from './translate.js';
@@ -28,9 +29,8 @@ export function dataLang(req: IncomingMessage | undefined): DataLang | null {
   return isTextLang(lang) ? lang : null;
 }
 
-const NONE: Texts = {};
-/** An area's texts in one language. */
-export const textsOf = (dict: DataDict, lang: DataLang): Texts => (lang === 'en' || lang === 'es' ? dict[lang] : (packOf(lang)?.data[dict.name] ?? NONE));
+/** An area's texts in one language, English where it has none. */
+export const textsOf = (dict: DataDict, lang: DataLang): Texts => (lang === 'en' ? dict.en : overEnglish(dict.en, lang === 'es' ? dict.es : packOf(lang)?.data[dict.name]));
 
 const translators = new WeakMap<object, Translator>();
 

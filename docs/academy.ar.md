@@ -1,4 +1,4 @@
-[English](academy.md) · [Deutsch](academy.de.md) · [Español](academy.es.md) · [Français](academy.fr.md) · [Português](academy.pt.md) · [Italiano](academy.it.md) · [Türkçe](academy.tr.md) · [Bahasa Indonesia](academy.id.md) · [हिन्दी](academy.hi.md) · [日本語](academy.ja.md) · [한국어](academy.ko.md) · **العربية**
+[English](academy.md) · [Deutsch](academy.de.md) · [Español](academy.es.md) · [Français](academy.fr.md) · [Português](academy.pt.md) · [Italiano](academy.it.md) · [Türkçe](academy.tr.md) · [Bahasa Indonesia](academy.id.md) · [हिन्दी](academy.hi.md) · [日本語](academy.ja.md) · [한국어](academy.ko.md) · **العربية** · [Українська](academy.uk.md) · [简体中文](academy.zh.md)
 
 <a id="academy--guided-tours"></a>
 # الأكاديمية – جولات إرشادية

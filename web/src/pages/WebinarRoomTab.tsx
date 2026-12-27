@@ -180,10 +180,11 @@ const UNITS: [string, string, number][] = [
   ['d', 'Tage', 1440],
 ];
 const split = (min: number): [number, string] => (min && min % 1440 === 0 ? [min / 1440, 'd'] : min && min % 60 === 0 ? [min / 60, 'h'] : [min, 'm']);
-const MERGE = '{{contact.first_name|du}} · {{webinar.title}} · {{session.start_text}} · {{session.start_time}} · {{join_url}} · {{ics_url}} · {{cancel_url}} · {{replay_url}} · {{location.name}}';
+const MERGE_REST = '{{webinar.title}} · {{session.start_text}} · {{session.start_time}} · {{join_url}} · {{ics_url}} · {{cancel_url}} · {{replay_url}} · {{location.name}}';
 
 export function RemindersTab({ form, set }: TabProps) {
   const tx = useT('webinars');
+  const MERGE = `${tx('{{contact.first_name|du}}')} · ${MERGE_REST}`;
   const rem = form.settings.reminders;
   return (
     <>

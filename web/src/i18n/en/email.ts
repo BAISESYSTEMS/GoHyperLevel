@@ -216,4 +216,5 @@ export default {
   'Begrüßung neuer Kontakte mit drei nächsten Schritten': 'Welcome for new contacts with three next steps',
   'Schlichter Brief': 'Plain letter',
   'Nur Text, wie eine persönliche E-Mail': 'Text only, like a personal email',
+  '{{contact.first_name|du}}': '{{contact.first_name|there}}',
 } satisfies Catalog;

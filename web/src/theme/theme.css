@@ -73,6 +73,7 @@ h3 { font-size: calc(var(--fs) * 1.07); }
 .brand-wide { display: block; max-height: 30px; max-width: 128px; width: auto; height: auto; object-fit: contain; border-radius: 6px; flex: none; }
 .brand-mark { display: block; width: 34px; height: 34px; object-fit: contain; border-radius: 9px; flex: none; }
 .brand-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.brand-name .wm { display: block; position: relative; top: 2px; max-width: 100%; }
 .side-toggle { margin-left: auto; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; border: 0; background: transparent; color: var(--side-icon); cursor: pointer; padding: 0; }
 .side-toggle:hover { background: var(--side-hover); color: var(--side-text); }
 .side select { background: var(--side-control); color: var(--side-text); border-color: var(--side-control-line); }

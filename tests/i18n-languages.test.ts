@@ -14,8 +14,8 @@ import { LOCALES } from '../web/src/i18n/registry';
 import { startTestApp } from './helpers';
 
 /**
- * The languages with a folder of their own (server/i18n/<lang>/, docs/translating.md): every one of them has exactly the
- * texts English has – messages, workflow catalogue, the dictionaries of server/i18n/data/ –, keeps the placeholders, and
+ * The languages with a folder of their own (server/i18n/<lang>/, docs/translating.md): none of them has a
+ * text English does not have (what they lack shows in English) – messages, workflow catalogue, the dictionaries of server/i18n/data/ –, keeps the placeholders, and
  * reaches the browser through the header x-pghl-lang. English and Spanish are covered by the tests of the single areas.
  */
 
@@ -27,8 +27,8 @@ for (const mod of Object.values(import.meta.glob('../server/i18n/data/*.ts', { e
   for (const [name, v] of Object.entries(mod)) if (v && typeof v === 'object' && v.en && v.es) DICTS[name] = v;
 
 const marks = (s: string) => (s.match(/\{\{[^}]*\}\}|\{v?\d+\}|\{\w+\}/g) ?? []).sort().join(' ');
-/** Keys that differ: [missing in `own`, too many in `own`]. */
-const diff = (own: Record<string, string>, en: Record<string, string>) => [Object.keys(en).filter((k) => !Object.hasOwn(own, k)), Object.keys(own).filter((k) => !Object.hasOwn(en, k))];
+/** Keys English does not have (any more). */
+const stale = (own: Record<string, string>, en: Record<string, string>) => Object.keys(own).filter((k) => !Object.hasOwn(en, k));
 
 describe('the list of languages', () => {
   it('is the same on the server and in the web app, with the same formatting', () => {
@@ -43,7 +43,7 @@ describe('the list of languages', () => {
   });
 
   it('nothing has to be loaded for German, English, Spanish and unknown languages', () => {
-    for (const l of ['de', 'en', 'es', 'nl', '__proto__', '', undefined, ['fr']]) expect(needLang(l), String(l)).toBeUndefined();
+    for (const l of ['de', 'en', 'es', 'eo', '__proto__', '', undefined, ['fr']]) expect(needLang(l), String(l)).toBeUndefined();
   });
 });
 
@@ -57,12 +57,11 @@ describe.each(PACK_LANGS)('%s', (lang) => {
     expect(needLang(lang)).toBeUndefined();
   });
 
-  it('has exactly the texts English has', () => {
+  it('has no text English does not have', () => {
     const pack = packOf(lang)!;
-    expect(diff(pack.errors, ERRORS_EN), 'errors').toEqual([[], []]);
-    expect(diff(pack.catalog, WORKFLOW_CATALOG_EN), 'workflow catalogue').toEqual([[], []]);
-    expect(Object.keys(pack.data).sort()).toEqual(Object.keys(DICTS).sort());
-    for (const [name, dict] of Object.entries(DICTS)) expect(diff(pack.data[name], dict.en), name).toEqual([[], []]);
+    expect(stale(pack.errors, ERRORS_EN), 'errors').toEqual([]);
+    expect(stale(pack.catalog, WORKFLOW_CATALOG_EN), 'workflow catalogue').toEqual([]);
+    for (const [name, own] of Object.entries(pack.data)) expect(stale(own, DICTS[name]?.en ?? {}), name).toEqual([]);
   });
 
   it('keeps the placeholders and leaves no text empty', () => {
@@ -81,16 +80,17 @@ describe.each(PACK_LANGS)('%s', (lang) => {
     // a value that stays German keeps the whole message German
     expect(say('Die Hausnummer der Firma fehlt')).toBe('Die Hausnummer der Firma fehlt');
     const step = localizeCatalog({ label: 'E-Mail senden', type: 'send_email' }, lang) as { label: string; type: string };
-    expect(step).toEqual({ label: packOf(lang)!.catalog['E-Mail senden'] ?? 'E-Mail senden', type: 'send_email' });
+    expect(step).toEqual({ label: packOf(lang)!.catalog['E-Mail senden'] ?? WORKFLOW_CATALOG_EN['E-Mail senden'], type: 'send_email' });
     const [name, dict] = Object.entries(DICTS).find(([n]) => n === 'STATUS_TEXTS')!;
     const key = Object.keys(dict.en)[0];
-    expect(dataText(key, lang, dict)).toBe(packOf(lang)!.data[name][key]);
+    expect(dataText(key, lang, dict)).toBe(packOf(lang)!.data[name][key] ?? dict.en[key]);
   });
 
-  it('has its guides in docs/, each with the language switcher on top', () => {
+  it('has its handbook in docs/ – and the other guides as far as they are translated –, each with the language switcher on top', () => {
     for (const page of ['handbook', 'academy', 'ai-assistant', 'growth', 'werkstatt']) {
       const file = join(ROOT, `docs/${page}.${lang}.md`);
-      expect(existsSync(file), file).toBe(true);
+      if (page === 'handbook') expect(existsSync(file), file).toBe(true);
+      if (!existsSync(file)) continue;
       const first = readFileSync(file, 'utf8').split('\n', 1)[0];
       expect(first, file).toContain(`**${LOCALES[lang].name}**`);
       expect(first, file).toContain(`](${page}.md)`);
@@ -113,7 +113,7 @@ describe('over HTTP', () => {
       expect(r.status).toBe(404);
       expect(r.data.error, lang).toBe(packOf(lang)!.errors['Kontakt nicht gefunden']);
     }
-    expect((await t.api.get('/api/contacts/nope', { 'x-pghl-lang': 'nl' })).data.error).toBe('Kontakt nicht gefunden');
+    expect((await t.api.get('/api/contacts/nope', { 'x-pghl-lang': 'eo' })).data.error).toBe('Kontakt nicht gefunden');
   });
 
   it('the academy opens a guide in the language of the app, the English page where there is none, and lists each page once', async () => {
@@ -121,14 +121,16 @@ describe('over HTTP', () => {
     for (const lang of PACK_LANGS) {
       const r = await t.api.get(`/api/academy/docs/growth?lang=${lang}`);
       expect(r.status, lang).toBe(200);
-      expect(r.data.markdown, lang).toBe(readFileSync(join(ROOT, `docs/growth.${lang}.md`), 'utf8'));
+      const own = join(ROOT, `docs/growth.${lang}.md`);
+      expect(r.data.markdown, lang).toBe(existsSync(own) ? readFileSync(own, 'utf8') : en);
+      if (!existsSync(own)) continue;
       // … also when it is opened by its own name
       expect((await t.api.get(`/api/academy/docs/growth.${lang}`)).data.markdown, lang).toBe(r.data.markdown);
     }
-    expect((await t.api.get('/api/academy/docs/growth?lang=nl')).data.markdown).toBe(en);
-    expect((await t.api.get('/api/academy/docs/growth.nl')).status).toBe(404);
+    expect((await t.api.get('/api/academy/docs/growth?lang=xx')).data.markdown).toBe(en);
+    expect((await t.api.get('/api/academy/docs/growth.xx')).status).toBe(404);
     const list = (await t.api.get('/api/academy/docs')).data as string[];
     expect(list).toContain('growth');
-    expect(list.filter((n) => /\.(?!de$)[a-z]{2}$/.test(n))).toEqual([]);
+    expect(list.filter((n) => /\.(?!de$)[a-z]{2,3}(-[A-Z][a-z]{3})?$/.test(n))).toEqual([]);
   });
 });

@@ -4,7 +4,8 @@ import type { TextLang } from './lang.js';
  * Languages whose server texts live in a folder of their own (server/i18n/<lang>/): the messages, the workflow
  * catalogue and the dictionaries of server/i18n/data/, with the same keys as their English versions. Each is about a
  * megabyte of text and an installation uses one or two, so a pack is loaded by the first request that asks for its
- * language: core/app.ts waits for `needLang` before it handles a request. Until then – and if it fails – texts are German.
+ * language: core/app.ts waits for `needLang` before it handles a request. Until then – and if it fails – texts are English
+ * (fallback.ts), and so is every text a pack does not have.
  */
 
 export type Texts = Readonly<Record<string, string>>;
@@ -32,6 +33,24 @@ const LOADERS: Record<PackLang, () => Promise<{ default: LangPack }>> = {
   ja: () => import('./ja/index.js'),
   ko: () => import('./ko/index.js'),
   ar: () => import('./ar/index.js'),
+  nl: () => import('./nl/index.js'),
+  uk: () => import('./uk/index.js'),
+  pl: () => import('./pl/index.js'),
+  sv: () => import('./sv/index.js'),
+  th: () => import('./th/index.js'),
+  zh: () => import('./zh/index.js'),
+  'zh-Hant': () => import('./zh-Hant/index.js'),
+  ru: () => import('./ru/index.js'),
+  da: () => import('./da/index.js'),
+  vi: () => import('./vi/index.js'),
+  ro: () => import('./ro/index.js'),
+  hu: () => import('./hu/index.js'),
+  cs: () => import('./cs/index.js'),
+  el: () => import('./el/index.js'),
+  nb: () => import('./nb/index.js'),
+  he: () => import('./he/index.js'),
+  fa: () => import('./fa/index.js'),
+  bn: () => import('./bn/index.js'),
 };
 export const PACK_LANGS = Object.keys(LOADERS) as PackLang[];
 
@@ -43,7 +62,7 @@ export const packOf = (lang: string): LangPack | undefined => packs.get(lang);
 
 /**
  * Loads the texts a language needs. `undefined` when there is nothing to wait for – the normal case, so a request loses
- * no time – otherwise a promise that never rejects: a pack that cannot be loaded leaves the texts German, the next
+ * no time – otherwise a promise that never rejects: a pack that cannot be loaded leaves the texts English, the next
  * request tries again.
  */
 export function needLang(lang: unknown): Promise<void> | undefined {

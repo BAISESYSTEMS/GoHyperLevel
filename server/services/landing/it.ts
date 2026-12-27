@@ -1,4 +1,5 @@
 import { ACADEMY as A } from './academy.js';
+import { LANG_COUNT } from './langs.js';
 import type { LandingPack } from './pack.js';
 
 const pack: LandingPack = {
@@ -55,7 +56,7 @@ const pack: LandingPack = {
       resultMix: (eur, n) => `I tuoi ${n} strumenti: circa ${eur} al mese`,
       mixFoot: (date, rate) => `Prezzi d’ingresso dai siti dei produttori, aggiornati al ${date}; prezzi in dollari convertiti al tasso di riferimento della BCE (1 € = ${rate} $).`,
       plan: 'Il tuo piano HighLevel',
-      plans: { starter: 'Starter · 97 $ (3 sub-account)', unlimited: 'Unlimited · 297 $ (sub-account illimitati)', pro: 'Agency Pro · 497 $ (modalità SaaS)' },
+      plans: { starter: 'Starter · 97 $ (3 sub-account)', unlimited: 'Unlimited · 297 $ (sub-account illimitati)', pro: 'Founder · 497 $ (modalità SaaS)' },
       subs: 'Sub-account',
       wlApp: 'App mobile white label',
       wlAppHint: '497 $ al mese in più con HighLevel',
@@ -108,7 +109,7 @@ const pack: LandingPack = {
         ['SEPA', 'Mandati di addebito diretto e file per i bonifici, anche senza Stripe.'],
         ['DATEV', 'Lotti di registrazioni e giustificativi per il tuo commercialista.'],
         ["Server nell’UE", 'Sul tuo server oppure nel nostro cloud a Francoforte sul Meno.'],
-        ['Dodici lingue', "Ognuno sceglie la lingua della propria interfaccia, dal tedesco e dall’inglese al giapponese e all’arabo. Tour, manuale e catalogo dei workflow inclusi."],
+        [`${LANG_COUNT} lingue`, "Ognuno sceglie la lingua della propria interfaccia, dal tedesco e dall’inglese al giapponese e all’arabo. Tour, manuale e catalogo dei workflow inclusi."],
       ],
     },
     move: {
@@ -130,10 +131,10 @@ const pack: LandingPack = {
       rows: [
         ["Prezzo d’ingresso", 'Starter: 97 $ (3 sub-account)', 'Sul tuo server 0 $ · Cloud Solo 49,99 €'],
         ['Sub-account illimitati', 'Unlimited: 297 $', 'Sul tuo server 0 $ · Cloud Agenzia 199 €'],
-        ['Modalità SaaS (rivendita con il tuo brand)', 'Agency Pro: 497 $', 'Sul tuo server 0 $ · non inclusa nel cloud'],
-        ['Web app white label', 'descritta nelle FAQ, nessun piano indicato', 'Sul tuo server 0 $ · Cloud Agenzia 199 €'],
+        ['Modalità SaaS (rivendita con il tuo brand)', 'Founder: 497 $', 'Sul tuo server 0 $ · non inclusa nel cloud'],
+        ['Web app white label', 'Unlimited: 297 $', 'Sul tuo server 0 $ · Cloud Agenzia 199 €'],
         ['App mobile white label', 'componente aggiuntivo da 497 $ al mese, oppure in Enterprise (prezzo su richiesta)', 'in parte: come PWA installabile con il tuo nome e la tua icona (su Android anche come APK), non negli app store²'],
-        ['Riaddebito di telefono ed email', 'Unlimited senza ricarico, Agency Pro con ricarico', 'sul tuo server: chiavi dei tuoi provider, pagati direttamente · cloud: SMS a prezzo di costo, oppure chiavi tue'],
+        ['Riaddebito di telefono ed email', 'Unlimited senza ricarico, Founder con ricarico', 'sul tuo server: chiavi dei tuoi provider, pagati direttamente · cloud: SMS a prezzo di costo, oppure chiavi tue'],
         ['Codice sorgente', 'proprietario', 'aperto (AGPL-3.0)'],
       ],
       foot: (date) => `Fonte: gohighlevel.com/pricing, consultato il ${date}.`,
@@ -147,7 +148,7 @@ const pack: LandingPack = {
       message: "White label in cloud da 199 €, modalità SaaS sul tuo server da 0 $. Con HighLevel la modalità SaaS parte da 497 $ al mese e l’app mobile white label costa altri 497 $ al mese.",
       messageNote: "La nostra app con il tuo brand è una web app installabile (PWA) più un APK Android che compili tu, non un’app da app store. La modalità SaaS (rivendita con piani tuoi e il tuo Stripe) fa parte dell’installazione sul tuo server, non ancora del cloud.",
       factsH2: 'I prezzi di HighLevel secondo la sua pagina prezzi',
-      facts: ['Starter 97 $ al mese: 3 sub-account.', 'Unlimited 297 $ al mese: sub-account illimitati, riaddebito di telefono ed email senza ricarico.', 'Agency Pro 497 $ al mese: modalità SaaS (rivendita con il tuo brand), riaddebito con ricarico.', 'App mobile white label: 497 $ al mese in più, oppure in Enterprise (prezzo su richiesta).', 'White label della web app desktop: descritto nelle FAQ senza indicare un piano.'],
+      facts: ['Starter 97 $ al mese: 3 sub-account.', 'Unlimited 297 $ al mese: sub-account illimitati, riaddebito di telefono ed email senza ricarico.', 'Founder 497 $ al mese: modalità SaaS (rivendita con il tuo brand), riaddebito con ricarico.', 'App mobile white label: 497 $ al mese in più, oppure in Enterprise (prezzo su richiesta).'],
       importH2: "L’importazione da HighLevel",
       cta: 'Apri la demo live',
     },
@@ -384,7 +385,7 @@ const pack: LandingPack = {
         ['palette', 'Il tuo design, fino alle icone', `${n.themes} temi, ognuno chiaro e scuro, qualsiasi colore d’accento, ${n.iconPacks} pacchetti di icone, i tuoi loghi e il tuo dominio di accesso. White label completo per le agenzie.`],
         ['cap', "Un’Academy integrata nell’app", `${A.chapters} capitoli e più di ${A.tours} tour dei moduli che ti guidano nell’interfaccia reale, più un’azienda di prova e un manuale stampabile.`],
         ['code', '100% aperto, 100% personalizzabile', "Ogni funzione è nel repository con licenza AGPL-3.0. Non esiste un’edizione enterprise. Aggiungi i tuoi moduli e collega qualsiasi cosa con API REST, webhook e MCP."],
-        ['flag', 'Dodici lingue, GDPR, fatture elettroniche', 'Prove dei consensi, double opt-in, accesso e cancellazione secondo il GDPR, XRechnung e ZUGFeRD, SEPA ed esportazione DATEV: creato per le aziende in Germania, Austria e Svizzera.'],
+        ['flag', `${LANG_COUNT} lingue, GDPR, fatture elettroniche`, 'Prove dei consensi, double opt-in, accesso e cancellazione secondo il GDPR, XRechnung e ZUGFeRD, SEPA ed esportazione DATEV: creato per le aziende in Germania, Austria e Svizzera.'],
       ],
     },
     looks: { h2: 'Imparalo, personalizzalo, usalo ovunque', more: 'Scopri di più' },
@@ -592,7 +593,7 @@ const pack: LandingPack = {
     ],
   },
   whySwitch: {
-    highlevel: "{b} copre il cuore di HighLevel: CRM, pipeline, funnel, email, SMS, WhatsApp, calendari, corsi, community, snapshot e white label, oltre alla modalità SaaS se lo installi sul tuo server. In più hai ciò che HighLevel non elenca: open source, self-hosting, hosting a Francoforte, XRechnung/ZUGFeRD, numerazione GoBD, DATEV, SEPA senza Stripe, un helpdesk con SLA e progetti con Gantt. Il white label costa 199 € in cloud invece dei 497 $ di Agency Pro, e l’agente IA non costa nulla in più perché funzionano le tue chiavi IA. Se ti servono telefonia gestita con riaddebito, app negli store con il tuo brand o un grande marketplace, oggi HighLevel fa più al caso tuo.",
+    highlevel: "{b} copre il cuore di HighLevel: CRM, pipeline, funnel, email, SMS, WhatsApp, calendari, corsi, community, snapshot e white label, oltre alla modalità SaaS se lo installi sul tuo server. In più hai ciò che HighLevel non elenca: open source, self-hosting, hosting a Francoforte, XRechnung/ZUGFeRD, numerazione GoBD, DATEV, SEPA senza Stripe, un helpdesk con SLA e progetti con Gantt. Il white label costa 199 € in cloud invece dei 297 $ di Unlimited, e l’agente IA non costa nulla in più perché funzionano le tue chiavi IA. Se ti servono telefonia gestita con riaddebito, app negli store con il tuo brand o un grande marketplace, oggi HighLevel fa più al caso tuo.",
     hubspot: "HubSpot è forte nel CRM B2B, ma costa di più a ogni utente e a ogni contatto marketing; Professional parte da 890 $ al mese e gli oggetti personalizzati arrivano solo con Enterprise. {b} ha oggetti personalizzati, workflow, lead scoring, test A/B, WhatsApp e pianificazione social già dal piano Solo, utenti illimitati da 99,99 € e nessuno scaglione per contatti, più funnel, corsi, community, fatturazione secondo il diritto tedesco, SEPA e sub-account per agenzie. HubSpot è avanti per ecosistema, maturità enterprise e telefonia gestita, e offre anche un data center a Francoforte.",
     activecampaign: "ActiveCampaign è uno strumento maturo per l’automazione email; il prezzo sale a ogni scaglione di contatti, e pipeline CRM, SMS e WhatsApp costano extra. {b} include senza costi aggiuntivi automazione email, CRM, SMS tramite il tuo provider e WhatsApp, più siti web, funnel, corsi, prenotazioni, fatture e funzioni per agenzie. L’ampio catalogo di integrazioni di ActiveCampaign, però, oggi resta un vantaggio.",
     clickfunnels: "ClickFunnels è uno strumento per funnel e negozi online in inglese che non menziona né hosting nell’UE né un DPA; workspace, contatti e membri del team sono limitati in base al piano, automazioni e API partono da 197 $. {b} offre funnel, test A/B, corsi e community in tedesco, con hosting a Francoforte, più un CRM completo, SMS, WhatsApp, helpdesk, fatturazione secondo il diritto tedesco, sub-account illimitati e white label. Oggi ClickFunnels ha funzioni di negozio più mature.",
@@ -607,7 +608,7 @@ const pack: LandingPack = {
   whyWaitlist: {
     highlevel: [
       ['open source, self-hosting, hosting a Francoforte, XRechnung', 'open source, self-hosting sul tuo server, XRechnung'],
-      ['Il white label costa 199 € in cloud invece dei 497 $ di Agency Pro', 'Il white label sul tuo server non ha costi aggiuntivi, invece dei 497 $ di Agency Pro (in cloud è previsto a 199 €)'],
+      ['Il white label costa 199 € in cloud invece dei 297 $ di Unlimited', 'Il white label sul tuo server non ha costi aggiuntivi, invece dei 297 $ di Unlimited (in cloud è previsto a 199 €)'],
     ],
     hubspot: [['già dal piano Solo, utenti illimitati da 99,99 € e nessuno scaglione per contatti', 'senza costi aggiuntivi, utenti illimitati senza costi per utente e nessuno scaglione per contatti']],
     clickfunnels: [['in tedesco, con hosting a Francoforte, più', "in tedesco, sul tuo server nell’UE, più"]],

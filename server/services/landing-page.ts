@@ -16,6 +16,8 @@ import { AGENTIC_CSS, jarvisSection, looksSection, ossSection, ssotSection, uspS
 import { LOGOS_CSS, logosHtml } from './landing-logos.js';
 import { CROWD_CSS, CROWD_SCRIPT, crowdHtml } from './landing-crowd.js';
 import { FONT_SANS, FONT_SERIF, THEME_CSS, langCss, ownFonts } from './landing-theme.js';
+import { HL_EXTRA, type HlExtra } from './landing-hl-extra.js';
+import { isProductName, wordmarkSvg } from './wordmark.js';
 
 /**
  * Launch landing page (PGHL_LANDING=1), the HTML: `/` (English), `/de`, `/vergleich` and `/vergleich/highlevel` (each also
@@ -58,6 +60,10 @@ export interface LandingData {
   legal: { imprint?: string; privacy?: string };
   /** Screenshots that exist on disk, by key (the hero shows up to four, the spotlights their own). */
   shots: Shot[];
+  /** The app in this page's language, for /vergleich/highlevel (only the languages of landing-hl-extra.ts). */
+  langShot?: Omit<Shot, 'key'>;
+  /** The longer /vergleich/highlevel (landing-hl-extra.ts) is switched on. */
+  hlExtra?: boolean;
   /** Cloud waitlist mode: the form to render (services/cloud-waitlist.ts); absent = the cloud is open (or not offered here). */
   waitlist?: WaitlistView;
 }
@@ -174,6 +180,7 @@ ${rotFrames(COPY.de.hero.rotate.length)}
 .dark{background:radial-gradient(1200px 520px at 85% -10%,#1d3a8a 0%,rgba(29,58,138,0) 60%),var(--ink);color:var(--on-dark)}
 .top{display:flex;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-.01em;text-decoration:none}
+.brand .wm{position:relative;top:2px}
 .brand .mk{width:34px;height:34px;border-radius:9px;display:block}
 .nav{display:flex;gap:2px;margin-inline-start:auto;flex-wrap:wrap;align-items:center}
 .nav a{color:var(--muted-dark);text-decoration:none;font-weight:500;font-size:15px;padding:10px 10px;border-radius:9px;min-height:44px;display:inline-flex;align-items:center}
@@ -450,6 +457,8 @@ ${PLAN_COMPARE_CSS}
 .hlmsg{background:var(--ink);color:var(--on-dark);border-radius:22px;padding:24px;margin:0 0 26px}
 .hlmsg p{margin:0}.hlmsg .big{font-family:var(--display);font-weight:600;font-size:clamp(22px,3vw,32px);line-height:1.15;margin:0 0 12px;color:var(--accent)}
 .hlmsg .muted{color:var(--muted-dark);font-size:15px}
+.hlshot{margin:26px 0 0}.hlshot img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.hlcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px}
 .facts{padding-inline-start:20px}.facts li{margin:6px 0}
 /* cloud waitlist mode */
 .wait{display:grid;gap:22px;background:var(--ink);color:var(--on-dark);border-radius:24px;padding:24px}
@@ -492,14 +501,14 @@ const HERO_SHOTS: ShotKey[] = ['jarvis', 'pipeline', 'inbox', 'workflow', 'funne
 function langMenu(x: Ctx): string {
   const { d, c } = x;
   const items = LANDING_LANGS.map((l) => `<li><a href="${pagePath(d.kind, l)}" hreflang="${l}" lang="${l}"${isRtl(l) ? ' dir="rtl"' : ''}${l === d.lang ? ' aria-current="true"' : ''}>${LANG_NAMES[l]}</a></li>`).join('');
-  return `<details class="langs"><summary class="lang" aria-label="${h(`${c.nav.language}: ${LANG_NAMES[d.lang]}`)}">${ICON.globe}<span>${d.lang.toUpperCase()}</span></summary><ul>${items}</ul></details>`;
+  return `<details class="langs"><summary class="lang" aria-label="${h(`${c.nav.language}: ${LANG_NAMES[d.lang]}`)}">${ICON.globe}<span>${LANG_SHORT[d.lang] ?? d.lang.toUpperCase()}</span></summary><ul>${items}</ul></details>`;
 }
 
 function header(x: Ctx): string {
   const { d, c } = x;
   const home = pagePath('home', d.lang);
   const sec = (id: string) => (d.kind === 'home' ? `#${id}` : `${home === '/' ? '' : home}/#${id}`.replace(/^\/#/, '/#'));
-  return `<header class="top"><a class="brand" href="${home}"><img class="mk" src="/icon.svg" alt="" width="34" height="34"><span>${h(d.brand)}</span></a>
+  return `<header class="top"><a class="brand" href="${home}" aria-label="${h(d.brand)}"><img class="mk" src="/icon.svg" alt="" width="34" height="34">${isProductName(d.brand) ? wordmarkSvg(24) : `<span>${h(d.brand)}</span>`}</a>
 <nav class="nav" aria-label="${h(c.nav.menu)}"><a class="opt" href="${sec('agentisch')}">${h(c.nav.agents)}</a><a class="opt" href="${sec('warum')}">${h(c.nav.why)}</a><a class="opt" href="${sec('funktionen')}">${h(c.nav.features)}</a><a class="opt" href="${sec('akademie')}">${h(c.nav.academy)}</a><a class="opt" href="${sec('rechner')}">${h(c.nav.calc)}</a><a class="opt" href="${pagePath('compare', d.lang)}">${h(c.nav.compare)}</a><a href="${sec('preise')}">${h(c.nav.pricing)}</a><a class="opt" href="/app">${h(c.nav.login)}</a>${langMenu(x)}<a class="navcta" href="${DEMO_URL}" rel="noopener">${h(c.hero.ctaDemo)}</a></nav></header>`;
 }
 
@@ -631,7 +640,7 @@ function calculator(x: Ctx): string {
     t: {
       mix: c.calc.resultMix('{eur}', '{n}'),
       hl: c.calc.resultHl('{usd}', '{plan}'),
-      plans: { starter: 'Starter', unlimited: 'Unlimited', pro: 'Agency Pro' },
+      plans: { starter: 'Starter', unlimited: 'Unlimited', pro: 'Founder' },
       save: c.calc.save('{eur}'),
       us: c.calc.resultUs('{what}'),
       our: c.calc.ourPlan,
@@ -842,6 +851,21 @@ function faq(x: Ctx): string {
   return `<section id="faq" class="faq alt" aria-labelledby="faq-h"><div class="wrap msg"><h2 id="faq-h">${h(c.faq.h2)}</h2>${c.faq.items.map(([q, a]) => `<details><summary>${h(q)}</summary><p>${h(a)}</p></details>`).join('')}</div></section>`;
 }
 
+/** The two Chinese scripts by their character: "ZH-HANT" is too long for the button. */
+const LANG_SHORT: Record<string, string> = { zh: '简', 'zh-Hant': '繁' };
+/** /vergleich/highlevel, for one language only (landing-hl-extra.ts): who it fits, language, country, limits and questions. */
+const hlExtra = (x: Ctx): HlExtra | undefined => (x.d.hlExtra ? HL_EXTRA[x.d.lang] : undefined) && branded(HL_EXTRA[x.d.lang]!, x.d.brand);
+function hlLocal(x: Ctx, e: HlExtra): string {
+  const s = x.d.langShot;
+  return `<section id="sprache" class="alt" aria-labelledby="hl-lang"><div class="wrap"><h2 id="hl-lang">${h(e.langH2)}</h2><p class="lead">${h(e.lang)}</p>
+<p><a class="morelink" href="${GITHUB_URL}/issues" rel="noopener">${h(e.langHelp)} ${ICON.arrow}</a></p>
+${s ? `<figure class="look-f hlshot" data-fig><img src="${h(s.src)}" width="${s.w}" height="${s.h}" alt="${h(e.shotAlt)}" loading="lazy" decoding="async" data-hide></figure>` : ''}</div></section>
+<section aria-labelledby="hl-land"><div class="wrap hlcols"><div><h2 id="hl-land">${h(e.landH2)}</h2><ul class="facts">${e.land.map((t) => `<li>${h(t)}</li>`).join('')}</ul></div>
+<div><h2>${h(e.betterH2)}</h2><ul class="facts">${e.better.map((t) => `<li>${h(t)}</li>`).join('')}</ul></div></div></section>`;
+}
+const hlFaq = (e: HlExtra): string =>
+  `<section id="fragen" class="faq alt" aria-labelledby="hl-faq"><div class="wrap msg"><h2 id="hl-faq">${h(e.faqH2)}</h2>${e.faq.map(([q, a]) => `<details><summary>${h(q)}</summary><p>${h(a)}</p></details>`).join('')}</div></section>`;
+
 function footer(x: Ctx): string {
   const { d, c } = x;
   const asOf = dateText(c, d.matrix?.as_of && d.matrix.as_of > HL_AS_OF ? d.matrix.as_of : HL_AS_OF);
@@ -898,16 +922,19 @@ export function renderLanding(d: LandingData, mixAvailable: MixTool[] = mixTools
 ${tail}`;
   }
   if (d.kind === 'highlevel') {
-    return `${head(x, { title: c.hlPage.title, description: c.hlPage.description, path })}
-<body>${skip}${darkTop(`<div style="padding:clamp(40px,6vw,76px) 0 0"><p class="kicker">${h(c.hero.eyebrow)}</p><h1 style="font-size:clamp(34px,5.4vw,68px);max-width:20ch">${h(c.hlPage.h1)}</h1><p class="sub">${h(c.hlPage.lead)}</p><div class="ctas"><a class="btn primary" href="${DEMO_URL}" rel="noopener">${ICON.play}${h(c.hlPage.cta)}</a><a class="btn ghost" href="${pagePath('home', d.lang) === '/' ? '' : pagePath('home', d.lang)}/#installieren">${h(c.hero.ctaSelf)}</a></div></div>`)}
+    const e = hlExtra(x);
+    return `${head(x, { title: e?.title ?? c.hlPage.title, description: e?.description ?? c.hlPage.description, path })}
+<body>${skip}${darkTop(`<div style="padding:clamp(40px,6vw,76px) 0 0"><p class="kicker">${h(c.hero.eyebrow)}</p><h1 style="font-size:clamp(34px,5.4vw,68px);max-width:20ch">${h(c.hlPage.h1)}</h1><p class="sub">${h(e ? `${e.fits}${d.waitlist ? ` ${e.cloudSoon}` : ''}` : c.hlPage.lead)}</p><div class="ctas"><a class="btn primary" href="${DEMO_URL}" rel="noopener">${ICON.play}${h(c.hlPage.cta)}</a><a class="btn ghost" href="${pagePath('home', d.lang) === '/' ? '' : pagePath('home', d.lang)}/#installieren">${h(c.hero.ctaSelf)}</a></div></div>`)}
 <main id="inhalt"><section aria-labelledby="hl-facts"><div class="wrap">
 <div class="hlmsg"><p class="big">${h(c.hlPage.message)}</p><p class="muted">${h(c.hlPage.messageNote)}</p></div>
 <h2 id="hl-facts">${h(c.hlPage.factsH2)}</h2><ul class="facts">${c.hlPage.facts.map((f) => `<li>${h(f)}</li>`).join('')}</ul>
 <p class="fine">${h(c.vsHl.foot(dateText(c, HL_AS_OF)))} <a href="${HL_SOURCE}" rel="noopener nofollow">${h(HL_SOURCE.replace('https://', ''))}</a></p>
 <div style="height:30px"></div><h2>${h(c.vsHl.h2)}</h2>${vsTable(x)}</div></section>
+${e ? hlLocal(x, e) : ''}
 <section id="umzug" class="alt" aria-labelledby="umzug-h"><div class="wrap">${move(x)}</div></section>
 ${whiteLabel(x)}
-${calculator(x)}</main>
+${calculator(x)}
+${e ? hlFaq(e) : ''}</main>
 ${tail}`;
   }
   // home

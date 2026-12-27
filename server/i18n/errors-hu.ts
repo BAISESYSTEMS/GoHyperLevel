@@ -1,9 +1,7 @@
-import { makeTranslator } from './translate.js';
-
 /**
  * Hungarian for the messages the public endpoints of the customer pages send when they refuse something (booking,
  * reviews, contracts). core/app.ts translates the error answers of requests that ask for Hungarian (header
- * x-pghl-lang: hu, sent by those pages); same convention as errors-en.ts. A message without an entry stays German.
+ * x-pghl-lang: hu, sent by those pages); same convention as errors-en.ts. A message without an entry is English.
  */
 export const ERRORS_HU: Record<string, string> = {
   "Nicht gefunden": "Nem található",
@@ -56,5 +54,3 @@ export const ERRORS_HU: Record<string, string> = {
   "Du hast schon geantwortet": "Ön már válaszolt",
   "{v0} fehlt": "Hiányzik: {v0}",
 };
-
-export const errorTextHu = makeTranslator(ERRORS_HU);

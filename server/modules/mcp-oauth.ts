@@ -451,6 +451,8 @@ export const mcpOAuthModule: Module = {
       if (r.grant.location_id) {
         if (auth !== 'location') throw new HttpError(403, 'Diese Verbindung gilt nur für einen Sub-Account');
         ctx.locationId = r.grant.location_id;
+        // A member's connection acts with the member's own areas and record rules, never with the whole sub-account.
+        if (r.user.role !== 'admin') ctx.user = { ...r.user, name: `${r.user.name} (${r.grant.client_name})` };
         return true;
       }
       ctx.user = { ...r.user, name: `${r.user.name} (${r.grant.client_name})`, locations: [], permissions: null };

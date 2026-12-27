@@ -1,14 +1,14 @@
 import type { PdfImage } from './canvas-pdf.js';
-import { layoutText } from './canvas-text.js';
 import { A4, Page, fitLine, latin, pdfImageOf, pdfOf, sizeToFit, textW } from './creator-pdf.js';
 import type { DocSnapshot } from './einvoice-model.js';
 import { girocodeFor, qrMatrix, qrRuns } from './giro-code.js';
 import { INV_TYPES, UNITS, deAmount, deYmd, deductionYmd, docTitle, lineNet, paymentTermsText } from './invoice-model.js';
+import { pdfLayout } from './pdf-fonts.js';
 
 /**
  * The invoice as a PDF (A4, server side, no library): letterhead, recipient in the window of DIN 5008 form B,
  * information block, positions over several pages, VAT breakdown, tax notes, payment terms, bank details and the
- * GiroCode (EPC069-12) for a SEPA transfer. Base fonts only (WinAnsi); the output is deterministic – the same document
+ * GiroCode (EPC069-12) for a SEPA transfer. Names and texts in other scripts get an embedded font; the output is deterministic – the same document
  * gives the same bytes, so a mailed PDF can be archived and compared later.
  */
 
@@ -70,8 +70,8 @@ export function invoicePages(d: DocSnapshot, o: PdfOptions = {}): { pages: Page[
   } else {
     const max = CW * 0.55;
     let size = 20;
-    while (size > 14 && layoutText(t(s.name), size, { maxWidth: max, bold: true, lineHeight: 1.25 }).lines.length > 1) size -= 1;
-    const lay = layoutText(t(s.name), size, { maxWidth: max, bold: true, lineHeight: 1.25, maxLines: 2 });
+    while (size > 14 && pdfLayout(t(s.name), size, { maxWidth: max, bold: true, lineHeight: 1.25 }).lines.length > 1) size -= 1;
+    const lay = pdfLayout(t(s.name), size, { maxWidth: max, bold: true, lineHeight: 1.25, maxLines: 2 });
     lay.lines.forEach((line, i) => p.text(L, 44 + i * lay.lineHeight, line, size, { bold: true, color: ACCENT }));
     leftW = lay.width;
   }
@@ -290,6 +290,6 @@ export function invoicePages(d: DocSnapshot, o: PdfOptions = {}): { pages: Page[
 }
 
 /** Height of a wrapped paragraph, the way Page.para lays it out. */
-const measure = (text: string, size: number, width: number, bold = false) => layoutText(text, size, { maxWidth: width, bold, font: 'sans', lineHeight: 1.4 }).height;
+const measure = (text: string, size: number, width: number, bold = false) => pdfLayout(text, size, { maxWidth: width, bold, font: 'sans', lineHeight: 1.4 }).height;
 
 const formatIban = (i: string) => String(i ?? '').replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').trim();

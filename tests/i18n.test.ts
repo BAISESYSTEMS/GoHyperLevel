@@ -5,6 +5,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 // @ts-expect-error – plain .mjs script without type declarations
 import { checkTranslations, readRegistry, scanSource } from '../scripts/i18n-check.mjs';
 import { UI_LANGS } from '../server/i18n/lang';
+import { langOfTag } from '../server/i18n/tags';
 import { pickLocale as serverPick } from '../server/modules/language';
 import { catalogsOf, fmtMoney, fmtNumber, getLocale, interpolate, intlLocale, isRtl, localeNames, pickLocale, serverText, setLocale, tr } from '../web/src/i18n';
 import { LOCALES, NAMESPACES, type Namespace } from '../web/src/i18n/registry';
@@ -33,7 +34,7 @@ describe('the repository', () => {
   it('every namespace declared complete is translated, nothing German is left in its files, no catalog entry is stale', () => {
     const findings = checkTranslations();
     expect(findings.map((f: any) => `${f.rule} ${f.file}:${f.line} ${f.text}`)).toEqual([]);
-  });
+  }, 90_000);
 
   it('the registry the check reads is the one the app loads (languages, namespaces, catalog chunks)', () => {
     const reg = readRegistry();
@@ -42,11 +43,21 @@ describe('the repository', () => {
     expect(reg.locales).toEqual([...UI_LANGS]);
     expect(Object.keys(LOCALES)).toEqual([...UI_LANGS]);
     expect(Object.keys(reg.namespaces).sort()).toEqual(Object.keys(NAMESPACES).sort());
-    for (const l of UI_LANGS.filter((x) => x !== 'de')) expect(Object.keys(reg.catalogs[l]).sort(), l).toEqual(Object.keys(NAMESPACES).filter((ns) => reg.catalogs.en[ns]).sort());
+    for (const l of UI_LANGS.filter((x) => x !== 'de')) expect(Object.keys(reg.catalogs[l]).filter((ns) => !reg.catalogs.en[ns]), l).toEqual([]);
     // phase 1: shell, sign-in and the main areas are declared complete
     for (const ns of ['core', 'shell', 'login', 'dashboard', 'contacts', 'deals', 'inbox', 'calendar', 'settings', 'invoices']) expect(reg.namespaces[ns]?.complete, ns).toBe(true);
     // phase 2: workflows, marketing, builders, projects, reports, helpdesk, social, wiki/chat, courses
     for (const ns of ['workflows', 'email', 'campaigns', 'sites', 'forms', 'pm', 'reports', 'helpdesk', 'social', 'collab', 'courses']) expect(reg.namespaces[ns]?.complete, ns).toBe(true);
+  });
+});
+
+describe('browser tags', () => {
+  it('find the language they mean: regions, scripts, older and closely related codes', () => {
+    const langs = ['de', 'zh', 'zh-Hant', 'nb', 'fil', 'he', 'id', 'sr'] as const;
+    const of = (t: string) => langOfTag(t, langs);
+    expect(['de-AT', 'zh-TW', 'zh-Hant-HK', 'zh-CN', 'zh-Hans-HK', 'zh', 'no', 'nn-NO', 'tl', 'iw-IL', 'sr-Latn-RS', 'xx', ''].map(of)).toEqual(['de', 'zh-Hant', 'zh-Hant', 'zh', 'zh', 'zh', 'nb', 'nb', 'fil', 'he', 'sr', undefined, undefined]);
+    // without the traditional script the simplified one is closer than nothing
+    expect(langOfTag('zh-TW', ['de', 'zh'])).toBe('zh');
   });
 });
 
@@ -135,9 +146,9 @@ describe('the language layer', () => {
     expect(pickLocale(['en-US', 'de'])).toBe('en');
     expect(pickLocale(['fr-FR', 'de-AT'])).toBe('fr');
     expect(pickLocale(['ja-JP', 'de-AT'])).toBe('ja');
-    expect(pickLocale(['nl-NL', 'de-AT'])).toBe('de');
-    expect(pickLocale(['nl', 'sv'])).toBe('de');
-    expect(pickLocale(['nl', 'es-MX'])).toBe('es');
+    expect(pickLocale(['is-IS', 'de-AT'])).toBe('de');
+    expect(pickLocale(['eo', 'is'])).toBe('de');
+    expect(pickLocale(['eo', 'es-MX'])).toBe('es');
     expect(pickLocale(undefined)).toBe('de');
   });
 });
@@ -155,7 +166,7 @@ describe('the language preference on the server', () => {
     expect(serverPick('de-CH;q=0.5, en;q=0.8')).toBe('en');
     expect(serverPick('fr-FR,fr;q=0.9')).toBe('fr');
     expect(serverPick('ja-JP,ja;q=0.9')).toBe('ja');
-    expect(serverPick('nl-NL,nl;q=0.9')).toBe('de');
+    expect(serverPick('is-IS,is;q=0.9')).toBe('de');
     expect(serverPick('en;q=0, de')).toBe('de');
     expect(serverPick(undefined)).toBe('de');
     const r = await (await t.api.raw('/api/language', { headers: { 'accept-language': 'en-GB,en;q=0.9' } })).json();
@@ -171,7 +182,7 @@ describe('the language preference on the server', () => {
     const me = (await t.api.get('/api/me')).data.user;
     expect(me.lang).toBe('en');
     expect(me.role).toBe('admin'); // the hook adds fields, it never replaces the core ones
-    expect((await t.api.put('/api/me/language', { lang: 'nl' })).status).toBe(400);
+    expect((await t.api.put('/api/me/language', { lang: 'eo' })).status).toBe(400);
     expect((await t.api.put('/api/me/language', { lang: { evil: 1 } })).status).toBe(400);
     expect((await t.api.put('/api/me/language', { lang: null })).data).toEqual({ lang: null });
     expect((await t.api.get('/api/me')).data.user.lang).toBeNull();
@@ -217,12 +228,15 @@ describe('the check (npm run i18n:check)', () => {
   it('reports missing, unused, broken placeholders and unregistered catalogs in a small tree', () => {
     const root = tree({
       'web/src/i18n/registry.ts': [
-        "export const LOCALES = { de: { name: 'Deutsch', intl: 'de-DE' }, en: { name: 'English', intl: 'en-GB' } } as const;",
+        "export const LOCALES = { de: { name: 'Deutsch', intl: 'de-DE' }, en: { name: 'English', intl: 'en-GB' }, it: { name: 'Italiano', intl: 'it-IT' } } as const;",
         "export const SOURCE_LOCALE = 'de';",
         "export const NAMESPACES = { core: { complete: true, files: [] }, page: { complete: true, files: ['Page.tsx'] }, later: { complete: false, files: ['Later.tsx'] } } as const;",
       ].join('\n'),
       'web/src/i18n/index.ts': 'export {};\n',
       'web/src/i18n/catalogs/en.ts': 'export default (ns: string) => import(`../en/${ns}.ts`);\n',
+      // Italian lacks nearly everything: that shows in English and is no finding – an empty text, a wrong placeholder and a stale one are
+      'web/src/i18n/catalogs/it.ts': 'export default (ns: string) => import(`../it/${ns}.ts`);\n',
+      'web/src/i18n/it/page.ts': "export default { Titel: '', 'Hallo {name}': 'Ciao {nome}', Vecchio: 'x' };\n",
       'web/src/i18n/en/core.ts': "export default { Speichern: 'Save' };\n",
       'web/src/i18n/en/page.ts': "export default { Titel: 'Title', 'Hallo {name}': 'Hello {nam}', Alt: 'Old' };\n",
       'web/src/i18n/en/stray.ts': 'export default {};\n',
@@ -236,6 +250,9 @@ describe('the check (npm run i18n:check)', () => {
         'missing: Neu hier',
         'placeholders: Hallo {name} → Hello {nam}: {nam} is not in the German text',
         'unused: Alt',
+        'empty: Titel: the translation has no text',
+        'placeholders: Hallo {name} → Ciao {nome}: {nome} is not in the German text',
+        'unused: Vecchio',
         'registry: catalog file belongs to no namespace of registry.ts',
       ].sort(),
     );

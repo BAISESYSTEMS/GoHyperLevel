@@ -2,17 +2,20 @@
 /**
  * Translation checks (docs/translating.md) – `npm run i18n:check`; tests/i18n.test.ts runs the same functions.
  *
- *   node scripts/i18n-check.mjs           # every rule, exit code 1 when something is found
- *   node scripts/i18n-check.mjs --json
- *   node scripts/i18n-check.mjs --todo en # what is left to translate into a language, also in namespaces not declared complete
+ *   npm run i18n:check                # every rule, exit code 1 when something is found; then the gaps of every language
+ *   npm run i18n:check -- --json      # { findings, gaps }
+ *   npm run i18n:check -- --release 1.2.0   # the gaps of the languages that release brings up to date (without it: the version in package.json)
+ *   npm run i18n:check -- --todo it   # what is left to translate into a language (en: also in namespaces not declared complete)
  *
  * German is the source language: the texts in the code are the message ids, the catalogs in web/src/i18n/<lang>/<namespace>.ts
  * map them (web/src/i18n/registry.ts lists languages and namespaces). Rules:
- *  - missing:      a t('…') text of a namespace declared `complete` has no translation (in its own catalog or in core)
+ *  - missing:      a t('…') text of a namespace declared `complete` has no English translation (in its own catalog or in core).
+ *                  What another language does not have shows in English: the check lists how many texts that are, it is no error
  *  - untranslated: a German UI text in a file of a complete namespace that is neither wrapped in t() nor in a catalog –
  *                  JSX text, titles, labels, placeholders, toasts, texts with German words or umlauts. Brand names and
  *                  examples are allowed below; a line may opt out with the comment `i18n-ignore`
  *  - placeholders: a translation uses other {placeholders} than the German text
+ *  - empty:        a translation without any text
  *  - unused:       a catalog entry whose German text appears nowhere in its namespace's files any more, nor as a text the
  *                  server sends (error messages, document titles, units)
  *  - registry:     every namespace file exists, every language has its loader and every catalog file belongs to a namespace
@@ -239,6 +242,8 @@ const walk = (dir, root) =>
 
 /** Runs every rule. Returns findings `{ rule, file, line, text, locale? }`. `todo` adds the gaps of namespaces not declared complete. */
 export function checkTranslations(root = repoRoot, { todo = false } = {}) {
+  /** The language every text has to have; all others fall back to it. */
+  const must = 'en';
   const reg = readRegistry(root);
   const findings = [];
   const add = (rule, file, line, text, extra = {}) => findings.push({ rule, file, line, text, ...extra });
@@ -254,10 +259,10 @@ export function checkTranslations(root = repoRoot, { todo = false } = {}) {
   }
 
   // sources
-  const allKeys = new Set(targets.flatMap((l) => Object.values(catalogs[l]).flatMap((c) => [...c.keys()])));
   const perNs = {};
   for (const [ns, meta] of Object.entries(reg.namespaces)) {
     perNs[ns] = { calls: [], literals: new Set(), files: [] };
+    const keys = new Set(targets.flatMap((l) => [...(catalogs[l][ns]?.keys() ?? []), ...(catalogs[l].core?.keys() ?? [])]));
     for (const entry of meta.files ?? []) {
       // `pages/Feedback.tsx#FeedbackButton`: only these top-level components of the file are translated (and checked)
       const [f, part] = entry.split('#');
@@ -267,7 +272,6 @@ export function checkTranslations(root = repoRoot, { todo = false } = {}) {
         add('registry', `${I18N}/registry.ts`, 0, `namespace ${ns}: file ${rel} does not exist`);
         continue;
       }
-      const keys = new Set([...targets.flatMap((l) => [...(catalogs[l][ns]?.keys() ?? []), ...(catalogs[l].core?.keys() ?? [])])]);
       const r = scanSource(rel, read(rel, root), { catalogKeys: keys, scan: !!meta.complete, only });
       perNs[ns].files.push(rel);
       for (const c of r.calls) perNs[ns].calls.push({ ...c, file: rel });
@@ -280,7 +284,7 @@ export function checkTranslations(root = repoRoot, { todo = false } = {}) {
   const tokens = (s) => new Set([...String(s).matchAll(/\{(\w+)\}/g)].map((m) => m[1]));
   for (const [ns, meta] of Object.entries(reg.namespaces)) {
     if (!meta.complete && !todo) continue;
-    for (const l of targets) {
+    for (const l of targets.filter((x) => x === must)) {
       const own = catalogs[l][ns];
       const core = catalogs[l].core;
       const seen = new Set();
@@ -299,17 +303,21 @@ export function checkTranslations(root = repoRoot, { todo = false } = {}) {
         const values = typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value) : [];
         if (!values.length || values.some((v) => typeof v !== 'string')) add('placeholders', rel, line, `${key}: the translation must be a string or plural forms`);
         if (value && typeof value === 'object' && typeof value.other !== 'string') add('placeholders', rel, line, `${key}: plural forms need "other"`);
+        if (key.trim() && values.some((v) => typeof v === 'string' && !v.trim())) add('empty', rel, line, `${key}: the translation has no text`, { locale: l });
         for (const v of values) for (const tok of tokens(v)) if (!want.has(tok) && !(tok === 'n' && typeof value === 'object')) add('placeholders', rel, line, `${key} → ${v}: {${tok}} is not in the German text`);
       }
     }
 
   // unused
+  for (const x of Object.values(perNs)) x.called = new Set(x.calls.map((c) => c.key));
   const allCalls = new Set(Object.values(perNs).flatMap((x) => x.calls.map((c) => c.key)));
   let serverLiterals;
   const serverText = () => {
     if (serverLiterals) return serverLiterals;
     serverLiterals = new Set();
-    for (const f of walk('server', root)) for (const s of scanSource(f, read(f, root), { scan: false }).literals) serverLiterals.add(s);
+    // the languages' own folders only repeat the keys of the English files
+    const packs = targets.map((l) => `server/i18n/${l}/`);
+    for (const f of walk('server', root).filter((x) => !packs.some((d) => x.startsWith(d)))) for (const s of scanSource(f, read(f, root), { scan: false }).literals) serverLiterals.add(s);
     for (const s of scanSource(`${I18N}/index.ts`, read(`${I18N}/index.ts`, root), { scan: false }).literals) serverLiterals.add(s);
     return serverLiterals;
   };
@@ -320,11 +328,10 @@ export function checkTranslations(root = repoRoot, { todo = false } = {}) {
       for (const [key, { line }] of cat) {
         // A key is in use when its namespace calls t() with it, shows it as a value (menu labels, states), or – for texts that
         // arrive as data, like the server's document titles and units – when the server sends it.
-        const used = meta?.server ? serverText().has(key) : perNs[ns]?.calls.some((c) => c.key === key) || perNs[ns]?.literals.has(key) || (ns === 'core' ? allCalls.has(key) : serverText().has(key));
+        const used = meta?.server ? serverText().has(key) : perNs[ns]?.called.has(key) || perNs[ns]?.literals.has(key) || (ns === 'core' ? allCalls.has(key) : serverText().has(key));
         if (!used) add('unused', rel, line, key, { locale: l });
       }
     }
-  void allKeys;
   return findings;
 }
 
@@ -332,19 +339,26 @@ const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.arg
 if (isMain) {
   const args = process.argv.slice(2);
   const todoAt = args.indexOf('--todo');
+  const lang = todoAt >= 0 ? args[todoAt + 1] : undefined;
   const all = checkTranslations(repoRoot, { todo: todoAt >= 0 });
   const findings = todoAt >= 0 ? all.filter((f) => f.rule === 'todo' || f.rule === 'missing') : all;
-  // Texts npm run i18n:fill put in as English until somebody translates them.
-  const lang = todoAt >= 0 ? args[todoAt + 1] : undefined;
-  if (lang && /^[a-z]{2}$/.test(lang) && existsSync(join(repoRoot, 'server/i18n', lang))) {
-    const files = [...readdirSync(join(repoRoot, 'web/src/i18n', lang)).map((f) => `web/src/i18n/${lang}/${f}`), ...readdirSync(join(repoRoot, 'server/i18n', lang)).map((f) => `server/i18n/${lang}/${f}`), `web/src/tour/handbook.${lang}.ts`];
-    for (const file of files) readFileSync(join(repoRoot, file), 'utf8').split('\n').forEach((l, i) => l.endsWith('// en') && findings.push({ rule: 'english', file, line: i + 1, text: l.trim().slice(0, 160), locale: lang }));
-  }
-  if (args.includes('--json')) console.log(JSON.stringify(findings, null, 2));
-  else if (!findings.length) console.log('i18n: every declared namespace is complete, nothing untranslated or unused.');
+  // needs tsx: reads the texts of the web app and the server as modules
+  const { gaps } = await import('./i18n-gaps.ts');
+  const open = await gaps(lang ? (lang === 'en' ? [] : [lang]) : undefined);
+  if (args.includes('--json')) console.log(JSON.stringify({ findings, gaps: open }, null, 2));
   else {
-    for (const f of findings) console.log(`${f.rule.padEnd(12)} ${relative(repoRoot, join(repoRoot, f.file))}${f.line ? `:${f.line}` : ''}  ${f.locale ? `[${f.locale}] ` : ''}${f.text}${f.why ? `  (${f.why})` : ''}`);
-    console.log(`\n${findings.length} finding(s) – see docs/translating.md`);
+    if (!lang || lang === 'en') for (const f of findings) console.log(`${f.rule.padEnd(12)} ${relative(repoRoot, join(repoRoot, f.file))}${f.line ? `:${f.line}` : ''}  ${f.locale ? `[${f.locale}] ` : ''}${f.text}${f.why ? `  (${f.why})` : ''}`);
+    if (lang) for (const g of open[lang] ?? []) console.log(`${g.area.padEnd(28)} ${g.de.replace(/\n/g, '\\n')}`);
+    // which languages this release brings up to date: server/i18n/lang.ts
+    const { dueWith } = await import('../server/i18n/lang.ts');
+    const at = args.indexOf('--release');
+    const version = at >= 0 ? args[at + 1] : JSON.parse(readFileSync(join(repoRoot, 'package.json'), 'utf8')).version;
+    const count = (l) => `${l} ${open[l].filter((g) => !g.changed).length}${open[l].some((g) => g.changed) ? ` + ${open[l].filter((g) => g.changed).length} changed` : ''}`;
+    const due = dueWith(version, Object.keys(open));
+    const later = Object.keys(open).filter((l) => !due.includes(l) && open[l].length);
+    if (due.length) console.log(`\nTexts left to translate, languages due with ${version}: ${due.map(count).join(' · ')}`);
+    if (later.length) console.log(`Not before the next larger release: ${later.map(count).join(' · ')}`);
+    if (todoAt < 0) console.log(findings.length ? `${findings.length} finding(s) – see docs/translating.md` : 'i18n: every declared namespace is complete in English, nothing untranslated, empty or unused.');
   }
   process.exit(findings.length && todoAt < 0 ? 1 : 0);
 }

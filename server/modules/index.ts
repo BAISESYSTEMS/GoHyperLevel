@@ -176,6 +176,7 @@ import { academyModule } from './academy.js';
 import { hqTemplateModule } from './hq-template.js';
 import { landingWaitlistModule } from './landing-waitlist.js';
 import { cloudWaitlistModule } from './cloud-waitlist.js';
+import { cloudContactModule } from './cloud-contact.js';
 import { cloudHqBridgeModule } from './cloud-hq-bridge.js';
 import { videoStudioModule } from './video-studio.js';
 import { videoStudioToolsModule } from './video-studio-tools.js';
@@ -824,6 +825,8 @@ export const MODULES: Module[] = [
   // Cloud waitlist mode (PGHL_CLOUD_WAITLIST=1, or cloud mode without Stripe): gate on the signup routes, the waitlist form's endpoint
   // (into the landing waitlist hook's form, else a built-in list) and the operator's list – docs/cloud.md#waitlist-mode.
   cloudWaitlistModule,
+  // Contact form of the hosted service (PGHL_CLOUD_CONTACT=1) – docs/cloud.md#contact-form.
+  cloudContactModule,
   // Cloud lifecycle → the operator's own HQ sub-account (PGHL_HQ_LOCATION) – docs/cloud.md#cloud--hq-crm-bridge.
   cloudHqBridgeModule,
   // Operations: off-site encrypted backups with a monthly restore test, /healthz checks and alerts (e-mail, push, webhook), the public

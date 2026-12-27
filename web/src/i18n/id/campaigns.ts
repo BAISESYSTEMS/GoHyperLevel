@@ -553,4 +553,5 @@ export default {
   'Für „zur besten Zeit je Kontakt“ in Kampagnen': 'Untuk “pada waktu terbaik per kontak” di kampanye',
   'Warenkorbabbruch: auch unbekannte E-Mail-Adressen als Kontakt anlegen': 'Keranjang ditinggalkan: buat juga alamat email yang belum dikenal sebagai kontak',
   'Aus: nur bekannte Kontakte werden erinnert.': 'Nonaktif: hanya kontak yang dikenal yang diingatkan.',
+  '{{contact.first_name|du}}': '{{contact.first_name|Kakak}}',
 } satisfies Catalog;

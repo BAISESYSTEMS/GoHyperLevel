@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** Polish – socialcomments. */
+export default {
+  'Abbrechen': 'Anuluj',
+  'Antwort veröffentlicht': 'Opublikowano odpowiedź',
+  'Antworten': 'Odpowiedz',
+  'Ausblenden': 'Ukryj',
+  'Ausgeblendet': 'Ukryte',
+  'Beitrag öffnen': 'Otwórz wpis',
+  'Einblenden': 'Pokaż',
+  'Erst oben eine Seite verbinden.': 'Najpierw połącz stronę powyżej.',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'Facebook i Instagram (webhook Meta: strona „feed”, Instagram „comments”)',
+  'Gespeichert': 'Zapisano',
+  'KI-Vorschlag': 'Sugestia AI',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': 'Brak aktywnego połączenia LinkedIn w Aplikacje → Nango.',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': 'Brak aktywnego połączenia YouTube w Aplikacje → Nango.',
+  'Kommentare im Posteingang': 'Komentarze w skrzynce odbiorczej',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': 'Komentarze pod Waszymi wpisami trafiają do Konwersacji jako kanał „Komentarze” – z publiczną odpowiedzią, ukrywaniem i sugestią AI.',
+  'LinkedIn-Organisation': 'Organizacja LinkedIn',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'Strona firmowa LinkedIn (przez Nango, co 15 minut)',
+  'Organisations-ID, z. B. 12345678': 'ID organizacji, np. 12345678',
+  'Schreibe…': 'Pisanie…',
+  'Sende…': 'Wysyłanie…',
+  'Wieder sichtbar': 'Znów widoczne',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube (przez połączenie Nango, co 15 minut)',
+  'Zuletzt abgerufen {when}': 'Ostatnie pobranie: {when}',
+  'ausgeblendet': 'ukryte',
+  'Öffentlich antworten': 'Odpowiedz publicznie',
+  'Öffentlich beantwortet {when}': 'Odpowiedziano publicznie {when}',
+  'Öffentliche Antwort unter dem Kommentar …': 'Publiczna odpowiedź pod komentarzem …',
+  'Öffentliche Antwort': 'Publiczna odpowiedź',
+} satisfies Catalog;

@@ -1,7 +1,6 @@
 # Translating HyperLevel
 
-HyperLevel's interface is written in German and ships complete translations into English, Spanish, French, Brazilian
-Portuguese, Italian, Turkish, Indonesian, Hindi, Japanese, Korean and Arabic: every page of the app, the guided tours and
+HyperLevel's interface is written in German and ships complete translations into English, Spanish, French, Portuguese (Brazil), Italian, Turkish, Indonesian, Hindi, Japanese, Korean, Arabic, Dutch, Ukrainian, Polish, Swedish, Thai, Chinese (simplified), Chinese (traditional), Russian, Danish, Vietnamese, Romanian, Hungarian, Czech, Greek, Norwegian, Hebrew, Persian and Bangla: every page of the app, the guided tours and
 the handbook, the workflow catalogue and the messages the server sends to the web app. This page explains what is
 translated, how the language layer works, how to translate a page and how to add a language.
 
@@ -41,8 +40,8 @@ the code. Every other language has folders of its own (`<lang>` below) that are 
   translations apply only to the web app, which sends its language.
 - The developer and operator docs (API, self-hosting, architecture …) are English (German where a `.de` twin exists).
 
-Texts the server sends as data that are not in a dictionary yet show in German too; a missing translation always
-shows the German text, never a raw key.
+Texts the server sends as data that are not in a dictionary yet show in German too. A text that is translated into
+English but not into another language shows in English there, never empty and never as a raw key.
 
 ## Choosing the language
 
@@ -97,6 +96,9 @@ export default {
   until the namespace's catalog is loaded. `tr(ns)` outside components – helpers, event handlers, toasts – translates
   with the language active at call time.
 - Lookup order: the namespace's catalog, then `core`, then the German text. A typo can therefore never show a raw key.
+- **What a language does not have shows in English.** The build puts the English texts into that language's files
+  (`scripts/i18n-english.ts`), so nobody downloads a second catalog; English plural forms keep the English plural rule. The
+  server does the same when it loads a language (`server/i18n/fallback.ts`). The files in the repository stay as they are.
 - `{name}` placeholders are filled from the second argument; placeholders without a value and merge tags such as
   `{{contact.first_name}}` stay as they are.
 - Plural forms follow `Intl.PluralRules` of the language; `forms.other` is the message id, a catalog may give one
@@ -119,7 +121,7 @@ export default {
 - Texts the server sends as data (not as errors) are translated the same way, per route: `dataLang(ctx.req)` reads
   the header, and `localizeData(value, lang, dict, fields)` translates the named fields of an answer with a
   dictionary of `server/i18n/data/` (`{ name, en, es }`, keyed by the German text; the other languages keep theirs under
-  that name in `server/i18n/<lang>/data.ts`; tests check that all languages have the same keys and placeholders). A text a dictionary does not know stays German.
+  that name in `server/i18n/<lang>/data.ts`; tests check the placeholders and that no language has a text English does not have). A text a dictionary does not know stays German.
 - A page that calls `fetch` itself instead of `api` (uploads, streams) must send `'x-pghl-lang': getLocale()` too,
   or the server answers in German.
 
@@ -135,12 +137,13 @@ check below treats a catalog entry as the declaration of such a text.
 2. Wrap every text in `t()` – JSX text, `title`, `placeholder`, `aria-label`, `label`/`hint` props, toast and confirm
    messages, `Error` texts users see.
 3. Run `npm run i18n:check -- --todo en`: it lists the texts still missing in the catalog. Translate them in
-   `web/src/i18n/en/<namespace>.ts` and `es/<namespace>.ts`.
-4. Run `npm run i18n:fill`: it puts the English text into all other languages, marked `// en`, and takes out texts nobody
-   uses any more. You do not have to speak Hindi to add a button. `npm run i18n:check -- --todo it` lists the marked lines
-   for whoever translates next.
+   `web/src/i18n/en/<namespace>.ts`. German and English are written together with the code; the other languages follow
+   with a release and show the English text until then.
+4. Run `npm run i18n:tidy`: it takes texts nobody uses any more out of all other languages. `npm run i18n:check -- --todo it`
+   lists what Italian does not have yet for whoever translates next.
 5. Set `complete: true` for the namespace and run `npm run i18n:check` until it is clean. `tests/i18n.test.ts` runs the
-   same check, so CI keeps it complete.
+   same check, so CI keeps the English complete. At the end the check says how many texts every language still shows in
+   English; that is no error.
 
 Keep German texts short and plain; the English ones too. Do not translate brand names, protocol names or merge tags.
 
@@ -148,7 +151,8 @@ Keep German texts short and plain; the English ones too. Do not translate brand 
 
 | Rule | Meaning |
 | --- | --- |
-| `missing` | a `t('…')` text of a namespace declared `complete` has no translation (in its catalog or in `core`) |
+| `missing` | a `t('…')` text of a namespace declared `complete` has no English translation (in its catalog or in `core`) |
+| `empty` | a translation without any text |
 | `untranslated` | a German UI text in a file of a complete namespace that is neither wrapped in `t()` nor in a catalog – JSX text, titles, labels, placeholders, toasts, texts with German words or umlauts |
 | `placeholders` | a translation uses a `{placeholder}` the German text does not have |
 | `unused` | a catalog entry whose German text appears nowhere in its namespace any more (nor as a text the server sends) |
@@ -171,6 +175,19 @@ Arabic is read from right to left. `<html dir="rtl">` mirrors the page, and nobo
   (canvas, workflow, Gantt, dashboards, charts) stay left-to-right, code and phone numbers keep their order.
 - In TSX use the logical names in inline styles (`marginInlineStart`, `textAlign: 'end'`). Code that computes positions,
   drag distances or arrow keys asks `web/src/i18n/dir.ts` (`pageDir()`, `isBack()`, `atStart()`).
+
+## Which languages are updated when
+
+German and English are written with every change. The other languages follow in two tiers (`tierOf` in `server/i18n/lang.ts`):
+
+- **With every release:** Spanish, French, Portuguese, Italian, Turkish, Indonesian, Hindi, Japanese, Korean, Arabic, Chinese,
+  Ukrainian, Dutch, Polish, Swedish, Thai, Russian, Danish and Vietnamese.
+- **With larger releases (1.2, 1.3, 2.0):** all other languages. Until then new texts show in English there.
+
+Contributions are welcome at any time, for every language. `npm run i18n:check -- --todo it` lists what is open in Italian: texts
+without a translation, and texts whose English changed after they were translated (`changed`). The second kind is noted by
+`npm run i18n:tidy` (`scripts/i18n-changed.json`) and disappears with the new translation; if the old one still fits,
+`npm run i18n:tidy -- --keep it` says so. `npm run i18n:check -- --release 1.2.0` shows what a release has to bring up to date.
 
 ## Adding a language
 

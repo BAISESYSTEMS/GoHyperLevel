@@ -4,6 +4,7 @@ import type { Cmd } from './canvas-path.js';
 import { rasterize, type Bitmap } from './canvas-png.js';
 import type { Prim } from './canvas-render.js';
 import { DEFAULT_NAME, SPLASH_BG, type Scheme } from './pwa-devices.js';
+import { isProductName } from './wordmark.js';
 
 /**
  * The installable app on iPhone, iPad and foldables, as pure logic (docs/ios-web-app.md):
@@ -46,7 +47,7 @@ export function pwaBrand(b: BrandingLike): PwaBrand {
   const name = String(b.name ?? '').trim().slice(0, 45) || DEFAULT_NAME;
   const color = HEX.test(b.color ?? '') ? (b.color as string).toLowerCase() : DEFAULT_COLOR;
   const logo = String(b.mark_url || b.favicon_url || b.logo_url || '').trim();
-  return { name, color, logo, custom: !!logo || name !== DEFAULT_NAME || !STOCK_COLORS.has(color) };
+  return { name, color, logo, custom: !!logo || !isProductName(name) || !STOCK_COLORS.has(color) };
 }
 
 /** Changes whenever the white label's look changes: appended to icon addresses in the manifest so devices fetch the new ones. */

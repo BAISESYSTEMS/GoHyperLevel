@@ -206,7 +206,7 @@ describe('landing: the committed research file', () => {
 });
 
 /** How each language says "AI agents" (the hero starts with it). */
-const AGENTS: Record<string, string> = { de: 'KI-Agenten', en: 'AI agents', es: 'agentes de IA', fr: 'agents IA', pt: 'agentes de IA', it: 'agenti IA', tr: 'yapay zekâ ajan', id: 'agen AI', hi: 'AI एजेंट', ja: 'AIエージェント', ko: 'AI 에이전트', ar: 'وكلاء' };
+const AGENTS: Record<string, string> = { de: 'KI-Agenten', en: 'AI agents', es: 'agentes de IA', fr: 'agents IA', pt: 'agentes de IA', it: 'agenti IA', tr: 'yapay zekâ ajan', id: 'agen AI', hi: 'AI एजेंट', ja: 'AIエージェント', ko: 'AI 에이전트', ar: 'وكلاء', nl: 'AI-agents', uk: 'ШІ-агент', pl: 'agen', sv: 'AI-agenter', th: 'เอเจนต์ AI', da: 'AI-agenter', ru: 'ИИ-агент', vi: 'AI agent', zh: 'AI 智能体', ro: 'AI', 'zh-Hant': 'AI 代理人', fa: 'ایجنت‌های هوش مصنوعی', bn: 'AI এজেন্ট', he: 'סוכני AI', nb: 'KI-agenter', el: 'AI agent', cs: 'AI agent', hu: 'AI-ügynök' };
 
 describe('landing: copy', () => {
   it('says the same prices, the white-label exception and no SaaS mode in the cloud, in every language', () => {
@@ -333,7 +333,7 @@ describe('landing: the agentic sections', () => {
       expect(key).toMatch(/Claude.Code/);
       expect(key).toMatch(/API/);
       // XR: beta, not tested on hardware, only devices the docs name
-      expect(a.xr.note).toMatch(/B[eê]ta|बीटा|ベータ|베타|تجريبي/);
+      expect(a.xr.note).toMatch(/^(B[eèêé]ta|Bản beta|Бета|बीटा|বেটা|ベータ|베타|测试版|เบต้า|تجريبي|بتا|בטא)/);
       expect(a.xr.devices).toMatch(/Vision Pro.*Quest.*Android.XR.*Pico.*Wolvic.*Xreal.*Viture/);
       // "Built with Claude" as plain words only
       expect(a.builtWith).toMatch(/Claude/);
@@ -443,7 +443,10 @@ function runScript(dataJson: string, values: Record<string, string[]>) {
 describe('landing: the hero crowd', () => {
   const n = { tools: '412', triggers: '110', actions: '140' };
   it('draws its people from the committed drawings and names the numbers it is given', () => {
-    for (let i = 1; i <= PEEPS; i++) expect(existsSync(`web/public/landing/peeps/peep-${String(i).padStart(2, '0')}.svg`), `peep ${i}`).toBe(true);
+    const face = (i: number) => /translate\(159 186\)"><g>(.*?)<\/g><\/g>/s.exec(readFileSync(`web/public/landing/peeps/peep-${String(i).padStart(2, '0')}.svg`, 'utf8'))?.[1];
+    // nobody looks sad, angry or afraid: only the smiling faces of the drawings 2, 12 and 17
+    const smiles = [2, 12, 17].map(face);
+    for (let i = 1; i <= PEEPS; i++) expect(smiles.includes(face(i)) && !!face(i), `peep ${i} smiles`).toBe(true);
     for (const lang of ['de', 'en'] as const) {
       const out = crowdHtml(lang, 'HyperLevel', n);
       // the moving crowd is hidden from screen readers, the dialogues are there as a list
@@ -538,6 +541,20 @@ describe('landing page (PGHL_LANDING=1)', () => {
     expect(cmp).toContain('USD prices are not converted.');
     // The home page points to the long tables instead of repeating them; every target exists.
     const hl = await (await get('/vergleich/highlevel')).text();
+    // the longer comparison: only when switched on, and only in the languages that have one
+    expect(hl).not.toContain('id="sprache"');
+    process.env.PGHL_LANDING_HL_EXTRA = '1';
+    try {
+      for (const p of ['/vergleich/highlevel', '/de/vergleich/highlevel', '/fr/vergleich/highlevel', '/pt/vergleich/highlevel', '/es/vergleich/highlevel']) {
+        const x = await (await get(p)).text();
+        expect(x, p).toContain('id="sprache"');
+        expect(x, p).toContain('id="fragen"');
+        expect(x, p).not.toContain('{b}');
+      }
+      expect(await (await get('/it/vergleich/highlevel')).text()).not.toContain('id="sprache"');
+    } finally {
+      delete process.env.PGHL_LANDING_HL_EXTRA;
+    }
     expect(home).not.toContain('id="tool-stack"');
     expect(await (await get('/de/vergleich')).text()).toContain('Gehostet in Deutschland (Frankfurt am Main)');
     expect(hl).toContain('White-label on the Agency plan');

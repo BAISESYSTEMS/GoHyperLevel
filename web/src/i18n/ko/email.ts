@@ -25,7 +25,7 @@ export default {
   'Platzhalter einfügen': '자리표시자 삽입',
   'Platzhalter einfügen…': '자리표시자 삽입…',
   'Eigene Felder': '사용자 지정 필드',
-  'Vorname (sonst „du“)': '이름 (없으면 “고객님”)',
+  'Vorname (sonst „du“)': '이름 (없으면 “고객”)',
   'Vorname': '이름',
   'Nachname': '성',
   'Adresse': '주소',
@@ -195,4 +195,5 @@ export default {
   'Begrüßung neuer Kontakte mit drei nächsten Schritten': '신규 연락처를 환영하고 다음 단계 세 가지를 안내해요',
   'Schlichter Brief': '심플한 편지',
   'Nur Text, wie eine persönliche E-Mail': '개인 메일처럼 텍스트만 있어요',
+  '{{contact.first_name|du}}': '{{contact.first_name|고객}}',
 } satisfies Catalog;

@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** Ukrainian – socialcomments. */
+export default {
+  'Abbrechen': 'Скасувати',
+  'Antwort veröffentlicht': 'Відповідь опубліковано',
+  'Antworten': 'Відповісти',
+  'Ausblenden': 'Приховати',
+  'Ausgeblendet': 'Приховано',
+  'Beitrag öffnen': 'Відкрити допис',
+  'Einblenden': 'Показати',
+  'Erst oben eine Seite verbinden.': 'Спочатку підключіть сторінку вгорі.',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'Facebook та Instagram (вебхук Meta: сторінка «feed», Instagram «comments»)',
+  'Gespeichert': 'Збережено',
+  'KI-Vorschlag': 'Пропозиція ШІ',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': 'Немає активного підключення LinkedIn у розділі Apps → Nango.',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': 'Немає активного підключення YouTube у розділі Apps → Nango.',
+  'Kommentare im Posteingang': 'Коментарі у Вхідних',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': 'Коментарі під вашими дописами потрапляють у Розмови як канал «Коментарі» – з публічною відповіддю, приховуванням і пропозицією ШІ.',
+  'LinkedIn-Organisation': 'Організація LinkedIn',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'Сторінка компанії LinkedIn (через Nango, кожні 15 хвилин)',
+  'Organisations-ID, z. B. 12345678': 'ID організації, напр. 12345678',
+  'Schreibe…': 'Написання…',
+  'Sende…': 'Надсилання…',
+  'Wieder sichtbar': 'Знову видно',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube (через підключення Nango, кожні 15 хвилин)',
+  'Zuletzt abgerufen {when}': 'Востаннє отримано {when}',
+  'ausgeblendet': 'приховано',
+  'Öffentlich antworten': 'Відповісти публічно',
+  'Öffentlich beantwortet {when}': 'Публічна відповідь {when}',
+  'Öffentliche Antwort unter dem Kommentar …': 'Публічна відповідь під коментарем …',
+  'Öffentliche Antwort': 'Публічна відповідь',
+} satisfies Catalog;

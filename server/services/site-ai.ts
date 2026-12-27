@@ -68,7 +68,7 @@ export function cleanBrief(b: any): Brief {
 }
 export const briefProblem = (b: Brief) => (b.business.length + b.offer.length + b.extra.length < 12 ? 'Bitte beschreibe kurz dein Unternehmen und dein Angebot (oder schreibe, was die Seite tun soll).' : null);
 
-const LANG_RULE: Record<Lang, string> = {
+const LANG_RULE: Partial<Record<Lang, string>> = {
   de: 'Alle Texte auf Deutsch.',
   en: 'All page texts in English (British spelling is fine).',
   es: 'Todos los textos en español neutro internacional („du“ = tú, „Sie“ = usted).',
@@ -81,7 +81,10 @@ const LANG_RULE: Record<Lang, string> = {
   ja: 'すべてのテキストを自然な日本語で（„du“ = 親しみやすい「です・ます」調、„Sie“ = 丁寧な敬語）。',
   ko: '모든 텍스트는 자연스러운 한국어로(„du“ = 친근한 해요체, „Sie“ = 정중한 하십시오체).',
   ar: 'جميع النصوص باللغة العربية الفصحى الحديثة والواضحة („du“ = مخاطبة ودّية، „Sie“ = مخاطبة رسمية).',
+  uk: 'Усі тексти — сучасною українською мовою („du“ = на «ти», „Sie“ = на «ви»; клієнтам зазвичай кажуть «ви»).',
 };
+/** A language without a sentence of its own is named in English. */
+const langRule = (l: Lang) => LANG_RULE[l] ?? `All page texts in natural ${new Intl.DisplayNames(['en'], { type: 'language' }).of(l)}, with the form of address businesses use towards customers there.`;
 const ADDRESS_RULE = { du: 'Sprich Besucher mit „du“ an (klein geschrieben).', sie: 'Sprich Besucher mit „Sie“ an.' };
 const TYPE_RULE: Record<PageType, string> = {
   landing: 'Eine Landingpage: eine Seite (optional eine Danke-Seite „danke“) mit genau einem Ziel.',
@@ -140,7 +143,7 @@ export function briefText(b: Brief): string {
   return [
     `Art: ${b.page_type} – ${TYPE_RULE[b.page_type]}`,
     GOAL_RULE[b.goal],
-    LANG_RULE[b.language],
+    langRule(b.language),
     ADDRESS_RULE[b.address],
     `Tonalität: ${b.tone}`,
     b.business && `Unternehmen: ${b.business}`,
@@ -406,7 +409,7 @@ export function writerRules(kind: WriteKind, lang: Lang, address: 'du' | 'sie', 
       ? 'Du schreibst einen Blog-Beitrag. Antworte nur mit JSON: {"title": "≤ 80 Zeichen", "excerpt": "≤ 200 Zeichen", "markdown": "der Beitrag in Markdown mit ## Zwischenüberschriften, Absätzen und Listen"}.'
       : 'Du schreibst den Text eines Textblocks einer E-Mail. Antworte nur mit JSON: {"text": "2–4 kurze Absätze, getrennt durch eine Leerzeile, ohne Betreff, ohne Gruß-Floskeln am Ende, Platzhalter wie {{contact.first_name|du}} sind erlaubt"}.',
     'Keine erfundenen Fakten, Zahlen, Preise, Studien oder Zitate; Unbekanntes als [Platzhalter]. Kein HTML.',
-    LANG_RULE[lang],
+    langRule(lang),
     ADDRESS_RULE[address],
     `Tonalität: ${tone}`,
   ].join('\n');

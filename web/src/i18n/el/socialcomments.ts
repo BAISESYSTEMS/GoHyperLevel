@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** Greek – socialcomments. */
+export default {
+  'Abbrechen': 'Ακύρωση',
+  'Antwort veröffentlicht': 'Η απάντηση δημοσιεύτηκε',
+  'Antworten': 'Απάντηση',
+  'Ausblenden': 'Απόκρυψη',
+  'Ausgeblendet': 'Αποκρύφτηκε',
+  'Beitrag öffnen': 'Άνοιγμα ανάρτησης',
+  'Einblenden': 'Εμφάνιση',
+  'Erst oben eine Seite verbinden.': 'Συνδέστε πρώτα μια σελίδα παραπάνω.',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'Facebook και Instagram (Meta webhook: σελίδα «feed», Instagram «comments»)',
+  'Gespeichert': 'Αποθηκεύτηκε',
+  'KI-Vorschlag': 'Πρόταση AI',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': 'Δεν υπάρχει ενεργή σύνδεση LinkedIn στο Apps → Nango.',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': 'Δεν υπάρχει ενεργή σύνδεση YouTube στο Apps → Nango.',
+  'Kommentare im Posteingang': 'Σχόλια στα εισερχόμενα',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': 'Τα σχόλια στις αναρτήσεις σας φτάνουν στις Συνομιλίες ως κανάλι «Σχόλια» – με δημόσια απάντηση, απόκρυψη και πρόταση AI.',
+  'LinkedIn-Organisation': 'Οργανισμός LinkedIn',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'Εταιρική σελίδα LinkedIn (μέσω Nango, κάθε 15 λεπτά)',
+  'Organisations-ID, z. B. 12345678': 'ID οργανισμού, π.χ. 12345678',
+  'Schreibe…': 'Γράφεται…',
+  'Sende…': 'Αποστολή…',
+  'Wieder sichtbar': 'Ξανά ορατό',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube (μέσω σύνδεσης Nango, κάθε 15 λεπτά)',
+  'Zuletzt abgerufen {when}': 'Τελευταία ανάκτηση {when}',
+  'ausgeblendet': 'αποκρύφτηκε',
+  'Öffentlich antworten': 'Δημόσια απάντηση',
+  'Öffentlich beantwortet {when}': 'Απαντήθηκε δημόσια {when}',
+  'Öffentliche Antwort unter dem Kommentar …': 'Δημόσια απάντηση κάτω από το σχόλιο …',
+  'Öffentliche Antwort': 'Δημόσια απάντηση',
+} satisfies Catalog;

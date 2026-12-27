@@ -1,4 +1,4 @@
-[English](team-chat.md) · [Español](team-chat.es.md) · [Français](team-chat.fr.md) · [Português](team-chat.pt.md) · [Italiano](team-chat.it.md) · [Türkçe](team-chat.tr.md) · [Bahasa Indonesia](team-chat.id.md) · [हिन्दी](team-chat.hi.md) · [日本語](team-chat.ja.md) · [한국어](team-chat.ko.md) · **العربية**
+[English](team-chat.md) · [Español](team-chat.es.md) · [Français](team-chat.fr.md) · [Português](team-chat.pt.md) · [Italiano](team-chat.it.md) · [Türkçe](team-chat.tr.md) · [Bahasa Indonesia](team-chat.id.md) · [हिन्दी](team-chat.hi.md) · [日本語](team-chat.ja.md) · [한국어](team-chat.ko.md) · **العربية** · [Українська](team-chat.uk.md) · [简体中文](team-chat.zh.md)
 
 <a id="team-chat--talk-to-your-team-inside-hyperlevel"></a>
 # دردشة الفريق – تحدّث مع فريقك داخل HyperLevel

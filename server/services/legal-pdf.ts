@@ -1,7 +1,7 @@
-import { A4, Page, latin, pdfOf } from './creator-pdf.js';
+import { A4, Page, embeddedHeight, latin, pdfOf } from './creator-pdf.js';
 import type { LegalDoc } from './legal-texts.js';
 
-/** A legal draft as an A4 PDF (headings, paragraphs, list items), as many pages as needed. Same fonts as the other PDFs (Western European text). */
+/** A legal draft as an A4 PDF (headings, paragraphs, list items), as many pages as needed. Same fonts as the other PDFs. */
 export function docPdf(doc: LegalDoc, o: { notice?: boolean } = {}): Buffer {
   const L = 60;
   const R = A4.w - 60;
@@ -16,6 +16,8 @@ export function docPdf(doc: LegalDoc, o: { notice?: boolean } = {}): Buffer {
     y = 52;
   };
   const height = (t: string, w: number, size: number) => {
+    const real = embeddedHeight(t, w, size);
+    if (real !== null) return real;
     const perLine = Math.max(12, Math.floor(w / (size * 0.52)));
     let n = 0;
     for (const part of t.split('\n')) n += Math.max(1, Math.ceil(part.length / perLine));

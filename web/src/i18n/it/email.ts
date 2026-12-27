@@ -25,7 +25,7 @@ export default {
   'Platzhalter einfügen': 'Inserisci segnaposto',
   'Platzhalter einfügen…': 'Inserisci segnaposto…',
   'Eigene Felder': 'Campi personalizzati',
-  'Vorname (sonst „du“)': 'Nome (altrimenti “du”)',
+  'Vorname (sonst „du“)': 'Nome (altrimenti “a te”)',
   'Vorname': 'Nome',
   'Nachname': 'Cognome',
   'Adresse': 'Indirizzo',
@@ -195,4 +195,5 @@ export default {
   'Begrüßung neuer Kontakte mit drei nächsten Schritten': 'Messaggio di benvenuto per i nuovi contatti con tre passi successivi',
   'Schlichter Brief': 'Lettera semplice',
   'Nur Text, wie eine persönliche E-Mail': 'Solo testo, come un\'email personale',
+  '{{contact.first_name|du}}': '{{contact.first_name|a te}}',
 } satisfies Catalog;

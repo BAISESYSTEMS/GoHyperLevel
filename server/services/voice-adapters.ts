@@ -19,7 +19,7 @@ const MB60 = 60 * 1024 * 1024;
 
 /** `de-DE` / `de_DE` / `DE` → `de`. */
 export const langOf = (l?: string) => String(l ?? '').trim().toLowerCase().split(/[-_]/)[0];
-const LOCALES: Record<string, string> = { de: 'de-DE', en: 'en-US', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', nl: 'nl-NL', pt: 'pt-PT', pl: 'pl-PL', tr: 'tr-TR', sv: 'sv-SE', da: 'da-DK', cs: 'cs-CZ', ru: 'ru-RU', ja: 'ja-JP', zh: 'zh-CN', ko: 'ko-KR' };
+const LOCALES: Record<string, string> = { de: 'de-DE', en: 'en-US', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', nl: 'nl-NL', pt: 'pt-PT', pl: 'pl-PL', tr: 'tr-TR', sv: 'sv-SE', da: 'da-DK', cs: 'cs-CZ', ru: 'ru-RU', ja: 'ja-JP', zh: 'zh-CN', ko: 'ko-KR', uk: 'uk-UA' };
 /** `de` → `de-DE`; a full locale stays as it is. */
 export const localeOf = (l?: string, fallback = 'de-DE') => (/^[a-z]{2,3}[-_][A-Za-z]{2,4}$/.test(String(l ?? '')) ? String(l).replace('_', '-') : (LOCALES[langOf(l)] ?? fallback));
 

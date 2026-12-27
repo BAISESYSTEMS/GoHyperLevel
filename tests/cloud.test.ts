@@ -41,6 +41,9 @@ describe('cloud signup', () => {
       expect(r.headers.get('content-security-policy'), p).toContain("default-src 'none'");
       expect(r.text).not.toMatch(/<script/i);
     }
+    // the legal texts are German: a visitor from another language reads one line about it, nobody else does
+    expect((await b.get('/cloud/legal/impressum?lang=uk')).text).toContain('Чинною є німецька версія.');
+    for (const l of ['', '?lang=de', '?lang=constructor', '?lang=%22%3E']) expect((await b.get(`/cloud/legal/impressum${l}`)).text, l).not.toContain('<b>');
     const pricing = (await b.get('/cloud')).text.replace(/\u00a0/g, ' ');
     for (const s of ['49,99 €', '99,99 €', '199 €', 'Cloud Team &amp; Company', 'Alle Funktionen in jedem Tarif', 'White-Label und Kunden-Accounts nur im Tarif Cloud Agentur', 'Keine Gebühr pro Nutzer', 'Selbst hosten: 0 €', 'zzgl. USt.', 'Stripe Tax'])
       expect(pricing, s).toContain(s);

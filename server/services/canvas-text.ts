@@ -62,20 +62,26 @@ export interface TextLayout {
 
 export const LINE_HEIGHT = 1.25;
 
-/** Wraps text into lines no wider than `maxWidth` (words first, long words by character). */
-export function layoutText(text: string, size: number, opts: { maxWidth?: number; bold?: boolean; font?: FontKey; lineHeight?: number; maxLines?: number } = {}): TextLayout {
+/**
+ * Wraps text into lines no wider than `maxWidth` (words first, long words by character). `measure`, `breaks` and `chars` let the
+ * PDF code bring real font widths, the places inside a word where a line may break and characters with their marks (pdf-fonts.ts).
+ */
+export function layoutText(text: string, size: number, opts: { maxWidth?: number; bold?: boolean; font?: FontKey; lineHeight?: number; maxLines?: number; measure?: (s: string) => number; breaks?: (word: string) => string[]; chars?: (word: string) => string[] } = {}): TextLayout {
   const font = opts.font ?? 'sans';
   const bold = !!opts.bold;
   const max = opts.maxWidth && opts.maxWidth > 0 ? opts.maxWidth : Infinity;
   const lh = size * (opts.lineHeight ?? LINE_HEIGHT);
   const lines: string[] = [];
-  const space = textWidth(' ', size, bold, font);
+  const width = opts.measure ?? ((s: string) => textWidth(s, size, bold, font));
+  const chars = opts.chars ?? ((s: string) => [...s]);
+  const space = width(' ');
   for (const para of String(text ?? '').split('\n')) {
     if (max === Infinity) {
       lines.push(para);
       continue;
     }
-    const words = para.split(/(\s+)/).filter((w) => w.length);
+    let words = para.split(/(\s+)/).filter((w) => w.length);
+    if (opts.breaks) words = words.flatMap(opts.breaks);
     let cur = '';
     let curW = 0;
     const flush = () => {
@@ -91,12 +97,12 @@ export function layoutText(text: string, size: number, opts: { maxWidth?: number
         }
         continue;
       }
-      const ww = textWidth(word, size, bold, font);
+      const ww = width(word);
       if (curW + ww <= max || !cur.trim()) {
         if (ww > max) {
           // a word longer than the line: break by characters
-          for (const ch of word) {
-            const cw = textWidth(ch, size, bold, font);
+          for (const ch of chars(word)) {
+            const cw = width(ch);
             if (curW + cw > max && cur.trim()) flush();
             cur += ch;
             curW += cw;
@@ -112,8 +118,8 @@ export function layoutText(text: string, size: number, opts: { maxWidth?: number
         if (ww > max) {
           cur = '';
           curW = 0;
-          for (const ch of word) {
-            const cw = textWidth(ch, size, bold, font);
+          for (const ch of chars(word)) {
+            const cw = width(ch);
             if (curW + cw > max && cur) flush();
             cur += ch;
             curW += cw;
@@ -128,10 +134,10 @@ export function layoutText(text: string, size: number, opts: { maxWidth?: number
     out = out.slice(0, opts.maxLines);
     const last = out[out.length - 1];
     let cut = last;
-    while (cut && textWidth(`${cut}…`, size, bold, font) > max) cut = cut.slice(0, -1);
+    while (cut && width(`${cut}…`) > max) cut = cut.slice(0, -1);
     out[out.length - 1] = `${cut.replace(/\s+$/, '')}…`;
   }
-  const widths = out.map((l) => textWidth(l, size, bold, font));
+  const widths = out.map((l) => width(l));
   return { lines: out, widths, width: widths.length ? Math.max(...widths) : 0, height: out.length * lh, lineHeight: lh };
 }
 

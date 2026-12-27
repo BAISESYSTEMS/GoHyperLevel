@@ -25,7 +25,7 @@ export default {
   'Platzhalter einfügen': 'Insérer une variable',
   'Platzhalter einfügen…': 'Insérer une variable…',
   'Eigene Felder': 'Champs personnalisés',
-  'Vorname (sonst „du“)': 'Prénom (sinon « à vous »)',
+  'Vorname (sonst „du“)': 'Prénom (sinon « à vous »)',
   'Vorname': 'Prénom',
   'Nachname': 'Nom',
   'Adresse': 'Adresse',
@@ -195,4 +195,5 @@ export default {
   'Begrüßung neuer Kontakte mit drei nächsten Schritten': 'Accueil des nouveaux contacts avec trois prochaines étapes',
   'Schlichter Brief': 'Lettre simple',
   'Nur Text, wie eine persönliche E-Mail': 'Uniquement du texte, comme un e-mail personnel',
+  '{{contact.first_name|du}}': '{{contact.first_name|à vous}}',
 } satisfies Catalog;

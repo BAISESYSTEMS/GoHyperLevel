@@ -273,4 +273,5 @@ export default {
   "Ungespeicherte Änderungen": "Unsaved changes",
   'Produkt (Kaufseite)': 'Product (checkout page)',
   'Formular / Bestellformular': 'Form / order form',
+  '{{contact.first_name|du}}': '{{contact.first_name|there}}',
 } satisfies Catalog;

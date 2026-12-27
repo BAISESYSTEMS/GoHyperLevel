@@ -42,7 +42,7 @@ function audit(html: string, label: string) {
   if (/@font-face|fonts\.googleapis|fonts\.gstatic|@import/i.test(html)) errors.push('web font or @import');
   // document basics
   if (!/^<!doctype html>/i.test(html)) errors.push('no doctype');
-  if (!/<html lang="[a-z]{2}/.test(html)) errors.push('no lang');
+  if (!/<html lang="[a-z]{2,3}[-"]/.test(html)) errors.push('no lang');
   if (!/<meta charset=/i.test(html) && !/<meta http-equiv="content-type"/i.test(html)) errors.push('no charset');
   if (!/<meta name="viewport" content="[^"]*width=device-width/.test(html)) errors.push('no viewport');
   if (!/<title>[^<]+<\/title>/.test(html)) errors.push('no title');

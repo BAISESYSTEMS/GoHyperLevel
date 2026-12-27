@@ -1,4 +1,4 @@
-[English](handbook.md) · [Deutsch](handbook.de.md) · [Español](handbook.es.md) · [Français](handbook.fr.md) · **Português** · [Italiano](handbook.it.md) · [Türkçe](handbook.tr.md) · [Bahasa Indonesia](handbook.id.md) · [हिन्दी](handbook.hi.md) · [日本語](handbook.ja.md) · [한국어](handbook.ko.md) · [العربية](handbook.ar.md)
+[English](handbook.md) · [Deutsch](handbook.de.md) · [Español](handbook.es.md) · [Français](handbook.fr.md) · **Português** · [Italiano](handbook.it.md) · [Türkçe](handbook.tr.md) · [Bahasa Indonesia](handbook.id.md) · [हिन्दी](handbook.hi.md) · [日本語](handbook.ja.md) · [한국어](handbook.ko.md) · [العربية](handbook.ar.md) · [Nederlands](handbook.nl.md) · [Українська](handbook.uk.md) · [Polski](handbook.pl.md) · [Svenska](handbook.sv.md) · [ไทย](handbook.th.md) · [简体中文](handbook.zh.md) · [繁體中文](handbook.zh-Hant.md) · [Русский](handbook.ru.md) · [Dansk](handbook.da.md) · [Tiếng Việt](handbook.vi.md) · [Română](handbook.ro.md) · [Magyar](handbook.hu.md) · [Čeština](handbook.cs.md) · [Ελληνικά](handbook.el.md) · [Norsk bokmål](handbook.nb.md) · [עברית](handbook.he.md) · [فارسی](handbook.fa.md) · [বাংলা](handbook.bn.md)
 
 # Manual: assumir a empresa com o HyperLevel
 
@@ -441,7 +441,7 @@ Além do guia completo, cada área tem um tour guiado curto (5 a 15 passos). Voc
 - **Objetos próprios e vínculos** (14 passos, cerca de 7 min.) – Tipos de registro próprios como veículos ou contratos: construtor de objetos, registros e vínculos com rótulos.
 - **Propriedades e grupos** (12 passos, cerca de 5 min.) – Campos próprios para contatos, empresas, oportunidades e objetos próprios – em grupos, com tipo e texto de ajuda – e os rótulos dos vínculos.
 - **Wiki: registrar o conhecimento da equipe** (12 passos, cerca de 7 min.) – Páginas em áreas e níveis, com cartões ao vivo do CRM, checklists, comentários, histórico e link de compartilhamento.
-- **Chat da equipe: alinhar rápido** (9 passos, cerca de 6 min.) – Canais, mensagens diretas e threads – com cartões do CRM, comandos como /tarefa e o agente de IA.
+- **Chat da equipe: alinhar rápido** (9 passos, cerca de 6 min.) – Canais, mensagens diretas e threads – com cartões do CRM, comandos como /aufgabe e o agente de IA.
 - **Living Boards: seu espaço de trabalho do seu jeito** (12 passos, cerca de 7 min.) – Monte uma página inicial própria com blocos – arrastando ou dizendo ao quadro o que você quer ver – com histórico e desfazer.
 - **Sequências: abordar novos clientes em várias etapas** (11 passos, cerca de 7 min.) – Pela sua própria caixa de e-mail: e-mails, tarefas e chamadas com tempos de espera – e fim assim que alguém responde.
 - **Metas, duplicatas e acesso** (10 passos, cerca de 8 min.) – Metas e ranking para a equipe, mesclar contatos duplicados com limpeza e definir quem vê quais registros.

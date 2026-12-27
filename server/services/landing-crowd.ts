@@ -7,7 +7,8 @@ import { isRtl } from './landing/langs.js';
  * The hero's crowd: people drawn in light grey, the HyperLevel mark above them. One after another a line runs from the mark
  * to a person, the person comes into full contrast, a bubble types what bothers them about their CRM and tools today, then
  * what HyperLevel does about it; the person keeps a check mark. The people are Open Peeps by Pablo Stanley (CC0), rendered
- * once into web/public/landing/peeps/ (react-peeps, MIT). Without the script the crowd stands still and the dialogues are in
+ * once into web/public/landing/peeps/ (react-peeps, MIT); every face smiles, before the answer too. `?v=` in the address
+ * changes with the drawings, caches keep them for hours. Without the script the crowd stands still and the dialogues are in
  * a list for screen readers; with reduced motion one dialogue is shown without movement.
  */
 
@@ -84,7 +85,7 @@ export function crowdDialogues(lang: Lang, brand: string, n: CrowdNums) {
 }
 
 const peep = (i: number, mirror: boolean) =>
-  `<span class="pp${mirror ? ' m' : ''}"><img src="/landing/peeps/peep-${String(i).padStart(2, '0')}.svg" width="850" height="1200" alt="" loading="lazy" decoding="async"><i class="ck"></i></span>`;
+  `<span class="pp${mirror ? ' m' : ''}"><img src="/landing/peeps/peep-${String(i).padStart(2, '0')}.svg?v=2" width="850" height="1200" alt="" loading="lazy" decoding="async"><i class="ck"></i></span>`;
 
 /** The crowd, its data for the script, and the dialogues as a list for screen readers. */
 export function crowdHtml(lang: Lang, brand: string, n: CrowdNums): string {
@@ -99,8 +100,12 @@ export function crowdHtml(lang: Lang, brand: string, n: CrowdNums): string {
 }
 
 export const CROWD_CSS = `
-.crowd{position:relative;height:clamp(400px,50vw,600px);overflow:hidden;margin:8px -16px 0;-webkit-mask-image:linear-gradient(#000 70%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 70%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect;user-select:none}
-@media(min-width:720px){.crowd{margin:8px -28px 0}}
+/* The app window below stands in front of the crowd: the height ends .3 of a person above the front row's feet, --tuck more
+   lies under the window (its round corners), the rows fade out towards the window's edges. */
+.crowd{--w1:clamp(70px,8.4vw,118px);--w2:clamp(82px,9.8vw,138px);--w3:clamp(96px,11.4vw,160px);--top:clamp(140px,14vw,176px);--tuck:40px;--side:16px;position:relative;height:calc(var(--top) + (var(--w1) + var(--w2) + var(--w3)) * 1.4118 - var(--w2) * .86 - var(--w3) * 1.14 + var(--tuck));overflow:hidden;margin:8px calc(var(--side) * -1) calc(var(--tuck) * -1);user-select:none}
+.crowd~.mockfig{margin-top:0!important}
+.crowd:not(:has(~.mockfig)){margin-bottom:0;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+@media(min-width:720px){.crowd{--side:28px}}
 .cr-lines{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
 .cr-arc{fill:none;stroke:#0b0b0c;stroke-opacity:.28;stroke-width:1.4;stroke-dasharray:3 6;opacity:0;transition:opacity .4s}
 .cr-pulse{fill:none;stroke:#2f5bff;stroke-width:2.6;stroke-linecap:round;opacity:0;filter:drop-shadow(0 0 5px #2f5bffcc)}
@@ -109,15 +114,22 @@ export const CROWD_CSS = `
 .cr-node::before,.cr-node::after{content:"";position:absolute;inset:-1px;border-radius:24px;border:1px solid #2f5bff59;animation:crping 3.2s ease-out infinite}
 .cr-node::after{animation-delay:1.6s}
 @keyframes crping{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
-.cr-rows{position:absolute;left:0;right:0;top:clamp(140px,14vw,176px)}
+/* The sides fade into the paper under two covers. The people are cut 6px inside the covers' outer edge, otherwise the cut
+   lets a hairline through on screens with fractional pixels. */
+.cr-rows{position:absolute;left:0;right:0;top:calc(var(--top) - 40px);padding-top:40px;display:flex;flex-direction:column;clip-path:inset(0 6px)}
+.crowd::before,.crowd::after{content:"";position:absolute;z-index:3;top:0;bottom:0;left:0;width:calc(var(--side) + 14px + 8%);background:linear-gradient(90deg,var(--paper) calc(var(--side) + 14px),transparent);pointer-events:none}
+.crowd::after{left:auto;right:0;transform:scaleX(-1)}
 .cr-r{display:flex;justify-content:center;position:relative}
-.r1{--w:clamp(70px,8.4vw,118px);z-index:1}
-.r2{--w:clamp(82px,9.8vw,138px);z-index:2;margin-top:calc(var(--w) * -.86)}
-.r3{--w:clamp(96px,11.4vw,160px);z-index:3;margin-top:calc(var(--w) * -.84)}
+.r1{--w:var(--w1);z-index:1}
+.r2{--w:var(--w2);z-index:2}
+.r3{--w:var(--w3);z-index:3;margin-top:calc(var(--w) * -.84)}
 .r2{left:calc(var(--w) * .1)}
 .pp{position:relative;flex:none;width:var(--w);margin:0 calc(var(--w) * -.13);will-change:transform}
 .pp.m img{transform:scaleX(-1)}
 .pp img{display:block;width:100%;height:auto;filter:contrast(.15) brightness(1.75);transition:filter .6s ease}
+/* the drawings end in a straight cut: the rows behind fade out before it, the window covers it in the front row */
+.r1,.r2{--cut:linear-gradient(#000 calc(40px + var(--w) * .875),transparent calc(40px + var(--w) * 1.3));padding:40px 0 20px;margin:-40px 0 -20px;-webkit-mask-image:var(--cut);mask-image:var(--cut)}
+.r2{margin-top:calc(var(--w) * -.86 - 40px)}
 .pp.done img{filter:contrast(.36) brightness(1.5)}
 .pp.on img{filter:none}
 .pp::after{content:"";position:absolute;left:50%;top:calc(var(--w) * -.02);width:calc(var(--w) * .66);height:calc(var(--w) * .66);border-radius:50%;transform:translateX(-50%) scale(.6);border:2px solid #2f5bff;box-shadow:0 0 0 6px #2f5bff1f,0 0 28px #2f5bff66;opacity:0;transition:opacity .4s,transform .5s cubic-bezier(.2,.9,.3,1.3);pointer-events:none}
@@ -134,7 +146,7 @@ export const CROWD_CSS = `
 .cr-t{margin:0;font-size:14.5px;line-height:1.45;color:#0b0b0c;min-height:2.9em}
 .cr-t.typing::after{content:"";display:inline-block;width:1.5px;height:1em;background:#2f5bff;margin-inline-start:2px;vertical-align:-2px;animation:crcaret .8s steps(1) infinite}
 @keyframes crcaret{50%{opacity:0}}
-@media(max-width:599px){.crowd{height:480px}.cr-rows{top:224px}}
+@media(max-width:599px){.crowd{--top:224px}}
 @media(prefers-reduced-motion:reduce){.cr-node::before,.cr-node::after{animation:none;opacity:0}}
 `;
 
@@ -152,7 +164,7 @@ const box=()=>C.getBoundingClientRect();
 const pick=()=>{const c=box(),v=P.filter(p=>{const r=p.getBoundingClientRect(),x=(r.left+r.width/2-c.left)/c.width;return r.width&&x>.14&&x<.86&&p!==last&&!p.classList.contains('done')});if(!v.length){P.forEach(p=>p.classList.remove('done'));return null}return v[Math.floor(Math.random()*v.length)]};
 const place=p=>{const c=box(),r=p.getBoundingClientRect(),n=N.getBoundingClientRect(),w=r.width,hx=r.left-c.left+w/2,hy=r.top-c.top+w*.02,nx=n.left-c.left+n.width/2,ny=n.bottom-c.top,dy=hy-ny;
 S.setAttribute('viewBox','0 0 '+c.width+' '+c.height);const dd='M'+nx+' '+ny+' C'+nx+' '+(ny+dy*.6)+' '+hx+' '+(hy-dy*.7)+' '+hx+' '+hy;A.setAttribute('d',dd);U.setAttribute('d',dd);
-const bw=B.offsetWidth,bh=B.offsetHeight;let bx=hx+w*.36,by=hy+w*.08;if(bx+bw>c.width-10)bx=hx-w*.36-bw;if(bx<10||c.width<600){bx=(c.width-bw)/2;by=ny+14}B.style.left=bx+'px';B.style.top=Math.max(8,by)+'px'};
+const bw=B.offsetWidth,bh=B.offsetHeight;let bx=hx+w*.36,by=hy+w*.08;if(bx+bw>c.width-10)bx=hx-w*.36-bw;if(bx<10||c.width<600){bx=(c.width-bw)/2;by=ny+14}B.style.left=bx+'px';B.style.top=Math.max(8,Math.min(by,c.height-bh-48))+'px'};
 const type=async s=>{X.classList.add('typing');X.textContent='';const G=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter(d.lang,{granularity:'grapheme'}).segment(s)].map(g=>g.segment):[...s];for(const ch of G){X.textContent+=ch;await wait(ch===' '?34:20)}X.classList.remove('typing')};
 const pulse=()=>{const L=U.getTotalLength(),s=Math.min(70,L*.3);U.style.transition='none';U.style.strokeDasharray=s+' '+(L+s);U.style.strokeDashoffset=s;U.style.opacity=1;U.getBoundingClientRect();U.style.transition='stroke-dashoffset .9s cubic-bezier(.5,0,.3,1), opacity .3s .8s';U.style.strokeDashoffset=-L;U.style.opacity=0};
 const say=(tag,cls,role,txt)=>{T.textContent=tag;T.className='cr-tag '+cls;R.textContent=role;X.textContent=txt};

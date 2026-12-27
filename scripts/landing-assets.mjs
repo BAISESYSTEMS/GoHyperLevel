@@ -28,6 +28,10 @@ import { academyTour, endTour, focusBriefing, salesBoard, themeCollage, tidy, xr
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'web/public/landing');
 const MARK = `data:image/svg+xml;base64,${readFileSync(join(root, 'web/public/icon.svg')).toString('base64')}`;
+// The wordmark lives in server/services/wordmark.ts (TypeScript): read the two values from the source.
+const wmSrc = readFileSync(join(root, 'server/services/wordmark.ts'), 'utf8');
+const wm = (k) => wmSrc.match(new RegExp(`\\b${k}: '([^']+)'`))[1];
+const WORD = `<svg viewBox="${wm('viewBox')}" height="33" fill="currentColor" style="position:relative;top:3px"><path d="${wm('d')}"/></svg>`;
 const args = process.argv.slice(2);
 const port = 4890 + Math.floor(Math.random() * 100);
 const base = `http://localhost:${port}`;
@@ -163,7 +167,7 @@ h1{font:600 ${lang === 'de' ? 52 : 58}px/1.08 D;letter-spacing:-.022em;margin:0;
 p{font-size:26px;color:#c3c8d3;margin:20px 0 0;max-width:1000px}
 .b{display:flex;gap:12px;margin-top:auto}.b span{border:1px solid #ffffff33;border-radius:999px;padding:9px 18px;font-weight:500;font-size:20px;color:#dfe3ea}.b span:first-child{background:linear-gradient(180deg,#ffc56a,#ffb547);color:#0a1430;border-color:#ffb547}
 .u{position:absolute;right:64px;top:72px;font:500 22px D;color:#aeb4c2}
-</style></head><body><div class="top"><img class="mk" src="${MARK}" alt="">HyperLevel</div><div class="eb">${esc(c.eyebrow)}</div><h1>${esc(c.h1)}</h1><p>${esc(c.sub)}</p><div class="b">${c.badges.map((b) => `<span>${esc(b)}</span>`).join('')}</div><div class="u">gohyperlevel.com</div></body></html>`);
+</style></head><body><div class="top"><img class="mk" src="${MARK}" alt="">${WORD}</div><div class="eb">${esc(c.eyebrow)}</div><h1>${esc(c.h1)}</h1><p>${esc(c.sub)}</p><div class="b">${c.badges.map((b) => `<span>${esc(b)}</span>`).join('')}</div><div class="u">gohyperlevel.com</div></body></html>`);
   await page.waitForTimeout(300);
   writeFileSync(join(out, `og-${prefix}${lang}.png`), await page.screenshot({ type: 'png' }));
   console.log(`  og-${prefix}${lang}.png`);

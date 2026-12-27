@@ -411,6 +411,29 @@ describe('cloud mode with Stripe', () => {
     expect(m!.text).toContain('Offen GmbH (offen@example.com) hat ein Cloud-Konto angelegt – Tarif Cloud Team & Company, monatlich');
   });
 
+  it('deletes entries some days after their notice, only when asked to, and never one that still waits', () => {
+    const add = (id: string, days: number | null) =>
+      t.app.db.run(`INSERT INTO cloud_waitlist (id, email, consent_text, consent_at, created_at, updated_at, notified_at) VALUES (?, ?, 'x', ?, ?, ?, ?)`, id, `${id}@keep.example`, '2026-01-01', '2026-01-01', '2026-01-01',
+        days === null ? null : new Date(Date.now() - days * 864e5).toISOString());
+    const left = () => t.app.db.all<{ id: string }>(`SELECT id FROM cloud_waitlist WHERE email LIKE '%@keep.example' ORDER BY id`).map((r) => r.id);
+    add('k-alt', 31);
+    add('k-frisch', 29);
+    add('k-wartet', null);
+    const prev = process.env.PGHL_CLOUD_WAITLIST_KEEP_DAYS;
+    try {
+      for (const v of [undefined, '', '0', '-1', '30 Tage', '1.5']) {
+        env('PGHL_CLOUD_WAITLIST_KEEP_DAYS', v);
+        expect(t.app.services.cloudWaitlist.cleanUp(), String(v)).toBe(0);
+      }
+      env('PGHL_CLOUD_WAITLIST_KEEP_DAYS', '30');
+      expect(t.app.services.cloudWaitlist.cleanUp()).toBe(1);
+      expect(left()).toEqual(['k-frisch', 'k-wartet']);
+    } finally {
+      env('PGHL_CLOUD_WAITLIST_KEEP_DAYS', prev);
+      t.app.db.run(`DELETE FROM cloud_waitlist WHERE email LIKE '%@keep.example'`);
+    }
+  });
+
   it('sends the launch notice once per entry, in its language, with a link that deletes the entry', async () => {
     const add = (email: string, lang: string, plan: string, name = '') =>
       t.app.db.run(

@@ -553,4 +553,5 @@ export default {
   'Für „zur besten Zeit je Kontakt“ in Kampagnen': 'कैंपेन में “हर संपर्क के सबसे अच्छे समय पर” के लिए',
   'Warenkorbabbruch: auch unbekannte E-Mail-Adressen als Kontakt anlegen': 'कार्ट छोड़ना: अनजान ईमेल पते भी संपर्क के रूप में बनाएँ',
   'Aus: nur bekannte Kontakte werden erinnert.': 'बंद: सिर्फ़ जाने-पहचाने संपर्कों को रिमाइंडर मिलता है।',
+  '{{contact.first_name|du}}': '{{contact.first_name|जी}}',
 } satisfies Catalog;

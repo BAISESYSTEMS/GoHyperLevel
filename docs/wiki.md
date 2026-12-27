@@ -1,4 +1,4 @@
-**English** · [Español](wiki.es.md) · [Français](wiki.fr.md) · [Português](wiki.pt.md) · [Italiano](wiki.it.md) · [Türkçe](wiki.tr.md) · [Bahasa Indonesia](wiki.id.md) · [हिन्दी](wiki.hi.md) · [日本語](wiki.ja.md) · [한국어](wiki.ko.md) · [العربية](wiki.ar.md)
+**English** · [Español](wiki.es.md) · [Français](wiki.fr.md) · [Português](wiki.pt.md) · [Italiano](wiki.it.md) · [Türkçe](wiki.tr.md) · [Bahasa Indonesia](wiki.id.md) · [हिन्दी](wiki.hi.md) · [日本語](wiki.ja.md) · [한국어](wiki.ko.md) · [العربية](wiki.ar.md) · [Українська](wiki.uk.md) · [简体中文](wiki.zh.md)
 
 # Wiki – team knowledge next to the CRM
 
@@ -146,9 +146,9 @@ nightly backup and the restore cover everything.
   the search falls back to `LIKE` automatically (slower on huge wikis, same results). The index is a convenience:
   results are always joined with the page table and filtered by sub-account and access, so a damaged index can never
   show another sub-account's page.
-* **PDF export** is built in (no browser, no library) with the standard PDF fonts: Latin text incl. German
-  umlauts, € and common punctuation render; other scripts (CJK, Cyrillic, emoji) are replaced by `?`. Use Markdown
-  export for those.
+* **PDF export** is built in (no browser): Western European text uses the standard PDF fonts, a paragraph in another script
+  (Cyrillic, Greek, Arabic, Hebrew, Hindi, Bengali, Thai, Chinese, Japanese, Korean) gets an embedded Noto font. Emoji and
+  scripts without a font here are replaced by `?`; use the Markdown export for those.
 * Limits: 5,000 pages per sub-account, 12 levels deep, titles 200 characters, 400,000 characters per page,
   8 MB per upload.
 * The trash is emptied by the background tick (`PGHL_TICK_MS`), nothing to schedule.

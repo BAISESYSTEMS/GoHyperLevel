@@ -4,17 +4,27 @@
  * panels. It is a layer over the base CSS in landing-page.ts: the dark boxes of the base become light by re-scoping the
  * colour variables inside them. Both fonts SIL OFL 1.1, served from web/public/landing (licences next to them).
  */
+import { isRtl } from './landing/langs.js';
+
 export const FONT_SANS = '/landing/geist-latin-wght-normal.woff2';
 export const FONT_SERIF = '/landing/newsreader-latin-wght-normal.woff2';
 export const FONT_SERIF_ITALIC = '/landing/newsreader-latin-wght-italic.woff2';
 
-/** The two web fonts hold Latin letters without the Turkish ones; these languages use the fonts of the device. */
+/** The two web fonts hold only the letters of western Europe; every other language uses the fonts of the device. */
+const DEVICE = { serif: 'ui-serif,"Palatino Linotype",Palatino,"Noto Serif","Times New Roman",serif', sans: 'system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif' };
+const HAN = (hant: boolean) => `-apple-system,${hant ? '"PingFang TC","Microsoft JhengHei UI","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC"' : '"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC"'},sans-serif`;
 const SYSTEM_FONTS: Record<string, { serif?: string; sans?: string }> = {
-  tr: { serif: 'ui-serif,"Palatino Linotype",Palatino,"Noto Serif","Times New Roman",serif', sans: 'system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif' },
+  ...Object.fromEntries(['tr', 'pl', 'cs', 'hu', 'ro', 'vi', 'uk', 'ru', 'el'].map((l) => [l, DEVICE])),
   hi: { sans: 'system-ui,-apple-system,"Kohinoor Devanagari","Nirmala UI","Noto Sans Devanagari",sans-serif' },
   ja: { sans: '-apple-system,"Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif' },
   ko: { sans: '-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif' },
   ar: { sans: '-apple-system,"SF Arabic","Geeza Pro","Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,sans-serif' },
+  fa: { sans: '-apple-system,"SF Arabic","Geeza Pro","Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,sans-serif' },
+  he: { sans: '-apple-system,"SF Hebrew","Arial Hebrew","Segoe UI","Noto Sans Hebrew",Arial,sans-serif' },
+  th: { sans: '-apple-system,Thonburi,"Leelawadee UI","Noto Sans Thai",Tahoma,sans-serif' },
+  bn: { sans: '-apple-system,"Kohinoor Bangla","Nirmala UI","Noto Sans Bengali",sans-serif' },
+  zh: { sans: HAN(false) },
+  'zh-Hant': { sans: HAN(true) },
 };
 export const ownFonts = (lang: string) => !SYSTEM_FONTS[lang];
 
@@ -34,11 +44,14 @@ h1,.h1{line-height:1.28}h2{font-size:clamp(28px,3.7vw,46px);line-height:1.32}
 .rot,.rot-in b{height:1.5em;line-height:1.5em}.rot-in b{font-style:normal;font-weight:600;color:var(--accent)}
 .save{line-height:1.3}.hlmsg .big{line-height:1.4}
 `;
-    if (lang === 'ja' || lang === 'ko') css += `body{line-break:strict;${lang === 'ko' ? 'word-break:keep-all;' : ''}overflow-wrap:anywhere}h1,.h1,h2,h3,.sub,.lead{word-break:${lang === 'ja' ? 'auto-phrase' : 'keep-all'}}\n`;
+    if (['ja', 'ko', 'zh', 'zh-Hant'].includes(lang)) css += `body{line-break:strict;${lang === 'ko' ? 'word-break:keep-all;' : ''}overflow-wrap:anywhere}h1,.h1,h2,h3,.sub,.lead{word-break:${lang === 'ja' ? 'auto-phrase' : 'keep-all'}}\n`;
   }
-  // The device serif reaches lower than the web font, and "yapay zekâ ajanları" is the longest word of the rotation.
-  if (lang === 'tr') css += `.rot,.rot-in b{height:1.36em;line-height:1.36em}@media(max-width:600px){.hero h1{font-size:clamp(32px,10vw,44px)}}\n`;
-  if (lang === 'ar')
+  // The device serif reaches lower than the web font and is wider; "yapay zekâ ajanları" is the longest word of the rotation.
+  if (f.serif && lang !== 'tr') css += `.hero h1{font-size:clamp(40px,6.6vw,82px);max-width:${['uk', 'ru', 'el'].includes(lang) ? 24 : 17}ch}`;
+  if (f.serif) css += `.rot,.rot-in b{height:1.36em;line-height:1.36em}@media(max-width:600px){.hero h1{font-size:clamp(32px,10vw,44px)}}\n`;
+  // "AI agents" is a long phrase in Persian.
+  if (lang === 'fa') css += '@media(max-width:600px){.hero h1{font-size:clamp(26px,7.9vw,34px)}}\n';
+  if (isRtl(lang))
     css += `.arr,.stacktotal p.arrow{transform:scaleX(-1)}
 .mq{direction:ltr}
 .snip pre,.term code,.sha,.mock .bar,.mock .stage{direction:ltr;text-align:left}

@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** Persian – socialcomments. */
+export default {
+  'Abbrechen': 'انصراف',
+  'Antwort veröffentlicht': 'پاسخ منتشر شد',
+  'Antworten': 'پاسخ',
+  'Ausblenden': 'پنهان کردن',
+  'Ausgeblendet': 'پنهان‌شده',
+  'Beitrag öffnen': 'باز کردن پست',
+  'Einblenden': 'نمایش',
+  'Erst oben eine Seite verbinden.': 'ابتدا بالا یک صفحه متصل کنید.',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'Facebook و Instagram (وب‌هوک Meta: صفحه «feed»، Instagram «comments»)',
+  'Gespeichert': 'ذخیره شد',
+  'KI-Vorschlag': 'پیشنهاد هوش مصنوعی',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': 'اتصال فعال LinkedIn در اپلیکیشن‌ها ← Nango وجود ندارد.',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': 'اتصال فعال YouTube در اپلیکیشن‌ها ← Nango وجود ندارد.',
+  'Kommentare im Posteingang': 'دیدگاه‌ها در صندوق ورودی',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': 'دیدگاه‌های زیر پست‌های شما به‌صورت کانال «دیدگاه‌ها» در گفت‌وگوها می‌آیند – با پاسخ عمومی، پنهان کردن و پیشنهاد هوش مصنوعی.',
+  'LinkedIn-Organisation': 'سازمان LinkedIn',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'صفحهٔ شرکت در LinkedIn (از طریق Nango، هر 15 دقیقه)',
+  'Organisations-ID, z. B. 12345678': 'شناسهٔ سازمان، مثلاً 12345678',
+  'Schreibe…': 'در حال نوشتن…',
+  'Sende…': 'در حال ارسال…',
+  'Wieder sichtbar': 'دوباره قابل مشاهده',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube (از طریق اتصال Nango، هر 15 دقیقه)',
+  'Zuletzt abgerufen {when}': 'آخرین دریافت {when}',
+  'ausgeblendet': 'پنهان‌شده',
+  'Öffentlich antworten': 'پاسخ عمومی',
+  'Öffentlich beantwortet {when}': 'پاسخ عمومی داده شد {when}',
+  'Öffentliche Antwort unter dem Kommentar …': 'پاسخ عمومی زیر دیدگاه …',
+  'Öffentliche Antwort': 'پاسخ عمومی',
+} satisfies Catalog;

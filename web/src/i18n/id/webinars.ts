@@ -265,4 +265,5 @@ export default {
   'Ungespeicherte Änderungen': 'Perubahan belum disimpan',
   'Produkt (Kaufseite)': 'Produk (halaman pembelian)',
   'Formular / Bestellformular': 'Formulir / formulir pesanan',
+  '{{contact.first_name|du}}': '{{contact.first_name|Kakak}}',
 } satisfies Catalog;

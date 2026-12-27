@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 // @ts-expect-error – plain .mjs script without type declarations
 import { anchorsOf, checkEnv, checkLinks, checkOrphans, checkReadmeIndex, checkWords, linksOf, markdownFiles, proseOf, slug } from '../scripts/check-docs.mjs';
-import { syncWorkflowLists, type Catalog } from '../scripts/gen-docs';
+import { syncLanguages, syncWorkflowLists, type Catalog } from '../scripts/gen-docs';
 import { SOURCE_LABELS } from '../server/services/umzug-core';
 import { THEME_IDS } from '../server/services/appearance-model';
 import { JOURNEY, MODULE_TOURS } from '../web/src/tour/catalog';
@@ -133,6 +133,14 @@ describe('the repository documentation', () => {
     const to = lines.findIndex((l, i) => i >= from && l.startsWith('## '));
     const body = lines.slice(from, to).filter((l) => l.trim());
     for (const l of body) expect(/^(### (Added|Changed|Deprecated|Removed|Fixed|Security)$|\s*- |\s{2,}\S)/.test(l), `[Unreleased]: ${l.slice(0, 80)}`).toBe(true);
+  });
+
+  it('the README and the translating guide name every interface language', () => {
+    for (const f of ['README.md', 'docs/translating.md']) {
+      const text = read(f);
+      expect(syncLanguages(text) === text, `${f}: npm run docs:gen`).toBe(true);
+    }
+    expect(syncLanguages('The UI comes in 12 languages. The UI is available in **German**', ['de', 'en', 'nl'])).toBe('The UI comes in 3 languages. The UI is available in **German, English and Dutch**');
   });
 
   it('the READMEs name every importer of the Umzug assistant', () => {

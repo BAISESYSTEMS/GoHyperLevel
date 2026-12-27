@@ -11,7 +11,8 @@ import { textsOf, type DataLang } from '../i18n/data.js';
 import { BOARD_DATA_TEXTS } from '../i18n/data/boards-data.js';
 import { BOARD_TEMPLATE_TEXTS } from '../i18n/data/templates-boards.js';
 import { errorsOf } from '../i18n/errors.js';
-import { UI_INTL } from '../i18n/lang.js';
+import { packOf } from '../i18n/packs.js';
+import { TEXT_LANGS, UI_INTL } from '../i18n/lang.js';
 import { makeTranslator, type Translator } from '../i18n/translate.js';
 import type { WidgetData } from './boards-data.js';
 import type { BoardSpec, WidgetInst } from './boards-model.js';
@@ -31,15 +32,15 @@ function textsFor(lang: DataLang): BoardTexts {
   if (!t) {
     const words = { ...textsOf(BOARD_TEMPLATE_TEXTS, lang), ...textsOf(BOARD_DATA_TEXTS, lang) };
     t = { words: makeTranslator(words), full: makeTranslator({ ...errorsOf(lang), ...words }) };
-    // a language that is not loaded (yet) has no texts: ask again next time
-    if (Object.keys(words).length) boardTexts.set(lang, t);
+    // a language that is not loaded (yet) speaks English: ask again next time
+    if (lang === 'en' || lang === 'es' || packOf(lang)) boardTexts.set(lang, t);
   }
   return t;
 }
 /** Languages that write "12.5%" without a space and with a decimal point; the others keep the German "12,5 %". */
-const POINT_PERCENT: ReadonlySet<DataLang> = new Set(['en', 'hi', 'ja', 'ko', 'ar']);
+const POINT_PERCENT: ReadonlySet<DataLang> = new Set(TEXT_LANGS.filter((l) => new Intl.NumberFormat(UI_INTL[l]).formatToParts(1.5).some((p) => p.type === 'decimal' && p.value === '.')));
 /** Languages that write the month before the day. */
-const MONTH_FIRST: ReadonlySet<DataLang> = new Set(['ja', 'ko']);
+const MONTH_FIRST: ReadonlySet<DataLang> = new Set(TEXT_LANGS.filter((l) => new Intl.DateTimeFormat(UI_INTL[l], { day: 'numeric', month: 'long' }).formatToParts(0).find((p) => p.type === 'day' || p.type === 'month')?.type === 'month'));
 /** The currency signs de-DE writes instead of the ISO code. */
 const SIGN: Record<string, string> = { '€': 'EUR', $: 'USD', '£': 'GBP', '¥': 'JPY', '₹': 'INR', 'R$': 'BRL', 'AU$': 'AUD', 'CA$': 'CAD', 'NZ$': 'NZD', 'HK$': 'HKD', 'MX$': 'MXN', 'CN¥': 'CNY' };
 /** An amount as Intl de-DE writes it ("12.500 €", "-3.000 CHF"): the no-break space before the currency marks it. */

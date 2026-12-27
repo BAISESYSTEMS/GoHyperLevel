@@ -1,6 +1,8 @@
 <div align="center">
 
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-phone-dark.svg">
+  <source media="(max-width: 640px)" srcset="docs/assets/readme/hero-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-dark.svg">
   <img src="docs/assets/readme/hero-light.svg" alt="HyperLevel – das freie Open-Source-Wachstums-Betriebssystem für agentische Solopreneure, Agenturen, kleine Unternehmen und Startups" width="100%">
 </picture>
@@ -9,7 +11,7 @@
 
 <p>
   <a href="LICENSE"><img alt="Lizenz: AGPL-3.0" src="https://img.shields.io/badge/Lizenz-AGPL--3.0-2563eb?style=for-the-badge"></a>
-  <a href="https://github.com/BAISESYSTEMS/GoHyperLevel/stargazers"><img alt="GitHub-Sterne" src="https://img.shields.io/github/stars/BAISESYSTEMS/GoHyperLevel?style=for-the-badge&color=8b5cf6"></a>
+  <a href="https://github.com/BAISESYSTEMS/GoHyperLevel/stargazers"><img alt="GitHub-Sterne" src="https://img.shields.io/github/stars/BAISESYSTEMS/GoHyperLevel?style=for-the-badge&color=0ea5e9"></a>
   <a href="CONTRIBUTING.md"><img alt="Beiträge willkommen" src="https://img.shields.io/badge/Beitr%C3%A4ge-willkommen-22c55e?style=for-the-badge"></a>
 </p>
 

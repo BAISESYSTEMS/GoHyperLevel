@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** Danish – socialcomments. */
+export default {
+  'Abbrechen': 'Annuller',
+  'Antwort veröffentlicht': 'Svar udgivet',
+  'Antworten': 'Svar',
+  'Ausblenden': 'Skjul',
+  'Ausgeblendet': 'Skjult',
+  'Beitrag öffnen': 'Åbn opslag',
+  'Einblenden': 'Vis',
+  'Erst oben eine Seite verbinden.': 'Forbind først en side ovenfor.',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'Facebook og Instagram (Meta-webhook: side “feed”, Instagram “comments”)',
+  'Gespeichert': 'Gemt',
+  'KI-Vorschlag': 'AI-forslag',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': 'Ingen aktiv LinkedIn-forbindelse under Apps → Nango.',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': 'Ingen aktiv YouTube-forbindelse under Apps → Nango.',
+  'Kommentare im Posteingang': 'Kommentarer i indbakken',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': 'Kommentarer til jeres opslag lander i Samtaler som kanalen “Kommentarer” – med offentligt svar, skjulning og AI-forslag.',
+  'LinkedIn-Organisation': 'LinkedIn-organisation',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'LinkedIn-virksomhedsside (via Nango, hvert 15. minut)',
+  'Organisations-ID, z. B. 12345678': 'Organisations-ID, f.eks. 12345678',
+  'Schreibe…': 'Skriver…',
+  'Sende…': 'Sender…',
+  'Wieder sichtbar': 'Synlig igen',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube (via en Nango-forbindelse, hvert 15. minut)',
+  'Zuletzt abgerufen {when}': 'Senest hentet {when}',
+  'ausgeblendet': 'skjult',
+  'Öffentlich antworten': 'Svar offentligt',
+  'Öffentlich beantwortet {when}': 'Besvaret offentligt {when}',
+  'Öffentliche Antwort unter dem Kommentar …': 'Offentligt svar under kommentaren …',
+  'Öffentliche Antwort': 'Offentligt svar',
+} satisfies Catalog;

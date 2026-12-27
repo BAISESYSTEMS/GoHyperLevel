@@ -230,7 +230,7 @@ function UseEmail({ media, board, onDone }: { media: { url: string; name: string
         onClick={async () => {
           setBusy(true);
           const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-          const c = await act(() => api.post('/api/campaigns', { name: subject.trim(), channel: 'email', subject: subject.trim(), is_html: true, body: `<p>Hallo {{contact.first_name|du}},</p><p><img src="${esc(media.url)}" alt="${esc(media.name)}" style="max-width:100%;height:auto"></p>` }));
+          const c = await act(() => api.post('/api/campaigns', { name: subject.trim(), channel: 'email', subject: subject.trim(), is_html: true, body: `<p>${t('Hallo {{contact.first_name|du}},')}</p><p><img src="${esc(media.url)}" alt="${esc(media.name)}" style="max-width:100%;height:auto"></p>` }));
           setBusy(false);
           if (c) {
             onDone();

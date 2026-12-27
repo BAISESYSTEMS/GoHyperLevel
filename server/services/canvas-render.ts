@@ -20,7 +20,7 @@ import { CANVAS_ICONS } from './canvas-icons.js';
 
 export type Prim =
   | { t: 'path'; d: Cmd[]; fill?: string; stroke?: string; sw?: number; dash?: number[]; cap?: 'round' | 'butt' | 'square'; join?: 'round' | 'miter' | 'bevel'; opacity?: number; evenodd?: boolean }
-  | { t: 'text'; x: number; y: number; lines: string[]; size: number; font: FontKey; bold?: boolean; italic?: boolean; anchor: 'start' | 'middle' | 'end'; color: string; lh: number; opacity?: number }
+  | { t: 'text'; x: number; y: number; lines: string[]; size: number; font: FontKey; bold?: boolean; italic?: boolean; anchor: 'start' | 'middle' | 'end'; color: string; lh: number; opacity?: number; /** PDF only: laid out with the widths of the embedded font (pdf-fonts.ts). */ embedded?: boolean; rtl?: boolean }
   | { t: 'image'; x: number; y: number; w: number; h: number; src: string; fit: 'cover' | 'contain'; opacity?: number; radius?: number }
   | { t: 'group'; m?: Mat; clip?: Cmd[]; opacity?: number; children: Prim[]; id?: string };
 

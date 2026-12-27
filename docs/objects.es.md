@@ -1,4 +1,4 @@
-[English](objects.md) · [Deutsch](objects.de.md) · **Español** · [Français](objects.fr.md) · [Português](objects.pt.md) · [Italiano](objects.it.md) · [Türkçe](objects.tr.md) · [Bahasa Indonesia](objects.id.md) · [हिन्दी](objects.hi.md) · [日本語](objects.ja.md) · [한국어](objects.ko.md) · [العربية](objects.ar.md)
+[English](objects.md) · [Deutsch](objects.de.md) · **Español** · [Français](objects.fr.md) · [Português](objects.pt.md) · [Italiano](objects.it.md) · [Türkçe](objects.tr.md) · [Bahasa Indonesia](objects.id.md) · [हिन्दी](objects.hi.md) · [日本語](objects.ja.md) · [한국어](objects.ko.md) · [العربية](objects.ar.md) · [Українська](objects.uk.md) · [简体中文](objects.zh.md)
 
 <a id="companies-custom-objects-associations--lead-scoring"></a>
 # Empresas, objetos personalizados, asociaciones y lead scoring

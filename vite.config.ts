@@ -1,7 +1,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { logicalCss } from './scripts/css-logical';
+import { englishGaps } from './scripts/i18n-english';
 import { iosHeadPlugin } from './scripts/vite-ios-head';
 
 type ModuleInfo = { importedIds: readonly string[] } | null;
@@ -25,6 +27,28 @@ function staticGraph(getModuleInfo: (id: string) => ModuleInfo): Set<string> {
 }
 
 /**
+ * The Lucide icons the first download shows (file names in lucide-react). Those only a later page imports go into a chunk
+ * of their own. The package's index says which file holds a name (`Trash2` is an old name of icons/trash).
+ */
+const shellIcons = new WeakMap<Set<string>, Set<string>>();
+function iconsOf(graph: Set<string>): Set<string> {
+  const known = shellIcons.get(graph);
+  if (known) return known;
+  const index = [...graph].find((file) => /\/lucide-react\/dist\/esm\/lucide-react\.m?js$/.test(file));
+  const fileOf = new Map<string, string>();
+  for (const [, list, file] of index ? readFileSync(index, 'utf8').matchAll(/export\s*\{([^}]*)\}\s*from\s*['"]\.\/icons\/([^'"]+?)\.m?js['"]/g) : [])
+    for (const [, name] of list.matchAll(/default as (\w+)/g)) fileOf.set(name, file);
+  const names = new Set<string>();
+  for (const file of graph) {
+    if (!/\/web\/src\/.*\.tsx?$/.test(file)) continue;
+    for (const [, list] of readFileSync(file, 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from 'lucide-react'/g))
+      for (const name of list.split(',')) names.add(fileOf.get(name.trim().split(' as ')[0]) ?? '');
+  }
+  shellIcons.set(graph, names);
+  return names;
+}
+
+/**
  * Vendor and editor chunks: they change less often than the app code (long-term cached across deploys)
  * and keep heavy editors out of the pages that merely link to them. Pages themselves are split by
  * route (web/src/lazy.tsx); the funnel builder is the funnels page's own chunk. The shell's modules are
@@ -35,7 +59,10 @@ function manualChunks(id: string, { getModuleInfo }: { getModuleInfo: (id: strin
   const p = id.replace(/\\/g, '/');
   if (p.includes('/node_modules/')) {
     if (/\/node_modules\/(react|react-dom|scheduler)\//.test(p)) return 'react';
-    if (p.includes('/node_modules/lucide-react/')) return 'icons';
+    if (p.includes('/node_modules/lucide-react/')) {
+      const icon = p.match(/\/icons\/([^/]+)\.m?js$/)?.[1];
+      return !icon || iconsOf(staticGraph(getModuleInfo)).has(icon) ? 'icons' : 'icons-more';
+    }
     if (p.includes('/node_modules/@twilio/')) return 'twilio';
     return undefined;
   }
@@ -50,7 +77,7 @@ function manualChunks(id: string, { getModuleInfo }: { getModuleInfo: (id: strin
 
 export default defineConfig({
   root: 'web',
-  plugins: [react(), iosHeadPlugin()],
+  plugins: [englishGaps(), react(), iosHeadPlugin()],
   // right-to-left languages: left/right in the style sheets become start/end (scripts/css-logical.ts)
   css: { postcss: { plugins: [logicalCss()] } },
   build: {

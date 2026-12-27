@@ -265,4 +265,5 @@ export default {
   'Ungespeicherte Änderungen': 'Kaydedilmemiş değişiklikler',
   'Produkt (Kaufseite)': 'Ürün (satın alma sayfası)',
   'Formular / Bestellformular': 'Form / sipariş formu',
+  '{{contact.first_name|du}}': '{{contact.first_name|değerli müşterimiz}}',
 } satisfies Catalog;

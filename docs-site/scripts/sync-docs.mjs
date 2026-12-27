@@ -25,12 +25,15 @@ const ignored = new Set(
     .map((p) => p[0]),
 );
 
+/** The site has English and German; the guides in the other languages (docs/<page>.fr.md …) are read on GitHub. */
+const otherLanguage = /\.(?!de\.)[a-z]{2}(-[A-Za-z]+)?\.md$/;
+
 /** docs/-relative paths of every page (without the two index pages, which become the sidebar). */
 const pages = [];
 for (const dir of ['', 'deploy']) {
   for (const f of readdirSync(join(DOCS, dir))) {
     const rel = dir ? `${dir}/${f}` : f;
-    if (!f.endsWith('.md') || /^README(\.de)?\.md$/.test(rel) || ignored.has(`docs/${rel}`)) continue;
+    if (!f.endsWith('.md') || /^README(\.de)?\.md$/.test(rel) || otherLanguage.test(f) || ignored.has(`docs/${rel}`)) continue;
     pages.push(rel);
   }
 }

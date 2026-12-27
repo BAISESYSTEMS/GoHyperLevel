@@ -1,4 +1,5 @@
 import type { IncomingMessage } from 'node:http';
+import { overEnglish } from './fallback.js';
 import { isTextLang, type TextLang } from './lang.js';
 import { packOf, type Texts } from './packs.js';
 import { WORKFLOW_CATALOG_EN } from './workflow-catalog-en.js';
@@ -14,8 +15,8 @@ import { WORKFLOW_CATALOG_ES } from './workflow-catalog-es.js';
 
 export type CatalogLang = TextLang;
 
-const NONE: Texts = {};
-const textsOf = (lang: CatalogLang): Texts => (lang === 'en' ? WORKFLOW_CATALOG_EN : lang === 'es' ? WORKFLOW_CATALOG_ES : (packOf(lang)?.catalog ?? NONE));
+/** English stands in for a text the language does not have. */
+const textsOf = (lang: CatalogLang): Texts => (lang === 'en' ? WORKFLOW_CATALOG_EN : overEnglish(WORKFLOW_CATALOG_EN, lang === 'es' ? WORKFLOW_CATALOG_ES : packOf(lang)?.catalog));
 /** The properties that hold text for people; everything else (types, keys, sample payloads, option values) stays as it is. */
 const TEXT_KEYS = new Set(['label', 'summary', 'doc', 'hint', 'placeholder', 'help', 'description', 'title', 'note']);
 
@@ -25,7 +26,7 @@ export function catalogLang(req: IncomingMessage | undefined): CatalogLang | nul
   return isTextLang(lang) ? lang : null;
 }
 
-/** One catalogue text in the language, or the German text when it has no translation. */
+/** One catalogue text in the language, or the German text when the catalogue does not know it. */
 export function catalogText(text: string, lang: CatalogLang | null): string {
   return lang ? (textsOf(lang)[text] ?? text) : text;
 }

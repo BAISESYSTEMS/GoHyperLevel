@@ -64,9 +64,12 @@ All variables are optional except `PGHL_BASE_URL`; much of it can also be set in
 | `PGHL_HQ_LOCATION` | Cloud mode: the operator's sub-account (HQ) in which every customer account runs along as a contact and deal in “Kunden (Cloud)” – sign-up, trial, subscription, plan change, dunning, cancellation; anonymised on deletion (empty = off) – [docs/cloud.md](cloud.md#cloud--hq-crm-bridge) |
 | `PGHL_LANDING_LOCATION`, `PGHL_LANDING_FORM` | Landing page waitlist: sub-account and form id that `POST /api/public/landing/waitlist` writes to (empty form = the newest “Warteliste & Newsletter”; empty sub-account = off) – [docs/company-playbook.md](company-playbook.md#landing-page-waitlist-dogfooding) |
 | `PGHL_CLOUD_WAITLIST` | Waitlist instead of sign-up: `1` = on (also with Stripe, and on the home page without cloud mode), `0` = off; empty = on as long as cloud mode has no Stripe key. Then nobody creates an account or pays; `/cloud`, `/start` and the home page show self-hosting and the waitlist form – [docs/cloud.md](cloud.md#waitlist-mode) |
+| `PGHL_CLOUD_WAITLIST_KEEP_DAYS` | Deletes a waitlist entry this many days after its launch notice; empty = never |
+| `PGHL_CLOUD_CONTACT` | `1` = contact form at `/cloud/contact`, sent by mail to the support address ([cloud.md](cloud.md#contact-form)); off by default |
 | `PGHL_CLOUD_STRIPE_SECRET_KEY`, `PGHL_CLOUD_STRIPE_WEBHOOK_SECRET` | Cloud mode: the operator's Stripe access; taken over once as long as nothing is set under *Agency → SaaS → Settings* |
 | `PGHL_LANDING=1` | The project's public home page (gohyperlevel.com) at `/` (English), `/de`, `/vergleich`, `/vergleich/highlevel` and `/sitemap.xml` – only on its own address (`PGHL_BASE_URL`); every other domain (customer login, cloud subdomain) stays with the app. Default off: `/` is then the web app – [docs/landing.md](landing.md) |
 | `PGHL_LANDING_HOSTS` | Further hosts with the home page, comma-separated (e.g. `gohyperlevel.de`); its own address and its `www.` partner always belong to it |
+| `PGHL_LANDING_HL_EXTRA=1` | The longer comparison with HighLevel at `/vergleich/highlevel` (English, German, French, Portuguese, Spanish); off by default |
 | `PGHL_LANDING_IMPRESSUM_URL`, `PGHL_LANDING_PRIVACY_URL` | Legal notice and privacy policy of the home page when cloud mode is off (with cloud mode it links `/cloud/legal/impressum` and `/cloud/legal/datenschutz`) |
 
 ### AI
@@ -141,6 +144,8 @@ The script asks for the domain and the admin e-mail, generates a password and `P
 npm ci && npm run build
 PGHL_BASE_URL=https://crm.example.com PGHL_BEHIND_PROXY=1 npm start
 ```
+
+Since 1.1.0 the build needs about 3 GB of memory for Node alone, so plan for a server with at least 4 GB of RAM. Running HyperLevel needs far less: on a smaller server use the ready-made image (`docker compose pull && docker compose up -d`), nothing is built there.
 
 Put a reverse proxy with HTTPS in front (Caddy: `crm.example.com { reverse_proxy 127.0.0.1:4700 }`) and run it as a service (systemd, pm2).
 

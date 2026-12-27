@@ -7,23 +7,23 @@
  */
 
 /** HighLevel's public price list, read on gohighlevel.com/pricing on this day (monthly list prices in US dollars). */
-export const HL_AS_OF = '2026-10-09';
+export const HL_AS_OF = '2026-12-23';
 export const HL_SOURCE = 'https://www.gohighlevel.com/pricing';
 export const HL_PRICES = {
   /** Starter: 3 sub-accounts. */
   starter: 97,
   /** Unlimited: unlimited sub-accounts, phone and e-mail rebilling without markup. */
   unlimited: 297,
-  /** Agency Pro: SaaS mode (reselling under your own brand), rebilling with markup. */
+  /** Founder (called Agency Pro until late 2026): SaaS mode (reselling under your own brand), rebilling with markup. */
   pro: 497,
   /** The white-label mobile app: an add-on per month (or part of Enterprise, price on request). */
   wlApp: 497,
 } as const;
 export const HL_STARTER_SUBACCOUNTS = 3;
 
-/** ECB euro reference rate of HL_AS_OF: 1 EUR = 1.1206 USD (www.ecb.europa.eu, eurofxref). */
-export const EUR_USD = 1.1206;
-export const EUR_USD_AS_OF = '2026-10-09';
+/** ECB euro reference rate of HL_AS_OF: 1 EUR = 1.0678 USD (www.ecb.europa.eu, eurofxref). */
+export const EUR_USD = 1.0678;
+export const EUR_USD_AS_OF = '2026-12-23';
 export const usdToEur = (usd: number) => usd / EUR_USD;
 
 /** Our cloud list prices in cents (the defaults of services/cloud.ts; the page reads the operator's real prices when cloud mode is on). */

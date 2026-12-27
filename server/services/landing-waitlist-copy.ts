@@ -194,11 +194,11 @@ const WHY: Record<string, Record<'de' | 'en', [string, string][]>> = {
   highlevel: {
     de: [
       ['Open Source, Self-Hosting, Hosting in Frankfurt, XRechnung', 'Open Source, Self-Hosting auf deinem eigenen Server, XRechnung'],
-      ['White-Label kostet in der Cloud 199 € statt 497 $ für Agency Pro', 'White-Label ist selbst gehostet ohne Aufpreis dabei statt 497 $ für Agency Pro (in der geplanten Cloud voraussichtlich 199 €)'],
+      ['White-Label kostet in der Cloud 199 € statt 297 $ für Unlimited', 'White-Label ist selbst gehostet ohne Aufpreis dabei statt 297 $ für Unlimited (in der geplanten Cloud voraussichtlich 199 €)'],
     ],
     en: [
       ['open source, self-hosting, hosting in Frankfurt, XRechnung', 'open source, self-hosting on your own server, XRechnung'],
-      ['White-label costs €199 in the cloud instead of $497 for Agency Pro', 'White-label comes at no extra cost when you self-host instead of $497 for Agency Pro (planned at €199 in the cloud)'],
+      ['White-label costs €199 in the cloud instead of $297 for Unlimited', 'White-label comes at no extra cost when you self-host instead of $297 for Unlimited (planned at €199 in the cloud)'],
     ],
   },
   hubspot: {

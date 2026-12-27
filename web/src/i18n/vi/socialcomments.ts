@@ -1,0 +1,33 @@
+import type { Catalog } from '../registry';
+
+/** Vietnamese – socialcomments. */
+export default {
+  'Abbrechen': 'Hủy',
+  'Antwort veröffentlicht': 'Đã xuất bản trả lời',
+  'Antworten': 'Trả lời',
+  'Ausblenden': 'Ẩn',
+  'Ausgeblendet': 'Đã ẩn',
+  'Beitrag öffnen': 'Mở bài đăng',
+  'Einblenden': 'Hiện',
+  'Erst oben eine Seite verbinden.': 'Trước tiên hãy kết nối một trang ở phía trên.',
+  'Facebook und Instagram (Meta-Webhook: Seite „feed“, Instagram „comments“)': 'Facebook và Instagram (Meta webhook: trang “feed”, Instagram “comments”)',
+  'Gespeichert': 'Đã lưu',
+  'KI-Vorschlag': 'Gợi ý của AI',
+  'Keine aktive LinkedIn-Verbindung unter Apps → Nango.': 'Không có kết nối LinkedIn đang hoạt động tại Ứng dụng → Nango.',
+  'Keine aktive YouTube-Verbindung unter Apps → Nango.': 'Không có kết nối YouTube đang hoạt động tại Ứng dụng → Nango.',
+  'Kommentare im Posteingang': 'Bình luận trong hộp thư đến',
+  'Kommentare unter euren Beiträgen landen als Kanal „Kommentare“ in Konversationen – mit öffentlicher Antwort, Ausblenden und KI-Vorschlag.': 'Bình luận dưới bài đăng của bạn vào Hội thoại dưới kênh “Bình luận” – có trả lời công khai, ẩn và gợi ý của AI.',
+  'LinkedIn-Organisation': 'Tổ chức LinkedIn',
+  'LinkedIn-Unternehmensseite (über Nango, alle 15 Minuten)': 'Trang công ty LinkedIn (qua Nango, mỗi 15 phút)',
+  'Organisations-ID, z. B. 12345678': 'ID tổ chức, VD: 12345678',
+  'Schreibe…': 'Đang viết…',
+  'Sende…': 'Đang gửi…',
+  'Wieder sichtbar': 'Hiển thị lại',
+  'YouTube (über eine Nango-Verbindung, alle 15 Minuten)': 'YouTube (qua kết nối Nango, mỗi 15 phút)',
+  'Zuletzt abgerufen {when}': 'Lấy lần cuối {when}',
+  'ausgeblendet': 'đã ẩn',
+  'Öffentlich antworten': 'Trả lời công khai',
+  'Öffentlich beantwortet {when}': 'Đã trả lời công khai {when}',
+  'Öffentliche Antwort unter dem Kommentar …': 'Trả lời công khai dưới bình luận …',
+  'Öffentliche Antwort': 'Trả lời công khai',
+} satisfies Catalog;
