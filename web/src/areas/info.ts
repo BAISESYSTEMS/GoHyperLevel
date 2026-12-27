@@ -18,6 +18,7 @@ export const AREA_DESC: Record<string, string> = {
   calendars: 'Termine, Buchungsseiten und Verfügbarkeiten',
   contacts: 'Alle Kontakte mit Verlauf, Tags und Feldern',
   companies: 'Firmen mit ihren Kontakten und Deals',
+  cards: 'Deine digitale Visitenkarte: teilen, scannen, Kontakte tauschen',
   objects: 'Eigene Datensätze wie Projekte, Verträge oder Fahrzeuge',
   opportunities: 'Deals in Pipelines vom ersten Gespräch bis zum Abschluss',
   sales: 'Angebote, Sequenzen, Ziele und Bestenliste',
@@ -101,6 +102,8 @@ export interface QuickAction {
 
 export const QUICK_ACTIONS: QuickAction[] = [
   { id: 'contact', label: 'Kontakt anlegen', icon: 'contact', area: 'contacts', to: 'contacts?new=1' },
+  { id: 'card-show', label: 'Meine Visitenkarte zeigen', icon: 'contact', area: 'cards', to: 'cards?show=1' },
+  { id: 'card-scan', label: 'Visitenkarte scannen', icon: 'camera', area: 'cards', to: 'cards?scan=1' },
   { id: 'message', label: 'Neue Nachricht', icon: 'send', area: 'conversations', to: 'conversations?new=1' },
   { id: 'appointment', label: 'Termin eintragen', icon: 'calendars', area: 'calendars', to: 'calendars?new=1' },
   { id: 'deal', label: 'Deal anlegen', icon: 'deal', area: 'opportunities', to: 'opportunities?new=1' },

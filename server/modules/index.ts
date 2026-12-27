@@ -50,6 +50,7 @@ import { agencyListsModule } from './agency-lists.js';
 import { projectsModule } from './projects.js';
 import { emailImportModule } from './email-import.js';
 import { mcpModule } from './mcp.js';
+import { bizcardsModule } from './bizcards.js';
 import { languageModule } from './language.js';
 import { presenceModule } from './presence.js';
 import { rootFilesModule } from './root-files.js';
@@ -838,6 +839,8 @@ export const MODULES: Module[] = [
   // their own with verified custom domains – docs/cloud.md. After the SaaS gate, the agency's domains and the funnels whose hooks they wrap.
   cloudAbuseModule,
   cloudSitesModule,
+  // Digital business cards: public card page, vCard, QR code, exchange form, paper card scanner – docs/business-cards.md.
+  bizcardsModule,
   mcpModule,
   mailSyncModule,
 ];
