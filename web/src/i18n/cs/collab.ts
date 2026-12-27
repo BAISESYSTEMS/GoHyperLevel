@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'Vloženo – stránka se ukládá.',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'Nahrazeno – stará verze zůstává v historii.',
   'Seitenbaum öffnen': 'Otevřít strom stránek',
+  'Seitenbaum ausblenden': 'Skrýt strom stránek',
   'Pfad': 'Cesta',
   'Aus Favoriten entfernen': 'Odebrat z oblíbených',
   'Zu Favoriten': 'Přidat k oblíbeným',

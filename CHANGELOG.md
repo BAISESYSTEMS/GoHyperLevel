@@ -6,6 +6,10 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
 
 ## [Unreleased]
 
+### Added
+- **The page tree of the Wiki can be hidden:** a button next to *Neue Seite* hides the column and the page takes over its width; *Seiten*
+  above the page brings it back. The browser remembers the choice. Phones keep the drawer.
+
 ## [1.1.2] – 2026-12-27
 
 ### Security

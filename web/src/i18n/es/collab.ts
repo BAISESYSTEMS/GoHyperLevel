@@ -62,6 +62,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'Insertado – la página se está guardando.',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'Reemplazado – la versión anterior queda en el historial.',
   'Seitenbaum öffnen': 'Abrir árbol de páginas',
+  'Seitenbaum ausblenden': 'Ocultar el árbol de páginas',
   Pfad: 'Ruta',
   'Aus Favoriten entfernen': 'Quitar de favoritos',
   'Zu Favoriten': 'Añadir a favoritos',

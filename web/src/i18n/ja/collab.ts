@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': '挿入しました。ページを保存しています。',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': '置き換えました。以前のバージョンは履歴に残ります。',
   'Seitenbaum öffnen': 'ページツリーを開く',
+  'Seitenbaum ausblenden': 'ページツリーを隠す',
   'Pfad': 'パス',
   'Aus Favoriten entfernen': 'お気に入りから解除',
   'Zu Favoriten': 'お気に入りに追加',

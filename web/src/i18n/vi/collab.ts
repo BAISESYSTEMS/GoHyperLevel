@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'Đã chèn – đang lưu trang.',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'Đã thay thế – bản cũ vẫn còn trong lịch sử.',
   'Seitenbaum öffnen': 'Mở cây trang',
+  'Seitenbaum ausblenden': 'Ẩn cây trang',
   'Pfad': 'Đường dẫn',
   'Aus Favoriten entfernen': 'Gỡ khỏi Yêu thích',
   'Zu Favoriten': 'Thêm vào Yêu thích',

@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'Collé – la page est enregistrée.',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'Remplacé – l’ancienne version reste dans l’historique.',
   'Seitenbaum öffnen': 'Ouvrir l’arborescence des pages',
+  'Seitenbaum ausblenden': 'Masquer l’arborescence des pages',
   'Pfad': 'Chemin',
   'Aus Favoriten entfernen': 'Retirer des favoris',
   'Zu Favoriten': 'Ajouter aux favoris',

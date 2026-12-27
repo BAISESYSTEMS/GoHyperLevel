@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'Disisipkan – halaman sedang disimpan.',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'Diganti – versi lama tetap ada di riwayat.',
   'Seitenbaum öffnen': 'Buka pohon halaman',
+  'Seitenbaum ausblenden': 'Sembunyikan pohon halaman',
   'Pfad': 'Jalur',
   'Aus Favoriten entfernen': 'Hapus dari favorit',
   'Zu Favoriten': 'Tambah ke favorit',

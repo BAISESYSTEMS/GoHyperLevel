@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'Ingevoegd – de pagina wordt opgeslagen.',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'Vervangen – de oude versie blijft in de geschiedenis.',
   'Seitenbaum öffnen': 'Paginaboom openen',
+  'Seitenbaum ausblenden': 'Paginaboom verbergen',
   'Pfad': 'Pad',
   'Aus Favoriten entfernen': 'Uit favorieten halen',
   'Zu Favoriten': 'Aan favorieten toevoegen',

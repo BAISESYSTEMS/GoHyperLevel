@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': '붙여넣었어요. 페이지를 저장하는 중이에요.',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': '바꿨어요. 이전 버전은 기록에 남아 있어요.',
   'Seitenbaum öffnen': '페이지 트리 열기',
+  'Seitenbaum ausblenden': '페이지 트리 숨기기',
   'Pfad': '경로',
   'Aus Favoriten entfernen': '즐겨찾기에서 제거',
   'Zu Favoriten': '즐겨찾기에 추가',

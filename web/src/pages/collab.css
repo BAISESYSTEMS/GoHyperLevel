@@ -113,6 +113,7 @@ a.ck-embed:hover { border-color: var(--brand); box-shadow: 0 2px 10px rgba(0, 0,
 .wkp-side { border-right: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; min-height: 0; min-width: 0; }
 .wkp-side-head { padding: 12px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--line); }
 .wkp-side-head .ck-row > .btn { flex: 1; justify-content: center; }
+.wkp-side-head .ck-row > .wkp-hide-btn { flex: none; }
 .wkp-search { position: relative; }
 .wkp-search > svg { position: absolute; left: 10px; top: 11px; color: var(--muted); pointer-events: none; }
 .wkp-search input { padding-left: 32px; }
@@ -233,7 +234,16 @@ a.ck-embed:hover { border-color: var(--brand); box-shadow: 0 2px 10px rgba(0, 0,
 /* phone: the tree becomes a drawer */
 .wkp .wkp-drawer-btn { display: none; }
 .wkp-scrim { display: none; }
+/* wider screens: the tree can be hidden, the page takes over its width */
+@media not all and (max-width: 860px) {
+  .wkp.tree-hidden { grid-template-columns: minmax(0, 1fr); }
+  .wkp.tree-hidden .wkp-side { display: none; }
+  .wkp.tree-hidden .wkp-drawer-btn { display: inline-flex; }
+  .wkp.tree-hidden .wkp-doc { max-width: 1240px; }
+  .wkp.tree-hidden .wkp-doc.wide { max-width: 1580px; }
+}
 @media (max-width: 860px) {
+  .wkp-side-head .ck-row > .wkp-hide-btn { display: none; }
   :root .content:has(.wkp), :root[data-density] .content:has(.wkp) { flex: 1 0 auto; min-height: 0; }
   .wkp { grid-template-columns: 1fr; grid-template-rows: auto; flex: 1 0 auto; }
   .wkp-side { position: fixed; top: 0; bottom: 0; left: 0; width: min(340px, 88vw); z-index: 45; transform: translateX(-102%); transition: transform .2s; box-shadow: 8px 0 30px rgba(0, 0, 0, .25); }

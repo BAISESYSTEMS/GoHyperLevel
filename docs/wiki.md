@@ -38,6 +38,7 @@ It does not replace the pieces that already exist – it connects to them:
 | Comment | **Kommentare**: threads, replies, resolve, `@mentions`. |
 | History | *Mehr → Verlauf*: every saved version with author, a line diff against the current text, **restore** (the current text is kept in the history first). |
 | Favourites | The star; favourites are listed above the tree (per person). |
+| Hide the page tree | The button next to **Neue Seite**; the page takes over the width and the browser remembers it. **Seiten** above the page brings the tree back. On phones the tree is a drawer behind the same button. |
 | Search | The field above the tree: titles and text of every page you may read, hits highlighted. |
 | Delete | *Mehr → In den Papierkorb*; sub-pages go along; restorable for 30 days (*… → Papierkorb*), then emptied automatically. |
 | Export | *Mehr → Als Markdown / PDF laden*, optionally with all sub-pages. |

@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'Beillesztve – az oldal mentése folyamatban.',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'Lecserélve – a régi változat megmarad az előzményekben.',
   'Seitenbaum öffnen': 'Oldalfa megnyitása',
+  'Seitenbaum ausblenden': 'Oldalfa elrejtése',
   'Pfad': 'Útvonal',
   'Aus Favoriten entfernen': 'Eltávolítás a kedvencekből',
   'Zu Favoriten': 'Kedvencekhez',

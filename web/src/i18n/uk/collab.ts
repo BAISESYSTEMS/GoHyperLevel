@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'Вставлено – сторінка зберігається.',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'Замінено – стара версія лишається в історії.',
   'Seitenbaum öffnen': 'Відкрити дерево сторінок',
+  'Seitenbaum ausblenden': 'Приховати дерево сторінок',
   'Pfad': 'Шлях',
   'Aus Favoriten entfernen': 'Прибрати з обраного',
   'Zu Favoriten': 'До обраного',

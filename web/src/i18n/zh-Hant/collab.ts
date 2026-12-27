@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': '已插入，正在儲存頁面。',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': '已取代，舊版本保留在歷史紀錄中。',
   'Seitenbaum öffnen': '開啟頁面樹',
+  'Seitenbaum ausblenden': '隱藏頁面樹',
   'Pfad': '路徑',
   'Aus Favoriten entfernen': '從我的最愛移除',
   'Zu Favoriten': '加入我的最愛',

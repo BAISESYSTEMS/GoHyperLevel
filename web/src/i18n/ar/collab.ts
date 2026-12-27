@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'تم الإدراج، وجارٍ حفظ الصفحة.',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'تم الاستبدال، وتبقى النسخة القديمة في السجل.',
   'Seitenbaum öffnen': 'فتح شجرة الصفحات',
+  'Seitenbaum ausblenden': 'إخفاء شجرة الصفحات',
   'Pfad': 'المسار',
   'Aus Favoriten entfernen': 'إزالة من المفضلة',
   'Zu Favoriten': 'إضافة إلى المفضلة',

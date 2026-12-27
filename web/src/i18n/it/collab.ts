@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'Inserito: la pagina viene salvata.',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'Sostituito: la versione precedente resta nella cronologia.',
   'Seitenbaum öffnen': 'Apri albero delle pagine',
+  'Seitenbaum ausblenden': 'Nascondi l’albero delle pagine',
   'Pfad': 'Percorso',
   'Aus Favoriten entfernen': 'Rimuovi dai preferiti',
   'Zu Favoriten': 'Aggiungi ai preferiti',

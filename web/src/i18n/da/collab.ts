@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'Indsat – siden gemmes.',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'Erstattet – den gamle version bliver i historikken.',
   'Seitenbaum öffnen': 'Åbn sidetræet',
+  'Seitenbaum ausblenden': 'Skjul sidetræet',
   'Pfad': 'Sti',
   'Aus Favoriten entfernen': 'Fjern fra favoritter',
   'Zu Favoriten': 'Føj til favoritter',

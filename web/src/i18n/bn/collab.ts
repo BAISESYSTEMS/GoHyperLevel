@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'যোগ হয়েছে – পেজ সেভ হচ্ছে।',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'প্রতিস্থাপিত – পুরনো ভার্সন ইতিহাসে থাকে।',
   'Seitenbaum öffnen': 'পেজ ট্রি খুলুন',
+  'Seitenbaum ausblenden': 'পেজ ট্রি লুকান',
   'Pfad': 'পাথ',
   'Aus Favoriten entfernen': 'পছন্দের তালিকা থেকে সরান',
   'Zu Favoriten': 'পছন্দে যোগ করুন',

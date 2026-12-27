@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'Έγινε εισαγωγή – η σελίδα αποθηκεύεται.',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'Έγινε αντικατάσταση – η παλιά έκδοση μένει στο ιστορικό.',
   'Seitenbaum öffnen': 'Άνοιγμα δέντρου σελίδων',
+  'Seitenbaum ausblenden': 'Απόκρυψη δέντρου σελίδων',
   'Pfad': 'Διαδρομή',
   'Aus Favoriten entfernen': 'Αφαίρεση από τα αγαπημένα',
   'Zu Favoriten': 'Στα αγαπημένα',

@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'Inserat – pagina se salvează.',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'Înlocuit – versiunea veche rămâne în istoric.',
   'Seitenbaum öffnen': 'Deschide arborele de pagini',
+  'Seitenbaum ausblenden': 'Ascunde arborele de pagini',
   'Pfad': 'Cale',
   'Aus Favoriten entfernen': 'Elimină din favorite',
   'Zu Favoriten': 'Adaugă la favorite',

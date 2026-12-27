@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'Colado – a página está sendo salva.',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'Substituído – a versão antiga permanece no histórico.',
   'Seitenbaum öffnen': 'Abrir árvore de páginas',
+  'Seitenbaum ausblenden': 'Ocultar a árvore de páginas',
   'Pfad': 'Caminho',
   'Aus Favoriten entfernen': 'Remover dos favoritos',
   'Zu Favoriten': 'Para os favoritos',
