@@ -91,7 +91,7 @@ const CONTACT_LISTS: Record<string, { key?: string; field: string; conversation?
 const MEMORY_PERSONAL = ['contacts', 'notes', 'conversations'];
 /** Credentials and exports that would hand a restricted person more than they may see. */
 const REFUSED: { method?: string; re: RegExp; what: string }[] = [
-  { method: 'POST', re: /^\/api\/api-keys$/, what: 'API-Schlüssel anlegen' },
+  { method: 'POST', re: /^\/api\/(api-keys|ai-tools\/keys)$/, what: 'API-Schlüssel anlegen' },
   { re: /^\/api\/(webhooks|hooks)(\/|$)/, what: 'Webhooks und REST-Hooks' },
   { re: /^\/api\/sheets\/export(\/|$)/, what: 'der Export nach Google Sheets' },
   { method: 'POST', re: /^\/api\/(contacts|companies)\/import$/, what: 'der Import (er würde fremde Kontakte und Firmen überschreiben)' },

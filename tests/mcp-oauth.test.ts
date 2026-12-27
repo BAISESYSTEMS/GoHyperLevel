@@ -318,6 +318,11 @@ describe('members (client logins)', () => {
     expect(projects.map((p: any) => p.id)).toEqual([loc2]);
     expect((await mcp(tok.access_token, 'tools/list')).data.result.tools.map((x: any) => x.name)).not.toContain('ghl_create_project');
 
+    // the connection has the member's areas (dashboard, settings), not the whole sub-account
+    const denied = await call(tok.access_token, 'ghl_search_contacts', { location_id: loc2, query: '' });
+    expect(denied.isError).toBe(true);
+    expect(JSON.stringify(denied)).toContain('Kein Zugriff');
+
     // deny sends the user back with access_denied
     const b = await authorize({ response_type: 'code', client_id: publicClient, redirect_uri: CB, code_challenge: challengeOf(verifier()), code_challenge_method: 'S256', state: 'd' });
     const denyId = new URL(b.location, 'http://localhost').searchParams.get('request')!;

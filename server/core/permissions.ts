@@ -55,6 +55,20 @@ export function cleanPermissions(v: unknown): Permission[] | null {
 /** Whether a list of areas grants `area` – also for lists stored before tasks became their own area. */
 export const grants = (perms: readonly string[], area: string) => perms.includes(area) || (area === 'tasks' && perms.includes('contacts'));
 
+/** Events about people's absences (type of leave, sick notes): HR data, readable only with the area 'personal'. */
+export const isHrEvent = (type: string) => type.startsWith('absence.');
+
+/**
+ * The first of `areas` a login does not have, or undefined (admins and keys without a person have them all).
+ * '*' = every area except HR, which "all areas" does not include either: it has to be granted explicitly.
+ */
+export function missingArea(user: { role?: string; permissions?: readonly string[] | null } | undefined, areas: readonly Permission[] | '*'): Permission | undefined {
+  if (!user || user.role === 'admin') return undefined;
+  const own = user.permissions;
+  const need = areas === '*' ? (Object.keys(PERMISSIONS) as Permission[]).filter((p) => p !== 'personal') : areas;
+  return need.find((p) => (own ? !grants(own, p) : p === 'personal'));
+}
+
 /**
  * Which area an API route belongs to. Lookups that other screens need (tag, field, pipeline,
  * form and calendar lists…) stay readable for everyone with access to the sub-account.
