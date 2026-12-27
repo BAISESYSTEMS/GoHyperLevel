@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'Satt inn – siden lagres.',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'Erstattet – den gamle versjonen blir i historikken.',
   'Seitenbaum öffnen': 'Åpne sidetreet',
+  'Seitenbaum ausblenden': 'Skjul sidetreet',
   'Pfad': 'Sti',
   'Aus Favoriten entfernen': 'Fjern fra favoritter',
   'Zu Favoriten': 'Legg til favoritter',

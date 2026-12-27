@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'แทรกแล้ว – กำลังบันทึกหน้า',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'แทนที่แล้ว – ฉบับเดิมยังอยู่ในประวัติ',
   'Seitenbaum öffnen': 'เปิดโครงสร้างหน้า',
+  'Seitenbaum ausblenden': 'ซ่อนโครงสร้างหน้า',
   'Pfad': 'เส้นทาง',
   'Aus Favoriten entfernen': 'นำออกจากรายการโปรด',
   'Zu Favoriten': 'เพิ่มในรายการโปรด',

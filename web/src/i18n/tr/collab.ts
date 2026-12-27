@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'Eklendi, sayfa kaydediliyor.',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'Değiştirildi, eski sürüm geçmişte kalır.',
   'Seitenbaum öffnen': 'Sayfa ağacını aç',
+  'Seitenbaum ausblenden': 'Sayfa ağacını gizle',
   'Pfad': 'Yol',
   'Aus Favoriten entfernen': 'Favorilerden kaldır',
   'Zu Favoriten': 'Favorilere ekle',

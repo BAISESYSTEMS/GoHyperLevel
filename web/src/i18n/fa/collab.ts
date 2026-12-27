@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'درج شد – صفحه در حال ذخیره است.',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'جایگزین شد – نسخهٔ قبلی در تاریخچه می‌ماند.',
   'Seitenbaum öffnen': 'باز کردن درخت صفحات',
+  'Seitenbaum ausblenden': 'پنهان کردن درخت صفحات',
   'Pfad': 'مسیر',
   'Aus Favoriten entfernen': 'برداشتن از علاقه‌مندی‌ها',
   'Zu Favoriten': 'افزودن به علاقه‌مندی‌ها',

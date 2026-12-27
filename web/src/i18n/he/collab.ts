@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'הוכנס – הדף נשמר.',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'הוחלף – הגרסה הקודמת נשארת בהיסטוריה.',
   'Seitenbaum öffnen': 'פתיחת עץ הדפים',
+  'Seitenbaum ausblenden': 'הסתרת עץ הדפים',
   'Pfad': 'נתיב',
   'Aus Favoriten entfernen': 'הסרה מהמועדפים',
   'Zu Favoriten': 'הוספה למועדפים',

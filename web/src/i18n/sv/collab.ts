@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'Infogat – sidan sparas.',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'Ersatt – den gamla versionen finns kvar i historiken.',
   'Seitenbaum öffnen': 'Öppna sidträdet',
+  'Seitenbaum ausblenden': 'Dölj sidträdet',
   'Pfad': 'Sökväg',
   'Aus Favoriten entfernen': 'Ta bort från favoriter',
   'Zu Favoriten': 'Lägg till i favoriter',

@@ -62,6 +62,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'Inserted – the page is being saved.',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'Replaced – the old version stays in the history.',
   'Seitenbaum öffnen': 'Open page tree',
+  'Seitenbaum ausblenden': 'Hide page tree',
   Pfad: 'Path',
   'Aus Favoriten entfernen': 'Remove from favourites',
   'Zu Favoriten': 'Add to favourites',

@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'Wstawiono – strona jest zapisywana.',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'Zastąpiono – stara wersja zostaje w historii.',
   'Seitenbaum öffnen': 'Otwórz drzewo stron',
+  'Seitenbaum ausblenden': 'Ukryj drzewo stron',
   'Pfad': 'Ścieżka',
   'Aus Favoriten entfernen': 'Usuń z ulubionych',
   'Zu Favoriten': 'Do ulubionych',

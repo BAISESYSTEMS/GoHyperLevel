@@ -56,6 +56,7 @@ export default {
   'Eingefügt – die Seite wird gespeichert.': 'पेस्ट हो गया – पेज सहेजा जा रहा है।',
   'Ersetzt – die alte Fassung bleibt im Verlauf.': 'बदल दिया गया – पुराना वर्शन इतिहास में रहेगा।',
   'Seitenbaum öffnen': 'पेज ट्री खोलें',
+  'Seitenbaum ausblenden': 'पेज ट्री छिपाएँ',
   'Pfad': 'पाथ',
   'Aus Favoriten entfernen': 'पसंदीदा से निकालें',
   'Zu Favoriten': 'पसंदीदा में जोड़ें',

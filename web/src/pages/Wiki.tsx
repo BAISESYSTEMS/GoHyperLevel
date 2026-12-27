@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type ReactElement } from 'react';
-import { BookText, ChevronDown, ChevronRight, Copy as CopyIcon, FilePlus2, FileText, FileUp, FolderInput, Globe, History, Lock, MessageSquare, MoreHorizontal, PanelLeft, Pencil, Plus, Search, Settings2, Share2, Sparkles, Star, Trash2, Upload } from 'lucide-react';
+import { BookText, ChevronDown, ChevronRight, Copy as CopyIcon, FilePlus2, FileText, FileUp, FolderInput, Globe, History, Lock, MessageSquare, MoreHorizontal, PanelLeft, PanelLeftClose, Pencil, Plus, Search, Settings2, Share2, Sparkles, Star, Trash2, Upload } from 'lucide-react';
+import { flushSync } from 'react-dom';
 import './collab.css';
 import { ApiError, ago, api, dt } from '../api';
 import { Empty, Link, Spinner, act, confirmAsk, navigate, toast, toastError, useLoad } from '../ui';
@@ -7,6 +8,7 @@ import { useSession } from '../session';
 import { Avatar, Menu, Prose, Snippet, useCardStore, useDebounced, withLocation, type CardStore, type Person } from './CollabKit';
 import { WikiEditor } from './WikiEditor';
 import { AiDialog, CommentsPanel, IconDialog, ImportDialog, MoveDialog, ShareDialog, SpaceDialog, TemplatesDialog, TrashDialog, VersionsDialog, type Space, type TreePage } from './WikiDialogs';
+import { DRAWER_MEDIA, loadTreeHidden, saveTreeHidden } from './wiki-side';
 import { useT } from '../i18n';
 import { isBack, isForward } from '../i18n/dir';
 
@@ -35,6 +37,15 @@ export function Wiki({ id }: { id?: string }) {
   const people = useLoad<Person[]>(() => api.get('/api/wiki/people'), []);
   const store = useCardStore('/api/wiki/cards');
   const [drawer, setDrawer] = useState(false);
+  const [treeHidden, setTreeHidden] = useState(loadTreeHidden);
+  const root = useRef<HTMLDivElement>(null);
+  // the pressed button disappears, so the keyboard focus moves on to its counterpart
+  const hideTree = (hidden: boolean) => {
+    saveTreeHidden(hidden);
+    flushSync(() => setTreeHidden(hidden));
+    root.current?.querySelector<HTMLElement>(hidden ? '.wkp-drawer-btn' : '.wkp-hide-btn')?.focus();
+  };
+  const openTree = () => (window.matchMedia(DRAWER_MEDIA).matches ? setDrawer(true) : hideTree(false));
   const [modal, setModal] = useState<Modal>(null);
   const [folds, setFolds] = useState(loadFolds);
   const [q, setQ] = useState('');
@@ -235,7 +246,7 @@ export function Wiki({ id }: { id?: string }) {
   const searching = dq.length >= 2;
   const anyEditable = spaces.some((s) => s.access !== 'view');
   const side = (
-    <aside className="wkp-side" aria-label={t('Wiki-Navigation')} data-tour="wiki-tree">
+    <aside className="wkp-side" id="wkp-side" aria-label={t('Wiki-Navigation')} data-tour="wiki-tree">
       <div className="wkp-side-head">
         <div className="ck-row">
           <button className="btn" onClick={() => (anyEditable || !spaces.length ? void newPage() : setModal({ kind: 'templates' }))} data-tour="wiki-new">
@@ -253,6 +264,9 @@ export function Wiki({ id }: { id?: string }) {
               { label: t('Papierkorb'), icon: <Trash2 size={15} />, onClick: () => setModal({ kind: 'trash' }) },
             ]}
           />
+          <button className="btn secondary wkp-hide-btn" onClick={() => hideTree(true)} title={t('Seitenbaum ausblenden')} aria-label={t('Seitenbaum ausblenden')} aria-expanded aria-controls="wkp-side">
+            <PanelLeftClose size={16} />
+          </button>
         </div>
         <div className="wkp-search" data-tour="wiki-search">
           <Search size={15} />
@@ -381,14 +395,14 @@ export function Wiki({ id }: { id?: string }) {
 
   const parentOfModal = modal?.parent ?? null;
   return (
-    <div className={`wkp${drawer ? ' drawer' : ''}`} data-tour="wiki-page">
+    <div ref={root} className={`wkp${drawer ? ' drawer' : ''}${treeHidden ? ' tree-hidden' : ''}`} data-tour="wiki-page">
       {side}
       <div className="wkp-scrim" onClick={() => setDrawer(false)} aria-hidden="true" />
       <main className="wkp-main">
         {id ? (
-          <PageView key={id} id={id} spaces={spaces} pages={pages} people={people.data ?? []} store={store} refresh={refresh} newChild={(pid, sid) => void newPage(sid, pid)} openDrawer={() => setDrawer(true)} me={session.user.id} />
+          <PageView key={id} id={id} spaces={spaces} pages={pages} people={people.data ?? []} store={store} refresh={refresh} newChild={(pid, sid) => void newPage(sid, pid)} openDrawer={openTree} me={session.user.id} />
         ) : (
-          <Start spaces={spaces} pages={pages} loading={tree.loading && !tree.data} openDrawer={() => setDrawer(true)} onTemplates={() => setModal({ kind: 'templates' })} onImport={() => setModal({ kind: 'import' })} onSpace={() => setModal({ kind: 'space' })} onNew={() => void newPage()} />
+          <Start spaces={spaces} pages={pages} loading={tree.loading && !tree.data} openDrawer={openTree} onTemplates={() => setModal({ kind: 'templates' })} onImport={() => setModal({ kind: 'import' })} onSpace={() => setModal({ kind: 'space' })} onNew={() => void newPage()} />
         )}
       </main>
       {modal?.kind === 'templates' && (
@@ -437,6 +451,18 @@ export function Wiki({ id }: { id?: string }) {
   );
 }
 
+/** Opens the page tree: the drawer on phones, the hidden column on wider screens. */
+function TreeButton({ onClick }: { onClick: () => void }) {
+  const t = useT('collab');
+  // a guided tour that points at the hidden tree brings it back (tour/engine.tsx)
+  const unfold = loadTreeHidden() && !window.matchMedia(DRAWER_MEDIA).matches;
+  return (
+    <button className="btn secondary small wkp-drawer-btn" onClick={onClick} title={t('Seitenbaum öffnen')} aria-label={t('Seitenbaum öffnen')} aria-expanded={false} aria-controls="wkp-side" data-tour-unfold={unfold ? '' : undefined}>
+      <PanelLeft size={15} /> {t('Seiten')}
+    </button>
+  );
+}
+
 // --- start page ---------------------------------------------------------------------------------------------------------------------
 
 function Start({ spaces, pages, loading, openDrawer, onTemplates, onImport, onSpace, onNew }: { spaces: Space[]; pages: TreePage[]; loading: boolean; openDrawer: () => void; onTemplates: () => void; onImport: () => void; onSpace: () => void; onNew: () => void }) {
@@ -446,9 +472,7 @@ function Start({ spaces, pages, loading, openDrawer, onTemplates, onImport, onSp
   return (
     <div className="wkp-start">
       <div className="wkp-toolbar">
-        <button className="btn secondary small wkp-drawer-btn" onClick={openDrawer}>
-          <PanelLeft size={15} /> {t('Seiten')}
-        </button>
+        <TreeButton onClick={openDrawer} />
       </div>
       <h1 style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         <BookText size={26} /> Wiki
@@ -755,9 +779,7 @@ function PageView({ id, spaces, pages, people, store, refresh, newChild, openDra
   return (
     <div className={`wkp-doc${edit ? ' wide' : ''}`}>
       <div className="wkp-toolbar">
-        <button className="btn secondary small wkp-drawer-btn" onClick={openDrawer} aria-label={t('Seitenbaum öffnen')}>
-          <PanelLeft size={15} /> {t('Seiten')}
-        </button>
+        <TreeButton onClick={openDrawer} />
         <nav className="wkp-crumbs" aria-label={t('Pfad')}>
           <Link to="wiki">{space ? `${space.icon} ${space.name}`.trim() : 'Wiki'}</Link>
           {page.path.map((p: any) => (
