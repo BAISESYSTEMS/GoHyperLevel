@@ -13,6 +13,7 @@ export default {
   Kalender: 'Calendario',
   Kontakte: 'Contactos',
   Firmen: 'Empresas',
+  Visitenkarten: 'Tarjetas de visita',
   Objekte: 'Objetos',
   Opportunities: 'Oportunidades',
   Vertrieb: 'Ventas',

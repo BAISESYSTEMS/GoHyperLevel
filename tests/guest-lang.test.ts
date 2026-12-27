@@ -21,7 +21,7 @@ afterAll(async () => {
 
 describe('customer-page language', () => {
   it('every text the pages use has an English and a Hungarian translation', () => {
-    const files = ['server/modules/calendars.ts', 'server/services/teamcal-pages.ts', 'server/modules/teamcal-public.ts', 'server/modules/reputation.ts', 'server/modules/contracts.ts', 'server/modules/contract-signers.ts'];
+    const files = ['server/modules/calendars.ts', 'server/services/teamcal-pages.ts', 'server/modules/teamcal-public.ts', 'server/modules/reputation.ts', 'server/modules/contracts.ts', 'server/modules/contract-signers.ts', 'server/modules/bizcards.ts', 'server/services/bizcards-model.ts', 'server/services/bizcards-page.ts'];
     const missing: string[] = [];
     for (const f of files) {
       const src = readFileSync(f, 'utf8');
