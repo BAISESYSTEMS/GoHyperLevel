@@ -41,7 +41,7 @@ network (SSRF), app origin ↔ owner code (funnels are sandboxed).
   account (wrong 2FA codes count too, from any address); changing the password with a session is throttled
   the same way. Unknown e-mails cost the same scrypt run (no account probing by timing).
 - **Sessions**: 32 random bytes, only the SHA-256 is stored; cookie `HttpOnly`, `SameSite=Lax`, `Secure` when
-  `PGHL_BASE_URL` is https, 30 days. A login drops any session id the browser brought along (fixation). A new
+  `PGHL_BASE_URL` is https, 30 days (a public demo with `PGHL_DEMO_EMBED_ORIGINS`: `SameSite=None; Partitioned; Secure`). A login drops any session id the browser brought along (fixation). A new
   password (own or set by the admin) signs the person out everywhere; devices can be listed and revoked.
 - **Live streams end with their login**: every Server-Sent-Events stream a person opens (Team-Chat, Team-Posteingang,
   Canvas, Living Boards, presence) is bound to the session – or the app's device token – it was opened with. Signing
@@ -154,7 +154,8 @@ sha256=<HMAC-SHA256(secret, body)>` (preferred) plus the older `x-pghl-signature
 
 ### Transport and headers
 HSTS (with an https base URL), `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`,
-`X-Frame-Options: DENY` + `frame-ancestors 'none'` + `Cross-Origin-Opener-Policy` for the app; forms and
+`X-Frame-Options: DENY` + `frame-ancestors 'none'` + `Cross-Origin-Opener-Policy` for the app (only a public demo can name sites that may frame it,
+`PGHL_DEMO_EMBED_ORIGINS`; ignored outside demo mode); forms and
 booking pages stay embeddable on purpose. The client address is the right-most `X-Forwarded-For` entry added by
 your proxy (`PGHL_PROXY_HOPS`), never one a client made up: the header only counts when the connection comes from a
 trusted proxy (`PGHL_TRUSTED_PROXIES`, default loopback and private networks). Rate-limit and lockout counters are

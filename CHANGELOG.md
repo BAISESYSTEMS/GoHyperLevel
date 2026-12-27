@@ -6,6 +6,11 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
 
 ## [Unreleased]
 
+### Added
+- **Show the public demo inside another site:** `PGHL_DEMO_EMBED_ORIGINS` names the https sites that may show a demo instance in a
+  frame. Off by default and ignored outside demo mode, so an instance with real data stays unframeable
+  ([docs/demo-mode.md](docs/demo-mode.md#showing-the-demo-inside-another-site)).
+
 ## [1.1.2] – 2026-12-27
 
 ### Security

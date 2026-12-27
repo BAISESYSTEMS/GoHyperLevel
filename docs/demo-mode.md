@@ -36,6 +36,23 @@ For a standalone English database, run `PGHL_DEMO_LANG=en npm run demo:seed -- -
 error and leaves the data alone. Use a fresh data folder (or volume) for a demo instance. Turn off the daily
 backups there (`PGHL_BACKUPS=0`) – there is nothing worth keeping.
 
+## Showing the demo inside another site
+
+By default no site can show the demo in a frame. To allow it for sites you name:
+
+```bash
+PGHL_DEMO_EMBED_ORIGINS=https://www.example.com,https://example.org
+```
+
+- Only exact https origins count: no wildcards, no paths. Invalid entries are ignored. `www` is a separate origin, and if the
+  frame sits inside further frames, every site above it must be listed.
+- It works only with `PGHL_DEMO_MODE=1` and an https `PGHL_BASE_URL`. An instance with real data ignores the setting.
+- The app then names those sites in `frame-ancestors` and leaves out `X-Frame-Options`, which cannot name a site. Session
+  cookies become `SameSite=None; Secure; Partitioned`: the login in the frame is separate from the one in a normal tab.
+  Writes still need the app's own header, so another site cannot send them.
+- Link the frame to `/demo`, it signs the visitor in. A browser that blocks partitioned cookies in frames shows the login page
+  instead; offer a link to open the demo in a new tab.
+
 ## Running demo.gohyperlevel.com
 
 The public demo linked from the landing page ([landing.md](landing.md)) is its own small instance – never the production

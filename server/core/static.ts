@@ -122,6 +122,8 @@ export interface StaticOptions {
   path: string;
   /** Extra headers for an HTML response (the admin app's Content-Security-Policy). */
   htmlHeaders: () => Record<string, string>;
+  /** Public demo that named sites may frame: their list is in the CSP (frame-ancestors), X-Frame-Options cannot name them. */
+  framed?: boolean;
 }
 
 function plain(res: ServerResponse, status: number, message: string) {
@@ -161,8 +163,8 @@ export async function serveStatic(req: IncomingMessage, res: ServerResponse, o: 
     'cache-control': immutable ? IMMUTABLE : 'no-cache',
     etag: e.etag,
     'last-modified': e.lastModified,
-    // The admin app is never framed (clickjacking); public pages live on other routes.
-    'x-frame-options': 'DENY',
+    // The admin app is never framed (clickjacking), except a public demo by the sites it names; public pages live on other routes.
+    ...(o.framed ? {} : { 'x-frame-options': 'DENY' }),
     'x-content-type-options': 'nosniff',
     'referrer-policy': 'same-origin',
     'cross-origin-opener-policy': 'same-origin',

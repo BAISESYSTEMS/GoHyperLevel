@@ -1,7 +1,11 @@
 import dns from 'node:dns';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import net from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startTestApp } from './helpers.js';
+import { demoEmbedOrigins } from '../server/core/app.js';
 import { DEMO_OUTSIDE_NOTE, DEMO_PAGE_NOTE, demoBlocks, demoResetHours, dueResetSlot, withDemoNote } from '../server/modules/demo.js';
 import { deliverEmail, deliverSms } from '../server/services/messaging.js';
 import { safeFetch } from '../server/services/net.js';
@@ -47,6 +51,51 @@ describe('outbound guard', () => {
       await t.close();
     }
     expect(outboundGuardActive()).toBe(false);
+  });
+});
+
+describe('demo in a frame (PGHL_DEMO_EMBED_ORIGINS)', () => {
+  const at = (config: Record<string, unknown>) => demoEmbedOrigins({ config: { baseUrl: 'https://demo.example.com', demoMode: true, ...config } } as any);
+
+  it('takes exact https origins only, and none outside demo mode or without https', () => {
+    expect(at({ demoEmbedOrigins: ['https://House.example/', 'https://house.example', 'https://b.example:8443'] })).toEqual(['https://house.example', 'https://b.example:8443']);
+    expect(at({ demoEmbedOrigins: ['*', 'https:', "'self'", 'http://a.example', 'https://*.a.example', 'https://a.example/x', "https://a.example;script-src", 'a.example'] })).toEqual([]);
+    expect(at({})).toEqual([]);
+    expect(at({ demoMode: false, demoEmbedOrigins: ['https://house.example'] })).toEqual([]);
+    expect(at({ baseUrl: 'http://localhost', demoEmbedOrigins: ['https://house.example'] })).toEqual([]);
+  });
+
+  /** Headers of the app shell and the cookie of a login under a given configuration. */
+  const probe = async (config: Record<string, unknown>) => {
+    const webDir = mkdtempSync(join(tmpdir(), 'pghl-web-'));
+    writeFileSync(join(webDir, 'index.html'), '<!doctype html><title>app</title>');
+    // Started as a normal instance: these headers depend on the configuration alone, and no seed runs into the closing database.
+    const t = await startTestApp({ webDir, baseUrl: 'https://demo.example.com' });
+    Object.assign(t.app.config, config);
+    try {
+      t.app.router.get('/api/test-cookie', 'public', (ctx) => (ctx.setCookie('probe', 'x'), { ok: true }));
+      const shell = await fetch(`${t.base}/app`);
+      return { csp: shell.headers.get('content-security-policy') ?? '', xfo: shell.headers.get('x-frame-options'), cookie: (await fetch(`${t.base}/api/test-cookie`)).headers.get('set-cookie') ?? '' };
+    } finally {
+      await t.close();
+      rmSync(webDir, { recursive: true, force: true });
+    }
+  };
+
+  it('lets the named site frame the demo and keeps its login working there', async () => {
+    const r = await probe({ demoMode: true, demoEmbedOrigins: ['https://house.example'] });
+    expect(r.csp).toMatch(/frame-ancestors https:\/\/house\.example$/);
+    expect(r.xfo).toBeNull();
+    expect(r.cookie).toBe('probe=x; Path=/; SameSite=None; Partitioned; HttpOnly; Secure');
+  });
+
+  it('changes nothing for a demo without the setting and for a real instance with it', async () => {
+    for (const config of [{ demoMode: true }, { demoMode: false, demoEmbedOrigins: ['https://house.example'] }]) {
+      const r = await probe(config);
+      expect(r.csp).toMatch(/frame-ancestors 'none'$/);
+      expect(r.xfo).toBe('DENY');
+      expect(r.cookie).toBe('probe=x; Path=/; SameSite=Lax; HttpOnly; Secure');
+    }
   });
 });
 
