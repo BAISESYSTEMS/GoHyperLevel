@@ -39,7 +39,8 @@ backups there (`PGHL_BACKUPS=0`) – there is nothing worth keeping.
 ## One demo per visitor
 
 Whoever opens the demo gets a copy of the seeded data and works only in that. A changed language, colour or business name, a
-deleted contact, a new workflow: nobody else sees any of it.
+deleted contact, a new workflow: nobody else sees any of it. Everybody starts in the language of their browser, or in English when the
+app does not have it.
 
 ```bash
 PGHL_DEMO_VISITORS=20     # visitors at the same time (default); 0 = everybody shares one demo

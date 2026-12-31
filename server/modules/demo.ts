@@ -9,6 +9,7 @@ import { now, sha256, token } from '../core/util.js';
 import { DEMO_EMAIL_DEFAULT, DEMO_PASSWORD_DEFAULT, seedDemo } from '../services/demo-seed.js';
 import { DemoVisitors } from '../services/demo-visitors.js';
 import { blockedConnections, installOutboundGuard, outboundGuardActive } from '../services/outbound-guard.js';
+import { missesLocale } from './language.js';
 
 /**
  * Demo mode (PGHL_DEMO_MODE=1) for a public try-it-out instance:
@@ -233,6 +234,8 @@ export const demoModule: Module = {
       }
       const u = app.db.get('SELECT id FROM users WHERE email = ?', demoCredentials().email);
       if (!u) return false;
+      // The app follows the browser's language. A visitor whose language it does not have starts in English, not in German.
+      if (app.config.demoVisitor && missesLocale(ctx.req.headers['accept-language'])) app.db.run("UPDATE users SET lang = 'en' WHERE id = ? AND lang IS NULL", u.id);
       const t = token(32);
       app.db.insert('sessions', { token_hash: sha256(t), user_id: u.id, created_at: now(), expires_at: new Date(Date.now() + 864e5).toISOString() });
       app.services.onSessionStart?.(sha256(t), ctx, u.id);

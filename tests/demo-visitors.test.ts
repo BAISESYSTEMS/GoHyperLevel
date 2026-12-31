@@ -40,8 +40,8 @@ function browser(base: string) {
     call,
     cookie: () => [...jar].map(([k, v]) => `${k}=${v}`).join('; '),
     /** Opens the demo like the link on the landing page and picks the first sub-account. */
-    async enter() {
-      expect((await call('GET', '/demo')).location).toBe('/app');
+    async enter(headers: Record<string, string> = {}) {
+      expect((await call('GET', '/demo', undefined, headers)).location).toBe('/app');
       const me = (await call('GET', '/api/me')).data;
       locationId = me.locations[0].id;
       return me;
@@ -220,6 +220,21 @@ describe('demo mode: one demo per visitor (PGHL_DEMO_VISITORS)', () => {
     expect(runInApp(appA, () => render(text, { contact: { location_id: loc } }))).toBe('[gehört A]');
     expect(runInApp(appB, () => render(text, { contact: { location_id: loc } }))).toBe('[leer]');
     expect(render(text, { location: appB.location(loc) })).toBe('[leer]');
+  });
+
+  it('starts in the language of the browser, and in English when the app does not have it', async () => {
+    const lang = async (accept: string) => {
+      const b = browser(t.base);
+      const signIn = (await b.call('GET', '/api/language', undefined, { 'accept-language': accept })).data.lang;
+      const app = (await b.enter({ 'accept-language': accept })).user.lang;
+      await b.call('POST', '/api/auth/logout');
+      visitors.tick(Date.now() + 3 * 60_000);
+      return [signIn, app];
+    };
+    // null = the app follows the browser itself
+    expect(await lang('fr-CA,fr;q=0.9')).toEqual(['fr', null]);
+    expect(await lang('de')).toEqual(['de', null]);
+    expect(await lang('is-IS,is;q=0.9')).toEqual(['en', 'en']);
   });
 
   it('lets visitors finish while the demo is reset; the next one starts from the new data', { timeout: 60_000 }, async () => {
