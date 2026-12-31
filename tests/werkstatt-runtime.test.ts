@@ -205,6 +205,8 @@ describe('sandbox (child process, permission model, no network)', () => {
   it('the example job creates a birthday task through the bridge', async () => {
     const calls: any[] = [];
     const today = new Date().toISOString().slice(0, 10);
+    // Half a year away, whatever day the test runs (a fixed 1 January was "tomorrow" on 31 December).
+    const farAway = new Date(Date.now() + 182 * 86_400_000).toISOString().slice(5, 10);
     const r = await runSandbox({
       mode: 'server',
       code: EXAMPLES['geburtstags-erinnerungen'].server_js,
@@ -215,7 +217,7 @@ describe('sandbox (child process, permission model, no network)', () => {
       timeoutMs: 5000,
       call: async (op, args) => {
         calls.push([op, args]);
-        if (op === 'contacts.list') return { total: 2, contacts: [{ id: 'c1', first_name: 'Anna', last_name: 'B', date_of_birth: `1990-${today.slice(5)}` }, { id: 'c2', first_name: 'Ben', date_of_birth: '1990-01-01' }] };
+        if (op === 'contacts.list') return { total: 2, contacts: [{ id: 'c1', first_name: 'Anna', last_name: 'B', date_of_birth: `1990-${today.slice(5)}` }, { id: 'c2', first_name: 'Ben', date_of_birth: `1990-${farAway}` }] };
         if (op === 'storage.get') return null;
         return { id: 't1' };
       },

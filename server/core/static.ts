@@ -122,6 +122,8 @@ export interface StaticOptions {
   path: string;
   /** Extra headers for an HTML response (the admin app's Content-Security-Policy). */
   htmlHeaders: () => Record<string, string>;
+  /** Public demo that named sites may frame: their list is in the CSP (frame-ancestors), X-Frame-Options cannot name them. */
+  framed?: boolean;
 }
 
 function plain(res: ServerResponse, status: number, message: string) {
@@ -131,6 +133,9 @@ function plain(res: ServerResponse, status: number, message: string) {
 
 export async function serveStatic(req: IncomingMessage, res: ServerResponse, o: StaticOptions): Promise<void> {
   const head = req.method === 'HEAD';
+  // No service worker on a framed demo: what a worker fetches inside another site's frame goes out without the partitioned
+  // login cookie, so the visitor would be signed out as soon as it takes over.
+  if (o.framed && o.path === '/sw.js') return plain(res, 404, 'Nicht gefunden');
   const root = resolve(o.root);
   let decoded: string;
   try {
@@ -161,8 +166,8 @@ export async function serveStatic(req: IncomingMessage, res: ServerResponse, o: 
     'cache-control': immutable ? IMMUTABLE : 'no-cache',
     etag: e.etag,
     'last-modified': e.lastModified,
-    // The admin app is never framed (clickjacking); public pages live on other routes.
-    'x-frame-options': 'DENY',
+    // The admin app is never framed (clickjacking), except a public demo by the sites it names; public pages live on other routes.
+    ...(o.framed ? {} : { 'x-frame-options': 'DENY' }),
     'x-content-type-options': 'nosniff',
     'referrer-policy': 'same-origin',
     'cross-origin-opener-policy': 'same-origin',

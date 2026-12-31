@@ -51,6 +51,8 @@ export interface Config {
   secret: string;
   /** Public demo instance (PGHL_DEMO_MODE=1): seeded data, nightly reset, no outgoing connections. */
   demoMode?: boolean;
+  /** Sites that may show the public demo in a frame (PGHL_DEMO_EMBED_ORIGINS). Only used in demo mode with an https base URL. */
+  demoEmbedOrigins?: string[];
   /** Hosted cloud service (PGHL_CLOUD_MODE=1): self-serve signup, billing and tenants – see docs/cloud.md. Off for self-hosters. */
   cloudMode?: boolean;
   /** Key for secrets at rest (hex, 32 bytes; data.key or PGHL_DATA_KEY). Without it a key derived from `secret` is used. */
@@ -421,7 +423,7 @@ async function handleRequest(app: App, req: IncomingMessage, res: ServerResponse
   if (!found) {
     // The web app's files: GET and HEAD alike (a HEAD request used to get a 404 JSON with no-store).
     if ((method === 'GET' || method === 'HEAD') && !path.startsWith('/api/')) {
-      return serveStatic(req, res, { root: app.config.webDir, path, htmlHeaders: () => ({ 'content-security-policy': contentSecurityPolicy(app) }) });
+      return serveStatic(req, res, { root: app.config.webDir, path, framed: demoEmbedOrigins(app).length > 0, htmlHeaders: () => ({ 'content-security-policy': contentSecurityPolicy(app) }) });
     }
     return send(res, 404, { error: 'Nicht gefunden' });
   }
@@ -455,7 +457,10 @@ async function handleRequest(app: App, req: IncomingMessage, res: ServerResponse
       const secure = app.config.baseUrl.startsWith('https://') ? '; Secure' : '';
       const age = opts.maxAge !== undefined ? `; Max-Age=${opts.maxAge}` : '';
       const httpOnly = opts.httpOnly === false ? '' : '; HttpOnly';
-      outCookies.push(`${name}=${encodeURIComponent(value)}; Path=/; SameSite=Lax${httpOnly}${secure}${age}`);
+      // In a frame of another site a Lax cookie is never sent. Only the embeddable demo gets this one; Partitioned keeps the
+      // framed login apart from the one in a normal tab and from every other site.
+      const sameSite = demoEmbedOrigins(app).length ? 'None; Partitioned' : 'Lax';
+      outCookies.push(`${name}=${encodeURIComponent(value)}; Path=/; SameSite=${sameSite}${httpOnly}${secure}${age}`);
     },
   };
 
@@ -637,9 +642,23 @@ const CSP_SOURCE = /^(https|wss):\/\/(\*\.)?[a-z0-9-]+(\.[a-z0-9-]+)+(:\d{1,5})?
 const cspList = (v: unknown) =>
   Array.isArray(v) ? [...new Set(v.filter((s): s is string => typeof s === 'string' && CSP_SOURCE.test(s)))].map((s) => ` ${s}`).join('') : '';
 
+/** One exact https origin: no wildcard, no path, no quotes or semicolons that could change the policy. */
+const EMBED_ORIGIN = /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+(:\d{1,5})?$/;
+
+/**
+ * Sites that may show this instance in a frame. Always empty outside demo mode, so an instance with real data can never be framed,
+ * and without https (a cookie for frames needs `Secure`).
+ */
+export function demoEmbedOrigins(app: Pick<App, 'config'>): string[] {
+  const { demoMode, demoEmbedOrigins: list, baseUrl } = app.config;
+  if (!demoMode || !list?.length || !baseUrl.startsWith('https://')) return [];
+  return [...new Set(list.map((o) => o.trim().toLowerCase().replace(/\/$/, '')).filter((o) => EMBED_ORIGIN.test(o)))];
+}
+
 /** Content-Security-Policy of the admin app; only plain https/wss origins from modules are added. */
 export function contentSecurityPolicy(app: App): string {
   const extra = app.services.cspExtra ?? {};
-  return `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src * data: blob:; media-src * data: blob:; connect-src 'self'${cspList(extra.connect)}; frame-src 'self' https:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`;
+  const ancestors = demoEmbedOrigins(app).join(' ') || "'none'";
+  return `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src * data: blob:; media-src * data: blob:; connect-src 'self'${cspList(extra.connect)}; frame-src 'self' https:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors ${ancestors}`;
 }
 

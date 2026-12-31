@@ -95,7 +95,7 @@ describe('browser phone building blocks', () => {
   });
 
   it('adds only plain https/wss origins to the CSP', () => {
-    const fake = { services: { cspExtra: { connect: ['wss://voice-js.roaming.twilio.com', "https://evil.example; script-src 'unsafe-inline'", 'javascript:alert(1)', 'https://sdk.twilio.com'] } } } as any;
+    const fake = { config: {}, services: { cspExtra: { connect: ['wss://voice-js.roaming.twilio.com', "https://evil.example; script-src 'unsafe-inline'", 'javascript:alert(1)', 'https://sdk.twilio.com'] } } } as any;
     const csp = contentSecurityPolicy(fake);
     expect(csp).toContain("connect-src 'self' wss://voice-js.roaming.twilio.com https://sdk.twilio.com;");
     expect(csp).not.toContain('evil');
