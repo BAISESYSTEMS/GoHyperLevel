@@ -23,10 +23,10 @@ For a standalone English database, run `PGHL_DEMO_LANG=en npm run demo:seed -- -
 | **Demo data** | On the first start the empty database is filled with fictional data that shows several companies at once: the agency **Nordlicht Digital** (its own sub-account and the agency view) and five client sub-accounts that log in under the agency's name (white-label example) – the physiotherapy practice *Praxis Sonnenweg*, the electrician *Elektro Meyer*, the online coach *FitWerk Coaching* (course, community, webinar, affiliates), the SaaS start-up *Taktwerk Software* (built on the HQ template) and the coffee roastery *Rösterei Hafenbohne* with its online store. Each has ~30 contacts and companies with coloured tags, custom fields and custom values, saved lists, deals in every pipeline stage with quotes, tasks and coloured/pinned notes, appointments over the past and next four weeks plus a weekly series, inbox threads over e-mail, SMS and WhatsApp with internal notes, campaigns, workflows from every recipe (one with a paused step and a note on the canvas), a website with blog, a funnel, a form with entries, invoices (draft/sent/overdue/paid, an XRechnung with Leitweg-ID) and offers, reviews from several platforms, tickets and help-center articles, contracts and report dashboards whose numbers reach back 90 days. Where a business needs it: call scripts, projects with a Gantt chart and time entries, Office documents, store orders and gift cards, a custom object and a lead-scoring model. Names are invented, e-mail addresses use `example.com/.org/.net` or `.example`, phone numbers the test range `+49 30 1234 xxx`. Social posts are not seeded – the planner reads them from Postiz, an outside service. |
 | **Banner** | Every page shows "Demo – Daten werden täglich zurückgesetzt". |
 | **Demo login** | Nobody has to log in: `/demo` (the link the landing page uses) signs the visitor in and opens the app (`/demo?next=/app/…` opens a page inside the app; other targets are ignored), and the login page opens the demo by itself too. Whoever signs out gets the login page with the credentials and a one-click **Demo öffnen** button for the rest of that tab (no password typing, and strangers' wrong guesses can't lock the demo account). Default `demo@example.com` / `demo1234` (`PGHL_DEMO_EMAIL`, `PGHL_DEMO_PASSWORD`). |
-| **Regular reset** | After each reset hour – `PGHL_DEMO_RESET_HOURS` (e.g. `3,11,19` for three times a day), else `PGHL_DEMO_RESET_HOUR` (default 3), in `PGHL_TIMEZONE` (default Europe/Berlin) – all data and uploads are wiped and the demo is seeded again. Visitors are signed out. |
+| **Regular reset** | After each reset hour – `PGHL_DEMO_RESET_HOURS` (e.g. `3,11,19` for three times a day), else `PGHL_DEMO_RESET_HOUR` (default 3), in `PGHL_TIMEZONE` (default Europe/Berlin) – all data and uploads are wiped and the demo is seeded again. Visitors in a copy of their own can go on; with one shared demo they are signed out. |
 | **Nothing leaves the server** | Every outgoing TCP connection and DNS lookup to anything but loopback is refused inside the process (`server/services/outbound-guard.ts`): e-mail (SMTP), SMS (Twilio/gateway), WhatsApp/Messenger/Instagram, social posts, Stripe, AI providers, webhooks, REST hooks, web push, calendar and mailbox sync, uptime checks. Attempts are only logged (`[demo] Verbindung nach außen blockiert: host:port`, and `GET /api/demo/outbox` for admins). E-mail and SMS to contacts show up as "gespeichert" (stored) in the conversations. |
-| **Locked settings** | Writes that would lock other visitors out or configure real providers answer 403 "Im Demo-Modus nicht verfügbar": password/2FA/user changes, deleting sub-accounts, API keys, webhooks/REST hooks, e-mail/SMS provider settings, Stripe, telephony, AI keys, Google/Meta/ads accounts, agency integrations, imports, backups, push. Normal CRM work (contacts, deals, workflows, pages …) is allowed. |
-| **No sign-ups** | Nobody can create an account: new logins (`/api/users`) and the SaaS sign-up settings are locked, the SaaS sign-up page `/signup` stays closed, and the cloud sign-up would need a confirmation e-mail that cannot leave the server. Visitors use the shared demo login. |
+| **Locked settings** | Writes that would lock visitors out or configure real providers answer 403 "Im Demo-Modus nicht verfügbar": password/2FA/user changes, deleting sub-accounts, API keys, webhooks/REST hooks, e-mail/SMS provider settings, Stripe, telephony, AI keys, Google/Meta/ads accounts, agency integrations, imports, backups, push. Normal CRM work (contacts, deals, workflows, pages …) is allowed. |
+| **No sign-ups** | Nobody can create an account: new logins (`/api/users`) and the SaaS sign-up settings are locked, the SaaS sign-up page `/signup` stays closed, and the cloud sign-up would need a confirmation e-mail that cannot leave the server. Visitors use the demo login. |
 | **No own domains** | Connecting a domain to a website, a client login or a help centre is refused – otherwise a visitor could point a domain of theirs at the demo and the reverse proxy would fetch a certificate for it. |
 | **Public pages are marked** | Every public page (websites, forms, booking, help centre …) starts with the note "Demo-Instanz: Alle Daten werden mehrmals täglich gelöscht. Bitte hier keine echten Daten oder Passwörter eingeben." and is sent with `X-Robots-Tag: noindex, nofollow` – a page built in the demo cannot pass for a real one or end up in search engines. |
 | **Public pages only inside the demo** | Those pages are shown only to a visitor with a live demo session. Anyone else – e.g. someone who got a link to a demo page – sees a neutral notice ("Diese Seite gehört zur öffentlichen HyperLevel-Demo …", 403) with a link to open the demo. So nobody can use the demo to host a phishing page under its domain. |
@@ -35,6 +35,27 @@ For a standalone English database, run `PGHL_DEMO_LANG=en npm run demo:seed -- -
 **Safety:** demo mode never wipes a database that has users but was not created by demo mode – it logs an
 error and leaves the data alone. Use a fresh data folder (or volume) for a demo instance. Turn off the daily
 backups there (`PGHL_BACKUPS=0`) – there is nothing worth keeping.
+
+## One demo per visitor
+
+Whoever opens the demo gets a copy of the seeded data and works only in that. A changed language, colour or business name, a
+deleted contact, a new workflow: nobody else sees any of it.
+
+```bash
+PGHL_DEMO_VISITORS=20     # visitors at the same time (default); 0 = everybody shares one demo
+```
+
+- The copy belongs to the browser (cookie `pghl_demo`); a second tab lands in the same one. AI apps and the phone app that a visitor
+  connects work in that visitor's copy.
+- It is deleted when the visitor is done: two minutes after signing out, after 30 minutes without a request, at the latest after
+  12 hours. Coming back later means a fresh demo.
+- The regular reset renews the data that copies start from. A visitor who is in the demo at that moment can go on.
+- When all places are taken, the copy unused for longest makes room, but only if nothing was asked of it for five minutes. Otherwise the
+  new visitor sees the login page with *Demo öffnen* and can try again. One address can open 15 copies in ten minutes.
+- Each copy takes about 40 MB of disk in `demo-visitors/` in the data folder and some memory while in use. Lower the number on a small
+  server.
+- An instance that visitors shared until now is seeded again at the first start with this version, so that no visitor's changes end up in
+  the copies.
 
 ## Showing the demo inside another site
 

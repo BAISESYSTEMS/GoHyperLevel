@@ -3,6 +3,7 @@ import { performance } from 'node:perf_hooks';
 import type { Duplex } from 'node:stream';
 import { clientIp, isLoopbackIp, trustedProxies, type ProxyCheck } from './client-ip.js';
 import { compressBuffer, headerValue, isCompressible, MIN_COMPRESS_BYTES, pickEncoding, varyAcceptEncoding } from './compress.js';
+import { runInApp } from './current-app.js';
 import { Db } from './db.js';
 import { EventBus } from './events.js';
 import {
@@ -53,6 +54,10 @@ export interface Config {
   demoMode?: boolean;
   /** Sites that may show the public demo in a frame (PGHL_DEMO_EMBED_ORIGINS). Only used in demo mode with an https base URL. */
   demoEmbedOrigins?: string[];
+  /** Demo mode: how many visitors get a copy of the demo of their own at the same time (PGHL_DEMO_VISITORS); 0 = all share one. */
+  demoVisitors?: number;
+  /** Set for such a copy (services/demo-visitors.ts): it neither seeds nor resets itself. */
+  demoVisitor?: boolean;
   /** Hosted cloud service (PGHL_CLOUD_MODE=1): self-serve signup, billing and tenants – see docs/cloud.md. Off for self-hosters. */
   cloudMode?: boolean;
   /** Key for secrets at rest (hex, 32 bytes; data.key or PGHL_DATA_KEY). Without it a key derived from `secret` is used. */
@@ -73,6 +78,8 @@ export interface App {
   /** Called on every scheduler tick. */
   onTick(fn: () => void | Promise<void>): void;
   tick(): Promise<void>;
+  /** Called when the app shuts down, before its database closes. */
+  onClose(fn: () => void | Promise<void>): void;
   baseUrl(): string;
   location(id: string): LocationRow | undefined;
   /** Host-based rewrites (custom funnel domains): return a new path, or undefined to pass. */
@@ -113,7 +120,14 @@ export interface Module {
 const SESSION_COOKIE = 'pghl_session';
 const CSRF_HEADER = 'x-pghl';
 
-export function createApp(config: Config, modules: Module[]) {
+export interface AppInstance {
+  app: App;
+  server: Server;
+  listen(): Promise<Server>;
+  close(): Promise<void>;
+}
+
+export function createApp(config: Config, modules: Module[]): AppInstance {
   const db = new Db(config.dbFile);
   const perf = new PerfMonitor();
   if (perf.slowQueryMs > 0) {
@@ -126,6 +140,7 @@ export function createApp(config: Config, modules: Module[]) {
   // `running` is the run that is still going: a job is never started twice at once, and one that hangs (a mail server or an
   // API that never answers) is left behind after `jobBudgetMs` instead of holding up every job after it.
   const tickers: { fn: () => void | Promise<void>; module: string; running?: Promise<void> }[] = [];
+  const closers: (() => void | Promise<void>)[] = [];
   let registering = 'core';
   const jobBudgetMs = config.jobBudgetMs ?? 60_000;
 
@@ -134,8 +149,10 @@ export function createApp(config: Config, modules: Module[]) {
     db,
     router,
     events,
-    services: {},
+    // A second app in this process with the same modules (one demo per visitor).
+    services: { spawnApp: (changes: Partial<Config>) => createApp({ ...config, ...changes }, modules) },
     perf,
+    onClose: (fn) => void closers.push(fn),
     onTick: (fn) => void tickers.push({ fn, module: registering }),
     async tick() {
       const seen = new Map<string, number>();
@@ -217,6 +234,9 @@ export function createApp(config: Config, modules: Module[]) {
 
   const trusted = trustedProxies(config.trustedProxies);
   const server = createServer((req, res) => {
+    // One demo per visitor: another app of this process answers for this browser (app.services.handOver, modules/demo.ts).
+    const other: AppInstance | undefined = app.services.handOver?.(req, res);
+    if (other) return void runInApp(other.app, () => other.server.emit('request', req, res));
     handle(app, req, res, trusted).catch((e) => {
       console.error(e);
       if (!res.headersSent) send(res, 500, { error: 'Interner Fehler' });
@@ -227,6 +247,8 @@ export function createApp(config: Config, modules: Module[]) {
   server.on('upgrade', (req, socket, head) => {
     // A client that vanishes during the handshake must not crash the process (no listener = uncaught 'error').
     socket.on('error', () => undefined);
+    const other: AppInstance | undefined = app.services.handOver?.(req, socket);
+    if (other) return void runInApp(other.app, () => other.server.emit('upgrade', req, socket, head));
     try {
       for (const h of (app.services.upgradeHandlers ?? []) as ((req: IncomingMessage, socket: Duplex, head: Buffer) => boolean)[]) if (h(req, socket, head)) return;
     } catch (e) {
@@ -273,6 +295,7 @@ export function createApp(config: Config, modules: Module[]) {
     async close() {
       perf.stop();
       if (timer) clearInterval(timer);
+      for (const fn of closers) await fn();
       await events.flush();
       await new Promise<void>((r) => server.close(() => r()));
       server.closeAllConnections?.();

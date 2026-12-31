@@ -7,6 +7,10 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
 ## [Unreleased]
 
 ### Added
+- **One demo per visitor:** whoever opens a public demo works in a copy of their own, so a changed language, colour or contact no longer
+  shows up for everybody else. The copy is deleted after the visit. On by default in demo mode for 20 visitors at a time
+  (`PGHL_DEMO_VISITORS`, `0` = one shared demo as before); instances without demo mode are not affected
+  ([docs/demo-mode.md](docs/demo-mode.md#one-demo-per-visitor)).
 - **Show the public demo inside another site:** `PGHL_DEMO_EMBED_ORIGINS` names the https sites that may show a demo instance in a
   frame. Off by default and ignored outside demo mode, so an instance with real data stays unframeable
   ([docs/demo-mode.md](docs/demo-mode.md#showing-the-demo-inside-another-site)).
