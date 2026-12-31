@@ -1,4 +1,5 @@
 import type { App, Module } from '../core/app.js';
+import { currentApp } from '../core/current-app.js';
 import { HttpError, bad, notFound, type Ctx } from '../core/http.js';
 import { render, templateNamespace } from '../core/template.js';
 import { id, now } from '../core/util.js';
@@ -46,8 +47,9 @@ function resolve(rest: string, data: Record<string, any>): string | undefined {
   const key = cleanKey(rest);
   const loc = locationOfData(data);
   if (!key || !loc) return undefined;
-  const own = data?.location?.app as App | undefined;
-  const apps = own && APPS.has(own) ? [own, ...[...APPS].filter((a) => a !== own)] : [...APPS];
+  const own = (data?.location?.app as App | undefined) ?? currentApp();
+  // A demo visitor's copy has the same ids as every other copy: never look into one of those.
+  const apps = own?.config.demoVisitor ? [own] : own && APPS.has(own) ? [own, ...[...APPS].filter((a) => a !== own)] : [...APPS];
   for (const app of apps) {
     try {
       const v = valueIn(app, loc, key);
@@ -117,6 +119,7 @@ export const customValuesModule: Module = {
   register(app) {
     const { db, router } = app;
     APPS.add(app);
+    app.onClose(() => void APPS.delete(app));
     unregister ??= templateNamespace(NAMESPACE, resolve);
     app.services.mcpTools = [...(app.services.mcpTools ?? []), ...TOOLS];
 

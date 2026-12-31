@@ -40,6 +40,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     tickMs: Number(env.PGHL_TICK_MS ?? 15_000),
     secret,
     demoMode: env.PGHL_DEMO_MODE === '1',
+    demoVisitors: Math.min(200, Math.max(0, Math.floor(Number(env.PGHL_DEMO_VISITORS ?? 20)) || 0)),
     demoEmbedOrigins: (env.PGHL_DEMO_EMBED_ORIGINS ?? '').split(/[\s,]+/).filter(Boolean),
     cloudMode: env.PGHL_CLOUD_MODE === '1',
     dataKey,

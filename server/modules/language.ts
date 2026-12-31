@@ -20,8 +20,8 @@ export type UiLocale = (typeof UI_LOCALES)[number];
 const DEFAULT: UiLocale = 'de';
 const isUiLocale = (v: unknown): v is UiLocale => typeof v === 'string' && (UI_LOCALES as readonly string[]).includes(v);
 
-/** `en-US,en;q=0.9,de;q=0.8` → the supported language with the highest weight (ties: order of the header); German when none. */
-export function pickLocale(header: string | string[] | undefined): UiLocale {
+/** `en-US,en;q=0.9,de;q=0.8` → the supported language with the highest weight (ties: order of the header); `fallback` when none. */
+export function pickLocale(header: string | string[] | undefined, fallback: UiLocale = DEFAULT): UiLocale {
   const raw = (Array.isArray(header) ? header.join(',') : (header ?? '')).slice(0, 1000);
   const ranked = raw
     .split(',')
@@ -32,14 +32,19 @@ export function pickLocale(header: string | string[] | undefined): UiLocale {
     })
     .filter((x) => x.lang && x.q > 0)
     .sort((a, b) => b.q - a.q || a.i - b.i);
-  return ranked[0]?.lang ?? DEFAULT;
+  return ranked[0]?.lang ?? fallback;
 }
+
+/** The browser names languages, but the app has none of them. */
+export const missesLocale = (header: string | string[] | undefined) => /[a-z]{2}/i.test(String(header ?? '')) && pickLocale(header, 'en') !== pickLocale(header, 'de');
 
 export const languageModule: Module = {
   name: 'language',
   migrations: [['001-user-lang', `ALTER TABLE users ADD COLUMN lang TEXT;`]],
   register(app) {
     const { router, db } = app;
+    // The public demo has visitors from everywhere: whose language is missing starts in English there.
+    const fallback: UiLocale = app.config.demoMode ? 'en' : DEFAULT;
     const saved = (userId: string): UiLocale | null => {
       const v = db.get<{ lang: string | null }>('SELECT lang FROM users WHERE id = ?', userId)?.lang;
       return isUiLocale(v) ? v : null;
@@ -48,9 +53,9 @@ export const languageModule: Module = {
     // /api/me answers with the saved language, so the app starts in it without another request.
     app.services.meFields = [...(app.services.meFields ?? []), (user: { id: string }) => ({ lang: saved(user.id) })];
 
-    router.get('/api/language', 'public', (ctx) => ({ lang: pickLocale(ctx.req.headers['accept-language']), locales: UI_LOCALES }));
+    router.get('/api/language', 'public', (ctx) => ({ lang: pickLocale(ctx.req.headers['accept-language'], fallback), locales: UI_LOCALES }));
 
-    router.get('/api/me/language', 'user', (ctx) => ({ lang: saved(ctx.user!.id), auto: pickLocale(ctx.req.headers['accept-language']), locales: UI_LOCALES }));
+    router.get('/api/me/language', 'user', (ctx) => ({ lang: saved(ctx.user!.id), auto: pickLocale(ctx.req.headers['accept-language'], fallback), locales: UI_LOCALES }));
 
     router.put('/api/me/language', 'user', (ctx) => {
       const lang = ctx.body?.lang ?? null;

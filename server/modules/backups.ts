@@ -96,7 +96,7 @@ export const backupsModule: Module = {
     const { router } = app;
     let busy = false;
     app.onTick(async () => {
-      if (process.env.PGHL_BACKUPS === '0' || busy) return;
+      if (process.env.PGHL_BACKUPS === '0' || app.config.demoVisitor || busy) return;
       const last = listBackups(app)[0];
       if (last && Date.now() - new Date(last.at).getTime() < 24 * 3600_000) return;
       busy = true;

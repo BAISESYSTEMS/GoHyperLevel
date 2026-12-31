@@ -1,10 +1,15 @@
 import { existsSync, readdirSync, rmSync } from 'node:fs';
+import type { IncomingMessage, ServerResponse } from 'node:http';
 import { join } from 'node:path';
-import { SESSION_COOKIE, type App, type Module } from '../core/app.js';
+import type { Duplex } from 'node:stream';
+import { SESSION_COOKIE, type App, type AppInstance, type Module } from '../core/app.js';
+import { runInApp } from '../core/current-app.js';
 import { HttpError, redirect, type Ctx, type RawResult } from '../core/http.js';
 import { now, sha256, token } from '../core/util.js';
 import { DEMO_EMAIL_DEFAULT, DEMO_PASSWORD_DEFAULT, seedDemo } from '../services/demo-seed.js';
+import { DemoVisitors } from '../services/demo-visitors.js';
 import { blockedConnections, installOutboundGuard, outboundGuardActive } from '../services/outbound-guard.js';
+import { missesLocale } from './language.js';
 
 /**
  * Demo mode (PGHL_DEMO_MODE=1) for a public try-it-out instance:
@@ -17,6 +22,7 @@ import { blockedConnections, installOutboundGuard, outboundGuardActive } from '.
  * - the login page shows the demo login, every page a banner (GET /api/version → demo); public pages (websites, forms …) a
  *   note not to enter real data, and `X-Robots-Tag: noindex` – and only to a visitor inside the demo (a demo session), so a
  *   page built in the demo cannot be sent to strangers as a phishing page;
+ * - every visitor works on a copy of their own (PGHL_DEMO_VISITORS, services/demo-visitors.ts), thrown away when they are done;
  * - own domains (websites, client logins, help centre) cannot be connected – no certificate for a stranger's domain.
  *
  * Safety: a database that already has users but was not seeded by demo mode is never wiped.
@@ -49,6 +55,8 @@ const DOMAIN_WRITES: [path: RegExp, pick: (body: any) => unknown][] = [
   [/^\/api\/agency\/locations\/[^/]+\/branding$/, (b) => b?.app_domain],
   [/^\/api\/helpdesk\/settings$/, (b) => b?.help_center?.domain],
 ];
+
+const DEMO_NOT_READY = 'Die Demo wird gerade vorbereitet – bitte in ein paar Sekunden noch einmal.';
 
 /** Shown on every public page of a demo (websites, forms, booking …): nobody should type real data or passwords into it. */
 export const DEMO_PAGE_NOTE = 'Demo-Instanz: Alle Daten werden mehrmals täglich gelöscht. Bitte hier keine echten Daten oder Passwörter eingeben.';
@@ -155,6 +163,9 @@ export const demoModule: Module = {
     /** The slot stored after a reset: the one due now, or just the day before the first reset hour has passed. */
     const currentSlot = () => dueResetSlot(new Date(), tz(), resetHours()) ?? localDayHour(new Date(), tz()).day;
 
+    /** One demo per visitor: this app only seeds and resets, each visitor works in a copy. */
+    const visitors = enabled && app.config.demoVisitors && !app.config.demoVisitor ? new DemoVisitors(app, app.config.demoVisitors) : null;
+
     let busy: Promise<unknown> | null = null;
     let refused = false;
     /** Wipe + seed; refuses a database with real users that demo mode never seeded. */
@@ -171,6 +182,7 @@ export const demoModule: Module = {
         const r = await seedDemo(app, demoCredentials());
         setState(SEEDED_KEY, now());
         setState(RESET_KEY, currentSlot());
+        visitors?.snapshot();
         console.log(`[demo] Demo-Daten ${reason}: ${r.locations.length} Sub-Accounts, ${r.ok} Schritte${r.failed.length ? `, ${r.failed.length} übersprungen` : ''}`);
         if (r.failed.length) console.warn('[demo] übersprungen:', r.failed.slice(0, 20).join(' | '));
         return r;
@@ -216,8 +228,14 @@ export const demoModule: Module = {
 
     /** Signs the browser in as the demo user; false while the first seed is still running. */
     const enter = (ctx: Ctx) => {
+      if (visitors) {
+        const own = visitors.open(ctx);
+        return !!own && own.app.services.demo.enter(ctx);
+      }
       const u = app.db.get('SELECT id FROM users WHERE email = ?', demoCredentials().email);
       if (!u) return false;
+      // The app follows the browser's language. A visitor whose language it does not have starts in English, not in German.
+      if (app.config.demoVisitor && missesLocale(ctx.req.headers['accept-language'])) app.db.run("UPDATE users SET lang = 'en' WHERE id = ? AND lang IS NULL", u.id);
       const t = token(32);
       app.db.insert('sessions', { token_hash: sha256(t), user_id: u.id, created_at: now(), expires_at: new Date(Date.now() + 864e5).toISOString() });
       app.services.onSessionStart?.(sha256(t), ctx, u.id);
@@ -225,9 +243,38 @@ export const demoModule: Module = {
       return true;
     };
 
+    app.services.demo.enter = enter;
+    app.services.demo.visitors = visitors;
+
+    if (visitors) {
+      app.services.handOver = (req: IncomingMessage, answer: ServerResponse | Duplex): AppInstance | undefined => visitors.appFor(req, answer);
+      app.onClose(() => visitors.closeAll());
+      app.onTick(() => visitors.tick());
+      // Requests that carry no cookie, only a code or token in the body, belong to the copy that issued it. And whoever types the
+      // demo login instead of clicking gets a copy like everybody else – nobody ever works in the app the copies are made from.
+      app.router.wrappers.push((route, next) => {
+        if (route.method !== 'POST') return next;
+        if (['/oauth/token', '/oauth/revoke', '/api/agent/bridge/pair'].includes(route.pattern)) {
+          return (ctx) => {
+            const own = visitors.byBody(route.pattern, ctx.body);
+            return own ? runInApp(own.app, () => own.app.router.match('POST', route.pattern)!.route.handler(ctx)) : next(ctx);
+          };
+        }
+        if (route.pattern === '/api/auth/login') {
+          return async (ctx) => {
+            const { email, password } = demoCredentials();
+            if (String(ctx.body?.email ?? '').trim().toLowerCase() !== email || ctx.body?.password !== password) throw new HttpError(401, 'E-Mail oder Passwort falsch');
+            if (!enter(ctx)) throw new HttpError(503, DEMO_NOT_READY);
+            return { ok: true };
+          };
+        }
+        return next;
+      });
+    }
+
     // One click "Demo öffnen" (no password typing, no account lockout by strangers' wrong guesses).
     app.router.post('/api/demo/login', 'public', (ctx) => {
-      if (!enter(ctx)) throw new HttpError(503, 'Die Demo wird gerade vorbereitet – bitte in ein paar Sekunden noch einmal.');
+      if (!enter(ctx)) throw new HttpError(503, DEMO_NOT_READY);
       return { ok: true };
     });
 
@@ -242,12 +289,16 @@ export const demoModule: Module = {
     // What would have been sent (admins only, for curious visitors and for tests).
     app.router.get('/api/demo/outbox', 'admin', () => ({ guard: outboundGuardActive(), blocked: blockedConnections() }));
 
+    if (app.config.demoVisitor) return;
+
     // First seed as soon as the server listens (the seed talks to the app's own routes in-process).
-    if (!getState(SEEDED_KEY)) {
+    // An instance that visitors shared until now is seeded again, so nobody's changes end up in the copies.
+    const stale = !!visitors && !visitors.ready();
+    if (!getState(SEEDED_KEY) || stale) {
       const wait = setInterval(() => {
         if (!app.selfUrl) return;
         clearInterval(wait);
-        void reset('angelegt');
+        void reset('angelegt').catch((e) => console.error('[demo]', e));
       }, 100);
       wait.unref();
     }
