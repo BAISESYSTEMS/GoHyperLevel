@@ -50,6 +50,8 @@ PGHL_DEMO_EMBED_ORIGINS=https://www.example.com,https://example.org
 - The app then names those sites in `frame-ancestors` and leaves out `X-Frame-Options`, which cannot name a site. Session
   cookies become `SameSite=None; Secure; Partitioned`: the login in the frame is separate from the one in a normal tab.
   Writes still need the app's own header, so another site cannot send them.
+- Such a demo has no service worker (`/sw.js` answers 404), so it cannot be installed as an app: requests a worker makes inside
+  another site's frame go out without the login cookie, and the visitor would be signed out again.
 - Link the frame to `/demo`, it signs the visitor in. A browser that blocks partitioned cookies in frames shows the login page
   instead; offer a link to open the demo in a new tab.
 

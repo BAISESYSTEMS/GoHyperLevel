@@ -133,6 +133,9 @@ function plain(res: ServerResponse, status: number, message: string) {
 
 export async function serveStatic(req: IncomingMessage, res: ServerResponse, o: StaticOptions): Promise<void> {
   const head = req.method === 'HEAD';
+  // No service worker on a framed demo: what a worker fetches inside another site's frame goes out without the partitioned
+  // login cookie, so the visitor would be signed out as soon as it takes over.
+  if (o.framed && o.path === '/sw.js') return plain(res, 404, 'Nicht gefunden');
   const root = resolve(o.root);
   let decoded: string;
   try {

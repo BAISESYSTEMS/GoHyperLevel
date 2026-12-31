@@ -69,13 +69,14 @@ describe('demo in a frame (PGHL_DEMO_EMBED_ORIGINS)', () => {
   const probe = async (config: Record<string, unknown>) => {
     const webDir = mkdtempSync(join(tmpdir(), 'pghl-web-'));
     writeFileSync(join(webDir, 'index.html'), '<!doctype html><title>app</title>');
+    writeFileSync(join(webDir, 'sw.js'), '// worker');
     // Started as a normal instance: these headers depend on the configuration alone, and no seed runs into the closing database.
     const t = await startTestApp({ webDir, baseUrl: 'https://demo.example.com' });
     Object.assign(t.app.config, config);
     try {
       t.app.router.get('/api/test-cookie', 'public', (ctx) => (ctx.setCookie('probe', 'x'), { ok: true }));
       const shell = await fetch(`${t.base}/app`);
-      return { csp: shell.headers.get('content-security-policy') ?? '', xfo: shell.headers.get('x-frame-options'), cookie: (await fetch(`${t.base}/api/test-cookie`)).headers.get('set-cookie') ?? '' };
+      return { worker: (await fetch(`${t.base}/sw.js`)).status, csp: shell.headers.get('content-security-policy') ?? '', xfo: shell.headers.get('x-frame-options'), cookie: (await fetch(`${t.base}/api/test-cookie`)).headers.get('set-cookie') ?? '' };
     } finally {
       await t.close();
       rmSync(webDir, { recursive: true, force: true });
@@ -87,6 +88,8 @@ describe('demo in a frame (PGHL_DEMO_EMBED_ORIGINS)', () => {
     expect(r.csp).toMatch(/frame-ancestors https:\/\/house\.example$/);
     expect(r.xfo).toBeNull();
     expect(r.cookie).toBe('probe=x; Path=/; SameSite=None; Partitioned; HttpOnly; Secure');
+    // A worker's requests inside the frame would lose that cookie.
+    expect(r.worker).toBe(404);
   });
 
   it('changes nothing for a demo without the setting and for a real instance with it', async () => {
@@ -95,6 +98,7 @@ describe('demo in a frame (PGHL_DEMO_EMBED_ORIGINS)', () => {
       expect(r.csp).toMatch(/frame-ancestors 'none'$/);
       expect(r.xfo).toBe('DENY');
       expect(r.cookie).toBe('probe=x; Path=/; SameSite=Lax; HttpOnly; Secure');
+      expect(r.worker).toBe(200);
     }
   });
 });
