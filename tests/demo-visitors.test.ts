@@ -222,6 +222,21 @@ describe('demo mode: one demo per visitor (PGHL_DEMO_VISITORS)', () => {
     expect(render(text, { location: appB.location(loc) })).toBe('[leer]');
   });
 
+  it('opens in the language a link names, also for a visitor who chose another one before', async () => {
+    const b = browser(t.base);
+    const lang = async () => (await b.call('GET', '/api/me')).data.user.lang;
+    expect((await b.call('GET', '/demo?lang=en&next=/app/calendars', undefined, { 'accept-language': 'de' })).location).toBe('/app/calendars');
+    expect(await lang()).toBe('en');
+    await b.call('PUT', '/api/me/language', { lang: 'ar' });
+    await b.call('GET', '/demo');
+    expect(await lang()).toBe('ar');
+    await b.call('GET', '/demo?lang=xx');
+    expect(await lang()).toBe('ar');
+    await b.call('GET', '/demo?lang=en');
+    expect(await lang()).toBe('en');
+    expect(t.app.db.get('SELECT lang FROM users WHERE email = ?', 'demo@example.com')!.lang).toBeNull();
+  });
+
   it('starts in the language of the browser, and in English when the app does not have it', async () => {
     const lang = async (accept: string) => {
       const b = browser(t.base);

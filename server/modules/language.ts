@@ -18,7 +18,7 @@ import { langOfTag } from '../i18n/tags.js';
 export const UI_LOCALES = UI_LANGS;
 export type UiLocale = (typeof UI_LOCALES)[number];
 const DEFAULT: UiLocale = 'de';
-const isUiLocale = (v: unknown): v is UiLocale => typeof v === 'string' && (UI_LOCALES as readonly string[]).includes(v);
+export const isUiLocale = (v: unknown): v is UiLocale => typeof v === 'string' && (UI_LOCALES as readonly string[]).includes(v);
 
 /** `en-US,en;q=0.9,de;q=0.8` → the supported language with the highest weight (ties: order of the header); `fallback` when none. */
 export function pickLocale(header: string | string[] | undefined, fallback: UiLocale = DEFAULT): UiLocale {

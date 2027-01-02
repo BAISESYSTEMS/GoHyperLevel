@@ -7,6 +7,8 @@ production deploy; 1.1.0 starts the next line. The Android app keeps its own ver
 ## [Unreleased]
 
 ### Added
+- **Link to the demo in a fixed language:** `/demo?lang=en` opens the visitor's copy of the demo in that language, whatever the browser asks
+  for or remembers from an earlier visit.
 - **One demo per visitor:** whoever opens a public demo works in a copy of their own, so a changed language, colour or contact no longer
   shows up for everybody else. The copy is deleted after the visit. On by default in demo mode for 20 visitors at a time
   (`PGHL_DEMO_VISITORS`, `0` = one shared demo as before); instances without demo mode are not affected
